@@ -1,4 +1,6 @@
 import 'package:casama/features/bots/action_rules_screen.dart';
+import 'package:casama/features/chat/chat_controller.dart';
+import 'package:casama/features/chat/widgets/bundle_summary_card.dart';
 import 'package:casama/features/chat/widgets/permission_bundle_card.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -145,4 +147,132 @@ void main() {
       expect(backend.rules, isEmpty);
     },
   );
+
+  testWidgets('a folder limit shows on the item and is sent with the decision', (tester) async {
+    await setSize(tester, const Size(900, 1200));
+    final backend = FakeBackend();
+    backend.pendingApprovals.add(
+      Approval(
+        id: 'apr-bundle-2',
+        botId: botId,
+        runId: 'run-2',
+        toolName: 'permissions.request',
+        argsRedacted: const {},
+        summary: 'Pia wants permission until 8:00 AM',
+        risk: Risk.high,
+        status: ApprovalStatusEnum.pending,
+        decidedAt: null,
+        expiresAt: DateTime.now().add(const Duration(hours: 24)),
+        createdAt: DateTime.now(),
+      ),
+    );
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: PermissionBundleCard(
+              approvalId: 'apr-bundle-2',
+              botId: botId,
+              botName: 'Pia',
+              surface: ApprovalDecisionRequestSurfaceEnum.card,
+              bundle: {
+                'task': 'Sort the client files',
+                'until': DateTime.now().add(const Duration(hours: 8)).toUtc().toIso8601String(),
+                'items': [
+                  {
+                    'match_kind': 'tool',
+                    'match_value': 'files.write',
+                    'why': 'Write files',
+                    'label': 'Runs files.write without asking',
+                    'target': {
+                      'paths': ['/home/casama/Clients'],
+                    },
+                  },
+                ],
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('only in /home/casama/Clients'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('editLimits-files.write')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('bundleFoldersField')), '/home/casama/Clients/2026, 1AbC, /');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('only in /home/casama/Clients/2026, 1AbC'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('bundleApprove')));
+    await tester.pumpAndSettle();
+    // Folder ids keep their case; "/" (everything) is dropped.
+    expect(backend.lastBundleDecision?.items?.single.target?.paths, ['/home/casama/Clients/2026', '1AbC']);
+  });
+
+  testWidgets('the morning summary lists what was done and approves a waited step', (tester) async {
+    await setSize(tester, const Size(900, 1200));
+    final backend = FakeBackend();
+    backend.pendingApprovals.add(
+      Approval(
+        id: 'apr-waited-1',
+        botId: botId,
+        runId: 'run-3',
+        toolName: 'files.delete',
+        argsRedacted: const {},
+        summary: 'Delete Old invoices',
+        risk: Risk.high,
+        status: ApprovalStatusEnum.pending,
+        decidedAt: null,
+        expiresAt: DateTime.now().add(const Duration(hours: 24)),
+        createdAt: DateTime.now(),
+      ),
+    );
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: BundleSummaryCard(
+              entry: BundleSummaryEntry(
+                runId: 'run-3',
+                stepsDone: 7,
+                doneItems: [for (var i = 1; i <= 7; i++) 'Step $i'],
+                waited: const [('apr-waited-1', 'Delete Old invoices')],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Done on its own: 7 of 8 steps'), findsOneWidget);
+    expect(find.text('Step 5'), findsOneWidget);
+    expect(find.text('Step 6'), findsNothing);
+    await tester.tap(find.byKey(const Key('bundleSummaryShowAll')));
+    await tester.pumpAndSettle();
+    expect(find.text('Step 7'), findsOneWidget);
+    expect(find.text('Delete Old invoices'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('bundleApproveFinish-apr-waited-1')));
+    await tester.pumpAndSettle();
+    expect(backend.decisions['apr-waited-1'], 'approved');
+    expect(find.text('Approved. Finishing it now.'), findsOneWidget);
+  });
+
+  testWidgets('a summary with nothing waiting says so', (tester) async {
+    await setSize(tester, const Size(900, 1200));
+    await tester.pumpWidget(
+      harness(
+        FakeBackend(),
+        const Scaffold(
+          body: BundleSummaryCard(
+            entry: BundleSummaryEntry(runId: 'run-4', stepsDone: 2, doneItems: ['A', 'B'], waited: []),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Done on its own: 2 of 2 steps'), findsOneWidget);
+    expect(find.text('Nothing had to wait for you.'), findsOneWidget);
+  });
 }

@@ -56,6 +56,9 @@
             "$ref": "#/components/schemas/ApprovalResolvedEvent"
           },
           {
+            "$ref": "#/components/schemas/BundleSummaryEvent"
+          },
+          {
             "$ref": "#/components/schemas/DeviceAccessRequestedEvent"
           },
           {
@@ -162,6 +165,7 @@
             "screen.pointer": "#/components/schemas/ScreenPointerEvent",
             "approval.requested": "#/components/schemas/ApprovalRequestedEvent",
             "approval.resolved": "#/components/schemas/ApprovalResolvedEvent",
+            "bundle.summary": "#/components/schemas/BundleSummaryEvent",
             "device.access_requested": "#/components/schemas/DeviceAccessRequestedEvent",
             "device.browser_access_requested": "#/components/schemas/DeviceBrowserAccessRequestedEvent",
             "device.action_access_requested": "#/components/schemas/DeviceActionAccessRequestedEvent",
@@ -897,6 +901,97 @@
               "approval_id",
               "decision",
               "decided_by"
+            ]
+          }
+        },
+        "required": [
+          "v",
+          "run_id",
+          "seq",
+          "ts",
+          "bot_id",
+          "type",
+          "payload"
+        ]
+      },
+      "BundleSummaryEvent": {
+        "type": "object",
+        "properties": {
+          "v": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Protocol version, currently 1"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seq": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bundle.summary"
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "steps_done": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "steps_waited": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "done_items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 30
+              },
+              "waited_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "approval_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "approval_id",
+                    "tool",
+                    "summary"
+                  ]
+                },
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "steps_done",
+              "steps_waited",
+              "done_items",
+              "waited_items"
             ]
           }
         },
@@ -11065,6 +11160,15 @@
           "max_amount": {
             "type": "number",
             "minimum": 0
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "maxItems": 20
           }
         }
       },

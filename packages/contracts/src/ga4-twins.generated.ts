@@ -416,7 +416,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "permission_bundle_fix": [
     "kind"
   ],
-  "bundle_summary_opened": []
+  "bundle_summary_opened": [
+    "steps_done",
+    "steps_waited"
+  ]
 };
 
 /** The app's twins too, so relayed events get theirs. */

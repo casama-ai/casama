@@ -9,6 +9,7 @@ import '../../../core/analytics.dart';
 import '../../../core/haptics.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/action_buttons.dart';
@@ -53,6 +54,7 @@ class _EditableBundleItem {
     required this.label,
     required this.recipients,
     required this.domains,
+    required this.paths,
   });
 
   final String matchKind;
@@ -61,19 +63,30 @@ class _EditableBundleItem {
   final String label;
   List<String> recipients;
   List<String> domains;
+
+  /// Folders or Drive folder ids the item is limited to (plan Phase 3).
+  List<String> paths;
   bool selected = true;
 
   bool get canEditLimits =>
       matchValue == 'send' ||
+      matchValue == 'delete' ||
       matchValue.contains('mail') ||
       matchValue.contains('email') ||
+      matchValue.contains('file') ||
+      matchValue.contains('drive') ||
+      matchValue.contains('folder') ||
       recipients.isNotEmpty ||
-      domains.isNotEmpty;
+      domains.isNotEmpty ||
+      paths.isNotEmpty;
 
-  String? get limitsSummary {
+  bool get hasLimits => recipients.isNotEmpty || domains.isNotEmpty || paths.isNotEmpty;
+
+  String? limitsSummary(AppLocalizations l10n) {
     final parts = <String>[];
-    if (recipients.isNotEmpty) parts.add('only to ${recipients.join(', ')}');
-    if (domains.isNotEmpty) parts.add('domains: ${domains.join(', ')}');
+    if (recipients.isNotEmpty) parts.add(l10n.bundleLimitOnlyTo(recipients.join(', ')));
+    if (domains.isNotEmpty) parts.add(l10n.bundleLimitDomains(domains.join(', ')));
+    if (paths.isNotEmpty) parts.add(l10n.bundleLimitFolders(paths.join(', ')));
     return parts.isEmpty ? null : parts.join(' · ');
   }
 }
@@ -101,6 +114,7 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
             label: '${r['label'] ?? r['match_value'] ?? ''}',
             recipients: _stringList((r['target'] as Map?)?['recipients']),
             domains: _stringList((r['target'] as Map?)?['domains']),
+            paths: _stringList((r['target'] as Map?)?['paths']),
           ),
     ];
     _cannotAllow = [
@@ -121,58 +135,35 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
       : <String>[];
 
   Future<void> _editLimits(_EditableBundleItem item) async {
-    final l10n = context.l10n;
-    final recCtrl = TextEditingController(text: item.recipients.join(', '));
-    final domCtrl = TextEditingController(text: item.domains.join(', '));
-    final saved = await showDialog<bool>(
+    final saved = await showDialog<(String, String, String)>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.bundleEditLimits),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              key: const Key('bundleRecipientsField'),
-              controller: recCtrl,
-              decoration: InputDecoration(labelText: l10n.bundleRecipientsHint),
-            ),
-            const SizedBox(height: AppSpace.sm),
-            TextField(
-              key: const Key('bundleDomainsField'),
-              controller: domCtrl,
-              decoration: InputDecoration(labelText: l10n.bundleDomainsHint),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.save),
-          ),
-        ],
+      builder: (_) => _LimitsDialog(
+        recipients: item.recipients.join(', '),
+        domains: item.domains.join(', '),
+        paths: item.paths.join(', '),
       ),
     );
-    if (saved == true && mounted) {
-      setState(() {
-        item.recipients = recCtrl.text
-            .split(',')
-            .map((s) => s.trim().toLowerCase())
-            .where((s) => s.contains('@'))
-            .toList();
-        item.domains = domCtrl.text
-            .split(',')
-            .map((s) => s.trim().toLowerCase())
-            .where((s) => s.length >= 3)
-            .toList();
-        _edited = true;
-      });
-    }
-    recCtrl.dispose();
-    domCtrl.dispose();
+    if (saved == null || !mounted) return;
+    final (rec, dom, path) = saved;
+    setState(() {
+      item.recipients = rec
+          .split(',')
+          .map((s) => s.trim().toLowerCase())
+          .where((s) => s.contains('@'))
+          .toList();
+      item.domains = dom
+          .split(',')
+          .map((s) => s.trim().toLowerCase())
+          .where((s) => s.length >= 3)
+          .toList();
+      // Folder ids are case-sensitive, so kept as typed; "/" would allow everything.
+      item.paths = path
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty && s != '/')
+          .toList();
+      _edited = true;
+    });
   }
 
   Future<void> _decide(bool approve) async {
@@ -196,12 +187,13 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
                             PermissionBundleItemDecisionMatchKindEnum.tool,
                       ),
                   matchValue: it.matchValue,
-                  target: (it.recipients.isNotEmpty || it.domains.isNotEmpty)
+                  target: it.hasLimits
                       ? ActionRuleTarget(
                           recipients: it.recipients.isEmpty
                               ? null
                               : it.recipients,
                           domains: it.domains.isEmpty ? null : it.domains,
+                          paths: it.paths.isEmpty ? null : it.paths,
                         )
                       : null,
                 ),
@@ -334,9 +326,9 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(item.why, style: context.textTheme.bodyMedium),
-                          if (item.limitsSummary != null)
+                          if (item.limitsSummary(l10n) case final limits?)
                             Text(
-                              item.limitsSummary!,
+                              limits,
                               style: context.textTheme.bodySmall?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -501,6 +493,78 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The limits editor. It owns its text fields, so they live until its closing
+/// animation is over (disposing them when the dialog returned crashed it).
+class _LimitsDialog extends StatefulWidget {
+  const _LimitsDialog({
+    required this.recipients,
+    required this.domains,
+    required this.paths,
+  });
+
+  final String recipients;
+  final String domains;
+  final String paths;
+
+  @override
+  State<_LimitsDialog> createState() => _LimitsDialogState();
+}
+
+class _LimitsDialogState extends State<_LimitsDialog> {
+  late final _rec = TextEditingController(text: widget.recipients);
+  late final _dom = TextEditingController(text: widget.domains);
+  late final _path = TextEditingController(text: widget.paths);
+
+  @override
+  void dispose() {
+    _rec.dispose();
+    _dom.dispose();
+    _path.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.bundleEditLimits),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            key: const Key('bundleRecipientsField'),
+            controller: _rec,
+            decoration: InputDecoration(labelText: l10n.bundleRecipientsHint),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          TextField(
+            key: const Key('bundleDomainsField'),
+            controller: _dom,
+            decoration: InputDecoration(labelText: l10n.bundleDomainsHint),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          TextField(
+            key: const Key('bundleFoldersField'),
+            controller: _path,
+            decoration: InputDecoration(labelText: l10n.bundleFoldersHint),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () =>
+              Navigator.pop(context, (_rec.text, _dom.text, _path.text)),
+          child: Text(l10n.save),
+        ),
+      ],
     );
   }
 }

@@ -67,6 +67,7 @@ import 'local_actions.dart';
 import 'photo_editor.dart';
 import 'widgets/chat_time.dart';
 import 'widgets/bot_ui.dart';
+import 'widgets/bundle_summary_card.dart';
 import 'widgets/app_tiles.dart';
 import 'widgets/gallery_cards.dart';
 import 'widgets/chat_widgets.dart';
@@ -2295,6 +2296,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               inputs: (a, asking),
             ),
           );
+        case final BundleSummaryEntry b:
+          botSide('bundle-summary-${b.runId}');
+          rows.add(_Row(ValueKey('bundle-summary-${b.runId}'), AppSpace.sm, () => BundleSummaryCard(entry: b), fresh: fresh, inputs: b));
         case final TakeoverEntry t:
           botSide('takeover-$i');
           rows.add(

@@ -3493,15 +3493,21 @@
     {
       "name": "bundle_summary_opened",
       "by": ["client"],
-      "description": "Person opened or expanded a morning summary card (OVERNIGHT-PERMISSIONS-PLAN §7).",
-      "properties": {},
+      "description": "A morning summary card was shown to the person, once per card (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "steps_done": { "type": "number" },
+        "steps_waited": { "type": "number" }
+      },
       "funnels": ["F3"]
     },
     {
       "name": "bundle_waited_approved",
       "by": ["server"],
       "description": "Person approved a waited step from an overnight run so it ran as a follow-up (OVERNIGHT-PERMISSIONS-PLAN §7).",
-      "properties": {},
+      "properties": {
+        "started": { "type": "boolean" },
+        "reason": { "type": "string" }
+      },
       "funnels": ["F3"]
     },
     {
@@ -3509,7 +3515,10 @@
       "by": ["server"],
       "description": "Server refused an item requested in a permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "reason": { "type": "string", "values": ["credential_change", "admin", "payment", "unknown_tool", "too_long"] },
+        "reason": {
+          "type": "string",
+          "values": ["credential_change", "admin", "payment", "unknown_tool", "too_long"]
+        },
         "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
       },
       "funnels": ["F3"]
@@ -3519,7 +3528,10 @@
       "by": ["server"],
       "description": "Why a step waited during an unattended run instead of running under the bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "reason": { "type": "string", "values": ["not_in_bundle", "limit_exceeded", "always_asks", "tool_gate"] },
+        "reason": {
+          "type": "string",
+          "values": ["not_in_bundle", "limit_exceeded", "always_asks", "tool_gate"]
+        },
         "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
       },
       "funnels": ["F3"]

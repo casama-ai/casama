@@ -28851,69 +28851,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return '$bot 的计划';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return '要独立完成，$bot 需要：';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => '仍待你处理：';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot 永远无法更改密码或两步验证设置，也不能在未经询问的情况下付款。';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => '允许截止时间';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => '全部允许并开始';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return '允许 $count 项并开始';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => '编辑限制';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint => '收件人（用逗号分隔的电子邮件）';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint => '域名（用逗号分隔，例如 acme.com）';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => '连接';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => '检查电脑';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => '查看方案';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return '$hours 小时后';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => '临时权限';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return '结束：$time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => '立即结束';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => '临时权限已结束';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return '仅发给 $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return '在 $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return '仅在 $list';
+  }
+
+  @override
+  String get bundleFoldersHint => '文件夹（用逗号分隔的路径或 Drive 文件夹 ID）';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return '已独立完成 $done/$total 步';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => '没有任何步骤需要等你。';
+
+  @override
+  String get bundleSummaryWaitedHeader => '曾等你处理';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return '查看全部 $count 项';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => '批准并完成';
+
+  @override
+  String get bundleSummaryApproved => '已批准。正在完成。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -53899,4 +53939,110 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get suggestMorningBrief => '幫我設定明天早上 8:00 的晨間簡報，包含我的優先事項和天氣。';
+
+  @override
+  String bundleCardTitle(String bot) {
+    return '$bot 的計畫';
+  }
+
+  @override
+  String bundleCardSubtitle(String bot) {
+    return '若要獨立完成，$bot 需要：';
+  }
+
+  @override
+  String get bundleStillNeedsYou => '仍待你處理：';
+
+  @override
+  String bundleNeverNote(String bot) {
+    return '$bot 永遠無法更改密碼或兩步驟驗證設定，也不能在未經詢問下付款。';
+  }
+
+  @override
+  String get bundleAllowedUntil => '允許期限';
+
+  @override
+  String get bundleAllowAllAndStart => '全部允許並開始';
+
+  @override
+  String bundleAllowSelected(int count) {
+    return '允許 $count 項並開始';
+  }
+
+  @override
+  String get bundleEditLimits => '編輯限制';
+
+  @override
+  String get bundleRecipientsHint => '收件者（以逗號分隔的電子郵件）';
+
+  @override
+  String get bundleDomainsHint => '網域（以逗號分隔，例如 acme.com）';
+
+  @override
+  String get bundleFixConnect => '連結';
+
+  @override
+  String get bundleFixKeepAwake => '檢查電腦';
+
+  @override
+  String get bundleFixPlans => '查看方案';
+
+  @override
+  String bundleHoursOption(int hours) {
+    return '$hours 小時後';
+  }
+
+  @override
+  String get bundleActiveSection => '暫時權限';
+
+  @override
+  String bundleEndsAt(String time) {
+    return '結束時間：$time';
+  }
+
+  @override
+  String get bundleEndNow => '立即結束';
+
+  @override
+  String get bundleEndedNotice => '暫時權限已結束';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return '僅寄給 $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return '於 $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return '僅在 $list';
+  }
+
+  @override
+  String get bundleFoldersHint => '資料夾（以逗號分隔的路徑或 Drive 資料夾 ID）';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return '已獨立完成 $done / $total 個步驟';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => '沒有項目需要等你處理。';
+
+  @override
+  String get bundleSummaryWaitedHeader => '曾等你處理';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return '顯示全部 $count 項';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => '核准並完成';
+
+  @override
+  String get bundleSummaryApproved => '已核准。正在完成中。';
 }

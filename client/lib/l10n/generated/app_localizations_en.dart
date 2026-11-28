@@ -29929,4 +29929,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bundleEndedNotice => 'Temporary permissions ended';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return 'only to $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return 'on $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return 'only in $list';
+  }
+
+  @override
+  String get bundleFoldersHint =>
+      'Folders (comma-separated paths or Drive folder IDs)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return 'Done on its own: $done of $total steps';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => 'Nothing had to wait for you.';
+
+  @override
+  String get bundleSummaryWaitedHeader => 'Waited for you';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return 'Show all $count';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => 'Approve & finish';
+
+  @override
+  String get bundleSummaryApproved => 'Approved. Finishing it now.';
 }

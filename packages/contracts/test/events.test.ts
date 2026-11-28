@@ -28,6 +28,7 @@ describe("run events", () => {
       "screen.pointer",
       "approval.requested",
       "approval.resolved",
+      "bundle.summary",
       "device.access_requested",
       "device.browser_access_requested",
       "device.action_access_requested",

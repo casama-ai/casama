@@ -30,6 +30,7 @@ describe("action rules", () => {
       recipients: ["ana@acme.com", "bo@sub.acme.com"],
       domains: ["acme.com", "sub.acme.com"],
       amount: 120.5,
+      paths: [],
     });
     expect(isCredentialChange("browser.fill", { field: "change password" })).toBe(true);
     expect(isCredentialChange("browser.fill", { field: "search" })).toBe(false);
@@ -174,5 +175,61 @@ describe("action rules", () => {
         scope: { conversationId: "conv-1" },
       }),
     ).toBeNull();
+  });
+});
+
+describe("path limits (OVERNIGHT-PERMISSIONS-PLAN Phase 3)", () => {
+  const allowIn = (paths: string[]) =>
+    rule({
+      match_kind: "tool",
+      match_value: "files.write",
+      rule: "allow_within_limits",
+      target: { paths },
+    });
+  const pick = (paths: string[], args: unknown) =>
+    resolveActionRule([allowIn(paths)], {
+      botId: BOT,
+      tool: "files.write",
+      category: null,
+      target: extractTarget(args),
+    });
+
+  it("allows a call inside the folder and below it", () => {
+    expect(pick(["/home/casama/Clients"], { path: "/home/casama/Clients/a.txt" })?.rule).toBe(
+      "allow_within_limits",
+    );
+    expect(pick(["/home/casama/Clients/"], { path: "/home/casama/Clients" })).not.toBeNull();
+  });
+
+  it("doesn't allow a sibling folder that shares the prefix, or one reached with ..", () => {
+    expect(pick(["/home/casama/Clients"], { path: "/home/casama/ClientsOld/a.txt" })).toBeNull();
+    expect(
+      pick(["/home/casama/Clients"], { path: "/home/casama/Clients/../secrets/k" }),
+    ).toBeNull();
+    expect(pick(["Clients"], { path: "../Clients/x" })).toBeNull();
+  });
+
+  it("compares Drive folder ids exactly, case included", () => {
+    expect(pick(["1AbCdEf"], { folder_id: "1AbCdEf" })).not.toBeNull();
+    expect(pick(["1AbCdEf"], { folder_id: "1abcdef" })).toBeNull();
+  });
+
+  it("a call that names no path isn't covered by a path limit", () => {
+    expect(pick(["/home/casama/Clients"], { file_id: "xyz" })).toBeNull();
+  });
+
+  it("every path the call names must be inside", () => {
+    expect(
+      pick(["/home/casama/Clients"], {
+        path: "/home/casama/Clients/a",
+        destination: "/home/casama/Other/a",
+      }),
+    ).toBeNull();
+  });
+
+  it("says where in the rule's description", () => {
+    expect(describeActionRule(allowIn(["/home/casama/Clients"]))).toContain(
+      "in /home/casama/Clients",
+    );
   });
 });

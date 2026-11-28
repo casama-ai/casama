@@ -29297,67 +29297,107 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return '$botの計画';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return '自律で完了するために、$botには次が必要です：';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => '確認待ち：';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$botがパスワードや2段階認証の設定を変更したり、確認なしに支払ったりすることはありません。';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => '許可期限';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => 'すべて許可して開始';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return '$count件を許可して開始';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => '制限を編集';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint => '宛先（カンマ区切りのメールアドレス）';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint => 'ドメイン（カンマ区切り、例：acme.com）';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => '接続';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => 'コンピューターを確認';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => 'プランを見る';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return '$hours時間後';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => '一時的な権限';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return '終了：$time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => '今すぐ終了';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => '一時的な権限を終了しました';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return '$listのみ';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return '$list上';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return '$list内のみ';
+  }
+
+  @override
+  String get bundleFoldersHint => 'フォルダー（カンマ区切りのパスまたはDriveフォルダーID）';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return '自律で完了：$totalステップ中$done件';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => '確認待ちの項目はありませんでした。';
+
+  @override
+  String get bundleSummaryWaitedHeader => '確認待ちだった項目';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return '全$count件を表示';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => '承認して完了';
+
+  @override
+  String get bundleSummaryApproved => '承認しました。まもなく完了します。';
 }

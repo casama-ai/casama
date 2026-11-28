@@ -30016,67 +30016,109 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return 'Rencana $bot';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return 'Untuk menyelesaikannya sendiri, $bot perlu:';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => 'Masih perlu kamu:';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot tidak akan pernah bisa mengubah kata sandi atau pengaturan dua langkah, atau membayar tanpa bertanya.';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => 'Diizinkan hingga';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => 'Izinkan semua & mulai';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return 'Izinkan $count & mulai';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => 'Edit batas';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint => 'Penerima (email dipisahkan koma)';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint => 'Domain (dipisahkan koma, mis. acme.com)';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => 'Hubungkan';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => 'Periksa komputer';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => 'Lihat paket';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return 'Dalam $hours jam';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => 'Izin sementara';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return 'Berakhir: $time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => 'Akhiri sekarang';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => 'Izin sementara diakhiri';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return 'hanya ke $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return 'di $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return 'hanya di $list';
+  }
+
+  @override
+  String get bundleFoldersHint =>
+      'Folder (jalur atau ID folder Drive dipisahkan koma)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return 'Selesai sendiri: $done dari $total langkah';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => 'Tidak ada yang harus menunggumu.';
+
+  @override
+  String get bundleSummaryWaitedHeader => 'Menunggumu';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return 'Tampilkan semua ($count)';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => 'Setujui & selesaikan';
+
+  @override
+  String get bundleSummaryApproved =>
+      'Disetujui. Sedang diselesaikan sekarang.';
 }

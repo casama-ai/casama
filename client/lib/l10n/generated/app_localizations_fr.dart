@@ -30141,67 +30141,110 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return 'Plan de $bot';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return 'Pour terminer seul, $bot doit :';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => 'Vous attend encore :';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot ne peut jamais modifier de mots de passe ni de réglages en deux étapes, ni payer sans demander.';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => 'Autorisé jusqu\'à';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => 'Tout autoriser et démarrer';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return 'Autoriser $count et démarrer';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => 'Modifier les limites';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint =>
+      'Destinataires (e-mails séparés par des virgules)';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint =>
+      'Noms de domaine (séparés par des virgules, ex. : acme.com)';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => 'Connecter';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => 'Vérifier l\'ordinateur';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => 'Voir les forfaits';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return 'Dans $hours heures';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => 'Autorisations temporaires';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return 'Fin : $time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => 'Terminer maintenant';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => 'Autorisations temporaires terminées';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return 'uniquement vers $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return 'sur $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return 'uniquement dans $list';
+  }
+
+  @override
+  String get bundleFoldersHint =>
+      'Dossiers (chemins ou ID de dossiers Drive séparés par des virgules)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return 'Fait seul : $done sur $total étapes';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => 'Rien n\'a dû vous attendre.';
+
+  @override
+  String get bundleSummaryWaitedHeader => 'Vous a attendu';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return 'Tout voir ($count)';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => 'Approuver et terminer';
+
+  @override
+  String get bundleSummaryApproved => 'Approuvé. Finalisation en cours.';
 }

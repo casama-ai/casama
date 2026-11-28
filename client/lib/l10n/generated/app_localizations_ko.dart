@@ -29346,67 +29346,107 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return '$bot의 계획';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return '혼자 마무리하려면 $bot에게 다음이 필요해요:';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => '아직 확인 필요:';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot 봇은 비밀번호나 2단계 인증 설정을 변경하거나, 먼저 묻지 않고 결제할 수 없어요.';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => '허용 기한';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => '모두 허용하고 시작';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return '$count개 허용하고 시작';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => '제한 편집';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint => '받는 사람 (쉼표로 구분된 이메일)';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint => '도메인 (쉼표로 구분, 예: acme.com)';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => '연결';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => '컴퓨터 확인';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => '플랜 보기';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return '$hours시간 후';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => '임시 권한';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return '종료: $time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => '지금 종료';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => '임시 권한이 종료되었어요';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return '$list에만';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return '$list에서';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return '$list 내에서만';
+  }
+
+  @override
+  String get bundleFoldersHint => '폴더 (쉼표로 구분된 경로 또는 Drive 폴더 ID)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return '스스로 완료: $total단계 중 $done단계';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => '기다려야 했던 항목이 없어요.';
+
+  @override
+  String get bundleSummaryWaitedHeader => '확인을 기다린 항목';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return '모두 보기 ($count)';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => '승인하고 완료';
+
+  @override
+  String get bundleSummaryApproved => '승인되었어요. 지금 마무리할게요.';
 }

@@ -285,6 +285,9 @@ lib/src/model/browser_waiting_event.dart
 lib/src/model/browser_waiting_event_payload.dart
 lib/src/model/browser_waiting_resolved_event.dart
 lib/src/model/browser_waiting_resolved_event_payload.dart
+lib/src/model/bundle_summary_event.dart
+lib/src/model/bundle_summary_event_payload.dart
+lib/src/model/bundle_summary_event_payload_waited_items_inner.dart
 lib/src/model/business_license_created.dart
 lib/src/model/calendar_trigger_config.dart
 lib/src/model/call_step_request.dart

@@ -11,7 +11,12 @@ export type ActionRule = {
   bot_id: string | null;
   match_kind: "tool" | "group" | "category";
   match_value: string;
-  target: { domains?: string[]; recipients?: string[]; max_amount?: number } | null;
+  target: {
+    domains?: string[];
+    recipients?: string[];
+    max_amount?: number;
+    paths?: string[];
+  } | null;
   rule: ActionRuleKind;
   expires_at?: string | Date | null;
   bundle_id?: string | null;
@@ -32,6 +37,7 @@ export interface ActionTarget {
   recipients: string[];
   domains: string[];
   amount: number | null;
+  paths: string[];
 }
 
 const CATEGORY_WORDS: Array<[ActionCategory, RegExp]> = [
@@ -66,10 +72,35 @@ const EMAIL = /[^\s<>@,;"']+@([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi;
 const RECIPIENT_KEYS =
   /^(to|cc|bcc|recipient|recipients|email|emails|address|addresses|attendees|invitees)$/i;
 const AMOUNT_KEYS = /^(amount|value|price|total|sum)$/i;
+const PATH_KEYS =
+  /^(path|paths|file|file_path|filepath|dir|directory|folder|folder_id|folderid|parent|parent_id|parentid|parents|dest|destination|target_path|cwd)$/i;
 
-/** Recipients, their domains and an amount from a call's arguments (looked for by field name). */
+/**
+ * A path or folder id as limits compare it: forward slashes, no trailing slash, "." and ".."
+ * resolved. A ".." that climbs above the start can't be placed, so it gets a value no limit
+ * matches. Case is kept: Drive folder ids are case-sensitive.
+ */
+export function normPath(p: string): string {
+  const raw = p.trim().replace(/\\/g, "/");
+  const abs = raw.startsWith("/");
+  const out: string[] = [];
+  for (const seg of raw.split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") {
+      if (!out.length) return "\u0000outside";
+      out.pop();
+      continue;
+    }
+    out.push(seg);
+  }
+  const joined = out.join("/");
+  return abs ? `/${joined}` : joined || "/";
+}
+
+/** Recipients, their domains, an amount and file/folder paths from a call's arguments (looked for by field name). */
 export function extractTarget(args: unknown): ActionTarget {
   const recipients = new Set<string>();
+  const paths = new Set<string>();
   let amount: number | null = null;
   const walk = (v: unknown, key: string | null, depth: number) => {
     if (depth > 4 || v === null || v === undefined) return;
@@ -87,6 +118,9 @@ export function extractTarget(args: unknown): ActionTarget {
       const n = typeof v === "number" ? v : Number(String(v).replace(/[^0-9.]/g, ""));
       if (Number.isFinite(n)) amount = Math.max(amount ?? 0, n);
     }
+    if (key && PATH_KEYS.test(key) && typeof v === "string" && v.trim()) {
+      paths.add(normPath(v));
+    }
   };
   walk(args, null, 0);
   const list = [...recipients];
@@ -94,6 +128,7 @@ export function extractTarget(args: unknown): ActionTarget {
     recipients: list,
     domains: [...new Set(list.map((r) => r.split("@")[1] as string))],
     amount,
+    paths: [...paths],
   };
 }
 
@@ -107,6 +142,15 @@ export function isCredentialChange(tool: string, args: unknown) {
 
 const domainOk = (d: string, allowed: string[]) =>
   allowed.some((a) => d === a.toLowerCase() || d.endsWith(`.${a.toLowerCase()}`));
+
+const pathOk = (p: string, allowed: string[]) => {
+  const target = normPath(p);
+  return allowed.some((raw) => {
+    const base = normPath(raw);
+    if (base === "/") return target.startsWith("/");
+    return target === base || target.startsWith(`${base}/`);
+  });
+};
 
 /** Whether a call's target satisfies a rule's limits (no limits = always). */
 export function targetMatches(rule: ActionRule, t: ActionTarget) {
@@ -125,6 +169,11 @@ export function targetMatches(rule: ActionRule, t: ActionTarget) {
     lim.max_amount !== undefined &&
     lim.max_amount !== null &&
     (t.amount === null || t.amount > lim.max_amount)
+  )
+    return false;
+  if (
+    lim.paths?.length &&
+    (!t.paths.length || !t.paths.every((p) => pathOk(p, lim.paths as string[])))
   )
     return false;
   return true;
@@ -214,6 +263,7 @@ export function describeActionRule(
   if (r.target?.recipients?.length) limits.push(`to ${r.target.recipients.join(", ")}`);
   if (r.target?.max_amount !== undefined && r.target?.max_amount !== null)
     limits.push(`up to ${r.target.max_amount}`);
+  if (r.target?.paths?.length) limits.push(`in ${r.target.paths.join(", ")}`);
   const how =
     r.rule === "allow" || r.rule === "allow_within_limits"
       ? "without asking"

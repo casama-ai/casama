@@ -10257,7 +10257,7 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        RunEvent: components["schemas"]["RunStartedEvent"] | components["schemas"]["MessageDeltaEvent"] | components["schemas"]["MessageCompletedEvent"] | components["schemas"]["ToolStartedEvent"] | components["schemas"]["ToolOutputEvent"] | components["schemas"]["ToolCompletedEvent"] | components["schemas"]["ToolFailedEvent"] | components["schemas"]["ScreenPointerEvent"] | components["schemas"]["ApprovalRequestedEvent"] | components["schemas"]["ApprovalResolvedEvent"] | components["schemas"]["DeviceAccessRequestedEvent"] | components["schemas"]["DeviceBrowserAccessRequestedEvent"] | components["schemas"]["DeviceActionAccessRequestedEvent"] | components["schemas"]["LocalMcpSignInNeededEvent"] | components["schemas"]["McpQuestionEvent"] | components["schemas"]["McpQuestionResolvedEvent"] | components["schemas"]["DevicePermissionNeededEvent"] | components["schemas"]["DeviceDataUsedEvent"] | components["schemas"]["SecretRequestedEvent"] | components["schemas"]["SecretResolvedEvent"] | components["schemas"]["TakeoverRequestedEvent"] | components["schemas"]["TakeoverResolvedEvent"] | components["schemas"]["BrowserChoiceRequestedEvent"] | components["schemas"]["BrowserChoiceResolvedEvent"] | components["schemas"]["BrowserWaitingEvent"] | components["schemas"]["BrowserWaitingResolvedEvent"] | components["schemas"]["LeaseChangedEvent"] | components["schemas"]["ComputerStateEvent"] | components["schemas"]["CheckpointCreatedEvent"] | components["schemas"]["SubrunStartedEvent"] | components["schemas"]["SubrunCompletedEvent"] | components["schemas"]["MemoryWrittenEvent"] | components["schemas"]["SkillLoadedEvent"] | components["schemas"]["UsageEvent"] | components["schemas"]["ModelFallbackEvent"] | components["schemas"]["NoticeEvent"] | components["schemas"]["RunCompletedEvent"] | components["schemas"]["RunFailedEvent"] | components["schemas"]["RunCancelledEvent"] | components["schemas"]["UiShownEvent"] | components["schemas"]["CanvasPreviewEvent"];
+        RunEvent: components["schemas"]["RunStartedEvent"] | components["schemas"]["MessageDeltaEvent"] | components["schemas"]["MessageCompletedEvent"] | components["schemas"]["ToolStartedEvent"] | components["schemas"]["ToolOutputEvent"] | components["schemas"]["ToolCompletedEvent"] | components["schemas"]["ToolFailedEvent"] | components["schemas"]["ScreenPointerEvent"] | components["schemas"]["ApprovalRequestedEvent"] | components["schemas"]["ApprovalResolvedEvent"] | components["schemas"]["BundleSummaryEvent"] | components["schemas"]["DeviceAccessRequestedEvent"] | components["schemas"]["DeviceBrowserAccessRequestedEvent"] | components["schemas"]["DeviceActionAccessRequestedEvent"] | components["schemas"]["LocalMcpSignInNeededEvent"] | components["schemas"]["McpQuestionEvent"] | components["schemas"]["McpQuestionResolvedEvent"] | components["schemas"]["DevicePermissionNeededEvent"] | components["schemas"]["DeviceDataUsedEvent"] | components["schemas"]["SecretRequestedEvent"] | components["schemas"]["SecretResolvedEvent"] | components["schemas"]["TakeoverRequestedEvent"] | components["schemas"]["TakeoverResolvedEvent"] | components["schemas"]["BrowserChoiceRequestedEvent"] | components["schemas"]["BrowserChoiceResolvedEvent"] | components["schemas"]["BrowserWaitingEvent"] | components["schemas"]["BrowserWaitingResolvedEvent"] | components["schemas"]["LeaseChangedEvent"] | components["schemas"]["ComputerStateEvent"] | components["schemas"]["CheckpointCreatedEvent"] | components["schemas"]["SubrunStartedEvent"] | components["schemas"]["SubrunCompletedEvent"] | components["schemas"]["MemoryWrittenEvent"] | components["schemas"]["SkillLoadedEvent"] | components["schemas"]["UsageEvent"] | components["schemas"]["ModelFallbackEvent"] | components["schemas"]["NoticeEvent"] | components["schemas"]["RunCompletedEvent"] | components["schemas"]["RunFailedEvent"] | components["schemas"]["RunCancelledEvent"] | components["schemas"]["UiShownEvent"] | components["schemas"]["CanvasPreviewEvent"];
         RunStartedEvent: {
             /** @description Protocol version, currently 1 */
             v: number;
@@ -10506,6 +10506,33 @@ export interface components {
                 decision: "approved" | "denied" | "expired";
                 /** Format: uuid */
                 decided_by: string | null;
+            };
+        };
+        BundleSummaryEvent: {
+            /** @description Protocol version, currently 1 */
+            v: number;
+            /** Format: uuid */
+            run_id: string;
+            seq: number;
+            /** Format: date-time */
+            ts: string;
+            /** Format: uuid */
+            bot_id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "bundle.summary";
+            payload: {
+                steps_done: number;
+                steps_waited: number;
+                done_items: string[];
+                waited_items: {
+                    /** Format: uuid */
+                    approval_id: string;
+                    tool: string;
+                    summary: string;
+                }[];
             };
         };
         DeviceAccessRequestedEvent: {
@@ -13511,6 +13538,7 @@ export interface components {
             domains?: string[];
             recipients?: string[];
             max_amount?: number;
+            paths?: string[];
         } | null;
         /** @description A bot asking for a secret; never holds a value */
         BotSecretRequest: {

@@ -10,6 +10,7 @@ export const ActionRuleTarget = z
     domains: z.array(z.string().min(3).max(253)).max(20).optional(),
     recipients: z.array(z.email()).max(50).optional(),
     max_amount: z.number().nonnegative().optional(),
+    paths: z.array(z.string().min(1).max(300)).max(20).optional(),
   })
   .openapi("ActionRuleTarget");
 

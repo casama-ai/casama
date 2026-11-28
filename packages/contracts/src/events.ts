@@ -71,6 +71,21 @@ export const runEventPayloads = {
     decision: z.enum(["approved", "denied", "expired"]),
     decided_by: id.nullable(),
   }),
+  /** Overnight permission bundle morning summary (OVERNIGHT-PERMISSIONS-PLAN §5.6). */
+  "bundle.summary": z.object({
+    steps_done: z.number().int().nonnegative(),
+    steps_waited: z.number().int().nonnegative(),
+    done_items: z.array(z.string()).max(30),
+    waited_items: z
+      .array(
+        z.object({
+          approval_id: id,
+          tool: z.string(),
+          summary: z.string(),
+        }),
+      )
+      .max(20),
+  }),
   // Device connections (D-149).
   "device.access_requested": z.object({
     kind: z.enum([

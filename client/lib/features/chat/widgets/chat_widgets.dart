@@ -1776,9 +1776,6 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
     final words = toolWords(l10n, e.tool, e.args);
     // Once decided, the card folds into one quiet line: what it was and what you said.
     if (decision != null) {
-      if (e.tool == 'permissions.request' && decision == 'approved') {
-        Analytics.log('bundle_summary_opened');
-      }
       final (color, icon, line) = switch (decision) {
         'approved' => (
           colors.positive,

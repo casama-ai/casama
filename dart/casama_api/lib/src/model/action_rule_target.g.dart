@@ -13,6 +13,8 @@ abstract class _$ActionRuleTargetCWProxy {
 
   ActionRuleTarget maxAmount(num? maxAmount);
 
+  ActionRuleTarget paths(List<String>? paths);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ActionRuleTarget(...).copyWith.fieldName(value)`.
@@ -25,6 +27,7 @@ abstract class _$ActionRuleTargetCWProxy {
     List<String>? domains,
     List<String>? recipients,
     num? maxAmount,
+    List<String>? paths,
   });
 }
 
@@ -45,6 +48,9 @@ class _$ActionRuleTargetCWProxyImpl implements _$ActionRuleTargetCWProxy {
   @override
   ActionRuleTarget maxAmount(num? maxAmount) => call(maxAmount: maxAmount);
 
+  @override
+  ActionRuleTarget paths(List<String>? paths) => call(paths: paths);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ActionRuleTarget(...).copyWith.fieldName(value)`.
@@ -58,6 +64,7 @@ class _$ActionRuleTargetCWProxyImpl implements _$ActionRuleTargetCWProxy {
     Object? domains = const $CopyWithPlaceholder(),
     Object? recipients = const $CopyWithPlaceholder(),
     Object? maxAmount = const $CopyWithPlaceholder(),
+    Object? paths = const $CopyWithPlaceholder(),
   }) {
     return ActionRuleTarget(
       domains: domains == const $CopyWithPlaceholder()
@@ -72,6 +79,10 @@ class _$ActionRuleTargetCWProxyImpl implements _$ActionRuleTargetCWProxy {
           ? _value.maxAmount
           // ignore: cast_nullable_to_non_nullable
           : maxAmount as num?,
+      paths: paths == const $CopyWithPlaceholder()
+          ? _value.paths
+          // ignore: cast_nullable_to_non_nullable
+          : paths as List<String>?,
     );
   }
 }
@@ -99,6 +110,10 @@ ActionRuleTarget _$ActionRuleTargetFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
         ),
         maxAmount: $checkedConvert('max_amount', (v) => v as num?),
+        paths: $checkedConvert(
+          'paths',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+        ),
       );
       return val;
     }, fieldKeyMap: const {'maxAmount': 'max_amount'});
@@ -108,4 +123,5 @@ Map<String, dynamic> _$ActionRuleTargetToJson(ActionRuleTarget instance) =>
       'domains': ?instance.domains,
       'recipients': ?instance.recipients,
       'max_amount': ?instance.maxAmount,
+      'paths': ?instance.paths,
     };

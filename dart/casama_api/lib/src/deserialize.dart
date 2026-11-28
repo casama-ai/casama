@@ -195,6 +195,9 @@ import 'package:casama_api/src/model/browser_waiting_event.dart';
 import 'package:casama_api/src/model/browser_waiting_event_payload.dart';
 import 'package:casama_api/src/model/browser_waiting_resolved_event.dart';
 import 'package:casama_api/src/model/browser_waiting_resolved_event_payload.dart';
+import 'package:casama_api/src/model/bundle_summary_event.dart';
+import 'package:casama_api/src/model/bundle_summary_event_payload.dart';
+import 'package:casama_api/src/model/bundle_summary_event_payload_waited_items_inner.dart';
 import 'package:casama_api/src/model/business_license_created.dart';
 import 'package:casama_api/src/model/calendar_trigger_config.dart';
 import 'package:casama_api/src/model/call_step_request.dart';
@@ -1657,6 +1660,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BrowserWaitingResolvedEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrowserWaitingResolvedEventPayload':
           return BrowserWaitingResolvedEventPayload.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BundleSummaryEvent':
+          return BundleSummaryEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BundleSummaryEventPayload':
+          return BundleSummaryEventPayload.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BundleSummaryEventPayloadWaitedItemsInner':
+          return BundleSummaryEventPayloadWaitedItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BusinessLicenseCreated':
           return BusinessLicenseCreated.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CalendarTriggerConfig':

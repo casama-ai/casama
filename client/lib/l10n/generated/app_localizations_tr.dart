@@ -30032,67 +30032,110 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return '$bot planı';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return 'Kendi başına tamamlamak için $bot botunun şunlara ihtiyacı var:';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => 'Hâlâ sizden yanıt bekliyor:';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot botu hiçbir zaman parolaları ya da iki adımlı doğrulama ayarlarını değiştiremez veya sormadan ödeme yapamaz.';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => 'İzin bitişi';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => 'Tümüne izin ver ve başlat';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return '$count tanesine izin ver ve başlat';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => 'Sınırları düzenle';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint => 'Alıcılar (virgülle ayrılmış e-postalar)';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint =>
+      'Alan adları (virgülle ayrılmış, örn. acme.com)';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => 'Bağla';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => 'Bilgisayarı kontrol et';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => 'Planları gör';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return '$hours saat içinde';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => 'Geçici izinler';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return 'Bitiş: $time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => 'Şimdi sonlandır';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => 'Geçici izinler sonlandırıldı';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return 'yalnızca $list alıcılarına';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return '$list üzerinde';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return 'yalnızca $list içinde';
+  }
+
+  @override
+  String get bundleFoldersHint =>
+      'Klasörler (virgülle ayrılmış yollar veya Drive klasör kimlikleri)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return 'Kendi başına tamamlandı: $done / $total adım';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited =>
+      'Sizi beklemesi gereken bir şey olmadı.';
+
+  @override
+  String get bundleSummaryWaitedHeader => 'Sizi bekleyenler';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return 'Tümünü göster ($count)';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => 'Onayla ve bitir';
+
+  @override
+  String get bundleSummaryApproved => 'Onaylandı. Şimdi tamamlanıyor.';
 }

@@ -169,6 +169,17 @@ class ApprovalEntry extends ChatEntry {
 }
 
 /// A bot asking a person to take over its screen; [outcome] is set once resolved.
+/// What a run under a permission bundle did on its own and what waited (OVERNIGHT-PERMISSIONS-PLAN §5.6).
+class BundleSummaryEntry extends ChatEntry {
+  const BundleSummaryEntry({required this.runId, required this.stepsDone, required this.doneItems, required this.waited});
+  final String runId;
+  final int stepsDone;
+  final List<String> doneItems;
+
+  /// Steps still waiting: (approval id, what it would do).
+  final List<(String, String)> waited;
+}
+
 class TakeoverEntry extends ChatEntry {
   const TakeoverEntry({required this.computerId, required this.reason, this.outcome, this.note, this.takeoverId, this.loginHost, this.loginShared = false});
   final String computerId;
@@ -2226,6 +2237,15 @@ class ChatController extends Notifier<ChatState> {
             risk: event.payload.risk.value,
             botId: state.activeBotId,
             onComputer: personalPlaceName(event.payload.place),
+          ),
+        );
+      case BundleSummaryItem(:final event, :final runId):
+        entries.add(
+          BundleSummaryEntry(
+            runId: runId,
+            stepsDone: event.payload.stepsDone,
+            doneItems: event.payload.doneItems,
+            waited: [for (final w in event.payload.waitedItems) (w.approvalId, w.summary)],
           ),
         );
       case ApprovalResolvedItem(:final event):

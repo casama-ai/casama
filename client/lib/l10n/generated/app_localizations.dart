@@ -47484,6 +47484,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temporary permissions ended'**
   String get bundleEndedNotice;
+
+  /// No description provided for @bundleLimitOnlyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'only to {list}'**
+  String bundleLimitOnlyTo(String list);
+
+  /// No description provided for @bundleLimitDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'on {list}'**
+  String bundleLimitDomains(String list);
+
+  /// No description provided for @bundleLimitFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'only in {list}'**
+  String bundleLimitFolders(String list);
+
+  /// No description provided for @bundleFoldersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Folders (comma-separated paths or Drive folder IDs)'**
+  String get bundleFoldersHint;
+
+  /// No description provided for @bundleSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on its own: {done} of {total} steps'**
+  String bundleSummaryTitle(int done, int total);
+
+  /// No description provided for @bundleSummaryNothingWaited.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing had to wait for you.'**
+  String get bundleSummaryNothingWaited;
+
+  /// No description provided for @bundleSummaryWaitedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Waited for you'**
+  String get bundleSummaryWaitedHeader;
+
+  /// No description provided for @bundleSummaryShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String bundleSummaryShowAll(int count);
+
+  /// No description provided for @bundleSummaryApproveFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve & finish'**
+  String get bundleSummaryApproveFinish;
+
+  /// No description provided for @bundleSummaryApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved. Finishing it now.'**
+  String get bundleSummaryApproved;
 }
 
 class _AppLocalizationsDelegate

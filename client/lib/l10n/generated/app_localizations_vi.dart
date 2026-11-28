@@ -29985,67 +29985,110 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String bundleCardTitle(String bot) {
-    return '$bot\'s plan';
+    return 'Kế hoạch của $bot';
   }
 
   @override
   String bundleCardSubtitle(String bot) {
-    return 'To finish on its own, $bot needs to:';
+    return 'Để tự hoàn thành, $bot cần:';
   }
 
   @override
-  String get bundleStillNeedsYou => 'Still needs you:';
+  String get bundleStillNeedsYou => 'Vẫn cần bạn:';
 
   @override
   String bundleNeverNote(String bot) {
-    return '$bot can never change passwords or two-step settings, or pay without asking.';
+    return '$bot không bao giờ có thể đổi mật khẩu hay cài đặt xác minh hai bước, hoặc thanh toán khi chưa hỏi bạn.';
   }
 
   @override
-  String get bundleAllowedUntil => 'Allowed until';
+  String get bundleAllowedUntil => 'Cho phép đến';
 
   @override
-  String get bundleAllowAllAndStart => 'Allow all & start';
+  String get bundleAllowAllAndStart => 'Cho phép tất cả và bắt đầu';
 
   @override
   String bundleAllowSelected(int count) {
-    return 'Allow $count & start';
+    return 'Cho phép $count và bắt đầu';
   }
 
   @override
-  String get bundleEditLimits => 'Edit limits';
+  String get bundleEditLimits => 'Sửa giới hạn';
 
   @override
-  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+  String get bundleRecipientsHint =>
+      'Người nhận (các email cách nhau bằng dấu phẩy)';
 
   @override
-  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+  String get bundleDomainsHint =>
+      'Tên miền (cách nhau bằng dấu phẩy, vd: acme.com)';
 
   @override
-  String get bundleFixConnect => 'Connect';
+  String get bundleFixConnect => 'Kết nối';
 
   @override
-  String get bundleFixKeepAwake => 'Check computer';
+  String get bundleFixKeepAwake => 'Kiểm tra máy tính';
 
   @override
-  String get bundleFixPlans => 'See plans';
+  String get bundleFixPlans => 'Xem các gói';
 
   @override
   String bundleHoursOption(int hours) {
-    return 'In $hours hours';
+    return 'Trong $hours giờ nữa';
   }
 
   @override
-  String get bundleActiveSection => 'Temporary permissions';
+  String get bundleActiveSection => 'Quyền tạm thời';
 
   @override
   String bundleEndsAt(String time) {
-    return 'Ends $time';
+    return 'Kết thúc: $time';
   }
 
   @override
-  String get bundleEndNow => 'End now';
+  String get bundleEndNow => 'Kết thúc ngay';
 
   @override
-  String get bundleEndedNotice => 'Temporary permissions ended';
+  String get bundleEndedNotice => 'Đã kết thúc quyền tạm thời';
+
+  @override
+  String bundleLimitOnlyTo(String list) {
+    return 'chỉ gửi tới $list';
+  }
+
+  @override
+  String bundleLimitDomains(String list) {
+    return 'trên $list';
+  }
+
+  @override
+  String bundleLimitFolders(String list) {
+    return 'chỉ trong $list';
+  }
+
+  @override
+  String get bundleFoldersHint =>
+      'Thư mục (đường dẫn hoặc ID thư mục Drive cách nhau bằng dấu phẩy)';
+
+  @override
+  String bundleSummaryTitle(int done, int total) {
+    return 'Tự làm xong: $done/$total bước';
+  }
+
+  @override
+  String get bundleSummaryNothingWaited => 'Không có bước nào phải chờ bạn.';
+
+  @override
+  String get bundleSummaryWaitedHeader => 'Đã chờ bạn';
+
+  @override
+  String bundleSummaryShowAll(int count) {
+    return 'Hiện tất cả $count';
+  }
+
+  @override
+  String get bundleSummaryApproveFinish => 'Phê duyệt và hoàn tất';
+
+  @override
+  String get bundleSummaryApproved => 'Đã phê duyệt. Đang hoàn tất ngay.';
 }

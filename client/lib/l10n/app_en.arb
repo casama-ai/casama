@@ -10094,5 +10094,20 @@
   "bundleEndsAt": "Ends {time}",
   "@bundleEndsAt": {"placeholders": {"time": {"type": "String"}}},
   "bundleEndNow": "End now",
-  "bundleEndedNotice": "Temporary permissions ended"
+  "bundleEndedNotice": "Temporary permissions ended",
+  "bundleLimitOnlyTo": "only to {list}",
+  "@bundleLimitOnlyTo": {"placeholders": {"list": {"type": "String"}}},
+  "bundleLimitDomains": "on {list}",
+  "@bundleLimitDomains": {"placeholders": {"list": {"type": "String"}}},
+  "bundleLimitFolders": "only in {list}",
+  "@bundleLimitFolders": {"placeholders": {"list": {"type": "String"}}},
+  "bundleFoldersHint": "Folders (comma-separated paths or Drive folder IDs)",
+  "bundleSummaryTitle": "Done on its own: {done} of {total} steps",
+  "@bundleSummaryTitle": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "bundleSummaryNothingWaited": "Nothing had to wait for you.",
+  "bundleSummaryWaitedHeader": "Waited for you",
+  "bundleSummaryShowAll": "Show all {count}",
+  "@bundleSummaryShowAll": {"placeholders": {"count": {"type": "int"}}},
+  "bundleSummaryApproveFinish": "Approve & finish",
+  "bundleSummaryApproved": "Approved. Finishing it now."
 }

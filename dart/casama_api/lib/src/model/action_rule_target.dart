@@ -25,6 +25,8 @@ class ActionRuleTarget {
      this.recipients,
 
      this.maxAmount,
+
+     this.paths,
   });
 
   @JsonKey(
@@ -64,19 +66,33 @@ class ActionRuleTarget {
 
 
 
+  @JsonKey(
+    
+    name: r'paths',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? paths;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is ActionRuleTarget &&
       other.domains == domains &&
       other.recipients == recipients &&
-      other.maxAmount == maxAmount;
+      other.maxAmount == maxAmount &&
+      other.paths == paths;
 
     @override
     int get hashCode =>
         domains.hashCode +
         recipients.hashCode +
-        maxAmount.hashCode;
+        maxAmount.hashCode +
+        paths.hashCode;
 
   factory ActionRuleTarget.fromJson(Map<String, dynamic> json) => _$ActionRuleTargetFromJson(json);
 
