@@ -112,6 +112,8 @@ const analyticsClientEvents = <String>{
   'upgrade_prompt_action',
   'pay_feedback_shown',
   'pay_feedback_submitted',
+  'permission_bundle_fix',
+  'bundle_summary_opened',
 };
 
 /// The closed list of `feature_used` features.

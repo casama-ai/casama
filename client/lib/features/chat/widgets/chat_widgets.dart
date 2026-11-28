@@ -28,6 +28,7 @@ import '../../computer/bot_places.dart' show PlaceTag;
 import '../chat_controller.dart';
 import '../read_aloud.dart';
 import '../media/attachment_view.dart';
+import 'permission_bundle_card.dart';
 import 'bot_ui_previews.dart';
 import 'chat_look.dart';
 import 'chat_markdown.dart';
@@ -1775,6 +1776,9 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
     final words = toolWords(l10n, e.tool, e.args);
     // Once decided, the card folds into one quiet line: what it was and what you said.
     if (decision != null) {
+      if (e.tool == 'permissions.request' && decision == 'approved') {
+        Analytics.log('bundle_summary_opened');
+      }
       final (color, icon, line) = switch (decision) {
         'approved' => (
           colors.positive,
@@ -1793,6 +1797,21 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
         ),
       };
       return _Folded(key: const Key('chatApproval'), text: line, color: color, icon: icon);
+    }
+    // Phase 2 native card for overnight/task permission bundles (OVERNIGHT-PERMISSIONS-PLAN §3, §6).
+    final bundleRaw = e.tool == 'permissions.request' ? e.args['bundle'] : null;
+    if (bundleRaw is Map) {
+      return PermissionBundleCard(
+        approvalId: e.approvalId,
+        botId: '',
+        botName: widget.botName,
+        bundle: Map<String, dynamic>.from(bundleRaw),
+        surface: ApprovalDecisionRequestSurfaceEnum.card,
+        onDecided: (d) {
+          if (mounted) setState(() => _localDecision = d);
+          unawaited(nudgeAfterAnswer(context, ref));
+        },
+      );
     }
     // The bot's own plain sentence on what this does and why leads the card (D-541). Without
     // one (older servers, a step that only asks bots set to ask first), everyday words: what

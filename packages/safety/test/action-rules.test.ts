@@ -107,4 +107,72 @@ describe("action rules", () => {
       }),
     ).toBe("Makes payments only by handing it to you to finish");
   });
+
+  it("ignores expired rules and enforces run/conversation/routine/project scope", () => {
+    const now = Date.parse("2026-11-29T05:00:00Z");
+    const t = extractTarget({});
+    const active = rule({
+      bot_id: BOT,
+      match_kind: "tool",
+      match_value: "shell.exec",
+      rule: "allow",
+      expires_at: "2026-11-29T08:00:00Z",
+      bundle_id: "bundle-1",
+      scope_conversation_id: "conv-1",
+    });
+    const expired = rule({
+      bot_id: BOT,
+      match_kind: "tool",
+      match_value: "shell.exec",
+      rule: "allow",
+      expires_at: "2026-11-29T04:59:59Z",
+      bundle_id: "bundle-old",
+      scope_conversation_id: "conv-1",
+    });
+
+    // Matches when unexpired and conversation scope matches.
+    expect(
+      resolveActionRule([active], {
+        botId: BOT,
+        tool: "shell.exec",
+        category: null,
+        target: t,
+        now,
+        scope: { conversationId: "conv-1" },
+      })?.id,
+    ).toBe(active.id);
+
+    // Does not match in a different conversation or with no scope.
+    expect(
+      resolveActionRule([active], {
+        botId: BOT,
+        tool: "shell.exec",
+        category: null,
+        target: t,
+        now,
+        scope: { conversationId: "conv-2" },
+      }),
+    ).toBeNull();
+    expect(
+      resolveActionRule([active], {
+        botId: BOT,
+        tool: "shell.exec",
+        category: null,
+        target: t,
+        now,
+      }),
+    ).toBeNull();
+
+    // Does not match once expired.
+    expect(
+      resolveActionRule([expired], {
+        botId: BOT,
+        tool: "shell.exec",
+        category: null,
+        target: t,
+        now,
+        scope: { conversationId: "conv-1" },
+      }),
+    ).toBeNull();
+  });
 });

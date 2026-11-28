@@ -1,4 +1,5 @@
 import { z } from "@hono/zod-openapi";
+import { ActionRuleTarget } from "./action-rules.ts";
 import { Uuid } from "./common.ts";
 import { galleryExtras } from "./gallery.ts";
 
@@ -37,6 +38,14 @@ export const Approval = z
   })
   .openapi("Approval");
 
+export const PermissionBundleItemDecision = z
+  .object({
+    match_kind: z.enum(["tool", "group", "category"]),
+    match_value: z.string().min(1).max(200),
+    target: ActionRuleTarget.nullable().optional(),
+  })
+  .openapi("PermissionBundleItemDecision");
+
 export const ApprovalDecisionRequest = z
   .object({
     decision: z.enum(["approved", "denied"]),
@@ -44,6 +53,19 @@ export const ApprovalDecisionRequest = z
       .boolean()
       .optional()
       .openapi({ description: "Always allow this tool for this bot" }),
+    bundle: z
+      .object({
+        until: ts.optional(),
+        items: z.array(PermissionBundleItemDecision).max(30).optional(),
+      })
+      .optional()
+      .openapi({
+        description: "Edited items and end time when approving a permissions.request bundle",
+      }),
+    surface: z
+      .enum(["card", "plain_card", "inbox"])
+      .optional()
+      .openapi({ description: "Where the person answered (analytics)" }),
   })
   .openapi("ApprovalDecisionRequest");
 

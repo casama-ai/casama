@@ -726,6 +726,12 @@ class FakeBackend implements Backend {
   @override
   Future<void> deleteActionRule(String id) async =>
       rules.removeWhere((r) => r.id == id);
+  @override
+  Future<int> endActionRuleBundle(String bundleId) async {
+    final before = rules.length;
+    rules.removeWhere((r) => r.bundleId == bundleId);
+    return before - rules.length;
+  }
   BotCheckins checkins = BotCheckins(
     enabled: false,
     briefTime: '08:00',
@@ -5826,15 +5832,19 @@ class FakeBackend implements Backend {
     bool pendingOnly = true,
   }) async =>
       pendingApprovals.where((a) => !decisions.containsKey(a.id)).toList();
+  ApprovalDecisionRequestBundle? lastBundleDecision;
   @override
   Future<Approval> decideApproval(
     String approvalId, {
     required bool approve,
     bool alwaysAllow = false,
+    ApprovalDecisionRequestBundle? bundle,
+    ApprovalDecisionRequestSurfaceEnum? surface,
   }) async {
     decisions[approvalId] = approve
         ? (alwaysAllow ? 'always' : 'approved')
         : 'denied';
+    lastBundleDecision = bundle;
     return pendingApprovals.firstWhere((a) => a.id == approvalId);
   }
 

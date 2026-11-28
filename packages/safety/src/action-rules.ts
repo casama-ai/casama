@@ -13,7 +13,20 @@ export type ActionRule = {
   match_value: string;
   target: { domains?: string[]; recipients?: string[]; max_amount?: number } | null;
   rule: ActionRuleKind;
+  expires_at?: string | Date | null;
+  bundle_id?: string | null;
+  scope_run_id?: string | null;
+  scope_conversation_id?: string | null;
+  scope_routine_id?: string | null;
+  scope_project_id?: string | null;
 };
+
+export interface ActionRuleScope {
+  runId?: string | null;
+  conversationId?: string | null;
+  routineId?: string | null;
+  projectId?: string | null;
+}
 
 export interface ActionTarget {
   recipients: string[];
@@ -117,6 +130,19 @@ export function targetMatches(rule: ActionRule, t: ActionTarget) {
   return true;
 }
 
+/** Whether a rule is still active (not expired) and matches the current run's scope. */
+export function ruleMatchesContext(r: ActionRule, nowMs: number, scope?: ActionRuleScope): boolean {
+  if (r.expires_at != null) {
+    const exp = r.expires_at instanceof Date ? r.expires_at.getTime() : Date.parse(r.expires_at);
+    if (!Number.isFinite(exp) || exp <= nowMs) return false;
+  }
+  if (r.scope_run_id && scope?.runId !== r.scope_run_id) return false;
+  if (r.scope_conversation_id && scope?.conversationId !== r.scope_conversation_id) return false;
+  if (r.scope_routine_id && scope?.routineId !== r.scope_routine_id) return false;
+  if (r.scope_project_id && scope?.projectId !== r.scope_project_id) return false;
+  return true;
+}
+
 /**
  * The rule for a call, or null when none applies. A rule with limits only applies when the call is
  * within them. Specificity: the bot's own rule over a workspace rule, then tool over group over
@@ -124,12 +150,26 @@ export function targetMatches(rule: ActionRule, t: ActionTarget) {
  */
 export function resolveActionRule(
   rules: ActionRule[],
-  call: { botId: string; tool: string; category: ActionCategory | null; target: ActionTarget },
+  call: {
+    botId: string;
+    tool: string;
+    category: ActionCategory | null;
+    target: ActionTarget;
+    now?: Date | number;
+    scope?: ActionRuleScope;
+  },
 ): ActionRule | null {
   const group = toolGroupOf(call.tool);
+  const nowMs =
+    call.now instanceof Date
+      ? call.now.getTime()
+      : typeof call.now === "number"
+        ? call.now
+        : Date.now();
   let best: { r: ActionRule; score: number } | null = null;
   for (const r of rules) {
     if (r.bot_id && r.bot_id !== call.botId) continue;
+    if (!ruleMatchesContext(r, nowMs, call.scope)) continue;
     const matches =
       (r.match_kind === "tool" && r.match_value === call.tool) ||
       (r.match_kind === "group" && r.match_value === group) ||

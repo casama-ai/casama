@@ -47376,6 +47376,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set up my morning brief for tomorrow at 8am with my priorities and weather.'**
   String get suggestMorningBrief;
+
+  /// No description provided for @bundleCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot}\'s plan'**
+  String bundleCardTitle(String bot);
+
+  /// No description provided for @bundleCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To finish on its own, {bot} needs to:'**
+  String bundleCardSubtitle(String bot);
+
+  /// No description provided for @bundleStillNeedsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs you:'**
+  String get bundleStillNeedsYou;
+
+  /// No description provided for @bundleNeverNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} can never change passwords or two-step settings, or pay without asking.'**
+  String bundleNeverNote(String bot);
+
+  /// No description provided for @bundleAllowedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed until'**
+  String get bundleAllowedUntil;
+
+  /// No description provided for @bundleAllowAllAndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow all & start'**
+  String get bundleAllowAllAndStart;
+
+  /// No description provided for @bundleAllowSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow {count} & start'**
+  String bundleAllowSelected(int count);
+
+  /// No description provided for @bundleEditLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit limits'**
+  String get bundleEditLimits;
+
+  /// No description provided for @bundleRecipientsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipients (comma-separated emails)'**
+  String get bundleRecipientsHint;
+
+  /// No description provided for @bundleDomainsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Domains (comma-separated, e.g. acme.com)'**
+  String get bundleDomainsHint;
+
+  /// No description provided for @bundleFixConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get bundleFixConnect;
+
+  /// No description provided for @bundleFixKeepAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Check computer'**
+  String get bundleFixKeepAwake;
+
+  /// No description provided for @bundleFixPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get bundleFixPlans;
+
+  /// No description provided for @bundleHoursOption.
+  ///
+  /// In en, this message translates to:
+  /// **'In {hours} hours'**
+  String bundleHoursOption(int hours);
+
+  /// No description provided for @bundleActiveSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary permissions'**
+  String get bundleActiveSection;
+
+  /// No description provided for @bundleEndsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {time}'**
+  String bundleEndsAt(String time);
+
+  /// No description provided for @bundleEndNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get bundleEndNow;
+
+  /// No description provided for @bundleEndedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary permissions ended'**
+  String get bundleEndedNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -412,7 +412,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "pay_feedback_shown": [],
   "pay_feedback_submitted": [
     "action"
-  ]
+  ],
+  "permission_bundle_fix": [
+    "kind"
+  ],
+  "bundle_summary_opened": []
 };
 
 /** The app's twins too, so relayed events get theirs. */

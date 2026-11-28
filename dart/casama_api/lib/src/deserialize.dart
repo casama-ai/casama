@@ -131,6 +131,7 @@ import 'package:casama_api/src/model/apply_computer_update_request.dart';
 import 'package:casama_api/src/model/apply_skill_update_request.dart';
 import 'package:casama_api/src/model/approval.dart';
 import 'package:casama_api/src/model/approval_decision_request.dart';
+import 'package:casama_api/src/model/approval_decision_request_bundle.dart';
 import 'package:casama_api/src/model/approval_list.dart';
 import 'package:casama_api/src/model/approval_requested_event.dart';
 import 'package:casama_api/src/model/approval_requested_event_payload.dart';
@@ -455,6 +456,7 @@ import 'package:casama_api/src/model/edit_message_request.dart';
 import 'package:casama_api/src/model/email_copy_settings.dart';
 import 'package:casama_api/src/model/email_preferences.dart';
 import 'package:casama_api/src/model/encryption_status.dart';
+import 'package:casama_api/src/model/ended_rule_bundle.dart';
 import 'package:casama_api/src/model/export_pack_request.dart';
 import 'package:casama_api/src/model/export_pack_request_look.dart';
 import 'package:casama_api/src/model/fare_watch.dart';
@@ -760,6 +762,7 @@ import 'package:casama_api/src/model/payment_request_list.dart';
 import 'package:casama_api/src/model/payment_settings.dart';
 import 'package:casama_api/src/model/pending_invite.dart';
 import 'package:casama_api/src/model/pending_invite_list.dart';
+import 'package:casama_api/src/model/permission_bundle_item_decision.dart';
 import 'package:casama_api/src/model/personal_license_request.dart';
 import 'package:casama_api/src/model/phone_call.dart';
 import 'package:casama_api/src/model/phone_call_list.dart';
@@ -1514,6 +1517,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Approval.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApprovalDecisionRequest':
           return ApprovalDecisionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ApprovalDecisionRequestBundle':
+          return ApprovalDecisionRequestBundle.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApprovalList':
           return ApprovalList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApprovalRequestedEvent':
@@ -2204,6 +2209,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return EmailPreferences.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EncryptionStatus':
           return EncryptionStatus.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EndedRuleBundle':
+          return EndedRuleBundle.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ExportPackRequest':
           return ExportPackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ExportPackRequestLook':
@@ -2865,6 +2872,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PendingInvite.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PendingInviteList':
           return PendingInviteList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PermissionBundleItemDecision':
+          return PermissionBundleItemDecision.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PersonalLicenseRequest':
           return PersonalLicenseRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PhoneCall':

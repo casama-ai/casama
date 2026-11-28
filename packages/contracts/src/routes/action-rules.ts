@@ -46,3 +46,22 @@ export const deleteActionRule = createRoute({
     404: e404,
   },
 });
+
+export const endActionRuleBundle = createRoute({
+  operationId: "endActionRuleBundle",
+  method: "post",
+  path: "/v1/action-rules/bundles/{id}/end",
+  tags: ["action-rules"],
+  security,
+  summary: "End an active overnight permission bundle early",
+  request: { params: z.object({ id: Uuid }) },
+  responses: {
+    200: jsonResponse(
+      "Ended",
+      z.object({ ended: z.number().int().nonnegative() }).openapi("EndedRuleBundle"),
+    ),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});

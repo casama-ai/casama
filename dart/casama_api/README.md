@@ -86,6 +86,7 @@ Class | Method | HTTP request | Description
 [*AccountApi*](doc/AccountApi.md) | [**setNewsletter**](doc/AccountApi.md#setnewsletter) | **PUT** /v1/me/newsletter | Turn Casama&#39;s monthly email on or off (only on servers that send it)
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**createActionRule**](doc/ActionRulesApi.md#createactionrule) | **POST** /v1/action-rules | 
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**deleteActionRule**](doc/ActionRulesApi.md#deleteactionrule) | **DELETE** /v1/action-rules/{id} | 
+[*ActionRulesApi*](doc/ActionRulesApi.md) | [**endActionRuleBundle**](doc/ActionRulesApi.md#endactionrulebundle) | **POST** /v1/action-rules/bundles/{id}/end | End an active overnight permission bundle early
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**listActionRules**](doc/ActionRulesApi.md#listactionrules) | **GET** /v1/action-rules | A bot&#39;s rules plus the workspace&#39;s (or only the workspace&#39;s without bot_id)
 [*AdminApi*](doc/AdminApi.md) | [**addAdminDeviceKey**](doc/AdminApi.md#addadmindevicekey) | **POST** /v1/admin/devices | Add this device&#39;s key (owner only; a fresh passkey, Face ID or sign-in, not the PIN)
 [*AdminApi*](doc/AdminApi.md) | [**adminAbuseEvents**](doc/AdminApi.md#adminabuseevents) | **GET** /v1/admin/abuse | Recent abuse signals and actions (owner only)
@@ -944,6 +945,7 @@ Class | Method | HTTP request | Description
  - [ApplySkillUpdateRequest](doc/ApplySkillUpdateRequest.md)
  - [Approval](doc/Approval.md)
  - [ApprovalDecisionRequest](doc/ApprovalDecisionRequest.md)
+ - [ApprovalDecisionRequestBundle](doc/ApprovalDecisionRequestBundle.md)
  - [ApprovalList](doc/ApprovalList.md)
  - [ApprovalRequestedEvent](doc/ApprovalRequestedEvent.md)
  - [ApprovalRequestedEventPayload](doc/ApprovalRequestedEventPayload.md)
@@ -1282,6 +1284,7 @@ Class | Method | HTTP request | Description
  - [EmailCopySettings](doc/EmailCopySettings.md)
  - [EmailPreferences](doc/EmailPreferences.md)
  - [EncryptionStatus](doc/EncryptionStatus.md)
+ - [EndedRuleBundle](doc/EndedRuleBundle.md)
  - [ExportPackRequest](doc/ExportPackRequest.md)
  - [ExportPackRequestLook](doc/ExportPackRequestLook.md)
  - [FareWatch](doc/FareWatch.md)
@@ -1604,6 +1607,7 @@ Class | Method | HTTP request | Description
  - [PaymentSettings](doc/PaymentSettings.md)
  - [PendingInvite](doc/PendingInvite.md)
  - [PendingInviteList](doc/PendingInviteList.md)
+ - [PermissionBundleItemDecision](doc/PermissionBundleItemDecision.md)
  - [PersonalLicenseRequest](doc/PersonalLicenseRequest.md)
  - [PhoneCall](doc/PhoneCall.md)
  - [PhoneCallList](doc/PhoneCallList.md)

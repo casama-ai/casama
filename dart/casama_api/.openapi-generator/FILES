@@ -217,6 +217,7 @@ lib/src/model/apply_computer_update_request.dart
 lib/src/model/apply_skill_update_request.dart
 lib/src/model/approval.dart
 lib/src/model/approval_decision_request.dart
+lib/src/model/approval_decision_request_bundle.dart
 lib/src/model/approval_list.dart
 lib/src/model/approval_requested_event.dart
 lib/src/model/approval_requested_event_payload.dart
@@ -555,6 +556,7 @@ lib/src/model/edit_message_request.dart
 lib/src/model/email_copy_settings.dart
 lib/src/model/email_preferences.dart
 lib/src/model/encryption_status.dart
+lib/src/model/ended_rule_bundle.dart
 lib/src/model/export_pack_request.dart
 lib/src/model/export_pack_request_look.dart
 lib/src/model/fare_watch.dart
@@ -877,6 +879,7 @@ lib/src/model/payment_request_list.dart
 lib/src/model/payment_settings.dart
 lib/src/model/pending_invite.dart
 lib/src/model/pending_invite_list.dart
+lib/src/model/permission_bundle_item_decision.dart
 lib/src/model/personal_license_request.dart
 lib/src/model/phone_call.dart
 lib/src/model/phone_call_list.dart

@@ -10982,11 +10982,91 @@
           "always_allow": {
             "type": "boolean",
             "description": "Always allow this tool for this bot"
+          },
+          "bundle": {
+            "type": "object",
+            "properties": {
+              "until": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PermissionBundleItemDecision"
+                },
+                "maxItems": 30
+              }
+            },
+            "description": "Edited items and end time when approving a permissions.request bundle"
+          },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "card",
+              "plain_card",
+              "inbox"
+            ],
+            "description": "Where the person answered (analytics)"
           }
         },
         "required": [
           "decision"
         ]
+      },
+      "PermissionBundleItemDecision": {
+        "type": "object",
+        "properties": {
+          "match_kind": {
+            "type": "string",
+            "enum": [
+              "tool",
+              "group",
+              "category"
+            ]
+          },
+          "match_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "target": {
+            "$ref": "#/components/schemas/ActionRuleTarget"
+          }
+        },
+        "required": [
+          "match_kind",
+          "match_value"
+        ]
+      },
+      "ActionRuleTarget": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 253
+            },
+            "maxItems": 20
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "maxItems": 50
+          },
+          "max_amount": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
       },
       "BotSecretRequest": {
         "type": "object",
@@ -21919,6 +21999,48 @@
             "type": "string",
             "description": "In plain language, e.g. Sends messages to anyone at acme.com without asking"
           },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "bundle_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "scope_run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "scope_conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "scope_routine_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "scope_project_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -21935,35 +22057,6 @@
           "preview",
           "created_at"
         ]
-      },
-      "ActionRuleTarget": {
-        "type": [
-          "object",
-          "null"
-        ],
-        "properties": {
-          "domains": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 3,
-              "maxLength": 253
-            },
-            "maxItems": 20
-          },
-          "recipients": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "email"
-            },
-            "maxItems": 50
-          },
-          "max_amount": {
-            "type": "number",
-            "minimum": 0
-          }
-        }
       },
       "CreateActionRuleRequest": {
         "type": "object",
@@ -22023,6 +22116,18 @@
         },
         "required": [
           "deleted"
+        ]
+      },
+      "EndedRuleBundle": {
+        "type": "object",
+        "properties": {
+          "ended": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "ended"
         ]
       },
       "ActionRuleList": {
@@ -68035,6 +68140,73 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeletedRule"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/action-rules/bundles/{id}/end": {
+      "post": {
+        "operationId": "endActionRuleBundle",
+        "tags": [
+          "action-rules"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "End an active overnight permission bundle early",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndedRuleBundle"
                 }
               }
             }

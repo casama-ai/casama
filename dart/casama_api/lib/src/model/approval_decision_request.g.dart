@@ -13,6 +13,10 @@ abstract class _$ApprovalDecisionRequestCWProxy {
 
   ApprovalDecisionRequest alwaysAllow(bool? alwaysAllow);
 
+  ApprovalDecisionRequest bundle(ApprovalDecisionRequestBundle? bundle);
+
+  ApprovalDecisionRequest surface(ApprovalDecisionRequestSurfaceEnum? surface);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ApprovalDecisionRequest(...).copyWith.fieldName(value)`.
@@ -24,6 +28,8 @@ abstract class _$ApprovalDecisionRequestCWProxy {
   ApprovalDecisionRequest call({
     ApprovalDecisionRequestDecisionEnum decision,
     bool? alwaysAllow,
+    ApprovalDecisionRequestBundle? bundle,
+    ApprovalDecisionRequestSurfaceEnum? surface,
   });
 }
 
@@ -44,6 +50,15 @@ class _$ApprovalDecisionRequestCWProxyImpl
   ApprovalDecisionRequest alwaysAllow(bool? alwaysAllow) =>
       call(alwaysAllow: alwaysAllow);
 
+  @override
+  ApprovalDecisionRequest bundle(ApprovalDecisionRequestBundle? bundle) =>
+      call(bundle: bundle);
+
+  @override
+  ApprovalDecisionRequest surface(
+    ApprovalDecisionRequestSurfaceEnum? surface,
+  ) => call(surface: surface);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ApprovalDecisionRequest(...).copyWith.fieldName(value)`.
@@ -56,6 +71,8 @@ class _$ApprovalDecisionRequestCWProxyImpl
   ApprovalDecisionRequest call({
     Object? decision = const $CopyWithPlaceholder(),
     Object? alwaysAllow = const $CopyWithPlaceholder(),
+    Object? bundle = const $CopyWithPlaceholder(),
+    Object? surface = const $CopyWithPlaceholder(),
   }) {
     return ApprovalDecisionRequest(
       decision: decision == const $CopyWithPlaceholder() || decision == null
@@ -66,6 +83,14 @@ class _$ApprovalDecisionRequestCWProxyImpl
           ? _value.alwaysAllow
           // ignore: cast_nullable_to_non_nullable
           : alwaysAllow as bool?,
+      bundle: bundle == const $CopyWithPlaceholder()
+          ? _value.bundle
+          // ignore: cast_nullable_to_non_nullable
+          : bundle as ApprovalDecisionRequestBundle?,
+      surface: surface == const $CopyWithPlaceholder()
+          ? _value.surface
+          // ignore: cast_nullable_to_non_nullable
+          : surface as ApprovalDecisionRequestSurfaceEnum?,
     );
   }
 }
@@ -92,6 +117,17 @@ ApprovalDecisionRequest _$ApprovalDecisionRequestFromJson(
       (v) => $enumDecode(_$ApprovalDecisionRequestDecisionEnumEnumMap, v),
     ),
     alwaysAllow: $checkedConvert('always_allow', (v) => v as bool?),
+    bundle: $checkedConvert(
+      'bundle',
+      (v) => v == null
+          ? null
+          : ApprovalDecisionRequestBundle.fromJson(v as Map<String, dynamic>),
+    ),
+    surface: $checkedConvert(
+      'surface',
+      (v) =>
+          $enumDecodeNullable(_$ApprovalDecisionRequestSurfaceEnumEnumMap, v),
+    ),
   );
   return val;
 }, fieldKeyMap: const {'alwaysAllow': 'always_allow'});
@@ -101,9 +137,17 @@ Map<String, dynamic> _$ApprovalDecisionRequestToJson(
 ) => <String, dynamic>{
   'decision': _$ApprovalDecisionRequestDecisionEnumEnumMap[instance.decision]!,
   'always_allow': ?instance.alwaysAllow,
+  'bundle': ?instance.bundle?.toJson(),
+  'surface': ?_$ApprovalDecisionRequestSurfaceEnumEnumMap[instance.surface],
 };
 
 const _$ApprovalDecisionRequestDecisionEnumEnumMap = {
   ApprovalDecisionRequestDecisionEnum.approved: 'approved',
   ApprovalDecisionRequestDecisionEnum.denied: 'denied',
+};
+
+const _$ApprovalDecisionRequestSurfaceEnumEnumMap = {
+  ApprovalDecisionRequestSurfaceEnum.card: 'card',
+  ApprovalDecisionRequestSurfaceEnum.plainCard: 'plain_card',
+  ApprovalDecisionRequestSurfaceEnum.inbox: 'inbox',
 };

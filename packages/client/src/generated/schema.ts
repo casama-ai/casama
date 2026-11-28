@@ -5606,6 +5606,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/action-rules/bundles/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End an active overnight permission bundle early */
+        post: operations["endActionRuleBundle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/memory-import/prompt": {
         parameters: {
             query?: never;
@@ -13472,7 +13489,29 @@ export interface components {
             decision: "approved" | "denied";
             /** @description Always allow this tool for this bot */
             always_allow?: boolean;
+            /** @description Edited items and end time when approving a permissions.request bundle */
+            bundle?: {
+                /** Format: date-time */
+                until?: string;
+                items?: components["schemas"]["PermissionBundleItemDecision"][];
+            };
+            /**
+             * @description Where the person answered (analytics)
+             * @enum {string}
+             */
+            surface?: "card" | "plain_card" | "inbox";
         };
+        PermissionBundleItemDecision: {
+            /** @enum {string} */
+            match_kind: "tool" | "group" | "category";
+            match_value: string;
+            target?: components["schemas"]["ActionRuleTarget"];
+        };
+        ActionRuleTarget: {
+            domains?: string[];
+            recipients?: string[];
+            max_amount?: number;
+        } | null;
         /** @description A bot asking for a secret; never holds a value */
         BotSecretRequest: {
             /** Format: uuid */
@@ -16476,13 +16515,20 @@ export interface components {
             /** @description In plain language, e.g. Sends messages to anyone at acme.com without asking */
             preview: string;
             /** Format: date-time */
+            expires_at?: string | null;
+            /** Format: uuid */
+            bundle_id?: string | null;
+            /** Format: uuid */
+            scope_run_id?: string | null;
+            /** Format: uuid */
+            scope_conversation_id?: string | null;
+            /** Format: uuid */
+            scope_routine_id?: string | null;
+            /** Format: uuid */
+            scope_project_id?: string | null;
+            /** Format: date-time */
             created_at: string;
         };
-        ActionRuleTarget: {
-            domains?: string[];
-            recipients?: string[];
-            max_amount?: number;
-        } | null;
         CreateActionRuleRequest: {
             /** Format: uuid */
             org_id: string;
@@ -16501,6 +16547,9 @@ export interface components {
         DeletedRule: {
             /** Format: uuid */
             deleted: string;
+        };
+        EndedRuleBundle: {
+            ended: number;
         };
         ActionRuleList: {
             items: components["schemas"]["ActionRule"][];
@@ -41177,6 +41226,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeletedRule"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    endActionRuleBundle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ended */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EndedRuleBundle"];
                 };
             };
             /** @description Not authenticated */

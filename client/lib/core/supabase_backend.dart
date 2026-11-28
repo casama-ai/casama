@@ -3429,6 +3429,8 @@ class SupabaseBackend implements Backend {
     String approvalId, {
     required bool approve,
     bool alwaysAllow = false,
+    ApprovalDecisionRequestBundle? bundle,
+    ApprovalDecisionRequestSurfaceEnum? surface,
   }) async => (await api.approvals.decideApproval(
     id: approvalId,
     approvalDecisionRequest: ApprovalDecisionRequest(
@@ -3436,6 +3438,8 @@ class SupabaseBackend implements Backend {
           ? ApprovalDecisionRequestDecisionEnum.approved
           : ApprovalDecisionRequestDecisionEnum.denied,
       alwaysAllow: approve && alwaysAllow ? true : null,
+      bundle: approve ? bundle : null,
+      surface: surface,
     ),
   )).data!;
 
@@ -5254,6 +5258,10 @@ class SupabaseBackend implements Backend {
   Future<void> deleteActionRule(String id) async {
     await api.actionRules.deleteActionRule(id: id);
   }
+
+  @override
+  Future<int> endActionRuleBundle(String bundleId) async =>
+      (await api.actionRules.endActionRuleBundle(id: bundleId)).data!.ended;
 
   @override
   Future<BotCheckins> botCheckins(String botId) async =>

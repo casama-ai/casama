@@ -25,6 +25,12 @@ export const ActionRuleOut = z
     preview: z.string().openapi({
       description: "In plain language, e.g. Sends messages to anyone at acme.com without asking",
     }),
+    expires_at: z.iso.datetime({ offset: true }).nullable().optional(),
+    bundle_id: Uuid.nullable().optional(),
+    scope_run_id: Uuid.nullable().optional(),
+    scope_conversation_id: Uuid.nullable().optional(),
+    scope_routine_id: Uuid.nullable().optional(),
+    scope_project_id: Uuid.nullable().optional(),
     created_at: z.iso.datetime({ offset: true }),
   })
   .openapi("ActionRule");

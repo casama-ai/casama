@@ -37,6 +37,18 @@ class ActionRule {
 
     required  this.preview,
 
+     this.expiresAt,
+
+     this.bundleId,
+
+     this.scopeRunId,
+
+     this.scopeConversationId,
+
+     this.scopeRoutineId,
+
+     this.scopeProjectId,
+
     required  this.createdAt,
   });
 
@@ -139,6 +151,78 @@ class ActionRule {
 
   @JsonKey(
     
+    name: r'expires_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? expiresAt;
+
+
+
+  @JsonKey(
+    
+    name: r'bundle_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? bundleId;
+
+
+
+  @JsonKey(
+    
+    name: r'scope_run_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? scopeRunId;
+
+
+
+  @JsonKey(
+    
+    name: r'scope_conversation_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? scopeConversationId;
+
+
+
+  @JsonKey(
+    
+    name: r'scope_routine_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? scopeRoutineId;
+
+
+
+  @JsonKey(
+    
+    name: r'scope_project_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? scopeProjectId;
+
+
+
+  @JsonKey(
+    
     name: r'created_at',
     required: true,
     includeIfNull: false,
@@ -161,6 +245,12 @@ class ActionRule {
       other.target == target &&
       other.rule == rule &&
       other.preview == preview &&
+      other.expiresAt == expiresAt &&
+      other.bundleId == bundleId &&
+      other.scopeRunId == scopeRunId &&
+      other.scopeConversationId == scopeConversationId &&
+      other.scopeRoutineId == scopeRoutineId &&
+      other.scopeProjectId == scopeProjectId &&
       other.createdAt == createdAt;
 
     @override
@@ -173,6 +263,12 @@ class ActionRule {
         (target == null ? 0 : target.hashCode) +
         rule.hashCode +
         preview.hashCode +
+        (expiresAt == null ? 0 : expiresAt.hashCode) +
+        (bundleId == null ? 0 : bundleId.hashCode) +
+        (scopeRunId == null ? 0 : scopeRunId.hashCode) +
+        (scopeConversationId == null ? 0 : scopeConversationId.hashCode) +
+        (scopeRoutineId == null ? 0 : scopeRoutineId.hashCode) +
+        (scopeProjectId == null ? 0 : scopeProjectId.hashCode) +
         createdAt.hashCode;
 
   factory ActionRule.fromJson(Map<String, dynamic> json) => _$ActionRuleFromJson(json);

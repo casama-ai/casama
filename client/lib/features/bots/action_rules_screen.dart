@@ -61,8 +61,13 @@ class ActionRulesScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(actionRulesProvider(botId)),
         loading: const _ActionRulesSkeleton(),
         data: (rules) {
+          final bundleGroups = <String, List<ActionRule>>{};
           final groups = <String, List<ActionRule>>{};
           for (final r in rules) {
+            if (r.bundleId != null) {
+              (bundleGroups[r.bundleId!] ??= []).add(r);
+              continue;
+            }
             final key = r.matchKind == ActionRuleMatchKindEnum.category ? r.matchValue : 'other';
             (groups[key] ??= []).add(r);
           }
@@ -70,6 +75,41 @@ class ActionRulesScreen extends ConsumerWidget {
             children: [
               FormNote(l10n.actionRulesHelp),
               const SizedBox(height: AppSpace.md),
+              if (bundleGroups.isNotEmpty) ...[
+                SectionHeader(title: l10n.bundleActiveSection),
+                for (final entry in bundleGroups.entries) ...[
+                  GroupedCard(
+                    children: [
+                      for (final r in entry.value)
+                        GroupedTile(
+                          key: Key('rule-${r.id}'),
+                          icon: LucideIcons.moon,
+                          title: r.preview,
+                          subtitle: r.expiresAt != null
+                              ? l10n.bundleEndsAt(relativeTime(r.expiresAt!, context))
+                              : null,
+                          trailing: r == entry.value.first
+                              ? TextButton(
+                                  key: Key('endBundle-${entry.key}'),
+                                  onPressed: () async {
+                                    final ok = await runGuarded(context, () async {
+                                      await ref.read(backendProvider).endActionRuleBundle(entry.key);
+                                      return true;
+                                    });
+                                    if (ok == true && context.mounted) {
+                                      ref.invalidate(actionRulesProvider(botId));
+                                      showMessage(context, l10n.bundleEndedNotice);
+                                    }
+                                  },
+                                  child: Text(l10n.bundleEndNow),
+                                )
+                              : null,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpace.sm),
+                ],
+              ],
               if (rules.isEmpty) Text(l10n.noRules),
               for (final key in [..._categories, 'other'])
                 if (groups[key] != null) ...[

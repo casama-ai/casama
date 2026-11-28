@@ -23,6 +23,18 @@ abstract class _$ActionRuleCWProxy {
 
   ActionRule preview(String preview);
 
+  ActionRule expiresAt(DateTime? expiresAt);
+
+  ActionRule bundleId(String? bundleId);
+
+  ActionRule scopeRunId(String? scopeRunId);
+
+  ActionRule scopeConversationId(String? scopeConversationId);
+
+  ActionRule scopeRoutineId(String? scopeRoutineId);
+
+  ActionRule scopeProjectId(String? scopeProjectId);
+
   ActionRule createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -42,6 +54,12 @@ abstract class _$ActionRuleCWProxy {
     ActionRuleTarget? target,
     ActionRuleRuleEnum rule,
     String preview,
+    DateTime? expiresAt,
+    String? bundleId,
+    String? scopeRunId,
+    String? scopeConversationId,
+    String? scopeRoutineId,
+    String? scopeProjectId,
     DateTime createdAt,
   });
 }
@@ -79,6 +97,27 @@ class _$ActionRuleCWProxyImpl implements _$ActionRuleCWProxy {
   ActionRule preview(String preview) => call(preview: preview);
 
   @override
+  ActionRule expiresAt(DateTime? expiresAt) => call(expiresAt: expiresAt);
+
+  @override
+  ActionRule bundleId(String? bundleId) => call(bundleId: bundleId);
+
+  @override
+  ActionRule scopeRunId(String? scopeRunId) => call(scopeRunId: scopeRunId);
+
+  @override
+  ActionRule scopeConversationId(String? scopeConversationId) =>
+      call(scopeConversationId: scopeConversationId);
+
+  @override
+  ActionRule scopeRoutineId(String? scopeRoutineId) =>
+      call(scopeRoutineId: scopeRoutineId);
+
+  @override
+  ActionRule scopeProjectId(String? scopeProjectId) =>
+      call(scopeProjectId: scopeProjectId);
+
+  @override
   ActionRule createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -99,6 +138,12 @@ class _$ActionRuleCWProxyImpl implements _$ActionRuleCWProxy {
     Object? target = const $CopyWithPlaceholder(),
     Object? rule = const $CopyWithPlaceholder(),
     Object? preview = const $CopyWithPlaceholder(),
+    Object? expiresAt = const $CopyWithPlaceholder(),
+    Object? bundleId = const $CopyWithPlaceholder(),
+    Object? scopeRunId = const $CopyWithPlaceholder(),
+    Object? scopeConversationId = const $CopyWithPlaceholder(),
+    Object? scopeRoutineId = const $CopyWithPlaceholder(),
+    Object? scopeProjectId = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return ActionRule(
@@ -135,6 +180,30 @@ class _$ActionRuleCWProxyImpl implements _$ActionRuleCWProxy {
           ? _value.preview
           // ignore: cast_nullable_to_non_nullable
           : preview as String,
+      expiresAt: expiresAt == const $CopyWithPlaceholder()
+          ? _value.expiresAt
+          // ignore: cast_nullable_to_non_nullable
+          : expiresAt as DateTime?,
+      bundleId: bundleId == const $CopyWithPlaceholder()
+          ? _value.bundleId
+          // ignore: cast_nullable_to_non_nullable
+          : bundleId as String?,
+      scopeRunId: scopeRunId == const $CopyWithPlaceholder()
+          ? _value.scopeRunId
+          // ignore: cast_nullable_to_non_nullable
+          : scopeRunId as String?,
+      scopeConversationId: scopeConversationId == const $CopyWithPlaceholder()
+          ? _value.scopeConversationId
+          // ignore: cast_nullable_to_non_nullable
+          : scopeConversationId as String?,
+      scopeRoutineId: scopeRoutineId == const $CopyWithPlaceholder()
+          ? _value.scopeRoutineId
+          // ignore: cast_nullable_to_non_nullable
+          : scopeRoutineId as String?,
+      scopeProjectId: scopeProjectId == const $CopyWithPlaceholder()
+          ? _value.scopeProjectId
+          // ignore: cast_nullable_to_non_nullable
+          : scopeProjectId as String?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -192,6 +261,18 @@ ActionRule _$ActionRuleFromJson(Map<String, dynamic> json) => $checkedCreate(
         (v) => $enumDecode(_$ActionRuleRuleEnumEnumMap, v),
       ),
       preview: $checkedConvert('preview', (v) => v as String),
+      expiresAt: $checkedConvert(
+        'expires_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
+      bundleId: $checkedConvert('bundle_id', (v) => v as String?),
+      scopeRunId: $checkedConvert('scope_run_id', (v) => v as String?),
+      scopeConversationId: $checkedConvert(
+        'scope_conversation_id',
+        (v) => v as String?,
+      ),
+      scopeRoutineId: $checkedConvert('scope_routine_id', (v) => v as String?),
+      scopeProjectId: $checkedConvert('scope_project_id', (v) => v as String?),
       createdAt: $checkedConvert(
         'created_at',
         (v) => DateTime.parse(v as String),
@@ -204,6 +285,12 @@ ActionRule _$ActionRuleFromJson(Map<String, dynamic> json) => $checkedCreate(
     'botId': 'bot_id',
     'matchKind': 'match_kind',
     'matchValue': 'match_value',
+    'expiresAt': 'expires_at',
+    'bundleId': 'bundle_id',
+    'scopeRunId': 'scope_run_id',
+    'scopeConversationId': 'scope_conversation_id',
+    'scopeRoutineId': 'scope_routine_id',
+    'scopeProjectId': 'scope_project_id',
     'createdAt': 'created_at',
   },
 );
@@ -218,6 +305,12 @@ Map<String, dynamic> _$ActionRuleToJson(ActionRule instance) =>
       'target': instance.target?.toJson(),
       'rule': _$ActionRuleRuleEnumEnumMap[instance.rule]!,
       'preview': instance.preview,
+      'expires_at': ?instance.expiresAt?.toIso8601String(),
+      'bundle_id': ?instance.bundleId,
+      'scope_run_id': ?instance.scopeRunId,
+      'scope_conversation_id': ?instance.scopeConversationId,
+      'scope_routine_id': ?instance.scopeRoutineId,
+      'scope_project_id': ?instance.scopeProjectId,
       'created_at': instance.createdAt.toIso8601String(),
     };
 

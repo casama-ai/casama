@@ -30138,4 +30138,70 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get suggestMorningBrief =>
       'Préparez mon résumé du matin pour demain à 8 h avec mes priorités et la météo.';
+
+  @override
+  String bundleCardTitle(String bot) {
+    return '$bot\'s plan';
+  }
+
+  @override
+  String bundleCardSubtitle(String bot) {
+    return 'To finish on its own, $bot needs to:';
+  }
+
+  @override
+  String get bundleStillNeedsYou => 'Still needs you:';
+
+  @override
+  String bundleNeverNote(String bot) {
+    return '$bot can never change passwords or two-step settings, or pay without asking.';
+  }
+
+  @override
+  String get bundleAllowedUntil => 'Allowed until';
+
+  @override
+  String get bundleAllowAllAndStart => 'Allow all & start';
+
+  @override
+  String bundleAllowSelected(int count) {
+    return 'Allow $count & start';
+  }
+
+  @override
+  String get bundleEditLimits => 'Edit limits';
+
+  @override
+  String get bundleRecipientsHint => 'Recipients (comma-separated emails)';
+
+  @override
+  String get bundleDomainsHint => 'Domains (comma-separated, e.g. acme.com)';
+
+  @override
+  String get bundleFixConnect => 'Connect';
+
+  @override
+  String get bundleFixKeepAwake => 'Check computer';
+
+  @override
+  String get bundleFixPlans => 'See plans';
+
+  @override
+  String bundleHoursOption(int hours) {
+    return 'In $hours hours';
+  }
+
+  @override
+  String get bundleActiveSection => 'Temporary permissions';
+
+  @override
+  String bundleEndsAt(String time) {
+    return 'Ends $time';
+  }
+
+  @override
+  String get bundleEndNow => 'End now';
+
+  @override
+  String get bundleEndedNotice => 'Temporary permissions ended';
 }

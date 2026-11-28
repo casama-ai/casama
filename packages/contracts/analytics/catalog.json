@@ -349,7 +349,8 @@
             "first_invite",
             "first_approval",
             "first_voice_call",
-            "first_purchase"
+            "first_purchase",
+            "first_unattended_task"
           ]
         },
         "minutes_since_signup": {
@@ -3440,6 +3441,88 @@
         "action": { "type": "string", "values": ["submitted", "dismissed"] }
       },
       "funnels": ["F6"]
+    },
+    {
+      "name": "permission_bundle_requested",
+      "by": ["server"],
+      "description": "Bot requested an overnight/task permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "items_count": { "type": "number" },
+        "cannot_allow_count": { "type": "number" },
+        "readiness_issues": { "type": "number" },
+        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] },
+        "until_hours": { "type": "number" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "permission_bundle_decided",
+      "by": ["server"],
+      "description": "Person approved, denied, or let expire a permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "decision": { "type": "string", "values": ["approved", "denied", "expired"] },
+        "edited": { "type": "boolean" },
+        "items_removed": { "type": "number" },
+        "surface": { "type": "string", "values": ["card", "plain_card", "inbox"] },
+        "decide_seconds": { "type": "number" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "permission_bundle_fix",
+      "by": ["client"],
+      "description": "Person tapped a readiness fix button on a permission bundle card (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "kind": { "type": "string", "values": ["connect", "keep_awake", "plan"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "permission_bundle_finished",
+      "by": ["server"],
+      "description": "An overnight permission bundle ended (task finished, expired, or ended early) (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "steps_done": { "type": "number" },
+        "steps_waited": { "type": "number" },
+        "steps_blocked_by_limit": { "type": "number" },
+        "asks_unpredicted": { "type": "number" },
+        "ended_by": { "type": "string", "values": ["task_done", "expired", "ended_now"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "bundle_summary_opened",
+      "by": ["client"],
+      "description": "Person opened or expanded a morning summary card (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {},
+      "funnels": ["F3"]
+    },
+    {
+      "name": "bundle_waited_approved",
+      "by": ["server"],
+      "description": "Person approved a waited step from an overnight run so it ran as a follow-up (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {},
+      "funnels": ["F3"]
+    },
+    {
+      "name": "bundle_item_refused",
+      "by": ["server"],
+      "description": "Server refused an item requested in a permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "reason": { "type": "string", "values": ["credential_change", "admin", "payment", "unknown_tool", "too_long"] },
+        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "waited_step_reason",
+      "by": ["server"],
+      "description": "Why a step waited during an unattended run instead of running under the bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
+      "properties": {
+        "reason": { "type": "string", "values": ["not_in_bundle", "limit_exceeded", "always_asks", "tool_gate"] },
+        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
+      },
+      "funnels": ["F3"]
     }
   ]
 }

@@ -2245,6 +2245,8 @@ abstract class Backend {
     String approvalId, {
     required bool approve,
     bool alwaysAllow = false,
+    ApprovalDecisionRequestBundle? bundle,
+    ApprovalDecisionRequestSurfaceEnum? surface,
   });
   Future<List<NotificationView>> notifications();
   Future<void> markNotificationsRead();
@@ -2794,6 +2796,7 @@ abstract class Backend {
     double? maxAmount,
   });
   Future<void> deleteActionRule(String id);
+  Future<int> endActionRuleBundle(String bundleId);
   // Check-ins (D-114)
   Future<BotCheckins> botCheckins(String botId);
   Future<BotCheckins> setBotCheckins(String botId, BotCheckins settings);

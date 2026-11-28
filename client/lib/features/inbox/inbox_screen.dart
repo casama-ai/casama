@@ -28,6 +28,7 @@ import '../../ui/glow_button.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/tool_words.dart';
+import '../chat/widgets/permission_bundle_card.dart';
 import '../library/library_links.dart';
 import '../pages/pages_screen.dart';
 import '../skills/skill_proposals.dart';
@@ -901,6 +902,23 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
     final colors = context.appColors;
     final a = widget.approval;
     final bot = ref.watch(botProvider(a.botId));
+    // Phase 2 native card for overnight/task permission bundles (OVERNIGHT-PERMISSIONS-PLAN §3, §6).
+    final bundleRaw = a.toolName == 'permissions.request' ? a.argsRedacted['bundle'] : null;
+    if (bundleRaw is Map) {
+      return PermissionBundleCard(
+        approvalId: a.id,
+        botId: a.botId,
+        botName: bot?.name ?? l10n.aBot,
+        bundle: Map<String, dynamic>.from(bundleRaw),
+        surface: ApprovalDecisionRequestSurfaceEnum.inbox,
+        onDecided: (d) {
+          if (!mounted) return;
+          showMessage(context, d == 'approved' ? l10n.approved : l10n.denied);
+          unawaited(nudgeAfterAnswer(context, ref));
+          widget.onDecided?.call();
+        },
+      );
+    }
     final riskColor = switch (a.risk) {
       Risk.high => colors.negative,
       Risk.medium => colors.warning,
@@ -970,12 +988,13 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
               ),
             ],
             extra: [
-              TextButton(
-                key: const Key('alwaysAllow'),
-                onPressed: _busy ? null : () => _decide(true, always: true),
-                style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-                child: Text(l10n.alwaysAllow),
-              ),
+              if (a.toolName != 'permissions.request' && a.toolName != 'payments.request')
+                TextButton(
+                  key: const Key('alwaysAllow'),
+                  onPressed: _busy ? null : () => _decide(true, always: true),
+                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  child: Text(l10n.alwaysAllow),
+                ),
               TextButton.icon(
                 onPressed: () => context.pushOnce('/bots/${a.botId}/runs/${a.runId}'),
                 style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
