@@ -58,6 +58,8 @@ void main() {
         find.text('This request was already decided or has expired.'),
         findsOneWidget,
       );
+      // Opened from a push there is no page under it, so the back arrow must still show.
+      expect(find.byTooltip('Back'), findsOneWidget);
     },
   );
 

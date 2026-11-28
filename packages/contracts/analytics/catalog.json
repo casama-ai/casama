@@ -846,6 +846,22 @@
       "funnels": []
     },
     {
+      "name": "routine_schedule_refused",
+      "by": ["server"],
+      "description": "A routine's schedule was refused, and why: too_frequent when it runs more often than every 15 minutes (ROUTINE_MIN_MINUTES). Source: the app or API, or a bot's routines tool.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["too_frequent"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["api", "bot"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "watcher_created",
       "by": ["server"],
       "description": "A watcher was created.",
@@ -2669,6 +2685,32 @@
         },
         "preloaded": {
           "type": "boolean"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_file_sent",
+      "by": ["server"],
+      "description": "A bot passed a file to a connected app's file field (a Google Drive upload, an attachment) and Casama uploaded it straight to that app (D-636). source: where the file came from (link: the bot passed a web address, refused). reason: the error code when outcome is error. Person-started runs only.",
+      "properties": {
+        "app_kind": {
+          "type": "string",
+          "values": ["mcp", "openapi", "composio", "pipedream", "local_mcp", "computer_mcp", "a2a"]
+        },
+        "app": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "values": ["computer", "chat", "library", "link"]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["ok", "error"]
+        },
+        "reason": {
+          "type": "string"
         }
       },
       "funnels": []

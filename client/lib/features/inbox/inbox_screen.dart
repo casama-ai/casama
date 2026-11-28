@@ -1000,6 +1000,8 @@ class ApprovalScreen extends ConsumerWidget {
     final l10n = context.l10n;
     return SubPage(
       title: l10n.approval,
+      // Opened from a push, there is no page under it: the back arrow goes to the Inbox.
+      backFallback: '/inbox',
       body: AsyncView(
         value: ref.watch(approvalsProvider),
         onRetry: () => ref.invalidate(approvalsProvider),
