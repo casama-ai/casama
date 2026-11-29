@@ -9065,6 +9065,53 @@ class FakeBackend implements Backend {
   Future<Uint8List?> computerFilePdf(String computerId, String path) async =>
       pdfPreviews[path];
 
+  /// Universal preview artifacts in tests, keyed by `$path|$kind` or handled via [filePreviewHandler].
+  final filePreviews = <String, FilePreviewArtifact>{};
+  Future<FilePreviewArtifact?> Function({
+    required String computerId,
+    required String path,
+    required String kind,
+    int? sheet,
+    String? table,
+    String? entry,
+    int? offset,
+    int? limit,
+  })? filePreviewHandler;
+
+  @override
+  Future<FilePreviewArtifact?> filePreview({
+    required String computerId,
+    required String path,
+    required String kind,
+    int? sheet,
+    String? table,
+    String? entry,
+    int? offset,
+    int? limit,
+  }) async {
+    if (filePreviewHandler != null) {
+      return filePreviewHandler!(
+        computerId: computerId,
+        path: path,
+        kind: kind,
+        sheet: sheet,
+        table: table,
+        entry: entry,
+        offset: offset,
+        limit: limit,
+      );
+    }
+    final hit = filePreviews['$path|$kind'];
+    if (hit != null) return hit;
+    if (kind == 'pdf' && pdfPreviews.containsKey(path)) {
+      return FilePreviewArtifact(
+        bytes: pdfPreviews[path]!,
+        contentType: 'application/pdf',
+      );
+    }
+    return null;
+  }
+
   /// Thumbnails of computer files by path (D-226), and every path asked for.
   final thumbnails = <String, ComputerThumbnail>{};
   final thumbnailRequests = <String>[];
@@ -9087,6 +9134,9 @@ class FakeBackend implements Backend {
   String chatMediaUrl(String id) => 'http://localhost:8787/v1/media/$id';
   @override
   String chatMediaPosterUrl(String id) => 'http://localhost:8787/v1/media/$id/poster';
+  @override
+  String chatMediaThumbnailUrl(String id, {int size = 480}) =>
+      'http://localhost:8787/v1/media/$id/thumbnail?size=$size';
   @override
   Map<String, String> get authHeaders => const {'Authorization': 'Bearer test'};
 

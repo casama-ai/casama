@@ -114,6 +114,11 @@ const analyticsClientEvents = <String>{
   'pay_feedback_submitted',
   'permission_bundle_fix',
   'bundle_summary_opened',
+  'file_preview_opened',
+  'file_preview_rendered',
+  'file_preview_failed',
+  'file_preview_interacted',
+  'file_preview_action',
 };
 
 /// The closed list of `feature_used` features.

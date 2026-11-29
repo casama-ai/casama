@@ -158,6 +158,70 @@ export const computerFilePdfPreview = createRoute({
   },
 });
 
+export const computerFilePreview = createRoute({
+  operationId: "computerFilePreview",
+  method: "get",
+  path: "/v1/computers/{id}/files/preview",
+  tags: ["computers"],
+  security,
+  summary:
+    "Cached native preview artifact (PDF, WebP, sheet JSON, slide notes, archive tree, DB rows, email, or transcoded media) for a computer file without waking sleeping computers when possible",
+  request: {
+    params: idParam,
+    query: z.object({
+      path: z.string().min(1).max(4000),
+      kind: z.enum([
+        "pdf",
+        "image",
+        "sheet",
+        "slides_meta",
+        "archive_list",
+        "archive_entry",
+        "db_tables",
+        "db_rows",
+        "email",
+        "video",
+        "audio",
+        "meta",
+      ]),
+      sheet: z.coerce.number().int().min(0).max(200).optional(),
+      table: z.string().min(1).max(200).optional(),
+      entry: z.string().min(1).max(1000).optional(),
+      offset: z.coerce.number().int().min(0).max(1_000_000).optional(),
+      limit: z.coerce.number().int().min(1).max(2000).optional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: "Preview artifact (binary or JSON depending on kind)",
+      content: {
+        "application/pdf": { schema: z.string().openapi({ format: "binary" }) },
+        "image/webp": { schema: z.string().openapi({ format: "binary" }) },
+        "image/png": { schema: z.string().openapi({ format: "binary" }) },
+        "video/mp4": { schema: z.string().openapi({ format: "binary" }) },
+        "audio/mpeg": { schema: z.string().openapi({ format: "binary" }) },
+        "application/octet-stream": { schema: z.string().openapi({ format: "binary" }) },
+        "application/json": { schema: z.record(z.string(), z.unknown()) },
+      },
+    },
+    400: problemResponses[400],
+    401: e401,
+    404: e404,
+    413: {
+      description: "File exceeds preview size cap",
+      content: { "application/problem+json": { schema: Problem } },
+    },
+    415: {
+      description: "This kind of file has no preview of the requested kind",
+      content: { "application/problem+json": { schema: Problem } },
+    },
+    422: {
+      description: "The conversion failed or took too long",
+      content: { "application/problem+json": { schema: Problem } },
+    },
+  },
+});
+
 /**
  * Thumbnails of videos, images and PDFs (D-226), made and cached on the computer. Only from a
  * computer that is already running (or a personal computer that is connected): asking never

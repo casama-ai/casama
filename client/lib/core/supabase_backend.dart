@@ -7542,6 +7542,57 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<FilePreviewArtifact?> filePreview({
+    required String computerId,
+    required String path,
+    required String kind,
+    int? sheet,
+    String? table,
+    String? entry,
+    int? offset,
+    int? limit,
+  }) async {
+    final isMedia = path.startsWith('media:');
+    if (!isMedia && computerId.isEmpty) return null;
+    final url = isMedia
+        ? '/v1/media/${path.substring('media:'.length)}/preview'
+        : '/v1/computers/$computerId/files/preview';
+    final query = <String, dynamic>{
+      'kind': kind,
+      if (!isMedia) 'path': path,
+      'sheet': ?sheet,
+      'table': ?table,
+      'entry': ?entry,
+      'offset': ?offset,
+      'limit': ?limit,
+    };
+    try {
+      final res = await api.api.dio.get<List<int>>(
+        url,
+        queryParameters: query,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: authHeaders,
+          receiveTimeout: const Duration(seconds: 120),
+          validateStatus: (s) => s != null && s < 500,
+        ),
+      );
+      final data = res.data;
+      if ((res.statusCode ?? 500) >= 300 || data == null || data.isEmpty) {
+        return null;
+      }
+      return FilePreviewArtifact(
+        bytes: Uint8List.fromList(data),
+        contentType: res.headers.value('content-type') ?? 'application/octet-stream',
+        cacheHit: res.headers.value('x-preview-cache') == 'hit',
+        truncated: res.headers.value('x-preview-truncated') == '1',
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<ComputerThumbnail?> computerThumbnail(
     String computerId,
     String path, {
@@ -7619,6 +7670,10 @@ class SupabaseBackend implements Backend {
 
   @override
   String chatMediaPosterUrl(String id) => '${chatMediaUrl(id)}/poster';
+
+  @override
+  String chatMediaThumbnailUrl(String id, {int size = 480}) =>
+      '${chatMediaUrl(id)}/thumbnail?size=$size';
 
   @override
   Future<CreationList> creations(

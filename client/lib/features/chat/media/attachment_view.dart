@@ -152,6 +152,9 @@ class FileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
+    final ext = fileExtOf(attachment.name);
+    final accent = _accentFor(ext, scheme.primary);
+    final badge = _richCategoryBadge(ext);
     return Material(
       color: scheme.surfaceContainerLow,
       shape: RoundedRectangleBorder(
@@ -168,22 +171,22 @@ class FileCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.12),
+                  color: accent.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(AppRadius.icon),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
                   fileIconFor(attachment.name),
                   size: 18,
-                  color: scheme.primary,
+                  color: accent,
                 ),
               ),
               const SizedBox(width: AppSpace.xs),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 220),
+                constraints: const BoxConstraints(maxWidth: 230),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -198,7 +201,7 @@ class FileCard extends StatelessWidget {
                     ),
                     Text(
                       [
-                        _typeLabel(attachment.name),
+                        badge ?? _typeLabel(attachment.name),
                         if (attachment.size > 0)
                           formatBytes(attachment.size, context.l10n.localeName),
                       ].where((s) => s.isNotEmpty).join(' · '),
@@ -214,6 +217,25 @@ class FileCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  static Color _accentFor(String ext, Color fallback) {
+    if (presentationExts.contains(ext)) return const Color(0xFFD95B26);
+    if (spreadsheetExts.contains(ext)) return const Color(0xFF1F8B4C);
+    if (archiveExts.contains(ext)) return const Color(0xFF6B5CE7);
+    if (databaseExts.contains(ext)) return const Color(0xFF0E7C94);
+    if (emailExts.contains(ext)) return const Color(0xFF2563EB);
+    return fallback;
+  }
+
+  static String? _richCategoryBadge(String ext) {
+    if (presentationExts.contains(ext)) return '${ext.toUpperCase()} · Slides';
+    if (spreadsheetExts.contains(ext)) return '${ext.toUpperCase()} · Sheet';
+    if (archiveExts.contains(ext)) return '${ext.toUpperCase()} · Archive';
+    if (databaseExts.contains(ext)) return '${ext.toUpperCase()} · Database';
+    if (emailExts.contains(ext)) return '${ext.toUpperCase()} · Email';
+    if (notebookExts.contains(ext)) return 'Jupyter Notebook';
+    return null;
   }
 }
 

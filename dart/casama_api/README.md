@@ -291,6 +291,8 @@ Class | Method | HTTP request | Description
 [*ChatApi*](doc/ChatApi.md) | [**exportConversation**](doc/ChatApi.md#exportconversation) | **GET** /v1/conversations/{id}/export | Download a chat as Markdown or JSON (D-282)
 [*ChatApi*](doc/ChatApi.md) | [**getChatMedia**](doc/ChatApi.md#getchatmedia) | **GET** /v1/media/{id} | A chat file&#39;s bytes, in its own content type; one byte range honoured (cached for good)
 [*ChatApi*](doc/ChatApi.md) | [**getChatMediaPoster**](doc/ChatApi.md#getchatmediaposter) | **GET** /v1/media/{id}/poster | A video&#39;s poster (a JPEG still) for its chat card; 404 for other files (cached for good)
+[*ChatApi*](doc/ChatApi.md) | [**getChatMediaPreview**](doc/ChatApi.md#getchatmediapreview) | **GET** /v1/media/{id}/preview | Cached native preview artifact (PDF, WebP, sheet JSON, slide notes, archive tree, DB rows, email, or transcoded media) for a chat/library file
+[*ChatApi*](doc/ChatApi.md) | [**getChatMediaThumbnail**](doc/ChatApi.md#getchatmediathumbnail) | **GET** /v1/media/{id}/thumbnail | Cached 480px JPEG/WebP thumbnail (first slide/page of Office/PDF, video poster, or converted RAW/HEIC image)
 [*ChatApi*](doc/ChatApi.md) | [**getConversationThread**](doc/ChatApi.md#getconversationthread) | **GET** /v1/conversations/{id}/thread | The branch being shown, oldest first (what conversation_thread returns, with content opened)
 [*ChatApi*](doc/ChatApi.md) | [**listConversations**](doc/ChatApi.md#listconversations) | **GET** /v1/bots/{id}/conversations | 
 [*ChatApi*](doc/ChatApi.md) | [**listGroupChats**](doc/ChatApi.md#listgroupchats) | **GET** /v1/group-chats | Group chats in a workspace that you can see
@@ -326,6 +328,7 @@ Class | Method | HTTP request | Description
 [*ComputersApi*](doc/ComputersApi.md) | [**cleanComputerStorage**](doc/ComputersApi.md#cleancomputerstorage) | **POST** /v1/computers/{id}/storage/clean | Free up space: removes caches and temporary files (never files in ~/workspace)
 [*ComputersApi*](doc/ComputersApi.md) | [**computerBots**](doc/ComputersApi.md#computerbots) | **GET** /v1/computers/{id}/bots | The bots that use this computer
 [*ComputersApi*](doc/ComputersApi.md) | [**computerFilePdfPreview**](doc/ComputersApi.md#computerfilepdfpreview) | **GET** /v1/computers/{id}/files/pdf-preview | A document (Word, Excel, PowerPoint, OpenDocument, RTF) as a PDF, for previewing
+[*ComputersApi*](doc/ComputersApi.md) | [**computerFilePreview**](doc/ComputersApi.md#computerfilepreview) | **GET** /v1/computers/{id}/files/preview | Cached native preview artifact (PDF, WebP, sheet JSON, slide notes, archive tree, DB rows, email, or transcoded media) for a computer file without waking sleeping computers when possible
 [*ComputersApi*](doc/ComputersApi.md) | [**computerFileThumbnail**](doc/ComputersApi.md#computerfilethumbnail) | **GET** /v1/computers/{id}/files/thumbnail | A small JPEG or PNG of a video&#39;s first frame, an image or a PDF&#39;s first page
 [*ComputersApi*](doc/ComputersApi.md) | [**computerHistory**](doc/ComputersApi.md#computerhistory) | **GET** /v1/computers/{id}/history | What happened to the computer, newest first
 [*ComputersApi*](doc/ComputersApi.md) | [**computerScreenshot**](doc/ComputersApi.md#computerscreenshot) | **GET** /v1/computers/{id}/screenshot | PNG of the desktop, or of the bot&#39;s browser page on headless computers

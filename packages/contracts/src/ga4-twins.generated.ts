@@ -419,6 +419,35 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "bundle_summary_opened": [
     "steps_done",
     "steps_waited"
+  ],
+  "file_preview_opened": [
+    "surface",
+    "media_kind",
+    "file_ext",
+    "size_bucket",
+    "is_chat_media"
+  ],
+  "file_preview_rendered": [
+    "viewer_kind",
+    "file_ext",
+    "duration_ms",
+    "cache_hit",
+    "used_server_convert"
+  ],
+  "file_preview_failed": [
+    "viewer_kind",
+    "file_ext",
+    "surface",
+    "reason"
+  ],
+  "file_preview_interacted": [
+    "viewer_kind",
+    "action"
+  ],
+  "file_preview_action": [
+    "viewer_kind",
+    "file_ext",
+    "action"
   ]
 };
 

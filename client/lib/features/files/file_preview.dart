@@ -2,6 +2,7 @@ import 'dart:io' show File, Platform;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,6 +19,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../chat/media/media_kind.dart';
+import '../chat/media/preview_analytics.dart';
 import '../chat/media/preview_body.dart';
 import '../../ui/glow_button.dart';
 import '../bots/bot_picture.dart';
@@ -30,7 +32,12 @@ String? computerPathFromLink(String link) {
   var s = Uri.decodeFull(link.trim());
   if (s.isEmpty || s.startsWith('#')) return null;
   final lower = s.toLowerCase();
-  if (lower.startsWith('http://') || lower.startsWith('https://') || lower.startsWith('mailto:') || lower.startsWith('tel:')) return null;
+  if (lower.startsWith('http://') ||
+      lower.startsWith('https://') ||
+      lower.startsWith('mailto:') ||
+      lower.startsWith('tel:')) {
+    return null;
+  }
   for (final prefix in ['sandbox:', 'file://']) {
     if (lower.startsWith(prefix)) s = s.substring(prefix.length);
   }
@@ -58,7 +65,11 @@ const _textTypes = {
   'txt',
   'md',
   'markdown',
+  'mdx',
   'json',
+  'jsonl',
+  'ndjson',
+  'geojson',
   'csv',
   'tsv',
   'yaml',
@@ -68,8 +79,14 @@ const _textTypes = {
   'html',
   'htm',
   'css',
+  'scss',
+  'less',
   'js',
+  'mjs',
+  'cjs',
   'ts',
+  'mts',
+  'cts',
   'tsx',
   'jsx',
   'dart',
@@ -79,21 +96,57 @@ const _textTypes = {
   'rs',
   'java',
   'kt',
+  'kts',
   'swift',
   'c',
   'h',
   'cpp',
+  'cc',
+  'hpp',
+  'cs',
+  'php',
   'sh',
   'bash',
   'zsh',
+  'fish',
+  'ps1',
   'sql',
   'log',
   'ini',
   'env',
   'conf',
+  'cfg',
+  'diff',
+  'patch',
+  'graphql',
+  'gql',
+  'proto',
+  'dockerfile',
+  'makefile',
+  'lua',
+  'r',
+  'scala',
+  'zig',
+  'nix',
+  'hcl',
+  'tf',
+  'svelte',
+  'vue',
+  'ipynb',
+  'mmd',
+  'dot',
+  'gv',
+  'ics',
+  'vcf',
+  'srt',
+  'vtt',
+  'tex',
+  'rst',
+  'adoc',
+  'org',
 };
 
-String _ext(String name) => name.contains('.') ? name.split('.').last.toLowerCase() : '';
+String _ext(String name) => fileExtOf(name);
 
 /// A best guess at a file's MIME type from its name.
 String mimeFor(String name) => switch (_ext(name)) {
@@ -102,16 +155,24 @@ String mimeFor(String name) => switch (_ext(name)) {
   'gif' => 'image/gif',
   'webp' => 'image/webp',
   'heic' || 'heif' => 'image/heic',
+  'tiff' || 'tif' => 'image/tiff',
+  'psd' => 'image/vnd.adobe.photoshop',
+  'ico' => 'image/x-icon',
   'bmp' => 'image/bmp',
   'avif' => 'image/avif',
   'svg' => 'image/svg+xml',
   'pdf' => 'application/pdf',
-  'md' || 'markdown' => 'text/markdown',
+  'md' || 'markdown' || 'mdx' => 'text/markdown',
   'csv' => 'text/csv',
   'tsv' => 'text/tab-separated-values',
-  'json' => 'application/json',
+  'json' || 'geojson' => 'application/json',
+  'jsonl' || 'ndjson' => 'application/x-ndjson',
   'html' || 'htm' => 'text/html',
   'zip' => 'application/zip',
+  'tar' => 'application/x-tar',
+  'tar.gz' || 'tgz' || 'gz' => 'application/gzip',
+  '7z' => 'application/x-7z-compressed',
+  'rar' => 'application/vnd.rar',
   'mp3' => 'audio/mpeg',
   'm4a' => 'audio/mp4',
   'aac' => 'audio/aac',
@@ -119,9 +180,17 @@ String mimeFor(String name) => switch (_ext(name)) {
   'ogg' || 'oga' => 'audio/ogg',
   'opus' => 'audio/opus',
   'flac' => 'audio/flac',
+  'aiff' => 'audio/aiff',
+  'wma' => 'audio/x-ms-wma',
+  'amr' => 'audio/amr',
   'mp4' || 'm4v' => 'video/mp4',
   'mov' => 'video/quicktime',
   'webm' => 'video/webm',
+  'mkv' => 'video/x-matroska',
+  'avi' => 'video/x-msvideo',
+  'wmv' => 'video/x-ms-wmv',
+  'flv' => 'video/x-flv',
+  'ts' when name.toLowerCase().endsWith('.ts') => 'text/plain',
   'doc' => 'application/msword',
   'rtf' => 'application/rtf',
   'odt' => 'application/vnd.oasis.opendocument.text',
@@ -131,27 +200,50 @@ String mimeFor(String name) => switch (_ext(name)) {
   'ppt' => 'application/vnd.ms-powerpoint',
   'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'pptx' || 'ppsx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'epub' => 'application/epub+zip',
+  'sqlite' || 'sqlite3' || 'db' => 'application/vnd.sqlite3',
+  'duckdb' => 'application/octet-stream',
+  'parquet' => 'application/vnd.apache.parquet',
+  'eml' => 'message/rfc822',
+  'msg' => 'application/vnd.ms-outlook',
+  'ics' => 'text/calendar',
+  'vcf' => 'text/vcard',
+  'srt' => 'application/x-subrip',
+  'vtt' => 'text/vtt',
+  'ttf' => 'font/ttf',
+  'otf' => 'font/otf',
   final e when _textTypes.contains(e) => 'text/plain',
   _ => 'application/octet-stream',
 };
 
 IconData fileIconFor(String name) => switch (_ext(name)) {
-  'png' || 'jpg' || 'jpeg' || 'gif' || 'webp' || 'heic' || 'heif' || 'bmp' || 'avif' || 'svg' => LucideIcons.image,
+  'png' || 'jpg' || 'jpeg' || 'gif' || 'webp' || 'heic' || 'heif' || 'bmp' || 'avif' || 'svg' ||
+  'tiff' || 'tif' || 'psd' || 'ico' || 'cr2' || 'nef' || 'arw' || 'dng' => LucideIcons.image,
   'pdf' => LucideIcons.fileText,
-  'md' || 'markdown' || 'txt' || 'doc' || 'docx' || 'odt' || 'rtf' => LucideIcons.fileText,
-  'csv' || 'xlsx' || 'xls' || 'ods' || 'tsv' => LucideIcons.table2,
-  'ppt' || 'pptx' || 'odp' => LucideIcons.presentation,
-  'zip' => LucideIcons.folderArchive,
-  'mp3' || 'm4a' || 'aac' || 'wav' || 'ogg' || 'oga' || 'opus' || 'flac' => LucideIcons.music,
-  'mp4' || 'm4v' || 'mov' || 'webm' => LucideIcons.film,
+  'md' || 'markdown' || 'mdx' || 'txt' || 'doc' || 'docx' || 'odt' || 'rtf' || 'pages' || 'epub' => LucideIcons.fileText,
+  'csv' || 'xlsx' || 'xls' || 'ods' || 'tsv' || 'parquet' => LucideIcons.table2,
+  'ppt' || 'pptx' || 'odp' || 'ppsx' || 'key' => LucideIcons.presentation,
+  'zip' || 'tar' || 'tar.gz' || 'tgz' || 'gz' || 'bz2' || 'xz' || '7z' || 'rar' => LucideIcons.folderArchive,
+  'sqlite' || 'sqlite3' || 'db' || 'duckdb' => LucideIcons.database,
+  'eml' || 'msg' => LucideIcons.mail,
+  'ics' => LucideIcons.calendar,
+  'vcf' => LucideIcons.contact,
+  'srt' || 'vtt' => LucideIcons.captions,
+  'diff' || 'patch' => LucideIcons.gitCompare,
+  'ipynb' => LucideIcons.bookOpen,
+  'ttf' || 'otf' => LucideIcons.type,
+  'mp3' || 'm4a' || 'aac' || 'wav' || 'ogg' || 'oga' || 'opus' || 'flac' || 'aiff' || 'wma' || 'amr' => LucideIcons.music,
+  'mp4' || 'm4v' || 'mov' || 'webm' || 'mkv' || 'avi' || 'wmv' || 'flv' => LucideIcons.film,
   final e when _textTypes.contains(e) => LucideIcons.codeXml,
   _ => LucideIcons.file,
 };
 
 String formatBytes(int n, String locale) {
   if (n < 1024) return '${n.humanizedCount(locale)} B';
-  if (n < 1024 * 1024) return '${(n / 1024).humanizedCount(locale, decimalDigits: n < 10 * 1024 ? 1 : 0)} KB';
+  if (n < 1024 * 1024) {
+    return '${(n / 1024).humanizedCount(locale, decimalDigits: n < 10 * 1024 ? 1 : 0)} KB';
+  }
   return '${(n / 1024 / 1024).humanizedCount(locale, decimalDigits: 1)} MB';
 }
 
@@ -160,9 +252,13 @@ String formatBytes(int n, String locale) {
 final computerFileProvider = FutureProvider.autoDispose.family<Uint8List, (String, String)>(
   (ref, key) {
     final backend = ref.watch(backendProvider);
-    Future<Uint8List> fetch() => key.$2.startsWith('media:') ? backend.chatMedia(key.$2.substring('media:'.length)) : backend.downloadFile(key.$1, key.$2);
+    Future<Uint8List> fetch() => key.$2.startsWith('media:')
+        ? backend.chatMedia(key.$2.substring('media:'.length))
+        : backend.downloadFile(key.$1, key.$2);
     // Chat media and files sent into a chat never change, so they are kept on the device.
-    return MediaCache.cacheable(key.$2) ? MediaCache.getOrFetch(MediaCache.keyFor(key.$1, key.$2), fetch) : fetch();
+    return MediaCache.cacheable(key.$2)
+        ? MediaCache.getOrFetch(MediaCache.keyFor(key.$1, key.$2), fetch)
+        : fetch();
   },
 );
 
@@ -205,22 +301,38 @@ class FileLinkScope extends InheritedWidget {
   /// The bot's computer, for thumbnails of attached images.
   final String? computerId;
 
-  static FileLinkScope? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<FileLinkScope>();
+  static FileLinkScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FileLinkScope>();
 
   @override
-  bool updateShouldNotify(FileLinkScope oldWidget) => oldWidget.open != open || oldWidget.computerId != computerId;
+  bool updateShouldNotify(FileLinkScope oldWidget) =>
+      oldWidget.open != open || oldWidget.computerId != computerId;
 }
 
-/// Shows a file from a bot's computer: a preview when the app can render it, plus Open, Save and
-/// Share. A sheet on phones, a dialog on larger windows.
-Future<void> showComputerFile(BuildContext context, {required String computerId, required String path, String? name}) {
+/// Shows a file from a bot's computer or chat media: spacious 92% desktop modal (up to 1280×900)
+/// with full-screen toggle, or a 94%-height sheet on phones.
+Future<void> showComputerFile(
+  BuildContext context, {
+  required String computerId,
+  required String path,
+  String? name,
+  String surface = 'chat',
+}) {
+  final size = MediaQuery.sizeOf(context);
+  final maxW = (size.width * 0.92).clamp(640.0, 1280.0);
+  final maxH = (size.height * 0.92).clamp(640.0, 900.0);
   return showAdaptiveSheet<void>(
     context: context,
-    heightFactor: 0.85,
+    heightFactor: 0.94,
     contentPadsBottom: true,
-    dialogMaxWidth: 760,
-    dialogMaxHeight: 820,
-    builder: (_) => FilePreview(computerId: computerId, path: path, name: name),
+    dialogMaxWidth: maxW,
+    dialogMaxHeight: maxH,
+    builder: (_) => FilePreview(
+      computerId: computerId,
+      path: path,
+      name: name,
+      surface: surface,
+    ),
   );
 }
 
@@ -229,11 +341,26 @@ bool get _desktop => !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platf
 /// "Use as Ada's Picture" with one bot, else "Use as a Bot's Picture".
 String _botPictureLabel(BuildContext context, WidgetRef ref) {
   final bots = ref.watch(botsProvider).value ?? const [];
-  return bots.length == 1 ? context.l10n.botPictureUseAs(bots.first.name) : context.l10n.botPictureUseAsBot;
+  return bots.length == 1
+      ? context.l10n.botPictureUseAs(bots.first.name)
+      : context.l10n.botPictureUseAsBot;
 }
 
-class FilePreview extends ConsumerWidget {
-  const FilePreview({super.key, required this.computerId, required this.path, this.name});
+/// An inner file pushed onto the preview stack (e.g. from inside a `.zip` or `.eml` attachment).
+class _NestedPreviewItem {
+  const _NestedPreviewItem({required this.name, required this.bytes});
+  final String name;
+  final Uint8List bytes;
+}
+
+class FilePreview extends ConsumerStatefulWidget {
+  const FilePreview({
+    super.key,
+    required this.computerId,
+    required this.path,
+    this.name,
+    this.surface = 'chat',
+  });
 
   /// The bot's computer; empty for chat media (`media:<id>` paths).
   final String computerId;
@@ -242,20 +369,48 @@ class FilePreview extends ConsumerWidget {
   /// The file's name when the path doesn't say it (chat media).
   final String? name;
 
-  /// Chat media shows its own name (passed in), not its `media:` id.
-  String get _name => name ?? fileNameOf(path);
+  /// Where this preview was opened from (`chat`, `library`, `computer_files`).
+  final String surface;
 
-  Future<void> _open(BuildContext context, Uint8List bytes, {Rect? origin}) => openFileBytes(context, _name, bytes, origin: origin);
+  @override
+  ConsumerState<FilePreview> createState() => _FilePreviewState();
+}
+
+class _FilePreviewState extends ConsumerState<FilePreview> {
+  final List<_NestedPreviewItem> _nestedStack = [];
+  bool _fullscreen = false;
+  bool _trackedOpen = false;
+
+  String get _rootName => widget.name ?? fileNameOf(widget.path);
+  String get _activeName => _nestedStack.isNotEmpty ? _nestedStack.last.name : _rootName;
+
+  Future<void> _open(BuildContext context, Uint8List bytes, {Rect? origin}) {
+    PreviewAnalytics.action(
+      viewerKind: fileExtOf(_activeName),
+      fileName: _activeName,
+      action: 'open_external',
+    );
+    return openFileBytes(context, _activeName, bytes, origin: origin);
+  }
 
   Future<void> _save(BuildContext context, Uint8List bytes) async {
-    final name = _name;
-    // The picker writes the file itself on every platform.
+    final name = _activeName;
+    PreviewAnalytics.action(
+      viewerKind: fileExtOf(name),
+      fileName: name,
+      action: 'save',
+    );
     final saved = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: mimeFor(name));
     if (saved != null && context.mounted) showSuccess(context, context.l10n.savedFile(name));
   }
 
   Future<void> _share(BuildContext context, Uint8List bytes, {Rect? origin}) async {
-    final name = _name;
+    final name = _activeName;
+    PreviewAnalytics.action(
+      viewerKind: fileExtOf(name),
+      fileName: name,
+      action: 'share',
+    );
     await shareFiles(
       [XFile.fromData(bytes, name: name, mimeType: mimeFor(name))],
       names: [name],
@@ -263,121 +418,325 @@ class FilePreview extends ConsumerWidget {
     );
   }
 
+  void _pushInnerFile(String name, Uint8List bytes) {
+    PreviewAnalytics.opened(
+      surface: 'archive_inner',
+      mediaKind: mediaKindOf(name).name,
+      fileName: name,
+      byteSize: bytes.length,
+      isChatMedia: false,
+    );
+    setState(() => _nestedStack.add(_NestedPreviewItem(name: name, bytes: bytes)));
+  }
+
+  void _popInnerFile() {
+    if (_nestedStack.isNotEmpty) {
+      setState(() => _nestedStack.removeLast());
+    }
+  }
+
+  void _openFullscreenOverlay(BuildContext context, Uint8List bytes) {
+    PreviewAnalytics.interacted(viewerKind: fileExtOf(_activeName), action: 'fullscreen');
+    Navigator.of(context, rootNavigator: true).push(
+      PageRouteBuilder<void>(
+        opaque: true,
+        barrierDismissible: false,
+        pageBuilder: (ctx, _, _) => _FullscreenPreviewPage(
+          name: _activeName,
+          bytes: bytes,
+          computerId: _nestedStack.isNotEmpty ? '' : widget.computerId,
+          path: _nestedStack.isNotEmpty ? _activeName : widget.path,
+          onOpen: () => _open(ctx, bytes),
+          onSave: () => _save(ctx, bytes),
+          onOpenNested: (n, b) {
+            Navigator.of(ctx).pop();
+            _pushInnerFile(n, b);
+          },
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
-    final name = _name;
-    final data = ref.watch(computerFileProvider((computerId, path)));
-    final bytes = data.value;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.lg, 0, AppSpace.md, AppSpace.sm),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppRadius.icon)),
-                alignment: Alignment.center,
-                child: Icon(fileIconFor(name), color: scheme.primary, size: 22),
-              ),
-              const SizedBox(width: AppSpace.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+    final name = _activeName;
+    final isNested = _nestedStack.isNotEmpty;
+    final data = ref.watch(computerFileProvider((widget.computerId, widget.path)));
+    final bytes = isNested ? _nestedStack.last.bytes : data.value;
+
+    if (!_trackedOpen && bytes != null) {
+      _trackedOpen = true;
+      PreviewAnalytics.opened(
+        surface: widget.surface,
+        mediaKind: mediaKindOf(_rootName).name,
+        fileName: _rootName,
+        byteSize: bytes.length,
+        isChatMedia: widget.path.startsWith('media:'),
+      );
+    }
+
+    final isWide = AppBreakpoints.of(MediaQuery.sizeOf(context).width) != WindowSize.compact;
+    final extBadge = fileExtOf(name).toUpperCase();
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          if (isNested) {
+            _popInnerFile();
+          } else if (_fullscreen) {
+            setState(() => _fullscreen = false);
+          } else {
+            Navigator.of(context).maybePop();
+          }
+        },
+        if (bytes != null)
+          const SingleActivator(LogicalKeyboardKey.keyF): () {
+            if (!isEditingText) _openFullscreenOverlay(context, bytes);
+          },
+      },
+      child: Focus(
+        autofocus: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Compact top bar (48px)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.sm, AppSpace.xs),
+              child: Row(
+                children: [
+                  if (isNested) ...[
+                    IconButton(
+                      tooltip: 'Back to ${_nestedStack.length > 1 ? _nestedStack[_nestedStack.length - 2].name : _rootName}',
+                      onPressed: _popInnerFile,
+                      icon: const Icon(LucideIcons.arrowLeft, size: 20),
                     ),
-                    Text(
-                      [
-                        if (!path.startsWith('media:')) path.startsWith('~/') || path.startsWith('/') ? path : 'workspace/$path',
-                        if (bytes != null) formatBytes(bytes.length, context.l10n.localeName),
-                      ].join(' · '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
+                    const SizedBox(width: 4),
                   ],
-                ),
-              ),
-              // Dialogs (larger windows) have no drag handle, so give them a way out.
-              if (AppBreakpoints.of(MediaQuery.sizeOf(context).width) != WindowSize.compact)
-                IconButton(
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(LucideIcons.x),
-                ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, AppSpace.sm),
-          child: Wrap(
-            spacing: AppSpace.xs,
-            runSpacing: AppSpace.xs,
-            children: [
-              Builder(
-                builder: (button) => FilledButton.tonalIcon(
-                  key: const Key('fileOpen'),
-                  onPressed: bytes == null ? null : () => runGuarded(context, () => _open(context, bytes, origin: shareOrigin(button))),
-                  icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 18),
-                  label: Text(_desktop ? l10n.openFile : l10n.shareFile),
-                ),
-              ),
-              OutlinedButton.icon(
-                key: const Key('fileSave'),
-                onPressed: bytes == null ? null : () => runGuarded(context, () => _save(context, bytes)),
-                icon: const Icon(LucideIcons.download, size: 18),
-                label: Text(l10n.saveFile),
-              ),
-              if (_desktop)
-                Builder(
-                  builder: (button) => OutlinedButton.icon(
-                    onPressed: bytes == null ? null : () => runGuarded(context, () => _share(context, bytes, origin: shareOrigin(button))),
-                    icon: const Icon(LucideIcons.share, size: 18),
-                    label: Text(l10n.shareFile),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(AppRadius.icon),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(fileIconFor(name), color: scheme.primary, size: 20),
                   ),
-                ),
-              // A picture can become a bot's picture (docs/BOT-PICTURES-PLAN.md §2).
-              if (mimeFor(name).startsWith('image/') && (ref.watch(botsProvider).value?.isNotEmpty ?? false))
-                OutlinedButton.icon(
-                  key: const Key('fileUseAsBotPicture'),
-                  onPressed: bytes == null
-                      ? null
-                      : () {
-                          // The cropper opens over this sheet, which stays for whatever comes next.
-                          final bots = ref.read(botsProvider).value ?? const [];
-                          useAsBotPicture(context, ref, bytes, botId: bots.length == 1 ? bots.first.id : null);
-                        },
-                  icon: const Icon(LucideIcons.imagePlus, size: 18),
-                  label: Text(_botPictureLabel(context, ref)),
-                ),
-            ],
-          ),
+                  const SizedBox(width: AppSpace.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        Text(
+                          [
+                            if (extBadge.isNotEmpty) extBadge,
+                            if (!isNested && !widget.path.startsWith('media:'))
+                              widget.path.startsWith('~/') || widget.path.startsWith('/')
+                                  ? widget.path
+                                  : 'workspace/${widget.path}',
+                            if (bytes != null) formatBytes(bytes.length, l10n.localeName),
+                          ].join(' · '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (bytes != null && isWide)
+                    IconButton(
+                      key: const Key('fileFullscreen'),
+                      tooltip: 'Full screen (F)',
+                      onPressed: () => _openFullscreenOverlay(context, bytes),
+                      icon: const Icon(LucideIcons.maximize2, size: 18),
+                    ),
+                  if (isWide)
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(LucideIcons.x),
+                    ),
+                ],
+              ),
+            ),
+            // Compact action strip
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, AppSpace.xs),
+              child: Wrap(
+                spacing: AppSpace.xs,
+                runSpacing: AppSpace.xs,
+                children: [
+                  Builder(
+                    builder: (button) => FilledButton.tonalIcon(
+                      key: const Key('fileOpen'),
+                      onPressed: bytes == null
+                          ? null
+                          : () => runGuarded(context, () => _open(context, bytes, origin: shareOrigin(button))),
+                      icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 16),
+                      label: Text(_desktop ? l10n.openFile : l10n.shareFile),
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('fileSave'),
+                    onPressed: bytes == null
+                        ? null
+                        : () => runGuarded(context, () => _save(context, bytes)),
+                    icon: const Icon(LucideIcons.download, size: 16),
+                    label: Text(l10n.saveFile),
+                  ),
+                  if (_desktop)
+                    Builder(
+                      builder: (button) => OutlinedButton.icon(
+                        onPressed: bytes == null
+                            ? null
+                            : () => runGuarded(context, () => _share(context, bytes, origin: shareOrigin(button))),
+                        icon: const Icon(LucideIcons.share, size: 16),
+                        label: Text(l10n.shareFile),
+                      ),
+                    ),
+                  if (mimeFor(name).startsWith('image/') &&
+                      (ref.watch(botsProvider).value?.isNotEmpty ?? false))
+                    OutlinedButton.icon(
+                      key: const Key('fileUseAsBotPicture'),
+                      onPressed: bytes == null
+                          ? null
+                          : () {
+                              PreviewAnalytics.action(
+                                viewerKind: 'image',
+                                fileName: name,
+                                action: 'use_as_bot_picture',
+                              );
+                              final bots = ref.read(botsProvider).value ?? const [];
+                              useAsBotPicture(
+                                context,
+                                ref,
+                                bytes,
+                                botId: bots.length == 1 ? bots.first.id : null,
+                              );
+                            },
+                      icon: const Icon(LucideIcons.imagePlus, size: 16),
+                      label: Text(_botPictureLabel(context, ref)),
+                    ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: isNested
+                  ? _Body(
+                      name: name,
+                      bytes: bytes!,
+                      computerId: '',
+                      path: name,
+                      onOpen: () => _open(context, bytes),
+                      onOpenNested: _pushInnerFile,
+                    )
+                  : AsyncView(
+                      value: data,
+                      onRetry: () => ref.invalidate(computerFileProvider((widget.computerId, widget.path))),
+                      loading: _PreviewSkeleton(name: name),
+                      data: (b) => _Body(
+                        name: name,
+                        bytes: b,
+                        computerId: widget.computerId,
+                        path: widget.path,
+                        onOpen: () => _open(context, b),
+                        onOpenNested: _pushInnerFile,
+                      ),
+                    ),
+            ),
+          ],
         ),
-        const Divider(height: 1),
-        Expanded(
-          child: AsyncView(
-            value: data,
-            onRetry: () => ref.invalidate(computerFileProvider((computerId, path))),
-            loading: _PreviewSkeleton(name: name),
-            data: (bytes) => _Body(name: name, bytes: bytes, computerId: computerId, path: path, onOpen: () => _open(context, bytes)),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
-/// The preview still downloading, in the shape the file will take: a picture, video or page
-/// as a block in the middle, a sound as a player bar, text as lines (code in its box).
+class _FullscreenPreviewPage extends StatelessWidget {
+  const _FullscreenPreviewPage({
+    required this.name,
+    required this.bytes,
+    required this.computerId,
+    required this.path,
+    required this.onOpen,
+    required this.onSave,
+    required this.onOpenNested,
+  });
+
+  final String name;
+  final Uint8List bytes;
+  final String computerId;
+  final String path;
+  final VoidCallback onOpen;
+  final VoidCallback onSave;
+  final void Function(String name, Uint8List bytes) onOpenNested;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).pop(),
+        const SingleActivator(LogicalKeyboardKey.keyF): () => Navigator.of(context).pop(),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: scheme.surface,
+          appBar: AppBar(
+            toolbarHeight: 48,
+            leading: IconButton(
+              tooltip: 'Exit full screen (Esc)',
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(LucideIcons.minimize2, size: 18),
+            ),
+            title: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            actions: [
+              IconButton(
+                tooltip: context.l10n.saveFile,
+                onPressed: onSave,
+                icon: const Icon(LucideIcons.download, size: 18),
+              ),
+              IconButton(
+                tooltip: _desktop ? context.l10n.openFile : context.l10n.shareFile,
+                onPressed: onOpen,
+                icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 18),
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: PreviewBody(
+            name: name,
+            bytes: bytes,
+            computerId: computerId,
+            path: path,
+            onOpen: onOpen,
+            onOpenNested: onOpenNested,
+            unsupported: ([hint]) => _Unsupported(name: name, onOpen: onOpen, hint: hint),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The preview still downloading, in the shape the file will take.
 class _PreviewSkeleton extends StatelessWidget {
   const _PreviewSkeleton({required this.name});
   final String name;
@@ -385,9 +744,36 @@ class _PreviewSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mime = mimeFor(name);
+    final ext = fileExtOf(name);
     final kind = mediaKindOf(name, mime);
     final Widget child;
-    if (kind == MediaKind.audio) {
+    if (presentationExts.contains(ext)) {
+      child = const Center(
+        child: Padding(
+          padding: EdgeInsets.all(AppSpace.lg),
+          child: FractionallySizedBox(
+            widthFactor: 0.85,
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: SkeletonBone(height: double.infinity, radius: AppRadius.tile),
+            ),
+          ),
+        ),
+      );
+    } else if (spreadsheetExts.contains(ext)) {
+      child = Padding(
+        padding: const EdgeInsets.all(AppSpace.md),
+        child: Column(
+          children: List.generate(
+            8,
+            (i) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: SkeletonBone(height: i == 0 ? 34 : 26, radius: 6),
+            ),
+          ),
+        ),
+      );
+    } else if (kind == MediaKind.audio) {
       child = const Center(child: SkeletonBone(width: 320, height: 56, radius: AppRadius.pill));
     } else if (kind != MediaKind.other) {
       child = const Center(
@@ -395,7 +781,10 @@ class _PreviewSkeleton extends StatelessWidget {
           padding: EdgeInsets.all(AppSpace.lg),
           child: FractionallySizedBox(
             widthFactor: 0.8,
-            child: AspectRatio(aspectRatio: 4 / 3, child: SkeletonBone(height: double.infinity, radius: AppRadius.tile)),
+            child: AspectRatio(
+              aspectRatio: 4 / 3,
+              child: SkeletonBone(height: double.infinity, radius: AppRadius.tile),
+            ),
           ),
         ),
       );
@@ -427,12 +816,20 @@ class _PreviewSkeleton extends StatelessWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.name, required this.bytes, required this.computerId, required this.path, required this.onOpen});
+  const _Body({
+    required this.name,
+    required this.bytes,
+    required this.computerId,
+    required this.path,
+    required this.onOpen,
+    required this.onOpenNested,
+  });
   final String name;
   final Uint8List bytes;
   final String computerId;
   final String path;
   final VoidCallback onOpen;
+  final void Function(String name, Uint8List bytes) onOpenNested;
 
   @override
   Widget build(BuildContext context) => PreviewBody(
@@ -441,6 +838,7 @@ class _Body extends StatelessWidget {
     computerId: computerId,
     path: path,
     onOpen: onOpen,
+    onOpenNested: onOpenNested,
     unsupported: ([hint]) => _Unsupported(name: name, onOpen: onOpen, hint: hint),
   );
 }

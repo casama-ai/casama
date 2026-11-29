@@ -3712,6 +3712,140 @@
         "is_routine": { "type": "boolean" }
       },
       "funnels": ["F3"]
+    },
+    {
+      "name": "file_preview_opened",
+      "by": ["client"],
+      "description": "A person opened a file in the native file previewer (FILE-PREVIEWS-PLAN §7).",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["chat", "library", "computer_files", "archive_inner"]
+        },
+        "media_kind": { "type": "string" },
+        "file_ext": { "type": "string" },
+        "size_bucket": {
+          "type": "string",
+          "values": ["<100kb", "<1mb", "<10mb", "<50mb", "50mb+"]
+        },
+        "is_chat_media": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "file_preview_rendered",
+      "by": ["client"],
+      "description": "A file preview finished rendering natively (FILE-PREVIEWS-PLAN §7).",
+      "properties": {
+        "viewer_kind": {
+          "type": "string",
+          "values": [
+            "pdf",
+            "slides",
+            "sheet",
+            "archive",
+            "code",
+            "diff",
+            "json_tree",
+            "notebook",
+            "db",
+            "mail",
+            "calendar",
+            "contact",
+            "subtitle",
+            "lottie",
+            "font",
+            "image",
+            "svg",
+            "video",
+            "audio",
+            "markdown",
+            "rendered_doc",
+            "unsupported"
+          ]
+        },
+        "file_ext": { "type": "string" },
+        "duration_ms": { "type": "number" },
+        "cache_hit": { "type": "boolean" },
+        "used_server_convert": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "file_preview_failed",
+      "by": ["client", "server"],
+      "description": "A file preview could not be rendered or converted (FILE-PREVIEWS-PLAN §7).",
+      "properties": {
+        "viewer_kind": { "type": "string" },
+        "file_ext": { "type": "string" },
+        "surface": {
+          "type": "string",
+          "values": ["chat", "library", "computer_files", "archive_inner", "server"]
+        },
+        "reason": {
+          "type": "string",
+          "values": [
+            "unsupported_type",
+            "too_large",
+            "convert_failed",
+            "timeout",
+            "corrupt_file",
+            "zip_bomb",
+            "network_error",
+            "cap_reached"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "file_preview_interacted",
+      "by": ["client"],
+      "description": "A person used a viewer control inside the file previewer (FILE-PREVIEWS-PLAN §7).",
+      "properties": {
+        "viewer_kind": { "type": "string" },
+        "action": {
+          "type": "string",
+          "values": [
+            "fullscreen",
+            "search",
+            "sheet_switch",
+            "slide_nav",
+            "notes_toggle",
+            "filmstrip_toggle",
+            "mode_toggle",
+            "archive_open_inner",
+            "toc_open",
+            "thumbnails_open",
+            "night_paper",
+            "speed_change",
+            "sort_column",
+            "table_switch"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "file_preview_action",
+      "by": ["client"],
+      "description": "A person took an output action from the file previewer (FILE-PREVIEWS-PLAN §7).",
+      "properties": {
+        "viewer_kind": { "type": "string" },
+        "file_ext": { "type": "string" },
+        "action": {
+          "type": "string",
+          "values": [
+            "save",
+            "share",
+            "open_external",
+            "copy_cell",
+            "copy_selection",
+            "use_as_bot_picture"
+          ]
+        }
+      },
+      "funnels": ["F3"]
     }
   ]
 }

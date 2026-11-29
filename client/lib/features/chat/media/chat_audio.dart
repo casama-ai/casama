@@ -16,6 +16,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../files/file_preview.dart';
 import 'media_kind.dart';
+import 'preview_analytics.dart';
 
 /// A sound in a chat: a compact player with play/pause, a scrubber and the time. The audio
 /// loads on the first tap and never plays by itself.
@@ -33,8 +34,18 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
   final _subs = <StreamSubscription<Object?>>[];
   var _loading = false;
   var _playing = false;
+  double _speed = 1.0;
+  static const _speeds = [0.75, 1.0, 1.25, 1.5, 2.0];
   Duration _position = Duration.zero;
   Duration? _duration;
+
+  void _cycleSpeed() {
+    final idx = _speeds.indexOf(_speed);
+    final next = _speeds[(idx + 1) % _speeds.length];
+    setState(() => _speed = next);
+    _player?.setSpeed(next);
+    PreviewAnalytics.interacted(viewerKind: 'audio', action: 'speed_change');
+  }
 
   AttachmentRef get _a => widget.attachment;
 
@@ -206,14 +217,34 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
                         ),
                       ),
                     ),
-                    Text(
-                      total == Duration.zero
-                          ? formatClock(_position)
-                          : '${formatClock(_position)} / ${formatClock(total)}',
-                      style: context.textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        fontFeatures: AppText.tabular,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            total == Duration.zero
+                                ? formatClock(_position)
+                                : '${formatClock(_position)} / ${formatClock(total)}',
+                            style: context.textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                              fontFeatures: AppText.tabular,
+                            ),
+                          ),
+                        ),
+                        InkWell(
+                          borderRadius: BorderRadius.circular(6),
+                          onTap: _cycleSpeed,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            child: Text(
+                              '${_speed == _speed.truncateToDouble() ? _speed.toInt() : _speed}×',
+                              style: context.textTheme.labelSmall?.copyWith(
+                                color: _speed == 1.0 ? scheme.onSurfaceVariant : scheme.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

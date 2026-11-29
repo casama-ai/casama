@@ -51,6 +51,91 @@ export const getChatMediaPoster = createRoute({
   },
 });
 
+const PreviewKind = z.enum([
+  "pdf",
+  "image",
+  "sheet",
+  "slides_meta",
+  "archive_list",
+  "archive_entry",
+  "db_tables",
+  "db_rows",
+  "email",
+  "video",
+  "audio",
+  "meta",
+]);
+
+const previewQuerySchema = z.object({
+  kind: PreviewKind,
+  sheet: z.coerce.number().int().min(0).max(200).optional(),
+  table: z.string().min(1).max(200).optional(),
+  entry: z.string().min(1).max(1000).optional(),
+  offset: z.coerce.number().int().min(0).max(1_000_000).optional(),
+  limit: z.coerce.number().int().min(1).max(2000).optional(),
+});
+
+export const getChatMediaPreview = createRoute({
+  operationId: "getChatMediaPreview",
+  method: "get",
+  path: "/v1/media/{id}/preview",
+  tags: ["chat"],
+  security,
+  summary:
+    "Cached native preview artifact (PDF, WebP, sheet JSON, slide notes, archive tree, DB rows, email, or transcoded media) for a chat/library file",
+  request: {
+    params: idParam,
+    query: previewQuerySchema,
+  },
+  responses: {
+    200: {
+      description: "Preview artifact (binary or JSON depending on kind)",
+      content: {
+        ...binary([
+          "application/pdf",
+          "image/webp",
+          "image/png",
+          "video/mp4",
+          "audio/mpeg",
+          "application/octet-stream",
+        ]),
+        "application/json": { schema: z.record(z.string(), z.unknown()) },
+      },
+    },
+    400: problemResponses[400],
+    401: e401,
+    404: e404,
+    413: problemResponses[400],
+    415: problemResponses[400],
+    422: problemResponses[400],
+  },
+});
+
+export const getChatMediaThumbnail = createRoute({
+  operationId: "getChatMediaThumbnail",
+  method: "get",
+  path: "/v1/media/{id}/thumbnail",
+  tags: ["chat"],
+  security,
+  summary:
+    "Cached 480px JPEG/WebP thumbnail (first slide/page of Office/PDF, video poster, or converted RAW/HEIC image)",
+  request: {
+    params: idParam,
+    query: z.object({
+      size: z.coerce.number().int().min(64).max(1200).optional(),
+    }),
+  },
+  responses: {
+    200: {
+      description: "Thumbnail image",
+      content: binary(["image/jpeg", "image/webp", "image/png"]),
+    },
+    401: e401,
+    404: e404,
+    415: problemResponses[400],
+  },
+});
+
 const UploadedMedia = z
   .object({
     id: z.string().openapi({ format: "uuid" }),

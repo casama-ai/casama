@@ -153,6 +153,20 @@ class ComputerThumbnail {
   final int? modifiedMs;
 }
 
+/// A server-generated cached preview artifact (FILE-PREVIEWS-PLAN §5.1).
+class FilePreviewArtifact {
+  const FilePreviewArtifact({
+    required this.bytes,
+    required this.contentType,
+    this.cacheHit = false,
+    this.truncated = false,
+  });
+  final Uint8List bytes;
+  final String contentType;
+  final bool cacheHit;
+  final bool truncated;
+}
+
 /// A message as shown in a conversation (final messages only; live text comes from run events).
 /// A file attached to a message, stored on the bot's computer ([path] is under its home folder).
 class AttachmentRef {
@@ -3574,6 +3588,19 @@ abstract class Backend {
   /// file can't be turned into one.
   Future<Uint8List?> computerFilePdf(String computerId, String path);
 
+  /// Universal cached preview artifact (PDF, WebP, sheet JSON, slide notes, archive tree,
+  /// DB rows, email, or transcoded media) for either `media:<id>` or a computer file.
+  Future<FilePreviewArtifact?> filePreview({
+    required String computerId,
+    required String path,
+    required String kind,
+    int? sheet,
+    String? table,
+    String? entry,
+    int? offset,
+    int? limit,
+  }) async => null;
+
   /// A small picture of a video's first frame, an image or a PDF's first page on the computer
   /// (D-226). Null when there is none, including whenever the computer is asleep or offline: it
   /// is never woken for this.
@@ -3587,6 +3614,10 @@ abstract class Backend {
 
   /// A chat video's poster, a JPEG still (needs [authHeaders]); 404 when the server can't make one.
   String chatMediaPosterUrl(String id);
+
+  /// Cached 480px thumbnail for chat media (Office first slide/page, PDF cover, RAW/HEIC, video).
+  String chatMediaThumbnailUrl(String id, {int size = 480}) =>
+      '${chatMediaUrl(id)}/thumbnail?size=$size';
 
   /// The current sign-in, for players and images that load straight from the API.
   Map<String, String> get authHeaders;

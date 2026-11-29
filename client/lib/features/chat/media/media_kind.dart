@@ -11,33 +11,93 @@ import '../../files/file_preview.dart';
 /// How a file shows in a chat.
 enum MediaKind { image, gif, svg, video, audio, pdf, office, other }
 
-const _office = {
+const presentationExts = {'ppt', 'pptx', 'odp', 'ppsx', 'key'};
+const spreadsheetExts = {'xlsx', 'xls', 'ods', 'csv', 'tsv', 'parquet'};
+const documentPdfExts = {
   'doc',
   'docx',
   'odt',
   'rtf',
+  'pages',
+  'epub',
+  'tex',
+  'latex',
+  'rst',
+  'adoc',
+  'org',
+  'vsdx',
+};
+const _office = {
+  ...presentationExts,
   'xls',
   'xlsx',
   'ods',
-  'ppt',
-  'pptx',
-  'odp',
+  ...documentPdfExts,
 };
+const exoticImageExts = {
+  'heic',
+  'heif',
+  'tiff',
+  'tif',
+  'psd',
+  'ico',
+  'tga',
+  'cr2',
+  'nef',
+  'arw',
+  'dng',
+  'eps',
+  'ps',
+  'ai',
+};
+const exoticVideoExts = {'mkv', 'avi', 'wmv', 'flv', 'ts'};
+const exoticAudioExts = {'aiff', 'wma', 'amr'};
+const archiveExts = {'zip', 'tar', 'tar.gz', 'tgz', 'gz', 'bz2', 'xz', '7z', 'rar'};
+const databaseExts = {'sqlite', 'sqlite3', 'db', 'duckdb'};
+const emailExts = {'eml', 'msg'};
+const diffExts = {'diff', 'patch'};
+const jsonExts = {'json', 'jsonl', 'ndjson', 'geojson'};
+const notebookExts = {'ipynb'};
+const renderedWebOrDiagramExts = {'html', 'htm', 'mmd', 'dot', 'gv'};
+const calendarExts = {'ics'};
+const contactExts = {'vcf'};
+const subtitleExts = {'srt', 'vtt'};
+const fontExts = {'ttf', 'otf'};
+const lottieExts = {'lottie'};
 
-String _extOf(String name) =>
-    name.contains('.') ? name.split('.').last.toLowerCase() : '';
+/// Normalized lowercase extension (supports `.tar.gz`).
+String fileExtOf(String name) {
+  final base = name.split('/').last.toLowerCase();
+  if (base.endsWith('.tar.gz')) return 'tar.gz';
+  final dot = base.lastIndexOf('.');
+  return dot > 0 ? base.substring(dot + 1) : '';
+}
+
+bool get _applePlatform => !kIsWeb && (Platform.isIOS || Platform.isMacOS);
+
+/// Whether an image extension needs server transcoding to WebP/PNG on this platform.
+bool needsServerImageConvert(String ext) {
+  if (ext == 'heic' || ext == 'heif') return !_applePlatform;
+  return exoticImageExts.contains(ext);
+}
 
 /// What kind of media a file is, from its MIME type when it says, else its name.
 MediaKind mediaKindOf(String name, [String mime = '']) {
-  final ext = _extOf(name);
+  final ext = fileExtOf(name);
   final m = mime.isEmpty || mime == 'application/octet-stream'
       ? mimeFor(name)
       : mime;
   if (m == 'image/svg+xml' || ext == 'svg') return MediaKind.svg;
   if (m == 'image/gif' || ext == 'gif') return MediaKind.gif;
-  if (m.startsWith('image/')) return MediaKind.image;
-  if (m.startsWith('video/')) return MediaKind.video;
-  if (m.startsWith('audio/')) return MediaKind.audio;
+  if (m.startsWith('image/') || exoticImageExts.contains(ext)) {
+    return MediaKind.image;
+  }
+  if (m.startsWith('video/') || exoticVideoExts.contains(ext)) {
+    return MediaKind.video;
+  }
+  if (m.startsWith('audio/') || exoticAudioExts.contains(ext)) {
+    return MediaKind.audio;
+  }
   if (m == 'application/pdf' || ext == 'pdf') return MediaKind.pdf;
   if (_office.contains(ext)) return MediaKind.office;
   return MediaKind.other;
@@ -85,6 +145,15 @@ String formatClock(Duration d) {
   final m = d.inMinutes.remainder(60);
   final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
   return h > 0 ? '$h:${m.toString().padLeft(2, '0')}:$s' : '$m:$s';
+}
+
+/// True when focus is currently inside a text field, so bare-key shortcuts
+/// (`F`, `T`, `N`, `Space`, arrows) never hijack typing in search or input bars.
+bool get isEditingText {
+  final ctx = FocusManager.instance.primaryFocus?.context;
+  if (ctx == null) return false;
+  if (ctx.widget is EditableText) return true;
+  return ctx.findAncestorWidgetOfExactType<EditableText>() != null;
 }
 
 /// Every attachment's tappable root carries this key (tests tap it).

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show DeviceGestureSettings, kTouchSlop;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -12,6 +13,7 @@ import '../../../theme/app_tokens.dart';
 import '../../files/file_preview.dart';
 import 'computer_thumbnail.dart';
 import 'media_kind.dart';
+import 'preview_analytics.dart';
 import '../../../ui/decode_size.dart';
 
 /// A PDF in a chat: its first page as a thumbnail over its name and page count; a tap opens
@@ -201,31 +203,553 @@ class _PageCount extends StatelessWidget {
   );
 }
 
-/// A whole PDF to read: pages one under another, zoomable.
-class PdfPages extends StatelessWidget {
+/// Pro PDF & Document Reader (FILE-PREVIEWS-PLAN §4.3):
+/// search (Cmd+F), text selection & copy, outline/TOC drawer, page thumbnail grid,
+/// floating page/zoom pill, go-to-page jump, and Night Paper reading mode.
+class PdfPages extends StatefulWidget {
   const PdfPages({super.key, required this.bytes, required this.name});
   final Uint8List bytes;
   final String name;
 
   @override
+  State<PdfPages> createState() => _PdfPagesState();
+}
+
+class _PdfPagesState extends State<PdfPages> {
+  final _controller = PdfViewerController();
+  PdfTextSearcher? _searcher;
+  final _searchCtrl = TextEditingController();
+  final _searchFocus = FocusNode();
+
+  int _pageNumber = 1;
+  int _pageCount = 0;
+  double _zoom = 1.0;
+  bool _showSearch = false;
+  bool _showToc = false;
+  bool _showThumbs = false;
+  bool _nightPaper = false;
+  List<PdfOutlineNode> _outline = const [];
+  PdfDocument? _document;
+
+  @override
+  void dispose() {
+    _searcher?.dispose();
+    _searchCtrl.dispose();
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  void _initSearcher() {
+    _searcher ??= PdfTextSearcher(_controller)..addListener(_onSearchChanged);
+  }
+
+  void _onSearchChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _toggleSearch() {
+    setState(() {
+      _showSearch = !_showSearch;
+      if (_showSearch) {
+        _initSearcher();
+        WidgetsBinding.instance.addPostFrameCallback((_) => _searchFocus.requestFocus());
+        PreviewAnalytics.interacted(viewerKind: 'pdf', action: 'search');
+      } else {
+        _searchCtrl.clear();
+        _searcher?.resetTextSearch();
+      }
+    });
+  }
+
+  Future<void> _jumpToPageDialog() async {
+    if (_pageCount <= 1) return;
+    final ctrl = TextEditingController(text: '$_pageNumber');
+    final target = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Go to page'),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(hintText: '1 – $_pageCount'),
+          onSubmitted: (v) => Navigator.of(ctx).pop(int.tryParse(v.trim())),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(int.tryParse(ctrl.text.trim())),
+            child: const Text('Go'),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (target != null && target >= 1 && target <= _pageCount && _controller.isReady) {
+      await _controller.goToPage(pageNumber: target);
+    }
+  }
+
+  void _zoomBy(double factor) {
+    if (!_controller.isReady) return;
+    final next = (_controller.currentZoom * factor).clamp(0.5, 5.0);
+    _controller.setZoom(_controller.centerPosition, next);
+    setState(() => _zoom = next);
+  }
+
+  void _resetZoom() {
+    if (!_controller.isReady) return;
+    _controller.setZoom(_controller.centerPosition, 1.0);
+    setState(() => _zoom = 1.0);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // In a phone's tall sheet, the sheet's pull-to-close drag claims a vertical drag once it
-    // passes the touch slop, while the viewer's pan (a scale gesture) waits for twice that, so
-    // the pages never scrolled. A smaller slop here lets the viewer's pan win first; the sheet
-    // still closes from its top bar or X.
     final view = MediaQuery.of(context);
     final slop = view.gestureSettings.touchSlop ?? kTouchSlop;
-    return MediaQuery(
+    final scheme = context.colorScheme;
+    final isWide = MediaQuery.sizeOf(context).width >= 720;
+
+    Widget viewer = MediaQuery(
       data: view.copyWith(
         gestureSettings: DeviceGestureSettings(touchSlop: slop / 3),
       ),
       child: PdfViewer.data(
-        bytes,
-        sourceName: name,
+        widget.bytes,
+        sourceName: widget.name,
+        controller: _controller,
         params: PdfViewerParams(
-          backgroundColor: skeletonColors(context).bone,
+          backgroundColor: _nightPaper ? const Color(0xFF1A1917) : skeletonColors(context).bone,
           margin: 12,
+          textSelectionParams: const PdfTextSelectionParams(),
+          onViewerReady: (document, controller) async {
+            _document = document;
+            final outline = await document.loadOutline().catchError((_) => <PdfOutlineNode>[]);
+            if (mounted) {
+              setState(() {
+                _pageCount = document.pages.length;
+                _pageNumber = controller.pageNumber ?? 1;
+                _outline = outline;
+              });
+            }
+          },
+          onPageChanged: (page) {
+            if (page != null && mounted) setState(() => _pageNumber = page);
+          },
+          pagePaintCallbacks: [
+            if (_searcher != null) _searcher!.pageTextMatchPaintCallback,
+          ],
         ),
+      ),
+    );
+
+    if (_nightPaper) {
+      // Gentle warm-dim invert filter for comfortable dark reading.
+      viewer = ColorFiltered(
+        colorFilter: const ColorFilter.matrix(<double>[
+          -0.88, 0, 0, 0, 232,
+          0, -0.88, 0, 0, 224,
+          0, 0, -0.84, 0, 206,
+          0, 0, 0, 1, 0,
+        ]),
+        child: viewer,
+      );
+    }
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyF, meta: true): _toggleSearch,
+        const SingleActivator(LogicalKeyboardKey.keyF, control: true): _toggleSearch,
+        const SingleActivator(LogicalKeyboardKey.equal, meta: true): () => _zoomBy(1.25),
+        const SingleActivator(LogicalKeyboardKey.minus, meta: true): () => _zoomBy(0.8),
+        const SingleActivator(LogicalKeyboardKey.digit0, meta: true): _resetZoom,
+        const SingleActivator(LogicalKeyboardKey.keyT): () {
+          if (isEditingText) return;
+          if (_outline.isNotEmpty) {
+            setState(() {
+              _showToc = !_showToc;
+              _showThumbs = false;
+            });
+            PreviewAnalytics.interacted(viewerKind: 'pdf', action: 'toc_open');
+          } else {
+            setState(() => _showThumbs = !_showThumbs);
+            PreviewAnalytics.interacted(viewerKind: 'pdf', action: 'thumbnails_open');
+          }
+        },
+      },
+      child: Focus(
+        autofocus: false,
+        child: Stack(
+          children: [
+            Row(
+              children: [
+                if (_showToc && _outline.isNotEmpty)
+                  SizedBox(
+                    width: isWide ? 240 : 200,
+                    child: _PdfOutlinePanel(
+                      nodes: _outline,
+                      onSelect: (dest) async {
+                        if (dest != null && _controller.isReady) {
+                          await _controller.goToDest(dest);
+                        }
+                        if (!isWide && mounted) setState(() => _showToc = false);
+                      },
+                      onClose: () => setState(() => _showToc = false),
+                    ),
+                  ),
+                Expanded(
+                  child: _showThumbs && _document != null
+                      ? _PdfThumbnailsGrid(
+                          document: _document!,
+                          currentPage: _pageNumber,
+                          onSelectPage: (p) async {
+                            setState(() => _showThumbs = false);
+                            if (_controller.isReady) {
+                              await _controller.goToPage(pageNumber: p);
+                            }
+                          },
+                        )
+                      : viewer,
+                ),
+              ],
+            ),
+            // Floating search bar
+            if (_showSearch)
+              Positioned(
+                top: 10,
+                right: 12,
+                left: isWide ? null : 12,
+                child: Material(
+                  elevation: 4,
+                  color: scheme.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    side: BorderSide(color: context.appColors.hairline),
+                  ),
+                  child: SizedBox(
+                    width: isWide ? 340 : null,
+                    height: 40,
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 12),
+                        Icon(LucideIcons.search, size: 16, color: scheme.onSurfaceVariant),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: TextField(
+                            controller: _searchCtrl,
+                            focusNode: _searchFocus,
+                            style: context.textTheme.bodySmall,
+                            decoration: const InputDecoration(
+                              hintText: 'Find in document…',
+                              border: InputBorder.none,
+                              isDense: true,
+                            ),
+                            onChanged: (q) => _searcher?.startTextSearch(q, caseInsensitive: true),
+                            onSubmitted: (_) => _searcher?.goToNextMatch(),
+                          ),
+                        ),
+                        if (_searcher != null && _searchCtrl.text.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Text(
+                              _searcher!.matches.isEmpty
+                                  ? '0'
+                                  : '${(_searcher!.currentIndex ?? 0) + 1}/${_searcher!.matches.length}',
+                              style: context.textTheme.labelSmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          iconSize: 16,
+                          tooltip: 'Previous match',
+                          onPressed: () => _searcher?.goToPrevMatch(),
+                          icon: const Icon(LucideIcons.chevronUp),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          iconSize: 16,
+                          tooltip: 'Next match',
+                          onPressed: () => _searcher?.goToNextMatch(),
+                          icon: const Icon(LucideIcons.chevronDown),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          iconSize: 16,
+                          tooltip: 'Close search',
+                          onPressed: _toggleSearch,
+                          icon: const Icon(LucideIcons.x),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            // Floating bottom control pill
+            if (_pageCount > 0)
+              Positioned(
+                bottom: 14,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: Material(
+                    elevation: 3,
+                    color: scheme.surface.withValues(alpha: 0.94),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      side: BorderSide(color: context.appColors.hairline),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            InkWell(
+                              borderRadius: BorderRadius.circular(AppRadius.pill),
+                              onTap: _jumpToPageDialog,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                child: Text(
+                                  '$_pageNumber / $_pageCount',
+                                  style: context.textTheme.labelMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (_outline.isNotEmpty)
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                iconSize: 17,
+                                tooltip: 'Table of contents (T)',
+                                color: _showToc ? scheme.primary : null,
+                                onPressed: () {
+                                  setState(() {
+                                    _showToc = !_showToc;
+                                    if (_showToc) _showThumbs = false;
+                                  });
+                                  PreviewAnalytics.interacted(viewerKind: 'pdf', action: 'toc_open');
+                                },
+                                icon: const Icon(LucideIcons.listTree),
+                              ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              iconSize: 17,
+                              tooltip: 'Page thumbnails',
+                              color: _showThumbs ? scheme.primary : null,
+                              onPressed: () {
+                                setState(() {
+                                  _showThumbs = !_showThumbs;
+                                  if (_showThumbs) _showToc = false;
+                                });
+                                PreviewAnalytics.interacted(
+                                  viewerKind: 'pdf',
+                                  action: 'thumbnails_open',
+                                );
+                              },
+                              icon: const Icon(LucideIcons.layoutGrid),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              iconSize: 17,
+                              tooltip: 'Search (⌘F)',
+                              color: _showSearch ? scheme.primary : null,
+                              onPressed: _toggleSearch,
+                              icon: const Icon(LucideIcons.search),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              iconSize: 17,
+                              tooltip: 'Zoom out',
+                              onPressed: () => _zoomBy(0.8),
+                              icon: const Icon(LucideIcons.zoomOut),
+                            ),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                minimumSize: const Size(44, 32),
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                              ),
+                              onPressed: _resetZoom,
+                              child: Text(
+                                '${(_zoom * 100).round()}%',
+                                style: context.textTheme.labelSmall,
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              iconSize: 17,
+                              tooltip: 'Zoom in',
+                              onPressed: () => _zoomBy(1.25),
+                              icon: const Icon(LucideIcons.zoomIn),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              iconSize: 17,
+                              tooltip: 'Night paper mode',
+                              color: _nightPaper ? scheme.primary : null,
+                              onPressed: () {
+                                setState(() => _nightPaper = !_nightPaper);
+                                PreviewAnalytics.interacted(
+                                  viewerKind: 'pdf',
+                                  action: 'night_paper',
+                                );
+                              },
+                              icon: Icon(_nightPaper ? LucideIcons.sun : LucideIcons.moon),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PdfOutlinePanel extends StatelessWidget {
+  const _PdfOutlinePanel({
+    required this.nodes,
+    required this.onSelect,
+    required this.onClose,
+  });
+  final List<PdfOutlineNode> nodes;
+  final ValueChanged<PdfDest?> onSelect;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final flat = <(PdfOutlineNode, int)>[];
+    void walk(List<PdfOutlineNode> list, int depth) {
+      for (final n in list) {
+        flat.add((n, depth));
+        if (n.children.isNotEmpty) walk(n.children, depth + 1);
+      }
+    }
+    walk(nodes, 0);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        border: Border(right: BorderSide(color: context.appColors.hairline)),
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Contents',
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 16,
+                  onPressed: onClose,
+                  icon: const Icon(LucideIcons.x),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: ListView.builder(
+              itemCount: flat.length,
+              itemBuilder: (context, index) {
+                final (node, depth) = flat[index];
+                return InkWell(
+                  onTap: () => onSelect(node.dest),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(12.0 + depth * 12.0, 8, 12, 8),
+                    child: Text(
+                      node.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.bodySmall,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PdfThumbnailsGrid extends StatelessWidget {
+  const _PdfThumbnailsGrid({
+    required this.document,
+    required this.currentPage,
+    required this.onSelectPage,
+  });
+  final PdfDocument document;
+  final int currentPage;
+  final ValueChanged<int> onSelectPage;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return ColoredBox(
+      color: scheme.surfaceContainerLowest,
+      child: GridView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 72),
+        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 170,
+          mainAxisSpacing: 14,
+          crossAxisSpacing: 14,
+          childAspectRatio: 0.72,
+        ),
+        itemCount: document.pages.length,
+        itemBuilder: (context, index) {
+          final pageNum = index + 1;
+          final active = pageNum == currentPage;
+          return InkWell(
+            borderRadius: BorderRadius.circular(AppRadius.row),
+            onTap: () => onSelectPage(pageNum),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(AppRadius.row),
+                      border: Border.all(
+                        color: active ? scheme.primary : context.appColors.hairline,
+                        width: active ? 2.5 : 1,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: PdfPageView(
+                      document: document,
+                      pageNumber: pageNum,
+                      maximumDpi: 72,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '$pageNum',
+                  style: context.textTheme.labelSmall?.copyWith(
+                    color: active ? scheme.primary : scheme.onSurfaceVariant,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
