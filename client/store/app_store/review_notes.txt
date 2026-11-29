@@ -1,61 +1,50 @@
-Casama is an app for AI assistants ("bots"). Bots run on Casama's servers and their own cloud computers.
+Casama is an app for AI assistants ("bots") running on Casama's servers and cloud computers.
 
-SIGN IN WITH THE DEMO ACCOUNT
-1. Tap "Continue with Email", then "Use a Password Instead".
-2. Enter the demo email and password, tap "Sign in". No code or two-step sign-in.
-3. Agree that chats go to AI providers: "Agree and Continue".
-To try registration (invite-only), use invite code REVIEW-XXXXXX.
-The workspace is on the Free plan with Pro limits and $50 of credits; nothing needs buying.
+SIGN IN (DEMO ACCOUNT)
+1. Tap "Continue with Email" > "Use a Password Instead".
+2. Enter demo email & password, tap "Sign in" (no 2FA).
+3. Tap "Agree and Continue" on the AI providers screen.
+Invite-only registration code: REVIEW-XXXXXX. Workspace has Pro limits and $50 credits (nothing needs buying).
 
 WHAT TO TRY
-- Chat: open the bot "Casama", ask "Compare three Italian restaurants in Lisbon in a table."
-- Its computer: tap the monitor icon in the chat header > "Open Live View". "Take Control" asks for Face ID or passcode and pauses the bot.
-- Approvals: sending, booking, paying or deleting asks first (Allow / Not Now).
-- Calls: the phone icon in a chat starts a voice call.
-- Routines: chat title > Bot profile > Routines ("Morning brief").
+- Chat: open "Casama", ask "Compare three Italian restaurants in Lisbon in a table."
+- Computer: monitor icon > "Open Live View". "Take Control" asks Face ID/passcode and pauses the bot.
+- Approvals: sending, booking, paying, or deleting asks first (Allow / Not Now).
+- Calls & Routines: phone icon starts a voice call; chat title > Bot profile > Routines ("Morning brief").
 - Group chats: Chats > Group chats.
-- Community: Settings > Help & support > Community (GitHub, Discord, ideas, status). After a week, one sheet asks for a GitHub star; no reward.
+- Community: Settings > Help & support > Community. One-time GitHub star sheet after a week; no reward.
 
-IN-APP BROWSER (new)
-A WKWebView browser a bot uses on this iPhone while you watch.
-1. In the "Casama" chat send: "Open example.com on my phone and tell me the heading."
-2. A live card appears; tap it for the full browser with Stop and Take Over.
-3. If a site needs sign-in or blocks the bot's computer, a card asks where to open it: "On this phone" or the bot's computer, with "Remember for this site".
-- Works only while that chat is on screen; leaving stops it. Touching the page pauses the bot.
-- Sending, posting, deleting or signing in asks first; purchases and password changes are left to the user. Password, card and code fields are never read.
-- Banking, health, password manager and ID sites are off by default.
-- Its cookies stay in a separate store on the device, never uploaded. Page text the bot reads goes to our server and the AI model, as disclosed on the AI providers screen.
-- Settings > Device connections > Browser on This Phone limits bots or turns it off.
+IN-APP BROWSER
+WKWebView browser a bot uses on this iPhone while you watch. Open from the chat header browser button, or send "Open example.com on my phone and tell me the heading." Tap the live card for Stop / Take Over. Leaving the chat shows a reminder and Live Activity countdown; touching pauses the bot. Risky steps ask first; purchases/password changes stay with the user; password/card/code fields are never read. Banking/health/password/ID sites are off by default; cookies stay on-device. Settings > Device connections > Browser on This Phone limits bots, sets "Always this device", or turns it off.
 
 AI PROVIDERS (5.1.2(i))
-Before anything is sent, a full-screen step names who gets what people share: OpenRouter and the model makers behind it (DeepSeek, Google, OpenAI), Google Gemini for calls, Parallel/Serper/DeepSeek for search. Withdraw in Settings > Privacy > AI providers.
+Full-screen consent before anything is sent naming OpenRouter (DeepSeek, Google, OpenAI), Google Gemini (calls), Parallel/Serper/DeepSeek (search). Withdraw in Settings > Privacy > AI providers.
+
+APP TRACKING TRANSPARENCY
+Shown once after first-run screens. Only after Allow does Meta's SDK run and our server report ad sign-ups/purchases. Without Allow nothing goes to Meta, and nothing depends on it. Settings > Privacy > Allow Tracking.
 
 APPLE HEALTH
-Settings > Device connections > Health uses Apple's Health sheet, read-only. Daily summaries go to bots you allow; raw samples stay on the phone. Never used for ads.
+Settings > Device connections > Health (read-only Apple Health sheet). Daily summaries go to bots you allow; raw samples stay on-device. Never used for ads.
+
+ALSO IN BUILD 122
+- 13 languages (en, de, es, fr, id, it, ja, ko, pt-BR, tr, vi, zh-Hans, zh-Hant).
+- Age range (iOS 26 Declared Age Range sheet): teen range hides cloud computers; declining changes nothing.
+- Alarms (AlarmKit) & Home (HomeKit): opt-in in Settings > Device connections; Home changes ask first.
+- Siri & Shortcuts ("Ask Casama"), Focus filters, notification replies, Handoff, Apple Watch app.
+- Invite sheet: one-time sheet offers to share an invite; unlocks nothing.
+- Self-hosted servers: optional Casama Cloud models use IAP, with Casama Cloud account sign-out & delete in Settings.
 
 EXTERNAL SERVICES
-OpenRouter, Google Gemini Live, RevenueCat, Sign in with Apple, Google Sign-In, Composio, Firebase, PostHog (off in Settings > Privacy), ZeptoMail.
+OpenRouter, Google Gemini Live, OpenAI (STT), Meta (ad measurement only after Allow), RevenueCat, Sign in with Apple, Google Sign-In, Composio, Firebase, PostHog (off in Settings > Privacy), ZeptoMail.
 
-PURCHASES
-Plus, Pro and Max (weekly, monthly or yearly) are auto-renewing subscriptions; credit packs are consumables, in Settings > Billing. Pro has a 1-week free trial for eligible new subscribers. The prices are intended (confirmed in our reply).
+PURCHASES & REGIONS
+Plus, Pro, Max (weekly/monthly/yearly) auto-renewing subscriptions; credit packs are consumables (Settings > Billing). Prices intended (confirmed in reply). US storefront only: web checkout next to IAP and domain buying (Settings > Domains). Elsewhere: IAP only. Not available in China mainland.
 
-REGIONAL DIFFERENCES
-US storefront only: web checkout next to in-app purchase, and domain buying (Settings > Domains). Elsewhere: in-app purchase only. Not available in China mainland.
-
-REMOTE SETTINGS
-Server flags can turn off bot email, the welcome film, domain buying, the rating prompt, the star ask and the in-app browser. They only hide features.
-
-ACCOUNT DELETION
-Settings > Privacy > Danger Zone > Delete My Account. Please don't delete the demo account.
-
-USER CONTENT
-Long-press a reply > "Report reply". People, bots and shared pages can be reported; people can be blocked. Reports go to abuse@casama.ai
-
-SIRI
-Say "Ask Casama" or use Shortcuts (Ask a bot, Run a routine, What needs me). Signed in as the demo account, Siri reads the bot's reply.
+REMOTE SETTINGS, DELETION & SAFETY
+Server flags only hide features (bot email, welcome film, domains, rating/star prompts, in-app browser). Delete account: Settings > Privacy > Danger Zone > Delete My Account (please don't delete demo account). Long-press reply > "Report reply"; report/block users (abuse@casama.ai).
 
 PERMISSIONS
-Microphone: dictation and calls, only when started. Calendar, contacts and location reach a bot only if turned on in Settings.
+Microphone (dictation/calls only when started). Calendar, contacts, location, alarms, Home reach bots only if enabled in Settings.
 
-The attached recording shows registration, permissions, chat, report and block.
+Attached recording shows registration, permissions, chat, report, block.
 Contact: support@casama.ai
