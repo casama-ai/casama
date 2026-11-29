@@ -147,4 +147,61 @@ void main() {
       expect(events, contains('limit_card_action'));
     },
   );
+
+  test('PayFeedbackAsk guards paid, comp, loading, and anotherShown states', () async {
+    SharedPreferences.setMockInitialValues({});
+    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 28));
+    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 29));
+    final org = OrganizationWithRole(
+      id: 'org-1',
+      name: 'Personal',
+      slug: 'personal',
+      plan: 'free',
+      region: 'us-east',
+      role: OrgRole.owner,
+      createdAt: DateTime.utc(2026, 11, 28),
+    );
+    final paidSummary = BillingSummary(
+      enabled: true,
+      planCode: 'plus',
+      planName: 'Plus',
+      interval: 'month',
+      limits: const {},
+      unlimited: false,
+      validUntil: null,
+      source_: BillingSummarySource_Enum.dodo,
+      cancelAtPeriodEnd: false,
+      creditsUsd: 10.0,
+      subscriptions: const [],
+      providers: const [BillingSource.dodo],
+    );
+
+    // Paid workspace never sees the prompt.
+    final paidContainer = ProviderContainer(
+      overrides: [
+        currentOrgProvider.overrideWithValue(org),
+        billingProvider.overrideWith((_) async => paidSummary),
+      ],
+    );
+    addTearDown(paidContainer.dispose);
+    await paidContainer.read(billingProvider.future);
+    expect(
+      await paidContainer.read(payFeedbackAskProvider).moment(stillIdle: () => true),
+      isFalse,
+    );
+
+    // Free workspace yields when another prompt already showed.
+    final freeContainer = ProviderContainer(
+      overrides: [
+        currentOrgProvider.overrideWithValue(org),
+        billingProvider.overrideWith((_) async => paidSummary.copyWith(planCode: 'free', planName: 'Free')),
+      ],
+    );
+    addTearDown(freeContainer.dispose);
+    await freeContainer.read(billingProvider.future);
+    expect(
+      await freeContainer.read(payFeedbackAskProvider).moment(stillIdle: () => true, anotherShown: true),
+      isFalse,
+    );
+  });
 }

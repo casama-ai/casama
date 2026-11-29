@@ -67,6 +67,10 @@ RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o 
     && ln -sf /usr/bin/fdfind /usr/local/bin/fd \
     && pip3 install --break-system-packages --no-cache-dir \
       pillow-heif icalendar vobject qrcode segno matplotlib beautifulsoup4 requests python-pptx python-docx \
+      numpy scipy onnxruntime rembg \
+    && mkdir -p /opt/u2net \
+    && U2NET_HOME=/opt/u2net python3 -c "from rembg import new_session; new_session('u2netp')" \
+    && chmod -R a+rX /opt/u2net \
     && curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh \
     && uv --version
 
@@ -86,6 +90,7 @@ ENV HOME=/home/casama \
     AGENT_BROWSER_NO_VERSION_CHECK=1 \
     AGENT_BROWSER_ARGS=--disk-cache-size=67108864 \
     PIP_USER=1 \
+    U2NET_HOME=/opt/u2net \
     UV_LINK_MODE=copy \
     NPM_CONFIG_PREFIX=/home/casama/.npm-global \
     PATH=/home/casama/.npm-global/bin:/home/casama/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

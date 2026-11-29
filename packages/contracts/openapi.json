@@ -19583,7 +19583,8 @@
             "enum": [
               "paywall_view",
               "paywall_plan_select",
-              "purchase_started"
+              "purchase_started",
+              "connection_failed"
             ]
           },
           "org_id": {

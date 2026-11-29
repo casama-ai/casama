@@ -7,7 +7,7 @@ description: Use when the person shares phone photos or scans of paper (receipts
 
 **Use file tools first (no computer needed):**
 - Single photo/receipt/screenshot text: call `media.image.look` on the `media:<id>` and read it directly.
-- Scanned PDF or images → searchable PDF + text: call `documents.ocr` (or combine photos into a PDF with `documents.pdf` first, then `documents.ocr`).
+- Scanned PDF or images → searchable PDF + text: call `documents.ocr` (`mode: "fast"` for Tesseract searchable PDF, or `mode: "accurate"` for handwriting/messy receipts); combine photos into a PDF with `documents.pdf` (`action: "combine"`) first, or extract tables with `documents.pdf` (`action: "extract_tables"`, `export_format: "xlsx"`).
 
 Fall back to the computer shell tools below only for custom image deskewing/cleanup before OCR: ImageMagick, heif-convert, ocrmypdf, Tesseract (English, Spanish, French, German, Portuguese, Italian, Japanese, Chinese and Korean), and qpdf. Don't install anything.
 

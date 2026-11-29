@@ -5,7 +5,11 @@ description: Use when the person shares photos to convert, resize, compress, rot
 
 # Convert photos
 
-**Use `media.image.edit` first (no computer needed):** pass the `media:<id>` or `library:<id>` to crop, resize, rotate, flip, convert (PNG, JPEG, WebP, HEIC/TIFF), set quality or a target file size (`max_bytes`), and strip metadata automatically.
+**Use file tools first (no computer needed):**
+- **Resize, crop, rotate, flip, convert (PNG/JPEG/WebP/HEIC/TIFF), compress (`max_bytes`), strip metadata:** `media.image.edit`
+- **Redact/blur regions, annotate, watermark, overlay logo, pad aspect ratio, adjust tone, or make multi-image collages/contact sheets:** `media.image.compose`
+- **Remove background (transparent PNG):** `media.image.remove_bg`
+- **Inspect EXIF/camera metadata:** `media.probe` (`mode: "exif"`)
 
 Fall back to the computer shell tools below only for batch renaming by EXIF date or contact sheets/collages: heif-convert, ImageMagick (`convert`, `mogrify`, `identify`), cwebp, exiftool and Python Pillow with pillow-heif. Don't install anything.
 

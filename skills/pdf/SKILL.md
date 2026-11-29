@@ -12,12 +12,14 @@ Adapted for Casama from anthropics/skills@2c5958ec (Apache-2.0). LibreOffice, Po
 
 For chat attachments (`media:<id>`) and Library files (`library:<id>`), prefer the built-in server file tools before waking a computer:
 - **Read text:** `documents.read`
-- **Merge, split, keep, reorder, drop, rotate, fill forms, stamp text/signature/watermark/page numbers, or render pages to images:** `documents.pdf`
-- **Make a PDF from Markdown:** `documents.make`
+- **Merge, split, keep, reorder, drop, rotate, inspect/fill forms, stamp text/signature/watermark/page numbers, encrypt/decrypt, extract tables (with CSV/XLSX/JSON export), extract embedded images, or render pages to images:** `documents.pdf`
+- **Make a plain PDF from Markdown:** `documents.make`; **branded/styled HTML+CSS PDF:** `documents.render`
+- **Compare two PDFs (with optional redlined PDF):** `documents.diff`
 - **Convert Word/Excel/PowerPoint/HTML to PDF:** `documents.convert`
 - **Shrink, repair, or linearize a PDF:** `documents.compress`
 - **OCR a scanned PDF:** `documents.ocr`
 - **Permanently redact regions:** `documents.redact`
+- **Custom pypdf/pdfplumber/reportlab Python scripts** without waking a computer: `code.run`
 
 Fall back to the computer shell tools below only when working on files already on an awake computer or doing custom layout/scripting that file tools don't cover.
 

@@ -111,7 +111,9 @@ paywallView(r'paywall_view'),
 @JsonValue(r'paywall_plan_select')
 paywallPlanSelect(r'paywall_plan_select'),
 @JsonValue(r'purchase_started')
-purchaseStarted(r'purchase_started');
+purchaseStarted(r'purchase_started'),
+@JsonValue(r'connection_failed')
+connectionFailed(r'connection_failed');
 
 const RecordFunnelEventRequestEventEnum(this.value);
 

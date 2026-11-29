@@ -45,6 +45,14 @@ Future<void> openOutOfCredits(BuildContext context, {String source = 'credits_de
     return;
   }
   unawaited(Analytics.capture('paywall_view', properties: {'source': source, 'paywall_kind': 'credits'}));
+  unawaited(
+    container.read(backendProvider).recordFunnelEvent(
+      event: RecordFunnelEventRequestEventEnum.paywallView,
+      orgId: container.read(currentOrgProvider)?.id,
+      source: source,
+      detail: 'credits',
+    ),
+  );
   await showAdaptiveSheet<void>(context: context, builder: (_) => OutOfCreditsSheet(source: source));
 }
 
@@ -79,6 +87,14 @@ class _OutOfCreditsSheetState extends ConsumerState<OutOfCreditsSheet> {
         properties: {'store': ref.read(storeProvider).source ?? 'store', 'kind': 'credit_pack', 'product_id': p.id, 'source': widget.source},
       ),
     );
+    unawaited(
+      ref.read(backendProvider).recordFunnelEvent(
+        event: RecordFunnelEventRequestEventEnum.purchaseStarted,
+        orgId: orgId,
+        source: widget.source,
+        detail: p.id,
+      ),
+    );
     // Stays open: it closes once the server has added the credits, and says so if the store
     // didn't go through.
     await ref.read(storeProvider).buy(p, orgId: orgId, consumable: true);
@@ -87,6 +103,14 @@ class _OutOfCreditsSheetState extends ConsumerState<OutOfCreditsSheet> {
   void _buyWeb(String code, String orgId) => _run(() async {
     unawaited(
       Analytics.capture('purchase_started', properties: {'store': 'dodo', 'kind': 'credit_pack', 'product_id': code, 'source': widget.source}),
+    );
+    unawaited(
+      ref.read(backendProvider).recordFunnelEvent(
+        event: RecordFunnelEventRequestEventEnum.purchaseStarted,
+        orgId: orgId,
+        source: widget.source,
+        detail: code,
+      ),
     );
     final url = await ref.read(backendProvider).checkoutUrl(orgId, packCode: code);
     if (url != null) await ref.read(openUrlProvider)(url);

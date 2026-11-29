@@ -15839,7 +15839,7 @@ export interface components {
         };
         RecordFunnelEventRequest: {
             /** @enum {string} */
-            event: "paywall_view" | "paywall_plan_select" | "purchase_started";
+            event: "paywall_view" | "paywall_plan_select" | "purchase_started" | "connection_failed";
             /** Format: uuid */
             org_id?: string;
             source?: string;

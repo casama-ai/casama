@@ -150,7 +150,15 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       unawaited(
         Analytics.capture(
           'purchase_started',
-          properties: {'store': 'dodo', 'kind': 'subscription', 'product_id': plan},
+          properties: {'store': 'dodo', 'kind': 'subscription', 'product_id': plan, 'source': 'settings'},
+        ),
+      );
+      unawaited(
+        ref.read(backendProvider).recordFunnelEvent(
+          event: RecordFunnelEventRequestEventEnum.purchaseStarted,
+          orgId: _orgId,
+          source: 'settings',
+          detail: plan,
         ),
       );
       if (outcome == PlanChangeOutcome.changed) {
@@ -162,7 +170,15 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     unawaited(
       Analytics.capture(
         'purchase_started',
-        properties: {'store': 'dodo', 'kind': pack != null ? 'credit_pack' : 'subscription', 'product_id': plan ?? pack},
+        properties: {'store': 'dodo', 'kind': pack != null ? 'credit_pack' : 'subscription', 'product_id': plan ?? pack, 'source': 'settings'},
+      ),
+    );
+    unawaited(
+      ref.read(backendProvider).recordFunnelEvent(
+        event: RecordFunnelEventRequestEventEnum.purchaseStarted,
+        orgId: _orgId,
+        source: 'settings',
+        detail: plan ?? pack,
       ),
     );
     final url = await ref.read(backendProvider).checkoutUrl(_orgId, planCode: plan, packCode: pack);
@@ -179,7 +195,15 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     unawaited(
       Analytics.capture(
         'purchase_started',
-        properties: {'store': ref.read(storeProvider).source ?? 'store', 'kind': pack ? 'credit_pack' : 'subscription', 'product_id': p.id},
+        properties: {'store': ref.read(storeProvider).source ?? 'store', 'kind': pack ? 'credit_pack' : 'subscription', 'product_id': p.id, 'source': 'settings'},
+      ),
+    );
+    unawaited(
+      ref.read(backendProvider).recordFunnelEvent(
+        event: RecordFunnelEventRequestEventEnum.purchaseStarted,
+        orgId: _orgId,
+        source: 'settings',
+        detail: p.id,
       ),
     );
     return ref.read(storeProvider).buy(p, orgId: _orgId, consumable: pack);

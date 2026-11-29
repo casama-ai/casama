@@ -129,4 +129,5 @@ const _$RecordFunnelEventRequestEventEnumEnumMap = {
   RecordFunnelEventRequestEventEnum.paywallView: 'paywall_view',
   RecordFunnelEventRequestEventEnum.paywallPlanSelect: 'paywall_plan_select',
   RecordFunnelEventRequestEventEnum.purchaseStarted: 'purchase_started',
+  RecordFunnelEventRequestEventEnum.connectionFailed: 'connection_failed',
 };

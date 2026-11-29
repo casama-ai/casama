@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
+import '../../core/billing.dart';
 import '../../core/providers.dart';
+import '../../core/router.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -122,7 +124,7 @@ class PayFeedbackTracker {
 
 /// One-time in-app question ("What would you pay for?") for people who typed on 2+ days
 /// (docs/CONVERSION-FUNNEL-PLAN.md §6). Answers go straight to Admin -> Feedback.
-Future<void> showPayFeedbackSheet(BuildContext context, WidgetRef ref) async {
+Future<void> showPayFeedbackSheet(BuildContext context, Ref ref) async {
   Analytics.log('pay_feedback_shown');
   await PayFeedbackTracker.markAsked();
   if (!context.mounted) return;
@@ -190,3 +192,47 @@ Future<void> showPayFeedbackSheet(BuildContext context, WidgetRef ref) async {
     Analytics.log('pay_feedback_submitted', {'action': 'dismissed'});
   }
 }
+
+/// Triggers [showPayFeedbackSheet] once after a finished reply for Free workspace admins who have
+/// typed on 2+ distinct days (docs/CONVERSION-FUNNEL-PLAN.md §6).
+class PayFeedbackAsk {
+  PayFeedbackAsk(this._ref, {this.delay = const Duration(seconds: 3)});
+
+  final Ref _ref;
+  final Duration delay;
+  var _inFlight = false;
+
+  Future<bool> moment({
+    required bool Function() stillIdle,
+    bool anotherShown = false,
+  }) async {
+    if (anotherShown || _inFlight || !_ref.mounted) return false;
+    final org = _ref.read(currentOrgProvider);
+    if (org == null || org.role == OrgRole.member) return false;
+    final billing = _ref.read(billingProvider).value;
+    if (billing == null ||
+        !billing.enabled ||
+        billing.unlimited ||
+        billing.planCode != 'free' ||
+        billing.comp != null) {
+      return false;
+    }
+    if (!await PayFeedbackTracker.shouldAsk()) return false;
+    if (!_ref.mounted) return false;
+    _inFlight = true;
+    try {
+      if (delay > Duration.zero) await Future<void>.delayed(delay);
+      if (!_ref.mounted || !stillIdle()) return false;
+      final ctx = _ref.read(routerProvider).routerDelegate.navigatorKey.currentContext;
+      if (ctx == null || !ctx.mounted) return false;
+      await showPayFeedbackSheet(ctx, _ref);
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      _inFlight = false;
+    }
+  }
+}
+
+final payFeedbackAskProvider = Provider<PayFeedbackAsk>((ref) => PayFeedbackAsk(ref));

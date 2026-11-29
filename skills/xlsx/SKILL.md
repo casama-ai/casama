@@ -12,8 +12,11 @@ Adapted for Casama from anthropics/skills@2c5958ec (Apache-2.0). openpyxl, panda
 - **Read** an `.xlsx` or `.csv`: `documents.read`
 - **Create** an `.xlsx` (with formulas, multiple sheets, number formats) or `.csv`: `sheets.make`
 - **Edit** cells, rows, sheets, or formulas in an `.xlsx`: `sheets.edit`
-- **Query** totals, filters, groups, or joins over CSV/Excel/JSON: `data.query`
+- **Query & export** totals, filters, groups, or joins over CSV/Excel/JSON/SQLite directly to `.csv`/`.xlsx`/`.json`: `data.query`
+- **Compare** two spreadsheet versions cell-by-cell: `documents.diff`
+- **Custom pandas/openpyxl transforms** without waking a computer: `code.run` (`language: "python"`)
 - **Convert** `.xlsx` → PDF: `documents.convert`
+- **Upload to Google Sheets / OneDrive / Dropbox:** `files.export_to_app`
 
 Fall back to the computer tools below only for complex styling, pivot tables, or embedded Excel charts:
 

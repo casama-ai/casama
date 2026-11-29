@@ -3535,6 +3535,147 @@
         "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
       },
       "funnels": ["F3"]
+    },
+    {
+      "name": "server_tool_called",
+      "by": ["server"],
+      "description": "A computer-free server tool was invoked (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "tool_group": {
+          "type": "string",
+          "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
+        },
+        "tool_id": { "type": "string" },
+        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
+        "has_computer": { "type": "boolean" },
+        "computer_awake": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "server_tool_succeeded",
+      "by": ["server"],
+      "description": "A computer-free server tool succeeded without waking a computer (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "tool_group": {
+          "type": "string",
+          "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
+        },
+        "tool_id": { "type": "string" },
+        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
+        "duration_ms": { "type": "number" },
+        "result_kind": { "type": "string" },
+        "size_kb_bucket": { "type": "string" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "server_tool_failed",
+      "by": ["server"],
+      "description": "A computer-free server tool failed or hit a limit (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "tool_group": {
+          "type": "string",
+          "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
+        },
+        "tool_id": { "type": "string" },
+        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
+        "reason": {
+          "type": "string",
+          "values": [
+            "bad_input",
+            "too_large",
+            "timeout",
+            "job_cap_reached",
+            "job_box_unavailable",
+            "gotenberg_unavailable",
+            "ssrf_blocked",
+            "unsupported_format",
+            "upstream_error"
+          ]
+        },
+        "has_computer": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "server_tool_first_used",
+      "by": ["server"],
+      "description": "First time a user succeeded with a computer-free server tool (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "tool_group": {
+          "type": "string",
+          "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
+        },
+        "has_computer": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "computer_fallback_triggered",
+      "by": ["server"],
+      "description": "A server tool fell back to the bot's computer because of a cap, size, or availability limit (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "from_tool_id": { "type": "string" },
+        "reason": {
+          "type": "string",
+          "values": ["job_cap_reached", "too_large", "unsupported_format", "unavailable"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "cloud_file_exported",
+      "by": ["server"],
+      "description": "A made file was exported directly to a connected cloud office app (SERVER-TOOLS-V2-PLAN §7).",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "values": ["google_drive", "microsoft_onedrive", "dropbox"]
+        },
+        "converted_native": { "type": "boolean" },
+        "result_kind": { "type": "string" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "computer_wake_avoided",
+      "by": ["server"],
+      "description": "An action that previously woke a bot computer was handled without waking it (WAKE-REDUCTION-PLAN §7).",
+      "properties": {
+        "caller": {
+          "type": "string",
+          "values": [
+            "skills_load",
+            "file_download",
+            "load_images",
+            "pdf_preview",
+            "archive_download",
+            "pages_publish_inline",
+            "replay_device_browser",
+            "web_fetch_cf_render",
+            "web_screenshot_cf_render",
+            "watcher_cf_render",
+            "sleeping_archive_read",
+            "sleeping_pending_write"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "values": [
+            "lazy_stage",
+            "read_parked",
+            "job_box",
+            "inline_files",
+            "device_browser",
+            "cf_browser_rendering",
+            "archive_index",
+            "pending_write"
+          ]
+        },
+        "is_routine": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
     }
   ]
 }

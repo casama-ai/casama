@@ -99,8 +99,22 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     // Closed while the person is still signing in (in another tab or app): keep checking for a few
     // minutes, so the connection still shows up once the sign-in finishes.
     final flow = _flowId;
-    if (_step == _Step.waiting) Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': 'cancelled'});
     final container = _container;
+    if (_step == _Step.waiting) {
+      Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': 'cancelled'});
+      if (container != null) {
+        try {
+          unawaited(
+            container.read(backendProvider).recordFunnelEvent(
+              event: RecordFunnelEventRequestEventEnum.connectionFailed,
+              orgId: container.read(currentOrgProvider)?.id,
+              source: app.id,
+              detail: '${app.id}:cancelled',
+            ),
+          );
+        } catch (_) {}
+      }
+    }
     if (container != null && flow != null && _step == _Step.waiting) finishInBackground(container, flow);
     final hub = _hub, slug = _slug;
     if (container != null && hub != null && slug != null && _step == _Step.waiting) {
@@ -164,6 +178,14 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
       }
     } catch (e) {
       Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': 'exception'});
+      unawaited(
+        ref.read(backendProvider).recordFunnelEvent(
+          event: RecordFunnelEventRequestEventEnum.connectionFailed,
+          orgId: org.id,
+          source: app.id,
+          detail: '${app.id}:exception',
+        ),
+      );
       if (mounted) _fail(errorText(context, e));
     }
   }
@@ -194,6 +216,14 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           _fail(s.error);
         case ConnectFlowStatusStatusEnum.expired:
           Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': 'expired'});
+          unawaited(
+            ref.read(backendProvider).recordFunnelEvent(
+              event: RecordFunnelEventRequestEventEnum.connectionFailed,
+              orgId: ref.read(currentOrgProvider)?.id,
+              source: app.id,
+              detail: '${app.id}:expired',
+            ),
+          );
           _fail(context.l10n.connectFailedTitle);
         case ConnectFlowStatusStatusEnum.pending:
           break;

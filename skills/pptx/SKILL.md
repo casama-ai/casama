@@ -9,10 +9,13 @@ Adapted for Casama from anthropics/skills@2c5958ec (Apache-2.0). pptxgenjs, mark
 # PPTX creation, editing, and analysis
 
 **Use file tools first (no computer needed):**
+- **Create** a new `.pptx` presentation: `slides.make` (widescreen themes, layouts, bullets, tables, native charts, images, speaker notes, optional `render_pdf: true`)
+- **Inspect or edit** an existing `.pptx`/`.potx` deck or template: `slides.edit` (list slides, find/replace text, delete/reorder/duplicate slides, replace images, update notes)
 - **Read** slide text from a `.pptx`: `documents.read`
-- **Convert** `.pptx` → PDF: `documents.convert`
+- **Convert** `.pptx` → PDF: `documents.convert` (and `documents.pdf_images` for visual QA)
+- **Upload to Google Slides / OneDrive / Dropbox:** `files.export_to_app`
 
-For creating or editing slide decks, use the computer below. A `.pptx` is a ZIP archive of XML files. Choose your approach by task:
+Only fall back to the computer below for bespoke OOXML XML surgery or complex custom templates that `slides.make` / `slides.edit` don't cover. A `.pptx` is a ZIP archive of XML files. Choose your approach by task:
 
 | Task | Approach |
 |---|---|

@@ -153,7 +153,7 @@ export const SetAttributionRequest = z
 /** First-party client conversion funnel event (docs/CONVERSION-FUNNEL-PLAN.md §2.1). */
 export const RecordFunnelEventRequest = z
   .object({
-    event: z.enum(["paywall_view", "paywall_plan_select", "purchase_started"]),
+    event: z.enum(["paywall_view", "paywall_plan_select", "purchase_started", "connection_failed"]),
     org_id: z.uuid().optional(),
     source: z.string().trim().max(64).optional(),
     detail: z.string().trim().max(120).optional(),

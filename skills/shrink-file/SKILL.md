@@ -6,10 +6,11 @@ description: Use when a file is too big to send or upload (a PDF, photo, video, 
 # Shrink a file
 
 **Use file tools first (no computer needed):**
-- **PDF:** `documents.compress` (presets: `screen`, `ebook`, `printer`, or linearize).
+- **PDF:** `documents.compress` (presets: `screen`, `ebook`, `printer`, or `linearize`).
 - **Photo:** `media.image.edit` with `max_bytes` (e.g., `1000000` for under 1 MB) or lower `quality` / `format: "webp"`.
-- **Video:** `media.video.edit` (`compress` with target size or resolution).
-- **Archive/many files:** `documents.archive` (`zip`).
+- **Video:** `media.video.edit` (`compress` with `target_size_mb` 2-pass bitrate sizing, `crf`, or lower `height`).
+- **Audio:** `media.audio.edit` (`convert` to `mp3`/`ogg` or `split` into parts).
+- **Archive/many files:** `documents.archive` (`zip`), or unpack `.tar.gz`/`.7z`/`.rar` (`unzip`).
 
 Fall back to the computer shell tools below only for files already on an awake computer or custom two-pass/slide-media shrinking: Ghostscript, qpdf, ocrmypdf, ImageMagick, cwebp, ffmpeg, LibreOffice, zip and 7z. Don't install anything.
 

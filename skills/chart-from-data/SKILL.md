@@ -6,7 +6,7 @@ description: Turn a table or CSV into a clear chart, choosing the right chart ty
 
 # Chart from data
 
-**Use file tools first (no computer needed):** inspect CSV/Excel/JSON data with `data.query` or `documents.read`, and render clean PNG or SVG charts directly with `media.chart.make` (Vega-Lite).
+**Use file tools first (no computer needed):** inspect CSV/Excel/JSON/SQLite data with `data.query` or `documents.read`, render clean PNG or SVG charts directly with `media.chart.make` (Vega-Lite) or diagrams with `media.diagram.make` (Mermaid/Graphviz), or use `code.run` (`language: "python"` with `matplotlib`/`pandas`) for custom multi-panel plots.
 
 1. Look at the data first: columns, types, row count and any gaps or odd values. Mention problems before charting.
 2. Find the question the chart should answer, then pick the type: lines for change over time, bars for comparing categories, a scatter plot for relationships. Avoid pie charts beyond three slices.

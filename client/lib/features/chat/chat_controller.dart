@@ -22,7 +22,7 @@ import '../permissions/permissions_request.dart';
 import '../community/community.dart';
 import '../referrals/invite_ask.dart' show inviteAskProvider;
 import '../testimonials/testimonials.dart';
-import '../billing/upgrade_prompt.dart' show PayFeedbackTracker;
+import '../billing/upgrade_prompt.dart' show PayFeedbackTracker, payFeedbackAskProvider;
 import '../welcome/first_value_gate.dart' show firstValueReachedProvider;
 
 enum ToolStatus { running, done, failed }
@@ -2443,6 +2443,7 @@ class ChatController extends Notifier<ChatState> {
         final testimonial = ref.read(testimonialAskProvider);
         final star = ref.read(starAskProvider);
         final invite = ref.read(inviteAskProvider);
+        final payFeedback = ref.read(payFeedbackAskProvider);
         if (personAsked) {
           ref.read(firstValueReachedProvider.notifier).mark();
           unawaited(PayFeedbackTracker.recordTypedToday());
@@ -2457,7 +2458,9 @@ class ChatController extends Notifier<ChatState> {
           if (!shown) shown = await testimonial.moment(stillIdle: stillIdle);
           shown = await star.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
           // While Cloud is invite-only: "Who else would use this?", once (D-588).
-          await invite.moment(stillIdle: stillIdle, anotherShown: shown);
+          shown = await invite.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
+          // Active Free users (typed on 2+ days): one-time "What would you pay for?" (CONVERSION-FUNNEL-PLAN §6).
+          await payFeedback.moment(stillIdle: stillIdle, anotherShown: shown);
         }());
         entries.removeWhere((x) => x is MessageEntry && x.streaming);
         _dropSupersededFailures(entries, e.runId);

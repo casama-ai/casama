@@ -6,7 +6,7 @@ description: Clean a messy CSV file - trim spaces, normalize headers, drop empty
 
 # CSV cleanup
 
-**Use file tools first (no computer needed):** for inspecting, filtering, deduplicating, or aggregating a CSV from chat or Library, use `data.query` or `sheets.edit` / `sheets.make`.
+**Use file tools first (no computer needed):** for inspecting, filtering, deduplicating, aggregating, and exporting a CSV/Excel/JSON file from chat or Library, use `data.query` (with `export_format: "csv"` or `"xlsx"`), `data.transform`, or `code.run` (`language: "python"` with `pandas`) for bulk whitespace/header normalization.
 
 For bulk whitespace trimming and snake_case header normalization on a computer file, use the bundled script on your computer; it only reads the input and writes a new file.
 
