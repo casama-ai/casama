@@ -2166,6 +2166,42 @@
       "funnels": []
     },
     {
+      "name": "app_browser_wait_resolved",
+      "by": ["server"],
+      "description": "A run paused waiting for the person's in-app browser (offline/away or handed the page for a manual step) and the wait ended. Tracks timeout rates and whether a VM handoff would have been feasible.",
+      "properties": {
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows", "unknown"]
+        },
+        "kind": {
+          "type": "string",
+          "values": ["offline", "hand_back"]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["back", "handed_back", "stopped", "expired", "cancelled"]
+        },
+        "waited_s": {
+          "type": "number"
+        },
+        "vm_blocked": {
+          "type": "boolean"
+        },
+        "has_vault_login": {
+          "type": "boolean"
+        },
+        "lost_midway": {
+          "type": "boolean"
+        },
+        "browser_mode": {
+          "type": "string",
+          "values": ["ask", "device", "always", "computer", "unknown"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "chat_header_action",
       "by": ["client"],
       "description": "The person used one of a chat's header actions. placement: header (its own button), menu (the More menu; on phones Made Here and the browser live there so the bot's name has room) or sheet (the bot sheet a phone opens from the bot's name). action bot_sheet: that sheet opened.",
