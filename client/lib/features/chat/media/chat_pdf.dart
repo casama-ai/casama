@@ -267,7 +267,7 @@ class _PdfPagesState extends State<PdfPages> {
     final target = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Go to page'),
+        title: Text(ctx.l10n.previewGoToPage),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -276,10 +276,10 @@ class _PdfPagesState extends State<PdfPages> {
           onSubmitted: (v) => Navigator.of(ctx).pop(int.tryParse(v.trim())),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(ctx.l10n.previewCancel)),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(int.tryParse(ctrl.text.trim())),
-            child: const Text('Go'),
+            child: Text(ctx.l10n.previewGo),
           ),
         ],
       ),
@@ -439,8 +439,8 @@ class _PdfPagesState extends State<PdfPages> {
                             controller: _searchCtrl,
                             focusNode: _searchFocus,
                             style: context.textTheme.bodySmall,
-                            decoration: const InputDecoration(
-                              hintText: 'Find in document…',
+                            decoration: InputDecoration(
+                              hintText: context.l10n.previewFindInDocument,
                               border: InputBorder.none,
                               isDense: true,
                             ),
@@ -463,21 +463,21 @@ class _PdfPagesState extends State<PdfPages> {
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           iconSize: 16,
-                          tooltip: 'Previous match',
+                          tooltip: context.l10n.previewPrevMatch,
                           onPressed: () => _searcher?.goToPrevMatch(),
                           icon: const Icon(LucideIcons.chevronUp),
                         ),
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           iconSize: 16,
-                          tooltip: 'Next match',
+                          tooltip: context.l10n.previewNextMatch,
                           onPressed: () => _searcher?.goToNextMatch(),
                           icon: const Icon(LucideIcons.chevronDown),
                         ),
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           iconSize: 16,
-                          tooltip: 'Close search',
+                          tooltip: context.l10n.previewCloseSearch,
                           onPressed: _toggleSearch,
                           icon: const Icon(LucideIcons.x),
                         ),
@@ -524,7 +524,7 @@ class _PdfPagesState extends State<PdfPages> {
                               IconButton(
                                 visualDensity: VisualDensity.compact,
                                 iconSize: 17,
-                                tooltip: 'Table of contents (T)',
+                                tooltip: context.l10n.previewTocTooltip,
                                 color: _showToc ? scheme.primary : null,
                                 onPressed: () {
                                   setState(() {
@@ -538,7 +538,7 @@ class _PdfPagesState extends State<PdfPages> {
                             IconButton(
                               visualDensity: VisualDensity.compact,
                               iconSize: 17,
-                              tooltip: 'Page thumbnails',
+                              tooltip: context.l10n.previewThumbnailsTooltip,
                               color: _showThumbs ? scheme.primary : null,
                               onPressed: () {
                                 setState(() {
@@ -555,7 +555,7 @@ class _PdfPagesState extends State<PdfPages> {
                             IconButton(
                               visualDensity: VisualDensity.compact,
                               iconSize: 17,
-                              tooltip: 'Search (⌘F)',
+                              tooltip: context.l10n.previewSearchShortcutTooltip,
                               color: _showSearch ? scheme.primary : null,
                               onPressed: _toggleSearch,
                               icon: const Icon(LucideIcons.search),
@@ -563,7 +563,7 @@ class _PdfPagesState extends State<PdfPages> {
                             IconButton(
                               visualDensity: VisualDensity.compact,
                               iconSize: 17,
-                              tooltip: 'Zoom out',
+                              tooltip: context.l10n.previewZoomOut,
                               onPressed: () => _zoomBy(0.8),
                               icon: const Icon(LucideIcons.zoomOut),
                             ),
@@ -581,14 +581,14 @@ class _PdfPagesState extends State<PdfPages> {
                             IconButton(
                               visualDensity: VisualDensity.compact,
                               iconSize: 17,
-                              tooltip: 'Zoom in',
+                              tooltip: context.l10n.previewZoomIn,
                               onPressed: () => _zoomBy(1.25),
                               icon: const Icon(LucideIcons.zoomIn),
                             ),
                             IconButton(
                               visualDensity: VisualDensity.compact,
                               iconSize: 17,
-                              tooltip: 'Night paper mode',
+                              tooltip: context.l10n.previewNightPaper,
                               color: _nightPaper ? scheme.primary : null,
                               onPressed: () {
                                 setState(() => _nightPaper = !_nightPaper);
@@ -648,7 +648,7 @@ class _PdfOutlinePanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Contents',
+                    context.l10n.previewContents,
                     style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),

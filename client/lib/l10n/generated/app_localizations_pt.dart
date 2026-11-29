@@ -30150,4 +30150,325 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bundleSummaryApproved => 'Aprovado. Concluindo agora.';
+
+  @override
+  String previewCouldNotExtract(String name) {
+    return 'Could not extract $name';
+  }
+
+  @override
+  String previewFilterFiles(int count) {
+    return 'Filter $count files…';
+  }
+
+  @override
+  String previewArchiveSummary(int count, String size) {
+    return '$count files · $size';
+  }
+
+  @override
+  String get previewNoFilesHere => 'No files here';
+
+  @override
+  String get previewGoToPage => 'Go to page';
+
+  @override
+  String get previewCancel => 'Cancel';
+
+  @override
+  String get previewGo => 'Go';
+
+  @override
+  String get previewFindInDocument => 'Find in document…';
+
+  @override
+  String get previewPrevMatch => 'Previous match';
+
+  @override
+  String get previewNextMatch => 'Next match';
+
+  @override
+  String get previewCloseSearch => 'Close search';
+
+  @override
+  String get previewTocTooltip => 'Table of contents (T)';
+
+  @override
+  String get previewThumbnailsTooltip => 'Page thumbnails';
+
+  @override
+  String get previewSearchShortcutTooltip => 'Search (⌘F)';
+
+  @override
+  String get previewZoomOut => 'Zoom out';
+
+  @override
+  String get previewZoomIn => 'Zoom in';
+
+  @override
+  String get previewNightPaper => 'Night paper mode';
+
+  @override
+  String get previewContents => 'Contents';
+
+  @override
+  String get previewRotate90 => 'Rotate 90°';
+
+  @override
+  String get previewRotate => 'Rotate';
+
+  @override
+  String get previewRendered => 'Rendered';
+
+  @override
+  String get previewSource => 'Source';
+
+  @override
+  String previewCodeLines(int count, String lang) {
+    return '$count lines$lang';
+  }
+
+  @override
+  String get previewSearchCode => 'Search code';
+
+  @override
+  String get previewDisableWordWrap => 'Disable word wrap';
+
+  @override
+  String get previewEnableWordWrap => 'Enable word wrap';
+
+  @override
+  String get previewCopyAll => 'Copy all';
+
+  @override
+  String get previewCopied => 'Copied';
+
+  @override
+  String previewCopiedItem(String item) {
+    return 'Copied $item';
+  }
+
+  @override
+  String get previewFilterLines => 'Filter lines…';
+
+  @override
+  String get previewRows => 'Rows';
+
+  @override
+  String get previewSchema => 'Schema';
+
+  @override
+  String previewCouldNotOpenAttachment(String name) {
+    return 'Could not open attachment $name';
+  }
+
+  @override
+  String get previewMailFrom => 'From';
+
+  @override
+  String get previewMailTo => 'To';
+
+  @override
+  String get previewMailCc => 'Cc';
+
+  @override
+  String get previewMailDate => 'Date';
+
+  @override
+  String get previewEmptyMessageBody => '(Empty message body)';
+
+  @override
+  String previewEventNumber(int number) {
+    return 'Event $number';
+  }
+
+  @override
+  String get previewStarts => 'Starts';
+
+  @override
+  String get previewEnds => 'Ends';
+
+  @override
+  String get previewLocation => 'Location';
+
+  @override
+  String get previewOrganizer => 'Organizer';
+
+  @override
+  String get previewPhone => 'Phone';
+
+  @override
+  String get previewEmail => 'Email';
+
+  @override
+  String get previewWeb => 'Web';
+
+  @override
+  String previewSearchTranscript(int count) {
+    return 'Search transcript ($count cues)…';
+  }
+
+  @override
+  String get previewTranscriptCopied => 'Transcript copied';
+
+  @override
+  String get previewLineCopied => 'Line copied';
+
+  @override
+  String get previewPause => 'Pause';
+
+  @override
+  String get previewPlay => 'Play';
+
+  @override
+  String get previewTypeSampleText => 'Type sample text';
+
+  @override
+  String previewPxSize(int size) {
+    return '$size px';
+  }
+
+  @override
+  String get previewPreparingVideo => 'Preparing video preview…';
+
+  @override
+  String get previewPreparingAudio => 'Preparing audio preview…';
+
+  @override
+  String get previewVideoTruncatedNotice =>
+      'Preview of first 5 min (720p) — Open or Save for full file';
+
+  @override
+  String previewMediaReady(String name, String size) {
+    return '$name · $size preview ready';
+  }
+
+  @override
+  String get previewPlayMp4 => 'Play MP4 preview';
+
+  @override
+  String get previewPlayMp3 => 'Play MP3 preview';
+
+  @override
+  String get previewTypeLabel => 'Type';
+
+  @override
+  String get previewSizeLabel => 'Size';
+
+  @override
+  String get previewCopy => 'Copy';
+
+  @override
+  String previewLabelCopied(String label) {
+    return '$label copied';
+  }
+
+  @override
+  String get previewPreparingPresentation => 'Preparing presentation…';
+
+  @override
+  String get previewPrevSlide => 'Previous slide (←)';
+
+  @override
+  String get previewNextSlide => 'Next slide (→)';
+
+  @override
+  String get previewFilmstrip => 'Filmstrip (T)';
+
+  @override
+  String get previewSpeakerNotesTooltip => 'Speaker notes (N)';
+
+  @override
+  String get previewSlides => 'Slides';
+
+  @override
+  String get previewAllPages => 'All Pages';
+
+  @override
+  String previewSpeakerNotesTitle(int number) {
+    return 'Speaker notes · Slide $number';
+  }
+
+  @override
+  String get previewCopyNotes => 'Copy notes';
+
+  @override
+  String get previewNotesCopied => 'Notes copied';
+
+  @override
+  String get previewNoSpeakerNotes => 'No speaker notes on this slide.';
+
+  @override
+  String previewSlideTitle(int number, String title) {
+    return 'Slide $number$title';
+  }
+
+  @override
+  String get previewCouldNotOpenSpreadsheet => 'Could not open spreadsheet';
+
+  @override
+  String get previewReturnToGrid => 'Return to interactive grid';
+
+  @override
+  String get previewFilterRows => 'Filter rows…';
+
+  @override
+  String get previewCopyCell => 'Copy cell';
+
+  @override
+  String get previewNoMatchingRows => 'No matching rows';
+
+  @override
+  String get previewEmptySheet => 'Empty sheet';
+
+  @override
+  String previewLoadMoreRows(int loaded, int total) {
+    return 'Load more rows ($loaded of $total)';
+  }
+
+  @override
+  String previewSheetStatus(int rows, int cols) {
+    return '$rows rows · $cols cols';
+  }
+
+  @override
+  String get previewGrid => 'Grid';
+
+  @override
+  String get previewPrintPdf => 'Print PDF';
+
+  @override
+  String get previewSearchSheet => 'Search sheet (⌘F)';
+
+  @override
+  String get previewDiff => 'Diff';
+
+  @override
+  String get previewRaw => 'Raw';
+
+  @override
+  String get previewTree => 'Tree';
+
+  @override
+  String get previewFilterKeys => 'Filter keys…';
+
+  @override
+  String get previewNotebook => 'Notebook';
+
+  @override
+  String get previewRawJson => 'Raw JSON';
+
+  @override
+  String get previewCellCopied => 'Cell copied';
+
+  @override
+  String previewBackTo(String name) {
+    return 'Back to $name';
+  }
+
+  @override
+  String get previewFullScreen => 'Full screen (F)';
+
+  @override
+  String get previewExitFullScreen => 'Exit full screen (Esc)';
 }

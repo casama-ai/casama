@@ -47544,6 +47544,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approved. Finishing it now.'**
   String get bundleSummaryApproved;
+
+  /// No description provided for @previewCouldNotExtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not extract {name}'**
+  String previewCouldNotExtract(String name);
+
+  /// No description provided for @previewFilterFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter {count} files…'**
+  String previewFilterFiles(int count);
+
+  /// No description provided for @previewArchiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files · {size}'**
+  String previewArchiveSummary(int count, String size);
+
+  /// No description provided for @previewNoFilesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No files here'**
+  String get previewNoFilesHere;
+
+  /// No description provided for @previewGoToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get previewGoToPage;
+
+  /// No description provided for @previewCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get previewCancel;
+
+  /// No description provided for @previewGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get previewGo;
+
+  /// No description provided for @previewFindInDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Find in document…'**
+  String get previewFindInDocument;
+
+  /// No description provided for @previewPrevMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get previewPrevMatch;
+
+  /// No description provided for @previewNextMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get previewNextMatch;
+
+  /// No description provided for @previewCloseSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Close search'**
+  String get previewCloseSearch;
+
+  /// No description provided for @previewTocTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Table of contents (T)'**
+  String get previewTocTooltip;
+
+  /// No description provided for @previewThumbnailsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Page thumbnails'**
+  String get previewThumbnailsTooltip;
+
+  /// No description provided for @previewSearchShortcutTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search (⌘F)'**
+  String get previewSearchShortcutTooltip;
+
+  /// No description provided for @previewZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get previewZoomOut;
+
+  /// No description provided for @previewZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get previewZoomIn;
+
+  /// No description provided for @previewNightPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Night paper mode'**
+  String get previewNightPaper;
+
+  /// No description provided for @previewContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get previewContents;
+
+  /// No description provided for @previewRotate90.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate 90°'**
+  String get previewRotate90;
+
+  /// No description provided for @previewRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get previewRotate;
+
+  /// No description provided for @previewRendered.
+  ///
+  /// In en, this message translates to:
+  /// **'Rendered'**
+  String get previewRendered;
+
+  /// No description provided for @previewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get previewSource;
+
+  /// No description provided for @previewCodeLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lines{lang}'**
+  String previewCodeLines(int count, String lang);
+
+  /// No description provided for @previewSearchCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Search code'**
+  String get previewSearchCode;
+
+  /// No description provided for @previewDisableWordWrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable word wrap'**
+  String get previewDisableWordWrap;
+
+  /// No description provided for @previewEnableWordWrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable word wrap'**
+  String get previewEnableWordWrap;
+
+  /// No description provided for @previewCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get previewCopyAll;
+
+  /// No description provided for @previewCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get previewCopied;
+
+  /// No description provided for @previewCopiedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {item}'**
+  String previewCopiedItem(String item);
+
+  /// No description provided for @previewFilterLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter lines…'**
+  String get previewFilterLines;
+
+  /// No description provided for @previewRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows'**
+  String get previewRows;
+
+  /// No description provided for @previewSchema.
+  ///
+  /// In en, this message translates to:
+  /// **'Schema'**
+  String get previewSchema;
+
+  /// No description provided for @previewCouldNotOpenAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open attachment {name}'**
+  String previewCouldNotOpenAttachment(String name);
+
+  /// No description provided for @previewMailFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get previewMailFrom;
+
+  /// No description provided for @previewMailTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get previewMailTo;
+
+  /// No description provided for @previewMailCc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cc'**
+  String get previewMailCc;
+
+  /// No description provided for @previewMailDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get previewMailDate;
+
+  /// No description provided for @previewEmptyMessageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'(Empty message body)'**
+  String get previewEmptyMessageBody;
+
+  /// No description provided for @previewEventNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Event {number}'**
+  String previewEventNumber(int number);
+
+  /// No description provided for @previewStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get previewStarts;
+
+  /// No description provided for @previewEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get previewEnds;
+
+  /// No description provided for @previewLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get previewLocation;
+
+  /// No description provided for @previewOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get previewOrganizer;
+
+  /// No description provided for @previewPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get previewPhone;
+
+  /// No description provided for @previewEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get previewEmail;
+
+  /// No description provided for @previewWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get previewWeb;
+
+  /// No description provided for @previewSearchTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transcript ({count} cues)…'**
+  String previewSearchTranscript(int count);
+
+  /// No description provided for @previewTranscriptCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript copied'**
+  String get previewTranscriptCopied;
+
+  /// No description provided for @previewLineCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Line copied'**
+  String get previewLineCopied;
+
+  /// No description provided for @previewPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get previewPause;
+
+  /// No description provided for @previewPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get previewPlay;
+
+  /// No description provided for @previewTypeSampleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Type sample text'**
+  String get previewTypeSampleText;
+
+  /// No description provided for @previewPxSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} px'**
+  String previewPxSize(int size);
+
+  /// No description provided for @previewPreparingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing video preview…'**
+  String get previewPreparingVideo;
+
+  /// No description provided for @previewPreparingAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing audio preview…'**
+  String get previewPreparingAudio;
+
+  /// No description provided for @previewVideoTruncatedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of first 5 min (720p) — Open or Save for full file'**
+  String get previewVideoTruncatedNotice;
+
+  /// No description provided for @previewMediaReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {size} preview ready'**
+  String previewMediaReady(String name, String size);
+
+  /// No description provided for @previewPlayMp4.
+  ///
+  /// In en, this message translates to:
+  /// **'Play MP4 preview'**
+  String get previewPlayMp4;
+
+  /// No description provided for @previewPlayMp3.
+  ///
+  /// In en, this message translates to:
+  /// **'Play MP3 preview'**
+  String get previewPlayMp3;
+
+  /// No description provided for @previewTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get previewTypeLabel;
+
+  /// No description provided for @previewSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get previewSizeLabel;
+
+  /// No description provided for @previewCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get previewCopy;
+
+  /// No description provided for @previewLabelCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} copied'**
+  String previewLabelCopied(String label);
+
+  /// No description provided for @previewPreparingPresentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing presentation…'**
+  String get previewPreparingPresentation;
+
+  /// No description provided for @previewPrevSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous slide (←)'**
+  String get previewPrevSlide;
+
+  /// No description provided for @previewNextSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Next slide (→)'**
+  String get previewNextSlide;
+
+  /// No description provided for @previewFilmstrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filmstrip (T)'**
+  String get previewFilmstrip;
+
+  /// No description provided for @previewSpeakerNotesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker notes (N)'**
+  String get previewSpeakerNotesTooltip;
+
+  /// No description provided for @previewSlides.
+  ///
+  /// In en, this message translates to:
+  /// **'Slides'**
+  String get previewSlides;
+
+  /// No description provided for @previewAllPages.
+  ///
+  /// In en, this message translates to:
+  /// **'All Pages'**
+  String get previewAllPages;
+
+  /// No description provided for @previewSpeakerNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker notes · Slide {number}'**
+  String previewSpeakerNotesTitle(int number);
+
+  /// No description provided for @previewCopyNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy notes'**
+  String get previewCopyNotes;
+
+  /// No description provided for @previewNotesCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes copied'**
+  String get previewNotesCopied;
+
+  /// No description provided for @previewNoSpeakerNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No speaker notes on this slide.'**
+  String get previewNoSpeakerNotes;
+
+  /// No description provided for @previewSlideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide {number}{title}'**
+  String previewSlideTitle(int number, String title);
+
+  /// No description provided for @previewCouldNotOpenSpreadsheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open spreadsheet'**
+  String get previewCouldNotOpenSpreadsheet;
+
+  /// No description provided for @previewReturnToGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to interactive grid'**
+  String get previewReturnToGrid;
+
+  /// No description provided for @previewFilterRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter rows…'**
+  String get previewFilterRows;
+
+  /// No description provided for @previewCopyCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy cell'**
+  String get previewCopyCell;
+
+  /// No description provided for @previewNoMatchingRows.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching rows'**
+  String get previewNoMatchingRows;
+
+  /// No description provided for @previewEmptySheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty sheet'**
+  String get previewEmptySheet;
+
+  /// No description provided for @previewLoadMoreRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more rows ({loaded} of {total})'**
+  String previewLoadMoreRows(int loaded, int total);
+
+  /// No description provided for @previewSheetStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{rows} rows · {cols} cols'**
+  String previewSheetStatus(int rows, int cols);
+
+  /// No description provided for @previewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get previewGrid;
+
+  /// No description provided for @previewPrintPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Print PDF'**
+  String get previewPrintPdf;
+
+  /// No description provided for @previewSearchSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sheet (⌘F)'**
+  String get previewSearchSheet;
+
+  /// No description provided for @previewDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Diff'**
+  String get previewDiff;
+
+  /// No description provided for @previewRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw'**
+  String get previewRaw;
+
+  /// No description provided for @previewTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get previewTree;
+
+  /// No description provided for @previewFilterKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter keys…'**
+  String get previewFilterKeys;
+
+  /// No description provided for @previewNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get previewNotebook;
+
+  /// No description provided for @previewRawJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw JSON'**
+  String get previewRawJson;
+
+  /// No description provided for @previewCellCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell copied'**
+  String get previewCellCopied;
+
+  /// No description provided for @previewBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {name}'**
+  String previewBackTo(String name);
+
+  /// No description provided for @previewFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen (F)'**
+  String get previewFullScreen;
+
+  /// No description provided for @previewExitFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen (Esc)'**
+  String get previewExitFullScreen;
 }
 
 class _AppLocalizationsDelegate

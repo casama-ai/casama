@@ -351,7 +351,8 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
     }
     final page = _page;
     if (page == null) {
-      return widget.unsupported?.call() ?? const Center(child: Text('Could not open spreadsheet'));
+      return widget.unsupported?.call() ??
+          Center(child: Text(context.l10n.previewCouldNotOpenSpreadsheet));
     }
 
     if (_pdfMode) {
@@ -366,7 +367,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 : Center(
                     child: TextButton(
                       onPressed: () => setState(() => _pdfMode = false),
-                      child: const Text('Return to interactive grid'),
+                      child: Text(context.l10n.previewReturnToGrid),
                     ),
                   ),
           ),
@@ -432,7 +433,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 decoration: InputDecoration(
                   isDense: true,
                   prefixIcon: const Icon(LucideIcons.search, size: 16),
-                  hintText: 'Filter rows…',
+                  hintText: context.l10n.previewFilterRows,
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
                           iconSize: 16,
@@ -487,7 +488,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                   IconButton(
                     visualDensity: VisualDensity.compact,
                     iconSize: 16,
-                    tooltip: 'Copy cell',
+                    tooltip: context.l10n.previewCopyCell,
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: selectedInfo.value));
                       PreviewAnalytics.action(
@@ -495,7 +496,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                         fileName: widget.name,
                         action: 'copy_cell',
                       );
-                      showSuccess(context, 'Copied ${selectedInfo.refLabel}');
+                      showSuccess(context, context.l10n.previewCopiedItem(selectedInfo.refLabel));
                     },
                     icon: const Icon(LucideIcons.copy),
                   ),
@@ -597,7 +598,9 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
             child: displayRows.isEmpty
                 ? Center(
                     child: Text(
-                      _searchQuery.isNotEmpty ? 'No matching rows' : 'Empty sheet',
+                      _searchQuery.isNotEmpty
+                          ? context.l10n.previewNoMatchingRows
+                          : context.l10n.previewEmptySheet,
                       style: context.textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -674,7 +677,10 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                                               ),
                                               icon: const Icon(LucideIcons.plus, size: 15),
                                               label: Text(
-                                                'Load more rows (${_rows.length} of ${page.totalRows})',
+                                                context.l10n.previewLoadMoreRows(
+                                                  _rows.length,
+                                                  page.totalRows,
+                                                ),
                                               ),
                                             ),
                                     ),
@@ -760,7 +766,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  '${page.totalRows} rows · $colCount cols',
+                  context.l10n.previewSheetStatus(page.totalRows, colCount),
                   style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ],
@@ -788,9 +794,9 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 visualDensity: VisualDensity.compact,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              segments: const [
-                ButtonSegment(value: false, label: Text('Grid')),
-                ButtonSegment(value: true, label: Text('Print PDF')),
+              segments: [
+                ButtonSegment(value: false, label: Text(context.l10n.previewGrid)),
+                ButtonSegment(value: true, label: Text(context.l10n.previewPrintPdf)),
               ],
               selected: {_pdfMode},
               onSelectionChanged: (s) {
@@ -806,7 +812,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
             IconButton(
               visualDensity: VisualDensity.compact,
               iconSize: 18,
-              tooltip: 'Search sheet (⌘F)',
+              tooltip: context.l10n.previewSearchSheet,
               color: _showSearch ? scheme.primary : null,
               onPressed: () {
                 setState(() => _showSearch = !_showSearch);

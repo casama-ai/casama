@@ -180,7 +180,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
             const CircularProgressIndicator(),
             const SizedBox(height: AppSpace.md),
             Text(
-              'Preparing presentation…',
+              context.l10n.previewPreparingPresentation,
               style: context.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -347,7 +347,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                               IconButton(
                                                 visualDensity: VisualDensity.compact,
                                                 iconSize: 18,
-                                                tooltip: 'Previous slide (←)',
+                                                tooltip: context.l10n.previewPrevSlide,
                                                 onPressed: safeIndex > 0
                                                     ? () => _goToSlide(safeIndex - 1, count)
                                                     : null,
@@ -365,7 +365,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                               IconButton(
                                                 visualDensity: VisualDensity.compact,
                                                 iconSize: 18,
-                                                tooltip: 'Next slide (→)',
+                                                tooltip: context.l10n.previewNextSlide,
                                                 onPressed: safeIndex < count - 1
                                                     ? () => _goToSlide(safeIndex + 1, count)
                                                     : null,
@@ -375,7 +375,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                               IconButton(
                                                 visualDensity: VisualDensity.compact,
                                                 iconSize: 17,
-                                                tooltip: 'Filmstrip (T)',
+                                                tooltip: context.l10n.previewFilmstrip,
                                                 color: _showFilmstrip ? scheme.primary : null,
                                                 onPressed: () {
                                                   setState(() => _showFilmstrip = !_showFilmstrip);
@@ -390,7 +390,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                                 IconButton(
                                                   visualDensity: VisualDensity.compact,
                                                   iconSize: 17,
-                                                  tooltip: 'Speaker notes (N)',
+                                                  tooltip: context.l10n.previewSpeakerNotesTooltip,
                                                   color: _showNotes ? scheme.primary : null,
                                                   onPressed: () {
                                                     setState(() => _showNotes = !_showNotes);
@@ -464,9 +464,9 @@ class _SlideModeBar extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            segments: const [
-              ButtonSegment(value: false, label: Text('Slides')),
-              ButtonSegment(value: true, label: Text('All Pages')),
+            segments: [
+              ButtonSegment(value: false, label: Text(context.l10n.previewSlides)),
+              ButtonSegment(value: true, label: Text(context.l10n.previewAllPages)),
             ],
             selected: {allPages},
             onSelectionChanged: (s) => onToggleMode(s.first),
@@ -597,7 +597,7 @@ class _SpeakerNotesDrawer extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'Speaker notes · Slide $slideNumber',
+                  context.l10n.previewSpeakerNotesTitle(slideNumber),
                   style: context.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const Spacer(),
@@ -605,10 +605,10 @@ class _SpeakerNotesDrawer extends StatelessWidget {
                   IconButton(
                     visualDensity: VisualDensity.compact,
                     iconSize: 16,
-                    tooltip: 'Copy notes',
+                    tooltip: context.l10n.previewCopyNotes,
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: notes));
-                      showSuccess(context, 'Notes copied');
+                      showSuccess(context, context.l10n.previewNotesCopied);
                     },
                     icon: const Icon(LucideIcons.copy),
                   ),
@@ -625,7 +625,7 @@ class _SpeakerNotesDrawer extends StatelessWidget {
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
               child: SelectableText(
-                notes.isEmpty ? 'No speaker notes on this slide.' : notes,
+                notes.isEmpty ? context.l10n.previewNoSpeakerNotes : notes,
                 style: context.textTheme.bodySmall?.copyWith(
                   color: notes.isEmpty ? scheme.onSurfaceVariant : scheme.onSurface,
                 ),
@@ -663,7 +663,10 @@ class _SlidesTextFallback extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Slide ${idx + 1}${s.title.isNotEmpty ? ' · ${s.title}' : ''}',
+                context.l10n.previewSlideTitle(
+                  idx + 1,
+                  s.title.isNotEmpty ? ' · ${s.title}' : '',
+                ),
                 style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
               if (s.notes.isNotEmpty) ...[

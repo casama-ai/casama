@@ -390,7 +390,7 @@ class _ZoomableImageViewState extends State<_ZoomableImageView> {
           bottom: 14,
           right: 14,
           child: IconButton.filledTonal(
-            tooltip: 'Rotate 90°',
+            tooltip: context.l10n.previewRotate90,
             onPressed: () => setState(() => _quarterTurns = (_quarterTurns + 1) % 4),
             icon: const Icon(LucideIcons.rotateCw, size: 18),
           ),
@@ -432,9 +432,9 @@ class _SvgPreviewState extends State<_SvgPreview> {
                   visualDensity: VisualDensity.compact,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Rendered')),
-                  ButtonSegment(value: true, label: Text('Source')),
+                segments: [
+                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
+                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
                 ],
                 selected: {_source},
                 onSelectionChanged: (s) {
@@ -501,9 +501,9 @@ class _MarkdownPreviewState extends State<_MarkdownPreview> {
                   visualDensity: VisualDensity.compact,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Rendered')),
-                  ButtonSegment(value: true, label: Text('Source')),
+                segments: [
+                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
+                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
                 ],
                 selected: {_source},
                 onSelectionChanged: (s) {
@@ -927,14 +927,17 @@ class _CodeViewState extends State<_CodeView> {
           child: Row(
             children: [
               Text(
-                '${lines.length} lines${widget.language != null ? ' · ${widget.language}' : ''}',
+                context.l10n.previewCodeLines(
+                  lines.length,
+                  widget.language != null ? ' · ${widget.language}' : '',
+                ),
                 style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
               const Spacer(),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 iconSize: 16,
-                tooltip: 'Search code',
+                tooltip: context.l10n.previewSearchCode,
                 color: _showSearch ? scheme.primary : null,
                 onPressed: () => setState(() => _showSearch = !_showSearch),
                 icon: const Icon(LucideIcons.search),
@@ -942,7 +945,9 @@ class _CodeViewState extends State<_CodeView> {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 iconSize: 16,
-                tooltip: _wrap ? 'Disable word wrap' : 'Enable word wrap',
+                tooltip: _wrap
+                    ? context.l10n.previewDisableWordWrap
+                    : context.l10n.previewEnableWordWrap,
                 color: _wrap ? scheme.primary : null,
                 onPressed: () => setState(() => _wrap = !_wrap),
                 icon: const Icon(LucideIcons.wrapText),
@@ -950,7 +955,7 @@ class _CodeViewState extends State<_CodeView> {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 iconSize: 16,
-                tooltip: 'Copy all',
+                tooltip: context.l10n.previewCopyAll,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: widget.text));
                   PreviewAnalytics.action(
@@ -958,7 +963,7 @@ class _CodeViewState extends State<_CodeView> {
                     fileName: widget.language ?? 'txt',
                     action: 'copy_selection',
                   );
-                  showSuccess(context, 'Copied');
+                  showSuccess(context, context.l10n.previewCopied);
                 },
                 icon: const Icon(LucideIcons.copy),
               ),
@@ -977,7 +982,7 @@ class _CodeViewState extends State<_CodeView> {
                 decoration: InputDecoration(
                   isDense: true,
                   prefixIcon: const Icon(LucideIcons.search, size: 15),
-                  hintText: 'Filter lines…',
+                  hintText: context.l10n.previewFilterLines,
                   suffixIcon: _query.isNotEmpty
                       ? IconButton(
                           iconSize: 15,

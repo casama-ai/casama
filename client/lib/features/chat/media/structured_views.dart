@@ -34,8 +34,8 @@ class _DiffViewState extends State<DiffView> {
     return Column(
       children: [
         _ModeToggleStrip(
-          leftLabel: 'Diff',
-          rightLabel: 'Raw',
+          leftLabel: context.l10n.previewDiff,
+          rightLabel: context.l10n.previewRaw,
           rightSelected: _rawMode,
           onChanged: (raw) {
             setState(() => _rawMode = raw);
@@ -171,8 +171,8 @@ class _JsonTreeViewState extends State<JsonTreeView> {
     return Column(
       children: [
         _ModeToggleStrip(
-          leftLabel: 'Tree',
-          rightLabel: 'Raw',
+          leftLabel: context.l10n.previewTree,
+          rightLabel: context.l10n.previewRaw,
           rightSelected: _rawMode,
           onChanged: (raw) {
             setState(() => _rawMode = raw);
@@ -188,7 +188,7 @@ class _JsonTreeViewState extends State<JsonTreeView> {
                     decoration: InputDecoration(
                       isDense: true,
                       prefixIcon: const Icon(LucideIcons.search, size: 14),
-                      hintText: 'Filter keys…',
+                      hintText: context.l10n.previewFilterKeys,
                       contentPadding: const EdgeInsets.symmetric(vertical: 6),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     ),
@@ -202,7 +202,7 @@ class _JsonTreeViewState extends State<JsonTreeView> {
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpace.md),
                   child: _JsonNodeTile(
-                    keyLabel: 'root',
+                    keyLabel: 'root', // l10n-ok: JSON root node key
                     value: _parsed,
                     path: r'$',
                     depth: 0,
@@ -271,7 +271,7 @@ class _JsonNodeTileState extends State<_JsonNodeTile> {
         borderRadius: BorderRadius.circular(4),
         onTap: () {
           Clipboard.setData(ClipboardData(text: '$val'));
-          showSuccess(context, 'Copied ${widget.path}');
+          showSuccess(context, context.l10n.previewCopiedItem(widget.path));
         },
         child: Padding(
           padding: EdgeInsets.fromLTRB(widget.depth * 16.0 + 18, 3, 8, 3),
@@ -403,8 +403,8 @@ class _NotebookViewState extends State<NotebookView> {
     return Column(
       children: [
         _ModeToggleStrip(
-          leftLabel: 'Notebook',
-          rightLabel: 'Raw JSON',
+          leftLabel: context.l10n.previewNotebook,
+          rightLabel: context.l10n.previewRawJson,
           rightSelected: _rawMode,
           onChanged: (raw) {
             setState(() => _rawMode = raw);
@@ -444,7 +444,7 @@ class _NotebookViewState extends State<NotebookView> {
                             child: Row(
                               children: [
                                 Text(
-                                  'In [${execCount ?? ' '}]:',
+                                  'In [${execCount ?? ' '}]:', // l10n-ok: Jupyter cell prompt syntax
                                   style: AppText.mono.copyWith(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
@@ -455,10 +455,10 @@ class _NotebookViewState extends State<NotebookView> {
                                 IconButton(
                                   visualDensity: VisualDensity.compact,
                                   iconSize: 14,
-                                  tooltip: 'Copy cell',
+                                  tooltip: context.l10n.previewCopyCell,
                                   onPressed: () {
                                     Clipboard.setData(ClipboardData(text: source));
-                                    showSuccess(context, 'Cell copied');
+                                    showSuccess(context, context.l10n.previewCellCopied);
                                   },
                                   icon: const Icon(LucideIcons.copy),
                                 ),

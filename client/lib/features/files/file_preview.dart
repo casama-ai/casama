@@ -508,7 +508,11 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
                 children: [
                   if (isNested) ...[
                     IconButton(
-                      tooltip: 'Back to ${_nestedStack.length > 1 ? _nestedStack[_nestedStack.length - 2].name : _rootName}',
+                      tooltip: l10n.previewBackTo(
+                        _nestedStack.length > 1
+                            ? _nestedStack[_nestedStack.length - 2].name
+                            : _rootName,
+                      ),
                       onPressed: _popInnerFile,
                       icon: const Icon(LucideIcons.arrowLeft, size: 20),
                     ),
@@ -557,7 +561,7 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
                   if (bytes != null && isWide)
                     IconButton(
                       key: const Key('fileFullscreen'),
-                      tooltip: 'Full screen (F)',
+                      tooltip: l10n.previewFullScreen,
                       onPressed: () => _openFullscreenOverlay(context, bytes),
                       icon: const Icon(LucideIcons.maximize2, size: 18),
                     ),
@@ -697,7 +701,7 @@ class _FullscreenPreviewPage extends StatelessWidget {
           appBar: AppBar(
             toolbarHeight: 48,
             leading: IconButton(
-              tooltip: 'Exit full screen (Esc)',
+              tooltip: context.l10n.previewExitFullScreen,
               onPressed: () => Navigator.of(context).pop(),
               icon: const Icon(LucideIcons.minimize2, size: 18),
             ),

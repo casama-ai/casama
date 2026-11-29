@@ -209,9 +209,9 @@ class _DatabaseViewState extends ConsumerState<DatabaseView> {
                   visualDensity: VisualDensity.compact,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Rows')),
-                  ButtonSegment(value: true, label: Text('Schema')),
+                segments: [
+                  ButtonSegment(value: false, label: Text(context.l10n.previewRows)),
+                  ButtonSegment(value: true, label: Text(context.l10n.previewSchema)),
                 ],
                 selected: {_showSchema},
                 onSelectionChanged: (s) => setState(() => _showSchema = s.first),
@@ -226,7 +226,7 @@ class _DatabaseViewState extends ConsumerState<DatabaseView> {
                   child: SelectableText(
                     activeMeta.ddl.isNotEmpty
                         ? activeMeta.ddl
-                        : '-- No DDL available for ${activeMeta.name}',
+                        : '-- No DDL available for ${activeMeta.name}', // l10n-ok: SQL comment syntax
                     style: AppText.mono.copyWith(fontSize: 12.5, height: 1.5),
                   ),
                 )
@@ -316,7 +316,7 @@ class _EmailViewState extends ConsumerState<EmailView> {
     if (art != null) {
       widget.onOpenNested!(attName, art.bytes);
     } else {
-      showWarning(context, 'Could not open attachment $attName');
+      showWarning(context, context.l10n.previewCouldNotOpenAttachment(attName));
     }
   }
 
@@ -355,10 +355,10 @@ class _EmailViewState extends ConsumerState<EmailView> {
                 style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
-              if (from.isNotEmpty) _MetaRow(label: 'From', value: from),
-              if (to.isNotEmpty) _MetaRow(label: 'To', value: to),
-              if (cc.isNotEmpty) _MetaRow(label: 'Cc', value: cc),
-              if (date.isNotEmpty) _MetaRow(label: 'Date', value: date),
+              if (from.isNotEmpty) _MetaRow(label: context.l10n.previewMailFrom, value: from),
+              if (to.isNotEmpty) _MetaRow(label: context.l10n.previewMailTo, value: to),
+              if (cc.isNotEmpty) _MetaRow(label: context.l10n.previewMailCc, value: cc),
+              if (date.isNotEmpty) _MetaRow(label: context.l10n.previewMailDate, value: date),
               if (attachments.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Wrap(
@@ -375,14 +375,14 @@ class _EmailViewState extends ConsumerState<EmailView> {
                               )
                             : Icon(fileIconFor((a['name'] as String?) ?? ''), size: 15),
                         label: Text(
-                          '${a['name'] ?? 'attachment'} (${formatBytes((a['size'] as num?)?.toInt() ?? 0, context.l10n.localeName)})',
+                          '${a['name'] ?? 'file'} (${formatBytes((a['size'] as num?)?.toInt() ?? 0, context.l10n.localeName)})', // l10n-ok: filename + formatted size
                           style: context.textTheme.labelSmall,
                         ),
                         onPressed: widget.onOpenNested == null || _extractingIdx != null
                             ? null
                             : () => _openAttachment(
                                   (a['index'] as num?)?.toInt() ?? 0,
-                                  (a['name'] as String?) ?? 'attachment',
+                                  (a['name'] as String?) ?? 'file',
                                 ),
                       ),
                   ],
@@ -393,7 +393,7 @@ class _EmailViewState extends ConsumerState<EmailView> {
         ),
         const SizedBox(height: AppSpace.md),
         SelectableText(
-          body.isNotEmpty ? body : '(Empty message body)',
+          body.isNotEmpty ? body : context.l10n.previewEmptyMessageBody,
           style: context.textTheme.bodyMedium?.copyWith(height: 1.55),
         ),
       ],
@@ -463,17 +463,21 @@ class CalendarCardView extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      e['SUMMARY'] ?? 'Event ${idx + 1}',
+                      e['SUMMARY'] ?? context.l10n.previewEventNumber(idx + 1),
                       style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              if (e['DTSTART'] != null) _MetaRow(label: 'Starts', value: e['DTSTART']!),
-              if (e['DTEND'] != null) _MetaRow(label: 'Ends', value: e['DTEND']!),
-              if (e['LOCATION'] != null) _MetaRow(label: 'Location', value: e['LOCATION']!),
-              if (e['ORGANIZER'] != null) _MetaRow(label: 'Organizer', value: e['ORGANIZER']!),
+              if (e['DTSTART'] != null)
+                _MetaRow(label: context.l10n.previewStarts, value: e['DTSTART']!),
+              if (e['DTEND'] != null)
+                _MetaRow(label: context.l10n.previewEnds, value: e['DTEND']!),
+              if (e['LOCATION'] != null)
+                _MetaRow(label: context.l10n.previewLocation, value: e['LOCATION']!),
+              if (e['ORGANIZER'] != null)
+                _MetaRow(label: context.l10n.previewOrganizer, value: e['ORGANIZER']!),
               if (e['DESCRIPTION'] != null) ...[
                 const SizedBox(height: 8),
                 SelectableText(e['DESCRIPTION']!, style: context.textTheme.bodySmall),
@@ -569,11 +573,11 @@ class ContactCardView extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               for (final tel in c['TEL'] ?? const <String>[])
-                _CopyableMetaRow(label: 'Phone', value: tel),
+                _CopyableMetaRow(label: context.l10n.previewPhone, value: tel),
               for (final email in c['EMAIL'] ?? const <String>[])
-                _CopyableMetaRow(label: 'Email', value: email),
+                _CopyableMetaRow(label: context.l10n.previewEmail, value: email),
               for (final url in c['URL'] ?? const <String>[])
-                _CopyableMetaRow(label: 'Web', value: url),
+                _CopyableMetaRow(label: context.l10n.previewWeb, value: url),
             ],
           ),
         );
@@ -635,7 +639,7 @@ class _SubtitleViewState extends State<SubtitleView> {
                     decoration: InputDecoration(
                       isDense: true,
                       prefixIcon: const Icon(LucideIcons.search, size: 15),
-                      hintText: 'Search transcript (${all.length} cues)…',
+                      hintText: context.l10n.previewSearchTranscript(all.length),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     ),
                     onChanged: (v) => setState(() => _filter = v.trim().toLowerCase()),
@@ -647,10 +651,10 @@ class _SubtitleViewState extends State<SubtitleView> {
                 onPressed: () {
                   final full = all.map((c) => c.caption).join('\n');
                   Clipboard.setData(ClipboardData(text: full));
-                  showSuccess(context, 'Transcript copied');
+                  showSuccess(context, context.l10n.previewTranscriptCopied);
                 },
                 icon: const Icon(LucideIcons.copy, size: 15),
-                label: const Text('Copy all'),
+                label: Text(context.l10n.previewCopyAll),
               ),
             ],
           ),
@@ -667,7 +671,7 @@ class _SubtitleViewState extends State<SubtitleView> {
                 borderRadius: BorderRadius.circular(8),
                 onTap: () {
                   Clipboard.setData(ClipboardData(text: cue.caption));
-                  showSuccess(context, 'Line copied');
+                  showSuccess(context, context.l10n.previewLineCopied);
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
@@ -755,7 +759,7 @@ class _LottiePreviewViewState extends State<LottiePreviewView>
                   });
                 },
                 icon: Icon(_playing ? LucideIcons.pause : LucideIcons.play, size: 16),
-                label: Text(_playing ? 'Pause' : 'Play'),
+                label: Text(_playing ? context.l10n.previewPause : context.l10n.previewPlay),
               ),
             ],
           ),
@@ -778,7 +782,7 @@ class _FontSpecimenViewState extends State<FontSpecimenView> {
   late final String _family = 'preview_font_${widget.name.hashCode}_${widget.bytes.length}';
   bool _loaded = false;
   late final TextEditingController _sampleCtrl = TextEditingController(
-    text: 'The quick brown fox jumps over the lazy dog 0123456789',
+    text: 'The quick brown fox jumps over the lazy dog 0123456789', // l10n-ok: standard pangram font specimen
   );
 
   @override
@@ -811,9 +815,9 @@ class _FontSpecimenViewState extends State<FontSpecimenView> {
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
         TextField(
-          decoration: const InputDecoration(
-            labelText: 'Type sample text',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: context.l10n.previewTypeSampleText,
+            border: const OutlineInputBorder(),
           ),
           controller: _sampleCtrl,
           onChanged: (_) => setState(() {}),
@@ -821,7 +825,7 @@ class _FontSpecimenViewState extends State<FontSpecimenView> {
         const SizedBox(height: AppSpace.lg),
         for (final sz in sizes) ...[
           Text(
-            '${sz.toInt()} px',
+            context.l10n.previewPxSize(sz.toInt()),
             style: context.textTheme.labelSmall?.copyWith(
               color: context.colorScheme.onSurfaceVariant,
             ),
@@ -909,7 +913,9 @@ class _TranscodedMediaViewState extends ConsumerState<TranscodedMediaView> {
             const CircularProgressIndicator(),
             const SizedBox(height: AppSpace.md),
             Text(
-              widget.isVideo ? 'Preparing video preview…' : 'Preparing audio preview…',
+              widget.isVideo
+                  ? context.l10n.previewPreparingVideo
+                  : context.l10n.previewPreparingAudio,
               style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ],
@@ -936,7 +942,7 @@ class _TranscodedMediaViewState extends ConsumerState<TranscodedMediaView> {
                     borderRadius: BorderRadius.circular(AppRadius.row),
                   ),
                   child: Text(
-                    'Preview of first 5 min (720p) — Open or Save for full file',
+                    context.l10n.previewVideoTruncatedNotice,
                     textAlign: TextAlign.center,
                     style: context.textTheme.labelSmall?.copyWith(color: scheme.primary),
                   ),
@@ -948,7 +954,10 @@ class _TranscodedMediaViewState extends ConsumerState<TranscodedMediaView> {
               ),
               const SizedBox(height: 10),
               Text(
-                '${widget.name} · ${formatBytes(bytes.length, context.l10n.localeName)} preview ready',
+                context.l10n.previewMediaReady(
+                  widget.name,
+                  formatBytes(bytes.length, context.l10n.localeName),
+                ),
                 textAlign: TextAlign.center,
                 style: context.textTheme.bodyMedium,
               ),
@@ -956,7 +965,9 @@ class _TranscodedMediaViewState extends ConsumerState<TranscodedMediaView> {
               FilledButton.icon(
                 onPressed: () => openFileBytes(context, previewName, bytes),
                 icon: const Icon(LucideIcons.play, size: 16),
-                label: Text(widget.isVideo ? 'Play MP4 preview' : 'Play MP3 preview'),
+                label: Text(
+                  widget.isVideo ? context.l10n.previewPlayMp4 : context.l10n.previewPlayMp3,
+                ),
               ),
             ],
           ),
@@ -1035,9 +1046,9 @@ class _RenderedWebOrDiagramViewState extends ConsumerState<RenderedWebOrDiagramV
                   visualDensity: VisualDensity.compact,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Rendered')),
-                  ButtonSegment(value: true, label: Text('Source')),
+                segments: [
+                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
+                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
                 ],
                 selected: {_sourceMode},
                 onSelectionChanged: (s) {
@@ -1153,7 +1164,7 @@ class _ServerImageConvertViewState extends ConsumerState<ServerImageConvertView>
           child: FilledButton.tonalIcon(
             onPressed: () => setState(() => _quarterTurns = (_quarterTurns + 1) % 4),
             icon: const Icon(LucideIcons.rotateCw, size: 16),
-            label: const Text('Rotate'),
+            label: Text(context.l10n.previewRotate),
           ),
         ),
       ],
@@ -1204,9 +1215,15 @@ class BinaryMetadataFallback extends StatelessWidget {
                   style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 12),
-                _MetaRow(label: 'Type', value: mimeFor(name)),
-                _MetaRow(label: 'Size', value: formatBytes(bytes.length, context.l10n.localeName)),
-                _MetaRow(label: 'SHA-256', value: '${hash.substring(0, 16)}…${hash.substring(56)}'),
+                _MetaRow(label: context.l10n.previewTypeLabel, value: mimeFor(name)),
+                _MetaRow(
+                  label: context.l10n.previewSizeLabel,
+                  value: formatBytes(bytes.length, context.l10n.localeName),
+                ),
+                _MetaRow(
+                  label: 'SHA-256', // l10n-ok: cryptographic hash algorithm name
+                  value: '${hash.substring(0, 16)}…${hash.substring(56)}',
+                ),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: onOpen,
@@ -1263,10 +1280,10 @@ class _CopyableMetaRow extends StatelessWidget {
       IconButton(
         visualDensity: VisualDensity.compact,
         iconSize: 15,
-        tooltip: 'Copy',
+        tooltip: context.l10n.previewCopy,
         onPressed: () {
           Clipboard.setData(ClipboardData(text: value));
-          showSuccess(context, '$label copied');
+          showSuccess(context, context.l10n.previewLabelCopied(label));
         },
         icon: const Icon(LucideIcons.copy),
       ),

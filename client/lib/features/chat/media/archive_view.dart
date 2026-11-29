@@ -216,7 +216,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
     if (art != null) {
       widget.onOpenNested(item.name, art.bytes);
     } else {
-      showWarning(context, 'Could not extract ${item.name}');
+      showWarning(context, context.l10n.previewCouldNotExtract(item.name));
     }
   }
 
@@ -329,7 +329,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
                         decoration: InputDecoration(
                           isDense: true,
                           prefixIcon: const Icon(LucideIcons.search, size: 15),
-                          hintText: 'Filter $totalFiles files…',
+                          hintText: context.l10n.previewFilterFiles(totalFiles),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                         ),
                         onChanged: (v) => setState(() => _search = v.trim()),
@@ -338,7 +338,10 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    '$totalFiles files · ${formatBytes(math.max(0, totalSize), context.l10n.localeName)}',
+                    context.l10n.previewArchiveSummary(
+                      totalFiles,
+                      formatBytes(math.max(0, totalSize), context.l10n.localeName),
+                    ),
                     style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                 ],
@@ -350,7 +353,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
           child: visible.isEmpty
               ? Center(
                   child: Text(
-                    'No files here',
+                    context.l10n.previewNoFilesHere,
                     style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                 )
