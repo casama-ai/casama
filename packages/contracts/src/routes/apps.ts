@@ -1,5 +1,6 @@
 import { createRoute, z } from "@hono/zod-openapi";
 import {
+  AccountConnectStatus,
   AppCatalog,
   ConnectAppRequest,
   ConnectAppResponse,
@@ -10,14 +11,17 @@ import {
   ProviderAccount,
   ProviderApp,
   ProviderConnectRequest,
+  SetAccountBotsRequest,
+  UpdateIntegrationAccountRequest,
   UpdateIntegrationRequest,
 } from "../apps.ts";
-import { Integration } from "../autonomy.ts";
+import { Integration, IntegrationAccount } from "../autonomy.ts";
 import { jsonBody, jsonResponse, problemResponses, Uuid } from "../common.ts";
 
 const security = [{ bearerAuth: [] }];
 const { 400: e400, 401: e401, 403: e403, 404: e404 } = problemResponses;
 const idParam = z.object({ id: Uuid });
+const accountParams = z.object({ id: Uuid, accountId: Uuid });
 const Ok = z.object({ ok: z.boolean() });
 
 export const listApps = createRoute({
@@ -146,7 +150,9 @@ export const connectProviderApp = createRoute({
   responses: {
     200: jsonResponse(
       "Sign-in page",
-      z.object({ redirect_url: z.string() }).openapi("ProviderConnectResponse"),
+      z
+        .object({ redirect_url: z.string(), account_id: Uuid.optional() })
+        .openapi("ProviderConnectResponse"),
     ),
     400: e400,
     401: e401,
@@ -170,6 +176,73 @@ export const listProviderAccounts = createRoute({
     ),
     400: e400,
     401: e401,
+    404: e404,
+  },
+});
+
+export const getIntegrationAccountStatus = createRoute({
+  operationId: "getIntegrationAccountStatus",
+  method: "get",
+  path: "/v1/integrations/{id}/accounts/{accountId}/status",
+  tags: ["integrations"],
+  security,
+  summary: "Poll sign-in status for a specific hub integration account",
+  request: { params: accountParams },
+  responses: {
+    200: jsonResponse("Account connect status", AccountConnectStatus),
+    400: e400,
+    401: e401,
+    404: e404,
+  },
+});
+
+export const updateIntegrationAccount = createRoute({
+  operationId: "updateIntegrationAccount",
+  method: "patch",
+  path: "/v1/integrations/{id}/accounts/{accountId}",
+  tags: ["integrations"],
+  security,
+  summary: "Rename a hub integration account or set it as the default for its app",
+  request: { params: accountParams, body: jsonBody(UpdateIntegrationAccountRequest) },
+  responses: {
+    200: jsonResponse("Updated account", IntegrationAccount),
+    400: e400,
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+
+export const deleteIntegrationAccount = createRoute({
+  operationId: "deleteIntegrationAccount",
+  method: "delete",
+  path: "/v1/integrations/{id}/accounts/{accountId}",
+  tags: ["integrations"],
+  security,
+  summary: "Disconnect a single account inside a Composio or Pipedream hub integration",
+  request: { params: accountParams },
+  responses: {
+    200: jsonResponse("Removed", Ok),
+    400: e400,
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+
+export const setIntegrationAccountBots = createRoute({
+  operationId: "setIntegrationAccountBots",
+  method: "put",
+  path: "/v1/integrations/{id}/accounts/{accountId}/bots",
+  tags: ["integrations"],
+  security,
+  summary: "Set which bots may access a specific hub integration account",
+  request: { params: accountParams, body: jsonBody(SetAccountBotsRequest) },
+  responses: {
+    200: jsonResponse("Updated bot access", z.object({ ok: z.boolean(), bot_ids: z.array(Uuid) })),
+    400: e400,
+    401: e401,
+    403: e403,
     404: e404,
   },
 });

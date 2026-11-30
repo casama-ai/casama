@@ -6849,6 +6849,11 @@
             "minLength": 1,
             "maxLength": 80,
             "description": "Hub toolkit or app slug (Composio or Pipedream)"
+          },
+          "account_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Specific hub integration_accounts.id when multiple accounts are connected"
           }
         },
         "required": [
@@ -9939,6 +9944,16 @@
             "items": {
               "type": "string"
             }
+          },
+          "account_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         },
         "required": [
@@ -10049,6 +10064,27 @@
               "$ref": "#/components/schemas/Risk"
             }
           },
+          "account_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationAccount"
+            }
+          },
           "device": {
             "type": [
               "object",
@@ -10111,6 +10147,87 @@
           "low",
           "medium",
           "high"
+        ]
+      },
+      "IntegrationAccount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "integration_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_account_id": {
+            "type": "string"
+          },
+          "toolkit": {
+            "type": "string"
+          },
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_key": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "connected",
+              "error"
+            ]
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "auth_mode": {
+            "type": "string",
+            "enum": [
+              "managed",
+              "custom"
+            ]
+          },
+          "reconnect_recommended": {
+            "type": "boolean"
+          },
+          "bot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "integration_id",
+          "provider_account_id",
+          "toolkit",
+          "account_key",
+          "status",
+          "is_default"
         ]
       },
       "CreateIntegrationRequest": {
@@ -20065,6 +20182,10 @@
             "type": "string",
             "format": "uuid"
           },
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
           "error": {
             "type": "string"
           }
@@ -20104,6 +20225,18 @@
           },
           "return_to_app": {
             "type": "boolean"
+          },
+          "add_another": {
+            "type": "boolean"
+          },
+          "reconnect_account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
           }
         },
         "required": [
@@ -20117,6 +20250,10 @@
         "properties": {
           "redirect_url": {
             "type": "string"
+          },
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
@@ -20133,6 +20270,15 @@
           },
           "return_to_app": {
             "type": "boolean"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "reconnect_account_id": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "required": [
@@ -20205,6 +20351,35 @@
           },
           "integration": {
             "$ref": "#/components/schemas/Integration"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "AccountConnectStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "connected",
+              "error",
+              "duplicate"
+            ]
+          },
+          "account": {
+            "$ref": "#/components/schemas/IntegrationAccount"
+          },
+          "existing_account": {
+            "$ref": "#/components/schemas/IntegrationAccount"
+          },
+          "message": {
+            "type": "string"
           },
           "error": {
             "type": "string"
@@ -20407,6 +20582,48 @@
           "reconnect_recommended": {
             "type": "boolean",
             "description": "True when this app can switch to Casama's own OAuth sign-in (lower call cost); reconnecting replaces the older managed sign-in."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider_account_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_key": {
+            "type": "string"
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "auth_mode": {
+            "type": "string",
+            "enum": [
+              "managed",
+              "custom"
+            ]
+          },
+          "bot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "created_at": {
+            "type": "string"
           }
         },
         "required": [
@@ -20501,6 +20718,25 @@
           "url"
         ]
       },
+      "SetAccountBotsRequest": {
+        "type": "object",
+        "properties": {
+          "bot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
       "UpdateIntegrationRequest": {
         "type": "object",
         "properties": {
@@ -20514,6 +20750,31 @@
                 "high"
               ]
             }
+          },
+          "account_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "is_default": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateIntegrationAccountRequest": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "is_default": {
+            "type": "boolean"
           }
         }
       },
@@ -66467,6 +66728,270 @@
         }
       }
     },
+    "/v1/integrations/{id}/accounts/{accountId}": {
+      "delete": {
+        "operationId": "deleteIntegrationAccount",
+        "tags": [
+          "integrations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Disconnect a single account inside a Composio or Pipedream hub integration",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "accountId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateIntegrationAccount",
+        "tags": [
+          "integrations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Rename a hub integration account or set it as the default for its app",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "accountId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateIntegrationAccountRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrationAccount"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/integrations/{id}/accounts/{accountId}/status": {
+      "get": {
+        "operationId": "getIntegrationAccountStatus",
+        "tags": [
+          "integrations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Poll sign-in status for a specific hub integration account",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "accountId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account connect status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountConnectStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/apps": {
       "get": {
         "operationId": "listApps",
@@ -66714,6 +67239,118 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/integrations/{id}/accounts/{accountId}/bots": {
+      "put": {
+        "operationId": "setIntegrationAccountBots",
+        "tags": [
+          "integrations"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Set which bots may access a specific hub integration account",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "accountId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAccountBotsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated bot access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "bot_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "bot_ids"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
             "content": {
               "application/problem+json": {
                 "schema": {

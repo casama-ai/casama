@@ -11,6 +11,8 @@ abstract class _$AppMentionRefCWProxy {
 
   AppMentionRef toolkit(String? toolkit);
 
+  AppMentionRef accountId(String? accountId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AppMentionRef(...).copyWith.fieldName(value)`.
@@ -19,7 +21,11 @@ abstract class _$AppMentionRefCWProxy {
   /// ```dart
   /// AppMentionRef(...).copyWith(id: 12, name: "My name")
   /// ```
-  AppMentionRef call({String integrationId, String? toolkit});
+  AppMentionRef call({
+    String integrationId,
+    String? toolkit,
+    String? accountId,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -36,6 +42,9 @@ class _$AppMentionRefCWProxyImpl implements _$AppMentionRefCWProxy {
   @override
   AppMentionRef toolkit(String? toolkit) => call(toolkit: toolkit);
 
+  @override
+  AppMentionRef accountId(String? accountId) => call(accountId: accountId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AppMentionRef(...).copyWith.fieldName(value)`.
@@ -48,6 +57,7 @@ class _$AppMentionRefCWProxyImpl implements _$AppMentionRefCWProxy {
   AppMentionRef call({
     Object? integrationId = const $CopyWithPlaceholder(),
     Object? toolkit = const $CopyWithPlaceholder(),
+    Object? accountId = const $CopyWithPlaceholder(),
   }) {
     return AppMentionRef(
       integrationId:
@@ -59,6 +69,10 @@ class _$AppMentionRefCWProxyImpl implements _$AppMentionRefCWProxy {
           ? _value.toolkit
           // ignore: cast_nullable_to_non_nullable
           : toolkit as String?,
+      accountId: accountId == const $CopyWithPlaceholder()
+          ? _value.accountId
+          // ignore: cast_nullable_to_non_nullable
+          : accountId as String?,
     );
   }
 }
@@ -75,17 +89,27 @@ extension $AppMentionRefCopyWith on AppMentionRef {
 // **************************************************************************
 
 AppMentionRef _$AppMentionRefFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('AppMentionRef', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['integration_id']);
-      final val = AppMentionRef(
-        integrationId: $checkedConvert('integration_id', (v) => v as String),
-        toolkit: $checkedConvert('toolkit', (v) => v as String?),
-      );
-      return val;
-    }, fieldKeyMap: const {'integrationId': 'integration_id'});
+    $checkedCreate(
+      'AppMentionRef',
+      json,
+      ($checkedConvert) {
+        $checkKeys(json, requiredKeys: const ['integration_id']);
+        final val = AppMentionRef(
+          integrationId: $checkedConvert('integration_id', (v) => v as String),
+          toolkit: $checkedConvert('toolkit', (v) => v as String?),
+          accountId: $checkedConvert('account_id', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'integrationId': 'integration_id',
+        'accountId': 'account_id',
+      },
+    );
 
 Map<String, dynamic> _$AppMentionRefToJson(AppMentionRef instance) =>
     <String, dynamic>{
       'integration_id': instance.integrationId,
       'toolkit': ?instance.toolkit,
+      'account_id': ?instance.accountId,
     };

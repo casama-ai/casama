@@ -2,6 +2,8 @@
 
 Casama bots can create, read, edit, render, query, chart, diagram, transcribe, compare, convert, compress, OCR, redact, and export files directly on the server — without waking a computer or using computer hours. Bots without a computer can use all of these tools too.
 
+<ReelStrip :ids="['a4', 'e3']" />
+
 ## What runs in the worker & direct APIs (instant)
 
 - **Presentations (`slides.make`, `slides.edit`):** build widescreen PowerPoint (`.pptx`) decks with themes, layouts, native tables/charts, images, and speaker notes (plus optional PDF rendering); inspect or edit existing `.pptx`/`.potx` decks in place (find/replace, delete/reorder/duplicate slides, replace images, update notes).

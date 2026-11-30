@@ -37,6 +37,14 @@ abstract class _$IntegrationCWProxy {
 
   Integration riskOverrides(Map<String, Risk>? riskOverrides);
 
+  Integration accountLabel(String? accountLabel);
+
+  Integration accountIdentifier(String? accountIdentifier);
+
+  Integration isDefault(bool? isDefault);
+
+  Integration accounts(List<IntegrationAccount>? accounts);
+
   Integration device(IntegrationDevice? device);
 
   /// Creates a new instance with the provided field values.
@@ -63,6 +71,10 @@ abstract class _$IntegrationCWProxy {
     String? addedByBot,
     bool? unverified,
     Map<String, Risk>? riskOverrides,
+    String? accountLabel,
+    String? accountIdentifier,
+    bool? isDefault,
+    List<IntegrationAccount>? accounts,
     IntegrationDevice? device,
   });
 }
@@ -122,6 +134,21 @@ class _$IntegrationCWProxyImpl implements _$IntegrationCWProxy {
       call(riskOverrides: riskOverrides);
 
   @override
+  Integration accountLabel(String? accountLabel) =>
+      call(accountLabel: accountLabel);
+
+  @override
+  Integration accountIdentifier(String? accountIdentifier) =>
+      call(accountIdentifier: accountIdentifier);
+
+  @override
+  Integration isDefault(bool? isDefault) => call(isDefault: isDefault);
+
+  @override
+  Integration accounts(List<IntegrationAccount>? accounts) =>
+      call(accounts: accounts);
+
+  @override
   Integration device(IntegrationDevice? device) => call(device: device);
 
   /// Creates a new instance with the provided field values.
@@ -149,6 +176,10 @@ class _$IntegrationCWProxyImpl implements _$IntegrationCWProxy {
     Object? addedByBot = const $CopyWithPlaceholder(),
     Object? unverified = const $CopyWithPlaceholder(),
     Object? riskOverrides = const $CopyWithPlaceholder(),
+    Object? accountLabel = const $CopyWithPlaceholder(),
+    Object? accountIdentifier = const $CopyWithPlaceholder(),
+    Object? isDefault = const $CopyWithPlaceholder(),
+    Object? accounts = const $CopyWithPlaceholder(),
     Object? device = const $CopyWithPlaceholder(),
   }) {
     return Integration(
@@ -212,6 +243,22 @@ class _$IntegrationCWProxyImpl implements _$IntegrationCWProxy {
           ? _value.riskOverrides
           // ignore: cast_nullable_to_non_nullable
           : riskOverrides as Map<String, Risk>?,
+      accountLabel: accountLabel == const $CopyWithPlaceholder()
+          ? _value.accountLabel
+          // ignore: cast_nullable_to_non_nullable
+          : accountLabel as String?,
+      accountIdentifier: accountIdentifier == const $CopyWithPlaceholder()
+          ? _value.accountIdentifier
+          // ignore: cast_nullable_to_non_nullable
+          : accountIdentifier as String?,
+      isDefault: isDefault == const $CopyWithPlaceholder()
+          ? _value.isDefault
+          // ignore: cast_nullable_to_non_nullable
+          : isDefault as bool?,
+      accounts: accounts == const $CopyWithPlaceholder()
+          ? _value.accounts
+          // ignore: cast_nullable_to_non_nullable
+          : accounts as List<IntegrationAccount>?,
       device: device == const $CopyWithPlaceholder()
           ? _value.device
           // ignore: cast_nullable_to_non_nullable
@@ -295,6 +342,18 @@ Integration _$IntegrationFromJson(Map<String, dynamic> json) => $checkedCreate(
           (k, e) => MapEntry(k, $enumDecode(_$RiskEnumMap, e)),
         ),
       ),
+      accountLabel: $checkedConvert('account_label', (v) => v as String?),
+      accountIdentifier: $checkedConvert(
+        'account_identifier',
+        (v) => v as String?,
+      ),
+      isDefault: $checkedConvert('is_default', (v) => v as bool?),
+      accounts: $checkedConvert(
+        'accounts',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => IntegrationAccount.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
       device: $checkedConvert(
         'device',
         (v) => v == null
@@ -312,6 +371,9 @@ Integration _$IntegrationFromJson(Map<String, dynamic> json) => $checkedCreate(
     'botIds': 'bot_ids',
     'addedByBot': 'added_by_bot',
     'riskOverrides': 'risk_overrides',
+    'accountLabel': 'account_label',
+    'accountIdentifier': 'account_identifier',
+    'isDefault': 'is_default',
   },
 );
 
@@ -334,6 +396,10 @@ Map<String, dynamic> _$IntegrationToJson(Integration instance) =>
       'risk_overrides': ?instance.riskOverrides?.map(
         (k, e) => MapEntry(k, _$RiskEnumMap[e]!),
       ),
+      'account_label': ?instance.accountLabel,
+      'account_identifier': ?instance.accountIdentifier,
+      'is_default': ?instance.isDefault,
+      'accounts': ?instance.accounts?.map((e) => e.toJson()).toList(),
       'device': ?instance.device?.toJson(),
     };
 

@@ -19,6 +19,8 @@ the linked server (its name, its address and when it last checked in) and passes
 you use needs: notifications for remote access, computer commands and model calls for the paid
 part.
 
+<ReelEmbed id="i2" />
+
 ## Which one do I need?
 
 - **My server runs on my Mac or PC, and I want to use it from my phone.** Remote access. Run

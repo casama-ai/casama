@@ -4,6 +4,8 @@ Bots can split up work, hand tasks to each other, manage other bots, and talk to
 workspace. Use this when one job is too big for one context, when a specialist bot should take
 part of it, or when your bot needs something from a contact's bot.
 
+<ReelEmbed id="h1" />
+
 ## Subagents
 
 A bot can start a subagent: a short-lived copy of itself with a fresh context, for a

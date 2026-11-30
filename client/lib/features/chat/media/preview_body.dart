@@ -57,6 +57,7 @@ import 'chat_pdf.dart';
 import 'chat_video.dart';
 import 'media_kind.dart';
 import 'preview_analytics.dart';
+import 'preview_chrome.dart';
 import 'rich_extra_views.dart';
 import 'slide_deck_view.dart';
 import 'spreadsheet_view.dart';
@@ -420,27 +421,22 @@ class _SvgPreviewState extends State<_SvgPreview> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
+            color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
             border: Border(bottom: BorderSide(color: context.appColors.hairline)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: const ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                segments: [
-                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
-                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
-                ],
-                selected: {_source},
-                onSelectionChanged: (s) {
-                  setState(() => _source = s.first);
+              PreviewSegmentedControl<bool>(
+                selected: _source,
+                onChanged: (src) {
+                  setState(() => _source = src);
                   PreviewAnalytics.interacted(viewerKind: 'svg', action: 'mode_toggle');
                 },
+                segments: [
+                  (value: false, label: context.l10n.previewRendered, icon: LucideIcons.eye),
+                  (value: true, label: context.l10n.previewSource, icon: LucideIcons.codeXml),
+                ],
               ),
             ],
           ),
@@ -489,27 +485,22 @@ class _MarkdownPreviewState extends State<_MarkdownPreview> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
+            color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
             border: Border(bottom: BorderSide(color: context.appColors.hairline)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: const ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                segments: [
-                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
-                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
-                ],
-                selected: {_source},
-                onSelectionChanged: (s) {
-                  setState(() => _source = s.first);
+              PreviewSegmentedControl<bool>(
+                selected: _source,
+                onChanged: (src) {
+                  setState(() => _source = src);
                   PreviewAnalytics.interacted(viewerKind: 'markdown', action: 'mode_toggle');
                 },
+                segments: [
+                  (value: false, label: context.l10n.previewRendered, icon: LucideIcons.eye),
+                  (value: true, label: context.l10n.previewSource, icon: LucideIcons.codeXml),
+                ],
               ),
             ],
           ),
@@ -857,6 +848,24 @@ class _CodeViewState extends State<_CodeView> {
   bool _showSearch = false;
   String _query = '';
   final _searchCtrl = TextEditingController();
+  List<String>? _cachedLines;
+  String? _cachedSpanSource;
+  String? _cachedSpanLang;
+  bool? _cachedSpanDark;
+  Color? _cachedSpanFg;
+  TextSpan? _cachedSpan;
+
+  List<String> get _lines => _cachedLines ??= widget.text.split('\n');
+
+  @override
+  void didUpdateWidget(covariant _CodeView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text || oldWidget.language != widget.language) {
+      _cachedLines = null;
+      _cachedSpanSource = null;
+      _cachedSpan = null;
+    }
+  }
 
   @override
   void dispose() {
@@ -867,16 +876,29 @@ class _CodeViewState extends State<_CodeView> {
   TextSpan? _span(BuildContext context, String source) {
     final lang = widget.language;
     if (lang == null || source.length > 200 * 1024) return null;
+    final isDark = context.isDark;
+    final fg = context.colorScheme.onSurface;
+    if (_cachedSpanSource == source &&
+        _cachedSpanLang == lang &&
+        _cachedSpanDark == isDark &&
+        _cachedSpanFg == fg) {
+      return _cachedSpan;
+    }
     try {
       final theme = Map<String, TextStyle>.of(
-        context.isDark ? githubDarkTheme : githubTheme,
+        isDark ? githubDarkTheme : githubTheme,
       )..remove('root');
       final renderer = TextSpanRenderer(
-        AppText.mono.copyWith(color: context.colorScheme.onSurface),
+        AppText.mono.copyWith(color: fg),
         theme,
       );
       _highlight.highlight(code: source, language: lang).render(renderer);
-      return renderer.span;
+      _cachedSpanSource = source;
+      _cachedSpanLang = lang;
+      _cachedSpanDark = isDark;
+      _cachedSpanFg = fg;
+      _cachedSpan = renderer.span;
+      return _cachedSpan;
     } catch (_) {
       return null;
     }
@@ -885,7 +907,7 @@ class _CodeViewState extends State<_CodeView> {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final lines = widget.text.split('\n');
+    final lines = _lines;
     final displayText = _query.isEmpty
         ? widget.text
         : lines
@@ -896,8 +918,8 @@ class _CodeViewState extends State<_CodeView> {
             .join('\n');
     final span = _span(context, displayText);
 
-    Widget codeBody = Container(
-      width: double.infinity,
+    Widget buildCodeBox({required bool fullWidth}) => Container(
+      width: fullWidth ? double.infinity : null,
       padding: const EdgeInsets.all(AppSpace.md),
       decoration: BoxDecoration(
         color: context.appColors.codeBackground,
@@ -909,15 +931,19 @@ class _CodeViewState extends State<_CodeView> {
           : SelectableText.rich(span, key: const Key('codeHighlighted')),
     );
 
-    if (!_wrap) {
-      codeBody = SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 680),
-          child: codeBody,
-        ),
-      );
-    }
+    final Widget codeBody = _wrap
+        ? buildCodeBox(fullWidth: true)
+        : LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: constraints.maxWidth.isFinite ? constraints.maxWidth : 680,
+                ),
+                child: buildCodeBox(fullWidth: false),
+              ),
+            ),
+          );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

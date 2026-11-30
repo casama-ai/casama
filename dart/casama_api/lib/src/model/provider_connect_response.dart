@@ -21,6 +21,8 @@ class ProviderConnectResponse {
   ProviderConnectResponse({
 
     required  this.redirectUrl,
+
+     this.accountId,
   });
 
   @JsonKey(
@@ -35,15 +37,29 @@ class ProviderConnectResponse {
 
 
 
+  @JsonKey(
+    
+    name: r'account_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountId;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is ProviderConnectResponse &&
-      other.redirectUrl == redirectUrl;
+      other.redirectUrl == redirectUrl &&
+      other.accountId == accountId;
 
     @override
     int get hashCode =>
-        redirectUrl.hashCode;
+        redirectUrl.hashCode +
+        accountId.hashCode;
 
   factory ProviderConnectResponse.fromJson(Map<String, dynamic> json) => _$ProviderConnectResponseFromJson(json);
 

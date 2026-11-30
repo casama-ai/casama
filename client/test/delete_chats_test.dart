@@ -1,9 +1,11 @@
 // Deleting chats: from the chat's menu, from the history list, and every chat from bot settings.
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:casama/core/local_cache.dart';
 import 'package:casama/features/bots/bot_profile_screen.dart';
+import 'package:casama/features/bots/bots_screen.dart';
 import 'package:casama/features/chat/chat_screen.dart';
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_test.dart' show harness, setSize;
@@ -130,5 +132,96 @@ void main() {
     await tester.tap(find.byKey(const Key('deleteChat')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('deleteChatCreations')), findsNothing);
+  });
+
+  testWidgets('deleting all chats clears the bot subtitle in the conversation list and cache', (tester) async {
+    await setSize(tester, const Size(1200, 2400));
+    final cache = MemoryCache();
+    final backend = FakeBackend()
+      ..lastMessage = BotLastMessage(
+        text: 'Last reply before clearing',
+        fileMime: null,
+        fileName: null,
+        from: BotLastMessageFromEnum.bot,
+        conversationId: convId,
+        at: DateTime(2026, 1, 2),
+      );
+    await tester.pumpWidget(
+      harness(
+        backend,
+        const Scaffold(
+          body: Row(
+            children: [
+              SizedBox(width: 400, child: BotsList()),
+              Expanded(child: BotProfileScreen(botId: botId)),
+            ],
+          ),
+        ),
+        cache: cache,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Last reply before clearing'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('deleteAllChats')),
+      400,
+      scrollable: find.descendant(
+        of: find.byType(BotProfileScreen),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('deleteAllChats')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('confirmDeleteAllChats')));
+    await tester.pumpAndSettle();
+
+    expect(backend.clearedBots, [botId]);
+    expect(find.text('Last reply before clearing'), findsNothing);
+    final cachedBots = await cacheRead(cache, 'bots:$orgId') as List?;
+    expect(cachedBots, isNotNull);
+    final cachedBot = cachedBots!.cast<Map>().firstWhere((b) => b['id'] == botId);
+    expect(cachedBot['last_message'], isNull);
+  });
+
+  testWidgets('deleting a single chat clears the bot subtitle when it was the last message', (tester) async {
+    await setSize(tester, const Size(1200, 1000));
+    final cache = MemoryCache();
+    final backend = FakeBackend()
+      ..lastMessage = BotLastMessage(
+        text: 'Only message in this chat',
+        fileMime: null,
+        fileName: null,
+        from: BotLastMessageFromEnum.bot,
+        conversationId: convId,
+        at: DateTime(2026, 1, 2),
+      );
+    await tester.pumpWidget(
+      harness(
+        backend,
+        const Scaffold(
+          body: Row(
+            children: [
+              SizedBox(width: 400, child: BotsList()),
+              Expanded(child: ChatScreen(botId: botId, conversationId: convId)),
+            ],
+          ),
+        ),
+        cache: cache,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Only message in this chat'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('chatMoreMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('deleteChat')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('confirmDeleteChat')));
+    await tester.pumpAndSettle();
+
+    expect(backend.deletedConversations, [convId]);
+    expect(find.text('Only message in this chat'), findsNothing);
   });
 }

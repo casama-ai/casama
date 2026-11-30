@@ -260,6 +260,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('adminEmailCopy')));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('JSON'));
+      await tester.pumpAndSettle();
       final field = find.byKey(const Key('adminEmailCopyJson'));
       expect(
         tester.widget<TextField>(field).controller!.text,

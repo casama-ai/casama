@@ -3,6 +3,39 @@ import { defineConfig } from "vitepress";
 
 const repo = "https://github.com/casama-ai/casama";
 const site = "https://docs.casama.ai";
+const reelRegistry = JSON.parse(
+  readFileSync(new URL("../../packages/formats/src/reels.json", import.meta.url), "utf8"),
+) as {
+  media_base: string;
+  reels: Array<{
+    id: string;
+    title: string;
+    description: string;
+    upload_date: string;
+    duration_iso: string;
+    file: string;
+    poster_jpg: string;
+    poster_webp: string;
+  }>;
+};
+const reelById = new Map(reelRegistry.reels.map((r) => [r.id, r]));
+const reelMediaBase = reelRegistry.media_base.replace(/\/$/, "");
+
+/** Extracts unique reel IDs from <ReelEmbed id="..." /> and <ReelStrip :ids="[...]" /> in a docs page. */
+const pageReelIds = (relativePath: string) => {
+  let source: string;
+  try {
+    source = readFileSync(new URL(`../${relativePath}`, import.meta.url), "utf8");
+  } catch {
+    return [];
+  }
+  const ids = new Set<string>();
+  for (const m of source.matchAll(/<ReelEmbed\b[^>]*\bid=["']([a-z0-9]+)["']/g)) ids.add(m[1]);
+  for (const m of source.matchAll(/<ReelStrip\b[^>]*:ids=["']\[([^\]]+)\]["']/g)) {
+    for (const id of m[1].matchAll(/['"]([a-z0-9]+)['"]/g)) ids.add(id[1]);
+  }
+  return [...ids];
+};
 const sectionNames: Record<string, string> = {
   guide: "Guides",
   develop: "Build on Casama",
@@ -237,6 +270,23 @@ export default defineConfig({
           })),
         });
       }
+    }
+    for (const id of pageReelIds(pageData.relativePath)) {
+      const r = reelById.get(id);
+      if (!r) continue;
+      data.push({
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: `${r.title} | Casama`,
+        description: r.description,
+        thumbnailUrl: [`${reelMediaBase}/${r.poster_jpg}`, `${reelMediaBase}/${r.poster_webp}`],
+        uploadDate: r.upload_date,
+        duration: r.duration_iso,
+        contentUrl: `${reelMediaBase}/${r.file}`,
+        embedUrl: `${url}#reel-${r.id}`,
+        inLanguage: "en",
+        publisher: { "@type": "Organization", name: "Casama", url: "https://casama.ai/" },
+      });
     }
     return [
       ["link", { rel: "canonical", href: url }],

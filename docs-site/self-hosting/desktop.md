@@ -4,6 +4,8 @@ The Casama desktop app can run a server on your own computer in one click. You d
 terminal. A personal license is free for one person's personal use; work use needs a
 [business license](/self-hosting/licenses).
 
+<ReelEmbed id="i3b" />
+
 ## Which apps can do this
 
 | App | Run on this computer |

@@ -129,6 +129,15 @@ List<AdminPlace> adminPlaces(BuildContext context, List<AdminSection> sections) 
         subtitle: l10n.adminCostTablesHelp,
         words: 'voice call computer media domain prices json',
       ),
+      setting(
+        'domainSales',
+        AdminSection.pricing,
+        LucideIcons.globe,
+        l10n.adminDomainSales,
+        AdminAnchors.markup,
+        subtitle: l10n.adminDomainSalesHelp,
+        words: 'domain tld endings cap limit register buy',
+      ),
     ],
     AdminSection.waitlist: [
       setting(

@@ -21,6 +21,10 @@ class UpdateIntegrationRequest {
   UpdateIntegrationRequest({
 
      this.riskOverrides,
+
+     this.accountLabel,
+
+     this.isDefault,
   });
 
   @JsonKey(
@@ -35,15 +39,43 @@ class UpdateIntegrationRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'account_label',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountLabel;
+
+
+
+  @JsonKey(
+    
+    name: r'is_default',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isDefault;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is UpdateIntegrationRequest &&
-      other.riskOverrides == riskOverrides;
+      other.riskOverrides == riskOverrides &&
+      other.accountLabel == accountLabel &&
+      other.isDefault == isDefault;
 
     @override
     int get hashCode =>
-        riskOverrides.hashCode;
+        riskOverrides.hashCode +
+        (accountLabel == null ? 0 : accountLabel.hashCode) +
+        isDefault.hashCode;
 
   factory UpdateIntegrationRequest.fromJson(Map<String, dynamic> json) => _$UpdateIntegrationRequestFromJson(json);
 

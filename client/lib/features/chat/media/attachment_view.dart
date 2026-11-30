@@ -21,6 +21,7 @@ import 'chat_pdf.dart';
 import 'chat_picture.dart';
 import 'chat_video.dart';
 import 'media_kind.dart';
+import 'preview_chrome.dart';
 
 /// One file in a chat, shown the way its kind reads best: pictures at their own shape, videos and
 /// sounds as players, PDFs with their first page, and everything else as a file card. A tap opens
@@ -153,7 +154,7 @@ class FileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final ext = fileExtOf(attachment.name);
-    final accent = _accentFor(ext, scheme.primary);
+    final accent = fileAccentFor(attachment.name, scheme.primary);
     final badge = _richCategoryBadge(ext);
     return Material(
       color: scheme.surfaceContainerLow,
@@ -217,15 +218,6 @@ class FileCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  static Color _accentFor(String ext, Color fallback) {
-    if (presentationExts.contains(ext)) return const Color(0xFFD95B26);
-    if (spreadsheetExts.contains(ext)) return const Color(0xFF1F8B4C);
-    if (archiveExts.contains(ext)) return const Color(0xFF6B5CE7);
-    if (databaseExts.contains(ext)) return const Color(0xFF0E7C94);
-    if (emailExts.contains(ext)) return const Color(0xFF2563EB);
-    return fallback;
   }
 
   static String? _richCategoryBadge(String ext) {

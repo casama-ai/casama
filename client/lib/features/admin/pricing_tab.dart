@@ -15,6 +15,7 @@ import 'admin_nav.dart';
 import 'admin_search.dart';
 import 'ui/admin_ui.dart';
 import 'remote_settings_cards.dart';
+import 'settings/domain_sales_sheet.dart';
 
 final adminPricingProvider = FutureProvider.autoDispose<AdminPricing>(
   (r) => r.watch(backendProvider).adminPricing(),
@@ -222,6 +223,7 @@ class PricingTab extends ConsumerWidget {
               ),
               // Voice, call, computer and media prices, and domains on sale (D-373).
               const AdminJsonSettingTile(kind: AdminJsonSettingKind.priceTables),
+              const DomainSalesTile(),
             ],
           ),
           ),

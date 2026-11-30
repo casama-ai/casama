@@ -4016,6 +4016,9 @@ class SupabaseBackend implements Backend {
     String? apiKey,
     String? integrationId,
     bool returnToApp = false,
+    bool addAnother = false,
+    String? reconnectAccountId,
+    String? label,
   }) async => (await api.integrations.connectApp(
     connectAppRequest: ConnectAppRequest(
       orgId: orgId,
@@ -4026,6 +4029,9 @@ class SupabaseBackend implements Backend {
       apiKey: apiKey,
       integrationId: integrationId,
       returnToApp: returnToApp ? true : null,
+      addAnother: addAnother ? true : null,
+      reconnectAccountId: reconnectAccountId,
+      label: label,
     ),
   )).data!;
 
@@ -4111,10 +4117,21 @@ class SupabaseBackend implements Backend {
   )).data!.items;
 
   @override
-  Future<String> connectProviderApp(String integrationId, String app, {bool returnToApp = false}) async =>
+  Future<String> connectProviderApp(
+    String integrationId,
+    String app, {
+    bool returnToApp = false,
+    String? label,
+    String? reconnectAccountId,
+  }) async =>
       (await api.integrations.connectProviderApp(
         id: integrationId,
-        providerConnectRequest: ProviderConnectRequest(app: app, returnToApp: returnToApp ? true : null),
+        providerConnectRequest: ProviderConnectRequest(
+          app: app,
+          returnToApp: returnToApp ? true : null,
+          label: label,
+          reconnectAccountId: reconnectAccountId,
+        ),
       )).data!.redirectUrl;
 
   @override
@@ -4122,6 +4139,75 @@ class SupabaseBackend implements Backend {
       (await api.integrations.listProviderAccounts(id: integrationId))
           .data!
           .items;
+
+  @override
+  Future<AccountConnectStatus> integrationAccountStatus(
+    String integrationId,
+    String accountId,
+  ) async =>
+      (await api.integrations.getIntegrationAccountStatus(
+        id: integrationId,
+        accountId: accountId,
+      )).data!;
+
+  @override
+  Future<IntegrationAccount> updateIntegrationAccount(
+    String integrationId,
+    String accountId, {
+    String? label,
+    bool? isDefault,
+  }) async =>
+      (await api.integrations.updateIntegrationAccount(
+        id: integrationId,
+        accountId: accountId,
+        updateIntegrationAccountRequest: UpdateIntegrationAccountRequest(
+          label: label,
+          isDefault: isDefault,
+        ),
+      )).data!;
+
+  @override
+  Future<void> deleteIntegrationAccount(
+    String integrationId,
+    String accountId,
+  ) async {
+    await api.integrations.deleteIntegrationAccount(
+      id: integrationId,
+      accountId: accountId,
+    );
+  }
+
+  @override
+  Future<List<String>> setIntegrationAccountBots(
+    String integrationId,
+    String accountId, {
+    List<String>? botIds,
+    String? botId,
+    bool? enabled,
+  }) async =>
+      (await api.integrations.setIntegrationAccountBots(
+        id: integrationId,
+        accountId: accountId,
+        setAccountBotsRequest: SetAccountBotsRequest(
+          botIds: botIds,
+          botId: botId,
+          enabled: enabled,
+        ),
+      )).data!.botIds;
+
+  @override
+  Future<Integration> updateDirectIntegrationAccount(
+    String integrationId, {
+    String? accountLabel,
+    bool? isDefault,
+  }) async =>
+      (await api.integrations.updateIntegration(
+        id: integrationId,
+        updateIntegrationRequest: UpdateIntegrationRequest(
+          accountLabel: accountLabel,
+          isDefault: isDefault,
+        ),
+      )).data!;
 
   @override
   Future<Set<String>> botIntegrationIds(String botId) async {
@@ -4910,7 +4996,11 @@ class SupabaseBackend implements Backend {
     return switch (kind) {
       AdminJsonSettingKind.modelCatalog => AdminJsonSetting(saved: map(j['catalog']), builtIn: map(j['built_in'])),
       AdminJsonSettingKind.browserGuard => AdminJsonSetting(saved: map(j['hosts']), builtIn: map(j['built_in'])),
-      AdminJsonSettingKind.callLimits => AdminJsonSetting(saved: map(j['limits']), builtIn: map(j['built_in'])),
+      AdminJsonSettingKind.callLimits => AdminJsonSetting(
+        saved: map(j['limits']),
+        builtIn: map(j['built_in']),
+        extra: {'in_use': map(j['in_use']), 'ranges': map(j['ranges'])},
+      ),
       AdminJsonSettingKind.priceTables => AdminJsonSetting(
         saved: {
           'cost_tables': map(j['cost_tables']),

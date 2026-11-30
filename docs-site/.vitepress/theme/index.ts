@@ -4,6 +4,8 @@ import BrandMark from "./BrandMark.vue";
 import FaqFilter from "./FaqFilter.vue";
 import NotFound from "./NotFound.vue";
 import PageActions from "./PageActions.vue";
+import ReelEmbed from "./ReelEmbed.vue";
+import ReelStrip from "./ReelStrip.vue";
 import "./custom.css";
 
 // The Casama mark is the animated mascot (BrandMark), not a picture: in the nav bar and on the home hero.
@@ -280,7 +282,9 @@ function watchSearch() {
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ router }) {
+  enhanceApp({ app, router }) {
+    app.component("ReelEmbed", ReelEmbed);
+    app.component("ReelStrip", ReelStrip);
     if (typeof window === "undefined") return;
     countPageView();
     const engagement = trackDocsEngagement();

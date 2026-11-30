@@ -228,6 +228,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('adminAppSettings')));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('JSON'));
+    await tester.pumpAndSettle();
     final field = find.byKey(const Key('adminAppSettingsJson'));
     expect(
       tester.widget<TextField>(field).controller!.text,

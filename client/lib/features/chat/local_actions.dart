@@ -61,7 +61,12 @@ Future<bool> handleLocalUiAction(
       final catalog = await runGuarded(context, () => ref.read(appCatalogProvider.future));
       final app = catalog?.apps.where((a) => a.id == id).firstOrNull;
       if (app != null && context.mounted) {
-        final connected = await showConnectApp(context, app);
+        final connected = await showConnectApp(
+          context,
+          app,
+          addAnother: ctx['add_another'] == true,
+          source: 'chat_card',
+        );
         ref.invalidate(integrationsProvider);
         final after = ctx['after'];
         if (connected == null || send == null || !context.mounted) return true;

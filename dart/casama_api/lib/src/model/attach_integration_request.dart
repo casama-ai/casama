@@ -23,6 +23,8 @@ class AttachIntegrationRequest {
     required  this.integrationId,
 
      this.toolAllowlist,
+
+     this.accountIds,
   });
 
   @JsonKey(
@@ -49,17 +51,31 @@ class AttachIntegrationRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'account_ids',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? accountIds;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AttachIntegrationRequest &&
       other.integrationId == integrationId &&
-      other.toolAllowlist == toolAllowlist;
+      other.toolAllowlist == toolAllowlist &&
+      other.accountIds == accountIds;
 
     @override
     int get hashCode =>
         integrationId.hashCode +
-        toolAllowlist.hashCode;
+        toolAllowlist.hashCode +
+        (accountIds == null ? 0 : accountIds.hashCode);
 
   factory AttachIntegrationRequest.fromJson(Map<String, dynamic> json) => _$AttachIntegrationRequestFromJson(json);
 

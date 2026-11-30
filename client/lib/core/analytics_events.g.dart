@@ -119,6 +119,10 @@ const analyticsClientEvents = <String>{
   'file_preview_failed',
   'file_preview_interacted',
   'file_preview_action',
+  'admin_setting_opened',
+  'admin_setting_mode_switched',
+  'admin_setting_saved',
+  'admin_setting_save_failed',
 };
 
 /// The closed list of `feature_used` features.

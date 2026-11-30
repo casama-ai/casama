@@ -59,6 +59,8 @@ Deleting the bot retires its address the same way.
 
 ## Routines on mail
 
+<ReelEmbed id="b1" />
+
 A routine with a **Messages** trigger can watch the address: file receipts mailed to
 `ada+receipts@example.com`, or send you one digest of the week's newsletters. The `+tag` part is
 just a label: anyone can use any tag. Routines hear only confirmed senders unless you let them

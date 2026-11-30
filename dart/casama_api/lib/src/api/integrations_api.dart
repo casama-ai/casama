@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:casama_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:casama_api/src/model/account_connect_status.dart';
 import 'package:casama_api/src/model/action_admin_limit_reset_campaign200_response.dart';
 import 'package:casama_api/src/model/answer_mcp_question_body.dart';
 import 'package:casama_api/src/model/app_catalog.dart';
@@ -19,6 +20,7 @@ import 'package:casama_api/src/model/connect_flow_status.dart';
 import 'package:casama_api/src/model/connect_server_request.dart';
 import 'package:casama_api/src/model/create_integration_request.dart';
 import 'package:casama_api/src/model/integration.dart';
+import 'package:casama_api/src/model/integration_account.dart';
 import 'package:casama_api/src/model/integration_list.dart';
 import 'package:casama_api/src/model/integration_test_result.dart';
 import 'package:casama_api/src/model/mcp_question.dart';
@@ -29,6 +31,9 @@ import 'package:casama_api/src/model/provider_account_list.dart';
 import 'package:casama_api/src/model/provider_app_list.dart';
 import 'package:casama_api/src/model/provider_connect_request.dart';
 import 'package:casama_api/src/model/provider_connect_response.dart';
+import 'package:casama_api/src/model/set_account_bots_request.dart';
+import 'package:casama_api/src/model/set_integration_account_bots200_response.dart';
+import 'package:casama_api/src/model/update_integration_account_request.dart';
 import 'package:casama_api/src/model/update_integration_request.dart';
 
 class IntegrationsApi {
@@ -778,6 +783,166 @@ _responseData = rawData == null ? null : deserialize<ActionAdminLimitResetCampai
     );
   }
 
+  /// Disconnect a single account inside a Composio or Pipedream hub integration
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [accountId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ActionAdminLimitResetCampaign200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ActionAdminLimitResetCampaign200Response>> deleteIntegrationAccount({ 
+    required String id,
+    required String accountId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/integrations/{id}/accounts/{accountId}'.replaceAll('{' r'id' '}', id.toString()).replaceAll('{' r'accountId' '}', accountId.toString());
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ActionAdminLimitResetCampaign200Response? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ActionAdminLimitResetCampaign200Response, ActionAdminLimitResetCampaign200Response>(rawData, 'ActionAdminLimitResetCampaign200Response', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ActionAdminLimitResetCampaign200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Poll sign-in status for a specific hub integration account
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [accountId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountConnectStatus] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountConnectStatus>> getIntegrationAccountStatus({ 
+    required String id,
+    required String accountId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/integrations/{id}/accounts/{accountId}/status'.replaceAll('{' r'id' '}', id.toString()).replaceAll('{' r'accountId' '}', accountId.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountConnectStatus? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AccountConnectStatus, AccountConnectStatus>(rawData, 'AccountConnectStatus', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountConnectStatus>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Built-in apps (vendors&#39; hosted MCP servers) people can connect in one step
   /// 
   ///
@@ -1203,6 +1368,106 @@ _responseData = rawData == null ? null : deserialize<ProbeServerResponse, ProbeS
     );
   }
 
+  /// Set which bots may access a specific hub integration account
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [accountId] 
+  /// * [setAccountBotsRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SetIntegrationAccountBots200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SetIntegrationAccountBots200Response>> setIntegrationAccountBots({ 
+    required String id,
+    required String accountId,
+    required SetAccountBotsRequest setAccountBotsRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/integrations/{id}/accounts/{accountId}/bots'.replaceAll('{' r'id' '}', id.toString()).replaceAll('{' r'accountId' '}', accountId.toString());
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(setAccountBotsRequest);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SetIntegrationAccountBots200Response? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<SetIntegrationAccountBots200Response, SetIntegrationAccountBots200Response>(rawData, 'SetIntegrationAccountBots200Response', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SetIntegrationAccountBots200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// List tools to prove the connection works (refreshes the tool cache)
   /// 
   ///
@@ -1368,6 +1633,106 @@ _responseData = rawData == null ? null : deserialize<Integration, Integration>(r
     }
 
     return Response<Integration>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Rename a hub integration account or set it as the default for its app
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [accountId] 
+  /// * [updateIntegrationAccountRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [IntegrationAccount] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<IntegrationAccount>> updateIntegrationAccount({ 
+    required String id,
+    required String accountId,
+    required UpdateIntegrationAccountRequest updateIntegrationAccountRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/integrations/{id}/accounts/{accountId}'.replaceAll('{' r'id' '}', id.toString()).replaceAll('{' r'accountId' '}', accountId.toString());
+    final _options = Options(
+      method: r'PATCH',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(updateIntegrationAccountRequest);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    IntegrationAccount? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<IntegrationAccount, IntegrationAccount>(rawData, 'IntegrationAccount', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<IntegrationAccount>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

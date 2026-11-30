@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/integration_kind.dart';
+import 'package:casama_api/src/model/integration_account.dart';
 import 'package:casama_api/src/model/risk.dart';
 import 'package:casama_api/src/model/integration_device.dart';
 import 'package:casama_api/src/model/integration_tools_inner.dart';
@@ -53,6 +54,14 @@ class Integration {
      this.unverified,
 
      this.riskOverrides,
+
+     this.accountLabel,
+
+     this.accountIdentifier,
+
+     this.isDefault,
+
+     this.accounts,
 
      this.device,
   });
@@ -239,6 +248,54 @@ class Integration {
 
   @JsonKey(
     
+    name: r'account_label',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountLabel;
+
+
+
+  @JsonKey(
+    
+    name: r'account_identifier',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountIdentifier;
+
+
+
+  @JsonKey(
+    
+    name: r'is_default',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isDefault;
+
+
+
+  @JsonKey(
+    
+    name: r'accounts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<IntegrationAccount>? accounts;
+
+
+
+  @JsonKey(
+    
     name: r'device',
     required: false,
     includeIfNull: false,
@@ -268,6 +325,10 @@ class Integration {
       other.addedByBot == addedByBot &&
       other.unverified == unverified &&
       other.riskOverrides == riskOverrides &&
+      other.accountLabel == accountLabel &&
+      other.accountIdentifier == accountIdentifier &&
+      other.isDefault == isDefault &&
+      other.accounts == accounts &&
       other.device == device;
 
     @override
@@ -287,6 +348,10 @@ class Integration {
         (addedByBot == null ? 0 : addedByBot.hashCode) +
         unverified.hashCode +
         riskOverrides.hashCode +
+        (accountLabel == null ? 0 : accountLabel.hashCode) +
+        (accountIdentifier == null ? 0 : accountIdentifier.hashCode) +
+        isDefault.hashCode +
+        accounts.hashCode +
         (device == null ? 0 : device.hashCode);
 
   factory Integration.fromJson(Map<String, dynamic> json) => _$IntegrationFromJson(json);

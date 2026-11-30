@@ -8,6 +8,8 @@ registry login.
 A server needs a license before it does any work. A personal license is free. See
 [Licenses](/self-hosting/licenses).
 
+<ReelEmbed id="i3" />
+
 ## Requirements
 
 | What        | Minimum                                                                                                    |

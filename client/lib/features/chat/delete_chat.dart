@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/local_cache.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
 import '../groups/group_chats.dart';
+import 'chat_controller.dart';
 
 /// How many things were made in a chat (the Library, D-274); 0 when unknown.
 Future<int> _madeIn(WidgetRef ref, String botId, String conversationId) async {
@@ -61,14 +63,19 @@ Future<bool> confirmDeleteChat(
     ),
   );
   if (ok != true || !context.mounted) return false;
+  final container = ProviderScope.containerOf(context, listen: false);
   final done = await runGuarded(context, () async {
     await ref.read(backendProvider).deleteConversation(conversationId, withCreations: alsoMade);
     return true;
   });
   if (done != true) return false;
-  ref
+  if (container.read(botProvider(botId))?.lastMessage?.conversationId == conversationId) {
+    await container.read(botsProvider.notifier).clearLastMessage(botId);
+  }
+  container
     ..invalidate(conversationsProvider(botId))
-    ..invalidate(groupChatsProvider);
+    ..invalidate(groupChatsProvider)
+    ..invalidate(botsProvider);
   if (context.mounted) showSuccess(context, l10n.chatDeleted);
   return true;
 }
@@ -92,14 +99,22 @@ Future<bool> confirmDeleteAllChats(
     confirmKey: const Key('confirmDeleteAllChats'),
   );
   if (!ok || !context.mounted) return false;
+  final container = ProviderScope.containerOf(context, listen: false);
   final r = await runGuarded(
     context,
     () => ref.read(backendProvider).deleteBotConversations(botId),
   );
   if (r == null) return false;
-  ref.invalidate(conversationsProvider(botId));
-  if (!context.mounted) return true;
   final (deleted, skipped) = r;
+  if (skipped == 0) {
+    await container.read(botsProvider.notifier).clearLastMessage(botId);
+    await cacheWrite(container.read(localCacheProvider), 'lastconv:$botId', null);
+    container.invalidate(chatControllerProvider(botId));
+  }
+  container
+    ..invalidate(conversationsProvider(botId))
+    ..invalidate(botsProvider);
+  if (!context.mounted) return true;
   if (skipped > 0) {
     showWarning(context, '${l10n.chatsDeleted(deleted)} ${l10n.chatsKeptBusy(skipped)}');
   } else {

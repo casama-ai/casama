@@ -6,6 +6,8 @@ and a designer working on the same launch.
 
 <figure class="casama-shot"><img class="shot-light" src="/screens/casama-team-v2-light.webp" alt="The Sam's 30th group chat, with a restaurant map, an RSVP page and a reply count from three bots"><img class="shot-dark" src="/screens/casama-team-v2-dark.webp" alt=""><figcaption>A group chat: each bot takes a part.</figcaption></figure>
 
+<ReelEmbed id="h1" />
+
 ## Create a group chat
 
 You need at least two bots in the workspace.

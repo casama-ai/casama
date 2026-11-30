@@ -170,6 +170,25 @@ export const IntegrationKind = z
   .enum(["mcp", "openapi", "composio", "pipedream", "local_mcp", "a2a"])
   .openapi("IntegrationKind");
 
+export const IntegrationAccount = z
+  .object({
+    id: Uuid,
+    integration_id: Uuid,
+    provider_account_id: z.string(),
+    toolkit: z.string(),
+    app_id: z.string().nullable().optional(),
+    label: z.string().nullable().optional(),
+    account_identifier: z.string().nullable().optional(),
+    account_key: z.string(),
+    status: z.enum(["pending", "connected", "error"]),
+    is_default: z.boolean(),
+    auth_mode: z.enum(["managed", "custom"]).optional(),
+    reconnect_recommended: z.boolean().optional(),
+    bot_ids: z.array(Uuid).optional(),
+    created_at: ts.optional(),
+  })
+  .openapi("IntegrationAccount");
+
 export const Integration = z
   .object({
     id: Uuid,
@@ -193,6 +212,14 @@ export const Integration = z
     unverified: z.boolean().optional(),
     /** Admin overrides of a tool's risk (low runs freely, high always asks). */
     risk_overrides: z.record(z.string(), Risk).optional(),
+    /** User-chosen account label on direct/native connections (e.g. "Work", "Personal"). */
+    account_label: z.string().nullable().optional(),
+    /** Auto-discovered account identity (e.g. email or workspace name). */
+    account_identifier: z.string().nullable().optional(),
+    /** Whether this direct/native connection is the default account for its app. */
+    is_default: z.boolean().optional(),
+    /** Connected accounts inside a Composio or Pipedream hub integration. */
+    accounts: z.array(IntegrationAccount).optional(),
     /** local_mcp: the computer it runs on and the person who owns it (D-096). */
     device: z
       .object({ id: Uuid, computer_id: Uuid.nullable(), owner_user_id: Uuid, label: z.string() })
@@ -224,7 +251,12 @@ export const IntegrationTestResult = z
   .openapi("IntegrationTestResult");
 
 export const AttachIntegrationRequest = z
-  .object({ integration_id: Uuid, tool_allowlist: z.array(z.string()).optional() })
+  .object({
+    integration_id: Uuid,
+    tool_allowlist: z.array(z.string()).optional(),
+    /** Hub integrations only: restrict this bot to specific integration_accounts.id rows; null means all accounts. */
+    account_ids: z.array(Uuid).nullable().optional(),
+  })
   .openapi("AttachIntegrationRequest");
 
 export const RoutineTrigger = z

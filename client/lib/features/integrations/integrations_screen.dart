@@ -19,6 +19,8 @@ import '../../ui/page.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/glow_button.dart';
 import '../../ui/segmented.dart';
+import 'app_accounts.dart';
+import 'app_detail_screen.dart';
 import 'app_logo.dart';
 import 'connect_app_sheet.dart';
 import 'provider_setup.dart';
@@ -483,6 +485,8 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
               itemBuilder: (_, i) => _AppTile(
                 app: shown[i],
                 connected: connectedIds.contains(shown[i].id),
+                connectedCount:
+                    ref.watch(connectedAccountCountByAppProvider)[shown[i].id] ?? 1,
                 onTap: () => _connect(shown[i]),
               ),
             );
@@ -505,7 +509,8 @@ String _authLabel(BuildContext context, CatalogApp a) {
 }
 
 class _ConnectedBadge extends StatelessWidget {
-  const _ConnectedBadge();
+  const _ConnectedBadge({this.count = 1});
+  final int count;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -518,7 +523,7 @@ class _ConnectedBadge extends StatelessWidget {
       ),
       const SizedBox(width: 4),
       Text(
-        context.l10n.connectedBadge,
+        count >= 2 ? context.l10n.connectedCountBadge(count) : context.l10n.connectedBadge,
         style: context.textTheme.labelMedium?.copyWith(
           color: context.appColors.positive,
           fontWeight: FontWeight.w700,
@@ -639,14 +644,17 @@ class _FeaturedApp extends StatelessWidget {
   }
 }
 
+/// An app row in the Browse tab.
 class _AppTile extends StatelessWidget {
   const _AppTile({
     required this.app,
     required this.connected,
+    this.connectedCount = 1,
     required this.onTap,
   });
   final CatalogApp app;
   final bool connected;
+  final int connectedCount;
   final VoidCallback onTap;
 
   @override
@@ -697,7 +705,7 @@ class _AppTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     connected
-                        ? const _ConnectedBadge()
+                        ? _ConnectedBadge(count: connectedCount)
                         : Text(
                             _authLabel(context, app),
                             style: context.textTheme.labelSmall?.copyWith(
@@ -721,7 +729,7 @@ class _AppTile extends StatelessWidget {
   }
 }
 
-/// The workspace's connections, each with its health and who uses it.
+/// The workspace's connections, grouped by app (1-account and multi-account unified).
 class _Connected extends ConsumerWidget {
   const _Connected({
     required this.items,
@@ -735,7 +743,8 @@ class _Connected extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    if (items.isEmpty) {
+    final groups = ref.watch(connectedAppGroupsProvider).value ?? const <ConnectedAppGroup>[];
+    if (items.isEmpty && groups.isEmpty) {
       return Padding(
         padding: const EdgeInsets.only(top: AppSpace.xl),
         child: EmptyState(
@@ -750,19 +759,253 @@ class _Connected extends ConsumerWidget {
         ),
       );
     }
+
+    // Track integration ids already represented by grouped app cards so we don't duplicate them
+    final groupedDirectIds = <String>{};
+    final representedHubIds = <String>{};
+    for (final g in groups) {
+      for (final a in g.accounts) {
+        if (a.isHub) {
+          representedHubIds.add(a.integrationId);
+        } else {
+          groupedDirectIds.add(a.integrationId);
+        }
+      }
+    }
+    final ungrouped = [
+      for (final i in items)
+        if (!groupedDirectIds.contains(i.id) &&
+            !(_isHub(i) && representedHubIds.contains(i.id)))
+          i,
+    ];
+
     return Column(
       children: [
-        for (final i in items)
-          if (_isHub(i) && hubApps.any((h) => h.hub.id == i.id))
-            for (final h in hubApps.where((h) => h.hub.id == i.id)) ...[
-              _HubAppCard(hubApp: h),
-              const SizedBox(height: AppSpace.sm),
-            ]
-          else ...[
-            _ConnectionCard(integration: i),
-            const SizedBox(height: AppSpace.sm),
-          ],
+        for (final g in groups) ...[
+          _AppGroupCard(group: g),
+          const SizedBox(height: AppSpace.sm),
+        ],
+        for (final i in ungrouped) ...[
+          _ConnectionCard(integration: i),
+          const SizedBox(height: AppSpace.sm),
+        ],
       ],
+    );
+  }
+}
+
+/// Unified card for a connected catalog app or hub toolkit (1 account or 2+ accounts).
+class _AppGroupCard extends ConsumerWidget {
+  const _AppGroupCard({required this.group});
+  final ConnectedAppGroup group;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colors = context.appColors;
+    final scheme = context.colorScheme;
+    final bots = ref.watch(botsProvider).value ?? const <Bot>[];
+    final unionSet = group.unionBotIds.toSet();
+    final users = [for (final b in bots) if (unionSet.contains(b.id)) b];
+
+    void openDetail() {
+      if (group.isCatalogApp) {
+        context.pushOnce('/settings/integrations/app/${group.app!.id}');
+      } else if (group.hub != null && group.toolkit != null) {
+        context.pushOnce(
+          '/settings/integrations/${group.hub!.id}?toolkit=${Uri.encodeQueryComponent(group.toolkit!)}',
+        );
+      } else if (group.accounts.isNotEmpty) {
+        context.pushOnce('/settings/integrations/${group.accounts.first.integrationId}');
+      }
+    }
+
+    final hubKey = group.isHub && group.hub != null && group.toolkit != null
+        ? Key('hubApp-${group.hub!.id}-${group.toolkit}')
+        : null;
+
+    if (group.accountCount == 1) {
+      final acct = group.accounts.first;
+      final error = acct.hasError;
+      final status = error
+          ? l10n.statusNeedsAttention
+          : acct.reconnectRecommended
+              ? l10n.reconnect
+              : l10n.statusReady;
+      final statusColor = error
+          ? colors.negative
+          : acct.reconnectRecommended
+              ? colors.warning
+              : colors.positive;
+      final hasIdentity =
+          (acct.label?.trim().isNotEmpty ?? false) || (acct.identifier?.trim().isNotEmpty ?? false);
+      final identityPart = hasIdentity
+          ? acct.compactSummary
+          : (group.isHub && group.hub != null
+              ? l10n.connectedThroughHub(integrationKindLabel(context, group.hub!.kind))
+              : null);
+      return KeyedSubtree(
+        key: Key('appGroup-${group.key}'),
+        child: _ConnectionTile(
+          key: hubKey,
+          logo: AppLogo(
+            appId: group.app?.id,
+            name: group.name,
+            color: group.app?.color,
+            size: 48,
+          ),
+          title: group.name,
+          status: status,
+          statusColor: statusColor,
+          detail: [
+            ?identityPart,
+            l10n.usedByBots(users.length),
+          ].join(' · '),
+          error: error,
+          users: users,
+          onTap: openDetail,
+        ),
+      );
+    }
+
+    // 2+ accounts: grouped card with compact account lines underneath
+    final hasError = group.errorCount > 0;
+    final pillText = hasError
+        ? '${group.errorCount} ${l10n.statusNeedsAttention.toLowerCase()}'
+        : '${group.accountCount} ${l10n.accountsSectionTitle.toLowerCase()}';
+    final pillColor = hasError ? colors.negative : scheme.onSurfaceVariant;
+    final shown = group.accounts.take(3).toList();
+    final extra = group.accountCount - shown.length;
+
+    return KeyedSubtree(
+      key: Key('appGroup-${group.key}'),
+      child: Material(
+        key: hubKey,
+        clipBehavior: Clip.antiAlias,
+      color: scheme.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: BorderSide(
+          color: hasError
+              ? colors.negative.withValues(alpha: 0.4)
+              : colors.hairline,
+        ),
+      ),
+      child: InkWell(
+        onTap: openDetail,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpace.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  AppLogo(
+                    appId: group.app?.id,
+                    name: group.name,
+                    color: group.app?.color,
+                    size: 48,
+                  ),
+                  const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                group.name,
+                                style: context.textTheme.titleSmall,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: hasError
+                                    ? colors.negative.withValues(alpha: 0.12)
+                                    : scheme.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                pillText,
+                                style: context.textTheme.labelSmall?.copyWith(color: pillColor),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.usedByBots(users.length),
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    LucideIcons.chevronRight,
+                    size: 18,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpace.sm),
+              for (final a in shown)
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: a.hasError
+                              ? colors.negative
+                              : a.reconnectRecommended
+                                  ? colors.warning
+                                  : colors.positive,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          a.compactSummary,
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (a.isDefault)
+                        Text(
+                          l10n.accountDefaultBadge,
+                          style: context.textTheme.labelSmall?.copyWith(
+                            color: scheme.primary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              if (extra > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 3, left: 15),
+                  child: Text(
+                    l10n.moreAccountsCount(extra),
+                    style: context.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
     );
   }
 }
@@ -814,40 +1057,6 @@ class _ConnectionCard extends ConsumerWidget {
       error: error,
       users: users,
       onTap: () => context.pushOnce('/settings/integrations/${i.id}'),
-    );
-  }
-}
-
-/// An app signed in through Composio or Pipedream; opens its hub's page, where it's managed.
-class _HubAppCard extends ConsumerWidget {
-  const _HubAppCard({required this.hubApp});
-  final HubApp hubApp;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final colors = context.appColors;
-    final h = hubApp;
-    final users = _botsUsing(ref, h.hub);
-    final error = h.status != ProviderAccountStatusEnum.connected;
-    return _ConnectionTile(
-      key: Key('hubApp-${h.hub.id}-${h.slug}'),
-      logo: AppLogo(
-        appId: h.app?.id,
-        name: h.name,
-        color: h.app?.color,
-        size: 48,
-      ),
-      title: h.name,
-      status: error ? l10n.statusNeedsAttention : l10n.statusReady,
-      statusColor: error ? colors.negative : colors.positive,
-      detail: [
-        l10n.connectedThroughHub(integrationKindLabel(context, h.hub.kind)),
-        l10n.usedByBots(users.length),
-      ].join(' · '),
-      error: error,
-      users: users,
-      onTap: () => context.pushOnce('/settings/integrations/${h.hub.id}'),
     );
   }
 }
@@ -1249,7 +1458,7 @@ String integrationSlug(String name) {
       : out;
 }
 
-/// Which integrations one bot may use.
+/// Which integrations and app accounts one bot may use.
 class BotIntegrationsScreen extends ConsumerWidget {
   const BotIntegrationsScreen({super.key, required this.botId});
   final String botId;
@@ -1259,14 +1468,86 @@ class BotIntegrationsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final attached =
         ref.watch(botIntegrationIdsProvider(botId)).value ?? const <String>{};
+    final groups =
+        ref.watch(connectedAppGroupsProvider).value ?? const <ConnectedAppGroup>[];
     final bot = ref.watch(botProvider(botId));
 
-    Future<void> set(Integration i, bool v) async {
+    void invalidate() {
+      ref.invalidate(botIntegrationIdsProvider(botId));
+      ref.invalidate(integrationsProvider);
+      ref.invalidate(allHubAccountsProvider);
+      ref.invalidate(connectedAppGroupsProvider);
+    }
+
+    Future<void> setDirect(Integration i, bool v) async {
       await runGuarded(
         context,
         () => ref.read(backendProvider).setBotIntegration(botId, i.id, v),
       );
-      ref.invalidate(botIntegrationIdsProvider(botId));
+      invalidate();
+    }
+
+    Future<void> toggleSingleAccount(ConnectedAppAccount a, bool v) async {
+      await runGuarded(context, () async {
+        final backend = ref.read(backendProvider);
+        if (a.isHub) {
+          await backend.setIntegrationAccountBots(
+            a.integrationId,
+            a.id,
+            botId: botId,
+            enabled: v,
+          );
+        } else {
+          await backend.setBotIntegration(botId, a.integrationId, v);
+        }
+      });
+      invalidate();
+    }
+
+    Future<void> openMultiAccountPicker(ConnectedAppGroup g) async {
+      final currentIds = {
+        for (final a in g.accounts)
+          if (a.botIds.contains(botId)) a.id,
+      };
+      final selected = await showAdaptiveSheet<Set<String>>(
+        context: context,
+        dialogMaxWidth: 460,
+        contentPadsBottom: true,
+        builder: (_) => BotAccountAccessSheet(
+          botName: bot?.name ?? 'Bot',
+          appName: g.name,
+          accounts: g.accounts,
+          initialSelectedIds: currentIds,
+        ),
+      );
+      if (selected == null || !context.mounted) return;
+      await runGuarded(context, () async {
+        final backend = ref.read(backendProvider);
+        for (final a in g.accounts) {
+          final had = currentIds.contains(a.id);
+          final want = selected.contains(a.id);
+          if (had == want) continue;
+          if (a.isHub) {
+            await backend.setIntegrationAccountBots(
+              a.integrationId,
+              a.id,
+              botId: botId,
+              enabled: want,
+            );
+          } else {
+            await backend.setBotIntegration(botId, a.integrationId, want);
+          }
+        }
+      });
+      invalidate();
+    }
+
+    String multiSummary(ConnectedAppGroup g) {
+      final allowed = [for (final a in g.accounts) if (a.botIds.contains(botId)) a];
+      if (allowed.isEmpty) return 'Off';
+      if (allowed.length == g.accountCount) return 'All ${g.accountCount} accounts';
+      if (allowed.length == 1) return '${allowed.first.displayTitle} only';
+      return '${allowed.length} of ${g.accountCount} accounts';
     }
 
     return SubPage(
@@ -1274,49 +1555,109 @@ class BotIntegrationsScreen extends ConsumerWidget {
       subtitle: bot?.name,
       body: AsyncView(
         value: ref.watch(integrationsProvider),
-        onRetry: () => ref.invalidate(integrationsProvider),
+        onRetry: invalidate,
         loading: const _BotIntegrationsSkeleton(),
-        data: (items) => items.isEmpty
-            ? EmptyState(
-                icon: LucideIcons.puzzle,
-                title: l10n.noIntegrationsTitle,
-                message: l10n.noIntegrationsForBot,
-                action: FilledButton.tonalIcon(
-                  onPressed: () => context.pushOnce('/settings/integrations'),
-                  icon: const Icon(LucideIcons.settings, size: 18),
-                  label: Text(l10n.openSettings),
-                ),
-              )
-            : PageColumn(
+        data: (items) {
+          final groupedDirectIds = <String>{};
+          final representedHubIds = <String>{};
+          for (final g in groups) {
+            for (final a in g.accounts) {
+              if (a.isHub) {
+                representedHubIds.add(a.integrationId);
+              } else {
+                groupedDirectIds.add(a.integrationId);
+              }
+            }
+          }
+          final ungrouped = [
+            for (final i in items)
+              if (!groupedDirectIds.contains(i.id) &&
+                  !(_isHub(i) && representedHubIds.contains(i.id)))
+                i,
+          ];
+          if (items.isEmpty && groups.isEmpty) {
+            return EmptyState(
+              icon: LucideIcons.puzzle,
+              title: l10n.noIntegrationsTitle,
+              message: l10n.noIntegrationsForBot,
+              action: FilledButton.tonalIcon(
+                onPressed: () => context.pushOnce('/settings/integrations'),
+                icon: const Icon(LucideIcons.settings, size: 18),
+                label: Text(l10n.openSettings),
+              ),
+            );
+          }
+          return PageColumn(
+            children: [
+              FormNote(l10n.botIntegrationsHelp),
+              const SizedBox(height: AppSpace.md),
+              GroupedCard(
                 children: [
-                  FormNote(l10n.botIntegrationsHelp),
-                  const SizedBox(height: AppSpace.md),
-                  GroupedCard(
-                    children: [
-                      for (final i in items)
-                        GroupedTile(
-                          key: Key('attach-${i.id}'),
-                          icon: integrationKindIcon(i.kind),
-                          leading: AppLogo.forIntegration(
-                            i,
-                            app: catalogAppFor(ref, i),
-                            size: 36,
-                          ),
-                          title: catalogAppFor(ref, i)?.name ?? i.name,
-                          // No "MCP server" / "OpenAPI" label here (D-182); the connection's page still says.
-                          subtitle: i.tools.isEmpty
-                              ? null
-                              : l10n.toolCount(i.tools.length),
-                          onTap: () => set(i, !attached.contains(i.id)),
-                          trailing: Switch(
-                            value: attached.contains(i.id),
-                            onChanged: hapticOnChanged((v) => set(i, v)),
+                  for (final g in groups)
+                    if (g.accountCount == 1)
+                      GroupedTile(
+                        key: Key('attach-app-${g.key}'),
+                        icon: LucideIcons.plug,
+                        leading: AppLogo(
+                          appId: g.app?.id,
+                          name: g.name,
+                          color: g.app?.color,
+                          size: 36,
+                        ),
+                        title: g.name,
+                        subtitle: g.accounts.first.compactSummary != g.name &&
+                                g.accounts.first.compactSummary != 'Account'
+                            ? g.accounts.first.compactSummary
+                            : null,
+                        onTap: () => toggleSingleAccount(
+                          g.accounts.first,
+                          !g.accounts.first.botIds.contains(botId),
+                        ),
+                        trailing: Switch(
+                          value: g.accounts.first.botIds.contains(botId),
+                          onChanged: hapticOnChanged(
+                            (v) => toggleSingleAccount(g.accounts.first, v),
                           ),
                         ),
-                    ],
-                  ),
+                      )
+                    else
+                      GroupedTile(
+                        key: Key('attach-app-${g.key}'),
+                        icon: LucideIcons.plug,
+                        leading: AppLogo(
+                          appId: g.app?.id,
+                          name: g.name,
+                          color: g.app?.color,
+                          size: 36,
+                        ),
+                        title: g.name,
+                        subtitle: multiSummary(g),
+                        onTap: () => openMultiAccountPicker(g),
+                      ),
+                  for (final i in ungrouped)
+                    GroupedTile(
+                      key: Key('attach-${i.id}'),
+                      icon: integrationKindIcon(i.kind),
+                      leading: AppLogo.forIntegration(
+                        i,
+                        app: catalogAppFor(ref, i),
+                        size: 36,
+                      ),
+                      title: catalogAppFor(ref, i)?.name ?? i.name,
+                      subtitle: i.tools.isEmpty
+                          ? null
+                          : l10n.toolCount(i.tools.length),
+                      onTap: () => setDirect(i, !attached.contains(i.id)),
+                      trailing: Switch(
+                        value: attached.contains(i.id),
+                        onChanged: hapticOnChanged((v) => setDirect(i, v)),
+                      ),
+                    ),
                 ],
               ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -16,6 +16,7 @@ import '../../files/file_preview.dart';
 import 'chat_pdf.dart';
 import 'media_kind.dart';
 import 'preview_analytics.dart';
+import 'preview_chrome.dart';
 import 'spreadsheet_view.dart';
 
 // ---------------------------------------------------------------------------
@@ -203,18 +204,13 @@ class _DatabaseViewState extends ConsumerState<DatabaseView> {
                 ),
               ),
               const SizedBox(width: 8),
-              SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: const ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
+              PreviewSegmentedControl<bool>(
+                selected: _showSchema,
+                onChanged: (schema) => setState(() => _showSchema = schema),
                 segments: [
-                  ButtonSegment(value: false, label: Text(context.l10n.previewRows)),
-                  ButtonSegment(value: true, label: Text(context.l10n.previewSchema)),
+                  (value: false, label: context.l10n.previewRows, icon: LucideIcons.table2),
+                  (value: true, label: context.l10n.previewSchema, icon: LucideIcons.codeXml),
                 ],
-                selected: {_showSchema},
-                onSelectionChanged: (s) => setState(() => _showSchema = s.first),
               ),
             ],
           ),
@@ -1034,30 +1030,25 @@ class _RenderedWebOrDiagramViewState extends ConsumerState<RenderedWebOrDiagramV
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
+            color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
             border: Border(bottom: BorderSide(color: context.appColors.hairline)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: const ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                segments: [
-                  ButtonSegment(value: false, label: Text(context.l10n.previewRendered)),
-                  ButtonSegment(value: true, label: Text(context.l10n.previewSource)),
-                ],
-                selected: {_sourceMode},
-                onSelectionChanged: (s) {
-                  setState(() => _sourceMode = s.first);
+              PreviewSegmentedControl<bool>(
+                selected: _sourceMode,
+                onChanged: (src) {
+                  setState(() => _sourceMode = src);
                   PreviewAnalytics.interacted(
                     viewerKind: 'rendered_doc',
                     action: 'mode_toggle',
                   );
                 },
+                segments: [
+                  (value: false, label: context.l10n.previewRendered, icon: LucideIcons.eye),
+                  (value: true, label: context.l10n.previewSource, icon: LucideIcons.codeXml),
+                ],
               ),
             ],
           ),
@@ -1176,7 +1167,7 @@ class _ServerImageConvertViewState extends ConsumerState<ServerImageConvertView>
 // 7. Safe Binary Metadata Fallback
 // ---------------------------------------------------------------------------
 
-class BinaryMetadataFallback extends StatelessWidget {
+class BinaryMetadataFallback extends StatefulWidget {
   const BinaryMetadataFallback({
     super.key,
     required this.name,
@@ -1188,9 +1179,24 @@ class BinaryMetadataFallback extends StatelessWidget {
   final VoidCallback onOpen;
 
   @override
+  State<BinaryMetadataFallback> createState() => _BinaryMetadataFallbackState();
+}
+
+class _BinaryMetadataFallbackState extends State<BinaryMetadataFallback> {
+  late String _hash = sha256.convert(widget.bytes).toString();
+
+  @override
+  void didUpdateWidget(covariant BinaryMetadataFallback oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.bytes, widget.bytes)) {
+      _hash = sha256.convert(widget.bytes).toString();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final hash = sha256.convert(bytes).toString();
+    final hash = _hash;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -1207,26 +1213,42 @@ class BinaryMetadataFallback extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(fileIconFor(name), size: 36, color: scheme.primary),
+                Icon(fileIconFor(widget.name), size: 36, color: scheme.primary),
                 const SizedBox(height: 12),
                 Text(
-                  name,
+                  widget.name,
                   textAlign: TextAlign.center,
                   style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 12),
-                _MetaRow(label: context.l10n.previewTypeLabel, value: mimeFor(name)),
+                _MetaRow(label: context.l10n.previewTypeLabel, value: mimeFor(widget.name)),
                 _MetaRow(
                   label: context.l10n.previewSizeLabel,
-                  value: formatBytes(bytes.length, context.l10n.localeName),
+                  value: formatBytes(widget.bytes.length, context.l10n.localeName),
                 ),
-                _MetaRow(
-                  label: 'SHA-256', // l10n-ok: cryptographic hash algorithm name
-                  value: '${hash.substring(0, 16)}…${hash.substring(56)}',
+                Row(
+                  children: [
+                    Expanded(
+                      child: _MetaRow(
+                        label: 'SHA-256', // l10n-ok: cryptographic hash algorithm name
+                        value: '${hash.substring(0, 16)}…${hash.substring(56)}',
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      iconSize: 15,
+                      tooltip: context.l10n.previewCopy,
+                      onPressed: () {
+                        Clipboard.setData(ClipboardData(text: hash));
+                        showSuccess(context, context.l10n.previewLabelCopied('SHA-256')); // l10n-ok: hash label
+                      },
+                      icon: const Icon(LucideIcons.copy),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 FilledButton.icon(
-                  onPressed: onOpen,
+                  onPressed: widget.onOpen,
                   icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 16),
                   label: Text(opensInDefaultApp ? context.l10n.openFile : context.l10n.shareFile),
                 ),

@@ -954,6 +954,13 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
                 color: riskColor,
                 pill: true,
               ),
+              if (a.argsRedacted['account'] case final String acct when acct.trim().isNotEmpty)
+                StatusLabel(
+                  key: Key('approvalAccount-${a.id}'),
+                  text: l10n.approvalAccountLabel(acct),
+                  color: scheme.primary,
+                  pill: true,
+                ),
               Text(
                 '${toolLabel(a.toolName)} · ${l10n.requestedAgo(relativeTime(a.createdAt, context))}',
                 style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),

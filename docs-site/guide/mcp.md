@@ -21,6 +21,8 @@ agent search these docs and the API reference, with no sign-in.
 This page is about AI apps using Casama. To let your bots use other MCP servers as tools, see
 [Connections](/guide/connections).
 
+<ReelEmbed id="i1" />
+
 ## Find your address
 
 1. Open **Settings → Workspace settings** and open **Advanced**.

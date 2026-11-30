@@ -10,6 +10,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../widgets/chat_markdown.dart';
 import 'preview_analytics.dart';
+import 'preview_chrome.dart';
 
 // ---------------------------------------------------------------------------
 // 1. Native Diff Viewer (.diff / .patch)
@@ -26,11 +27,41 @@ class DiffView extends StatefulWidget {
 
 class _DiffViewState extends State<DiffView> {
   bool _rawMode = false;
+  late List<String> _lines;
+  int _additions = 0;
+  int _deletions = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _parseLines();
+  }
+
+  @override
+  void didUpdateWidget(covariant DiffView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text) _parseLines();
+  }
+
+  void _parseLines() {
+    _lines = widget.text.split('\n');
+    var adds = 0;
+    var dels = 0;
+    for (final line in _lines) {
+      if (line.startsWith('+') && !line.startsWith('+++')) {
+        adds++;
+      } else if (line.startsWith('-') && !line.startsWith('---')) {
+        dels++;
+      }
+    }
+    _additions = adds;
+    _deletions = dels;
+  }
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final lines = widget.text.split('\n');
+    final lines = _lines;
     return Column(
       children: [
         _ModeToggleStrip(
@@ -41,6 +72,56 @@ class _DiffViewState extends State<DiffView> {
             setState(() => _rawMode = raw);
             PreviewAnalytics.interacted(viewerKind: 'diff', action: 'mode_toggle');
           },
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_additions > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1F8B4C).withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Text(
+                    '+$_additions',
+                    style: AppText.mono.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF1F8B4C),
+                    ),
+                  ),
+                ),
+              if (_deletions > 0) ...[
+                const SizedBox(width: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD93025).withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Text(
+                    '-$_deletions',
+                    style: AppText.mono.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFFD93025),
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(width: 4),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                iconSize: 15,
+                tooltip: context.l10n.previewCopyAll,
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: widget.text));
+                  showSuccess(context, context.l10n.previewCopied);
+                },
+                icon: const Icon(LucideIcons.copy),
+              ),
+            ],
+          ),
         ),
         Expanded(
           child: _rawMode
@@ -144,6 +225,17 @@ class _JsonTreeViewState extends State<JsonTreeView> {
   @override
   void initState() {
     super.initState();
+    _parseJson();
+  }
+
+  @override
+  void didUpdateWidget(covariant JsonTreeView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text) _parseJson();
+  }
+
+  void _parseJson() {
+    _parseFailed = false;
     try {
       final trimmed = widget.text.trim();
       if (trimmed.contains('\n') && !trimmed.startsWith('[') && trimmed.startsWith('{')) {
@@ -239,12 +331,39 @@ class _JsonNodeTile extends StatefulWidget {
 class _JsonNodeTileState extends State<_JsonNodeTile> {
   late bool _expanded = widget.initiallyExpanded || widget.depth < 1;
 
+  static bool _subtreeMatches(String keyLabel, dynamic val, String filter, [int depth = 0]) {
+    if (filter.isEmpty) return true;
+    if (keyLabel.toLowerCase().contains(filter)) return true;
+    if (val is Map<String, dynamic>) {
+      if (depth > 16) return true;
+      var checked = 0;
+      for (final entry in val.entries) {
+        if (++checked > 250) break;
+        if (_subtreeMatches(entry.key, entry.value, filter, depth + 1)) return true;
+      }
+      return false;
+    }
+    if (val is List<dynamic>) {
+      if (depth > 16) return true;
+      final limit = val.length < 250 ? val.length : 250;
+      for (var i = 0; i < limit; i++) {
+        if (_subtreeMatches('[$i]', val[i], filter, depth + 1)) return true;
+      }
+      return false;
+    }
+    return val.toString().toLowerCase().contains(filter);
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final val = widget.value;
     final isMap = val is Map<String, dynamic>;
     final isList = val is List<dynamic>;
+
+    if (widget.filter.isNotEmpty && !_subtreeMatches(widget.keyLabel, val, widget.filter)) {
+      return const SizedBox.shrink();
+    }
 
     if (!isMap && !isList) {
       if (widget.filter.isNotEmpty &&
@@ -379,6 +498,16 @@ class _NotebookViewState extends State<NotebookView> {
   @override
   void initState() {
     super.initState();
+    _parseCells();
+  }
+
+  @override
+  void didUpdateWidget(covariant NotebookView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text) _parseCells();
+  }
+
+  void _parseCells() {
     try {
       final doc = jsonDecode(widget.text) as Map<String, dynamic>;
       _cells = (doc['cells'] as List<dynamic>? ?? const [])
@@ -576,23 +705,18 @@ class _ModeToggleStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
         border: Border(bottom: BorderSide(color: context.appColors.hairline)),
       ),
       child: Row(
         children: [
-          SegmentedButton<bool>(
-            showSelectedIcon: false,
-            style: const ButtonStyle(
-              visualDensity: VisualDensity.compact,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
+          PreviewSegmentedControl<bool>(
+            selected: rightSelected,
+            onChanged: onChanged,
             segments: [
-              ButtonSegment(value: false, label: Text(leftLabel)),
-              ButtonSegment(value: true, label: Text(rightLabel)),
+              (value: false, label: leftLabel, icon: null),
+              (value: true, label: rightLabel, icon: null),
             ],
-            selected: {rightSelected},
-            onSelectionChanged: (s) => onChanged(s.first),
           ),
           const Spacer(),
           ?trailing,

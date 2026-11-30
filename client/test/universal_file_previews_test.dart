@@ -11,7 +11,9 @@ import 'package:casama/core/providers.dart';
 import 'package:casama/features/chat/media/archive_view.dart';
 import 'package:casama/features/chat/media/preview_body.dart';
 import 'package:casama/features/chat/media/rich_extra_views.dart';
+import 'package:casama/features/chat/media/spreadsheet_view.dart';
 import 'package:casama/features/chat/media/structured_views.dart';
+import 'package:casama/features/files/file_preview.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:casama/theme/app_theme.dart';
 
@@ -352,5 +354,117 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('first 5 min'), findsOneWidget);
     expect(find.text('Play MP4 preview'), findsOneWidget);
+  });
+
+  testWidgets('SpreadsheetView preserves original row number and formula after sorting', (
+    tester,
+  ) async {
+    const page = SheetPageModel(
+      sheets: [SheetSummaryModel(name: 'Budget', rows: 2, cols: 2)],
+      sheetIndex: 0,
+      columns: ['Item', 'Cost'],
+      rows: [
+        ['Zebra', '300'],
+        ['Apple', '100'],
+      ],
+      formulas: {'1:1': '=50+50'},
+      totalRows: 2,
+      offset: 0,
+      truncated: false,
+    );
+    await tester.pumpWidget(
+      _wrap(
+        const SpreadsheetView(name: 'budget.xlsx', initialPage: page),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Sort ascending by Item -> Apple moves from row 2 (originalRow 1) to top visual row 0.
+    await tester.tap(find.text('Item'));
+    await tester.pumpAndSettle();
+
+    // Tap Apple's Cost cell (100): must still report B3 and original formula =50+50.
+    await tester.tap(find.text('100'));
+    await tester.pumpAndSettle();
+    expect(find.text('B3'), findsOneWidget);
+    expect(find.textContaining('=50+50'), findsOneWidget);
+  });
+
+  testWidgets('CodeView disabling word wrap does not throw unbounded width error', (tester) async {
+    final codeBytes = Uint8List.fromList(
+      utf8.encode('void main() {\n  print("a very long line of code that should scroll horizontally when unwrapped");\n}\n'),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        PreviewBody(
+          name: 'app.dart',
+          bytes: codeBytes,
+          computerId: '',
+          path: 'media:code-1',
+          onOpen: () {},
+          unsupported: ([_]) => const Text('unsupported'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap word wrap toggle button -> switches to unwrapped horizontal scroll.
+    await tester.tap(find.byTooltip('Disable word wrap'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('codeHighlighted')), findsOneWidget);
+  });
+
+  testWidgets('JsonTreeView filter hides non-matching parent branches', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const JsonTreeView(
+          name: 'config.json',
+          text: '{"alpha":{"nested":1},"beta":{"target":"found"}}',
+          rawFallback: Text('raw'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('alpha'), findsOneWidget);
+    expect(find.text('beta'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'target');
+    await tester.pumpAndSettle();
+
+    expect(find.text('alpha'), findsNothing);
+    expect(find.text('beta'), findsOneWidget);
+  });
+
+  testWidgets('FilePreview renders sleek single-row compact top bar on phone width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final backend = FakeBackend();
+    backend.chatMediaFiles['csv-1'] = Uint8List.fromList(
+      utf8.encode('Item,Status\nPassport,Packed\nCharger,Packed\n'),
+    );
+
+    await tester.pumpWidget(
+      _wrap(
+        const FilePreview(
+          computerId: '',
+          path: 'media:csv-1',
+          name: 'island-checklist.csv',
+        ),
+        backend: backend,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('island-checklist.csv'), findsOneWidget);
+    expect(find.byKey(const Key('sheetClose')), findsOneWidget);
+    expect(find.byKey(const Key('fileSave')), findsOneWidget);
+    expect(find.byKey(const Key('fileOpen')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

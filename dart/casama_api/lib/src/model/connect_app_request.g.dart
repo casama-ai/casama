@@ -19,6 +19,12 @@ abstract class _$ConnectAppRequestCWProxy {
 
   ConnectAppRequest returnToApp(bool? returnToApp);
 
+  ConnectAppRequest addAnother(bool? addAnother);
+
+  ConnectAppRequest reconnectAccountId(String? reconnectAccountId);
+
+  ConnectAppRequest label(String? label);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ConnectAppRequest(...).copyWith.fieldName(value)`.
@@ -34,6 +40,9 @@ abstract class _$ConnectAppRequestCWProxy {
     String? apiKey,
     String? integrationId,
     bool? returnToApp,
+    bool? addAnother,
+    String? reconnectAccountId,
+    String? label,
   });
 }
 
@@ -65,6 +74,17 @@ class _$ConnectAppRequestCWProxyImpl implements _$ConnectAppRequestCWProxy {
   ConnectAppRequest returnToApp(bool? returnToApp) =>
       call(returnToApp: returnToApp);
 
+  @override
+  ConnectAppRequest addAnother(bool? addAnother) =>
+      call(addAnother: addAnother);
+
+  @override
+  ConnectAppRequest reconnectAccountId(String? reconnectAccountId) =>
+      call(reconnectAccountId: reconnectAccountId);
+
+  @override
+  ConnectAppRequest label(String? label) => call(label: label);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ConnectAppRequest(...).copyWith.fieldName(value)`.
@@ -81,6 +101,9 @@ class _$ConnectAppRequestCWProxyImpl implements _$ConnectAppRequestCWProxy {
     Object? apiKey = const $CopyWithPlaceholder(),
     Object? integrationId = const $CopyWithPlaceholder(),
     Object? returnToApp = const $CopyWithPlaceholder(),
+    Object? addAnother = const $CopyWithPlaceholder(),
+    Object? reconnectAccountId = const $CopyWithPlaceholder(),
+    Object? label = const $CopyWithPlaceholder(),
   }) {
     return ConnectAppRequest(
       orgId: orgId == const $CopyWithPlaceholder() || orgId == null
@@ -107,6 +130,18 @@ class _$ConnectAppRequestCWProxyImpl implements _$ConnectAppRequestCWProxy {
           ? _value.returnToApp
           // ignore: cast_nullable_to_non_nullable
           : returnToApp as bool?,
+      addAnother: addAnother == const $CopyWithPlaceholder()
+          ? _value.addAnother
+          // ignore: cast_nullable_to_non_nullable
+          : addAnother as bool?,
+      reconnectAccountId: reconnectAccountId == const $CopyWithPlaceholder()
+          ? _value.reconnectAccountId
+          // ignore: cast_nullable_to_non_nullable
+          : reconnectAccountId as String?,
+      label: label == const $CopyWithPlaceholder()
+          ? _value.label
+          // ignore: cast_nullable_to_non_nullable
+          : label as String?,
     );
   }
 }
@@ -139,6 +174,12 @@ ConnectAppRequest _$ConnectAppRequestFromJson(Map<String, dynamic> json) =>
           apiKey: $checkedConvert('api_key', (v) => v as String?),
           integrationId: $checkedConvert('integration_id', (v) => v as String?),
           returnToApp: $checkedConvert('return_to_app', (v) => v as bool?),
+          addAnother: $checkedConvert('add_another', (v) => v as bool?),
+          reconnectAccountId: $checkedConvert(
+            'reconnect_account_id',
+            (v) => v as String?,
+          ),
+          label: $checkedConvert('label', (v) => v as String?),
         );
         return val;
       },
@@ -148,6 +189,8 @@ ConnectAppRequest _$ConnectAppRequestFromJson(Map<String, dynamic> json) =>
         'apiKey': 'api_key',
         'integrationId': 'integration_id',
         'returnToApp': 'return_to_app',
+        'addAnother': 'add_another',
+        'reconnectAccountId': 'reconnect_account_id',
       },
     );
 
@@ -159,6 +202,9 @@ Map<String, dynamic> _$ConnectAppRequestToJson(ConnectAppRequest instance) =>
       'api_key': ?instance.apiKey,
       'integration_id': ?instance.integrationId,
       'return_to_app': ?instance.returnToApp,
+      'add_another': ?instance.addAnother,
+      'reconnect_account_id': ?instance.reconnectAccountId,
+      'label': ?instance.label,
     };
 
 const _$ConnectAppRequestMethodEnumEnumMap = {

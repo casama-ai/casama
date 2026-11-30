@@ -9,6 +9,8 @@ the same versions and changes. Putting it on the web makes the page public.
 
 ## Put a site on the web
 
+<ReelEmbed id="e1" />
+
 1. Ask a bot for a site, for example "Make a three-page site for my bakery with a contact form."
 2. Open the site in the **Library** and tap **Publish to the Web**.
 3. Choose its address name. The full address shows as you type, and Casama checks that it's free.

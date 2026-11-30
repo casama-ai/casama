@@ -1,5 +1,5 @@
 import { z } from "@hono/zod-openapi";
-import { Integration } from "./autonomy.ts";
+import { Integration, IntegrationAccount } from "./autonomy.ts";
 import { Uuid } from "./common.ts";
 import { galleryExtras } from "./gallery.ts";
 
@@ -78,6 +78,12 @@ export const ConnectAppRequest = z
      * casama-auth://done so the sheet closes, instead of showing a "go back to Casama" page.
      */
     return_to_app: z.boolean().optional(),
+    /** Explicitly adding an additional account for an app that already has one connected. */
+    add_another: z.boolean().optional(),
+    /** Reconnect/upgrade this specific hub integration_accounts.id in place. */
+    reconnect_account_id: Uuid.optional(),
+    /** Optional user-chosen account label (e.g. "Work", "Personal"). */
+    label: z.string().trim().min(1).max(40).optional(),
   })
   .openapi("ConnectAppRequest");
 
@@ -128,6 +134,8 @@ export const ConnectAppResponse = z
     /** Open in a browser; the vendor redirects back to the API when done. */
     authorize_url: z.string().optional(),
     flow_id: Uuid.optional(),
+    /** Hub account row id created for this sign-in, for exact status polling. */
+    account_id: Uuid.optional(),
     error: z.string().optional(),
   })
   .openapi("ConnectAppResponse");
@@ -141,7 +149,11 @@ export const ConnectFlowStatus = z
   .openapi("ConnectFlowStatus");
 
 export const UpdateIntegrationRequest = z
-  .object({ risk_overrides: z.record(z.string(), z.enum(["low", "medium", "high"])).optional() })
+  .object({
+    risk_overrides: z.record(z.string(), z.enum(["low", "medium", "high"])).optional(),
+    account_label: z.string().trim().max(40).nullable().optional(),
+    is_default: z.boolean().optional(),
+  })
   .openapi("UpdateIntegrationRequest");
 
 export const ProviderApp = z
@@ -161,6 +173,15 @@ export const ProviderAccount = z
       description:
         "True when this app can switch to Casama's own OAuth sign-in (lower call cost); reconnecting replaces the older managed sign-in.",
     }),
+    id: Uuid.optional(),
+    provider_account_id: z.string().optional(),
+    label: z.string().nullable().optional(),
+    account_identifier: z.string().nullable().optional(),
+    account_key: z.string().optional(),
+    is_default: z.boolean().optional(),
+    auth_mode: z.enum(["managed", "custom"]).optional(),
+    bot_ids: z.array(Uuid).optional(),
+    created_at: z.string().optional(),
   })
   .openapi("ProviderAccount");
 
@@ -169,5 +190,36 @@ export const ProviderConnectRequest = z
     app: z.string().min(1).max(100),
     /** As in ConnectAppRequest: finish on casama-auth://done so the app's sign-in sheet closes. */
     return_to_app: z.boolean().optional(),
+    /** Optional user-chosen account label (e.g. "Work", "Personal"). */
+    label: z.string().trim().min(1).max(40).optional(),
+    /** Reconnect/upgrade this specific hub integration_accounts.id in place. */
+    reconnect_account_id: Uuid.optional(),
   })
   .openapi("ProviderConnectRequest");
+
+export const AccountConnectStatus = z
+  .object({
+    status: z.enum(["pending", "connected", "error", "duplicate"]),
+    account: IntegrationAccount.optional(),
+    existing_account: IntegrationAccount.optional(),
+    message: z.string().optional(),
+    error: z.string().optional(),
+  })
+  .openapi("AccountConnectStatus");
+
+export const UpdateIntegrationAccountRequest = z
+  .object({
+    label: z.string().trim().max(40).nullable().optional(),
+    is_default: z.boolean().optional(),
+  })
+  .openapi("UpdateIntegrationAccountRequest");
+
+export const SetAccountBotsRequest = z
+  .object({
+    /** Full list of bot IDs that should have access to this account. */
+    bot_ids: z.array(Uuid).optional(),
+    /** Or toggle a single bot's access to this account. */
+    bot_id: Uuid.optional(),
+    enabled: z.boolean().optional(),
+  })
+  .openapi("SetAccountBotsRequest");

@@ -31,6 +31,12 @@ class ConnectAppRequest {
      this.integrationId,
 
      this.returnToApp,
+
+     this.addAnother,
+
+     this.reconnectAccountId,
+
+     this.label,
   });
 
   @JsonKey(
@@ -105,6 +111,42 @@ class ConnectAppRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'add_another',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? addAnother;
+
+
+
+  @JsonKey(
+    
+    name: r'reconnect_account_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? reconnectAccountId;
+
+
+
+  @JsonKey(
+    
+    name: r'label',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? label;
+
+
+
 
 
     @override
@@ -114,7 +156,10 @@ class ConnectAppRequest {
       other.method == method &&
       other.apiKey == apiKey &&
       other.integrationId == integrationId &&
-      other.returnToApp == returnToApp;
+      other.returnToApp == returnToApp &&
+      other.addAnother == addAnother &&
+      other.reconnectAccountId == reconnectAccountId &&
+      other.label == label;
 
     @override
     int get hashCode =>
@@ -123,7 +168,10 @@ class ConnectAppRequest {
         method.hashCode +
         apiKey.hashCode +
         integrationId.hashCode +
-        returnToApp.hashCode;
+        returnToApp.hashCode +
+        addAnother.hashCode +
+        reconnectAccountId.hashCode +
+        label.hashCode;
 
   factory ConnectAppRequest.fromJson(Map<String, dynamic> json) => _$ConnectAppRequestFromJson(json);
 

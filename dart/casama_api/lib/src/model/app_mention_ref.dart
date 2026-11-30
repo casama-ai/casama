@@ -23,6 +23,8 @@ class AppMentionRef {
     required  this.integrationId,
 
      this.toolkit,
+
+     this.accountId,
   });
 
   @JsonKey(
@@ -50,17 +52,32 @@ class AppMentionRef {
 
 
 
+      /// Specific hub integration_accounts.id when multiple accounts are connected
+  @JsonKey(
+    
+    name: r'account_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountId;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AppMentionRef &&
       other.integrationId == integrationId &&
-      other.toolkit == toolkit;
+      other.toolkit == toolkit &&
+      other.accountId == accountId;
 
     @override
     int get hashCode =>
         integrationId.hashCode +
-        toolkit.hashCode;
+        toolkit.hashCode +
+        accountId.hashCode;
 
   factory AppMentionRef.fromJson(Map<String, dynamic> json) => _$AppMentionRefFromJson(json);
 

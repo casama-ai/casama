@@ -8,6 +8,8 @@ browser game. Pages open in your browser, stay private until you share them, and
 
 ## Ask a bot for a page
 
+<ReelStrip :ids="['e1', 'e2']" />
+
 Ask in chat, for example: "Make a page that tracks our open bugs by severity, and refresh it every
 morning."
 

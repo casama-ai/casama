@@ -79,6 +79,9 @@ List<ArchiveEntryItem>? decodeLocalArchive(Uint8List bytes, String ext) {
   return items;
 }
 
+List<ArchiveEntryItem>? _decodeLocalArchiveIsolate((Uint8List, String) args) =>
+    decodeLocalArchive(args.$1, args.$2);
+
 /// Native Archive Tree Browser (FILE-PREVIEWS-PLAN §4.4):
 /// offline `zip`/`tar`/`tar.gz` + server-assisted `7z`/`rar`, folder breadcrumbs,
 /// search filter, and recursive click-to-preview inner files.
@@ -123,7 +126,9 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
     final ext = fileExtOf(widget.name);
     try {
       if (ext == 'zip' || ext == 'tar' || ext == 'tar.gz' || ext == 'tgz') {
-        final list = decodeLocalArchive(widget.bytes, ext);
+        final list = widget.bytes.length > 256 * 1024
+            ? await compute(_decodeLocalArchiveIsolate, (widget.bytes, ext))
+            : decodeLocalArchive(widget.bytes, ext);
         if (!mounted) return;
         setState(() {
           _entries = list;

@@ -1250,6 +1250,13 @@
         },
         "reconnect": {
           "type": "boolean"
+        },
+        "is_additional": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "values": ["browse", "app_detail", "chat_card", "bot_settings"]
         }
       },
       "funnels": ["F4"]
@@ -1263,6 +1270,15 @@
           "type": "string"
         },
         "reconnect": {
+          "type": "boolean"
+        },
+        "is_additional": {
+          "type": "boolean"
+        },
+        "account_count": {
+          "type": "integer"
+        },
+        "identity_resolved": {
           "type": "boolean"
         }
       },
@@ -1282,12 +1298,77 @@
         "reconnect": {
           "type": "boolean"
         },
+        "is_additional": {
+          "type": "boolean"
+        },
         "reason": {
           "type": "string",
-          "values": ["link_error", "oauth_error", "cancelled", "expired", "exception"]
+          "values": [
+            "link_error",
+            "oauth_error",
+            "cancelled",
+            "expired",
+            "exception",
+            "duplicate_account",
+            "account_limit",
+            "provider_limit"
+          ]
         }
       },
       "funnels": ["F4"]
+    },
+    {
+      "name": "app_account_updated",
+      "by": ["server"],
+      "description": "An admin renamed, changed default, disconnected, reconnected, or updated bot access for a connected app account.",
+      "properties": {
+        "app_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "values": ["mcp", "openapi", "composio", "pipedream", "local_mcp", "a2a"]
+        },
+        "action": {
+          "type": "string",
+          "values": [
+            "renamed",
+            "default_changed",
+            "disconnected",
+            "bot_access_changed",
+            "reconnected"
+          ]
+        },
+        "account_count": {
+          "type": "integer"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "multi_account_tool_used",
+      "by": ["server"],
+      "description": "A person-started run called a tool on an app with 2+ connected accounts.",
+      "properties": {
+        "app_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "values": ["mcp", "openapi", "composio", "pipedream", "local_mcp", "a2a"]
+        },
+        "account_count": {
+          "type": "integer"
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["ok", "account_required", "account_forbidden"]
+        },
+        "via_mention": {
+          "type": "boolean"
+        }
+      },
+      "funnels": []
     },
     {
       "name": "model_key_added",
@@ -2722,6 +2803,9 @@
         },
         "preloaded": {
           "type": "boolean"
+        },
+        "account_scoped": {
+          "type": "boolean"
         }
       },
       "funnels": []
@@ -3844,6 +3928,92 @@
             "use_as_bot_picture"
           ]
         }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "admin_setting_opened",
+      "by": ["client"],
+      "description": "An instance owner opened an admin setting editor sheet.",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "values": [
+            "app_config",
+            "email_copy",
+            "model_catalog",
+            "price_tables",
+            "domain_sales",
+            "browser_guard",
+            "call_limits"
+          ]
+        },
+        "mode": { "type": "string", "values": ["form", "json"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "admin_setting_mode_switched",
+      "by": ["client"],
+      "description": "An instance owner switched an admin setting editor between Form and JSON modes.",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "values": [
+            "app_config",
+            "email_copy",
+            "model_catalog",
+            "price_tables",
+            "domain_sales",
+            "browser_guard",
+            "call_limits"
+          ]
+        },
+        "to_mode": { "type": "string", "values": ["form", "json"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "admin_setting_saved",
+      "by": ["client"],
+      "description": "An instance owner saved an admin setting.",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "values": [
+            "app_config",
+            "email_copy",
+            "model_catalog",
+            "price_tables",
+            "domain_sales",
+            "browser_guard",
+            "call_limits"
+          ]
+        },
+        "mode": { "type": "string", "values": ["form", "json"] },
+        "used_reset": { "type": "boolean" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "admin_setting_save_failed",
+      "by": ["client"],
+      "description": "An admin setting save failed or was refused before sending.",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "values": [
+            "app_config",
+            "email_copy",
+            "model_catalog",
+            "price_tables",
+            "domain_sales",
+            "browser_guard",
+            "call_limits"
+          ]
+        },
+        "mode": { "type": "string", "values": ["form", "json"] },
+        "reason": { "type": "string", "values": ["invalid_json", "validation", "server_error"] }
       },
       "funnels": ["F3"]
     }

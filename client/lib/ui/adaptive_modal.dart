@@ -41,6 +41,7 @@ Future<T?> showAdaptiveSheet<T>({
   double dialogMaxWidth = 560,
   double dialogMaxHeight = 720,
   bool contentPadsBottom = false,
+  bool customTopBar = false,
 }) {
   unfocusBeforeModal();
   // Phones, content-sized sheets (forms, pickers, confirmations): a spring-driven sheet that
@@ -70,7 +71,18 @@ Future<T?> showAdaptiveSheet<T>({
     // Above the shell (the phone's floating tab bar), with the themes of the screen that opened it.
     final navigator = Navigator.of(context, rootNavigator: true);
     final themes = InheritedTheme.capture(from: context, to: navigator.context);
-    return navigator.push<T>(themes.wrap(TallSheet(heightFactor: heightFactor, contentPadsBottom: contentPadsBottom, builder: builder)).asAdaptiveSheetRoute<T>(context));
+    return navigator.push<T>(
+      themes
+          .wrap(
+            TallSheet(
+              heightFactor: heightFactor,
+              contentPadsBottom: contentPadsBottom,
+              customTopBar: customTopBar,
+              builder: builder,
+            ),
+          )
+          .asAdaptiveSheetRoute<T>(context),
+    );
   }
   return showDialog<T>(
     context: context,
@@ -92,7 +104,9 @@ Future<T?> showAdaptiveSheet<T>({
           height: heightFactor == null ? null : maxHeight,
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: maxHeight),
-            child: Padding(padding: const EdgeInsets.only(top: 20), child: builder(context)),
+            child: customTopBar
+                ? builder(context)
+                : Padding(padding: const EdgeInsets.only(top: 20), child: builder(context)),
           ),
         ),
       );

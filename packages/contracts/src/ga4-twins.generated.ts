@@ -113,12 +113,15 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "connection_started": [
     "app_id",
     "method",
-    "reconnect"
+    "reconnect",
+    "is_additional",
+    "source"
   ],
   "connection_failed": [
     "app_id",
     "method",
     "reconnect",
+    "is_additional",
     "reason"
   ],
   "attachment_too_large": [
@@ -448,6 +451,24 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "viewer_kind",
     "file_ext",
     "action"
+  ],
+  "admin_setting_opened": [
+    "setting",
+    "mode"
+  ],
+  "admin_setting_mode_switched": [
+    "setting",
+    "to_mode"
+  ],
+  "admin_setting_saved": [
+    "setting",
+    "mode",
+    "used_reset"
+  ],
+  "admin_setting_save_failed": [
+    "setting",
+    "mode",
+    "reason"
   ]
 };
 

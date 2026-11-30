@@ -37,6 +37,32 @@ console.log(`synced OpenAPI ${version}`);
 {
   const site = "https://docs.casama.ai";
   const skip = new Set(["node_modules", "public", "scripts", ".vitepress", ".wrangler"]);
+  const reelRegistry = JSON.parse(
+    readFileSync(new URL("packages/formats/src/reels.json", root), "utf8"),
+  ) as {
+    media_base: string;
+    reels: Array<{ id: string; title: string; tagline: string; duration_s: number; file: string }>;
+  };
+  const reelById = new Map(reelRegistry.reels.map((r) => [r.id, r]));
+  const reelBase = reelRegistry.media_base.replace(/\/$/, "");
+  const formatReelMd = (ids: string[], where: string) =>
+    ids
+      .map((id) => {
+        const r = reelById.get(id);
+        if (!r) throw new Error(`${where}: unknown reel id "${id}"`);
+        const dur = `${Math.floor(r.duration_s / 60)}:${String(r.duration_s % 60).padStart(2, "0")}`;
+        return `> **Video (${dur}):** [${r.title}](${reelBase}/${r.file}) — ${r.tagline}`;
+      })
+      .join("\n");
+  const replaceReels = (source: string, where: string) =>
+    source
+      .replace(/<ReelEmbed\b[^>]*\bid=["']([a-z0-9]+)["'][^>]*\/>/g, (_m, id: string) =>
+        formatReelMd([id], where),
+      )
+      .replace(/<ReelStrip\b[^>]*:ids=["']\[([^\]]+)\]["'][^>]*\/>/g, (_m, list: string) => {
+        const ids = [...list.matchAll(/['"]([a-z0-9]+)['"]/g)].map((m) => m[1]);
+        return formatReelMd(ids, where);
+      });
   type Page = { clean: string; file: string; source: string };
   const pages: Page[] = [];
   const walk = (dir: URL, rel: string) => {
@@ -55,7 +81,7 @@ console.log(`synced OpenAPI ${version}`);
   walk(here, "");
   writeFileSync(
     new URL("public/llms-full.txt", here),
-    pages.map((p) => `<!-- page: ${site}${p.clean} -->\n${p.source}\n`).join("\n"),
+    pages.map((p) => `<!-- page: ${site}${p.clean} -->\n${replaceReels(p.source, p.file)}\n`).join("\n"),
   );
 
   /** The markdown copy's URL: /develop/plugins.md, and /self-hosting/index.md for a folder. */
@@ -65,7 +91,7 @@ console.log(`synced OpenAPI ${version}`);
       : `${site}${clean.endsWith("/") ? `${clean}index` : clean}.md`;
   const byClean = new Map(pages.map((p) => [p.clean, p]));
   const toMarkdown = (p: Page) => {
-    let body = p.source;
+    let body = replaceReels(p.source, p.file);
     if (body.startsWith("---")) body = homePage(body);
     // Site links become absolute links to the markdown copies, so an agent can follow them.
     body = body.replace(/\]\((\/[^)\s#]*)(#[^)\s]*)?\)/g, (_all, path: string, hash = "") => {

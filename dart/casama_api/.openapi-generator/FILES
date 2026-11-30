@@ -91,6 +91,7 @@ lib/src/model/accept_suggestion_request.dart
 lib/src/model/accepted.dart
 lib/src/model/accepted_suggestion.dart
 lib/src/model/account_age_band.dart
+lib/src/model/account_connect_status.dart
 lib/src/model/account_deletion.dart
 lib/src/model/acquisition.dart
 lib/src/model/action_admin_limit_reset_campaign200_response.dart
@@ -677,6 +678,7 @@ lib/src/model/installed_plugin_server.dart
 lib/src/model/installed_plugin_server_all_of_tools.dart
 lib/src/model/installed_skill.dart
 lib/src/model/integration.dart
+lib/src/model/integration_account.dart
 lib/src/model/integration_device.dart
 lib/src/model/integration_kind.dart
 lib/src/model/integration_list.dart
@@ -1070,6 +1072,7 @@ lib/src/model/server_capacity_computer_metrics_wake_times_inner.dart
 lib/src/model/server_capacity_computer_metrics_wakes_by_caller7d_inner.dart
 lib/src/model/server_capacity_days_inner.dart
 lib/src/model/server_capacity_latest.dart
+lib/src/model/set_account_bots_request.dart
 lib/src/model/set_admin_bot_request.dart
 lib/src/model/set_admin_pin_request.dart
 lib/src/model/set_ads_measurement_request.dart
@@ -1087,6 +1090,7 @@ lib/src/model/set_encryption_request.dart
 lib/src/model/set_feedback_status.dart
 lib/src/model/set_git_sync_request.dart
 lib/src/model/set_inactivity_request.dart
+lib/src/model/set_integration_account_bots200_response.dart
 lib/src/model/set_join_domain_request.dart
 lib/src/model/set_local_mcp_servers_request.dart
 lib/src/model/set_mail_address_status_request.dart
@@ -1257,6 +1261,7 @@ lib/src/model/update_default_invite_request.dart
 lib/src/model/update_device_quiet_request.dart
 lib/src/model/update_domain_request.dart
 lib/src/model/update_gallery_request.dart
+lib/src/model/update_integration_account_request.dart
 lib/src/model/update_integration_request.dart
 lib/src/model/update_invite_campaign_request.dart
 lib/src/model/update_local_device_request.dart

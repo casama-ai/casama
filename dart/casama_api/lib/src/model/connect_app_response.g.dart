@@ -15,6 +15,8 @@ abstract class _$ConnectAppResponseCWProxy {
 
   ConnectAppResponse flowId(String? flowId);
 
+  ConnectAppResponse accountId(String? accountId);
+
   ConnectAppResponse error(String? error);
 
   /// Creates a new instance with the provided field values.
@@ -30,6 +32,7 @@ abstract class _$ConnectAppResponseCWProxy {
     Integration? integration,
     String? authorizeUrl,
     String? flowId,
+    String? accountId,
     String? error,
   });
 }
@@ -57,6 +60,9 @@ class _$ConnectAppResponseCWProxyImpl implements _$ConnectAppResponseCWProxy {
   ConnectAppResponse flowId(String? flowId) => call(flowId: flowId);
 
   @override
+  ConnectAppResponse accountId(String? accountId) => call(accountId: accountId);
+
+  @override
   ConnectAppResponse error(String? error) => call(error: error);
 
   /// Creates a new instance with the provided field values.
@@ -73,6 +79,7 @@ class _$ConnectAppResponseCWProxyImpl implements _$ConnectAppResponseCWProxy {
     Object? integration = const $CopyWithPlaceholder(),
     Object? authorizeUrl = const $CopyWithPlaceholder(),
     Object? flowId = const $CopyWithPlaceholder(),
+    Object? accountId = const $CopyWithPlaceholder(),
     Object? error = const $CopyWithPlaceholder(),
   }) {
     return ConnectAppResponse(
@@ -92,6 +99,10 @@ class _$ConnectAppResponseCWProxyImpl implements _$ConnectAppResponseCWProxy {
           ? _value.flowId
           // ignore: cast_nullable_to_non_nullable
           : flowId as String?,
+      accountId: accountId == const $CopyWithPlaceholder()
+          ? _value.accountId
+          // ignore: cast_nullable_to_non_nullable
+          : accountId as String?,
       error: error == const $CopyWithPlaceholder()
           ? _value.error
           // ignore: cast_nullable_to_non_nullable
@@ -112,25 +123,36 @@ extension $ConnectAppResponseCopyWith on ConnectAppResponse {
 // JsonSerializableGenerator
 // **************************************************************************
 
-ConnectAppResponse _$ConnectAppResponseFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate('ConnectAppResponse', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['status']);
-  final val = ConnectAppResponse(
-    status: $checkedConvert(
-      'status',
-      (v) => $enumDecode(_$ConnectAppResponseStatusEnumEnumMap, v),
-    ),
-    integration: $checkedConvert(
-      'integration',
-      (v) => v == null ? null : Integration.fromJson(v as Map<String, dynamic>),
-    ),
-    authorizeUrl: $checkedConvert('authorize_url', (v) => v as String?),
-    flowId: $checkedConvert('flow_id', (v) => v as String?),
-    error: $checkedConvert('error', (v) => v as String?),
-  );
-  return val;
-}, fieldKeyMap: const {'authorizeUrl': 'authorize_url', 'flowId': 'flow_id'});
+ConnectAppResponse _$ConnectAppResponseFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      'ConnectAppResponse',
+      json,
+      ($checkedConvert) {
+        $checkKeys(json, requiredKeys: const ['status']);
+        final val = ConnectAppResponse(
+          status: $checkedConvert(
+            'status',
+            (v) => $enumDecode(_$ConnectAppResponseStatusEnumEnumMap, v),
+          ),
+          integration: $checkedConvert(
+            'integration',
+            (v) => v == null
+                ? null
+                : Integration.fromJson(v as Map<String, dynamic>),
+          ),
+          authorizeUrl: $checkedConvert('authorize_url', (v) => v as String?),
+          flowId: $checkedConvert('flow_id', (v) => v as String?),
+          accountId: $checkedConvert('account_id', (v) => v as String?),
+          error: $checkedConvert('error', (v) => v as String?),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'authorizeUrl': 'authorize_url',
+        'flowId': 'flow_id',
+        'accountId': 'account_id',
+      },
+    );
 
 Map<String, dynamic> _$ConnectAppResponseToJson(ConnectAppResponse instance) =>
     <String, dynamic>{
@@ -138,6 +160,7 @@ Map<String, dynamic> _$ConnectAppResponseToJson(ConnectAppResponse instance) =>
       'integration': ?instance.integration?.toJson(),
       'authorize_url': ?instance.authorizeUrl,
       'flow_id': ?instance.flowId,
+      'account_id': ?instance.accountId,
       'error': ?instance.error,
     };
 

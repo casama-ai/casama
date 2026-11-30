@@ -350,6 +350,8 @@ oldest one; with a code, the one you pick.
 
 ## Self-hosting: no Cloud plans
 
+<ReelStrip :ids="['g6', 'g6b']" />
+
 Billing is off on a self-hosted server unless you turn it on. **Settings → Billing** is hidden,
 and Cloud plan limits don't apply. What your server allows comes from its
 [license](/self-hosting/licenses): a personal license covers one member. Bot budgets and any quotas

@@ -271,6 +271,7 @@ class MessageAppMention {
     required this.integrationId,
     required this.label,
     this.toolkit,
+    this.accountId,
     this.appId,
     this.source,
   });
@@ -278,15 +279,21 @@ class MessageAppMention {
   final String integrationId;
   final String label;
   final String? toolkit;
+  final String? accountId;
   final String? appId;
   final String? source;
 
-  AppMentionRef toRef() => AppMentionRef(integrationId: integrationId, toolkit: toolkit);
+  AppMentionRef toRef() => AppMentionRef(
+        integrationId: integrationId,
+        toolkit: toolkit,
+        accountId: accountId,
+      );
 
   Map<String, Object?> toJson() => {
     'integration_id': integrationId,
     'label': label,
     if (toolkit != null) 'toolkit': toolkit,
+    if (accountId != null) 'account_id': accountId,
     if (appId != null) 'app_id': appId,
     if (source != null) 'source': source,
   };
@@ -295,6 +302,7 @@ class MessageAppMention {
     integrationId: j['integration_id'] as String? ?? '',
     label: j['label'] as String? ?? '',
     toolkit: j['toolkit'] as String?,
+    accountId: j['account_id'] as String?,
     appId: j['app_id'] as String?,
     source: j['source'] as String?,
   );
@@ -304,10 +312,11 @@ class MessageAppMention {
       other is MessageAppMention &&
       other.integrationId == integrationId &&
       other.toolkit == toolkit &&
+      other.accountId == accountId &&
       other.label == label;
 
   @override
-  int get hashCode => Object.hash(integrationId, toolkit, label);
+  int get hashCode => Object.hash(integrationId, toolkit, accountId, label);
 }
 
 /// Extracts `{ type: "app", ... }` parts from a message's stored content JSON (D-434).
@@ -1401,9 +1410,14 @@ enum AdminJsonSettingKind {
 
 /// One of those lists: what's saved (the editable part) and the values in code beside it.
 class AdminJsonSetting {
-  const AdminJsonSetting({required this.saved, required this.builtIn});
+  const AdminJsonSetting({
+    required this.saved,
+    required this.builtIn,
+    this.extra = const {},
+  });
   final Map<String, dynamic> saved;
   final Map<String, dynamic> builtIn;
+  final Map<String, dynamic> extra;
 }
 
 // --- Casama Cloud's waitlist and invite gate (D-427) ---------------------------------------------
@@ -2356,6 +2370,9 @@ abstract class Backend {
     String? integrationId,
     // Signing in from the sign-in sheet: the server ends on casama-auth://done so the sheet closes.
     bool returnToApp = false,
+    bool addAnother = false,
+    String? reconnectAccountId,
+    String? label,
   });
   Future<ConnectFlowStatus> connectStatus(String flowId);
 
@@ -2384,8 +2401,34 @@ abstract class Backend {
     Map<String, String> risks,
   );
   Future<List<ProviderApp>> providerApps(String integrationId, {String? query});
-  Future<String> connectProviderApp(String integrationId, String app, {bool returnToApp = false});
+  Future<String> connectProviderApp(
+    String integrationId,
+    String app, {
+    bool returnToApp = false,
+    String? label,
+    String? reconnectAccountId,
+  });
   Future<List<ProviderAccount>> providerAccounts(String integrationId);
+  Future<AccountConnectStatus> integrationAccountStatus(String integrationId, String accountId);
+  Future<IntegrationAccount> updateIntegrationAccount(
+    String integrationId,
+    String accountId, {
+    String? label,
+    bool? isDefault,
+  });
+  Future<void> deleteIntegrationAccount(String integrationId, String accountId);
+  Future<List<String>> setIntegrationAccountBots(
+    String integrationId,
+    String accountId, {
+    List<String>? botIds,
+    String? botId,
+    bool? enabled,
+  });
+  Future<Integration> updateDirectIntegrationAccount(
+    String integrationId, {
+    String? accountLabel,
+    bool? isDefault,
+  });
   Future<List<Secret>> secrets(String orgId);
 
   /// [totp]: a sign-in code seed (otpauth:// link or base32 key) bots use as {{totp:NAME}} (D-102).

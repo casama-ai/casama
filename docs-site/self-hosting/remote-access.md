@@ -10,6 +10,8 @@ what goes where, what it costs, and how to turn it off. Casama Link can also giv
 server Casama Cloud's computers and model credits; that part is billed and has its own page:
 [Cloud computers and credits](/self-hosting/casama-link-cloud).
 
+<ReelEmbed id="i2" />
+
 ## Before you start
 
 You need:

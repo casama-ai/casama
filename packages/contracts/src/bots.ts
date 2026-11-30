@@ -220,6 +220,9 @@ export const AppMentionRef = z
       .max(80)
       .optional()
       .openapi({ description: "Hub toolkit or app slug (Composio or Pipedream)" }),
+    account_id: Uuid.optional().openapi({
+      description: "Specific hub integration_accounts.id when multiple accounts are connected",
+    }),
   })
   .openapi("AppMentionRef");
 

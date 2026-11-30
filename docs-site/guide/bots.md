@@ -4,6 +4,8 @@ A bot is an AI teammate with its own instructions, model, memory, skills, routin
 Create one bot for each kind of job you hand out, such as an inbox assistant, a researcher or a
 coder, and give each the model and limits that fit the work.
 
+<ReelStrip :ids="['g6', 'g6b']" />
+
 ## What a bot has
 
 | Part | What it is |

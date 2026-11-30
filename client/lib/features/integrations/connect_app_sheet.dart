@@ -16,28 +16,53 @@ import '../../ui/bottom_padding.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/glow_button.dart';
+import 'app_accounts.dart';
 import 'app_logo.dart';
+import 'integrations_screen.dart';
 import 'provider_setup.dart';
 import '../../core/analytics.dart';
 import '../../core/link_browser.dart';
 
 /// Opens the connect flow for a built-in app. Returns the connection when it worked.
-Future<Integration?> showConnectApp(BuildContext context, CatalogApp app, {Integration? reconnect}) =>
+Future<Integration?> showConnectApp(
+  BuildContext context,
+  CatalogApp app, {
+  Integration? reconnect,
+  bool addAnother = false,
+  String? reconnectAccountId,
+  String source = 'browse',
+}) =>
     showAdaptiveSheet<Integration>(
       context: context,
       dialogMaxWidth: 520,
       contentPadsBottom: true,
-      builder: (_) => ConnectAppSheet(app: app, reconnect: reconnect),
+      builder: (_) => ConnectAppSheet(
+        app: app,
+        reconnect: reconnect,
+        addAnother: addAnother,
+        reconnectAccountId: reconnectAccountId,
+        source: source,
+      ),
     );
 
-enum _Step { intro, waiting, connecting, success, failed }
+enum _Step { intro, waiting, connecting, success, duplicate, failed }
 
 /// Connecting one app, start to finish: what it does, how to sign in (one click, or an API key
 /// with steps), waiting for the browser sign-in, then choosing which bots get it.
 class ConnectAppSheet extends ConsumerStatefulWidget {
-  const ConnectAppSheet({super.key, required this.app, this.reconnect});
+  const ConnectAppSheet({
+    super.key,
+    required this.app,
+    this.reconnect,
+    this.addAnother = false,
+    this.reconnectAccountId,
+    this.source = 'browse',
+  });
   final CatalogApp app;
   final Integration? reconnect;
+  final bool addAnother;
+  final String? reconnectAccountId;
+  final String source;
 
   @override
   ConsumerState<ConnectAppSheet> createState() => _ConnectAppSheetState();
@@ -48,11 +73,16 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
   var _step = _Step.intro;
   // A new connection for an app the workspace already has: offer that one first; signing in
   // again is only for a second account (a second tap on Connect made duplicates).
-  var _another = false;
+  late var _another = widget.addAnother;
   final _key = TextEditingController();
+  final _label = TextEditingController();
   var _showKey = false;
+  var _forceEphemeral = false;
   String? _authorizeUrl;
   String? _flowId;
+  String? _accountId;
+  IntegrationAccount? _connectedAccount;
+  String? _duplicateMessage;
   // Composio's managed sign-in: the workspace's Composio connection, the app's slug there, and how
   // many of its accounts were signed in before the browser opened (null: couldn't tell).
   Integration? _hub;
@@ -129,7 +159,17 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     }
     _lifecycle.dispose();
     _key.dispose();
+    _label.dispose();
     super.dispose();
+  }
+
+  bool get _isReconnect => widget.reconnect != null || widget.reconnectAccountId != null;
+
+  bool get _isAdditionalAccount {
+    if (_isReconnect) return false;
+    if (_another || widget.addAnother) return true;
+    final counts = ref.read(connectedAccountCountByAppProvider);
+    return (counts[app.id] ?? 0) > 0;
   }
 
   Future<void> _connect() async {
@@ -138,11 +178,22 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     setState(() {
       _step = _Step.connecting;
       _error = null;
+      _duplicateMessage = null;
       _hub = null;
+      _accountId = null;
+      _connectedAccount = null;
     });
+    final isAdditional = _isAdditionalAccount;
     // The connect funnel (F4). The server reports the outcome it sees; this side reports what it can't.
-    Analytics.log('connection_started', {'app_id': app.id, 'method': _method.value, 'reconnect': widget.reconnect != null});
+    Analytics.log('connection_started', {
+      'app_id': app.id,
+      'method': _method.value,
+      'reconnect': _isReconnect,
+      'is_additional': isAdditional,
+      'source': widget.source,
+    });
     try {
+      final labelText = _label.text.trim();
       final r = await ref.read(backendProvider).connectApp(
             org.id,
             appId: app.id,
@@ -150,20 +201,24 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
             apiKey: _method == CatalogAppAuthEnum.apiKey ? _key.text.trim() : null,
             integrationId: widget.reconnect?.id,
             returnToApp: signInSheetAvailable,
+            addAnother: isAdditional,
+            reconnectAccountId: widget.reconnectAccountId,
+            label: labelText.isNotEmpty ? labelText : null,
           );
       if (!mounted) return;
       switch (r.status) {
-        // Composio's managed sign-in (D-130): no flow to poll. The sign-in finishes in the browser,
-        // so wait for Composio to list the app's account as signed in before saying it's connected.
+        // Composio's managed sign-in (D-130): poll exact account_id when available, or fall back to baseline count.
         case ConnectAppResponseStatusEnum.authorize when r.flowId == null && r.integration != null:
           _authorizeUrl = r.authorizeUrl;
           _hub = r.integration;
           _slug = app.composio ?? app.id;
-          // Counted before the browser opens, so a sign-in finished there is always new.
-          _baseline = await connectedAccountsNow(ref.read(backendProvider), _hub!.id, _slug!);
+          _accountId = r.accountId;
+          if (_accountId == null) {
+            _baseline = await connectedAccountsNow(ref.read(backendProvider), _hub!.id, _slug!);
+          }
           if (!mounted) return;
           setState(() => _step = _Step.waiting);
-          _poll = Timer.periodic(const Duration(seconds: 3), (_) => _check());
+          _poll = Timer.periodic(const Duration(seconds: 2), (_) => _check());
           unawaited(_openSignIn());
         case ConnectAppResponseStatusEnum.authorize:
           _authorizeUrl = r.authorizeUrl;
@@ -190,13 +245,17 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     }
   }
 
+  static const _ephemeralOnAddAnother = {'github', 'linear', 'notion', 'slack', 'zoho_apps'};
+
   Future<void> _openSignIn() async {
     final url = _authorizeUrl;
     if (url == null) return;
+    final ephemeral =
+        _forceEphemeral || (_isAdditionalAccount && _ephemeralOnAddAnother.contains(app.id));
     // On phones this is the sign-in sheet, which closes itself at the end: check straight away
     // instead of waiting for the next poll. Closed early, this stays on "waiting", where
     // "Open the sign-in page again" is.
-    final r = await openSignIn(url);
+    final r = await openSignIn(url, ephemeral: ephemeral);
     if (mounted && r != SignInSheetResult.browser) _check();
   }
 
@@ -235,13 +294,48 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     }
   }
 
-  /// Composio's sign-in: connected once the app has a newly signed-in account there.
+  /// Composio's sign-in: polls exact account_id when available, with legacy baseline fallback.
   Future<void> _checkManaged() async {
     final hub = _hub, slug = _slug;
     if (hub == null || slug == null || _checking || _step != _Step.waiting) return;
     _checking = true;
     try {
       final backend = ref.read(backendProvider);
+      if (_accountId != null) {
+        final s = await backend.integrationAccountStatus(hub.id, _accountId!);
+        if (!mounted || _step != _Step.waiting) return;
+        switch (s.status) {
+          case AccountConnectStatusStatusEnum.pending:
+            return;
+          case AccountConnectStatusStatusEnum.duplicate:
+            _poll?.cancel();
+            setState(() {
+              _duplicateMessage = s.message ?? context.l10n.accountAlreadyConnectedMessage(app.name);
+              _step = _Step.duplicate;
+            });
+            return;
+          case AccountConnectStatusStatusEnum.error:
+            _fail(s.error ?? context.l10n.connectFailedTitle);
+            return;
+          case AccountConnectStatusStatusEnum.connected:
+            _poll?.cancel();
+            _connectedAccount = s.account;
+            await backend.testIntegration(hub.id).then<void>((_) {}, onError: (_) {});
+            final org = ref.read(currentOrgProvider);
+            final fresh = org == null
+                ? null
+                : (await backend.integrations(org.id).catchError((_) => const <Integration>[]))
+                    .where((i) => i.id == hub.id)
+                    .firstOrNull;
+            if (!mounted) return;
+            ref.invalidate(providerAccountsProvider(hub.id));
+            ref.invalidate(allHubAccountsProvider);
+            ref.invalidate(connectedAppGroupsProvider);
+            showSuccess(context, context.l10n.appConnected(app.name));
+            await _succeed(fresh ?? hub);
+            return;
+        }
+      }
       final now = connectedAccounts(await backend.providerAccounts(hub.id), slug);
       if (!mounted || _step != _Step.waiting || now <= (_baseline ?? 0)) return;
       _poll?.cancel();
@@ -253,6 +347,8 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           : (await backend.integrations(org.id).catchError((_) => const <Integration>[])).where((i) => i.id == hub.id).firstOrNull;
       if (!mounted) return;
       ref.invalidate(providerAccountsProvider(hub.id));
+      ref.invalidate(allHubAccountsProvider);
+      ref.invalidate(connectedAppGroupsProvider);
       showSuccess(context, context.l10n.appConnected(app.name));
       await _succeed(fresh ?? hub);
     } catch (_) {
@@ -267,15 +363,23 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     Haptic.confirm();
     final bots = await ref.read(botsProvider.future).catchError((_) => const <Bot>[]);
     if (!mounted) return;
+    final isAdditional = _isAdditionalAccount;
     setState(() {
       _result = i;
       _step = _Step.success;
-      _bots
-        ..clear()
-        // Reconnecting keeps who had it; a new app goes to every bot (they still ask before risky steps).
-        ..addAll(widget.reconnect != null ? (i.botIds ?? const []) : bots.map((b) => b.id));
+      _bots.clear();
+      if (_isReconnect) {
+        _bots.addAll(_connectedAccount?.botIds ?? i.botIds ?? const []);
+      } else if (isAdditional && bots.length >= 2) {
+        // Decision 3: when adding a 2nd+ account in a multi-bot workspace, leave unchecked so a
+        // personal inbox isn't accidentally shared with work/support bots.
+      } else {
+        _bots.addAll(bots.map((b) => b.id));
+      }
     });
     ref.invalidate(integrationsProvider);
+    ref.invalidate(allHubAccountsProvider);
+    ref.invalidate(connectedAppGroupsProvider);
   }
 
   void _fail(String? message) {
@@ -297,16 +401,44 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     if (_finishing) return;
     setState(() => _finishing = true);
     final i = _result!;
-    final had = (i.botIds ?? const []).toSet();
     final backend = ref.read(backendProvider);
-    for (final b in ref.read(botsProvider).value ?? const <Bot>[]) {
-      final want = _bots.contains(b.id);
-      if (want != had.contains(b.id)) {
-        await runGuarded(context, () => backend.setBotIntegration(b.id, i.id, want));
+    final labelText = _label.text.trim();
+    if (_connectedAccount != null) {
+      if (labelText.isNotEmpty) {
+        await runGuarded(
+          context,
+          () => backend.updateIntegrationAccount(i.id, _connectedAccount!.id, label: labelText),
+        );
+      }
+      if (!mounted) return;
+      await runGuarded(
+        context,
+        () => backend.setIntegrationAccountBots(i.id, _connectedAccount!.id, botIds: _bots.toList()),
+      );
+      for (final b in ref.read(botsProvider).value ?? const <Bot>[]) {
         ref.invalidate(botIntegrationIdsProvider(b.id));
+      }
+    } else {
+      if (labelText.isNotEmpty) {
+        await runGuarded(
+          context,
+          () => backend.updateDirectIntegrationAccount(i.id, accountLabel: labelText),
+        );
+      }
+      final had = (i.botIds ?? const []).toSet();
+      for (final b in ref.read(botsProvider).value ?? const <Bot>[]) {
+        final want = _bots.contains(b.id);
+        if (want != had.contains(b.id)) {
+          if (!mounted) return;
+          await runGuarded(context, () => backend.setBotIntegration(b.id, i.id, want));
+          ref.invalidate(botIntegrationIdsProvider(b.id));
+        }
       }
     }
     ref.invalidate(integrationsProvider);
+    ref.invalidate(allHubAccountsProvider);
+    ref.invalidate(connectedAppGroupsProvider);
+    ref.invalidate(hubAppsProvider);
     if (mounted) popIfCurrent(context, i);
   }
 
@@ -331,6 +463,7 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
               _Step.intro || _Step.connecting => _intro(context),
               _Step.waiting => _waiting(context),
               _Step.success => _success(context),
+              _Step.duplicate => _duplicate(context),
               _Step.failed => _failed(context),
             },
           ),
@@ -352,24 +485,62 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     );
   }
 
-  /// The app is connected here already: use that connection, or deliberately add another account.
-  Widget _alreadyConnected(BuildContext context, Integration existing) {
+  /// The app is connected here already (directly or via hub): show existing accounts and offer
+  /// using/managing them or deliberately adding another account.
+  Widget _alreadyConnected(BuildContext context, ConnectedAppGroup group) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
+    final primaryIntegration = group.accounts.first.direct ?? group.accounts.first.hub;
     return Column(
       key: const Key('connectAppExisting'),
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _header(context, subtitle: l10n.appAlreadyConnected(app.name)),
-        const SizedBox(height: AppSpace.lg),
-        GlowButton.icon(
-          key: const Key('connectAppUseExisting'),
-          style: GlowButton.glow(context).copyWith(minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52))),
-          onPressed: () => _succeed(existing),
-          icon: const Icon(LucideIcons.check, size: 18),
-          label: Text(l10n.useConnection),
+        const SizedBox(height: AppSpace.md),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(AppRadius.tile),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final a in group.accounts.take(4))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    children: [
+                      Icon(
+                        LucideIcons.circleCheck,
+                        size: 14,
+                        color: a.hasError ? context.appColors.negative : context.appColors.positive,
+                      ),
+                      const SizedBox(width: AppSpace.xs),
+                      Expanded(
+                        child: Text(
+                          a.compactSummary,
+                          style: context.textTheme.bodyMedium,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ),
+        const SizedBox(height: AppSpace.lg),
+        if (primaryIntegration != null)
+          GlowButton.icon(
+            key: const Key('connectAppUseExisting'),
+            style: GlowButton.glow(context).copyWith(minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52))),
+            onPressed: () => _succeed(primaryIntegration),
+            icon: const Icon(LucideIcons.check, size: 18),
+            label: Text(l10n.useConnection),
+          ),
         const SizedBox(height: AppSpace.xs),
         TextButton(
           key: const Key('connectAppAnother'),
@@ -388,10 +559,12 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
     final busy = _step == _Step.connecting;
     final oauthBlocked = _method == CatalogAppAuthEnum.oauth && !app.oauthAvailable;
     final keyOk = _method != CatalogAppAuthEnum.apiKey || _key.text.trim().length >= 8;
-    final existing = widget.reconnect != null || _another || busy
+    final existingGroup = _isReconnect || _another || busy
         ? null
-        : (ref.watch(integrationsProvider).value ?? const <Integration>[]).where((i) => i.appId == app.id).firstOrNull;
-    if (existing != null) return _alreadyConnected(context, existing);
+        : (ref.watch(connectedAppGroupsProvider).value ?? const <ConnectedAppGroup>[])
+            .where((g) => g.key == app.id)
+            .firstOrNull;
+    if (existingGroup != null) return _alreadyConnected(context, existingGroup);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -709,9 +882,45 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           ),
         ),
         const SizedBox(height: AppSpace.md),
-        Text(l10n.appConnected(app.name), key: const Key('appConnected'), textAlign: TextAlign.center, style: context.textTheme.headlineSmall),
+        Text(
+          (_connectedAccount?.accountIdentifier ?? i.accountIdentifier) != null
+              ? l10n.accountIdentityConnected(_connectedAccount?.accountIdentifier ?? i.accountIdentifier!)
+              : l10n.appConnected(app.name),
+          key: const Key('appConnected'),
+          textAlign: TextAlign.center,
+          style: context.textTheme.headlineSmall,
+        ),
         const SizedBox(height: 4),
         Text(l10n.appToolsReady(i.tools.length), textAlign: TextAlign.center, style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+        if (_isAdditionalAccount || _connectedAccount != null) ...[
+          const SizedBox(height: AppSpace.md),
+          Wrap(
+            spacing: AppSpace.xs,
+            runSpacing: AppSpace.xs,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final chip in const ['Work', 'Personal', 'Team', 'Client'])
+                ChoiceChip(
+                  key: Key('labelChip_$chip'),
+                  label: Text(chip),
+                  selected: _label.text.trim().toLowerCase() == chip.toLowerCase(),
+                  onSelected: (_) => setState(() => _label.text = chip),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.xs),
+          TextField(
+            key: const Key('connectAccountLabel'),
+            controller: _label,
+            maxLength: 40,
+            decoration: InputDecoration(
+              labelText: l10n.accountLabelOptionalField,
+              hintText: l10n.accountLabelHint,
+              counterText: '',
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
         if (bots.isNotEmpty) ...[
           const SizedBox(height: AppSpace.lg),
           Text(l10n.whichBots, style: context.textTheme.titleSmall),
@@ -738,6 +947,37 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           key: const Key('connectDone'),
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
           onPressed: _finishing ? null : _finish,
+          child: Text(l10n.doneLabel),
+        ),
+      ],
+    );
+  }
+
+  Widget _duplicate(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    return Column(
+      key: const Key('connectAppDuplicate'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(context, subtitle: _duplicateMessage ?? l10n.accountAlreadyConnectedMessage(app.name)),
+        const SizedBox(height: AppSpace.lg),
+        GlowButton.icon(
+          key: const Key('tryDifferentAccount'),
+          style: GlowButton.glow(context).copyWith(minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52))),
+          onPressed: () {
+            _forceEphemeral = true;
+            _connect();
+          },
+          icon: const Icon(LucideIcons.userPlus, size: 18),
+          label: Text(l10n.tryDifferentAccount),
+        ),
+        const SizedBox(height: AppSpace.xs),
+        TextButton(
+          key: const Key('duplicateDone'),
+          style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
+          onPressed: () => popIfCurrent(context),
           child: Text(l10n.doneLabel),
         ),
       ],

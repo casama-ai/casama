@@ -105,6 +105,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('adminJson-browserGuard')));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('JSON'));
+    await tester.pumpAndSettle();
     final field = find.byKey(const Key('adminJsonField-browserGuard'));
     expect(
       tester.widget<TextField>(field).controller!.text,

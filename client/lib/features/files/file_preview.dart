@@ -21,6 +21,7 @@ import '../../ui/adaptive_modal.dart';
 import '../chat/media/media_kind.dart';
 import '../chat/media/preview_analytics.dart';
 import '../chat/media/preview_body.dart';
+import '../chat/media/preview_chrome.dart';
 import '../../ui/glow_button.dart';
 import '../bots/bot_picture.dart';
 
@@ -325,6 +326,7 @@ Future<void> showComputerFile(
     context: context,
     heightFactor: 0.94,
     contentPadsBottom: true,
+    customTopBar: true,
     dialogMaxWidth: maxW,
     dialogMaxHeight: maxH,
     builder: (_) => FilePreview(
@@ -378,11 +380,19 @@ class FilePreview extends ConsumerStatefulWidget {
 
 class _FilePreviewState extends ConsumerState<FilePreview> {
   final List<_NestedPreviewItem> _nestedStack = [];
-  bool _fullscreen = false;
   bool _trackedOpen = false;
 
   String get _rootName => widget.name ?? fileNameOf(widget.path);
   String get _activeName => _nestedStack.isNotEmpty ? _nestedStack.last.name : _rootName;
+
+  @override
+  void didUpdateWidget(covariant FilePreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.path != widget.path || oldWidget.computerId != widget.computerId) {
+      _nestedStack.clear();
+      _trackedOpen = false;
+    }
+  }
 
   Future<void> _open(BuildContext context, Uint8List bytes, {Rect? origin}) {
     PreviewAnalytics.action(
@@ -448,6 +458,7 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
           path: _nestedStack.isNotEmpty ? _activeName : widget.path,
           onOpen: () => _open(ctx, bytes),
           onSave: () => _save(ctx, bytes),
+          onShare: _desktop ? () => _share(ctx, bytes) : null,
           onOpenNested: (n, b) {
             Navigator.of(ctx).pop();
             _pushInnerFile(n, b);
@@ -479,14 +490,43 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
 
     final isWide = AppBreakpoints.of(MediaQuery.sizeOf(context).width) != WindowSize.compact;
     final extBadge = fileExtOf(name).toUpperCase();
+    final accent = fileAccentFor(name, scheme.primary);
+    final showBotPictureAction =
+        mimeFor(name).startsWith('image/') && (ref.watch(botsProvider).value?.isNotEmpty ?? false);
+    final parentName = _nestedStack.length > 1
+        ? _nestedStack[_nestedStack.length - 2].name
+        : _rootName;
+    final subtitleText = [
+      if (isNested) parentName,
+      if (extBadge.isNotEmpty) extBadge,
+      if (!isNested && !widget.path.startsWith('media:'))
+        widget.path.startsWith('~/') || widget.path.startsWith('/')
+            ? widget.path
+            : 'workspace/${widget.path}',
+      if (bytes != null) formatBytes(bytes.length, l10n.localeName),
+    ].join(' · ');
+
+    void handleUseAsBotPicture() {
+      if (bytes == null) return;
+      PreviewAnalytics.action(
+        viewerKind: 'image',
+        fileName: name,
+        action: 'use_as_bot_picture',
+      );
+      final bots = ref.read(botsProvider).value ?? const [];
+      useAsBotPicture(
+        context,
+        ref,
+        bytes,
+        botId: bots.length == 1 ? bots.first.id : null,
+      );
+    }
 
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () {
           if (isNested) {
             _popInnerFile();
-          } else if (_fullscreen) {
-            setState(() => _fullscreen = false);
           } else {
             Navigator.of(context).maybePop();
           }
@@ -501,141 +541,229 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Compact top bar (48px)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.sm, AppSpace.xs),
-              child: Row(
-                children: [
-                  if (isNested) ...[
-                    IconButton(
-                      tooltip: l10n.previewBackTo(
-                        _nestedStack.length > 1
-                            ? _nestedStack[_nestedStack.length - 2].name
-                            : _rootName,
-                      ),
-                      onPressed: _popInnerFile,
-                      icon: const Icon(LucideIcons.arrowLeft, size: 20),
-                    ),
-                    const SizedBox(width: 4),
-                  ],
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: scheme.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(AppRadius.icon),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(fileIconFor(name), color: scheme.primary, size: 20),
+            // Unified single-row preview header (with slim grab handle on compact sheets)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: isWide ? scheme.surfaceContainerLow.withValues(alpha: 0.55) : null,
+                border: Border(
+                  bottom: BorderSide(
+                    color: context.appColors.hairline.withValues(alpha: 0.75),
                   ),
-                  const SizedBox(width: AppSpace.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
-                        ),
-                        Text(
-                          [
-                            if (extBadge.isNotEmpty) extBadge,
-                            if (!isNested && !widget.path.startsWith('media:'))
-                              widget.path.startsWith('~/') || widget.path.startsWith('/')
-                                  ? widget.path
-                                  : 'workspace/${widget.path}',
-                            if (bytes != null) formatBytes(bytes.length, l10n.localeName),
-                          ].join(' · '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textTheme.labelSmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
+                ),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!isWide)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 6),
+                      child: Center(
+                        child: Container(
+                          width: 36,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: scheme.onSurfaceVariant.withValues(alpha: 0.28),
+                            borderRadius: BorderRadius.circular(2),
                           ),
                         ),
+                      ),
+                    ),
+                  Padding(
+                    padding: isWide
+                        ? const EdgeInsets.fromLTRB(16, 10, 12, 10)
+                        : const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                    child: Row(
+                      children: [
+                        if (isNested) ...[
+                          _HeaderCircleButton(
+                            tooltip: l10n.previewBackTo(parentName),
+                            icon: LucideIcons.arrowLeft,
+                            onPressed: _popInnerFile,
+                          ),
+                          const SizedBox(width: 8),
+                        ] else if (!isWide) ...[
+                          _HeaderCircleButton(
+                            key: const Key('sheetClose'),
+                            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                            icon: LucideIcons.x,
+                            onPressed: () => Navigator.of(context).maybePop(),
+                          ),
+                          const SizedBox(width: 10),
+                        ],
+                        // Semantic file-type badge
+                        Container(
+                          width: isWide ? 36 : 34,
+                          height: isWide ? 36 : 34,
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: accent.withValues(alpha: 0.20),
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            fileIconFor(name),
+                            color: accent,
+                            size: isWide ? 18 : 17,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        // Title + clean metadata line
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.textTheme.titleSmall?.copyWith(
+                                  fontSize: isWide ? 15 : 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.2,
+                                  height: 1.2,
+                                ),
+                              ),
+                              const SizedBox(height: 1),
+                              Text(
+                                subtitleText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.textTheme.labelSmall?.copyWith(
+                                  fontSize: isWide ? 12 : 11.5,
+                                  fontWeight: FontWeight.w500,
+                                  color: scheme.onSurfaceVariant,
+                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // Action cluster: compact icons on mobile, refined mini-pills on wide
+                        if (isWide) ...[
+                          if (showBotPictureAction) ...[
+                            _HeaderPillButton(
+                              key: const Key('fileUseAsBotPicture'),
+                              icon: LucideIcons.imagePlus,
+                              label: _botPictureLabel(context, ref),
+                              onPressed: bytes == null ? null : handleUseAsBotPicture,
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          _HeaderPillButton(
+                            key: const Key('fileSave'),
+                            icon: LucideIcons.download,
+                            label: l10n.saveFile,
+                            onPressed: bytes == null
+                                ? null
+                                : () => runGuarded(context, () => _save(context, bytes)),
+                          ),
+                          const SizedBox(width: 6),
+                          Builder(
+                            builder: (button) => _HeaderPillButton(
+                              key: const Key('fileOpen'),
+                              icon: _desktop
+                                  ? LucideIcons.squareArrowOutUpRight
+                                  : LucideIcons.share,
+                              label: _desktop ? l10n.openFile : l10n.shareFile,
+                              prominent: true,
+                              onPressed: bytes == null
+                                  ? null
+                                  : () => runGuarded(
+                                        context,
+                                        () => _open(context, bytes, origin: shareOrigin(button)),
+                                      ),
+                            ),
+                          ),
+                          if (_desktop) ...[
+                            const SizedBox(width: 6),
+                            Builder(
+                              builder: (button) => _HeaderCircleButton(
+                                tooltip: l10n.shareFile,
+                                icon: LucideIcons.share,
+                                size: 32,
+                                iconSize: 15.5,
+                                onPressed: bytes == null
+                                    ? null
+                                    : () => runGuarded(
+                                          context,
+                                          () => _share(context, bytes, origin: shareOrigin(button)),
+                                        ),
+                              ),
+                            ),
+                          ],
+                          Container(
+                            width: 1,
+                            height: 18,
+                            margin: const EdgeInsets.symmetric(horizontal: 8),
+                            color: context.appColors.hairline,
+                          ),
+                          if (bytes != null) ...[
+                            _HeaderCircleButton(
+                              key: const Key('fileFullscreen'),
+                              tooltip: l10n.previewFullScreen,
+                              icon: LucideIcons.maximize2,
+                              size: 32,
+                              iconSize: 15.5,
+                              subtle: false,
+                              onPressed: () => _openFullscreenOverlay(context, bytes),
+                            ),
+                            const SizedBox(width: 2),
+                          ],
+                          _HeaderCircleButton(
+                            key: const Key('sheetClose'),
+                            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                            icon: LucideIcons.x,
+                            size: 32,
+                            iconSize: 17,
+                            subtle: false,
+                            onPressed: () => Navigator.of(context).maybePop(),
+                          ),
+                        ] else ...[
+                          if (showBotPictureAction) ...[
+                            _HeaderCircleButton(
+                              key: const Key('fileUseAsBotPicture'),
+                              tooltip: _botPictureLabel(context, ref),
+                              icon: LucideIcons.imagePlus,
+                              onPressed: bytes == null ? null : handleUseAsBotPicture,
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          _HeaderCircleButton(
+                            key: const Key('fileSave'),
+                            tooltip: l10n.saveFile,
+                            icon: LucideIcons.download,
+                            onPressed: bytes == null
+                                ? null
+                                : () => runGuarded(context, () => _save(context, bytes)),
+                          ),
+                          const SizedBox(width: 6),
+                          Builder(
+                            builder: (button) => _HeaderCircleButton(
+                              key: const Key('fileOpen'),
+                              tooltip: _desktop ? l10n.openFile : l10n.shareFile,
+                              icon: _desktop
+                                  ? LucideIcons.squareArrowOutUpRight
+                                  : LucideIcons.share,
+                              prominent: true,
+                              onPressed: bytes == null
+                                  ? null
+                                  : () => runGuarded(
+                                        context,
+                                        () => _open(context, bytes, origin: shareOrigin(button)),
+                                      ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
-                  if (bytes != null && isWide)
-                    IconButton(
-                      key: const Key('fileFullscreen'),
-                      tooltip: l10n.previewFullScreen,
-                      onPressed: () => _openFullscreenOverlay(context, bytes),
-                      icon: const Icon(LucideIcons.maximize2, size: 18),
-                    ),
-                  if (isWide)
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(LucideIcons.x),
-                    ),
                 ],
               ),
             ),
-            // Compact action strip
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, AppSpace.xs),
-              child: Wrap(
-                spacing: AppSpace.xs,
-                runSpacing: AppSpace.xs,
-                children: [
-                  Builder(
-                    builder: (button) => FilledButton.tonalIcon(
-                      key: const Key('fileOpen'),
-                      onPressed: bytes == null
-                          ? null
-                          : () => runGuarded(context, () => _open(context, bytes, origin: shareOrigin(button))),
-                      icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 16),
-                      label: Text(_desktop ? l10n.openFile : l10n.shareFile),
-                    ),
-                  ),
-                  OutlinedButton.icon(
-                    key: const Key('fileSave'),
-                    onPressed: bytes == null
-                        ? null
-                        : () => runGuarded(context, () => _save(context, bytes)),
-                    icon: const Icon(LucideIcons.download, size: 16),
-                    label: Text(l10n.saveFile),
-                  ),
-                  if (_desktop)
-                    Builder(
-                      builder: (button) => OutlinedButton.icon(
-                        onPressed: bytes == null
-                            ? null
-                            : () => runGuarded(context, () => _share(context, bytes, origin: shareOrigin(button))),
-                        icon: const Icon(LucideIcons.share, size: 16),
-                        label: Text(l10n.shareFile),
-                      ),
-                    ),
-                  if (mimeFor(name).startsWith('image/') &&
-                      (ref.watch(botsProvider).value?.isNotEmpty ?? false))
-                    OutlinedButton.icon(
-                      key: const Key('fileUseAsBotPicture'),
-                      onPressed: bytes == null
-                          ? null
-                          : () {
-                              PreviewAnalytics.action(
-                                viewerKind: 'image',
-                                fileName: name,
-                                action: 'use_as_bot_picture',
-                              );
-                              final bots = ref.read(botsProvider).value ?? const [];
-                              useAsBotPicture(
-                                context,
-                                ref,
-                                bytes,
-                                botId: bots.length == 1 ? bots.first.id : null,
-                              );
-                            },
-                      icon: const Icon(LucideIcons.imagePlus, size: 16),
-                      label: Text(_botPictureLabel(context, ref)),
-                    ),
-                ],
-              ),
-            ),
-            const Divider(height: 1),
             Expanded(
               child: isNested
                   ? _Body(
@@ -667,6 +795,125 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
   }
 }
 
+class _HeaderCircleButton extends StatelessWidget {
+  const _HeaderCircleButton({
+    super.key,
+    required this.tooltip,
+    required this.icon,
+    required this.onPressed,
+    this.prominent = false,
+    this.subtle = true,
+    this.size = 34,
+    this.iconSize = 16.5,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback? onPressed;
+  final bool prominent;
+  final bool subtle;
+  final double size;
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final enabled = onPressed != null;
+    final bg = prominent
+        ? scheme.primary.withValues(alpha: enabled ? 0.13 : 0.05)
+        : subtle
+        ? scheme.surfaceContainerHigh.withValues(alpha: enabled ? 0.72 : 0.35)
+        : Colors.transparent;
+    final fg = prominent
+        ? scheme.primary.withValues(alpha: enabled ? 1.0 : 0.4)
+        : scheme.onSurface.withValues(alpha: enabled ? 0.85 : 0.35);
+
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: bg,
+        shape: CircleBorder(
+          side: subtle && !prominent
+              ? BorderSide(color: context.appColors.hairline.withValues(alpha: 0.6))
+              : BorderSide.none,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Icon(icon, size: iconSize, color: fg),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HeaderPillButton extends StatelessWidget {
+  const _HeaderPillButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.prominent = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final bool prominent;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final enabled = onPressed != null;
+    final bg = prominent
+        ? scheme.primary.withValues(alpha: enabled ? 0.13 : 0.05)
+        : scheme.surface.withValues(alpha: enabled ? 0.9 : 0.45);
+    final fg = prominent
+        ? scheme.primary.withValues(alpha: enabled ? 1.0 : 0.4)
+        : scheme.onSurface.withValues(alpha: enabled ? 0.9 : 0.38);
+
+    return Material(
+      color: bg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(9),
+        side: prominent
+            ? BorderSide(color: scheme.primary.withValues(alpha: 0.2))
+            : BorderSide(color: context.appColors.hairline.withValues(alpha: 0.85)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onPressed,
+        child: SizedBox(
+          height: 32,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 11),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 14.5, color: fg),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _FullscreenPreviewPage extends StatelessWidget {
   const _FullscreenPreviewPage({
     required this.name,
@@ -676,6 +923,7 @@ class _FullscreenPreviewPage extends StatelessWidget {
     required this.onOpen,
     required this.onSave,
     required this.onOpenNested,
+    this.onShare,
   });
 
   final String name;
@@ -684,11 +932,16 @@ class _FullscreenPreviewPage extends StatelessWidget {
   final String path;
   final VoidCallback onOpen;
   final VoidCallback onSave;
+  final VoidCallback? onShare;
   final void Function(String name, Uint8List bytes) onOpenNested;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
+    final l10n = context.l10n;
+    final accent = fileAccentFor(name, scheme.primary);
+    final extBadge = fileExtOf(name).toUpperCase();
+
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () => Navigator.of(context).pop(),
@@ -698,41 +951,112 @@ class _FullscreenPreviewPage extends StatelessWidget {
         autofocus: true,
         child: Scaffold(
           backgroundColor: scheme.surface,
-          appBar: AppBar(
-            toolbarHeight: 48,
-            leading: IconButton(
-              tooltip: context.l10n.previewExitFullScreen,
-              onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(LucideIcons.minimize2, size: 18),
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerLow.withValues(alpha: 0.65),
+                    border: Border(
+                      bottom: BorderSide(color: context.appColors.hairline.withValues(alpha: 0.75)),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(9),
+                            border: Border.all(color: accent.withValues(alpha: 0.2)),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(fileIconFor(name), color: accent, size: 16),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.2,
+                                ),
+                              ),
+                              Text(
+                                [
+                                  if (extBadge.isNotEmpty) extBadge,
+                                  formatBytes(bytes.length, l10n.localeName),
+                                ].join(' · '),
+                                style: context.textTheme.labelSmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        _HeaderPillButton(
+                          icon: LucideIcons.download,
+                          label: l10n.saveFile,
+                          onPressed: onSave,
+                        ),
+                        const SizedBox(width: 6),
+                        _HeaderPillButton(
+                          icon: _desktop ? LucideIcons.squareArrowOutUpRight : LucideIcons.share,
+                          label: _desktop ? l10n.openFile : l10n.shareFile,
+                          prominent: true,
+                          onPressed: onOpen,
+                        ),
+                        if (onShare != null) ...[
+                          const SizedBox(width: 6),
+                          _HeaderCircleButton(
+                            tooltip: l10n.shareFile,
+                            icon: LucideIcons.share,
+                            size: 32,
+                            iconSize: 15.5,
+                            onPressed: onShare,
+                          ),
+                        ],
+                        Container(
+                          width: 1,
+                          height: 18,
+                          margin: const EdgeInsets.symmetric(horizontal: 8),
+                          color: context.appColors.hairline,
+                        ),
+                        _HeaderCircleButton(
+                          tooltip: l10n.previewExitFullScreen,
+                          icon: LucideIcons.minimize2,
+                          size: 32,
+                          iconSize: 15.5,
+                          subtle: false,
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: PreviewBody(
+                    name: name,
+                    bytes: bytes,
+                    computerId: computerId,
+                    path: path,
+                    onOpen: onOpen,
+                    onOpenNested: onOpenNested,
+                    unsupported: ([hint]) => _Unsupported(name: name, onOpen: onOpen, hint: hint),
+                  ),
+                ),
+              ],
             ),
-            title: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            actions: [
-              IconButton(
-                tooltip: context.l10n.saveFile,
-                onPressed: onSave,
-                icon: const Icon(LucideIcons.download, size: 18),
-              ),
-              IconButton(
-                tooltip: _desktop ? context.l10n.openFile : context.l10n.shareFile,
-                onPressed: onOpen,
-                icon: const Icon(LucideIcons.squareArrowOutUpRight, size: 18),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ),
-          body: PreviewBody(
-            name: name,
-            bytes: bytes,
-            computerId: computerId,
-            path: path,
-            onOpen: onOpen,
-            onOpenNested: onOpenNested,
-            unsupported: ([hint]) => _Unsupported(name: name, onOpen: onOpen, hint: hint),
           ),
         ),
       ),

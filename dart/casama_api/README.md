@@ -473,13 +473,17 @@ Class | Method | HTTP request | Description
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**connectStatus**](doc/IntegrationsApi.md#connectstatus) | **GET** /v1/apps/connect/{id} | Whether an OAuth sign-in has finished
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**createIntegration**](doc/IntegrationsApi.md#createintegration) | **POST** /v1/integrations | Add an MCP server, OpenAPI source, Composio or Pipedream Connect
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**deleteIntegration**](doc/IntegrationsApi.md#deleteintegration) | **DELETE** /v1/integrations/{id} | Disconnect: removes it from every bot and deletes its stored credential
+[*IntegrationsApi*](doc/IntegrationsApi.md) | [**deleteIntegrationAccount**](doc/IntegrationsApi.md#deleteintegrationaccount) | **DELETE** /v1/integrations/{id}/accounts/{accountId} | Disconnect a single account inside a Composio or Pipedream hub integration
+[*IntegrationsApi*](doc/IntegrationsApi.md) | [**getIntegrationAccountStatus**](doc/IntegrationsApi.md#getintegrationaccountstatus) | **GET** /v1/integrations/{id}/accounts/{accountId}/status | Poll sign-in status for a specific hub integration account
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**listApps**](doc/IntegrationsApi.md#listapps) | **GET** /v1/apps | Built-in apps (vendors&#39; hosted MCP servers) people can connect in one step
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**listIntegrations**](doc/IntegrationsApi.md#listintegrations) | **GET** /v1/integrations | 
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**listProviderAccounts**](doc/IntegrationsApi.md#listprovideraccounts) | **GET** /v1/integrations/{id}/provider/accounts | Accounts signed in through a Composio or Pipedream connection
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**listProviderApps**](doc/IntegrationsApi.md#listproviderapps) | **GET** /v1/integrations/{id}/provider/apps | Search a Composio or Pipedream connection&#39;s app directory
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**probeServer**](doc/IntegrationsApi.md#probeserver) | **POST** /v1/apps/probe | How an MCP server at an address lets people in: nothing, a browser sign-in, or a key
+[*IntegrationsApi*](doc/IntegrationsApi.md) | [**setIntegrationAccountBots**](doc/IntegrationsApi.md#setintegrationaccountbots) | **PUT** /v1/integrations/{id}/accounts/{accountId}/bots | Set which bots may access a specific hub integration account
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**testIntegration**](doc/IntegrationsApi.md#testintegration) | **POST** /v1/integrations/{id}/test | List tools to prove the connection works (refreshes the tool cache)
 [*IntegrationsApi*](doc/IntegrationsApi.md) | [**updateIntegration**](doc/IntegrationsApi.md#updateintegration) | **PATCH** /v1/integrations/{id} | 
+[*IntegrationsApi*](doc/IntegrationsApi.md) | [**updateIntegrationAccount**](doc/IntegrationsApi.md#updateintegrationaccount) | **PATCH** /v1/integrations/{id}/accounts/{accountId} | Rename a hub integration account or set it as the default for its app
 [*KnowledgeApi*](doc/KnowledgeApi.md) | [**createKnowledgeSource**](doc/KnowledgeApi.md#createknowledgesource) | **POST** /v1/knowledge-sources | Add files, a website, a GitHub repository or documents from a connection; the worker reads it within a minute
 [*KnowledgeApi*](doc/KnowledgeApi.md) | [**deleteKnowledgeSource**](doc/KnowledgeApi.md#deleteknowledgesource) | **DELETE** /v1/knowledge-sources/{id} | 
 [*KnowledgeApi*](doc/KnowledgeApi.md) | [**listKnowledgeSources**](doc/KnowledgeApi.md#listknowledgesources) | **GET** /v1/knowledge-sources | A bot&#39;s knowledge sources and the workspace&#39;s shared ones
@@ -822,6 +826,7 @@ Class | Method | HTTP request | Description
  - [Accepted](doc/Accepted.md)
  - [AcceptedSuggestion](doc/AcceptedSuggestion.md)
  - [AccountAgeBand](doc/AccountAgeBand.md)
+ - [AccountConnectStatus](doc/AccountConnectStatus.md)
  - [AccountDeletion](doc/AccountDeletion.md)
  - [Acquisition](doc/Acquisition.md)
  - [ActionAdminLimitResetCampaign200Response](doc/ActionAdminLimitResetCampaign200Response.md)
@@ -1408,6 +1413,7 @@ Class | Method | HTTP request | Description
  - [InstalledPluginServerAllOfTools](doc/InstalledPluginServerAllOfTools.md)
  - [InstalledSkill](doc/InstalledSkill.md)
  - [Integration](doc/Integration.md)
+ - [IntegrationAccount](doc/IntegrationAccount.md)
  - [IntegrationDevice](doc/IntegrationDevice.md)
  - [IntegrationKind](doc/IntegrationKind.md)
  - [IntegrationList](doc/IntegrationList.md)
@@ -1801,6 +1807,7 @@ Class | Method | HTTP request | Description
  - [ServerCapacityComputerMetricsWakesByCaller7dInner](doc/ServerCapacityComputerMetricsWakesByCaller7dInner.md)
  - [ServerCapacityDaysInner](doc/ServerCapacityDaysInner.md)
  - [ServerCapacityLatest](doc/ServerCapacityLatest.md)
+ - [SetAccountBotsRequest](doc/SetAccountBotsRequest.md)
  - [SetAdminBotRequest](doc/SetAdminBotRequest.md)
  - [SetAdminPinRequest](doc/SetAdminPinRequest.md)
  - [SetAdsMeasurementRequest](doc/SetAdsMeasurementRequest.md)
@@ -1818,6 +1825,7 @@ Class | Method | HTTP request | Description
  - [SetFeedbackStatus](doc/SetFeedbackStatus.md)
  - [SetGitSyncRequest](doc/SetGitSyncRequest.md)
  - [SetInactivityRequest](doc/SetInactivityRequest.md)
+ - [SetIntegrationAccountBots200Response](doc/SetIntegrationAccountBots200Response.md)
  - [SetJoinDomainRequest](doc/SetJoinDomainRequest.md)
  - [SetLocalMcpServersRequest](doc/SetLocalMcpServersRequest.md)
  - [SetMailAddressStatusRequest](doc/SetMailAddressStatusRequest.md)
@@ -1988,6 +1996,7 @@ Class | Method | HTTP request | Description
  - [UpdateDeviceQuietRequest](doc/UpdateDeviceQuietRequest.md)
  - [UpdateDomainRequest](doc/UpdateDomainRequest.md)
  - [UpdateGalleryRequest](doc/UpdateGalleryRequest.md)
+ - [UpdateIntegrationAccountRequest](doc/UpdateIntegrationAccountRequest.md)
  - [UpdateIntegrationRequest](doc/UpdateIntegrationRequest.md)
  - [UpdateInviteCampaignRequest](doc/UpdateInviteCampaignRequest.md)
  - [UpdateLocalDeviceRequest](doc/UpdateLocalDeviceRequest.md)

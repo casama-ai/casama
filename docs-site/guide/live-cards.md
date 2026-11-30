@@ -8,6 +8,8 @@ card says where its numbers came from and when, and keeps itself up to date whil
 
 ## What bots show as cards
 
+<ReelStrip :ids="['a1', 'a11']" />
+
 | Ask about | You get |
 |---|---|
 | The weather now, today, tomorrow, a weekday or the week | A weather card with the sky as it is, the hours ahead, rain chance, wind, UV and sunset; switch between Now, Today, Tomorrow and 7 days |

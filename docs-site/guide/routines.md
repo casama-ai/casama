@@ -12,6 +12,8 @@ again and again.
 This page also covers watchers ("tell me when...") and check-ins (a morning brief and suggestions),
 which are built on the same machinery.
 
+<ReelEmbed id="b3" />
+
 ## Create a routine
 
 The quickest way is to ask the bot in chat: "Remind me in 20 minutes to call Ana" or "Every weekday

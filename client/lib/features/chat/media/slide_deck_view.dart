@@ -13,6 +13,7 @@ import '../../../theme/app_tokens.dart';
 import 'chat_pdf.dart';
 import 'media_kind.dart';
 import 'preview_analytics.dart';
+import 'preview_chrome.dart';
 
 class SlideMetaItem {
   const SlideMetaItem({
@@ -86,18 +87,38 @@ class SlideDeckView extends ConsumerStatefulWidget {
 class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
   final _sw = Stopwatch()..start();
   Uint8List? _pdfBytes;
+  PdfDocumentRefData? _docRef;
   SlidesMeta? _meta;
   bool _loading = true;
   bool _allPagesMode = false;
-  bool _showFilmstrip = true;
+  bool? _filmstripOverride;
   bool _showNotes = false;
   int _currentIndex = 0;
-  late final PageController _pageController = PageController();
+  PageController _pageController = PageController();
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant SlideDeckView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.path != widget.path || oldWidget.computerId != widget.computerId) {
+      _pageController.dispose();
+      _pageController = PageController();
+      _pdfBytes = null;
+      _docRef = null;
+      _meta = null;
+      _currentIndex = 0;
+      _allPagesMode = false;
+      _loading = true;
+      _sw
+        ..reset()
+        ..start();
+      _load();
+    }
   }
 
   @override
@@ -128,6 +149,9 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
       }
     } else if (pdfArtifact != null) {
       _pdfBytes = pdfArtifact.bytes;
+    }
+    if (_pdfBytes != null) {
+      _docRef = PdfDocumentRefData(_pdfBytes!, sourceName: '${widget.name}.pdf');
     }
 
     final metaArtifact = results[1];
@@ -169,6 +193,16 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
     PreviewAnalytics.interacted(viewerKind: 'slides', action: 'slide_nav');
   }
 
+  void _setAllPagesMode(bool all) {
+    if (_allPagesMode == all) return;
+    if (!all) {
+      _pageController.dispose();
+      _pageController = PageController(initialPage: _currentIndex);
+    }
+    setState(() => _allPagesMode = all);
+    PreviewAnalytics.interacted(viewerKind: 'slides', action: 'mode_toggle');
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
@@ -199,24 +233,30 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
     }
 
     if (_allPagesMode) {
-      return Column(
+      return Stack(
         children: [
-          _SlideModeBar(
-            allPages: true,
-            onToggleMode: (all) {
-              setState(() => _allPagesMode = all);
-              PreviewAnalytics.interacted(viewerKind: 'slides', action: 'mode_toggle');
-            },
+          PdfPages(bytes: pdf, name: '${widget.name}.pdf'),
+          Positioned(
+            top: 10,
+            right: 12,
+            child: PreviewSegmentedControl<bool>(
+              selected: true,
+              onChanged: _setAllPagesMode,
+              segments: [
+                (value: false, label: context.l10n.previewSlides, icon: LucideIcons.presentation),
+                (value: true, label: context.l10n.previewAllPages, icon: LucideIcons.rows3),
+              ],
+            ),
           ),
-          Expanded(child: PdfPages(bytes: pdf, name: '${widget.name}.pdf')),
         ],
       );
     }
 
     final isWide = MediaQuery.sizeOf(context).width >= 720;
+    final showFilmstrip = _filmstripOverride ?? isWide;
 
     return PdfDocumentViewBuilder(
-      documentRef: PdfDocumentRefData(pdf, sourceName: '${widget.name}.pdf'),
+      documentRef: _docRef!,
       loadingBuilder: (_) => const Center(child: CircularProgressIndicator()),
       errorBuilder: (_, _, _) => widget.unsupported(),
       builder: (context, document) {
@@ -248,187 +288,173 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
             },
             const SingleActivator(LogicalKeyboardKey.keyT): () {
               if (isEditingText) return;
-              setState(() => _showFilmstrip = !_showFilmstrip);
+              setState(() => _filmstripOverride = !showFilmstrip);
               PreviewAnalytics.interacted(viewerKind: 'slides', action: 'filmstrip_toggle');
             },
           },
           child: Focus(
             autofocus: false,
-            child: Column(
+            child: Row(
               children: [
-                _SlideModeBar(
-                  allPages: false,
-                  onToggleMode: (all) {
-                    setState(() => _allPagesMode = all);
-                    PreviewAnalytics.interacted(viewerKind: 'slides', action: 'mode_toggle');
-                  },
-                ),
+                if (showFilmstrip && isWide)
+                  SizedBox(
+                    width: 152,
+                    child: _SlideFilmstrip(
+                      document: document,
+                      currentIndex: safeIndex,
+                      axis: Axis.vertical,
+                      onSelect: (i) => _goToSlide(i, count),
+                    ),
+                  ),
                 Expanded(
-                  child: Row(
+                  child: Column(
                     children: [
-                      if (_showFilmstrip && isWide)
-                        SizedBox(
-                          width: 152,
-                          child: _SlideFilmstrip(
-                            document: document,
-                            currentIndex: safeIndex,
-                            axis: Axis.vertical,
-                            onSelect: (i) => _goToSlide(i, count),
-                          ),
-                        ),
                       Expanded(
-                        child: Column(
+                        child: Stack(
                           children: [
-                            Expanded(
-                              child: Stack(
-                                children: [
-                                  ColoredBox(
-                                    color: scheme.surfaceContainerLowest,
-                                    child: PageView.builder(
-                                      controller: _pageController,
-                                      itemCount: count,
-                                      onPageChanged: (i) => setState(() => _currentIndex = i),
-                                      itemBuilder: (context, idx) => InteractiveViewer(
-                                        maxScale: 5,
-                                        minScale: 1,
-                                        child: Center(
-                                          child: Padding(
-                                            padding: const EdgeInsets.fromLTRB(20, 16, 20, 68),
-                                            child: AspectRatio(
-                                              aspectRatio: _meta?.aspectRatio ?? (16 / 9),
-                                              child: DecoratedBox(
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius: BorderRadius.circular(6),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.black.withValues(alpha: 0.16),
-                                                      blurRadius: 18,
-                                                      offset: const Offset(0, 6),
-                                                    ),
-                                                  ],
-                                                ),
-                                                child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(6),
-                                                  child: PdfPageView(
-                                                    document: document,
-                                                    pageNumber: idx + 1,
-                                                    maximumDpi: 220,
-                                                  ),
-                                                ),
+                            ColoredBox(
+                              color: scheme.surfaceContainerLowest,
+                              child: PageView.builder(
+                                controller: _pageController,
+                                itemCount: count,
+                                onPageChanged: (i) {
+                                  if (i != _currentIndex) {
+                                    setState(() => _currentIndex = i);
+                                  }
+                                },
+                                itemBuilder: (context, idx) {
+                                  final page = document.pages[idx];
+                                  final pageAspect = (page.width > 0 && page.height > 0)
+                                      ? page.width / page.height
+                                      : (_meta?.aspectRatio ?? (16 / 9));
+                                  return _ZoomableSlidePage(
+                                    key: ValueKey('slide_$idx'),
+                                    document: document,
+                                    pageNumber: idx + 1,
+                                    aspectRatio: pageAspect,
+                                  );
+                                },
+                              ),
+                            ),
+                            // Floating bottom slide pill
+                            Positioned(
+                              bottom: 12,
+                              left: 12,
+                              right: 12,
+                              child: Center(
+                                child: Material(
+                                  elevation: 3,
+                                  color: scheme.surface.withValues(alpha: 0.94),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                                    side: BorderSide(color: context.appColors.hairline),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 2,
+                                    ),
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            visualDensity: VisualDensity.compact,
+                                            iconSize: 18,
+                                            tooltip: context.l10n.previewPrevSlide,
+                                            onPressed: safeIndex > 0
+                                                ? () => _goToSlide(safeIndex - 1, count)
+                                                : null,
+                                            icon: const Icon(LucideIcons.chevronLeft),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                                            child: Text(
+                                              '${safeIndex + 1} / $count',
+                                              style: context.textTheme.labelMedium?.copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                fontFeatures: const [FontFeature.tabularFigures()],
                                               ),
                                             ),
                                           ),
-                                        ),
+                                          IconButton(
+                                            visualDensity: VisualDensity.compact,
+                                            iconSize: 18,
+                                            tooltip: context.l10n.previewNextSlide,
+                                            onPressed: safeIndex < count - 1
+                                                ? () => _goToSlide(safeIndex + 1, count)
+                                                : null,
+                                            icon: const Icon(LucideIcons.chevronRight),
+                                          ),
+                                          Container(
+                                            width: 1,
+                                            height: 18,
+                                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                                            color: context.appColors.hairline,
+                                          ),
+                                          IconButton(
+                                            visualDensity: VisualDensity.compact,
+                                            iconSize: 17,
+                                            tooltip: context.l10n.previewFilmstrip,
+                                            color: showFilmstrip ? scheme.primary : null,
+                                            onPressed: () {
+                                              setState(() => _filmstripOverride = !showFilmstrip);
+                                              PreviewAnalytics.interacted(
+                                                viewerKind: 'slides',
+                                                action: 'filmstrip_toggle',
+                                              );
+                                            },
+                                            icon: const Icon(LucideIcons.galleryHorizontalEnd),
+                                          ),
+                                          if (hasAnyNotes)
+                                            IconButton(
+                                              visualDensity: VisualDensity.compact,
+                                              iconSize: 17,
+                                              tooltip: context.l10n.previewSpeakerNotesTooltip,
+                                              color: _showNotes ? scheme.primary : null,
+                                              onPressed: () {
+                                                setState(() => _showNotes = !_showNotes);
+                                                PreviewAnalytics.interacted(
+                                                  viewerKind: 'slides',
+                                                  action: 'notes_toggle',
+                                                );
+                                              },
+                                              icon: const Icon(LucideIcons.stickyNote),
+                                            ),
+                                          IconButton(
+                                            visualDensity: VisualDensity.compact,
+                                            iconSize: 17,
+                                            tooltip: context.l10n.previewAllPages,
+                                            onPressed: () => _setAllPagesMode(true),
+                                            icon: const Icon(LucideIcons.rows3),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
-                                  // Floating bottom slide pill
-                                  Positioned(
-                                    bottom: 12,
-                                    left: 0,
-                                    right: 0,
-                                    child: Center(
-                                      child: Material(
-                                        elevation: 3,
-                                        color: scheme.surface.withValues(alpha: 0.94),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                                          side: BorderSide(color: context.appColors.hairline),
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 2,
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              IconButton(
-                                                visualDensity: VisualDensity.compact,
-                                                iconSize: 18,
-                                                tooltip: context.l10n.previewPrevSlide,
-                                                onPressed: safeIndex > 0
-                                                    ? () => _goToSlide(safeIndex - 1, count)
-                                                    : null,
-                                                icon: const Icon(LucideIcons.chevronLeft),
-                                              ),
-                                              Padding(
-                                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                                                child: Text(
-                                                  '${safeIndex + 1} / $count',
-                                                  style: context.textTheme.labelMedium?.copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                              ),
-                                              IconButton(
-                                                visualDensity: VisualDensity.compact,
-                                                iconSize: 18,
-                                                tooltip: context.l10n.previewNextSlide,
-                                                onPressed: safeIndex < count - 1
-                                                    ? () => _goToSlide(safeIndex + 1, count)
-                                                    : null,
-                                                icon: const Icon(LucideIcons.chevronRight),
-                                              ),
-                                              const SizedBox(width: 4),
-                                              IconButton(
-                                                visualDensity: VisualDensity.compact,
-                                                iconSize: 17,
-                                                tooltip: context.l10n.previewFilmstrip,
-                                                color: _showFilmstrip ? scheme.primary : null,
-                                                onPressed: () {
-                                                  setState(() => _showFilmstrip = !_showFilmstrip);
-                                                  PreviewAnalytics.interacted(
-                                                    viewerKind: 'slides',
-                                                    action: 'filmstrip_toggle',
-                                                  );
-                                                },
-                                                icon: const Icon(LucideIcons.galleryHorizontalEnd),
-                                              ),
-                                              if (hasAnyNotes)
-                                                IconButton(
-                                                  visualDensity: VisualDensity.compact,
-                                                  iconSize: 17,
-                                                  tooltip: context.l10n.previewSpeakerNotesTooltip,
-                                                  color: _showNotes ? scheme.primary : null,
-                                                  onPressed: () {
-                                                    setState(() => _showNotes = !_showNotes);
-                                                    PreviewAnalytics.interacted(
-                                                      viewerKind: 'slides',
-                                                      action: 'notes_toggle',
-                                                    );
-                                                  },
-                                                  icon: const Icon(LucideIcons.stickyNote),
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (_showFilmstrip && !isWide)
-                              SizedBox(
-                                height: 78,
-                                child: _SlideFilmstrip(
-                                  document: document,
-                                  currentIndex: safeIndex,
-                                  axis: Axis.horizontal,
-                                  onSelect: (i) => _goToSlide(i, count),
                                 ),
                               ),
-                            if (_showNotes)
-                              _SpeakerNotesDrawer(
-                                slideNumber: safeIndex + 1,
-                                notes: currentNotes,
-                                onClose: () => setState(() => _showNotes = false),
-                              ),
+                            ),
                           ],
                         ),
                       ),
+                      if (showFilmstrip && !isWide)
+                        SizedBox(
+                          height: 78,
+                          child: _SlideFilmstrip(
+                            document: document,
+                            currentIndex: safeIndex,
+                            axis: Axis.horizontal,
+                            onSelect: (i) => _goToSlide(i, count),
+                          ),
+                        ),
+                      if (_showNotes)
+                        _SpeakerNotesDrawer(
+                          slideNumber: safeIndex + 1,
+                          notes: currentNotes,
+                          onClose: () => setState(() => _showNotes = false),
+                        ),
                     ],
                   ),
                 ),
@@ -441,43 +467,114 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
   }
 }
 
-class _SlideModeBar extends StatelessWidget {
-  const _SlideModeBar({required this.allPages, required this.onToggleMode});
-  final bool allPages;
-  final ValueChanged<bool> onToggleMode;
+/// Renders one slide page with pinch-to-zoom and double-tap zoom while disabling pan at 1x scale
+/// so horizontal swipes always go cleanly to the parent [PageView].
+class _ZoomableSlidePage extends StatefulWidget {
+  const _ZoomableSlidePage({
+    super.key,
+    required this.document,
+    required this.pageNumber,
+    required this.aspectRatio,
+  });
+
+  final PdfDocument document;
+  final int pageNumber;
+  final double aspectRatio;
+
+  @override
+  State<_ZoomableSlidePage> createState() => _ZoomableSlidePageState();
+}
+
+class _ZoomableSlidePageState extends State<_ZoomableSlidePage> {
+  final _transformCtrl = TransformationController();
+  bool _isZoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _transformCtrl.addListener(_onTransform);
+  }
+
+  void _onTransform() {
+    final zoomed = _transformCtrl.value.getMaxScaleOnAxis() > 1.02;
+    if (zoomed != _isZoomed && mounted) {
+      setState(() => _isZoomed = zoomed);
+    }
+  }
+
+  void _toggleDoubleTapZoom(TapDownDetails details, Size size) {
+    if (_isZoomed) {
+      _transformCtrl.value = Matrix4.identity();
+      return;
+    }
+    const scale = 2.2;
+    final dx = -details.localPosition.dx * (scale - 1);
+    final dy = -details.localPosition.dy * (scale - 1);
+    _transformCtrl.value = Matrix4.identity()
+      ..setTranslationRaw(dx, dy, 0)
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  @override
+  void dispose() {
+    _transformCtrl
+      ..removeListener(_onTransform)
+      ..dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: context.appColors.hairline)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SegmentedButton<bool>(
-            showSelectedIcon: false,
-            style: const ButtonStyle(
-              visualDensity: VisualDensity.compact,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    TapDownDetails? lastTap;
+    return LayoutBuilder(
+      builder: (context, constraints) => GestureDetector(
+        onDoubleTapDown: (d) => lastTap = d,
+        onDoubleTap: () {
+          if (lastTap != null) {
+            _toggleDoubleTapZoom(lastTap!, constraints.biggest);
+          }
+        },
+        child: InteractiveViewer(
+          transformationController: _transformCtrl,
+          panEnabled: _isZoomed,
+          maxScale: 5,
+          minScale: 1,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 66),
+              child: AspectRatio(
+                aspectRatio: widget.aspectRatio,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.14),
+                        blurRadius: 20,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: PdfPageView(
+                      document: widget.document,
+                      pageNumber: widget.pageNumber,
+                      maximumDpi: 220,
+                    ),
+                  ),
+                ),
+              ),
             ),
-            segments: [
-              ButtonSegment(value: false, label: Text(context.l10n.previewSlides)),
-              ButtonSegment(value: true, label: Text(context.l10n.previewAllPages)),
-            ],
-            selected: {allPages},
-            onSelectionChanged: (s) => onToggleMode(s.first),
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _SlideFilmstrip extends StatelessWidget {
+class _SlideFilmstrip extends StatefulWidget {
   const _SlideFilmstrip({
     required this.document,
     required this.currentIndex,
@@ -490,32 +587,66 @@ class _SlideFilmstrip extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   @override
+  State<_SlideFilmstrip> createState() => _SlideFilmstripState();
+}
+
+class _SlideFilmstripState extends State<_SlideFilmstrip> {
+  final _scrollCtrl = ScrollController();
+
+  @override
+  void didUpdateWidget(covariant _SlideFilmstrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentIndex != widget.currentIndex && _scrollCtrl.hasClients) {
+      final itemExtent = widget.axis == Axis.vertical ? 104.0 : 112.0;
+      final viewport = _scrollCtrl.position.viewportDimension;
+      final target = (widget.currentIndex * itemExtent - (viewport - itemExtent) / 2)
+          .clamp(_scrollCtrl.position.minScrollExtent, _scrollCtrl.position.maxScrollExtent);
+      _scrollCtrl.animateTo(
+        target,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
-        border: axis == Axis.vertical
+        border: widget.axis == Axis.vertical
             ? Border(right: BorderSide(color: context.appColors.hairline))
             : Border(top: BorderSide(color: context.appColors.hairline)),
       ),
       child: ListView.separated(
-        scrollDirection: axis,
+        controller: _scrollCtrl,
+        scrollDirection: widget.axis,
         padding: const EdgeInsets.all(10),
-        itemCount: document.pages.length,
-        separatorBuilder: (_, _) =>
-            SizedBox(width: axis == Axis.horizontal ? 8 : 0, height: axis == Axis.vertical ? 10 : 0),
+        itemCount: widget.document.pages.length,
+        separatorBuilder: (_, _) => SizedBox(
+          width: widget.axis == Axis.horizontal ? 8 : 0,
+          height: widget.axis == Axis.vertical ? 10 : 0,
+        ),
         itemBuilder: (context, idx) {
-          final active = idx == currentIndex;
+          final active = idx == widget.currentIndex;
+          final page = widget.document.pages[idx];
+          final thumbAspect = (page.width > 0 && page.height > 0) ? page.width / page.height : (16 / 9);
           return InkWell(
             borderRadius: BorderRadius.circular(6),
-            onTap: () => onSelect(idx),
-            child: axis == Axis.vertical
+            onTap: () => widget.onSelect(idx),
+            child: widget.axis == Axis.vertical
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       AspectRatio(
-                        aspectRatio: 16 / 9,
+                        aspectRatio: thumbAspect,
                         child: Container(
                           decoration: BoxDecoration(
                             color: Colors.white,
@@ -527,7 +658,7 @@ class _SlideFilmstrip extends StatelessWidget {
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: PdfPageView(
-                            document: document,
+                            document: widget.document,
                             pageNumber: idx + 1,
                             maximumDpi: 72,
                           ),
@@ -545,7 +676,7 @@ class _SlideFilmstrip extends StatelessWidget {
                     ],
                   )
                 : AspectRatio(
-                    aspectRatio: 16 / 9,
+                    aspectRatio: thumbAspect,
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -557,7 +688,7 @@ class _SlideFilmstrip extends StatelessWidget {
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: PdfPageView(
-                        document: document,
+                        document: widget.document,
                         pageNumber: idx + 1,
                         maximumDpi: 72,
                       ),

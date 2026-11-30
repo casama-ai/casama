@@ -5162,6 +5162,41 @@ export interface paths {
         patch: operations["updateIntegration"];
         trace?: never;
     };
+    "/v1/integrations/{id}/accounts/{accountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnect a single account inside a Composio or Pipedream hub integration */
+        delete: operations["deleteIntegrationAccount"];
+        options?: never;
+        head?: never;
+        /** Rename a hub integration account or set it as the default for its app */
+        patch: operations["updateIntegrationAccount"];
+        trace?: never;
+    };
+    "/v1/integrations/{id}/accounts/{accountId}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Poll sign-in status for a specific hub integration account */
+        get: operations["getIntegrationAccountStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/apps": {
         parameters: {
             query?: never;
@@ -5224,6 +5259,23 @@ export interface paths {
         put?: never;
         /** How an MCP server at an address lets people in: nothing, a browser sign-in, or a key */
         post: operations["probeServer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/integrations/{id}/accounts/{accountId}/bots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set which bots may access a specific hub integration account */
+        put: operations["setIntegrationAccountBots"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -12312,6 +12364,11 @@ export interface components {
             integration_id: string;
             /** @description Hub toolkit or app slug (Composio or Pipedream) */
             toolkit?: string;
+            /**
+             * Format: uuid
+             * @description Specific hub integration_accounts.id when multiple accounts are connected
+             */
+            account_id?: string;
         };
         BotA2a: {
             workspace_enabled: boolean;
@@ -13223,6 +13280,7 @@ export interface components {
             /** Format: uuid */
             integration_id: string;
             tool_allowlist?: string[];
+            account_ids?: string[] | null;
         };
         Integration: {
             /** Format: uuid */
@@ -13253,6 +13311,10 @@ export interface components {
             risk_overrides?: {
                 [key: string]: components["schemas"]["Risk"];
             };
+            account_label?: string | null;
+            account_identifier?: string | null;
+            is_default?: boolean;
+            accounts?: components["schemas"]["IntegrationAccount"][];
             device?: {
                 /** Format: uuid */
                 id: string;
@@ -13267,6 +13329,27 @@ export interface components {
         IntegrationKind: "mcp" | "openapi" | "composio" | "pipedream" | "local_mcp" | "a2a";
         /** @enum {string} */
         Risk: "low" | "medium" | "high";
+        IntegrationAccount: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            integration_id: string;
+            provider_account_id: string;
+            toolkit: string;
+            app_id?: string | null;
+            label?: string | null;
+            account_identifier?: string | null;
+            account_key: string;
+            /** @enum {string} */
+            status: "pending" | "connected" | "error";
+            is_default: boolean;
+            /** @enum {string} */
+            auth_mode?: "managed" | "custom";
+            reconnect_recommended?: boolean;
+            bot_ids?: string[];
+            /** Format: date-time */
+            created_at?: string;
+        };
         CreateIntegrationRequest: {
             /** Format: uuid */
             org_id: string;
@@ -16037,6 +16120,8 @@ export interface components {
             authorize_url?: string;
             /** Format: uuid */
             flow_id?: string;
+            /** Format: uuid */
+            account_id?: string;
             error?: string;
         };
         ConnectAppRequest: {
@@ -16049,13 +16134,22 @@ export interface components {
             /** Format: uuid */
             integration_id?: string;
             return_to_app?: boolean;
+            add_another?: boolean;
+            /** Format: uuid */
+            reconnect_account_id?: string;
+            label?: string;
         };
         ProviderConnectResponse: {
             redirect_url: string;
+            /** Format: uuid */
+            account_id?: string;
         };
         ProviderConnectRequest: {
             app: string;
             return_to_app?: boolean;
+            label?: string;
+            /** Format: uuid */
+            reconnect_account_id?: string;
         };
         ConnectServerRequest: {
             /** Format: uuid */
@@ -16075,6 +16169,14 @@ export interface components {
             /** @enum {string} */
             status: "pending" | "connected" | "error" | "expired";
             integration?: components["schemas"]["Integration"];
+            error?: string;
+        };
+        AccountConnectStatus: {
+            /** @enum {string} */
+            status: "pending" | "connected" | "error" | "duplicate";
+            account?: components["schemas"]["IntegrationAccount"];
+            existing_account?: components["schemas"]["IntegrationAccount"];
+            message?: string;
             error?: string;
         };
         AppCatalog: {
@@ -16126,6 +16228,17 @@ export interface components {
             status: "connected" | "pending" | "error";
             /** @description True when this app can switch to Casama's own OAuth sign-in (lower call cost); reconnecting replaces the older managed sign-in. */
             reconnect_recommended?: boolean;
+            /** Format: uuid */
+            id?: string;
+            provider_account_id?: string;
+            label?: string | null;
+            account_identifier?: string | null;
+            account_key?: string;
+            is_default?: boolean;
+            /** @enum {string} */
+            auth_mode?: "managed" | "custom";
+            bot_ids?: string[];
+            created_at?: string;
         };
         ProviderAppList: {
             items: components["schemas"]["ProviderApp"][];
@@ -16149,10 +16262,22 @@ export interface components {
             org_id: string;
             url: string;
         };
+        SetAccountBotsRequest: {
+            bot_ids?: string[];
+            /** Format: uuid */
+            bot_id?: string;
+            enabled?: boolean;
+        };
         UpdateIntegrationRequest: {
             risk_overrides?: {
                 [key: string]: "low" | "medium" | "high";
             };
+            account_label?: string | null;
+            is_default?: boolean;
+        };
+        UpdateIntegrationAccountRequest: {
+            label?: string | null;
+            is_default?: boolean;
         };
         SearchResponse: {
             query: string;
@@ -39888,6 +40013,180 @@ export interface operations {
             };
         };
     };
+    deleteIntegrationAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateIntegrationAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIntegrationAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrationAccount"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getIntegrationAccountStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Account connect status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountConnectStatus"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listApps: {
         parameters: {
             query?: {
@@ -40062,6 +40361,72 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setIntegrationAccountBots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAccountBotsRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated bot access */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                        bot_ids: string[];
+                    };
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

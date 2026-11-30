@@ -98,50 +98,10 @@ class ChatPdfCard extends ConsumerWidget {
                         )
                       : bytes == null
                       ? icon()
-                      : PdfDocumentViewBuilder(
-                          documentRef: PdfDocumentRefData(
-                            bytes,
-                            sourceName: path,
-                          ),
-                          loadingBuilder: (_) => const SizedBox.expand(),
-                          errorBuilder: (_, _, _) => icon(),
-                          builder: (context, document) => document == null
-                              ? const SizedBox.expand()
-                              : Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                        16,
-                                        12,
-                                        16,
-                                        0,
-                                      ),
-                                      child: PdfPageView(
-                                        document: document,
-                                        pageNumber: 1,
-                                        maximumDpi: 120,
-                                        alignment: Alignment.topCenter,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.black.withValues(
-                                                alpha: 0.12,
-                                              ),
-                                              blurRadius: 6,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    PositionedDirectional(
-                                      end: 8,
-                                      bottom: 8,
-                                      child: _PageCount(document.pages.length),
-                                    ),
-                                  ],
-                                ),
+                      : _MemoPdfCardThumb(
+                          bytes: bytes,
+                          sourceName: path,
+                          fallback: icon,
                         ),
                 ),
               ),
@@ -203,6 +163,73 @@ class _PageCount extends StatelessWidget {
   );
 }
 
+class _MemoPdfCardThumb extends StatefulWidget {
+  const _MemoPdfCardThumb({
+    required this.bytes,
+    required this.sourceName,
+    required this.fallback,
+  });
+
+  final Uint8List bytes;
+  final String sourceName;
+  final Widget Function() fallback;
+
+  @override
+  State<_MemoPdfCardThumb> createState() => _MemoPdfCardThumbState();
+}
+
+class _MemoPdfCardThumbState extends State<_MemoPdfCardThumb> {
+  late PdfDocumentRefData _docRef = PdfDocumentRefData(
+    widget.bytes,
+    sourceName: widget.sourceName,
+  );
+
+  @override
+  void didUpdateWidget(covariant _MemoPdfCardThumb oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.bytes, widget.bytes) || oldWidget.sourceName != widget.sourceName) {
+      _docRef = PdfDocumentRefData(widget.bytes, sourceName: widget.sourceName);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PdfDocumentViewBuilder(
+    documentRef: _docRef,
+    loadingBuilder: (_) => const SizedBox.expand(),
+    errorBuilder: (_, _, _) => widget.fallback(),
+    builder: (context, document) => document == null
+        ? const SizedBox.expand()
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: PdfPageView(
+                  document: document,
+                  pageNumber: 1,
+                  maximumDpi: 120,
+                  alignment: Alignment.topCenter,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 6,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              PositionedDirectional(
+                end: 8,
+                bottom: 8,
+                child: _PageCount(document.pages.length),
+              ),
+            ],
+          ),
+  );
+}
+
 /// Pro PDF & Document Reader (FILE-PREVIEWS-PLAN §4.3):
 /// search (Cmd+F), text selection & copy, outline/TOC drawer, page thumbnail grid,
 /// floating page/zoom pill, go-to-page jump, and Night Paper reading mode.
@@ -232,7 +259,22 @@ class _PdfPagesState extends State<PdfPages> {
   PdfDocument? _document;
 
   @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onControllerChanged);
+  }
+
+  void _onControllerChanged() {
+    if (!mounted || !_controller.isReady) return;
+    final z = _controller.currentZoom;
+    if ((z - _zoom).abs() >= 0.01) {
+      setState(() => _zoom = z);
+    }
+  }
+
+  @override
   void dispose() {
+    _controller.removeListener(_onControllerChanged);
     _searcher?.dispose();
     _searchCtrl.dispose();
     _searchFocus.dispose();
@@ -361,8 +403,11 @@ class _PdfPagesState extends State<PdfPages> {
         const SingleActivator(LogicalKeyboardKey.keyF, meta: true): _toggleSearch,
         const SingleActivator(LogicalKeyboardKey.keyF, control: true): _toggleSearch,
         const SingleActivator(LogicalKeyboardKey.equal, meta: true): () => _zoomBy(1.25),
+        const SingleActivator(LogicalKeyboardKey.equal, control: true): () => _zoomBy(1.25),
         const SingleActivator(LogicalKeyboardKey.minus, meta: true): () => _zoomBy(0.8),
+        const SingleActivator(LogicalKeyboardKey.minus, control: true): () => _zoomBy(0.8),
         const SingleActivator(LogicalKeyboardKey.digit0, meta: true): _resetZoom,
+        const SingleActivator(LogicalKeyboardKey.digit0, control: true): _resetZoom,
         const SingleActivator(LogicalKeyboardKey.keyT): () {
           if (isEditingText) return;
           if (_outline.isNotEmpty) {
@@ -398,18 +443,26 @@ class _PdfPagesState extends State<PdfPages> {
                     ),
                   ),
                 Expanded(
-                  child: _showThumbs && _document != null
-                      ? _PdfThumbnailsGrid(
-                          document: _document!,
-                          currentPage: _pageNumber,
-                          onSelectPage: (p) async {
-                            setState(() => _showThumbs = false);
-                            if (_controller.isReady) {
-                              await _controller.goToPage(pageNumber: p);
-                            }
-                          },
-                        )
-                      : viewer,
+                  child: Stack(
+                    children: [
+                      // Keep PdfViewer mounted while the thumbnail grid is open so jumping to a
+                      // page works immediately without reloading the document from page 1.
+                      Positioned.fill(child: viewer),
+                      if (_showThumbs && _document != null)
+                        Positioned.fill(
+                          child: _PdfThumbnailsGrid(
+                            document: _document!,
+                            currentPage: _pageNumber,
+                            onSelectPage: (p) async {
+                              setState(() => _showThumbs = false);
+                              if (_controller.isReady) {
+                                await _controller.goToPage(pageNumber: p);
+                              }
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),

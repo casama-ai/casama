@@ -6,6 +6,7 @@ import 'package:casama_api/src/model/accept_skill_proposal_request.dart';
 import 'package:casama_api/src/model/accept_suggestion_request.dart';
 import 'package:casama_api/src/model/accepted.dart';
 import 'package:casama_api/src/model/accepted_suggestion.dart';
+import 'package:casama_api/src/model/account_connect_status.dart';
 import 'package:casama_api/src/model/account_deletion.dart';
 import 'package:casama_api/src/model/acquisition.dart';
 import 'package:casama_api/src/model/action_admin_limit_reset_campaign200_response.dart';
@@ -569,6 +570,7 @@ import 'package:casama_api/src/model/installed_plugin_server.dart';
 import 'package:casama_api/src/model/installed_plugin_server_all_of_tools.dart';
 import 'package:casama_api/src/model/installed_skill.dart';
 import 'package:casama_api/src/model/integration.dart';
+import 'package:casama_api/src/model/integration_account.dart';
 import 'package:casama_api/src/model/integration_device.dart';
 import 'package:casama_api/src/model/integration_list.dart';
 import 'package:casama_api/src/model/integration_test_result.dart';
@@ -940,6 +942,7 @@ import 'package:casama_api/src/model/server_capacity_computer_metrics_wake_times
 import 'package:casama_api/src/model/server_capacity_computer_metrics_wakes_by_caller7d_inner.dart';
 import 'package:casama_api/src/model/server_capacity_days_inner.dart';
 import 'package:casama_api/src/model/server_capacity_latest.dart';
+import 'package:casama_api/src/model/set_account_bots_request.dart';
 import 'package:casama_api/src/model/set_admin_bot_request.dart';
 import 'package:casama_api/src/model/set_admin_pin_request.dart';
 import 'package:casama_api/src/model/set_ads_measurement_request.dart';
@@ -957,6 +960,7 @@ import 'package:casama_api/src/model/set_encryption_request.dart';
 import 'package:casama_api/src/model/set_feedback_status.dart';
 import 'package:casama_api/src/model/set_git_sync_request.dart';
 import 'package:casama_api/src/model/set_inactivity_request.dart';
+import 'package:casama_api/src/model/set_integration_account_bots200_response.dart';
 import 'package:casama_api/src/model/set_join_domain_request.dart';
 import 'package:casama_api/src/model/set_local_mcp_servers_request.dart';
 import 'package:casama_api/src/model/set_mail_address_status_request.dart';
@@ -1118,6 +1122,7 @@ import 'package:casama_api/src/model/update_default_invite_request.dart';
 import 'package:casama_api/src/model/update_device_quiet_request.dart';
 import 'package:casama_api/src/model/update_domain_request.dart';
 import 'package:casama_api/src/model/update_gallery_request.dart';
+import 'package:casama_api/src/model/update_integration_account_request.dart';
 import 'package:casama_api/src/model/update_integration_request.dart';
 import 'package:casama_api/src/model/update_invite_campaign_request.dart';
 import 'package:casama_api/src/model/update_local_device_request.dart';
@@ -1267,6 +1272,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'AccountAgeBand':
           
           
+        case 'AccountConnectStatus':
+          return AccountConnectStatus.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AccountDeletion':
           return AccountDeletion.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Acquisition':
@@ -2462,6 +2469,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return InstalledSkill.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Integration':
           return Integration.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'IntegrationAccount':
+          return IntegrationAccount.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'IntegrationDevice':
           return IntegrationDevice.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'IntegrationKind':
@@ -3270,6 +3279,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ServerCapacityDaysInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ServerCapacityLatest':
           return ServerCapacityLatest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SetAccountBotsRequest':
+          return SetAccountBotsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetAdminBotRequest':
           return SetAdminBotRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetAdminPinRequest':
@@ -3304,6 +3315,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SetGitSyncRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetInactivityRequest':
           return SetInactivityRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SetIntegrationAccountBots200Response':
+          return SetIntegrationAccountBots200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetJoinDomainRequest':
           return SetJoinDomainRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetLocalMcpServersRequest':
@@ -3653,6 +3666,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return UpdateDomainRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateGalleryRequest':
           return UpdateGalleryRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UpdateIntegrationAccountRequest':
+          return UpdateIntegrationAccountRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateIntegrationRequest':
           return UpdateIntegrationRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateInviteCampaignRequest':

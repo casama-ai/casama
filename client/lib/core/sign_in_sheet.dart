@@ -37,10 +37,14 @@ bool get signInSheetAvailable =>
 
 /// Opens [url] for signing in and returns when that's over (or, in a separate browser, once it's open).
 /// Pass `returnToApp: signInSheetAvailable` when asking the server for [url].
-Future<SignInSheetResult> openSignIn(String url) async {
+Future<SignInSheetResult> openSignIn(String url, {bool ephemeral = false}) async {
   if (signInSheetAvailable) {
     try {
-      final back = await _channel.invokeMethod<String>('open', {'url': url, 'scheme': signInReturnScheme});
+      final back = await _channel.invokeMethod<String>('open', {
+        'url': url,
+        'scheme': signInReturnScheme,
+        if (ephemeral) 'ephemeral': true,
+      });
       if (back == null) return SignInSheetResult.closed;
       return Uri.tryParse(back)?.queryParameters['status'] == 'ok'
           ? SignInSheetResult.finished

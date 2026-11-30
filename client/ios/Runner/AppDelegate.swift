@@ -531,11 +531,12 @@ final class SignInSheet: NSObject, ASWebAuthenticationPresentationContextProvidi
         result(FlutterMethodNotImplemented)
         return
       }
-      self?.open(url, scheme: scheme, result: result)
+      let ephemeral = args["ephemeral"] as? Bool ?? false
+      self?.open(url, scheme: scheme, ephemeral: ephemeral, result: result)
     }
   }
 
-  private func open(_ url: URL, scheme: String, result: @escaping FlutterResult) {
+  private func open(_ url: URL, scheme: String, ephemeral: Bool, result: @escaping FlutterResult) {
     session?.cancel()
     let done: ASWebAuthenticationSession.CompletionHandler = { [weak self] back, error in
       DispatchQueue.main.async {
@@ -556,6 +557,7 @@ final class SignInSheet: NSObject, ASWebAuthenticationPresentationContextProvidi
       s = ASWebAuthenticationSession(url: url, callbackURLScheme: scheme, completionHandler: done)
     }
     s.presentationContextProvider = self
+    s.prefersEphemeralWebBrowserSession = ephemeral
     session = s
     if !s.start() {
       session = nil

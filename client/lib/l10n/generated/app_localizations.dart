@@ -5986,6 +5986,642 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 line} other{{count} lines}}'**
   String adminJsonLines(int count);
 
+  /// No description provided for @adminModeForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get adminModeForm;
+
+  /// No description provided for @adminModeJson.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON'**
+  String get adminModeJson;
+
+  /// No description provided for @adminResetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get adminResetDefaults;
+
+  /// No description provided for @adminOverridesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Using defaults} =1{1 custom override} other{{count} custom overrides}}'**
+  String adminOverridesCount(int count);
+
+  /// No description provided for @adminDefaultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Default: {value}'**
+  String adminDefaultHint(String value);
+
+  /// No description provided for @adminRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max}'**
+  String adminRangeHint(String min, String max);
+
+  /// No description provided for @adminInUseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In use: {value}'**
+  String adminInUseHint(String value);
+
+  /// No description provided for @adminFixJsonToSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the JSON errors before switching to Form view.'**
+  String get adminFixJsonToSwitch;
+
+  /// No description provided for @adminWholeNumberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from {min} to {max}.'**
+  String adminWholeNumberRange(int min, int max);
+
+  /// No description provided for @adminNumberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {min} to {max}.'**
+  String adminNumberRange(String min, String max);
+
+  /// No description provided for @adminCallSilence.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence hang-up (seconds)'**
+  String get adminCallSilence;
+
+  /// No description provided for @adminCallSilenceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang up after this long with nobody speaking and no job running.'**
+  String get adminCallSilenceHelp;
+
+  /// No description provided for @adminCallHeartbeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Heartbeat interval (seconds)'**
+  String get adminCallHeartbeat;
+
+  /// No description provided for @adminCallHeartbeatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How often the app tells the server the call is still open.'**
+  String get adminCallHeartbeatHelp;
+
+  /// No description provided for @adminCallAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned call timeout (seconds)'**
+  String get adminCallAbandoned;
+
+  /// No description provided for @adminCallAbandonedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'End a call if no heartbeat arrives for this long.'**
+  String get adminCallAbandonedHelp;
+
+  /// No description provided for @adminCallMaxMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Max call length (minutes)'**
+  String get adminCallMaxMinutes;
+
+  /// No description provided for @adminCallMaxMinutesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest a live call may run.'**
+  String get adminCallMaxMinutesHelp;
+
+  /// No description provided for @adminCallWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'End warning (seconds)'**
+  String get adminCallWarning;
+
+  /// No description provided for @adminCallWarningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How early the bot warns before a time or balance limit.'**
+  String get adminCallWarningHelp;
+
+  /// No description provided for @adminCallRingCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Bot rings per day'**
+  String get adminCallRingCap;
+
+  /// No description provided for @adminCallRingCapHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Max times bots can ring a person in one day (0 turns ringing off).'**
+  String get adminCallRingCapHelp;
+
+  /// No description provided for @adminCallRingCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring cooldown (minutes)'**
+  String get adminCallRingCooldown;
+
+  /// No description provided for @adminCallRingCooldownHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait time after ringing a person before a bot may ring again.'**
+  String get adminCallRingCooldownHelp;
+
+  /// No description provided for @adminGuardPasswords.
+  ///
+  /// In en, this message translates to:
+  /// **'Password managers'**
+  String get adminGuardPasswords;
+
+  /// No description provided for @adminGuardBanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Banking & finance'**
+  String get adminGuardBanking;
+
+  /// No description provided for @adminGuardHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & medical'**
+  String get adminGuardHealth;
+
+  /// No description provided for @adminGuardGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government'**
+  String get adminGuardGovernment;
+
+  /// No description provided for @adminGuardAddHostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add host (e.g. bank.example)'**
+  String get adminGuardAddHostHint;
+
+  /// No description provided for @adminGuardBadHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a hostname like bank.example.'**
+  String get adminGuardBadHost;
+
+  /// No description provided for @adminGuardBuiltInCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in sites ({count})'**
+  String adminGuardBuiltInCount(int count);
+
+  /// No description provided for @adminGuardNoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom sites added.'**
+  String get adminGuardNoAdded;
+
+  /// No description provided for @adminDomainSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain sales'**
+  String get adminDomainSales;
+
+  /// No description provided for @adminDomainSalesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Which domain endings can be bought and how many a person can register per month.'**
+  String get adminDomainSalesHelp;
+
+  /// No description provided for @adminDomainTlds.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed endings (TLDs)'**
+  String get adminDomainTlds;
+
+  /// No description provided for @adminDomainTldsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use the server default.'**
+  String get adminDomainTldsHelp;
+
+  /// No description provided for @adminDomainAddTldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ending (e.g. com or co.uk)'**
+  String get adminDomainAddTldHint;
+
+  /// No description provided for @adminDomainBadTld.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a domain ending like com or co.uk.'**
+  String get adminDomainBadTld;
+
+  /// No description provided for @adminDomainCapFirstMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'First-month limit'**
+  String get adminDomainCapFirstMonth;
+
+  /// No description provided for @adminDomainCapPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get adminDomainCapPerMonth;
+
+  /// No description provided for @adminEmailKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get adminEmailKind;
+
+  /// No description provided for @adminEmailLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get adminEmailLanguage;
+
+  /// No description provided for @adminEmailEnglishDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'English (default)'**
+  String get adminEmailEnglishDefault;
+
+  /// No description provided for @adminEmailAddLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add language'**
+  String get adminEmailAddLanguage;
+
+  /// No description provided for @adminEmailLanguageTagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Language tag (e.g. es, pt-BR, zh-Hant)'**
+  String get adminEmailLanguageTagHint;
+
+  /// No description provided for @adminEmailBadLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a language tag other than \"en\" (e.g. de, pt-BR).'**
+  String get adminEmailBadLanguage;
+
+  /// No description provided for @adminEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get adminEmailSubject;
+
+  /// No description provided for @adminEmailPreheader.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview line'**
+  String get adminEmailPreheader;
+
+  /// No description provided for @adminEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get adminEmailTitle;
+
+  /// No description provided for @adminEmailIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraphs'**
+  String get adminEmailIntro;
+
+  /// No description provided for @adminEmailIntroHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate paragraphs with a blank line (1 to 8 paragraphs).'**
+  String get adminEmailIntroHelp;
+
+  /// No description provided for @adminEmailButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Button label'**
+  String get adminEmailButton;
+
+  /// No description provided for @adminEmailResetThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset this email'**
+  String get adminEmailResetThis;
+
+  /// No description provided for @adminMaintenanceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance mode'**
+  String get adminMaintenanceMode;
+
+  /// No description provided for @adminMaintenanceModeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a maintenance screen in all apps until turned off.'**
+  String get adminMaintenanceModeHelp;
+
+  /// No description provided for @adminMaintenanceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance message'**
+  String get adminMaintenanceMessage;
+
+  /// No description provided for @adminAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get adminAnnouncements;
+
+  /// No description provided for @adminAddAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Add announcement'**
+  String get adminAddAnnouncement;
+
+  /// No description provided for @adminNoAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements.'**
+  String get adminNoAnnouncements;
+
+  /// No description provided for @adminAnnouncementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get adminAnnouncementTitle;
+
+  /// No description provided for @adminAnnouncementBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get adminAnnouncementBody;
+
+  /// No description provided for @adminAnnouncementUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Link (optional, https://)'**
+  String get adminAnnouncementUrl;
+
+  /// No description provided for @adminAnnouncementLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get adminAnnouncementLevel;
+
+  /// No description provided for @adminAnnouncementInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get adminAnnouncementInfo;
+
+  /// No description provided for @adminAnnouncementWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get adminAnnouncementWarning;
+
+  /// No description provided for @adminAnnouncementPlatforms.
+  ///
+  /// In en, this message translates to:
+  /// **'Platforms (leave empty for all)'**
+  String get adminAnnouncementPlatforms;
+
+  /// No description provided for @adminAnnouncementStartsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at (ISO, optional)'**
+  String get adminAnnouncementStartsAt;
+
+  /// No description provided for @adminAnnouncementEndsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at (ISO, optional)'**
+  String get adminAnnouncementEndsAt;
+
+  /// No description provided for @adminMinVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum versions & update links'**
+  String get adminMinVersions;
+
+  /// No description provided for @adminMinVersionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Min version (x.y.z)'**
+  String get adminMinVersionHint;
+
+  /// No description provided for @adminUpdateUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Update URL (https://...)'**
+  String get adminUpdateUrlHint;
+
+  /// No description provided for @adminCrashReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reporter'**
+  String get adminCrashReporter;
+
+  /// No description provided for @adminCrashReporterDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default for all platforms'**
+  String get adminCrashReporterDefault;
+
+  /// No description provided for @adminCrashReporterInherit.
+  ///
+  /// In en, this message translates to:
+  /// **'Build default'**
+  String get adminCrashReporterInherit;
+
+  /// No description provided for @adminQuickReactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick reactions'**
+  String get adminQuickReactions;
+
+  /// No description provided for @adminQuickReactionsAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add emoji'**
+  String get adminQuickReactionsAddHint;
+
+  /// No description provided for @adminFeatureFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature switches'**
+  String get adminFeatureFlags;
+
+  /// No description provided for @adminAddFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add switch'**
+  String get adminAddFlag;
+
+  /// No description provided for @adminFlagNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch name (e.g. bot_email)'**
+  String get adminFlagNameHint;
+
+  /// No description provided for @adminCustomLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom links'**
+  String get adminCustomLinks;
+
+  /// No description provided for @adminAddLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get adminAddLink;
+
+  /// No description provided for @adminChromePrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension prompts'**
+  String get adminChromePrompts;
+
+  /// No description provided for @adminAddPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add prompt'**
+  String get adminAddPrompt;
+
+  /// No description provided for @adminCostVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice (USD)'**
+  String get adminCostVoice;
+
+  /// No description provided for @adminCostGeminiLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini Live (USD / 1M tokens)'**
+  String get adminCostGeminiLive;
+
+  /// No description provided for @adminCostMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Media (USD)'**
+  String get adminCostMedia;
+
+  /// No description provided for @adminCostComputers.
+  ///
+  /// In en, this message translates to:
+  /// **'Computers (USD / hour)'**
+  String get adminCostComputers;
+
+  /// No description provided for @adminCostAddProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add provider'**
+  String get adminCostAddProvider;
+
+  /// No description provided for @adminCostCpuHour.
+  ///
+  /// In en, this message translates to:
+  /// **'vCPU / hour'**
+  String get adminCostCpuHour;
+
+  /// No description provided for @adminCostGbHour.
+  ///
+  /// In en, this message translates to:
+  /// **'GiB / hour'**
+  String get adminCostGbHour;
+
+  /// No description provided for @adminCatalogProviderModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider models'**
+  String get adminCatalogProviderModels;
+
+  /// No description provided for @adminCatalogDefaultModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get adminCatalogDefaultModel;
+
+  /// No description provided for @adminCatalogSmallModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get adminCatalogSmallModel;
+
+  /// No description provided for @adminCatalogTestModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get adminCatalogTestModel;
+
+  /// No description provided for @adminCatalogFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured models'**
+  String get adminCatalogFeatured;
+
+  /// No description provided for @adminCatalogAddFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Add featured model'**
+  String get adminCatalogAddFeatured;
+
+  /// No description provided for @adminCatalogImagePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Image prices (USD / image)'**
+  String get adminCatalogImagePrices;
+
+  /// No description provided for @adminCatalogAddImagePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add image price'**
+  String get adminCatalogAddImagePrice;
+
+  /// No description provided for @adminCatalogPriceRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Model price rules'**
+  String get adminCatalogPriceRules;
+
+  /// No description provided for @adminCatalogAddPriceRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add price rule'**
+  String get adminCatalogAddPriceRule;
+
+  /// No description provided for @adminCatalogNoPriceRules.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom price rules. Built-in pricing is used.'**
+  String get adminCatalogNoPriceRules;
+
+  /// No description provided for @adminCatalogRuleIdOrPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Model ID or regex pattern'**
+  String get adminCatalogRuleIdOrPattern;
+
+  /// No description provided for @adminCatalogInputPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Input USD / 1M'**
+  String get adminCatalogInputPrice;
+
+  /// No description provided for @adminCatalogOutputPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Output USD / 1M'**
+  String get adminCatalogOutputPrice;
+
+  /// No description provided for @adminCatalogProviderIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider ID (e.g. openrouter)'**
+  String get adminCatalogProviderIdHint;
+
+  /// No description provided for @adminCatalogAddProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add provider'**
+  String get adminCatalogAddProvider;
+
   /// No description provided for @adminNoPlans.
   ///
   /// In en, this message translates to:
@@ -48120,6 +48756,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exit full screen (Esc)'**
   String get previewExitFullScreen;
+
+  /// No description provided for @approvalAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {account}'**
+  String approvalAccountLabel(String account);
+
+  /// No description provided for @accountsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accountsSectionTitle;
+
+  /// No description provided for @botsWithAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots with access'**
+  String get botsWithAccessTitle;
+
+  /// No description provided for @accountDefaultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get accountDefaultBadge;
+
+  /// No description provided for @accountRenameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get accountRenameAction;
+
+  /// No description provided for @accountSetDefaultAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as default'**
+  String get accountSetDefaultAction;
+
+  /// No description provided for @accountRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename account'**
+  String get accountRenameTitle;
+
+  /// No description provided for @accountLabelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Account label'**
+  String get accountLabelField;
+
+  /// No description provided for @accountLabelOptionalField.
+  ///
+  /// In en, this message translates to:
+  /// **'Account label (optional)'**
+  String get accountLabelOptionalField;
+
+  /// No description provided for @accountLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Work, Personal, Team'**
+  String get accountLabelHint;
+
+  /// No description provided for @addAnotherAppAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another {app} account'**
+  String addAnotherAppAccount(String app);
+
+  /// No description provided for @disconnectAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}?'**
+  String disconnectAccountTitle(String name);
+
+  /// No description provided for @disconnectAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots will lose access to this account.{sharedNote}{otherNote}'**
+  String disconnectAccountBody(String sharedNote, String otherNote);
+
+  /// No description provided for @disconnectAllAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect all {count} {app} accounts?'**
+  String disconnectAllAccountsTitle(int count, String app);
+
+  /// No description provided for @disconnectAllAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots will lose access to every connected {app} account.'**
+  String disconnectAllAccountsBody(String app);
+
+  /// No description provided for @disconnectAllAccountsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect all {count} accounts'**
+  String disconnectAllAccountsButton(int count);
+
+  /// No description provided for @noConnectedAccountsForApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No connected accounts for this app.'**
+  String get noConnectedAccountsForApp;
+
+  /// No description provided for @accountsSharedWithNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts here are shared with {apps}.'**
+  String accountsSharedWithNote(String apps);
+
+  /// No description provided for @botAccountAccessHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which {app} accounts {bot} can use.'**
+  String botAccountAccessHelp(String app, String bot);
+
+  /// No description provided for @allAppAccountsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'All {app} accounts'**
+  String allAppAccountsToggle(String app);
+
+  /// No description provided for @accountIdentityConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{identity} connected'**
+  String accountIdentityConnected(String identity);
+
+  /// No description provided for @accountAlreadyConnectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} account is already connected.'**
+  String accountAlreadyConnectedMessage(String app);
+
+  /// No description provided for @tryDifferentAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different account'**
+  String get tryDifferentAccount;
+
+  /// No description provided for @connectedCountBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} connected'**
+  String connectedCountBadge(int count);
+
+  /// No description provided for @moreAccountsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String moreAccountsCount(int count);
 }
 
 class _AppLocalizationsDelegate

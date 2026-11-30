@@ -4,11 +4,133 @@ import 'dart:convert';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
+import '../../ui/segmented.dart';
+
+/// Whether an admin setting sheet is showing the guided form or the raw JSON editor.
+enum AdminSettingMode { form, json }
+
+/// Pretty-printer shared by all admin setting sheets.
+const adminJsonPretty = JsonEncoder.withIndent('  ');
+
+/// Deep-clones a JSON-compatible map so form edits never mutate the caller's map.
+Map<String, dynamic> deepCopyJsonMap(Map<String, dynamic> src) =>
+    (jsonDecode(jsonEncode(src)) as Map).cast<String, dynamic>();
+
+void trackAdminSettingOpened(String setting, AdminSettingMode mode) => unawaited(
+  Analytics.capture('admin_setting_opened', properties: {'setting': setting, 'mode': mode.name}),
+);
+
+void trackAdminSettingModeSwitched(String setting, AdminSettingMode toMode) => unawaited(
+  Analytics.capture('admin_setting_mode_switched', properties: {'setting': setting, 'to_mode': toMode.name}),
+);
+
+void trackAdminSettingSaved(String setting, AdminSettingMode mode, {required bool usedReset}) =>
+    unawaited(
+      Analytics.capture(
+        'admin_setting_saved',
+        properties: {'setting': setting, 'mode': mode.name, 'used_reset': usedReset},
+      ),
+    );
+
+void trackAdminSettingSaveFailed(String setting, AdminSettingMode mode, String reason) => unawaited(
+  Analytics.capture(
+    'admin_setting_save_failed',
+    properties: {'setting': setting, 'mode': mode.name, 'reason': reason},
+  ),
+);
+
+/// Top toolbar shared by all structured admin setting sheets: Form | JSON switch, active override
+/// count, and an optional Reset to defaults action.
+class AdminSettingModeBar extends StatelessWidget {
+  const AdminSettingModeBar({
+    super.key,
+    required this.id,
+    required this.mode,
+    required this.onModeChanged,
+    this.overrideCount,
+    this.onReset,
+    this.enabled = true,
+  });
+
+  final String id;
+  final AdminSettingMode mode;
+  final ValueChanged<AdminSettingMode> onModeChanged;
+  final int? overrideCount;
+  final VoidCallback? onReset;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    final count = overrideCount;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppSegmentedControl<AdminSettingMode>(
+          key: Key('adminMode-$id'),
+          values: const [AdminSettingMode.form, AdminSettingMode.json],
+          labels: {
+            AdminSettingMode.form: l10n.adminModeForm,
+            AdminSettingMode.json: l10n.adminModeJson,
+          },
+          icons: const {
+            AdminSettingMode.form: LucideIcons.slidersHorizontal,
+            AdminSettingMode.json: LucideIcons.braces,
+          },
+          groupValue: mode,
+          onValueChanged: enabled ? onModeChanged : null,
+        ),
+        if (count != null || onReset != null) ...[
+          const SizedBox(height: AppSpace.xs),
+          Row(
+            children: [
+              if (count != null)
+                Expanded(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        count > 0 ? LucideIcons.sparkles : LucideIcons.check,
+                        size: 14,
+                        color: count > 0 ? scheme.primary : scheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          l10n.adminOverridesCount(count),
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: count > 0 ? scheme.primary : scheme.onSurfaceVariant,
+                            fontWeight: count > 0 ? FontWeight.w600 : FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                const Spacer(),
+              if (onReset != null)
+                TextButton.icon(
+                  key: Key('adminReset-$id'),
+                  onPressed: enabled && (count == null || count > 0) ? onReset : null,
+                  icon: const Icon(LucideIcons.rotateCcw, size: 15),
+                  label: Text(l10n.adminResetDefaults),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
 
 /// The monospace text style the console's JSON editors and read-only JSON use.
 TextStyle? adminMonoStyle(BuildContext context) =>

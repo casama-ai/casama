@@ -21,6 +21,8 @@ Casama is not affiliated with xAI or Grok Bot. Grok Bot is a trademark of its ow
 
 ## Before you start
 
+<ReelStrip :ids="['i3b', 'i3', 'g6']" />
+
 1. **Choose where Casama runs.** Casama Cloud has a free plan, and bots run on models Casama picks.
    On your own server you bring a model key and can use any provider, a ChatGPT plan or local models.
    See [self-hosting](/self-hosting/) and [pricing](https://casama.ai/pricing).

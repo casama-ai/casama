@@ -9,6 +9,8 @@ part of 'provider_connect_response.dart';
 abstract class _$ProviderConnectResponseCWProxy {
   ProviderConnectResponse redirectUrl(String redirectUrl);
 
+  ProviderConnectResponse accountId(String? accountId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ProviderConnectResponse(...).copyWith.fieldName(value)`.
@@ -17,7 +19,7 @@ abstract class _$ProviderConnectResponseCWProxy {
   /// ```dart
   /// ProviderConnectResponse(...).copyWith(id: 12, name: "My name")
   /// ```
-  ProviderConnectResponse call({String redirectUrl});
+  ProviderConnectResponse call({String redirectUrl, String? accountId});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -32,6 +34,10 @@ class _$ProviderConnectResponseCWProxyImpl
   ProviderConnectResponse redirectUrl(String redirectUrl) =>
       call(redirectUrl: redirectUrl);
 
+  @override
+  ProviderConnectResponse accountId(String? accountId) =>
+      call(accountId: accountId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ProviderConnectResponse(...).copyWith.fieldName(value)`.
@@ -43,6 +49,7 @@ class _$ProviderConnectResponseCWProxyImpl
   @override
   ProviderConnectResponse call({
     Object? redirectUrl = const $CopyWithPlaceholder(),
+    Object? accountId = const $CopyWithPlaceholder(),
   }) {
     return ProviderConnectResponse(
       redirectUrl:
@@ -50,6 +57,10 @@ class _$ProviderConnectResponseCWProxyImpl
           ? _value.redirectUrl
           // ignore: cast_nullable_to_non_nullable
           : redirectUrl as String,
+      accountId: accountId == const $CopyWithPlaceholder()
+          ? _value.accountId
+          // ignore: cast_nullable_to_non_nullable
+          : accountId as String?,
     );
   }
 }
@@ -68,14 +79,23 @@ extension $ProviderConnectResponseCopyWith on ProviderConnectResponse {
 
 ProviderConnectResponse _$ProviderConnectResponseFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('ProviderConnectResponse', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['redirect_url']);
-  final val = ProviderConnectResponse(
-    redirectUrl: $checkedConvert('redirect_url', (v) => v as String),
-  );
-  return val;
-}, fieldKeyMap: const {'redirectUrl': 'redirect_url'});
+) => $checkedCreate(
+  'ProviderConnectResponse',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, requiredKeys: const ['redirect_url']);
+    final val = ProviderConnectResponse(
+      redirectUrl: $checkedConvert('redirect_url', (v) => v as String),
+      accountId: $checkedConvert('account_id', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'redirectUrl': 'redirect_url', 'accountId': 'account_id'},
+);
 
 Map<String, dynamic> _$ProviderConnectResponseToJson(
   ProviderConnectResponse instance,
-) => <String, dynamic>{'redirect_url': instance.redirectUrl};
+) => <String, dynamic>{
+  'redirect_url': instance.redirectUrl,
+  'account_id': ?instance.accountId,
+};

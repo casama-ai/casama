@@ -264,6 +264,32 @@ class BotsNotifier extends AsyncNotifier<List<Bot>> {
     state = AsyncData([for (final b in list) b.id == bot.id ? bot : b]);
   }
 
+  /// Clears a bot's last-message preview in place and in the offline cache, so deleting its
+  /// chats updates the list right away instead of keeping the deleted text until the next fetch.
+  Future<void> clearLastMessage(String botId) async {
+    _generation++;
+    final list = state.value;
+    if (list != null) {
+      state = AsyncData([
+        for (final b in list)
+          if (b.id == botId && b.lastMessage != null) b.copyWith(lastMessage: null) else b,
+      ]);
+    }
+    final orgId = ref.read(currentOrgIdProvider);
+    if (orgId == null) return;
+    final cache = ref.read(localCacheProvider);
+    final key = 'bots:$orgId';
+    final cached = await cacheRead(cache, key);
+    if (cached is! List) return;
+    await cacheWrite(cache, key, [
+      for (final j in cached)
+        if (j is Map && j['id'] == botId)
+          (Map<String, dynamic>.from(j)..remove('last_message'))
+        else
+          j,
+    ]);
+  }
+
   /// Takes an archived or deleted bot off the list now, the saved copy included. The list is
   /// read from that copy first, so after an archive the next read still had the bot: the chat
   /// opened next was the gone bot's, with no name ("Say hello to ."; the customer's build 117

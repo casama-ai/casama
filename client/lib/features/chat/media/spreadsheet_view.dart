@@ -14,6 +14,7 @@ import 'chat_pdf.dart';
 import 'media_kind.dart';
 import 'preview_analytics.dart';
 import 'preview_body.dart' show parseCsv;
+import 'preview_chrome.dart';
 
 class SheetSummaryModel {
   const SheetSummaryModel({
@@ -144,30 +145,24 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
   @override
   void initState() {
     super.initState();
-    _headerScroll.addListener(() {
-      if (_syncingHoriz || !_bodyScroll.hasClients) return;
-      _syncingHoriz = true;
-      _bodyScroll.jumpTo(_headerScroll.offset);
-      _syncingHoriz = false;
-    });
-    _bodyScroll.addListener(() {
-      if (_syncingHoriz || !_headerScroll.hasClients) return;
-      _syncingHoriz = true;
-      _headerScroll.jumpTo(_bodyScroll.offset);
-      _syncingHoriz = false;
-    });
-    _gutterVertScroll.addListener(() {
-      if (_syncingVert || !_gridVertScroll.hasClients) return;
-      _syncingVert = true;
-      _gridVertScroll.jumpTo(_gutterVertScroll.offset);
-      _syncingVert = false;
-    });
-    _gridVertScroll.addListener(() {
-      if (_syncingVert || !_gutterVertScroll.hasClients) return;
-      _syncingVert = true;
-      _gutterVertScroll.jumpTo(_gridVertScroll.offset);
-      _syncingVert = false;
-    });
+    void syncOffset(ScrollController source, ScrollController target, bool horizontal) {
+      if ((horizontal ? _syncingHoriz : _syncingVert) || !target.hasClients) return;
+      final pos = target.position;
+      final clamped = source.offset.clamp(pos.minScrollExtent, pos.maxScrollExtent);
+      if (horizontal) {
+        _syncingHoriz = true;
+        target.jumpTo(clamped);
+        _syncingHoriz = false;
+      } else {
+        _syncingVert = true;
+        target.jumpTo(clamped);
+        _syncingVert = false;
+      }
+    }
+    _headerScroll.addListener(() => syncOffset(_headerScroll, _bodyScroll, true));
+    _bodyScroll.addListener(() => syncOffset(_bodyScroll, _headerScroll, true));
+    _gutterVertScroll.addListener(() => syncOffset(_gutterVertScroll, _gridVertScroll, false));
+    _gridVertScroll.addListener(() => syncOffset(_gridVertScroll, _gutterVertScroll, false));
     _loadInitial();
   }
 
@@ -305,17 +300,19 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
     });
   }
 
-  List<List<String>> get _displayRows {
-    var list = _rows;
+  List<({int originalRow, List<String> cells})> get _displayRows {
+    var list = [
+      for (var i = 0; i < _rows.length; i++) (originalRow: i, cells: _rows[i]),
+    ];
     if (_searchQuery.isNotEmpty) {
       final q = _searchQuery.toLowerCase();
-      list = list.where((r) => r.any((c) => c.toLowerCase().contains(q))).toList();
+      list = list.where((r) => r.cells.any((c) => c.toLowerCase().contains(q))).toList();
     }
     if (_sortCol != null) {
       final col = _sortCol!;
       list = [...list]..sort((a, b) {
-          final va = col < a.length ? a[col] : '';
-          final vb = col < b.length ? b[col] : '';
+          final va = col < a.cells.length ? a.cells[col] : '';
+          final vb = col < b.cells.length ? b.cells[col] : '';
           final na = num.tryParse(va.replaceAll(RegExp(r'[,$%]'), ''));
           final nb = num.tryParse(vb.replaceAll(RegExp(r'[,$%]'), ''));
           final cmp = (na != null && nb != null)
@@ -358,7 +355,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
     if (_pdfMode) {
       return Column(
         children: [
-          _buildTopBar(context, page),
+          _buildTopBar(context, page, colCount: page.columns.length),
           Expanded(
             child: _loadingPdf
                 ? const Center(child: CircularProgressIndicator())
@@ -378,33 +375,36 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
     final displayRows = _displayRows;
     final colCount = math.max(
       page.columns.length,
-      displayRows.take(50).fold<int>(0, (m, r) => math.max(m, r.length)),
+      displayRows.take(50).fold<int>(0, (m, r) => math.max(m, r.cells.length)),
     );
-    final colWidths = [
+    final baseColWidths = [
       for (var c = 0; c < colCount; c++)
         (math.max(
                   c < page.columns.length ? page.columns[c].length : 2,
                   displayRows
                       .take(40)
-                      .map((r) => c < r.length ? r[c].length : 0)
+                      .map((r) => c < r.cells.length ? r.cells[c].length : 0)
                       .fold<int>(0, math.max),
                 ) *
                 8.2 +
                 28)
             .clamp(84.0, 260.0),
     ];
-    final totalTableWidth = colWidths.fold<double>(0, (s, w) => s + w);
-    const gutterWidth = 52.0;
+    final baseTableWidth = baseColWidths.fold<double>(0, (s, w) => s + w);
+    const gutterWidth = 48.0;
+    final hasMoreRows = page.truncated && _rows.length < page.totalRows;
 
-    final selectedInfo = _selectedCell != null &&
-            _selectedCell!.$1 < displayRows.length &&
-            _selectedCell!.$2 < colCount
+    final selectedEntry =
+        _selectedCell != null && _selectedCell!.$1 < displayRows.length && _selectedCell!.$2 < colCount
+        ? displayRows[_selectedCell!.$1]
+        : null;
+    final selectedInfo = selectedEntry != null
         ? (
-            refLabel: '${_colLetters(_selectedCell!.$2)}${_selectedCell!.$1 + 2}',
-            value: _selectedCell!.$2 < displayRows[_selectedCell!.$1].length
-                ? displayRows[_selectedCell!.$1][_selectedCell!.$2]
+            refLabel: '${_colLetters(_selectedCell!.$2)}${selectedEntry.originalRow + 2}',
+            value: _selectedCell!.$2 < selectedEntry.cells.length
+                ? selectedEntry.cells[_selectedCell!.$2]
                 : '',
-            formula: _formulas['${_selectedCell!.$1}:${_selectedCell!.$2}'],
+            formula: _formulas['${selectedEntry.originalRow}:${_selectedCell!.$2}'],
           )
         : null;
 
@@ -422,31 +422,40 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildTopBar(context, page),
-          if (_showSearch)
+          _buildTopBar(context, page, colCount: colCount),
+          if (_showSearch && widget.allowPdfToggle)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-              child: TextField(
-                controller: _searchCtrl,
-                autofocus: true,
-                style: context.textTheme.bodySmall,
-                decoration: InputDecoration(
-                  isDense: true,
-                  prefixIcon: const Icon(LucideIcons.search, size: 16),
-                  hintText: context.l10n.previewFilterRows,
-                  suffixIcon: _searchQuery.isNotEmpty
-                      ? IconButton(
-                          iconSize: 16,
-                          onPressed: () {
-                            _searchCtrl.clear();
-                            setState(() => _searchQuery = '');
-                          },
-                          icon: const Icon(LucideIcons.x),
-                        )
-                      : null,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+              child: SizedBox(
+                height: 34,
+                child: TextField(
+                  controller: _searchCtrl,
+                  autofocus: true,
+                  style: context.textTheme.bodySmall,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: true,
+                    fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+                    prefixIcon: const Icon(LucideIcons.search, size: 15),
+                    hintText: context.l10n.previewFilterRows,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            iconSize: 15,
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                            icon: const Icon(LucideIcons.x),
+                          )
+                        : null,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  onChanged: (v) => setState(() => _searchQuery = v.trim()),
                 ),
-                onChanged: (v) => setState(() => _searchQuery = v.trim()),
               ),
             ),
           // Cell & formula inspector bar
@@ -503,323 +512,403 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 ],
               ),
             ),
-          // Pinned column header row
-          Container(
-            height: 36,
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerHighest.withValues(alpha: 0.65),
-              border: Border(bottom: BorderSide(color: context.appColors.hairline)),
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: gutterWidth,
-                  child: Center(
-                    child: Text(
-                      '#',
-                      style: context.textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final availWidth = math.max(0.0, constraints.maxWidth - gutterWidth - 1);
+                final scale = (colCount > 0 && baseTableWidth > 0 && baseTableWidth < availWidth)
+                    ? availWidth / baseTableWidth
+                    : 1.0;
+                final colWidths = [for (final w in baseColWidths) w * scale];
+                final totalTableWidth = colWidths.fold<double>(0, (s, w) => s + w);
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Pinned column header row
+                    Container(
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+                        border: Border(bottom: BorderSide(color: context.appColors.hairline)),
                       ),
-                    ),
-                  ),
-                ),
-                VerticalDivider(width: 1, color: context.appColors.hairline),
-                Expanded(
-                  child: SingleChildScrollView(
-                    controller: _headerScroll,
-                    scrollDirection: Axis.horizontal,
-                    child: SizedBox(
-                      width: totalTableWidth,
                       child: Row(
                         children: [
-                          for (var c = 0; c < colCount; c++)
-                            InkWell(
-                              onTap: () {
-                                setState(() {
-                                  if (_sortCol == c) {
-                                    if (_sortAsc) {
-                                      _sortAsc = false;
-                                    } else {
-                                      _sortCol = null;
-                                    }
-                                  } else {
-                                    _sortCol = c;
-                                    _sortAsc = true;
-                                  }
-                                });
-                                PreviewAnalytics.interacted(
-                                  viewerKind: 'sheet',
-                                  action: 'sort_column',
-                                );
-                              },
-                              child: Container(
-                                width: colWidths[c],
-                                height: 36,
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    right: BorderSide(color: context.appColors.hairline),
-                                  ),
+                          SizedBox(
+                            width: gutterWidth,
+                            child: Center(
+                              child: Text(
+                                '#',
+                                style: context.textTheme.labelSmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
                                 ),
+                              ),
+                            ),
+                          ),
+                          VerticalDivider(width: 1, color: context.appColors.hairline),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              controller: _headerScroll,
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                                width: totalTableWidth,
                                 child: Row(
                                   children: [
-                                    Expanded(
-                                      child: Text(
-                                        c < page.columns.length && page.columns[c].isNotEmpty
-                                            ? page.columns[c]
-                                            : _colLetters(c),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: context.textTheme.labelMedium?.copyWith(
-                                          fontWeight: FontWeight.w700,
+                                    for (var c = 0; c < colCount; c++)
+                                      InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            if (_sortCol == c) {
+                                              if (_sortAsc) {
+                                                _sortAsc = false;
+                                              } else {
+                                                _sortCol = null;
+                                              }
+                                            } else {
+                                              _sortCol = c;
+                                              _sortAsc = true;
+                                            }
+                                          });
+                                          PreviewAnalytics.interacted(
+                                            viewerKind: 'sheet',
+                                            action: 'sort_column',
+                                          );
+                                        },
+                                        child: Container(
+                                          width: colWidths[c],
+                                          height: 36,
+                                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                                          decoration: BoxDecoration(
+                                            border: Border(
+                                              right: BorderSide(color: context.appColors.hairline),
+                                            ),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  c < page.columns.length &&
+                                                          page.columns[c].isNotEmpty
+                                                      ? page.columns[c]
+                                                      : _colLetters(c),
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: context.textTheme.labelMedium?.copyWith(
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                              ),
+                                              if (_sortCol == c)
+                                                Icon(
+                                                  _sortAsc
+                                                      ? LucideIcons.arrowUp
+                                                      : LucideIcons.arrowDown,
+                                                  size: 13,
+                                                  color: scheme.primary,
+                                                ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ),
-                                    if (_sortCol == c)
-                                      Icon(
-                                        _sortAsc ? LucideIcons.arrowUp : LucideIcons.arrowDown,
-                                        size: 13,
-                                        color: scheme.primary,
                                       ),
                                   ],
                                 ),
                               ),
                             ),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Virtualized data rows with true frozen left row-number gutter
-          Expanded(
-            child: displayRows.isEmpty
-                ? Center(
-                    child: Text(
-                      _searchQuery.isNotEmpty
-                          ? context.l10n.previewNoMatchingRows
-                          : context.l10n.previewEmptySheet,
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  )
-                : Row(
-                    children: [
-                      // Frozen row-number column (scrolls vertically in lockstep with grid)
-                      SizedBox(
-                        width: gutterWidth,
-                        child: ScrollConfiguration(
-                          behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-                          child: ListView.builder(
-                            controller: _gutterVertScroll,
-                            itemCount: displayRows.length + (page.truncated ? 1 : 0),
-                            itemExtent: 34,
-                            itemBuilder: (context, rowIdx) {
-                              if (rowIdx == displayRows.length) {
-                                return const SizedBox.shrink();
-                              }
-                              final zebra = rowIdx.isOdd;
-                              return Container(
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: zebra
-                                      ? scheme.surfaceContainerLowest.withValues(alpha: 0.6)
-                                      : scheme.surfaceContainerLow.withValues(alpha: 0.4),
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: context.appColors.hairline.withValues(alpha: 0.55),
-                                    ),
-                                  ),
+                    // Virtualized data rows with true frozen left row-number gutter
+                    Expanded(
+                      child: displayRows.isEmpty
+                          ? Center(
+                              child: Text(
+                                _searchQuery.isNotEmpty
+                                    ? context.l10n.previewNoMatchingRows
+                                    : context.l10n.previewEmptySheet,
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                  color: scheme.onSurfaceVariant,
                                 ),
-                                child: Text(
-                                  '${rowIdx + 1}',
-                                  style: context.textTheme.labelSmall?.copyWith(
-                                    color: scheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      VerticalDivider(width: 1, color: context.appColors.hairline),
-                      // Horizontally & vertically virtualized data cells
-                      Expanded(
-                        child: SingleChildScrollView(
-                          controller: _bodyScroll,
-                          scrollDirection: Axis.horizontal,
-                          child: SizedBox(
-                            width: totalTableWidth,
-                            child: ListView.builder(
-                              controller: _gridVertScroll,
-                              itemCount: displayRows.length + (page.truncated ? 1 : 0),
-                              itemExtent: 34,
-                              itemBuilder: (context, rowIdx) {
-                                if (rowIdx == displayRows.length) {
-                                  return Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 12),
-                                      child: _loadingMore
-                                          ? const SizedBox(
-                                              width: 16,
-                                              height: 16,
-                                              child: CircularProgressIndicator(strokeWidth: 2),
-                                            )
-                                          : TextButton.icon(
-                                              onPressed: () => _fetchSheetPage(
-                                                sheet: _activeSheet,
-                                                offset: _rows.length,
-                                                append: true,
-                                              ),
-                                              icon: const Icon(LucideIcons.plus, size: 15),
-                                              label: Text(
-                                                context.l10n.previewLoadMoreRows(
-                                                  _rows.length,
-                                                  page.totalRows,
+                              ),
+                            )
+                          : Row(
+                              children: [
+                                // Frozen row-number column (scrolls vertically in lockstep with grid)
+                                SizedBox(
+                                  width: gutterWidth,
+                                  child: ScrollConfiguration(
+                                    behavior: ScrollConfiguration.of(
+                                      context,
+                                    ).copyWith(scrollbars: false),
+                                    child: ListView.builder(
+                                      controller: _gutterVertScroll,
+                                      itemCount: displayRows.length + (hasMoreRows ? 1 : 0),
+                                      itemExtent: 34,
+                                      itemBuilder: (context, rowIdx) {
+                                        if (rowIdx == displayRows.length) {
+                                          return const SizedBox.shrink();
+                                        }
+                                        final zebra = rowIdx.isOdd;
+                                        return Container(
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            color: zebra
+                                                ? scheme.surfaceContainerLowest.withValues(
+                                                    alpha: 0.6,
+                                                  )
+                                                : scheme.surfaceContainerLow.withValues(alpha: 0.4),
+                                            border: Border(
+                                              bottom: BorderSide(
+                                                color: context.appColors.hairline.withValues(
+                                                  alpha: 0.55,
                                                 ),
                                               ),
                                             ),
+                                          ),
+                                          child: Text(
+                                            '${displayRows[rowIdx].originalRow + 1}',
+                                            style: context.textTheme.labelSmall?.copyWith(
+                                              color: scheme.onSurfaceVariant,
+                                              fontFeatures: const [FontFeature.tabularFigures()],
+                                            ),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  );
-                                }
-                                final row = displayRows[rowIdx];
-                                final zebra = rowIdx.isOdd;
-                                return DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: zebra
-                                        ? scheme.surfaceContainerLowest.withValues(alpha: 0.6)
-                                        : null,
-                                    border: Border(
-                                      bottom: BorderSide(
-                                        color: context.appColors.hairline.withValues(alpha: 0.55),
+                                  ),
+                                ),
+                                VerticalDivider(width: 1, color: context.appColors.hairline),
+                                // Horizontally & vertically virtualized data cells
+                                Expanded(
+                                  child: SingleChildScrollView(
+                                    controller: _bodyScroll,
+                                    scrollDirection: Axis.horizontal,
+                                    child: SizedBox(
+                                      width: totalTableWidth,
+                                      child: ListView.builder(
+                                        controller: _gridVertScroll,
+                                        itemCount: displayRows.length + (hasMoreRows ? 1 : 0),
+                                        itemExtent: 34,
+                                        itemBuilder: (context, rowIdx) {
+                                          if (rowIdx == displayRows.length) {
+                                            return Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(left: 12),
+                                                child: _loadingMore
+                                                    ? const SizedBox(
+                                                        width: 16,
+                                                        height: 16,
+                                                        child: CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                        ),
+                                                      )
+                                                    : TextButton.icon(
+                                                        onPressed: () => _fetchSheetPage(
+                                                          sheet: _activeSheet,
+                                                          offset: _rows.length,
+                                                          append: true,
+                                                        ),
+                                                        icon: const Icon(
+                                                          LucideIcons.plus,
+                                                          size: 15,
+                                                        ),
+                                                        label: Text(
+                                                          context.l10n.previewLoadMoreRows(
+                                                            _rows.length,
+                                                            page.totalRows,
+                                                          ),
+                                                        ),
+                                                      ),
+                                              ),
+                                            );
+                                          }
+                                          final row = displayRows[rowIdx].cells;
+                                          final zebra = rowIdx.isOdd;
+                                          return DecoratedBox(
+                                            decoration: BoxDecoration(
+                                              color: zebra
+                                                  ? scheme.surfaceContainerLowest.withValues(
+                                                      alpha: 0.6,
+                                                    )
+                                                  : null,
+                                              border: Border(
+                                                bottom: BorderSide(
+                                                  color: context.appColors.hairline.withValues(
+                                                    alpha: 0.55,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                for (var c = 0; c < colCount; c++)
+                                                  _GridCell(
+                                                    width: colWidths[c],
+                                                    value: c < row.length ? row[c] : '',
+                                                    numeric:
+                                                        c < row.length && _looksNumeric(row[c]),
+                                                    selected:
+                                                        _selectedCell?.$1 == rowIdx &&
+                                                        _selectedCell?.$2 == c,
+                                                    highlight: _searchQuery.isNotEmpty &&
+                                                        c < row.length &&
+                                                        row[c]
+                                                            .toLowerCase()
+                                                            .contains(_searchQuery.toLowerCase()),
+                                                    onTap: () => setState(
+                                                      () => _selectedCell = (rowIdx, c),
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                          );
+                                        },
                                       ),
                                     ),
                                   ),
-                                  child: Row(
-                                    children: [
-                                      for (var c = 0; c < colCount; c++)
-                                        _GridCell(
-                                          width: colWidths[c],
-                                          value: c < row.length ? row[c] : '',
-                                          numeric: c < row.length && _looksNumeric(row[c]),
-                                          selected:
-                                              _selectedCell?.$1 == rowIdx &&
-                                              _selectedCell?.$2 == c,
-                                          highlight: _searchQuery.isNotEmpty &&
-                                              c < row.length &&
-                                              row[c]
-                                                  .toLowerCase()
-                                                  .contains(_searchQuery.toLowerCase()),
-                                          onTap: () =>
-                                              setState(() => _selectedCell = (rowIdx, c)),
-                                        ),
-                                    ],
-                                  ),
-                                );
-                              },
+                                ),
+                              ],
                             ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          // Bottom sheet tabs (only when workbook has multiple sheets)
+          if (page.sheets.length > 1)
+            Container(
+              height: 42,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerLow,
+                border: Border(top: BorderSide(color: context.appColors.hairline)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: page.sheets.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 6),
+                      itemBuilder: (context, idx) {
+                        final s = page.sheets[idx];
+                        final active = idx == _activeSheet;
+                        return Center(
+                          child: ChoiceChip(
+                            label: Text(s.name),
+                            selected: active,
+                            visualDensity: VisualDensity.compact,
+                            onSelected: (_) {
+                              if (idx == _activeSheet) return;
+                              PreviewAnalytics.interacted(
+                                viewerKind: 'sheet',
+                                action: 'sheet_switch',
+                              );
+                              _fetchSheetPage(sheet: idx, offset: 0, append: false);
+                            },
                           ),
-                        ),
-                      ),
-                    ],
+                        );
+                      },
+                    ),
                   ),
-          ),
-          // Bottom sheet tabs + status strip
-          Container(
-            height: 42,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerLow,
-              border: Border(top: BorderSide(color: context.appColors.hairline)),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: page.sheets.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 6),
-                    itemBuilder: (context, idx) {
-                      final s = page.sheets[idx];
-                      final active = idx == _activeSheet;
-                      return Center(
-                        child: ChoiceChip(
-                          label: Text(s.name),
-                          selected: active,
-                          visualDensity: VisualDensity.compact,
-                          onSelected: (_) {
-                            if (idx == _activeSheet) return;
-                            PreviewAnalytics.interacted(
-                              viewerKind: 'sheet',
-                              action: 'sheet_switch',
-                            );
-                            _fetchSheetPage(sheet: idx, offset: 0, append: false);
-                          },
-                        ),
-                      );
-                    },
+                  const SizedBox(width: 8),
+                  Text(
+                    context.l10n.previewSheetStatus(page.totalRows, colCount),
+                    style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  context.l10n.previewSheetStatus(page.totalRows, colCount),
-                  style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildTopBar(BuildContext context, SheetPageModel page) {
+  Widget _buildTopBar(BuildContext context, SheetPageModel page, {required int colCount}) {
     final scheme = context.colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
         border: Border(bottom: BorderSide(color: context.appColors.hairline)),
       ),
       child: Row(
         children: [
-          if (widget.allowPdfToggle)
-            SegmentedButton<bool>(
-              showSelectedIcon: false,
-              style: const ButtonStyle(
-                visualDensity: VisualDensity.compact,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              segments: [
-                ButtonSegment(value: false, label: Text(context.l10n.previewGrid)),
-                ButtonSegment(value: true, label: Text(context.l10n.previewPrintPdf)),
-              ],
-              selected: {_pdfMode},
-              onSelectionChanged: (s) {
-                if (s.first) {
+          if (widget.allowPdfToggle) ...[
+            PreviewSegmentedControl<bool>(
+              selected: _pdfMode,
+              onChanged: (toPdf) {
+                if (toPdf) {
                   _switchToPdf();
                 } else {
                   setState(() => _pdfMode = false);
                 }
               },
+              segments: [
+                (value: false, label: context.l10n.previewGrid, icon: LucideIcons.table2),
+                (value: true, label: context.l10n.previewPrintPdf, icon: LucideIcons.fileText),
+              ],
             ),
-          const Spacer(),
-          if (!_pdfMode)
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              iconSize: 18,
-              tooltip: context.l10n.previewSearchSheet,
-              color: _showSearch ? scheme.primary : null,
-              onPressed: () {
-                setState(() => _showSearch = !_showSearch);
-                PreviewAnalytics.interacted(viewerKind: 'sheet', action: 'search');
-              },
-              icon: const Icon(LucideIcons.search),
+            const Spacer(),
+            if (!_pdfMode)
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                iconSize: 17,
+                tooltip: context.l10n.previewSearchSheet,
+                color: _showSearch ? scheme.primary : null,
+                onPressed: () {
+                  setState(() => _showSearch = !_showSearch);
+                  PreviewAnalytics.interacted(viewerKind: 'sheet', action: 'search');
+                },
+                icon: const Icon(LucideIcons.search),
+              ),
+          ] else ...[
+            Expanded(
+              child: SizedBox(
+                height: 30,
+                child: TextField(
+                  controller: _searchCtrl,
+                  style: context.textTheme.bodySmall,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: true,
+                    fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+                    prefixIcon: const Icon(LucideIcons.search, size: 14),
+                    prefixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 30),
+                    hintText: context.l10n.previewFilterRows,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                            iconSize: 14,
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                            icon: const Icon(LucideIcons.x),
+                          )
+                        : null,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  onChanged: (v) => setState(() => _searchQuery = v.trim()),
+                ),
+              ),
             ),
+            const SizedBox(width: 10),
+            Text(
+              context.l10n.previewSheetStatus(page.totalRows, colCount),
+              style: context.textTheme.labelSmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
         ],
       ),
     );

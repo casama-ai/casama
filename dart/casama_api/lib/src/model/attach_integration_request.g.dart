@@ -11,6 +11,8 @@ abstract class _$AttachIntegrationRequestCWProxy {
 
   AttachIntegrationRequest toolAllowlist(List<String>? toolAllowlist);
 
+  AttachIntegrationRequest accountIds(List<String>? accountIds);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AttachIntegrationRequest(...).copyWith.fieldName(value)`.
@@ -22,6 +24,7 @@ abstract class _$AttachIntegrationRequestCWProxy {
   AttachIntegrationRequest call({
     String integrationId,
     List<String>? toolAllowlist,
+    List<String>? accountIds,
   });
 }
 
@@ -41,6 +44,10 @@ class _$AttachIntegrationRequestCWProxyImpl
   AttachIntegrationRequest toolAllowlist(List<String>? toolAllowlist) =>
       call(toolAllowlist: toolAllowlist);
 
+  @override
+  AttachIntegrationRequest accountIds(List<String>? accountIds) =>
+      call(accountIds: accountIds);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AttachIntegrationRequest(...).copyWith.fieldName(value)`.
@@ -53,6 +60,7 @@ class _$AttachIntegrationRequestCWProxyImpl
   AttachIntegrationRequest call({
     Object? integrationId = const $CopyWithPlaceholder(),
     Object? toolAllowlist = const $CopyWithPlaceholder(),
+    Object? accountIds = const $CopyWithPlaceholder(),
   }) {
     return AttachIntegrationRequest(
       integrationId:
@@ -64,6 +72,10 @@ class _$AttachIntegrationRequestCWProxyImpl
           ? _value.toolAllowlist
           // ignore: cast_nullable_to_non_nullable
           : toolAllowlist as List<String>?,
+      accountIds: accountIds == const $CopyWithPlaceholder()
+          ? _value.accountIds
+          // ignore: cast_nullable_to_non_nullable
+          : accountIds as List<String>?,
     );
   }
 }
@@ -93,12 +105,17 @@ AttachIntegrationRequest _$AttachIntegrationRequestFromJson(
         'tool_allowlist',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
       ),
+      accountIds: $checkedConvert(
+        'account_ids',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+      ),
     );
     return val;
   },
   fieldKeyMap: const {
     'integrationId': 'integration_id',
     'toolAllowlist': 'tool_allowlist',
+    'accountIds': 'account_ids',
   },
 );
 
@@ -107,4 +124,5 @@ Map<String, dynamic> _$AttachIntegrationRequestToJson(
 ) => <String, dynamic>{
   'integration_id': instance.integrationId,
   'tool_allowlist': ?instance.toolAllowlist,
+  'account_ids': ?instance.accountIds,
 };

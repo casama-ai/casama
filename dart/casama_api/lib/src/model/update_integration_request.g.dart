@@ -11,6 +11,10 @@ abstract class _$UpdateIntegrationRequestCWProxy {
     Map<String, UpdateIntegrationRequestRiskOverridesEnum>? riskOverrides,
   );
 
+  UpdateIntegrationRequest accountLabel(String? accountLabel);
+
+  UpdateIntegrationRequest isDefault(bool? isDefault);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateIntegrationRequest(...).copyWith.fieldName(value)`.
@@ -21,6 +25,8 @@ abstract class _$UpdateIntegrationRequestCWProxy {
   /// ```
   UpdateIntegrationRequest call({
     Map<String, UpdateIntegrationRequestRiskOverridesEnum>? riskOverrides,
+    String? accountLabel,
+    bool? isDefault,
   });
 }
 
@@ -37,6 +43,14 @@ class _$UpdateIntegrationRequestCWProxyImpl
     Map<String, UpdateIntegrationRequestRiskOverridesEnum>? riskOverrides,
   ) => call(riskOverrides: riskOverrides);
 
+  @override
+  UpdateIntegrationRequest accountLabel(String? accountLabel) =>
+      call(accountLabel: accountLabel);
+
+  @override
+  UpdateIntegrationRequest isDefault(bool? isDefault) =>
+      call(isDefault: isDefault);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateIntegrationRequest(...).copyWith.fieldName(value)`.
@@ -48,6 +62,8 @@ class _$UpdateIntegrationRequestCWProxyImpl
   @override
   UpdateIntegrationRequest call({
     Object? riskOverrides = const $CopyWithPlaceholder(),
+    Object? accountLabel = const $CopyWithPlaceholder(),
+    Object? isDefault = const $CopyWithPlaceholder(),
   }) {
     return UpdateIntegrationRequest(
       riskOverrides: riskOverrides == const $CopyWithPlaceholder()
@@ -55,6 +71,14 @@ class _$UpdateIntegrationRequestCWProxyImpl
           // ignore: cast_nullable_to_non_nullable
           : riskOverrides
                 as Map<String, UpdateIntegrationRequestRiskOverridesEnum>?,
+      accountLabel: accountLabel == const $CopyWithPlaceholder()
+          ? _value.accountLabel
+          // ignore: cast_nullable_to_non_nullable
+          : accountLabel as String?,
+      isDefault: isDefault == const $CopyWithPlaceholder()
+          ? _value.isDefault
+          // ignore: cast_nullable_to_non_nullable
+          : isDefault as bool?,
     );
   }
 }
@@ -73,20 +97,31 @@ extension $UpdateIntegrationRequestCopyWith on UpdateIntegrationRequest {
 
 UpdateIntegrationRequest _$UpdateIntegrationRequestFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('UpdateIntegrationRequest', json, ($checkedConvert) {
-  final val = UpdateIntegrationRequest(
-    riskOverrides: $checkedConvert(
-      'risk_overrides',
-      (v) => (v as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(
-          k,
-          $enumDecode(_$UpdateIntegrationRequestRiskOverridesEnumEnumMap, e),
+) => $checkedCreate(
+  'UpdateIntegrationRequest',
+  json,
+  ($checkedConvert) {
+    final val = UpdateIntegrationRequest(
+      riskOverrides: $checkedConvert(
+        'risk_overrides',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(
+            k,
+            $enumDecode(_$UpdateIntegrationRequestRiskOverridesEnumEnumMap, e),
+          ),
         ),
       ),
-    ),
-  );
-  return val;
-}, fieldKeyMap: const {'riskOverrides': 'risk_overrides'});
+      accountLabel: $checkedConvert('account_label', (v) => v as String?),
+      isDefault: $checkedConvert('is_default', (v) => v as bool?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'riskOverrides': 'risk_overrides',
+    'accountLabel': 'account_label',
+    'isDefault': 'is_default',
+  },
+);
 
 Map<String, dynamic> _$UpdateIntegrationRequestToJson(
   UpdateIntegrationRequest instance,
@@ -95,6 +130,8 @@ Map<String, dynamic> _$UpdateIntegrationRequestToJson(
     (k, e) =>
         MapEntry(k, _$UpdateIntegrationRequestRiskOverridesEnumEnumMap[e]!),
   ),
+  'account_label': ?instance.accountLabel,
+  'is_default': ?instance.isDefault,
 };
 
 const _$UpdateIntegrationRequestRiskOverridesEnumEnumMap = {

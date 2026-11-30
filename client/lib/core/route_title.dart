@@ -172,7 +172,9 @@ String tabTitleFor(String? fullPath, AppLocalizations l10n, {String? botName}) {
     '/settings/share-pack' => l10n.sharePackTitle,
     '/settings/skills' => l10n.skills,
     '/settings/skills/catalog' => l10n.skillCatalog,
-    '/settings/integrations' || '/settings/integrations/:id' => l10n.appsTitle,
+    '/settings/integrations' ||
+    '/settings/integrations/:id' ||
+    '/settings/integrations/app/:appId' => l10n.appsTitle,
     '/settings/secrets' => l10n.secrets,
     '/settings/domains' || '/settings/domains/:id' => l10n.settingsDomains,
     '/settings/domains/connect' => l10n.domainsConnectOwn,

@@ -585,7 +585,11 @@ class FakeBackend implements Backend {
     setupStatus: setupStatus,
     sortKey: 0,
     createdAt: createdAt ?? DateTime(2026),
-    lastMessage: id == botId ? lastMessage : null,
+    lastMessage: id == botId &&
+            !clearedBots.contains(id) &&
+            !(lastMessage != null && deletedConversations.contains(lastMessage!.conversationId))
+        ? lastMessage
+        : null,
   );
 
   /// Ada's last message, shown on the chats list.
@@ -6152,6 +6156,9 @@ class FakeBackend implements Backend {
     String? apiKey,
     String? integrationId,
     bool returnToApp = false,
+    bool addAnother = false,
+    String? reconnectAccountId,
+    String? label,
   }) async {
     connectCalls.add((appId, method, apiKey));
     if (method == 'managed') {
@@ -6273,7 +6280,13 @@ class FakeBackend implements Backend {
   ];
   final providerConnects = <String>[];
   @override
-  Future<String> connectProviderApp(String integrationId, String app, {bool returnToApp = false}) async {
+  Future<String> connectProviderApp(
+    String integrationId,
+    String app, {
+    bool returnToApp = false,
+    String? label,
+    String? reconnectAccountId,
+  }) async {
     providerConnects.add(app);
     return 'https://connect.example.com/$app';
   }
@@ -6288,6 +6301,133 @@ class FakeBackend implements Backend {
 
   /// More accounts the hub lists, with their own status (a managed sign-in adds a waiting one).
   final providerAccountList = <ProviderAccount>[];
+  AccountConnectStatus? nextAccountStatus;
+  final updatedAccounts = <String, ({String? label, bool? isDefault})>{};
+  final deletedAccounts = <String>[];
+  final accountBotUpdates = <String, List<String>>{};
+
+  @override
+  Future<AccountConnectStatus> integrationAccountStatus(
+    String integrationId,
+    String accountId,
+  ) async {
+    if (nextAccountStatus != null) return nextAccountStatus!;
+    final match = providerAccountList.where((a) => a.id == accountId).firstOrNull;
+    return AccountConnectStatus(
+      status: match?.status == ProviderAccountStatusEnum.connected
+          ? AccountConnectStatusStatusEnum.connected
+          : AccountConnectStatusStatusEnum.pending,
+      account: match != null
+          ? IntegrationAccount(
+              id: match.id ?? accountId,
+              integrationId: integrationId,
+              providerAccountId: match.providerAccountId ?? 'ca_$accountId',
+              toolkit: match.app,
+              label: match.label,
+              accountIdentifier: match.accountIdentifier,
+              accountKey: match.accountKey ?? 'account_1',
+              status: IntegrationAccountStatusEnum.connected,
+              isDefault: match.isDefault ?? true,
+              botIds: match.botIds,
+            )
+          : null,
+    );
+  }
+
+  @override
+  Future<IntegrationAccount> updateIntegrationAccount(
+    String integrationId,
+    String accountId, {
+    String? label,
+    bool? isDefault,
+  }) async {
+    updatedAccounts[accountId] = (label: label, isDefault: isDefault);
+    final idx = providerAccountList.indexWhere((a) => a.id == accountId);
+    final prev = idx >= 0 ? providerAccountList[idx] : null;
+    final nextLabel = label ?? prev?.label;
+    final nextDefault = isDefault ?? prev?.isDefault ?? false;
+    if (isDefault == true && prev != null) {
+      for (var i = 0; i < providerAccountList.length; i++) {
+        if (providerAccountList[i].app == prev.app && providerAccountList[i].id != accountId) {
+          providerAccountList[i] = providerAccountList[i].copyWith(isDefault: false);
+        }
+      }
+    }
+    if (idx >= 0) {
+      providerAccountList[idx] = providerAccountList[idx].copyWith(
+        label: nextLabel,
+        isDefault: nextDefault,
+      );
+    }
+    return IntegrationAccount(
+      id: accountId,
+      integrationId: integrationId,
+      providerAccountId: prev?.providerAccountId ?? 'ca_$accountId',
+      toolkit: prev?.app ?? 'gmail',
+      label: nextLabel,
+      accountIdentifier: prev?.accountIdentifier,
+      accountKey: prev?.accountKey ?? 'account_1',
+      status: IntegrationAccountStatusEnum.connected,
+      isDefault: nextDefault,
+      botIds: prev?.botIds ?? const [],
+    );
+  }
+
+  @override
+  Future<void> deleteIntegrationAccount(
+    String integrationId,
+    String accountId,
+  ) async {
+    deletedAccounts.add(accountId);
+    providerAccountList.removeWhere((a) => a.id == accountId);
+  }
+
+  @override
+  Future<List<String>> setIntegrationAccountBots(
+    String integrationId,
+    String accountId, {
+    List<String>? botIds,
+    String? botId,
+    bool? enabled,
+  }) async {
+    final idx = providerAccountList.indexWhere((a) => a.id == accountId);
+    final current = List<String>.from(idx >= 0 ? (providerAccountList[idx].botIds ?? const []) : const []);
+    final next = botIds != null
+        ? List<String>.from(botIds)
+        : (botId != null && enabled != null
+            ? (enabled ? ({...current, botId}.toList()) : current.where((b) => b != botId).toList())
+            : current);
+    accountBotUpdates[accountId] = next;
+    if (idx >= 0) {
+      providerAccountList[idx] = providerAccountList[idx].copyWith(botIds: next);
+    }
+    return next;
+  }
+
+  @override
+  Future<Integration> updateDirectIntegrationAccount(
+    String integrationId, {
+    String? accountLabel,
+    bool? isDefault,
+  }) async {
+    updatedAccounts[integrationId] = (label: accountLabel, isDefault: isDefault);
+    final idx = integrationList.indexWhere((i) => i.id == integrationId);
+    if (idx < 0) throw StateError('Integration not found: $integrationId');
+    final cur = integrationList[idx];
+    if (isDefault == true && cur.appId != null) {
+      for (var i = 0; i < integrationList.length; i++) {
+        if (integrationList[i].appId == cur.appId && integrationList[i].id != integrationId) {
+          integrationList[i] = integrationList[i].copyWith(isDefault: false);
+        }
+      }
+    }
+    final next = cur.copyWith(
+      accountLabel: accountLabel ?? cur.accountLabel,
+      isDefault: isDefault ?? cur.isDefault,
+    );
+    integrationList[idx] = next;
+    return next;
+  }
 
   @override
   Future<List<Secret>> secrets(String orgId) async => secretList;

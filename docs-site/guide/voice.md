@@ -247,6 +247,8 @@ word stops listening while you're on a call and starts again when the call ends.
 
 ## When a bot calls you
 
+<ReelEmbed id="c3" />
+
 A bot can ring you when something is worth interrupting you for and talking beats a message. Your
 device rings like a normal call, with the bot's name and the reason.
 

@@ -40,7 +40,13 @@ Color _sheetColor(ThemeData theme) => theme.bottomSheetTheme.modalBackgroundColo
 /// the glass sheet draws the surface and fills the screen. Elsewhere this draws the app's sheet
 /// surface (28px top corners) at [heightFactor] of the screen, as the bottom sheet did before.
 class TallSheet extends StatelessWidget {
-  const TallSheet({super.key, required this.heightFactor, required this.builder, this.contentPadsBottom = false});
+  const TallSheet({
+    super.key,
+    required this.heightFactor,
+    required this.builder,
+    this.contentPadsBottom = false,
+    this.customTopBar = false,
+  });
 
   final double heightFactor;
   final WidgetBuilder builder;
@@ -48,6 +54,10 @@ class TallSheet extends StatelessWidget {
   /// The content ends its own scroll view with BottomPadding (see showAdaptiveSheet), so the sheet
   /// adds no bottom SafeArea and the list runs under the home indicator.
   final bool contentPadsBottom;
+
+  /// When true, the caller draws its own integrated grab handle and close button so the sheet
+  /// doesn't stack a separate 48px chrome strip above a custom header (e.g. FilePreview).
+  final bool customTopBar;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +71,7 @@ class TallSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _TallSheetTopBar(),
+            if (!customTopBar) const _TallSheetTopBar(),
             Expanded(
               // The home-indicator inset is under the keyboard while it is open.
               child: SafeArea(

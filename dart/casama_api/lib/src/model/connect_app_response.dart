@@ -29,6 +29,8 @@ class ConnectAppResponse {
 
      this.flowId,
 
+     this.accountId,
+
      this.error,
   });
 
@@ -82,6 +84,18 @@ class ConnectAppResponse {
 
   @JsonKey(
     
+    name: r'account_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountId;
+
+
+
+  @JsonKey(
+    
     name: r'error',
     required: false,
     includeIfNull: false,
@@ -100,6 +114,7 @@ class ConnectAppResponse {
       other.integration == integration &&
       other.authorizeUrl == authorizeUrl &&
       other.flowId == flowId &&
+      other.accountId == accountId &&
       other.error == error;
 
     @override
@@ -108,6 +123,7 @@ class ConnectAppResponse {
         integration.hashCode +
         authorizeUrl.hashCode +
         flowId.hashCode +
+        accountId.hashCode +
         error.hashCode;
 
   factory ConnectAppResponse.fromJson(Map<String, dynamic> json) => _$ConnectAppResponseFromJson(json);

@@ -3817,6 +3817,358 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get adminModeForm => 'Form';
+
+  @override
+  String get adminModeJson => 'JSON';
+
+  @override
+  String get adminResetDefaults => 'Reset to defaults';
+
+  @override
+  String adminOverridesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count custom overrides',
+      one: '1 custom override',
+      zero: 'Using defaults',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminDefaultHint(String value) {
+    return 'Default: $value';
+  }
+
+  @override
+  String adminRangeHint(String min, String max) {
+    return '$min–$max';
+  }
+
+  @override
+  String adminInUseHint(String value) {
+    return 'In use: $value';
+  }
+
+  @override
+  String get adminFixJsonToSwitch =>
+      'Fix the JSON errors before switching to Form view.';
+
+  @override
+  String adminWholeNumberRange(int min, int max) {
+    return 'Enter a whole number from $min to $max.';
+  }
+
+  @override
+  String adminNumberRange(String min, String max) {
+    return 'Enter a number from $min to $max.';
+  }
+
+  @override
+  String get adminCallSilence => 'Silence hang-up (seconds)';
+
+  @override
+  String get adminCallSilenceHelp =>
+      'Hang up after this long with nobody speaking and no job running.';
+
+  @override
+  String get adminCallHeartbeat => 'Heartbeat interval (seconds)';
+
+  @override
+  String get adminCallHeartbeatHelp =>
+      'How often the app tells the server the call is still open.';
+
+  @override
+  String get adminCallAbandoned => 'Abandoned call timeout (seconds)';
+
+  @override
+  String get adminCallAbandonedHelp =>
+      'End a call if no heartbeat arrives for this long.';
+
+  @override
+  String get adminCallMaxMinutes => 'Max call length (minutes)';
+
+  @override
+  String get adminCallMaxMinutesHelp => 'Longest a live call may run.';
+
+  @override
+  String get adminCallWarning => 'End warning (seconds)';
+
+  @override
+  String get adminCallWarningHelp =>
+      'How early the bot warns before a time or balance limit.';
+
+  @override
+  String get adminCallRingCap => 'Bot rings per day';
+
+  @override
+  String get adminCallRingCapHelp =>
+      'Max times bots can ring a person in one day (0 turns ringing off).';
+
+  @override
+  String get adminCallRingCooldown => 'Ring cooldown (minutes)';
+
+  @override
+  String get adminCallRingCooldownHelp =>
+      'Wait time after ringing a person before a bot may ring again.';
+
+  @override
+  String get adminGuardPasswords => 'Password managers';
+
+  @override
+  String get adminGuardBanking => 'Banking & finance';
+
+  @override
+  String get adminGuardHealth => 'Health & medical';
+
+  @override
+  String get adminGuardGovernment => 'Government';
+
+  @override
+  String get adminGuardAddHostHint => 'Add host (e.g. bank.example)';
+
+  @override
+  String get adminGuardBadHost => 'Enter a hostname like bank.example.';
+
+  @override
+  String adminGuardBuiltInCount(int count) {
+    return 'Built-in sites ($count)';
+  }
+
+  @override
+  String get adminGuardNoAdded => 'No custom sites added.';
+
+  @override
+  String get adminDomainSales => 'Domain sales';
+
+  @override
+  String get adminDomainSalesHelp =>
+      'Which domain endings can be bought and how many a person can register per month.';
+
+  @override
+  String get adminDomainTlds => 'Allowed endings (TLDs)';
+
+  @override
+  String get adminDomainTldsHelp => 'Leave empty to use the server default.';
+
+  @override
+  String get adminDomainAddTldHint => 'Add ending (e.g. com or co.uk)';
+
+  @override
+  String get adminDomainBadTld => 'Enter a domain ending like com or co.uk.';
+
+  @override
+  String get adminDomainCapFirstMonth => 'First-month limit';
+
+  @override
+  String get adminDomainCapPerMonth => 'Monthly limit';
+
+  @override
+  String get adminEmailKind => 'Email';
+
+  @override
+  String get adminEmailLanguage => 'Language';
+
+  @override
+  String get adminEmailEnglishDefault => 'English (default)';
+
+  @override
+  String get adminEmailAddLanguage => 'Add language';
+
+  @override
+  String get adminEmailLanguageTagHint =>
+      'Language tag (e.g. es, pt-BR, zh-Hant)';
+
+  @override
+  String get adminEmailBadLanguage =>
+      'Enter a language tag other than \"en\" (e.g. de, pt-BR).';
+
+  @override
+  String get adminEmailSubject => 'Subject';
+
+  @override
+  String get adminEmailPreheader => 'Preview line';
+
+  @override
+  String get adminEmailTitle => 'Heading';
+
+  @override
+  String get adminEmailIntro => 'Paragraphs';
+
+  @override
+  String get adminEmailIntroHelp =>
+      'Separate paragraphs with a blank line (1 to 8 paragraphs).';
+
+  @override
+  String get adminEmailButton => 'Button label';
+
+  @override
+  String get adminEmailResetThis => 'Reset this email';
+
+  @override
+  String get adminMaintenanceMode => 'Maintenance mode';
+
+  @override
+  String get adminMaintenanceModeHelp =>
+      'Show a maintenance screen in all apps until turned off.';
+
+  @override
+  String get adminMaintenanceMessage => 'Maintenance message';
+
+  @override
+  String get adminAnnouncements => 'Announcements';
+
+  @override
+  String get adminAddAnnouncement => 'Add announcement';
+
+  @override
+  String get adminNoAnnouncements => 'No announcements.';
+
+  @override
+  String get adminAnnouncementTitle => 'Title';
+
+  @override
+  String get adminAnnouncementBody => 'Message';
+
+  @override
+  String get adminAnnouncementUrl => 'Link (optional, https://)';
+
+  @override
+  String get adminAnnouncementLevel => 'Style';
+
+  @override
+  String get adminAnnouncementInfo => 'Info';
+
+  @override
+  String get adminAnnouncementWarning => 'Warning';
+
+  @override
+  String get adminAnnouncementPlatforms => 'Platforms (leave empty for all)';
+
+  @override
+  String get adminAnnouncementStartsAt => 'Starts at (ISO, optional)';
+
+  @override
+  String get adminAnnouncementEndsAt => 'Ends at (ISO, optional)';
+
+  @override
+  String get adminMinVersions => 'Minimum versions & update links';
+
+  @override
+  String get adminMinVersionHint => 'Min version (x.y.z)';
+
+  @override
+  String get adminUpdateUrlHint => 'Update URL (https://...)';
+
+  @override
+  String get adminCrashReporter => 'Crash reporter';
+
+  @override
+  String get adminCrashReporterDefault => 'Default for all platforms';
+
+  @override
+  String get adminCrashReporterInherit => 'Build default';
+
+  @override
+  String get adminQuickReactions => 'Quick reactions';
+
+  @override
+  String get adminQuickReactionsAddHint => 'Add emoji';
+
+  @override
+  String get adminFeatureFlags => 'Feature switches';
+
+  @override
+  String get adminAddFlag => 'Add switch';
+
+  @override
+  String get adminFlagNameHint => 'Switch name (e.g. bot_email)';
+
+  @override
+  String get adminCustomLinks => 'Custom links';
+
+  @override
+  String get adminAddLink => 'Add link';
+
+  @override
+  String get adminChromePrompts => 'Extension prompts';
+
+  @override
+  String get adminAddPrompt => 'Add prompt';
+
+  @override
+  String get adminCostVoice => 'Voice (USD)';
+
+  @override
+  String get adminCostGeminiLive => 'Gemini Live (USD / 1M tokens)';
+
+  @override
+  String get adminCostMedia => 'Media (USD)';
+
+  @override
+  String get adminCostComputers => 'Computers (USD / hour)';
+
+  @override
+  String get adminCostAddProvider => 'Add provider';
+
+  @override
+  String get adminCostCpuHour => 'vCPU / hour';
+
+  @override
+  String get adminCostGbHour => 'GiB / hour';
+
+  @override
+  String get adminCatalogProviderModels => 'Provider models';
+
+  @override
+  String get adminCatalogDefaultModel => 'Default';
+
+  @override
+  String get adminCatalogSmallModel => 'Small';
+
+  @override
+  String get adminCatalogTestModel => 'Test';
+
+  @override
+  String get adminCatalogFeatured => 'Featured models';
+
+  @override
+  String get adminCatalogAddFeatured => 'Add featured model';
+
+  @override
+  String get adminCatalogImagePrices => 'Image prices (USD / image)';
+
+  @override
+  String get adminCatalogAddImagePrice => 'Add image price';
+
+  @override
+  String get adminCatalogPriceRules => 'Model price rules';
+
+  @override
+  String get adminCatalogAddPriceRule => 'Add price rule';
+
+  @override
+  String get adminCatalogNoPriceRules =>
+      'No custom price rules. Built-in pricing is used.';
+
+  @override
+  String get adminCatalogRuleIdOrPattern => 'Model ID or regex pattern';
+
+  @override
+  String get adminCatalogInputPrice => 'Input USD / 1M';
+
+  @override
+  String get adminCatalogOutputPrice => 'Output USD / 1M';
+
+  @override
+  String get adminCatalogProviderIdHint => 'Provider ID (e.g. openrouter)';
+
+  @override
+  String get adminCatalogAddProvider => 'Add provider';
+
+  @override
   String get adminNoPlans => 'No plans yet.';
 
   @override
@@ -30510,4 +30862,107 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get previewExitFullScreen => 'Exit full screen (Esc)';
+
+  @override
+  String approvalAccountLabel(String account) {
+    return 'Account: $account';
+  }
+
+  @override
+  String get accountsSectionTitle => 'Accounts';
+
+  @override
+  String get botsWithAccessTitle => 'Bots with access';
+
+  @override
+  String get accountDefaultBadge => 'Default';
+
+  @override
+  String get accountRenameAction => 'Rename';
+
+  @override
+  String get accountSetDefaultAction => 'Set as default';
+
+  @override
+  String get accountRenameTitle => 'Rename account';
+
+  @override
+  String get accountLabelField => 'Account label';
+
+  @override
+  String get accountLabelOptionalField => 'Account label (optional)';
+
+  @override
+  String get accountLabelHint => 'e.g. Work, Personal, Team';
+
+  @override
+  String addAnotherAppAccount(String app) {
+    return 'Add another $app account';
+  }
+
+  @override
+  String disconnectAccountTitle(String name) {
+    return 'Disconnect $name?';
+  }
+
+  @override
+  String disconnectAccountBody(String sharedNote, String otherNote) {
+    return 'Bots will lose access to this account.$sharedNote$otherNote';
+  }
+
+  @override
+  String disconnectAllAccountsTitle(int count, String app) {
+    return 'Disconnect all $count $app accounts?';
+  }
+
+  @override
+  String disconnectAllAccountsBody(String app) {
+    return 'Bots will lose access to every connected $app account.';
+  }
+
+  @override
+  String disconnectAllAccountsButton(int count) {
+    return 'Disconnect all $count accounts';
+  }
+
+  @override
+  String get noConnectedAccountsForApp => 'No connected accounts for this app.';
+
+  @override
+  String accountsSharedWithNote(String apps) {
+    return 'Accounts here are shared with $apps.';
+  }
+
+  @override
+  String botAccountAccessHelp(String app, String bot) {
+    return 'Choose which $app accounts $bot can use.';
+  }
+
+  @override
+  String allAppAccountsToggle(String app) {
+    return 'All $app accounts';
+  }
+
+  @override
+  String accountIdentityConnected(String identity) {
+    return '$identity connected';
+  }
+
+  @override
+  String accountAlreadyConnectedMessage(String app) {
+    return '$app account is already connected.';
+  }
+
+  @override
+  String get tryDifferentAccount => 'Try a different account';
+
+  @override
+  String connectedCountBadge(int count) {
+    return '$count connected';
+  }
+
+  @override
+  String moreAccountsCount(int count) {
+    return '+$count more';
+  }
 }

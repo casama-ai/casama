@@ -53,6 +53,7 @@ import '../features/home/home_shell.dart';
 import '../features/inbox/accept_suggestion_screen.dart';
 import '../features/island/stop_run_screen.dart';
 import '../features/inbox/inbox_screen.dart';
+import '../features/integrations/app_detail_screen.dart';
 import '../features/integrations/integration_detail_screen.dart';
 import '../features/integrations/integrations_screen.dart';
 import '../features/routines/routines_screen.dart';
@@ -1023,11 +1024,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 pageBuilder: _page((_, _) => const IntegrationsScreen()),
                 routes: [
                   GoRoute(
+                    path: 'app/:appId',
+                    pageBuilder: _page(
+                      (_, s) => AppDetailScreen(
+                        appKey: s.pathParameters['appId']!,
+                      ),
+                    ),
+                  ),
+                  GoRoute(
                     path: ':id',
                     pageBuilder: _page(
-                      (_, s) => IntegrationDetailScreen(
-                        integrationId: s.pathParameters['id']!,
-                      ),
+                      (_, s) => s.uri.queryParameters['toolkit'] != null
+                          ? AppDetailScreen(
+                              appKey: '${s.pathParameters['id']!}:${s.uri.queryParameters['toolkit']!}',
+                              hubId: s.pathParameters['id']!,
+                              toolkit: s.uri.queryParameters['toolkit']!,
+                            )
+                          : IntegrationDetailScreen(
+                              integrationId: s.pathParameters['id']!,
+                            ),
                     ),
                   ),
                 ],
