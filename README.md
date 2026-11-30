@@ -55,7 +55,7 @@
 </table>
 
 <p align="center">
-  <a href="https://casama.ai/features">Watch all 21 short demos on casama.ai/features →</a>
+  <a href="https://casama.ai/features">Watch all 24 short demos on casama.ai/features →</a>
 </p>
 
 ---

@@ -8,6 +8,8 @@ This is a Casama Cloud service. Nothing to set up: no account, no DNS, no webhoo
 servers keep the [bring-your-own email chat app](/guide/chat-apps), where the address lives on
 your own domain.)
 
+<ReelEmbed id="b8" />
+
 ## Claim an address
 
 Open the bot, then **Bot profile** → **Email address**, and pick a name. Or just ask the bot to
@@ -59,7 +61,7 @@ Deleting the bot retires its address the same way.
 
 ## Routines on mail
 
-<ReelEmbed id="b1" />
+<ReelEmbed id="b8b" />
 
 A routine with a **Messages** trigger can watch the address: file receipts mailed to
 `ada+receipts@example.com`, or send you one digest of the week's newsletters. The `+tag` part is
@@ -78,6 +80,8 @@ can lift the pause from Admin. Someone who answers "stop" or "unsubscribe" gets 
 from that address.
 
 ## Signing up for services
+
+<ReelEmbed id="b8c" />
 
 A bot can sign up for things with its own address and read the verification code itself: ask it
 to, approve the sign-up, and it calls out when the code arrives. Never use a bot's address as the
