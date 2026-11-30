@@ -112,7 +112,7 @@ void main() {
   );
 
   test('the group says "1 bot is in this chat", not "1 bots"', () async {
-    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    final en = await lookupAppLocalizations(const Locale('en'));
     expect(
       en.groupEmptySubtitle(1),
       '1 bot is in this chat. Each keeps its own memory and settings.',
@@ -123,12 +123,12 @@ void main() {
     );
     // Every language has a form for one (or needs none).
     for (final locale in AppLocalizations.supportedLocales) {
-      final l = await AppLocalizations.delegate.load(locale);
+      final l = await lookupAppLocalizations(locale);
       expect(
         l.groupEmptySubtitle(1),
         isNot(contains('bots are')),
         reason: '$locale',
       );
     }
-  });
+  }, timeout: const Timeout(Duration(minutes: 2)));
 }

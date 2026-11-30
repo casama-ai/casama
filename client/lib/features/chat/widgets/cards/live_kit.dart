@@ -14,6 +14,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/analytics.dart';
+import '../../../../core/background_tickers.dart';
 import '../../../../core/haptics.dart';
 import '../../../../core/link_browser.dart';
 import '../../../../core/providers.dart';
@@ -272,7 +273,10 @@ class LiveCardHostState extends ConsumerState<LiveCardHost> with WidgetsBindingO
             _timer?.cancel();
             return;
           }
-          if (_life == AppLifecycleState.resumed && _due && !refreshing) refresh();
+          // Nothing polls or redraws while nobody can see it: the app is in the background, or
+          // the desktop window is closed, hidden or minimised (D-644).
+          if (_life != AppLifecycleState.resumed || !desktopWindowShown.value) return;
+          if (_due && !refreshing) refresh();
           // The footer's "2 min ago" moves on.
           setState(() => _version++);
         });

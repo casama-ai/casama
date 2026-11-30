@@ -15,3 +15,4 @@ test/mascot_lottie_test.dart # Lottie asset/animation state
 test/navigation_test.dart # isolate-global layout/platform state
 test/painted_cover_test.dart # isolate-global reduce-motion/ticker state
 test/route_title_test.dart # isolate-global browser title state
+test/idle_frames_test.dart # runs the whole app with looping art on for minutes of fake time; too heavy to share a shard

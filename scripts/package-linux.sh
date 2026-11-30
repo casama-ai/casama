@@ -13,7 +13,9 @@ if (( ${#CASAMA_FLUTTER_DEFINES[@]} )); then
 fi
 flutter build linux --release --dart-define=CASAMA_API_URL="${CASAMA_API_URL:-https://api.casama.ai}" ${defines[@]+"${defines[@]}"}
 case "$(uname -m)" in aarch64|arm64) arch=arm64 ;; *) arch=x64 ;; esac
-cp ../packaging/linux/README.txt "build/linux/$arch/release/bundle/README.txt"
+if [ -f ../packaging/linux/README.txt ]; then
+  cp ../packaging/linux/README.txt "build/linux/$arch/release/bundle/README.txt"
+fi
 mkdir -p ../dist
 tar -C "build/linux/$arch/release" -czf "../dist/casama-$version-linux-$arch.tar.gz" bundle
 echo "../dist/casama-$version-linux-$arch.tar.gz"
