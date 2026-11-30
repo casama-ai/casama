@@ -1,1 +1,1 @@
-Colegas de IA com computadores próprios. Eles fazem o trabalho, lembram como você gosta das coisas e perguntam antes de pagar, enviar ou apagar algo.
+Agente e assistente de IA com computador próprio. Ele faz tarefas reais, lembra como você gosta das coisas e pergunta antes de pagar, enviar ou apagar algo.

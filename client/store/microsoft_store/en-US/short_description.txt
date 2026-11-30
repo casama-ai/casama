@@ -1,1 +1,1 @@
-AI teammates with computers of their own. They do the work, remember how you like things done, and ask before they pay, send or delete anything.
+AI agent and assistant with a computer of its own. It does real tasks, remembers how you like things done, and asks before it pays, sends or deletes anything.

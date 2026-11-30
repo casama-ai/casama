@@ -1,1 +1,1 @@
-Kendi bilgisayarları olan yapay zeka ekip arkadaşları. İşi yaparlar, işleri nasıl istediğinizi hatırlarlar; bir şey ödemeden, göndermeden veya silmeden önce size sorarlar.
+Kendi bilgisayarı olan yapay zeka ajanı ve asistanı. Gerçek görevleri yapar, işleri nasıl istediğinizi hatırlar; bir şey ödemeden, göndermeden veya silmeden önce size sorar.

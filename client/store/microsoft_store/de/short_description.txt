@@ -1,1 +1,1 @@
-KI-Teamkollegen mit eigenen Computern. Sie erledigen die Arbeit, merken sich deine Vorlieben und fragen, bevor sie zahlen, senden oder löschen.
+KI-Agent und KI-Assistent mit eigenem Computer. Er erledigt echte Aufgaben, merkt sich deine Vorlieben und fragt, bevor er etwas zahlt, sendet oder löscht.
