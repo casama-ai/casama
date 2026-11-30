@@ -53,10 +53,13 @@ class AttachmentView extends ConsumerWidget {
     final path = a.isChatMedia
         ? a.path
         : (computerPathFromLink(a.path) ?? a.path);
-    final canLoad = a.isChatMedia || computerId != null;
+    final kind = attachmentKind(a);
+    final canLoad =
+        a.isChatMedia ||
+        computerId != null ||
+        (kind == MediaKind.audio && a.creationId != null);
     void open() =>
         openChatFile(context, path, name: a.isChatMedia ? a.name : null);
-    final kind = attachmentKind(a);
     if (canLoad) {
       switch (kind) {
         case MediaKind.image || MediaKind.gif || MediaKind.svg:

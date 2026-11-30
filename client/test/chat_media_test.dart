@@ -181,6 +181,27 @@ void main() {
     },
   );
 
+  testWidgets('audio creation renders ChatAudio even without a computer', (tester) async {
+    await tester.pumpWidget(
+      harness(
+        FakeBackend(),
+        Scaffold(
+          body: AttachmentView(
+            attachment: AttachmentRef(
+              path: 'bots/casama/rock/song.mp3',
+              name: 'song.mp3',
+              mimeType: 'audio/mpeg',
+              size: 961768,
+              creationId: 'f80c8dc2-ec53-4fbc-91ed-de891b772c2e',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(ChatAudio), findsOneWidget);
+  });
+
   testWidgets('a reply that is only media shows the media', (tester) async {
     await tester.pumpWidget(
       harness(

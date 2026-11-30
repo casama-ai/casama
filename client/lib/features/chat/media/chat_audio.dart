@@ -67,11 +67,22 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
 
   Future<AudioPlayer> _load() async {
     final backend = ref.read(backendProvider);
-    final player = AudioPlayer();
+    // Android's ExoPlayer sends Authorization headers natively; skipping just_audio's loopback
+    // proxy avoids cleartext/proxy overhead on Android while keeping it for Apple platforms.
+    final player = AudioPlayer(
+      useProxyForRequestHeaders:
+          kIsWeb || defaultTargetPlatform != TargetPlatform.android,
+    );
     final id = _a.mediaId;
+    final creationId = _a.creationId;
     if (id != null) {
       await player.setUrl(
         backend.chatMediaUrl(id),
+        headers: backend.authHeaders,
+      );
+    } else if (creationId != null) {
+      await player.setUrl(
+        backend.creationContentUrl(creationId),
         headers: backend.authHeaders,
       );
     } else {

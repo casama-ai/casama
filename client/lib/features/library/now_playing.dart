@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -26,7 +27,10 @@ abstract class MiniAudio {
 }
 
 class _JustAudio implements MiniAudio {
-  final _player = AudioPlayer();
+  final _player = AudioPlayer(
+    useProxyForRequestHeaders:
+        kIsWeb || defaultTargetPlatform != TargetPlatform.android,
+  );
 
   @override
   Future<void> load(Uri url, Map<String, String> headers) =>

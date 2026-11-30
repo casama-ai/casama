@@ -31,7 +31,8 @@
         android:localeConfig="@xml/locales_config"
         android:label="Casama"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:networkSecurityConfig="@xml/network_security_config">
         <!-- mobile_scanner uses ML Kit from Play services (gradle.properties); fetch the barcode
              model at install so the first scan doesn't wait for a download. -->
         <meta-data
