@@ -1,6 +1,7 @@
 # Casama MCP server
 
 [![casama-ai/casama MCP server](https://glama.ai/mcp/servers/casama-ai/casama/badges/score.svg)](https://glama.ai/mcp/servers/casama-ai/casama)
+[![Casama MCP connector](https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg)](https://glama.ai/mcp/connectors/ai.casama/casama)
 
 Two things for AI coding tools, over the Model Context Protocol:
 
