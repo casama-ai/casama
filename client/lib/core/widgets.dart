@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
@@ -146,6 +147,14 @@ void _captureUnexpected(Object error, StackTrace? stackTrace) {
   }
 }
 
+/// Sanitizes a non-PII code or exception class name to a short snake_case analytics token.
+String _safeErrorToken(String raw) {
+  final spaced = raw.replaceAllMapped(RegExp(r'([a-z0-9])([A-Z])'), (m) => '${m[1]}_${m[2]}');
+  final cleaned = spaced.toLowerCase().replaceAll(RegExp(r'[^a-z0-9_]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
+  if (cleaned.isEmpty) return 'unknown';
+  return cleaned.length > 48 ? cleaned.substring(0, 48) : cleaned;
+}
+
 /// The usage-data side of an error the person saw (the `app_error_shown` event).
 void _reportShown(Object error) {
   if (error is DioException) {
@@ -159,11 +168,24 @@ void _reportShown(Object error) {
                 : status >= 500
                     ? 'server'
                     : 'unknown';
-    Analytics.errorShown(code: problemOf(error)?.code, status: status, kind: kind);
+    final code = problemOf(error)?.code ?? (status == null ? _safeErrorToken(error.type.name) : null);
+    Analytics.errorShown(code: code, status: status, kind: kind);
   } else if (error is sb.AuthException) {
     Analytics.errorShown(code: error.code, status: null, kind: 'auth');
+  } else if (error is TimeoutException) {
+    Analytics.errorShown(code: 'timeout', status: null, kind: 'network');
+  } else if (error is PlatformException) {
+    Analytics.errorShown(code: _safeErrorToken('platform_${error.code}'), status: null, kind: 'unknown');
+  } else if (error is String) {
+    Analytics.errorShown(code: 'message_error', status: null, kind: 'unknown');
   } else {
-    Analytics.errorShown(kind: 'unknown');
+    final typeName = error.runtimeType.toString();
+    final isSocket = typeName == 'SocketException' || typeName == 'HttpException';
+    Analytics.errorShown(
+      code: _safeErrorToken(typeName),
+      status: null,
+      kind: isSocket ? 'network' : 'unknown',
+    );
   }
 }
 

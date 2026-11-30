@@ -504,11 +504,24 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
   }
 
   Future<void> _wake() async {
-    final started = await _run(
-      'start',
-      () => ref.read(backendProvider).startComputer(widget.computer.id),
-    );
-    if (started != null && mounted) setState(() => _watchLive = true);
+    setState(() => _action = 'start');
+    var waking = false;
+    try {
+      await ref.read(backendProvider).startComputer(widget.computer.id);
+      waking = true;
+    } catch (e) {
+      if (problemOf(e)?.code == 'starting') {
+        waking = true;
+      } else if (mounted) {
+        showError(context, e);
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _action = null;
+      if (waking) _watchLive = true;
+    });
+    _refresh();
   }
 
   /// Switches the computer between the desktop and browser-only right on its Screen tab, both
@@ -1496,13 +1509,20 @@ class _InlineLiveState extends ConsumerState<_InlineLive> {
 
   Future<void> _wake() async {
     setState(() => _waking = true);
-    final started = await runGuarded(
-      context,
-      () => ref.read(backendProvider).startComputer(widget.computer.id),
-    );
+    var waking = false;
+    try {
+      await ref.read(backendProvider).startComputer(widget.computer.id);
+      waking = true;
+    } catch (e) {
+      if (problemOf(e)?.code == 'starting') {
+        waking = true;
+      } else if (mounted) {
+        showError(context, e);
+      }
+    }
     if (!mounted) return;
     setState(() => _waking = false);
-    if (started != null) widget.onWatch();
+    if (waking) widget.onWatch();
     ref.invalidate(computersProvider);
   }
 
