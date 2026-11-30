@@ -2856,8 +2856,50 @@
     {
       "name": "group_chat_from_mention",
       "by": ["client"],
-      "description": "Someone opened or started a group chat by picking another bot from a direct chat @ menu.",
+      "description": "Someone opened or started a group chat with the bots a direct chat's message @mentioned, after Send asked (D-642).",
       "properties": {},
+      "funnels": []
+    },
+    {
+      "name": "group_mention_offered",
+      "by": ["client"],
+      "description": "Send in a direct chat found other bots @mentioned and asked whether to start a group chat with them (D-642). bots: how many were named.",
+      "properties": {
+        "bots": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "group_mention_choice",
+      "by": ["client"],
+      "description": "The answer to group_mention_offered: group (went to a group chat), here (sent in the direct chat) or dismissed (closed the sheet; nothing sent, the draft stays).",
+      "properties": {
+        "choice": {
+          "type": "string",
+          "values": ["group", "here", "dismissed"]
+        },
+        "bots": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "in_app_alert_stale",
+      "by": ["client"],
+      "description": "The in-app banner dropped an approval alert because the approval was already decided. reason: decided_before_shown (never drawn; its notice arrived after the decision) or decided_while_shown (answered elsewhere while it showed).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["approval_request", "approval"]
+        },
+        "reason": {
+          "type": "string",
+          "values": ["decided_before_shown", "decided_while_shown"]
+        }
+      },
       "funnels": []
     },
     {

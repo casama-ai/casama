@@ -107,6 +107,44 @@ void main() {
     expect(find.text('chat b1 c1'), findsOneWidget);
   });
 
+  // The customer's build 117 round (Windows): "needs your approval" popped up after Allow.
+  testWidgets('an approval already decided when its notice arrives shows no banner', (tester) async {
+    await setSize(tester, const Size(1000, 800));
+    final backend = FakeBackend()..decisions['appr1'] = 'approved';
+    await tester.pumpWidget(_app(backend));
+    await tester.pumpAndSettle();
+    backend.notificationsController.add(
+      _n('n7', 'approval_request', link: '/approvals/appr1', botId: botId),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('inAppAlert')), findsNothing);
+  });
+
+  testWidgets('a pending approval shows, and goes once it is decided elsewhere', (tester) async {
+    await setSize(tester, const Size(1000, 800));
+    final backend = FakeBackend();
+    await tester.pumpWidget(_app(backend));
+    await tester.pumpAndSettle();
+    backend.notificationsController.add(
+      _n('n8', 'approval_request', link: '/approvals/appr1', botId: botId),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('inAppAlert')), findsOneWidget);
+    // Allowed from the chat card (or another device): the pending list reloads without it.
+    await backend.decideApproval('appr1', approve: true);
+    final container = ProviderScope.containerOf(tester.element(find.byKey(const Key('inAppAlert'))));
+    container.invalidate(approvalsProvider);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('inAppAlert')), findsNothing);
+    expect(container.read(inAppAlertProvider), isNull);
+  });
+
+  test('alertApprovalId reads the approval from the link, for approvals only', () {
+    expect(alertApprovalId(_n('a', 'approval_request', link: '/approvals/x1')), 'x1');
+    expect(alertApprovalId(_n('b', 'takeover', link: '/approvals/x1')), isNull);
+    expect(alertApprovalId(_n('c', 'approval_request', link: '/bots/b/chat')), isNull);
+  });
+
   testWidgets('it hides itself, can be dismissed, and skips plain updates', (
     tester,
   ) async {

@@ -8895,6 +8895,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get newGroupChat => '새 그룹 채팅';
 
   @override
+  String groupFromMentionTitle(String names) {
+    return 'Start a group chat with $names?';
+  }
+
+  @override
+  String groupFromMentionBody(String bot, String names) {
+    return 'This chat is just with $bot, so $names won\'t read it here. A group chat has you, $bot and $names, and this message goes there.';
+  }
+
+  @override
+  String get groupFromMentionStart => 'Start group chat';
+
+  @override
+  String get groupFromMentionSendHere => 'Send here';
+
+  @override
   String get groupChats => '그룹 채팅';
 
   @override

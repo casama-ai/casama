@@ -60,6 +60,7 @@ import '../home/home_shell.dart';
 import '../library/made_here.dart' show MadeHereButton, madeHereProvider, showMadeHereSheet, sidePanelMadeHereProvider;
 import '../../core/dropped_files.dart';
 import '../../ui/shell_layout.dart';
+import '../../ui/labeled_icon_button.dart';
 import '../projects/make_project.dart';
 import 'chat_controller.dart';
 import 'chat_detail.dart';
@@ -921,6 +922,50 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _focus.requestFocus();
   }
 
+  /// When [message] @mentions other bots, asks whether to start a group chat with them. Returns true
+  /// when the message was dealt with here (taken to the group, or the sheet was dismissed and the
+  /// draft stays), false to send it in this chat.
+  Future<bool> _groupFromMention(String message) async {
+    final picked = {for (final a in _mentions.pickedApps) a.label.toLowerCase()};
+    final others = [
+      for (final b in ref.read(botsProvider).value ?? const <Bot>[])
+        if (b.id != widget.botId && b.archivedAt == null && !picked.contains(b.name.toLowerCase())) b,
+    ];
+    final named = mentionedOtherBots(others, message);
+    if (named.isEmpty) return false;
+    final l10n = context.l10n;
+    final bot = ref.read(botProvider(widget.botId))?.name ?? '';
+    final names = named.map((b) => b.name).join(', ');
+    Analytics.log('group_mention_offered', {'bots': named.length});
+    final choice = await showAdaptiveSheet<String>(
+      context: context,
+      dialogMaxWidth: 460,
+      builder: (c) => FormSheet(
+        key: const Key('groupFromMention'),
+        icon: LucideIcons.usersRound,
+        title: l10n.groupFromMentionTitle(names),
+        subtitle: l10n.groupFromMentionBody(bot, names),
+        submitLabel: l10n.groupFromMentionStart,
+        submitKey: const Key('groupFromMentionStart'),
+        cancelLabel: l10n.groupFromMentionSendHere,
+        onCancel: () => Navigator.pop(c, 'here'),
+        onSubmit: () => Navigator.pop(c, 'group'),
+        children: const [],
+      ),
+    );
+    Analytics.log('group_mention_choice', {'choice': choice ?? 'dismissed', 'bots': named.length});
+    if (!mounted) return true;
+    if (choice == 'here') return false;
+    if (choice != 'group') return true;
+    // Files waiting in the box stay in this chat's box; the words go to the group's.
+    final opened = await openGroupWithBots(context, ref, botId: widget.botId, others: named, draft: message.trim());
+    if (opened && mounted) {
+      _mentions.clearPickedApps();
+      _input.clear();
+    }
+    return true;
+  }
+
   void _jumpToLatest() {
     if (!_scroll.hasClients) return;
     _scroll.animateTo(0, duration: AppMotion.of(context, const Duration(milliseconds: 380)), curve: AppMotion.curve);
@@ -928,6 +973,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   Future<void> _send([String? text]) async {
     final message = text ?? _input.text;
+    // Naming another bot in a direct chat changes nothing until here: Send asks whether to take the
+    // message to a group chat with both, or send it here (build 117 leftovers, D-642).
+    if (text == null && !widget.group && await _groupFromMention(message)) return;
+    if (!mounted) return;
     // A file that failed to upload never drops out silently: the message stays in the box with the
     // failed chip, and goes only when the person picks Send without it (or retries the file).
     final failed = text == null ? [for (final p in _pending) if (p.failed) p] : const <_Pending>[];
@@ -2953,11 +3002,13 @@ class _AttachButton extends StatelessWidget {
           item(const Key('attachScan'), LucideIcons.scanLine, l10n.attachScan, onScan!),
         item(const Key('attachFiles'), LucideIcons.paperclip, l10n.attachFiles, onFiles),
       ],
-      builder: (context, controller, _) => IconButton(
+      builder: (context, controller, _) => LabeledIconButton(
         key: const Key('attachButton'),
-        tooltip: l10n.attach,
+        label: l10n.attach,
         onPressed: () => controller.isOpen ? controller.close() : controller.open(),
-        icon: Icon(LucideIcons.plus, size: 24, color: context.colorScheme.onSurfaceVariant),
+        icon: LucideIcons.plus,
+        iconSize: 24,
+        iconColor: context.colorScheme.onSurfaceVariant,
         style: IconButton.styleFrom(fixedSize: const Size.square(40), minimumSize: const Size.square(40), padding: EdgeInsets.zero),
       ),
     );
@@ -3548,11 +3599,13 @@ class _ConversationsSheet extends ConsumerWidget {
                                     child: Text(l10n.deleteChat, style: TextStyle(color: scheme.error)),
                                   ),
                                 ],
-                                builder: (context, controller, _) => IconButton(
+                                builder: (context, controller, _) => LabeledIconButton(
                                   key: Key('topicMenu-${c.id}'),
-                                  tooltip: l10n.moreActions,
+                                  label: l10n.moreActions,
                                   visualDensity: VisualDensity.compact,
-                                  icon: Icon(LucideIcons.ellipsis, size: 18, color: scheme.onSurfaceVariant),
+                                  icon: LucideIcons.ellipsis,
+                                  iconSize: 18,
+                                  iconColor: scheme.onSurfaceVariant,
                                   onPressed: () => controller.isOpen ? controller.close() : controller.open(),
                                 ),
                               ),
@@ -3751,25 +3804,28 @@ class _FindBarState extends ConsumerState<_FindBar> {
                       key: const Key('findCount'),
                       style: context.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular),
                     ),
-                  IconButton(
+                  LabeledIconButton(
                     key: const Key('findOlder'),
-                    tooltip: l10n.findPrevious,
+                    label: l10n.findPrevious,
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(LucideIcons.chevronUp, size: 18),
+                    icon: LucideIcons.chevronUp,
+                    iconSize: 18,
                     onPressed: matches.length < 2 ? null : () => _go(_index + 1),
                   ),
-                  IconButton(
+                  LabeledIconButton(
                     key: const Key('findNewer'),
-                    tooltip: l10n.findNext,
+                    label: l10n.findNext,
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(LucideIcons.chevronDown, size: 18),
+                    icon: LucideIcons.chevronDown,
+                    iconSize: 18,
                     onPressed: matches.length < 2 ? null : () => _go(_index - 1),
                   ),
-                  IconButton(
+                  LabeledIconButton(
                     key: const Key('closeFind'),
-                    tooltip: l10n.closeFind,
+                    label: l10n.closeFind,
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(LucideIcons.x, size: 18),
+                    icon: LucideIcons.x,
+                    iconSize: 18,
                     onPressed: widget.onClose,
                   ),
                 ],

@@ -89,7 +89,9 @@ void main() {
     expect(find.byKey(const Key('mention-connect-cloudflare')), findsNothing);
   });
 
-  testWidgets('a direct chat lists your other bots; picking one starts a group chat with both, once', (
+  // The customer's build 117 round: typing "@Shopping" in a direct chat turned it into a group
+  // before anything was sent. Picking a bot only names it in the draft (D-642).
+  testWidgets('a direct chat lists your other bots; picking one only names it in the draft', (
     tester,
   ) async {
     final backend = FakeBackend();
@@ -114,25 +116,75 @@ void main() {
     await tester.pumpAndSettle();
     input.text = 'ask @be';
     await tester.pumpAndSettle();
-    final list = find.byKey(const Key('mentionPicker'));
-    expect(find.descendant(of: list, matching: find.text('Start a group chat')), findsOneWidget);
     // The chat's own bot is never offered, and a direct chat has no @everyone.
     expect(find.byKey(const Key('mention-group-$botId')), findsNothing);
     expect(find.byKey(const Key('mention-everyone')), findsNothing);
     await tester.tap(find.byKey(const Key('mention-group-bot-b')));
     await tester.pumpAndSettle();
+    expect(input.text, 'ask @Bea ');
+    expect(backend.groups, isEmpty);
+  });
+
+  testWidgets('Send with another bot named asks first: dismiss keeps the draft, Send Here sends here', (
+    tester,
+  ) async {
+    final backend = FakeBackend();
+    backend.extraBots.add(backend.bot(id: 'bot-b', name: 'Bea'));
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId)));
+    await tester.pumpAndSettle();
+    final sentBefore = backend.sent.length;
+
+    await tester.enterText(find.byKey(const Key('messageInput')), 'ask @Bea about prices');
+    await tester.pumpAndSettle();
+    expect(backend.groups, isEmpty);
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('groupFromMention')), findsOneWidget);
+    // Closed without a choice: nothing sent, nothing made, the words stay.
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('groupFromMention')), findsNothing);
+    expect(backend.sent.length, sentBefore);
+    expect(backend.groups, isEmpty);
+    expect(find.text('ask @Bea about prices'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send here'));
+    // The reply's working shimmer never settles.
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(backend.sent.last, 'ask @Bea about prices');
+    expect(backend.groups, isEmpty);
+  });
+
+  testWidgets('Start Group Chat on Send makes the group with both bots and sends nothing here', (tester) async {
+    final backend = FakeBackend();
+    backend.extraBots.add(backend.bot(id: 'bot-b', name: 'Bea'));
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId)));
+    await tester.pumpAndSettle();
+    final sentBefore = backend.sent.length;
+    await tester.enterText(find.byKey(const Key('messageInput')), '@Bea compare these');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('groupFromMentionStart')));
+    await tester.pumpAndSettle();
     expect(backend.groups.map((g) => g.botIds), [
       [botId, 'bot-b'],
     ]);
-    // The draft left with the group chat.
-    expect(input.text, isEmpty);
+    expect(backend.sent.length, sentBefore);
+  });
 
-    // Naming the same bot again opens that group chat; it doesn't make a second one.
-    input.text = '@Bea';
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('mention-group-bot-b')));
-    await tester.pumpAndSettle();
-    expect(backend.groups, hasLength(1));
+  test('mentionedOtherBots finds whole names after @, longest first', () {
+    final backend = FakeBackend();
+    final bea = backend.bot(id: 'b', name: 'Bea');
+    final shop = backend.bot(id: 's', name: 'Shopping');
+    final shopUk = backend.bot(id: 'u', name: 'Shopping UK');
+    expect(mentionedOtherBots([bea, shop, shopUk], 'hi @Shopping UK').map((b) => b.id), ['u', 's']);
+    expect(mentionedOtherBots([bea], 'email bea@example.com'), isEmpty);
+    expect(mentionedOtherBots([bea], '@Beatrice'), isEmpty);
   });
 
   testWidgets('a list that is already long gets no popular apps added', (tester) async {

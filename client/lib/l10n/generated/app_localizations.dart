@@ -14386,6 +14386,30 @@ abstract class AppLocalizations {
   /// **'New group chat'**
   String get newGroupChat;
 
+  /// Asked on Send in a direct chat whose message @mentions other bots.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a group chat with {names}?'**
+  String groupFromMentionTitle(String names);
+
+  /// No description provided for @groupFromMentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is just with {bot}, so {names} won\'t read it here. A group chat has you, {bot} and {names}, and this message goes there.'**
+  String groupFromMentionBody(String bot, String names);
+
+  /// No description provided for @groupFromMentionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start group chat'**
+  String get groupFromMentionStart;
+
+  /// No description provided for @groupFromMentionSendHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Send here'**
+  String get groupFromMentionSendHere;
+
   /// No description provided for @groupChats.
   ///
   /// In en, this message translates to:

@@ -71,7 +71,9 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(live.session?.mode, StreamMode.control);
-    expect(find.textContaining('Bot in control'), findsOneWidget);
+    // No bot run drives the screen: nobody is in control, and no nameless "Bot in control".
+    expect(find.text('Watching'), findsOneWidget);
+    expect(find.textContaining('Bot in control'), findsNothing);
 
     await tester.tap(find.byKey(const Key('takeControl')));
     await tester.pump();
@@ -347,10 +349,11 @@ void main() {
     expect(backend.computerUpdates, ['headless']);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('with a bot in control, the dock shows that bot, not a generic icon', (tester) async {
+  testWidgets('with a bot in control, the dock names that bot and shows its face', (tester) async {
     await setSize(tester, const Size(1300, 900));
+    final backend = _AwakeDesktop()..leaseBot = botId;
     await tester.pumpWidget(ProviderScope(
-      overrides: [backendProvider.overrideWithValue(_AwakeDesktop()), unlockersProvider.overrideWithValue(FakeUnlockers()), liveConnectorProvider.overrideWithValue(FakeLiveConnector())],
+      overrides: [backendProvider.overrideWithValue(backend), unlockersProvider.overrideWithValue(FakeUnlockers()), liveConnectorProvider.overrideWithValue(FakeLiveConnector())],
       child: MaterialApp(
         localizationsDelegates: testLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -362,7 +365,8 @@ void main() {
     await tester.tap(find.byKey(const Key('openLiveView')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Bot in control'), findsOneWidget);
+    // The Screen tab names the bot driving it (the customer's build 117 round, check 33).
+    expect(find.text('Ada is using this computer'), findsOneWidget);
     expect(find.byType(BotAvatar), findsOneWidget);
     expect(find.byIcon(LucideIcons.bot), findsNothing);
     await tester.pumpWidget(const SizedBox());

@@ -171,7 +171,11 @@ class CallController extends ChangeNotifier {
     this.botName = '',
     this.botAvatar,
     this.onOpen,
+    this.onApprovalDecided,
   }) : system = system ?? NoCallSystem();
+
+  /// An approval was decided from this call's card (see [ActiveCall.onApprovalDecided]).
+  final void Function()? onApprovalDecided;
 
   final Backend backend;
   final VoiceCallConnector connector;
@@ -930,6 +934,7 @@ class CallController extends ChangeNotifier {
     _changed();
     try {
       await backend.decideApproval(id, approve: allow);
+      onApprovalDecided?.call();
       if (allow) Haptic.confirm();
       // Intentionally not translated: this goes to the voice model, not the user.
       _call?.tellModel(
@@ -1101,6 +1106,7 @@ class ActiveCall extends ChangeNotifier {
     this.botAvatarOf,
     CallSystem Function()? system,
     this.interruptionsOf,
+    this.onApprovalDecided,
   }) : _system = system ?? NoCallSystem.new;
 
   /// The phone's call controls, one per call (D-327 §7).
@@ -1123,6 +1129,10 @@ class ActiveCall extends ChangeNotifier {
   /// Opens a page: [swap] replaces the call screen (the call shrinks to the bubble), otherwise
   /// it's pushed over whatever is open.
   final void Function(String path, {bool swap})? openPath;
+
+  /// An approval was decided from a call's card: the app's pending list reloads, so no banner or
+  /// badge keeps asking for it (build 117 leftovers).
+  final void Function()? onApprovalDecided;
 
   /// `show_screen` (D-327 §6): the tile on the call screen, or the full live view when the tile
   /// already shows or the call is minimised. Returns what to tell the bot.
@@ -1215,6 +1225,7 @@ class ActiveCall extends ChangeNotifier {
       botName: botNameOf?.call(botId) ?? '',
       botAvatar: botAvatarOf?.call(botId),
       onOpen: (c) => openPath?.call(callPath(c)),
+      onApprovalDecided: onApprovalDecided,
     );
     c.addListener(notifyListeners);
     _current = c;
@@ -1301,6 +1312,7 @@ final activeCallProvider = Provider<ActiveCall>((ref) {
     botAvatarOf: (botId) => ref.read(botProvider(botId))?.avatarUrl,
     system: () => ref.read(callSystemProvider)(),
     interruptionsOf: () => ref.read(callInterruptionsProvider)(),
+    onApprovalDecided: () => ref.invalidate(approvalsProvider),
     openPath: (path, {swap = false}) {
       final router = ref.read(routerProvider);
       if (swap) {

@@ -326,6 +326,17 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "app_id"
   ],
   "group_chat_from_mention": [],
+  "group_mention_offered": [
+    "bots"
+  ],
+  "group_mention_choice": [
+    "choice",
+    "bots"
+  ],
+  "in_app_alert_stale": [
+    "kind",
+    "reason"
+  ],
   "card_refreshed": [
     "card",
     "trigger",

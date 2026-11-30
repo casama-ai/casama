@@ -877,7 +877,9 @@ class AddAppMentionOption extends MentionOption {
       'mention-add-${app.integrationId}${app.toolkit != null ? ':${app.toolkit}' : ''}';
 }
 
-/// Another of your bots, offered in a direct chat: picking it opens a group chat with both.
+/// Another of your bots, offered in a direct chat. Picking it only names the bot in the draft; the
+/// chat stays as it is until Send, which asks whether to start a group chat with both (build 117
+/// leftovers, D-642).
 class GroupBotMentionOption extends MentionOption {
   const GroupBotMentionOption(this.bot);
   final Bot bot;
@@ -1122,7 +1124,7 @@ class MentionController extends ChangeNotifier {
       }
 
       // 4. Direct chats: your other bots. A direct chat has one bot, so naming another one
-      // starts a group chat with both.
+      // offers a group chat with both on Send (D-642).
       if (!_group) {
         final prefix = _otherBots.where((b) => b.name.toLowerCase().startsWith(q));
         final contains = q.isEmpty
@@ -1273,8 +1275,9 @@ class MentionController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Picks option [i]: bots & connected apps complete synchronously; Add, Connect and starting a
-  /// group chat delegate to [onActionOption].
+  /// Picks option [i]: bots & connected apps complete synchronously; Add and Connect delegate to
+  /// [onActionOption]. Another bot in a direct chat only goes into the draft: nothing changes the
+  /// chat before Send (D-642).
   void pick(int i) {
     if (_match == null || i < 0 || i >= options.length) return;
     final option = options[i];
@@ -1283,9 +1286,10 @@ class MentionController extends ChangeNotifier {
         insertMention(token);
       case AppMentionOption(:final app):
         pickApp(app);
+      case GroupBotMentionOption(:final bot):
+        insertMention(bot.name);
       case AddAppMentionOption():
       case ConnectAppMentionOption():
-      case GroupBotMentionOption():
         final handler = onActionOption;
         if (handler != null) {
           handler(option);
@@ -1539,7 +1543,7 @@ class MentionPicker extends ConsumerWidget {
                         ),
                     ],
                     if (groupOptions.isNotEmpty) ...[
-                      _MentionSectionLabel(l10n.mentionSectionStartGroup),
+                      _MentionSectionLabel(l10n.mentionSectionBots),
                       for (final (i, o) in groupOptions)
                         _MentionRow(
                           key: Key(o.keyId),
@@ -1657,28 +1661,9 @@ class MentionPicker extends ConsumerWidget {
             kind: created.kind,
           ),
         );
-      case GroupBotMentionOption(:final bot):
-        final botId = botIds.firstOrNull;
-        if (botId == null) return;
-        // The draft goes along, naming the bot that was picked, so it is the one that answers.
-        final draft = controller.withMention(bot.name);
-        final group = await runGuarded(context, () async {
-          final pair = {botId, bot.id};
-          final groups = await ref.read(groupChatsProvider.future);
-          final existing = groups
-              .where((g) => g.botIds.length == 2 && g.botIds.toSet().containsAll(pair))
-              .firstOrNull;
-          return existing ?? await ref.read(backendProvider).createGroupChat(botId, [bot.id]);
-        });
-        if (group == null || !context.mounted) return;
-        Analytics.log('group_chat_from_mention');
-        ref.invalidate(groupChatsProvider);
-        controller.input.clear();
-        GoRouter.maybeOf(context)?.go(
-          Uri(path: '/groups/${group.id}', queryParameters: {'draft': draft}).toString(),
-        );
       case BotMentionOption():
       case AppMentionOption():
+      case GroupBotMentionOption():
         break;
     }
   }
@@ -1854,6 +1839,41 @@ class GroupAvatar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens the group chat of [botId] with [others] (one with exactly these bots, else a new one), with
+/// [draft] in its box. Returns false when it couldn't (the error was shown).
+Future<bool> openGroupWithBots(
+  BuildContext context,
+  WidgetRef ref, {
+  required String botId,
+  required List<Bot> others,
+  required String draft,
+}) async {
+  final group = await runGuarded(context, () async {
+    final members = {botId, for (final b in others) b.id};
+    final groups = await ref.read(groupChatsProvider.future);
+    final existing = groups
+        .where((g) => g.botIds.length == members.length && g.botIds.toSet().containsAll(members))
+        .firstOrNull;
+    return existing ?? await ref.read(backendProvider).createGroupChat(botId, [for (final b in others) b.id]);
+  });
+  if (group == null || !context.mounted) return false;
+  Analytics.log('group_chat_from_mention');
+  ref.invalidate(groupChatsProvider);
+  GoRouter.maybeOf(context)?.go(
+    Uri(path: '/groups/${group.id}', queryParameters: {'draft': draft}).toString(),
+  );
+  return true;
+}
+
+/// Your other bots that [text] @mentions by name, longest names first (a direct chat's draft).
+List<Bot> mentionedOtherBots(List<Bot> others, String text) {
+  final lower = text.toLowerCase();
+  return [
+    for (final b in [...others]..sort((a, b) => b.name.length - a.name.length))
+      if (b.name.trim().isNotEmpty && mentionsBot(lower, b)) b,
+  ];
 }
 
 /// Whether [lower] (lowercased message text) @mentions [bot] by name.

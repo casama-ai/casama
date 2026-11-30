@@ -827,11 +827,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     for (final t in takeovers) {
       if (t.id == widget.takeoverId || (widget.takeoverId == null && t.computerId == widget.computerId)) takeover = t;
     }
-    final holder = _lease == null
-        ? l10n.liveWatching
-        : _lease!.you
-        ? l10n.youAreInControl
-        : (_lease!.holderType == LeaseHolderTypeEnum.user ? l10n.someoneElseInControl : l10n.botInControl);
+    final holder = _holderLabel(context);
     final media = MediaQuery.of(context);
     // A phone on its side: the computer's screen gets all of it, the controls float on top.
     final immersive = !widget.embedded && media.size.height < 500 && media.size.width > media.size.height;
@@ -1063,12 +1059,39 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     ref.invalidate(takeoversProvider);
   }
 
-  /// The bot in control, for its face in the dock. The server names no bot (any bot run holds the
-  /// screen), so it's the bot this was opened for, or the computer's own bot.
-  Bot? _botInControl() {
+  /// Who has the screen, by name. The server names the bot whose working run drives it (D-617);
+  /// with no such run nobody does, so it says Watching rather than a nameless "Bot in control"
+  /// (the customer's build 117 round, check 33).
+  String _holderLabel(BuildContext context) {
+    final l10n = context.l10n;
+    final lease = _lease;
+    if (lease == null) return l10n.liveWatching;
+    if (lease.you) return l10n.youAreInControl;
+    if (lease.holderType == LeaseHolderTypeEnum.user) return l10n.someoneElseInControl;
+    final name = _botInControlName();
+    return name == null ? l10n.liveWatching : l10n.computerInUseBy(name);
+  }
+
+  /// The bot whose run drives the screen, from the lease or, while that catches up, the computer's
+  /// `in_use_by`. Never the chat's own bot by default: on a team computer that is often the wrong one.
+  String? _botInControlId() {
     if (_lease == null || _lease!.holderType != LeaseHolderTypeEnum.bot) return null;
     final computer = (ref.watch(computersProvider).value ?? const <Computer>[]).where((c) => c.id == widget.computerId).firstOrNull;
-    final id = _lease!.holderId ?? widget.botId ?? computer?.ownerBotId;
+    return _lease!.holderId ?? computer?.inUseBy?.botId;
+  }
+
+  String? _botInControlName() {
+    final id = _botInControlId();
+    if (id == null) return null;
+    final bot = ref.watch(botProvider(id));
+    if (bot != null) return bot.name;
+    final computer = (ref.watch(computersProvider).value ?? const <Computer>[]).where((c) => c.id == widget.computerId).firstOrNull;
+    return computer?.inUseBy?.botId == id ? computer!.inUseBy!.botName : null;
+  }
+
+  /// The bot in control, for its face in the dock.
+  Bot? _botInControl() {
+    final id = _botInControlId();
     return id == null ? null : ref.watch(botProvider(id));
   }
 
@@ -1138,7 +1161,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
       return [
         switch (_botInControl()) {
           final b? => BotAvatar(name: b.name, avatar: b.avatarUrl, size: 20, animate: false),
-          null => Icon(someoneElse ? LucideIcons.user : (_lease == null ? LucideIcons.eye : LucideIcons.bot), size: 18, color: context.colorScheme.onSurfaceVariant),
+          null => Icon(someoneElse ? LucideIcons.user : (_botInControlId() == null ? LucideIcons.eye : LucideIcons.bot), size: 18, color: context.colorScheme.onSurfaceVariant),
         },
         const SizedBox(width: AppSpace.xs),
         Expanded(

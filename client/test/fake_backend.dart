@@ -8894,10 +8894,13 @@ class FakeBackend implements Backend {
   /// Another person has the screen.
   var leaseHeldByOther = false;
 
+  /// The bot whose run drives the screen while no person holds it (D-617); null when none does.
+  String? leaseBot;
+
   Lease _lease() => Lease(
     computerId: computerId,
     holderType: leaseHeld || leaseHeldByOther ? LeaseHolderTypeEnum.user : LeaseHolderTypeEnum.bot,
-    holderId: leaseHeld ? 'me' : leaseHeldByOther ? 'someone' : null,
+    holderId: leaseHeld ? 'me' : leaseHeldByOther ? 'someone' : leaseBot,
     mode: LeaseModeEnum.control,
     expiresAt: leaseHeld
         ? DateTime.now().add(const Duration(minutes: 15))

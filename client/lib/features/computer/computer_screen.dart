@@ -641,8 +641,9 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
               if (!personal && !resetting) ComputerUpdateCard(computer: computer),
               // The month's computer hours are used (D-447): why it won't start, before Start is tapped.
               if (!personal && !running) const ComputerHoursCard(),
-              // A team computer shows the same screen in every chat: whose work it is (D-617).
-              if (!personal && computer.inUseBy != null) ComputerInUseLine(name: computer.inUseBy!.botName),
+              // A team computer shows the same screen in every chat: whose work it is (D-617). The
+              // person's own computer too, when a bot it was lent to drives its screen.
+              if (computer.inUseBy != null) ComputerInUseLine(name: computer.inUseBy!.botName),
               _ComputerTabs(tabIds: tabIds),
               const SizedBox(height: AppSpace.xs),
               Expanded(

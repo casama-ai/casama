@@ -71,6 +71,7 @@ import '../siri/focus_filter.dart';
 import '../voice/phone_calls.dart';
 import '../voice/wake_word.dart';
 import '../../ui/mascot.dart';
+import '../../ui/labeled_icon_button.dart';
 import '../../core/review_prompt.dart';
 import '../../core/shortcuts.dart' show modShortcut;
 
@@ -1111,10 +1112,12 @@ class _Rail extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconButton(
+            LabeledIconButton(
               key: const Key('railSearch'),
+              label: context.l10n.search,
               tooltip: '${context.l10n.search} (${modShortcut('K')})',
-              icon: Icon(LucideIcons.search, color: scheme.onSurfaceVariant),
+              icon: LucideIcons.search,
+              iconColor: scheme.onSurfaceVariant,
               onPressed: () => showWorkspaceSearch(context),
             ),
             const SizedBox(height: 12),
@@ -1421,20 +1424,22 @@ class _SidebarBody extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  IconButton(
+                  // Named for VoiceOver and System Events, not only as tooltips (build 117 leftovers).
+                  LabeledIconButton(
                     key: const Key('openSearch'),
+                    label: l10n.search,
                     tooltip: '${l10n.search} (${modShortcut('K')})',
                     visualDensity: VisualDensity.compact,
                     iconSize: 20,
-                    icon: const Icon(LucideIcons.search),
+                    icon: LucideIcons.search,
                     onPressed: () => showWorkspaceSearch(context),
                   ),
-                  IconButton(
+                  LabeledIconButton(
                     key: const Key('createMenu'),
-                    tooltip: l10n.newBot,
+                    label: l10n.newBot,
                     visualDensity: VisualDensity.compact,
                     iconSize: 20,
-                    icon: const Icon(LucideIcons.plus),
+                    icon: LucideIcons.plus,
                     onPressed: () => showCreateBot(context, ref),
                   ),
                 ],
@@ -1533,12 +1538,12 @@ class _SidebarBody extends ConsumerWidget {
                   // Group chats (D-118): their own section under the bots, with stacked faces.
                   _SectionHeader(
                     title: l10n.groupChats,
-                    action: IconButton(
+                    action: LabeledIconButton(
                       key: const Key('newGroupChat'),
-                      tooltip: l10n.newGroupChat,
+                      label: l10n.newGroupChat,
                       visualDensity: VisualDensity.compact,
                       iconSize: 20,
-                      icon: const Icon(LucideIcons.plus),
+                      icon: LucideIcons.plus,
                       onPressed: () => showNewGroupChat(context, ref),
                     ),
                   ),

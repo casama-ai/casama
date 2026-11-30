@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:casama_sdk/casama_sdk.dart' show Approval, Bot;
+
+import '../../core/analytics.dart';
 import '../../core/backend.dart';
 import '../../core/chat_focus.dart';
 import '../../core/providers.dart';
@@ -33,9 +36,35 @@ class InAppAlertBanner extends ConsumerStatefulWidget {
   ConsumerState<InAppAlertBanner> createState() => _InAppAlertBannerState();
 }
 
+/// The approval an approval notification asks about (its link is `/approvals/<id>`), else null.
+String? alertApprovalId(NotificationView n) {
+  if (n.kind != 'approval_request' && n.kind != 'approval') return null;
+  final segments = Uri.tryParse(n.link ?? '')?.pathSegments ?? const <String>[];
+  return segments.length == 2 && segments.first == 'approvals' && segments.last.isNotEmpty ? segments.last : null;
+}
+
+/// Whether an alert still waits on the person: false for an approval already decided (here, on
+/// another device, or before its notification arrived), null while the pending list reloads (the
+/// banner waits for it), true otherwise. An approval whose bot isn't in this workspace's list, or
+/// a pending list that failed to load, shows as before.
+///
+/// The customer's build 117 round (Windows): "needs your approval" popped up after Allow. The
+/// notification's live insert can land after the chat card's event, and the banner showed any
+/// approval notice without asking whether it was still pending.
+bool? alertStillPending(NotificationView n, {required AsyncValue<List<Approval>> approvals, required List<Bot>? bots}) {
+  final id = alertApprovalId(n);
+  if (id == null) return true;
+  if (bots == null || !bots.any((b) => b.id == n.botId)) return true;
+  if (approvals.isLoading) return null;
+  if (approvals.hasError || !approvals.hasValue) return true;
+  return approvals.requireValue.any((a) => a.id == id);
+}
+
 class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
   Timer? _hide;
   String? _timedId;
+  // Alerts that were on screen, so a stale one says whether it had shown.
+  final _shown = <String>{};
 
   @override
   void dispose() {
@@ -79,7 +108,20 @@ class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
     // Keeps the live inbox open, which is what feeds the banner.
     ref.listen(notificationsProvider, (_, _) {});
     final alert = ref.watch(inAppAlertProvider);
-    final n = alert == null || _isHere(alert) ? null : alert;
+    final pending = alert == null || alertApprovalId(alert) == null
+        ? true
+        : alertStillPending(alert, approvals: ref.watch(approvalsProvider), bots: ref.watch(botsProvider).value);
+    if (alert != null && pending == false) {
+      // Already decided: never ask again. Dismissed after this frame (state can't change in build).
+      final shown = _shown.contains(alert.id);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || ref.read(inAppAlertProvider)?.id != alert.id) return;
+        ref.read(inAppAlertProvider.notifier).dismiss(alert.id);
+        Analytics.log('in_app_alert_stale', {'kind': alert.kind, 'reason': shown ? 'decided_while_shown' : 'decided_before_shown'});
+      });
+    }
+    final n = alert == null || pending != true || _isHere(alert) ? null : alert;
+    if (n != null) _shown.add(n.id);
     if (n?.id != _timedId) {
       _hide?.cancel();
       _timedId = n?.id;

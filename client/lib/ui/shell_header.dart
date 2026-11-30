@@ -9,6 +9,7 @@ import '../theme/app_tokens.dart';
 import 'motion.dart';
 import 'shell_layout.dart';
 import 'side_strip.dart';
+import 'labeled_icon_button.dart';
 
 /// Top bar for main screens: a bold title, an optional muted subtitle, and round icon actions.
 ///
@@ -263,7 +264,8 @@ class HeaderIconButton extends StatelessWidget {
           IconButton(
             tooltip: onLongPress == null ? tooltip : null,
             onPressed: onPressed,
-            icon: Icon(icon, size: 20),
+            // Named on the desktop too, where readers go by label (build 117 leftovers).
+            icon: Icon(icon, size: 20, semanticLabel: desktopSemanticLabel(context, tooltip)),
             style: IconButton.styleFrom(
               fixedSize: const Size(36, 36),
               minimumSize: const Size(36, 36),
