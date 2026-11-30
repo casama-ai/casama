@@ -4548,6 +4548,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'https://casama.example.comやhttp://192.168.1.20:8080のようなサーバーアドレスを入力してください。';
 
   @override
+  String get serverResetToDefault => 'Casama Cloudにリセット';
+
+  @override
   String get connect => '接続';
 
   @override

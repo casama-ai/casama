@@ -62,7 +62,7 @@ void main() {
   group('changeServerDialog', () {
     tearDown(() => onChangeServer = null);
 
-    Future<void> open(WidgetTester tester) async {
+    Future<void> open(WidgetTester tester, {String current = ''}) async {
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: testLocalizationsDelegates,
@@ -72,7 +72,7 @@ void main() {
               body: TextButton(
                 onPressed: () => changeServerDialog(
                   context,
-                  '',
+                  current,
                   title: 'Server',
                   label: 'Server address',
                   cancel: 'Cancel',
@@ -118,6 +118,63 @@ void main() {
         await tester.pumpAndSettle();
         expect(connected, ['http://192.168.1.20:8080']);
         expect(find.byKey(const Key('serverUrl')), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'offers a reset to Casama Cloud whenever the field is cleared or changed',
+      (tester) async {
+        final connected = <String>[];
+        onChangeServer = (u) async => connected.add(u);
+        await open(tester, current: 'https://api.casama.ai');
+
+        // Already on Casama Cloud: no reset button needed.
+        expect(find.byKey(const Key('serverResetDefault')), findsNothing);
+
+        // Clearing the field reveals the reset button.
+        await tester.enterText(find.byKey(const Key('serverUrl')), '');
+        await tester.pump();
+        expect(find.byKey(const Key('serverResetDefault')), findsOneWidget);
+
+        // Submitting empty shows an error; resetting restores the prod address and clears it.
+        await tester.tap(find.byKey(const Key('serverConnect')));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('Enter a server address like'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const Key('serverResetDefault')));
+        await tester.pump();
+        final field = tester.widget<TextField>(
+          find.byKey(const Key('serverUrl')),
+        );
+        expect(field.controller?.text, 'https://api.casama.ai');
+        expect(
+          find.textContaining('Enter a server address like'),
+          findsNothing,
+        );
+        expect(find.byKey(const Key('serverResetDefault')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('serverConnect')));
+        await tester.pumpAndSettle();
+        expect(connected, ['https://api.casama.ai']);
+      },
+    );
+
+    testWidgets(
+      'shows the reset button immediately when on a self-hosted server',
+      (tester) async {
+        await open(tester, current: 'https://selfhost.example.com');
+        expect(find.byKey(const Key('serverResetDefault')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('serverResetDefault')));
+        await tester.pump();
+        final field = tester.widget<TextField>(
+          find.byKey(const Key('serverUrl')),
+        );
+        expect(field.controller?.text, 'https://api.casama.ai');
+        expect(find.byKey(const Key('serverResetDefault')), findsNothing);
       },
     );
   });

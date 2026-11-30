@@ -1402,6 +1402,8 @@
   "server": "Server",
   "serverAddress": "Server address",
   "serverAddressInvalid": "Enter a server address like https://casama.example.com or http://192.168.1.20:8080.",
+  "serverResetToDefault": "Reset to Casama Cloud",
+  "@serverResetToDefault": {"description": "Button in the server address dialog that fills in Casama Cloud's default server address (https://api.casama.ai)."},
   "connect": "Connect",
   "changeServer": "Use a Different Server",
   "serverIs": "Server: {host}",

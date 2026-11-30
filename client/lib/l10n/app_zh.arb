@@ -831,6 +831,7 @@
   "server": "服务器",
   "serverAddress": "服务器地址",
   "serverAddressInvalid": "请输入类似 https://casama.example.com 或 http://192.168.1.20:8080 的服务器地址。",
+  "serverResetToDefault": "重置为 Casama Cloud",
   "connect": "连接",
   "changeServer": "更换服务器",
   "serverIs": "服务器：{host}",

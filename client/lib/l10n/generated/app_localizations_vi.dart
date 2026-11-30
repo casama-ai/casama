@@ -4618,6 +4618,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhập địa chỉ máy chủ như https://casama.example.com hoặc http://192.168.1.20:8080.';
 
   @override
+  String get serverResetToDefault => 'Đặt lại về Casama Cloud';
+
+  @override
   String get connect => 'Kết nối';
 
   @override

@@ -7276,6 +7276,12 @@ abstract class AppLocalizations {
   /// **'Enter a server address like https://casama.example.com or http://192.168.1.20:8080.'**
   String get serverAddressInvalid;
 
+  /// Button in the server address dialog that fills in Casama Cloud's default server address (https://api.casama.ai).
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Casama Cloud'**
+  String get serverResetToDefault;
+
   /// No description provided for @connect.
   ///
   /// In en, this message translates to:

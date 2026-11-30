@@ -831,6 +831,7 @@
   "server": "Serveur",
   "serverAddress": "Adresse du serveur",
   "serverAddressInvalid": "Saisissez une adresse de serveur comme https://casama.example.com ou http://192.168.1.20:8080.",
+  "serverResetToDefault": "Réinitialiser sur Casama Cloud",
   "connect": "Connecter",
   "changeServer": "Utiliser un autre serveur",
   "serverIs": "Serveur : {host}",

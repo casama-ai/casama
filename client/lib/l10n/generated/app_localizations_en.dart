@@ -4615,6 +4615,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter a server address like https://casama.example.com or http://192.168.1.20:8080.';
 
   @override
+  String get serverResetToDefault => 'Reset to Casama Cloud';
+
+  @override
   String get connect => 'Connect';
 
   @override

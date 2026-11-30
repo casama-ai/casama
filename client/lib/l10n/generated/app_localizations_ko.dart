@@ -4554,6 +4554,9 @@ class AppLocalizationsKo extends AppLocalizations {
       'https://casama.example.com 또는 http://192.168.1.20:8080 같은 서버 주소를 입력하세요.';
 
   @override
+  String get serverResetToDefault => 'Casama Cloud로 재설정';
+
+  @override
   String get connect => '연결';
 
   @override

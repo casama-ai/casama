@@ -831,6 +831,7 @@
   "server": "Sunucu",
   "serverAddress": "Sunucu adresi",
   "serverAddressInvalid": "https://casama.example.com veya http://192.168.1.20:8080 gibi bir sunucu adresi girin.",
+  "serverResetToDefault": "Casama Cloud'a sıfırla",
   "connect": "Bağlan",
   "changeServer": "Farklı bir sunucu kullan",
   "serverIs": "Sunucu: {host}",

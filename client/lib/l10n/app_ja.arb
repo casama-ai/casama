@@ -831,6 +831,7 @@
   "server": "サーバー",
   "serverAddress": "サーバーアドレス",
   "serverAddressInvalid": "https://casama.example.comやhttp://192.168.1.20:8080のようなサーバーアドレスを入力してください。",
+  "serverResetToDefault": "Casama Cloudにリセット",
   "connect": "接続",
   "changeServer": "別のサーバーを使う",
   "serverIs": "サーバー：{host}",

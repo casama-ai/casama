@@ -831,6 +831,7 @@
   "server": "Máy chủ",
   "serverAddress": "Địa chỉ máy chủ",
   "serverAddressInvalid": "Nhập địa chỉ máy chủ như https://casama.example.com hoặc http://192.168.1.20:8080.",
+  "serverResetToDefault": "Đặt lại về Casama Cloud",
   "connect": "Kết nối",
   "changeServer": "Dùng máy chủ khác",
   "serverIs": "Máy chủ: {host}",

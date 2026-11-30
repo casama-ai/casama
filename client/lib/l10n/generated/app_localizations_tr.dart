@@ -4635,6 +4635,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'https://casama.example.com veya http://192.168.1.20:8080 gibi bir sunucu adresi girin.';
 
   @override
+  String get serverResetToDefault => 'Casama Cloud\'a sıfırla';
+
+  @override
   String get connect => 'Bağlan';
 
   @override

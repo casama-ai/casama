@@ -831,6 +831,7 @@
   "server": "Server",
   "serverAddress": "Alamat server",
   "serverAddressInvalid": "Masukkan alamat server seperti https://casama.example.com atau http://192.168.1.20:8080.",
+  "serverResetToDefault": "Reset ke Casama Cloud",
   "connect": "Hubungkan",
   "changeServer": "Pakai server lain",
   "serverIs": "Server: {host}",

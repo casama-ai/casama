@@ -4507,6 +4507,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '请输入类似 https://casama.example.com 或 http://192.168.1.20:8080 的服务器地址。';
 
   @override
+  String get serverResetToDefault => '重置为 Casama Cloud';
+
+  @override
   String get connect => '连接';
 
   @override
@@ -32891,6 +32894,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get serverAddressInvalid =>
       '請輸入如 https://casama.example.com 或 http://192.168.1.20:8080 的伺服器網址。';
+
+  @override
+  String get serverResetToDefault => '重設為 Casama Cloud';
 
   @override
   String get connect => '連結';

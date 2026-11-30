@@ -10,7 +10,7 @@ browse and run tasks on a schedule, and it asks before doing anything risky. Use
 Cloud, or run it on your own computer or server with your own model keys, and reach your bots from
 apps on every platform, the terminal, chat apps or your AI coding tools.
 
-This page explains the main ideas. To try it, go to the [Quick start](/quick-start).
+This page explains the main ideas. To try it, go to the [Quick start](/quick-start), or browse the [complete searchable features directory](https://casama.ai/features).
 
 <figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
 

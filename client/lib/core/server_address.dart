@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import 'config.dart';
+import 'selfhost_api.dart' show casamaCloudApi;
 
 /// Which Casama server the app talks to (D-076): the build's default, a self-hosted address the
 /// user entered, or (for the web app served by a self-hosted stack) the page's own origin.
@@ -109,6 +110,29 @@ class _ServerFormState extends State<_ServerForm> {
   late final _c = TextEditingController(text: widget.current);
   String? _error;
 
+  bool get _isDefault => ServerAddress.parse(_c.text) == casamaCloudApi;
+
+  @override
+  void initState() {
+    super.initState();
+    // Typing, clearing or pasting through the controller updates the reset button's visibility.
+    _c.addListener(_onText);
+  }
+
+  void _onText() {
+    if (mounted) setState(() {});
+  }
+
+  /// Restores Casama Cloud's default address into the field so a user who cleared or changed it
+  /// can get back without memorizing the URL.
+  void _resetToDefault() {
+    _c.value = const TextEditingValue(
+      text: casamaCloudApi,
+      selection: TextSelection.collapsed(offset: casamaCloudApi.length),
+    );
+    if (_error != null) setState(() => _error = null);
+  }
+
   /// Closes with the address, normalized, or shows why it can't be used.
   void _submit() {
     final url = ServerAddress.parse(_c.text);
@@ -121,6 +145,7 @@ class _ServerFormState extends State<_ServerForm> {
 
   @override
   void dispose() {
+    _c.removeListener(_onText);
     _c.dispose();
     super.dispose();
   }
@@ -135,6 +160,17 @@ class _ServerFormState extends State<_ServerForm> {
     submitKey: const Key('serverConnect'),
     cancelLabel: widget.cancel,
     onSubmit: _submit,
+    footer: _isDefault
+        ? null
+        : Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('serverResetDefault'),
+              onPressed: _resetToDefault,
+              icon: const Icon(LucideIcons.rotateCcw, size: 16),
+              label: Text(AppLocalizations.of(context).serverResetToDefault),
+            ),
+          ),
     children: [
       TextField(
         key: const Key('serverUrl'),
