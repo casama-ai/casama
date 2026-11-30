@@ -30244,4 +30244,90 @@ class AppLocalizationsKo extends AppLocalizations {
   String moreAccountsCount(int count) {
     return '+$count more';
   }
+
+  @override
+  String get identityConfirmBody =>
+      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+
+  @override
+  String get identityConfirmTakeControlBody =>
+      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+
+  @override
+  String get identityConfirmContinue => 'Continue';
+
+  @override
+  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+
+  @override
+  String get updateCheckChecking => 'Checking for updates…';
+
+  @override
+  String updateCheckUpToDate(String version) {
+    return 'Casama is up to date ($version).';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'Couldn\'t check for updates. Check your connection and try again.';
+
+  @override
+  String get cardProductsView => 'View';
+
+  @override
+  String cardProductsViewAt(String store) {
+    return 'View $store';
+  }
+
+  @override
+  String connectedAccountNumbered(int n) {
+    return 'Account $n';
+  }
+
+  @override
+  String get fullAppNeeded =>
+      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+
+  @override
+  String get fullAppNeededShort => 'full app';
+
+  @override
+  String get snapMicNotAllowed =>
+      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+
+  @override
+  String get pinBot => '고정';
+
+  @override
+  String get unpinBot => '고정 해제';
+
+  @override
+  String get maxPinnedBots => '봇은 최대 4개까지 고정할 수 있습니다.';
+
+  @override
+  String get navInbox => '받은편지함';
+
+  @override
+  String needsYouUpdatesSuffix(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '업데이트 $n개',
+    );
+    return '· $_temp0';
+  }
+
+  @override
+  String askBotPlaceholder(String name) {
+    return '$name에게 물어보기';
+  }
+
+  @override
+  String get mentionTip => '@를 입력해 다른 봇이나 앱을 멘션하세요';
+
+  @override
+  String get topicsSheetTitle => '주제';
+
+  @override
+  String get workingEllipsis => '작업 중…';
 }

@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../features/chat/widgets/cards/cards_demo_screen.dart';
 import 'age_range.dart';
 import 'auth_return_error.dart';
 import 'admin_security.dart';
@@ -239,6 +240,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     observers: Telemetry.observers,
     refreshListenable: refresh,
     redirect: (context, state) {
+      if (kDebugMode && state.matchedLocation == '/debug/cards') return null;
       // casama.ai/open/<route> (D-326): the route is the rest of the path. First, since no route
       // matches /open/… itself.
       final opened = openLinkTarget(state.uri);
@@ -384,6 +386,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      if (kDebugMode)
+        GoRoute(
+          path: '/debug/cards',
+          pageBuilder: _outside((_, _) => const CardsDemoScreen()),
+        ),
       GoRoute(
         path: '/sign-in',
         // casama.ai's invite page sends people here with the address they claimed (?email=). On

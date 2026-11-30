@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "曾等你处理",
   "bundleSummaryShowAll": "查看全部 {count} 项",
   "bundleSummaryApproveFinish": "批准并完成",
-  "bundleSummaryApproved": "已批准。正在完成。"
+  "bundleSummaryApproved": "已批准。正在完成。",
+  "pinBot": "置顶",
+  "unpinBot": "取消置顶",
+  "maxPinnedBots": "最多可置顶 4 个机器人。",
+  "navInbox": "收件箱",
+  "needsYouUpdatesSuffix": "· {n, plural, other{{n} 条更新}}",
+  "askBotPlaceholder": "问问 {name}",
+  "mentionTip": "输入 @ 提及另一个机器人或应用",
+  "topicsSheetTitle": "话题",
+  "workingEllipsis": "处理中…"
 }

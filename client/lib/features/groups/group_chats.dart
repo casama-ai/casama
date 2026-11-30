@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart' show RenderProxyBox;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -54,6 +55,23 @@ class GroupChatsNotifier extends AsyncNotifier<List<Conversation>> {
     // chat isn't busy here). Bots update live, so a bot starting or stopping work refreshes the list.
     ref.listen(botsProvider.select((a) => _busyIds(a.value)), (prev, next) {
       if (prev != null && !setEquals(prev, next)) unawaited(_refetch(orgId, key));
+    });
+    // A bot archived or deleted (from the sidebar, its profile, or by itself from a chat on the
+    // server) leaves the bots list at once: take it out of every group now and read the groups
+    // again, since the server drops archived members (and a group whose lead went). Before, the
+    // groups only refetched on a busy change or a return to the front, so a group said "2 bots"
+    // for minutes after one was archived (the customer's build 128 round, R5).
+    ref.listen(botsProvider.select((a) => a.value == null ? null : {for (final b in a.value!) b.id}), (prev, next) {
+      if (prev == null || next == null || setEquals(prev, next)) return;
+      final gone = prev.difference(next);
+      final list = state.value;
+      if (gone.isNotEmpty && list != null) {
+        state = AsyncData([
+          for (final g in list)
+            if (g.botIds.any(gone.contains)) Conversation.fromJson({...g.toJson(), 'bot_ids': [for (final id in g.botIds) if (!gone.contains(id)) id]}) else g,
+        ]);
+      }
+      unawaited(_refetch(orgId, key));
     });
     // Back in front: a group that got a reply, or was made on another device, while the app was
     // away shows without waiting for a bot to change.
@@ -377,30 +395,79 @@ class _NewGroupState extends ConsumerState<_NewGroup> {
               isDense: true,
             ),
           ),
-        if (shown.isEmpty && bots.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpace.md),
-            child: Text(
-              l10n.groupNoMatch,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: scheme.onSurfaceVariant),
-            ),
-          ),
-        if (shown.isNotEmpty)
-          GroupedCard(
-            dividerIndent: 64,
+        // While searching, the list keeps the height it had before, so the dialog doesn't shrink
+        // and jump with each letter as fewer bots match (the customer's build 128 report).
+        _HoldHeight(
+          hold: q.isNotEmpty,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final b in shown)
-                _BotPickRow(
-                  bot: b,
-                  order: _picked.indexOf(b.id),
-                  enabled: !full || _picked.contains(b.id),
-                  onTap: () => _toggle(b.id),
+              if (shown.isEmpty && bots.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpace.md),
+                  child: Text(
+                    l10n.groupNoMatch,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              if (shown.isNotEmpty)
+                GroupedCard(
+                  dividerIndent: 64,
+                  children: [
+                    for (final b in shown)
+                      _BotPickRow(
+                        bot: b,
+                        order: _picked.indexOf(b.id),
+                        enabled: !full || _picked.contains(b.id),
+                        onTap: () => _toggle(b.id),
+                      ),
+                  ],
                 ),
             ],
           ),
+        ),
       ],
     );
+  }
+}
+
+/// Lays out its child at its own height, but while [hold] is on never shorter than the tallest it
+/// was just before: the New group list keeps its size while a search filters it.
+class _HoldHeight extends SingleChildRenderObjectWidget {
+  const _HoldHeight({required this.hold, required super.child});
+  final bool hold;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderHoldHeight(hold);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderHoldHeight renderObject) => renderObject.hold = hold;
+}
+
+class _RenderHoldHeight extends RenderProxyBox {
+  _RenderHoldHeight(this._hold);
+  bool _hold;
+  double _held = 0;
+
+  set hold(bool v) {
+    if (v == _hold) return;
+    _hold = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    final c = child;
+    if (c == null) {
+      size = constraints.smallest;
+      return;
+    }
+    c.layout(constraints.loosen().copyWith(minWidth: constraints.minWidth), parentUsesSize: true);
+    final h = _hold ? (c.size.height > _held ? c.size.height : _held) : c.size.height;
+    // Not searching: remember the current height, the one to keep once a search starts.
+    if (!_hold) _held = h;
+    size = constraints.constrain(Size(c.size.width, h));
   }
 }
 

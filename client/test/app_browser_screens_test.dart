@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:casama/core/chat_focus.dart';
@@ -606,6 +607,31 @@ void main() {
       find.text('mail.example added. Your bots can use it here.'),
       findsWidgets,
     );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the address bar shows the page already open the first time (NF14)', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(400, 800));
+    await tester.pumpWidget(app(const Scaffold(body: SizedBox())));
+    await tester.pumpAndSettle();
+    final c = containerOf(tester, Scaffold);
+    // A page from before (a bot's run, or earlier browsing): the web area lives as long as the app.
+    channel.page = const AppBrowserPage(url: 'https://www.gov.uk/', title: 'GOV.UK');
+    c.read(appBrowserProvider.notifier).pageFinished('https://www.gov.uk/', 'GOV.UK');
+    await tester.pumpAndSettle();
+    unawaited(
+      Navigator.of(tester.element(find.byType(Scaffold).first)).push(
+        MaterialPageRoute<void>(builder: (_) => const AppBrowserScreen(person: true)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final field = tester
+        .widget<TextField>(find.byKey(const Key('appBrowserAddress')))
+        .controller!
+        .text;
+    expect(field, 'https://www.gov.uk/');
     await tester.pumpWidget(const SizedBox());
   });
 

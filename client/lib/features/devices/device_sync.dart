@@ -270,7 +270,7 @@ final deviceSyncProvider = Provider<DeviceSync>((ref) {
     ref.watch(deviceCollectorProvider),
     triggers: ref.watch(deviceTriggerPlatformProvider),
     activity: desktopContextSupported ? ActivityTracker(backend, ref.watch(desktopContextReaderProvider)) : null,
-    folders: desktopContextSupported ? FolderWatcher(backend) : null,
+    folders: folderWatchSupported ? FolderWatcher(backend) : null,
   );
   ref.onDispose(sync.dispose);
   ref.listen(signedInProvider, (_, next) {

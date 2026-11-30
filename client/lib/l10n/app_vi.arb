@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Đã chờ bạn",
   "bundleSummaryShowAll": "Hiện tất cả {count}",
   "bundleSummaryApproveFinish": "Phê duyệt và hoàn tất",
-  "bundleSummaryApproved": "Đã phê duyệt. Đang hoàn tất ngay."
+  "bundleSummaryApproved": "Đã phê duyệt. Đang hoàn tất ngay.",
+  "pinBot": "Ghim",
+  "unpinBot": "Bỏ ghim",
+  "maxPinnedBots": "Bạn có thể ghim tối đa 4 bot.",
+  "navInbox": "Hộp thư đến",
+  "needsYouUpdatesSuffix": "· {n, plural, other{{n} cập nhật}}",
+  "askBotPlaceholder": "Hỏi {name}",
+  "mentionTip": "Nhập @ để nhắc đến bot hoặc ứng dụng khác",
+  "topicsSheetTitle": "Chủ đề",
+  "workingEllipsis": "Đang làm việc…"
 }

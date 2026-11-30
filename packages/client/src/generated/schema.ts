@@ -1244,6 +1244,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bots/{id}/pin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pin or unpin a bot for the signed-in user (up to 4 per workspace) */
+        put: operations["pinBot"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/conversations/{id}/messages": {
         parameters: {
             query?: never;
@@ -12184,6 +12201,11 @@ export interface components {
             setup_status: "pending" | "done" | "skipped";
             /** Format: date-time */
             created_at: string;
+            /**
+             * Format: date-time
+             * @description When the caller pinned this bot to the top of the chat list (listBots only)
+             */
+            pinned_at?: string | null;
             /** @description The latest message in its direct chats you can see (listBots only); null when there is none */
             last_message?: {
                 /** @description Plain text, one line, cut to 160 characters */
@@ -12198,6 +12220,14 @@ export interface components {
                 file_mime: string | null;
                 /** Format: uuid */
                 conversation_id: string;
+                /** Format: date-time */
+                at: string;
+            } | null;
+            /** @description Short outcome line for the latest run in its direct chats (listBots only); null when none */
+            outcome?: {
+                /** @description Short outcome line (60 chars at most) */
+                text: string;
+                kind: components["schemas"]["OutcomeKind"];
                 /** Format: date-time */
                 at: string;
             } | null;
@@ -12231,6 +12261,8 @@ export interface components {
             per_run_usd?: number;
             daily_usd?: number;
         };
+        /** @enum {string} */
+        OutcomeKind: "done" | "needs_you" | "working" | "failed";
         CreateBotRequest: {
             /** Format: uuid */
             org_id: string;
@@ -12280,6 +12312,14 @@ export interface components {
             status?: "needs_you" | "working" | null;
             /** @description Pinned by the person who started it: listed after General, before the rest */
             pinned?: boolean;
+            /** @description Short outcome line written when a run ends or waits (CALM-UI-PLAN §7) */
+            outcome?: {
+                /** @description Short outcome line (60 chars at most) */
+                text: string;
+                kind: components["schemas"]["OutcomeKind"];
+                /** Format: date-time */
+                at: string;
+            } | null;
             /**
              * Format: uuid
              * @description The project this chat belongs to (D-295)
@@ -12503,6 +12543,16 @@ export interface components {
         RunEventsPage: {
             items: components["schemas"]["RunEventEnvelope"][];
             run_status: components["schemas"]["RunStatus"];
+        };
+        PinBotResponse: {
+            /** Format: uuid */
+            bot_id: string;
+            pinned: boolean;
+            /** Format: date-time */
+            pinned_at: string | null;
+        };
+        PinBotRequest: {
+            pinned: boolean;
         };
         SendMessageRequest: {
             /** @default  */
@@ -25464,6 +25514,59 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RunEventsPage"];
                     "text/event-stream": string;
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pinBot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PinBotRequest"];
+            };
+        };
+        responses: {
+            /** @description Pin state updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PinBotResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description Not authenticated */

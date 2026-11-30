@@ -140,6 +140,30 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('a run stopped as stuck offers Continue, and Try Again becomes Start Over (customer 128)', (tester) async {
+    await setSize(tester, const Size(500, 900));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    final c = ProviderScope.containerOf(tester.element(find.byType(ChatScreen))).read(chatControllerProvider(botId).notifier);
+    await c.send('Fill baskets on five shops');
+    c.apply(ev(1, 'run.failed', {
+      'error_code': 'stuck_looping',
+      'message': 'The bot kept hitting the same problem, so it stopped to save your budget.',
+      'retryable': false,
+    }));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FilledButton, 'Continue'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Start Over'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Try Again'), findsNothing);
+    await tester.tap(find.byKey(const Key('noticeKeepGoing')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(backend.sent, ['Fill baskets on five shops', 'Continue from where you stopped.']);
+    c.apply(ev(2, 'run.completed', {'final_message_id': 'x'}));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('another failure shows no Keep Going', (tester) async {
     await setSize(tester, const Size(500, 900));
     final backend = FakeBackend();

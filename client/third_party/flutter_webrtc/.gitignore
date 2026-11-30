@@ -1,0 +1,4 @@
+# libwebrtc prebuilt, downloaded by third_party/CMakeLists.txt at Windows/Linux build time.
+third_party/downloads/
+third_party/libwebrtc/
+third_party/.libwebrtc_extract/

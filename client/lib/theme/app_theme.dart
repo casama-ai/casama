@@ -111,7 +111,6 @@ abstract final class AppTheme {
     final colors = isDark ? AppColors.dark : AppColors.light;
     final textTheme = typography(base.textTheme).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
     final sheetColor = isDark ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest;
-    final selectedTint = Color.alphaBlend(scheme.primary.withValues(alpha: isDark ? 0.22 : 0.14), sheetColor);
     // Text fields read as places to type on any surface: a fill a step lighter than sheets and
     // dialogs in dark mode, and a visible outline (the page hairline vanishes on dark sheets).
     final fieldFill = isDark ? scheme.surfaceContainerHighest : scheme.surfaceContainerLowest;
@@ -199,30 +198,35 @@ abstract final class AppTheme {
       listTileTheme: base.listTileTheme.copyWith(
         iconColor: scheme.onSurfaceVariant,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
-        selectedTileColor: scheme.primary.withValues(alpha: 0.12),
-        selectedColor: scheme.primary,
+        selectedTileColor: scheme.surfaceContainerHigh,
+        selectedColor: scheme.onSurface,
       ),
       chipTheme: base.chipTheme.copyWith(
-        selectedColor: selectedTint,
-        secondarySelectedColor: selectedTint,
-        checkmarkColor: scheme.primary,
+        selectedColor: scheme.surfaceContainerHighest,
+        secondarySelectedColor: scheme.surfaceContainerHighest,
+        checkmarkColor: scheme.onSurface,
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w600,
+        ),
         side: WidgetStateBorderSide.resolveWith(
-          (states) => BorderSide(color: states.contains(WidgetState.selected) ? scheme.primary.withValues(alpha: 0.6) : colors.hairline),
+          (states) => BorderSide(
+            color: states.contains(WidgetState.selected)
+                ? Colors.transparent
+                : colors.hairline,
+          ),
         ),
       ),
-      // Tabs read as the floating tab bar's pill: a soft accent capsule, no underline.
+      // Calm UI §3: selected tab is marked in the accent with no filled pill behind it.
       tabBarTheme: base.tabBarTheme.copyWith(
         dividerHeight: 0,
         indicatorSize: TabBarIndicatorSize.tab,
-        indicator: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: scheme.primary.withValues(alpha: isDark ? 0.2 : 0.12),
-        ),
+        indicator: const BoxDecoration(),
         labelColor: scheme.primary,
         unselectedLabelColor: scheme.onSurfaceVariant,
         labelStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         unselectedLabelStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
-        overlayColor: WidgetStatePropertyAll(scheme.primary.withValues(alpha: 0.06)),
+        overlayColor: WidgetStatePropertyAll(scheme.surfaceContainerHigh.withValues(alpha: 0.4)),
         splashBorderRadius: BorderRadius.circular(AppRadius.pill),
         labelPadding: const EdgeInsets.symmetric(horizontal: 16),
         tabAlignment: TabAlignment.start,

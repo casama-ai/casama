@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/bot_budget.dart';
+import 'package:casama_api/src/model/bot_outcome.dart';
 import 'package:casama_api/src/model/visibility.dart';
 import 'package:casama_api/src/model/bot_last_message.dart';
 import 'package:casama_api/src/model/model_policy.dart';
@@ -57,7 +58,11 @@ class Bot {
 
     required  this.createdAt,
 
+     this.pinnedAt,
+
      this.lastMessage,
+
+     this.outcome,
   });
 
   @JsonKey(
@@ -256,6 +261,19 @@ class Bot {
 
 
 
+      /// When the caller pinned this bot to the top of the chat list (listBots only)
+  @JsonKey(
+    
+    name: r'pinned_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? pinnedAt;
+
+
+
   @JsonKey(
     
     name: r'last_message',
@@ -265,6 +283,18 @@ class Bot {
 
 
   final BotLastMessage? lastMessage;
+
+
+
+  @JsonKey(
+    
+    name: r'outcome',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final BotOutcome? outcome;
 
 
 
@@ -288,7 +318,9 @@ class Bot {
       other.archivedAt == archivedAt &&
       other.setupStatus == setupStatus &&
       other.createdAt == createdAt &&
-      other.lastMessage == lastMessage;
+      other.pinnedAt == pinnedAt &&
+      other.lastMessage == lastMessage &&
+      other.outcome == outcome;
 
     @override
     int get hashCode =>
@@ -308,7 +340,9 @@ class Bot {
         (archivedAt == null ? 0 : archivedAt.hashCode) +
         setupStatus.hashCode +
         createdAt.hashCode +
-        (lastMessage == null ? 0 : lastMessage.hashCode);
+        (pinnedAt == null ? 0 : pinnedAt.hashCode) +
+        (lastMessage == null ? 0 : lastMessage.hashCode) +
+        (outcome == null ? 0 : outcome.hashCode);
 
   factory Bot.fromJson(Map<String, dynamic> json) => _$BotFromJson(json);
 

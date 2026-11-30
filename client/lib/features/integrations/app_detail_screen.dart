@@ -142,7 +142,7 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
     ConnectedAppAccount account,
     List<CatalogApp> sharedApps,
   ) async {
-    final name = account.compactSummary;
+    final name = account.summary(context.l10n);
     final sharedNote = sharedApps.isNotEmpty
         ? ' This removes access for both ${group.name} and ${sharedApps.map((a) => a.name).join(', ')}.'
         : '';
@@ -543,7 +543,7 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
     final allowed = [for (final a in accounts) if (a.botIds.contains(botId)) a];
     if (allowed.isEmpty) return 'No access';
     if (allowed.length == accounts.length) return 'All ${accounts.length} accounts';
-    if (allowed.length == 1) return '${allowed.first.displayTitle} only';
+    if (allowed.length == 1) return '${allowed.first.title(context.l10n)} only';
     return '${allowed.length} of ${accounts.length} accounts';
   }
 }
@@ -636,7 +636,7 @@ class _AccountRow extends StatelessWidget {
         children: [
           Flexible(
             child: Text(
-              account.displayTitle,
+              account.title(context.l10n),
               style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
               overflow: TextOverflow.ellipsis,
             ),
@@ -858,7 +858,7 @@ class _BotAccountAccessSheetState extends State<BotAccountAccessSheet> {
               key: Key('botAccountCheckbox_${a.id}'),
               contentPadding: EdgeInsets.zero,
               value: _selected.contains(a.id),
-              title: Text(a.displayTitle, style: t.bodyMedium),
+              title: Text(a.title(context.l10n), style: t.bodyMedium),
               subtitle: a.displaySubtitle != null
                   ? Text(
                       a.displaySubtitle!,

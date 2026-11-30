@@ -14,6 +14,7 @@ import 'bot_ui_draft.dart';
 import 'bot_ui_lists.dart';
 import 'bot_ui_map.dart';
 import 'cards/live_catalog.dart';
+import 'chat_look.dart';
 import 'chat_markdown.dart';
 
 /// The basic A2UI catalog (D-086) with Casama's own look for the parts bots use most: buttons,
@@ -30,6 +31,7 @@ CatalogImplementation casamaUiCatalog({OpenUrlCallback? openUrl}) {
   );
   final own = <String, ComponentImplementation>{
     'Button': swap(BasicComponents.button, _button),
+    'Card': swap(BasicComponents.card, _card),
     'Row': swap(BasicComponents.row, _row),
     'Text': swap(BasicComponents.text, _text),
     'ChoicePicker': swap(BasicComponents.choicePicker, _choicePicker),
@@ -53,6 +55,19 @@ CatalogImplementation casamaUiCatalog({OpenUrlCallback? openUrl}) {
       // docs/RICH-CARDS-PLAN.md: live data, composed cards and containers.
       ...liveComponents,
     ]);
+}
+
+// Cards: full-bleed self-framed widgets (Weather) render edge-to-edge without a grey wrapper;
+// other cards use a single clean ChatLook.card frame (CALM-UI-PLAN §3 #3).
+Widget _card(BuildContext context, ComponentNode<ComponentImplementation> node, ComponentProps props, ChildWidgetBuilder buildChild) {
+  final child = props.child('child');
+  if (child == null) return const SizedBox.shrink();
+  if (child.type == 'Weather') return buildChild(child);
+  return Container(
+    padding: ChatLook.cardPadding,
+    decoration: ChatLook.card(context),
+    child: buildChild(child),
+  );
 }
 
 // Buttons: compact pills sized to their label.

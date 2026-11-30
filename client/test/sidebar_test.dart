@@ -208,6 +208,20 @@ void main() {
     expect(at(tester), '/bots/c/chat');
   });
 
+  testWidgets('a click just after other rows moved still opens a bot whose row stayed put (build 128)', (tester) async {
+    final backend = await openApp(tester, bots: (b) => [b.bot(id: 'b', name: 'Bo'), b.bot(id: 'c', name: 'Cy'), b.bot(id: 'd', name: 'Di')]);
+    final diBefore = rowY(tester, 'd');
+    await cyStartsWorking(tester, backend);
+    // Cy jumped to the top and Ada and Bo moved down one, but Di's row is where it was.
+    expect(rowY(tester, 'c'), lessThan(rowY(tester, botId)));
+    expect(rowY(tester, 'd'), diBefore);
+    await tester.tap(find.byKey(const Key('sidebar-bot-d')));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(at(tester), '/bots/d/chat');
+  });
+
   testWidgets('clicking the bot that is already open keeps its chat and topic (Windows 108 L4, 117 check 26)', (tester) async {
     await openApp(tester);
     GoRouter.of(tester.element(find.byType(ChatScreen))).go('/bots/$botId/chat?c=$convId');

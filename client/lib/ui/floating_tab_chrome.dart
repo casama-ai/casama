@@ -151,25 +151,19 @@ class _PillBar extends StatelessWidget {
         child: Container(
           height: FloatingTabChrome.barHeight,
           padding: const EdgeInsets.all(6),
-          child: Stack(children: [
-            if (currentIndex >= 0)
-              Positioned.fill(
-                child: _StretchyPill(index: currentIndex, slotWidth: slotWidth, color: scheme.primary.withValues(alpha: 0.16)),
-              ),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              for (var i = 0; i < destinations.length; i++)
-                SizedBox(
-                  width: slotWidth,
-                  child: _TabButton(
-                    spec: destinations[i],
-                    selected: i == currentIndex,
-                    onTap: () {
-                      Haptic.select();
-                      onSelected(i);
-                    },
-                  ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            for (var i = 0; i < destinations.length; i++)
+              SizedBox(
+                width: slotWidth,
+                child: _TabButton(
+                  spec: destinations[i],
+                  selected: i == currentIndex,
+                  onTap: () {
+                    Haptic.select();
+                    onSelected(i);
+                  },
                 ),
-            ]),
+              ),
           ]),
         ),
       ),

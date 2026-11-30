@@ -88,6 +88,7 @@ class MainFlutterWindow: NSWindow {
     SpeechAnalyzerBridge.shared.attach(messenger: flutterViewController.engine.binaryMessenger)
     OnDeviceModelBridge.shared.attach(messenger: flutterViewController.engine.binaryMessenger)
     FileProviderBridge.shared.attach(messenger: flutterViewController.engine.binaryMessenger)
+    WindowVisibilityBridge.shared.attach(flutterViewController.engine.binaryMessenger, window: self)
     #if CASAMA_APP_BROWSER
     AppBrowser.shared.attach(flutterViewController, window: self)
     #endif
@@ -103,6 +104,7 @@ class MainFlutterWindow: NSWindow {
     AppBrowser.shared.windowHidden()
     #endif
     orderOut(sender)
+    WindowVisibilityBridge.shared.report(false)
   }
 
   #if CASAMA_APP_BROWSER
@@ -706,6 +708,52 @@ final class PermissionsBridge {
   }
 }
 
+// MARK: - Window visibility (build 128 R1): whether anyone can see the window.
+
+/// Tells Dart whether the main window is on screen, so animations stop while it isn't. Flutter's
+/// lifecycle can't say: Close Window only orders the window out and leaves Casama the active app,
+/// and the notch and the menu bar item keep the app "visible", so the engine stays `resumed` and
+/// every animation kept drawing behind a closed window (the customer measured 44–52% CPU).
+/// Minimised, ordered out or fully covered all count as not shown.
+final class WindowVisibilityBridge {
+  static let shared = WindowVisibilityBridge()
+  private var channel: FlutterMethodChannel?
+  private weak var window: NSWindow?
+  private var last: Bool?
+  private var observers: [NSObjectProtocol] = []
+
+  func attach(_ messenger: FlutterBinaryMessenger, window: NSWindow) {
+    self.window = window
+    let channel = FlutterMethodChannel(name: "casama/window", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "visible" else { return result(FlutterMethodNotImplemented) }
+      result(self?.window.map(Self.isShown) ?? true)
+    }
+    self.channel = channel
+    let names = [
+      NSWindow.didChangeOcclusionStateNotification,
+      NSWindow.didMiniaturizeNotification,
+      NSWindow.didDeminiaturizeNotification,
+    ]
+    for name in names {
+      observers.append(NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+        guard let self, let window = self.window else { return }
+        self.report(Self.isShown(window))
+      })
+    }
+  }
+
+  static func isShown(_ w: NSWindow) -> Bool {
+    w.isVisible && !w.isMiniaturized && w.occlusionState.contains(.visible)
+  }
+
+  func report(_ shown: Bool) {
+    if shown == last { return }
+    last = shown
+    channel?.invokeMethod("visibility", arguments: shown)
+  }
+}
+
 // MARK: - The Mac in-app browser (docs/IN-APP-BROWSER-PLAN.md §4, D-508): one WKWebView a bot can
 // drive while the person watches, with its own macOS 14+ data store, isolated `casama` script
 // world, App Nap prevention while active, and the same `casama/app_browser` contract as iOS.
@@ -783,6 +831,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   private var napIdleEnd: DispatchWorkItem?
 
   private func beginNapPrevention() {
+    wakeParked()
     napIdleEnd?.cancel()
     let end = DispatchWorkItem { [weak self] in self?.endNapPrevention() }
     napIdleEnd = end
@@ -794,6 +843,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   }
 
   private func endNapPrevention() {
+    restParked()
     napIdleEnd?.cancel()
     napIdleEnd = nil
     if let token = napToken {
@@ -826,6 +876,8 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
         return result(FlutterError(code: "no_page", message: "No page is open", details: nil))
       }
       if w.window == nil { park(w) }
+      // A resting page draws nothing: wake it (and let it rest again two minutes after).
+      beginNapPrevention()
       let quality = CGFloat(min(95, max(30, args["quality"] as? Int ?? 70))) / 100
       let config = WKSnapshotConfiguration()
       config.snapshotWidth = NSNumber(value: Double(max(1, w.bounds.width / 2)))
@@ -916,10 +968,27 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     // it sits inside the Flutter view, so hit-testing would otherwise hand it
     // every click in the app.
     (w as? CasamaMacWebView)?.parked = true
+    // Rests at once unless a bot is driving it (the nap hold lasts two minutes past its last step).
+    w.isHidden = napToken == nil
     root.addSubview(w, positioned: .below, relativeTo: root.subviews.first)
     if let fr = mainWindow?.firstResponder as? NSView, fr.isDescendant(of: w) {
       mainWindow?.makeFirstResponder(root)
     }
+  }
+
+  /// A parked page nobody drives rests hidden (build 128 R1). Parked, it is still in the window,
+  /// so WebKit counted it as on screen: the last page a bot used (a shop with its carousels and
+  /// timers) kept running and drawing behind the app for the rest of the session, and the app's
+  /// CPU and memory crept up until a relaunch. Hidden, WebKit throttles its timers and stops
+  /// drawing; the page itself stays loaded for the person and the next run.
+  private func restParked() {
+    guard let w = web, w.parked, !w.isHidden else { return }
+    w.isHidden = true
+  }
+
+  private func wakeParked() {
+    guard let w = web, w.isHidden else { return }
+    w.isHidden = false
   }
 
   /// A frame joined the window. A page parked while its newest frame wasn't in a window yet (a
@@ -939,6 +1008,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   private func put(_ w: NSView, into holder: NSView) {
     w.removeFromSuperview()
     (w as? CasamaMacWebView)?.parked = false
+    w.isHidden = false
     w.frame = holder.bounds
     w.autoresizingMask = [.width, .height]
     holder.addSubview(w)

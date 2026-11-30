@@ -31,6 +31,8 @@ import '../../ui/progressive_fade.dart';
 import '../../ui/revealable.dart';
 import '../link/pairing.dart';
 import '../selfhost/local_server.dart';
+import '../../core/distribution.dart' show isSnapBuild;
+import '../desktop/full_app_row.dart';
 import '../selfhost/guided_setup.dart';
 import '../notifications/newsletter.dart';
 
@@ -1006,6 +1008,16 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                                     size: 16,
                                   ),
                                   label: Text(l10n.localServer),
+                                ),
+                              )
+                            // The strict snap can't run one (D-643): point at the full app.
+                            else if (isSnapBuild)
+                              Center(
+                                child: FullAppTextButton(
+                                  key: const Key('runLocalServerFullApp'),
+                                  feature: FullAppFeature.localServer,
+                                  source: 'sign_in',
+                                  label: l10n.localServer,
                                 ),
                               ),
                             const SizedBox(height: AppSpace.xs),

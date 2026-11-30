@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Vous a attendu",
   "bundleSummaryShowAll": "Tout voir ({count})",
   "bundleSummaryApproveFinish": "Approuver et terminer",
-  "bundleSummaryApproved": "Approuvé. Finalisation en cours."
+  "bundleSummaryApproved": "Approuvé. Finalisation en cours.",
+  "pinBot": "Épingler",
+  "unpinBot": "Désépingler",
+  "maxPinnedBots": "Vous pouvez épingler jusqu'à 4 bots.",
+  "navInbox": "Boîte de réception",
+  "needsYouUpdatesSuffix": "· {n, plural, =1{1 actualité} other{{n} actualités}}",
+  "askBotPlaceholder": "Demander à {name}",
+  "mentionTip": "Tapez @ pour mentionner un autre bot ou une app",
+  "topicsSheetTitle": "Sujets",
+  "workingEllipsis": "En cours…"
 }

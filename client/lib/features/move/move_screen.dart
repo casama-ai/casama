@@ -101,7 +101,7 @@ class _MoveScreenState extends ConsumerState<MoveScreen> {
     }
     final owner = org.role == OrgRole.owner;
     final admin = org.role != OrgRole.member;
-    final install = !onCloud && localServerSupported && !isMacAppStoreBuild;
+    final install = !onCloud && localServerSupported && !isSandboxedDesktopBuild;
     return SubPage(
       title: l10n.wsMoveTitle,
       subtitle: l10n.wsMoveIntro,

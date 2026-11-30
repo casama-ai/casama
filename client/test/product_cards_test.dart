@@ -7,6 +7,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:casama/core/analytics.dart';
 import 'package:casama/core/backend.dart';
 import 'package:casama/features/chat/chat_screen.dart';
 import 'package:casama/features/chat/widgets/cards/live_kit.dart' show LivePill;
@@ -244,6 +245,28 @@ void main() {
     expect(ids(tester), hasLength(7));
     expect(ids(tester).last, _enduranceBh);
     expect(find.text('PRICE DROP'), findsOneWidget);
+    await end(tester);
+  });
+
+  testWidgets('every tile has a View link to its store page, without opening it', (
+    tester,
+  ) async {
+    final events = <(String, Map<String, Object>?)>[];
+    Analytics.onCaptureForTest = (e, props) => events.add((e, props));
+    addTearDown(() => Analytics.onCaptureForTest = null);
+    await show(tester, sample('products'));
+    // Customer build 128 (X1): the link was only in the sheet a tap opened.
+    for (final id in ids(tester)) {
+      expect(find.byKey(Key('productsView-$id')), findsOneWidget, reason: id);
+    }
+    expect(find.text('View'), findsNWidgets(ids(tester).length));
+    await tapKey(tester, 'productsView-$_p47');
+    // The link opens the store's page; no sheet, no message to the bot.
+    expect(find.byKey(const Key('productBuyForMe')), findsNothing);
+    expect(
+      events.where((e) => e.$1 == 'product_link_opened').map((e) => e.$2?['from']),
+      ['tile'],
+    );
     await end(tester);
   });
 

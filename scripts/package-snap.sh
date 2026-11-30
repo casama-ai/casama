@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Packs the Linux desktop app as a snap (D-392) from the bundle scripts/package-linux.sh made.
+# Packs the Linux desktop app as a strict snap (D-392, D-643) from the bundle scripts/package-linux.sh made.
 # Run on Ubuntu 24.04 (core24), x64 or arm64:
 #   scripts/package-linux.sh && scripts/package-snap.sh            # in an LXD container
 #   scripts/package-snap.sh --destructive-mode                    # on a throwaway machine (CI)

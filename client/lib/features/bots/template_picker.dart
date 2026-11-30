@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/display_text.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
+import '../../core/text_fold.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -302,6 +303,16 @@ class _PersonaIcon extends StatelessWidget {
   }
 }
 
+/// Whether a starter bot matches what's typed in the persona search: every word must appear in its
+/// name, the name its bot gets ("Pia" for Habit coach, NF20), its description or persona. Case and
+/// accents don't count.
+bool personaMatchesSearch(Template t, String query) {
+  final tokens = foldForSearch(query.trim()).split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+  if (tokens.isEmpty) return true;
+  final haystack = foldForSearch('${t.name} ${t.botName ?? ''} ${t.description} ${t.persona ?? ''}');
+  return tokens.every(haystack.contains);
+}
+
 class _PersonaGallery extends ConsumerStatefulWidget {
   const _PersonaGallery({required this.selected, required this.allowBlank});
   final String? selected;
@@ -327,12 +338,10 @@ class _PersonaGalleryState extends ConsumerState<_PersonaGallery> {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final all = ref.watch(templatesProvider).value ?? const <Template>[];
-    final q = _search.text.trim().toLowerCase();
+    final q = _search.text.trim();
     final shown = [
       for (final t in all)
-        if ((_category == null || t.category == _category) &&
-            (q.isEmpty || '${t.name} ${t.description} ${t.persona ?? ''}'.toLowerCase().contains(q)))
-          t,
+        if ((_category == null || t.category == _category) && personaMatchesSearch(t, q)) t,
     ];
     final categories = {for (final t in all) t.category}.whereType<TemplateCategoryEnum>().toList();
     final preview = _preview;

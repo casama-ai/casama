@@ -89,77 +89,24 @@ class CreationCover extends ConsumerWidget {
   }
 }
 
-/// A cover for anything without a picture yet (LIBRARY-PLAN §7): a tint picked from the id, the
-/// kind's glyph and the title, so tiles stay apart at a glance.
+/// A neutral placeholder for anything without a picture yet (CALM-UI-PLAN §6): `surfaceContainerHigh`
+/// with the item type's icon in `onSurfaceVariant` (title shows once under the tile, never twice).
 class DrawnCover extends StatelessWidget {
   const DrawnCover({super.key, required this.creation, this.big = false});
   final Creation creation;
   final bool big;
 
-  static const _hues = [210.0, 265.0, 330.0, 15.0, 40.0, 150.0, 185.0, 290.0];
-
   @override
   Widget build(BuildContext context) {
-    final dark = context.isDark;
-    final hue =
-        _hues[creation.id.codeUnits.fold<int>(
-              0,
-              (a, b) => (a * 31 + b) & 0x7fffffff,
-            ) %
-            _hues.length];
-    final top = HSLColor.fromAHSL(1, hue, 0.55, dark ? 0.30 : 0.82).toColor();
-    final bottom = HSLColor.fromAHSL(
-      1,
-      (hue + 28) % 360,
-      0.50,
-      dark ? 0.22 : 0.70,
-    ).toColor();
-    final ink = dark
-        ? Colors.white.withValues(alpha: 0.9)
-        : Colors.black.withValues(alpha: 0.72);
+    final scheme = context.colorScheme;
     return DecoratedBox(
       key: Key('drawnCover-${creation.id}'),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [top, bottom],
-        ),
-      ),
-      // A grid tile already names the kind on its pill and the title under the cover, so its
-      // drawn cover is only the tint and one large glyph; repeating them stacked two icons.
-      child: !big
-          ? Center(
-              child: Icon(
-                creationIcon(creation.kind, label: creation.label),
-                size: 44,
-                color: ink.withValues(alpha: dark ? 0.5 : 0.45),
-              ),
-            )
-          : Padding(
-        padding: const EdgeInsets.all(AppSpace.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              creationIcon(creation.kind, label: creation.label),
-              size: 40,
-              color: ink,
-            ),
-            const Spacer(),
-            Text(
-              creation.title,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style:
-                  context.textTheme.headlineSmall
-                      ?.copyWith(
-                        color: ink,
-                        fontWeight: FontWeight.w700,
-                        height: 1.15,
-                      ),
-            ),
-          ],
+      decoration: BoxDecoration(color: scheme.surfaceContainerHigh),
+      child: Center(
+        child: Icon(
+          creationIcon(creation.kind, label: creation.label),
+          size: big ? 48 : 36,
+          color: scheme.onSurfaceVariant,
         ),
       ),
     );

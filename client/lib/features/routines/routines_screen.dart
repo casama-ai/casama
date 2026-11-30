@@ -19,6 +19,7 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/advanced_section.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/app_card.dart';
+import '../../ui/calm_surface.dart';
 import '../../ui/property_row.dart';
 import '../../ui/page.dart';
 import '../../ui/route_focus.dart';
@@ -214,36 +215,35 @@ class _RoutineCard extends ConsumerWidget {
     // Routines that end (D-262): when, or how many runs are left.
     final ends = r.endsAt != null ? l10n.routineEndsAt(_formatWhen(context, r.endsAt!)) : null;
     final runsLeft = r.maxRuns != null ? l10n.routineRunsLeft((r.maxRuns! - (r.runCount ?? 0)).clamp(0, r.maxRuns!)) : null;
-    final tint = r.enabled ? scheme.primary : scheme.onSurfaceVariant;
     final hasStatus = next != null || last != null || ends != null || runsLeft != null || !r.enabled || r.waitingForModel == true;
-    return AppCard(
+    return CalmSheet(
       key: Key('routine-${r.id}'),
-      onTap: () => _edit(context, ref),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xs, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+      child: InkWell(
+        onTap: () => _edit(context, ref),
+        borderRadius: BorderRadius.circular(AppRadius.tile),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.xs, 12),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(color: tint.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppRadius.icon)),
-                alignment: Alignment.center,
-                child: Icon(icon, size: 20, color: tint),
-              ),
-              const SizedBox(width: AppSpace.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(r.name, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(schedule, style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-                  ],
-                ),
-              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Icon(icon, size: 20, color: scheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(width: AppSpace.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(r.name, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 2),
+                        Text(schedule, style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                      ],
+                    ),
+                  ),
               Switch(
                 key: Key('routineEnabled-${r.id}'),
                 value: r.enabled,
@@ -326,7 +326,11 @@ class _RoutineCard extends ConsumerWidget {
                       pill: true,
                       icon: LucideIcons.keyRound,
                     ),
-                  if (next != null) StatusLabel(text: next, color: context.appColors.positive, pill: true, icon: LucideIcons.clock),
+                  if (next != null)
+                    Text(
+                      next,
+                      style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
                   if (ends != null) StatusLabel(key: Key('routineEndsAt-${r.id}'), text: ends, color: scheme.onSurfaceVariant, pill: true, icon: LucideIcons.flag),
                   if (runsLeft != null) StatusLabel(key: Key('routineRunsLeft-${r.id}'), text: runsLeft, color: scheme.onSurfaceVariant, pill: true, icon: LucideIcons.hash),
                   if (last != null) Text(last, style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
@@ -334,6 +338,8 @@ class _RoutineCard extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+        ),
       ),
     );
   }

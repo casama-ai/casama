@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Ha atteso te",
   "bundleSummaryShowAll": "Mostra tutti ({count})",
   "bundleSummaryApproveFinish": "Approva e termina",
-  "bundleSummaryApproved": "Approvato. Lo sto completando ora."
+  "bundleSummaryApproved": "Approvato. Lo sto completando ora.",
+  "pinBot": "Fissa",
+  "unpinBot": "Rimuovi",
+  "maxPinnedBots": "Puoi fissare fino a 4 bot.",
+  "navInbox": "Posta in arrivo",
+  "needsYouUpdatesSuffix": "· {n, plural, =1{1 aggiornamento} other{{n} aggiornamenti}}",
+  "askBotPlaceholder": "Chiedi a {name}",
+  "mentionTip": "Digita @ per menzionare un altro bot o un'app",
+  "topicsSheetTitle": "Argomenti",
+  "workingEllipsis": "Al lavoro…"
 }

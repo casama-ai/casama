@@ -49,6 +49,30 @@ void main() {
     expect((image.image as AssetImage).assetName, 'assets/mascots/giggly.webp');
   });
 
+  testWidgets('a big mascot plays its loop twice, then holds still and asks for no more frames', (tester) async {
+    // Build 128 N-W6: an endless loop kept the Bot profile page at 25–31% CPU while idle.
+    // The loop loads off the test clock; loaded once, the widget finds it in Lottie's cache. A
+    // mascot no earlier test started loading (a load begun on another test's clock never ends).
+    await tester.runAsync(() => AssetLottie(Mascot.starry.lottieAsset).load());
+    await tester.pumpWidget(app(const BotAvatar(name: 'Chief', avatar: 'mascot:starry', size: 88)));
+    for (var i = 0; i < 20 && tester.binding.transientCallbackCount == 0; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    expect(tester.binding.transientCallbackCount, greaterThan(0), reason: 'the loop plays first');
+    await tester.pump(const Duration(seconds: 8));
+    expect(find.byType(LottieBuilder), findsOneWidget, reason: 'still playing after one loop');
+    // Two 8-second loops, with room for the first frames.
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(tester.binding.transientCallbackCount, 0);
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    expect(find.byType(LottieBuilder), findsNothing);
+    final image = tester.widget<Image>(find.byType(Image));
+    expect((image.image as AssetImage).assetName, 'assets/mascots/starry.webp');
+  });
+
   testWidgets('small mascot avatars stay still; no mascot shows initials', (tester) async {
     await tester.pumpWidget(app(const Column(children: [
       BotAvatar(name: 'Chief', avatar: 'mascot:wow', size: 30),

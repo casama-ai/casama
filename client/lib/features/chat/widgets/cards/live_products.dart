@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/analytics.dart';
 import '../../../../core/providers.dart';
 import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
@@ -429,6 +430,7 @@ class _Tile extends StatelessWidget {
     final l = context.l10n;
     final id = product.s('id') ?? '';
     final store = product.s('store');
+    final url = product.s('url');
     return Material(
       color: context.colorScheme.surface,
       shape: RoundedRectangleBorder(
@@ -524,14 +526,48 @@ class _Tile extends StatelessWidget {
                 currency: currency,
               ),
               ProductRating(rating: product.map('rating')),
-              if (store != null)
-                Text(
-                  product.b('manyStores') == true
-                      ? '$store ${l.cardProductsOtherStores}'
-                      : store,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.cardLabel,
+              // The store and a link to its page, on the tile itself (customer build 128, X1):
+              // the sheet has the rest of the buttons.
+              if (store != null || url != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: store == null
+                          ? const SizedBox.shrink()
+                          : Text(
+                              product.b('manyStores') == true
+                                  ? '$store ${l.cardProductsOtherStores}'
+                                  : store,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.cardLabel,
+                            ),
+                    ),
+                    if (url != null)
+                      Tooltip(
+                        message: store == null
+                            ? l.cardProductsView
+                            : l.cardProductsViewAt(store),
+                        child: TextButton.icon(
+                          key: Key('productsView-$id'),
+                          onPressed: () {
+                            Analytics.log('product_link_opened', {
+                              'from': 'tile',
+                            });
+                            openCardLink(url);
+                          },
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            minimumSize: const Size(0, 32),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          icon: const Icon(LucideIcons.externalLink, size: 14),
+                          label: Text(l.cardProductsView),
+                        ),
+                      ),
+                  ],
                 ),
             ],
           ),
@@ -628,7 +664,10 @@ class _ProductSheet extends StatelessWidget {
             if (url != null)
               FilledButton.icon(
                 key: const Key('productBuy'),
-                onPressed: () => openCardLink(url),
+                onPressed: () {
+                  Analytics.log('product_link_opened', {'from': 'sheet'});
+                  openCardLink(url);
+                },
                 icon: const Icon(LucideIcons.externalLink, size: 16),
                 label: Text(l.cardProductsBuy),
               ),

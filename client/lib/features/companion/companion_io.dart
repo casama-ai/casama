@@ -223,7 +223,7 @@ class IoCompanion implements Companion {
   @override
   ValueListenable<CompanionActivity?> get activity => _activity;
   @override
-  bool get supported => !isMacAppStoreBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+  bool get supported => !isSandboxedDesktopBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
   static String _secret() {
     final r = Random.secure();

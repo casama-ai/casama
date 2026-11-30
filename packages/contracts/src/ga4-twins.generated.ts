@@ -478,10 +478,61 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "mode",
     "used_reset"
   ],
+  "full_app_prompt_viewed": [
+    "feature",
+    "source"
+  ],
+  "full_app_prompt_opened": [
+    "feature",
+    "source"
+  ],
+  "snap_plug_missing": [
+    "plug",
+    "source"
+  ],
   "admin_setting_save_failed": [
     "setting",
     "mode",
     "reason"
+  ],
+  "product_link_opened": [
+    "from"
+  ],
+  "identity_check_result": [
+    "result",
+    "method",
+    "action"
+  ],
+  "update_check": [
+    "result"
+  ],
+  "sidebar_click_dropped": [
+    "reason"
+  ],
+  "home_chat_opened": [
+    "source",
+    "position"
+  ],
+  "bot_pinned": [
+    "pinned_count"
+  ],
+  "bot_unpinned": [
+    "pinned_count"
+  ],
+  "needs_you_pill_tapped": [
+    "count"
+  ],
+  "topic_switcher_opened": [
+    "source"
+  ],
+  "topic_switched": [
+    "source"
+  ],
+  "topic_switcher_dismissed": [
+    "source"
+  ],
+  "connect_apps_opened": [
+    "source"
   ]
 };
 

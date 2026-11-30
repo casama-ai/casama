@@ -440,26 +440,34 @@ class _AssistantMessageState extends State<AssistantMessage> {
     }
     final scheme = context.colorScheme;
     // While it's read aloud the bubble lights up in the accent, like the player above the composer.
-    Widget bubble(bool reading) => AnimatedContainer(
-      duration: AppMotion.of(context, AppMotion.duration),
-      curve: AppMotion.curve,
-      // Filled, even corners, no border or shadow (D-256); an accent edge while it's read aloud.
-      decoration: BoxDecoration(
-        color: ChatLook.botFill(context),
-        borderRadius: BorderRadius.circular(ChatLook.bubbleRadius),
-        border: Border.all(
-          color: reading ? scheme.primary.withValues(alpha: 0.6) : Colors.transparent,
+    // Bot text replies are capped at 85% width (CALM-UI-PLAN §5, decision 5); cards keep full width.
+    Widget bubble(bool reading) => LayoutBuilder(
+      builder: (context, constraints) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: constraints.maxWidth.isFinite ? constraints.maxWidth * 0.85 : double.infinity,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: scheme.primary.withValues(alpha: reading ? 0.2 : 0),
-            blurRadius: 18,
+        child: AnimatedContainer(
+          duration: AppMotion.of(context, AppMotion.duration),
+          curve: AppMotion.curve,
+          // Filled, even corners, no border or shadow (D-256); an accent edge while it's read aloud.
+          decoration: BoxDecoration(
+            color: ChatLook.botFill(context),
+            borderRadius: BorderRadius.circular(ChatLook.bubbleRadius),
+            border: Border.all(
+              color: reading ? scheme.primary.withValues(alpha: 0.6) : Colors.transparent,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: scheme.primary.withValues(alpha: reading ? 0.2 : 0),
+                blurRadius: 18,
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Padding(
-        padding: ChatLook.bubblePadding,
-        child: _ReplyBody(key: _bodyKey, text: shown, live: entry.streaming),
+          child: Padding(
+            padding: ChatLook.bubblePadding,
+            child: _ReplyBody(key: _bodyKey, text: shown, live: entry.streaming),
+          ),
+        ),
       ),
     );
     final message = entry.streaming
@@ -1623,7 +1631,9 @@ class NoticeLine extends StatelessWidget {
     final memory = entry.kind == NoticeKind.memory && onOpenMemory != null;
     final offline = _personalOffline && onFixComputer != null;
     final broken = !_personalOffline && entry.kind == NoticeKind.computer && entry.text == 'error' && (onRestartComputer != null || onFixComputer != null);
-    return Center(
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
+      child: Center(
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -1715,6 +1725,7 @@ class NoticeLine extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

@@ -14,6 +14,7 @@ import '../../ui/edge_fade.dart';
 import '../../ui/reveal_when_selected.dart';
 import '../../ui/advanced_section.dart';
 import '../../ui/app_card.dart';
+import '../../ui/calm_surface.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/page.dart';
 import '../../ui/bot_avatar.dart';
@@ -428,27 +429,23 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
       ),
       if (!filtering && popular.isNotEmpty) ...[
         SectionHeader(title: l10n.popularApps),
-        PageBleed(
-          child: SizedBox(
-            // Phones get smaller cards so the row doesn't take half the screen.
-            // The text lines (about 50 px at normal size) grow with the person's text size.
-            height: (_FeaturedApp.compact(context) ? 90 : 154) + MediaQuery.textScalerOf(context).scale(50),
-            child: EdgeFade(
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpace.gutter,
+        CalmList(
+          dividerIndent: 68,
+          children: [
+            for (final app in popular)
+              CalmRow(
+                key: Key('popularApp-${app.id}'),
+                leading: AppLogo(
+                  appId: app.id,
+                  name: app.name,
+                  color: app.color,
+                  size: 38,
                 ),
-                itemCount: popular.length,
-                separatorBuilder: (_, _) => const SizedBox(width: AppSpace.sm),
-                itemBuilder: (_, i) => _FeaturedApp(
-                  app: popular[i],
-                  connected: connectedIds.contains(popular[i].id),
-                  onTap: () => _connect(popular[i]),
-                ),
+                title: app.name,
+                subtitle: app.description,
+                onTap: () => _connect(app),
               ),
-            ),
-          ),
+          ],
         ),
       ],
       // A bare "0" read as a stray number: say what's counted, and nothing when there's nothing.
@@ -840,7 +837,7 @@ class _AppGroupCard extends ConsumerWidget {
       final hasIdentity =
           (acct.label?.trim().isNotEmpty ?? false) || (acct.identifier?.trim().isNotEmpty ?? false);
       final identityPart = hasIdentity
-          ? acct.compactSummary
+          ? acct.summary(l10n)
           : (group.isHub && group.hub != null
               ? l10n.connectedThroughHub(integrationKindLabel(context, group.hub!.kind))
               : null);
@@ -974,7 +971,7 @@ class _AppGroupCard extends ConsumerWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          a.compactSummary,
+                          a.summary(context.l10n),
                           style: context.textTheme.bodySmall?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -1546,7 +1543,7 @@ class BotIntegrationsScreen extends ConsumerWidget {
       final allowed = [for (final a in g.accounts) if (a.botIds.contains(botId)) a];
       if (allowed.isEmpty) return 'Off';
       if (allowed.length == g.accountCount) return 'All ${g.accountCount} accounts';
-      if (allowed.length == 1) return '${allowed.first.displayTitle} only';
+      if (allowed.length == 1) return '${allowed.first.title(context.l10n)} only';
       return '${allowed.length} of ${g.accountCount} accounts';
     }
 
@@ -1605,9 +1602,9 @@ class BotIntegrationsScreen extends ConsumerWidget {
                           size: 36,
                         ),
                         title: g.name,
-                        subtitle: g.accounts.first.compactSummary != g.name &&
-                                g.accounts.first.compactSummary != 'Account'
-                            ? g.accounts.first.compactSummary
+                        subtitle: g.accounts.first.hasIdentity &&
+                                g.accounts.first.summary(context.l10n) != g.name
+                            ? g.accounts.first.summary(context.l10n)
                             : null,
                         onTap: () => toggleSingleAccount(
                           g.accounts.first,

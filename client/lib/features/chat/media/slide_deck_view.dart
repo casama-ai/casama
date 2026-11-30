@@ -95,6 +95,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
   bool _showNotes = false;
   int _currentIndex = 0;
   PageController _pageController = PageController();
+  final _keysFocus = FocusNode(debugLabel: 'slideDeckKeys'); // l10n-ok: debug label
 
   @override
   void initState() {
@@ -124,6 +125,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
   @override
   void dispose() {
     _pageController.dispose();
+    _keysFocus.dispose();
     super.dispose();
   }
 
@@ -270,17 +272,12 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
             : '';
         final hasAnyNotes = _meta?.hasNotes ?? false;
 
-        return CallbackShortcuts(
-          bindings: {
-            const SingleActivator(LogicalKeyboardKey.arrowRight): () {
-              if (!isEditingText) _goToSlide(safeIndex + 1, count);
-            },
-            const SingleActivator(LogicalKeyboardKey.space): () {
-              if (!isEditingText) _goToSlide(safeIndex + 1, count);
-            },
-            const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
-              if (!isEditingText) _goToSlide(safeIndex - 1, count);
-            },
+        return SlideDeckKeys(
+          focusNode: _keysFocus,
+          current: safeIndex,
+          count: count,
+          onGo: (i) => _goToSlide(i, count),
+          extra: {
             const SingleActivator(LogicalKeyboardKey.keyN): () {
               if (isEditingText) return;
               setState(() => _showNotes = !_showNotes);
@@ -292,9 +289,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
               PreviewAnalytics.interacted(viewerKind: 'slides', action: 'filmstrip_toggle');
             },
           },
-          child: Focus(
-            autofocus: false,
-            child: Row(
+          child: Row(
               children: [
                 if (showFilmstrip && isWide)
                   SizedBox(
@@ -460,9 +455,72 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                 ),
               ],
             ),
-          ),
         );
       },
+    );
+  }
+}
+
+/// The deck's keys (the customer's build 128 round on Windows: the arrows did nothing, since
+/// nothing in the deck ever had focus). It takes focus as soon as it shows, and again after any
+/// click inside it (a button or the filmstrip took it): Right, Down, Page Down and Space go to the
+/// next slide; Left, Up and Page Up to the one before; Home and End to the first and the last.
+class SlideDeckKeys extends StatelessWidget {
+  const SlideDeckKeys({
+    super.key,
+    required this.focusNode,
+    required this.current,
+    required this.count,
+    required this.onGo,
+    this.extra = const {},
+    required this.child,
+  });
+
+  final FocusNode focusNode;
+  final int current;
+  final int count;
+
+  /// Called with the slide to show (already within the deck).
+  final ValueChanged<int> onGo;
+
+  /// More keys (notes, filmstrip).
+  final Map<ShortcutActivator, VoidCallback> extra;
+  final Widget child;
+
+  void _go(int target) {
+    if (isEditingText || count <= 0) return;
+    final t = target.clamp(0, count - 1);
+    if (t != current) onGo(t);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    void next() => _go(current + 1);
+    void prev() => _go(current - 1);
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowRight): next,
+        const SingleActivator(LogicalKeyboardKey.arrowDown): next,
+        const SingleActivator(LogicalKeyboardKey.pageDown): next,
+        const SingleActivator(LogicalKeyboardKey.space): next,
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): prev,
+        const SingleActivator(LogicalKeyboardKey.arrowUp): prev,
+        const SingleActivator(LogicalKeyboardKey.pageUp): prev,
+        const SingleActivator(LogicalKeyboardKey.home): () => _go(0),
+        const SingleActivator(LogicalKeyboardKey.end): () => _go(count - 1),
+        ...extra,
+      },
+      child: Focus(
+        focusNode: focusNode,
+        autofocus: true,
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) {
+            if (!focusNode.hasFocus) focusNode.requestFocus();
+          },
+          child: child,
+        ),
+      ),
     );
   }
 }

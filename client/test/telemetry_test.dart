@@ -124,6 +124,8 @@ void main() {
     expect(name(TargetPlatform.macOS, 'appstore'), 'mac_app_store');
     expect(name(TargetPlatform.macOS, 'direct'), 'direct');
     expect(name(TargetPlatform.windows, 'direct'), 'direct');
+    expect(name(TargetPlatform.linux, 'snap'), 'snap_store');
+    expect(name(TargetPlatform.linux, 'direct'), 'direct');
     expect(name(TargetPlatform.android, 'play', isWeb: true), 'web');
   });
 }

@@ -186,6 +186,10 @@ dependency_overrides:
   # (third_party/google_sign_in_web).
   google_sign_in_web:
     path: third_party/google_sign_in_web
+  # Windows Firewall: reads tcpCandidatePolicy on Windows and Linux, so live view opens no
+  # listening socket (third_party/flutter_webrtc/CASAMA.md).
+  flutter_webrtc:
+    path: third_party/flutter_webrtc
 
 # The Windows installer (scripts/package-windows.ps1, `dart run msix:create`). The publisher is read
 # from the signing certificate (MSIX_CERT), so it isn't set here. Updates come from WinSparkle (D-159),

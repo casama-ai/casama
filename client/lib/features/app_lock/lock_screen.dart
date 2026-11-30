@@ -213,8 +213,10 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   LockMethod get _method => ref.read(appLockSettingsProvider).method;
 
   void _askOnce() {
-    // A passkey sheet on the web needs a click first; a PIN needs typing.
-    if (_asked || !mounted || _method != LockMethod.device) return;
+    // A passkey sheet on the web needs a click first; a PIN needs typing. Windows Hello waits for
+    // a click on Unlock too: its prompt disables the window until it's answered at the PC, so it
+    // never opens on its own at launch (noSystemIdentityPrompt). New Windows locks use the PIN.
+    if (_asked || !mounted || _method != LockMethod.device || noSystemIdentityPrompt) return;
     _asked = true;
     unawaited(_unlock());
   }

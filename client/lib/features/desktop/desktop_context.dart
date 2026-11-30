@@ -23,7 +23,11 @@ class DesktopContext {
 typedef Run = Future<ProcessResult> Function(String exe, List<String> args);
 Future<ProcessResult> _run(String exe, List<String> args) => Process.run(exe, args);
 
-bool get desktopContextSupported => !kIsWeb && !isMacAppStoreBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+bool get desktopContextSupported => !kIsWeb && !isSandboxedDesktopBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+
+/// Watching folders for new files (D-151): the strict snap keeps it, since its `home` plug reaches
+/// the person's folders (D-643); the Mac App Store sandbox can't.
+bool get folderWatchSupported => !kIsWeb && !isMacAppStoreBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
 const _browsers = {'Google Chrome', 'Arc', 'Brave Browser', 'Microsoft Edge', 'Chromium', 'Vivaldi', 'Opera'};
 

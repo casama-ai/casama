@@ -8371,7 +8371,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupEmptySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, other{{n} bots are in this chat. Each keeps its own memory and settings.}}'**
+  /// **'{n, plural, =1{1 bot is in this chat. Each keeps its own memory and settings.} other{{n} bots are in this chat. Each keeps its own memory and settings.}}'**
   String groupEmptySubtitle(int n);
 
   /// No description provided for @groupTipMention.
@@ -48936,6 +48936,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{count} more'**
   String moreAccountsCount(int count);
+
+  /// In-app check before a risky action (billing, keys, deleting the account) on Windows, where the system identity prompt is not used.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.'**
+  String get identityConfirmBody;
+
+  /// In-app check before Take Control in Live View on Windows.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.'**
+  String get identityConfirmTakeControlBody;
+
+  /// Button that confirms the in-app identity check.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get identityConfirmContinue;
+
+  /// Shown when an identity check before a risky action was left open too long and closed itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was done: the check timed out.'**
+  String get identityCheckTimedOut;
+
+  /// Settings: shown under Check for updates while the check runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get updateCheckChecking;
+
+  /// Settings: result of Check for updates when no newer version exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama is up to date ({version}).'**
+  String updateCheckUpToDate(String version);
+
+  /// Settings: Check for updates could not read the update feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for updates. Check your connection and try again.'**
+  String get updateCheckFailed;
+
+  /// Small link on each product tile in a shopping card; opens the product page at the store in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get cardProductsView;
+
+  /// Screen-reader label and tooltip for the View link on a product tile. store: the shop name, e.g. Currys.
+  ///
+  /// In en, this message translates to:
+  /// **'View {store}'**
+  String cardProductsViewAt(String store);
+
+  /// Name of a connected app account (e.g. a Gmail account) when neither its email nor a name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Account {n}'**
+  String connectedAccountNumbered(int n);
+
+  /// No description provided for @fullAppNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the full Linux app (AppImage or tar.gz) from casama.ai'**
+  String get fullAppNeeded;
+
+  /// No description provided for @fullAppNeededShort.
+  ///
+  /// In en, this message translates to:
+  /// **'full app'**
+  String get fullAppNeededShort;
+
+  /// No description provided for @snapMicNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record'**
+  String get snapMicNotAllowed;
+
+  /// No description provided for @pinBot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get pinBot;
+
+  /// No description provided for @unpinBot.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get unpinBot;
+
+  /// No description provided for @maxPinnedBots.
+  ///
+  /// In en, this message translates to:
+  /// **'You can pin up to 4 bots.'**
+  String get maxPinnedBots;
+
+  /// No description provided for @navInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get navInbox;
+
+  /// No description provided for @needsYouUpdatesSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'· {n, plural, =1{1 update} other{{n} updates}}'**
+  String needsYouUpdatesSuffix(int n);
+
+  /// No description provided for @askBotPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}'**
+  String askBotPlaceholder(String name);
+
+  /// No description provided for @mentionTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Type @ to mention another bot or app'**
+  String get mentionTip;
+
+  /// No description provided for @topicsSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get topicsSheetTitle;
+
+  /// No description provided for @workingEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get workingEllipsis;
 }
 
 class _AppLocalizationsDelegate

@@ -125,7 +125,22 @@ const analyticsClientEvents = <String>{
   'admin_setting_opened',
   'admin_setting_mode_switched',
   'admin_setting_saved',
+  'full_app_prompt_viewed',
+  'full_app_prompt_opened',
+  'snap_plug_missing',
   'admin_setting_save_failed',
+  'product_link_opened',
+  'identity_check_result',
+  'update_check',
+  'sidebar_click_dropped',
+  'home_chat_opened',
+  'bot_pinned',
+  'bot_unpinned',
+  'needs_you_pill_tapped',
+  'topic_switcher_opened',
+  'topic_switched',
+  'topic_switcher_dismissed',
+  'connect_apps_opened',
 };
 
 /// The closed list of `feature_used` features.

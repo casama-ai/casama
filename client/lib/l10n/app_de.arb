@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Hat auf dich gewartet",
   "bundleSummaryShowAll": "Alle {count} anzeigen",
   "bundleSummaryApproveFinish": "Freigeben & abschließen",
-  "bundleSummaryApproved": "Freigegeben. Wird jetzt abgeschlossen."
+  "bundleSummaryApproved": "Freigegeben. Wird jetzt abgeschlossen.",
+  "pinBot": "Anheften",
+  "unpinBot": "Loslösen",
+  "maxPinnedBots": "Du kannst bis zu 4 Bots anheften.",
+  "navInbox": "Posteingang",
+  "needsYouUpdatesSuffix": "· {n, plural, =1{1 Update} other{{n} Updates}}",
+  "askBotPlaceholder": "{name} fragen",
+  "mentionTip": "Tippe @, um einen anderen Bot oder eine App zu erwähnen",
+  "topicsSheetTitle": "Themen",
+  "workingEllipsis": "Arbeitet…"
 }

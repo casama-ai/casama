@@ -39,7 +39,11 @@ abstract class _$BotCWProxy {
 
   Bot createdAt(DateTime createdAt);
 
+  Bot pinnedAt(DateTime? pinnedAt);
+
   Bot lastMessage(BotLastMessage? lastMessage);
+
+  Bot outcome(BotOutcome? outcome);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -66,7 +70,9 @@ abstract class _$BotCWProxy {
     DateTime? archivedAt,
     BotSetupStatusEnum setupStatus,
     DateTime createdAt,
+    DateTime? pinnedAt,
     BotLastMessage? lastMessage,
+    BotOutcome? outcome,
   });
 }
 
@@ -128,8 +134,14 @@ class _$BotCWProxyImpl implements _$BotCWProxy {
   Bot createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   @override
+  Bot pinnedAt(DateTime? pinnedAt) => call(pinnedAt: pinnedAt);
+
+  @override
   Bot lastMessage(BotLastMessage? lastMessage) =>
       call(lastMessage: lastMessage);
+
+  @override
+  Bot outcome(BotOutcome? outcome) => call(outcome: outcome);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -157,7 +169,9 @@ class _$BotCWProxyImpl implements _$BotCWProxy {
     Object? archivedAt = const $CopyWithPlaceholder(),
     Object? setupStatus = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? pinnedAt = const $CopyWithPlaceholder(),
     Object? lastMessage = const $CopyWithPlaceholder(),
+    Object? outcome = const $CopyWithPlaceholder(),
   }) {
     return Bot(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -227,10 +241,18 @@ class _$BotCWProxyImpl implements _$BotCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime,
+      pinnedAt: pinnedAt == const $CopyWithPlaceholder()
+          ? _value.pinnedAt
+          // ignore: cast_nullable_to_non_nullable
+          : pinnedAt as DateTime?,
       lastMessage: lastMessage == const $CopyWithPlaceholder()
           ? _value.lastMessage
           // ignore: cast_nullable_to_non_nullable
           : lastMessage as BotLastMessage?,
+      outcome: outcome == const $CopyWithPlaceholder()
+          ? _value.outcome
+          // ignore: cast_nullable_to_non_nullable
+          : outcome as BotOutcome?,
     );
   }
 }
@@ -315,11 +337,20 @@ Bot _$BotFromJson(Map<String, dynamic> json) => $checkedCreate(
         'created_at',
         (v) => DateTime.parse(v as String),
       ),
+      pinnedAt: $checkedConvert(
+        'pinned_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       lastMessage: $checkedConvert(
         'last_message',
         (v) => v == null
             ? null
             : BotLastMessage.fromJson(v as Map<String, dynamic>),
+      ),
+      outcome: $checkedConvert(
+        'outcome',
+        (v) =>
+            v == null ? null : BotOutcome.fromJson(v as Map<String, dynamic>),
       ),
     );
     return val;
@@ -335,6 +366,7 @@ Bot _$BotFromJson(Map<String, dynamic> json) => $checkedCreate(
     'archivedAt': 'archived_at',
     'setupStatus': 'setup_status',
     'createdAt': 'created_at',
+    'pinnedAt': 'pinned_at',
     'lastMessage': 'last_message',
   },
 );
@@ -356,7 +388,9 @@ Map<String, dynamic> _$BotToJson(Bot instance) => <String, dynamic>{
   'archived_at': instance.archivedAt?.toIso8601String(),
   'setup_status': _$BotSetupStatusEnumEnumMap[instance.setupStatus]!,
   'created_at': instance.createdAt.toIso8601String(),
+  'pinned_at': ?instance.pinnedAt?.toIso8601String(),
   'last_message': ?instance.lastMessage?.toJson(),
+  'outcome': ?instance.outcome?.toJson(),
 };
 
 const _$AutonomyEnumMap = {

@@ -105,6 +105,56 @@ Future<bool?> updateFeedHasReleases() async {
 /// Whether an appcast lists at least one release (an `<item>`).
 bool appcastHasReleases(String xml) => RegExp(r'<item[\s>]').hasMatch(xml);
 
+/// The newest build number an appcast offers: the part after "+" of `sparkle:version` on Windows
+/// ("0.1.0+128"), or the plain number macOS writes ("128"). Null when it lists none.
+int? newestAppcastBuild(String xml) {
+  int? newest;
+  for (final m in RegExp(r'<sparkle:version>\s*([^<\s]+)\s*</sparkle:version>').allMatches(xml)) {
+    final v = m.group(1)!;
+    final build = int.tryParse(v.contains('+') ? v.split('+').last : v);
+    if (build != null && (newest == null || build > newest)) newest = build;
+  }
+  return newest;
+}
+
+/// What "Check for updates" found.
+enum UpdateCheckResult {
+  upToDate('up_to_date'),
+  available('available'),
+  noReleases('no_releases'),
+  failed('failed');
+
+  const UpdateCheckResult(this.value);
+
+  /// The `update_check` event's `result`.
+  final String value;
+}
+
+/// Reads this platform's update feed: its HTTP status and body. Throws when it can't be reached.
+@visibleForTesting
+Future<({int status, String body})> Function() readUpdateFeed = () async {
+  final platform = defaultTargetPlatform == TargetPlatform.macOS ? 'macos' : 'windows';
+  final res = await http.get(Uri.parse('$kUpdateFeedBase/appcast-$platform.xml')).timeout(const Duration(seconds: 10));
+  return (status: res.statusCode, body: res.body);
+};
+
+/// Compares the feed with [currentBuild], so "Check for updates" always has an answer of its own
+/// on Windows. WinSparkle's own window showed nothing the customer could see in build 128 (the
+/// feed had no release, and the app's note about that is a toast that's easy to miss), and
+/// WinSparkle reports nothing back to the app for a manual check.
+Future<UpdateCheckResult> checkUpdateFeed(int currentBuild) async {
+  try {
+    final feed = await readUpdateFeed();
+    if (feed.status == 404) return UpdateCheckResult.noReleases;
+    if (feed.status != 200) return UpdateCheckResult.failed;
+    final newest = newestAppcastBuild(feed.body);
+    if (newest == null) return appcastHasReleases(feed.body) ? UpdateCheckResult.failed : UpdateCheckResult.noReleases;
+    return newest > currentBuild ? UpdateCheckResult.available : UpdateCheckResult.upToDate;
+  } catch (_) {
+    return UpdateCheckResult.failed;
+  }
+}
+
 /// Whether the app checks (and installs) updates on its own. On by default.
 Future<bool> autoUpdateChecks() async {
   if (defaultTargetPlatform == TargetPlatform.macOS) {

@@ -23,10 +23,10 @@ bool get localServerSupported => debugLocalServerOn ?? localServerPlatform;
 bool? debugLocalServerOn;
 
 /// The desktops a local server runs on: a Mac, Linux or Windows, not the web, phones or the Mac
-/// App Store build (its sandbox can't run Docker).
+/// App Store build or the strict snap (their sandboxes can't run Docker).
 bool get localServerPlatform =>
     !kIsWeb &&
-    !isMacAppStoreBuild &&
+    !isSandboxedDesktopBuild &&
     (defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.linux || defaultTargetPlatform == TargetPlatform.windows);
 
 /// The Compose project and container prefix of a server this app installs (D-309), so it never

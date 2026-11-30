@@ -45,6 +45,38 @@ TakeoverRequest takeoverFor() => TakeoverRequest(
     );
 
 void main() {
+  group('peer connection settings', () {
+    test('no TCP host candidates, and one ICE server entry per address', () {
+      final session = StreamSession(
+        signalingUrl: 'ws://localhost/s',
+        token: 't',
+        mode: StreamMode.control,
+        expiresAt: DateTime(2030),
+        iceServers: [
+          IceServer(
+            urls: const ['turn:h:3478?transport=udp', 'turn:h:3478?transport=tcp', 'turns:h:5349?transport=tcp'],
+            username: 'u',
+            credential: 'c',
+          ),
+        ],
+        iceTransportPolicy: StreamSessionIceTransportPolicyEnum.relay,
+        screenshotUrl: 'http://localhost/shot',
+      );
+      final config = liveRtcConfig(session);
+      // A listening TCP socket is what raises the Windows Firewall prompt (build 128, N-W2).
+      expect(config['tcpCandidatePolicy'], 'disabled');
+      expect(config['iceTransportPolicy'], 'relay');
+      final servers = config['iceServers'] as List;
+      // The Windows plugin keeps only the last address of an entry.
+      expect(servers.map((s) => (s as Map)['urls']), [
+        'turn:h:3478?transport=udp',
+        'turn:h:3478?transport=tcp',
+        'turns:h:5349?transport=tcp',
+      ]);
+      expect(servers.every((s) => (s as Map)['username'] == 'u' && s['credential'] == 'c'), isTrue);
+    });
+  });
+
   group('Neko input protocol', () {
     test('frames are op, big-endian length, payload', () {
       expect(NekoInput.move(321, 234), [0x01, 0, 4, 0x01, 0x41, 0x00, 0xea]);

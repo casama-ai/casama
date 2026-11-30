@@ -12,6 +12,7 @@ import '../../core/providers.dart';
 import '../../core/nav.dart';
 import '../../core/router.dart';
 import '../../core/voice.dart';
+import '../../core/snap_plugs.dart';
 import '../chat/chat_screen.dart' show computerForBot;
 import '../computer/bot_places.dart' show botPlacesProvider;
 import 'call_activity.dart';
@@ -406,7 +407,7 @@ class CallController extends ChangeNotifier {
     try {
       // No microphone, no call: checked before the session, which would open a call record (and a
       // "Voice call" topic) on the server for a call that can't happen.
-      if (!await connector.micAllowed()) {
+      if (await snapMicMissing('call') || !await connector.micAllowed()) {
         throw StateError('Microphone permission denied');
       }
       final session = await backend.voiceSession(

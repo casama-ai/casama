@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "확인을 기다린 항목",
   "bundleSummaryShowAll": "모두 보기 ({count})",
   "bundleSummaryApproveFinish": "승인하고 완료",
-  "bundleSummaryApproved": "승인되었어요. 지금 마무리할게요."
+  "bundleSummaryApproved": "승인되었어요. 지금 마무리할게요.",
+  "pinBot": "고정",
+  "unpinBot": "고정 해제",
+  "maxPinnedBots": "봇은 최대 4개까지 고정할 수 있습니다.",
+  "navInbox": "받은편지함",
+  "needsYouUpdatesSuffix": "· {n, plural, other{업데이트 {n}개}}",
+  "askBotPlaceholder": "{name}에게 물어보기",
+  "mentionTip": "@를 입력해 다른 봇이나 앱을 멘션하세요",
+  "topicsSheetTitle": "주제",
+  "workingEllipsis": "작업 중…"
 }

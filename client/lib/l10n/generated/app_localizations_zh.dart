@@ -29749,6 +29749,92 @@ class AppLocalizationsZh extends AppLocalizations {
   String moreAccountsCount(int count) {
     return '+$count more';
   }
+
+  @override
+  String get identityConfirmBody =>
+      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+
+  @override
+  String get identityConfirmTakeControlBody =>
+      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+
+  @override
+  String get identityConfirmContinue => 'Continue';
+
+  @override
+  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+
+  @override
+  String get updateCheckChecking => 'Checking for updates…';
+
+  @override
+  String updateCheckUpToDate(String version) {
+    return 'Casama is up to date ($version).';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'Couldn\'t check for updates. Check your connection and try again.';
+
+  @override
+  String get cardProductsView => 'View';
+
+  @override
+  String cardProductsViewAt(String store) {
+    return 'View $store';
+  }
+
+  @override
+  String connectedAccountNumbered(int n) {
+    return 'Account $n';
+  }
+
+  @override
+  String get fullAppNeeded =>
+      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+
+  @override
+  String get fullAppNeededShort => 'full app';
+
+  @override
+  String get snapMicNotAllowed =>
+      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+
+  @override
+  String get pinBot => '置顶';
+
+  @override
+  String get unpinBot => '取消置顶';
+
+  @override
+  String get maxPinnedBots => '最多可置顶 4 个机器人。';
+
+  @override
+  String get navInbox => '收件箱';
+
+  @override
+  String needsYouUpdatesSuffix(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 条更新',
+    );
+    return '· $_temp0';
+  }
+
+  @override
+  String askBotPlaceholder(String name) {
+    return '问问 $name';
+  }
+
+  @override
+  String get mentionTip => '输入 @ 提及另一个机器人或应用';
+
+  @override
+  String get topicsSheetTitle => '话题';
+
+  @override
+  String get workingEllipsis => '处理中…';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -54843,4 +54929,40 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bundleSummaryApproved => '已核准。正在完成中。';
+
+  @override
+  String get pinBot => '釘選';
+
+  @override
+  String get unpinBot => '取消釘選';
+
+  @override
+  String get maxPinnedBots => '最多可釘選 4 個機器人。';
+
+  @override
+  String get navInbox => '收件匣';
+
+  @override
+  String needsYouUpdatesSuffix(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 則更新',
+    );
+    return '· $_temp0';
+  }
+
+  @override
+  String askBotPlaceholder(String name) {
+    return '問問 $name';
+  }
+
+  @override
+  String get mentionTip => '輸入 @ 提及另一個機器人或應用程式';
+
+  @override
+  String get topicsSheetTitle => '主題';
+
+  @override
+  String get workingEllipsis => '處理中…';
 }

@@ -521,7 +521,7 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
                       const SizedBox(width: AppSpace.xs),
                       Expanded(
                         child: Text(
-                          a.compactSummary,
+                          a.summary(context.l10n),
                           style: context.textTheme.bodyMedium,
                           overflow: TextOverflow.ellipsis,
                         ),

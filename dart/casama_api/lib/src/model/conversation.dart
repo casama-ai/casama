@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/conversation_outcome.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -45,6 +46,8 @@ class Conversation {
      this.status,
 
      this.pinned,
+
+     this.outcome,
 
      this.projectId,
   });
@@ -212,6 +215,18 @@ class Conversation {
 
 
 
+  @JsonKey(
+    
+    name: r'outcome',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ConversationOutcome? outcome;
+
+
+
       /// The project this chat belongs to (D-295)
   @JsonKey(
     
@@ -242,6 +257,7 @@ class Conversation {
       other.anchorMessageId == anchorMessageId &&
       other.status == status &&
       other.pinned == pinned &&
+      other.outcome == outcome &&
       other.projectId == projectId;
 
     @override
@@ -259,6 +275,7 @@ class Conversation {
         (anchorMessageId == null ? 0 : anchorMessageId.hashCode) +
         (status == null ? 0 : status.hashCode) +
         pinned.hashCode +
+        (outcome == null ? 0 : outcome.hashCode) +
         (projectId == null ? 0 : projectId.hashCode);
 
   factory Conversation.fromJson(Map<String, dynamic> json) => _$ConversationFromJson(json);

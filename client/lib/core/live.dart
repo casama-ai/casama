@@ -136,6 +136,28 @@ abstract class LiveConnection {
   Future<void> close();
 }
 
+/// The peer connection's settings for a live view.
+///
+/// One ICE server entry per address: the Windows and Linux plugin keeps only the last address of
+/// an entry, so a TURN server listed as UDP, TCP and TLS was only ever reached over TLS there.
+///
+/// No TCP host candidates: libwebrtc would open a listening TCP socket on every network for each
+/// connection (even with the relay-only policy, which only filters what is signalled), and on
+/// Windows that listen raises the Firewall prompt "allow Casama on public and private networks?"
+/// (the customer's build 128 report). Live view only uses our TURN relay, which needs no incoming
+/// connections. The Windows plugin reads this through third_party/flutter_webrtc.
+@visibleForTesting
+Map<String, dynamic> liveRtcConfig(StreamSession session) => {
+  'iceServers': [
+    for (final s in session.iceServers)
+      for (final url in s.urls)
+        {'urls': url, 'username': ?s.username, 'credential': ?s.credential},
+  ],
+  'iceTransportPolicy': session.iceTransportPolicy.value,
+  'tcpCandidatePolicy': 'disabled',
+  'sdpSemantics': 'unified-plan',
+};
+
 abstract class LiveConnector {
   Future<LiveConnection> connect(StreamSession session);
 }
@@ -185,14 +207,7 @@ class _WebRtcConnection implements LiveConnection {
       _channel.sink.add(jsonEncode({'event': event, 'payload': ?payload}));
 
   Future<void> _start(StreamSession session) async {
-    _pc = await createPeerConnection({
-      'iceServers': [
-        for (final s in session.iceServers)
-          {'urls': s.urls, 'username': ?s.username, 'credential': ?s.credential},
-      ],
-      'iceTransportPolicy': session.iceTransportPolicy.value,
-      'sdpSemantics': 'unified-plan',
-    });
+    _pc = await createPeerConnection(liveRtcConfig(session));
     final pc = _pc!;
     pc.onTrack = (e) {
       if (e.track.kind == 'video' && e.streams.isNotEmpty) {

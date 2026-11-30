@@ -1,6 +1,7 @@
-# The Casama desktop app as a snap (D-392). Packs the bundle scripts/package-linux.sh already
-# builds; it does not run Flutter. Use scripts/package-snap.sh, which unpacks the bundle into
-# build/snap-bundle/ first. Publishing is a store upload: ask Oliver (AGENTS.md).
+# The Casama desktop app as a strict (sandboxed) snap (D-392, D-643; docs/STRICT-SNAP-PLAN.md).
+# Packs the bundle scripts/package-linux.sh already builds; it does not run Flutter. Use
+# scripts/package-snap.sh, which unpacks the bundle into build/snap-bundle/ first. Publishing is
+# a store upload: ask Oliver (AGENTS.md).
 name: casama
 title: "Casama: AI Agent & Assistant"
 base: core24
@@ -8,14 +9,17 @@ adopt-info: casama
 summary: AI agents that do real tasks on their own computer, and ask before they act
 description: |
   Casama gives you bots that do real work: they chat with you, use your apps and tools, keep
-  notes, run routines and have a computer of their own.
+  notes, run routines and have a computer of their own in the cloud.
 
-  The desktop app adds what only a desktop can: let a bot use this computer (files and terminal,
-  only what you allow), a browser inside Casama your bots can use while you watch (with WebKitGTK
-  on your computer), a quick-ask hotkey, and the tray.
+  On Linux you also get a browser inside Casama your bots can use while you watch, a quick-ask
+  shortcut, voice calls, and the tray.
 
-  This app can also run Casama on your own computer with Docker. That's free for personal use;
-  business use needs a license.
+  This snap runs sandboxed. Two features need the full app instead: letting a bot use this
+  computer (its files and terminal), and running Casama on your own machine with Docker. Get the
+  AppImage or tar.gz at https://casama.ai/download
+
+  For voice calls and dictation, allow the microphone: App Center → Casama → Permissions (or
+  `snap connect casama:audio-record`).
 website: https://casama.ai
 contact: mailto:hello@casama.ai
 source-code: https://github.com/casama-ai/casama
@@ -23,9 +27,10 @@ issues: https://casama.ai/help
 license: AGPL-3.0-only
 icon: snap/gui/casama.png
 grade: stable
-# Classic: bots can use this computer (files, terminal) and the app reads the front window for
-# quick ask, and a local server runs with Docker (docs/SELF-HOSTING-PLAN.md). A strict snap can do none of these (D-392).
-confinement: classic
+# Strict (D-643): Canonical declined classic on 2026-11-30. The app knows it runs here from
+# CASAMA_DISTRIBUTION=snap below and hides what the sandbox can't host: bots using this computer,
+# the local server (Docker) and quick ask's front-window context (client/lib/core/distribution.dart).
+confinement: strict
 compression: lzo
 platforms:
   amd64:
@@ -34,32 +39,58 @@ platforms:
 apps:
   casama:
     command: casama
+    # GTK 3, WebKitGTK 4.1 (the in-app browser, D-509), libsecret and the desktop launcher come
+    # from the GNOME runtime snap.
+    extensions: [gnome]
     # The launcher is snap/gui/casama.desktop: snapcraft copies snap/gui/ into meta/gui/ itself.
-    # A `desktop:` key here would have to name a file a part installs, and the pack fails without one.
     common-id: ai.casama.app
+    environment:
+      CASAMA_DISTRIBUTION: snap
+      # WebKit's own bubblewrap sandbox can't start inside snap confinement, which is the sandbox here.
+      WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: "1"
+      # Caches outside the per-revision folder, so a refresh doesn't copy them.
+      XDG_CACHE_HOME: $SNAP_USER_COMMON/.cache
+    plugs:
+      - home
+      - network
+      - network-bind # 127.0.0.1 sign-in callbacks
+      - audio-playback
+      - audio-record # manual connection until the store grants auto-connect
+      - password-manager-service # libsecret / KWallet; manual until granted
+      - removable-media # manual
+      - unity7 # tray (StatusNotifierItem)
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+      - gsettings
 
 parts:
   casama:
     plugin: dump
     source: build/snap-bundle
-    # The one library a desktop may lack (KDE keeps passwords in KWallet, without libsecret). It
-    # goes next to the plugins in lib/, found through RUNPATH, so nothing sets LD_LIBRARY_PATH:
-    # commands bots run on this computer must see the host's own libraries, untouched. The rest
-    # (GTK 3, curl, X11, and optional WebKitGTK 4.1 for the in-app browser, D-509) comes from the
-    # host, like the tar.gz bundle; nothing in the bundle links to an app indicator or jsoncpp library.
+    # The microphone: the record plugin runs parecord and pactl to capture and ffmpeg to encode
+    # (record_linux), so the snap brings its own; a strict snap can't run the host's.
     stage-packages:
-      - libsecret-1-0
+      - pulseaudio-utils
+      - ffmpeg
     override-build: |
       craftctl default
       craftctl set version="$(cat VERSION)"
       triplet="$CRAFT_ARCH_TRIPLET_BUILD_FOR"
       cd "$CRAFT_PART_INSTALL"
       rm VERSION
-      for so in usr/lib/"$triplet"/libsecret-1.so.*; do
-        [ -e "$so" ] && cp -P "$so" lib/
+      # The three tools move out of PATH, and small wrappers in bin/ (on the snap's PATH) run them
+      # with their own libraries, so nothing staged here leaks into the app's library path.
+      mkdir -p tools bin
+      for tool in parecord pactl ffmpeg; do
+        mv "usr/bin/$tool" tools/
+        printf '#!/bin/sh\nexport LD_LIBRARY_PATH="$SNAP/usr/lib/%s:$SNAP/usr/lib/%s/pulseaudio:$SNAP/usr/lib/%s/blas:$SNAP/usr/lib/%s/lapack${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "$SNAP/tools/%s" "$@"\n' \
+          "$triplet" "$triplet" "$triplet" "$triplet" "$tool" > "bin/$tool"
+        chmod 755 "bin/$tool"
       done
-      rm -rf usr etc var
-      # Plugins find each other and the libraries above in their own folder.
+      # Plugins find each other in their own folder.
       for so in lib/*.so*; do
         [ -L "$so" ] || patchelf --force-rpath --set-rpath '$ORIGIN' "$so" || true
       done
@@ -69,3 +100,7 @@ parts:
       - casama
       - lib
       - data
+      - bin
+      - tools
+      - usr/lib
+      - -usr/lib/*/dri

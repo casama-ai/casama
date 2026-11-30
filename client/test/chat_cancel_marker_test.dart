@@ -104,6 +104,40 @@ void main() {
     expect(container.read(chatControllerProvider(botId)).running, isFalse);
   });
 
+  // N-W7 (build 128, Windows): the words were kept after Stop and folded (so the thread had been
+  // read again), but the "Stopped." line was gone. A reload drops the live marker and only puts
+  // it back when it can read the run's end; now this device remembers the runs it saw stopped.
+  for (final (label, failRead) in [('the run can\'t be read', true), ('the run still reads as running', false)]) {
+    test('a stopped reply keeps its marker through a reload when $label', () async {
+      final (container, backend, c) = await running();
+      final story = List.filled(300, 'word').join(' ');
+      backend.runEventsController.add(ev(2, 'message.delta', {'message_id': 'a1', 'text': story}));
+      await Future<void>.delayed(Duration.zero);
+      backend.runStatuses[runId] = RunStatus.cancelled;
+      final stopping = c.cancel();
+      backend.runEventsController.add(ev(3, 'run.cancelled', {'cancelled_by': 'user'}));
+      await stopping;
+      expect(cancelled(container), hasLength(1));
+
+      // The server kept the words under the streamed id (keepStoppedText); the thread is read again.
+      backend.storedMessages = [
+        ChatMessageView(id: 'u1', role: 'user', text: 'Write me a long story', createdAt: DateTime(2026), runId: runId),
+        ChatMessageView(id: 'a1', role: 'assistant', text: story, createdAt: DateTime(2026), runId: runId),
+      ];
+      if (failRead) {
+        backend.runReadError = Exception('429');
+      } else {
+        backend.runStatuses[runId] = RunStatus.running;
+      }
+      await c.open(convId);
+      final marks = cancelled(container);
+      expect(marks, hasLength(1));
+      expect(marks.single.refId, runId);
+      final entries = container.read(chatControllerProvider(botId)).entries;
+      expect(entries.last, isA<NoticeEntry>(), reason: 'the line sits under the kept words');
+    });
+  }
+
   test('a cancelled last run shows its marker when the chat opens', () async {
     final (container, backend, c) = setUpChat(
       stored: [

@@ -241,6 +241,7 @@ Class | Method | HTTP request | Description
 [*BotsApi*](doc/BotsApi.md) | [**listBotPictures**](doc/BotsApi.md#listbotpictures) | **GET** /v1/bots/{id}/images | A bot&#39;s recent pictures, the one in use first, then by when they were last used
 [*BotsApi*](doc/BotsApi.md) | [**listBots**](doc/BotsApi.md#listbots) | **GET** /v1/bots | 
 [*BotsApi*](doc/BotsApi.md) | [**listTemplates**](doc/BotsApi.md#listtemplates) | **GET** /v1/templates | 
+[*BotsApi*](doc/BotsApi.md) | [**pinBot**](doc/BotsApi.md#pinbot) | **PUT** /v1/bots/{id}/pin | Pin or unpin a bot for the signed-in user (up to 4 per workspace)
 [*BotsApi*](doc/BotsApi.md) | [**removeBotPicture**](doc/BotsApi.md#removebotpicture) | **DELETE** /v1/bots/{id}/image | Stop using a picture: back to the mascot it had before, or its initials
 [*BotsApi*](doc/BotsApi.md) | [**setBotAccess**](doc/BotsApi.md#setbotaccess) | **PUT** /v1/bots/{id}/access | Replace the bot&#39;s visibility and access list
 [*BotsApi*](doc/BotsApi.md) | [**setBotPicture**](doc/BotsApi.md#setbotpicture) | **PUT** /v1/bots/{id}/image | Give a bot a picture of its own
@@ -991,6 +992,7 @@ Class | Method | HTTP request | Description
  - [BotLinkList](doc/BotLinkList.md)
  - [BotList](doc/BotList.md)
  - [BotModelPrivacy](doc/BotModelPrivacy.md)
+ - [BotOutcome](doc/BotOutcome.md)
  - [BotPage](doc/BotPage.md)
  - [BotPageDetail](doc/BotPageDetail.md)
  - [BotPicture](doc/BotPicture.md)
@@ -1142,6 +1144,7 @@ Class | Method | HTTP request | Description
  - [ContentReportList](doc/ContentReportList.md)
  - [Conversation](doc/Conversation.md)
  - [ConversationList](doc/ConversationList.md)
+ - [ConversationOutcome](doc/ConversationOutcome.md)
  - [ConversationThread](doc/ConversationThread.md)
  - [CostGroup](doc/CostGroup.md)
  - [CostRowBilling](doc/CostRowBilling.md)
@@ -1551,6 +1554,7 @@ Class | Method | HTTP request | Description
  - [OsPermissionState](doc/OsPermissionState.md)
  - [OutboundCall](doc/OutboundCall.md)
  - [OutboundCallTranscriptInner](doc/OutboundCallTranscriptInner.md)
+ - [OutcomeKind](doc/OutcomeKind.md)
  - [OwnCodingAgent](doc/OwnCodingAgent.md)
  - [OwnCodingAgentEntry](doc/OwnCodingAgentEntry.md)
  - [OwnCodingAgentList](doc/OwnCodingAgentList.md)
@@ -1623,6 +1627,8 @@ Class | Method | HTTP request | Description
  - [PersonalLicenseRequest](doc/PersonalLicenseRequest.md)
  - [PhoneCall](doc/PhoneCall.md)
  - [PhoneCallList](doc/PhoneCallList.md)
+ - [PinBotRequest](doc/PinBotRequest.md)
+ - [PinBotResponse](doc/PinBotResponse.md)
  - [PinLiveCard](doc/PinLiveCard.md)
  - [PinnedLiveCard](doc/PinnedLiveCard.md)
  - [Place](doc/Place.md)

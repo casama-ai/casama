@@ -33,6 +33,8 @@ abstract class _$ConversationCWProxy {
 
   Conversation pinned(bool? pinned);
 
+  Conversation outcome(ConversationOutcome? outcome);
+
   Conversation projectId(String? projectId);
 
   /// Creates a new instance with the provided field values.
@@ -57,6 +59,7 @@ abstract class _$ConversationCWProxy {
     String? anchorMessageId,
     ConversationStatusEnum? status,
     bool? pinned,
+    ConversationOutcome? outcome,
     String? projectId,
   });
 }
@@ -111,6 +114,9 @@ class _$ConversationCWProxyImpl implements _$ConversationCWProxy {
   Conversation pinned(bool? pinned) => call(pinned: pinned);
 
   @override
+  Conversation outcome(ConversationOutcome? outcome) => call(outcome: outcome);
+
+  @override
   Conversation projectId(String? projectId) => call(projectId: projectId);
 
   /// Creates a new instance with the provided field values.
@@ -136,6 +142,7 @@ class _$ConversationCWProxyImpl implements _$ConversationCWProxy {
     Object? anchorMessageId = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? pinned = const $CopyWithPlaceholder(),
+    Object? outcome = const $CopyWithPlaceholder(),
     Object? projectId = const $CopyWithPlaceholder(),
   }) {
     return Conversation(
@@ -191,6 +198,10 @@ class _$ConversationCWProxyImpl implements _$ConversationCWProxy {
           ? _value.pinned
           // ignore: cast_nullable_to_non_nullable
           : pinned as bool?,
+      outcome: outcome == const $CopyWithPlaceholder()
+          ? _value.outcome
+          // ignore: cast_nullable_to_non_nullable
+          : outcome as ConversationOutcome?,
       projectId: projectId == const $CopyWithPlaceholder()
           ? _value.projectId
           // ignore: cast_nullable_to_non_nullable
@@ -262,6 +273,12 @@ Conversation _$ConversationFromJson(Map<String, dynamic> json) =>
             (v) => $enumDecodeNullable(_$ConversationStatusEnumEnumMap, v),
           ),
           pinned: $checkedConvert('pinned', (v) => v as bool?),
+          outcome: $checkedConvert(
+            'outcome',
+            (v) => v == null
+                ? null
+                : ConversationOutcome.fromJson(v as Map<String, dynamic>),
+          ),
           projectId: $checkedConvert('project_id', (v) => v as String?),
         );
         return val;
@@ -294,6 +311,7 @@ Map<String, dynamic> _$ConversationToJson(Conversation instance) =>
       'anchor_message_id': ?instance.anchorMessageId,
       'status': ?_$ConversationStatusEnumEnumMap[instance.status],
       'pinned': ?instance.pinned,
+      'outcome': ?instance.outcome?.toJson(),
       'project_id': ?instance.projectId,
     };
 

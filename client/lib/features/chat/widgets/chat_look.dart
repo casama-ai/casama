@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../theme/app_colors.dart';
+import '../../../ui/calm_surface.dart';
 
 /// One look for everything in a chat (D-256): filled bubbles with soft, even corners, and cards
 /// (forms, requests, suggestions) in the same fill with a hairline edge. Opaque, so they read on any
@@ -30,12 +31,12 @@ abstract final class ChatLook {
   static Color fieldFill(BuildContext context) =>
       context.colorScheme.surfaceContainerHighest;
 
-  static BoxDecoration card(BuildContext context, {bool quiet = false}) =>
-      BoxDecoration(
-        color: botFill(context),
-        borderRadius: BorderRadius.circular(cardRadius),
-        border: Border.all(
-          color: quiet ? Colors.transparent : context.appColors.hairline,
-        ),
-      );
+  static BoxDecoration card(BuildContext context, {bool quiet = false}) {
+    final showBorder = !quiet && CalmSurface.isSheet(context);
+    return BoxDecoration(
+      color: botFill(context),
+      borderRadius: BorderRadius.circular(cardRadius),
+      border: showBorder ? Border.all(color: context.appColors.hairline) : null,
+    );
+  }
 }

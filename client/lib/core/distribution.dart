@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 
+import 'snap_env_stub.dart' if (dart.library.io) 'snap_env_io.dart';
+
 /// How this build is distributed:
 /// - Desktop / web: `direct` (default; signed download, every feature), `appstore` (Mac App Store)
 ///   or `msstore` (Microsoft Store, scripts/package-windows.ps1 with CASAMA_MSSTORE=1).
 /// - Android: `play` (or `direct` default on Android -> Google Play), `apk` (direct APK: GitHub
 ///   Releases, Obtainium, Aptoide, APKPure, Uptodown; Dodo web checkout), or `galaxy` (Samsung
 ///   Galaxy Store; web checkout).
+/// - Linux: the snap is `snap` at run time (snap/snapcraft.yaml sets the variable; [isSnapBuild]),
+///   everything else `direct`.
 /// Set with `--dart-define=CASAMA_DISTRIBUTION=...` (scripts/package-macos-appstore.sh,
 /// scripts/package-android.sh).
 const kDistribution = String.fromEnvironment('CASAMA_DISTRIBUTION', defaultValue: 'direct');
@@ -13,6 +17,29 @@ const kDistribution = String.fromEnvironment('CASAMA_DISTRIBUTION', defaultValue
 /// The Mac App Store build. In its sandbox it can't control this Mac for bots, run a local server
 /// (Docker), read other apps' windows or selection, or watch folders; purchases go through StoreKit.
 bool get isMacAppStoreBuild => !kIsWeb && defaultTargetPlatform == TargetPlatform.macOS && kDistribution == 'appstore';
+
+/// Lets tests force the strict snap on or off; null (the app) reads the environment.
+@visibleForTesting
+bool? debugSnapBuild;
+
+bool? _snapBuild;
+
+/// The strict-confinement snap (STRICT-SNAP-PLAN, D-643). One Linux bundle feeds the tarball,
+/// AppImage, AUR package and snap, so the snap marks itself at run time, not at compile time. Its
+/// sandbox can't control this computer for bots, run a local server (Docker) or read other apps'
+/// windows.
+bool get isSnapBuild {
+  if (debugSnapBuild != null) return debugSnapBuild!;
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.linux) return false;
+  return _snapBuild ??= strictSnapEnvironment();
+}
+
+/// A desktop build inside a store sandbox: the Mac App Store build or the strict snap. Gates the
+/// features that need the whole machine: bots using this computer, the local server, desktop context.
+bool get isSandboxedDesktopBuild => isMacAppStoreBuild || isSnapBuild;
+
+/// The distribution as reported in analytics and support: [kDistribution], or `snap` for the snap.
+String get effectiveDistribution => isSnapBuild ? 'snap' : kDistribution;
 
 /// The Microsoft Store build: the Store installs and updates it, so it never starts WinSparkle.
 bool get isMicrosoftStoreBuild => !kIsWeb && defaultTargetPlatform == TargetPlatform.windows && kDistribution == 'msstore';

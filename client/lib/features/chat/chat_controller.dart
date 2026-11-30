@@ -1200,6 +1200,26 @@ class ChatController extends Notifier<ChatState> {
   static bool _sameSet(Set<String> a, Set<String> b) =>
       a.length == b.length && a.containsAll(b);
 
+  /// Runs this device saw end with Stop. Their "Stopped." line comes back on every reload of the
+  /// chat, not only when the reload finds the stopped reply last and can read its run: the
+  /// customer's Windows round (build 128, N-W7) kept the words after Stop but lost the line when
+  /// the thread was read again.
+  final _stopped = <String>{};
+
+  /// [next] with the "Stopped." line after the last part of each stopped run it shows.
+  ChatState _withStopped(ChatState next) {
+    if (_stopped.isEmpty) return next;
+    List<ChatEntry>? entries;
+    for (final run in _stopped) {
+      final list = entries ?? next.entries;
+      if (list.any((x) => x is NoticeEntry && x.kind == NoticeKind.cancelled && x.refId == run)) continue;
+      final at = list.lastIndexWhere((x) => x is MessageEntry && x.runId == run && x.role != 'user');
+      if (at < 0) continue;
+      entries = [...list]..insert(at + 1, NoticeEntry(kind: NoticeKind.cancelled, text: '', refId: run));
+    }
+    return entries == null ? next : next.copyWith(entries: entries);
+  }
+
   void _setIfChanged(ChatState next) {
     if (state.conversationId == next.conversationId &&
         state.loading == next.loading &&
@@ -1342,10 +1362,10 @@ class ChatController extends Notifier<ChatState> {
       if (cached is List && cached.isNotEmpty) {
         try {
           _setIfChanged(
-            _fromMessages(targetId, [
+            _withStopped(_fromMessages(targetId, [
               for (final j in cached)
                 ChatMessageView.fromJson(Map<String, dynamic>.from(j as Map)),
-            ]),
+            ])),
           );
           showingCached = true;
         } catch (_) {}
@@ -1417,7 +1437,7 @@ class ChatController extends Notifier<ChatState> {
     _loadedFor = id;
     _loadedCount = messages.length;
     _oldestId = messages.firstOrNull?.id;
-    _setIfChanged(_fromMessages(id, messages, hasEarlier: messages.length >= want && _oldestId != _firstId));
+    _setIfChanged(_withStopped(_fromMessages(id, messages, hasEarlier: messages.length >= want && _oldestId != _firstId)));
     // The thread now shows saved messages only: a run followed from here starts from its first event.
     _appliedSeq = 0;
     _follow(id);
@@ -1455,6 +1475,7 @@ class ChatController extends Notifier<ChatState> {
     }
     // A stopped reply says so after a reload too, as it did live (E4).
     if (run.status == RunStatus.cancelled) {
+      _stopped.add(run.id);
       if (state.conversationId != id || state.running) return;
       if (state.entries.any((e) => e is NoticeEntry && e.kind == NoticeKind.cancelled && e.refId == run.id)) return;
       state = state.copyWith(entries: [...state.entries, NoticeEntry(kind: NoticeKind.cancelled, text: '', refId: run.id, at: run.endedAt)]);
@@ -1920,6 +1941,7 @@ class ChatController extends Notifier<ChatState> {
     }
     _sub?.cancel();
     _runs.chatEnded(run, RunStatus.cancelled);
+    _stopped.add(run);
     final entries = [...state.entries];
     if (!entries.any((x) => x is NoticeEntry && x.kind == NoticeKind.cancelled && x.refId == run)) {
       entries.add(NoticeEntry(kind: NoticeKind.cancelled, text: '', refId: run));
@@ -2419,6 +2441,7 @@ class ChatController extends Notifier<ChatState> {
       case RunCancelledItem():
         final run = state.activeRunId;
         if (run != null) _runs.chatEnded(run, RunStatus.cancelled);
+        _stopped.add(e.runId);
         // Stop may have put the marker in already (E4).
         if (!entries.any((x) => x is NoticeEntry && x.kind == NoticeKind.cancelled && x.refId == e.runId)) {
           entries.add(NoticeEntry(kind: NoticeKind.cancelled, text: '', refId: e.runId));
@@ -2536,9 +2559,10 @@ Duration? rateLimitWait(Object e, {required DateTime since, Duration? patience})
 @visibleForTesting
 Duration cancelRequestTimeout = const Duration(seconds: 10);
 
-/// Run stops that offer Continue (D-505, build 117): out of steps, time or the run's own budget.
-/// The stopped reply carries what the run did, and the next run in the chat picks it up.
-const continueReasons = {'max_steps_exceeded', 'wall_time_exceeded', 'budget_exceeded'};
+/// Run stops that offer Continue (D-505, build 117): out of steps, time or the run's own budget,
+/// and the loop guard's stuck stop (customer 128). The stopped reply carries what the run did, and
+/// the next run in the chat picks it up.
+const continueReasons = {'max_steps_exceeded', 'wall_time_exceeded', 'budget_exceeded', 'stuck_looping'};
 
 /// How long Stop waits for the run's own run.cancelled before it puts the marker in itself.
 @visibleForTesting

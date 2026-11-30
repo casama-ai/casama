@@ -128,6 +128,14 @@ class BotUiHost {
   /// answer it, so the card doesn't add "Sent" under it (the person's next message says which).
   bool isDraft(String surfaceId) => (_components[surfaceId] ?? const {}).values.any((c) => ownButtonCards.contains(c['component']));
 
+  /// Whether [surfaceId] already frames its own card(s) (an A2UI `Card`, `Dashboard`, `Carousel`,
+  /// or full-bleed card like `Weather`). When true, [BotUiCard] omits its outer `ChatLook.card`
+  /// shell so cards never nest inside cards (CALM-UI-PLAN §3 #3).
+  bool hasSelfFramedCards(String surfaceId) => (_components[surfaceId] ?? const {}).values.any((c) {
+    final name = c['component'];
+    return name == 'Card' || name == 'Weather' || name == 'Dashboard' || name == 'Carousel';
+  });
+
   /// The surface for [surfaceId], built from [messages] the first time it is asked for. Null when
   /// the messages don't describe a valid surface.
   SurfaceModel<ComponentImplementation>? surface(String surfaceId, List<Object?> messages) {
@@ -181,6 +189,7 @@ class BotUiCard extends ConsumerWidget {
             style: context.textTheme.bodyMedium?.copyWith(height: 1.45, color: scheme.onSurface),
             child: A2uiSurface(key: ObjectKey(surface), surface: surface),
           );
+    final selfFramed = surface != null && host.hasSelfFramedCards(surfaceId);
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
@@ -188,10 +197,11 @@ class BotUiCard extends ConsumerWidget {
         // The chat's card look (D-256): the bubble's fill, a hairline edge, even corners. A surface
         // that draws nothing (a component this build doesn't know, one that hasn't arrived, a live
         // card without data) leaves no empty pill behind: the frame goes with it.
+        // Surfaces that already contain self-framed cards render bare (CALM-UI-PLAN §3 #3).
         child: FrameUnlessEmpty(
           key: Key('botUi-$surfaceId'),
-          padding: ChatLook.cardPadding,
-          decoration: ChatLook.card(context),
+          padding: selfFramed ? EdgeInsets.zero : ChatLook.cardPadding,
+          decoration: selfFramed ? const BoxDecoration() : ChatLook.card(context),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,

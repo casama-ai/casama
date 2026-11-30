@@ -1697,6 +1697,10 @@ abstract class Backend {
   // Bots
   Future<List<Bot>> bots(String orgId);
 
+  /// Pin or unpin a bot for the signed-in user (CALM-UI-PLAN §4, up to 4 per workspace).
+  Future<DateTime?> pinBot(String botId, {required bool pinned}) async =>
+      pinned ? DateTime.now().toUtc() : null;
+
   /// Group chats (D-118).
   Future<List<Conversation>> groupChats(String orgId);
   Future<Conversation> createGroupChat(

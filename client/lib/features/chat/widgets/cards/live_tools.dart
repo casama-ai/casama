@@ -10,6 +10,7 @@ import '../../../../core/haptics.dart';
 import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_tokens.dart';
+import '../chat_look.dart';
 import 'live_kit.dart';
 
 // Cards that work on the device (docs/RICH-CARDS-PLAN.md §6.3): calculators and random pickers
@@ -379,7 +380,10 @@ class _RandomState extends State<_Random> {
 // Dashboard and Carousel
 // ---------------------------------------------------------------------------------------------
 
-ComponentImplementation _container(String name, Widget Function(BuildContext context, String? title, List<Widget> kids) build) => ComponentImplementation(
+ComponentImplementation _container(
+  String name,
+  Widget Function(BuildContext context, String? title, List<({String type, Widget widget})> kids) build,
+) => ComponentImplementation(
   name: name,
   schema: Schema.fromMap(<String, Object?>{
     'type': 'object',
@@ -393,9 +397,12 @@ ComponentImplementation _container(String name, Widget Function(BuildContext con
   builder: (context, node, props, buildChild) {
     final kids = props.children('children');
     if (kids.isEmpty) return const SizedBox.shrink();
-    return build(context, props.string('title'), [for (final k in kids) buildChild(k)]);
+    return build(context, props.string('title'), [for (final k in kids) (type: k.type, widget: buildChild(k))]);
   },
 );
+
+/// Full-bleed cards that paint their own rounded frame edge-to-edge (no wrapper box).
+const _fullBleedCards = {'Weather'};
 
 /// A grid of cards: two columns when there's room, one on a narrow phone.
 final dashboardComponent = _container('Dashboard', (context, title, kids) {
@@ -403,7 +410,7 @@ final dashboardComponent = _container('Dashboard', (context, title, kids) {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     children: [
-      if (title != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(title, style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+      if (title != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(title, style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
       LayoutBuilder(
         builder: (context, box) {
           final two = box.maxWidth >= 720;
@@ -415,7 +422,13 @@ final dashboardComponent = _container('Dashboard', (context, title, kids) {
               for (final k in kids)
                 SizedBox(
                   width: w,
-                  child: Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: context.colorScheme.surface.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(AppRadius.card), border: Border.all(color: context.appColors.hairline)), child: k),
+                  child: _fullBleedCards.contains(k.type)
+                      ? k.widget
+                      : Container(
+                          padding: ChatLook.cardPadding,
+                          decoration: ChatLook.card(context, quiet: true),
+                          child: k.widget,
+                        ),
                 ),
             ],
           );
@@ -426,7 +439,7 @@ final dashboardComponent = _container('Dashboard', (context, title, kids) {
 });
 
 /// Cards side by side that the person swipes, with dots.
-final carouselComponent = _container('Carousel', (context, title, kids) => _Carousel(title: title, kids: kids));
+final carouselComponent = _container('Carousel', (context, title, kids) => _Carousel(title: title, kids: [for (final k in kids) k.widget]));
 
 class _Carousel extends StatefulWidget {
   const _Carousel({required this.title, required this.kids});

@@ -1,6 +1,8 @@
 // No endless animation runs while a desktop window is in the background (D-615): the customer's
 // build 108 Mac used 61–67% CPU hidden with every bot idle.
 import 'package:casama/core/background_tickers.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +28,48 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
     expect(tickersOn(tester), isTrue);
+  });
+
+  testWidgets('a Mac window that is closed, minimised or covered mutes animations while the app stays resumed', (
+    tester,
+  ) async {
+    // Build 128 R1: File > Close Window left Casama the active app (still resumed) and every
+    // animation kept drawing behind the closed window.
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      desktopWindowShown.value = true;
+    });
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(
+      const BackgroundTickers(
+        desktop: true,
+        child: SizedBox(key: Key('probe')),
+      ),
+    );
+    expect(tickersOn(tester), isTrue);
+    Future<void> native(bool shown) => tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      BackgroundTickers.windowChannel.name,
+      BackgroundTickers.windowChannel.codec.encodeMethodCall(MethodCall('visibility', shown)),
+      (_) {},
+    );
+
+    await native(false);
+    await tester.pump();
+    expect(WidgetsBinding.instance.lifecycleState, AppLifecycleState.resumed);
+    expect(tickersOn(tester), isFalse);
+
+    await native(true);
+    await tester.pump();
+    expect(tickersOn(tester), isTrue);
+
+    // A click in the window means it is on screen, whatever was said last.
+    await native(false);
+    await tester.pump();
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pump();
+    expect(tickersOn(tester), isTrue);
+    debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets(

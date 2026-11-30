@@ -12,9 +12,11 @@ class AppDelegate: FlutterAppDelegate {
     return false
   }
 
-  // Clicking the Dock icon brings the window back.
+  // Clicking the Dock icon brings the window back. A reopen sent by the App Intents daemon
+  // (linkd: Siri, Shortcuts, Spotlight and widgets asking the running app something) is not the
+  // person asking for the window: the customer's hidden window came back by itself (build 128 R7).
   override func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-    if !flag { IslandController.shared.showMainWindow() }
+    if !flag && !Self.sentByAppIntents(AEEventID(kAEReopenApplication)) { IslandController.shared.showMainWindow() }
     return true
   }
 
@@ -27,13 +29,14 @@ class AppDelegate: FlutterAppDelegate {
   // that one intent. Casama lives in the menu bar and the notch, so it stays; every other quit
   // (Cmd+Q, the Dock, logging out) goes through Flutter's own handler as before.
   override func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-    if Self.quitSentByAppIntents() { return .terminateCancel }
+    if Self.sentByAppIntents(AEEventID(kAEQuitApplication)) { return .terminateCancel }
     return super.applicationShouldTerminate(sender)
   }
 
-  private static func quitSentByAppIntents() -> Bool {
+  /// Whether the Apple event being handled is [eventID] (quit, reopen) sent by linkd.
+  private static func sentByAppIntents(_ eventID: AEEventID) -> Bool {
     guard let event = NSAppleEventManager.shared().currentAppleEvent,
-          event.eventClass == AEEventClass(kCoreEventClass), event.eventID == AEEventID(kAEQuitApplication),
+          event.eventClass == AEEventClass(kCoreEventClass), event.eventID == eventID,
           let pid = event.attributeDescriptor(forKeyword: AEKeyword(keySenderPIDAttr))?.int32Value,
           pid > 0 else { return false }
     var name = [CChar](repeating: 0, count: 256)

@@ -18,6 +18,8 @@ import {
   Memory,
   MemoryBackend,
   ModelOptionList,
+  PinBotRequest,
+  PinBotResponse,
   Run,
   RunEventsPage,
   RunUsage,
@@ -69,6 +71,22 @@ export const listBots = createRoute({
     }),
   },
   responses: { 200: jsonResponse("Bots you can access", list("BotList", Bot)), 401: e401 },
+});
+
+export const pinBot = createRoute({
+  operationId: "pinBot",
+  method: "put",
+  path: "/v1/bots/{id}/pin",
+  tags: ["bots"],
+  security,
+  summary: "Pin or unpin a bot for the signed-in user (up to 4 per workspace)",
+  request: { params: idParam, body: jsonBody(PinBotRequest) },
+  responses: {
+    200: jsonResponse("Pin state updated", PinBotResponse),
+    400: e400,
+    401: e401,
+    404: e404,
+  },
 });
 
 export const createConversation = createRoute({

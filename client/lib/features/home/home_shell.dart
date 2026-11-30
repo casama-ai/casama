@@ -34,6 +34,7 @@ import '../referrals/invite_friends.dart' show referralProvider;
 import '../notifications/email_tips.dart' show emailTipsProvider;
 import '../link/link_screen.dart' show remoteAccessAvailableProvider;
 import '../groups/group_chats.dart';
+import '../../core/analytics.dart';
 import '../../core/providers.dart';
 import '../../ui/motion.dart';
 import '../../ui/bot_activity.dart';
@@ -476,7 +477,7 @@ class HomeShell extends ConsumerWidget {
               _StripChrome(
                 fold: fold,
                 tabs: showBar
-                    ? StripTabs(destinations: tabs, currentIndex: _index, onSelected: go, action: action ? apps : null)
+                    ? StripTabs(destinations: tabs, currentIndex: _index, onSelected: go)
                     : null,
               ),
             ],
@@ -518,7 +519,6 @@ class HomeShell extends ConsumerWidget {
                     currentIndex: _index,
                     onDestinationSelected: go,
                     destinations: tabs,
-                    action: apps,
                   ),
                 ),
               ),
@@ -817,7 +817,6 @@ class _SplitShell extends ConsumerWidget {
                 currentIndex: shell._index,
                 onDestinationSelected: go,
                 destinations: tabs,
-                action: apps,
               ),
             ),
         ],
@@ -848,7 +847,7 @@ class _SplitShell extends ConsumerWidget {
           if (strip)
             _StripChrome(
               fold: fold,
-              tabs: StripTabs(destinations: tabs, currentIndex: shell._index, onSelected: go, action: action ? apps : null),
+              tabs: StripTabs(destinations: tabs, currentIndex: shell._index, onSelected: go),
             ),
         ],
       );
@@ -1090,7 +1089,7 @@ class _Rail extends ConsumerWidget {
       selectedIndex: index < 0 ? null : index,
       onDestinationSelected: onSelected,
       labelType: short ? NavigationRailLabelType.none : NavigationRailLabelType.all,
-      indicatorColor: scheme.primary.withValues(alpha: 0.16),
+      useIndicator: false,
       selectedIconTheme: IconThemeData(color: scheme.primary),
       unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
       selectedLabelTextStyle: tt.labelMedium?.copyWith(
@@ -1205,7 +1204,9 @@ class _Sidebar extends StatefulWidget {
 /// every build ([_SidebarBody.hold]), and the order also holds for [settle] after the pointer leaves, after any press on the
 /// sidebar (a touch has no hover) and after any change of the open bot (a click, a shortcut, the
 /// keyboard). And a click that comes within [_tapGuard] of the rows moving is dropped rather
-/// than sent to whichever bot slid under it.
+/// than sent to whichever bot slid under it, but only when a different bot sat in that row a
+/// moment ago: build 128 dropped a plain click because some other rows had swapped (the
+/// customer's build 128 round, item 4).
 class _SidebarState extends State<_Sidebar> {
   /// How long the order keeps still after the pointer leaves, a press or a change of chat.
   static const settle = Duration(seconds: 4);
@@ -1217,8 +1218,12 @@ class _SidebarState extends State<_Sidebar> {
   Timer? _settling;
   List<String>? _shown;
 
-  /// Runs for [_tapGuard] after the rows moved.
-  Timer? _moved;
+  /// The bots' order outside folders, as last shown (what [hold] keeps).
+  List<String>? _loose;
+
+  /// Every row of the bot list as shown in the last [_tapGuard]: each layout the rows had before
+  /// they last moved, dropped [_tapGuard] after it was replaced.
+  final _recent = <(List<String>, Timer)>[];
 
   bool get _holding => _hovering || (_settling?.isActive ?? false);
 
@@ -1238,25 +1243,39 @@ class _SidebarState extends State<_Sidebar> {
   @override
   void dispose() {
     _settling?.cancel();
-    _moved?.cancel();
+    for (final (_, t) in _recent) {
+      t.cancel();
+    }
     super.dispose();
   }
 
-  void _order(List<String> ids) {
+  /// [rows]: every bot row in screen order, with a marker for each folder heading; [loose]: the
+  /// bots outside folders.
+  void _order(List<String> rows, List<String> loose) {
     final before = _shown;
-    // Moved: a bot shown before now sits at another place (new bots only add to the end).
-    if (before != null) {
-      final kept = [for (final id in ids) if (before.contains(id)) id];
-      final was = [for (final id in before) if (ids.contains(id)) id];
-      if (!listEquals(kept, was)) {
-        _moved?.cancel();
-        _moved = Timer(_tapGuard, () {});
-      }
+    if (before != null && !listEquals(before, rows)) {
+      late final (List<String>, Timer) entry;
+      entry = (before, Timer(_tapGuard, () => _recent.remove(entry)));
+      _recent.add(entry);
     }
-    _shown = ids;
+    _shown = rows;
+    _loose = loose;
   }
 
-  bool _mayTap() => !(_moved?.isActive ?? false);
+  /// Whether a click on [botId]'s row opens it: always, unless in the last [_tapGuard] another
+  /// bot sat in that row (it slid under the pointer, so the click was aimed at the other one).
+  bool _mayTap(String botId) {
+    final at = _shown?.indexOf(botId) ?? -1;
+    if (at < 0) return true;
+    for (final (rows, _) in _recent) {
+      // A row where nothing was shown (the list just loaded or grew) wasn't aimed at anything else.
+      if (at < rows.length && rows[at] != botId) {
+        unawaited(Analytics.capture('sidebar_click_dropped', properties: {'reason': 'row_moved'}));
+        return false;
+      }
+    }
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) => Listener(
@@ -1273,7 +1292,7 @@ class _SidebarState extends State<_Sidebar> {
         badge: widget.badge,
         selectedBotId: widget.selectedBotId,
         onSelected: widget.onSelected,
-        hold: () => _holding ? _shown : null,
+        hold: () => _holding ? _loose : null,
         onOrder: _order,
         mayTap: _mayTap,
       ),
@@ -1359,18 +1378,24 @@ class _SidebarBody extends ConsumerWidget {
   /// pointer (the 108 fix; the customer's build 117 round, N1).
   final List<String>? Function() hold;
 
-  /// The order the bots outside folders were shown in.
-  final ValueChanged<List<String>> onOrder;
+  /// The rows as shown (every bot, with folder headings) and the order of the bots outside folders.
+  final void Function(List<String> rows, List<String> loose) onOrder;
 
-  /// False just after the rows moved: a click then is dropped (see [_SidebarState]).
-  final bool Function() mayTap;
+  /// False for a bot whose row another bot sat in just before: a click then is dropped (see
+  /// [_SidebarState]).
+  final bool Function(String botId) mayTap;
 
   static const double width = 272;
 
   List<(BotFolder?, List<Bot>)> _grouped(List<Bot> bots, List<BotFolder> folders) {
     final out = groupBotsByFolder(bots, folders, hold: hold());
     final loose = out.where((g) => g.$1 == null).firstOrNull?.$2 ?? const <Bot>[];
-    onOrder([for (final b in loose) b.id]);
+    onOrder([
+      for (final (folder, group) in out) ...[
+        if (folder != null) 'folder:${folder.id}',
+        for (final b in group) b.id,
+      ],
+    ], [for (final b in loose) b.id]);
     return out;
   }
 
@@ -1529,7 +1554,7 @@ class _SidebarBody extends ConsumerWidget {
                         ),
                         middleEllipsis: true,
                         onTap: () {
-                          if (mayTap()) openBotRow(GoRouter.of(context), b.id);
+                          if (mayTap(b.id)) openBotRow(GoRouter.of(context), b.id);
                         },
                         onMenu: (at) => showBotRowMenu(context, ref, b, at),
                       ),

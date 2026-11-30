@@ -19,6 +19,7 @@ import '../../core/analytics.dart';
 import '../../core/voice.dart';
 import 'active_call.dart';
 import '../../core/nav.dart';
+import '../../core/snap_plugs.dart';
 
 /// Wake word (D-144): on desktop and Android, saying the phrase opens a live call with the chosen
 /// bot. Detection runs on the device with an open-source keyword spotter (sherpa-onnx, Apache-2.0,
@@ -189,7 +190,7 @@ class SherpaWakeWordEngine implements WakeWordEngine {
     final lines = keywordLines(phrase, vocab);
     if (lines.isEmpty) throw StateError("That wake phrase can't be spelled with the model's tokens; try simpler words");
     final keywords = lines.join('\n');
-    if (!await _rec.hasPermission()) throw StateError('Microphone permission is needed for the wake word');
+    if (await snapMicMissing('wake_word') || !await _rec.hasPermission()) throw StateError('Microphone permission is needed for the wake word');
     _spotter = sherpa.KeywordSpotter(
       sherpa.KeywordSpotterConfig(
         model: sherpa.OnlineModelConfig(

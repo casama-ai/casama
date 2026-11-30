@@ -7,6 +7,8 @@ import 'package:casama/features/app_browser/app_browser_channel.dart';
 import 'package:casama/features/app_browser/app_browser_controller.dart';
 import 'package:casama/features/app_browser/app_browser_sites.dart';
 import 'package:casama/ui/bot_cursor.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Offset, Size;
@@ -691,6 +693,86 @@ void main() {
         expect(ScreenAwake.heldBy('browser'), isFalse);
       },
     );
+  });
+
+  group('on a computer (customer build 128)', () {
+    late ProviderContainer desk;
+    final opened = <String>{};
+    AppBrowserController deskController() =>
+        desk.read(appBrowserProvider.notifier);
+
+    setUp(() {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      opened
+        ..clear()
+        ..add('conv1');
+      desk = ProviderContainer(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          ...appBrowserOverrides(
+            channel: channel,
+            focus: () => focus,
+            opened: opened.contains,
+            timings: const AppBrowserTimings(
+              ask: Duration(milliseconds: 300),
+              takeOver: Duration(milliseconds: 300),
+              settle: Duration(milliseconds: 300),
+              dialog: Duration(milliseconds: 100),
+              cursorBeat: Duration.zero,
+              desktopIdle: Duration(milliseconds: 200),
+            ),
+          ),
+        ],
+      );
+      desk.read(appBrowserProvider);
+      deskController().device = backend.appBrowserDevice;
+    });
+
+    tearDown(() {
+      desk.dispose();
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    test('a run from a chat opened in this session works while another chat is in front', () async {
+      focus = 'other';
+      final r = await deskController().handle(
+        browserCall('open', args: {'url': 'https://shop.example/'}),
+      );
+      expect(r['ok'], isTrue);
+      expect(desk.read(appBrowserProvider).phase, AppBrowserPhase.working);
+    });
+
+    test('a chat never opened on this computer still answers away', () async {
+      focus = 'other';
+      opened.clear();
+      final r = await deskController().handle(browserCall('snapshot'));
+      expect(r['code'], 'away');
+    });
+
+    test('switching chats mid-run keeps the session working', () async {
+      await deskController().handle(
+        browserCall('open', args: {'url': 'https://shop.example/'}),
+      );
+      deskController().leftChat('conv1');
+      focus = 'other';
+      expect(desk.read(appBrowserProvider).phase, AppBrowserPhase.working);
+      final r = await deskController().handle(browserCall('snapshot'));
+      expect(r['ok'], isTrue);
+    });
+
+    test('a run nobody can see end stops counting as working after the idle time', () async {
+      await deskController().handle(
+        browserCall('open', args: {'url': 'https://shop.example/'}),
+      );
+      focus = 'other';
+      expect(desk.read(appBrowserProvider).botActive, isTrue);
+      // Waits for the idle clock (200 ms here), up to two seconds.
+      for (var i = 0; i < 400 && desk.read(appBrowserProvider).botActive; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      expect(desk.read(appBrowserProvider).botActive, isFalse);
+      expect(desk.read(appBrowserProvider).phase, AppBrowserPhase.idle);
+    });
   });
 
   group('taking over', () {

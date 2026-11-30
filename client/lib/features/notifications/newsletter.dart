@@ -10,6 +10,7 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
+import '../../ui/calm_surface.dart';
 import '../../ui/motion.dart';
 
 /// Casama's monthly email (D-408): what's new and what's next, once a month at most. Opt-in, off
@@ -174,13 +175,13 @@ class _NewsletterCardState extends ConsumerState<NewsletterCard> {
           AppSpace.md,
           AppSpace.sm,
         ),
-        child: AppCard(
+        child: CalmSheet(
           key: const Key('newsletterCard'),
           padding: const EdgeInsets.fromLTRB(
             AppSpace.md,
-            AppSpace.sm,
+            AppSpace.xs,
             AppSpace.xxs,
-            AppSpace.sm,
+            AppSpace.xs,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

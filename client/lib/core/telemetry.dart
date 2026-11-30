@@ -165,11 +165,11 @@ class Telemetry {
   }
 
   /// How this build is distributed: app_store | google_play | mac_app_store | android_apk |
-  /// galaxy_store | direct | web.
+  /// galaxy_store | snap_store | direct | web.
   static String get distributionName => distributionNameFor(
     isWeb: kIsWeb,
     platform: defaultTargetPlatform,
-    distribution: kDistribution,
+    distribution: effectiveDistribution,
   );
 
   @visibleForTesting
@@ -183,6 +183,7 @@ class Telemetry {
     if (platform == TargetPlatform.macOS) {
       return distribution == 'appstore' ? 'mac_app_store' : 'direct';
     }
+    if (platform == TargetPlatform.linux && distribution == 'snap') return 'snap_store';
     if (platform == TargetPlatform.android) {
       return switch (androidDistribution(distribution)) {
         'play' => 'google_play',
@@ -358,6 +359,7 @@ class Telemetry {
     await Posthog().register('distribution', distributionName);
     await Posthog().register('server_kind', 'unknown');
     await Posthog().register('crash_reporter', CrashReporters.active.name);
+    await Posthog().register('ui_version', 'calm');
   }
 
   // Rate-limiting for reported exceptions (ANALYTICS-PLAN §8.2):

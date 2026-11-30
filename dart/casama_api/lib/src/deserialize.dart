@@ -167,6 +167,7 @@ import 'package:casama_api/src/model/bot_link.dart';
 import 'package:casama_api/src/model/bot_link_list.dart';
 import 'package:casama_api/src/model/bot_list.dart';
 import 'package:casama_api/src/model/bot_model_privacy.dart';
+import 'package:casama_api/src/model/bot_outcome.dart';
 import 'package:casama_api/src/model/bot_page.dart';
 import 'package:casama_api/src/model/bot_page_detail.dart';
 import 'package:casama_api/src/model/bot_picture.dart';
@@ -314,6 +315,7 @@ import 'package:casama_api/src/model/content_report.dart';
 import 'package:casama_api/src/model/content_report_list.dart';
 import 'package:casama_api/src/model/conversation.dart';
 import 'package:casama_api/src/model/conversation_list.dart';
+import 'package:casama_api/src/model/conversation_outcome.dart';
 import 'package:casama_api/src/model/conversation_thread.dart';
 import 'package:casama_api/src/model/create_action_rule_request.dart';
 import 'package:casama_api/src/model/create_admin_discount_request.dart';
@@ -771,6 +773,8 @@ import 'package:casama_api/src/model/permission_bundle_item_decision.dart';
 import 'package:casama_api/src/model/personal_license_request.dart';
 import 'package:casama_api/src/model/phone_call.dart';
 import 'package:casama_api/src/model/phone_call_list.dart';
+import 'package:casama_api/src/model/pin_bot_request.dart';
+import 'package:casama_api/src/model/pin_bot_response.dart';
 import 'package:casama_api/src/model/pin_live_card.dart';
 import 'package:casama_api/src/model/pinned_live_card.dart';
 import 'package:casama_api/src/model/place.dart';
@@ -1606,6 +1610,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BotList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BotModelPrivacy':
           return BotModelPrivacy.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BotOutcome':
+          return BotOutcome.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BotPage':
           return BotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BotPageDetail':
@@ -1912,6 +1918,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Conversation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConversationList':
           return ConversationList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ConversationOutcome':
+          return ConversationOutcome.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConversationThread':
           return ConversationThread.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CostGroup':
@@ -2752,6 +2760,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return OutboundCall.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'OutboundCallTranscriptInner':
           return OutboundCallTranscriptInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OutcomeKind':
+          
+          
         case 'OwnCodingAgent':
           return OwnCodingAgent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'OwnCodingAgentEntry':
@@ -2898,6 +2909,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PhoneCall.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PhoneCallList':
           return PhoneCallList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PinBotRequest':
+          return PinBotRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PinBotResponse':
+          return PinBotResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PinLiveCard':
           return PinLiveCard.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PinnedLiveCard':

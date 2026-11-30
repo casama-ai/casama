@@ -2,6 +2,7 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// Whether [i] is a multi-app hub (Composio or Pipedream).
 bool isHubIntegration(Integration i) =>
@@ -51,14 +52,37 @@ class ConnectedAppAccount {
   final Integration? direct;
 
   /// Primary title for this account row: user label > auto-discovered email/workspace > fallback.
-  String get displayTitle {
+  /// The fallback is never the bots' account key: an account whose email wasn't found yet read
+  /// "account_1" in Integrations > Gmail (the customer's build 128 round); it is "Account 1".
+  String title(AppLocalizations l10n) {
     final l = label?.trim();
     if (l != null && l.isNotEmpty) return l;
     final idStr = identifier?.trim();
     if (idStr != null && idStr.isNotEmpty) return idStr;
     if (direct != null) return direct!.name;
-    return accountKey ?? toolkit ?? 'Account';
+    return l10n.connectedAccountNumbered(fallbackNumber);
   }
+
+  /// The number in an automatic account key (`account_2` → 2), else 1.
+  int get fallbackNumber {
+    final m = RegExp(r'_(\d+)$').firstMatch(accountKey ?? '');
+    final n = m == null ? null : int.tryParse(m.group(1)!);
+    return n != null && n > 0 ? n : 1;
+  }
+
+  /// Orders accounts by their name; numbered ones last, by number.
+  String get sortKey {
+    final named = label?.trim().isNotEmpty == true
+        ? label!.trim()
+        : identifier?.trim().isNotEmpty == true
+            ? identifier!.trim()
+            : direct?.name;
+    return named != null ? named.toLowerCase() : '\u{FFFF}${fallbackNumber.toString().padLeft(4, '0')}';
+  }
+
+  /// Whether the account has a name or an address of its own (not just the numbered fallback).
+  bool get hasIdentity =>
+      (label?.trim().isNotEmpty ?? false) || (identifier?.trim().isNotEmpty ?? false) || direct != null;
 
   /// Secondary line when both a custom label and an identifier exist.
   String? get displaySubtitle {
@@ -71,9 +95,9 @@ class ConnectedAppAccount {
   }
 
   /// Compact one-line summary for grouped cards: "Work · oliver@casama.ai" or "oliver@casama.ai".
-  String get compactSummary {
+  String summary(AppLocalizations l10n) {
     final sub = displaySubtitle;
-    return sub != null ? '$displayTitle · $sub' : displayTitle;
+    return sub != null ? '${title(l10n)} · $sub' : title(l10n);
   }
 }
 
@@ -259,7 +283,7 @@ final connectedAppGroupsProvider = FutureProvider<List<ConnectedAppGroup>>((ref)
     final accts = List<ConnectedAppAccount>.from(entry.value)
       ..sort((a, b) {
         if (a.isDefault != b.isDefault) return a.isDefault ? -1 : 1;
-        return a.displayTitle.toLowerCase().compareTo(b.displayTitle.toLowerCase());
+        return a.sortKey.compareTo(b.sortKey);
       });
     groups.add(ConnectedAppGroup(
       key: entry.key,

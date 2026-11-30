@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "確認待ちだった項目",
   "bundleSummaryShowAll": "全{count}件を表示",
   "bundleSummaryApproveFinish": "承認して完了",
-  "bundleSummaryApproved": "承認しました。まもなく完了します。"
+  "bundleSummaryApproved": "承認しました。まもなく完了します。",
+  "pinBot": "ピン留め",
+  "unpinBot": "ピン留めを解除",
+  "maxPinnedBots": "ピン留めできるボットは最大4つです。",
+  "navInbox": "受信トレイ",
+  "needsYouUpdatesSuffix": "· {n, plural, other{{n}件の更新}}",
+  "askBotPlaceholder": "{name}に聞く",
+  "mentionTip": "@を入力して他のボットやアプリをメンション",
+  "topicsSheetTitle": "トピック",
+  "workingEllipsis": "作業中…"
 }

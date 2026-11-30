@@ -56,6 +56,13 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
       final url = ref.read(appBrowserProvider).url;
       if (url != null && url != 'about:blank') _address.text = url;
     });
+    // The page already showing (the web area lives as long as the app) is in the field from the
+    // start: the listener below only hears later changes, so a first open showed an empty field
+    // over a loaded page (customer build 128, NF14).
+    final shown = widget.startUrl ?? ref.read(appBrowserProvider).url;
+    if (shown != null && shown != 'about:blank') {
+      _address.text = shown;
+    }
     // After this frame: a provider can't change while the tree builds.
     if (widget.person) {
       Future.microtask(() => _controller.openForPerson(widget.startUrl));

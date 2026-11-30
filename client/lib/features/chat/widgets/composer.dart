@@ -8,6 +8,7 @@ import '../../../core/haptics.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
+import '../../../ui/calm_surface.dart';
 import '../../../ui/glass.dart';
 import '../../../ui/motion.dart';
 
@@ -119,110 +120,116 @@ class ChatComposer extends StatelessWidget {
       builder: (context, _) {
         // While dictating, Send finishes the dictation and sends it, so it never turns into Stop.
         final canSend = (controller.text.trim().isNotEmpty || hasAttachments || recording) && !uploading;
-        final focused = focusNode.hasFocus;
-        // The mic and send buttons are 40pt inside 7pt of padding, but on phones Material pads
-        // each to a 48pt tap target, so the row is 62pt there and 54pt on desktop. The line is
-        // the font's own size, padded equally so the hint and the text share the buttons' center.
         final textStyle = (context.textTheme.bodyLarge ?? const TextStyle(fontSize: 16)).copyWith(
           height: 1,
           leadingDistribution: TextLeadingDistribution.even,
         );
         final buttonBox = Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded ? 48.0 : 40.0;
         final vertical = (buttonBox + 14 - (textStyle.fontSize ?? 16)) / 2;
-        // Frosted over the wallpaper; the border lights up with focus.
-        return Glass(
-          borderRadius: BorderRadius.circular(26),
-          opacity: dark ? 0.78 : 0.86,
-          border: Border.all(color: focused ? scheme.primary.withValues(alpha: 0.6) : context.appColors.hairline, width: focused ? 1.5 : 1),
-          child: AnimatedContainer(
-            duration: AppMotion.of(context, AppMotion.fast),
-            curve: AppMotion.curve,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(26),
-              boxShadow: [
-                if (!dark)
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: focused ? 0.08 : 0.05),
-                    blurRadius: 18,
-                    offset: const Offset(0, 6),
+        final showStop = running && (!canSend || !allowSendWhileRunning);
+        final pillRadius = BorderRadius.circular(26);
+        final overWallpaper = CalmSurface.isSheet(context);
+        final pillContent = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (attachments != null) Padding(padding: const EdgeInsets.fromLTRB(10, 10, 10, 0), child: attachments),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Focus(
+                    canRequestFocus: false,
+                    skipTraversal: true,
+                    onKeyEvent: _onKey,
+                    child: Semantics(
+                      container: true,
+                      child: TextField(
+                        key: const Key('messageInput'),
+                        controller: controller,
+                        focusNode: focusNode,
+                        minLines: 1,
+                        maxLines: 8,
+                        textAlignVertical: TextAlignVertical.center,
+                        textCapitalization: TextCapitalization.sentences,
+                        keyboardType: TextInputType.multiline,
+                        textInputAction: TextInputAction.newline,
+                        style: textStyle,
+                        decoration: InputDecoration(
+                          hintText: recording ? l10n.listening : hint,
+                          hintMaxLines: 1,
+                          hintStyle: textStyle.copyWith(color: recording ? context.appColors.negative : scheme.onSurfaceVariant),
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          filled: false,
+                          isCollapsed: true,
+                          visualDensity: VisualDensity.standard,
+                          contentPadding: EdgeInsets.fromLTRB(AppSpace.lg, vertical, AppSpace.xs, vertical),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(0, 7, (showStop || canSend) ? 2 : 7, 7),
+                  child: _DictateButton(recording: recording, transcribing: transcribing, onDevice: onDevice, onPressed: onDictate),
+                ),
+                if (showStop || canSend)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 7, 7, 7),
+                    child: AnimatedSwitcher(
+                      duration: AppMotion.of(context, AppMotion.fast),
+                      transitionBuilder: (child, a) => ScaleTransition(
+                        scale: a,
+                        child: FadeTransition(opacity: a, child: child),
+                      ),
+                      child: showStop
+                          ? _StopButton(key: const Key('stopButton'), tooltip: l10n.stop, onPressed: onStop)
+                          : _RoundButton(
+                              key: const Key('sendButton'),
+                              tooltip: l10n.send,
+                              icon: LucideIcons.arrowUp,
+                              background: scheme.primary,
+                              foreground: scheme.onPrimary,
+                              onPressed: onSend,
+                            ),
+                    ),
                   ),
               ],
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (attachments != null) Padding(padding: const EdgeInsets.fromLTRB(10, 10, 10, 0), child: attachments),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    if (attachButton != null) Padding(padding: const EdgeInsets.fromLTRB(6, 7, 0, 7), child: attachButton),
-                    Expanded(
-                      child: Focus(
-                        canRequestFocus: false,
-                        skipTraversal: true,
-                        onKeyEvent: _onKey,
-                        // Its own semantics node: without one, Flutter merged the field into the page's node,
-                        // and macOS (where a text field has no children) hid the whole chat from VoiceOver.
-                        child: Semantics(
-                          container: true,
-                          child: TextField(
-                            key: const Key('messageInput'),
-                            controller: controller,
-                            focusNode: focusNode,
-                            minLines: 1,
-                            maxLines: 8,
-                            textAlignVertical: TextAlignVertical.center,
-                            textCapitalization: TextCapitalization.sentences,
-                            keyboardType: TextInputType.multiline,
-                            textInputAction: TextInputAction.newline,
-                            style: textStyle,
-                            decoration: InputDecoration(
-                              hintText: recording ? l10n.listening : hint,
-                              hintMaxLines: 1,
-                              hintStyle: textStyle.copyWith(color: recording ? context.appColors.negative : scheme.onSurfaceVariant),
-                              border: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              filled: false,
-                              isCollapsed: true,
-                              visualDensity: VisualDensity.standard,
-                              contentPadding: EdgeInsets.fromLTRB(attachButton == null ? AppSpace.lg : AppSpace.xs, vertical, AppSpace.xs, vertical),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 7, 2, 7),
-                      child: _DictateButton(recording: recording, transcribing: transcribing, onDevice: onDevice, onPressed: onDictate),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 7, 7, 7),
-                      child: AnimatedSwitcher(
-                        duration: AppMotion.of(context, AppMotion.fast),
-                        transitionBuilder: (child, a) => ScaleTransition(
-                          scale: a,
-                          child: FadeTransition(opacity: a, child: child),
-                        ),
-                        // Working: Stop, until there's something typed; then Send (it joins the task).
-                        child: running && (!canSend || !allowSendWhileRunning)
-                            ? _StopButton(key: const Key('stopButton'), tooltip: l10n.stop, onPressed: onStop)
-                            : _RoundButton(
-                                key: const Key('sendButton'),
-                                tooltip: l10n.send,
-                                icon: LucideIcons.arrowUp,
-                                background: scheme.primary,
-                                foreground: scheme.onPrimary,
-                                onPressed: canSend ? onSend : null,
-                              ),
-                      ),
-                    ),
-                  ],
+          ],
+        );
+        final pill = overWallpaper
+            ? Glass(
+                borderRadius: pillRadius,
+                opacity: dark ? 0.78 : 0.86,
+                border: Border.all(color: context.appColors.hairline.withValues(alpha: 0.6)),
+                child: pillContent,
+              )
+            : DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: pillRadius,
                 ),
-              ],
+                child: pillContent,
+              );
+        if (attachButton == null) return pill;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpace.xs, bottom: 7),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: overWallpaper ? scheme.surfaceContainerHigh.withValues(alpha: 0.85) : scheme.surfaceContainerHigh,
+                  shape: BoxShape.circle,
+                ),
+                child: attachButton,
+              ),
             ),
-          ),
+            Expanded(child: pill),
+          ],
         );
       },
     );

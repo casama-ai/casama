@@ -469,8 +469,9 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   }
 
   Future<void> _takeControl() async {
-    // Controlling a computer (its signed-in sites, its files) asks to unlock again (D-375).
-    if (!await confirmIdentity(context, ref) || !mounted) return;
+    // Controlling a computer (its signed-in sites, its files) asks to unlock again (D-375). On
+    // Windows that's never Windows Hello, whose prompt locked the whole app (build 128, N-W1).
+    if (!await confirmIdentity(context, ref, action: 'take_control') || !mounted) return;
     setState(() => _busy = true);
     final l = await runGuarded(context, () => ref.read(backendProvider).takeLease(widget.computerId));
     if (!mounted) return;

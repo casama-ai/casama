@@ -57,8 +57,9 @@ enum Mascot {
       values[(rng ?? Random()).nextInt(values.length)];
 }
 
-/// One mascot, transparent, filling [size]. Plays its Lottie loop at the screen's frame rate unless
-/// [animate] is false or the system asks for reduced motion; the still pose shows until it loads.
+/// One mascot, transparent, filling [size]. Plays its Lottie loop at the screen's frame rate a couple
+/// of times and then holds its still pose; still from the start when [animate] is false or the
+/// system asks for reduced motion. The still pose also shows until the loop loads.
 class MascotImage extends StatelessWidget {
   const MascotImage(
     this.mascot, {
@@ -210,19 +211,18 @@ Widget _mascotArt(
   );
   Widget art;
   if (moving) {
-    final loop = Lottie.asset(
-      lottie,
-      width: drawn,
-      height: drawn,
-      frameRate: size >= _fullRateFrom ? FrameRate.max : FrameRate.composition,
-      filterQuality: FilterQuality.medium,
-      frameBuilder: (context, child, composition) =>
-          composition == null ? stillImage : child,
-      errorBuilder: (context, error, stack) => stillImage,
-    );
     // A playing loop repaints on each of its frames: on its own layer, it doesn't repaint the
     // screen around it.
-    art = RepaintBoundary(child: ExcludeSemantics(child: loop));
+    art = RepaintBoundary(
+      child: ExcludeSemantics(
+        child: _MascotLoop(
+          lottie: lottie,
+          drawn: drawn,
+          fullRate: size >= _fullRateFrom,
+          still: stillImage,
+        ),
+      ),
+    );
   } else {
     art = stillImage;
   }
@@ -234,6 +234,68 @@ Widget _mascotArt(
     height: size,
     child: OverflowBox(maxWidth: drawn, maxHeight: drawn, child: art),
   );
+}
+
+/// A mascot's loop, played [plays] times and then resting on its still pose (build 128 N-W6). An
+/// endless loop asks for a frame on every vsync for as long as it is on screen: the Bot profile page
+/// idled at 25–31% CPU and the empty "No bots yet" page at 12–17% on the customer's Windows PC,
+/// and an empty chat's big bot did the same on the Mac. It plays again when it is shown again.
+class _MascotLoop extends StatefulWidget {
+  const _MascotLoop({required this.lottie, required this.drawn, required this.fullRate, required this.still});
+  final String lottie;
+  final double drawn;
+  final bool fullRate;
+  final Widget still;
+
+  /// How many times the loop plays (each is 8 seconds) before the bot holds still.
+  static const plays = 2;
+
+  @override
+  State<_MascotLoop> createState() => _MascotLoopState();
+}
+
+class _MascotLoopState extends State<_MascotLoop> with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(vsync: this)..addStatusListener(_status);
+  var _played = 0;
+  var _resting = false;
+
+  void _status(AnimationStatus s) {
+    if (s != AnimationStatus.completed || !mounted) return;
+    _played++;
+    if (_played < _MascotLoop.plays) {
+      _controller.forward(from: 0);
+    } else {
+      setState(() => _resting = true);
+    }
+  }
+
+  void _loaded(LottieComposition composition) {
+    if (!mounted || _controller.isAnimating || _resting) return;
+    _controller.duration = composition.duration;
+    _controller.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_resting) return widget.still;
+    return Lottie.asset(
+      widget.lottie,
+      controller: _controller,
+      onLoaded: _loaded,
+      width: widget.drawn,
+      height: widget.drawn,
+      frameRate: widget.fullRate ? FrameRate.max : FrameRate.composition,
+      filterQuality: FilterQuality.medium,
+      frameBuilder: (context, child, composition) => composition == null ? widget.still : child,
+      errorBuilder: (context, error, stack) => widget.still,
+    );
+  }
 }
 
 /// Picks a bot's icon: its own picture, its initials or one of the mascots. [value] is the bot's

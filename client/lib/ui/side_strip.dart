@@ -180,9 +180,6 @@ class StripTabs extends StatelessWidget {
     final border = BorderSide(
       color: scheme.outlineVariant.withValues(alpha: dark ? 1 : 0.9),
     );
-    final moving = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : FloatingTabChrome.motionDuration;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -196,37 +193,18 @@ class StripTabs extends StatelessWidget {
             child: SizedBox(
               width: slot,
               height: destinations.length * slot,
-              child: Stack(
+              child: Column(
                 children: [
-                  if (currentIndex >= 0)
-                    AnimatedPositioned(
-                      duration: moving,
-                      curve: FloatingTabChrome.motionCurve,
-                      top: currentIndex * slot,
-                      left: 0,
-                      right: 0,
-                      height: slot,
-                      child: DecoratedBox(
-                        decoration: ShapeDecoration(
-                          shape: const CircleBorder(),
-                          color: scheme.primary.withValues(alpha: 0.16),
-                        ),
-                      ),
+                  for (var i = 0; i < destinations.length; i++)
+                    _StripTab(
+                      key: Key('stripTab-$i'),
+                      spec: destinations[i],
+                      selected: i == currentIndex,
+                      onTap: () {
+                        Haptic.select();
+                        onSelected(i);
+                      },
                     ),
-                  Column(
-                    children: [
-                      for (var i = 0; i < destinations.length; i++)
-                        _StripTab(
-                          key: Key('stripTab-$i'),
-                          spec: destinations[i],
-                          selected: i == currentIndex,
-                          onTap: () {
-                            Haptic.select();
-                            onSelected(i);
-                          },
-                        ),
-                    ],
-                  ),
                 ],
               ),
             ),

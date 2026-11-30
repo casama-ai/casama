@@ -243,6 +243,16 @@ Future<void> showSpacesSheet(BuildContext context, WidgetRef ref) => showAdaptiv
             // Everything else is one menu: same rows, same weight, each with a line saying what it does.
             GroupedCard(
               children: [
+                GroupedTile(
+                  key: const Key('spacesInbox'),
+                  icon: LucideIcons.inbox,
+                  title: l10n.navInbox,
+                  subtitle: l10n.updatesRowSubtitle,
+                  onTap: () {
+                    Navigator.pop(c);
+                    GoRouter.maybeOf(context)?.pushOnce('/inbox');
+                  },
+                ),
                 if (current != null && current.role != OrgRole.member)
                   GroupedTile(
                     key: const Key('invitePeople'),

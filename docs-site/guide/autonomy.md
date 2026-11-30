@@ -222,11 +222,15 @@ Casama protects against this in three ways:
 A bot that keeps retrying the same thing wastes your budget. On top of the step, time and budget
 limits, each run has a loop guard:
 
-- The same action with the same arguments a third time in one run isn't run. The bot is told it
-  already tried twice and to change approach or say what's blocking it. Looking-only actions
-  (reads, lists, searches, snapshots, screenshots) are exempt, since they repeat normally.
-- Five failed steps in a row (errors, refusals or skipped repeats) end the run. You see a message
-  that the bot kept hitting the same problem and stopped to save your budget.
+- The same action with the same arguments a third time, with nothing else done in between, isn't
+  run. The bot is told it already tried twice and to change approach or say what's blocking it.
+  Looking-only actions (reads, lists, searches, snapshots, screenshots) are exempt, since they
+  repeat normally, and so is an action repeated after other work: opening the basket after each
+  item added is progress, not a loop.
+- Five failed steps in a row (errors, refusals or skipped repeats) end the run. The bot first tells
+  you in a few lines what it got done and what kept failing, and you see a message that it stopped
+  to save your budget. **Continue** starts a new run that picks up from there, told which steps
+  were failing so it tries another way; **Start Over** asks again from the beginning.
 
 ## Checkpoints as a safety net
 

@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "曾等你處理",
   "bundleSummaryShowAll": "顯示全部 {count} 項",
   "bundleSummaryApproveFinish": "核准並完成",
-  "bundleSummaryApproved": "已核准。正在完成中。"
+  "bundleSummaryApproved": "已核准。正在完成中。",
+  "pinBot": "釘選",
+  "unpinBot": "取消釘選",
+  "maxPinnedBots": "最多可釘選 4 個機器人。",
+  "navInbox": "收件匣",
+  "needsYouUpdatesSuffix": "· {n, plural, other{{n} 則更新}}",
+  "askBotPlaceholder": "問問 {name}",
+  "mentionTip": "輸入 @ 提及另一個機器人或應用程式",
+  "topicsSheetTitle": "主題",
+  "workingEllipsis": "處理中…"
 }

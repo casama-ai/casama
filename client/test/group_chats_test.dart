@@ -78,6 +78,43 @@ void main() {
     expect(find.byKey(const Key('pickLead-bot-c')), findsOneWidget);
   });
 
+  testWidgets("searching bots doesn't shrink the new group dialog", (tester) async {
+    await setSize(tester, const Size(900, 1000));
+    final backend = FakeBackend();
+    for (final (i, name) in ['Bea', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal'].indexed) {
+      backend.extraBots.add(backend.bot(id: 'bot-$i', name: name));
+    }
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Consumer(
+          builder: (context, ref, _) => Scaffold(
+            body: TextButton(onPressed: () => showNewGroupChat(context, ref), child: const Text('open')),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    Rect frame() => Rect.fromPoints(
+      tester.getTopLeft(find.byKey(const Key('groupCrew'))),
+      tester.getBottomRight(find.byKey(const Key('createGroup'))),
+    );
+    final before = frame();
+    for (final q in ['B', 'Be', 'Bea', 'zzz']) {
+      await tester.enterText(find.byKey(const Key('groupSearch')), q);
+      await tester.pumpAndSettle();
+      expect(frame(), before, reason: 'the dialog changed size while searching "$q"');
+    }
+    expect(find.byKey(const Key('pick-bot-0')), findsNothing);
+    // Clearing the search shows every bot again at the same size.
+    await tester.enterText(find.byKey(const Key('groupSearch')), '');
+    await tester.pumpAndSettle();
+    expect(frame(), before);
+    expect(find.byKey(const Key('pick-bot-6')), findsOneWidget);
+  });
+
   testWidgets('the new group sheet lets you change the lead and take a bot out', (tester) async {
     await setSize(tester, const Size(500, 1000));
     final backend = FakeBackend();

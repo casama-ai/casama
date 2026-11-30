@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/background_tickers.dart' show desktopWindowShown;
 import '../../core/widgets.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/screen_tile.dart';
@@ -45,6 +46,21 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
 
   /// The run whose card the person hid; it comes back for the next run.
   String? _hiddenRun;
+
+  @override
+  void initState() {
+    super.initState();
+    // Back on a chat whose run worked in the browser while another chat was in front (a computer
+    // keeps it, IN-APP-BROWSER-PLAN §4): when its reply has ended meanwhile, so has the run.
+    final conv = widget.conversationId;
+    if (!widget.running && conv != null && kAppBrowserCode && ref.read(appBrowserOnProvider)) {
+      final c = ref.read(appBrowserProvider.notifier);
+      final s = ref.read(appBrowserProvider);
+      if (s.run?.conversationId == conv && s.botActive) {
+        Future.microtask(() => c.runOver(conv));
+      }
+    }
+  }
 
   @override
   void didUpdateWidget(AppBrowserChatOverlay old) {
@@ -209,7 +225,8 @@ class _LivePictureState extends ConsumerState<_LivePicture> {
   }
 
   Future<void> _grab() async {
-    if (_busy || (!widget.live && _bytes != null)) return;
+    // Nobody sees the card while the Mac window is closed or minimised (build 128 R1).
+    if (_busy || (!widget.live && _bytes != null) || !desktopWindowShown.value) return;
     _busy = true;
     final b = await ref.read(appBrowserProvider.notifier).picture();
     _busy = false;

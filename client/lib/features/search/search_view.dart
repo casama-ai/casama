@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../core/analytics.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -381,7 +383,15 @@ class _SearchViewState extends ConsumerState<SearchView> {
       title: b.name,
       subtitle: preview == null ? null : TextSpan(text: preview),
       trailing: last == null ? null : chatListTime(context, last.at),
-      open: () => _go(last == null ? '/bots/${b.id}/chat' : '/bots/${b.id}/chat?c=${last.conversationId}'),
+      open: () {
+        unawaited(
+          Analytics.capture(
+            'home_chat_opened',
+            properties: {'source': 'search', 'position': '1'},
+          ),
+        );
+        _go(last == null ? '/bots/${b.id}/chat' : '/bots/${b.id}/chat?c=${last.conversationId}');
+      },
     );
   }
 

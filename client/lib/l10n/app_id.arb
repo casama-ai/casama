@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Menunggumu",
   "bundleSummaryShowAll": "Tampilkan semua ({count})",
   "bundleSummaryApproveFinish": "Setujui & selesaikan",
-  "bundleSummaryApproved": "Disetujui. Sedang diselesaikan sekarang."
+  "bundleSummaryApproved": "Disetujui. Sedang diselesaikan sekarang.",
+  "pinBot": "Sematkan",
+  "unpinBot": "Lepas sematan",
+  "maxPinnedBots": "Kamu bisa menyematkan hingga 4 bot.",
+  "navInbox": "Kotak masuk",
+  "needsYouUpdatesSuffix": "· {n, plural, =1{1 pembaruan} other{{n} pembaruan}}",
+  "askBotPlaceholder": "Tanya {name}",
+  "mentionTip": "Ketik @ untuk menyebut bot atau aplikasi lain",
+  "topicsSheetTitle": "Topik",
+  "workingEllipsis": "Sedang bekerja…"
 }

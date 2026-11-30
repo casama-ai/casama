@@ -1221,6 +1221,13 @@ class SupabaseBackend implements Backend {
       (await api.bots.listBots(orgId: orgId)).data!.items;
 
   @override
+  Future<DateTime?> pinBot(String botId, {required bool pinned}) async =>
+      (await api.bots.pinBot(
+        id: botId,
+        pinBotRequest: PinBotRequest(pinned: pinned),
+      )).data?.pinnedAt;
+
+  @override
   Future<List<Conversation>> groupChats(String orgId) async =>
       (await api.chat.listGroupChats(orgId: orgId)).data!.items;
 

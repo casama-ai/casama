@@ -74,7 +74,12 @@ over and didn't hand back within 8 minutes), `unsupported`, `error`, and whateve
 returns (`stale_ref`, `covered`, `page_changed`, ...).
 
 Every call first checks that the run's conversation is the chat on screen. If it isn't, the answer
-is `away`. A call for a different run than the one working ends the earlier run's session.
+is `away`. On a Mac, Linux or Windows computer a run also passes when its chat was opened on this
+install since the app started, or it is the run already working here: the browser works while
+Casama's window is open, whichever chat is in front, and leaving the chat doesn't send the run away
+(IN-APP-BROWSER-PLAN §4; customer build 128). The server matches it: a run that found its chat open
+on a desktop app keeps that device (`kept: true` on the internal call). A desktop run whose chat isn't
+on screen counts as over after 10 minutes with no call. A call for a different run than the one working ends the earlier run's session.
 
 While the person has taken over (they touched the page) or a handoff's "Your turn" is showing,
 calls wait for Hand Back, up to 8 minutes (`stop` and `handoff` don't wait). The worker uses this to

@@ -71,7 +71,16 @@ class ChatFocusReporter with WidgetsBindingObserver {
       ? _conversation
       : null;
 
+  /// Every chat opened on this install since the app started. On a computer, a bot working from
+  /// one of them keeps the in-app browser while the window stays open, whichever chat is on
+  /// screen (IN-APP-BROWSER-PLAN §4: "the chat was opened on that Mac in this session").
+  final _opened = <String>{};
+
+  /// Whether [conversationId] was opened on this install since the app started.
+  bool wasOpened(String conversationId) => _opened.contains(conversationId);
+
   void open(String? conversationId) {
+    if (conversationId != null) _opened.add(conversationId);
     if (conversationId == _conversation) return;
     _conversation = conversationId;
     if (conversationId != null) unawaited(clearSystemNotifications(conversationId));

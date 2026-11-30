@@ -87,6 +87,7 @@ import 'widgets/screen_held_actions.dart';
 import 'widgets/reactions.dart';
 import 'widgets/shared_files.dart';
 import '../../core/analytics.dart';
+import '../../core/snap_plugs.dart';
 import 'widgets/intro_video.dart';
 import '../permissions/permissions_card.dart';
 import '../widgets/canvas_preview_card.dart';
@@ -1212,6 +1213,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Future<void> _startRecording() async {
     final dictation = ref.read(dictationProvider);
     try {
+      if (await snapMicMissing('dictation')) {
+        if (mounted) showWarning(context, context.l10n.snapMicNotAllowed);
+        return;
+      }
       final ok = await dictation.start();
       if (!mounted) return;
       if (!ok) {
@@ -1466,20 +1471,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return scope;
   }
 
-  /// True when [botId] has at least one connected app (direct or via a hub), so the direct-chat
-  /// composer placeholder hints that `@` mentions an app (D-434).
-  bool _hasConnectedApps(String botId) {
-    final integrations = ref.watch(integrationsProvider).value ?? const <Integration>[];
-    final attachedIds = ref.watch(botIntegrationIdsProvider(botId)).value ?? const <String>{};
-    if (attachedIds.isEmpty || integrations.isEmpty) return false;
-    final hubApps = ref.watch(hubAppsProvider).value ?? const <HubApp>[];
-    return buildMentionableApps(
-      integrations: integrations,
-      attachedIds: attachedIds,
-      hubApps: hubApps,
-    ).connected.isNotEmpty;
-  }
-
   /// Reads [m] aloud in its bot's voice, or stops when it's the one being read.
   Future<void> _speak(MessageEntry m) async {
     if (ref.read(readAloudProvider)?.messageId == m.id) return _readAloud.stop();
@@ -1563,8 +1554,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final shell = ShellLayout.maybeOf(context);
     // The chat list is on screen beside this chat.
     final besideList = shell != null && shell.size == LayoutSize.split && shell.pane == PaneRole.detail;
-    // Only what it's doing right now; an idle bot needs no subtitle (its model lives in its profile).
-    final status = chat.running ? l10n.botStatusWorking : (bot?.status == BotStatusEnum.waiting ? l10n.botStatusWaiting : null);
+    final currentConv = _currentConversation(chat.conversationId);
+    final topicLabel = widget.group
+        ? null
+        : (currentConv == null || currentConv.isMain == true)
+            ? l10n.generalChat
+            : (currentConv.title?.trim().isNotEmpty == true ? currentConv.title!.trim() : l10n.generalChat);
+    // Calm UI header subtitle: "Working…" while active, else the current topic name with ⌄.
+    final status = chat.running
+        ? l10n.workingEllipsis
+        : (topicLabel != null ? '$topicLabel ⌄' : (bot?.status == BotStatusEnum.waiting ? l10n.botStatusWaiting : null));
     // The bot is working on its computer: this run has used it, or the computer is waking for it.
     final computerInUse = ref.watch(chatControllerProvider(widget.botId).select(_computerInUse));
     final computerLive = computerInUse || (chat.running && const {ComputerState.provisioning, ComputerState.starting}.contains(computer?.state));
@@ -1584,20 +1583,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               Analytics.log('chat_header_action', {'action': 'call', 'placement': 'header'});
               _callBack(chat.conversationId);
             },
-          );
-    // Topics are a bot's own chats (D-253); a new one from a group would leave the group.
-    final Widget? newTopicButton = widget.group
-        ? null
-        : HeaderIconButton(
-            key: const Key('newChatButton'),
-            icon: LucideIcons.squarePen,
-            tooltip: l10n.newTopic,
-            onPressed: chat.running || chat.empty
-                ? null
-                : () {
-                    Analytics.log('chat_header_action', {'action': 'new_topic', 'placement': 'header'});
-                    controller.newChat();
-                  },
           );
     final Widget moreMenu = _MoreMenu(
       botId: widget.botId,
@@ -1643,17 +1628,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             : BotAvatar(name: name.isEmpty ? '?' : name, avatar: bot?.avatarUrl, size: phone ? 32 : 36, status: chat.running ? BotStatusEnum.working : bot?.status),
         // Phones: a long name gets a little smaller before it's cut short.
         titleShrinkToFit: phone,
-        // Phones: a small sheet with the bot's ways in (profile, topics, Made Here), since the
-        // header has no room for them; wider screens go straight to the profile.
+        // Tapping the header opens the topic switcher sheet (CALM-UI-PLAN §5), which also holds
+        // New topic and back to General.
         onTitleTap: widget.group
             ? null
-            : phone
-            ? () => _showBotSheet(context, name: name, avatar: bot?.avatarUrl, status: status, working: chat.running, conversationId: chat.conversationId)
-            : () => context.pushOnce('/bots/${widget.botId}/settings'),
-        titleTooltip: widget.group ? null : l10n.botProfile,
+            : () => _showConversations(context, chat.conversationId, fromHeader: true),
+        titleTooltip: widget.group ? null : l10n.topicsSheetTitle,
         actions: [
           // Two panes (D-411): the bot's computer takes the list's place beside this chat, and back.
-          if (besideList && !widget.group && !teen)
+          if (besideList && !widget.group && !teen && computerLive)
             _LiveDot(
               live: computerLive,
               child: HeaderIconButton(
@@ -1670,23 +1653,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               live: true,
               child: HeaderIconButton(icon: LucideIcons.monitor, tooltip: l10n.chatComputerLive, onPressed: () => context.pushOnce('/computer?bot=${widget.botId}')),
             ),
-          // This device's in-app browser: open it, or let bots browse here (APP-BROWSER-ALWAYS-PLAN §3 C).
-          // Phones keep the header to Call, New Topic and More, so the bot's name has room: the
-          // browser is in More there (it always was).
           if (!widget.group && kAppBrowserCode && layout != LayoutSize.phone) const AppBrowserHeaderButton(),
-          // Phones: Call, New Topic and More in one capsule, so the bot's name keeps its room.
+          // Calm UI header: back, bot, call and more (New topic lives in the topic sheet).
           if (phone)
-            HeaderButtonGroup(children: [?callButton, ?newTopicButton, moreMenu])
+            HeaderButtonGroup(children: [?callButton, moreMenu])
           else ...[
             ?callButton,
-            ?newTopicButton,
-            // What the bot made, this chat's first (Library Phase 4). On desktop it opens beside the
-            // chat. Phones: in More, with its count.
             if (!widget.group)
               MadeHereButton(
                 botId: widget.botId,
                 conversationId: chat.conversationId,
-                // Teen mode has no side panel (it holds the computer): the phone's way, then.
                 onDesktop: layout == LayoutSize.desktop && !teen
                     ? () {
                         ref.read(sidePanelMadeHereProvider.notifier).set(widget.botId, true);
@@ -1696,9 +1672,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ),
             moreMenu,
           ],
-          // Far right, next to the panel it opens and closes; the live dot shows while the bot works on its computer.
-          // Group chats have no computer panel (the shell shows it only beside a bot's own chat).
-          if (layout == LayoutSize.desktop && !widget.group && !teen)
+          if (layout == LayoutSize.desktop && !widget.group && !teen && computerLive)
             _LiveDot(
               live: computerLive,
               child: HeaderIconButton(
@@ -1831,17 +1805,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           ),
                   ),
                 ),
-                // General and topics (D-253): what's going on in other topics, or the way back to General.
-                // Always in the tree, so coming and going (topics load late, go idle) slides.
-                if (!widget.group)
-                  _TopicsBar(
-                    hidden: chat.loading || chat.loadFailed || (_opening && chat.empty),
-                    botId: widget.botId,
-                    currentId: chat.conversationId,
-                    side: side,
-                    onOpen: _openConversation,
-                    onAll: () => _showConversations(context, chat.conversationId),
-                  ),
                 Expanded(
                   child: Stack(
                     children: [
@@ -1958,12 +1921,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             _sendWhenDone = true;
                             showMessage(context, l10n.chatSendsWhenDone);
                           },
-                          // A group's line above says which bot answers; direct chats hint @ when apps are connected (D-434).
-                          hint: group != null
-                              ? l10n.messageHint(groupTitle(group, groupBots))
-                              : _hasConnectedApps(widget.botId)
-                                  ? l10n.messageHintWithApps(name)
-                                  : l10n.messageHint(name),
+                          // Calm UI placeholder: "Ask Kelly" (CALM-UI-PLAN §5).
+                          hint: l10n.askBotPlaceholder(
+                            group != null ? groupTitle(group, groupBots) : name,
+                          ),
                           running: chat.running,
                           onSend: _sendFromComposer,
                           onStop: () => runGuarded(context, controller.cancel),
@@ -2788,8 +2749,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
-  Future<void> _showConversations(BuildContext context, String? currentId) async {
+  Future<void> _showConversations(
+    BuildContext context,
+    String? currentId, {
+    bool fromHeader = false,
+  }) async {
     ref.invalidate(conversationsProvider(widget.botId));
+    if (fromHeader) {
+      unawaited(
+        Analytics.capture(
+          'topic_switcher_opened',
+          properties: {'source': 'header'},
+        ),
+      );
+    }
+    var switched = false;
     await showAdaptiveSheet<void>(
       context: context,
       heightFactor: 0.7,
@@ -2798,10 +2772,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         botId: widget.botId,
         currentId: currentId,
         onNew: () {
+          switched = true;
+          if (fromHeader) {
+            unawaited(
+              Analytics.capture(
+                'topic_switched',
+                properties: {'source': 'header'},
+              ),
+            );
+          }
           Navigator.of(sheetContext).pop();
           ref.read(chatControllerProvider(widget.botId).notifier).newChat();
         },
         onOpen: (id) {
+          switched = true;
+          if (fromHeader) {
+            unawaited(
+              Analytics.capture(
+                'topic_switched',
+                properties: {'source': 'header'},
+              ),
+            );
+          }
           Navigator.of(sheetContext).pop();
           _openConversation(id);
         },
@@ -2815,6 +2807,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         },
       ),
     );
+    if (fromHeader && !switched) {
+      unawaited(
+        Analytics.capture(
+          'topic_switcher_dismissed',
+          properties: {'source': 'header'},
+        ),
+      );
+    }
   }
 }
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:casama/core/analytics.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/features/app_lock/app_lock.dart';
 import 'package:casama/features/app_lock/app_lock_screen.dart';
@@ -574,7 +575,8 @@ void main() {
       FakeUnlockers unlockers, {
       AppLockSettings? settings,
       bool approval = false,
-      bool confirm = true,
+      String? action,
+      bool? confirm = true,
     }) async {
       if (settings != null) await startLocked(settings);
       bool? answer;
@@ -588,7 +590,7 @@ void main() {
               body: Consumer(
                 builder: (context, ref, _) => TextButton(
                   onPressed: () async =>
-                      answer = await confirmIdentity(context, ref, approval: approval),
+                      answer = await confirmIdentity(context, ref, approval: approval, action: action),
                   child: const Text('Do it'),
                 ),
               ),
@@ -600,7 +602,8 @@ void main() {
       await tester.tap(find.text('Do it'));
       await tester.pumpAndSettle();
       final allow = find.byKey(const Key('approvalConfirmAllow'));
-      if (allow.evaluate().isNotEmpty) {
+      // confirm: null leaves the confirmation open.
+      if (allow.evaluate().isNotEmpty && confirm != null) {
         if (confirm) {
           await tester.tap(allow);
         } else {
@@ -624,22 +627,112 @@ void main() {
       expect(find.text("Couldn't confirm it's you."), findsOneWidget);
     });
 
-    testWidgets(
-      'on Windows, allowing an approval never opens Windows Hello: the PIN or an in-app check',
-      (tester) async {
+    group('on Windows', () {
+      final events = <(String, Map<String, Object>?)>[];
+      setUp(() {
         debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-        addTearDown(() => debugDefaultTargetPlatformOverride = null);
-        final unlockers = FakeUnlockers(deviceOn: true);
-        // No PIN: a confirmation inside the app, which can be cancelled.
-        expect(await check(tester, unlockers, approval: true), isTrue);
-        expect(await check(tester, unlockers, approval: true, confirm: false), isFalse);
-        expect(unlockers.reasons, isEmpty);
-        // Other risky actions on Windows still use Windows Hello.
-        expect(await check(tester, unlockers), isTrue);
-        expect(unlockers.reasons, ["Confirm it's you"]);
+        events.clear();
+        Analytics.onCaptureForTest = (e, p) => events.add((e, p));
+      });
+      tearDown(() {
         debugDefaultTargetPlatformOverride = null;
-      },
-    );
+        Analytics.onCaptureForTest = null;
+        identityCheckTimeout = const Duration(minutes: 2);
+      });
+      Map<String, Object>? last() => events.lastWhere((e) => e.$1 == 'identity_check_result').$2;
+
+      testWidgets('Take Control never opens Windows Hello: an in-app check that says why and can be cancelled', (
+        tester,
+      ) async {
+        final unlockers = FakeUnlockers(deviceOn: true);
+        expect(await check(tester, unlockers, action: 'take_control', confirm: false), isFalse);
+        expect(last(), {'result': 'cancelled', 'method': 'in_app', 'action': 'take_control'});
+        expect(await check(tester, unlockers, action: 'take_control', confirm: null), isNull);
+        expect(find.textContaining('control this computer'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('approvalConfirmAllow')));
+        await tester.pumpAndSettle();
+        expect(last(), {'result': 'confirmed', 'method': 'in_app', 'action': 'take_control'});
+        expect(unlockers.reasons, isEmpty);
+        debugDefaultTargetPlatformOverride = null;
+      });
+
+      testWidgets('even with the app lock on Windows Hello, risky actions never open it', (tester) async {
+        final unlockers = FakeUnlockers(deviceOn: true);
+        await startLocked(const AppLockSettings(enabled: true, method: LockMethod.device, userId: 'me'));
+        for (final approval in [true, false]) {
+          expect(await check(tester, unlockers, approval: approval), isTrue);
+        }
+        expect(await check(tester, unlockers, action: 'take_control', confirm: false), isFalse);
+        expect(unlockers.reasons, isEmpty);
+        expect(last()?['method'], 'in_app');
+        debugDefaultTargetPlatformOverride = null;
+      });
+
+      testWidgets('the in-app check closes itself, doing nothing, when left open', (tester) async {
+        identityCheckTimeout = const Duration(seconds: 30);
+        final unlockers = FakeUnlockers(deviceOn: true);
+        expect(await check(tester, unlockers, action: 'take_control', confirm: null), isNull);
+        expect(find.byKey(const Key('approvalConfirmAllow')), findsOneWidget);
+        await tester.pump(const Duration(seconds: 31));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('approvalConfirmAllow')), findsNothing);
+        expect(find.text('Nothing was done: the check timed out.'), findsOneWidget);
+        expect(last(), {'result': 'timed_out', 'method': 'in_app', 'action': 'take_control'});
+        expect(unlockers.reasons, isEmpty);
+        debugDefaultTargetPlatformOverride = null;
+      });
+
+      testWidgets('with a Casama PIN set, it asks for the PIN; the PIN sheet times out too', (tester) async {
+        identityCheckTimeout = const Duration(seconds: 30);
+        final unlockers = FakeUnlockers(deviceOn: true, pinValue: '123456');
+        expect(await check(tester, unlockers, action: 'take_control'), isNull);
+        expect(find.byKey(const Key('appLockPinCheck')), findsOneWidget);
+        await tester.pump(const Duration(seconds: 31));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('appLockPinCheck')), findsNothing);
+        expect(last(), {'result': 'timed_out', 'method': 'pin', 'action': 'take_control'});
+        expect(unlockers.reasons, isEmpty);
+        debugDefaultTargetPlatformOverride = null;
+      });
+
+      testWidgets('turning on the app lock sets a Casama PIN instead of using Windows Hello', (tester) async {
+        final unlockers = FakeUnlockers(deviceOn: true);
+        await tester.pumpWidget(
+          harness(
+            FakeBackend(),
+            Scaffold(
+              body: Consumer(
+                builder: (context, ref, _) => TextButton(
+                  onPressed: () => turnOnAppLock(context, ref),
+                  child: const Text('Turn on'),
+                ),
+              ),
+            ),
+            unlockers: unlockers,
+          ),
+        );
+        await tester.tap(find.text('Turn on'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('appLockPinNew')), findsOneWidget);
+        expect(unlockers.reasons, isEmpty);
+        await tester.tapAt(const Offset(5, 5));
+        await tester.pumpAndSettle();
+        debugDefaultTargetPlatformOverride = null;
+      });
+
+      testWidgets('a lock on Windows Hello waits for a click on Unlock instead of opening at launch', (tester) async {
+        final unlockers = FakeUnlockers(deviceOn: true);
+        await startLocked(const AppLockSettings(enabled: true, method: LockMethod.device, userId: 'me'));
+        await tester.pumpWidget(gated(FakeBackend(), unlockers));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('appLockScreen')), findsOneWidget);
+        expect(unlockers.reasons, isEmpty);
+        await tester.tap(find.byKey(const Key('appLockUnlock')));
+        await tester.pumpAndSettle();
+        expect(unlockers.reasons, hasLength(1));
+        debugDefaultTargetPlatformOverride = null;
+      });
+    });
 
     testWidgets(
       'go straight through with nothing to ask with, or when turned off',

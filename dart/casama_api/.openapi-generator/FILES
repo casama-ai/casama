@@ -256,6 +256,7 @@ lib/src/model/bot_link.dart
 lib/src/model/bot_link_list.dart
 lib/src/model/bot_list.dart
 lib/src/model/bot_model_privacy.dart
+lib/src/model/bot_outcome.dart
 lib/src/model/bot_page.dart
 lib/src/model/bot_page_detail.dart
 lib/src/model/bot_picture.dart
@@ -407,6 +408,7 @@ lib/src/model/content_report.dart
 lib/src/model/content_report_list.dart
 lib/src/model/conversation.dart
 lib/src/model/conversation_list.dart
+lib/src/model/conversation_outcome.dart
 lib/src/model/conversation_thread.dart
 lib/src/model/cost_group.dart
 lib/src/model/cost_row_billing.dart
@@ -816,6 +818,7 @@ lib/src/model/organization_with_role.dart
 lib/src/model/os_permission_state.dart
 lib/src/model/outbound_call.dart
 lib/src/model/outbound_call_transcript_inner.dart
+lib/src/model/outcome_kind.dart
 lib/src/model/own_coding_agent.dart
 lib/src/model/own_coding_agent_entry.dart
 lib/src/model/own_coding_agent_list.dart
@@ -888,6 +891,8 @@ lib/src/model/permission_bundle_item_decision.dart
 lib/src/model/personal_license_request.dart
 lib/src/model/phone_call.dart
 lib/src/model/phone_call_list.dart
+lib/src/model/pin_bot_request.dart
+lib/src/model/pin_bot_response.dart
 lib/src/model/pin_live_card.dart
 lib/src/model/pinned_live_card.dart
 lib/src/model/place.dart

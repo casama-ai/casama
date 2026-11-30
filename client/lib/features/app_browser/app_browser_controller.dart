@@ -182,7 +182,12 @@ class AppBrowserTimings {
     this.dialog = const Duration(seconds: 30),
     this.commandMs = 30000,
     this.cursorBeat = const Duration(milliseconds: 250),
+    this.desktopIdle = const Duration(minutes: 10),
   });
+
+  /// On a computer, a run working from a chat that isn't on screen counts as over after this long
+  /// with no call: that chat's card isn't there to see its reply end.
+  final Duration desktopIdle;
 
   /// A site or step ask with no answer counts as no.
   final Duration ask;
@@ -224,6 +229,21 @@ final appBrowserFocusProvider = Provider<String? Function()>((ref) {
   final focus = ref.watch(chatFocusProvider);
   return () => focus.conversation;
 });
+
+/// Whether a chat was opened on this install since the app started (on a computer, a run from it
+/// keeps the browser while the window is open, IN-APP-BROWSER-PLAN §4).
+final appBrowserOpenedProvider = Provider<bool Function(String)>((ref) {
+  final focus = ref.watch(chatFocusProvider);
+  return focus.wasOpened;
+});
+
+/// The Mac, Linux and Windows apps: the in-app browser there works while Casama's window is open,
+/// not only while the run's chat is on screen.
+bool get _desktopApp =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.macOS ||
+        defaultTargetPlatform == TargetPlatform.linux ||
+        defaultTargetPlatform == TargetPlatform.windows);
 
 /// Page-script codes passed through to the bot as they are.
 const _passThroughCodes = {
@@ -279,6 +299,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     ref.onDispose(() {
       _channel.setHandler(null);
       _dialogTimer?.cancel();
+      _idle?.cancel();
       _endRun(answer: 'away');
       cursor.dispose();
       unawaited(ScreenAwake.set(false, by: 'browser'));
@@ -384,8 +405,48 @@ class AppBrowserController extends Notifier<AppBrowserSession>
 
   // --- the server's calls ---------------------------------------------------------------------
 
+  // Calls being answered now, and the clock that ends a desktop run nobody can see end.
+  var _inFlight = 0;
+  Timer? _idle;
+
   /// Answers one call with a `BrowserResult`.
   Future<Map<String, Object?>> handle(AppBrowserCall call) async {
+    _inFlight++;
+    _idle?.cancel();
+    try {
+      return await _handleCall(call);
+    } finally {
+      _inFlight--;
+      _armIdle();
+    }
+  }
+
+  /// On a computer the run may work from a chat that isn't on screen, so no chat card sees its
+  /// reply end: after [AppBrowserTimings.desktopIdle] with no call, its "working" state goes.
+  void _armIdle() {
+    _idle?.cancel();
+    if (!_desktopApp || _inFlight > 0 || !ref.mounted) return;
+    _idle = Timer(_timings.desktopIdle, () {
+      if (!ref.mounted || _inFlight > 0) return;
+      final s = state;
+      if (!s.botActive || s.phase == AppBrowserPhase.tookOver) return;
+      final c = s.run?.conversationId;
+      // With its chat on screen, the chat's card sees the reply end.
+      if (c != null && c == ref.read(appBrowserFocusProvider)()) return;
+      _endRun(answer: 'away');
+      _set(
+        s.copyWith(
+          phase: AppBrowserPhase.idle,
+          clearRun: true,
+          clearAsk: true,
+          clearHandoff: true,
+          loading: false,
+        ),
+      );
+    });
+  }
+
+  Future<Map<String, Object?>> _handleCall(AppBrowserCall call) async {
     final run = call.run;
     if (const {'console', 'network', 'page_text'}.contains(call.action)) {
       return _fail(
@@ -985,9 +1046,12 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     }
   }
 
-  /// The chat [conversationId] left the screen: a run working from it is away.
+  /// The chat [conversationId] left the screen: a run working from it is away. On a computer it
+  /// carries on while the window is open: the page stays in the browser, where the globe in any
+  /// chat's header shows it (IN-APP-BROWSER-PLAN §4; customer build 128 lost the page by
+  /// switching chats mid-run).
   void leftChat(String? conversationId) {
-    if (!ref.mounted) return;
+    if (!ref.mounted || _desktopApp) return;
     if (conversationId != null &&
         state.run?.conversationId == conversationId &&
         state.botActive) {
@@ -1271,6 +1335,13 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     final c = run.conversationId;
     if (c == null) return false;
     if (c == ref.read(appBrowserFocusProvider)()) return true;
+    // On a computer: a chat opened in this session, or the run already working here, keeps the
+    // browser while the window is open (the socket is up only then), whichever chat is in front.
+    if (_desktopApp &&
+        (ref.read(appBrowserOpenedProvider)(c) ||
+            (state.run?.id == run.id && state.run?.conversationId == c))) {
+      return true;
+    }
     // Android keep-going mode: allow the active run to continue while the app is hidden (plan §7).
     final service = backgroundService;
     return service != null &&

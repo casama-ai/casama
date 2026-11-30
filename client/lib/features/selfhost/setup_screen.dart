@@ -23,6 +23,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/motion.dart';
 import '../../ui/app_card.dart';
+import '../../ui/calm_surface.dart';
 import '../../ui/bottom_padding.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/glow_button.dart';
@@ -1510,12 +1511,11 @@ class FinishSetupCard extends ConsumerWidget {
         if (!needsModel && !needsPhone) return const ShowHide(child: null);
         final l10n = context.l10n;
         final scheme = context.colorScheme;
-        return ShowHide(child: Card(
+        return ShowHide(child: CalmSheet(
           key: const Key('finishSetupCard'),
-          margin: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.md, AppSpace.sm),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.xxs, AppSpace.md),
-            child: Column(
+          margin: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xs, AppSpace.md, AppSpace.xs),
+          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xs, AppSpace.xxs, AppSpace.sm),
+          child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpace.xs,
               children: [
@@ -1559,7 +1559,7 @@ class FinishSetupCard extends ConsumerWidget {
               ],
             ),
           ),
-        ));
+        );
       }),
     );
   }

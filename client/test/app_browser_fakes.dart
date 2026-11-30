@@ -303,6 +303,7 @@ const fastTimings = AppBrowserTimings(
 List<dynamic> appBrowserOverrides({
   required FakeAppBrowserChannel channel,
   String? Function()? focus,
+  bool Function(String)? opened,
   AppBrowserTimings timings = fastTimings,
   AppBrowserTokenStore? tokens,
   FakeTransport? transport,
@@ -318,6 +319,7 @@ List<dynamic> appBrowserOverrides({
     (ref) async => const <String, List<String>>{},
   ),
   appBrowserFocusProvider.overrideWithValue(focus ?? () => null),
+  appBrowserOpenedProvider.overrideWithValue(opened ?? (_) => false),
   appBrowserTimingsProvider.overrideWithValue(timings),
   appBrowserClientIdProvider.overrideWith((ref) async => 'client-1'),
   appBrowserTokenStoreProvider.overrideWithValue(

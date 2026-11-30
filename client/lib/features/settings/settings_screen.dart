@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +15,8 @@ import '../../core/app_language.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/distribution.dart' show isSnapBuild;
+import '../desktop/full_app_row.dart';
 import '../../core/mac_bridge.dart';
 import '../island/island_settings.dart';
 import '../../core/updater.dart';
@@ -34,6 +37,7 @@ import '../../ui/page.dart';
 import 'about_you_screen.dart';
 import 'appearance_screen.dart';
 import 'me_avatar.dart';
+import 'settings_search_index.dart';
 import 'version_indicator.dart';
 import '../../ui/app_card.dart';
 import '../../ui/shell_header.dart';
@@ -115,7 +119,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     // don't count, on either side.
     final tokens = foldForSearch(_search.text.trim()).split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
     final searching = tokens.isNotEmpty;
-    final words = _settingsSearchWords(l10n, orgName: org?.name);
+    // Plus the labels on each row's own page (NF12), so a setting one page down finds its row.
+    final words = {..._settingsSearchWords(l10n, orgName: org?.name)};
+    settingsPageLabels(l10n).forEach((title, labels) => words[title] = '${words[title] ?? ''} ${labels.join(' ')}');
     bool hit(String text) {
       final haystack = foldForSearch(text);
       return tokens.every(haystack.contains);
@@ -538,6 +544,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       title: l10n.useThisComputer,
                       subtitle: l10n.companionRowHelp,
                       onTap: () => open('/settings/companion'), selected: sel('/settings/companion'),
+                    )
+                  // The strict snap can't let bots use this computer (D-643): point at the full app.
+                  else if (isSnapBuild)
+                    FullAppTile(
+                      key: const Key('settingsCompanionFullApp'),
+                      feature: FullAppFeature.companion,
+                      source: 'settings',
+                      icon: LucideIcons.laptop,
+                      title: l10n.useThisComputer,
                     ),
           ];
           final right = <Widget>[
@@ -547,7 +562,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     icon: LucideIcons.puzzle,
                     title: l10n.integrations,
                     subtitle: l10n.integrationsRowHelp,
-                    onTap: () => open('/settings/integrations'), selected: sel('/settings/integrations'),
+                    onTap: () {
+                      unawaited(
+                        Analytics.capture(
+                          'connect_apps_opened',
+                          properties: {'source': 'settings'},
+                        ),
+                      );
+                      open('/settings/integrations');
+                    },
+                    selected: sel('/settings/integrations'),
                   ),
                   GroupedTile(icon: LucideIcons.bookOpen, title: l10n.skills, subtitle: l10n.skillsRowHelp, onTap: () => open('/settings/skills'), selected: sel('/settings/skills')),
                   // Casama's own Telegram bot (CHAT-APPS-HOSTED-PLAN): the person's connections.
@@ -918,11 +942,67 @@ class _VoiceSettingsDialogState extends ConsumerState<VoiceSettingsDialog> {
 
 /// Updates for the desktop downloads: the version, "Check for updates" and automatic updates; on
 /// Linux, a newer release when there is one.
-class _UpdatesRows extends ConsumerWidget {
+class _UpdatesRows extends ConsumerStatefulWidget {
   const _UpdatesRows();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_UpdatesRows> createState() => _UpdatesRowsState();
+}
+
+class _UpdatesRowsState extends ConsumerState<_UpdatesRows> {
+  var _checking = false;
+
+  /// The last manual check's answer, kept under the row (a toast alone was missed, build 128).
+  String? _answer;
+
+  /// "Check for updates" always answers on the row: checking, then the result. On Windows the app
+  /// reads the feed itself and opens WinSparkle's window only when there is a newer build.
+  Future<void> _check() async {
+    if (_checking) return;
+    final l10n = context.l10n;
+    setState(() {
+      _checking = true;
+      _answer = null;
+    });
+    String? answer;
+    UpdateCheckResult result;
+    try {
+      if (defaultTargetPlatform == TargetPlatform.windows) {
+        final info = await ref.read(appVersionLabelProvider.future);
+        final build = int.tryParse(RegExp(r'\((\d+)\)').firstMatch(info ?? '')?.group(1) ?? '');
+        result = build == null ? UpdateCheckResult.available : await checkUpdateFeed(build);
+      } else {
+        result = switch (await updateFeedHasReleases()) {
+          false => UpdateCheckResult.noReleases,
+          // Sparkle answers "up to date" or shows its own error.
+          _ => UpdateCheckResult.available,
+        };
+      }
+      switch (result) {
+        case UpdateCheckResult.available:
+          await checkForUpdatesNow();
+        case UpdateCheckResult.upToDate:
+          answer = l10n.updateCheckUpToDate(ref.read(appVersionLabelProvider).value ?? '');
+        case UpdateCheckResult.noReleases:
+          answer = l10n.noReleasesToCheck;
+        case UpdateCheckResult.failed:
+          answer = l10n.updateCheckFailed;
+      }
+    } catch (_) {
+      result = UpdateCheckResult.failed;
+      answer = l10n.updateCheckFailed;
+    }
+    Analytics.log('update_check', {'result': result.value});
+    if (!mounted) return;
+    setState(() {
+      _checking = false;
+      _answer = answer;
+    });
+    if (answer != null) showMessage(context, answer);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final version = ref.watch(appVersionProvider).value ?? '';
     if (updateNoticeOnly) {
@@ -949,15 +1029,12 @@ class _UpdatesRows extends ConsumerWidget {
           key: const Key('settingsCheckUpdates'),
           icon: LucideIcons.download,
           title: l10n.checkForUpdates,
-          subtitle: l10n.appVersion(version),
+          subtitle: _checking ? l10n.updateCheckChecking : _answer ?? l10n.appVersion(version),
           showChevron: false,
-          onTap: () => runGuarded(context, () async {
-            if (await updateFeedHasReleases() == false) {
-              if (context.mounted) showMessage(context, l10n.noReleasesToCheck);
-              return;
-            }
-            await checkForUpdatesNow();
-          }),
+          trailing: _checking
+              ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              : null,
+          onTap: _checking ? null : _check,
         ),
         if (auto != null)
           GroupedTile(

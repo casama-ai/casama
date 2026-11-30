@@ -6295,6 +6295,14 @@
             "type": "string",
             "format": "date-time"
           },
+          "pinned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the caller pinned this bot to the top of the chat list (listBots only)"
+          },
           "last_message": {
             "type": [
               "object",
@@ -6345,6 +6353,32 @@
               "at"
             ],
             "description": "The latest message in its direct chats you can see (listBots only); null when there is none"
+          },
+          "outcome": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "Short outcome line (60 chars at most)"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/OutcomeKind"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "text",
+              "kind",
+              "at"
+            ],
+            "description": "Short outcome line for the latest run in its direct chats (listBots only); null when none"
           }
         },
         "required": [
@@ -6460,6 +6494,15 @@
             "minimum": 0
           }
         }
+      },
+      "OutcomeKind": {
+        "type": "string",
+        "enum": [
+          "done",
+          "needs_you",
+          "working",
+          "failed"
+        ]
       },
       "CreateBotRequest": {
         "type": "object",
@@ -6587,6 +6630,32 @@
           "pinned": {
             "type": "boolean",
             "description": "Pinned by the person who started it: listed after General, before the rest"
+          },
+          "outcome": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "Short outcome line (60 chars at most)"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/OutcomeKind"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "text",
+              "kind",
+              "at"
+            ],
+            "description": "Short outcome line written when a run ends or waits (CALM-UI-PLAN §7)"
           },
           "project_id": {
             "type": [
@@ -7392,6 +7461,41 @@
         "required": [
           "items",
           "run_status"
+        ]
+      },
+      "PinBotResponse": {
+        "type": "object",
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "pinned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "bot_id",
+          "pinned",
+          "pinned_at"
+        ]
+      },
+      "PinBotRequest": {
+        "type": "object",
+        "properties": {
+          "pinned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pinned"
         ]
       },
       "SendMessageRequest": {
@@ -46254,6 +46358,83 @@
                 "schema": {
                   "type": "string",
                   "description": "event: run_event, data: RunEventEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/{id}/pin": {
+      "put": {
+        "operationId": "pinBot",
+        "tags": [
+          "bots"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Pin or unpin a bot for the signed-in user (up to 4 per workspace)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PinBotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pin state updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PinBotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }

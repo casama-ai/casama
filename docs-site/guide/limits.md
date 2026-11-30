@@ -18,7 +18,7 @@ and whether you can change it. For what happens when a background or chat run en
 | Subagent budget and time | 20% of parent's remaining budget (min $0.01); 10 min default (up to 1 hr) | Subagent stops and returns its status to the parent | Parent bot can ask for less budget or set time up to 1 hr | [Bots together](/guide/bots-together#subagents) |
 | Parallel subagents | Up to 5 at once (sharing 40% of remaining budget) | Bot waits for the batch before starting more | No (fixed) | [Bots together](/guide/bots-together#subagents) |
 | Bot-to-bot delegation depth | 3 levels deep | Deeper delegations or loops back to a bot already in the chain are refused | No (fixed) | [Bots together](/guide/bots-together#hand-a-task-to-another-bot) |
-| Loop guard | 3rd identical mutating step blocked; 5 failed steps in a row ends run | Run stops with `stuck_looping` | No (fixed) | [Autonomy](/guide/autonomy#the-loop-guard) |
+| Loop guard | 3rd identical mutating step in a row blocked; 5 failed steps in a row ends run | Run stops with `stuck_looping`, says what it got done and offers Continue | No (fixed) | [Autonomy](/guide/autonomy#the-loop-guard) |
 | Waiting approval or screen takeover | 24 hours | Request expires and counts as denied or dismissed | No (fixed) | [Autonomy](/guide/autonomy#approvals) |
 | Connected AI app (`ask_bot`) and external A2A agent wait | 10 minutes | Caller gets `waiting_approval` or a timeout status | No (fixed) | [MCP](/guide/mcp), [Bots together](/guide/bots-together) |
 | Simultaneous runs per workspace | 5 active runs (20 per worker) | Extra runs wait in queue until a slot frees | Self-hosted: `RUN_WORKSPACE_CONCURRENCY`, `RUN_CONCURRENCY` | [Configuration](/self-hosting/configuration#models-and-ai-gateway) |

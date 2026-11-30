@@ -43,6 +43,18 @@ export const BotBudget = z
 export const Autonomy = z.enum(["ask_always", "ask_risky", "autonomous"]).openapi("Autonomy");
 export const Visibility = z.enum(["private", "team"]).openapi("Visibility");
 
+export const OutcomeKind = z
+  .enum(["done", "needs_you", "working", "failed"])
+  .openapi("OutcomeKind");
+
+export const ChatOutcome = z
+  .object({
+    text: z.string().max(60).openapi({ description: "Short outcome line (60 chars at most)" }),
+    kind: OutcomeKind,
+    at: ts,
+  })
+  .openapi("ChatOutcome");
+
 export const BotLastMessage = z
   .object({
     text: z.string().openapi({ description: "Plain text, one line, cut to 160 characters" }),
@@ -55,6 +67,16 @@ export const BotLastMessage = z
     at: ts,
   })
   .openapi("BotLastMessage");
+
+export const PinBotRequest = z.object({ pinned: z.boolean() }).openapi("PinBotRequest");
+
+export const PinBotResponse = z
+  .object({
+    bot_id: Uuid,
+    pinned: z.boolean(),
+    pinned_at: ts.nullable(),
+  })
+  .openapi("PinBotResponse");
 
 export const Bot = z
   .object({
@@ -78,9 +100,16 @@ export const Bot = z
       .enum(["pending", "done", "skipped"])
       .openapi({ description: "The setup interview" }),
     created_at: ts,
+    pinned_at: ts.nullable().optional().openapi({
+      description: "When the caller pinned this bot to the top of the chat list (listBots only)",
+    }),
     last_message: BotLastMessage.nullable().optional().openapi({
       description:
         "The latest message in its direct chats you can see (listBots only); null when there is none",
+    }),
+    outcome: ChatOutcome.nullable().optional().openapi({
+      description:
+        "Short outcome line for the latest run in its direct chats (listBots only); null when none",
     }),
   })
   .openapi("Bot");
@@ -142,6 +171,9 @@ export const Conversation = z
     }),
     pinned: z.boolean().optional().openapi({
       description: "Pinned by the person who started it: listed after General, before the rest",
+    }),
+    outcome: ChatOutcome.nullable().optional().openapi({
+      description: "Short outcome line written when a run ends or waits (CALM-UI-PLAN §7)",
     }),
     project_id: Uuid.nullable().optional().openapi({
       description: "The project this chat belongs to (D-295)",

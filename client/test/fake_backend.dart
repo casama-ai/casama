@@ -3152,10 +3152,31 @@ class FakeBackend implements Backend {
 
   String? defaultComputer;
 
+  final pinnedBots = <String, DateTime>{};
+
+  @override
+  Future<DateTime?> pinBot(String botId, {required bool pinned}) async {
+    if (!pinned) {
+      pinnedBots.remove(botId);
+      return null;
+    }
+    if (!pinnedBots.containsKey(botId) && pinnedBots.length >= 4) {
+      throw Exception('You can pin up to 4 bots.');
+    }
+    return pinnedBots.putIfAbsent(botId, () => DateTime.now().toUtc());
+  }
+
   @override
   Future<List<Bot>> bots(String orgId) async {
     if (offline) throw Exception('offline');
-    return [if (!archived.contains(botId)) bot(), ...extraBots.where((b) => !archived.contains(b.id))];
+    final list = [if (!archived.contains(botId)) bot(), ...extraBots.where((b) => !archived.contains(b.id))];
+    return [
+      for (final b in list)
+        if (pinnedBots.containsKey(b.id) && b.pinnedAt == null)
+          b.copyWith(pinnedAt: pinnedBots[b.id])
+        else
+          b,
+    ];
   }
 
   /// More bots, for group chat tests.

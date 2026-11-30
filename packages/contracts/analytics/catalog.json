@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "Source of truth for product analytics events (ANALYTICS-PLAN \u00a76). Names are permanent. `pnpm gen` writes client/lib/core/analytics_events.g.dart from this file; packages/contracts/test/analytics-catalog.test.ts checks it against the code.",
+  "notes": "Source of truth for product analytics events (ANALYTICS-PLAN §6). Names are permanent. `pnpm gen` writes client/lib/core/analytics_events.g.dart from this file; packages/contracts/test/analytics-catalog.test.ts checks it against the code.",
   "forbidden_property_words": [
     "message",
     "text",
@@ -24,7 +24,15 @@
     "phone",
     "query"
   ],
-  "super_properties": ["app", "environment", "platform", "distribution", "server_kind", "source"],
+  "super_properties": [
+    "app",
+    "environment",
+    "platform",
+    "distribution",
+    "server_kind",
+    "source",
+    "ui_version"
+  ],
   "events": [
     {
       "name": "sign_in_started",
@@ -92,7 +100,10 @@
         }
       },
       "funnels": ["F1"],
-      "ga4_twin": { "name": "login", "params": ["method"] }
+      "ga4_twin": {
+        "name": "login",
+        "params": ["method"]
+      }
     },
     {
       "name": "two_step_completed",
@@ -115,7 +126,10 @@
         }
       },
       "funnels": ["F1", "F2"],
-      "ga4_twin": { "name": "sign_up", "params": ["method"] }
+      "ga4_twin": {
+        "name": "sign_up",
+        "params": ["method"]
+      }
     },
     {
       "name": "signed_out",
@@ -199,7 +213,10 @@
         }
       },
       "funnels": ["F2"],
-      "ga4_twin": { "name": "tutorial_begin", "params": ["path"] }
+      "ga4_twin": {
+        "name": "tutorial_begin",
+        "params": ["path"]
+      }
     },
     {
       "name": "guided_setup_opened",
@@ -311,7 +328,10 @@
         }
       },
       "funnels": ["F2"],
-      "ga4_twin": { "name": "tutorial_complete", "params": ["path"] }
+      "ga4_twin": {
+        "name": "tutorial_complete",
+        "params": ["path"]
+      }
     },
     {
       "name": "first_value",
@@ -406,7 +426,13 @@
         }
       },
       "funnels": ["F7"],
-      "ga4_twin": { "name": "share", "params": ["method"], "set": { "content_type": "invite" } }
+      "ga4_twin": {
+        "name": "share",
+        "params": ["method"],
+        "set": {
+          "content_type": "invite"
+        }
+      }
     },
     {
       "name": "referral_redeemed",
@@ -465,7 +491,13 @@
         }
       },
       "funnels": ["F7"],
-      "ga4_twin": { "name": "share", "params": ["method"], "set": { "content_type": "referral" } }
+      "ga4_twin": {
+        "name": "share",
+        "params": ["method"],
+        "set": {
+          "content_type": "referral"
+        }
+      }
     },
     {
       "name": "partner_claimed",
@@ -484,9 +516,16 @@
       "by": ["server"],
       "description": "An instance owner gave someone a paid plan free for some months (COMP-PLANS-PLAN).",
       "properties": {
-        "plan": { "type": "string" },
-        "months": { "type": "number" },
-        "from": { "type": "string", "values": ["grant"] }
+        "plan": {
+          "type": "string"
+        },
+        "months": {
+          "type": "number"
+        },
+        "from": {
+          "type": "string",
+          "values": ["grant"]
+        }
       },
       "funnels": []
     },
@@ -495,10 +534,18 @@
       "by": ["server"],
       "description": "An instance owner created a Dodo discount code in Admin → Discount Codes (DISCOUNT-ADMIN-PLAN).",
       "properties": {
-        "percent": { "type": "number" },
-        "cycles": { "type": "number" },
-        "plans": { "type": "number" },
-        "large": { "type": "boolean" }
+        "percent": {
+          "type": "number"
+        },
+        "cycles": {
+          "type": "number"
+        },
+        "plans": {
+          "type": "number"
+        },
+        "large": {
+          "type": "boolean"
+        }
       },
       "funnels": []
     },
@@ -507,8 +554,12 @@
       "by": ["server"],
       "description": "A workspace owner redeemed a gift code for a free plan (COMP-PLANS-PLAN).",
       "properties": {
-        "plan": { "type": "string" },
-        "months": { "type": "number" }
+        "plan": {
+          "type": "string"
+        },
+        "months": {
+          "type": "number"
+        }
       },
       "funnels": []
     },
@@ -517,9 +568,16 @@
       "by": ["server"],
       "description": "A free plan ended: its time ran out, the owner ended it, or a paid plan at least as high took over (COMP-PLANS-PLAN).",
       "properties": {
-        "plan": { "type": "string" },
-        "months": { "type": "number" },
-        "reason": { "type": "string", "values": ["expired", "revoked", "replaced_by_purchase"] }
+        "plan": {
+          "type": "string"
+        },
+        "months": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "values": ["expired", "revoked", "replaced_by_purchase"]
+        }
       },
       "funnels": []
     },
@@ -528,8 +586,12 @@
       "by": ["server"],
       "description": "A workspace that had a free plan started paying, during it or within 30 days of its end (COMP-PLANS-PLAN).",
       "properties": {
-        "plan": { "type": "string" },
-        "paid_plan": { "type": "string" }
+        "plan": {
+          "type": "string"
+        },
+        "paid_plan": {
+          "type": "string"
+        }
       },
       "funnels": []
     },
@@ -548,7 +610,10 @@
         }
       },
       "funnels": ["F7"],
-      "ga4_twin": { "name": "join_group", "params": ["via", "status"] }
+      "ga4_twin": {
+        "name": "join_group",
+        "params": ["via", "status"]
+      }
     },
     {
       "name": "waitlist_joined",
@@ -708,9 +773,15 @@
             "recrop"
           ]
         },
-        "transparent": { "type": "boolean" },
-        "rotated": { "type": "boolean" },
-        "zoomed": { "type": "boolean" }
+        "transparent": {
+          "type": "boolean"
+        },
+        "rotated": {
+          "type": "boolean"
+        },
+        "zoomed": {
+          "type": "boolean"
+        }
       }
     },
     {
@@ -739,7 +810,10 @@
       "by": ["client"],
       "description": "A bot stopped using its picture.",
       "properties": {
-        "to": { "type": "string", "values": ["mascot", "initials"] }
+        "to": {
+          "type": "string",
+          "values": ["mascot", "initials"]
+        }
       }
     },
     {
@@ -757,7 +831,9 @@
           "type": "string",
           "values": ["cloud", "soft3d", "watercolor", "flat", "pixel", "line", "photo"]
         },
-        "count": { "type": "number" }
+        "count": {
+          "type": "number"
+        }
       }
     },
     {
@@ -769,9 +845,15 @@
           "type": "string",
           "values": ["camera", "library", "file", "drop", "paste", "recent", "generated", "recrop"]
         },
-        "transparent": { "type": "boolean" },
-        "rotated": { "type": "boolean" },
-        "zoomed": { "type": "boolean" }
+        "transparent": {
+          "type": "boolean"
+        },
+        "rotated": {
+          "type": "boolean"
+        },
+        "zoomed": {
+          "type": "boolean"
+        }
       }
     },
     {
@@ -806,7 +888,9 @@
           "type": "string",
           "values": ["cloud", "soft3d", "watercolor", "flat", "pixel", "line", "photo"]
         },
-        "count": { "type": "number" }
+        "count": {
+          "type": "number"
+        }
       }
     },
     {
@@ -814,9 +898,16 @@
       "by": ["client"],
       "description": "A person set their profile photo through the cropper.",
       "properties": {
-        "source": { "type": "string", "values": ["camera", "library", "file", "drop", "paste"] },
-        "rotated": { "type": "boolean" },
-        "zoomed": { "type": "boolean" }
+        "source": {
+          "type": "string",
+          "values": ["camera", "library", "file", "drop", "paste"]
+        },
+        "rotated": {
+          "type": "boolean"
+        },
+        "zoomed": {
+          "type": "boolean"
+        }
       }
     },
     {
@@ -1657,7 +1748,10 @@
       "ga4_twin": {
         "name": "view_item_list",
         "params": ["source", "paywall_kind", "default_plan", "default_period"],
-        "set": { "item_list_id": "paywall", "item_list_name": "Casama plans" }
+        "set": {
+          "item_list_id": "paywall",
+          "item_list_name": "Casama plans"
+        }
       }
     },
     {
@@ -1677,7 +1771,10 @@
       "ga4_twin": {
         "name": "select_item",
         "params": ["plan", "interval"],
-        "set": { "item_list_id": "paywall", "item_list_name": "Casama plans" }
+        "set": {
+          "item_list_id": "paywall",
+          "item_list_name": "Casama plans"
+        }
       }
     },
     {
@@ -1716,7 +1813,9 @@
       "ga4_twin": {
         "name": "begin_checkout",
         "params": ["store", "kind", "product_id"],
-        "set": { "currency": "USD" }
+        "set": {
+          "currency": "USD"
+        }
       }
     },
     {
@@ -1976,7 +2075,9 @@
       "ga4_twin": {
         "name": "refund",
         "params": ["store", "kind", "value"],
-        "set": { "currency": "USD" }
+        "set": {
+          "currency": "USD"
+        }
       }
     },
     {
@@ -3099,7 +3200,10 @@
       "by": ["client"],
       "description": "The person started a price watch on a Fares card (FLIGHT-SEARCH-PLAN §9).",
       "properties": {
-        "target": { "type": "boolean", "description": "Whether they set a target price" }
+        "target": {
+          "type": "boolean",
+          "description": "Whether they set a target price"
+        }
       },
       "funnels": []
     },
@@ -3108,7 +3212,10 @@
       "by": ["client"],
       "description": "The person stopped a price watch: on the Fares card, on the watches card or in Settings → Cards.",
       "properties": {
-        "where": { "type": "string", "values": ["card", "settings", "watches_card"] }
+        "where": {
+          "type": "string",
+          "values": ["card", "settings", "watches_card"]
+        }
       },
       "funnels": []
     },
@@ -3117,8 +3224,14 @@
       "by": ["client"],
       "description": "The person opened another view of a flight card without the bot (FLIGHT-CARDS-PLAN §5): a day on a Fares card's strip or on a calendar, or a place on an explore card. Never the route or the dates.",
       "properties": {
-        "card": { "type": "string", "values": ["Fares", "FareCalendar", "FareExplore"] },
-        "view": { "type": "string", "values": ["day", "place"] }
+        "card": {
+          "type": "string",
+          "values": ["Fares", "FareCalendar", "FareExplore"]
+        },
+        "view": {
+          "type": "string",
+          "values": ["day", "place"]
+        }
       },
       "funnels": []
     },
@@ -3127,7 +3240,10 @@
       "by": ["client"],
       "description": "The person opened one fare in full from a Fares card's row (FLIGHT-CARDS-PLAN §3.2), on the card or inside another card's sheet.",
       "properties": {
-        "where": { "type": "string", "values": ["card", "sheet"] }
+        "where": {
+          "type": "string",
+          "values": ["card", "sheet"]
+        }
       },
       "funnels": []
     },
@@ -3136,9 +3252,18 @@
       "by": ["client"],
       "description": "The person sent the flight search form (FLIGHT-CARDS-PLAN §3.5). Only the shape of the trip, never places or dates.",
       "properties": {
-        "trip": { "type": "string", "values": ["return", "oneway"] },
-        "whole_month": { "type": "boolean", "description": "Whether they searched a whole month" },
-        "anywhere": { "type": "boolean", "description": "Whether the destination was Anywhere" }
+        "trip": {
+          "type": "string",
+          "values": ["return", "oneway"]
+        },
+        "whole_month": {
+          "type": "boolean",
+          "description": "Whether they searched a whole month"
+        },
+        "anywhere": {
+          "type": "boolean",
+          "description": "Whether the destination was Anywhere"
+        }
       },
       "funnels": []
     },
@@ -3419,11 +3544,11 @@
     {
       "name": "keep_going_tapped",
       "by": ["client"],
-      "description": "Continue (was Keep Going) under a reply whose run ran out of steps, time or its budget (D-505, build 117).",
+      "description": "Continue (was Keep Going) under a reply whose run ran out of steps, time or its budget (D-505, build 117), or stopped stuck in a loop (customer 128).",
       "properties": {
         "reason": {
           "type": "string",
-          "values": ["max_steps_exceeded", "wall_time_exceeded", "budget_exceeded"]
+          "values": ["max_steps_exceeded", "wall_time_exceeded", "budget_exceeded", "stuck_looping"]
         }
       },
       "funnels": []
@@ -3437,8 +3562,13 @@
           "type": "string",
           "values": ["gemini", "claude", "chatgpt", "cursor", "other"]
         },
-        "tool": { "type": "string" },
-        "outcome": { "type": "string", "values": ["ok", "error", "redirected"] }
+        "tool": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["ok", "error", "redirected"]
+        }
       },
       "funnels": []
     },
@@ -3447,8 +3577,12 @@
       "by": ["client"],
       "description": "The Casama Cloud models row was shown on a self-hosted server's Models screen (SELFHOST-CLOUD-MODELS-PLAN §8). connected: Cloud models are on; admin: the viewer can manage them.",
       "properties": {
-        "connected": { "type": "boolean" },
-        "admin": { "type": "boolean" }
+        "connected": {
+          "type": "boolean"
+        },
+        "admin": {
+          "type": "boolean"
+        }
       },
       "funnels": []
     },
@@ -3471,8 +3605,13 @@
       "by": ["client"],
       "description": "A plan for Casama Cloud models was bought from a self-hosted server: in the store, or by web checkout the app saw land.",
       "properties": {
-        "store": { "type": "string", "values": ["dodo", "app_store", "google_play"] },
-        "product_id": { "type": "string" }
+        "store": {
+          "type": "string",
+          "values": ["dodo", "app_store", "google_play"]
+        },
+        "product_id": {
+          "type": "string"
+        }
       },
       "funnels": []
     },
@@ -3481,8 +3620,12 @@
       "by": ["client"],
       "description": "An admin applied the review screen: bots moved to Casama Cloud models. bots: how many; trial: on the free usage to try.",
       "properties": {
-        "bots": { "type": "number" },
-        "trial": { "type": "boolean" }
+        "bots": {
+          "type": "number"
+        },
+        "trial": {
+          "type": "boolean"
+        }
       },
       "funnels": []
     },
@@ -3505,7 +3648,10 @@
       "by": ["client"],
       "description": "Casama Cloud models were turned off on a self-hosted server.",
       "properties": {
-        "reason": { "type": "string", "values": ["admin"] }
+        "reason": {
+          "type": "string",
+          "values": ["admin"]
+        }
       },
       "funnels": []
     },
@@ -3514,7 +3660,9 @@
       "by": ["client"],
       "description": "First signed-in app open on this device (CONVERSION-FUNNEL-PLAN §2.1 step 5).",
       "properties": {
-        "platform": { "type": "string" }
+        "platform": {
+          "type": "string"
+        }
       },
       "funnels": ["F1", "F2"]
     },
@@ -3523,7 +3671,9 @@
       "by": ["server"],
       "description": "Person typed a non-routine message at least 24 hours after signing up (CONVERSION-FUNNEL-PLAN §2.1 step 8).",
       "properties": {
-        "minutes_since_signup": { "type": "number" }
+        "minutes_since_signup": {
+          "type": "number"
+        }
       },
       "funnels": ["F2"]
     },
@@ -3532,7 +3682,9 @@
       "by": ["server"],
       "description": "Person typed non-routine messages on 3 or more distinct days in a 7-day window (CONVERSION-FUNNEL-PLAN §2.1 step 9).",
       "properties": {
-        "minutes_since_signup": { "type": "number" }
+        "minutes_since_signup": {
+          "type": "number"
+        }
       },
       "funnels": ["F2"]
     },
@@ -3541,7 +3693,9 @@
       "by": ["client"],
       "description": "Person tapped a one-tap starter task card in an empty chat (CONVERSION-FUNNEL-PLAN §3).",
       "properties": {
-        "card_id": { "type": "string" }
+        "card_id": {
+          "type": "string"
+        }
       },
       "funnels": ["F2"]
     },
@@ -3550,7 +3704,9 @@
       "by": ["client"],
       "description": "Person tapped a quick-reply button on a morning brief (CONVERSION-FUNNEL-PLAN §4).",
       "properties": {
-        "action": { "type": "string" }
+        "action": {
+          "type": "string"
+        }
       },
       "funnels": ["F2"]
     },
@@ -3559,8 +3715,12 @@
       "by": ["client"],
       "description": "A clear limit explanation card was shown in chat instead of a raw failure (CONVERSION-FUNNEL-PLAN §5).",
       "properties": {
-        "code": { "type": "string" },
-        "surface": { "type": "string" }
+        "code": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        }
       },
       "funnels": ["F6"]
     },
@@ -3569,8 +3729,13 @@
       "by": ["client"],
       "description": "Person tapped an action on a chat limit card (CONVERSION-FUNNEL-PLAN §5).",
       "properties": {
-        "code": { "type": "string" },
-        "action": { "type": "string", "values": ["keep_going", "see_plans", "dismiss"] }
+        "code": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "values": ["keep_going", "see_plans", "dismiss"]
+        }
       },
       "funnels": ["F6"]
     },
@@ -3579,8 +3744,12 @@
       "by": ["client"],
       "description": "An inline paid-feature upgrade sheet opened when a person tapped a paid feature (CONVERSION-FUNNEL-PLAN §6).",
       "properties": {
-        "feature": { "type": "string" },
-        "plan": { "type": "string" }
+        "feature": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        }
       },
       "funnels": ["F6"]
     },
@@ -3589,8 +3758,13 @@
       "by": ["client"],
       "description": "Person acted on a paid-feature upgrade sheet (CONVERSION-FUNNEL-PLAN §6).",
       "properties": {
-        "feature": { "type": "string" },
-        "action": { "type": "string", "values": ["see_plans", "dismiss"] }
+        "feature": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "values": ["see_plans", "dismiss"]
+        }
       },
       "funnels": ["F6"]
     },
@@ -3606,7 +3780,10 @@
       "by": ["client"],
       "description": "Person answered or dismissed the 'What would you pay for?' question (CONVERSION-FUNNEL-PLAN §6).",
       "properties": {
-        "action": { "type": "string", "values": ["submitted", "dismissed"] }
+        "action": {
+          "type": "string",
+          "values": ["submitted", "dismissed"]
+        }
       },
       "funnels": ["F6"]
     },
@@ -3615,11 +3792,22 @@
       "by": ["server"],
       "description": "Bot requested an overnight/task permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "items_count": { "type": "number" },
-        "cannot_allow_count": { "type": "number" },
-        "readiness_issues": { "type": "number" },
-        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] },
-        "until_hours": { "type": "number" }
+        "items_count": {
+          "type": "number"
+        },
+        "cannot_allow_count": {
+          "type": "number"
+        },
+        "readiness_issues": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "values": ["chat", "routine", "project", "delegation"]
+        },
+        "until_hours": {
+          "type": "number"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3628,11 +3816,23 @@
       "by": ["server"],
       "description": "Person approved, denied, or let expire a permission bundle (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "decision": { "type": "string", "values": ["approved", "denied", "expired"] },
-        "edited": { "type": "boolean" },
-        "items_removed": { "type": "number" },
-        "surface": { "type": "string", "values": ["card", "plain_card", "inbox"] },
-        "decide_seconds": { "type": "number" }
+        "decision": {
+          "type": "string",
+          "values": ["approved", "denied", "expired"]
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "items_removed": {
+          "type": "number"
+        },
+        "surface": {
+          "type": "string",
+          "values": ["card", "plain_card", "inbox"]
+        },
+        "decide_seconds": {
+          "type": "number"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3641,7 +3841,10 @@
       "by": ["client"],
       "description": "Person tapped a readiness fix button on a permission bundle card (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "kind": { "type": "string", "values": ["connect", "keep_awake", "plan"] }
+        "kind": {
+          "type": "string",
+          "values": ["connect", "keep_awake", "plan"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -3650,11 +3853,22 @@
       "by": ["server"],
       "description": "An overnight permission bundle ended (task finished, expired, or ended early) (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "steps_done": { "type": "number" },
-        "steps_waited": { "type": "number" },
-        "steps_blocked_by_limit": { "type": "number" },
-        "asks_unpredicted": { "type": "number" },
-        "ended_by": { "type": "string", "values": ["task_done", "expired", "ended_now"] }
+        "steps_done": {
+          "type": "number"
+        },
+        "steps_waited": {
+          "type": "number"
+        },
+        "steps_blocked_by_limit": {
+          "type": "number"
+        },
+        "asks_unpredicted": {
+          "type": "number"
+        },
+        "ended_by": {
+          "type": "string",
+          "values": ["task_done", "expired", "ended_now"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -3663,8 +3877,12 @@
       "by": ["client"],
       "description": "A morning summary card was shown to the person, once per card (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "steps_done": { "type": "number" },
-        "steps_waited": { "type": "number" }
+        "steps_done": {
+          "type": "number"
+        },
+        "steps_waited": {
+          "type": "number"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3673,8 +3891,12 @@
       "by": ["server"],
       "description": "Person approved a waited step from an overnight run so it ran as a follow-up (OVERNIGHT-PERMISSIONS-PLAN §7).",
       "properties": {
-        "started": { "type": "boolean" },
-        "reason": { "type": "string" }
+        "started": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3687,7 +3909,10 @@
           "type": "string",
           "values": ["credential_change", "admin", "payment", "unknown_tool", "too_long"]
         },
-        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
+        "source": {
+          "type": "string",
+          "values": ["chat", "routine", "project", "delegation"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -3700,7 +3925,10 @@
           "type": "string",
           "values": ["not_in_bundle", "limit_exceeded", "always_asks", "tool_gate"]
         },
-        "source": { "type": "string", "values": ["chat", "routine", "project", "delegation"] }
+        "source": {
+          "type": "string",
+          "values": ["chat", "routine", "project", "delegation"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -3713,10 +3941,19 @@
           "type": "string",
           "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
         },
-        "tool_id": { "type": "string" },
-        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
-        "has_computer": { "type": "boolean" },
-        "computer_awake": { "type": "boolean" }
+        "tool_id": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "values": ["worker", "gotenberg", "job_box", "api"]
+        },
+        "has_computer": {
+          "type": "boolean"
+        },
+        "computer_awake": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3729,11 +3966,22 @@
           "type": "string",
           "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
         },
-        "tool_id": { "type": "string" },
-        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
-        "duration_ms": { "type": "number" },
-        "result_kind": { "type": "string" },
-        "size_kb_bucket": { "type": "string" }
+        "tool_id": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "values": ["worker", "gotenberg", "job_box", "api"]
+        },
+        "duration_ms": {
+          "type": "number"
+        },
+        "result_kind": {
+          "type": "string"
+        },
+        "size_kb_bucket": {
+          "type": "string"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3746,8 +3994,13 @@
           "type": "string",
           "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
         },
-        "tool_id": { "type": "string" },
-        "layer": { "type": "string", "values": ["worker", "gotenberg", "job_box", "api"] },
+        "tool_id": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string",
+          "values": ["worker", "gotenberg", "job_box", "api"]
+        },
         "reason": {
           "type": "string",
           "values": [
@@ -3762,7 +4015,9 @@
             "upstream_error"
           ]
         },
-        "has_computer": { "type": "boolean" }
+        "has_computer": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3775,7 +4030,9 @@
           "type": "string",
           "values": ["slides", "documents", "sheets", "media", "data", "code", "files", "web"]
         },
-        "has_computer": { "type": "boolean" }
+        "has_computer": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3784,7 +4041,9 @@
       "by": ["server"],
       "description": "A server tool fell back to the bot's computer because of a cap, size, or availability limit (SERVER-TOOLS-V2-PLAN §7).",
       "properties": {
-        "from_tool_id": { "type": "string" },
+        "from_tool_id": {
+          "type": "string"
+        },
         "reason": {
           "type": "string",
           "values": ["job_cap_reached", "too_large", "unsupported_format", "unavailable"]
@@ -3801,8 +4060,12 @@
           "type": "string",
           "values": ["google_drive", "microsoft_onedrive", "dropbox"]
         },
-        "converted_native": { "type": "boolean" },
-        "result_kind": { "type": "string" }
+        "converted_native": {
+          "type": "boolean"
+        },
+        "result_kind": {
+          "type": "string"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3841,7 +4104,9 @@
             "pending_write"
           ]
         },
-        "is_routine": { "type": "boolean" }
+        "is_routine": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3854,13 +4119,19 @@
           "type": "string",
           "values": ["chat", "library", "computer_files", "archive_inner"]
         },
-        "media_kind": { "type": "string" },
-        "file_ext": { "type": "string" },
+        "media_kind": {
+          "type": "string"
+        },
+        "file_ext": {
+          "type": "string"
+        },
         "size_bucket": {
           "type": "string",
           "values": ["<100kb", "<1mb", "<10mb", "<50mb", "50mb+"]
         },
-        "is_chat_media": { "type": "boolean" }
+        "is_chat_media": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3896,10 +4167,18 @@
             "unsupported"
           ]
         },
-        "file_ext": { "type": "string" },
-        "duration_ms": { "type": "number" },
-        "cache_hit": { "type": "boolean" },
-        "used_server_convert": { "type": "boolean" }
+        "file_ext": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "number"
+        },
+        "cache_hit": {
+          "type": "boolean"
+        },
+        "used_server_convert": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
     },
@@ -3908,8 +4187,12 @@
       "by": ["client", "server"],
       "description": "A file preview could not be rendered or converted (FILE-PREVIEWS-PLAN §7).",
       "properties": {
-        "viewer_kind": { "type": "string" },
-        "file_ext": { "type": "string" },
+        "viewer_kind": {
+          "type": "string"
+        },
+        "file_ext": {
+          "type": "string"
+        },
         "surface": {
           "type": "string",
           "values": ["chat", "library", "computer_files", "archive_inner", "server"]
@@ -3935,7 +4218,9 @@
       "by": ["client"],
       "description": "A person used a viewer control inside the file previewer (FILE-PREVIEWS-PLAN §7).",
       "properties": {
-        "viewer_kind": { "type": "string" },
+        "viewer_kind": {
+          "type": "string"
+        },
         "action": {
           "type": "string",
           "values": [
@@ -3963,8 +4248,12 @@
       "by": ["client"],
       "description": "A person took an output action from the file previewer (FILE-PREVIEWS-PLAN §7).",
       "properties": {
-        "viewer_kind": { "type": "string" },
-        "file_ext": { "type": "string" },
+        "viewer_kind": {
+          "type": "string"
+        },
+        "file_ext": {
+          "type": "string"
+        },
         "action": {
           "type": "string",
           "values": [
@@ -3996,7 +4285,10 @@
             "call_limits"
           ]
         },
-        "mode": { "type": "string", "values": ["form", "json"] }
+        "mode": {
+          "type": "string",
+          "values": ["form", "json"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -4017,7 +4309,10 @@
             "call_limits"
           ]
         },
-        "to_mode": { "type": "string", "values": ["form", "json"] }
+        "to_mode": {
+          "type": "string",
+          "values": ["form", "json"]
+        }
       },
       "funnels": ["F3"]
     },
@@ -4038,10 +4333,63 @@
             "call_limits"
           ]
         },
-        "mode": { "type": "string", "values": ["form", "json"] },
-        "used_reset": { "type": "boolean" }
+        "mode": {
+          "type": "string",
+          "values": ["form", "json"]
+        },
+        "used_reset": {
+          "type": "boolean"
+        }
       },
       "funnels": ["F3"]
+    },
+    {
+      "name": "full_app_prompt_viewed",
+      "by": ["client"],
+      "description": "The strict snap showed a \"needs the full Linux app\" prompt in place of a feature its sandbox can't host (STRICT-SNAP-PLAN §8, D-643).",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "values": ["companion", "local_server"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["settings", "sign_in"]
+        }
+      },
+      "funnels": ["F1"]
+    },
+    {
+      "name": "full_app_prompt_opened",
+      "by": ["client"],
+      "description": "Person tapped the strict snap's \"needs the full Linux app\" prompt, opening the download page (STRICT-SNAP-PLAN §8, D-643).",
+      "properties": {
+        "feature": {
+          "type": "string",
+          "values": ["companion", "local_server"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["settings", "sign_in"]
+        }
+      },
+      "funnels": ["F1"]
+    },
+    {
+      "name": "snap_plug_missing",
+      "by": ["client"],
+      "description": "The strict snap needed a plug the person hasn't connected (the microphone); once per session (STRICT-SNAP-PLAN §8, D-643).",
+      "properties": {
+        "plug": {
+          "type": "string",
+          "values": ["audio_record"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["dictation", "call", "wake_word"]
+        }
+      },
+      "funnels": ["F1"]
     },
     {
       "name": "admin_setting_save_failed",
@@ -4060,10 +4408,259 @@
             "call_limits"
           ]
         },
-        "mode": { "type": "string", "values": ["form", "json"] },
-        "reason": { "type": "string", "values": ["invalid_json", "validation", "server_error"] }
+        "mode": {
+          "type": "string",
+          "values": ["form", "json"]
+        },
+        "reason": {
+          "type": "string",
+          "values": ["invalid_json", "validation", "server_error"]
+        }
       },
       "funnels": ["F3"]
+    },
+    {
+      "name": "figure_check_done",
+      "by": ["server"],
+      "description": "A reply that cites links had its figures checked against the pages the run read (N2, build 128 R2): how many figures were looked at, how many were marked (unverified), how many cited lines had a link the run never read, and how many pages it read. Counts only: never figures, links or words. Sent for the workspace, not a person.",
+      "properties": {
+        "figures_checked": {
+          "type": "integer"
+        },
+        "figures_tagged": {
+          "type": "integer"
+        },
+        "cited_lines": {
+          "type": "integer"
+        },
+        "unread_lines": {
+          "type": "integer"
+        },
+        "pages_read": {
+          "type": "integer"
+        },
+        "trigger": {
+          "type": "string"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "run_continue",
+      "by": ["server"],
+      "description": "A person's chat run that stopped partway (out of steps, time or its budget, or stuck in a loop) and Continue (customer 128, D-625). step offered: the stopped reply carries Continue and a hand-over of what the run did. step taken: the next run in that chat picked the hand-over up (the Continue tap or any message sent next). Never routines or bots handing work on.",
+      "properties": {
+        "step": {
+          "type": "string",
+          "values": ["offered", "taken"]
+        },
+        "reason": {
+          "type": "string",
+          "values": ["max_steps_exceeded", "wall_time_exceeded", "budget_exceeded", "stuck_looping"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "products_filtered",
+      "by": ["server"],
+      "description": "A product search (live.products) left listings out of its card because they did not fit the search (customer build 128, X1): counts by why. off_country: a shop abroad (store name, web address, script, language or an EU plug); over_budget: outside the budget or minimum price; used: pre-owned or refurbished when new was meant; off_type: not the kind of thing searched for. shown: listings left on the card. Sent only when something was left out.",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "values": ["serpapi", "shopify"]
+        },
+        "shown": {
+          "type": "number"
+        },
+        "off_country": {
+          "type": "number"
+        },
+        "over_budget": {
+          "type": "number"
+        },
+        "used": {
+          "type": "number"
+        },
+        "off_type": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "product_link_opened",
+      "by": ["client"],
+      "description": "Someone opened a product's store page from a Products card (customer build 128, X1): from the View link on a tile, or the Buy button in its sheet. Never the product, store or link.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "values": ["tile", "sheet"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_browser_unavailable",
+      "by": ["server"],
+      "description": "A bot wanted the person's in-app browser (asked for it with where: app, or a site blocked its computer) and it could not be used. reason: closed (Casama is not open on that device), chat_not_open (Casama is open there but not on this chat), switched_off (switched off on the device or not for this bot), no_device (none paired), stage_off (off for this instance, system or workspace). source: tool (the bot asked for it) or block_note (offered after a site blocked the bot's computer). Only the person's own chats count. A browser that leaves mid-step is app_browser_wait_resolved (kind offline, outcome expired).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["closed", "chat_not_open", "switched_off", "no_device", "stage_off"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows", "unknown"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["tool", "block_note"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "identity_check_result",
+      "by": ["client"],
+      "description": "How a \"confirm it's you\" check before a risky action ended (D-375): the system prompt, the Casama PIN, a passkey or the in-app confirmation (Windows never opens Windows Hello for these).",
+      "properties": {
+        "result": {
+          "type": "string",
+          "values": ["confirmed", "cancelled", "timed_out", "failed", "unavailable"]
+        },
+        "method": {
+          "type": "string",
+          "values": ["os", "pin", "passkey", "in_app"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["take_control", "approval", "app_lock", "other"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_check",
+      "by": ["client"],
+      "description": "Check for updates was pressed on a desktop download, and what it found.",
+      "properties": {
+        "result": {
+          "type": "string",
+          "values": ["up_to_date", "available", "no_releases", "failed"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sidebar_click_dropped",
+      "by": ["client"],
+      "description": "A click on a bot row in the desktop sidebar was ignored because another bot sat in that row less than 600 ms before (the rows had just moved, so the click was aimed at the other bot). reason: row_moved.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["row_moved"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "home_chat_opened",
+      "by": ["client"],
+      "description": "A chat was opened from the Calm UI chat list (pin, list, group, needs-you pill or search).",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["pinned", "list", "group", "needs_you", "search"]
+        },
+        "position": {
+          "type": "string",
+          "values": ["1", "2-4", "5-10", "11+"]
+        }
+      },
+      "funnels": ["F2", "F3"]
+    },
+    {
+      "name": "bot_pinned",
+      "by": ["client"],
+      "description": "The user pinned a bot to the top of the chat list.",
+      "properties": {
+        "pinned_count": {
+          "type": "integer"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "bot_unpinned",
+      "by": ["client"],
+      "description": "The user unpinned a bot from the top of the chat list.",
+      "properties": {
+        "pinned_count": {
+          "type": "integer"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "needs_you_pill_tapped",
+      "by": ["client"],
+      "description": "The user tapped the slim needs-you pill on the chat list.",
+      "properties": {
+        "count": {
+          "type": "string",
+          "values": ["1", "2-4", "5-10", "11+"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "topic_switcher_opened",
+      "by": ["client"],
+      "description": "The user opened the topic switcher sheet from the chat header.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["header"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "topic_switched",
+      "by": ["client"],
+      "description": "The user switched topics from the topic switcher sheet.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["header"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "topic_switcher_dismissed",
+      "by": ["client"],
+      "description": "The user dismissed the topic switcher sheet without switching.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["header"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "connect_apps_opened",
+      "by": ["client"],
+      "description": "The user opened Connect apps from an entry point.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["plus_menu", "settings", "empty_chat", "app_detail"]
+        }
+      },
+      "funnels": ["F2", "F3"]
     }
   ]
 }

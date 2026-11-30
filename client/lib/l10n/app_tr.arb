@@ -6863,5 +6863,14 @@
   "bundleSummaryWaitedHeader": "Sizi bekleyenler",
   "bundleSummaryShowAll": "Tümünü göster ({count})",
   "bundleSummaryApproveFinish": "Onayla ve bitir",
-  "bundleSummaryApproved": "Onaylandı. Şimdi tamamlanıyor."
+  "bundleSummaryApproved": "Onaylandı. Şimdi tamamlanıyor.",
+  "pinBot": "Sabitle",
+  "unpinBot": "Sabitlemeyi kaldır",
+  "maxPinnedBots": "En fazla 4 bot sabitleyebilirsin.",
+  "navInbox": "Gelen kutusu",
+  "needsYouUpdatesSuffix": "· {n, plural, =1{1 güncelleme} other{{n} güncelleme}}",
+  "askBotPlaceholder": "{name} botuna sor",
+  "mentionTip": "Başka bir bot veya uygulamadan bahsetmek için @ yaz",
+  "topicsSheetTitle": "Konular",
+  "workingEllipsis": "Çalışıyor…"
 }

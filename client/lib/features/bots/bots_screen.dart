@@ -19,9 +19,7 @@ import '../../core/date_format.dart';
 import '../groups/group_chats.dart';
 import '../inbox/for_you.dart';
 import '../referrals/invite_ask.dart' show InvitesButton;
-import '../../core/backend.dart';
 import '../../ui/motion.dart';
-import '../../ui/bot_activity.dart';
 import '../../core/widgets.dart';
 import '../../core/haptics.dart';
 import '../../theme/app_colors.dart';
@@ -31,6 +29,7 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/advanced_section.dart';
 import '../../ui/app_card.dart';
 import '../../ui/bot_avatar.dart';
+import '../../ui/calm_surface.dart';
 import '../../ui/ambient_motion.dart';
 import '../../ui/mascot.dart';
 import '../../ui/page.dart';
@@ -113,7 +112,110 @@ List<Bot> byRecentChat(List<Bot> bots) {
   });
 }
 
-/// The list of bots: each one's last message and what it's doing, most recent first.
+/// The preview for a chat list row: "Working…" while active, the short outcome line when fresher
+/// than the last message (CALM-UI-PLAN §7), otherwise the last message preview.
+String? botRowPreview(BuildContext context, Bot bot) {
+  if (bot.status == BotStatusEnum.working) {
+    return context.l10n.workingEllipsis;
+  }
+  final outcome = bot.outcome;
+  final lastAt = bot.lastMessage?.at;
+  if (outcome != null &&
+      outcome.text.isNotEmpty &&
+      (lastAt == null || !outcome.at.isBefore(lastAt))) {
+    return outcome.text;
+  }
+  return lastMessagePreview(context, bot);
+}
+
+/// Unified entry in the Calm UI chat list: either an unpinned bot or a group chat.
+sealed class _ChatListEntry {
+  DateTime get activityAt;
+}
+
+class _BotEntry extends _ChatListEntry {
+  _BotEntry(this.bot);
+  final Bot bot;
+  @override
+  DateTime get activityAt => bot.lastMessage?.at ?? bot.createdAt;
+}
+
+class _GroupEntry extends _ChatListEntry {
+  _GroupEntry(this.group);
+  final Conversation group;
+  @override
+  DateTime get activityAt => group.lastMessageAt ?? group.createdAt;
+}
+
+Future<void> _togglePinBot(
+  BuildContext context,
+  WidgetRef ref,
+  Bot bot,
+  int currentPinnedCount,
+) async {
+  final isPinned = bot.pinnedAt != null;
+  if (!isPinned && currentPinnedCount >= 4) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.maxPinnedBots)),
+      );
+    }
+    return;
+  }
+  Haptic.select();
+  try {
+    await ref.read(backendProvider).pinBot(bot.id, pinned: !isPinned);
+    ref.invalidate(botsProvider);
+    final nextCount = isPinned
+        ? (currentPinnedCount - 1).clamp(0, 4)
+        : (currentPinnedCount + 1).clamp(0, 4);
+    unawaited(
+      Analytics.capture(
+        isPinned ? 'bot_unpinned' : 'bot_pinned',
+        properties: {'pinned_count': nextCount},
+      ),
+    );
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.toString())),
+      );
+    }
+  }
+}
+
+Future<void> _showBotPinSheet(
+  BuildContext context,
+  WidgetRef ref,
+  Bot bot,
+  int currentPinnedCount,
+) async {
+  Haptic.select();
+  final isPinned = bot.pinnedAt != null;
+  await showAdaptiveSheet<void>(
+    context: context,
+    contentPadsBottom: true,
+    builder: (c) => SafeArea(
+      top: false,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            key: Key(isPinned ? 'unpinBotAction' : 'pinBotAction'),
+            leading: Icon(isPinned ? LucideIcons.pinOff : LucideIcons.pin),
+            title: Text(isPinned ? context.l10n.unpinBot : context.l10n.pinBot),
+            onTap: () {
+              Navigator.pop(c);
+              unawaited(_togglePinBot(context, ref, bot, currentPinnedCount));
+            },
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The list of bots and group chats: pinned bots at top, slim needs-you pill, then one flat list.
 class BotsList extends ConsumerWidget {
   const BotsList({super.key, this.selectedBotId});
   final String? selectedBotId;
@@ -125,8 +227,6 @@ class BotsList extends ConsumerWidget {
     final archived = ref.watch(archivedBotsProvider).value ?? const <Bot>[];
     final groupsAsync = ref.watch(groupChatsProvider);
     final groups = groupsAsync.value ?? const <Conversation>[];
-    // The group chats set the preview length and add a section, so the list waits for their
-    // first answer too (from the cache, a moment) rather than changing shape when they arrive.
     final groupsPending = !groupsAsync.hasValue && !groupsAsync.hasError;
 
     return AsyncView(
@@ -135,135 +235,293 @@ class BotsList extends ConsumerWidget {
       loading: const _BotsListSkeleton(),
       data: (all) {
         final focusFilter = ref.watch(focusFilterProvider);
-        final items = byRecentChat(focusFilter.filterBots(all, (b) => b.id));
-        // A Focus filter (docs/APPLE-INTEGRATIONS-PLAN.md §6.1) keeps the group chats with a chosen bot.
+        final filteredBots = focusFilter.filterBots(all, (b) => b.id);
         final shownGroups = focusFilter.filterGroups(groups, (g) => g.botIds);
-        final previewLines = chatPreviewLines(items.length + shownGroups.length);
-        return items.isEmpty
-          ? Column(
-              children: [
-                const FocusFilterChip(),
-                Expanded(
-                  child: EmptyState(
-              illustration: const BlankBotImage(size: 132),
-              title: l10n.noBots,
-              message: l10n.noBotsHelp,
-              action: Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppSpace.sm,
-                children: [
-                  GlowButton.icon(
-                    onPressed: () => showCreateBot(context, ref),
-                    icon: const Icon(LucideIcons.plus),
-                    label: Text(l10n.newBot),
-                  ),
-                  if (archived.isNotEmpty)
-                    TextButton.icon(
-                      key: const Key('archivedBots'),
-                      icon: const Icon(LucideIcons.archive, size: 18),
-                      label: Text('${l10n.archivedBots} (${archived.length})'),
-                      onPressed: () => showArchivedBots(context),
-                    ),
-                  AdvancedSection(
-                    id: 'chats.empty',
-                    compact: true,
+
+        final pinned = filteredBots.where((b) => b.pinnedAt != null).toList()
+          ..sort((a, b) => a.pinnedAt!.compareTo(b.pinnedAt!));
+        final pinnedShown = pinned.take(4).toList();
+        final pinnedIds = {for (final b in pinnedShown) b.id};
+        final unpinnedBots = filteredBots.where((b) => !pinnedIds.contains(b.id)).toList();
+
+        final entries = <_ChatListEntry>[
+          for (final b in unpinnedBots) _BotEntry(b),
+          for (final g in shownGroups) _GroupEntry(g),
+        ]..sort((a, b) => b.activityAt.compareTo(a.activityAt));
+
+        final previewLines = chatPreviewLines(entries.length);
+        if (filteredBots.isEmpty && shownGroups.isEmpty) {
+          return Column(
+            children: [
+              const FocusFilterChip(),
+              Expanded(
+                child: EmptyState(
+                  illustration: const BlankBotImage(size: 132),
+                  title: l10n.noBots,
+                  message: l10n.noBotsHelp,
+                  action: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: AppSpace.sm,
                     children: [
-                      Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: AppSpace.xs,
+                      GlowButton.icon(
+                        onPressed: () => showCreateBot(context, ref),
+                        icon: const Icon(LucideIcons.plus),
+                        label: Text(l10n.newBot),
+                      ),
+                      if (archived.isNotEmpty)
+                        TextButton.icon(
+                          key: const Key('archivedBots'),
+                          icon: const Icon(LucideIcons.archive, size: 18),
+                          label: Text('${l10n.archivedBots} (${archived.length})'),
+                          onPressed: () => showArchivedBots(context),
+                        ),
+                      AdvancedSection(
+                        id: 'chats.empty',
+                        compact: true,
                         children: [
-                          TextButton.icon(
-                            key: const Key('importBotFile'),
-                            icon: const Icon(LucideIcons.fileDown, size: 18),
-                            label: Text(l10n.importBot),
-                            onPressed: () => importBotFromFile(context),
-                          ),
-                          TextButton.icon(
-                            key: const Key('importAgent'),
-                            icon: const Icon(LucideIcons.folderInput, size: 18),
-                            label: Text(l10n.importAgent),
-                            onPressed: () => importAgentFolder(context, ref),
-                          ),
-                          TextButton.icon(
-                            key: const Key('importPaste'),
-                            icon: const Icon(LucideIcons.clipboardPaste, size: 18),
-                            label: Text(l10n.importPasteChoice),
-                            onPressed: () => importPastedBot(context, ref),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: AppSpace.xs,
+                            children: [
+                              TextButton.icon(
+                                key: const Key('importBotFile'),
+                                icon: const Icon(LucideIcons.fileDown, size: 18),
+                                label: Text(l10n.importBot),
+                                onPressed: () => importBotFromFile(context),
+                              ),
+                              TextButton.icon(
+                                key: const Key('importAgent'),
+                                icon: const Icon(LucideIcons.folderInput, size: 18),
+                                label: Text(l10n.importAgent),
+                                onPressed: () => importAgentFolder(context, ref),
+                              ),
+                              TextButton.icon(
+                                key: const Key('importPaste'),
+                                icon: const Icon(LucideIcons.clipboardPaste, size: 18),
+                                label: Text(l10n.importPasteChoice),
+                                onPressed: () => importPastedBot(context, ref),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ],
                   ),
-                ],
-              ),
-                  ),
                 ),
-              ],
-            )
-          : RefreshIndicator(
-              onRefresh: hapticRefresh(() async {
-                ref.invalidate(botsProvider);
-                // Its rows also count what each bot waits on.
-                ref.invalidate(approvalsProvider);
-                ref.invalidate(takeoversProvider);
-              }),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final side = pageSide(constraints.maxWidth);
-                  return ListView.separated(
-                    padding: EdgeInsets.fromLTRB(
-                      side,
-                      AppSpace.xs,
-                      side,
-                      AppSpace.xl + MediaQuery.paddingOf(context).bottom,
-                    ),
-                    itemCount: items.length + 2 + (archived.isNotEmpty ? 1 : 0),
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpace.xs),
-                    itemBuilder: (context, i) {
-                      // What the Inbox held comes first (D-253): Needs you, and the Updates row.
-                      if (i == 0) {
-                        return const Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [FocusFilterChip(), _InboxRows()],
-                        );
-                      }
-                      i -= 1;
-                      if (i == items.length) {
-                        // Every bot, so a group's title and faces stay whole under a Focus filter.
-                        return _GroupChatsSection(bots: all);
-                      }
-                      if (i > items.length) {
-                        return TextButton.icon(
-                          key: const Key('archivedBots'),
-                          icon: const Icon(LucideIcons.archive, size: 18),
-                          label: Text(
-                            '${l10n.archivedBots} (${archived.length})',
-                          ),
-                          onPressed: () => showArchivedBots(context),
-                        );
-                      }
-                      return _BotCard(
-                        key: Key('bot-${items[i].id}'),
-                        bot: items[i],
-                        selected: items[i].id == selectedBotId,
-                        previewLines: previewLines,
-                      ).appListItemEntrance(i);
-                    },
-                  );
-                },
               ),
-            );
+            ],
+          );
+        }
+
+        return RefreshIndicator(
+          onRefresh: hapticRefresh(() async {
+            ref.invalidate(botsProvider);
+            ref.invalidate(groupChatsProvider);
+            ref.invalidate(approvalsProvider);
+            ref.invalidate(takeoversProvider);
+          }),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final side = pageSide(constraints.maxWidth);
+              return ListView(
+                padding: EdgeInsets.fromLTRB(
+                  side,
+                  AppSpace.xs,
+                  side,
+                  AppSpace.xl + MediaQuery.paddingOf(context).bottom,
+                ),
+                children: [
+                  const FocusFilterChip(),
+                  if (pinnedShown.isNotEmpty) ...[
+                    _PinnedBotsRow(
+                      bots: pinnedShown,
+                      selectedBotId: selectedBotId,
+                      totalPinned: pinnedShown.length,
+                    ),
+                    const SizedBox(height: AppSpace.sm),
+                  ],
+                  const _NeedsYouPill(),
+                  if (entries.isNotEmpty)
+                    CalmList(
+                      dividerIndent: 76,
+                      children: [
+                        for (var i = 0; i < entries.length; i++)
+                          switch (entries[i]) {
+                            _BotEntry(:final bot) => _CalmBotRow(
+                                key: Key('bot-${bot.id}'),
+                                bot: bot,
+                                selected: bot.id == selectedBotId,
+                                previewLines: previewLines,
+                                position: i + 1,
+                                pinnedCount: pinnedShown.length,
+                              ),
+                            _GroupEntry(:final group) => _CalmGroupRow(
+                                key: Key('group-${group.id}'),
+                                group: group,
+                                bots: all,
+                                previewLines: previewLines,
+                                position: i + 1,
+                              ),
+                          },
+                      ],
+                    ),
+                  if (archived.isNotEmpty) ...[
+                    const SizedBox(height: AppSpace.sm),
+                    Center(
+                      child: TextButton.icon(
+                        key: const Key('archivedBots'),
+                        icon: const Icon(LucideIcons.archive, size: 18),
+                        label: Text('${l10n.archivedBots} (${archived.length})'),
+                        onPressed: () => showArchivedBots(context),
+                      ),
+                    ),
+                  ],
+                ],
+              );
+            },
+          ),
+        );
       },
     );
   }
 }
 
-/// The top of the chats (D-253): decisions waiting across bots, when there are any, and the Updates
-/// row with workspace notices and pages (what the Inbox tab held that no chat shows).
-class _InboxRows extends ConsumerWidget {
-  const _InboxRows();
+/// Up to 4 pinned bots as large avatars (62 pt) with names under the header (CALM-UI-PLAN §4).
+class _PinnedBotsRow extends ConsumerWidget {
+  const _PinnedBotsRow({
+    required this.bots,
+    required this.selectedBotId,
+    required this.totalPinned,
+  });
+
+  final List<Bot> bots;
+  final String? selectedBotId;
+  final int totalPinned;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = context.colorScheme;
+    return Padding(
+      key: const Key('pinnedBotsRow'),
+      padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < bots.length; i++)
+            Expanded(
+              child: _PinnedBotTile(
+                bot: bots[i],
+                selected: bots[i].id == selectedBotId,
+                position: i + 1,
+                totalPinned: totalPinned,
+                ringColor: scheme.surface,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PinnedBotTile extends ConsumerWidget {
+  const _PinnedBotTile({
+    required this.bot,
+    required this.selected,
+    required this.position,
+    required this.totalPinned,
+    required this.ringColor,
+  });
+
+  final Bot bot;
+  final bool selected;
+  final int position;
+  final int totalPinned;
+  final Color ringColor;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = context.colorScheme;
+    final unread = ref.watch(botBadgeProvider(bot.id)) > 0;
+    return InkWell(
+      key: Key('pinned-bot-${bot.id}'),
+      borderRadius: BorderRadius.circular(AppRadius.tile),
+      onTap: () {
+        unawaited(
+          Analytics.capture(
+            'home_chat_opened',
+            properties: {
+              'source': 'pinned',
+              'position': calmCountBucket(position),
+            },
+          ),
+        );
+        context.go('/bots/${bot.id}/chat');
+      },
+      onLongPress: () => _showBotPinSheet(context, ref, bot, totalPinned),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  padding: selected ? const EdgeInsets.all(2) : EdgeInsets.zero,
+                  decoration: selected
+                      ? BoxDecoration(
+                          borderRadius: BorderRadius.circular(62 * 0.34),
+                          border: Border.all(color: scheme.surfaceContainerHighest, width: 2),
+                        )
+                      : null,
+                  child: BotAvatar(
+                    name: bot.name,
+                    avatar: bot.avatarUrl,
+                    size: 62,
+                    animate: true,
+                    status: bot.status,
+                    ringColor: ringColor,
+                  ),
+                ),
+                if (unread)
+                  Positioned(
+                    right: -2,
+                    top: -2,
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: scheme.primary,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: scheme.surface, width: 1.5),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              bot.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: context.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: scheme.onSurface,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Slim pill on `surfaceContainerHigh` with an accent dot when anything needs you or has unread
+/// updates. Hides completely when nothing is waiting (CALM-UI-PLAN §4).
+class _NeedsYouPill extends ConsumerWidget {
+  const _NeedsYouPill();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -271,228 +529,195 @@ class _InboxRows extends ConsumerWidget {
     final scheme = context.colorScheme;
     final needsYou = ref.watch(needsYouCountProvider);
     final unread = ref.watch(unreadUpdatesProvider);
-    final latest = (ref.watch(notificationsProvider).value ?? const <NotificationView>[])
-        .where(isUpdateRowNotification)
-        .firstOrNull;
-    return Column(
-      children: [
-        // It comes and goes as approvals and takeovers arrive: slide, don't jump the list.
-        ShowHide(
-          child: needsYou <= 0
-              ? null
-              : Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpace.xs),
-                  child: AppCard(
-                key: const Key('chatsNeedsYou'),
-                onTap: () => context.pushOnce('/inbox?tab=0'),
-                padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.sm, 12),
-                color: scheme.primaryContainer.withValues(alpha: 0.55),
-                child: Row(
-                  children: [
-                    Icon(LucideIcons.circleAlert, color: scheme.onPrimaryContainer),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        l10n.chatsNeedsYou(needsYou),
-                        style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: scheme.onPrimaryContainer,
+    final total = needsYou + unread;
+
+    return ShowHide(
+      child: total <= 0
+          ? null
+          : Padding(
+              padding: const EdgeInsets.only(bottom: AppSpace.sm),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Material(
+                  key: const Key('chatsNeedsYou'),
+                  color: scheme.surfaceContainerHigh,
+                  shape: const StadiumBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () {
+                      unawaited(
+                        Analytics.capture(
+                          'needs_you_pill_tapped',
+                          properties: {'count': calmCountBucket(total)},
                         ),
+                      );
+                      unawaited(
+                        Analytics.capture(
+                          'home_chat_opened',
+                          properties: {'source': 'needs_you', 'position': '1'},
+                        ),
+                      );
+                      context.pushOnce(needsYou > 0 ? '/inbox?tab=0' : '/inbox');
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: scheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              needsYou > 0
+                                  ? unread > 0
+                                      ? '${l10n.chatsNeedsYou(needsYou)} ${l10n.needsYouUpdatesSuffix(unread)}'
+                                      : l10n.chatsNeedsYou(needsYou)
+                                  : '${l10n.updatesRow} ${l10n.needsYouUpdatesSuffix(unread)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.textTheme.labelLarge?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: scheme.onSurface,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Icon(LucideIcons.chevronRight, color: scheme.onPrimaryContainer),
-                  ],
-                ),
-              ),
-                ),
-        ),
-        // Workspace notices and pages; a bot's own messages are in its chat.
-        AppCard(
-          key: const Key('chatsUpdates'),
-          onTap: () => context.pushOnce('/inbox'),
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.sm, 12),
-          child: Row(
-            children: [
-              Icon(LucideIcons.bell, color: scheme.onSurfaceVariant),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: l10n.updatesRow,
-                        style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                      TextSpan(
-                        text: '  ${latest?.title ?? l10n.updatesRowSubtitle}',
-                        style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                      ),
-                    ],
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (unread > 0)
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpace.xs),
-                  child: BotActivity(count: unread, working: false),
-                )
-              else
-                Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
-            ],
-          ),
-        ),
-      ],
+            ),
     );
   }
 }
 
-class _BotCard extends StatelessWidget {
-  const _BotCard({
+class _CalmBotRow extends ConsumerWidget {
+  const _CalmBotRow({
     super.key,
     required this.bot,
     required this.selected,
-    this.previewLines = 1,
+    required this.previewLines,
+    required this.position,
+    required this.pinnedCount,
   });
+
   final Bot bot;
   final bool selected;
-
-  /// Lines the last-message preview may take (see [chatPreviewLines]).
   final int previewLines;
+  final int position;
+  final int pinnedCount;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    final preview = botRowPreview(context, bot);
+    final unread = ref.watch(botBadgeProvider(bot.id)) > 0;
+    return ChatRow(
+      leading: BotAvatar(
+        name: bot.name,
+        avatar: bot.avatarUrl,
+        size: 46,
+        animate: true,
+        status: bot.status,
+        ringColor: scheme.surface,
+      ),
+      title: bot.name,
+      time: bot.lastMessage != null ? chatListTime(context, bot.lastMessage!.at) : null,
+      timeKey: Key('bot-time-${bot.id}'),
+      preview: preview ?? l10n.chatPreviewNone,
+      previewKey: Key('bot-preview-${bot.id}'),
+      previewLines: previewLines,
+      previewDimmed: preview == null,
+      unread: unread,
+      selected: selected,
+      onTap: () {
+        unawaited(
+          Analytics.capture(
+            'home_chat_opened',
+            properties: {
+              'source': 'list',
+              'position': calmCountBucket(position),
+            },
+          ),
+        );
+        context.go('/bots/${bot.id}/chat');
+      },
+      onLongPress: () => _showBotPinSheet(context, ref, bot, pinnedCount),
+    );
+  }
+}
+
+class _CalmGroupRow extends StatelessWidget {
+  const _CalmGroupRow({
+    super.key,
+    required this.group,
+    required this.bots,
+    required this.previewLines,
+    required this.position,
+  });
+
+  final Conversation group;
+  final List<Bot> bots;
+  final int previewLines;
+  final int position;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
-    final colors = context.appColors;
-    final statusColor = switch (bot.status) {
-      BotStatusEnum.working => colors.working,
-      BotStatusEnum.waiting => colors.waiting,
-      BotStatusEnum.disabled => colors.negative,
-      _ => scheme.onSurfaceVariant,
-    };
-    final preview = lastMessagePreview(context, bot);
-    return AppCard(
-      onTap: () => context.go('/bots/${bot.id}/chat'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.sm, 14),
-      borderColor: selected ? scheme.primary.withValues(alpha: 0.5) : null,
-      child: Row(
-        // A longer preview grows the row downwards; the avatar stays by the name.
-        crossAxisAlignment: previewLines > 1
-            ? CrossAxisAlignment.start
-            : CrossAxisAlignment.center,
-        children: [
-          BotAvatar(
-            name: bot.name,
-            avatar: bot.avatarUrl,
-            size: 46,
-            animate: true,
-            status: bot.status,
-            ringColor: scheme.surfaceContainerLow,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        bot.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.2,
-                        ),
-                      ),
-                    ),
-                    if (bot.lastMessage case final m?) ...[
-                      const SizedBox(width: AppSpace.xs),
-                      // Flexible: a long time label (Portuguese at large text) gives way
-                      // instead of pushing the row past its edge.
-                      Flexible(
-                        child: Text(
-                          chatListTime(context, m.at),
-                          key: Key('bot-time-${bot.id}'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textTheme.labelSmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                            fontFeatures: AppText.tabular,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 3),
-                // What it's doing when that matters, then its last message, which wraps
-                // under the pill.
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      if (bot.status != BotStatusEnum.idle)
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: AppSpace.xs),
-                            child: StatusLabel(
-                              text: botStatusLabel(context, bot.status),
-                              color: statusColor,
-                              pill: true,
-                            ),
-                          ),
-                        ),
-                      TextSpan(text: preview ?? l10n.chatPreviewNone),
-                    ],
-                  ),
-                  key: Key('bot-preview-${bot.id}'),
-                  maxLines: previewLines,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant.withValues(
-                      alpha: preview == null ? 0.7 : 1,
-                    ),
-                    height: 1.25,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // What's waiting from this bot, or that it is working; otherwise the chevron.
-          // Centred on the avatar, however tall the preview makes the row.
-          SizedBox(
-            height: 46,
-            child: Center(
-              child: Consumer(
-                builder: (context, ref, _) {
-                  final count = ref.watch(botBadgeProvider(bot.id));
-                  final working = bot.status == BotStatusEnum.working;
-                  if (count == 0 && !working) {
-                    return Icon(
-                      LucideIcons.chevronRight,
-                      color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
-                    );
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.only(right: AppSpace.xs),
-                    child: BotActivity(count: count, working: working),
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
+    final members = [
+      for (final id in group.botIds)
+        ?bots.where((b) => b.id == id).firstOrNull,
+    ];
+    final busy = groupBusy(group, members);
+    final outcome = group.outcome;
+    final String preview;
+    if (busy) {
+      preview = l10n.workingEllipsis;
+    } else if (outcome != null &&
+        outcome.text.isNotEmpty &&
+        (group.lastMessageAt == null || !outcome.at.isBefore(group.lastMessageAt!))) {
+      preview = outcome.text;
+    } else {
+      preview = l10n.groupBotCount(group.botIds.length);
+    }
+    return ChatRow(
+      leading: GroupAvatar(
+        bots: members,
+        size: 46,
+        ringColor: scheme.surface,
       ),
+      title: groupTitle(group, bots),
+      time: group.lastMessageAt != null ? chatListTime(context, group.lastMessageAt!) : null,
+      preview: preview,
+      previewLines: previewLines,
+      unread: group.status == ConversationStatusEnum.needsYou,
+      onTap: () {
+        unawaited(
+          Analytics.capture(
+            'home_chat_opened',
+            properties: {
+              'source': 'group',
+              'position': calmCountBucket(position),
+            },
+          ),
+        );
+        context.go('/groups/${group.id}');
+      },
     );
   }
 }
 
-/// The chats list while bots load: cards shaped like [_BotCard] (avatar, name and time, a line
-/// of the last message, the chevron), with the list's gaps.
+/// The chats list while bots load: flat skeleton rows matching [ChatRow].
 class _BotsListSkeleton extends StatelessWidget {
   const _BotsListSkeleton();
 
@@ -504,111 +729,48 @@ class _BotsListSkeleton extends StatelessWidget {
     final text = context.textTheme;
     return SkeletonPage(
       children: [
-        for (var i = 0; i < _names.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpace.xs),
-          SkeletonCard(
-            padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.sm, 14),
-            child: Row(
-              children: [
-                // BotAvatar's rounded square (radius is 0.32 of its size).
-                const SkeletonBone(width: 46, height: 46, radius: 46 * 0.32),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
+        CalmList(
+          dividerIndent: 76,
+          children: [
+            for (var i = 0; i < _names.length; i++)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 12),
+                child: Row(
+                  children: [
+                    const SkeletonBone(width: 46, height: 46, radius: 46 * 0.32),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: SkeletonText(
-                              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.2),
-                              widthFactor: _names[i],
-                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: SkeletonText(
+                                  style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                                  widthFactor: _names[i],
+                                ),
+                              ),
+                              const SizedBox(width: AppSpace.xs),
+                              SizedBox(
+                                width: 34,
+                                child: SkeletonText(style: text.labelSmall, widthFactor: 1),
+                              ),
+                            ],
                           ),
-                          const SizedBox(width: AppSpace.xs),
-                          SizedBox(width: 34, child: SkeletonText(style: text.labelSmall, widthFactor: 1)),
+                          const SizedBox(height: 3),
+                          SkeletonText(
+                            style: text.bodyMedium?.copyWith(height: 1.25),
+                            widthFactor: _previews[i],
+                          ),
                         ],
                       ),
-                      const SizedBox(height: 3),
-                      SkeletonText(style: text.bodyMedium?.copyWith(height: 1.25), widthFactor: _previews[i]),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                // The chevron, centred on the avatar.
-                const SizedBox(
-                  width: 24,
-                  height: 46,
-                  child: Center(child: SkeletonBone(width: 8, height: 12, radius: 3)),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// Group chats (D-118) under the bots on phones: stacked faces, and a way to start one.
-class _GroupChatsSection extends ConsumerWidget {
-  const _GroupChatsSection({required this.bots});
-  final List<Bot> bots;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final focusFilter = ref.watch(focusFilterProvider);
-    final groups = focusFilter.filterGroups(
-      ref.watch(groupChatsProvider).value ?? const <Conversation>[],
-      (g) => g.botIds,
-    );
-    if (groups.isEmpty && (bots.length < 2 || focusFilter.isFilteringBots)) {
-      return const SizedBox.shrink();
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionHeader(
-          title: l10n.groupChats,
-          trailing: IconButton(
-            key: const Key('newGroupChatList'),
-            tooltip: l10n.newGroupChat,
-            visualDensity: VisualDensity.compact,
-            iconSize: 18,
-            icon: const Icon(LucideIcons.plus),
-            onPressed: () => showNewGroupChat(context, ref),
-          ),
+              ),
+          ],
         ),
-        if (groups.isNotEmpty)
-          GroupedCard(
-            children: [
-              for (final g in groups)
-                Builder(
-                  builder: (context) {
-                    final members = [
-                      for (final id in g.botIds)
-                        ?bots.where((b) => b.id == id).firstOrNull,
-                    ];
-                    return GroupedTile(
-                      key: Key('group-${g.id}'),
-                      icon: LucideIcons.users,
-                      leading: GroupAvatar(
-                        bots: members,
-                        size: 36,
-                        ringColor: scheme.surfaceContainerLow,
-                      ),
-                      title: groupTitle(g, bots),
-                      subtitle: l10n.groupBotCount(g.botIds.length),
-                      trailing: groupBusy(g, members)
-                          ? const BotActivity(count: 0, working: true)
-                          : null,
-                      onTap: () => context.go('/groups/${g.id}'),
-                    );
-                  },
-                ),
-            ],
-          ),
       ],
     );
   }
@@ -620,22 +782,71 @@ class BotsScreen extends ConsumerWidget {
   /// The chat open beside this list (two panes): its row is marked.
   final String? selectedBotId;
 
+  Future<void> _showCreateMenu(BuildContext context, WidgetRef ref) async {
+    Haptic.select();
+    final l10n = context.l10n;
+    final bots = ref.read(botsProvider).value ?? const <Bot>[];
+    await showAdaptiveSheet<void>(
+      context: context,
+      contentPadsBottom: true,
+      builder: (c) => SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('createMenuNewBot'),
+              leading: const Icon(LucideIcons.bot),
+              title: Text(l10n.newBot),
+              onTap: () {
+                Navigator.pop(c);
+                unawaited(showCreateBot(context, ref));
+              },
+            ),
+            if (bots.length >= 2)
+              ListTile(
+                key: const Key('createMenuNewGroup'),
+                leading: const Icon(LucideIcons.users),
+                title: Text(l10n.newGroupChat),
+                onTap: () {
+                  Navigator.pop(c);
+                  unawaited(showNewGroupChat(context, ref));
+                },
+              ),
+            ListTile(
+              key: const Key('createMenuConnectApps'),
+              leading: const Icon(LucideIcons.puzzle),
+              title: Text(l10n.connectAppsTitle),
+              onTap: () {
+                Navigator.pop(c);
+                unawaited(
+                  Analytics.capture(
+                    'connect_apps_opened',
+                    properties: {'source': 'plus_menu'},
+                  ),
+                );
+                context.pushOnce('/settings/integrations');
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final org = ref.watch(currentOrgProvider);
-    // Phones: the person's avatar (Settings) on the left, the workspace under the title (tap to
-    // switch), and "+" on the right. Tablets have both in the rail already (D-176).
-    // Beside a rail (two panes on a tablet) the rail has both; in a pane the width says nothing.
     final phone =
         ShellLayout.maybeOf(context)?.navInPage ??
         AppBreakpoints.of(MediaQuery.sizeOf(context).width) == WindowSize.compact;
-    // Tapping Chats again scrolls this list to the top (TabReselect); so does the iOS status bar.
     return PrimaryScrollController(
       controller: TabReselect.chats,
       child: Scaffold(
         appBar: ShellHeader(
-          title: context.l10n.navChats,
-          subtitle: org?.name,
+          // On phones the tab bar already says "Chats", so the workspace name leads the header.
+          title: phone ? (org?.name ?? context.l10n.navChats) : context.l10n.navChats,
+          subtitle: phone ? null : org?.name,
           leading: phone ? const MeButton() : null,
           titleTrailing: org == null
               ? null
@@ -646,7 +857,6 @@ class BotsScreen extends ConsumerWidget {
                 ),
           onTitleTap: () => showSpacesSheet(context, ref),
           actions: [
-            // Phones: search lives here, beside "+" (tablets and desktop have it in the sidebar).
             if (phone)
               HeaderIconButton(
                 key: const Key('tabSearch'),
@@ -654,22 +864,18 @@ class BotsScreen extends ConsumerWidget {
                 tooltip: context.l10n.search,
                 onPressed: () => showWorkspaceSearch(context),
               ),
-            // While Cloud is invite-only and this person has invites to give (D-588).
             const InvitesButton(),
             HeaderIconButton(
               key: const Key('createMenu'),
               icon: LucideIcons.plus,
               tooltip: context.l10n.newBot,
-              onPressed: () => showCreateBot(context, ref),
+              onPressed: () => _showCreateMenu(context, ref),
             ),
           ],
         ),
-        // About you (D-169): the one-time name card for people who joined before it was asked.
-        // A server this computer runs: what its setup still has left (D-309).
         body: Column(
           children: [
             const FinishSetupCard(),
-            // Casama's monthly email (D-408): asked once, where the server sends it.
             const NewsletterCard(),
             Expanded(child: BotsList(selectedBotId: selectedBotId)),
           ],
