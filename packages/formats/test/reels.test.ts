@@ -26,14 +26,15 @@ interface ReelEntry {
   transcript_summary: string;
 }
 
-const raw = JSON.parse(
-  readFileSync(new URL("../src/reels.json", import.meta.url), "utf8"),
-) as { media_base: string; reels: ReelEntry[] };
+const raw = JSON.parse(readFileSync(new URL("../src/reels.json", import.meta.url), "utf8")) as {
+  media_base: string;
+  reels: ReelEntry[];
+};
 
 describe("reels registry (packages/formats/src/reels.json)", () => {
-  it("lists all 16 unique marketing reels with valid metadata", () => {
+  it("lists all 21 unique marketing reels with valid metadata", () => {
     expect(raw.media_base).toMatch(/^https:\/\/[a-z0-9.-]+\/reels$/);
-    expect(raw.reels.length).toBe(16);
+    expect(raw.reels.length).toBe(21);
 
     const ids = new Set<string>();
     const files = new Set<string>();
@@ -43,7 +44,7 @@ describe("reels registry (packages/formats/src/reels.json)", () => {
       ids.add(r.id);
 
       expect(r.version).toMatch(/^v\d+$/);
-      expect(["dev", "everyday"]).toContain(r.group);
+      expect(["why", "dev", "everyday"]).toContain(r.group);
       expect(["16:9", "9:16"]).toContain(r.aspect);
       if (r.aspect === "16:9") {
         expect(r.width).toBe(1920);
@@ -71,6 +72,7 @@ describe("reels registry (packages/formats/src/reels.json)", () => {
       expect(r.transcript_summary.length).toBeGreaterThan(20);
     }
 
+    expect(raw.reels.filter((r) => r.group === "why").length).toBe(5);
     expect(raw.reels.filter((r) => r.group === "dev").length).toBe(6);
     expect(raw.reels.filter((r) => r.group === "everyday").length).toBe(10);
   });

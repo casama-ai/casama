@@ -29,6 +29,35 @@
   Casama is open source. If it's useful to you, a star on GitHub helps other people find it.
 </p>
 
+## Watch Casama in action
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://casama.ai/#reel-k1">
+        <img src="https://media.casama.ai/reels/k1-v1-poster.jpg" alt="The shift: chatbots answer, agents do (1:00)" width="100%">
+      </a><br>
+      <a href="https://casama.ai/#reel-k1"><strong>The shift: chatbots answer, agents do</strong></a> (1:00)
+    </td>
+    <td align="center" width="33%">
+      <a href="https://casama.ai/#reel-i3b">
+        <img src="https://media.casama.ai/reels/i3b-v1-poster.jpg" alt="1-click desktop self-hosting (0:45)" width="100%">
+      </a><br>
+      <a href="https://casama.ai/#reel-i3b"><strong>1-click desktop self-hosting</strong></a> (0:45)
+    </td>
+    <td align="center" width="33%">
+      <a href="https://casama.ai/#reel-i1">
+        <img src="https://media.casama.ai/reels/i1-v2-poster.jpg" alt="Open MCP server and 22+ apps (0:45)" width="100%">
+      </a><br>
+      <a href="https://casama.ai/#reel-i1"><strong>Open MCP server &amp; 22+ apps</strong></a> (0:45)
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://casama.ai/features">Watch all 21 short demos on casama.ai/features →</a>
+</p>
+
 ---
 
 ## What is Casama?

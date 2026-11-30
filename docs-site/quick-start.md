@@ -11,6 +11,8 @@ start with nothing to install by messaging [@casama_ai_bot](https://t.me/casama_
 emailing **get@casama.app**, or messaging Casama on [Messenger](https://m.me/1539129842611601). See
 [Chat apps](/guide/chat-apps).
 
+<ReelEmbed id="k4" />
+
 ## 1. Or run your own server
 
 Free for one person's personal use; business use needs a [license](/self-hosting/licenses). Pick

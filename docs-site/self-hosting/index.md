@@ -38,7 +38,7 @@ built from the public source. See
 
 ## Two ways to install
 
-<ReelStrip :ids="['i3b', 'i3', 'i2']" />
+<ReelStrip :ids="['k5', 'i3b', 'i3', 'i2']" />
 
 - **[On your computer](/self-hosting/desktop):** one click in the Mac app downloaded from casama.ai,
   or in the Windows or Linux desktop app.

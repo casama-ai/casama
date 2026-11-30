@@ -16,7 +16,7 @@ This page explains the main ideas. To try it, go to the [Quick start](/quick-sta
 
 ## The main ideas
 
-<ReelStrip :ids="['i3b', 'h1']" />
+<ReelStrip :ids="['k1', 'i3b', 'h1']" />
 
 ### Workspaces
 
