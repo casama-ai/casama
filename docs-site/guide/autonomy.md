@@ -9,6 +9,8 @@ understand exactly when it will stop and ask.
 
 <figure class="casama-shot casama-shot-narrow"><img class="shot-light" src="/screens/casama-asks-v2-light.webp" alt="An approval card on a phone: Oliver wants to book a restaurant table for 8, with Deny and Approve buttons"><img class="shot-dark" src="/screens/casama-asks-v2-dark.webp" alt=""><figcaption>An approval: the details, a saved checkpoint, and your choice.</figcaption></figure>
 
+<ReelEmbed id="g1" />
+
 ## Choose a bot's autonomy
 
 1. Open the bot's chat and tap its name at the top (or open the menu and choose **Bot profile**).

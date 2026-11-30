@@ -4,6 +4,8 @@ Your chats, memories and files belong to you. This page covers how to export you
 your account, control how long run history is kept, encrypt workspace content, and protect your
 sign-in. It also explains what Casama never sends to a model or anywhere else.
 
+<ReelEmbed id="g7" />
+
 ## Live cards
 
 Weather, price, rate and other live cards ask public data services for only what is looked up (a

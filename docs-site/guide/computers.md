@@ -12,6 +12,8 @@ step in when a bot needs a hand.
 If you run your own server, provider setup (Docker, gVisor, E2B, Daytona) lives on
 [Self-hosting computers](/self-hosting/computers).
 
+<ReelEmbed id="g3" />
+
 ## Team, private and personal computers
 
 | Kind | Who uses it | Shown in the app as |
