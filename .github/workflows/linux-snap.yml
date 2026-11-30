@@ -1,0 +1,109 @@
+name: Linux Snap
+# Builds the Linux desktop bundles (x64, arm64) and strict-confinement snaps on the public repo.
+# Started by hand only (workflow_dispatch). Nothing here publishes to the Snap Store.
+#
+# Optional repo secrets (official builds; fork PRs never trigger workflow_dispatch):
+#   CASAMA_TELEMETRY_JSON  contents of client/config/telemetry.json
+#   CASAMA_MAPS_JSON       contents of client/config/maps.json
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: API the app talks to
+        default: https://api.casama.ai
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-snap-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CASAMA_API_URL: ${{ inputs.api_url }}
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, arch: x64 }
+          - { os: ubuntu-22.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build packages (GTK for Flutter; libsecret for secure storage; libcurl for Sentry)
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            echo "http://archive.ubuntu.com/ubuntu/	priority:1" | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          for i in 1 2 3; do
+            sudo apt-get update && sudo apt-get install -y \
+              clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev \
+              libsecret-1-dev libjsoncpp-dev libcurl4-openssl-dev libx11-dev libxi-dev \
+              libayatana-appindicator3-dev libwebkit2gtk-4.1-dev && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
+      - uses: subosito/flutter-action@v2
+        if: matrix.arch == 'x64'
+        with: { channel: stable, flutter-version: 3.50.1, cache: true }
+      - name: Flutter from git (arm64)
+        if: matrix.arch == 'arm64'
+        run: |
+          git clone --depth 1 --branch 3.50.1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
+      - name: Config for official builds
+        env:
+          TELEMETRY: ${{ secrets.CASAMA_TELEMETRY_JSON }}
+          MAPS: ${{ secrets.CASAMA_MAPS_JSON }}
+        run: |
+          [ -n "$TELEMETRY" ] && printf '%s' "$TELEMETRY" > client/config/telemetry.json
+          [ -n "$MAPS" ] && printf '%s' "$MAPS" > client/config/maps.json
+          true
+      - name: Build and package
+        env:
+          CASAMA_OFFICIAL_BUILD: "1"
+        run: |
+          (cd client && flutter pub get)
+          scripts/package-linux.sh
+          if [ -f client/linux/app-browser.on ]; then
+            test -f "client/build/linux/${{ matrix.arch }}/release/bundle/lib/libcasama_app_browser.so" ||
+              { echo "The in-app browser library is missing from the bundle." >&2; exit 1; }
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux-${{ matrix.arch }}
+          path: dist/*.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+
+  snap:
+    name: Snap (${{ matrix.arch }})
+    needs: linux
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: x64 }
+          - { os: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-linux-${{ matrix.arch }}
+          path: dist
+      - name: Snap
+        run: |
+          sudo snap install snapcraft --classic
+          sudo scripts/package-snap.sh --destructive-mode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux-snap-${{ matrix.arch }}
+          path: dist/*.snap
+          retention-days: 7
+          if-no-files-found: error
