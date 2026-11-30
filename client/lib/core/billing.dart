@@ -121,6 +121,21 @@ class StorePurchase {
   final String? orgId;
 }
 
+/// Extracts a safe, PII-free error code from a store/RevenueCat exception for analytics.
+String? storeErrorCode(Object? error) {
+  if (error == null) return null;
+  String raw;
+  if (error is PlatformException) {
+    final rcCode = rc.PurchasesErrorHelper.getErrorCode(error);
+    raw = rcCode != rc.PurchasesErrorCode.unknownError ? rcCode.name : error.code;
+  } else {
+    raw = error.runtimeType.toString();
+  }
+  final clean = raw.replaceAll(RegExp(r'[^a-zA-Z0-9_.-]'), '');
+  if (clean.isEmpty) return null;
+  return clean.length > 64 ? clean.substring(0, 64) : clean;
+}
+
 /// A store that can stop being a named customer: after a Casama Cloud models purchase or restore
 /// for a Cloud workspace, RevenueCat logs out to an anonymous customer, so nothing later is
 /// attributed to that workspace by accident (SELFHOST-CLOUD-MODELS-PLAN §7.4).
@@ -590,9 +605,11 @@ class PurchaseVerifier {
     if (p.status == PurchaseStatus.error) {
       await ref.read(storeProvider).complete(p).catchError((_) {});
       _tell(PurchaseOutcome.failed);
+      final code = storeErrorCode(p.error);
       await Analytics.capture('purchase_completed', properties: {
         'outcome': 'failed',
         'reason': 'store_error',
+        'error_code': ?code,
         'store': p.source,
         'product_id': p.productId,
         'kind': _kind(p),

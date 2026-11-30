@@ -1798,6 +1798,9 @@
         },
         "product_id": {
           "type": "string"
+        },
+        "error_code": {
+          "type": "string"
         }
       },
       "funnels": ["F6"]
@@ -1814,6 +1817,9 @@
         "store": {
           "type": "string",
           "values": ["dodo", "app_store", "google_play", "store"]
+        },
+        "error_code": {
+          "type": "string"
         }
       },
       "funnels": []

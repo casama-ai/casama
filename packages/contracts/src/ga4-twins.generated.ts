@@ -196,11 +196,13 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "purchase_completed": [
     "outcome",
     "store",
-    "product_id"
+    "product_id",
+    "error_code"
   ],
   "restore_purchases": [
     "outcome",
-    "store"
+    "store",
+    "error_code"
   ],
   "message_reacted": [
     "emoji",
