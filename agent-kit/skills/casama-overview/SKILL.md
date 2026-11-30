@@ -61,7 +61,8 @@ on https://gallery.casama.ai) and account tools (`list_workspaces`, `list_bots`,
 Without MCP, fetch the docs directly:
 
 - Index for agents: https://docs.casama.ai/llms.txt, everything in one file:
-  https://docs.casama.ai/llms-full.txt
+  https://docs.casama.ai/llms-full.txt, and the full capabilities directory:
+  https://casama.ai/features.md
 - Every page has a Markdown copy at its URL plus `.md`, e.g.
   https://docs.casama.ai/develop/plugins.md
 - OpenAPI 3.1: https://docs.casama.ai/api/openapi.json (a running server also serves its own at

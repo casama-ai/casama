@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="https://casama.ai">casama.ai</a> ·
+  <a href="https://casama.ai/features">Features</a> ·
   <a href="https://app.casama.ai">Open the app</a> ·
   <a href="https://casama.ai/docs">Docs</a> ·
   <a href="https://gallery.casama.ai">Gallery</a> ·

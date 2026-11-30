@@ -473,7 +473,7 @@ export default defineConfig({
     },
     footer: {
       message:
-        'Open source: apps AGPL-3.0, SDKs and docs Apache-2.0; the Casama Engine is closed (<a href="https://github.com/casama-ai/casama/blob/main/LICENSING.md">licensing</a>). <a href="https://github.com/casama-ai/casama/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/sponsors/stackwares">Sponsor</a> · <a href="https://status.casama.ai">Status</a> · <a href="https://ideas.casama.ai">Ideas</a> · <a href="https://casama.ai/newsletter">Monthly email</a> · <a href="https://casama.ai/partners">Partners</a>',
+        'Open source: apps AGPL-3.0, SDKs and docs Apache-2.0; the Casama Engine is closed (<a href="https://github.com/casama-ai/casama/blob/main/LICENSING.md">licensing</a>). <a href="https://casama.ai/features">Features</a> · <a href="https://github.com/casama-ai/casama/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/sponsors/stackwares">Sponsor</a> · <a href="https://status.casama.ai">Status</a> · <a href="https://ideas.casama.ai">Ideas</a> · <a href="https://casama.ai/newsletter">Monthly email</a> · <a href="https://casama.ai/partners">Partners</a>',
     },
   },
 });

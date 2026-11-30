@@ -39,6 +39,7 @@ with your `casama login` session or `CASAMA_TOKEN`.
 
 - https://docs.casama.ai/llms.txt: an index of every page
 - https://docs.casama.ai/llms-full.txt: every page in one file
+- https://casama.ai/features.md: complete directory of everything Casama can do
 - Each docs page has a Markdown copy at its URL plus `.md`, for example
   https://docs.casama.ai/develop/plugins.md
 - OpenAPI 3.1: https://docs.casama.ai/api/openapi.json
