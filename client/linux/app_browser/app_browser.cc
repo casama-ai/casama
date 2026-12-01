@@ -1190,8 +1190,9 @@ void OnMethodCall(FlMethodChannel*, FlMethodCall* call, gpointer) {
   }
 
   if (std::strcmp(method, "setConfig") == 0) {
-    if (g_state && g_state->web) {
-      WebKitSettings* settings = webkit_web_view_get_settings(g_state->web);
+    if (g_state && g_state->web_view) {
+      WebKitWebView* web = WEBKIT_WEB_VIEW(g_state->web_view);
+      WebKitSettings* settings = webkit_web_view_get_settings(web);
       if (settings) {
         const char* ua = GetStringArg(args, "userAgent");
         webkit_settings_set_user_agent(settings, (ua && *ua) ? ua : nullptr);
@@ -1200,7 +1201,7 @@ void OnMethodCall(FlMethodChannel*, FlMethodCall* call, gpointer) {
       }
       const double zoom = GetDoubleArg(args, "pageZoom", 1.0);
       if (zoom >= 0.5 && zoom <= 2.0) {
-        webkit_web_view_set_zoom_level(g_state->web, zoom);
+        webkit_web_view_set_zoom_level(web, zoom);
       }
     }
     RespondNull(call);
