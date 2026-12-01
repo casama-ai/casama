@@ -2315,7 +2315,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             _Row(
               ValueKey('takeover-$i'),
               AppSpace.sm,
-              () => TakeoverPrompt(entry: t, botName: name, onOpen: () => context.pushOnce('/computer/live?c=${t.computerId}')),
+              () => TakeoverPrompt(
+                entry: t,
+                botName: name,
+                onOpen: () => context.pushOnce(
+                  '/computer/live?c=${t.computerId}${t.takeoverId != null ? '&takeover=${t.takeoverId}' : ''}&autoTake=1',
+                ),
+              ),
               fresh: fresh,
               inputs: (t, name),
             ),
@@ -2719,33 +2725,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ],
         );
       },
-    );
-  }
-
-  Future<void> _showBotSheet(
-    BuildContext context, {
-    required String name,
-    String? avatar,
-    String? status,
-    required bool working,
-    String? conversationId,
-  }) {
-    Haptic.select();
-    Analytics.log('chat_header_action', {'action': 'bot_sheet', 'placement': 'header'});
-    return showAdaptiveSheet<void>(
-      context: context,
-      builder: (sheet) => _BotSheet(
-        botId: widget.botId,
-        name: name,
-        avatar: avatar,
-        status: status,
-        working: working,
-        conversationId: conversationId,
-        // The chat's context, not the sheet's: the sheet is gone by the time these run.
-        onProfile: () => context.pushOnce('/bots/${widget.botId}/settings'),
-        onTopics: () => _showConversations(context, conversationId),
-        onMadeHere: () => showMadeHereSheet(context, botId: widget.botId, conversationId: conversationId),
-      ),
     );
   }
 
@@ -3445,8 +3424,8 @@ bool _computerInUse(ChatState c) {
   for (var i = c.entries.length - 1; i >= 0; i--) {
     final e = c.entries[i];
     if (e is MessageEntry && e.role == 'user') return false;
-    // A page opened in the person's own browser or on this phone isn't the bot's computer.
-    if (e is ToolEntry && e.tool.startsWith('browser') && const ['phone', 'mine'].contains(e.args['where'])) continue;
+    // A page opened in the person's own browser or in-app browser isn't the bot's computer.
+    if (e is ToolEntry && e.tool.startsWith('browser') && const ['app', 'phone', 'mine'].contains(e.args['where'])) continue;
     if (e is ToolEntry && const ['shell', 'desktop', 'computer', 'checkpoint', 'browser', 'files'].any(e.tool.startsWith)) return true;
     if (e is NoticeEntry && e.kind == NoticeKind.computer) return !const {'sleeping', 'stopped', 'error'}.contains(e.text);
   }
@@ -3946,196 +3925,4 @@ class _EditSheetState extends State<_EditSheet> {
       return r != 0 ? r : (b.lastMessageAt ?? b.createdAt).compareTo(a.lastMessageAt ?? a.createdAt);
     });
   return (active: active, older: all.where((c) => !live(c)).toList());
-}
-
-/// Above the thread (D-253). In General: chips for the topics going on (needs you first), and All
-/// topics. In a topic: the way back to General.
-class _TopicsBar extends ConsumerWidget {
-  const _TopicsBar({required this.botId, required this.currentId, required this.side, required this.onOpen, required this.onAll, this.hidden = false});
-  final bool hidden;
-  final String botId;
-  final String? currentId;
-  final double side;
-  final ValueChanged<String> onOpen;
-  final VoidCallback onAll;
-
-  static const _maxChips = 6;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => ShowHide(child: hidden ? null : _bar(context, ref));
-
-  Widget? _bar(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final colors = context.appColors;
-    final all = ref.watch(conversationsProvider(botId)).value ?? const <Conversation>[];
-    final main = all.where((c) => c.isMain == true).firstOrNull;
-    if (main == null) return null;
-    final inGeneral = currentId == main.id;
-    final List<Widget> chips;
-    if (inGeneral) {
-      final topics = splitTopics(all).active.where((c) => c.isMain != true).toList();
-      if (topics.isEmpty) return null;
-      chips = [
-        for (final c in topics.take(_maxChips))
-          ActionChip(
-            key: Key('topicChip-${c.id}'),
-            avatar: switch (c.status) {
-              ConversationStatusEnum.needsYou => Icon(LucideIcons.circleAlert, size: 16, color: colors.waiting),
-              ConversationStatusEnum.working => SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2, color: colors.working)),
-              _ => Icon(LucideIcons.messagesSquare, size: 16, color: scheme.onSurfaceVariant),
-            },
-            label: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 160),
-              child: Text(c.title.orPlaceholder(l10n.untitledChat), maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
-            onPressed: () => onOpen(c.id),
-          ),
-        ActionChip(
-          key: const Key('allTopics'),
-          label: Text(l10n.allTopics),
-          onPressed: onAll,
-        ),
-      ];
-    } else {
-      final here = all.where((c) => c.id == currentId).firstOrNull;
-      chips = [
-        ActionChip(
-          key: const Key('backToGeneral'),
-          avatar: Icon(LucideIcons.arrowLeft, size: 16, color: scheme.primary),
-          label: Text(l10n.generalChat),
-          onPressed: () => onOpen(main.id),
-        ),
-        // A topic that is a project's chat leads to the project (D-295).
-        if (here?.projectId != null)
-          ActionChip(
-            key: const Key('topicProject'),
-            avatar: Icon(LucideIcons.folderKanban, size: 16, color: scheme.onSurfaceVariant),
-            label: Text(l10n.creationProjectLabel),
-            onPressed: () => context.pushOnce('/projects/${here!.projectId}'),
-          ),
-        Padding(
-          padding: const EdgeInsets.only(left: AppSpace.xxs),
-          // Capped, so a long title ends in "…" instead of running off the edge of the bar; and an
-          // untitled topic keeps the name it had before the first message ("New topic").
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 220),
-            child: Text(
-            currentId == null ? l10n.newTopic : here?.title.orPlaceholder(l10n.newTopic) ?? '',
-            key: const Key('topicTitle'),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
-          ),
-          ),
-        ),
-      ];
-    }
-    return SizedBox(
-      key: const Key('topicsBar'),
-      height: 56,
-      child: EdgeFade(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          // A gap below the chips too, so they don't sit on the first message.
-          padding: EdgeInsets.fromLTRB(side, AppSpace.xs, side, AppSpace.xs),
-          child: Row(spacing: AppSpace.xs, children: chips),
-        ),
-      ),
-    );
-  }
-}
-
-/// The phone chat's bot sheet, from the bot's name in the header: who it is and what it's doing,
-/// then its profile, its topics and what it made.
-class _BotSheet extends ConsumerWidget {
-  const _BotSheet({
-    required this.botId,
-    required this.name,
-    required this.avatar,
-    required this.status,
-    required this.working,
-    required this.conversationId,
-    required this.onProfile,
-    required this.onTopics,
-    required this.onMadeHere,
-  });
-
-  final String botId;
-  final String name;
-  final String? avatar;
-  final String? status;
-  final bool working;
-  final String? conversationId;
-  final VoidCallback onProfile;
-  final VoidCallback onTopics;
-  final VoidCallback onMadeHere;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final made = ref.watch(madeHereProvider((botId: botId, conversationId: conversationId))).value;
-    void go(String action, VoidCallback then) {
-      Analytics.log('chat_header_action', {'action': action, 'placement': 'sheet'});
-      Navigator.of(context).pop();
-      then();
-    }
-
-    return Padding(
-      key: const Key('chatBotSheet'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.md, AppSpace.md),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              BotAvatar(name: name.isEmpty ? '?' : name, avatar: avatar, size: 56, status: working ? BotStatusEnum.working : null),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                    if (status != null)
-                      Text(status!, style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpace.md),
-          GroupedCard(
-            children: [
-              GroupedTile(
-                key: const Key('botSheetProfile'),
-                icon: LucideIcons.circleUser,
-                title: l10n.botProfile,
-                onTap: () => go('profile', onProfile),
-              ),
-              GroupedTile(
-                key: const Key('botSheetTopics'),
-                icon: LucideIcons.messagesSquare,
-                title: l10n.topics,
-                onTap: () => go('topics', onTopics),
-              ),
-              if (made != null && made.count > 0)
-                GroupedTile(
-                  key: const Key('botSheetMadeHere'),
-                  icon: LucideIcons.library,
-                  title: l10n.madeHere,
-                  trailing: Text(
-                    made.more ? '${made.count}+' : '${made.count}',
-                    style: TextStyle(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular),
-                  ),
-                  onTap: () => go('made_here', onMadeHere),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 }

@@ -1,10 +1,13 @@
 // Connecting apps first (D-204): a connection made from a welcome card reports back to the chat,
 // and an empty chat offers one-tap tiles for the apps most people connect first.
+import 'package:casama/core/local_cache.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/features/chat/local_actions.dart';
 import 'package:casama/features/chat/widgets/app_tiles.dart';
 import 'package:casama/features/chat/widgets/bot_ui.dart';
-import 'package:casama_sdk/casama_sdk.dart';
+import 'package:casama/l10n/delegates.dart';
+import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -143,60 +146,59 @@ void main() {
     expect(sent, isEmpty);
   });
 
-  testWidgets('an empty chat offers one-click apps until two are connected', (tester) async {
+  testWidgets('an empty chat offers a quiet connect-apps row while the bot has no apps', (tester) async {
     await setSize(tester, const Size(700, 1200));
     final backend = FakeBackend();
-    backend.catalog.addAll([
-      FakeBackend.catalogApp('gmail', 'Gmail', [CatalogAppAuthEnum.managed], color: 'EA4335'),
-      FakeBackend.catalogApp('google_calendar', 'Google Calendar', [CatalogAppAuthEnum.managed], color: '4285F4'),
-      // Needs a key here, so it isn't one tap and isn't offered.
-      FakeBackend.catalogApp('github', 'GitHub', [CatalogAppAuthEnum.apiKey], color: '181717'),
-      // Its own sign-in isn't set up on this server.
-      FakeBackend.catalogApp('slack', 'Slack', [CatalogAppAuthEnum.oauth], color: '4A154B', oauthAvailable: false),
-    ]);
     await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(botId: botId, botName: 'Ada'))));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('connectAppTiles')), findsOneWidget);
     expect(find.text('Connect your apps'), findsOneWidget);
-    for (final id in ['gmail', 'google_calendar', 'notion']) {
-      expect(find.byKey(Key('connectTile-$id')), findsOneWidget, reason: id);
-    }
-    expect(find.byKey(const Key('connectTile-github')), findsNothing);
-    // Always a way to every other app (and a second account).
-    expect(find.byKey(const Key('moreAppsTile')), findsOneWidget);
-    expect(find.byKey(const Key('connectTile-slack')), findsNothing);
-    // Tiles follow the starter order: Gmail first.
-    expect(
-      tester.getTopLeft(find.byKey(const Key('connectTile-gmail'))).dx,
-      lessThan(tester.getTopLeft(find.byKey(const Key('connectTile-notion'))).dx),
-    );
 
-    // Connected in the workspace but not on this bot: offered as "add", one tap, no sign-in.
+    // Once an app is attached to this bot, the row steps aside.
     final notion = (await backend.connectApp(orgId, appId: 'notion', method: 'none')).integration!;
+    backend.attached.add(notion.id);
     await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(2), botId: botId, botName: 'Ada'))));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('connectTile-notion')), findsNothing);
-    expect(find.byKey(const Key('connectTile-gmail')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('addTile-notion')));
-    await tester.pumpAndSettle();
-    expect(backend.attached, contains(notion.id));
-    expect(find.text('Notion added to Ada'), findsOneWidget);
-    expect(find.byKey(const Key('addTile-notion')), findsNothing);
-
-    // Two on this bot: the tiles step aside.
-    final gmail = (await backend.connectApp(orgId, appId: 'gmail', method: 'none')).integration!;
-    backend.attached.add(gmail.id);
-    await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(3), botId: botId, botName: 'Ada'))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('connectAppTiles')), findsNothing);
   });
 
-  testWidgets('tapping a tile opens that app\'s connect sheet', (tester) async {
+  testWidgets('tapping the connect-apps row opens the integrations screen', (tester) async {
     await setSize(tester, const Size(700, 1200));
     final backend = FakeBackend();
-    await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(botId: botId, botName: 'Ada'))));
+    var openedIntegrations = false;
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => const Scaffold(body: ConnectAppTiles(botId: botId, botName: 'Ada')),
+        ),
+        GoRoute(
+          path: '/settings/integrations',
+          builder: (_, _) {
+            openedIntegrations = true;
+            return const Scaffold(body: Text('integrations'));
+          },
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          localCacheProvider.overrideWithValue(const NoCache()),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('connectTile-notion')));
+    await tester.tap(find.byKey(const Key('connectAppTiles')));
     await tester.pumpAndSettle();
-    expect(find.text('Continue with Notion'), findsOneWidget);
+    expect(openedIntegrations, isTrue);
   });
 }

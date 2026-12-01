@@ -1,15 +1,11 @@
 import 'package:casama/features/integrations/app_accounts.dart';
-import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:casama/l10n/generated/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 /// The customer's build 128 round: a connected Gmail account was labelled "account_1" (the bots'
 /// account key) in Integrations > Gmail.
 void main() {
-  late AppLocalizations l10n;
-  setUpAll(
-    () async => l10n = await AppLocalizations.delegate.load(const Locale('en')),
-  );
+  final l10n = AppLocalizationsEn();
 
   ConnectedAppAccount account({
     String? label,

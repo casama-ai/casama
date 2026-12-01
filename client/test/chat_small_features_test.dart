@@ -162,7 +162,7 @@ void main() {
   });
 
   testWidgets(
-    'on a phone the header keeps Call, New Topic and More, so the name has room; Made Here is in More',
+    'on a phone the header keeps Call and More, so the name has room; Made Here is in More',
     (tester) async {
       await setSize(tester, const Size(390, 844));
       final b = _backend()
@@ -172,27 +172,22 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('callButton')), findsOneWidget);
-      expect(find.byKey(const Key('newChatButton')), findsOneWidget);
+      expect(find.byKey(const Key('newChatButton')), findsNothing);
       expect(find.byKey(const Key('madeHereButton')), findsNothing);
       expect(find.byKey(const Key('appBrowserHeaderButton')), findsNothing);
-      // One capsule holds the three.
-      for (final k in ['callButton', 'newChatButton', 'chatMoreMenu']) {
+      // One capsule holds Call and More.
+      for (final k in ['callButton', 'chatMoreMenu']) {
         expect(
           find.descendant(of: find.byType(HeaderButtonGroup), matching: find.byKey(Key(k))),
           findsOneWidget,
         );
       }
 
-      // The name opens the bot sheet: profile, topics and what it made.
+      // Tapping the bot title/avatar opens the Topics sheet (Calm UI §5).
       await tester.tap(find.descendant(of: find.byType(ShellHeader), matching: find.byType(BotAvatar)));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('chatBotSheet')), findsOneWidget);
-      expect(find.byKey(const Key('botSheetProfile')), findsOneWidget);
-      expect(find.byKey(const Key('botSheetTopics')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('botSheetMadeHere')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('chatBotSheet')), findsNothing);
-      expect(find.text('Zebra game'), findsOneWidget);
+      expect(find.text('Topics'), findsOneWidget);
+      expect(find.text('New topic'), findsWidgets);
       await tester.tapAt(const Offset(195, 40));
       await tester.pumpAndSettle();
 

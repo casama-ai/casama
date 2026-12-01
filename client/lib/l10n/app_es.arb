@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "Preguntar a {name}",
   "mentionTip": "Escribe @ para mencionar otro bot o app",
   "topicsSheetTitle": "Temas",
-  "workingEllipsis": "Trabajando…"
+  "workingEllipsis": "Trabajando…",
+  "identityConfirmBody": "Esta es una acción confidencial, por lo que Casama te pregunta primero. Continúa solo si la iniciaste tú. Para que te pida un PIN aquí, configura uno en Bloqueo de la app.",
+  "identityConfirmTakeControlBody": "Estás a punto de controlar esta computadora, incluidos sus sitios con sesión iniciada y archivos. Continúa solo si era tu intención. Para que te pida un PIN aquí, configura uno en Bloqueo de la app.",
+  "identityConfirmContinue": "Continuar",
+  "identityCheckTimedOut": "No se hizo nada: se agotó el tiempo de verificación.",
+  "updateCheckChecking": "Buscando actualizaciones…",
+  "updateCheckUpToDate": "Casama está actualizado ({version}).",
+  "updateCheckFailed": "No se pudieron buscar actualizaciones. Comprueba tu conexión e inténtalo de nuevo.",
+  "cardProductsView": "Ver",
+  "cardProductsViewAt": "Ver en {store}",
+  "connectedAccountNumbered": "Cuenta {n}"
 }

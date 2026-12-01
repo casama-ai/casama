@@ -45,7 +45,7 @@ class _CardsDemoScreenState extends ConsumerState<CardsDemoScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Action: ${action.name} (${action.label ?? ''})'),
+            content: Text('Action: ${action.name} (${action.label ?? ''})'), // l10n-ok: debug-only card gallery
           ),
         );
       },
@@ -235,8 +235,8 @@ class _CardsDemoScreenState extends ConsumerState<CardsDemoScreen> {
 
     return Scaffold(
       appBar: ShellHeader(
-        title: 'A2UI Card Gallery (${filtered.length})',
-        subtitle: 'All rich & A2UI cards rendered live',
+        title: 'A2UI Card Gallery (${filtered.length})', // l10n-ok: debug-only card gallery
+        subtitle: 'All rich & A2UI cards rendered live', // l10n-ok: debug-only card gallery
         phoneFallback: '/bots',
       ),
       body: Column(
@@ -257,7 +257,7 @@ class _CardsDemoScreenState extends ConsumerState<CardsDemoScreen> {
                   onChanged: (v) => setState(() => _query = v.trim()),
                   decoration: InputDecoration(
                     hintText:
-                        'Filter cards (e.g. weather, sun, fares, stays, quiz)…',
+                        'Filter cards (e.g. weather, sun, fares, stays, quiz)…', // l10n-ok: debug-only card gallery
                     prefixIcon: const Icon(LucideIcons.search, size: 18),
                     isDense: true,
                     suffixIcon: _query.isEmpty

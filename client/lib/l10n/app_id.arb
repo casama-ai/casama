@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "Tanya {name}",
   "mentionTip": "Ketik @ untuk menyebut bot atau aplikasi lain",
   "topicsSheetTitle": "Topik",
-  "workingEllipsis": "Sedang bekerja…"
+  "workingEllipsis": "Sedang bekerja…",
+  "identityConfirmBody": "Ini adalah tindakan sensitif, jadi Casama memastikan terlebih dahulu kepada Anda. Lanjutkan hanya jika Anda yang memulainya. Agar diminta PIN di sini, atur PIN di Kunci aplikasi.",
+  "identityConfirmTakeControlBody": "Anda akan mengendalikan komputer ini, termasuk situs yang sudah masuk dan file di dalamnya. Lanjutkan hanya jika memang itu tujuan Anda. Agar diminta PIN di sini, atur PIN di Kunci aplikasi.",
+  "identityConfirmContinue": "Lanjutkan",
+  "identityCheckTimedOut": "Tidak ada yang dilakukan: waktu pemeriksaan habis.",
+  "updateCheckChecking": "Memeriksa pembaruan…",
+  "updateCheckUpToDate": "Casama sudah versi terbaru ({version}).",
+  "updateCheckFailed": "Tidak dapat memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.",
+  "cardProductsView": "Lihat",
+  "cardProductsViewAt": "Lihat di {store}",
+  "connectedAccountNumbered": "Akun {n}"
 }

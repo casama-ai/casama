@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics.dart';
 import '../../core/haptics.dart';
@@ -12,6 +13,7 @@ import '../chat/chat_controller.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_done.dart';
 import 'app_browser_flag.dart';
+import 'app_browser_menu.dart';
 import 'app_browser_pane.dart';
 import 'app_browser_linux.dart';
 
@@ -197,6 +199,12 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
         title: AppBrowserSiteTitle(session: s),
         actions: [
           ...appBrowserRunActions(context, s, _controller),
+          IconButton(
+            key: const Key('appBrowserQuickMenu'),
+            tooltip: 'Browser options',
+            icon: const Icon(LucideIcons.ellipsis),
+            onPressed: () => showAppBrowserQuickMenu(context, ref, s, _controller),
+          ),
           const SizedBox(width: AppSpace.xs),
         ],
         bottom: s.loading
@@ -218,6 +226,53 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 onGo: _go,
                 browser: _controller,
               ),
+            ValueListenableBuilder<({String url, String scheme})?>(
+              valueListenable: _controller.blockedExternalLink,
+              builder: (context, blocked, _) {
+                if (blocked == null) return const SizedBox.shrink();
+                return Material(
+                  color: Theme.of(context).colorScheme.secondaryContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 6),
+                    child: Row(
+                      children: [
+                        const Icon(LucideIcons.shieldAlert, size: 16),
+                        const SizedBox(width: AppSpace.xs),
+                        Expanded(
+                          child: Text(
+                            'Blocked opening external app (${blocked.scheme}://)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                        TextButton(
+                          key: const Key('appBrowserOpenBlockedExternal'),
+                          onPressed: () async {
+                            final uri = Uri.tryParse(blocked.url);
+                            _controller.blockedExternalLink.value = null;
+                            Analytics.log('app_browser_external_link_blocked', {
+                              'action': 'opened_anyway',
+                              'system': ?appBrowserSystem,
+                            });
+                            if (uri != null) {
+                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                            }
+                          },
+                          child: const Text('Open'),
+                        ),
+                        IconButton(
+                          tooltip: l10n.close,
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => _controller.blockedExternalLink.value = null,
+                          icon: const Icon(LucideIcons.x, size: 16),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
             Expanded(
               child: Stack(
                 fit: StackFit.expand,

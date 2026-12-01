@@ -62,6 +62,14 @@ void main() {
     await Analytics.setConsentEnabled(true);
   });
 
+  tearDown(() async {
+    MetaSdk.reset();
+    InstallTracker.reset();
+    AdsAttribution.cloud = false;
+    AdsAttribution.backend = null;
+    await Analytics.setConsentEnabled(true);
+  });
+
   group('Meta SDK gate', () {
     bool gate({
       bool officialBuild = true,

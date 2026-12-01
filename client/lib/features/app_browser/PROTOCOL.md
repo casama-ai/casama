@@ -131,7 +131,7 @@ Methods Dart calls (all return a map or null; errors are `PlatformException`):
 | `load` | `url` | |
 | `command` | `json`: the page-script command as a JSON **string** (see `packages/page-agent/README.md`); `timeout_ms` optional, default 30000 (Dart sends 30000) | `{json: <the answer as a JSON string>}` (Dart also accepts the answer as a map) |
 | `tap` | `x`, `y` (CSS px in the viewport) | (Android only) |
-| `keyboard` | `allowed: bool`: whether the page may open the soft keyboard. Dart sends `false` when a bot starts driving or asking, `true` on Take Over and "Your turn"; a real touch opens it natively without waiting for Dart. Shut, the web view gives the page no input connection, so a bot's tap or a page's autofocus can't pop the keyboard up | (Android only; starts shut) |
+| `keyboard` | `allowed: bool`: whether the page may open the soft keyboard. Dart sends `false` when a bot starts driving or asking, `true` on Take Over and "Your turn"; a real touch opens it natively without waiting for Dart. Shut, the web view refuses or dismisses keyboard focus so a bot's fill/tap or a page's autofocus can't pop the keyboard up | (Android and iOS; starts shut) |
 | `screenshot` | `quality` (default 70) | `{data: base64 jpeg}` |
 | `url` | | `{url, title, loading: bool, canGoBack: bool, canGoForward: bool}` |
 | `back`, `forward`, `reload`, `stop` | | |

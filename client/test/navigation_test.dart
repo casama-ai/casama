@@ -48,8 +48,11 @@ void main() {
     Navigator.of(tester.element(find.byType(SearchView))).pop();
     await tester.pumpAndSettle();
 
-    // The round button beside the tabs connects more apps and MCP servers.
-    await tester.tap(find.byKey(const Key('tabApps')));
+    // Connect apps lives inside the "+" create menu in Calm UI (no floating tabApps button).
+    expect(find.byKey(const Key('tabApps')), findsNothing);
+    await tester.tap(find.byKey(const Key('createMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('createMenuConnectApps')));
     await tester.pumpAndSettle();
     expect(find.byType(IntegrationsScreen), findsOneWidget);
     expect(GoRouter.of(tester.element(find.byType(IntegrationsScreen))).state.uri.path, '/settings/integrations');
@@ -171,6 +174,8 @@ void main() {
     await _pumpApp(tester, const Size(900, 1000));
     final router = GoRouter.of(tester.element(find.byType(BotsScreen)));
     await tester.tap(find.byKey(const Key('createMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('createMenuNewBot')));
     await tester.pumpAndSettle();
     expect(find.byType(CreateBotSheet), findsOneWidget);
     router.go('/inbox');

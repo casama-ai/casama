@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "{name} fragen",
   "mentionTip": "Tippe @, um einen anderen Bot oder eine App zu erwähnen",
   "topicsSheetTitle": "Themen",
-  "workingEllipsis": "Arbeitet…"
+  "workingEllipsis": "Arbeitet…",
+  "identityConfirmBody": "Dies ist eine sensible Aktion, daher fragt Casama zuerst bei dir nach. Fahre nur fort, wenn du sie gestartet hast. Wenn stattdessen eine PIN abgefragt werden soll, richte eine unter App-Sperre ein.",
+  "identityConfirmTakeControlBody": "Du bist dabei, diesen Computer einschließlich seiner angemeldeten Websites und Dateien zu steuern. Fahre nur fort, wenn du das beabsichtigt hast. Wenn stattdessen eine PIN abgefragt werden soll, richte eine unter App-Sperre ein.",
+  "identityConfirmContinue": "Weiter",
+  "identityCheckTimedOut": "Es wurde nichts ausgeführt: Die Prüfung ist abgelaufen.",
+  "updateCheckChecking": "Suche nach Updates…",
+  "updateCheckUpToDate": "Casama ist auf dem neuesten Stand ({version}).",
+  "updateCheckFailed": "Nach Updates konnte nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.",
+  "cardProductsView": "Ansehen",
+  "cardProductsViewAt": "Bei {store} ansehen",
+  "connectedAccountNumbered": "Konto {n}"
 }

@@ -199,7 +199,7 @@ final Map<String, _Screen> _screens = {
     await s.settle();
     await s.scrollThrough();
   }),
-  'empty chat': _page(() => const ChatScreen(botId: botId, conversationId: convId)),
+  'empty chat': _page(() => const ChatScreen(botId: botId, conversationId: convId), data: const ['Hello ⌄']),
 
   // Paywall and billing.
   'paywall': _screen(data: _planData, (s) async {

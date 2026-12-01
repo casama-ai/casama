@@ -982,14 +982,22 @@ void main() {
 
   testWidgets('a chat offers no way into the computer in teen mode', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await setSize(tester, const Size(1400, 900));
+    await setSize(tester, const Size(430, 932));
     await tester.pumpWidget(harness(FakeBackend(), const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('computerPanelToggle')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('chatMoreMenu')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('openComputer')), findsOneWidget);
+    // Dismiss the popup menu.
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
 
     final c = ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
     c.read(ageBandProvider.notifier).setBand(AgeBand.teen13to15);
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('chatMoreMenu')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('openComputer')), findsNothing);
     expect(find.byKey(const Key('computerPanelToggle')), findsNothing);
   });
 

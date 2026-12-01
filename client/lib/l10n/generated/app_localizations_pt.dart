@@ -30948,41 +30948,42 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'Esta é uma ação sensível, por isso o Casama confirma com você primeiro. Continue apenas se você a iniciou. Para pedir um PIN aqui, defina um em Bloqueio do app.';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'Você está prestes a controlar este computador, incluindo os sites com login e arquivos dele. Continue apenas se for isso que deseja. Para pedir um PIN aqui, defina um em Bloqueio do app.';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => 'Continuar';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut =>
+      'Nada foi feito: o tempo da verificação expirou.';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'Verificando atualizações…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'O Casama está atualizado ($version).';
   }
 
   @override
   String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+      'Não foi possível verificar atualizações. Verifique sua conexão e tente novamente.';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => 'Ver';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return 'Ver em $store';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'Conta $n';
   }
 
   @override

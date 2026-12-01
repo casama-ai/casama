@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "{name} botuna sor",
   "mentionTip": "Başka bir bot veya uygulamadan bahsetmek için @ yaz",
   "topicsSheetTitle": "Konular",
-  "workingEllipsis": "Çalışıyor…"
+  "workingEllipsis": "Çalışıyor…",
+  "identityConfirmBody": "Bu hassas bir işlemdir, bu yüzden Casama önce senden onay ister. Yalnızca işlemi sen başlattıysan devam et. Burada bunun yerine PIN sorulmasını istiyorsan Uygulama kilidi bölümünden bir PIN belirle.",
+  "identityConfirmTakeControlBody": "Oturum açılmış siteler ve dosyalar dahil bu bilgisayarı kontrol etmek üzeresin. Yalnızca gerçekten bunu yapmak istiyorsan devam et. Burada bunun yerine PIN sorulmasını istiyorsan Uygulama kilidi bölümünden bir PIN belirle.",
+  "identityConfirmContinue": "Devam et",
+  "identityCheckTimedOut": "Hiçbir işlem yapılmadı: doğrulama zaman aşımına uğradı.",
+  "updateCheckChecking": "Güncellemeler kontrol ediliyor…",
+  "updateCheckUpToDate": "Casama güncel ({version}).",
+  "updateCheckFailed": "Güncellemeler kontrol edilemedi. Bağlantını kontrol edip tekrar dene.",
+  "cardProductsView": "Görüntüle",
+  "cardProductsViewAt": "{store} sitesinde görüntüle",
+  "connectedAccountNumbered": "Hesap {n}"
 }

@@ -183,7 +183,7 @@ void main() {
     expect(find.descendant(of: header, matching: find.byType(GroupAvatar)), findsOneWidget);
     expect(find.descendant(of: header, matching: find.text('Ada, Bea')), findsOneWidget);
     // The composer names the group too; the line above it says which bot answers.
-    expect(find.text('Message Ada, Bea'), findsOneWidget);
+    expect(find.text('Ask Ada, Bea'), findsOneWidget);
     // A new topic or the topic list would belong to the lead bot alone and leave the group.
     expect(find.byKey(const Key('newChatButton')), findsNothing);
     // No computer panel beside a group chat, so no button to open one.

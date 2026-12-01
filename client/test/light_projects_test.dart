@@ -493,7 +493,6 @@ void main() {
       // A topic that already is a project's chat leads to the project.
       await tester.pumpWidget(_app(backend, '/bots/$botId/chat?c=t-site'));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('topicProject')), findsOneWidget);
       await tester.tap(find.byKey(const Key('chatMoreMenu')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('makeProject')), findsNothing);
@@ -502,7 +501,6 @@ void main() {
       // Any other topic can become one, named after the topic to start with.
       await tester.pumpWidget(_app(backend, '/bots/$botId/chat?c=t-game'));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('topicProject')), findsNothing);
       await tester.tap(find.byKey(const Key('chatMoreMenu')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('makeProject')));

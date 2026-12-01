@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -21,6 +22,8 @@ import 'app_browser_channel.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_flag.dart';
 import 'app_browser_linux.dart';
+import 'app_browser_menu.dart';
+import 'app_browser_prefs.dart';
 import 'app_browser_screen.dart';
 import 'app_browser_service.dart';
 
@@ -208,25 +211,6 @@ class _AppBrowserSettingsScreenState
           allowedKinds: kinds,
         ),
   );
-
-  Future<void> _clearData() async {
-    final l10n = context.l10n;
-    final ok = await showConfirm(
-      context: context,
-      title: l10n.appBrowserClearDataConfirm,
-      confirmLabel: l10n.appBrowserClearData,
-      confirmKey: const Key('appBrowserClearDataConfirm'),
-      destructive: true,
-    );
-    if (!ok || !mounted) return;
-    final done = await runGuarded(context, () async {
-      await ref.read(appBrowserProvider.notifier).clearData();
-      return true;
-    });
-    if (done == true && mounted) {
-      showSuccess(context, l10n.appBrowserClearDataDone);
-    }
-  }
 
   Future<void> _unpair(LocalDevice d) async {
     final l10n = context.l10n;
@@ -635,7 +619,7 @@ class _AppBrowserSettingsScreenState
             icon: LucideIcons.eraser,
             title: l10n.appBrowserClearData,
             subtitle: l10n.appBrowserClearDataHelp,
-            onTap: _clearData,
+            onTap: () => showGranularClearDataSheet(context, ref, source: 'settings'),
           ),
           GroupedTile(
             key: const Key('appBrowserUnpair'),
@@ -646,6 +630,283 @@ class _AppBrowserSettingsScreenState
           ),
         ],
       ),
+      const SizedBox(height: AppSpace.md),
+      ..._browserPreferencesSections(context),
+    ];
+  }
+
+  List<Widget> _browserPreferencesSections(BuildContext context) {
+    final prefs = ref.watch(appBrowserPrefsProvider);
+    final notifier = ref.read(appBrowserPrefsProvider.notifier);
+    final browser = ref.read(appBrowserProvider.notifier);
+
+    Future<void> apply(
+      String setting,
+      Future<void> Function() change, {
+      String scope = 'global',
+    }) async {
+      await change();
+      await browser.applyConfig();
+      Analytics.log('app_browser_setting_changed', {
+        'setting': setting,
+        'scope': scope,
+        'source': 'settings',
+        'system': ?appBrowserSystem,
+      });
+    }
+
+    String uaLabel(AppBrowserUaPreset p) => switch (p) {
+      AppBrowserUaPreset.automatic => 'Automatic (recommended)',
+      AppBrowserUaPreset.desktopSafari => 'Desktop Safari (macOS)',
+      AppBrowserUaPreset.desktopChrome => 'Desktop Chrome',
+      AppBrowserUaPreset.mobileSafari => 'Mobile Safari (iOS)',
+      AppBrowserUaPreset.mobileChrome => 'Mobile Chrome (Android)',
+      AppBrowserUaPreset.custom =>
+        prefs.customUserAgent.isEmpty ? 'Custom' : 'Custom (${prefs.customUserAgent})',
+    };
+
+    Future<void> pickUserAgent() async {
+      final picked = await showChoiceSheet<AppBrowserUaPreset>(
+        context,
+        title: 'User-Agent',
+        choices: [
+          for (final p in AppBrowserUaPreset.values)
+            Choice(value: p, label: uaLabel(p)),
+        ],
+        selected: prefs.userAgentPreset,
+      );
+      if (picked == null || !context.mounted) return;
+      if (picked.value == AppBrowserUaPreset.custom) {
+        final ctrl = TextEditingController(text: prefs.customUserAgent);
+        final custom = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Custom User-Agent'),
+            content: TextField(
+              controller: ctrl,
+              autofocus: true,
+              decoration: const InputDecoration(hintText: 'Mozilla/5.0 …'),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: const Text('Save')),
+            ],
+          ),
+        );
+        ctrl.dispose();
+        if (custom == null || !mounted) return;
+        await apply(
+          'user_agent',
+          () => notifier.update(
+            (p) => p.copyWith(
+              userAgentPreset: AppBrowserUaPreset.custom,
+              customUserAgent: custom.trim(),
+            ),
+          ),
+        );
+      } else {
+        await apply(
+          'user_agent',
+          () => notifier.update((p) => p.copyWith(userAgentPreset: picked.value)),
+        );
+      }
+    }
+
+    Future<void> pickZoom() async {
+      final picked = await showChoiceSheet<int>(
+        context,
+        title: 'Default Page Zoom',
+        choices: [for (final z in kAppBrowserZoomLevels) Choice(value: z, label: '$z%')],
+        selected: prefs.pageZoom,
+      );
+      if (picked == null || !mounted) return;
+      await apply('zoom', () => notifier.update((p) => p.copyWith(pageZoom: picked.value)));
+    }
+
+    Future<void> pickAppearance() async {
+      final picked = await showChoiceSheet<AppBrowserAppearance>(
+        context,
+        title: 'Page Appearance',
+        choices: const [
+          Choice(value: AppBrowserAppearance.followApp, label: 'Follow Casama'),
+          Choice(value: AppBrowserAppearance.light, label: 'Light'),
+          Choice(value: AppBrowserAppearance.dark, label: 'Dark'),
+        ],
+        selected: prefs.appearance,
+      );
+      if (picked == null || !mounted) return;
+      await apply('appearance', () => notifier.update((p) => p.copyWith(appearance: picked.value)));
+    }
+
+    Future<void> pickAutoplay() async {
+      final picked = await showChoiceSheet<AppBrowserAutoplayPolicy>(
+        context,
+        title: 'Media Autoplay',
+        choices: const [
+          Choice(value: AppBrowserAutoplayPolicy.requireTap, label: 'Require tap'),
+          Choice(value: AppBrowserAutoplayPolicy.allowMuted, label: 'Allow muted'),
+          Choice(value: AppBrowserAutoplayPolicy.allow, label: 'Allow'),
+        ],
+        selected: prefs.autoplayPolicy,
+      );
+      if (picked == null || !mounted) return;
+      await apply('autoplay', () => notifier.update((p) => p.copyWith(autoplayPolicy: picked.value)));
+    }
+
+    return [
+      const SectionHeader(title: 'Display & Identity'),
+      GroupedCard(
+        children: [
+          GroupedTile(
+            key: const Key('appBrowserPrefDesktop'),
+            icon: LucideIcons.monitor,
+            title: 'Request Desktop Site',
+            subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
+            trailing: Switch(
+              value: prefs.desktopMode,
+              onChanged: hapticOnChanged(
+                (v) => apply('desktop_mode', () => notifier.update((p) => p.copyWith(desktopMode: v))),
+              ),
+            ),
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefZoom'),
+            icon: LucideIcons.zoomIn,
+            title: 'Default Page Zoom',
+            subtitle: '${prefs.pageZoom}%',
+            onTap: pickZoom,
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefUa'),
+            icon: LucideIcons.fingerprint,
+            title: 'User-Agent',
+            subtitle: uaLabel(prefs.userAgentPreset),
+            onTap: pickUserAgent,
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefAppearance'),
+            icon: LucideIcons.contrast,
+            title: 'Page Appearance',
+            subtitle: switch (prefs.appearance) {
+              AppBrowserAppearance.followApp => 'Follow Casama',
+              AppBrowserAppearance.light => 'Light',
+              AppBrowserAppearance.dark => 'Dark',
+            },
+            onTap: pickAppearance,
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpace.md),
+      const SectionHeader(title: 'Privacy & Content'),
+      GroupedCard(
+        children: [
+          GroupedTile(
+            key: const Key('appBrowserPrefBlockExternal'),
+            icon: LucideIcons.shieldAlert,
+            title: 'Block External App Links',
+            subtitle: 'Stops sites from redirecting out of Casama into other apps',
+            trailing: Switch(
+              value: prefs.blockExternalApps,
+              onChanged: hapticOnChanged(
+                (v) => apply(
+                  'block_external_apps',
+                  () => notifier.update((p) => p.copyWith(blockExternalApps: v)),
+                ),
+              ),
+            ),
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefPopups'),
+            icon: LucideIcons.appWindow,
+            title: 'Block Pop-up Windows',
+            subtitle: prefs.popupPolicy == AppBrowserPopupPolicy.block
+                ? 'Pop-ups are blocked'
+                : 'Pop-ups open in the same tab',
+            trailing: Switch(
+              value: prefs.popupPolicy == AppBrowserPopupPolicy.block,
+              onChanged: hapticOnChanged(
+                (v) => apply(
+                  'popups',
+                  () => notifier.update(
+                    (p) => p.copyWith(
+                      popupPolicy: v ? AppBrowserPopupPolicy.block : AppBrowserPopupPolicy.sameTab,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefAutoplay'),
+            icon: LucideIcons.playCircle,
+            title: 'Media Autoplay',
+            subtitle: switch (prefs.autoplayPolicy) {
+              AppBrowserAutoplayPolicy.requireTap => 'Require tap',
+              AppBrowserAutoplayPolicy.allowMuted => 'Allow muted',
+              AppBrowserAutoplayPolicy.allow => 'Allow',
+            },
+            onTap: pickAutoplay,
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefJs'),
+            icon: LucideIcons.code,
+            title: 'JavaScript',
+            subtitle: 'Required for bots to read and interact with pages',
+            trailing: Switch(
+              value: prefs.javascriptEnabled,
+              onChanged: hapticOnChanged(
+                (v) => apply(
+                  'javascript',
+                  () => notifier.update((p) => p.copyWith(javascriptEnabled: v)),
+                ),
+              ),
+            ),
+          ),
+          GroupedTile(
+            key: const Key('appBrowserPrefThirdPartyCookies'),
+            icon: LucideIcons.cookie,
+            title: 'Block Third-Party Cookies',
+            subtitle: 'Limits cross-site tracking',
+            trailing: Switch(
+              value: prefs.blockThirdPartyCookies,
+              onChanged: hapticOnChanged(
+                (v) => apply(
+                  'third_party_cookies',
+                  () => notifier.update((p) => p.copyWith(blockThirdPartyCookies: v)),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      if (prefs.sites.isNotEmpty) ...[
+        const SizedBox(height: AppSpace.md),
+        const SectionHeader(title: 'Site Overrides'),
+        GroupedCard(
+          children: [
+            for (final entry in prefs.sites.entries)
+              GroupedTile(
+                icon: LucideIcons.globe,
+                title: entry.key,
+                subtitle: [
+                  if (entry.value.desktopMode != null)
+                    entry.value.desktopMode! ? 'Desktop Site' : 'Mobile Site',
+                  if (entry.value.pageZoom != null) 'Zoom ${entry.value.pageZoom}%',
+                  if (entry.value.userAgentPreset != null) entry.value.userAgentPreset!.name,
+                ].join(' · '),
+                trailing: IconButton(
+                  tooltip: 'Reset override',
+                  icon: const Icon(LucideIcons.x, size: 18),
+                  onPressed: () => apply(
+                    'desktop_mode',
+                    () => notifier.removeSite(entry.key),
+                    scope: 'site',
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
     ];
   }
 }

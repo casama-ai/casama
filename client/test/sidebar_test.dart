@@ -50,7 +50,9 @@ void main() {
     expect(find.byType(ChatScreen), findsOneWidget);
     expect(find.byTooltip('Back'), findsNothing);
 
-    await tester.tap(find.text('Ada').last);
+    await tester.tap(find.byKey(const Key('chatMoreMenu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bot profile'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Back'), findsOneWidget);
 

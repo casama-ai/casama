@@ -37,11 +37,12 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
 
-      final sendCenter = tester.getCenter(find.byTooltip('Send')).dy;
-      expect((tester.getCenter(find.text('Say something')).dy - sendCenter).abs(), lessThan(1));
+      final actionCenter = tester.getCenter(find.byKey(const Key('dictateButton'))).dy;
+      expect((tester.getCenter(find.text('Say something')).dy - actionCenter).abs(), lessThan(1));
 
       controller.text = 'Hello';
-      await tester.pump();
+      await tester.pumpAndSettle();
+      final sendCenter = tester.getCenter(find.byTooltip('Send')).dy;
       expect((tester.getCenter(find.text('Hello')).dy - sendCenter).abs(), lessThan(1));
     });
   }

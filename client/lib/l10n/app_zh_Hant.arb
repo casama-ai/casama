@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "問問 {name}",
   "mentionTip": "輸入 @ 提及另一個機器人或應用程式",
   "topicsSheetTitle": "主題",
-  "workingEllipsis": "處理中…"
+  "workingEllipsis": "處理中…",
+  "identityConfirmBody": "這是一項敏感操作，因此 Casama 會先向你確認。僅在你本人發起此操作時繼續。如果想改為輸入 PIN 碼，請在「應用程式鎖定」中設定。",
+  "identityConfirmTakeControlBody": "你即將控制這台電腦，包括其中已登入的網站與檔案。僅在你確認要這樣做時繼續。如果想改為輸入 PIN 碼，請在「應用程式鎖定」中設定。",
+  "identityConfirmContinue": "繼續",
+  "identityCheckTimedOut": "未執行任何操作：驗證已逾時。",
+  "updateCheckChecking": "正在檢查更新…",
+  "updateCheckUpToDate": "Casama 已是最新版本（{version}）。",
+  "updateCheckFailed": "無法檢查更新。請檢查網路連線後再試一次。",
+  "cardProductsView": "查看",
+  "cardProductsViewAt": "在 {store} 查看",
+  "connectedAccountNumbered": "帳號 {n}"
 }

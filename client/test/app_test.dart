@@ -389,7 +389,8 @@ void main() {
         )
         ..add(ev(9, 'run.completed', {'final_message_id': 'a1'}));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('sendButton')), findsOneWidget);
+      expect(find.byKey(const Key('stopButton')), findsNothing);
+      expect(find.byKey(const Key('dictateButton')), findsOneWidget);
     },
   );
 

@@ -30889,41 +30889,42 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'Đây là thao tác nhạy cảm nên Casama xác nhận với bạn trước. Chỉ tiếp tục nếu chính bạn đã bắt đầu thao tác này. Để được hỏi mã PIN tại đây, hãy đặt mã PIN trong Khóa ứng dụng.';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'Bạn sắp điều khiển máy tính này, bao gồm các trang web đã đăng nhập và tệp tin trên đó. Chỉ tiếp tục nếu bạn thực sự muốn vậy. Để được hỏi mã PIN tại đây, hãy đặt mã PIN trong Khóa ứng dụng.';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => 'Tiếp tục';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut =>
+      'Không có gì được thực hiện: quá thời gian xác minh.';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'Đang kiểm tra cập nhật…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casama đã là phiên bản mới nhất ($version).';
   }
 
   @override
   String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+      'Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối và thử lại.';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => 'Xem';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return 'Xem tại $store';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'Tài khoản $n';
   }
 
   @override

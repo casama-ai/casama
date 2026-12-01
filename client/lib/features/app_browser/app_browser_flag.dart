@@ -3,14 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-/// The in-app browser's build switch (docs/PHONE-BROWSER-PLAN.md §8.7, PROTOCOL.md §4). On by
-/// default in every release and profile build, a plain `flutter build` or `flutter run --release`
-/// included (D-633); the package scripts pass `--dart-define=CASAMA_APP_BROWSER=false` only when
-/// `scripts/app-browser-switch.sh off` took the native half out. Debug runs and tests stay off
-/// unless they pass the define (tests override [appBrowserBuildProvider]).
+/// The in-app browser's build switch (docs/PHONE-BROWSER-PLAN.md §8.7, PROTOCOL.md §4). Always on
+/// by default across debug, profile, and release builds (D-633); the package scripts pass
+/// `--dart-define=CASAMA_APP_BROWSER=false` only when `scripts/app-browser-switch.sh off` took the
+/// native half out (tests override [appBrowserBuildProvider]).
 const kAppBrowser = bool.fromEnvironment(
   'CASAMA_APP_BROWSER',
-  defaultValue: kReleaseMode || kProfileMode,
+  defaultValue: true,
 );
 
 /// Whether the phone browser's code is in this build at all. Every entry point checks this first,

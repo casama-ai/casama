@@ -116,6 +116,9 @@ abstract interface class AppBrowserNativeEvents {
 
   /// Phone: user tapped a local reminder or background status notification.
   void reminderOpened({required String source, required String link}) {}
+
+  /// Native intercepted a custom-scheme external app link (e.g. `fb://`, `itms-apps://`).
+  void externalLinkBlocked({required String url, required String scheme}) {}
 }
 
 /// The `casama/app_browser` method channel (PROTOCOL.md §3): one web area per app, created on
@@ -133,8 +136,8 @@ abstract interface class AppBrowserChannel {
   /// Android only: a real tap at [x],[y] (CSS px in the viewport).
   Future<void> tap(double x, double y);
 
-  /// Android only: whether the page may open the soft keyboard. Shut while a bot drives the page,
-  /// open once the person has it (Take Over, "Your turn"); a real touch opens it natively too.
+  /// Android and iOS: whether the page may open the soft keyboard. Shut while a bot drives the
+  /// page, open once the person has it (Take Over, "Your turn"); a real touch opens it natively.
   Future<void> keyboard({required bool allowed});
 
   /// A JPEG of the web area, base64; null when there is none yet.
@@ -176,8 +179,12 @@ abstract interface class AppBrowserChannel {
   /// into, or puts it back.
   Future<void> pageWindow({required bool open, String? title});
 
-  /// Clears cookies and site data: one [host], or everything.
-  Future<void> clearData({String? host});
+  /// Applies browser preferences (desktopMode, userAgent, pageZoom, blockExternalApps,
+  /// popupPolicy, autoplay, appearance, javascriptEnabled, blockThirdPartyCookies).
+  Future<void> setConfig(Map<String, Object?> config) async {}
+
+  /// Clears browser data: one [host] or everything, scoped to [scopes] (`cache`, `cookies`, `storage`).
+  Future<void> clearData({String? host, List<String>? scopes});
 
   /// Destroys the web view and its context. When [wipeData] is true (Linux sign-out, §4.1),
   /// deletes the separate data and cache folders after WebKit's helper processes stop.
@@ -367,7 +374,19 @@ class MethodAppBrowserChannel implements AppBrowserChannel {
       _call('pageWindow', {'open': open, 'title': title});
 
   @override
-  Future<void> clearData({String? host}) => _call('clearData', {'host': host});
+  Future<void> setConfig(Map<String, Object?> config) async {
+    try {
+      await _call('setConfig', config);
+    } on MissingPluginException {
+      // Older native side or test without setConfig.
+    }
+  }
+
+  @override
+  Future<void> clearData({String? host, List<String>? scopes}) => _call(
+    'clearData',
+    {'host': host, 'scopes': ?scopes},
+  );
 
   @override
   Future<void> dispose({bool wipeData = false}) =>
@@ -556,6 +575,8 @@ class MethodAppBrowserChannel implements AppBrowserChannel {
         );
       case 'reminderOpened':
         h.reminderOpened(source: s('source'), link: s('link'));
+      case 'externalLinkBlocked':
+        h.externalLinkBlocked(url: s('url'), scheme: s('scheme'));
       default:
         throw MissingPluginException(
           'casama/app_browser has no ${call.method}',

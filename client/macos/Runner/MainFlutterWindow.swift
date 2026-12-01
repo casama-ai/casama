@@ -910,8 +910,11 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       dialog = nil
       done?(args["accept"] as? Bool ?? false, args["text"] as? String)
       result(nil)
+    case "setConfig":
+      applyConfig(args)
+      result(nil)
     case "clearData":
-      clearData(args["host"] as? String) { result(nil) }
+      clearData(args["host"] as? String, scopes: args["scopes"] as? [String]) { result(nil) }
     case "dispose":
       dispose()
       result(nil)
@@ -1041,7 +1044,38 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     }
   }
 
-  // MARK: Navigation
+  // MARK: Navigation & Config
+
+  private var cfgDesktopMode = false
+  private var cfgUserAgent: String? = nil
+  private var cfgPageZoom: CGFloat = 1.0
+  private var cfgBlockExternalApps = true
+  private var cfgBlockPopups = false
+  private var cfgJavascriptEnabled = true
+  private var cfgAppearance = "followApp"
+
+  private func applyConfig(_ args: [String: Any]) {
+    if let d = args["desktopMode"] as? Bool { cfgDesktopMode = d }
+    if args.keys.contains("userAgent") {
+      let ua = args["userAgent"] as? String
+      cfgUserAgent = (ua?.isEmpty ?? true) ? nil : ua
+    }
+    if let z = (args["pageZoom"] as? NSNumber)?.doubleValue {
+      cfgPageZoom = CGFloat(max(0.5, min(2.0, z)))
+    }
+    if let b = args["blockExternalApps"] as? Bool { cfgBlockExternalApps = b }
+    if let p = args["popupPolicy"] as? String { cfgBlockPopups = (p == "block") }
+    if let j = args["javascriptEnabled"] as? Bool { cfgJavascriptEnabled = j }
+    if let a = args["appearance"] as? String { cfgAppearance = a }
+    guard let w = web else { return }
+    if w.pageZoom != cfgPageZoom { w.pageZoom = cfgPageZoom }
+    switch cfgAppearance {
+    case "light": w.appearance = NSAppearance(named: .aqua)
+    case "dark": w.appearance = NSAppearance(named: .darkAqua)
+    default: w.appearance = nil
+    }
+    if let ua = cfgUserAgent, w.customUserAgent != ua { w.customUserAgent = ua }
+  }
 
   private var approved = Set<String>()
 
@@ -1050,23 +1084,36 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     channel.invokeMethod(method, arguments: args) { answer in done((answer as? Bool) == true) }
   }
 
-  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-    guard action.targetFrame?.isMainFrame ?? true, let url = action.request.url else { return decisionHandler(.allow) }
+  func webView(
+    _ webView: WKWebView,
+    decidePolicyFor action: WKNavigationAction,
+    preferences: WKWebpagePreferences,
+    decisionHandler: @escaping (WKNavigationActionPolicy, WKWebpagePreferences) -> Void
+  ) {
+    preferences.allowsContentJavaScript = cfgJavascriptEnabled
+    guard action.targetFrame?.isMainFrame ?? true, let url = action.request.url else {
+      return decisionHandler(.allow, preferences)
+    }
     let raw = url.absoluteString
-    // A phone-narrow window gets sites' phone layouts: desktop layouts (Lazada, Shopee) have a
-    // minimum width and spill off the side of a 540-point browser. Wider windows stay desktop.
+    let scheme = (url.scheme ?? "").lowercased()
+    if cfgBlockExternalApps && !scheme.isEmpty && !["http", "https", "about", "data", "blob", "javascript"].contains(scheme) {
+      channel?.invokeMethod("externalLinkBlocked", arguments: ["url": raw, "scheme": scheme])
+      return decisionHandler(.cancel, preferences)
+    }
     let narrow = webView.bounds.width > 0 && webView.bounds.width < 600
-    let agent: String? = narrow ? AppBrowser.phoneUserAgent : nil
+    let agent: String? = cfgUserAgent ?? (cfgDesktopMode ? nil : (narrow ? AppBrowser.phoneUserAgent : nil))
     if webView.customUserAgent != agent { webView.customUserAgent = agent }
-    if raw == "about:blank" || approved.remove(raw) != nil { return decisionHandler(.allow) }
+    if raw == "about:blank" || approved.remove(raw) != nil {
+      return decisionHandler(.allow, preferences)
+    }
     let user = action.navigationType == .linkActivated || action.navigationType == .formSubmitted
     ask("navigate", ["url": raw, "redirect": action.navigationType == .other, "user": user]) { ok in
-      decisionHandler(ok ? .allow : .cancel)
+      decisionHandler(ok ? .allow : .cancel, preferences)
     }
   }
 
   func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-    if action.targetFrame == nil { webView.load(action.request) }
+    if !cfgBlockPopups && action.targetFrame == nil { webView.load(action.request) }
     return nil
   }
 
@@ -1123,10 +1170,31 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   // MARK: Data
 
-  private func clearData(_ host: String?, _ done: @escaping () -> Void) {
+  private func clearData(_ host: String?, scopes: [String]? = nil, _ done: @escaping () -> Void) {
     guard #available(macOS 14.0, *) else { return done() }
     let store = WKWebsiteDataStore(forIdentifier: AppBrowser.store)
-    let types = WKWebsiteDataStore.allWebsiteDataTypes()
+    let types: Set<String>
+    if let scopes = scopes, !scopes.isEmpty {
+      var selected = Set<String>()
+      if scopes.contains("cache") {
+        selected.insert(WKWebsiteDataTypeDiskCache)
+        selected.insert(WKWebsiteDataTypeMemoryCache)
+        selected.insert(WKWebsiteDataTypeOfflineWebApplicationCache)
+      }
+      if scopes.contains("cookies") {
+        selected.insert(WKWebsiteDataTypeCookies)
+      }
+      if scopes.contains("storage") {
+        selected.insert(WKWebsiteDataTypeLocalStorage)
+        selected.insert(WKWebsiteDataTypeSessionStorage)
+        selected.insert(WKWebsiteDataTypeIndexedDBDatabases)
+        selected.insert(WKWebsiteDataTypeWebSQLDatabases)
+        selected.insert(WKWebsiteDataTypeServiceWorkerRegistrations)
+      }
+      types = selected.isEmpty ? WKWebsiteDataStore.allWebsiteDataTypes() : selected
+    } else {
+      types = WKWebsiteDataStore.allWebsiteDataTypes()
+    }
     guard let host = host else {
       return store.removeData(ofTypes: types, modifiedSince: .distantPast, completionHandler: done)
     }

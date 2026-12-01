@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart' show DioException, RequestOptions, Response;
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -632,6 +633,44 @@ void main() {
     field.onChanged!('');
     final downs = live.connection.sent.where((f) => f[0] == NekoInput.opKeyDown).map((f) => (f[5] << 8) | f[6]).toList();
     expect(downs, [0x68, 0x69, 0xff0d, 0xff08]);
+  });
+
+  testWidgets('live view: two-finger pinch-zoom does not drag or click on the remote screen', (tester) async {
+    await setSize(tester, const Size(900, 900));
+    final backend = FakeBackend();
+    final live = FakeLiveConnector();
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('takeControl')));
+    await tester.pump();
+    await tester.pump();
+
+    final rect = tester.getRect(find.byKey(const Key('liveSurface')));
+    live.connection.sent.clear();
+
+    // Two fingers down, pinch apart, lift both: must never send mouse down/up to the VM.
+    final f1 = await tester.startGesture(rect.center - const Offset(20, 0), kind: PointerDeviceKind.touch);
+    final f2 = await tester.startGesture(rect.center + const Offset(20, 0), kind: PointerDeviceKind.touch);
+    await tester.pump(const Duration(milliseconds: 20));
+    await f1.moveBy(const Offset(-40, 0));
+    await f2.moveBy(const Offset(40, 0));
+    await tester.pump(const Duration(milliseconds: 120));
+    await f1.up();
+    await f2.up();
+    await tester.pump();
+
+    final pinchButtons = live.connection.sent.where((f) => f[0] == NekoInput.opButtonDown || f[0] == NekoInput.opButtonUp);
+    expect(pinchButtons, isEmpty);
+
+    // A quick single-finger tap afterwards still clicks cleanly.
+    final tap = await tester.startGesture(rect.center, kind: PointerDeviceKind.touch);
+    await tester.pump(const Duration(milliseconds: 20));
+    await tap.up();
+    await tester.pump();
+
+    final tapOps = live.connection.sent.map((f) => f[0]).toList();
+    expect(tapOps, containsAllInOrder([NekoInput.opButtonDown, NekoInput.opButtonUp]));
   });
 }
 

@@ -30919,41 +30919,42 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'Ini adalah tindakan sensitif, jadi Casama memastikan terlebih dahulu kepada Anda. Lanjutkan hanya jika Anda yang memulainya. Agar diminta PIN di sini, atur PIN di Kunci aplikasi.';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'Anda akan mengendalikan komputer ini, termasuk situs yang sudah masuk dan file di dalamnya. Lanjutkan hanya jika memang itu tujuan Anda. Agar diminta PIN di sini, atur PIN di Kunci aplikasi.';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => 'Lanjutkan';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut =>
+      'Tidak ada yang dilakukan: waktu pemeriksaan habis.';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'Memeriksa pembaruan…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casama sudah versi terbaru ($version).';
   }
 
   @override
   String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+      'Tidak dapat memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => 'Lihat';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return 'Lihat di $store';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'Akun $n';
   }
 
   @override

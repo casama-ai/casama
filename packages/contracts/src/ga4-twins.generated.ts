@@ -258,6 +258,26 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "app_browser_keep_going_setting": [
     "on"
   ],
+  "app_browser_setting_changed": [
+    "setting",
+    "scope",
+    "source",
+    "system"
+  ],
+  "app_browser_data_cleared": [
+    "scope",
+    "kinds",
+    "source",
+    "system"
+  ],
+  "app_browser_external_link_blocked": [
+    "action",
+    "system"
+  ],
+  "app_browser_menu_action": [
+    "action",
+    "system"
+  ],
   "chat_header_action": [
     "action",
     "placement"

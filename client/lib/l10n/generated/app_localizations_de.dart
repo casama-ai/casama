@@ -31005,41 +31005,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'Dies ist eine sensible Aktion, daher fragt Casama zuerst bei dir nach. Fahre nur fort, wenn du sie gestartet hast. Wenn stattdessen eine PIN abgefragt werden soll, richte eine unter App-Sperre ein.';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'Du bist dabei, diesen Computer einschließlich seiner angemeldeten Websites und Dateien zu steuern. Fahre nur fort, wenn du das beabsichtigt hast. Wenn stattdessen eine PIN abgefragt werden soll, richte eine unter App-Sperre ein.';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => 'Weiter';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut =>
+      'Es wurde nichts ausgeführt: Die Prüfung ist abgelaufen.';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'Suche nach Updates…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casama ist auf dem neuesten Stand ($version).';
   }
 
   @override
   String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+      'Nach Updates konnte nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => 'Ansehen';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return 'Bei $store ansehen';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'Konto $n';
   }
 
   @override

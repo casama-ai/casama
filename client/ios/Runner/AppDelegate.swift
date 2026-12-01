@@ -1401,6 +1401,12 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   private var holder: UIView? { holders.last?.view }
   private var dialog: ((Bool, String?) -> Void)?
   private var bgTaskId: UIBackgroundTaskIdentifier = .invalid
+  /// Whether the web view may open the iOS soft keyboard (PROTOCOL.md §3 `keyboard`). Shut while
+  /// a bot drives the page or the page is parked behind the app, so `callAsyncJavaScript` focus /
+  /// page autofocus never pops the keyboard + web-form bar over chat; a real finger opens it.
+  private var keyboardAllowed = false
+  private var parked = false
+  private var keyboardObserver: NSObjectProtocol?
 
   func onReminderOpened(link: String, source: String) {
     DispatchQueue.main.async { [weak self] in
@@ -1424,6 +1430,35 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     channel.setMethodCallHandler { [weak self] call, result in self?.handle(call, result) }
     self.channel = channel
     registrar.register(self, withId: "casama/app_browser_view")
+    if keyboardObserver == nil {
+      keyboardObserver = NotificationCenter.default.addObserver(
+        forName: UIResponder.keyboardWillShowNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] _ in
+        self?.suppressWebKeyboardIfNeeded()
+      }
+    }
+  }
+
+  private func setKeyboard(_ allowed: Bool) {
+    keyboardAllowed = allowed
+    if !allowed { suppressWebKeyboardIfNeeded() }
+  }
+
+  private func suppressWebKeyboardIfNeeded() {
+    guard (!keyboardAllowed || parked), let w = web else { return }
+    if Self.hasFirstResponder(in: w) {
+      w.endEditing(true)
+    }
+  }
+
+  private static func hasFirstResponder(in view: UIView) -> Bool {
+    if view.isFirstResponder { return true }
+    for sub in view.subviews {
+      if hasFirstResponder(in: sub) { return true }
+    }
+    return false
   }
 
   private var unsupported: String? {
@@ -1446,6 +1481,9 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       result(nil)
     case "command":
       command(args["json"] as? String ?? "{}", timeoutMs: args["timeout_ms"] as? Int ?? 30_000, result)
+    case "keyboard":
+      setKeyboard(args["allowed"] as? Bool ?? false)
+      result(nil)
     case "screenshot":
       guard let w = web else { return result(FlutterError(code: "no_page", message: "No page is open", details: nil)) }
       if w.window == nil { park(w) }
@@ -1476,8 +1514,11 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       dialog = nil
       done?(args["accept"] as? Bool ?? false, args["text"] as? String)
       result(nil)
+    case "setConfig":
+      applyConfig(args)
+      result(nil)
     case "clearData":
-      clearData(args["host"] as? String) { result(nil) }
+      clearData(args["host"] as? String, scopes: args["scopes"] as? [String]) { result(nil) }
     case "dispose":
       dispose()
       result(nil)
@@ -1563,6 +1604,9 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   /// With no screen showing it, the page waits behind the app's own view at full size. A web view
   /// outside a window has no size, lays pages out at 0 x 0 and can't be pictured for the chat card.
   private func park(_ w: WKWebView) {
+    parked = true
+    if Self.hasFirstResponder(in: w) { w.endEditing(true) }
+    w.isUserInteractionEnabled = false
     let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
     let windows = scenes.flatMap { $0.windows }
     guard let window = windows.first(where: { $0.isKeyWindow }) ?? windows.first else { return }
@@ -1591,9 +1635,15 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
 
-  fileprivate func fingerDown() { channel?.invokeMethod("userTouched", arguments: nil) }
+  fileprivate func fingerDown() {
+    // A real finger is the person taking over: the keyboard may open for what they tap.
+    keyboardAllowed = true
+    channel?.invokeMethod("userTouched", arguments: nil)
+  }
 
   private func put(_ w: UIView, into holder: UIView) {
+    parked = false
+    w.isUserInteractionEnabled = true
     w.removeFromSuperview()
     w.frame = holder.bounds
     w.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -1628,7 +1678,44 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     }
   }
 
-  // MARK: Navigation
+  // MARK: Navigation & Config
+
+  private var cfgDesktopMode = false
+  private var cfgUserAgent: String? = nil
+  private var cfgPageZoom: CGFloat = 1.0
+  private var cfgBlockExternalApps = true
+  private var cfgBlockPopups = false
+  private var cfgJavascriptEnabled = true
+  private var cfgAppearance = "followApp"
+
+  private func applyConfig(_ args: [String: Any]) {
+    if let d = args["desktopMode"] as? Bool { cfgDesktopMode = d }
+    if args.keys.contains("userAgent") {
+      let ua = args["userAgent"] as? String
+      cfgUserAgent = (ua?.isEmpty ?? true) ? nil : ua
+    }
+    if let z = (args["pageZoom"] as? NSNumber)?.doubleValue {
+      cfgPageZoom = CGFloat(max(0.5, min(2.0, z)))
+    }
+    if let b = args["blockExternalApps"] as? Bool { cfgBlockExternalApps = b }
+    if let p = args["popupPolicy"] as? String { cfgBlockPopups = (p == "block") }
+    if let j = args["javascriptEnabled"] as? Bool { cfgJavascriptEnabled = j }
+    if let a = args["appearance"] as? String { cfgAppearance = a }
+    guard let w = web else { return }
+    applyConfigToWebView(w)
+  }
+
+  private func applyConfigToWebView(_ w: WKWebView) {
+    if w.customUserAgent != cfgUserAgent { w.customUserAgent = cfgUserAgent }
+    if #available(iOS 14.0, *) {
+      if w.pageZoom != cfgPageZoom { w.pageZoom = cfgPageZoom }
+    }
+    switch cfgAppearance {
+    case "light": w.overrideUserInterfaceStyle = .light
+    case "dark": w.overrideUserInterfaceStyle = .dark
+    default: w.overrideUserInterfaceStyle = .unspecified
+    }
+  }
 
   /// Addresses Dart already allowed, each good for one load.
   private var approved = Set<String>()
@@ -1638,20 +1725,38 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     channel.invokeMethod(method, arguments: args) { answer in done((answer as? Bool) == true) }
   }
 
-  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+  func webView(
+    _ webView: WKWebView,
+    decidePolicyFor action: WKNavigationAction,
+    preferences: WKWebpagePreferences,
+    decisionHandler: @escaping (WKNavigationActionPolicy, WKWebpagePreferences) -> Void
+  ) {
+    preferences.preferredContentMode = cfgDesktopMode ? .desktop : .recommended
+    if #available(iOS 14.0, *) {
+      preferences.allowsContentJavaScript = cfgJavascriptEnabled
+    }
     // Frames inside a page follow the page; only the page's own address is decided.
-    guard action.targetFrame?.isMainFrame ?? true, let url = action.request.url else { return decisionHandler(.allow) }
+    guard action.targetFrame?.isMainFrame ?? true, let url = action.request.url else {
+      return decisionHandler(.allow, preferences)
+    }
     let raw = url.absoluteString
-    if raw == "about:blank" || approved.remove(raw) != nil { return decisionHandler(.allow) }
+    let scheme = (url.scheme ?? "").lowercased()
+    if cfgBlockExternalApps && !scheme.isEmpty && !["http", "https", "about", "data", "blob", "javascript"].contains(scheme) {
+      channel?.invokeMethod("externalLinkBlocked", arguments: ["url": raw, "scheme": scheme])
+      return decisionHandler(.cancel, preferences)
+    }
+    if raw == "about:blank" || approved.remove(raw) != nil {
+      return decisionHandler(.allow, preferences)
+    }
     let user = action.navigationType == .linkActivated || action.navigationType == .formSubmitted
     ask("navigate", ["url": raw, "redirect": action.navigationType == .other, "user": user]) { ok in
-      decisionHandler(ok ? .allow : .cancel)
+      decisionHandler(ok ? .allow : .cancel, preferences)
     }
   }
 
-  /// A link that wants a new window loads in this one: there is one page.
+  /// A link that wants a new window loads in this one unless pop-ups are blocked.
   func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-    if action.targetFrame == nil { webView.load(action.request) }
+    if !cfgBlockPopups && action.targetFrame == nil { webView.load(action.request) }
     return nil
   }
 
@@ -1709,10 +1814,31 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   // MARK: Data
 
-  private func clearData(_ host: String?, _ done: @escaping () -> Void) {
+  private func clearData(_ host: String?, scopes: [String]? = nil, _ done: @escaping () -> Void) {
     guard #available(iOS 17.0, *) else { return done() }
     let store = WKWebsiteDataStore(forIdentifier: AppBrowser.store)
-    let types = WKWebsiteDataStore.allWebsiteDataTypes()
+    let types: Set<String>
+    if let scopes = scopes, !scopes.isEmpty {
+      var selected = Set<String>()
+      if scopes.contains("cache") {
+        selected.insert(WKWebsiteDataTypeDiskCache)
+        selected.insert(WKWebsiteDataTypeMemoryCache)
+        selected.insert(WKWebsiteDataTypeOfflineWebApplicationCache)
+      }
+      if scopes.contains("cookies") {
+        selected.insert(WKWebsiteDataTypeCookies)
+      }
+      if scopes.contains("storage") {
+        selected.insert(WKWebsiteDataTypeLocalStorage)
+        selected.insert(WKWebsiteDataTypeSessionStorage)
+        selected.insert(WKWebsiteDataTypeIndexedDBDatabases)
+        selected.insert(WKWebsiteDataTypeWebSQLDatabases)
+        selected.insert(WKWebsiteDataTypeServiceWorkerRegistrations)
+      }
+      types = selected.isEmpty ? WKWebsiteDataStore.allWebsiteDataTypes() : selected
+    } else {
+      types = WKWebsiteDataStore.allWebsiteDataTypes()
+    }
     guard let host = host else {
       return store.removeData(ofTypes: types, modifiedSince: .distantPast, completionHandler: done)
     }
@@ -1726,6 +1852,8 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     dialog?(false, nil)
     dialog = nil
     approved.removeAll()
+    keyboardAllowed = false
+    parked = false
     web?.stopLoading()
     web?.removeFromSuperview()
     addressWatch = []

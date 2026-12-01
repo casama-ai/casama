@@ -388,8 +388,8 @@ void main() {
       await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId)));
       await tester.pumpAndSettle();
 
-      // 0 apps attached -> plain "Message Ada" placeholder.
-      expect(find.text('Message Ada'), findsOneWidget);
+      // Calm UI placeholder: "Ask Ada" (no "@ to mention an app" clutter in the hint).
+      expect(find.text('Ask Ada'), findsOneWidget);
       expect(find.textContaining('@ to mention an app'), findsNothing);
 
       // Attach an app and re-pump a fresh chat screen.
@@ -406,7 +406,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Message Ada · @ to mention an app'), findsOneWidget);
+      expect(find.text('Ask Ada'), findsOneWidget);
 
       // Type "@St", pick Stripe, type the rest, and send.
       final composer = find.byKey(const Key('messageInput'));

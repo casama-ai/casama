@@ -101,7 +101,6 @@ class ShellHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
     final routeCanPop = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
     final shell = ShellLayout.maybeOf(context);
     // No rail or sidebar to leave by: the page needs its own way back. Inside a pane the width
@@ -118,20 +117,7 @@ class ShellHeader extends StatelessWidget implements PreferredSizeWidget {
         ShowHide(
           child: subtitle == null || subtitle!.isEmpty
               ? null
-              : AnimatedSwitcher(
-                  duration: AppMotion.of(context, AppMotion.fast),
-                  child: _maybeShimmer(
-                    subtitleShimmer,
-                    scheme.onSurface,
-                    Text(
-                      subtitle!,
-                      key: ValueKey(subtitle),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w500, height: 1.25),
-                    ),
-                  ),
-                ),
+              : _SubtitleSwitcher(subtitle: subtitle!, shimmer: subtitleShimmer),
         ),
       ],
     );
@@ -341,4 +327,46 @@ class _HeaderGroupScope extends InheritedWidget {
   bool updateShouldNotify(_HeaderGroupScope oldWidget) => false;
 }
 
-Widget _maybeShimmer(bool on, Color color, Text text) => on ? Shimmer(key: text.key, color: color, band: 0.35, duration: const Duration(milliseconds: 1100), child: text) : text;
+class _SubtitleSwitcher extends StatefulWidget {
+  const _SubtitleSwitcher({required this.subtitle, required this.shimmer});
+
+  final String subtitle;
+  final bool shimmer;
+
+  @override
+  State<_SubtitleSwitcher> createState() => _SubtitleSwitcherState();
+}
+
+class _SubtitleSwitcherState extends State<_SubtitleSwitcher> {
+  // Strictly monotonic so a quick A -> B -> A change inside the 180 ms fade never
+  // puts two children with the same ValueKey into AnimatedSwitcher's Stack.
+  int _generation = 0;
+
+  @override
+  void didUpdateWidget(covariant _SubtitleSwitcher oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.subtitle != widget.subtitle || oldWidget.shimmer != widget.shimmer) {
+      _generation++;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final text = Text(
+      widget.subtitle,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w500, height: 1.25),
+    );
+    return AnimatedSwitcher(
+      duration: AppMotion.of(context, AppMotion.fast),
+      child: KeyedSubtree(
+        key: ValueKey(_generation),
+        child: widget.shimmer
+            ? Shimmer(color: scheme.onSurface, band: 0.35, duration: const Duration(milliseconds: 1100), child: text)
+            : text,
+      ),
+    );
+  }
+}

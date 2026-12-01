@@ -2087,6 +2087,22 @@ class _TakeoverPromptState extends ConsumerState<TakeoverPrompt> {
         icon: done ? LucideIcons.circleCheck : LucideIcons.circleMinus,
       );
     }
+    final takeovers = ref.watch(takeoversProvider).value;
+    final activeTakeover = entry.takeoverId == null
+        ? null
+        : takeovers?.where((t) => t.id == entry.takeoverId).firstOrNull;
+    if (activeTakeover?.status == TakeoverRequestStatusEnum.taken) {
+      return InkWell(
+        key: const Key('chatTakeover'),
+        onTap: widget.onOpen,
+        borderRadius: BorderRadius.circular(12),
+        child: _Folded(
+          text: '${l10n.youAreInControl} · ${entry.reason}',
+          color: colors.info,
+          icon: LucideIcons.monitorPlay,
+        ),
+      );
+    }
     final canShare = host != null && entry.takeoverId != null;
     final reason = Text(
       entry.reason,

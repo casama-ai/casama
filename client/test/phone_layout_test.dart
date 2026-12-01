@@ -129,6 +129,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final container = ProviderContainer(retry: (_, _) => null, overrides: [backendProvider.overrideWithValue(FakeBackend()), localCacheProvider.overrideWithValue(const NoCache())]);
+    addTearDown(container.dispose);
     final router = container.read(routerProvider);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -144,8 +145,10 @@ void main() {
 
     router.go('/bots/$botId/chat');
     await settle();
-    // The bot's name in the chat header opens its profile.
-    await tester.tap(find.text('Ada').first);
+    // Calm UI §5: Bot profile opens from the chat overflow menu.
+    await tester.tap(find.byKey(const Key('chatMoreMenu')));
+    await settle();
+    await tester.tap(find.text('Bot profile'));
     await settle();
     expect(find.text('Bot profile'), findsOneWidget);
     await tester.tap(find.byTooltip('Back').first);
@@ -153,7 +156,6 @@ void main() {
     expect(find.text('Bot profile'), findsNothing);
     expect(find.byKey(const Key('messageInput')).hitTestable(), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
-    container.dispose();
     await tester.pump(const Duration(minutes: 1));
   });
 }

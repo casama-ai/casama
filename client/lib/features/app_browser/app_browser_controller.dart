@@ -18,6 +18,7 @@ import 'app_browser_background.dart';
 import 'app_browser_channel.dart';
 import 'app_browser_flag.dart';
 import 'app_browser_overlay_guard.dart';
+import 'app_browser_prefs.dart';
 import 'app_browser_service.dart';
 import 'app_browser_sites.dart';
 import 'app_browser_socket.dart';
@@ -556,7 +557,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     if (state.phase == AppBrowserPhase.working) cursor.keepAlive();
     switch (call.action) {
       case 'open':
-        return _open('${a['url'] ?? ''}', call);
+        return _open('${a['url'] ?? ''}', call, desktop: a['desktop'] == true);
       case 'switch_tab':
         final url = a['url'] as String?;
         if (url != null && url.isNotEmpty) return _open(url, call);
@@ -693,10 +694,24 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     }
   }
 
-  Future<Map<String, Object?>> _open(String url, AppBrowserCall call) async {
+  Future<Map<String, Object?>> _open(
+    String url,
+    AppBrowserCall call, {
+    bool desktop = false,
+  }) async {
     final gate = await _gateForBot(url, call);
     if (gate != null) return gate;
     _pageLost = false;
+    final host = appBrowserHostOf(url);
+    if (desktop) {
+      Analytics.log('app_browser_setting_changed', {
+        'setting': 'desktop_mode',
+        'scope': 'site',
+        'source': 'bot',
+        'system': ?appBrowserSystem,
+      });
+    }
+    await applyConfig(host: host, forceDesktop: desktop ? true : null);
     final nav = _nav = Completer<_Nav>();
     _set(state.copyWith(url: url, loading: true));
     await _channel.load(url);
@@ -1098,14 +1113,29 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         is! AppSiteAllowed) {
       return false;
     }
+    await applyConfig(host: appBrowserHostOf(url));
     _set(state.copyWith(url: url, loading: true));
     await _channel.load(url);
     return true;
   }
 
+  /// Pushes the effective browser preferences (global + per-host) to native.
+  Future<void> applyConfig({String? host, bool? forceDesktop}) async {
+    final prefs = ref.read(appBrowserPrefsProvider);
+    final effectiveHost = host ?? appBrowserHostOf(state.url);
+    await _channel.setConfig(
+      prefs.toNativeConfig(host: effectiveHost, forceDesktop: forceDesktop),
+    );
+  }
+
   Future<void> back() => _channel.back();
   Future<void> forward() => _channel.forward();
   Future<void> reload() => _channel.reload();
+  Future<void> stopLoading() => _channel.stop();
+
+  /// Runs a simple page-agent JS snippet (e.g. Find in Page) in the current page.
+  Future<Map<String, dynamic>> runPageCommand(Map<String, Object?> cmd) =>
+      _channel.command(cmd);
 
   /// "Let My Bots Use This Site": the page's site joins this phone's always list.
   /// Let My Bots Use This Site. Throws when the site couldn't be saved, so the screen says so
@@ -1140,8 +1170,23 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     return host;
   }
 
-  /// Clears cookies and site data: one site, or everything.
-  Future<void> clearData({String? host}) => _channel.clearData(host: host);
+  /// Clears browser data: one site or everything, optionally scoped to cache/cookies/storage.
+  Future<void> clearData({String? host, List<String>? scopes}) =>
+      _channel.clearData(host: host, scopes: scopes);
+
+  /// Latest blocked external-app link (custom scheme such as `fb://`) so UI can offer "Open anyway".
+  final ValueNotifier<({String url, String scheme})?> blockedExternalLink =
+      ValueNotifier(null);
+
+  @override
+  void externalLinkBlocked({required String url, required String scheme}) {
+    if (!ref.mounted || url.isEmpty) return;
+    blockedExternalLink.value = (url: url, scheme: scheme);
+    Analytics.log('app_browser_external_link_blocked', {
+      'action': 'blocked',
+      'system': ?appBrowserSystem,
+    });
+  }
 
   /// A small picture of the page for the floating card; null when there is none.
   Future<Uint8List?> picture() async {

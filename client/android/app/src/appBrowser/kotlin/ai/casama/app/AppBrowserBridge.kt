@@ -248,7 +248,16 @@ object AppBrowserBridge {
                     else if (accept) d?.confirm() else d?.cancel()
                     result.success(null)
                 }
-                "clearData" -> { clearData(call.argument<String>("host")); result.success(null) }
+                "setConfig" -> {
+                    @Suppress("UNCHECKED_CAST")
+                    applyConfig(call.arguments as? Map<String, Any?> ?: emptyMap())
+                    result.success(null)
+                }
+                "clearData" -> {
+                    @Suppress("UNCHECKED_CAST")
+                    clearData(call.argument<String>("host"), call.argument<List<String>>("scopes"))
+                    result.success(null)
+                }
                 "dispose" -> { dispose(); result.success(null) }
                 "keyboard" -> { setKeyboard(call.argument<Boolean>("allowed") ?: false); result.success(null) }
                 "backgroundConfig" -> {
@@ -537,29 +546,76 @@ object AppBrowserBridge {
         }
     }
 
-    // --- Data --------------------------------------------------------------------------------
+    // --- Config & Data -----------------------------------------------------------------------
 
-    private fun clearData(host: String?) {
+    private var cfgDesktopMode = false
+    private var cfgUserAgent: String? = null
+    private var cfgPageZoom = 1.0
+    private var cfgBlockExternalApps = true
+    private var cfgBlockPopups = false
+    private var cfgAutoplay = "requireTap"
+    private var cfgJavascriptEnabled = true
+    private var cfgBlockThirdPartyCookies = true
+    private var defaultUserAgent: String? = null
+
+    private fun applyConfig(args: Map<String, Any?>) {
+        (args["desktopMode"] as? Boolean)?.let { cfgDesktopMode = it }
+        if (args.containsKey("userAgent")) {
+            val ua = args["userAgent"] as? String
+            cfgUserAgent = if (ua.isNullOrBlank()) null else ua
+        }
+        (args["pageZoom"] as? Number)?.toDouble()?.let { cfgPageZoom = it.coerceIn(0.5, 2.0) }
+        (args["blockExternalApps"] as? Boolean)?.let { cfgBlockExternalApps = it }
+        (args["popupPolicy"] as? String)?.let { cfgBlockPopups = (it == "block") }
+        (args["autoplay"] as? String)?.let { cfgAutoplay = it }
+        (args["javascriptEnabled"] as? Boolean)?.let { cfgJavascriptEnabled = it }
+        (args["blockThirdPartyCookies"] as? Boolean)?.let { cfgBlockThirdPartyCookies = it }
+        val w = web ?: return
+        applyConfigToWebView(w)
+    }
+
+    private fun applyConfigToWebView(w: WebView) {
+        val s = w.settings
+        if (defaultUserAgent == null) defaultUserAgent = s.userAgentString
+        val desktopUa = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        s.userAgentString = cfgUserAgent ?: if (cfgDesktopMode) desktopUa else defaultUserAgent
+        s.useWideViewPort = cfgDesktopMode || s.useWideViewPort
+        s.loadWithOverviewMode = cfgDesktopMode
+        s.textZoom = (cfgPageZoom * 100).toInt().coerceIn(50, 200)
+        s.javaScriptEnabled = cfgJavascriptEnabled
+        s.mediaPlaybackRequiresUserGesture = (cfgAutoplay == "requireTap")
+        val profile = ProfileStore.getInstance().getOrCreateProfile(PROFILE)
+        profile.cookieManager.setAcceptThirdPartyCookies(w, !cfgBlockThirdPartyCookies)
+    }
+
+    private fun clearData(host: String?, scopes: List<String>? = null) {
         val profile = ProfileStore.getInstance().getOrCreateProfile(PROFILE)
         val cookies = profile.cookieManager
+        val all = scopes.isNullOrEmpty()
+        val clearCache = all || scopes!!.contains("cache")
+        val clearCookies = all || scopes!!.contains("cookies")
+        val clearStorage = all || scopes!!.contains("storage")
         if (host == null) {
-            cookies.removeAllCookies(null)
-            profile.webStorage.deleteAllData()
-            web?.clearCache(true)
-            web?.clearHistory()
+            if (clearCookies) cookies.removeAllCookies(null)
+            if (clearStorage) profile.webStorage.deleteAllData()
+            if (clearCache) web?.clearCache(true)
+            if (all) web?.clearHistory()
         } else {
             for (origin in listOf("https://$host", "https://www.$host", "http://$host")) {
-                cookies.getCookie(origin)?.split(";")?.forEach { pair ->
-                    val name = pair.substringBefore("=").trim()
-                    if (name.isNotEmpty()) {
-                        cookies.setCookie(origin, "$name=; Max-Age=0; Path=/")
-                        cookies.setCookie(origin, "$name=; Max-Age=0; Path=/; Domain=.$host")
+                if (clearCookies) {
+                    cookies.getCookie(origin)?.split(";")?.forEach { pair ->
+                        val name = pair.substringBefore("=").trim()
+                        if (name.isNotEmpty()) {
+                            cookies.setCookie(origin, "$name=; Max-Age=0; Path=/")
+                            cookies.setCookie(origin, "$name=; Max-Age=0; Path=/; Domain=.$host")
+                        }
                     }
                 }
-                profile.webStorage.deleteOrigin(origin)
+                if (clearStorage) profile.webStorage.deleteOrigin(origin)
             }
+            if (clearCache) web?.clearCache(true)
         }
-        cookies.flush()
+        if (clearCookies) cookies.flush()
     }
 
     private fun setKeyboard(allowed: Boolean) {

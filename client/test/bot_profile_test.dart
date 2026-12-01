@@ -15,6 +15,7 @@ import 'package:casama/features/bots/bot_profile_screen.dart';
 import 'package:casama/features/bots/model_picker.dart';
 import 'package:casama/features/chat/chat_screen.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:casama/ui/bot_avatar.dart';
 import 'package:casama/ui/shell_header.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -277,18 +278,17 @@ void main() {
     expect(find.text('bots list'), findsOneWidget);
   });
 
-  testWidgets('the chat header has call, new chat and a … menu with conversations and the bot profile', (tester) async {
+  testWidgets('the chat header has call and a … menu with conversations and the bot profile', (tester) async {
     await setSize(tester, const Size(430, 932));
     await tester.pumpWidget(harness(FakeBackend(), const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('callButton')), findsOneWidget);
-    expect(find.byKey(const Key('newChatButton')), findsOneWidget);
+    expect(find.byKey(const Key('newChatButton')), findsNothing);
     expect(find.byIcon(LucideIcons.history), findsNothing);
     expect(find.byTooltip('Conversations'), findsNothing);
     expect(find.byKey(const Key('chatComputerLive')), findsNothing);
-    // Call comes before new chat, and the menu is last.
-    expect(tester.getTopLeft(find.byKey(const Key('callButton'))).dx, lessThan(tester.getTopLeft(find.byKey(const Key('newChatButton'))).dx));
-    expect(tester.getTopLeft(find.byKey(const Key('newChatButton'))).dx, lessThan(tester.getTopLeft(find.byKey(const Key('chatMoreMenu'))).dx));
+    // Call comes before the overflow menu.
+    expect(tester.getTopLeft(find.byKey(const Key('callButton'))).dx, lessThan(tester.getTopLeft(find.byKey(const Key('chatMoreMenu'))).dx));
 
     await tester.tap(find.byKey(const Key('chatMoreMenu')));
     await tester.pumpAndSettle();
@@ -308,28 +308,33 @@ void main() {
     expect(find.text('New topic'), findsWidgets);
   });
 
-  testWidgets('an idle bot\'s chat header shows no subtitle, not its model', (tester) async {
+  testWidgets('an idle bot\'s chat header shows the topic switcher subtitle, not its model', (tester) async {
     await setSize(tester, const Size(430, 932));
     await tester.pumpWidget(harness(FakeBackend(), const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
-    expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, isNull);
+    expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, 'Hello ⌄');
     expect(find.text('fixture'), findsNothing); // the bot's model id
   });
 
-  testWidgets('a bot waiting for you says so under its name', (tester) async {
+  testWidgets('a bot waiting for you marks its avatar status while keeping the topic subtitle', (tester) async {
     await setSize(tester, const Size(430, 932));
     final backend = _WaitingBackend();
     await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
-    expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, 'Waiting for you');
+    expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, 'Hello ⌄');
+    expect(
+      tester.widget<BotAvatar>(find.descendant(of: find.byType(ShellHeader), matching: find.byType(BotAvatar))).status,
+      BotStatusEnum.waiting,
+    );
   });
 
-  testWidgets('on desktop the … menu leaves the computer to the panel toggle', (tester) async {
+  testWidgets('on desktop the … menu leaves the computer to the panel toggle when live', (tester) async {
     await setSize(tester, const Size(1300, 900));
     await tester.pumpWidget(harness(FakeBackend(), const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('computerPanelToggle')), findsOneWidget);
-    expect(find.byKey(const Key('newChatButton')), findsOneWidget);
+    // Calm UI §5: computer toggle stays hidden while idle, and New topic lives in the Topics sheet.
+    expect(find.byKey(const Key('computerPanelToggle')), findsNothing);
+    expect(find.byKey(const Key('newChatButton')), findsNothing);
     await tester.tap(find.byKey(const Key('chatMoreMenu')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('openConversations')), findsOneWidget);
@@ -349,11 +354,9 @@ void main() {
       await tester.pump();
       backend.runEventsController.add(ev(1, 'run.started', {'trigger': 'chat', 'model': 'm', 'computer_id': null}));
       await tester.pump();
-      expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, 'Working');
+      expect(tester.widget<ShellHeader>(find.byType(ShellHeader)).subtitle, 'Working…');
       // Working, but not on the computer yet.
       expect(find.byKey(const Key('chatComputerLive')), findsNothing);
-      // New chat waits while the bot works.
-      expect(tester.widget<IconButton>(find.descendant(of: find.byKey(const Key('newChatButton')), matching: find.byType(IconButton))).onPressed, isNull);
 
       backend.runEventsController.add(
         ev(2, 'tool.started', {

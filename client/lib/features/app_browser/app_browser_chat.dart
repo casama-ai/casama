@@ -175,9 +175,9 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
           ),
         if (hintText != null && ask == null)
           Positioned(
+            top: showAwaySummary ? 56 : AppSpace.xs,
             left: AppSpace.sm,
-            right: AppSpace.sm,
-            bottom: AppSpace.xs,
+            right: (showBrowser && _hiddenRun != s.run?.id && !inPanel) ? 164 : AppSpace.sm,
             child: _BrowserHintBanner(
               key: const Key('appBrowserBackgroundHint'),
               text: hintText,

@@ -43,7 +43,6 @@ void main() {
     await tester.pumpWidget(harness(FakeBackend(), const ChatScreen(botId: botId, conversationId: convId)));
     await tester.pumpAndSettle();
     _expectLabel(tester, 'callButton', 'Start a voice call');
-    _expectLabel(tester, 'newChatButton', 'New topic');
     _expectLabel(tester, 'attachButton', 'Attach');
 
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;

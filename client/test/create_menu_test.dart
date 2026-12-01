@@ -18,10 +18,14 @@ void main() {
     expect(find.text('Import an Agent'), findsNothing);
     await tester.tap(find.byKey(const Key('createMenu')));
     await tester.pumpAndSettle();
-    expect(find.byType(CreateBotSheet), findsOneWidget);
-    expect(find.byKey(const Key('create-bot')), findsNothing);
+    expect(find.byKey(const Key('createMenuNewBot')), findsOneWidget);
+    expect(find.byKey(const Key('createMenuNewGroup')), findsOneWidget);
+    expect(find.byKey(const Key('createMenuConnectApps')), findsOneWidget);
     expect(find.byKey(const Key('create-importBot')), findsNothing);
     expect(find.byKey(const Key('create-importAgent')), findsNothing);
+    await tester.tap(find.byKey(const Key('createMenuNewBot')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CreateBotSheet), findsOneWidget);
   });
 
   testWidgets(

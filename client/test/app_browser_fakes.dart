@@ -213,8 +213,15 @@ class FakeAppBrowserChannel implements AppBrowserChannel {
   Future<void> pageWindow({required bool open, String? title}) async =>
       calls.add(open ? 'pageWindow open ${title ?? ''}' : 'pageWindow close');
 
+  final List<Map<String, Object?>> configs = [];
+
   @override
-  Future<void> clearData({String? host}) async => cleared.add(host);
+  Future<void> setConfig(Map<String, Object?> config) async =>
+      configs.add(Map<String, Object?>.from(config));
+
+  @override
+  Future<void> clearData({String? host, List<String>? scopes}) async =>
+      cleared.add(host);
 
   @override
   Future<void> dispose({bool wipeData = false}) async =>

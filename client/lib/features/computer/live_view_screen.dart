@@ -37,17 +37,29 @@ import '../../ui/bot_avatar.dart';
 import '../../ui/bot_cursor.dart';
 import 'bot_cursors.dart';
 import '../app_lock/confirm_identity.dart';
+import '../chat/widgets/screen_card.dart' show LivePreviewCache;
 import '../../ui/live_frames.dart';
 
 /// Watch a computer's desktop live and take control (deep link: /computer/live?c=&takeover=).
 class LiveViewScreen extends ConsumerStatefulWidget {
-  const LiveViewScreen({super.key, required this.computerId, this.botId, this.takeoverId, this.embedded = false, this.onExpand});
+  const LiveViewScreen({
+    super.key,
+    required this.computerId,
+    this.botId,
+    this.takeoverId,
+    this.autoTake = false,
+    this.embedded = false,
+    this.onExpand,
+  });
   final String computerId;
 
   /// The bot whose computer this was opened as. When a bot is in control the server doesn't say
   /// which one, so this (or the computer's own bot) gives the dock its face.
   final String? botId;
   final String? takeoverId;
+
+  /// Opened from the chat card's "Take Control" button: request control automatically on entry.
+  final bool autoTake;
 
   /// Inside the computer side panel on large screens: no page header, a compact bar, and a button
   /// that opens the full-screen view ([onExpand]).
@@ -122,10 +134,16 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Instant handoff from floating ScreenCard: show the last preview frame until live video renders.
+    _shot = LivePreviewCache.get(widget.computerId);
     _presence = PresenceBeat(() => _conn?.presence());
     _idle = RecentInput(KeepAwake.stillWatchingAfter, onQuiet: _checkStillWatching, onActive: _keepWatching);
     _connect();
-    _refreshLease();
+    _refreshLease().then((_) {
+      if (widget.autoTake && mounted && !_disposed && _lease?.you != true && _lease?.holderType != LeaseHolderTypeEnum.user) {
+        unawaited(_takeControl());
+      }
+    });
     _leaseTimer = Timer.periodic(const Duration(seconds: 5), (_) => _tickLease());
   }
 
@@ -153,6 +171,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _padPointer.dispose();
     _privacyTimer?.cancel();
     _redialTimer?.cancel();
+    _touchDownTimer?.cancel();
     _presence.dispose();
     _idle.dispose();
     // Leaving (full screen back to the side panel, say): free the input seat for the next view.
@@ -543,6 +562,34 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _send(NekoInput.key(modifier, down: false));
   }
 
+  /// Native VM browser navigation controls over the Neko input channel (Alt+Left/Right, Ctrl+R, Esc, Ctrl+L).
+  void _vmBrowserBack() => _keyCombo(0xffe9, 0xff51);
+  void _vmBrowserForward() => _keyCombo(0xffe9, 0xff53);
+  void _vmBrowserReload() => _keyCombo(0xffe3, 0x72);
+  void _vmBrowserStop() {
+    _send(NekoInput.key(0xff1b, down: true));
+    _send(NekoInput.key(0xff1b, down: false));
+  }
+
+  Future<void> _vmBrowserGoToUrl() async {
+    final conn = _conn;
+    if (conn == null || !_controlling) return;
+    final url = await showAdaptiveSheet<String>(
+      context: context,
+      builder: (_) => const _VmUrlSheet(),
+    );
+    if (url == null || url.trim().isEmpty || !mounted) return;
+    final raw = url.trim();
+    final target = raw.contains('://') ? raw : 'https://$raw';
+    conn.setClipboard(target);
+    _keyCombo(0xffe3, 0x6c); // Ctrl+L
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    _keyCombo(0xffe3, 0x76); // Ctrl+V
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    _send(NekoInput.key(0xff0d, down: true));
+    _send(NekoInput.key(0xff0d, down: false));
+  }
+
   /// This device's clipboard onto the computer's, then Ctrl+V there.
   Future<void> _paste() async {
     final conn = _conn;
@@ -719,6 +766,105 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
 
   int _lastButton = 1;
 
+  // Multi-touch guard for touch pointers: a 2-finger pinch-zoom in InteractiveViewer must never
+  // send mouse-down + drag to the remote VM (which would select text across the page).
+  final _activeTouches = <int>{};
+  var _multiTouch = false;
+  var _touchDownSent = false;
+  Offset? _pendingTouchLocal;
+  Offset? _pendingTouchRemote;
+  Timer? _touchDownTimer;
+
+  void _flushPendingTouchDown() {
+    _touchDownTimer?.cancel();
+    _touchDownTimer = null;
+    if (_multiTouch || _touchDownSent || !_controlling) return;
+    final p = _pendingTouchRemote;
+    if (p == null) return;
+    _pendingTouchLocal = null;
+    _pendingTouchRemote = null;
+    if (_padPointer.value != null) _padPointer.value = p;
+    _send(NekoInput.move(p.dx.round(), p.dy.round()));
+    final button = _rightClick ? 3 : 1;
+    _lastButton = button;
+    _send(NekoInput.button(button, down: true));
+    _touchDownSent = true;
+  }
+
+  void _onSurfacePointerDown(PointerDownEvent e, Size s) {
+    _focus.requestFocus();
+    if (e.kind != PointerDeviceKind.touch) {
+      _pointer(e, s, down: true);
+      return;
+    }
+    _activeTouches.add(e.pointer);
+    if (_activeTouches.length >= 2) {
+      _multiTouch = true;
+      _touchDownTimer?.cancel();
+      _touchDownTimer = null;
+      _pendingTouchLocal = null;
+      _pendingTouchRemote = null;
+      if (_touchDownSent) {
+        _touchDownSent = false;
+        _send(NekoInput.button(_lastButton, down: false));
+      }
+      return;
+    }
+    _multiTouch = false;
+    _touchDownSent = false;
+    if (!_controlling) return;
+    final p = _toRemote(e.localPosition, s);
+    if (p == null) return;
+    _pendingTouchLocal = e.localPosition;
+    _pendingTouchRemote = p;
+    _touchDownTimer?.cancel();
+    _touchDownTimer = Timer(const Duration(milliseconds: 90), _flushPendingTouchDown);
+  }
+
+  void _onSurfacePointerMove(PointerMoveEvent e, Size s) {
+    if (e.kind != PointerDeviceKind.touch) {
+      _pointer(e, s);
+      return;
+    }
+    if (_multiTouch || _activeTouches.length >= 2) return;
+    if (!_touchDownSent && _pendingTouchLocal != null) {
+      if ((e.localPosition - _pendingTouchLocal!).distance < 10) return;
+      _flushPendingTouchDown();
+    }
+    if (_touchDownSent) _pointer(e, s);
+  }
+
+  void _onSurfacePointerUp(PointerUpEvent e, Size s) {
+    if (e.kind != PointerDeviceKind.touch) {
+      _pointer(e, s, down: false);
+      return;
+    }
+    _activeTouches.remove(e.pointer);
+    if (_multiTouch) {
+      if (_activeTouches.isEmpty) _multiTouch = false;
+      return;
+    }
+    if (!_touchDownSent && _pendingTouchRemote != null) _flushPendingTouchDown();
+    if (_touchDownSent) {
+      _touchDownSent = false;
+      _pointer(e, s, down: false);
+    }
+  }
+
+  void _onSurfacePointerCancel(PointerCancelEvent e) {
+    if (e.kind != PointerDeviceKind.touch) return;
+    _activeTouches.remove(e.pointer);
+    _touchDownTimer?.cancel();
+    _touchDownTimer = null;
+    _pendingTouchLocal = null;
+    _pendingTouchRemote = null;
+    if (_touchDownSent) {
+      _touchDownSent = false;
+      _send(NekoInput.button(_lastButton, down: false));
+    }
+    if (_activeTouches.isEmpty) _multiTouch = false;
+  }
+
   // --- the trackpad (D-411): the lower half of a propped-up folding phone ---
 
   Size get _remoteSize => _conn?.screenSize.value ?? const Size(1280, 800);
@@ -839,7 +985,15 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     final status = _StatusChip(state: state, rtt: _rtt, holder: holder, onDark: immersive, fallbackHelp: fallbackHelp, onRetry: onRetry);
     final more = _moreMenu(context, onDark: immersive);
     final banners = [
-      if (takeover != null) _TakeoverBanner(takeover: takeover, onDismiss: () => _dismissTakeover(takeover!)),
+      if (takeover != null && _lease?.you != true) _TakeoverBanner(takeover: takeover, onDismiss: () => _dismissTakeover(takeover!)),
+      if (_controlling && !widget.embedded)
+        _VmBrowserBar(
+          onBack: _vmBrowserBack,
+          onForward: _vmBrowserForward,
+          onReload: _vmBrowserReload,
+          onStop: _vmBrowserStop,
+          onUrl: _vmBrowserGoToUrl,
+        ),
       if (_teach != null)
         _RecordingBanner(
           lastStep: _lastStep,
@@ -1148,7 +1302,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
               child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.globe, size: 20), title: Text(l10n.switchToBrowserOnly)),
             ),
         ],
-        child: IgnorePointer(child: onDark ? _GlassButton(tooltip: l10n.liveMore, icon: LucideIcons.ellipsis, onPressed: () {}) : HeaderIconButton(tooltip: l10n.liveMore, icon: LucideIcons.ellipsis, onPressed: () {})),
+        child: ExcludeSemantics(child: IgnorePointer(child: onDark ? _GlassButton(tooltip: l10n.liveMore, icon: LucideIcons.ellipsis, onPressed: () {}) : HeaderIconButton(tooltip: l10n.liveMore, icon: LucideIcons.ellipsis, onPressed: () {}))),
       ),
     );
   }
@@ -1178,38 +1332,41 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
       ];
     }
     final wide = AppBreakpoints.of(MediaQuery.sizeOf(context).width) != WindowSize.compact && !widget.embedded;
-    final handBack = Tooltip(
-      message: l10n.handBack,
-      child: FilledButton.tonalIcon(
-        key: const Key('handBack'),
-        onPressed: _handBack,
-        icon: const Icon(LucideIcons.undo2, size: 18),
-        label: Text(l10n.handBack, maxLines: 1, overflow: TextOverflow.ellipsis),
-      ),
+    final handBack = FilledButton.tonalIcon(
+      key: const Key('handBack'),
+      onPressed: _handBack,
+      style: wide
+          ? null
+          : FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              visualDensity: VisualDensity.compact,
+            ),
+      icon: const Icon(LucideIcons.undo2, size: 17),
+      label: Text(l10n.handBack, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
     return [
       if (wide) const Spacer(),
       if (_touch) ...[
-        _DockButton(key: const Key('liveKeyboard'), icon: LucideIcons.keyboard, tooltip: l10n.showKeyboard, onPressed: _controlling ? () => _typingFocus.requestFocus() : null),
+        _DockButton(key: const Key('liveKeyboard'), icon: LucideIcons.keyboard, tooltip: l10n.showKeyboard, compact: !wide, onPressed: _controlling ? () => _typingFocus.requestFocus() : null),
         _DockButton(
           key: const Key('liveRightClick'),
           icon: LucideIcons.mousePointerClick,
           tooltip: l10n.rightClickNextTap,
           selected: _rightClick,
+          compact: !wide,
           onPressed: _controlling ? () => setState(() => _rightClick = !_rightClick) : null,
         ),
       ],
-      _DockButton(key: const Key('livePaste'), icon: LucideIcons.clipboardPaste, tooltip: l10n.livePasteToComputer, onPressed: _controlling ? _paste : null),
-      _DockButton(key: const Key('liveCopy'), icon: LucideIcons.copy, tooltip: l10n.liveCopyFromComputer, onPressed: _controlling ? _copy : null),
+      _DockButton(key: const Key('livePaste'), icon: LucideIcons.clipboardPaste, tooltip: l10n.livePasteToComputer, compact: !wide, onPressed: _controlling ? _paste : null),
+      _DockButton(key: const Key('liveCopy'), icon: LucideIcons.copy, tooltip: l10n.liveCopyFromComputer, compact: !wide, onPressed: _controlling ? _copy : null),
       _DockButton(
         key: const Key('liveShell'),
         icon: LucideIcons.squareTerminal,
         tooltip: _allowShell ? l10n.liveShellOffTooltip : l10n.liveShellOnTooltip,
         selected: _allowShell,
+        compact: !wide,
         onPressed: _busy ? null : _toggleShell,
       ),
-      // Wide windows keep the tools and Hand Back together in the middle; phones push Hand Back
-      // to the edge, where it shrinks to its icon on the smallest screens.
       if (wide) const SizedBox(width: AppSpace.lg) else const SizedBox(width: AppSpace.xxs),
       if (wide) handBack else Expanded(child: Align(alignment: AlignmentDirectional.centerEnd, child: handBack)),
       if (wide) const Spacer(),
@@ -1265,11 +1422,20 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   Widget _canvas(BuildContext context, {required LiveConnection? conn, required LiveState state, required bool hint}) {
     final l10n = context.l10n;
     final size = conn?.screenSize.value ?? const Size(1280, 800);
-    final video = state == LiveState.fallback || state == LiveState.reconnecting || conn?.renderer == null
-        ? (_shot == null
-              ? Center(child: Text(state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive, style: const TextStyle(color: Colors.white70)))
-              : Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.fill))
-        : RTCVideoView(conn!.renderer!, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitContain);
+    final renderer = conn?.renderer;
+    final hasLiveVideo = state == LiveState.live && renderer != null && (renderer.videoWidth > 0 || conn?.screenSize.value != null);
+    final preview = _shot == null
+        ? Center(child: Text(state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive, style: const TextStyle(color: Colors.white70)))
+        : Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain);
+    final video = state == LiveState.fallback || state == LiveState.reconnecting || renderer == null
+        ? preview
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              if (!hasLiveVideo || _shot != null) preview,
+              RTCVideoView(renderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitContain),
+            ],
+          );
     if (_powerPaused) return _PausedToSavePower(onResume: _resume);
     return ColoredBox(
       color: Colors.black,
@@ -1298,12 +1464,10 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                           return Listener(
                             key: const Key('liveSurface'),
                             onPointerHover: (e) => _pointer(e, s),
-                            onPointerMove: (e) => _pointer(e, s),
-                            onPointerDown: (e) {
-                              _focus.requestFocus();
-                              _pointer(e, s, down: true);
-                            },
-                            onPointerUp: (e) => _pointer(e, s, down: false),
+                            onPointerMove: (e) => _onSurfacePointerMove(e, s),
+                            onPointerDown: (e) => _onSurfacePointerDown(e, s),
+                            onPointerUp: (e) => _onSurfacePointerUp(e, s),
+                            onPointerCancel: _onSurfacePointerCancel,
                             onPointerSignal: (e) {
                               if (e is PointerScrollEvent && _controlling) {
                                 _send(NekoInput.scroll((e.scrollDelta.dx / 20).round(), (e.scrollDelta.dy / 20).round()));
@@ -1661,7 +1825,7 @@ class _Dock extends StatelessWidget {
 
 /// A square tool in the dock; [selected] tints it (right-click armed).
 class _DockButton extends StatelessWidget {
-  const _DockButton({super.key, required this.icon, required this.tooltip, required this.onPressed, this.selected = false, this.onDark = false});
+  const _DockButton({super.key, required this.icon, required this.tooltip, required this.onPressed, this.selected = false, this.onDark = false, this.compact = false});
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
@@ -1670,11 +1834,15 @@ class _DockButton extends StatelessWidget {
   /// On the black bar beside the screen (phone held sideways): stacked, glassy.
   final bool onDark;
 
+  /// Compact phones: slightly narrower tool squares so Hand Back never truncates.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
+    final side = compact ? 38.0 : 44.0;
     return Padding(
-      padding: onDark ? const EdgeInsets.only(bottom: 8) : const EdgeInsetsDirectional.only(end: 4),
+      padding: onDark ? const EdgeInsets.only(bottom: 8) : EdgeInsetsDirectional.only(end: compact ? 3 : 4),
       child: IconButton(
         tooltip: tooltip,
         onPressed: onPressed == null
@@ -1685,14 +1853,16 @@ class _DockButton extends StatelessWidget {
               },
         isSelected: selected,
         style: IconButton.styleFrom(
-          fixedSize: const Size(44, 44),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          fixedSize: Size(side, side),
+          minimumSize: Size(side, side),
+          padding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(compact ? 12 : 14)),
           backgroundColor: selected ? scheme.primary : (onDark ? Colors.white.withValues(alpha: 0.12) : scheme.surfaceContainerHighest),
           foregroundColor: selected ? scheme.onPrimary : (onDark ? Colors.white : scheme.onSurface),
           disabledBackgroundColor: onDark ? Colors.white.withValues(alpha: 0.06) : null,
           disabledForegroundColor: onDark ? Colors.white38 : null,
         ),
-        icon: Icon(icon, size: 20),
+        icon: Icon(icon, size: compact ? 18 : 20),
       ),
     );
   }
@@ -1994,6 +2164,121 @@ class _SecretNameSheetState extends State<_SecretNameSheet> {
       onSubmit: valid ? () => Navigator.pop(context, name) : null,
       children: [
         TextField(key: const Key('teachSecretName'), controller: _name, autofocus: true, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l10n.secretName, hintText: 'EMPLOYEE_ID')),
+      ],
+    );
+  }
+}
+
+/// Native browser navigation bar shown above the VM canvas while the user holds control, driving
+/// Chromium over Neko input shortcuts so small browser toolbar buttons never need pinch-zooming.
+class _VmBrowserBar extends StatelessWidget {
+  const _VmBrowserBar({
+    required this.onBack,
+    required this.onForward,
+    required this.onReload,
+    required this.onStop,
+    required this.onUrl,
+  });
+  final VoidCallback onBack;
+  final VoidCallback onForward;
+  final VoidCallback onReload;
+  final VoidCallback onStop;
+  final VoidCallback onUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Container(
+      key: const Key('vmBrowserBar'),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 4),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.4))),
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            key: const Key('vmBrowserBack'),
+            tooltip: 'Back',
+            visualDensity: VisualDensity.compact,
+            onPressed: onBack,
+            icon: const Icon(LucideIcons.arrowLeft, size: 18),
+          ),
+          IconButton(
+            key: const Key('vmBrowserForward'),
+            tooltip: 'Forward',
+            visualDensity: VisualDensity.compact,
+            onPressed: onForward,
+            icon: const Icon(LucideIcons.arrowRight, size: 18),
+          ),
+          IconButton(
+            key: const Key('vmBrowserReload'),
+            tooltip: 'Reload',
+            visualDensity: VisualDensity.compact,
+            onPressed: onReload,
+            icon: const Icon(LucideIcons.rotateCw, size: 17),
+          ),
+          IconButton(
+            key: const Key('vmBrowserStop'),
+            tooltip: 'Stop',
+            visualDensity: VisualDensity.compact,
+            onPressed: onStop,
+            icon: const Icon(LucideIcons.x, size: 17),
+          ),
+          const Spacer(),
+          TextButton.icon(
+            key: const Key('vmBrowserGoToUrl'),
+            onPressed: onUrl,
+            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+            icon: const Icon(LucideIcons.globe, size: 16),
+            label: const Text('Go to URL'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VmUrlSheet extends StatefulWidget {
+  const _VmUrlSheet();
+
+  @override
+  State<_VmUrlSheet> createState() => _VmUrlSheetState();
+}
+
+class _VmUrlSheetState extends State<_VmUrlSheet> {
+  final _url = TextEditingController();
+
+  @override
+  void dispose() {
+    _url.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = _url.text.trim();
+    return FormSheet(
+      icon: LucideIcons.globe,
+      title: 'Go to URL',
+      subtitle: 'Opens the address in the computer browser.',
+      submitLabel: 'Go',
+      submitKey: const Key('vmUrlSubmit'),
+      onSubmit: text.isNotEmpty ? () => Navigator.pop(context, text) : null,
+      children: [
+        TextField(
+          key: const Key('vmUrlField'),
+          controller: _url,
+          autofocus: true,
+          keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.go,
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (v) {
+            if (v.trim().isNotEmpty) Navigator.pop(context, v.trim());
+          },
+          decoration: InputDecoration(labelText: l10n.appBrowserAddress, hintText: 'https://example.com'),
+        ),
       ],
     );
   }

@@ -877,6 +877,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                     computerId: s.uri.queryParameters['c'] ?? '',
                     botId: s.uri.queryParameters['bot'],
                     takeoverId: s.uri.queryParameters['takeover'],
+                    autoTake: s.uri.queryParameters['autoTake'] == '1',
                   ),
                 ),
               ),

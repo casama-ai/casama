@@ -33,10 +33,38 @@ const _previewDefine = String.fromEnvironment('PREVIEW_SCREEN_CARD');
 /// How wide the card is: 38% of the chat on phones, between 132 and 168 points; 220 on tablets.
 double screenCardWidth(double chatWidth, LayoutSize layout) => layout == LayoutSize.phone ? (chatWidth * 0.38).clamp(132.0, 168.0) : 220.0;
 
-/// Tools that drive the screen: the bot's browser and its desktop. Terminal, file and checkpoint
-/// steps have nothing to look at (SCREEN-CARD-PLAN §4), nor does searching files from the desktop.
+/// Latest preview frame per computer from [ScreenCard], reused by [LiveViewScreen] so expanding
+/// the floating card shows the screen immediately instead of a black Connecting frame.
+abstract final class LivePreviewCache {
+  static const _max = 8;
+  static final _frames = <String, Uint8List>{};
+
+  static Uint8List? get(String computerId) => _frames[computerId];
+
+  static void put(String computerId, Uint8List bytes) {
+    if (bytes.isEmpty) return;
+    _frames.remove(computerId);
+    _frames[computerId] = bytes;
+    if (_frames.length > _max) {
+      _frames.remove(_frames.keys.first);
+    }
+  }
+}
+
+/// Tools that drive the VM computer's screen: the bot's computer browser and desktop. Terminal,
+/// file and checkpoint steps have nothing to look at (SCREEN-CARD-PLAN §4), nor do pages opened
+/// in the phone/in-app browser (`where: "app"` / `"phone"`) or the person's Chrome (`"mine"`).
 bool isScreenTool(String tool) =>
     (tool.startsWith('browser.') || tool.startsWith('desktop.')) && !tool.startsWith('desktop.files');
+
+bool _isVmScreenTool(ToolEntry e) {
+  if (!isScreenTool(e.tool)) return false;
+  if (e.tool.startsWith('browser.')) {
+    final where = e.args['where'];
+    if (where == 'app' || where == 'phone' || where == 'mine') return false;
+  }
+  return true;
+}
 
 /// What the chat says about the bot's screen since the person's last message (SCREEN-CARD-PLAN
 /// §4), read from its entries.
@@ -102,7 +130,7 @@ class ScreenWork {
         reply = e.id;
         break;
       }
-      if (e is ToolEntry && isScreenTool(e.tool)) {
+      if (e is ToolEntry && _isVmScreenTool(e)) {
         steps++;
         bot ??= e.botId;
         if (e.status == ToolStatus.running) runningSteps.add(e.callId);
@@ -430,6 +458,7 @@ class _ScreenCardState extends ConsumerState<ScreenCard> with WidgetsBindingObse
     switch (pic.status) {
       case ScreenPictureStatus.fresh:
         _picture = pic.bytes;
+        if (pic.bytes != null) LivePreviewCache.put(id, pic.bytes!);
         _etag = pic.etag;
         _freshPicture();
       case ScreenPictureStatus.unchanged:

@@ -5,13 +5,16 @@
 
 test/companion_io_test.dart # @TestOn('mac-os || linux')
 test/admin_security_gate_test.dart # isolate-global gate/clock state
+test/ads_attribution_test.dart # process-global PackageInfo/MetaSdk/AdsAttribution state
 test/app_browser_panel_test.dart # isolate-global platform/browser state
+test/app_language_test.dart # pumps CasamaApp() with isolate-global locale/app state
 test/app_lock_test.dart # isolate-global app-lock state
 test/call_background_test.dart # isolate-global CallKit/audio-session channel state
 test/coding_agents_test.dart # isolate-global state
 test/desktop_sign_in_test.dart # real loopback listener / HttpOverrides
 test/local_mcp_test.dart # isolate-global state
 test/mascot_lottie_test.dart # Lottie asset/animation state
+test/mascot_test.dart # Lottie AssetLottie.load() cache hangs if another test loaded starry on a fake clock
 test/navigation_test.dart # isolate-global layout/platform state
 test/painted_cover_test.dart # isolate-global reduce-motion/ticker state
 test/route_title_test.dart # isolate-global browser title state

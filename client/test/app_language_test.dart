@@ -2,6 +2,7 @@
 // request says as Accept-Language, and the picker that saves a pick to the profile.
 import 'package:casama/app.dart';
 import 'package:casama/core/app_language.dart';
+import 'package:casama/core/local_cache.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/core/timeout_http_client.dart';
 import 'package:casama/features/settings/settings_screen.dart';
@@ -214,6 +215,7 @@ void main() {
       ProviderScope(
         overrides: [
           backendProvider.overrideWithValue(backend),
+          localCacheProvider.overrideWithValue(const NoCache()),
           supportedAppLocalesProvider.overrideWithValue(const [_en]),
         ],
         child: const CasamaApp(),
@@ -225,5 +227,7 @@ void main() {
     expect(app.supportedLocales, const [_en]);
     // Signing in with a saved pick doesn't write the profile: only picking does.
     expect(backend.savedLocales, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
   });
 }

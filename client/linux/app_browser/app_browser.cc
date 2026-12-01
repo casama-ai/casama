@@ -1189,6 +1189,24 @@ void OnMethodCall(FlMethodChannel*, FlMethodCall* call, gpointer) {
     return;
   }
 
+  if (std::strcmp(method, "setConfig") == 0) {
+    if (g_state && g_state->web) {
+      WebKitSettings* settings = webkit_web_view_get_settings(g_state->web);
+      if (settings) {
+        const char* ua = GetStringArg(args, "userAgent");
+        webkit_settings_set_user_agent(settings, (ua && *ua) ? ua : nullptr);
+        webkit_settings_set_enable_javascript(
+            settings, GetBoolArg(args, "javascriptEnabled", true));
+      }
+      const double zoom = GetDoubleArg(args, "pageZoom", 1.0);
+      if (zoom >= 0.5 && zoom <= 2.0) {
+        webkit_web_view_set_zoom_level(g_state->web, zoom);
+      }
+    }
+    RespondNull(call);
+    return;
+  }
+
   if (std::strcmp(method, "clearData") == 0) {
     if (!g_state) {
       RespondNull(call);

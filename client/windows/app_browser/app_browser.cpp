@@ -1305,6 +1305,29 @@ void OnMethodCall(const flutter::MethodCall<EncodableValue>& call, std::unique_p
     return;
   }
 
+  if (method == "setConfig") {
+    if (g && g->view) {
+      Microsoft::WRL::ComPtr<ICoreWebView2Settings> settings;
+      if (SUCCEEDED(g->view->get_Settings(&settings)) && settings) {
+        settings->put_IsScriptEnabled(BoolArg(args, "javascriptEnabled", true) ? TRUE : FALSE);
+        Microsoft::WRL::ComPtr<ICoreWebView2Settings2> settings2;
+        if (SUCCEEDED(settings.As(&settings2)) && settings2) {
+          const std::string ua = StringArg(args, "userAgent");
+          const std::wstring wua = Utf8ToWide(ua);
+          settings2->put_UserAgent(wua.c_str());
+        }
+      }
+      if (g->controller) {
+        const double zoom = DoubleArg(args, "pageZoom", 1.0);
+        if (zoom >= 0.5 && zoom <= 2.0) {
+          g->controller->put_ZoomFactor(zoom);
+        }
+      }
+    }
+    result->Success();
+    return;
+  }
+
   if (method == "clearData") {
     HandleClearData(args, std::move(result));
     return;

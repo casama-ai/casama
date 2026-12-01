@@ -29752,41 +29752,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      '这是一项敏感操作，因此 Casama 会先向你确认。仅在你本人发起此操作时继续。如果想改为输入 PIN 码，请在“应用锁”中设置。';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      '你即将控制这台电脑，包括其中已登录的网站和文件。仅在你确认要这样做时继续。如果想改为输入 PIN 码，请在“应用锁”中设置。';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => '继续';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut => '未执行任何操作：验证已超时。';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => '正在检查更新…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casama 已是最新版本（$version）。';
   }
 
   @override
-  String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+  String get updateCheckFailed => '无法检查更新。请检查网络连接后重试。';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => '查看';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return '在 $store 查看';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return '账号 $n';
   }
 
   @override
@@ -54929,6 +54928,44 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bundleSummaryApproved => '已核准。正在完成中。';
+
+  @override
+  String get identityConfirmBody =>
+      '這是一項敏感操作，因此 Casama 會先向你確認。僅在你本人發起此操作時繼續。如果想改為輸入 PIN 碼，請在「應用程式鎖定」中設定。';
+
+  @override
+  String get identityConfirmTakeControlBody =>
+      '你即將控制這台電腦，包括其中已登入的網站與檔案。僅在你確認要這樣做時繼續。如果想改為輸入 PIN 碼，請在「應用程式鎖定」中設定。';
+
+  @override
+  String get identityConfirmContinue => '繼續';
+
+  @override
+  String get identityCheckTimedOut => '未執行任何操作：驗證已逾時。';
+
+  @override
+  String get updateCheckChecking => '正在檢查更新…';
+
+  @override
+  String updateCheckUpToDate(String version) {
+    return 'Casama 已是最新版本（$version）。';
+  }
+
+  @override
+  String get updateCheckFailed => '無法檢查更新。請檢查網路連線後再試一次。';
+
+  @override
+  String get cardProductsView => '查看';
+
+  @override
+  String cardProductsViewAt(String store) {
+    return '在 $store 查看';
+  }
+
+  @override
+  String connectedAccountNumbered(int n) {
+    return '帳號 $n';
+  }
 
   @override
   String get pinBot => '釘選';

@@ -103,36 +103,32 @@ void main() {
         _app(backend, _router('/bots/$botId/chat?c=$convId')),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('topicChip-t-pay')), findsOneWidget);
-      expect(find.byKey(const Key('topicChip-t-trip')), findsOneWidget);
-      // A topic idle for a month waits under Older in All topics, not as a chip.
-      expect(find.byKey(const Key('topicChip-t-old')), findsNothing);
-      expect(
-        tester.getTopLeft(find.byKey(const Key('topicChip-t-pay'))).dx,
-        lessThan(
-          tester.getTopLeft(find.byKey(const Key('topicChip-t-trip'))).dx,
-        ),
-      );
-      await tester.ensureVisible(find.byKey(const Key('topicChip-t-trip')));
-      await tester.tap(find.byKey(const Key('topicChip-t-trip')));
-      await tester.pumpAndSettle();
-      expect(_location(tester), '/bots/$botId/chat?c=t-trip');
-      // In the topic: its title and the way back to General.
-      expect(find.byKey(const Key('topicTitle')), findsOneWidget);
-      expect(
-        tester.widget<Text>(find.byKey(const Key('topicTitle'))).data,
-        'Japan trip',
-      );
-      await tester.tap(find.byKey(const Key('backToGeneral')));
-      await tester.pumpAndSettle();
-      expect(_location(tester), '/bots/$botId/chat?c=$convId');
-
-      // All topics: General first, the live ones, then Older.
-      await tester.ensureVisible(find.byKey(const Key('allTopics')));
-      await tester.tap(find.byKey(const Key('allTopics')));
+      // Calm UI §5: topics live in the header topic switcher sheet (needs-you first, then active, then Older).
+      expect(find.text('General ⌄'), findsOneWidget);
+      await tester.tap(find.text('General ⌄'));
       await tester.pumpAndSettle();
       expect(find.text('Topics'), findsOneWidget);
+      expect(find.byKey(const Key('topicRow-t-pay')), findsOneWidget);
+      expect(find.byKey(const Key('topicRow-t-trip')), findsOneWidget);
       expect(find.byKey(const Key('olderTopics')), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('topicRow-t-pay'))).dy,
+        lessThan(
+          tester.getTopLeft(find.byKey(const Key('topicRow-t-trip'))).dy,
+        ),
+      );
+      await tester.tap(find.byKey(const Key('topicRow-t-trip')));
+      await tester.pumpAndSettle();
+      expect(_location(tester), '/bots/$botId/chat?c=t-trip');
+      // In the topic: header subtitle names the topic and opens the switcher back to General.
+      expect(find.text('Japan trip ⌄'), findsOneWidget);
+      await tester.tap(find.text('Japan trip ⌄'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('topicRow-$convId')));
+      await tester.pumpAndSettle();
+      expect(_location(tester), '/bots/$botId/chat?c=$convId');
+      await tester.tap(find.text('General ⌄'));
+      await tester.pumpAndSettle();
       expect(
         tester.getTopLeft(find.byKey(const Key('topicRow-$convId'))).dy,
         lessThan(tester.getTopLeft(find.byKey(const Key('topicRow-t-pay'))).dy),
@@ -426,13 +422,14 @@ void main() {
     expect(find.byKey(const Key('suggestionDone-s1')), findsOneWidget);
   });
 
-  testWidgets('the chats start with Needs you and the pinned Casama row', (
+  testWidgets('the chats start with Needs you when approvals or suggestions are waiting', (
     tester,
   ) async {
     await setSize(tester, const Size(430, 932));
     await tester.pumpWidget(_app(FakeBackend(), _router('/bots')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('chatsUpdates')), findsOneWidget);
+    // Calm UI folds unread updates into the Needs you row (no separate chatsUpdates row).
+    expect(find.byKey(const Key('chatsNeedsYou')), findsOneWidget);
     // The fake has approvals and a suggestion waiting.
     expect(
       find.descendant(

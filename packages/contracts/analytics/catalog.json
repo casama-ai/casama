@@ -2354,6 +2354,97 @@
       "funnels": []
     },
     {
+      "name": "app_browser_setting_changed",
+      "by": ["client"],
+      "description": "The person or a bot changed an in-app browser setting (Desktop Site, User-Agent, viewport, zoom, or privacy/content toggle).",
+      "properties": {
+        "setting": {
+          "type": "string",
+          "values": [
+            "desktop_mode",
+            "user_agent",
+            "viewport",
+            "zoom",
+            "block_external_apps",
+            "popups",
+            "autoplay",
+            "appearance",
+            "javascript",
+            "third_party_cookies"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "values": ["global", "site"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["menu", "settings", "bot"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_browser_data_cleared",
+      "by": ["client"],
+      "description": "The person cleared cache, cookies, site storage, or all data in the in-app browser.",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "values": ["site", "all"]
+        },
+        "kinds": {
+          "type": "string",
+          "values": ["cache", "cookies", "storage", "all"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["menu", "settings"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_browser_external_link_blocked",
+      "by": ["client"],
+      "description": "The in-app browser intercepted a custom-scheme external app redirect (such as fb:// or itms-apps://).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["blocked", "opened_anyway"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_browser_menu_action",
+      "by": ["client"],
+      "description": "The person used a quick action from the in-app browser overflow menu.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["open_system_browser", "copy_url", "share", "find_in_page", "settings"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "app_browser_wait_resolved",
       "by": ["server"],
       "description": "A run paused waiting for the person's in-app browser (offline/away or handed the page for a manual step) and the wait ended. Tracks timeout rates and whether a VM handoff would have been feasible.",

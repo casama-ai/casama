@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "Demander à {name}",
   "mentionTip": "Tapez @ pour mentionner un autre bot ou une app",
   "topicsSheetTitle": "Sujets",
-  "workingEllipsis": "En cours…"
+  "workingEllipsis": "En cours…",
+  "identityConfirmBody": "Cette action est sensible, donc Casama vous demande confirmation d’abord. Continuez uniquement si vous l’avez lancée. Pour qu’un code PIN vous soit demandé à la place, définissez-en un dans Verrouillage de l’app.",
+  "identityConfirmTakeControlBody": "Vous êtes sur le point de contrôler cet ordinateur, y compris ses sites connectés et ses fichiers. Continuez uniquement si c’est bien votre intention. Pour qu’un code PIN vous soit demandé à la place, définissez-en un dans Verrouillage de l’app.",
+  "identityConfirmContinue": "Continuer",
+  "identityCheckTimedOut": "Aucune action effectuée : la vérification a expiré.",
+  "updateCheckChecking": "Recherche de mises à jour…",
+  "updateCheckUpToDate": "Casama est à jour ({version}).",
+  "updateCheckFailed": "Impossible de rechercher les mises à jour. Vérifiez votre connexion et réessayez.",
+  "cardProductsView": "Voir",
+  "cardProductsViewAt": "Voir sur {store}",
+  "connectedAccountNumbered": "Compte {n}"
 }

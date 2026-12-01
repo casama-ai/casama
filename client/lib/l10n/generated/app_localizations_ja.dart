@@ -30198,41 +30198,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'これは重要な操作のため、Casamaが最初に確認しています。ご自身で開始した場合のみ続行してください。代わりにPINの入力を求めるには、アプリロックで設定してください。';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'このコンピューター（ログイン済みのサイトやファイルを含む）を操作しようとしています。意図した操作の場合のみ続行してください。代わりにPINの入力を求めるには、アプリロックで設定してください。';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => '続行';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut => '確認がタイムアウトしたため、何も実行されませんでした。';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'アップデートを確認しています…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casamaは最新です（$version）。';
   }
 
   @override
-  String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+  String get updateCheckFailed => 'アップデートを確認できませんでした。接続を確認してもう一度お試しください。';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => '見る';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return '$storeで見る';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'アカウント $n';
   }
 
   @override

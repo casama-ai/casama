@@ -63,6 +63,12 @@ void main() {
       isFalse,
     );
     expect(
+      underTextField(tester.getSemantics(find.byKey(const Key('dictateButton')))),
+      isFalse,
+    );
+    controller.text = 'hi';
+    await tester.pumpAndSettle();
+    expect(
       underTextField(tester.getSemantics(find.byTooltip('Send'))),
       isFalse,
     );

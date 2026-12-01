@@ -326,13 +326,13 @@ void main() {
     },
   );
 
-  testWidgets('apps: popular cards shrink on phones and still fit', (tester) async {
+  testWidgets('apps: catalog rows fit cleanly on phones', (tester) async {
     await setSize(tester, const Size(390, 1400));
     await tester.pumpWidget(harness(FakeBackend(), const IntegrationsScreen()));
     await tester.pumpAndSettle();
-    final card = find.byKey(const Key('featured-stripe'));
-    expect(card, findsOneWidget);
-    expect(tester.getSize(card).height, lessThanOrEqualTo(140));
+    final row = find.byKey(const Key('app-stripe'));
+    expect(row, findsOneWidget);
+    expect(tester.getSize(row).height, lessThanOrEqualTo(140));
     expect(tester.takeException(), isNull);
   });
 
@@ -344,7 +344,7 @@ void main() {
     await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
     await tester.pumpAndSettle();
     // No connections yet, so the catalog shows first.
-    expect(find.byKey(const Key('featured-stripe')), findsOneWidget);
+    expect(find.byKey(const Key('app-stripe')), findsOneWidget);
     await tester.tap(find.byKey(const Key('app-stripe')));
     await tester.pumpAndSettle();
     expect(find.text('What your bots can do'), findsOneWidget);
@@ -378,7 +378,7 @@ void main() {
       final backend = FakeBackend();
       await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('featured-notion')));
+      await tester.tap(find.byKey(const Key('app-notion')));
       await tester.pumpAndSettle();
       expect(find.text('Continue with Notion'), findsOneWidget);
       await tester.tap(find.byKey(const Key('connectAppSubmit')));
@@ -406,7 +406,7 @@ void main() {
       );
       await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('featured-gmail')));
+      await tester.tap(find.byKey(const Key('app-gmail')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('connectAppSubmit')));
       await tester.pump();
@@ -455,7 +455,7 @@ void main() {
       );
       await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('featured-gmail')));
+      await tester.tap(find.byKey(const Key('app-gmail')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('connectAppSubmit')));
       await tester.pump();
@@ -509,7 +509,7 @@ void main() {
         );
       await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('featured-slack')));
+      await tester.tap(find.byKey(const Key('app-slack')));
       await tester.pumpAndSettle();
       expect(find.textContaining('needs a one-time setup'), findsOneWidget);
       expect(
@@ -540,7 +540,7 @@ void main() {
       );
       await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('featured-slack')));
+      await tester.tap(find.byKey(const Key('app-slack')));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('only signs in on a secure (https) address'),

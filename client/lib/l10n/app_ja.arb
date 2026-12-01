@@ -6872,5 +6872,15 @@
   "askBotPlaceholder": "{name}に聞く",
   "mentionTip": "@を入力して他のボットやアプリをメンション",
   "topicsSheetTitle": "トピック",
-  "workingEllipsis": "作業中…"
+  "workingEllipsis": "作業中…",
+  "identityConfirmBody": "これは重要な操作のため、Casamaが最初に確認しています。ご自身で開始した場合のみ続行してください。代わりにPINの入力を求めるには、アプリロックで設定してください。",
+  "identityConfirmTakeControlBody": "このコンピューター（ログイン済みのサイトやファイルを含む）を操作しようとしています。意図した操作の場合のみ続行してください。代わりにPINの入力を求めるには、アプリロックで設定してください。",
+  "identityConfirmContinue": "続行",
+  "identityCheckTimedOut": "確認がタイムアウトしたため、何も実行されませんでした。",
+  "updateCheckChecking": "アップデートを確認しています…",
+  "updateCheckUpToDate": "Casamaは最新です（{version}）。",
+  "updateCheckFailed": "アップデートを確認できませんでした。接続を確認してもう一度お試しください。",
+  "cardProductsView": "見る",
+  "cardProductsViewAt": "{store}で見る",
+  "connectedAccountNumbered": "アカウント {n}"
 }

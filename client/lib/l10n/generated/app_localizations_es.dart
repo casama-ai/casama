@@ -30987,41 +30987,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get identityConfirmBody =>
-      'This is a sensitive action, so Casama checks with you first. Continue only if you started it. To be asked for a PIN here instead, set one under App lock.';
+      'Esta es una acción confidencial, por lo que Casama te pregunta primero. Continúa solo si la iniciaste tú. Para que te pida un PIN aquí, configura uno en Bloqueo de la app.';
 
   @override
   String get identityConfirmTakeControlBody =>
-      'You are about to control this computer, including its signed-in sites and files. Continue only if you meant to. To be asked for a PIN here instead, set one under App lock.';
+      'Estás a punto de controlar esta computadora, incluidos sus sitios con sesión iniciada y archivos. Continúa solo si era tu intención. Para que te pida un PIN aquí, configura uno en Bloqueo de la app.';
 
   @override
-  String get identityConfirmContinue => 'Continue';
+  String get identityConfirmContinue => 'Continuar';
 
   @override
-  String get identityCheckTimedOut => 'Nothing was done: the check timed out.';
+  String get identityCheckTimedOut =>
+      'No se hizo nada: se agotó el tiempo de verificación.';
 
   @override
-  String get updateCheckChecking => 'Checking for updates…';
+  String get updateCheckChecking => 'Buscando actualizaciones…';
 
   @override
   String updateCheckUpToDate(String version) {
-    return 'Casama is up to date ($version).';
+    return 'Casama está actualizado ($version).';
   }
 
   @override
   String get updateCheckFailed =>
-      'Couldn\'t check for updates. Check your connection and try again.';
+      'No se pudieron buscar actualizaciones. Comprueba tu conexión e inténtalo de nuevo.';
 
   @override
-  String get cardProductsView => 'View';
+  String get cardProductsView => 'Ver';
 
   @override
   String cardProductsViewAt(String store) {
-    return 'View $store';
+    return 'Ver en $store';
   }
 
   @override
   String connectedAccountNumbered(int n) {
-    return 'Account $n';
+    return 'Cuenta $n';
   }
 
   @override
