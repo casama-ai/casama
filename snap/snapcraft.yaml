@@ -81,12 +81,14 @@ parts:
       triplet="$CRAFT_ARCH_TRIPLET_BUILD_FOR"
       cd "$CRAFT_PART_INSTALL"
       rm VERSION
-      # The three tools move out of PATH, and small wrappers in bin/ (on the snap's PATH) run them
-      # with their own libraries, so nothing staged here leaks into the app's library path.
+      # The three tools and their staged libraries move out of usr/lib so gnome-platform's
+      # desktop-launch never prepends ffmpeg's librsvg/etc. into the app's LD_LIBRARY_PATH.
       mkdir -p tools bin
+      mv usr/lib tools/lib
+      rm -rf tools/lib/*/dri
       for tool in parecord pactl ffmpeg; do
         mv "usr/bin/$tool" tools/
-        printf '#!/bin/sh\nexport LD_LIBRARY_PATH="$SNAP/usr/lib/%s:$SNAP/usr/lib/%s/pulseaudio:$SNAP/usr/lib/%s/blas:$SNAP/usr/lib/%s/lapack${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "$SNAP/tools/%s" "$@"\n' \
+        printf '#!/bin/sh\nexport LD_LIBRARY_PATH="$SNAP/tools/lib/%s:$SNAP/tools/lib/%s/pulseaudio:$SNAP/tools/lib/%s/blas:$SNAP/tools/lib/%s/lapack${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "$SNAP/tools/%s" "$@"\n' \
           "$triplet" "$triplet" "$triplet" "$triplet" "$tool" > "bin/$tool"
         chmod 755 "bin/$tool"
       done
@@ -102,5 +104,3 @@ parts:
       - data
       - bin
       - tools
-      - usr/lib
-      - -usr/lib/*/dri

@@ -23,14 +23,16 @@ Future<void> showAppBrowserQuickMenu(
   BuildContext context,
   WidgetRef ref,
   AppBrowserSession session,
-  AppBrowserController browser,
-) {
+  AppBrowserController browser, {
+  VoidCallback? onFindInPage,
+}) {
   final release = AppBrowserOverlayGuard.suppress();
   return showAdaptiveSheet<void>(
     context: context,
     builder: (ctx) => _AppBrowserQuickMenuSheet(
       session: session,
       browser: browser,
+      onFindInPage: onFindInPage,
     ),
   ).whenComplete(release);
 }
@@ -53,10 +55,12 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
   const _AppBrowserQuickMenuSheet({
     required this.session,
     required this.browser,
+    this.onFindInPage,
   });
 
   final AppBrowserSession session;
   final AppBrowserController browser;
+  final VoidCallback? onFindInPage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -196,6 +200,20 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 ],
               ),
             ),
+            if (onFindInPage != null && url != null && url != 'about:blank')
+              ListTile(
+                key: const Key('appBrowserMenuFindInPage'),
+                leading: const Icon(LucideIcons.search, size: 20),
+                title: const Text('Find in Page'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Analytics.log('app_browser_menu_action', {
+                    'action': 'find_in_page',
+                    'system': ?appBrowserSystem,
+                  });
+                  onFindInPage!();
+                },
+              ),
             if (url != null && url != 'about:blank') ...[
               ListTile(
                 key: const Key('appBrowserMenuCopyLink'),

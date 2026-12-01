@@ -553,6 +553,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "connect_apps_opened": [
     "source"
+  ],
+  "sandbox_provider_settings_viewed": [
+    "scope",
+    "current_provider",
+    "byo_enabled"
   ]
 };
 

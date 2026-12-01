@@ -18,6 +18,7 @@ import 'app_settings_card.dart';
 import 'haptics_lab.dart';
 import 'remote_settings_cards.dart';
 import 'ui/admin_ui.dart';
+import '../settings/sandbox_provider_screen.dart';
 import '../app_browser/app_browser_admin.dart';
 import '../app_browser/app_browser_flag.dart';
 
@@ -71,6 +72,7 @@ class ServicesTab extends ConsumerWidget {
             SectionHeader(title: l10n.adminServicesModels),
             const AdminAnchor(id: AdminAnchors.models, child: _ModelsGroup()),
             const AdminAnchor(id: AdminAnchors.connections, child: _ConnectionSettingsCard()),
+            const AdminSandboxProviderCard(),
             SectionHeader(title: l10n.adminAppSettings),
             const AdminAnchor(id: AdminAnchors.appSettings, child: AppSettingsCard()),
             // The browser inside the phone app's stage (docs/PHONE-BROWSER-PLAN.md §6).

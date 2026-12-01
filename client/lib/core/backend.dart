@@ -3146,6 +3146,45 @@ abstract class Backend {
   Future<AdminModelAccess> adminModelAccess();
   Future<AdminModelAccess> setAdminModelAccess(AdminModelAccess access);
 
+  /// Bring-your-own & deployment sandbox providers (docs/OWN-SANDBOX-PROVIDERS-PLAN.md).
+  Future<Map<String, dynamic>> workspaceSandboxProvider(String orgId) async => {
+    'provider': 'default',
+    'defaultProvider': 'docker',
+    'values': <String, dynamic>{},
+    'savedSecrets': <String, dynamic>{},
+    'byoEnabled': true,
+    'providers': <dynamic>[],
+  };
+  Future<Map<String, dynamic>> verifyWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async => {'ok': true};
+  Future<Map<String, dynamic>> saveWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async => workspaceSandboxProvider(orgId);
+  Future<Map<String, dynamic>> deleteWorkspaceSandboxProvider(String orgId) async =>
+      workspaceSandboxProvider(orgId);
+  Future<Map<String, dynamic>> adminSandboxProvider() async => {
+    'provider': 'default',
+    'values': <String, dynamic>{},
+    'savedSecrets': <String, dynamic>{},
+    'ownProvidersEnabled': true,
+    'providers': <dynamic>[],
+  };
+  Future<Map<String, dynamic>> verifyAdminSandboxProvider(
+    String provider,
+    Map<String, String> values,
+  ) async => {'ok': true};
+  Future<Map<String, dynamic>> saveAdminSandboxProvider({
+    String? provider,
+    Map<String, String>? values,
+    bool? ownProvidersEnabled,
+  }) async => adminSandboxProvider();
+  Future<Map<String, dynamic>> deleteAdminSandboxProvider() async => adminSandboxProvider();
+
   // Pricing editor (D-244): plans, credit packs and the usage markup, for the instance owner.
   Future<AdminPricing> adminPricing();
   Future<AdminPlan> saveAdminPlan(String code, SavePlanRequest plan);

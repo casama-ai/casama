@@ -145,6 +145,7 @@ const analyticsClientEvents = <String>{
   'topic_switched',
   'topic_switcher_dismissed',
   'connect_apps_opened',
+  'sandbox_provider_settings_viewed',
 };
 
 /// The closed list of `feature_used` features.

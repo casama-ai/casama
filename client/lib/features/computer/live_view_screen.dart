@@ -571,6 +571,17 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _send(NekoInput.key(0xff1b, down: false));
   }
 
+  /// Opens Chromium's Clear Browsing Data dialog on the VM (Ctrl+Shift+Delete).
+  void _vmBrowserClearData() {
+    if (!_controlling) return;
+    _send(NekoInput.key(0xffe3, down: true)); // Ctrl
+    _send(NekoInput.key(0xffe1, down: true)); // Shift
+    _send(NekoInput.key(0xffff, down: true)); // Delete
+    _send(NekoInput.key(0xffff, down: false));
+    _send(NekoInput.key(0xffe1, down: false));
+    _send(NekoInput.key(0xffe3, down: false));
+  }
+
   Future<void> _vmBrowserGoToUrl() async {
     final conn = _conn;
     if (conn == null || !_controlling) return;
@@ -1272,6 +1283,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         position: PopupMenuPosition.under,
         onSelected: (v) => switch (v) {
           'screenshot' => _screenshot(button),
+          'clearBrowserData' => _vmBrowserClearData(),
           'teach' => _startTeach(),
           'update' when computer != null => confirmComputerUpdate(context, ref, computer),
           'browserOnly' when computer != null => _switchToBrowserOnly(computer),
@@ -1283,6 +1295,12 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
             value: 'screenshot',
             child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.camera, size: 20), title: Text(l10n.liveSaveScreenshot)),
           ),
+          if (_controlling)
+            const PopupMenuItem(
+              key: Key('liveClearBrowserData'),
+              value: 'clearBrowserData',
+              child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(LucideIcons.eraser, size: 20), title: Text('Clear browser data…')),
+            ),
           if (canTeach)
             PopupMenuItem(
               key: const Key('teachStart'),
@@ -1855,6 +1873,7 @@ class _DockButton extends StatelessWidget {
         style: IconButton.styleFrom(
           fixedSize: Size(side, side),
           minimumSize: Size(side, side),
+          tapTargetSize: compact ? MaterialTapTargetSize.shrinkWrap : null,
           padding: EdgeInsets.zero,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(compact ? 12 : 14)),
           backgroundColor: selected ? scheme.primary : (onDark ? Colors.white.withValues(alpha: 0.12) : scheme.surfaceContainerHighest),

@@ -283,9 +283,15 @@ MyApplication* my_application_new() {
   // the application to be recognized beyond its binary name.
   g_set_prgname(APPLICATION_ID);
 
+  GApplicationFlags flags = static_cast<GApplicationFlags>(
+      G_APPLICATION_HANDLES_COMMAND_LINE | G_APPLICATION_HANDLES_OPEN);
+  // Strict snap confinement blocks owning a session D-Bus name without a
+  // store-approved dbus slot declaration; run non-unique inside a snap (D-643).
+  if (g_getenv("SNAP") != nullptr) {
+    flags = static_cast<GApplicationFlags>(flags | G_APPLICATION_NON_UNIQUE);
+  }
+
   return MY_APPLICATION(g_object_new(my_application_get_type(),
                                      "application-id", APPLICATION_ID, "flags",
-                                     G_APPLICATION_HANDLES_COMMAND_LINE |
-                                         G_APPLICATION_HANDLES_OPEN,
-                                     nullptr));
+                                     flags, nullptr));
 }

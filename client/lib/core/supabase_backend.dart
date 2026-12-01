@@ -6142,6 +6142,78 @@ class SupabaseBackend implements Backend {
   @override
   Future<AdminModelAccess> setAdminModelAccess(AdminModelAccess access) async =>
       (await api.admin.setAdminModelAccess(adminModelAccess: access)).data!;
+
+  @override
+  Future<Map<String, dynamic>> workspaceSandboxProvider(String orgId) async =>
+      (await api.api.dio.get<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider',
+        options: Options(headers: authHeaders),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> verifyWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async =>
+      (await api.api.dio.post<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider/verify',
+        data: {'provider': provider, 'values': values},
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> saveWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async =>
+      (await api.api.dio.put<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider',
+        data: {'provider': provider, 'values': values},
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> deleteWorkspaceSandboxProvider(String orgId) async =>
+      (await api.api.dio.delete<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider',
+        options: Options(headers: authHeaders),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> adminSandboxProvider() async =>
+      (await api.api.dio.get<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider',
+        options: Options(headers: authHeaders),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> verifyAdminSandboxProvider(
+    String provider,
+    Map<String, String> values,
+  ) async =>
+      (await api.api.dio.post<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider/verify',
+        data: {'provider': provider, 'values': values},
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> saveAdminSandboxProvider({
+    String? provider,
+    Map<String, String>? values,
+    bool? ownProvidersEnabled,
+  }) async =>
+      (await api.api.dio.put<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider',
+        data: {
+          'provider': ?provider,
+          'values': ?values,
+          'own_providers_enabled': ?ownProvidersEnabled,
+        },
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> deleteAdminSandboxProvider() async =>
+      (await api.api.dio.delete<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider',
+        options: Options(headers: authHeaders),
+      )).data!;
   @override
   Future<AdminPricing> adminPricing() async => (await api.admin.adminPricing()).data!;
   @override

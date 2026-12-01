@@ -512,6 +512,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   // Teen mode has no computers (docs/APPLE-INTEGRATIONS-PLAN.md decision 1b).
                   if (!ref.watch(isTeenModeProvider))
                     GroupedTile(key: const Key('settingsComputers'), icon: LucideIcons.monitor, title: l10n.computers, subtitle: l10n.computersRowHelp, onTap: () => open('/settings/computers'), selected: sel('/settings/computers')),
+                    GroupedTile(key: const Key('settingsSandboxProvider'), icon: LucideIcons.box, title: 'Sandbox provider', subtitle: 'Choose where bot computers run or bring your own API key', onTap: () => open('/settings/sandbox-provider'), selected: sel('/settings/sandbox-provider')),
                   // Device connections (D-149): data this device shares with your bots.
                   GroupedTile(
                     key: const Key('settingsDevices'),

@@ -179,6 +179,9 @@ abstract interface class AppBrowserChannel {
   /// into, or puts it back.
   Future<void> pageWindow({required bool open, String? title});
 
+  /// Finds [query] in the current page (native highlight + scroll); empty query clears highlights.
+  Future<bool> findInPage(String query, {bool backwards = false}) async => false;
+
   /// Applies browser preferences (desktopMode, userAgent, pageZoom, blockExternalApps,
   /// popupPolicy, autoplay, appearance, javascriptEnabled, blockThirdPartyCookies).
   Future<void> setConfig(Map<String, Object?> config) async {}
@@ -372,6 +375,19 @@ class MethodAppBrowserChannel implements AppBrowserChannel {
   @override
   Future<void> pageWindow({required bool open, String? title}) =>
       _call('pageWindow', {'open': open, 'title': title});
+
+  @override
+  Future<bool> findInPage(String query, {bool backwards = false}) async {
+    try {
+      final res = await _call('findInPage', {
+        'query': query,
+        'backwards': backwards,
+      });
+      return res?['found'] == true;
+    } on MissingPluginException {
+      return false;
+    }
+  }
 
   @override
   Future<void> setConfig(Map<String, Object?> config) async {

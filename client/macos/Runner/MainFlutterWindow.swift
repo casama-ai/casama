@@ -910,6 +910,21 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       dialog = nil
       done?(args["accept"] as? Bool ?? false, args["text"] as? String)
       result(nil)
+    case "findInPage":
+      let query = (args["query"] as? String) ?? ""
+      let backwards = (args["backwards"] as? Bool) ?? false
+      guard let w = web else { return result(["found": false]) }
+      if query.isEmpty {
+        w.evaluateJavaScript("window.getSelection()?.removeAllRanges()", completionHandler: nil)
+        return result(["found": false])
+      }
+      let cfg = WKFindConfiguration()
+      cfg.backwards = backwards
+      cfg.caseSensitive = false
+      cfg.wraps = true
+      w.find(query, configuration: cfg) { findResult in
+        result(["found": findResult.matchFound])
+      }
     case "setConfig":
       applyConfig(args)
       result(nil)

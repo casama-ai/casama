@@ -1133,6 +1133,10 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   Future<void> reload() => _channel.reload();
   Future<void> stopLoading() => _channel.stop();
 
+  /// Finds [query] in the current page; empty query clears selection/highlights.
+  Future<bool> findInPage(String query, {bool backwards = false}) =>
+      _channel.findInPage(query, backwards: backwards);
+
   /// Runs a simple page-agent JS snippet (e.g. Find in Page) in the current page.
   Future<Map<String, dynamic>> runPageCommand(Map<String, Object?> cmd) =>
       _channel.command(cmd);

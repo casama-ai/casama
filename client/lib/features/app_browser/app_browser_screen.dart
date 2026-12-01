@@ -34,6 +34,9 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   final _address = TextEditingController();
   // While the person is typing an address, a page change doesn't overwrite it.
   final _addressFocus = FocusNode();
+  final _find = TextEditingController();
+  final _findFocus = FocusNode();
+  bool _finding = false;
   late final AppBrowserController _controller;
   VoidCallback? _releaseAskOverlay;
   // The done card showing now, so closing the view with it up counts as an answer.
@@ -107,6 +110,8 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
     if (widget.person) Future.microtask(_controller.closePerson);
     _address.dispose();
     _addressFocus.dispose();
+    _find.dispose();
+    _findFocus.dispose();
     super.dispose();
   }
 
@@ -203,7 +208,16 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
             key: const Key('appBrowserQuickMenu'),
             tooltip: 'Browser options',
             icon: const Icon(LucideIcons.ellipsis),
-            onPressed: () => showAppBrowserQuickMenu(context, ref, s, _controller),
+            onPressed: () => showAppBrowserQuickMenu(
+              context,
+              ref,
+              s,
+              _controller,
+              onFindInPage: () {
+                setState(() => _finding = true);
+                Future.microtask(_findFocus.requestFocus);
+              },
+            ),
           ),
           const SizedBox(width: AppSpace.xs),
         ],
@@ -225,6 +239,53 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 session: s,
                 onGo: _go,
                 browser: _controller,
+              ),
+            if (_finding)
+              Padding(
+                key: const Key('appBrowserFindBar'),
+                padding: const EdgeInsets.fromLTRB(AppSpace.xs, 0, AppSpace.xs, AppSpace.xs),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        key: const Key('appBrowserFindField'),
+                        controller: _find,
+                        focusNode: _findFocus,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: 'Find in page',
+                          isDense: true,
+                          prefixIcon: const Icon(LucideIcons.search, size: 17),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onChanged: (q) => unawaited(_controller.findInPage(q)),
+                        onSubmitted: (q) => unawaited(_controller.findInPage(q)),
+                      ),
+                    ),
+                    IconButton(
+                      key: const Key('appBrowserFindPrev'),
+                      tooltip: 'Previous match',
+                      icon: const Icon(LucideIcons.chevronUp, size: 18),
+                      onPressed: () => unawaited(_controller.findInPage(_find.text, backwards: true)),
+                    ),
+                    IconButton(
+                      key: const Key('appBrowserFindNext'),
+                      tooltip: 'Next match',
+                      icon: const Icon(LucideIcons.chevronDown, size: 18),
+                      onPressed: () => unawaited(_controller.findInPage(_find.text)),
+                    ),
+                    IconButton(
+                      key: const Key('appBrowserFindClose'),
+                      tooltip: l10n.close,
+                      icon: const Icon(LucideIcons.x, size: 18),
+                      onPressed: () {
+                        _find.clear();
+                        unawaited(_controller.findInPage(''));
+                        setState(() => _finding = false);
+                      },
+                    ),
+                  ],
+                ),
               ),
             ValueListenableBuilder<({String url, String scheme})?>(
               valueListenable: _controller.blockedExternalLink,

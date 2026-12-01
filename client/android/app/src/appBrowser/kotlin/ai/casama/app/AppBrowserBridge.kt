@@ -248,6 +248,19 @@ object AppBrowserBridge {
                     else if (accept) d?.confirm() else d?.cancel()
                     result.success(null)
                 }
+                "findInPage" -> {
+                    val query = call.argument<String>("query") ?: ""
+                    val backwards = call.argument<Boolean>("backwards") ?: false
+                    val w = web
+                    if (w == null || query.isEmpty()) {
+                        w?.clearMatches()
+                        result.success(mapOf("found" to false))
+                    } else {
+                        w.findAllAsync(query)
+                        w.findNext(!backwards)
+                        result.success(mapOf("found" to true))
+                    }
+                }
                 "setConfig" -> {
                     @Suppress("UNCHECKED_CAST")
                     applyConfig(call.arguments as? Map<String, Any?> ?: emptyMap())

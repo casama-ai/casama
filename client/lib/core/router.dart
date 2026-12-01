@@ -58,6 +58,7 @@ import '../features/integrations/app_detail_screen.dart';
 import '../features/integrations/integration_detail_screen.dart';
 import '../features/integrations/integrations_screen.dart';
 import '../features/routines/routines_screen.dart';
+import '../features/settings/sandbox_provider_screen.dart';
 import '../features/settings/secrets_screen.dart';
 import '../features/sites/connect_domain_screen.dart';
 import '../features/sites/domain_buying.dart';
@@ -1120,6 +1121,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'computers',
                 pageBuilder: _page((_, _) => const ComputersScreen()),
+              ),
+              GoRoute(
+                path: 'sandbox-provider',
+                pageBuilder: _page((_, _) => const SandboxProviderScreen()),
               ),
               GoRoute(
                 path: 'companion',
