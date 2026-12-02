@@ -94,7 +94,7 @@ class UsersTab extends ConsumerStatefulWidget {
 }
 
 class _UsersTabState extends ConsumerState<UsersTab> {
-  static const _pageSize = 200;
+  static const _pageSize = 50;
   final _searchController = TextEditingController();
   Timer? _debounce;
   String _query = '';

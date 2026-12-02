@@ -204,8 +204,18 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
     _idle = Timer(delay, () => _lock('idle'));
   }
 
-  void _activity() {
+  DateTime? _lastHoverTouch;
+
+  void _activity({bool hover = false}) {
     if (!_unlocked) return;
+    if (hover) {
+      final now = DateTime.now();
+      final last = _lastHoverTouch;
+      if (last != null && now.difference(last) < const Duration(seconds: 2)) {
+        return;
+      }
+      _lastHoverTouch = now;
+    }
     final backend = _backendIdentity;
     final identity = _identity;
     if (backend != null && identity != null) {
@@ -367,7 +377,7 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
     return Listener(
       onPointerDown: (_) => _activity(),
       onPointerSignal: (_) => _activity(),
-      onPointerHover: (_) => _activity(),
+      onPointerHover: (_) => _activity(hover: true),
       child: Focus(
         onKeyEvent: (_, event) {
           if (event is KeyDownEvent) _activity();

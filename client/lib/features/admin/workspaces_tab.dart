@@ -75,7 +75,9 @@ class WorkspacesTab extends ConsumerStatefulWidget {
 }
 
 class _OrgsState extends ConsumerState<WorkspacesTab> {
+  static const _pageSize = 50;
   String _query = '';
+  int _limit = _pageSize;
   _WsFilter _filter = _WsFilter.all;
   _WsSort _sort = _WsSort.cost;
 
@@ -231,6 +233,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
         final suspended = orgs.where(_suspended).length;
         final counts = {for (final f in _WsFilter.values) f: orgs.where((o) => _matches(o, f)).length};
         final visible = _visible(orgs);
+        final shown = visible.length > _limit ? visible.sublist(0, _limit) : visible;
         final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
         return AdminSectionList(
           onRefresh: _refresh,
@@ -281,9 +284,9 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
             ),
             if (visible.isEmpty)
               AdminEmptyCard(icon: LucideIcons.searchX, message: l10n.adminWsNoMatch)
-            else
+            else ...[
               AdminDataList<AdminOrg>(
-                items: visible,
+                items: shown,
                 itemKey: (o) => Key('adminOrg-${o.id}'),
                 onTap: (o) => _open(o, billing),
                 title: (o) => o.name,
@@ -336,6 +339,18 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
                   AdminColumn(label: l10n.adminPeopleStatus, flex: 2, cell: _statusPill),
                 ],
               ),
+              if (visible.length > shown.length)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpace.md),
+                  child: Center(
+                    child: OutlinedButton(
+                      key: const Key('adminWorkspacesLoadMore'),
+                      onPressed: () => setState(() => _limit += _pageSize),
+                      child: Text('Show more (${shown.length} of ${visible.length})'),
+                    ),
+                  ),
+                ),
+            ],
           ],
         );
       },

@@ -338,22 +338,24 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
             ),
             VerticalDivider(width: 1, thickness: 1, color: context.appColors.hairline),
             if (inspector != null && !canSidePanel)
-              Expanded(child: inspector)
+              Expanded(child: RepaintBoundary(child: inspector))
             else ...[
-              Expanded(child: _content(current)),
+              Expanded(child: RepaintBoundary(child: _content(current))),
               if (inspector != null && canSidePanel)
-                Container(
-                  key: const Key('adminInspectorPanel'),
-                  width: _kInspectorPanelWidth,
-                  decoration: BoxDecoration(
-                    color: context.colorScheme.surfaceContainerLow.withValues(
-                      alpha: context.isDark ? 0.5 : 0.6,
+                RepaintBoundary(
+                  child: Container(
+                    key: const Key('adminInspectorPanel'),
+                    width: _kInspectorPanelWidth,
+                    decoration: BoxDecoration(
+                      color: context.colorScheme.surfaceContainerLow.withValues(
+                        alpha: context.isDark ? 0.5 : 0.6,
+                      ),
+                      border: BorderDirectional(
+                        start: BorderSide(color: context.appColors.hairline),
+                      ),
                     ),
-                    border: BorderDirectional(
-                      start: BorderSide(color: context.appColors.hairline),
-                    ),
+                    child: inspector,
                   ),
-                  child: inspector,
                 ),
             ],
           ],

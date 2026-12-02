@@ -290,7 +290,6 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(harness(backend, const AdminScreen(tab: 'mail')));
     await tester.pumpAndSettle();
-    await unlockAdmin(tester);
     expect(find.byKey(const Key('adminMailEmpty')), findsOneWidget);
   });
 }
