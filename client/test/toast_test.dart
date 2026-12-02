@@ -1,5 +1,6 @@
 import 'package:casama/core/widgets.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -74,6 +75,91 @@ void main() {
             .removeCurrentSnackBar();
         await tester.pumpAndSettle();
       }
+    },
+  );
+
+  testWidgets(
+    'billing/upgrade error toasts show an Upgrade button that opens the paywall or credits flow',
+    (tester) async {
+      final prevPaywall = onPaymentRequired;
+      final prevCredits = onOutOfCredits;
+      addTearDown(() {
+        onPaymentRequired = prevPaywall;
+        onOutOfCredits = prevCredits;
+      });
+
+      String? paywallReason;
+      var creditsOpened = 0;
+      onPaymentRequired = (_, msg) async => paywallReason = msg;
+      onOutOfCredits = (_) async => creditsOpened++;
+
+      DioException httpError(int status, String code, String message) {
+        final req = RequestOptions(path: '/v1/computers/c1/start');
+        return DioException.badResponse(
+          statusCode: status,
+          requestOptions: req,
+          response: Response<Map<String, dynamic>>(
+            requestOptions: req,
+            statusCode: status,
+            data: <String, dynamic>{
+              'type': 'about:blank',
+              'status': status,
+              'code': code,
+              'title': message,
+              'detail': message,
+            },
+          ),
+        );
+      }
+
+      // 1. computer_hours_exceeded (402) shows Upgrade and opens paywall.
+      await tester.pumpWidget(
+        app(
+          (c) => showError(
+            c,
+            httpError(
+              402,
+              'computer_hours_exceeded',
+              'The workspace used its computer hours for this month.',
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Go'));
+      await tester.pumpAndSettle();
+      expect(find.text('Upgrade'), findsOneWidget);
+      await tester.tap(find.text('Upgrade'));
+      await tester.pumpAndSettle();
+      expect(paywallReason, contains('computer hours'));
+
+      // 2. out_of_credits (402) shows Upgrade and opens credits flow.
+      await tester.pumpWidget(
+        app(
+          (c) => showError(
+            c,
+            httpError(402, 'out_of_credits', 'Out of credits'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Go'));
+      await tester.pumpAndSettle();
+      expect(find.text('Upgrade'), findsOneWidget);
+      await tester.tap(find.text('Upgrade'));
+      await tester.pumpAndSettle();
+      expect(creditsOpened, 1);
+
+      // 3. Self-hosted license error (402) does not show Upgrade.
+      await tester.pumpWidget(
+        app(
+          (c) => showError(
+            c,
+            httpError(402, 'license_expired', 'License expired'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Go'));
+      await tester.pumpAndSettle();
+      expect(find.text('Upgrade'), findsNothing);
     },
   );
 }

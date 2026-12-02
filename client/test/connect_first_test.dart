@@ -146,20 +146,83 @@ void main() {
     expect(sent, isEmpty);
   });
 
-  testWidgets('an empty chat offers a quiet connect-apps row while the bot has no apps', (tester) async {
+  testWidgets('an empty chat shows a compact connect-apps pill until this bot has apps, then a connected pill', (tester) async {
     await setSize(tester, const Size(700, 1200));
     final backend = FakeBackend();
     await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(botId: botId, botName: 'Ada'))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('connectAppTiles')), findsOneWidget);
+    expect(find.byKey(const Key('botConnectedAppsPill')), findsNothing);
     expect(find.text('Connect your apps'), findsOneWidget);
 
-    // Once an app is attached to this bot, the row steps aside.
+    // Connecting an app to the workspace without attaching it to this bot keeps the CTA visible.
     final notion = (await backend.connectApp(orgId, appId: 'notion', method: 'none')).integration!;
-    backend.attached.add(notion.id);
     await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(2), botId: botId, botName: 'Ada'))));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('connectAppTiles')), findsOneWidget);
+
+    // Once attached to this bot, the CTA swaps to the quiet connected apps pill.
+    backend.attached.add(notion.id);
+    await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(3), botId: botId, botName: 'Ada'))));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('connectAppTiles')), findsNothing);
+    expect(find.byKey(const Key('botConnectedAppsPill')), findsOneWidget);
+    expect(find.text('Notion'), findsOneWidget);
+  });
+
+  testWidgets('tapping the pill opens the quick bot-apps sheet when the workspace already has apps', (tester) async {
+    await setSize(tester, const Size(700, 1200));
+    final backend = FakeBackend();
+    await backend.connectApp(orgId, appId: 'notion', method: 'none');
+    await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(botId: botId, botName: 'Ada'))));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('connectAppTiles')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('botAppsSheet')), findsOneWidget);
+    expect(find.byKey(const Key('botAppsConnectMore')), findsOneWidget);
+  });
+
+  testWidgets('an optional multi-app connect card continues as soon as any single app connects', (tester) async {
+    await setSize(tester, const Size(700, 1200));
+    final backend = FakeBackend();
+    late WidgetRef ref0;
+    late BuildContext ctx0;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Consumer(
+          builder: (context, ref, _) {
+            ref.watch(currentOrgProvider);
+            ref0 = ref;
+            ctx0 = context;
+            return const Scaffold(body: Text('chat'));
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final sent = <BotUiAction>[];
+    final done = handleLocalUiAction(
+      ctx0,
+      ref0,
+      const BotUiAction(
+        surfaceId: 's-opt',
+        name: 'app:connect',
+        context: {'app': 'cloudflare', 'optional': true},
+        sourceComponentId: 'c_cloudflare',
+        connectApps: {'cloudflare', 'notion'},
+      ),
+      send: (a) async => sent.add(a),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('connectAppSubmit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('connectDone')));
+    await tester.pumpAndSettle();
+    expect(await done, isTrue);
+    expect(sent, hasLength(1));
+    expect(sent.single.name, 'connected');
+    expect(sent.single.context['app'], 'cloudflare');
   });
 
   testWidgets('tapping the connect-apps row opens the integrations screen', (tester) async {

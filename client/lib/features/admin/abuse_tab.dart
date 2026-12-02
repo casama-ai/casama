@@ -9,18 +9,38 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import 'admin_nav.dart';
+import 'admin_security_gate.dart';
 import 'ui/admin_ui.dart';
 import 'workspaces_tab.dart' show AdminPeopleSkeleton;
 
-final _adminAbuseProvider = FutureProvider.autoDispose<List<AbuseEvent>>((r) => r.watch(backendProvider).adminAbuseEvents());
+final _adminAbuseProvider = FutureProvider.autoDispose<List<AbuseEvent>>(
+  (r) => r.watch(backendProvider).adminAbuseEvents(),
+);
 
-enum _AbuseFilter { all, mining, ports, floods, signups, suspensions }
+final _abuseClustersProvider = FutureProvider.autoDispose<List<AbuseCluster>>(
+  (ref) => ref.watch(backendProvider).adminAbuseClusters(),
+);
+
+enum _AbuseFilter {
+  all,
+  mining,
+  ports,
+  floods,
+  signups,
+  suspensions,
+  multiAccount,
+  withheld,
+}
 
 _AbuseFilter? _group(String kind) => switch (kind) {
   'mining_pool' => _AbuseFilter.mining,
   'blocked_port' => _AbuseFilter.ports,
   'egress_flood' => _AbuseFilter.floods,
   'signup_blocked' => _AbuseFilter.signups,
+  'multi_account_cluster' => _AbuseFilter.multiAccount,
+  'free_credits_withheld' ||
+  'trial_withheld' ||
+  'referral_withheld' => _AbuseFilter.withheld,
   'suspended' || 'unsuspended' => _AbuseFilter.suspensions,
   _ => null,
 };
@@ -38,35 +58,118 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
 
   Future<void> _refresh() async {
     ref.invalidate(_adminAbuseProvider);
-    await ref.read(_adminAbuseProvider.future).catchError((_) => <AbuseEvent>[]);
+    ref.invalidate(_abuseClustersProvider);
+    await ref
+        .read(_adminAbuseProvider.future)
+        .catchError((_) => <AbuseEvent>[]);
+  }
+
+  Future<void> _act(
+    AbuseCluster cluster,
+    AbuseClusterActionRequestActionEnum action,
+  ) async {
+    if (action == AbuseClusterActionRequestActionEnum.suspend) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Suspend free workspaces in this cluster?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Suspend'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true ||
+          !mounted ||
+          !await showAdminConfirmation(context) ||
+          !mounted) {
+        return;
+      }
+    }
+    await runGuarded(context, () async {
+      await ref
+          .read(backendProvider)
+          .adminActOnAbuseCluster(cluster.id, action);
+      if (mounted) await _refresh();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final clusters =
+        ref.watch(_abuseClustersProvider).value ?? const <AbuseCluster>[];
+    final clusterRows = [
+      for (final cluster in clusters)
+        ListTile(
+          title: Text(cluster.label ?? cluster.signalKind.replaceAll('_', ' ')),
+          subtitle: Text(
+            '${cluster.accountCount} accounts · ${cluster.status.name}',
+          ),
+          trailing: PopupMenuButton<AbuseClusterActionRequestActionEnum>(
+            onSelected: (action) => _act(cluster, action),
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.allow,
+                child: Text('Allow'),
+              ),
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.holdFree,
+                child: Text('Hold free credits'),
+              ),
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.suspend,
+                child: Text('Suspend free workspaces'),
+              ),
+            ],
+          ),
+        ),
+    ];
     return AsyncView<List<AbuseEvent>>(
       value: ref.watch(_adminAbuseProvider),
       onRetry: () => ref.invalidate(_adminAbuseProvider),
       loading: const AdminPeopleSkeleton(stats: 0),
       data: (items) {
-        final header = AdminSectionHeader(section: AdminSection.abuse, onRefresh: _refresh);
+        final header = AdminSectionHeader(
+          section: AdminSection.abuse,
+          onRefresh: _refresh,
+        );
         if (items.isEmpty) {
           return AdminSectionList(
             onRefresh: _refresh,
             children: [
               header,
-              AdminEmptyCard(icon: LucideIcons.shieldCheck, message: l10n.adminNoAbuse),
+              ...clusterRows,
+              AdminEmptyCard(
+                icon: LucideIcons.shieldCheck,
+                message: l10n.adminNoAbuse,
+              ),
             ],
           );
         }
         final counts = {
-          for (final f in _AbuseFilter.values) f: f == _AbuseFilter.all ? items.length : items.where((e) => _group(e.kind) == f).length,
+          for (final f in _AbuseFilter.values)
+            f: f == _AbuseFilter.all
+                ? items.length
+                : items.where((e) => _group(e.kind) == f).length,
         };
-        final visible = _filter == _AbuseFilter.all ? items : [for (final e in items) if (_group(e.kind) == _filter) e];
+        final visible = _filter == _AbuseFilter.all
+            ? items
+            : [
+                for (final e in items)
+                  if (_group(e.kind) == _filter) e,
+              ];
         return AdminSectionList(
           onRefresh: _refresh,
           children: [
             header,
+            ...clusterRows,
             AdminListToolbar(
               filters: AdminFilterChips<_AbuseFilter>(
                 values: _AbuseFilter.values,
@@ -77,6 +180,8 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
                   _AbuseFilter.floods: l10n.adminAbuseFloods,
                   _AbuseFilter.signups: l10n.adminAbuseSignups,
                   _AbuseFilter.suspensions: l10n.adminAbuseSuspensions,
+                  _AbuseFilter.multiAccount: 'Multi-account',
+                  _AbuseFilter.withheld: 'Withheld',
                 },
                 counts: counts,
                 selected: _filter,
@@ -84,7 +189,10 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
               ),
             ),
             if (visible.isEmpty)
-              AdminEmptyCard(icon: LucideIcons.searchX, message: l10n.adminAbuseNoMatch)
+              AdminEmptyCard(
+                icon: LucideIcons.searchX,
+                message: l10n.adminAbuseNoMatch,
+              )
             else
               GroupedCard(
                 key: const Key('adminAbuseList'),
@@ -130,9 +238,14 @@ class _AbuseRow extends StatelessWidget {
     final l10n = context.l10n;
     final e = event;
     // Lifting a suspension is good news; everything else here was blocked or stopped.
-    final tone = e.kind == 'unsuspended' ? AdminTone.positive : AdminTone.negative;
+    final tone = e.kind == 'unsuspended'
+        ? AdminTone.positive
+        : AdminTone.negative;
     final color = adminToneColor(context, tone);
-    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant, height: 1.3);
+    final muted = context.textTheme.bodySmall?.copyWith(
+      color: context.colorScheme.onSurfaceVariant,
+      height: 1.3,
+    );
     final at = DateTime.tryParse(e.createdAt);
     final target = e.detail['target'];
     final reason = e.detail['reason'];
@@ -141,14 +254,31 @@ class _AbuseRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: Icon(i, size: 13, color: context.colorScheme.onSurfaceVariant)),
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(
+              i,
+              size: 13,
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(width: 6),
-          Expanded(child: Text(text, style: mono ? muted?.copyWith(fontFamily: 'monospace') : muted)),
+          Expanded(
+            child: Text(
+              text,
+              style: mono ? muted?.copyWith(fontFamily: 'monospace') : muted,
+            ),
+          ),
         ],
       ),
     );
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 12, AppSpace.md, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpace.md,
+        12,
+        AppSpace.md,
+        12,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -156,7 +286,10 @@ class _AbuseRow extends StatelessWidget {
             width: 32,
             height: 32,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(AppRadius.icon)),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(AppRadius.icon),
+            ),
             child: Icon(icon(e.kind), size: 16, color: color),
           ),
           const SizedBox(width: AppSpace.sm),
@@ -167,7 +300,14 @@ class _AbuseRow extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: Text(label(context, e.kind), style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600))),
+                    Expanded(
+                      child: Text(
+                        label(context, e.kind),
+                        style: context.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                     const SizedBox(width: AppSpace.xs),
                     if (at != null)
                       TimeAgo(at, style: muted)
@@ -175,13 +315,22 @@ class _AbuseRow extends StatelessWidget {
                       Text(e.createdAt, style: muted),
                   ],
                 ),
-                line(LucideIcons.boxes, e.orgName ?? l10n.adminAbuseNoWorkspace),
-                if (target is String && target.isNotEmpty) line(LucideIcons.crosshair, target, mono: true),
-                if (reason is String && reason.isNotEmpty) line(LucideIcons.messageSquareText, reason),
+                line(
+                  LucideIcons.boxes,
+                  e.orgName ?? l10n.adminAbuseNoWorkspace,
+                ),
+                if (target is String && target.isNotEmpty)
+                  line(LucideIcons.crosshair, target, mono: true),
+                if (reason is String && reason.isNotEmpty)
+                  line(LucideIcons.messageSquareText, reason),
                 if (e.action == 'workspace_suspended' && e.kind != 'suspended')
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
-                    child: AdminStatusPill(l10n.abuseKind_suspended, tone: AdminTone.negative, icon: LucideIcons.ban),
+                    child: AdminStatusPill(
+                      l10n.abuseKind_suspended,
+                      tone: AdminTone.negative,
+                      icon: LucideIcons.ban,
+                    ),
                   ),
               ],
             ),

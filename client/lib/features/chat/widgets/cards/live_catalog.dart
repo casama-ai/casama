@@ -73,6 +73,7 @@ final liveComponents = <ComponentImplementation>[
   quizComponent,
   nutritionComponent,
   statusComponent,
+  dataTableComponent,
   dashboardComponent,
   carouselComponent,
 ];

@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener, BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderBase;
@@ -111,7 +112,12 @@ class OrganizationsNotifier extends AsyncNotifier<List<OrganizationWithRole>> {
               .then((v) {
                 if (ref.mounted && gen == _generation) state = AsyncData(v);
               })
-              .catchError((_) {}),
+              .catchError((Object err, StackTrace st) {
+                // Never swallow 401 auth errors behind a stale cache — surface them so the user sees why data isn't loading.
+                if (ref.mounted && gen == _generation && err is DioException && err.response?.statusCode == 401) {
+                  state = AsyncError(err, st);
+                }
+              }),
         );
         return cached;
       }
@@ -248,7 +254,11 @@ class BotsNotifier extends AsyncNotifier<List<Bot>> {
             .then((v) {
               if (ref.mounted && gen == _generation) state = AsyncData(v);
             })
-            .catchError((_) {}),
+            .catchError((Object err, StackTrace st) {
+              if (ref.mounted && gen == _generation && err is DioException && err.response?.statusCode == 401) {
+                state = AsyncError(err, st);
+              }
+            }),
       );
       try {
         return [for (final j in cached) Bot.fromJson(Map<String, dynamic>.from(j as Map))];

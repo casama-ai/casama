@@ -156,4 +156,10 @@
     <string name="notif_open">Open</string>
     <string name="notif_got_it">Got it</string>
     <string name="notif_remind_me">Remind me</string>
+    <string name="notif_browser_channel">Browser tasks</string>
+    <string name="notif_browser_using">{bot} is using your browser</string>
+    <string name="notif_browser_using_site">{bot} is using your browser · {site}</string>
+    <string name="notif_browser_paused_battery">Paused to save battery</string>
+    <string name="notif_browser_paused">Browser task paused</string>
+    <string name="notif_browser_carry_on">Open Casama to carry on.</string>
 </resources>

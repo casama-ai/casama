@@ -15,6 +15,7 @@ import '../../core/widgets.dart';
 import '../../core/haptics.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../theme/fonts.dart';
 import '../../ui/bottom_padding.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/brand_sign_in_buttons.dart';
@@ -111,10 +112,13 @@ class SignInScreen extends ConsumerWidget {
                               Text(
                                 'Casama',
                                 textAlign: TextAlign.center,
-                                style: context.textTheme.displaySmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: -1,
-                                  color: scheme.onSurface,
+                                style: fontStyle(
+                                  defaultHeadingFont,
+                                  (context.textTheme.displaySmall ?? const TextStyle(fontSize: 36)).copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -1,
+                                    color: scheme.onSurface,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: AppSpace.sm),

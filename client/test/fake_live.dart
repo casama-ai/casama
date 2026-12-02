@@ -14,12 +14,15 @@ class FakeLiveConnection implements LiveConnection {
   final _host = ValueNotifier(false);
   final _size = ValueNotifier<Size?>(const Size(1280, 800));
   final clipboardSet = <String>[];
+  final browserActions = <({String action, String? url})>[];
   final remote = ValueNotifier<String?>(null);
 
   @override
   ValueListenable<String?> get remoteClipboard => remote;
   @override
   void setClipboard(String text) => clipboardSet.add(text);
+  @override
+  void browserAction(String action, {String? url}) => browserActions.add((action: action, url: url));
 
   void goFallback() => _state.value = LiveState.fallback;
 

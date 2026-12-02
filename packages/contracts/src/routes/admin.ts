@@ -1,6 +1,9 @@
 import { createRoute, z } from "@hono/zod-openapi";
 import {
+  AbuseCluster,
+  AbuseClusterActionRequest,
   AbuseEvent,
+  AbuseOverride,
   AddAdminDeviceKeyRequest,
   AdminAgentRequest,
   AdminAgentRequestList,
@@ -30,11 +33,13 @@ import {
   AdminPricing,
   AdminService,
   AdminUser,
+  AntiAbuseSettings,
   AskAdminAgentRequest,
   BillingSettings,
   CapacityAlarm,
   CloudModels,
   ConnectionSettings,
+  CreateAbuseOverrideRequest,
   DecisionResults,
   DecisionSettings,
   ReportedCreation,
@@ -59,7 +64,7 @@ import { AdminCostKey, AdminCosts, AdminCostsQuery } from "../costs.ts";
 import { AdminVendor, VendorSettings } from "../vendors.ts";
 
 const security = [{ bearerAuth: [] }];
-const { 401: e401, 403: e403, 404: e404 } = problemResponses;
+const { 400: e400, 401: e401, 403: e403, 404: e404 } = problemResponses;
 const get = <T extends z.ZodType>(operationId: string, path: string, summary: string, schema: T) =>
   createRoute({
     operationId,
@@ -299,6 +304,7 @@ export const adminDecisionResults = createRoute({
           "long_run",
           "effort",
           "watcher_gate",
+          "event_gate",
         ])
         .optional(),
     }),
@@ -359,6 +365,102 @@ export const adminAbuseEvents = get(
   "Recent abuse signals and actions (owner only)",
   z.object({ items: z.array(AbuseEvent) }).openapi("AbuseEventList"),
 );
+
+export const adminAbuseClusters = get(
+  "adminAbuseClusters",
+  "/v1/admin/abuse/clusters",
+  "Detected multi-account abuse clusters (owner only)",
+  z.object({ items: z.array(AbuseCluster) }).openapi("AbuseClusterList"),
+);
+
+export const adminAbuseClusterAction = createRoute({
+  operationId: "adminAbuseClusterAction",
+  method: "post",
+  path: "/v1/admin/abuse/clusters/{id}/action",
+  tags: ["admin"],
+  security,
+  summary: "Allow, hold free credits, or suspend all free workspaces in a cluster (owner only)",
+  request: { params: z.object({ id: Uuid }), body: jsonBody(AbuseClusterActionRequest) },
+  responses: {
+    200: jsonResponse("Updated cluster", AbuseCluster),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+
+export const adminAbuseSettings = get(
+  "adminAbuseSettings",
+  "/v1/admin/abuse/settings",
+  "Current anti-abuse policy settings (owner only)",
+  AntiAbuseSettings,
+);
+
+export const updateAdminAbuseSettings = createRoute({
+  operationId: "updateAdminAbuseSettings",
+  method: "patch",
+  path: "/v1/admin/abuse/settings",
+  tags: ["admin"],
+  security,
+  summary: "Update anti-abuse policy settings (owner only)",
+  request: { body: jsonBody(AntiAbuseSettings.partial()) },
+  responses: {
+    200: jsonResponse("Updated settings", AntiAbuseSettings),
+    400: e400,
+    401: e401,
+    403: e403,
+  },
+});
+
+export const adminAbuseOverrides = get(
+  "adminAbuseOverrides",
+  "/v1/admin/abuse/overrides",
+  "List anti-abuse domain and user overrides (owner only)",
+  z.object({ items: z.array(AbuseOverride) }).openapi("AbuseOverrideList"),
+);
+
+export const createAdminAbuseOverride = createRoute({
+  operationId: "createAdminAbuseOverride",
+  method: "post",
+  path: "/v1/admin/abuse/overrides",
+  tags: ["admin"],
+  security,
+  summary: "Add or update an anti-abuse domain or user override (owner only)",
+  request: { body: jsonBody(CreateAbuseOverrideRequest) },
+  responses: {
+    201: jsonResponse("Created override", AbuseOverride),
+    400: e400,
+    401: e401,
+    403: e403,
+  },
+});
+
+export const deleteAdminAbuseOverride = createRoute({
+  operationId: "deleteAdminAbuseOverride",
+  method: "delete",
+  path: "/v1/admin/abuse/overrides/{id}",
+  tags: ["admin"],
+  security,
+  summary: "Remove an anti-abuse override (owner only)",
+  request: { params: z.object({ id: Uuid }) },
+  responses: { 204: { description: "Deleted" }, 401: e401, 403: e403, 404: e404 },
+});
+
+export const grantOrgFreeCredits = createRoute({
+  operationId: "grantOrgFreeCredits",
+  method: "post",
+  path: "/v1/admin/orgs/{id}/grant-free-credits",
+  tags: ["admin"],
+  security,
+  summary: "Override anti-abuse and grant this month's free credits to a workspace (owner only)",
+  request: { params: z.object({ id: Uuid }) },
+  responses: {
+    200: jsonResponse("Granted", z.object({ ok: z.boolean(), granted_usd: z.number() })),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
 
 export const suspendOrg = createRoute({
   operationId: "suspendOrg",

@@ -156,4 +156,10 @@
     <string name="notif_open">打开</string>
     <string name="notif_got_it">知道了</string>
     <string name="notif_remind_me">提醒我</string>
+    <string name="notif_browser_channel">浏览器任务</string>
+    <string name="notif_browser_using">{bot} 正在使用你的浏览器</string>
+    <string name="notif_browser_using_site">{bot} 正在使用你的浏览器 · {site}</string>
+    <string name="notif_browser_paused_battery">为节省电量已暂停</string>
+    <string name="notif_browser_paused">浏览器任务已暂停</string>
+    <string name="notif_browser_carry_on">打开 Casama 继续。</string>
 </resources>

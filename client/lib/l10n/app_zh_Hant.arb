@@ -6801,6 +6801,12 @@
   "notifGotIt": "我知道了",
   "notifRemindMe": "提醒我",
   "notifLater": "稍後再說",
+  "notifBrowserChannel": "瀏覽器任務",
+  "notifBrowserUsing": "{bot} 正在使用你的瀏覽器",
+  "notifBrowserUsingSite": "{bot} 正在使用你的瀏覽器 · {site}",
+  "notifBrowserPausedBattery": "為節省電量已暫停",
+  "notifBrowserPaused": "瀏覽器任務已暫停",
+  "notifBrowserCarryOn": "開啟 Casama 繼續。",
   "watchTurnOn": "開啟",
   "watchGotIt": "我知道了",
   "watchRemindMe": "提醒",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "無法檢查更新。請檢查網路連線後再試一次。",
   "cardProductsView": "查看",
   "cardProductsViewAt": "在 {store} 查看",
-  "connectedAccountNumbered": "帳號 {n}"
+  "connectedAccountNumbered": "帳號 {n}",
+  "settingsNotificationsTitle": "通知與郵件",
+  "settingsNotificationsRow": "勿擾時段、推播提醒與郵件更新",
+  "settingsSecurityRow": "帳號、兩步驟驗證、通行密鑰與應用程式鎖定",
+  "settingsAdvancedRow": "電腦、密鑰、API 金鑰、裝置與聊天選項",
+  "settingsAdvancedInfraSection": "基礎設施與金鑰",
+  "settingsAdvancedDevicesSection": "裝置與介面",
+  "settingsAdvancedChatSection": "聊天與應用程式行為",
+  "settingsSandboxProviderTitle": "沙箱供應商",
+  "settingsSandboxProviderRow": "選擇機器人電腦的執行位置或使用你自己的 API 金鑰"
 }

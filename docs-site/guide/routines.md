@@ -12,7 +12,7 @@ again and again.
 This page also covers watchers ("tell me when...") and check-ins (a morning brief and suggestions),
 which are built on the same machinery.
 
-<ReelEmbed id="b3" />
+<ReelStrip :ids="['b3', 'a15', 'a9', 'b2', 'b12']" />
 
 ## Create a routine
 

@@ -421,6 +421,13 @@ The full rules are in the [privacy policy](https://casama.ai/privacy#ads).
 - A deletion can't be undone from the app once requested.
 - The `llm_tracing` opt-out has no switch in the app.
 
+## Free-tier abuse prevention
+
+Casama Cloud keeps keyed hashes of normalized email addresses, custom email domains, app install
+identifiers and OAuth account identifiers to prevent repeated free claims and self-referrals. It keeps
+hashed IP addresses and network prefixes for up to 30 days. Claim hashes can survive account deletion
+to prevent duplicate claims. Self-hosted servers do not run these Cloud checks.
+
 ## Questions about your data
 
 Email [privacy@casama.ai](mailto:privacy@casama.ai) for privacy questions or requests about data

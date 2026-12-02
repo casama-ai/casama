@@ -3,9 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/event_match_rule.dart';
 import 'package:casama_api/src/model/calendar_trigger_config.dart';
 import 'package:casama_api/src/model/message_trigger_config.dart';
 import 'package:casama_api/src/model/routine_trigger.dart';
+import 'package:casama_api/src/model/webhook_trigger_config.dart';
+import 'package:casama_api/src/model/app_event_trigger_config.dart';
 import 'package:casama_api/src/model/device_trigger_config.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -47,6 +50,20 @@ class CreateRoutineRequest {
      this.message,
 
      this.device,
+
+     this.appEvent,
+
+     this.webhook,
+
+     this.match,
+
+     this.conditionMd,
+
+     this.cooldownSeconds,
+
+     this.debounceSeconds,
+
+     this.ignoreSelf,
 
      this.endsAt,
 
@@ -212,6 +229,98 @@ class CreateRoutineRequest {
 
 
 
+      /// Required for app_event triggers: connected app, account, and trigger slug
+  @JsonKey(
+    
+    name: r'app_event',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AppEventTriggerConfig? appEvent;
+
+
+
+      /// Optional webhook provider preset and event allowlist for webhook/github triggers
+  @JsonKey(
+    
+    name: r'webhook',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final WebhookTriggerConfig? webhook;
+
+
+
+      /// Deterministic JSON-path payload filters (AND-combined; zero LLM tokens)
+  @JsonKey(
+    
+    name: r'match',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<EventMatchRule>? match;
+
+
+
+      /// Optional natural-language filter evaluated by the Decision Model (event_gate)
+  @JsonKey(
+    
+    name: r'condition_md',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? conditionMd;
+
+
+
+          // minimum: 0
+          // maximum: 86400
+  @JsonKey(
+    
+    name: r'cooldown_seconds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? cooldownSeconds;
+
+
+
+          // minimum: 0
+          // maximum: 300
+  @JsonKey(
+    
+    name: r'debounce_seconds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? debounceSeconds;
+
+
+
+  @JsonKey(
+    
+    name: r'ignore_self',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? ignoreSelf;
+
+
+
       /// Repeating and event routines: switch off for good at this time
   @JsonKey(
     
@@ -308,6 +417,13 @@ class CreateRoutineRequest {
       other.calendar == calendar &&
       other.message == message &&
       other.device == device &&
+      other.appEvent == appEvent &&
+      other.webhook == webhook &&
+      other.match == match &&
+      other.conditionMd == conditionMd &&
+      other.cooldownSeconds == cooldownSeconds &&
+      other.debounceSeconds == debounceSeconds &&
+      other.ignoreSelf == ignoreSelf &&
       other.endsAt == endsAt &&
       other.maxRuns == maxRuns &&
       other.galleryId == galleryId &&
@@ -329,6 +445,13 @@ class CreateRoutineRequest {
         (calendar == null ? 0 : calendar.hashCode) +
         (message == null ? 0 : message.hashCode) +
         (device == null ? 0 : device.hashCode) +
+        (appEvent == null ? 0 : appEvent.hashCode) +
+        (webhook == null ? 0 : webhook.hashCode) +
+        match.hashCode +
+        conditionMd.hashCode +
+        cooldownSeconds.hashCode +
+        debounceSeconds.hashCode +
+        ignoreSelf.hashCode +
         endsAt.hashCode +
         maxRuns.hashCode +
         galleryId.hashCode +

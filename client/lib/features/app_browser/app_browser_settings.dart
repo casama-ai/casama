@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/age_range.dart' show isTeenModeProvider;
 import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
@@ -16,6 +17,9 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/page.dart';
+import '../../ui/shell_layout.dart';
+import '../home/home_shell.dart' show computerPanelProvider;
+import '../library/made_here.dart' show SidePanelTab, sidePanelTabProvider;
 import 'app_browser_ask.dart';
 import 'app_browser_background.dart';
 import 'app_browser_channel.dart';
@@ -115,19 +119,58 @@ final appBrowserReadyProvider = Provider<bool>((ref) {
   return st != null && st.available && d != null && d.enabled;
 });
 
-/// The chat's menu: the page a bot is using, or else the person's own browsing (the page the bot
-/// left, or a blank one with an address field).
-Future<void> openAppBrowserByHand(BuildContext context, WidgetRef ref) =>
-    openAppBrowser(context, person: !ref.read(appBrowserProvider).botActive);
+/// Opens the in-app browser from a chat: on Desktop chats it opens the Right Stage to the
+/// `Browser` tab so Chat stays visible in the middle column; everywhere else (phones, tablets,
+/// narrow windows, Settings) it opens full-window Focus Mode on the root navigator.
+Future<void> openAppBrowserByHand(
+  BuildContext context,
+  WidgetRef ref, {
+  String? botId,
+  String trigger = 'globe_button',
+}) {
+  final shell = ShellLayout.maybeOf(context);
+  final resolvedBotId =
+      botId ??
+      (shell != null
+          ? RegExp(r'^/bots/([^/]+)/chat').firstMatch(shell.location)?.group(1)
+          : null);
+  if (shell?.size == LayoutSize.desktop &&
+      resolvedBotId != null &&
+      !ref.read(isTeenModeProvider)) {
+    ref.read(computerPanelProvider.notifier).open();
+    ref
+        .read(sidePanelTabProvider.notifier)
+        .set(resolvedBotId, SidePanelTab.browser);
+    Analytics.log('side_panel_stage_changed', {
+      'tab': 'browser',
+      'trigger': trigger,
+    });
+    return Future<void>.value();
+  }
+  return openAppBrowser(
+    context,
+    person: !ref.read(appBrowserProvider).botActive,
+    botId: resolvedBotId,
+  );
+}
 
-/// Opens the full browser: a bot's page, or with [person] the person's own browsing.
-Future<void> openAppBrowser(BuildContext context, {bool person = false}) =>
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (_) => AppBrowserScreen(person: person),
-      ),
-    );
+/// Opens the full-window browser on the root navigator so it never covers Chat inside the middle
+/// column of a 3-column desktop shell (UNIFIED-LIVE-BROWSER-PLAN §3.3).
+Future<void> openAppBrowser(
+  BuildContext context, {
+  bool person = false,
+  String? botId,
+  bool fromPanel = false,
+}) => Navigator.of(context, rootNavigator: true).push(
+  MaterialPageRoute<void>(
+    fullscreenDialog: true,
+    builder: (_) => AppBrowserScreen(
+      person: person,
+      botId: botId,
+      fromPanel: fromPanel,
+    ),
+  ),
+);
 
 /// Settings → Device connections → Browser on This Phone / Mac (plan §1.3, §1.4, §3, §4).
 class AppBrowserSettingsScreen extends ConsumerStatefulWidget {
@@ -357,7 +400,9 @@ class _AppBrowserSettingsScreenState
     final l10n = context.l10n;
     final bots = ref.watch(botsProvider).value ?? const <Bot>[];
     final allBots = d.allBots ?? true;
-    final mode = d.browserMode?.value ?? 'ask';
+    final rawMode = d.browserMode?.value ?? 'auto';
+    // Legacy "device" behaves identically to Smart ("auto") on the server (§1 #3).
+    final mode = rawMode == 'device' ? 'auto' : rawMode;
     final allowed = d.allowedSites ?? const <String>[];
     final blocked = d.blockedSites ?? const <String>[];
     final neverAsk = d.neverAskSites ?? const <String>[];
@@ -412,6 +457,12 @@ class _AppBrowserSettingsScreenState
       GroupedCard(
         children: [
           for (final (value, title, subtitle) in [
+            // Smart default (SMART-BROWSER-ROUTING-PLAN §1 #3).
+            (
+              'auto',
+              l10n.appBrowserModeAuto,
+              l10n.appBrowserModeAutoHelp,
+            ),
             // Every page here while the chat is open (APP-BROWSER-ALWAYS-PLAN §3 B).
             (
               'always',
@@ -424,21 +475,16 @@ class _AppBrowserSettingsScreenState
               l10n.appBrowserModeComputer,
               l10n.appBrowserModeComputerHelp,
             ),
-            (
-              'device',
-              l10n.appBrowserModeDevice,
-              l10n.appBrowserModeDeviceHelp,
-            ),
           ])
             GroupedTile(
               key: Key('appBrowserMode-$value'),
-              icon: value == 'always'
+              icon: value == 'auto'
+                  ? LucideIcons.sparkles
+                  : value == 'always'
                   ? LucideIcons.globe
                   : value == 'ask'
                   ? LucideIcons.circleHelp
-                  : value == 'computer'
-                  ? LucideIcons.monitor
-                  : LucideIcons.smartphone,
+                  : LucideIcons.monitor,
               title: title,
               subtitle: subtitle,
               onTap: _busy || mode == value
@@ -757,18 +803,42 @@ class _AppBrowserSettingsScreenState
       const SectionHeader(title: 'Display & Identity'),
       GroupedCard(
         children: [
-          GroupedTile(
-            key: const Key('appBrowserPrefDesktop'),
-            icon: LucideIcons.monitor,
-            title: 'Request Desktop Site',
-            subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
-            trailing: Switch(
-              value: prefs.desktopMode,
-              onChanged: hapticOnChanged(
-                (v) => apply('desktop_mode', () => notifier.update((p) => p.copyWith(desktopMode: v))),
+          if (appBrowserIsDesktopApp)
+            GroupedTile(
+              key: const Key('appBrowserPrefMobile'),
+              icon: LucideIcons.smartphone,
+              title: 'Request Mobile Site',
+              subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
+              onTap: () {
+                final next = !prefs.mobileMode;
+                Haptic.toggle(next);
+                apply('mobile_mode', () => notifier.update((p) => p.copyWith(mobileMode: next)));
+              },
+              trailing: Switch(
+                value: prefs.mobileMode,
+                onChanged: hapticOnChanged(
+                  (v) => apply('mobile_mode', () => notifier.update((p) => p.copyWith(mobileMode: v))),
+                ),
+              ),
+            )
+          else
+            GroupedTile(
+              key: const Key('appBrowserPrefDesktop'),
+              icon: LucideIcons.monitor,
+              title: 'Request Desktop Site',
+              subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
+              onTap: () {
+                final next = !prefs.desktopMode;
+                Haptic.toggle(next);
+                apply('desktop_mode', () => notifier.update((p) => p.copyWith(desktopMode: next)));
+              },
+              trailing: Switch(
+                value: prefs.desktopMode,
+                onChanged: hapticOnChanged(
+                  (v) => apply('desktop_mode', () => notifier.update((p) => p.copyWith(desktopMode: v))),
+                ),
               ),
             ),
-          ),
           GroupedTile(
             key: const Key('appBrowserPrefZoom'),
             icon: LucideIcons.zoomIn,
@@ -805,6 +875,14 @@ class _AppBrowserSettingsScreenState
             icon: LucideIcons.shieldAlert,
             title: 'Block External App Links',
             subtitle: 'Stops sites from redirecting out of Casama into other apps',
+            onTap: () {
+              final next = !prefs.blockExternalApps;
+              Haptic.toggle(next);
+              apply(
+                'block_external_apps',
+                () => notifier.update((p) => p.copyWith(blockExternalApps: next)),
+              );
+            },
             trailing: Switch(
               value: prefs.blockExternalApps,
               onChanged: hapticOnChanged(
@@ -822,6 +900,18 @@ class _AppBrowserSettingsScreenState
             subtitle: prefs.popupPolicy == AppBrowserPopupPolicy.block
                 ? 'Pop-ups are blocked'
                 : 'Pop-ups open in the same tab',
+            onTap: () {
+              final next = prefs.popupPolicy != AppBrowserPopupPolicy.block;
+              Haptic.toggle(next);
+              apply(
+                'popups',
+                () => notifier.update(
+                  (p) => p.copyWith(
+                    popupPolicy: next ? AppBrowserPopupPolicy.block : AppBrowserPopupPolicy.sameTab,
+                  ),
+                ),
+              );
+            },
             trailing: Switch(
               value: prefs.popupPolicy == AppBrowserPopupPolicy.block,
               onChanged: hapticOnChanged(
@@ -852,6 +942,14 @@ class _AppBrowserSettingsScreenState
             icon: LucideIcons.code,
             title: 'JavaScript',
             subtitle: 'Required for bots to read and interact with pages',
+            onTap: () {
+              final next = !prefs.javascriptEnabled;
+              Haptic.toggle(next);
+              apply(
+                'javascript',
+                () => notifier.update((p) => p.copyWith(javascriptEnabled: next)),
+              );
+            },
             trailing: Switch(
               value: prefs.javascriptEnabled,
               onChanged: hapticOnChanged(
@@ -867,6 +965,14 @@ class _AppBrowserSettingsScreenState
             icon: LucideIcons.cookie,
             title: 'Block Third-Party Cookies',
             subtitle: 'Limits cross-site tracking',
+            onTap: () {
+              final next = !prefs.blockThirdPartyCookies;
+              Haptic.toggle(next);
+              apply(
+                'third_party_cookies',
+                () => notifier.update((p) => p.copyWith(blockThirdPartyCookies: next)),
+              );
+            },
             trailing: Switch(
               value: prefs.blockThirdPartyCookies,
               onChanged: hapticOnChanged(

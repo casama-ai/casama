@@ -301,13 +301,13 @@ class HeaderButtonGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    final fill = context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest;
+    final fill = context.isDark ? scheme.surfaceContainerHigh : scheme.surfaceContainer;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 3),
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: fill,
-          shape: StadiumBorder(side: BorderSide(color: context.appColors.hairline)),
+          shape: const StadiumBorder(),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2),

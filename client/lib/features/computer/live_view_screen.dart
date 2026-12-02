@@ -32,13 +32,87 @@ import 'computer_profile_switch.dart';
 import '../teach/teach_recorder.dart';
 import '../../core/analytics.dart';
 import '../../core/haptics.dart';
-import '../../ui/page.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/bot_cursor.dart';
 import 'bot_cursors.dart';
+import '../app_browser/app_browser_glow.dart';
 import '../app_lock/confirm_identity.dart';
 import '../chat/widgets/screen_card.dart' show LivePreviewCache;
+import '../live/live_activity_tray.dart';
+import '../live/live_surface_chrome.dart';
 import '../../ui/live_frames.dart';
+
+/// Keeps a live WebRTC [LiveConnection] warm for a short window after leaving [LiveViewScreen]
+/// so reopening the computer from the floating chat preview attaches instantly without redialing.
+abstract final class LiveConnectionPool {
+  static const Duration ttl = Duration(seconds: 45);
+  static final _entries = <String, _ParkedLive>{};
+
+  /// The parked connection for [computerId] and how long it waited, when it is still live and
+  /// inside [ttl]; anything else is closed and null comes back (the caller dials as usual).
+  static ({LiveConnection conn, Duration age, StreamMeter? meter})? take(String computerId) {
+    final entry = _entries.remove(computerId);
+    if (entry == null) return null;
+    entry.timer?.cancel();
+    final age = DateTime.now().difference(entry.parkedAt);
+    if (age > ttl || entry.conn.dropped || entry.conn.state.value != LiveState.live) {
+      unawaited(entry.conn.close());
+      return null;
+    }
+    return (conn: entry.conn, age: age, meter: entry.meter);
+  }
+
+  static bool canPark(LiveConnection conn) =>
+      _enabled && !conn.dropped && conn.state.value == LiveState.live;
+
+  static void park(String computerId, LiveConnection conn, {StreamMeter? meter}) {
+    evict(computerId);
+    if (!canPark(conn)) {
+      unawaited(conn.close());
+      return;
+    }
+    // The expiry timer runs only in the real app; widget tests check the TTL in take() instead,
+    // so no FakeAsync timer is left pending after dispose().
+    Timer? timer;
+    if (_realApp) {
+      timer = Timer(ttl, () => evict(computerId));
+    }
+    _entries[computerId] = _ParkedLive(conn, DateTime.now(), timer, meter);
+  }
+
+  static bool get _realApp => WidgetsBinding.instance is WidgetsFlutterBinding;
+
+  /// Off in widget tests unless a test turns it on (and calls [clear] after), so a connection
+  /// parked by one test never turns up in the next.
+  static bool get _enabled => enabledForTest ?? _realApp;
+
+  @visibleForTesting
+  static bool? enabledForTest;
+
+  static void evict(String computerId) {
+    final entry = _entries.remove(computerId);
+    if (entry == null) return;
+    entry.timer?.cancel();
+    unawaited(entry.conn.close());
+  }
+
+  @visibleForTesting
+  static void clear() {
+    for (final entry in _entries.values) {
+      entry.timer?.cancel();
+      unawaited(entry.conn.close());
+    }
+    _entries.clear();
+  }
+}
+
+class _ParkedLive {
+  _ParkedLive(this.conn, this.parkedAt, this.timer, this.meter);
+  final LiveConnection conn;
+  final DateTime parkedAt;
+  final Timer? timer;
+  final StreamMeter? meter;
+}
 
 /// Watch a computer's desktop live and take control (deep link: /computer/live?c=&takeover=).
 class LiveViewScreen extends ConsumerStatefulWidget {
@@ -49,6 +123,9 @@ class LiveViewScreen extends ConsumerStatefulWidget {
     this.takeoverId,
     this.autoTake = false,
     this.embedded = false,
+    this.asleep = false,
+    this.waking = false,
+    this.onWake,
     this.onExpand,
   });
   final String computerId;
@@ -64,6 +141,16 @@ class LiveViewScreen extends ConsumerStatefulWidget {
   /// Inside the computer side panel on large screens: no page header, a compact bar, and a button
   /// that opens the full-screen view ([onExpand]).
   final bool embedded;
+
+  /// True while the computer is asleep/stopped: renders the same live-view layout with a Wake
+  /// overlay and never connects or wakes the computer automatically (D-226).
+  final bool asleep;
+
+  /// True while a wake/start request is in progress for an [asleep] computer.
+  final bool waking;
+
+  /// Called when the user taps Wake while [asleep].
+  final VoidCallback? onWake;
   final VoidCallback? onExpand;
 
   @override
@@ -72,6 +159,7 @@ class LiveViewScreen extends ConsumerStatefulWidget {
 
 class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBindingObserver {
   LiveConnection? _conn;
+  StreamMeter? _meter;
   Object? _error;
   Lease? _lease;
   Uint8List? _shot;
@@ -138,13 +226,42 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _shot = LivePreviewCache.get(widget.computerId);
     _presence = PresenceBeat(() => _conn?.presence());
     _idle = RecentInput(KeepAwake.stillWatchingAfter, onQuiet: _checkStillWatching, onActive: _keepWatching);
+    if (!widget.asleep) {
+      _startLive();
+    }
+  }
+
+  void _startLive() {
     _connect();
     _refreshLease().then((_) {
       if (widget.autoTake && mounted && !_disposed && _lease?.you != true && _lease?.holderType != LeaseHolderTypeEnum.user) {
         unawaited(_takeControl());
       }
     });
+    _leaseTimer?.cancel();
     _leaseTimer = Timer.periodic(const Duration(seconds: 5), (_) => _tickLease());
+  }
+
+  @override
+  void didUpdateWidget(LiveViewScreen old) {
+    super.didUpdateWidget(old);
+    if (old.asleep && !widget.asleep) {
+      _powerPaused = false;
+      _error = null;
+      _gaveUp = false;
+      _reconnecting = false;
+      _startLive();
+    } else if (!old.asleep && widget.asleep) {
+      _leaseTimer?.cancel();
+      _leaseTimer = null;
+      LiveConnectionPool.evict(widget.computerId);
+      _closeStream();
+      _lease = null;
+      _meter = null;
+      _error = null;
+      _gaveUp = false;
+      _reconnecting = false;
+    }
   }
 
   var _disposed = false;
@@ -174,9 +291,21 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _touchDownTimer?.cancel();
     _presence.dispose();
     _idle.dispose();
-    // Leaving (full screen back to the side panel, say): free the input seat for the next view.
-    if (_conn?.isHost.value == true) _conn?.releaseControl();
-    unawaited(_conn?.close());
+    // Leaving (full screen back to chat or side panel): free the input seat and keep the live
+    // WebRTC connection warm briefly so reopening from the floating preview doesn't reconnect.
+    final conn = _conn;
+    _conn = null;
+    if (conn != null) {
+      conn.state.removeListener(_onState);
+      conn.isHost.removeListener(_refresh);
+      conn.screenSize.removeListener(_refresh);
+      if (conn.isHost.value) conn.releaseControl();
+      if (!_powerPaused && conn.state.value == LiveState.live && !conn.dropped) {
+        LiveConnectionPool.park(widget.computerId, conn, meter: _meter);
+      } else {
+        unawaited(conn.close());
+      }
+    }
     _transform.dispose();
     _focus.dispose();
     _typing.dispose();
@@ -191,8 +320,9 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     // window); reconnect when it's back only if the computer is still awake, never waking a
     // sleeping computer automatically.
     if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      LiveConnectionPool.evict(widget.computerId);
       _closeStream();
-    } else if (state == AppLifecycleState.resumed && _conn == null && !_powerPaused) {
+    } else if (state == AppLifecycleState.resumed && !widget.asleep && _conn == null && !_powerPaused) {
       unawaited(_reconnectIfAwake());
     }
   }
@@ -223,6 +353,22 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     if (!_disposed && mounted && _conn == null && !_powerPaused) {
       unawaited(_connect());
     }
+  }
+
+  /// Hands the live WebRTC connection synchronously into [LiveConnectionPool] before a route
+  /// transition (maximize, minimize, or back), so the next [LiveViewScreen] reattaches on frame 0
+  /// without waiting for this widget's dispose after the transition animation completes.
+  bool _parkForHandoff() {
+    final conn = _conn;
+    if (conn == null || _powerPaused || !LiveConnectionPool.canPark(conn)) return false;
+    conn.state.removeListener(_onState);
+    conn.isHost.removeListener(_refresh);
+    conn.screenSize.removeListener(_refresh);
+    _conn = null;
+    _pingTimer?.cancel();
+    _pingTimer = null;
+    LiveConnectionPool.park(widget.computerId, conn, meter: _meter);
+    return true;
   }
 
   /// Closes the stream and stops everything that would keep the computer awake for it.
@@ -282,6 +428,27 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   Future<void> _connect() async {
     if (_disposed || !mounted) return;
     setState(() => _error = null);
+    final parked = LiveConnectionPool.take(widget.computerId);
+    if (parked != null) {
+      // Reopened within the keep-warm window: the same video, no new session or ICE round.
+      final pooled = parked.conn;
+      Analytics.log('live_view_reattached', {'age_s': parked.age.inSeconds});
+      pooled.state.addListener(_onState);
+      pooled.isHost.addListener(_refresh);
+      pooled.screenSize.addListener(_refresh);
+      setState(() {
+        _conn = pooled;
+        if (parked.meter != null) _meter = parked.meter;
+      });
+      if (pooled.state.value != LiveState.connecting) _onState();
+      _pingTimer?.cancel();
+      _pingTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
+        final rtt = await _conn?.ping();
+        if (mounted && rtt != null) setState(() => _rtt = rtt);
+      });
+      _ensureControl();
+      return;
+    }
     try {
       final backend = ref.read(backendProvider);
       final session = await backend.streamSession(widget.computerId, mode: 'control');
@@ -293,7 +460,10 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
       conn.state.addListener(_onState);
       conn.isHost.addListener(_refresh);
       conn.screenSize.addListener(_refresh);
-      setState(() => _conn = conn);
+      setState(() {
+        _conn = conn;
+        _meter = session.meter;
+      });
       // Already live or failed before we listened (a quick redial): act on it now.
       if (conn.state.value != LiveState.connecting) _onState();
       _pingTimer?.cancel();
@@ -500,6 +670,11 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     });
     if (l != null) {
       Haptic.tap();
+      Analytics.log('live_control_action', {
+        'surface': 'vm_live',
+        'placement': widget.embedded ? 'panel' : 'full',
+        'action': 'take_control',
+      });
       _lastInput = DateTime.now();
       _conn?.requestControl();
       _focus.requestFocus();
@@ -547,11 +722,19 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     final l = await runGuarded(context, () => ref.read(backendProvider).releaseLease(widget.computerId, note: text.isEmpty ? null : text));
     if (mounted && l != null) {
       Haptic.confirm();
+      Analytics.log('live_control_action', {
+        'surface': 'vm_live',
+        'placement': widget.embedded ? 'panel' : 'full',
+        'action': 'hand_back',
+      });
       setState(() => _lease = l);
     }
   }
 
-  bool get _controlling => _lease?.you == true && (_conn?.isHost.value ?? false);
+  bool get _controlling =>
+      _lease?.you == true &&
+      (_conn?.isHost.value ?? false) &&
+      _conn?.state.value == LiveState.live;
 
   // --- quick actions -------------------------------------------------------
 
@@ -562,29 +745,82 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _send(NekoInput.key(modifier, down: false));
   }
 
-  /// Native VM browser navigation controls over the Neko input channel (Alt+Left/Right, Ctrl+R, Esc, Ctrl+L).
-  void _vmBrowserBack() => _keyCombo(0xffe9, 0xff51);
-  void _vmBrowserForward() => _keyCombo(0xffe9, 0xff53);
-  void _vmBrowserReload() => _keyCombo(0xffe3, 0x72);
-  void _vmBrowserStop() {
-    _send(NekoInput.key(0xff1b, down: true));
-    _send(NekoInput.key(0xff1b, down: false));
+  // --- keyboard bar ----------------------------------------------------------
+
+  /// One tap of [sym] on the computer, from the bar above the phone keyboard.
+  void _barKey(String name, int sym) {
+    if (!_controlling) return;
+    Analytics.log('live_keyboard_key', {'key': name});
+    _send(NekoInput.key(sym, down: true));
+    _send(NekoInput.key(sym, down: false));
   }
 
-  /// Opens Chromium's Clear Browsing Data dialog on the VM (Ctrl+Shift+Delete).
-  void _vmBrowserClearData() {
-    if (!_controlling) return;
-    _send(NekoInput.key(0xffe3, down: true)); // Ctrl
-    _send(NekoInput.key(0xffe1, down: true)); // Shift
-    _send(NekoInput.key(0xffff, down: true)); // Delete
-    _send(NekoInput.key(0xffff, down: false));
-    _send(NekoInput.key(0xffe1, down: false));
-    _send(NekoInput.key(0xffe3, down: false));
+  /// The keys a phone keyboard lacks, riding just above it while it is open. The screen itself
+  /// stays put under the keyboard (these Scaffolds don't resize for it), so whatever you tapped
+  /// to type into keeps its place instead of sliding up and out of view. Null while the
+  /// keyboard is closed or you aren't in control.
+  Widget? _keyboardBar(BuildContext context) {
+    if (MediaQuery.viewInsetsOf(context).bottom <= 0 || !_controlling || !_typingFocus.hasFocus) return null;
+    return Material(
+      key: const Key('liveKeyboardBar'),
+      color: Colors.black.withValues(alpha: 0.72),
+      child: SizedBox(
+        height: 44,
+        child: Row(
+          children: [
+            const SizedBox(width: AppSpace.xs),
+            _KeyCap(key: const Key('liveKeyEsc'), label: 'Esc', onPressed: () => _barKey('escape', 0xff1b)),
+            _KeyCap(key: const Key('liveKeyTab'), label: 'Tab', onPressed: () => _barKey('tab', 0xff09)),
+            _KeyCap(key: const Key('liveKeyLeft'), icon: LucideIcons.arrowLeft, onPressed: () => _barKey('left', 0xff51)),
+            _KeyCap(key: const Key('liveKeyRight'), icon: LucideIcons.arrowRight, onPressed: () => _barKey('right', 0xff53)),
+            _KeyCap(
+              key: const Key('liveKeyPaste'),
+              icon: LucideIcons.clipboardPaste,
+              tooltip: context.l10n.livePasteToComputer,
+              onPressed: () {
+                Analytics.log('live_keyboard_key', {'key': 'paste'});
+                unawaited(_paste());
+              },
+            ),
+            const Spacer(),
+            _KeyCap(
+              key: const Key('liveKeyHide'),
+              icon: LucideIcons.keyboardOff,
+              tooltip: context.l10n.showKeyboard,
+              onPressed: () {
+                Analytics.log('live_keyboard_key', {'key': 'hide'});
+                _typingFocus.unfocus();
+              },
+            ),
+            const SizedBox(width: AppSpace.xs),
+          ],
+        ),
+      ),
+    );
   }
+
+  /// Native VM browser navigation controls handled server-side so Chromium launches or focuses
+  /// cleanly even from a blank desktop and without clipboard RTT races.
+  void _browserAction(String action, {String? url}) {
+    if (!_controlling) return;
+    _lastInput = DateTime.now();
+    UserActivity.instance.mark();
+    _conn?.browserAction(action, url: url);
+  }
+
+  void _vmBrowserBack() => _browserAction('back');
+  void _vmBrowserForward() => _browserAction('forward');
+  void _vmBrowserReload() => _browserAction('reload');
+  void _vmBrowserStop() => _browserAction('stop');
+  void _vmBrowserClearData() => _browserAction('clear_data');
 
   Future<void> _vmBrowserGoToUrl() async {
-    final conn = _conn;
-    if (conn == null || !_controlling) return;
+    if (_conn == null || !_controlling) return;
+    Analytics.log('live_control_action', {
+      'surface': 'vm_live',
+      'placement': widget.embedded ? 'panel' : 'full',
+      'action': 'nav_bar',
+    });
     final url = await showAdaptiveSheet<String>(
       context: context,
       builder: (_) => const _VmUrlSheet(),
@@ -592,13 +828,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     if (url == null || url.trim().isEmpty || !mounted) return;
     final raw = url.trim();
     final target = raw.contains('://') ? raw : 'https://$raw';
-    conn.setClipboard(target);
-    _keyCombo(0xffe3, 0x6c); // Ctrl+L
-    await Future<void>.delayed(const Duration(milliseconds: 120));
-    _keyCombo(0xffe3, 0x76); // Ctrl+V
-    await Future<void>.delayed(const Duration(milliseconds: 80));
-    _send(NekoInput.key(0xff0d, down: true));
-    _send(NekoInput.key(0xff0d, down: false));
+    _browserAction('open', url: target);
   }
 
   /// This device's clipboard onto the computer's, then Ctrl+V there.
@@ -993,7 +1223,16 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
 
     final fallbackHelp = _needsPlanAway ? l10n.liveAwayNeedsPlan : (_gaveUp ? l10n.liveDroppedHelp : null);
     final onRetry = _gaveUp && state == LiveState.fallback ? _retryLive : null;
-    final status = _StatusChip(state: state, rtt: _rtt, holder: holder, onDark: immersive, fallbackHelp: fallbackHelp, onRetry: onRetry);
+    final status = _StatusChip(
+      state: state,
+      rtt: _rtt,
+      holder: holder,
+      onDark: immersive,
+      fallbackHelp: fallbackHelp,
+      onRetry: onRetry,
+      asleep: widget.asleep,
+      waking: widget.waking,
+    );
     final more = _moreMenu(context, onDark: immersive);
     final banners = [
       if (takeover != null && _lease?.you != true) _TakeoverBanner(takeover: takeover, onDismiss: () => _dismissTakeover(takeover!)),
@@ -1013,9 +1252,20 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
           onMarkSecret: _lastStep != null && _lastStep!.kind == TeachStepKindEnum.type && _lastStep!.secretName == null ? () => _markSecret(_lastStep!) : null,
         ),
     ];
-    final canvas = _canvas(context, conn: conn, state: state, hint: !immersive && !widget.embedded && AppBreakpoints.of(media.size.width) == WindowSize.compact);
-    final dock = _Dock(floating: immersive, compact: widget.embedded, children: _dockChildren(context, holder: holder));
+    final glowLook = widget.asleep || _powerPaused || _lease?.you == true
+        ? AppBrowserGlow.off
+        : (takeover != null
+              ? AppBrowserGlow.waiting
+              : (_botInControlId() != null ? AppBrowserGlow.driving : AppBrowserGlow.off));
+    final canvas = AppBrowserDriveGlow(
+      look: glowLook,
+      semanticsLabel: _botInControlName() != null ? l10n.computerInUseBy(_botInControlName()!) : null,
+      child: _canvas(context, conn: conn, state: state, hint: !immersive && !widget.embedded && AppBreakpoints.of(media.size.width) == WindowSize.compact),
+    );
+    final dock = LiveControlDock(floating: immersive, compact: widget.embedded, children: _dockChildren(context, holder: holder));
     final typing = _typingField();
+    final keyBar = _keyboardBar(context);
+    final keyInset = MediaQuery.viewInsetsOf(context).bottom;
 
     // A folding phone, partly folded (D-411): the computer's screen on one side of the fold and
     // everything you touch on the other. Propped up, that is a small laptop: the screen on top, a
@@ -1078,6 +1328,8 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     if (immersive && rail >= 72) {
       return Scaffold(
         backgroundColor: Colors.black,
+        // The phone keyboard covers the screen rather than pushing it up (see _keyboardBar).
+        resizeToAvoidBottomInset: false,
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -1130,14 +1382,26 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                 ),
               ),
             Positioned(left: 0, bottom: 0, child: typing),
+            if (keyBar != null) Positioned(left: 0, right: 0, bottom: keyInset, child: keyBar),
           ],
         ),
       );
     }
 
+    final compactScreen = AppBreakpoints.of(media.size.width) == WindowSize.compact;
+    final computerForTray = !widget.embedded
+        ? (ref.watch(computersProvider).value ?? const <Computer>[])
+            .where((c) => c.id == widget.computerId)
+            .firstOrNull
+        : null;
+    final trayBotId = !widget.embedded
+        ? (_botInControlId() ?? widget.botId ?? computerForTray?.ownerBotId ?? computerForTray?.inUseBy?.botId)
+        : null;
+
     if (immersive) {
       return Scaffold(
         backgroundColor: Colors.black,
+        resizeToAvoidBottomInset: false,
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -1158,12 +1422,25 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                     ),
                     for (final b in banners) Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: Padding(padding: const EdgeInsets.only(top: AppSpace.xs), child: b))),
                     const Spacer(),
+                    if (trayBotId != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                        child: Center(
+                          child: LiveActivityImmersivePill(
+                            botId: trayBotId,
+                            computerId: widget.computerId,
+                            controlling: _controlling,
+                            onTakeControl: () => unawaited(_takeControl()),
+                          ),
+                        ),
+                      ),
                     Center(child: dock),
                   ],
                 ),
               ),
             ),
             Positioned(left: 0, bottom: 0, child: typing),
+            if (keyBar != null) Positioned(left: 0, right: 0, bottom: keyInset, child: keyBar),
           ],
         ),
       );
@@ -1177,17 +1454,28 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
             padding: EdgeInsets.fromLTRB(gutter, AppSpace.xs, AppSpace.xxs, AppSpace.xs),
             child: Row(
               children: [
-                status,
-                const Spacer(),
+                Expanded(
+                  child: Row(
+                    children: [
+                      status,
+                      if (_meter != null) ...[
+                        const SizedBox(width: AppSpace.xs),
+                        Flexible(child: LiveCostPill.stream(_meter!)),
+                      ],
+                    ],
+                  ),
+                ),
                 more,
                 if (widget.onExpand != null)
                   IconButton(
                     key: const Key('liveExpand'),
                     tooltip: l10n.liveExpand,
-                    // Give up the input seat first (the lease stays ours), so the full-screen view
-                    // gets it the moment it connects.
+                    // Hand off the live WebRTC connection synchronously into LiveConnectionPool
+                    // BEFORE pushing full-screen so full-screen reattaches on frame 0 with no
+                    // 3-5s "Connecting" redial (the embedded widget's dispose runs a frame later).
                     onPressed: () {
-                      _conn?.releaseControl();
+                      Analytics.log('live_focus_toggled', {'surface': 'vm_live', 'expanded': true});
+                      if (!_parkForHandoff()) _conn?.releaseControl();
                       widget.onExpand!();
                     },
                     icon: const Icon(LucideIcons.maximize2, size: 18)),
@@ -1196,27 +1484,63 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
           ),
         for (final b in banners) Padding(padding: EdgeInsets.fromLTRB(gutter, 0, gutter, AppSpace.xs), child: b),
         Expanded(child: canvas),
+        if (!widget.embedded && trayBotId != null)
+          LiveActivityTray(
+            botId: trayBotId,
+            computerId: widget.computerId,
+            controlling: _controlling,
+            surface: 'vm_live',
+            layout: compactScreen ? 'compact' : 'focus',
+            showTakeoverStrip: takeover == null,
+            onTakeControl: () => unawaited(_takeControl()),
+          ),
         dock,
         typing,
       ],
     );
     if (widget.embedded) return Material(type: MaterialType.transparency, child: page);
-    return Scaffold(
-      appBar: ShellHeader(
-        title: l10n.liveView,
-        actions: [
-          // In an iPhone Duo's side strip (D-411) there is room for the dot, not the words; a
-          // tap on it says the rest.
-          if (StripSlot.of(context) != null)
-            _StatusChip(state: state, rtt: _rtt, holder: holder, onDark: false, dotOnly: true, fallbackHelp: fallbackHelp, onRetry: onRetry)
-          else
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Center(child: status)),
-          if (minimize)
-            HeaderIconButton(key: const Key('liveMinimize'), tooltip: l10n.liveMinimize, icon: LucideIcons.minimize2, onPressed: () => Navigator.of(context).maybePop()),
-          more,
-        ],
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _parkForHandoff();
+      },
+      child: Scaffold(
+        // The phone keyboard covers the screen rather than shrinking it and sliding the picture up;
+        // the key bar rides above the keyboard instead (see _keyboardBar).
+        resizeToAvoidBottomInset: false,
+        appBar: ShellHeader(
+          title: l10n.liveView,
+          actions: [
+            // In an iPhone Duo's side strip (D-411) there is room for the dot, not the words; a
+            // tap on it says the rest.
+            if (StripSlot.of(context) != null)
+              _StatusChip(state: state, rtt: _rtt, holder: holder, onDark: false, dotOnly: true, fallbackHelp: fallbackHelp, onRetry: onRetry)
+            else ...[
+              if (_meter != null)
+                Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Center(child: LiveCostPill.stream(_meter!))),
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Center(child: status)),
+            ],
+            if (minimize)
+              HeaderIconButton(
+                key: const Key('liveMinimize'),
+                tooltip: l10n.liveMinimize,
+                icon: LucideIcons.minimize2,
+                onPressed: () {
+                  Analytics.log('live_focus_toggled', {'surface': 'vm_live', 'expanded': false});
+                  _parkForHandoff();
+                  Navigator.of(context).maybePop();
+                },
+              ),
+            more,
+          ],
+        ),
+        // Always a Stack, so the video isn't rebuilt from scratch when the keyboard comes and goes.
+        body: Stack(
+          children: [
+            Positioned.fill(child: page),
+            if (keyBar != null) Positioned(left: 0, right: 0, bottom: keyInset, child: keyBar),
+          ],
+        ),
       ),
-      body: page,
     );
   }
 
@@ -1329,6 +1653,27 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   /// right-click, paste, copy) and Hand Back.
   List<Widget> _dockChildren(BuildContext context, {required String holder}) {
     final l10n = context.l10n;
+    if (widget.asleep) {
+      return [
+        Icon(LucideIcons.moon, size: 18, color: context.colorScheme.onSurfaceVariant),
+        const SizedBox(width: AppSpace.xs),
+        Expanded(
+          child: Text(
+            widget.waking ? l10n.stateStarting : l10n.stateSleeping,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ),
+        const SizedBox(width: AppSpace.sm),
+        GlowButton.icon(
+          key: const Key('takeControl'),
+          onPressed: null,
+          icon: const Icon(LucideIcons.hand, size: 17),
+          label: Text(l10n.takeControl),
+        ),
+      ];
+    }
     if (_lease?.you != true) {
       final someoneElse = _lease?.holderType == LeaseHolderTypeEnum.user;
       return [
@@ -1344,7 +1689,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         GlowButton.icon(
           key: const Key('takeControl'),
           onPressed: _busy || someoneElse ? null : _takeControl,
-          icon: const Icon(LucideIcons.mousePointer2, size: 18),
+          icon: const Icon(LucideIcons.hand, size: 17),
           label: Text(l10n.takeControl),
         ),
       ];
@@ -1454,6 +1799,52 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
               RTCVideoView(renderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitContain),
             ],
           );
+    if (widget.asleep) {
+      return ColoredBox(
+        color: Colors.black,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (_shot != null)
+              Opacity(
+                opacity: 0.35,
+                child: Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain),
+              ),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpace.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.liveViewWakesHelp,
+                        textAlign: TextAlign.center,
+                        style: context.textTheme.bodyMedium?.copyWith(color: Colors.white70, height: 1.45),
+                      ),
+                      const SizedBox(height: AppSpace.md),
+                      GlowButton.icon(
+                        key: const Key('openLiveView'),
+                        onPressed: widget.waking ? null : widget.onWake,
+                        icon: widget.waking
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(LucideIcons.sunrise, size: 18),
+                        label: Text(widget.waking ? l10n.stateStarting : l10n.wakeAndWatch),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     if (_powerPaused) return _PausedToSavePower(onResume: _resume);
     return ColoredBox(
       color: Colors.black,
@@ -1678,7 +2069,17 @@ class _PadPointer extends StatelessWidget {
 /// Live or Screenshots, and the round trip, in one pill. Tap it for what it means and who has the
 /// screen.
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.state, required this.rtt, required this.holder, this.onDark = false, this.dotOnly = false, this.fallbackHelp, this.onRetry});
+  const _StatusChip({
+    required this.state,
+    required this.rtt,
+    required this.holder,
+    this.onDark = false,
+    this.dotOnly = false,
+    this.fallbackHelp,
+    this.onRetry,
+    this.asleep = false,
+    this.waking = false,
+  });
   final LiveState state;
 
   /// Set once redialing a cut stream gave up (D-360): the chip offers Try again.
@@ -1692,23 +2093,29 @@ class _StatusChip extends StatelessWidget {
 
   /// Just the dot in a round button (the narrow bar beside the screen); the words are in the tip.
   final bool dotOnly;
+  final bool asleep;
+  final bool waking;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.appColors;
-    final dot = switch (state) {
-      LiveState.live => colors.positive,
-      LiveState.fallback || LiveState.reconnecting => colors.warning,
-      _ => context.colorScheme.outline,
-    };
-    final label = switch (state) {
-      LiveState.live => l10n.live,
-      LiveState.fallback => l10n.liveScreenshots,
-      LiveState.closed => l10n.paused,
-      LiveState.connecting => l10n.connectingLive,
-      LiveState.reconnecting => l10n.liveReconnecting,
-    };
+    final dot = asleep
+        ? (waking ? colors.warning : context.colorScheme.outline)
+        : switch (state) {
+            LiveState.live => colors.positive,
+            LiveState.fallback || LiveState.reconnecting => colors.warning,
+            _ => context.colorScheme.outline,
+          };
+    final label = asleep
+        ? (waking ? l10n.stateStarting : l10n.stateSleeping)
+        : switch (state) {
+            LiveState.live => l10n.live,
+            LiveState.fallback => l10n.liveScreenshots,
+            LiveState.closed => l10n.paused,
+            LiveState.connecting => l10n.connectingLive,
+            LiveState.reconnecting => l10n.liveReconnecting,
+          };
     final text = onDark ? Colors.white : context.colorScheme.onSurface;
     final muted = onDark ? Colors.white70 : context.colorScheme.onSurfaceVariant;
     final style = context.textTheme.labelLarge?.copyWith(color: text, fontWeight: FontWeight.w700);
@@ -1796,96 +2203,8 @@ class _Pulse extends StatelessWidget {
   );
 }
 
-/// The bar at the bottom, in reach of a thumb. On a phone held sideways it floats over the screen.
-class _Dock extends StatelessWidget {
-  const _Dock({required this.children, this.floating = false, this.compact = false});
-  final List<Widget> children;
-  final bool floating;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final row = Row(children: children);
-    if (floating) {
-      return ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainer.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)),
-            boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 24, offset: Offset(0, 8))],
-          ),
-          child: row,
-        ),
-      );
-    }
-    final gutter = compact ? AppSpace.sm : AppSpace.gutter;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        border: Border(top: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6))),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kPageMaxWidth),
-            child: Padding(padding: EdgeInsets.fromLTRB(gutter, 10, gutter, 10), child: row),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// A square tool in the dock; [selected] tints it (right-click armed).
-class _DockButton extends StatelessWidget {
-  const _DockButton({super.key, required this.icon, required this.tooltip, required this.onPressed, this.selected = false, this.onDark = false, this.compact = false});
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
-  final bool selected;
-
-  /// On the black bar beside the screen (phone held sideways): stacked, glassy.
-  final bool onDark;
-
-  /// Compact phones: slightly narrower tool squares so Hand Back never truncates.
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final side = compact ? 38.0 : 44.0;
-    return Padding(
-      padding: onDark ? const EdgeInsets.only(bottom: 8) : EdgeInsetsDirectional.only(end: compact ? 3 : 4),
-      child: IconButton(
-        tooltip: tooltip,
-        onPressed: onPressed == null
-            ? null
-            : () {
-                HapticsHelper.light();
-                onPressed!();
-              },
-        isSelected: selected,
-        style: IconButton.styleFrom(
-          fixedSize: Size(side, side),
-          minimumSize: Size(side, side),
-          tapTargetSize: compact ? MaterialTapTargetSize.shrinkWrap : null,
-          padding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(compact ? 12 : 14)),
-          backgroundColor: selected ? scheme.primary : (onDark ? Colors.white.withValues(alpha: 0.12) : scheme.surfaceContainerHighest),
-          foregroundColor: selected ? scheme.onPrimary : (onDark ? Colors.white : scheme.onSurface),
-          disabledBackgroundColor: onDark ? Colors.white.withValues(alpha: 0.06) : null,
-          disabledForegroundColor: onDark ? Colors.white38 : null,
-        ),
-        icon: Icon(icon, size: compact ? 18 : 20),
-      ),
-    );
-  }
-}
+typedef _DockButton = LiveDockToolButton;
 
 /// The bar's tools at the top, its main action at the bottom; the tools scroll if a short screen
 /// can't fit them all.
@@ -1974,6 +2293,35 @@ class _GlassButton extends StatelessWidget {
     ),
     icon: Icon(icon, size: 20),
   );
+}
+
+/// One key on the bar above the phone keyboard: a key name (Esc, Tab) or an icon.
+class _KeyCap extends StatelessWidget {
+  const _KeyCap({super.key, this.label, this.icon, this.tooltip, required this.onPressed});
+  final String? label;
+  final IconData? icon;
+  final String? tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final cap = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          minimumSize: const Size(44, 32),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          foregroundColor: Colors.white,
+          backgroundColor: Colors.white.withValues(alpha: 0.12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: icon != null ? Icon(icon, size: 18) : Text(label ?? '', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      ),
+    );
+    return tooltip == null ? cap : Tooltip(message: tooltip!, child: cap);
+  }
 }
 
 /// A bot asking the person to step in, with its reason.
@@ -2188,8 +2536,8 @@ class _SecretNameSheetState extends State<_SecretNameSheet> {
   }
 }
 
-/// Native browser navigation bar shown above the VM canvas while the user holds control, driving
-/// Chromium over Neko input shortcuts so small browser toolbar buttons never need pinch-zooming.
+/// Native browser navigation bar shown above the VM canvas while the user holds control, sharing
+/// [LiveBrowserToolbar] with the In-App Browser so both surfaces match pixel-for-pixel.
 class _VmBrowserBar extends StatelessWidget {
   const _VmBrowserBar({
     required this.onBack,
@@ -2205,57 +2553,19 @@ class _VmBrowserBar extends StatelessWidget {
   final VoidCallback onUrl;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Container(
-      key: const Key('vmBrowserBar'),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 4),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.4))),
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            key: const Key('vmBrowserBack'),
-            tooltip: 'Back',
-            visualDensity: VisualDensity.compact,
-            onPressed: onBack,
-            icon: const Icon(LucideIcons.arrowLeft, size: 18),
-          ),
-          IconButton(
-            key: const Key('vmBrowserForward'),
-            tooltip: 'Forward',
-            visualDensity: VisualDensity.compact,
-            onPressed: onForward,
-            icon: const Icon(LucideIcons.arrowRight, size: 18),
-          ),
-          IconButton(
-            key: const Key('vmBrowserReload'),
-            tooltip: 'Reload',
-            visualDensity: VisualDensity.compact,
-            onPressed: onReload,
-            icon: const Icon(LucideIcons.rotateCw, size: 17),
-          ),
-          IconButton(
-            key: const Key('vmBrowserStop'),
-            tooltip: 'Stop',
-            visualDensity: VisualDensity.compact,
-            onPressed: onStop,
-            icon: const Icon(LucideIcons.x, size: 17),
-          ),
-          const Spacer(),
-          TextButton.icon(
-            key: const Key('vmBrowserGoToUrl'),
-            onPressed: onUrl,
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-            icon: const Icon(LucideIcons.globe, size: 16),
-            label: const Text('Go to URL'),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => LiveBrowserToolbar(
+    key: const Key('vmBrowserBar'),
+    backKey: const Key('vmBrowserBack'),
+    forwardKey: const Key('vmBrowserForward'),
+    reloadKey: const Key('vmBrowserReload'),
+    stopKey: const Key('vmBrowserStop'),
+    goToUrlKey: const Key('vmBrowserGoToUrl'),
+    onBack: onBack,
+    onForward: onForward,
+    onReload: onReload,
+    onStopLoading: onStop,
+    onGoToUrl: onUrl,
+  );
 }
 
 class _VmUrlSheet extends StatefulWidget {
@@ -2299,6 +2609,131 @@ class _VmUrlSheetState extends State<_VmUrlSheet> {
           decoration: InputDecoration(labelText: l10n.appBrowserAddress, hintText: 'https://example.com'),
         ),
       ],
+    );
+  }
+}
+
+/// Compact real-time compute cost + elapsed time pill in the live view & computer headers.
+/// Ticks locally once per second with zero extra server polling.
+class LiveCostPill extends StatefulWidget {
+  const LiveCostPill({
+    super.key,
+    required this.runningSince,
+    required this.usdPerHour,
+    required this.todayUsd,
+    required this.byo,
+    required this.provider,
+  });
+
+  LiveCostPill.stream(StreamMeter m, {super.key})
+      : runningSince = m.runningSince,
+        usdPerHour = m.usdPerHour,
+        todayUsd = m.todayUsd,
+        byo = m.byo,
+        provider = m.provider;
+
+  LiveCostPill.computer(ComputerMeter m, {super.key})
+      : runningSince = m.runningSince,
+        usdPerHour = m.usdPerHour,
+        todayUsd = m.todayUsd,
+        byo = m.byo,
+        provider = m.provider;
+
+  final DateTime runningSince;
+  final num usdPerHour;
+  final num todayUsd;
+  final bool byo;
+  final String provider;
+
+  @override
+  State<LiveCostPill> createState() => _LiveCostPillState();
+}
+
+class _LiveCostPillState extends State<LiveCostPill> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  static String formatElapsed(Duration d) {
+    final secs = d.inSeconds < 0 ? 0 : d.inSeconds;
+    final h = secs ~/ 3600;
+    final m = (secs % 3600) ~/ 60;
+    final s = secs % 60;
+    if (h > 0) return '${h}h ${m.toString().padLeft(2, '0')}m';
+    if (m > 0) return '${m}m ${s.toString().padLeft(2, '0')}s';
+    return '${s}s';
+  }
+
+  static String formatUsd(double usd) {
+    if (usd < 0.10) return '\$${usd.toStringAsFixed(4)}';
+    if (usd < 1.0) return '\$${usd.toStringAsFixed(3)}';
+    return '\$${usd.toStringAsFixed(2)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final elapsed = DateTime.now().toUtc().difference(widget.runningSince.toUtc());
+    final secs = elapsed.inSeconds < 0 ? 0 : elapsed.inSeconds;
+    final elapsedStr = formatElapsed(Duration(seconds: secs));
+    final rate = widget.usdPerHour.toDouble();
+    final todayBase = widget.todayUsd.toDouble();
+    final liveUsd = todayBase + (secs / 3600.0) * rate;
+    final costLabel = widget.byo
+        ? 'BYO'
+        : (rate <= 0 && todayBase <= 0 ? 'Free' : formatUsd(liveUsd));
+    final label = '$costLabel · $elapsedStr';
+    final tip = widget.byo
+        ? 'BYO ${widget.provider} — \$0 billed by Casama · Running $elapsedStr'
+        : (rate <= 0
+            ? 'Free (${widget.provider}) · Running $elapsedStr'
+            : '${formatUsd(liveUsd)} today (${formatUsd(rate)}/hr on ${widget.provider}) · Running $elapsedStr');
+    final scheme = context.colorScheme;
+    return Tooltip(
+      message: tip,
+      child: Container(
+        key: const Key('liveCostPill'),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHighest.withValues(alpha: 0.72),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              widget.byo ? LucideIcons.keyRound : LucideIcons.gauge,
+              size: 12,
+              color: scheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.labelSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w500,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

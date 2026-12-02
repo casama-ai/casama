@@ -182,22 +182,48 @@ A container per computer, pulled from an OCI registry and reached on the instanc
 
 A VM per computer. Boat doesn't run OCI images, so the VM runs the computer image with Docker.
 
-| Name                 | Default                     | What it does              |
-| -------------------- | --------------------------- | ------------------------- |
-| `BOAT_API_KEY`       | (empty)                     | Turns the provider on.    |
-| `BOAT_API_URL`       | `https://boat.dev/api/v1`   | Boat API address.         |
-| `BOAT_SANDBOX_TYPE`  | (empty)                     | Boat sandbox type.        |
+| Name                        | Default                         | What it does                                                                  |
+| --------------------------- | ------------------------------- | ----------------------------------------------------------------------------- |
+| `BOAT_API_KEY`              | (empty)                         | Turns the provider on for the supervisor.                                     |
+| `BOAT_API_URL`              | `https://boat.dev/api/v1`       | Boat API address.                                                             |
+| `BOAT_SANDBOX_TYPE`         | (empty)                         | Boat sandbox type.                                                            |
+| `BOAT_OAUTH_CLIENT_ID`      | (empty)                         | Server-side Boat OAuth app client ID (enables one-click "Sign in with Boat"). |
+| `BOAT_OAUTH_CLIENT_SECRET`  | (empty)                         | Server-side Boat OAuth app client secret (kept on the API/worker server).     |
+| `BOAT_OAUTH_REDIRECT_URL`   | `<API>/oauth/boat/callback`     | Optional redirect URI override registered on your Boat OAuth app.             |
+
+To enable **Sign in with Boat** in Settings → Computers → Sandbox provider, create an OAuth app in
+Boat (`boat app create "Casama" --redirect-uri https://<your-api>/oauth/boat/callback` or in the
+Boat dashboard under **OAuth apps**) and set `BOAT_OAUTH_CLIENT_ID` and `BOAT_OAUTH_CLIENT_SECRET`
+on the API and worker servers. Casama requests only the minimal scopes it needs (`account.read`,
+`sandbox.read`, `sandbox.create`, `sandbox.delete-own`, `exec`, `host`) and refreshes access tokens
+automatically.
 
 ### Railway
 
 A Railway service per computer, in one project and environment, with a Railway domain per port.
 
-| Name                      | Default   | What it does                                                    |
-| ------------------------- | --------- | --------------------------------------------------------------- |
-| `RAILWAY_TOKEN`           | (empty)   | Railway API token. With the next two, turns the provider on.    |
-| `RAILWAY_PROJECT_ID`      | (empty)   | Project for computer services.                                  |
-| `RAILWAY_ENVIRONMENT_ID`  | (empty)   | Environment for computer services.                              |
-| `RAILWAY_TOKEN_KIND`      | (account) | `project` when `RAILWAY_TOKEN` is a project token.              |
+| Name                             | Default                         | What it does                                                                     |
+| -------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| `RAILWAY_TOKEN`                  | (empty)                         | Railway API token. With the next two, turns the provider on for the supervisor.  |
+| `RAILWAY_PROJECT_ID`             | (empty)                         | Project for computer services.                                                   |
+| `RAILWAY_ENVIRONMENT_ID`         | (empty)                         | Environment for computer services.                                               |
+| `RAILWAY_TOKEN_KIND`             | (account)                       | `project` when `RAILWAY_TOKEN` is a project token.                               |
+| `RAILWAY_OAUTH_CLIENT_ID`        | (empty)                         | Server-side Railway OAuth app client ID (enables "Sign in with Railway").        |
+| `RAILWAY_OAUTH_CLIENT_SECRET`    | (empty)                         | Server-side Railway OAuth app client secret (kept on the API/worker server).     |
+| `RAILWAY_OAUTH_REDIRECT_URL`     | `<API>/oauth/railway/callback`  | Optional redirect URI override registered on your Railway OAuth app.             |
+
+For one-click **Sign in with Railway**, create a Web OAuth app under Railway workspace settings →
+**Developer → New OAuth App** with redirect URI `https://<your-api>/oauth/railway/callback` and set
+`RAILWAY_OAUTH_CLIENT_ID` and `RAILWAY_OAUTH_CLIENT_SECRET`. Casama automatically discovers the
+selected project and its `production` environment.
+
+### DigitalOcean
+
+| Name                                | Default                             | What it does                                                                      |
+| ----------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `DIGITALOCEAN_OAUTH_CLIENT_ID`      | (empty)                             | Server-side DigitalOcean OAuth app client ID (enables "Sign in with DigitalOcean"). |
+| `DIGITALOCEAN_OAUTH_CLIENT_SECRET`  | (empty)                             | Server-side DigitalOcean OAuth app client secret (kept on the API/worker server). |
+| `DIGITALOCEAN_OAUTH_REDIRECT_URL`   | `<API>/oauth/digitalocean/callback` | Optional redirect URI override registered on your DigitalOcean OAuth app.         |
 
 ### What changes on hosted providers
 

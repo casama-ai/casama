@@ -21,6 +21,7 @@ import 'date_format.dart';
 import 'haptics.dart';
 import 'license_errors.dart';
 import 'analytics.dart';
+import 'providers.dart' show backendProvider;
 import 'telemetry.dart';
 import '../ui/effects.dart';
 import 'review_prompt.dart';
@@ -90,6 +91,28 @@ String errorText(BuildContext context, Object error) {
   return m?.group(1) ?? s.replaceFirst(RegExp(r'^(Exception|Bad state): '), '');
 }
 
+/// Server error codes that are resolved by upgrading or adding credits (opens the paywall).
+const upgradeErrorCodes = {
+  'out_of_credits',
+  'quota_exceeded',
+  'cloud_daily_cap',
+  'computer_hours_exceeded',
+  'plan_limit',
+  'budget_exceeded',
+  'own_provider_required',
+};
+
+/// Whether [error] is a billing/plan-limit error that an Upgrade action can resolve.
+/// Self-hosted license errors (`licenseErrorCodes`) are excluded because no plan fixes them.
+bool isPaymentRequiredError(Object error) {
+  final code = problemOf(error)?.code;
+  if (code != null && licenseErrorCodes.contains(code)) return false;
+  if (error is DioException && error.response?.statusCode == 402) return true;
+  if (error is sb.PostgrestException && error.code == 'PT402') return true;
+  if (code != null && upgradeErrorCodes.contains(code)) return true;
+  return false;
+}
+
 void showError(BuildContext context, Object error, [StackTrace? stackTrace]) {
   Haptic.reject();
   // No rating prompt in a session where something went wrong (D-305).
@@ -113,7 +136,36 @@ void showError(BuildContext context, Object error, [StackTrace? stackTrace]) {
     )).closed.whenComplete(release);
     return;
   }
-  showToast(context, message, kind: ToastKind.error, copyText: _errorCopyText(message, error));
+  SnackBarAction? action;
+  if (isPaymentRequiredError(error)) {
+    final code = problemOf(error)?.code ?? 'plan_limit';
+    final outOfCredits = onOutOfCredits;
+    final paywall = onPaymentRequired;
+    final canOpen = (code == 'out_of_credits' && outOfCredits != null) || paywall != null;
+    if (canOpen) {
+      Analytics.log('limit_card_shown', {'code': code, 'surface': 'toast'});
+      final navContext = Navigator.maybeOf(context, rootNavigator: true)?.context ?? context;
+      action = SnackBarAction(
+        label: AppLocalizations.of(context).upgrade,
+        onPressed: () {
+          Analytics.log('limit_card_action', {'code': code, 'action': 'see_plans'});
+          if (!navContext.mounted) return;
+          if (code == 'out_of_credits' && outOfCredits != null) {
+            unawaited(outOfCredits(navContext));
+          } else if (paywall != null) {
+            unawaited(paywall(navContext, message));
+          }
+        },
+      );
+    }
+  }
+  showToast(
+    context,
+    message,
+    kind: ToastKind.error,
+    copyText: _errorCopyText(message, error),
+    action: action,
+  );
   _captureUnexpected(error, stackTrace);
 }
 
@@ -310,19 +362,34 @@ class AsyncView<T> extends StatelessWidget {
     return _plainError(context, e);
   }
 
-  Widget _plainError(BuildContext context, Object e) => EmptyState(
-        icon: LucideIcons.cloudOff,
-        title: context.l10n.somethingWentWrong,
-        message: errorText(context, e),
-        isError: true,
-        action: onRetry == null
-            ? null
-            : FilledButton.tonalIcon(
-                onPressed: onRetry,
-                icon: const Icon(LucideIcons.rotateCw, size: 18),
-                label: Text(context.l10n.retry),
+  Widget _plainError(BuildContext context, Object e) {
+    final isUnauthorized = e is DioException && e.response?.statusCode == 401;
+    return EmptyState(
+      icon: isUnauthorized ? LucideIcons.logIn : LucideIcons.cloudOff,
+      title: isUnauthorized ? context.l10n.signIn : context.l10n.somethingWentWrong,
+      message: isUnauthorized ? 'Your session expired or needs a fresh sign-in.' : errorText(context, e),
+      isError: true,
+      action: isUnauthorized
+          ? Consumer(
+              builder: (context, ref, _) => FilledButton.icon(
+                onPressed: () async {
+                  try {
+                    await ref.read(backendProvider).signOut();
+                  } catch (_) {}
+                },
+                icon: const Icon(LucideIcons.logIn, size: 18),
+                label: Text(context.l10n.signIn),
               ),
-      );
+            )
+          : onRetry == null
+              ? null
+              : FilledButton.tonalIcon(
+                  onPressed: onRetry,
+                  icon: const Icon(LucideIcons.rotateCw, size: 18),
+                  label: Text(context.l10n.retry),
+                ),
+    );
+  }
 }
 
 /// A load that hit the rate limit (D-610): "Try again in N seconds", counting down, and when the
@@ -627,15 +694,10 @@ Future<T?> runGuarded<T>(
   } catch (e, st) {
     if (!context.mounted) return null;
     final paywall = onPaymentRequired;
-    // A 402 from the server, or a plan limit the database enforces (SQLSTATE PT402, such as
-    // unarchiving a bot past the plan's bot limit).
-    // A self-hosted server's license errors are 402 too, but no plan fixes them (no paywall).
-    final paymentRequired =
-        (e is DioException && e.response?.statusCode == 402 && !licenseErrorCodes.contains(problemOf(e)?.code)) ||
-        (e is sb.PostgrestException && e.code == 'PT402');
+    final paymentRequired = isPaymentRequiredError(e);
     final outOfCredits = onOutOfCredits;
-    final code = e is DioException ? e.response?.data : null;
-    if (outOfCredits != null && paymentRequired && code is Map && code['code'] == 'out_of_credits') {
+    final code = problemOf(e)?.code;
+    if (outOfCredits != null && paymentRequired && code == 'out_of_credits') {
       await outOfCredits(context);
     } else if (paywall != null && paymentRequired) {
       await paywall(context, errorText(context, e));

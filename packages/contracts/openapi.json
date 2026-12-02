@@ -7749,6 +7749,14 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 80
+          },
+          "install_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          },
+          "device_claim_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
           }
         }
       },
@@ -8252,6 +8260,45 @@
               "conversation_id"
             ],
             "description": "The bot driving its screen right now (a browser or desktop step in a working run, within the last 2 minutes); null when none. A team computer's every chat shows the same screen, so the panel says whose work it is (D-617)."
+          },
+          "meter": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "running_since": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the current live compute interval started (UTC ISO)."
+              },
+              "usd_per_hour": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Effective hourly rate in USD; 0 for BYO workspace credentials, local, or free providers."
+              },
+              "today_usd": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Already-flushed computer_seconds cost for this computer today (UTC)."
+              },
+              "byo": {
+                "type": "boolean",
+                "description": "True when the workspace supplies its own provider credentials ($0 billed by Casama)."
+              },
+              "provider": {
+                "type": "string",
+                "description": "Sandbox provider id (e.g. instabox, e2b, daytona, docker)."
+              }
+            },
+            "required": [
+              "running_since",
+              "usd_per_hour",
+              "today_usd",
+              "byo",
+              "provider"
+            ],
+            "description": "Live compute metering inputs while running (running_since, usd_per_hour, today_usd, byo, provider); null when asleep or personal."
           }
         },
         "required": [
@@ -8695,6 +8742,9 @@
           "screenshot_url": {
             "type": "string",
             "description": "Fallback: poll about once a second"
+          },
+          "meter": {
+            "$ref": "#/components/schemas/StreamMeter"
           }
         },
         "required": [
@@ -8732,6 +8782,41 @@
         },
         "required": [
           "urls"
+        ]
+      },
+      "StreamMeter": {
+        "type": "object",
+        "properties": {
+          "running_since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the current live compute interval started (UTC ISO)."
+          },
+          "usd_per_hour": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Effective hourly rate in USD; 0 for BYO workspace credentials, local, or free providers."
+          },
+          "today_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Already-flushed computer_seconds cost for this computer today (UTC)."
+          },
+          "byo": {
+            "type": "boolean",
+            "description": "True when the workspace supplies its own provider credentials ($0 billed by Casama)."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Sandbox provider id (e.g. instabox, e2b, daytona, docker)."
+          }
+        },
+        "required": [
+          "running_since",
+          "usd_per_hour",
+          "today_usd",
+          "byo",
+          "provider"
         ]
       },
       "StreamSessionRequest": {
@@ -10064,6 +10149,39 @@
           "integration_id"
         ]
       },
+      "RotateWebhookSecretResponse": {
+        "type": "object",
+        "properties": {
+          "webhook_url": {
+            "type": "string"
+          },
+          "webhook_secret": {
+            "type": "string",
+            "description": "Shown once; store securely"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/WebhookProvider"
+          }
+        },
+        "required": [
+          "webhook_url",
+          "webhook_secret",
+          "provider"
+        ]
+      },
+      "WebhookProvider": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "github",
+          "linear",
+          "sentry",
+          "stripe",
+          "custom",
+          "bearer"
+        ],
+        "description": "Signing/auth scheme for webhook routines: standard (Standard Webhooks), github, linear, sentry, stripe, custom (X-Casama-Signature), or bearer"
+      },
       "Integration": {
         "type": "object",
         "properties": {
@@ -10391,13 +10509,14 @@
         "enum": [
           "schedule",
           "once",
+          "app_event",
           "github",
           "webhook",
           "calendar_event",
           "message",
           "device"
         ],
-        "description": "schedule repeats on a cron; once runs a single time at run_at"
+        "description": "schedule repeats on a cron; once runs a single time at run_at; app_event, github, webhook, calendar_event, message and device run on events"
       },
       "CalendarTriggerConfig": {
         "type": [
@@ -10563,6 +10682,119 @@
           "event"
         ]
       },
+      "AppEventTriggerConfig": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "integration_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Connected Composio integration id"
+          },
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional integration_accounts.id when multiple accounts are connected"
+          },
+          "toolkit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Composio toolkit slug (e.g. github, slack, gmail)"
+          },
+          "trigger_slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Composio trigger slug (e.g. GITHUB_PULL_REQUEST_EVENT)"
+          },
+          "trigger_config": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "integration_id",
+          "toolkit",
+          "trigger_slug"
+        ]
+      },
+      "WebhookTriggerConfig": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/WebhookProvider"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 50
+          }
+        }
+      },
+      "EventMatchRule": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z0-9_.[\\]-]+$",
+            "description": "Dot-path into the event payload (e.g. action, repository.full_name)"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "neq",
+              "contains",
+              "not_contains",
+              "in",
+              "exists",
+              "gt",
+              "lt"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "maxItems": 20
+              }
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "op"
+        ]
+      },
       "Routine": {
         "type": "object",
         "properties": {
@@ -10600,6 +10832,60 @@
           },
           "device": {
             "$ref": "#/components/schemas/DeviceTriggerConfig"
+          },
+          "app_event": {
+            "$ref": "#/components/schemas/AppEventTriggerConfig"
+          },
+          "webhook": {
+            "$ref": "#/components/schemas/WebhookTriggerConfig"
+          },
+          "match": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventMatchRule"
+            },
+            "maxItems": 8
+          },
+          "condition_md": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500,
+            "description": "Optional natural-language filter evaluated by the Decision Model before waking the bot"
+          },
+          "cooldown_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "debounce_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          },
+          "ignore_self": {
+            "type": "boolean"
+          },
+          "trigger_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "pending",
+              "active",
+              "error",
+              "removing",
+              null
+            ],
+            "description": "Subscription health for app_event routines"
+          },
+          "trigger_error": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "notify": {
             "type": "boolean"
@@ -10769,6 +11055,53 @@
                 "description": "Required for device triggers: the event on your own phone or computer"
               }
             ]
+          },
+          "app_event": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppEventTriggerConfig"
+              },
+              {
+                "description": "Required for app_event triggers: connected app, account, and trigger slug"
+              }
+            ]
+          },
+          "webhook": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookTriggerConfig"
+              },
+              {
+                "description": "Optional webhook provider preset and event allowlist for webhook/github triggers"
+              }
+            ]
+          },
+          "match": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventMatchRule"
+            },
+            "maxItems": 8,
+            "description": "Deterministic JSON-path payload filters (AND-combined; zero LLM tokens)"
+          },
+          "condition_md": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Optional natural-language filter evaluated by the Decision Model (event_gate)"
+          },
+          "cooldown_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "debounce_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          },
+          "ignore_self": {
+            "type": "boolean"
           },
           "ends_at": {
             "type": "string",
@@ -11518,6 +11851,121 @@
           "value"
         ]
       },
+      "AvailableAppTriggerList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableAppTrigger"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AvailableAppTrigger": {
+        "type": "object",
+        "properties": {
+          "integration_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toolkit": {
+            "type": "string"
+          },
+          "app_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "app_name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "default_uses_computer": {
+            "type": "boolean"
+          },
+          "config_fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "placeholder": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "label",
+                "required"
+              ]
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "account_identifier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "is_default": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "account_identifier",
+                "is_default"
+              ]
+            }
+          }
+        },
+        "required": [
+          "integration_id",
+          "toolkit",
+          "app_id",
+          "app_name",
+          "slug",
+          "label",
+          "description",
+          "default_uses_computer"
+        ]
+      },
       "ApprovalList": {
         "type": "object",
         "properties": {
@@ -11544,6 +11992,90 @@
         },
         "required": [
           "items"
+        ]
+      },
+      "RoutineDeliveryList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutineDelivery"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "RoutineDelivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routine_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "trigger_type": {
+            "type": "string"
+          },
+          "event_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/RoutineDeliveryStatus"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "routine_id",
+          "trigger_type",
+          "event_name",
+          "status",
+          "reason",
+          "run_id",
+          "created_at"
+        ]
+      },
+      "RoutineDeliveryStatus": {
+        "type": "string",
+        "enum": [
+          "started",
+          "batched",
+          "filtered",
+          "gate_skipped",
+          "deduped",
+          "cooldown",
+          "rate_limited",
+          "loop_paused",
+          "daily_cap",
+          "bad_signature",
+          "error",
+          "dry_run_match",
+          "dry_run_skip"
         ]
       },
       "RoutineList": {
@@ -11932,6 +12464,63 @@
           "tools"
         ]
       },
+      "TestRoutineTriggerResponse": {
+        "type": "object",
+        "properties": {
+          "would_fire": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RoutineDeliveryStatus"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gate_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "event_preview": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "would_fire",
+          "status"
+        ]
+      },
+      "TestRoutineTriggerRequest": {
+        "type": "object",
+        "properties": {
+          "dry_run": {
+            "type": "boolean",
+            "description": "Default true: test filters & gate without spending a run"
+          },
+          "event_name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        }
+      },
       "UpdateRoutineRequest": {
         "type": "object",
         "properties": {
@@ -12002,6 +12591,71 @@
           "uses_computer": {
             "type": "boolean",
             "description": "Whether its runs may use a computer at all (D-627). Off: no files, shell or computer browser, and no computer is started. Defaults to off for briefs and check-ins, on otherwise"
+          },
+          "events": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "maxItems": 50
+          },
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarTriggerConfig"
+          },
+          "message": {
+            "$ref": "#/components/schemas/MessageTriggerConfig"
+          },
+          "device": {
+            "$ref": "#/components/schemas/DeviceTriggerConfig"
+          },
+          "app_event": {
+            "$ref": "#/components/schemas/AppEventTriggerConfig"
+          },
+          "webhook": {
+            "$ref": "#/components/schemas/WebhookTriggerConfig"
+          },
+          "match": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EventMatchRule"
+            },
+            "maxItems": 8
+          },
+          "condition_md": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "cooldown_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "debounce_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 300
+          },
+          "ignore_self": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         }
       },
@@ -12893,12 +13547,13 @@
           "browser_mode": {
             "type": "string",
             "enum": [
+              "auto",
+              "always",
               "ask",
-              "computer",
               "device",
-              "always"
+              "computer"
             ],
-            "description": "In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)"
+            "description": "In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)"
           },
           "allowed_sites": {
             "type": "array",
@@ -13459,10 +14114,11 @@
           "browser_mode": {
             "type": "string",
             "enum": [
+              "auto",
+              "always",
               "ask",
-              "computer",
               "device",
-              "always"
+              "computer"
             ]
           },
           "allowed_sites": {
@@ -13576,6 +14232,93 @@
           "public_key"
         ]
       },
+      "AbuseCluster": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "signal_kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_count": {
+            "type": "integer"
+          },
+          "free_spend_usd": {
+            "type": "number"
+          },
+          "referral_usd": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "allowed",
+              "held",
+              "suspended"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "signal_kind",
+          "label",
+          "account_count",
+          "free_spend_usd",
+          "referral_usd",
+          "status",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "AbuseClusterActionRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "allow",
+              "hold_free",
+              "suspend"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "AbuseClusterList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbuseCluster"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
       "AbuseEventList": {
         "type": "object",
         "properties": {
@@ -13640,6 +14383,166 @@
           "action",
           "detail",
           "created_at"
+        ]
+      },
+      "AbuseOverrideList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbuseOverride"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AbuseOverride": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "allow_domain",
+              "allow_user",
+              "block_domain",
+              "hold_user_free"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "cap": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "cap",
+          "note",
+          "created_at"
+        ]
+      },
+      "AntiAbuseSettings": {
+        "type": "object",
+        "properties": {
+          "disposable_signup": {
+            "type": "string",
+            "enum": [
+              "off",
+              "enforce"
+            ]
+          },
+          "inbox_dedupe": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "oauth_sub_dedupe": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "custom_domain_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "custom_domain_free_cap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "alias_domain_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "device_dedupe_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "device_free_cap": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "ip_velocity_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "ip_24h_free_cap": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "subnet_24h_free_cap": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "referral_guard_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          }
+        },
+        "required": [
+          "disposable_signup",
+          "inbox_dedupe",
+          "oauth_sub_dedupe",
+          "custom_domain_mode",
+          "custom_domain_free_cap",
+          "alias_domain_mode",
+          "device_dedupe_mode",
+          "device_free_cap",
+          "ip_velocity_mode",
+          "ip_24h_free_cap",
+          "subnet_24h_free_cap",
+          "referral_guard_mode"
         ]
       },
       "AdminAgentRequest": {
@@ -14948,6 +15851,28 @@
                 ]
               },
               "watcher_gate": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "on"
+                    ]
+                  },
+                  "skip_below": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "mode",
+                  "skip_below"
+                ]
+              },
+              "event_gate": {
                 "type": "object",
                 "properties": {
                   "mode": {
@@ -16980,6 +17905,41 @@
           "reason"
         ]
       },
+      "CreateAbuseOverrideRequest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "allow_domain",
+              "allow_user",
+              "block_domain",
+              "hold_user_free"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "cap": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "kind",
+          "target"
+        ]
+      },
       "ReportedCreationList": {
         "type": "object",
         "properties": {
@@ -18040,6 +19000,17 @@
               "null"
             ],
             "description": "Optional note from the instance owner when Casama's models are turned off (§3.3)"
+          },
+          "free_credits_withheld": {
+            "type": "boolean",
+            "description": "True when free monthly credits were withheld on this Free workspace (MULTI-ACCOUNT-ABUSE-PLAN)"
+          },
+          "free_credits_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Plain-language explanation shown when free credits were withheld on this workspace"
           },
           "subscriptions": {
             "type": "array",
@@ -52986,6 +53957,73 @@
         }
       }
     },
+    "/v1/routines/{id}/claim-webhook-secret": {
+      "post": {
+        "operationId": "claimRoutineWebhookSecret",
+        "tags": [
+          "routines"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Reveal a bot-created webhook routine's signing secret once (creator-only, 15-min TTL)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Claimed secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RotateWebhookSecretResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/integrations": {
       "post": {
         "operationId": "createIntegration",
@@ -53587,7 +54625,7 @@
         "tags": [
           "webhooks"
         ],
-        "summary": "Custom webhook for a routine (X-Casama-Signature: sha256=HMAC-SHA256 of the body)",
+        "summary": "Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer)",
         "parameters": [
           {
             "schema": {
@@ -53878,6 +54916,20 @@
             "required": false,
             "description": "true: include browser trigger events (site_opened, download_done, bookmark_added) in `device`; app builds before D-323 can't read them",
             "name": "all_events",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails"
+            },
+            "required": false,
+            "description": "true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails",
+            "name": "all_triggers",
             "in": "query"
           }
         ],
@@ -54257,6 +55309,80 @@
         }
       }
     },
+    "/v1/apps/triggers": {
+      "get": {
+        "operationId": "listAppTriggers",
+        "tags": [
+          "routines"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List available app_event triggers for connected Composio apps in a workspace (optionally scoped to a bot)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "org_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "bot_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "integration_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "required": false,
+            "name": "toolkit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Available app triggers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailableAppTriggerList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/approvals": {
       "get": {
         "operationId": "listApprovals",
@@ -54317,6 +55443,73 @@
         }
       }
     },
+    "/v1/routines/{id}/deliveries": {
+      "get": {
+        "operationId": "listRoutineDeliveries",
+        "tags": [
+          "routines"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Recent event deliveries for an event-triggered routine (matched, filtered, skipped, errors)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deliveries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutineDeliveryList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/bots/{id}/routines": {
       "get": {
         "operationId": "listRoutines",
@@ -54350,6 +55543,20 @@
             "required": false,
             "description": "true: include browser trigger events (site_opened, download_done, bookmark_added) in `device`; app builds before D-323 can't read them",
             "name": "all_events",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails"
+            },
+            "required": false,
+            "description": "true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails",
+            "name": "all_triggers",
             "in": "query"
           }
         ],
@@ -54465,6 +55672,108 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/routines/{id}/rotate-webhook-secret": {
+      "post": {
+        "operationId": "rotateRoutineWebhookSecret",
+        "tags": [
+          "routines"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Rotate a webhook or GitHub routine's signing secret (returned once)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rotated secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RotateWebhookSecretResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hooks/routine/{routine_id}": {
+      "post": {
+        "operationId": "routineWebhook",
+        "tags": [
+          "webhooks"
+        ],
+        "summary": "Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "routine_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted for verification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large"
           }
         }
       }
@@ -54746,6 +56055,83 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routines/{id}/test-trigger": {
+      "post": {
+        "operationId": "testRoutineTrigger",
+        "tags": [
+          "routines"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Test an event routine's filters and semantic gate (dry-run by default) or fire a live test run",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestRoutineTriggerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Test result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestRoutineTriggerResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -56664,6 +58050,129 @@
         }
       }
     },
+    "/v1/admin/abuse/clusters/{id}/action": {
+      "post": {
+        "operationId": "adminAbuseClusterAction",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Allow, hold free credits, or suspend all free workspaces in a cluster (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbuseClusterActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated cluster",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuseCluster"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/abuse/clusters": {
+      "get": {
+        "operationId": "adminAbuseClusters",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Detected multi-account abuse clusters (owner only)",
+        "responses": {
+          "200": {
+            "description": "Detected multi-account abuse clusters (owner only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuseClusterList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/abuse": {
       "get": {
         "operationId": "adminAbuseEvents",
@@ -56683,6 +58192,311 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AbuseEventList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/abuse/overrides": {
+      "get": {
+        "operationId": "adminAbuseOverrides",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List anti-abuse domain and user overrides (owner only)",
+        "responses": {
+          "200": {
+            "description": "List anti-abuse domain and user overrides (owner only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuseOverrideList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createAdminAbuseOverride",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Add or update an anti-abuse domain or user override (owner only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAbuseOverrideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created override",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuseOverride"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/abuse/settings": {
+      "get": {
+        "operationId": "adminAbuseSettings",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Current anti-abuse policy settings (owner only)",
+        "responses": {
+          "200": {
+            "description": "Current anti-abuse policy settings (owner only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AntiAbuseSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateAdminAbuseSettings",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update anti-abuse policy settings (owner only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "disposable_signup": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "enforce"
+                    ]
+                  },
+                  "inbox_dedupe": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "oauth_sub_dedupe": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "custom_domain_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "custom_domain_free_cap": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "alias_domain_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "device_dedupe_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "device_free_cap": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "ip_velocity_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "ip_24h_free_cap": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "subnet_24h_free_cap": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200
+                  },
+                  "referral_guard_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AntiAbuseSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -57879,7 +59693,8 @@
                 "tool_gate",
                 "long_run",
                 "effort",
-                "watcher_gate"
+                "watcher_gate",
+                "event_gate"
               ]
             },
             "required": false,
@@ -59856,6 +61671,66 @@
         }
       }
     },
+    "/v1/admin/abuse/overrides/{id}": {
+      "delete": {
+        "operationId": "deleteAdminAbuseOverride",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Remove an anti-abuse override (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/agent/requests/{id}/deny": {
       "post": {
         "operationId": "denyAdminAgentRequest",
@@ -60039,6 +61914,85 @@
           },
           "429": {
             "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/orgs/{id}/grant-free-credits": {
+      "post": {
+        "operationId": "grantOrgFreeCredits",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Override anti-abuse and grant this month's free credits to a workspace (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "granted_usd": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "granted_usd"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
             "content": {
               "application/problem+json": {
                 "schema": {

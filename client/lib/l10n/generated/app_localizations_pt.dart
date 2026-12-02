@@ -4363,6 +4363,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get upgradeTitle => 'Faça upgrade do seu plano';
 
   @override
+  String get upgrade => 'Upgrade';
+
+  @override
   String get notNow => 'Agora não';
 
   @override
@@ -12683,6 +12686,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get replyStyleHint =>
       'Por exemplo: respostas curtas, sem emojis, explique como se fosse novidade para mim';
+
+  @override
+  String get replyStylePresetShort => 'Short & direct';
+
+  @override
+  String get replyStylePresetWarm => 'Warm & casual';
+
+  @override
+  String get replyStylePresetDetailed => 'Detailed';
+
+  @override
+  String get replyStylePresetPlain => 'No bullet points';
 
   @override
   String get learnAboutMe => 'Aprender sobre mim nos chats';
@@ -23057,6 +23072,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cardShareImage => 'Compartilhar como imagem';
 
   @override
+  String cardShowMore(int count) {
+    return 'Show $count more';
+  }
+
+  @override
+  String get cardShowLess => 'Show less';
+
+  @override
+  String get cardViewFullTable => 'View full table';
+
+  @override
+  String get cardCopyTable => 'Copy table';
+
+  @override
   String get cardStandings => 'Classificação';
 
   @override
@@ -30275,6 +30304,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifLater => 'Depois';
 
   @override
+  String get notifBrowserChannel => 'Tarefas do navegador';
+
+  @override
+  String notifBrowserUsing(String bot) {
+    return '$bot está usando seu navegador';
+  }
+
+  @override
+  String notifBrowserUsingSite(String bot, String site) {
+    return '$bot está usando seu navegador · $site';
+  }
+
+  @override
+  String get notifBrowserPausedBattery => 'Pausado para economizar bateria';
+
+  @override
+  String get notifBrowserPaused => 'Tarefa do navegador pausada';
+
+  @override
+  String get notifBrowserCarryOn => 'Abra o Casama para continuar.';
+
+  @override
   String get watchTurnOn => 'Ativar';
 
   @override
@@ -30368,6 +30419,117 @@ class AppLocalizationsPt extends AppLocalizations {
   ) {
     return 'Gasto nos últimos 30 dias: $paid pago, $charged cobrado, $margin de margem a preços de tabela';
   }
+
+  @override
+  String get costTabConsumables => 'Consumables';
+
+  @override
+  String get costTabFixed => 'Fixed costs';
+
+  @override
+  String get costSectionLabel => 'Cost type';
+
+  @override
+  String get costCurrencyLabel => 'Currency';
+
+  @override
+  String get costCurrencyUsd => 'USD';
+
+  @override
+  String get costCurrencyPhp => 'PHP';
+
+  @override
+  String costFxRateNote(String rate, String date) {
+    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+  }
+
+  @override
+  String costFxRateFallback(String rate) {
+    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+  }
+
+  @override
+  String get costFixedMonthlyTotal => 'Monthly total';
+
+  @override
+  String get costFixedYearlyTotal => 'Yearly total';
+
+  @override
+  String get costFixedSubscriptions => 'Subscriptions';
+
+  @override
+  String get costFixedNextRenewal => 'Next renewal';
+
+  @override
+  String get costFixedSummary => 'Recurring subscriptions and renewals';
+
+  @override
+  String get costFixedCycleMonthly => 'Monthly';
+
+  @override
+  String get costFixedCycleQuarterly => 'Quarterly';
+
+  @override
+  String get costFixedCycleYearly => 'Yearly';
+
+  @override
+  String costFixedCycleMonths(int months) {
+    return 'Every $months months';
+  }
+
+  @override
+  String costFixedPerMonth(String amount) {
+    return '$amount/mo';
+  }
+
+  @override
+  String costFixedPerYear(String amount) {
+    return '$amount/yr';
+  }
+
+  @override
+  String costFixedPerPeriod(String amount, int months) {
+    return '$amount / $months mo';
+  }
+
+  @override
+  String costFixedRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get costFixedNoPrice => 'Price not set';
+
+  @override
+  String costFixedUnpricedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count without a price',
+      one: '1 without a price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get costFixedColService => 'Service';
+
+  @override
+  String get costFixedColPeriod => 'Billing period';
+
+  @override
+  String get costFixedColRenews => 'Next renewal';
+
+  @override
+  String get costFixedColAmount => 'Amount';
+
+  @override
+  String get costFixedEmpty =>
+      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+
+  @override
+  String get costFixedNote =>
+      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
 
   @override
   String get vendorBillingFree => 'Plano gratuito';
@@ -31033,4 +31195,126 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get workingEllipsis => 'Trabalhando…';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificações e e-mails';
+
+  @override
+  String get settingsNotificationsRow =>
+      'Horário de silêncio, alertas push e e-mails';
+
+  @override
+  String get settingsSecurityRow =>
+      'Conta, verificação em duas etapas, chaves de acesso e bloqueio';
+
+  @override
+  String get settingsAdvancedRow =>
+      'Computadores, segredos, chaves, dispositivos e opções de chat';
+
+  @override
+  String get settingsAdvancedInfraSection => 'Infraestrutura e chaves';
+
+  @override
+  String get settingsAdvancedDevicesSection => 'Dispositivos e superfícies';
+
+  @override
+  String get settingsAdvancedChatSection => 'Chat e comportamento do app';
+
+  @override
+  String get settingsSandboxProviderTitle => 'Provedor de sandbox';
+
+  @override
+  String get settingsSandboxProviderRow =>
+      'Escolha onde os computadores rodam ou use sua própria chave de API';
+
+  @override
+  String get reachabilityOfflineTitle => 'Can\'t reach server';
+
+  @override
+  String get reachabilityDockerTitle => 'Docker isn\'t running';
+
+  @override
+  String get reachabilityReconnecting => 'Reconnecting…';
+
+  @override
+  String get reachabilityBackOnline => 'Back online';
+
+  @override
+  String get reachabilityOfflineHint => 'Retrying automatically';
+
+  @override
+  String get reachabilityDockerHint => 'Open Docker to start your server';
+
+  @override
+  String get reachabilityServerOfflineHint =>
+      'Check that the host computer is awake';
+
+  @override
+  String get reachabilityRetry => 'Retry';
+
+  @override
+  String get liveTrayWaitingForYou => 'Waiting for you';
+
+  @override
+  String get liveTrayThinking => 'Thinking…';
+
+  @override
+  String liveTrayReplyHint(String name) {
+    return 'Reply to $name…';
+  }
+
+  @override
+  String get liveTrayStop => 'Stop';
+
+  @override
+  String get liveTrayNoMessages => 'No messages yet';
+
+  @override
+  String get liveTrayExpand => 'Show recent messages';
+
+  @override
+  String get liveTrayCollapse => 'Hide recent messages';
+
+  @override
+  String liveTrayOpening(String target) {
+    return 'Opening $target';
+  }
+
+  @override
+  String liveTrayClicking(String target) {
+    return 'Clicking $target';
+  }
+
+  @override
+  String get liveTrayTyping => 'Typing…';
+
+  @override
+  String get liveTrayReadingPage => 'Reading page';
+
+  @override
+  String liveTrayPressing(String key) {
+    return 'Pressing $key';
+  }
+
+  @override
+  String get liveTrayUsingDesktop => 'Using desktop';
+
+  @override
+  String get appBrowserModeAuto => 'Smart (Recommended)';
+
+  @override
+  String get appBrowserModeAutoHelp =>
+      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+
+  @override
+  String get sidePanelBrowser => 'Browser';
+
+  @override
+  String get liveStatusWorking => 'Working';
+
+  @override
+  String get liveStatusInControl => 'In control';
+
+  @override
+  String get liveStatusInteractive => 'Interactive';
 }

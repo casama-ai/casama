@@ -2326,6 +2326,11 @@ abstract class Backend {
     DateTime? runAt,
     CalendarTriggerConfig? calendar,
     MessageTriggerConfig? message,
+    DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    String? conditionMd,
+    int? cooldownSeconds,
     DateTime? endsAt,
     int? maxRuns,
   });
@@ -2340,10 +2345,36 @@ abstract class Backend {
   /// Changes what a routine does and when (D-262's full update): only the fields given change.
   /// [computer]: where its computer work happens, `bot_computer` or `my_computer` (computer places).
   /// [usesComputer]: false keeps its runs off every computer (D-627).
-  Future<void> updateRoutine(String routineId, {String? name, String? instructions, String? scheduleCron, String? timezone, DateTime? runAt, String? computer, bool? usesComputer});
+  Future<void> updateRoutine(
+    String routineId, {
+    String? name,
+    String? instructions,
+    String? scheduleCron,
+    String? timezone,
+    DateTime? runAt,
+    String? computer,
+    bool? usesComputer,
+    String? conditionMd,
+    int? cooldownSeconds,
+  });
 
   /// A routine's latest runs, newest first.
   Future<List<RunSummary>> routineRuns(String routineId);
+
+  /// Recent event deliveries for an event-triggered routine (matched, filtered, skipped, errors).
+  Future<List<RoutineDelivery>> routineDeliveries(String routineId);
+
+  /// Dry-run or live test of an event-triggered routine.
+  Future<TestRoutineTriggerResponse> testRoutineTrigger(String routineId, {bool dryRun = true});
+
+  /// Rotates a webhook or GitHub routine's signing secret (returned once).
+  Future<RotateWebhookSecretResponse> rotateRoutineWebhookSecret(String routineId);
+
+  /// Claims a bot-created webhook routine's signing secret once (creator-only, 15-min TTL).
+  Future<RotateWebhookSecretResponse> claimRoutineWebhookSecret(String routineId);
+
+  /// Available Composio app_event triggers for connected apps in a workspace.
+  Future<List<AvailableAppTrigger>> availableAppTriggers(String orgId, {String? botId});
 
   // Integrations and secrets
   Future<List<Integration>> integrations(String orgId);
@@ -3105,6 +3136,9 @@ abstract class Backend {
   Future<AdminOrg> suspendOrg(String orgId, String reason);
   Future<AdminOrg> unsuspendOrg(String orgId);
   Future<List<AbuseEvent>> adminAbuseEvents();
+  Future<List<AbuseCluster>> adminAbuseClusters();
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action);
+
   Future<AdminOrg> setOrgLimits(String orgId, Map<String, num> limits);
   Future<List<AdminService>> adminServices();
   Future<List<AdminVendor>> adminVendors();
@@ -3167,12 +3201,31 @@ abstract class Backend {
   ) async => workspaceSandboxProvider(orgId);
   Future<Map<String, dynamic>> deleteWorkspaceSandboxProvider(String orgId) async =>
       workspaceSandboxProvider(orgId);
+  Future<Map<String, dynamic>> startWorkspaceSandboxProviderOAuth(
+    String orgId,
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async => {
+    'flow_id': 'demo-flow',
+    'url': 'https://boat.dev/api/boat/oauth2/authorize',
+    'expires_at': DateTime.now().add(const Duration(minutes: 10)).toIso8601String(),
+  };
+  Future<Map<String, dynamic>> workspaceSandboxProviderOAuthStatus(
+    String orgId,
+    String provider,
+    String flowId,
+  ) async => {
+    'status': 'completed',
+    'provider_view': await workspaceSandboxProvider(orgId),
+  };
   Future<Map<String, dynamic>> adminSandboxProvider() async => {
     'provider': 'default',
     'values': <String, dynamic>{},
     'savedSecrets': <String, dynamic>{},
     'ownProvidersEnabled': true,
     'providers': <dynamic>[],
+    'oauthProviders': <String>[],
   };
   Future<Map<String, dynamic>> verifyAdminSandboxProvider(
     String provider,
@@ -3184,6 +3237,22 @@ abstract class Backend {
     bool? ownProvidersEnabled,
   }) async => adminSandboxProvider();
   Future<Map<String, dynamic>> deleteAdminSandboxProvider() async => adminSandboxProvider();
+  Future<Map<String, dynamic>> startAdminSandboxProviderOAuth(
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async => {
+    'flow_id': 'demo-flow',
+    'url': 'https://boat.dev/api/boat/oauth2/authorize',
+    'expires_at': DateTime.now().add(const Duration(minutes: 10)).toIso8601String(),
+  };
+  Future<Map<String, dynamic>> adminSandboxProviderOAuthStatus(
+    String provider,
+    String flowId,
+  ) async => {
+    'status': 'completed',
+    'provider_view': await adminSandboxProvider(),
+  };
 
   // Pricing editor (D-244): plans, credit packs and the usage markup, for the instance owner.
   Future<AdminPricing> adminPricing();

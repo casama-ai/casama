@@ -1,4 +1,4 @@
-import 'package:casama_sdk/casama_sdk.dart' show AcceptLanguageInterceptor;
+import 'package:casama_sdk/casama_sdk.dart' show AcceptLanguageInterceptor, problemOf;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -39,6 +39,9 @@ Reachability? reachabilityOf(DioException e, String apiUrl) {
       final gateway =
           status == 530 || status == 502 || status == 503 || status == 504;
       if (!gateway) return Reachability.ok;
+      // An RFC 7807 Problem JSON body came from the Casama API itself (e.g. 503 computer_unavailable
+      // or 502 upstream error), not from a dead tunnel/proxy — the server itself is reachable.
+      if (problemOf(e) != null) return Reachability.ok;
       return isCasamaCloud(apiUrl)
           ? Reachability.unreachable
           : Reachability.serverOffline;

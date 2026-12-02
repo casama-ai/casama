@@ -33,7 +33,14 @@ RUN npm install -g agent-browser@${AGENT_BROWSER_VERSION} \
     && apt-get purge -y --auto-remove fonts-wqy-zenhei fonts-unifont fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-freefont-ttf 2>/dev/null || true \
     && rm -rf /var/lib/apt/lists/* /root/.npm /tmp/* \
     && CHROME="$(find /opt/browser -type f \( -name chrome-headless-shell -o -name headless_shell -o -name chrome \) -perm -u+x | head -1)" \
-    && test -n "$CHROME" && ln -sf "$CHROME" /usr/local/bin/chrome \
+    && test -n "$CHROME" \
+    # A wrapper, not a symlink: headless-shell says "HeadlessChrome" in its user agent, which bot
+    # checks flag. Send the desktop Chrome agent of the same major version instead. The desktop
+    # image replaces this with its full Chromium, which sends a normal agent by itself.
+    && MAJOR="$("$CHROME" --version | grep -oE '[0-9]+\.' | head -1 | tr -d .)" \
+    && test -n "$MAJOR" \
+    && printf '#!/bin/sh\nexec "%s" --user-agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s.0.0.0 Safari/537.36" "$@"\n' "$CHROME" "$MAJOR" > /usr/local/bin/chrome \
+    && chmod 755 /usr/local/bin/chrome \
     && chmod -R a+rX /opt/browser \
     && chrome --version
 

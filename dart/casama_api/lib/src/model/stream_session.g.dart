@@ -23,6 +23,8 @@ abstract class _$StreamSessionCWProxy {
 
   StreamSession screenshotUrl(String screenshotUrl);
 
+  StreamSession meter(StreamMeter? meter);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamSession(...).copyWith.fieldName(value)`.
@@ -39,6 +41,7 @@ abstract class _$StreamSessionCWProxy {
     List<IceServer> iceServers,
     StreamSessionIceTransportPolicyEnum iceTransportPolicy,
     String screenshotUrl,
+    StreamMeter? meter,
   });
 }
 
@@ -75,6 +78,9 @@ class _$StreamSessionCWProxyImpl implements _$StreamSessionCWProxy {
   StreamSession screenshotUrl(String screenshotUrl) =>
       call(screenshotUrl: screenshotUrl);
 
+  @override
+  StreamSession meter(StreamMeter? meter) => call(meter: meter);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamSession(...).copyWith.fieldName(value)`.
@@ -92,6 +98,7 @@ class _$StreamSessionCWProxyImpl implements _$StreamSessionCWProxy {
     Object? iceServers = const $CopyWithPlaceholder(),
     Object? iceTransportPolicy = const $CopyWithPlaceholder(),
     Object? screenshotUrl = const $CopyWithPlaceholder(),
+    Object? meter = const $CopyWithPlaceholder(),
   }) {
     return StreamSession(
       signalingUrl:
@@ -127,6 +134,10 @@ class _$StreamSessionCWProxyImpl implements _$StreamSessionCWProxy {
           ? _value.screenshotUrl
           // ignore: cast_nullable_to_non_nullable
           : screenshotUrl as String,
+      meter: meter == const $CopyWithPlaceholder()
+          ? _value.meter
+          // ignore: cast_nullable_to_non_nullable
+          : meter as StreamMeter?,
     );
   }
 }
@@ -142,56 +153,59 @@ extension $StreamSessionCopyWith on StreamSession {
 // JsonSerializableGenerator
 // **************************************************************************
 
-StreamSession _$StreamSessionFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'StreamSession',
+StreamSession _$StreamSessionFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'StreamSession',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
       json,
-      ($checkedConvert) {
-        $checkKeys(
-          json,
-          requiredKeys: const [
-            'signaling_url',
-            'token',
-            'mode',
-            'expires_at',
-            'ice_servers',
-            'ice_transport_policy',
-            'screenshot_url',
-          ],
-        );
-        final val = StreamSession(
-          signalingUrl: $checkedConvert('signaling_url', (v) => v as String),
-          token: $checkedConvert('token', (v) => v as String),
-          mode: $checkedConvert(
-            'mode',
-            (v) => $enumDecode(_$StreamModeEnumMap, v),
-          ),
-          expiresAt: $checkedConvert(
-            'expires_at',
-            (v) => DateTime.parse(v as String),
-          ),
-          iceServers: $checkedConvert(
-            'ice_servers',
-            (v) => (v as List<dynamic>)
-                .map((e) => IceServer.fromJson(e as Map<String, dynamic>))
-                .toList(),
-          ),
-          iceTransportPolicy: $checkedConvert(
-            'ice_transport_policy',
-            (v) => $enumDecode(_$StreamSessionIceTransportPolicyEnumEnumMap, v),
-          ),
-          screenshotUrl: $checkedConvert('screenshot_url', (v) => v as String),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'signalingUrl': 'signaling_url',
-        'expiresAt': 'expires_at',
-        'iceServers': 'ice_servers',
-        'iceTransportPolicy': 'ice_transport_policy',
-        'screenshotUrl': 'screenshot_url',
-      },
+      requiredKeys: const [
+        'signaling_url',
+        'token',
+        'mode',
+        'expires_at',
+        'ice_servers',
+        'ice_transport_policy',
+        'screenshot_url',
+      ],
     );
+    final val = StreamSession(
+      signalingUrl: $checkedConvert('signaling_url', (v) => v as String),
+      token: $checkedConvert('token', (v) => v as String),
+      mode: $checkedConvert('mode', (v) => $enumDecode(_$StreamModeEnumMap, v)),
+      expiresAt: $checkedConvert(
+        'expires_at',
+        (v) => DateTime.parse(v as String),
+      ),
+      iceServers: $checkedConvert(
+        'ice_servers',
+        (v) => (v as List<dynamic>)
+            .map((e) => IceServer.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      iceTransportPolicy: $checkedConvert(
+        'ice_transport_policy',
+        (v) => $enumDecode(_$StreamSessionIceTransportPolicyEnumEnumMap, v),
+      ),
+      screenshotUrl: $checkedConvert('screenshot_url', (v) => v as String),
+      meter: $checkedConvert(
+        'meter',
+        (v) =>
+            v == null ? null : StreamMeter.fromJson(v as Map<String, dynamic>),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'signalingUrl': 'signaling_url',
+    'expiresAt': 'expires_at',
+    'iceServers': 'ice_servers',
+    'iceTransportPolicy': 'ice_transport_policy',
+    'screenshotUrl': 'screenshot_url',
+  },
+);
 
 Map<String, dynamic> _$StreamSessionToJson(StreamSession instance) =>
     <String, dynamic>{
@@ -204,6 +218,7 @@ Map<String, dynamic> _$StreamSessionToJson(StreamSession instance) =>
           _$StreamSessionIceTransportPolicyEnumEnumMap[instance
               .iceTransportPolicy]!,
       'screenshot_url': instance.screenshotUrl,
+      'meter': ?instance.meter?.toJson(),
     };
 
 const _$StreamModeEnumMap = {

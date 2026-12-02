@@ -88,4 +88,22 @@ void main() {
       await tester.pump();
     },
   );
+
+  testWidgets('debug app exemption keeps animations running when unfocused', (tester) async {
+    await tester.pumpWidget(
+      const BackgroundTickers(
+        desktop: true,
+        keepRunningInDebug: true,
+        child: SizedBox(key: Key('probe')),
+      ),
+    );
+    expect(tickersOn(tester), isTrue);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    expect(tickersOn(tester), isTrue);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+  });
 }

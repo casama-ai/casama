@@ -32,6 +32,30 @@ constexpr const char* kReplyHandlerName = "casamaReply";
 constexpr int kMinWebKitMajor = 2;
 constexpr int kMinWebKitMinor = 40;
 
+// The person's zoom from settings. Below kFitWidth px the page is zoomed out (to kMinFitZoom at
+// most) so a desktop page lays out near tablet width in the narrow pane instead of its phone
+// layout, as on the Mac (AppBrowser.fitZoom).
+double g_base_zoom = 1.0;
+// Off while the person asks for mobile sites: those lay out at the pane's own width.
+bool g_fit_zoom = true;
+constexpr double kFitWidth = 800, kMinFitZoom = 0.7;
+
+double FitZoom(int width, double base) {
+  if (width <= 0 || width >= kFitWidth) return base;
+  const double f = width / kFitWidth;
+  return base * (f > kMinFitZoom ? f : kMinFitZoom);
+}
+
+void ApplyZoom(WebKitWebView* web, int width) {
+  const double z = g_fit_zoom ? FitZoom(width, g_base_zoom) : g_base_zoom;
+  const double now = webkit_web_view_get_zoom_level(web);
+  if (now - z > 0.01 || z - now > 0.01) webkit_web_view_set_zoom_level(web, z);
+}
+
+void OnWebResized(GtkWidget* widget, GdkRectangle* allocation, gpointer) {
+  ApplyZoom(WEBKIT_WEB_VIEW(widget), allocation->width);
+}
+
 struct PendingCommand {
   FlMethodCall* method_call = nullptr;
   guint timeout_id = 0;
@@ -790,6 +814,7 @@ WebKitWebView* EnsureWebView() {
   g_signal_connect(web, "web-process-terminated",
                    G_CALLBACK(OnWebProcessTerminated), nullptr);
   g_signal_connect(web, "script-dialog", G_CALLBACK(OnScriptDialog), nullptr);
+  g_signal_connect(web, "size-allocate", G_CALLBACK(OnWebResized), nullptr);
 
   gtk_widget_add_events(g_state->web_view,
                         GDK_BUTTON_PRESS_MASK | GDK_KEY_PRESS_MASK |
@@ -1200,9 +1225,9 @@ void OnMethodCall(FlMethodChannel*, FlMethodCall* call, gpointer) {
             settings, GetBoolArg(args, "javascriptEnabled", true));
       }
       const double zoom = GetDoubleArg(args, "pageZoom", 1.0);
-      if (zoom >= 0.5 && zoom <= 2.0) {
-        webkit_web_view_set_zoom_level(web, zoom);
-      }
+      if (zoom >= 0.5 && zoom <= 2.0) g_base_zoom = zoom;
+      g_fit_zoom = GetBoolArg(args, "fitZoom", true);
+      ApplyZoom(web, gtk_widget_get_allocated_width(GTK_WIDGET(web)));
     }
     RespondNull(call);
     return;

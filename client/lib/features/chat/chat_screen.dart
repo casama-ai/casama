@@ -1937,6 +1937,27 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             onPhotos: _pickPhotos,
                             onCamera: _takePhoto,
                             onScan: _scanDocument,
+                            onApps: () {
+                              if (widget.group) {
+                                unawaited(
+                                  Analytics.capture(
+                                    'connect_apps_opened',
+                                    properties: {'source': 'composer_menu'},
+                                  ),
+                                );
+                                context.pushOnce('/settings/integrations');
+                              } else {
+                                unawaited(
+                                  openBotApps(
+                                    context,
+                                    ref,
+                                    botId: widget.botId,
+                                    botName: name,
+                                    source: 'composer_menu',
+                                  ),
+                                );
+                              }
+                            },
                           ),
                           onPasteImage: _pasteImage,
                           hasAttachments: _pending.any((p) => !p.failed),
@@ -2947,18 +2968,21 @@ class _PendingChip extends StatelessWidget {
   }
 }
 
-/// "+" in the composer: files everywhere, the photo library and camera where the device has them.
+/// "+" in the composer: files everywhere, the photo library and camera where the device has them,
+/// and quick access to Apps for this chat.
 class _AttachButton extends StatelessWidget {
   const _AttachButton({
     required this.onFiles,
     required this.onPhotos,
     required this.onCamera,
     this.onScan,
+    this.onApps,
   });
   final VoidCallback onFiles;
   final VoidCallback onPhotos;
   final VoidCallback onCamera;
   final VoidCallback? onScan;
+  final VoidCallback? onApps;
 
   @override
   Widget build(BuildContext context) {
@@ -2980,6 +3004,10 @@ class _AttachButton extends StatelessWidget {
         if (isIos && onScan != null)
           item(const Key('attachScan'), LucideIcons.scanLine, l10n.attachScan, onScan!),
         item(const Key('attachFiles'), LucideIcons.paperclip, l10n.attachFiles, onFiles),
+        if (onApps != null) ...[
+          const Divider(height: 1),
+          item(const Key('attachApps'), LucideIcons.puzzle, l10n.mentionSectionApps, onApps!),
+        ],
       ],
       builder: (context, controller, _) => LabeledIconButton(
         key: const Key('attachButton'),
@@ -3170,12 +3198,11 @@ class _EmptyThread extends ConsumerWidget {
                       textAlign: TextAlign.center,
                       style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
                     ).appCardEntrance(delay: const Duration(milliseconds: 100)),
+                    // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
+                    ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
                   ],
                 ),
                 const Spacer(),
-                // Apps to connect first, until two are connected (D-204).
-                ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
-                const SizedBox(height: AppSpace.md),
                 // The intro film, for someone new (one row; it goes once watched or closed).
                 IntroVideoTile(botId: botId),
                 // One offer of an email address for a bot without one (BOT-EMAIL-PLAN §4.5).

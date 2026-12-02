@@ -648,6 +648,14 @@ export const StartWelcomeRequest = z
   .object({
     first_name: z.string().max(80).optional(),
     bot_name: z.string().min(1).max(80).optional(),
+    install_id: z
+      .string()
+      .regex(/^[A-Za-z0-9_-]{8,64}$/)
+      .optional(),
+    device_claim_id: z
+      .string()
+      .regex(/^[A-Za-z0-9_-]{8,64}$/)
+      .optional(),
   })
   .openapi("StartWelcomeRequest");
 export const WelcomeChat = z

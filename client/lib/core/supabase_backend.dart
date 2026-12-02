@@ -25,6 +25,7 @@ import 'google_sign_in.dart';
 import 'id_token_email.dart';
 import 'distribution.dart' show isStoreBuild;
 import 'install_id.dart';
+import 'install_tracker.dart';
 import 'passkeys.dart';
 import 'server_reachability.dart';
 import 'web_auth_sheet.dart';
@@ -809,10 +810,21 @@ class SupabaseBackend implements Backend {
       (await api.workspaces.listOrgs()).data!.items;
 
   @override
-  Future<Organization> createOrganization(String name) async =>
-      (await api.workspaces.createOrg(
-        createOrganizationRequest: CreateOrganizationRequest(name: name),
-      )).data!;
+  Future<Organization> createOrganization(String name) async {
+    final id = await _abuseInstallId();
+    final claimId = InstallTracker.deviceClaimId;
+    final headers = <String, dynamic>{
+      'X-Casama-Install-Id': ?id,
+      'X-Casama-Device-Claim-Id': ?claimId,
+    };
+    return (await api.workspaces.createOrg(
+      createOrganizationRequest: CreateOrganizationRequest(name: name),
+      headers: headers.isEmpty ? null : headers,
+    )).data!;
+  }
+
+  Future<String?> _abuseInstallId() async =>
+      InstallTracker.installId ?? await installId().then<String?>((id) => id, onError: (_) => null);
 
   @override
   Future<void> acceptInvite(String token) async =>
@@ -3893,8 +3905,8 @@ class SupabaseBackend implements Backend {
 
   @override
   Future<List<Routine>> routines(String botId) async =>
-      // This build reads Casama for Chrome's trigger events (D-323), so it asks for all of them.
-      (await api.routines.listRoutines(id: botId, allEvents: 'true')).data!.items;
+      // This build reads Chrome device events (D-323) and app_event triggers (EVENT-TRIGGERS-PLAN).
+      (await api.routines.listRoutines(id: botId, allEvents: 'true', allTriggers: 'true')).data!.items;
 
   @override
   Future<CreatedRoutine> createRoutine(
@@ -3907,6 +3919,11 @@ class SupabaseBackend implements Backend {
     DateTime? runAt,
     CalendarTriggerConfig? calendar,
     MessageTriggerConfig? message,
+    DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    String? conditionMd,
+    int? cooldownSeconds,
     DateTime? endsAt,
     int? maxRuns,
   }) async => (await api.routines.createRoutine(
@@ -3920,6 +3937,11 @@ class SupabaseBackend implements Backend {
       timezone: timezone,
       calendar: trigger == 'calendar_event' ? calendar : null,
       message: trigger == 'message' ? message : null,
+      device: trigger == 'device' ? device : null,
+      appEvent: trigger == 'app_event' ? appEvent : null,
+      webhook: (trigger == 'webhook' || trigger == 'github') ? webhook : null,
+      conditionMd: (conditionMd != null && conditionMd.trim().isNotEmpty) ? conditionMd.trim() : null,
+      cooldownSeconds: cooldownSeconds,
       endsAt: trigger == 'once' ? null : endsAt?.toUtc(),
       maxRuns: trigger == 'once' ? null : maxRuns,
     ),
@@ -3933,6 +3955,8 @@ class SupabaseBackend implements Backend {
   Future<void> setRoutineEnabled(String routineId, bool enabled) async =>
       api.routines.updateRoutine(
         id: routineId,
+        allEvents: 'true',
+        allTriggers: 'true',
         updateRoutineRequest: UpdateRoutineRequest(enabled: enabled),
       );
 
@@ -3950,9 +3974,22 @@ class SupabaseBackend implements Backend {
       (await api.routines.runRoutine(id: routineId)).data!.runId;
 
   @override
-  Future<void> updateRoutine(String routineId, {String? name, String? instructions, String? scheduleCron, String? timezone, DateTime? runAt, String? computer, bool? usesComputer}) async =>
+  Future<void> updateRoutine(
+    String routineId, {
+    String? name,
+    String? instructions,
+    String? scheduleCron,
+    String? timezone,
+    DateTime? runAt,
+    String? computer,
+    bool? usesComputer,
+    String? conditionMd,
+    int? cooldownSeconds,
+  }) async =>
       api.routines.updateRoutine(
         id: routineId,
+        allEvents: 'true',
+        allTriggers: 'true',
         updateRoutineRequest: UpdateRoutineRequest(
           name: name,
           instructions: instructions,
@@ -3961,8 +3998,33 @@ class SupabaseBackend implements Backend {
           runAt: runAt?.toUtc(),
           computer: computer == null ? null : UpdateRoutineRequestComputerEnum.values.firstWhere((c) => c.value == computer),
           usesComputer: usesComputer,
+          conditionMd: conditionMd,
+          cooldownSeconds: cooldownSeconds,
         ),
       );
+
+  @override
+  Future<List<RoutineDelivery>> routineDeliveries(String routineId) async =>
+      (await api.routines.listRoutineDeliveries(id: routineId, limit: 30)).data!.items;
+
+  @override
+  Future<TestRoutineTriggerResponse> testRoutineTrigger(String routineId, {bool dryRun = true}) async =>
+      (await api.routines.testRoutineTrigger(
+        id: routineId,
+        testRoutineTriggerRequest: TestRoutineTriggerRequest(dryRun: dryRun),
+      )).data!;
+
+  @override
+  Future<RotateWebhookSecretResponse> rotateRoutineWebhookSecret(String routineId) async =>
+      (await api.routines.rotateRoutineWebhookSecret(id: routineId)).data!;
+
+  @override
+  Future<RotateWebhookSecretResponse> claimRoutineWebhookSecret(String routineId) async =>
+      (await api.routines.claimRoutineWebhookSecret(id: routineId)).data!;
+
+  @override
+  Future<List<AvailableAppTrigger>> availableAppTriggers(String orgId, {String? botId}) async =>
+      (await api.routines.listAppTriggers(orgId: orgId, botId: botId)).data!.items;
 
   @override
   Future<List<RunSummary>> routineRuns(String routineId) async {
@@ -4534,7 +4596,11 @@ class SupabaseBackend implements Backend {
   @override
   Future<WelcomeChat> startWelcome({String? firstName}) async =>
       (await api.bots.startWelcome(
-        startWelcomeRequest: StartWelcomeRequest(firstName: firstName),
+        startWelcomeRequest: StartWelcomeRequest(
+          firstName: firstName,
+          installId: await _abuseInstallId(),
+          deviceClaimId: InstallTracker.deviceClaimId,
+        ),
       )).data!;
 
   @override
@@ -6057,6 +6123,18 @@ class SupabaseBackend implements Backend {
   @override
   Future<List<AbuseEvent>> adminAbuseEvents() async =>
       (await api.admin.adminAbuseEvents()).data!.items;
+
+  @override
+  Future<List<AbuseCluster>> adminAbuseClusters() async =>
+      (await api.admin.adminAbuseClusters()).data!.items;
+
+  @override
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action) async {
+    await api.admin.adminAbuseClusterAction(
+      id: id,
+      abuseClusterActionRequest: AbuseClusterActionRequest(action: action),
+    );
+  }
   @override
   Future<List<AdminVendor>> adminVendors() async => (await api.admin.adminVendors()).data!.items;
   @override
@@ -6178,6 +6256,31 @@ class SupabaseBackend implements Backend {
         options: Options(headers: authHeaders),
       )).data!;
   @override
+  Future<Map<String, dynamic>> startWorkspaceSandboxProviderOAuth(
+    String orgId,
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async =>
+      (await api.api.dio.post<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider/$provider/oauth/start',
+        data: {
+          if (apiUrl != null && apiUrl.isNotEmpty) 'api_url': apiUrl,
+          'return_to_app': returnToApp,
+        },
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> workspaceSandboxProviderOAuthStatus(
+    String orgId,
+    String provider,
+    String flowId,
+  ) async =>
+      (await api.api.dio.get<Map<String, dynamic>>(
+        '/v1/orgs/$orgId/sandbox-provider/$provider/oauth/status/$flowId',
+        options: Options(headers: authHeaders),
+      )).data!;
+  @override
   Future<Map<String, dynamic>> adminSandboxProvider() async =>
       (await api.api.dio.get<Map<String, dynamic>>(
         '/v1/admin/sandbox-provider',
@@ -6212,6 +6315,29 @@ class SupabaseBackend implements Backend {
   Future<Map<String, dynamic>> deleteAdminSandboxProvider() async =>
       (await api.api.dio.delete<Map<String, dynamic>>(
         '/v1/admin/sandbox-provider',
+        options: Options(headers: authHeaders),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> startAdminSandboxProviderOAuth(
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async =>
+      (await api.api.dio.post<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider/$provider/oauth/start',
+        data: {
+          if (apiUrl != null && apiUrl.isNotEmpty) 'api_url': apiUrl,
+          'return_to_app': returnToApp,
+        },
+        options: Options(headers: authHeaders, contentType: 'application/json'),
+      )).data!;
+  @override
+  Future<Map<String, dynamic>> adminSandboxProviderOAuthStatus(
+    String provider,
+    String flowId,
+  ) async =>
+      (await api.api.dio.get<Map<String, dynamic>>(
+        '/v1/admin/sandbox-provider/$provider/oauth/status/$flowId',
         options: Options(headers: authHeaders),
       )).data!;
   @override
@@ -7678,8 +7804,14 @@ class SupabaseBackend implements Backend {
       (await api.computers.listComputers(orgId: orgId)).data!.items;
 
   @override
-  Future<Computer> startComputer(String id) async =>
-      (await api.computers.startComputer(id: id)).data!;
+  Future<Computer> startComputer(String id) async {
+    // Cloud VM cold boots / snapshot restores can exceed Dio's 60s default receiveTimeout.
+    final res = await api.api.dio.post<Map<String, dynamic>>(
+      '/v1/computers/$id/start',
+      options: Options(headers: authHeaders, receiveTimeout: const Duration(minutes: 3)),
+    );
+    return Computer.fromJson(res.data!);
+  }
 
   @override
   Future<Computer> stopComputer(String id) async =>
@@ -7963,8 +8095,13 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<Computer> restartComputer(String id) async =>
-      (await api.computers.restartComputer(id: id)).data!;
+  Future<Computer> restartComputer(String id) async {
+    final res = await api.api.dio.post<Map<String, dynamic>>(
+      '/v1/computers/$id/restart',
+      options: Options(headers: authHeaders, receiveTimeout: const Duration(minutes: 3)),
+    );
+    return Computer.fromJson(res.data!);
+  }
 
   @override
   Future<Computer> applyComputerUpdate(String id, {bool force = false}) async =>

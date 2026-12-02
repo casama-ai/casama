@@ -3,9 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/event_match_rule.dart';
 import 'package:casama_api/src/model/calendar_trigger_config.dart';
 import 'package:casama_api/src/model/message_trigger_config.dart';
 import 'package:casama_api/src/model/routine_trigger.dart';
+import 'package:casama_api/src/model/webhook_trigger_config.dart';
+import 'package:casama_api/src/model/app_event_trigger_config.dart';
 import 'package:casama_api/src/model/device_trigger_config.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -43,6 +46,24 @@ class CreatedRoutine {
      this.message,
 
      this.device,
+
+     this.appEvent,
+
+     this.webhook,
+
+     this.match,
+
+     this.conditionMd,
+
+     this.cooldownSeconds,
+
+     this.debounceSeconds,
+
+     this.ignoreSelf,
+
+     this.triggerStatus,
+
+     this.triggerError,
 
     required  this.notify,
 
@@ -192,6 +213,120 @@ class CreatedRoutine {
 
 
   final DeviceTriggerConfig? device;
+
+
+
+  @JsonKey(
+    
+    name: r'app_event',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AppEventTriggerConfig? appEvent;
+
+
+
+  @JsonKey(
+    
+    name: r'webhook',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final WebhookTriggerConfig? webhook;
+
+
+
+  @JsonKey(
+    
+    name: r'match',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<EventMatchRule>? match;
+
+
+
+      /// Optional natural-language filter evaluated by the Decision Model before waking the bot
+  @JsonKey(
+    
+    name: r'condition_md',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? conditionMd;
+
+
+
+          // minimum: 0
+          // maximum: 86400
+  @JsonKey(
+    
+    name: r'cooldown_seconds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? cooldownSeconds;
+
+
+
+          // minimum: 0
+          // maximum: 300
+  @JsonKey(
+    
+    name: r'debounce_seconds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? debounceSeconds;
+
+
+
+  @JsonKey(
+    
+    name: r'ignore_self',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? ignoreSelf;
+
+
+
+      /// Subscription health for app_event routines
+  @JsonKey(
+    
+    name: r'trigger_status',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final CreatedRoutineTriggerStatusEnum? triggerStatus;
+
+
+
+  @JsonKey(
+    
+    name: r'trigger_error',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? triggerError;
 
 
 
@@ -397,6 +532,15 @@ class CreatedRoutine {
       other.calendar == calendar &&
       other.message == message &&
       other.device == device &&
+      other.appEvent == appEvent &&
+      other.webhook == webhook &&
+      other.match == match &&
+      other.conditionMd == conditionMd &&
+      other.cooldownSeconds == cooldownSeconds &&
+      other.debounceSeconds == debounceSeconds &&
+      other.ignoreSelf == ignoreSelf &&
+      other.triggerStatus == triggerStatus &&
+      other.triggerError == triggerError &&
       other.notify == notify &&
       other.enabled == enabled &&
       other.nextRunAt == nextRunAt &&
@@ -425,6 +569,15 @@ class CreatedRoutine {
         (calendar == null ? 0 : calendar.hashCode) +
         (message == null ? 0 : message.hashCode) +
         (device == null ? 0 : device.hashCode) +
+        (appEvent == null ? 0 : appEvent.hashCode) +
+        (webhook == null ? 0 : webhook.hashCode) +
+        match.hashCode +
+        (conditionMd == null ? 0 : conditionMd.hashCode) +
+        cooldownSeconds.hashCode +
+        debounceSeconds.hashCode +
+        ignoreSelf.hashCode +
+        (triggerStatus == null ? 0 : triggerStatus.hashCode) +
+        (triggerError == null ? 0 : triggerError.hashCode) +
         notify.hashCode +
         enabled.hashCode +
         (nextRunAt == null ? 0 : nextRunAt.hashCode) +
@@ -451,6 +604,30 @@ class CreatedRoutine {
   }
 
 }
+
+/// Subscription health for app_event routines
+enum CreatedRoutineTriggerStatusEnum {
+    /// Subscription health for app_event routines
+@JsonValue(r'pending')
+pending(r'pending'),
+    /// Subscription health for app_event routines
+@JsonValue(r'active')
+active(r'active'),
+    /// Subscription health for app_event routines
+@JsonValue(r'error')
+error(r'error'),
+    /// Subscription health for app_event routines
+@JsonValue(r'removing')
+removing(r'removing');
+
+const CreatedRoutineTriggerStatusEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
 
 /// Where its browser work happens (D-323 C13): \"computer\" (the bot's own), \"mine\" (your Chrome; waits until it's online) or \"mine_or_computer\"
 enum CreatedRoutineBrowserEnum {

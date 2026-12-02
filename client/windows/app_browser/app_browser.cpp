@@ -151,6 +151,28 @@ double Scale() {
   return dpi > 0 ? dpi / 96.0 : 1.0;
 }
 
+// The person's zoom from settings. Below kFitWidth logical px the page is zoomed out (to
+// kMinFitZoom at most) so a desktop page lays out near tablet width in the narrow pane instead of
+// its phone layout, as on the Mac (AppBrowser.fitZoom).
+double g_base_zoom = 1.0;
+// Off while the person asks for mobile sites: those lay out at the pane's own width.
+bool g_fit_zoom = true;
+constexpr double kFitWidth = 800, kMinFitZoom = 0.7;
+
+double FitZoom(double logical_w, double base) {
+  if (logical_w <= 0 || logical_w >= kFitWidth) return base;
+  return base * (std::max)(kMinFitZoom, logical_w / kFitWidth);
+}
+
+void ApplyZoom(int pixel_w) {
+  if (!g || !g->controller) return;
+  const double z = g_fit_zoom ? FitZoom(pixel_w / Scale(), g_base_zoom) : g_base_zoom;
+  double now = 0;
+  if (FAILED(g->controller->get_ZoomFactor(&now)) || std::fabs(now - z) > 0.01) {
+    g->controller->put_ZoomFactor(z);
+  }
+}
+
 const EncodableValue* Arg(const EncodableValue* args, const char* key) {
   if (!args) return nullptr;
   const auto* map = std::get_if<EncodableMap>(args);
@@ -376,6 +398,7 @@ void FitController(int w, int h) {
   RECT bounds = {0, 0, w, h};
   g->controller->put_Bounds(bounds);
   g->controller->put_IsVisible(TRUE);
+  ApplyZoom(w);
   CursorFit(Scale());
 }
 
@@ -1319,9 +1342,11 @@ void OnMethodCall(const flutter::MethodCall<EncodableValue>& call, std::unique_p
       }
       if (g->controller) {
         const double zoom = DoubleArg(args, "pageZoom", 1.0);
-        if (zoom >= 0.5 && zoom <= 2.0) {
-          g->controller->put_ZoomFactor(zoom);
-        }
+        if (zoom >= 0.5 && zoom <= 2.0) g_base_zoom = zoom;
+        g_fit_zoom = BoolArg(args, "fitZoom", true);
+        RECT bounds = {};
+        g->controller->get_Bounds(&bounds);
+        ApplyZoom(bounds.right - bounds.left);
       }
     }
     result->Success();

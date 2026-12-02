@@ -118,7 +118,7 @@ void main() {
     testWidgets('hidden for members', (tester) async {
       await setSize(tester, const Size(430, 3200));
       await tester.pumpWidget(
-        harness(_backend()..orgRole = OrgRole.member, const SettingsScreen()),
+        harness(_backend()..orgRole = OrgRole.member, const AdvancedSettingsScreen()),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('settingsDomains')), findsNothing);
@@ -129,7 +129,7 @@ void main() {
     ) async {
       await setSize(tester, const Size(430, 3200));
       await tester.pumpWidget(
-        harness(_backend()..orgRole = OrgRole.admin, const SettingsScreen()),
+        harness(_backend()..orgRole = OrgRole.admin, const AdvancedSettingsScreen()),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('settingsDomains')), findsOneWidget);

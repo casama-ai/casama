@@ -29,7 +29,6 @@ import '../../core/link_browser.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
-import '../../ui/advanced_section.dart';
 import '../../ui/form_sheet.dart';
 import '../voice/wake_word.dart';
 import '../voice/wake_word_sheet.dart';
@@ -109,10 +108,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final colors = context.appColors;
     void open(String path) => pane ? context.go(path) : context.pushOnce(path);
     bool sel(String path) => pane && current.startsWith(path);
-    Future<void> setOpenAtLogin(bool v) async {
-      await runGuarded(context, () => setLaunchAtLogin(v));
-      ref.invalidate(launchAtLoginProvider);
-    }
+    bool selAny(List<String> paths) => pane && paths.any(current.startsWith);
 
     // Search settings: every word typed must appear in a row's title, subtitle, section name or its
     // extra search words (what its page holds), so "dark mode" finds Appearance. Case and accents
@@ -130,11 +126,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     String? rowTitle(Widget row) => switch (row) {
       GroupedTile(:final title) => title,
       _Find(:final title) => title,
+      FullAppTile(:final title) => title,
       _ => null,
     };
     String rowText(Widget row) => switch (row) {
       GroupedTile(:final title, :final subtitle) => '$title ${subtitle ?? ''}',
       _Find(:final title, :final subtitle) => '$title $subtitle',
+      FullAppTile(:final title) => title,
       _ => '',
     };
     // A section's header and card, or only the rows that match while searching (nothing when none do).
@@ -152,6 +150,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         GroupedCard(children: shown),
       ];
     }
+
+    void openSubpage(String sectionId, String path) {
+      unawaited(
+        Analytics.capture(
+          'settings_subpage_opened',
+          properties: {
+            'section': sectionId,
+            'source': searching ? 'settings_search' : 'settings_list',
+          },
+        ),
+      );
+      open(path);
+    }
+
+    final notificationsRows = _buildNotificationsRows(context, ref);
+    final securityRows = _buildSecurityRows(context, ref, open: open, sel: sel);
+    final advancedInfraRows = _buildAdvancedInfraRows(context, ref, open: open, sel: sel);
+    final advancedDeviceRows = _buildAdvancedDeviceRows(context, ref, open: open, sel: sel);
+    final advancedChatRows = _buildAdvancedChatRows(context, ref);
 
     return Scaffold(
       // Opened from the person's avatar, not a tab (D-176): phones always get a way back.
@@ -200,9 +217,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                 ),
               );
-          // Most-used first (D-176): the workspace, how the app behaves, what bots connect to, then
-          // sign-in and security, with the rarely needed options folded under Advanced (D-182). Two
-          // columns on wide windows.
+          // Calm Settings (docs/SETTINGS-REORG-PLAN.md): consumer essentials on top; notifications,
+          // sign-in & security, and advanced/power-user options live in dedicated subpages while
+          // remaining directly searchable from Settings Search.
           final left = <Widget>[
               ...section(l10n.workspace, [
                   GroupedTile(
@@ -234,26 +251,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     showChevron: true,
                     onTap: () => open('/settings/workspace'), selected: sel('/settings/workspace'),
                   ),
-                  // Move this workspace to Casama Cloud or to the person's own server.
-                  if (moveOn && isAdmin)
-                    GroupedTile(
-                      key: const Key('settingsMove'),
-                      icon: LucideIcons.truck,
-                      title: isCasamaCloud(ref.watch(backendProvider).apiUrl) ? l10n.wsMoveSettingsToServer : l10n.wsMoveSettingsToCloud,
-                      subtitle: l10n.wsMoveSettingsHelp,
-                      showChevron: true,
-                      onTap: () => open('/settings/move'), selected: sel('/settings/move'),
-                    ),
-                  // Domains (SITES-AND-DOMAINS-PLAN §7.16): admins, when the server connects domains.
-                  if (isAdmin && ref.watch(customDomainsProvider))
-                    GroupedTile(
-                      key: const Key('settingsDomains'),
-                      icon: LucideIcons.globe,
-                      title: l10n.settingsDomains,
-                      subtitle: l10n.settingsDomainsHelp,
-                      showChevron: true,
-                      onTap: () => open('/settings/domains'), selected: sel('/settings/domains'),
-                    ),
                   GroupedTile(
                     key: const Key('settingsUsage'),
                     icon: LucideIcons.banknote,
@@ -303,198 +300,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: appearanceSummary(context, ref),
                     onTap: () => open('/settings/appearance'), selected: sel('/settings/appearance'),
                   ),
-                  GroupedTile(
-                    key: const Key('settingsQuietHours'),
-                    icon: LucideIcons.moon,
-                    title: l10n.quietHours,
-                    subtitle: switch (ref.watch(quietHoursProvider).value) {
-                      final q? => quietSummary(context, q),
-                      null => l10n.off,
-                    },
-                    onTap: () => showQuietHours(context, ref),
-                  ),
-                  // Which kinds push (D-325).
-                  _Find(title: l10n.pushPrefsTitle, child: const PushPrefsTile()),
-                  // Bots' calls ringing on the full screen, when Android 14+ has it off (D-424).
-                  _Find(title: l10n.callFullScreenTitle, child: const FullScreenCallsTile()),
-                  // Live data cards: home city, units, sources (docs/RICH-CARDS-PLAN.md).
-                  GroupedTile(
-                    key: const Key('settingsCards'),
-                    icon: LucideIcons.cloudSun,
-                    title: l10n.cardsSettingsTitle,
-                    subtitle: l10n.cardsSettingsRow,
-                    onTap: () => open('/settings/cards'), selected: sel('/settings/cards'),
-                  ),
-                  // Widgets on the Home screen, Lock Screen and desktop (D-405).
-                  if (!kIsWeb &&
-                      const {TargetPlatform.iOS, TargetPlatform.android, TargetPlatform.macOS}.contains(defaultTargetPlatform))
+                  if (!searching)
                     GroupedTile(
-                      key: const Key('settingsWidgets'),
-                      icon: LucideIcons.layoutGrid,
-                      title: l10n.widgetsTitle,
-                      subtitle: l10n.widgetsRow,
-                      onTap: () => open('/settings/widgets'), selected: sel('/settings/widgets'),
+                      key: const Key('settingsNotifications'),
+                      icon: LucideIcons.bell,
+                      title: l10n.settingsNotificationsTitle,
+                      subtitle: l10n.settingsNotificationsRow,
+                      showChevron: true,
+                      onTap: () => openSubpage('notifications', '/settings/notifications'),
+                      selected: sel('/settings/notifications'),
                     ),
-                  // Apple Watch and Wear OS (D-410): on every platform, so watches can be managed
-                  // and signed in with a code from the desktop and web apps too.
-                  GroupedTile(
-                    key: const Key('settingsWatch'),
-                    icon: LucideIcons.watch,
-                    title: l10n.watchPhoneTitle,
-                    subtitle: l10n.watchPhoneRow,
-                    onTap: () => open('/settings/watch'), selected: sel('/settings/watch'),
-                  ),
-                  // Tips and news by email (D-302); account emails have no switch.
-                  _Find(title: l10n.emailTips, subtitle: l10n.emailTipsHelp, child: const EmailTipsTile()),
-                  // Monthly gallery picks (D-315), opt-in.
-                  _Find(title: l10n.galleryDigestEmails, subtitle: l10n.galleryDigestHelp, child: const GalleryDigestTile()),
-                  // Casama's monthly email (D-408), opt-in, only where the server sends it.
-                  _Find(title: l10n.newsletterTitle, subtitle: l10n.newsletterHelp, child: const NewsletterTile()),
-                  // Wake word (D-144): desktop and Android.
-                  if (wakeWordSupported)
-                    GroupedTile(
-                      key: const Key('settingsWakeWord'),
-                      icon: LucideIcons.audioLines,
-                      title: l10n.wakeWord,
-                      subtitle: ref.watch(wakeWordProvider).enabled ? l10n.wakeWordOnRow(ref.watch(wakeWordProvider).phrase) : l10n.wakeWordRow,
-                      onTap: () => showAdaptiveSheet<void>(context: context, builder: (_) => const WakeWordSheet()),
-                    ),
-                  // Off by default: chats show what the bot is doing, not each step (D-162).
-                  GroupedTile(
-                    icon: LucideIcons.listTree,
-                    title: l10n.showBotSteps,
-                    subtitle: l10n.showBotStepsHelp,
-                    onTap: () {
-                      final next = !ref.read(showBotStepsProvider);
-                      Haptic.toggle(next);
-                      ref.read(showBotStepsProvider.notifier).set(next);
-                    },
-                    trailing: Switch(
-                      key: const Key('showBotSteps'),
-                      value: ref.watch(showBotStepsProvider),
-                      onChanged: hapticOnChanged(ref.read(showBotStepsProvider.notifier).set),
-                    ),
-                  ),
-                  // On by default: the bot's screen in a small card while it works on it (SCREEN-CARD-PLAN).
-                  GroupedTile(
-                    icon: LucideIcons.monitorPlay,
-                    title: l10n.showScreenCard,
-                    subtitle: l10n.showScreenCardHelp,
-                    onTap: () {
-                      final on = !ref.read(showScreenCardProvider);
-                      Haptic.toggle(on);
-                      ref.read(showScreenCardProvider.notifier).set(on);
-                      if (!on) Analytics.log('screen_card_hidden', {'how': 'setting'});
-                    },
-                    trailing: Switch(
-                      key: const Key('showScreenCard'),
-                      value: ref.watch(showScreenCardProvider),
-                      onChanged: hapticOnChanged((on) {
-                        ref.read(showScreenCardProvider.notifier).set(on);
-                        if (!on) Analytics.log('screen_card_hidden', {'how': 'setting'});
-                      }),
-                    ),
-                  ),
-                  // Off by default: what each reply cost, in a line under it (D-307).
-                  GroupedTile(
-                    icon: LucideIcons.gauge,
-                    title: l10n.showReplyUsage,
-                    subtitle: l10n.showReplyUsageHelp,
-                    onTap: () {
-                      final next = !ref.read(showReplyUsageProvider);
-                      Haptic.toggle(next);
-                      ref.read(showReplyUsageProvider.notifier).set(next);
-                    },
-                    trailing: Switch(
-                      key: const Key('showReplyUsage'),
-                      value: ref.watch(showReplyUsageProvider),
-                      onChanged: hapticOnChanged(ref.read(showReplyUsageProvider.notifier).set),
-                    ),
-                  ),
-                  // Phones: links open in the system's in-app browser or the default browser app.
-                  if (linkBrowserChoiceShown)
-                    GroupedTile(
-                      icon: LucideIcons.globe,
-                      title: l10n.openLinksInApp,
-                      subtitle: l10n.openLinksInAppHelp,
-                      onTap: () {
-                        final next = !ref.read(linkBrowserInAppProvider);
-                        Haptic.toggle(next);
-                        ref.read(linkBrowserInAppProvider.notifier).set(next);
-                      },
-                      trailing: Switch(
-                        key: const Key('openLinksInApp'),
-                        value: ref.watch(linkBrowserInAppProvider),
-                        onChanged: hapticOnChanged(ref.read(linkBrowserInAppProvider.notifier).set),
-                      ),
-                    ),
-                  // Desktop downloads update themselves (the stores update theirs); Linux is told.
-                  if (selfUpdating || updateNoticeOnly)
-                    _Find(title: l10n.checkForUpdates, subtitle: l10n.autoUpdates, child: const _UpdatesRows()),
-                  // Mac: start with the system, ready for the quick-ask shortcut and the menu bar icon.
-                  if (ref.watch(launchAtLoginProvider).value case final on?)
-                    GroupedTile(
-                      icon: LucideIcons.power,
-                      title: l10n.openAtLogin,
-                      subtitle: l10n.openAtLoginHelp,
-                      onTap: () {
-                        Haptic.toggle(!on);
-                        setOpenAtLogin(!on);
-                      },
-                      trailing: Switch(key: const Key('openAtLogin'), value: on, onChanged: hapticOnChanged(setOpenAtLogin)),
-                    ),
-                  // Mac: the notch and how it opens (D-324).
-                  // Phones: runs started on another device show here too (D-324, decision 11).
-                  if (!kIsWeb &&
-                      (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android))
-                    GroupedTile(
-                      icon: LucideIcons.smartphone,
-                      title: l10n.islandStartElsewhere,
-                      subtitle: l10n.islandStartElsewhereHelp,
-                      onTap: () {
-                        final next = !ref.read(islandStartElsewhereProvider);
-                        Haptic.toggle(next);
-                        ref.read(islandStartElsewhereProvider.notifier).set(next);
-                      },
-                      trailing: Switch(
-                        key: const Key('islandStartElsewhere'),
-                        value: ref.watch(islandStartElsewhereProvider),
-                        onChanged: hapticOnChanged(ref.read(islandStartElsewhereProvider.notifier).set),
-                      ),
-                    ),
-                  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.macOS) ...[
-                    GroupedTile(
-                      icon: LucideIcons.panelTop,
-                      title: l10n.showBotsInNotch,
-                      subtitle: l10n.showBotsInNotchHelp,
-                      onTap: () {
-                        final next = !ref.read(islandNotchOnProvider);
-                        Haptic.toggle(next);
-                        ref.read(islandNotchOnProvider.notifier).set(next);
-                      },
-                      trailing: Switch(
-                        key: const Key('showBotsInNotch'),
-                        value: ref.watch(islandNotchOnProvider),
-                        onChanged: hapticOnChanged(ref.read(islandNotchOnProvider.notifier).set),
-                      ),
-                    ),
-                    if (ref.watch(islandNotchOnProvider))
-                      GroupedTile(
-                        icon: LucideIcons.mousePointer2,
-                        title: l10n.notchOnHover,
-                        subtitle: l10n.notchOnHoverHelp,
-                        onTap: () {
-                          final next = !ref.read(islandHoverOpensProvider);
-                          Haptic.toggle(next);
-                          ref.read(islandHoverOpensProvider.notifier).set(next);
-                        },
-                        trailing: Switch(
-                          key: const Key('notchOnHover'),
-                          value: ref.watch(islandHoverOpensProvider),
-                          onChanged: hapticOnChanged(ref.read(islandHoverOpensProvider.notifier).set),
-                        ),
-                      ),
-                  ],
                   GroupedTile(
                     key: const Key('settingsLanguage'),
                     icon: LucideIcons.languages,
@@ -506,55 +321,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: ref.watch(languagePickerShownProvider) ? () => chooseLanguage(context, ref) : null,
                   ),
               ]),
-          ];
-          final advancedRows = <Widget>[
-                  GroupedTile(key: const Key('settingsSecrets'), icon: LucideIcons.lock, title: l10n.secrets, subtitle: l10n.secretsRowHelp, onTap: () => open('/settings/secrets'), selected: sel('/settings/secrets')),
-                  // Teen mode has no computers (docs/APPLE-INTEGRATIONS-PLAN.md decision 1b).
-                  if (!ref.watch(isTeenModeProvider))
-                    GroupedTile(key: const Key('settingsComputers'), icon: LucideIcons.monitor, title: l10n.computers, subtitle: l10n.computersRowHelp, onTap: () => open('/settings/computers'), selected: sel('/settings/computers')),
-                    GroupedTile(key: const Key('settingsSandboxProvider'), icon: LucideIcons.box, title: 'Sandbox provider', subtitle: 'Choose where bot computers run or bring your own API key', onTap: () => open('/settings/sandbox-provider'), selected: sel('/settings/sandbox-provider')),
-                  // Device connections (D-149): data this device shares with your bots.
-                  GroupedTile(
-                    key: const Key('settingsDevices'),
-                    icon: LucideIcons.smartphone,
-                    title: l10n.deviceConnections,
-                    subtitle: l10n.deviceConnectionsRowHelp,
-                    onTap: () => open('/settings/devices'), selected: sel('/settings/devices'),
-                  ),
-                  // System permissions on this device (D-376): what bots can use here.
-                  GroupedTile(
-                    key: const Key('settingsPermissions'),
-                    icon: LucideIcons.shieldCheck,
-                    title: l10n.permissionsScreenTitle,
-                    subtitle: l10n.permissionsRowHelp,
-                    onTap: () => open('/settings/permissions'), selected: sel('/settings/permissions'),
-                  ),
-                  // A phone that folds (D-411): what Casama sees of its screens, for checking a layout.
-                  if (windowFold(context).hasStrip || windowFold(context).fold != null)
-                    GroupedTile(
-                      key: const Key('settingsFold'),
-                      icon: LucideIcons.bookOpen,
-                      title: l10n.foldScreenTitle,
-                      subtitle: l10n.foldRowHelp,
-                      onTap: () => open('/settings/fold'), selected: sel('/settings/fold'),
-                    ),
-                  if (ref.watch(companionProvider).supported)
-                    GroupedTile(
-                      key: const Key('settingsCompanion'),
-                      icon: LucideIcons.laptop,
-                      title: l10n.useThisComputer,
-                      subtitle: l10n.companionRowHelp,
-                      onTap: () => open('/settings/companion'), selected: sel('/settings/companion'),
-                    )
-                  // The strict snap can't let bots use this computer (D-643): point at the full app.
-                  else if (isSnapBuild)
-                    FullAppTile(
-                      key: const Key('settingsCompanionFullApp'),
-                      feature: FullAppFeature.companion,
-                      source: 'settings',
-                      icon: LucideIcons.laptop,
-                      title: l10n.useThisComputer,
-                    ),
+              if (searching) ...section(l10n.settingsNotificationsTitle, notificationsRows),
           ];
           final right = <Widget>[
               ...section(l10n.settingsConnectionsSection, [
@@ -574,8 +341,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     },
                     selected: sel('/settings/integrations'),
                   ),
-                  GroupedTile(icon: LucideIcons.bookOpen, title: l10n.skills, subtitle: l10n.skillsRowHelp, onTap: () => open('/settings/skills'), selected: sel('/settings/skills')),
-                  // Casama's own Telegram bot (CHAT-APPS-HOSTED-PLAN): the person's connections.
                   GroupedTile(
                     key: const Key('settingsChatApps'),
                     icon: LucideIcons.messagesSquare,
@@ -584,91 +349,68 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     showChevron: true,
                     onTap: () => open('/settings/chat-apps'), selected: sel('/settings/chat-apps'),
                   ),
-                  // Casama Link (D-296): the owner of a self-hosted server gives it an address a
-                  // phone can reach. Casama Cloud itself has one already.
-                  if (ref.watch(billingProvider).value?.enabled != true && ref.watch(remoteAccessAvailableProvider).value == true)
-                    GroupedTile(
-                      key: const Key('settingsCasamaLink'),
-                      icon: LucideIcons.smartphone,
-                      title: l10n.casamaLink,
-                      subtitle: l10n.linkRow,
-                      onTap: () => open('/settings/link'), selected: sel('/settings/link'),
-                    ),
-                  // Casama Cloud runs the models (D-188): only search, maps and data keys are left to add,
-                  // unless own providers are enabled on this server.
-                  if (ref.watch(billingProvider).value?.enabled == true) ...[
-                    if (backend.ownProviders)
-                      GroupedTile(icon: LucideIcons.keyRound, title: l10n.modelsTitle, subtitle: l10n.modelsRowHelp, onTap: () => open('/settings/keys'), selected: sel('/settings/keys'))
-                    else if (ref.watch(backendProvider).keyProviders.cloud.isNotEmpty)
-                      GroupedTile(icon: LucideIcons.keyRound, title: l10n.serviceKeys, subtitle: l10n.serviceKeysHelp, onTap: () => open('/settings/keys'), selected: sel('/settings/keys')),
-                  ] else
-                    GroupedTile(icon: LucideIcons.keyRound, title: l10n.modelKeys, subtitle: l10n.modelKeysHelp, onTap: () => open('/settings/keys'), selected: sel('/settings/keys')),
+                  GroupedTile(icon: LucideIcons.bookOpen, title: l10n.skills, subtitle: l10n.skillsRowHelp, onTap: () => open('/settings/skills'), selected: sel('/settings/skills')),
               ]),
-              ...section(l10n.settingsSecuritySection, [
-                  GroupedTile(
-                    key: const Key('settingsAccount'),
-                    icon: LucideIcons.circleUser,
-                    title: l10n.account,
-                    subtitle: backend.userEmail.orPlaceholder(l10n.accountRow),
-                    onTap: () => open('/settings/account'), selected: sel('/settings/account'),
-                  ),
-                  GroupedTile(
-                    key: const Key('settingsTwoStep'),
-                    icon: LucideIcons.smartphone,
-                    title: l10n.twoStepSignIn,
-                    subtitle: org?.requireMfa == true && org?.role != OrgRole.member && !backend.twoStepVerified ? l10n.twoStepNeededForAdmin : l10n.twoStepHelp,
-                    onTap: () => open('/settings/two-step'), selected: sel('/settings/two-step'),
-                  ),
-                  // Scan to sign in (D-296): a QR code another device scans to get into this account.
-                  if (backend.signInCodes)
+              ...section(l10n.account, [
+                  if (!searching)
                     GroupedTile(
-                      key: const Key('settingsPairDevice'),
-                      icon: LucideIcons.scanQrCode,
-                      title: l10n.pairDevice,
-                      subtitle: l10n.pairDeviceRow,
-                      onTap: () => showPairDevice(
-                        context,
-                        // On the computer that runs this server, a code a phone can't use yet leads
-                        // to the switch that gives the server an address.
-                        onTurnOnLink: ref.read(remoteAccessAvailableProvider).value == true ? () => open('/settings/link') : null,
-                      ),
-                    ),
-                  // Passkeys (D-183): when the server has them and this device can make them.
-                  if (ref.watch(authMethodsProvider).value?.passkeys == true)
-                    GroupedTile(
-                      key: const Key('settingsPasskeys'),
-                      icon: LucideIcons.fingerprint,
-                      title: l10n.passkeys,
-                      subtitle: l10n.passkeysRow,
-                      onTap: () => open('/settings/passkeys'), selected: sel('/settings/passkeys'),
-                    ),
-                  // The app lock (D-375): unlock to open Casama, and before risky actions.
-                  GroupedTile(
-                    key: const Key('settingsAppLock'),
-                    icon: LucideIcons.scanFace,
-                    title: l10n.appLock,
-                    subtitle: ref.watch(appLockSettingsProvider).activeFor(backend.userId) ? l10n.appLockTurnedOn : l10n.appLockRow,
-                    onTap: () => open('/settings/app-lock'), selected: sel('/settings/app-lock'),
-                  ),
+                      key: const Key('settingsSecurity'),
+                      icon: LucideIcons.shield,
+                      title: l10n.settingsSecuritySection,
+                      subtitle: l10n.settingsSecurityRow,
+                      showChevron: true,
+                      onTap: () => openSubpage('security', '/settings/security'),
+                      selected: selAny(const [
+                        '/settings/security',
+                        '/settings/account',
+                        '/settings/two-step',
+                        '/settings/passkeys',
+                        '/settings/app-lock',
+                      ]),
+                    )
+                  else ...securityRows,
                   GroupedTile(key: const Key('settingsPrivacy'), icon: LucideIcons.shieldCheck, title: l10n.privacy, subtitle: l10n.privacyRowHelp, onTap: () => open('/settings/privacy'), selected: sel('/settings/privacy')),
               ]),
               // The Casama Cloud account this device keeps on a self-hosted server (license, Cloud
               // models): who, sign out, delete (SELFHOST-CLOUD-MODELS-PLAN §7.4.1).
               ...section(l10n.cloudAccountSection, cloudAccountRows(context, ref)),
-              // Everything most people never need, in one fold that stays open once opened (D-182).
-              // While searching, its matching rows show as an ordinary section instead.
-              if (searching)
-                ...section(l10n.advanced, advancedRows)
-              else
-                AdvancedSection(
-                  id: 'settings',
-                  summary: l10n.settingsAdvancedSummary,
-                  // Beside an open page inside it (wide windows), it stays open so the row shows.
-                  forceOpen: const ['/settings/secrets', '/settings/computers', '/settings/devices', '/settings/permissions', '/settings/fold', '/settings/companion'].any(sel),
-                  children: [GroupedCard(children: advancedRows)],
-                ),
+              if (searching) ...[
+                ...section(l10n.advanced, [
+                  ...advancedInfraRows,
+                  ...advancedDeviceRows,
+                  ...advancedChatRows,
+                ]),
+              ] else
+                ...section(null, gapAbove: AppSpace.lg, [
+                  GroupedTile(
+                    key: const Key('settingsAdvanced'),
+                    icon: LucideIcons.slidersHorizontal,
+                    title: l10n.advanced,
+                    subtitle: l10n.settingsAdvancedRow,
+                    showChevron: true,
+                    onTap: () => openSubpage('advanced', '/settings/advanced'),
+                    selected: selAny(const [
+                      '/settings/advanced',
+                      '/settings/secrets',
+                      '/settings/computers',
+                      '/settings/sandbox-provider',
+                      '/settings/keys',
+                      '/settings/link',
+                      '/settings/move',
+                      '/settings/domains',
+                      '/settings/devices',
+                      '/settings/phone-browser',
+                      '/settings/permissions',
+                      '/settings/fold',
+                      '/settings/companion',
+                      '/settings/cards',
+                      '/settings/widgets',
+                      '/settings/watch',
+                    ]),
+                  ),
+                ]),
               // Help & support (D-298): Casama Help, the support team and the ids they ask for.
-              ...section(null, gapAbove: AppSpace.lg, [
+              ...section(null, gapAbove: AppSpace.sm, [
                 GroupedTile(
                   key: const Key('settingsSupport'),
                   icon: LucideIcons.lifeBuoy,
@@ -757,6 +499,514 @@ class _Find extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => child;
+}
+
+List<Widget> _buildNotificationsRows(BuildContext context, WidgetRef ref) {
+  final l10n = context.l10n;
+  return [
+    GroupedTile(
+      key: const Key('settingsQuietHours'),
+      icon: LucideIcons.moon,
+      title: l10n.quietHours,
+      subtitle: switch (ref.watch(quietHoursProvider).value) {
+        final q? => quietSummary(context, q),
+        null => l10n.off,
+      },
+      onTap: () => showQuietHours(context, ref),
+    ),
+    // Which kinds push (D-325).
+    _Find(title: l10n.pushPrefsTitle, child: const PushPrefsTile()),
+    // Bots' calls ringing on the full screen, when Android 14+ has it off (D-424).
+    _Find(title: l10n.callFullScreenTitle, child: const FullScreenCallsTile()),
+    // Tips and news by email (D-302); account emails have no switch.
+    _Find(title: l10n.emailTips, subtitle: l10n.emailTipsHelp, child: const EmailTipsTile()),
+    // Monthly gallery picks (D-315), opt-in.
+    _Find(title: l10n.galleryDigestEmails, subtitle: l10n.galleryDigestHelp, child: const GalleryDigestTile()),
+    // Casama's monthly email (D-408), opt-in, only where the server sends it.
+    _Find(title: l10n.newsletterTitle, subtitle: l10n.newsletterHelp, child: const NewsletterTile()),
+  ];
+}
+
+List<Widget> _buildSecurityRows(
+  BuildContext context,
+  WidgetRef ref, {
+  required ValueChanged<String> open,
+  required bool Function(String) sel,
+}) {
+  final l10n = context.l10n;
+  final backend = ref.watch(backendProvider);
+  final org = ref.watch(currentOrgProvider);
+  return [
+    GroupedTile(
+      key: const Key('settingsAccount'),
+      icon: LucideIcons.circleUser,
+      title: l10n.account,
+      subtitle: backend.userEmail.orPlaceholder(l10n.accountRow),
+      onTap: () => open('/settings/account'),
+      selected: sel('/settings/account'),
+    ),
+    GroupedTile(
+      key: const Key('settingsTwoStep'),
+      icon: LucideIcons.smartphone,
+      title: l10n.twoStepSignIn,
+      subtitle: org?.requireMfa == true && org?.role != OrgRole.member && !backend.twoStepVerified
+          ? l10n.twoStepNeededForAdmin
+          : l10n.twoStepHelp,
+      onTap: () => open('/settings/two-step'),
+      selected: sel('/settings/two-step'),
+    ),
+    // Scan to sign in (D-296): a QR code another device scans to get into this account.
+    if (backend.signInCodes)
+      GroupedTile(
+        key: const Key('settingsPairDevice'),
+        icon: LucideIcons.scanQrCode,
+        title: l10n.pairDevice,
+        subtitle: l10n.pairDeviceRow,
+        onTap: () => showPairDevice(
+          context,
+          // On the computer that runs this server, a code a phone can't use yet leads
+          // to the switch that gives the server an address.
+          onTurnOnLink: ref.read(remoteAccessAvailableProvider).value == true ? () => open('/settings/link') : null,
+        ),
+      ),
+    // Passkeys (D-183): when the server has them and this device can make them.
+    if (ref.watch(authMethodsProvider).value?.passkeys == true)
+      GroupedTile(
+        key: const Key('settingsPasskeys'),
+        icon: LucideIcons.fingerprint,
+        title: l10n.passkeys,
+        subtitle: l10n.passkeysRow,
+        onTap: () => open('/settings/passkeys'),
+        selected: sel('/settings/passkeys'),
+      ),
+    // The app lock (D-375): unlock to open Casama, and before risky actions.
+    GroupedTile(
+      key: const Key('settingsAppLock'),
+      icon: LucideIcons.scanFace,
+      title: l10n.appLock,
+      subtitle: ref.watch(appLockSettingsProvider).activeFor(backend.userId) ? l10n.appLockTurnedOn : l10n.appLockRow,
+      onTap: () => open('/settings/app-lock'),
+      selected: sel('/settings/app-lock'),
+    ),
+  ];
+}
+
+List<Widget> _buildAdvancedInfraRows(
+  BuildContext context,
+  WidgetRef ref, {
+  required ValueChanged<String> open,
+  required bool Function(String) sel,
+}) {
+  final l10n = context.l10n;
+  final backend = ref.watch(backendProvider);
+  final org = ref.watch(currentOrgProvider);
+  final isAdmin = org != null && org.role != OrgRole.member;
+  final billingEnabled = ref.watch(billingProvider).value?.enabled == true;
+  final teen = ref.watch(isTeenModeProvider);
+  return [
+    GroupedTile(
+      key: const Key('settingsSecrets'),
+      icon: LucideIcons.lock,
+      title: l10n.secrets,
+      subtitle: l10n.secretsRowHelp,
+      onTap: () => open('/settings/secrets'),
+      selected: sel('/settings/secrets'),
+    ),
+    // Teen mode has no computers (docs/APPLE-INTEGRATIONS-PLAN.md decision 1b).
+    if (!teen) ...[
+      GroupedTile(
+        key: const Key('settingsComputers'),
+        icon: LucideIcons.monitor,
+        title: l10n.computers,
+        subtitle: l10n.computersRowHelp,
+        onTap: () => open('/settings/computers'),
+        selected: sel('/settings/computers'),
+      ),
+      GroupedTile(
+        key: const Key('settingsSandboxProvider'),
+        icon: LucideIcons.box,
+        title: l10n.settingsSandboxProviderTitle,
+        subtitle: l10n.settingsSandboxProviderRow,
+        onTap: () => open('/settings/sandbox-provider'),
+        selected: sel('/settings/sandbox-provider'),
+      ),
+    ],
+    // Casama Cloud runs the models (D-188): only search, maps and data keys are left to add,
+    // unless own providers are enabled on this server.
+    if (billingEnabled) ...[
+      if (backend.ownProviders)
+        GroupedTile(
+          icon: LucideIcons.keyRound,
+          title: l10n.modelsTitle,
+          subtitle: l10n.modelsRowHelp,
+          onTap: () => open('/settings/keys'),
+          selected: sel('/settings/keys'),
+        )
+      else if (ref.watch(backendProvider).keyProviders.cloud.isNotEmpty)
+        GroupedTile(
+          icon: LucideIcons.keyRound,
+          title: l10n.serviceKeys,
+          subtitle: l10n.serviceKeysHelp,
+          onTap: () => open('/settings/keys'),
+          selected: sel('/settings/keys'),
+        ),
+    ] else
+      GroupedTile(
+        icon: LucideIcons.keyRound,
+        title: l10n.modelKeys,
+        subtitle: l10n.modelKeysHelp,
+        onTap: () => open('/settings/keys'),
+        selected: sel('/settings/keys'),
+      ),
+    // Casama Link (D-296): the owner of a self-hosted server gives it an address a
+    // phone can reach. Casama Cloud itself has one already.
+    if (!billingEnabled && ref.watch(remoteAccessAvailableProvider).value == true)
+      GroupedTile(
+        key: const Key('settingsCasamaLink'),
+        icon: LucideIcons.smartphone,
+        title: l10n.casamaLink,
+        subtitle: l10n.linkRow,
+        onTap: () => open('/settings/link'),
+        selected: sel('/settings/link'),
+      ),
+    // Move this workspace to Casama Cloud or to the person's own server.
+    if (moveOn && isAdmin)
+      GroupedTile(
+        key: const Key('settingsMove'),
+        icon: LucideIcons.truck,
+        title: isCasamaCloud(backend.apiUrl) ? l10n.wsMoveSettingsToServer : l10n.wsMoveSettingsToCloud,
+        subtitle: l10n.wsMoveSettingsHelp,
+        showChevron: true,
+        onTap: () => open('/settings/move'),
+        selected: sel('/settings/move'),
+      ),
+    // Domains (SITES-AND-DOMAINS-PLAN §7.16): admins, when the server connects domains.
+    if (isAdmin && ref.watch(customDomainsProvider))
+      GroupedTile(
+        key: const Key('settingsDomains'),
+        icon: LucideIcons.globe,
+        title: l10n.settingsDomains,
+        subtitle: l10n.settingsDomainsHelp,
+        showChevron: true,
+        onTap: () => open('/settings/domains'),
+        selected: sel('/settings/domains'),
+      ),
+  ];
+}
+
+List<Widget> _buildAdvancedDeviceRows(
+  BuildContext context,
+  WidgetRef ref, {
+  required ValueChanged<String> open,
+  required bool Function(String) sel,
+}) {
+  final l10n = context.l10n;
+  return [
+    // Device connections (D-149): data this device shares with your bots.
+    GroupedTile(
+      key: const Key('settingsDevices'),
+      icon: LucideIcons.smartphone,
+      title: l10n.deviceConnections,
+      subtitle: l10n.deviceConnectionsRowHelp,
+      onTap: () => open('/settings/devices'),
+      selected: sel('/settings/devices'),
+    ),
+    // System permissions on this device (D-376): what bots can use here.
+    GroupedTile(
+      key: const Key('settingsPermissions'),
+      icon: LucideIcons.shieldCheck,
+      title: l10n.permissionsScreenTitle,
+      subtitle: l10n.permissionsRowHelp,
+      onTap: () => open('/settings/permissions'),
+      selected: sel('/settings/permissions'),
+    ),
+    // Live data cards: home city, units, sources (docs/RICH-CARDS-PLAN.md).
+    GroupedTile(
+      key: const Key('settingsCards'),
+      icon: LucideIcons.cloudSun,
+      title: l10n.cardsSettingsTitle,
+      subtitle: l10n.cardsSettingsRow,
+      onTap: () => open('/settings/cards'),
+      selected: sel('/settings/cards'),
+    ),
+    // Widgets on the Home screen, Lock Screen and desktop (D-405).
+    if (!kIsWeb && const {TargetPlatform.iOS, TargetPlatform.android, TargetPlatform.macOS}.contains(defaultTargetPlatform))
+      GroupedTile(
+        key: const Key('settingsWidgets'),
+        icon: LucideIcons.layoutGrid,
+        title: l10n.widgetsTitle,
+        subtitle: l10n.widgetsRow,
+        onTap: () => open('/settings/widgets'),
+        selected: sel('/settings/widgets'),
+      ),
+    // Apple Watch and Wear OS (D-410): on every platform.
+    GroupedTile(
+      key: const Key('settingsWatch'),
+      icon: LucideIcons.watch,
+      title: l10n.watchPhoneTitle,
+      subtitle: l10n.watchPhoneRow,
+      onTap: () => open('/settings/watch'),
+      selected: sel('/settings/watch'),
+    ),
+    // Wake word (D-144): desktop and Android.
+    if (wakeWordSupported)
+      GroupedTile(
+        key: const Key('settingsWakeWord'),
+        icon: LucideIcons.audioLines,
+        title: l10n.wakeWord,
+        subtitle: ref.watch(wakeWordProvider).enabled ? l10n.wakeWordOnRow(ref.watch(wakeWordProvider).phrase) : l10n.wakeWordRow,
+        onTap: () => showAdaptiveSheet<void>(context: context, builder: (_) => const WakeWordSheet()),
+      ),
+    // A phone that folds (D-411): what Casama sees of its screens, for checking a layout.
+    if (windowFold(context).hasStrip || windowFold(context).fold != null)
+      GroupedTile(
+        key: const Key('settingsFold'),
+        icon: LucideIcons.bookOpen,
+        title: l10n.foldScreenTitle,
+        subtitle: l10n.foldRowHelp,
+        onTap: () => open('/settings/fold'),
+        selected: sel('/settings/fold'),
+      ),
+    if (ref.watch(companionProvider).supported)
+      GroupedTile(
+        key: const Key('settingsCompanion'),
+        icon: LucideIcons.laptop,
+        title: l10n.useThisComputer,
+        subtitle: l10n.companionRowHelp,
+        onTap: () => open('/settings/companion'),
+        selected: sel('/settings/companion'),
+      )
+    // The strict snap can't let bots use this computer (D-643): point at the full app.
+    else if (isSnapBuild)
+      FullAppTile(
+        key: const Key('settingsCompanionFullApp'),
+        feature: FullAppFeature.companion,
+        source: 'settings',
+        icon: LucideIcons.laptop,
+        title: l10n.useThisComputer,
+      ),
+  ];
+}
+
+List<Widget> _buildAdvancedChatRows(BuildContext context, WidgetRef ref) {
+  final l10n = context.l10n;
+  Future<void> setOpenAtLogin(bool v) async {
+    await runGuarded(context, () => setLaunchAtLogin(v));
+    ref.invalidate(launchAtLoginProvider);
+  }
+
+  return [
+    // Off by default: chats show what the bot is doing, not each step (D-162).
+    GroupedTile(
+      icon: LucideIcons.listTree,
+      title: l10n.showBotSteps,
+      subtitle: l10n.showBotStepsHelp,
+      onTap: () {
+        final next = !ref.read(showBotStepsProvider);
+        Haptic.toggle(next);
+        ref.read(showBotStepsProvider.notifier).set(next);
+      },
+      trailing: Switch(
+        key: const Key('showBotSteps'),
+        value: ref.watch(showBotStepsProvider),
+        onChanged: hapticOnChanged(ref.read(showBotStepsProvider.notifier).set),
+      ),
+    ),
+    // On by default: the bot's screen in a small card while it works on it (SCREEN-CARD-PLAN).
+    GroupedTile(
+      icon: LucideIcons.monitorPlay,
+      title: l10n.showScreenCard,
+      subtitle: l10n.showScreenCardHelp,
+      onTap: () {
+        final on = !ref.read(showScreenCardProvider);
+        Haptic.toggle(on);
+        ref.read(showScreenCardProvider.notifier).set(on);
+        if (!on) Analytics.log('screen_card_hidden', {'how': 'setting'});
+      },
+      trailing: Switch(
+        key: const Key('showScreenCard'),
+        value: ref.watch(showScreenCardProvider),
+        onChanged: hapticOnChanged((on) {
+          ref.read(showScreenCardProvider.notifier).set(on);
+          if (!on) Analytics.log('screen_card_hidden', {'how': 'setting'});
+        }),
+      ),
+    ),
+    // Off by default: what each reply cost, in a line under it (D-307).
+    GroupedTile(
+      icon: LucideIcons.gauge,
+      title: l10n.showReplyUsage,
+      subtitle: l10n.showReplyUsageHelp,
+      onTap: () {
+        final next = !ref.read(showReplyUsageProvider);
+        Haptic.toggle(next);
+        ref.read(showReplyUsageProvider.notifier).set(next);
+      },
+      trailing: Switch(
+        key: const Key('showReplyUsage'),
+        value: ref.watch(showReplyUsageProvider),
+        onChanged: hapticOnChanged(ref.read(showReplyUsageProvider.notifier).set),
+      ),
+    ),
+    // Phones: links open in the system's in-app browser or the default browser app.
+    if (linkBrowserChoiceShown)
+      GroupedTile(
+        icon: LucideIcons.globe,
+        title: l10n.openLinksInApp,
+        subtitle: l10n.openLinksInAppHelp,
+        onTap: () {
+          final next = !ref.read(linkBrowserInAppProvider);
+          Haptic.toggle(next);
+          ref.read(linkBrowserInAppProvider.notifier).set(next);
+        },
+        trailing: Switch(
+          key: const Key('openLinksInApp'),
+          value: ref.watch(linkBrowserInAppProvider),
+          onChanged: hapticOnChanged(ref.read(linkBrowserInAppProvider.notifier).set),
+        ),
+      ),
+    // Desktop downloads update themselves (the stores update theirs); Linux is told.
+    if (selfUpdating || updateNoticeOnly)
+      _Find(title: l10n.checkForUpdates, subtitle: l10n.autoUpdates, child: const _UpdatesRows()),
+    // Mac: start with the system, ready for the quick-ask shortcut and the menu bar icon.
+    if (ref.watch(launchAtLoginProvider).value case final on?)
+      GroupedTile(
+        icon: LucideIcons.power,
+        title: l10n.openAtLogin,
+        subtitle: l10n.openAtLoginHelp,
+        onTap: () {
+          Haptic.toggle(!on);
+          setOpenAtLogin(!on);
+        },
+        trailing: Switch(key: const Key('openAtLogin'), value: on, onChanged: hapticOnChanged(setOpenAtLogin)),
+      ),
+    // Phones: runs started on another device show here too (D-324, decision 11).
+    if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android))
+      GroupedTile(
+        icon: LucideIcons.smartphone,
+        title: l10n.islandStartElsewhere,
+        subtitle: l10n.islandStartElsewhereHelp,
+        onTap: () {
+          final next = !ref.read(islandStartElsewhereProvider);
+          Haptic.toggle(next);
+          ref.read(islandStartElsewhereProvider.notifier).set(next);
+        },
+        trailing: Switch(
+          key: const Key('islandStartElsewhere'),
+          value: ref.watch(islandStartElsewhereProvider),
+          onChanged: hapticOnChanged(ref.read(islandStartElsewhereProvider.notifier).set),
+        ),
+      ),
+    // Mac: the notch and how it opens (D-324).
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.macOS) ...[
+      GroupedTile(
+        icon: LucideIcons.panelTop,
+        title: l10n.showBotsInNotch,
+        subtitle: l10n.showBotsInNotchHelp,
+        onTap: () {
+          final next = !ref.read(islandNotchOnProvider);
+          Haptic.toggle(next);
+          ref.read(islandNotchOnProvider.notifier).set(next);
+        },
+        trailing: Switch(
+          key: const Key('showBotsInNotch'),
+          value: ref.watch(islandNotchOnProvider),
+          onChanged: hapticOnChanged(ref.read(islandNotchOnProvider.notifier).set),
+        ),
+      ),
+      if (ref.watch(islandNotchOnProvider))
+        GroupedTile(
+          icon: LucideIcons.mousePointer2,
+          title: l10n.notchOnHover,
+          subtitle: l10n.notchOnHoverHelp,
+          onTap: () {
+            final next = !ref.read(islandHoverOpensProvider);
+            Haptic.toggle(next);
+            ref.read(islandHoverOpensProvider.notifier).set(next);
+          },
+          trailing: Switch(
+            key: const Key('notchOnHover'),
+            value: ref.watch(islandHoverOpensProvider),
+            onChanged: hapticOnChanged(ref.read(islandHoverOpensProvider.notifier).set),
+          ),
+        ),
+    ],
+  ];
+}
+
+/// Settings → Notifications & emails (docs/SETTINGS-REORG-PLAN.md).
+class NotificationsSettingsScreen extends ConsumerWidget {
+  const NotificationsSettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return SubPage(
+      title: l10n.settingsNotificationsTitle,
+      backFallback: '/settings',
+      children: [
+        GroupedCard(children: _buildNotificationsRows(context, ref)),
+      ],
+    );
+  }
+}
+
+/// Settings → Sign-in & security (docs/SETTINGS-REORG-PLAN.md).
+class SecuritySettingsScreen extends ConsumerWidget {
+  const SecuritySettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return SubPage(
+      title: l10n.settingsSecuritySection,
+      backFallback: '/settings',
+      children: [
+        GroupedCard(
+          children: _buildSecurityRows(
+            context,
+            ref,
+            open: (path) => context.pushOnce(path),
+            sel: (_) => false,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Settings → Advanced (docs/SETTINGS-REORG-PLAN.md): infrastructure, devices, and power-user
+/// toggles separated from the calm consumer Settings screen without hiding anything behind a mode.
+class AdvancedSettingsScreen extends ConsumerWidget {
+  const AdvancedSettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    void open(String path) => context.pushOnce(path);
+    bool sel(String _) => false;
+    final infra = _buildAdvancedInfraRows(context, ref, open: open, sel: sel);
+    final devices = _buildAdvancedDeviceRows(context, ref, open: open, sel: sel);
+    final chat = _buildAdvancedChatRows(context, ref);
+    return SubPage(
+      title: l10n.advanced,
+      backFallback: '/settings',
+      children: [
+        if (infra.isNotEmpty) ...[
+          SectionHeader(title: l10n.settingsAdvancedInfraSection),
+          GroupedCard(children: infra),
+        ],
+        if (devices.isNotEmpty) ...[
+          SectionHeader(title: l10n.settingsAdvancedDevicesSection),
+          GroupedCard(children: devices),
+        ],
+        if (chat.isNotEmpty) ...[
+          SectionHeader(title: l10n.settingsAdvancedChatSection),
+          GroupedCard(children: chat),
+        ],
+      ],
+    );
+  }
 }
 
 /// Extra words the settings search matches for each row, keyed by the row's title: what its page

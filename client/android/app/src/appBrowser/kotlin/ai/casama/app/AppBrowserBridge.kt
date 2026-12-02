@@ -58,12 +58,16 @@ object AppBrowserBridge {
     private const val VIEW_TYPE = "casama/app_browser_view"
     private const val PROFILE = "casama-bots"
     private const val WORLD = "casama"
+    private const val DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     private const val JS_OBJECT = "casamaNative"
     private val ALL = setOf("*")
 
     private val main = Handler(Looper.getMainLooper())
     private var channel: MethodChannel? = null
     private var activity: Activity? = null
+
+    /** An Android string resource in the phone's language (the generated strings.xml). */
+    private fun str(id: Int): String = activity?.applicationContext?.getString(id) ?: ""
     private var web: BotWebView? = null
     /**
      * The frames that can show the page, oldest first; the newest has it. When it closes, the page
@@ -286,13 +290,13 @@ object AppBrowserBridge {
                             site = call.argument<String>("site") ?: "",
                             step = call.argument<String>("step") ?: "",
                             link = call.argument<String>("link") ?: "/",
-                            openLabel = call.argument<String>("openLabel") ?: "Open",
-                            stopLabel = call.argument<String>("stopLabel") ?: "Stop",
-                            channelLabel = call.argument<String>("channelLabel") ?: "Browser tasks",
-                            pausedBatteryTitle = call.argument<String>("pausedBatteryTitle") ?: "Paused to save battery",
-                            pausedBatteryBody = call.argument<String>("pausedBatteryBody") ?: "Open Casama to carry on.",
-                            pausedCapTitle = call.argument<String>("pausedCapTitle") ?: "Browser task paused",
-                            pausedCapBody = call.argument<String>("pausedCapBody") ?: "Open Casama to carry on.",
+                            openLabel = call.argument<String>("openLabel") ?: str(R.string.notif_open),
+                            stopLabel = call.argument<String>("stopLabel") ?: str(R.string.notif_live_stop),
+                            channelLabel = call.argument<String>("channelLabel") ?: str(R.string.notif_browser_channel),
+                            pausedBatteryTitle = call.argument<String>("pausedBatteryTitle") ?: str(R.string.notif_browser_paused_battery),
+                            pausedBatteryBody = call.argument<String>("pausedBatteryBody") ?: str(R.string.notif_browser_carry_on),
+                            pausedCapTitle = call.argument<String>("pausedCapTitle") ?: str(R.string.notif_browser_paused),
+                            pausedCapBody = call.argument<String>("pausedCapBody") ?: str(R.string.notif_browser_carry_on),
                         )
                     } else {
                         bgState = null
@@ -590,7 +594,7 @@ object AppBrowserBridge {
     private fun applyConfigToWebView(w: WebView) {
         val s = w.settings
         if (defaultUserAgent == null) defaultUserAgent = s.userAgentString
-        val desktopUa = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        val desktopUa = DESKTOP_UA
         s.userAgentString = cfgUserAgent ?: if (cfgDesktopMode) desktopUa else defaultUserAgent
         s.useWideViewPort = cfgDesktopMode || s.useWideViewPort
         s.loadWithOverviewMode = cfgDesktopMode
@@ -635,7 +639,7 @@ object AppBrowserBridge {
         if (keyboard == allowed) return
         keyboard = allowed
         val w = web ?: return
-        if (!allowed) hideKeyboard(w)
+        if (!allowed && w.hasFocus()) hideKeyboard(w)
         // Rebuilds the page's tie to the keyboard, now made or refused by onCreateInputConnection.
         imm(w)?.restartInput(w)
     }

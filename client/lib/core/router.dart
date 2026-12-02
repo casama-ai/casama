@@ -29,6 +29,7 @@ import '../features/search/search_view.dart';
 import '../features/groups/group_chats.dart';
 import '../features/library/creation_detail.dart';
 import '../features/settings/cards_settings_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/settings/fold_screen.dart';
 import '../ui/outside_shell.dart';
 import '../ui/shell_layout.dart';
@@ -888,6 +889,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/settings',
             pageBuilder: _listPage((_, _) => const SettingsRootPage()),
             routes: [
+              GoRoute(
+                path: 'notifications',
+                pageBuilder: _page((_, _) => const NotificationsSettingsScreen()),
+              ),
+              GoRoute(
+                path: 'security',
+                pageBuilder: _page((_, _) => const SecuritySettingsScreen()),
+              ),
+              GoRoute(
+                path: 'advanced',
+                pageBuilder: _page((_, _) => const AdvancedSettingsScreen()),
+              ),
               GoRoute(
                 path: 'keys',
                 pageBuilder: _page(

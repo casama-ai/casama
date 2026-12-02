@@ -13,6 +13,7 @@ import '../settings/model_keys_screen.dart';
 import '../../theme/appearance.dart';
 import '../../theme/suggested_look.dart';
 import '../companion/companion_screen.dart' show addOfferedLocalServer;
+import '../integrations/app_accounts.dart' show allHubAccountsProvider, connectedAppGroupsProvider;
 import '../integrations/connect_app_sheet.dart';
 import '../integrations/connect_server_sheet.dart';
 import '../integrations/integrations_screen.dart' show connectedAppIdsProvider;
@@ -67,7 +68,10 @@ Future<bool> handleLocalUiAction(
           addAnother: ctx['add_another'] == true,
           source: 'chat_card',
         );
-        ref.invalidate(integrationsProvider);
+        ref
+          ..invalidate(integrationsProvider)
+          ..invalidate(allHubAccountsProvider)
+          ..invalidate(connectedAppGroupsProvider);
         final after = ctx['after'];
         if (connected == null || send == null || !context.mounted) return true;
         if (after is String && after.startsWith('welcome.')) {
@@ -80,10 +84,12 @@ Future<bool> handleLocalUiAction(
             optionLabels: {app.id: context.l10n.connectedAppSummary(app.name)},
           ));
         } else if (after == null) {
-          // A bot's Connect card: once every app on it is in, the person's answer is that they
-          // connected, so the bot goes on without being told "done".
+          // A bot's Connect card: optional starter cards continue as soon as any single app
+          // connects; required multi-app cards wait until every app on the card is connected.
+          final optional = ctx['optional'] == true;
           final have = await ref.read(connectedAppIdsProvider.future).catchError((_) => <String>{});
-          if (!context.mounted || !{...have, app.id}.containsAll(action.connectApps)) return true;
+          if (!context.mounted) return true;
+          if (!optional && !{...have, app.id}.containsAll(action.connectApps)) return true;
           await send(BotUiAction(
             surfaceId: action.surfaceId,
             name: 'connected',

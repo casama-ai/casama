@@ -19,18 +19,29 @@ final desktopWindowShown = ValueNotifier<bool>(true);
 /// running: the customer measured 61–67% CPU with Casama hidden and every bot idle (build 108).
 /// Live video is a texture and keeps playing; text that arrives still shows.
 class BackgroundTickers extends StatefulWidget {
-  const BackgroundTickers({super.key, required this.child, this.desktop});
+  const BackgroundTickers({
+    super.key,
+    required this.child,
+    this.desktop,
+    this.keepRunningInDebug,
+  });
 
   final Widget child;
 
   /// Whether this is a desktop app; worked out from the platform when null (tests set it).
   final bool? desktop;
 
+  /// Keeps animations running while unfocused in real debug builds so side-by-side dev windows
+  /// don't look frozen; release/profile builds still mute unfocused windows (D-615).
+  final bool? keepRunningInDebug;
+
   static bool get _isDesktop =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.macOS ||
           defaultTargetPlatform == TargetPlatform.windows ||
           defaultTargetPlatform == TargetPlatform.linux);
+
+  static bool get _debugApp => kDebugMode && WidgetsBinding.instance is WidgetsFlutterBinding;
 
   /// The Mac's window channel; public for tests.
   static const windowChannel = MethodChannel('casama/window');
@@ -100,6 +111,10 @@ class _BackgroundTickersState extends State<BackgroundTickers> {
   @override
   Widget build(BuildContext context) {
     final desktop = widget.desktop ?? BackgroundTickers._isDesktop;
-    return TickerMode(enabled: !desktop || (_front && desktopWindowShown.value), child: widget.child);
+    final debugExempt = widget.keepRunningInDebug ?? BackgroundTickers._debugApp;
+    return TickerMode(
+      enabled: !desktop || debugExempt || (_front && desktopWindowShown.value),
+      child: widget.child,
+    );
   }
 }

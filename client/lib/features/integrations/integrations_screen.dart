@@ -550,11 +550,10 @@ class _AppTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.card),
-        side: BorderSide(color: context.appColors.hairline),
       ),
       color: context.isDark
           ? scheme.surfaceContainer
-          : scheme.surfaceContainerLowest,
+          : scheme.surfaceContainerLow,
       child: InkWell(
         key: Key('app-${app.id}'),
         onTap: onTap,

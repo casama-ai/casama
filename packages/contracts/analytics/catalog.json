@@ -370,7 +370,8 @@
             "first_approval",
             "first_voice_call",
             "first_purchase",
-            "first_unattended_task"
+            "first_unattended_task",
+            "first_event_trigger_fired"
           ]
         },
         "minutes_since_signup": {
@@ -668,7 +669,15 @@
       "properties": {
         "reason": {
           "type": "string",
-          "values": ["gate", "relay", "allowlist", "invited_only", "code_not_found", "code_used_up"]
+          "values": [
+            "gate",
+            "relay",
+            "allowlist",
+            "invited_only",
+            "code_not_found",
+            "code_used_up",
+            "disposable_domain"
+          ]
         }
       },
       "funnels": ["F1"]
@@ -932,7 +941,34 @@
       "properties": {
         "trigger_kind": {
           "type": "string",
-          "values": ["schedule", "once", "webhook", "github", "message", "calendar", "device"]
+          "values": [
+            "schedule",
+            "once",
+            "app_event",
+            "webhook",
+            "github",
+            "message",
+            "calendar",
+            "calendar_event",
+            "device"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "values": ["app", "bot", "api", "gallery"]
+        },
+        "webhook_provider": {
+          "type": "string",
+          "values": ["standard", "github", "linear", "sentry", "stripe", "custom", "bearer"]
+        },
+        "has_condition": {
+          "type": "boolean"
+        },
+        "has_match": {
+          "type": "boolean"
+        },
+        "uses_computer": {
+          "type": "boolean"
         }
       },
       "funnels": []
@@ -1555,6 +1591,115 @@
         "fallback": {
           "type": "string",
           "values": ["screenshot"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_view_reattached",
+      "by": ["client"],
+      "description": "The live view reopened onto its still-warm video connection (kept up to 45 s after leaving), with no reconnect.",
+      "properties": {
+        "age_s": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_keyboard_key",
+      "by": ["client"],
+      "description": "A key from the bar above the phone keyboard in the live view.",
+      "properties": {
+        "key": {
+          "type": "string",
+          "values": ["escape", "tab", "left", "right", "paste", "hide"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_tray_toggled",
+      "by": ["client"],
+      "description": "The person expanded or collapsed the live activity and chat tray in full-screen live view or in-app browser.",
+      "properties": {
+        "expanded": {
+          "type": "boolean"
+        },
+        "surface": {
+          "type": "string",
+          "values": ["vm_live", "app_browser"]
+        },
+        "layout": {
+          "type": "string",
+          "values": ["compact", "focus"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_tray_action",
+      "by": ["client"],
+      "description": "The person steered or unblocked the bot directly from the live activity tray.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["reply", "stop", "approve", "deny", "take_control", "open_chat"]
+        },
+        "surface": {
+          "type": "string",
+          "values": ["vm_live", "app_browser"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_control_action",
+      "by": ["client"],
+      "description": "The person took control, handed back, or stopped a bot from the unified live control dock.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["vm_live", "app_browser"]
+        },
+        "placement": {
+          "type": "string",
+          "values": ["full", "panel"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["take_control", "hand_back", "stop", "nav_bar"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "side_panel_stage_changed",
+      "by": ["client"],
+      "description": "The desktop right workspace stage switched between Browser, Computer, and Made Here.",
+      "properties": {
+        "tab": {
+          "type": "string",
+          "values": ["browser", "computer", "made_here"]
+        },
+        "trigger": {
+          "type": "string",
+          "values": ["user", "auto_browser", "auto_computer", "globe_button"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_focus_toggled",
+      "by": ["client"],
+      "description": "The person expanded a live surface into full-window focus mode or minimized back to split view.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["vm_live", "app_browser"]
+        },
+        "expanded": {
+          "type": "boolean"
         }
       },
       "funnels": []
@@ -2362,6 +2507,7 @@
           "type": "string",
           "values": [
             "desktop_mode",
+            "mobile_mode",
             "user_agent",
             "viewport",
             "zoom",
@@ -2475,7 +2621,55 @@
         },
         "browser_mode": {
           "type": "string",
-          "values": ["ask", "device", "always", "computer", "unknown"]
+          "values": ["auto", "ask", "device", "always", "computer", "unknown"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "browser_route_selected",
+      "by": ["server"],
+      "description": "Which browser backend a run selected on its first browser routing decision (SMART-BROWSER-ROUTING-PLAN.md §4).",
+      "properties": {
+        "chosen": {
+          "type": "string",
+          "values": ["app", "computer", "mine", "my_computer"]
+        },
+        "reason": {
+          "type": "string",
+          "values": [
+            "explicit",
+            "routine",
+            "unattended_bundle",
+            "local_url",
+            "unsupported_tool",
+            "never_ask_site",
+            "device_busy",
+            "conversation_sticky",
+            "device_offline",
+            "auto_desktop",
+            "auto_mobile_site",
+            "auto_mobile_bg",
+            "auto_mobile_vm_default",
+            "always_mode",
+            "ask_mode",
+            "computer_mode",
+            "vm_blocked_switch"
+          ]
+        },
+        "browser_mode": {
+          "type": "string",
+          "values": ["auto", "always", "ask", "device", "computer", "none"]
+        },
+        "device_system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows", "none"]
+        },
+        "is_routine": {
+          "type": "boolean"
+        },
+        "explicit": {
+          "type": "boolean"
         }
       },
       "funnels": []
@@ -4532,6 +4726,116 @@
         },
         "trigger": {
           "type": "string"
+        },
+        "surface": {
+          "type": "string",
+          "values": ["text", "card"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "ui_card_shown",
+      "by": ["server"],
+      "description": "A native A2UI card was emitted by a bot, plugin, or Card-izer (docs/STRUCTURED-REPLIES-PLAN.md §9.2): component type, display vs interactive mode, tool group, normalization, links, grouping, and item count bucket. Never card words, titles, or URLs.",
+      "properties": {
+        "card": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "values": ["display", "interactive"]
+        },
+        "origin": {
+          "type": "string",
+          "values": ["bot", "plugin", "cardizer"]
+        },
+        "tool_group": {
+          "type": "string",
+          "values": ["browser", "web", "apps", "data", "live", "none", "other"]
+        },
+        "used_catalog": {
+          "type": "boolean"
+        },
+        "normalized": {
+          "type": "boolean"
+        },
+        "has_lead": {
+          "type": "boolean"
+        },
+        "has_links": {
+          "type": "boolean"
+        },
+        "grouped": {
+          "type": "boolean"
+        },
+        "item_count_bucket": {
+          "type": "string",
+          "values": ["1_3", "4_6", "7_12", "13_plus"]
+        },
+        "trigger": {
+          "type": "string",
+          "values": ["chat", "routine", "task"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "ui_show_failed",
+      "by": ["server"],
+      "description": "A ui.show call failed schema or catalog validation (docs/STRUCTURED-REPLIES-PLAN.md §9.2). Tracks component type, failure reason, tool group, and step bucket so first-attempt pass rate stays high.",
+      "properties": {
+        "card": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "values": [
+            "missing_root",
+            "unknown_component",
+            "invalid_field",
+            "bad_url",
+            "over_limit",
+            "blocked_duplicate",
+            "forbidden_data_card",
+            "reserved_event",
+            "other"
+          ]
+        },
+        "tool_group": {
+          "type": "string",
+          "values": ["browser", "web", "apps", "data", "live", "none", "other"]
+        },
+        "step_bucket": {
+          "type": "string",
+          "values": ["1_2", "3_5", "6_plus"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "card_interacted",
+      "by": ["client"],
+      "description": "The person interacted with a native A2UI display card: opened a link, chose an item, expanded or collapsed rows, switched a tab, copied text, or shared as image (docs/STRUCTURED-REPLIES-PLAN.md §9.2).",
+      "properties": {
+        "card": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "values": [
+            "open_link",
+            "choose",
+            "expand_more",
+            "collapse",
+            "tab_switch",
+            "copy",
+            "share_image"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "values": ["chat", "group"]
         }
       },
       "funnels": []
@@ -4748,7 +5052,33 @@
       "properties": {
         "source": {
           "type": "string",
-          "values": ["plus_menu", "settings", "empty_chat", "app_detail"]
+          "values": [
+            "plus_menu",
+            "settings",
+            "empty_chat",
+            "empty_chat_connected",
+            "app_detail",
+            "sidebar",
+            "rail",
+            "composer_menu"
+          ]
+        }
+      },
+      "funnels": ["F2", "F3"]
+    },
+    {
+      "name": "connect_apps_offered",
+      "by": ["server"],
+      "description": "A bot displayed an in-chat card offering to connect apps or MCP servers.",
+      "properties": {
+        "app_count": {
+          "type": "number"
+        },
+        "server_count": {
+          "type": "number"
+        },
+        "optional": {
+          "type": "boolean"
         }
       },
       "funnels": ["F2", "F3"]
@@ -4824,6 +5154,364 @@
         }
       },
       "funnels": ["F3"]
+    },
+    {
+      "name": "sandbox_provider_oauth_started",
+      "by": ["server"],
+      "description": "A workspace admin or instance owner started an OAuth sign-in flow for a sandbox provider (e.g. Boat).",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "values": ["workspace", "instance"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "sandbox_provider_oauth_completed",
+      "by": ["server"],
+      "description": "A sandbox provider OAuth callback finished (succeeded, cancelled, or failed).",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "values": ["workspace", "instance"]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "missing_scopes_count": {
+          "type": "integer"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "sandbox_provider_oauth_refreshed",
+      "by": ["server"],
+      "description": "Server refreshed an expiring sandbox provider OAuth access token.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "values": ["workspace", "instance"]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "reason_code": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "computer_provider_migrated",
+      "by": ["server"],
+      "description": "An existing sleeping or stopped computer automatically moved to the workspace or instance's new sandbox provider on wake.",
+      "properties": {
+        "from_provider": {
+          "type": "string"
+        },
+        "to_provider": {
+          "type": "string"
+        },
+        "had_snapshot": {
+          "type": "boolean"
+        },
+        "was_warm_parked": {
+          "type": "boolean"
+        },
+        "is_byo": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F3", "F5"]
+    },
+    {
+      "name": "free_tier_withheld",
+      "by": ["server"],
+      "description": "Free-tier credits, referral payout, trial, or comp code was withheld (or matched in shadow mode) by anti-abuse checks.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": [
+            "free_credits",
+            "referral_reward",
+            "referral_welcome",
+            "web_trial",
+            "comp_code",
+            "selfhost_cloud_trial"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "account_kind": {
+          "type": "string",
+          "values": [
+            "public_provider",
+            "academic",
+            "custom_domain",
+            "apple_relay",
+            "alias_service",
+            "disposable"
+          ]
+        },
+        "shadow": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F1", "F5"]
+    },
+    {
+      "name": "free_tier_notice_shown",
+      "by": ["client"],
+      "description": "The withheld-free-credits explanation card was shown to a Free user.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["billing", "chat_limit"]
+        }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "free_tier_notice_action",
+      "by": ["client"],
+      "description": "The person acted on the withheld-free-credits notice.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["billing", "chat_limit"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["upgrade", "add_own_key", "contact_support", "dismiss"]
+        }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "abuse_cluster_detected",
+      "by": ["server"],
+      "description": "Hourly detector flagged a suspected multi-account cluster.",
+      "properties": {
+        "signal_kind": {
+          "type": "string",
+          "values": [
+            "custom_domain",
+            "install_id",
+            "device_claim_id",
+            "push_device",
+            "ip_subnet",
+            "oauth_identity",
+            "external_account",
+            "mx_host"
+          ]
+        },
+        "account_count": {
+          "type": "number"
+        },
+        "spend_usd": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "abuse_override_applied",
+      "by": ["server"],
+      "description": "An instance owner applied an anti-abuse override or cluster action.",
+      "properties": {
+        "override_kind": {
+          "type": "string",
+          "values": [
+            "allow_domain",
+            "allow_user",
+            "block_domain",
+            "hold_user_free",
+            "grant_free_credits",
+            "suspend_cluster"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "settings_subpage_opened",
+      "by": ["app"],
+      "description": "Someone opened one of the organized Settings subpages (Notifications & emails, Sign-in & security, or Advanced).",
+      "properties": {
+        "section": {
+          "type": "string",
+          "values": ["notifications", "security", "advanced"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["settings_list", "settings_search"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sandbox_provider_usage_sampled",
+      "by": ["server"],
+      "description": "Hourly sample of a cloud sandbox provider account's plan and start-quota use (InstaBox /v1/usage), so we see how close computer starts run to its per-hour and per-day limits before starts are refused. No workspace or person; workspaces' own provider keys are left out.",
+      "properties": {
+        "provider": { "type": "string" },
+        "tier": { "type": "string" },
+        "running": { "type": "integer" },
+        "starts_hour_used": { "type": "integer" },
+        "starts_hour_max": { "type": "integer" },
+        "starts_hour_pct": { "type": "integer" },
+        "starts_day_used": { "type": "integer" },
+        "starts_day_max": { "type": "integer" },
+        "starts_day_pct": { "type": "integer" },
+        "extra_starts_allowed": { "type": "boolean" },
+        "cost_usd": { "type": "number" },
+        "credit_remaining_usd": { "type": "number" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sandbox_start_fallback",
+      "by": ["server"],
+      "description": "A cloud sandbox provider (InstaBox) refused to start a computer (start quota per minute/hour/day, concurrency, credit or spend cap, or provider down). result=ready: it started on our own Docker servers instead; failed: the Docker start failed too; skipped: no fallback (warm-parked on the provider, spillover off, or Docker unavailable).",
+      "properties": {
+        "from_provider": { "type": "string" },
+        "to_provider": { "type": "string" },
+        "reason": {
+          "type": "string",
+          "values": [
+            "starts_per_minute",
+            "starts_per_hour",
+            "starts_per_day",
+            "creates_per_day",
+            "concurrency_limit",
+            "quota_exceeded",
+            "rate_limited",
+            "credit_exhausted",
+            "spend_limit_reached",
+            "other_429",
+            "other_402",
+            "provider_unavailable"
+          ]
+        },
+        "http_status": { "type": "integer" },
+        "mode": { "type": "string", "values": ["provision", "restore"] },
+        "profile": { "type": "string" },
+        "result": { "type": "string", "values": ["ready", "failed", "skipped"] },
+        "skip_reason": {
+          "type": "string",
+          "values": ["warm_parked", "spillover_off", "docker_unavailable"]
+        },
+        "start_ms": { "type": "integer" }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "sandbox_slot_governor_triggered",
+      "by": ["server"],
+      "description": "The cloud sandbox slot governor intervened (evicted a warm-suspended VM, reaped an idle VM, or spilled over to Docker) to prevent hitting a provider concurrency cap (FAST-CLOUD-SANDBOX-PLAN).",
+      "properties": {
+        "provider": { "type": "string" },
+        "action": {
+          "type": "string",
+          "values": ["evict_warm", "reap_idle", "spillover_docker", "spillover_provider", "blocked"]
+        },
+        "active_slots": { "type": "integer" },
+        "warm_slots": { "type": "integer" },
+        "cap_slots": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sandbox_orphan_reaped",
+      "by": ["server"],
+      "description": "The periodic orphan sandbox sweeper deleted leaked cloud VMs with no active computer row (FAST-CLOUD-SANDBOX-PLAN).",
+      "properties": {
+        "provider": { "type": "string" },
+        "reaped_count": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "event_trigger_subscribed",
+      "by": ["server"],
+      "description": "An app_event Composio trigger subscription succeeded or failed (EVENT-TRIGGERS-PLAN).",
+      "properties": {
+        "toolkit": { "type": "string" },
+        "status": {
+          "type": "string",
+          "values": ["ok", "error"]
+        },
+        "reused_subscription": { "type": "boolean" },
+        "error_code": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "event_trigger_tested",
+      "by": ["server"],
+      "description": "A person ran a dry-run or live test on an event-triggered routine (EVENT-TRIGGERS-PLAN).",
+      "properties": {
+        "trigger_kind": {
+          "type": "string",
+          "values": ["app_event", "webhook", "github", "message", "calendar_event", "device"]
+        },
+        "dry_run": { "type": "boolean" },
+        "would_fire": { "type": "boolean" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "event_trigger_blocked",
+      "by": ["server"],
+      "description": "An event trigger creation or fire was blocked by a plan limit, account ACL, rate limit, or runaway loop breaker (EVENT-TRIGGERS-PLAN).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": [
+            "plan_limit_routines",
+            "plan_limit_app_triggers",
+            "account_forbidden",
+            "loop_paused",
+            "rate_limited"
+          ]
+        },
+        "trigger_kind": {
+          "type": "string",
+          "values": ["app_event", "webhook", "github", "message", "calendar_event", "device"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["api", "bot", "worker"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "routine_trigger_nudge",
+      "by": ["app"],
+      "description": "The cron-to-event nudge banner in NewRoutineSheet was shown or accepted (EVENT-TRIGGERS-PLAN).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["shown", "accepted"]
+        }
+      },
+      "funnels": []
     }
   ]
 }

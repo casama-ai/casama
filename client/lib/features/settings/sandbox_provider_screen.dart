@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/analytics.dart';
 import '../../core/providers.dart';
+import '../../core/sign_in_sheet.dart';
+import '../../core/widgets.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 
@@ -25,6 +29,9 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
 
   String _selected = 'default';
   final Map<String, TextEditingController> _controllers = {};
+  bool _oauthPending = false;
+  bool _showManualApiKey = false;
+  Timer? _oauthPollTimer;
 
   @override
   void initState() {
@@ -34,6 +41,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
 
   @override
   void dispose() {
+    _oauthPollTimer?.cancel();
     for (final c in _controllers.values) {
       c.dispose();
     }
@@ -66,14 +74,12 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = e.toString();
+        _error = errorText(context, e);
       });
     }
   }
 
-  void _applyData(Map<String, dynamic> res) {
-    final active = (res['provider'] as String?) ?? 'default';
-    final values = (res['values'] as Map?)?.cast<String, dynamic>() ?? {};
+  void _resetControllers(Map<String, dynamic> values) {
     for (final c in _controllers.values) {
       c.dispose();
     }
@@ -81,6 +87,12 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
     for (final entry in values.entries) {
       _controllers[entry.key] = TextEditingController(text: entry.value?.toString() ?? '');
     }
+  }
+
+  void _applyData(Map<String, dynamic> res) {
+    final active = (res['provider'] as String?) ?? 'default';
+    final values = (res['values'] as Map?)?.cast<String, dynamic>() ?? {};
+    _resetControllers(values);
     setState(() {
       _data = res;
       _selected = active;
@@ -125,7 +137,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
       setState(() {
         _busy = false;
         _statusOk = false;
-        _statusMsg = e.toString();
+        _statusMsg = errorText(context, e);
       });
     }
   }
@@ -157,20 +169,150 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
       setState(() {
         _busy = false;
         _statusOk = false;
-        _statusMsg = e.toString();
+        _statusMsg = errorText(context, e);
       });
     }
   }
+
+  Future<void> _startProviderOAuth(String providerId, String displayName) async {
+    final orgId = ref.read(selectedOrgIdProvider);
+    if (orgId == null) return;
+    _oauthPollTimer?.cancel();
+    setState(() {
+      _oauthPending = true;
+      _statusMsg = null;
+    });
+    try {
+      final apiUrl = providerId == 'boat' ? _ctrl('apiUrl').text.trim() : '';
+      final started = await ref.read(backendProvider).startWorkspaceSandboxProviderOAuth(
+        orgId,
+        providerId,
+        apiUrl: apiUrl.isEmpty ? null : apiUrl,
+        returnToApp: signInSheetAvailable,
+      );
+      if (!mounted) return;
+      final flowId = started['flow_id']?.toString();
+      final url = started['url']?.toString();
+      if (flowId == null || url == null) {
+        throw StateError('Invalid $displayName sign-in response');
+      }
+      final sheet = await openSignIn(url);
+      if (!mounted) return;
+      if (sheet == SignInSheetResult.closed) {
+        setState(() {
+          _oauthPending = false;
+          _statusOk = false;
+          _statusMsg = '$displayName sign-in was cancelled.';
+        });
+        return;
+      }
+      if (sheet == SignInSheetResult.finished || sheet == SignInSheetResult.failed) {
+        await _checkProviderOAuthStatus(orgId, providerId, displayName, flowId);
+        return;
+      }
+      // Browser flow: poll status until completed, failed, or cancelled.
+      var attempts = 0;
+      _oauthPollTimer = Timer.periodic(const Duration(seconds: 2), (t) async {
+        attempts++;
+        if (!mounted || !_oauthPending || attempts > 150) {
+          t.cancel();
+          if (mounted && _oauthPending) {
+            setState(() {
+              _oauthPending = false;
+              _statusOk = false;
+              _statusMsg = '$displayName sign-in timed out. Try again.';
+            });
+          }
+          return;
+        }
+        final done = await _checkProviderOAuthStatus(orgId, providerId, displayName, flowId);
+        if (done) t.cancel();
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _oauthPending = false;
+        _statusOk = false;
+        _statusMsg = errorText(context, e);
+      });
+    }
+  }
+
+  Future<bool> _checkProviderOAuthStatus(
+    String orgId,
+    String providerId,
+    String displayName,
+    String flowId,
+  ) async {
+    try {
+      final st = await ref
+          .read(backendProvider)
+          .workspaceSandboxProviderOAuthStatus(orgId, providerId, flowId);
+      if (!mounted) return true;
+      final status = st['status']?.toString();
+      if (status == 'completed') {
+        final view = (st['provider_view'] as Map?)?.cast<String, dynamic>();
+        if (view != null) _applyData(view);
+        final missing = ((st['missing_scopes'] as List?) ?? const []).map((e) => e.toString()).toList();
+        setState(() {
+          _oauthPending = false;
+          _showManualApiKey = false;
+          _statusOk = missing.isEmpty;
+          _statusMsg = missing.isEmpty
+              ? 'Connected to $displayName. New computers will run on your $displayName account (\$0 Casama computer hours).'
+              : 'Connected to $displayName, but missing permissions: ${missing.join(', ')}. Reconnect to grant all permissions.';
+        });
+        return true;
+      }
+      if (status == 'error') {
+        setState(() {
+          _oauthPending = false;
+          _statusOk = false;
+          _statusMsg = st['error']?.toString() ?? '$displayName sign-in failed.';
+        });
+        return true;
+      }
+      return false;
+    } catch (e) {
+      if (!mounted) return true;
+      setState(() {
+        _oauthPending = false;
+        _statusOk = false;
+        _statusMsg = errorText(context, e);
+      });
+      return true;
+    }
+  }
+
+  void _cancelProviderOAuth() {
+    _oauthPollTimer?.cancel();
+    setState(() {
+      _oauthPending = false;
+      _statusMsg = null;
+    });
+  }
+
+  bool _hasSavedSecret(Map<String, dynamic> savedSecrets) =>
+      savedSecrets.values.any((v) => v == true);
 
   @override
   Widget build(BuildContext context) {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     final providers = ((_data?['providers'] as List?) ?? const []).cast<Map<String, dynamic>>();
     final savedSecrets = (_data?['savedSecrets'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final oauthProviders = ((_data?['oauthProviders'] as List?) ?? const []).map((e) => e.toString()).toSet();
+    final oauthMeta = (_data?['oauth'] as Map?)?.cast<String, dynamic>();
     final activeProvider = (_data?['provider'] as String?) ?? 'default';
     final defaultProvider = (_data?['defaultProvider'] as String?) ?? 'docker';
     final byoEnabled = (_data?['byoEnabled'] as bool?) ?? true;
     final selectedDesc = providers.where((p) => p['id'] == _selected).firstOrNull;
+    final selectedName = selectedDesc?['displayName']?.toString() ?? _selected;
+    final isOAuthProvider = selectedDesc != null && oauthProviders.contains(_selected);
+    final oauthConnected =
+        isOAuthProvider && activeProvider == _selected && oauthMeta?['connected'] == true;
+    final manualConnected =
+        isOAuthProvider && activeProvider == _selected && !oauthConnected && _hasSavedSecret(savedSecrets);
+    final showFields = !isOAuthProvider || _showManualApiKey || manualConnected;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Sandbox provider')),
@@ -235,9 +377,12 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                           onChanged: _busy
                               ? null
                               : (v) {
-                                  if (v == null) return;
+                                  if (v == null || v == _selected) return;
+                                  final saved = (_data?['values'] as Map?)?.cast<String, dynamic>() ?? const {};
+                                  _resetControllers(v == activeProvider ? saved : const {});
                                   setState(() {
                                     _selected = v;
+                                    _showManualApiKey = false;
                                     _statusMsg = null;
                                   });
                                 },
@@ -256,12 +401,52 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                             ),
                           ],
                           const SizedBox(height: 16),
-                          for (final raw in (selectedDesc['fields'] as List? ?? const []))
-                            _buildField(
-                              raw as Map<String, dynamic>,
-                              isSavedSecret:
-                                  activeProvider == _selected && savedSecrets[raw['key']] == true,
+                          if (isOAuthProvider) ...[
+                            _ProviderOAuthCard(
+                              providerName: selectedName,
+                              connected: oauthConnected,
+                              pending: _oauthPending,
+                              busy: _busy,
+                              account: oauthMeta?['account']?.toString(),
+                              projectName: oauthMeta?['projectName']?.toString(),
+                              error: oauthMeta?['error']?.toString(),
+                              missingScopes: ((oauthMeta?['missingScopes'] as List?) ?? const [])
+                                  .map((e) => e.toString())
+                                  .toList(),
+                              onSignIn: () => _startProviderOAuth(_selected, selectedName),
+                              onCancel: _cancelProviderOAuth,
+                              onVerify: oauthConnected ? () => _verify(selectedDesc) : null,
+                              onDisconnect: oauthConnected
+                                  ? () {
+                                      setState(() => _selected = 'default');
+                                      _save(null);
+                                    }
+                                  : null,
                             ),
+                            const SizedBox(height: 12),
+                            TextButton.icon(
+                              onPressed: _busy || _oauthPending
+                                  ? null
+                                  : () => setState(() => _showManualApiKey = !showFields),
+                              icon: Icon(
+                                showFields ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                                size: 16,
+                              ),
+                              label: Text(
+                                showFields
+                                    ? 'Hide manual API key fields'
+                                    : 'Or connect with a $selectedName API key instead',
+                              ),
+                            ),
+                            if (showFields) const SizedBox(height: 8),
+                          ],
+                          if (showFields)
+                            for (final raw in (selectedDesc['fields'] as List? ?? const []))
+                              _buildField(
+                                raw as Map<String, dynamic>,
+                                isSavedSecret:
+                                    activeProvider == _selected && savedSecrets[raw['key']] == true,
+                              ),
                         ],
                         if (_statusMsg != null) ...[
                           const SizedBox(height: 12),
@@ -273,29 +458,48 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                             ),
                           ),
                         ],
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            if (selectedDesc != null) ...[
-                              OutlinedButton.icon(
-                                onPressed: _busy ? null : () => _verify(selectedDesc),
-                                icon: const Icon(LucideIcons.plugZap, size: 16),
-                                label: const Text('Test connection'),
+                        if (!isOAuthProvider || showFields) ...[
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              if (selectedDesc != null) ...[
+                                OutlinedButton.icon(
+                                  onPressed: _busy ||
+                                          _oauthPending ||
+                                          !_hasRequiredFields(
+                                            selectedDesc,
+                                            activeProvider: activeProvider,
+                                            savedSecrets: savedSecrets,
+                                          )
+                                      ? null
+                                      : () => _verify(selectedDesc),
+                                  icon: const Icon(LucideIcons.plugZap, size: 16),
+                                  label: const Text('Test connection'),
+                                ),
+                                const SizedBox(width: 12),
+                              ],
+                              FilledButton(
+                                onPressed: _busy ||
+                                        _oauthPending ||
+                                        (selectedDesc != null &&
+                                            !_hasRequiredFields(
+                                              selectedDesc,
+                                              activeProvider: activeProvider,
+                                              savedSecrets: savedSecrets,
+                                            ))
+                                    ? null
+                                    : () => _save(selectedDesc),
+                                child: _busy
+                                    ? const SizedBox(
+                                        width: 16,
+                                        height: 16,
+                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                      )
+                                    : const Text('Save'),
                               ),
-                              const SizedBox(width: 12),
                             ],
-                            FilledButton(
-                              onPressed: _busy ? null : () => _save(selectedDesc),
-                              child: _busy
-                                  ? const SizedBox(
-                                      width: 16,
-                                      height: 16,
-                                      child: CircularProgressIndicator(strokeWidth: 2),
-                                    )
-                                  : const Text('Save'),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -303,6 +507,21 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
               ],
             ),
     );
+  }
+
+  bool _hasRequiredFields(
+    Map<String, dynamic> desc, {
+    required String activeProvider,
+    required Map<String, dynamic> savedSecrets,
+  }) {
+    for (final raw in (desc['fields'] as List? ?? const [])) {
+      final field = raw as Map<String, dynamic>;
+      if (field['required'] != true) continue;
+      final key = field['key'] as String;
+      final isSavedSecret = activeProvider == _selected && savedSecrets[key] == true;
+      if (_ctrl(key).text.trim().isEmpty && !isSavedSecret) return false;
+    }
+    return true;
   }
 
   Widget _buildField(Map<String, dynamic> field, {required bool isSavedSecret}) {
@@ -317,6 +536,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
         controller: _ctrl(key),
         obscureText: isSecret,
         enabled: !_busy,
+        onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
           labelText: required ? '$label *' : label,
           hintText: isSavedSecret ? 'Saved — leave blank to keep' : placeholder,
@@ -340,6 +560,9 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
   Map<String, dynamic>? _data;
   bool _loading = true;
   bool _busy = false;
+  bool _oauthPending = false;
+  bool _showManualApiKey = false;
+  Timer? _oauthPollTimer;
   String _selected = 'default';
   bool _ownEnabled = true;
   String? _statusMsg;
@@ -354,6 +577,7 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
 
   @override
   void dispose() {
+    _oauthPollTimer?.cancel();
     for (final c in _controllers.values) {
       c.dispose();
     }
@@ -371,8 +595,7 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
     }
   }
 
-  void _apply(Map<String, dynamic> res) {
-    final values = (res['values'] as Map?)?.cast<String, dynamic>() ?? {};
+  void _resetControllers(Map<String, dynamic> values) {
     for (final c in _controllers.values) {
       c.dispose();
     }
@@ -380,6 +603,11 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
     for (final entry in values.entries) {
       _controllers[entry.key] = TextEditingController(text: entry.value?.toString() ?? '');
     }
+  }
+
+  void _apply(Map<String, dynamic> res) {
+    final values = (res['values'] as Map?)?.cast<String, dynamic>() ?? {};
+    _resetControllers(values);
     setState(() {
       _data = res;
       _selected = (res['provider'] as String?) ?? 'default';
@@ -391,6 +619,21 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
   TextEditingController _ctrl(String key) =>
       _controllers.putIfAbsent(key, () => TextEditingController());
 
+  bool _hasRequiredFields(
+    Map<String, dynamic> desc, {
+    required String active,
+    required Map<String, dynamic> savedSecrets,
+  }) {
+    for (final raw in (desc['fields'] as List? ?? const [])) {
+      final field = raw as Map<String, dynamic>;
+      if (field['required'] != true) continue;
+      final key = field['key'] as String;
+      final isSavedSecret = active == _selected && savedSecrets[key] == true;
+      if (_ctrl(key).text.trim().isEmpty && !isSavedSecret) return false;
+    }
+    return true;
+  }
+
   Map<String, String> _collect(Map<String, dynamic> desc) {
     final out = <String, String>{};
     for (final raw in (desc['fields'] as List? ?? const [])) {
@@ -398,6 +641,30 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
       out[k] = _ctrl(k).text.trim();
     }
     return out;
+  }
+
+  Future<void> _verify(Map<String, dynamic> desc) async {
+    setState(() {
+      _busy = true;
+      _statusMsg = null;
+    });
+    try {
+      final res = await ref.read(backendProvider).verifyAdminSandboxProvider(_selected, _collect(desc));
+      if (!mounted) return;
+      final ok = res['ok'] == true;
+      setState(() {
+        _busy = false;
+        _statusOk = ok;
+        _statusMsg = ok ? 'Connection verified.' : (res['message']?.toString() ?? 'Verification failed');
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _statusOk = false;
+        _statusMsg = errorText(context, e);
+      });
+    }
   }
 
   Future<void> _save(Map<String, dynamic>? desc) async {
@@ -423,10 +690,124 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
       setState(() {
         _busy = false;
         _statusOk = false;
-        _statusMsg = e.toString();
+        _statusMsg = errorText(context, e);
       });
     }
   }
+
+  Future<void> _startProviderOAuth(String providerId, String displayName) async {
+    _oauthPollTimer?.cancel();
+    setState(() {
+      _oauthPending = true;
+      _statusMsg = null;
+    });
+    try {
+      final apiUrl = providerId == 'boat' ? _ctrl('apiUrl').text.trim() : '';
+      final started = await ref.read(backendProvider).startAdminSandboxProviderOAuth(
+        providerId,
+        apiUrl: apiUrl.isEmpty ? null : apiUrl,
+        returnToApp: signInSheetAvailable,
+      );
+      if (!mounted) return;
+      final flowId = started['flow_id']?.toString();
+      final url = started['url']?.toString();
+      if (flowId == null || url == null) {
+        throw StateError('Invalid $displayName sign-in response');
+      }
+      final sheet = await openSignIn(url);
+      if (!mounted) return;
+      if (sheet == SignInSheetResult.closed) {
+        setState(() {
+          _oauthPending = false;
+          _statusOk = false;
+          _statusMsg = '$displayName sign-in was cancelled.';
+        });
+        return;
+      }
+      if (sheet == SignInSheetResult.finished || sheet == SignInSheetResult.failed) {
+        await _checkProviderOAuthStatus(providerId, displayName, flowId);
+        return;
+      }
+      var attempts = 0;
+      _oauthPollTimer = Timer.periodic(const Duration(seconds: 2), (t) async {
+        attempts++;
+        if (!mounted || !_oauthPending || attempts > 150) {
+          t.cancel();
+          if (mounted && _oauthPending) {
+            setState(() {
+              _oauthPending = false;
+              _statusOk = false;
+              _statusMsg = '$displayName sign-in timed out. Try again.';
+            });
+          }
+          return;
+        }
+        final done = await _checkProviderOAuthStatus(providerId, displayName, flowId);
+        if (done) t.cancel();
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _oauthPending = false;
+        _statusOk = false;
+        _statusMsg = errorText(context, e);
+      });
+    }
+  }
+
+  Future<bool> _checkProviderOAuthStatus(
+    String providerId,
+    String displayName,
+    String flowId,
+  ) async {
+    try {
+      final st = await ref.read(backendProvider).adminSandboxProviderOAuthStatus(providerId, flowId);
+      if (!mounted) return true;
+      final status = st['status']?.toString();
+      if (status == 'completed') {
+        final view = (st['provider_view'] as Map?)?.cast<String, dynamic>();
+        if (view != null) _apply(view);
+        final missing = ((st['missing_scopes'] as List?) ?? const []).map((e) => e.toString()).toList();
+        setState(() {
+          _oauthPending = false;
+          _showManualApiKey = false;
+          _statusOk = missing.isEmpty;
+          _statusMsg = missing.isEmpty
+              ? 'Connected deployment default to $displayName.'
+              : 'Connected to $displayName, but missing permissions: ${missing.join(', ')}.';
+        });
+        return true;
+      }
+      if (status == 'error') {
+        setState(() {
+          _oauthPending = false;
+          _statusOk = false;
+          _statusMsg = st['error']?.toString() ?? '$displayName sign-in failed.';
+        });
+        return true;
+      }
+      return false;
+    } catch (e) {
+      if (!mounted) return true;
+      setState(() {
+        _oauthPending = false;
+        _statusOk = false;
+        _statusMsg = errorText(context, e);
+      });
+      return true;
+    }
+  }
+
+  void _cancelProviderOAuth() {
+    _oauthPollTimer?.cancel();
+    setState(() {
+      _oauthPending = false;
+      _statusMsg = null;
+    });
+  }
+
+  bool _hasSavedSecret(Map<String, dynamic> savedSecrets) =>
+      savedSecrets.values.any((v) => v == true);
 
   @override
   Widget build(BuildContext context) {
@@ -435,8 +816,19 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
     }
     final providers = ((_data?['providers'] as List?) ?? const []).cast<Map<String, dynamic>>();
     final savedSecrets = (_data?['savedSecrets'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final oauthProviders = ((_data?['oauthProviders'] as List?) ?? const []).map((e) => e.toString()).toSet();
+    final oauthMeta = (_data?['oauth'] as Map?)?.cast<String, dynamic>();
     final active = (_data?['provider'] as String?) ?? 'default';
     final selectedDesc = providers.where((p) => p['id'] == _selected).firstOrNull;
+    final selectedName = selectedDesc?['displayName']?.toString() ?? _selected;
+    final isOAuthProvider = selectedDesc != null && oauthProviders.contains(_selected);
+    final oauthConnected =
+        isOAuthProvider && active == _selected && oauthMeta?['connected'] == true;
+    final manualConnected =
+        isOAuthProvider && active == _selected && !oauthConnected && _hasSavedSecret(savedSecrets);
+    final showFields = !isOAuthProvider || _showManualApiKey || manualConnected;
+    final canSubmit =
+        selectedDesc == null || _hasRequiredFields(selectedDesc, active: active, savedSecrets: savedSecrets);
 
     return AppCard(
       child: Column(
@@ -469,30 +861,78 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
                   child: Text(p['displayName'] as String),
                 ),
             ],
-            onChanged: _busy
+            onChanged: _busy || _oauthPending
                 ? null
                 : (v) {
-                    if (v != null) setState(() => _selected = v);
+                    if (v == null || v == _selected) return;
+                    final saved = (_data?['values'] as Map?)?.cast<String, dynamic>() ?? const {};
+                    _resetControllers(v == active ? saved : const {});
+                    setState(() {
+                      _selected = v;
+                      _showManualApiKey = false;
+                      _statusMsg = null;
+                    });
                   },
           ),
           if (selectedDesc != null) ...[
             const SizedBox(height: 12),
-            for (final raw in (selectedDesc['fields'] as List? ?? const []))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: TextField(
-                  controller: _ctrl((raw as Map<String, dynamic>)['key'] as String),
-                  obscureText: raw['kind'] == 'secret',
-                  enabled: !_busy,
-                  decoration: InputDecoration(
-                    labelText: raw['label'] as String,
-                    hintText: active == _selected && savedSecrets[raw['key']] == true
-                        ? 'Saved — leave blank to keep'
-                        : raw['placeholder']?.toString(),
-                    border: const OutlineInputBorder(),
-                  ),
+            if (isOAuthProvider) ...[
+              _ProviderOAuthCard(
+                providerName: selectedName,
+                connected: oauthConnected,
+                pending: _oauthPending,
+                busy: _busy,
+                account: oauthMeta?['account']?.toString(),
+                projectName: oauthMeta?['projectName']?.toString(),
+                error: oauthMeta?['error']?.toString(),
+                missingScopes: ((oauthMeta?['missingScopes'] as List?) ?? const [])
+                    .map((e) => e.toString())
+                    .toList(),
+                onSignIn: () => _startProviderOAuth(_selected, selectedName),
+                onCancel: _cancelProviderOAuth,
+                onVerify: oauthConnected ? () => _verify(selectedDesc) : null,
+                onDisconnect: oauthConnected
+                    ? () {
+                        setState(() => _selected = 'default');
+                        _save(null);
+                      }
+                    : null,
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: _busy || _oauthPending
+                    ? null
+                    : () => setState(() => _showManualApiKey = !showFields),
+                icon: Icon(
+                  showFields ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                  size: 16,
+                ),
+                label: Text(
+                  showFields
+                      ? 'Hide manual API key fields'
+                      : 'Or connect with a $selectedName API key instead',
                 ),
               ),
+              if (showFields) const SizedBox(height: 8),
+            ],
+            if (showFields)
+              for (final raw in (selectedDesc['fields'] as List? ?? const []))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: TextField(
+                    controller: _ctrl((raw as Map<String, dynamic>)['key'] as String),
+                    obscureText: raw['kind'] == 'secret',
+                    enabled: !_busy && !_oauthPending,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      labelText: raw['required'] == true ? '${raw['label']} *' : raw['label'] as String,
+                      hintText: active == _selected && savedSecrets[raw['key']] == true
+                          ? 'Saved — leave blank to keep'
+                          : raw['placeholder']?.toString(),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                ),
           ],
           if (_statusMsg != null) ...[
             const SizedBox(height: 8),
@@ -501,11 +941,166 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
               style: TextStyle(color: _statusOk ? Colors.green.shade700 : Colors.red.shade700),
             ),
           ],
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: _busy ? null : () => _save(selectedDesc),
-            child: const Text('Save sandbox settings'),
+          if (!isOAuthProvider || showFields) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                if (selectedDesc != null)
+                  OutlinedButton.icon(
+                    onPressed: _busy || _oauthPending || !canSubmit ? null : () => _verify(selectedDesc),
+                    icon: const Icon(LucideIcons.plugZap, size: 16),
+                    label: const Text('Test connection'),
+                  ),
+                FilledButton(
+                  onPressed: _busy || _oauthPending || !canSubmit ? null : () => _save(selectedDesc),
+                  child: const Text('Save sandbox settings'),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ProviderOAuthCard extends StatelessWidget {
+  const _ProviderOAuthCard({
+    required this.providerName,
+    required this.connected,
+    required this.pending,
+    required this.busy,
+    required this.missingScopes,
+    required this.onSignIn,
+    required this.onCancel,
+    this.account,
+    this.projectName,
+    this.error,
+    this.onVerify,
+    this.onDisconnect,
+  });
+
+  final String providerName;
+  final bool connected;
+  final bool pending;
+  final bool busy;
+  final String? account;
+  final String? projectName;
+  final String? error;
+  final List<String> missingScopes;
+  final VoidCallback onSignIn;
+  final VoidCallback onCancel;
+  final VoidCallback? onVerify;
+  final VoidCallback? onDisconnect;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final needsReauth = error == 'reauth_required';
+    final detailParts = [
+      if (account != null && account!.isNotEmpty) account!,
+      if (projectName != null && projectName!.isNotEmpty) projectName!,
+    ];
+    final connectedTitle = detailParts.isNotEmpty
+        ? 'Connected to $providerName (${detailParts.join(' · ')})'
+        : 'Connected to $providerName';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: needsReauth
+              ? cs.error.withValues(alpha: 0.5)
+              : connected
+                  ? Colors.green.withValues(alpha: 0.45)
+                  : cs.outlineVariant,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                needsReauth
+                    ? LucideIcons.triangleAlert
+                    : connected
+                        ? LucideIcons.circleCheck
+                        : LucideIcons.logIn,
+                size: 18,
+                color: needsReauth
+                    ? cs.error
+                    : connected
+                        ? Colors.green.shade700
+                        : cs.primary,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  connected ? connectedTitle : 'Sign in with $providerName',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: 6),
+          Text(
+            needsReauth
+                ? 'Your $providerName connection expired or was disconnected. Sign in with $providerName again to resume running computers.'
+                : connected
+                    ? 'Casama refreshes your $providerName access automatically. No API key to copy or rotate.'
+                    : 'Connect your $providerName account in one click without copying an API key. You choose which permissions Casama gets.',
+            style: TextStyle(fontSize: 13, color: needsReauth ? cs.error : cs.onSurfaceVariant),
+          ),
+          if (missingScopes.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Missing permissions: ${missingScopes.join(', ')}. Reconnect and keep them selected so Casama can start and stop computers.',
+              style: TextStyle(fontSize: 12, color: cs.error, fontWeight: FontWeight.w500),
+            ),
+          ],
+          const SizedBox(height: 12),
+          if (pending)
+            Row(
+              children: [
+                const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text('Waiting for $providerName sign-in in your browser…')),
+                TextButton(onPressed: onCancel, child: const Text('Cancel')),
+              ],
+            )
+          else
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  onPressed: busy ? null : onSignIn,
+                  icon: const Icon(LucideIcons.logIn, size: 16),
+                  label: Text(connected ? 'Reconnect with $providerName' : 'Sign in with $providerName'),
+                ),
+                if (connected && onVerify != null)
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : onVerify,
+                    icon: const Icon(LucideIcons.plugZap, size: 16),
+                    label: const Text('Test connection'),
+                  ),
+                if (connected && onDisconnect != null)
+                  OutlinedButton(
+                    onPressed: busy ? null : onDisconnect,
+                    child: const Text('Disconnect'),
+                  ),
+              ],
+            ),
         ],
       ),
     );

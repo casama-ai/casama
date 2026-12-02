@@ -66,36 +66,50 @@ class _StripButtonsState extends State<StripButtons> {
     // while another page (Memory, say) covers this one, so the buttons would not come back.
     if (!_portal.isShowing) _portal.show();
     final route = ModalRoute.of(context);
-    return OverlayPortal(
-      controller: _portal,
-      overlayLocation: OverlayChildLocation.rootOverlay,
-      overlayChildBuilder: (context) {
-        Widget column = _StripColumn(children: widget.buttons);
-        final coming = route?.animation;
-        final covered = route?.secondaryAnimation;
-        if (route != null && coming != null && covered != null) {
-          column = AnimatedBuilder(
-            animation: Listenable.merge([coming, covered]),
-            builder: (context, child) {
-              // In with its own page, out as the next page comes over it.
-              final shown = (coming.value * (1 - covered.value)).clamp(
-                0.0,
-                1.0,
-              );
-              return IgnorePointer(
-                ignoring: shown < 0.5,
-                child: Opacity(
-                  opacity: Curves.easeOut.transform(shown),
-                  child: child,
-                ),
-              );
-            },
-            child: column,
+    return Semantics(
+      container: true,
+      child: OverlayPortal(
+        controller: _portal,
+        overlayLocation: OverlayChildLocation.rootOverlay,
+        overlayChildBuilder: (context) {
+          Widget column = _StripColumn(children: widget.buttons);
+          final coming = route?.animation;
+          final covered = route?.secondaryAnimation;
+          if (route != null && coming != null && covered != null) {
+            column = AnimatedBuilder(
+              animation: Listenable.merge([coming, covered]),
+              builder: (context, child) {
+                // In with its own page, out as the next page comes over it.
+                final shown = (coming.value * (1 - covered.value)).clamp(
+                  0.0,
+                  1.0,
+                );
+                return IgnorePointer(
+                  ignoring: shown < 0.5,
+                  child: Opacity(
+                    opacity: Curves.easeOut.transform(shown),
+                    child: child,
+                  ),
+                );
+              },
+              child: column,
+            );
+          }
+          return Positioned.fromRect(
+            rect: widget.rect,
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              child: column,
+            ),
           );
-        }
-        return Positioned.fromRect(rect: widget.rect, child: column);
-      },
-      child: page,
+        },
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          child: page,
+        ),
+      ),
     );
   }
 }

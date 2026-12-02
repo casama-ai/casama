@@ -156,4 +156,10 @@
     <string name="notif_open">Buka</string>
     <string name="notif_got_it">Mengerti</string>
     <string name="notif_remind_me">Ingatkan saya</string>
+    <string name="notif_browser_channel">Tugas browser</string>
+    <string name="notif_browser_using">{bot} sedang memakai browsermu</string>
+    <string name="notif_browser_using_site">{bot} sedang memakai browsermu · {site}</string>
+    <string name="notif_browser_paused_battery">Dijeda untuk menghemat baterai</string>
+    <string name="notif_browser_paused">Tugas browser dijeda</string>
+    <string name="notif_browser_carry_on">Buka Casama untuk melanjutkan.</string>
 </resources>

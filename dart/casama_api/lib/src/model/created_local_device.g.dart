@@ -489,10 +489,11 @@ const _$CreatedLocalDeviceSystemEnumEnumMap = {
 };
 
 const _$CreatedLocalDeviceBrowserModeEnumEnumMap = {
-  CreatedLocalDeviceBrowserModeEnum.ask: 'ask',
-  CreatedLocalDeviceBrowserModeEnum.computer: 'computer',
-  CreatedLocalDeviceBrowserModeEnum.device: 'device',
+  CreatedLocalDeviceBrowserModeEnum.auto: 'auto',
   CreatedLocalDeviceBrowserModeEnum.always: 'always',
+  CreatedLocalDeviceBrowserModeEnum.ask: 'ask',
+  CreatedLocalDeviceBrowserModeEnum.device: 'device',
+  CreatedLocalDeviceBrowserModeEnum.computer: 'computer',
 };
 
 const _$SiteKindEnumMap = {

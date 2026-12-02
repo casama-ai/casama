@@ -961,21 +961,19 @@ void main() {
     });
 
     testWidgets('Settings has no Computers row in teen mode', (tester) async {
-      // Advanced already open, so its rows are on screen.
-      SharedPreferences.setMockInitialValues({
-        'advanced.open': ['settings'],
-      });
+      SharedPreferences.setMockInitialValues({});
       await setSize(tester, const Size(430, 3200));
-      await tester.pumpWidget(harness(FakeBackend(), const SettingsScreen()));
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.byKey(const Key('settingsDevices')), 300, scrollable: find.byType(Scrollable).first);
+      await tester.pumpWidget(harness(FakeBackend(), const AdvancedSettingsScreen()));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('settingsComputers')), findsOneWidget);
+      expect(find.byKey(const Key('settingsSandboxProvider')), findsOneWidget);
+      expect(find.byKey(const Key('settingsDevices')), findsOneWidget);
 
-      final c = ProviderScope.containerOf(tester.element(find.byType(SettingsScreen)));
+      final c = ProviderScope.containerOf(tester.element(find.byType(AdvancedSettingsScreen)));
       c.read(ageBandProvider.notifier).setBand(AgeBand.teen16to17);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('settingsComputers')), findsNothing);
+      expect(find.byKey(const Key('settingsSandboxProvider')), findsNothing);
       expect(find.byKey(const Key('settingsDevices')), findsOneWidget);
     });
   });

@@ -13,6 +13,7 @@ import '../../../theme/app_tokens.dart';
 import '../../../ui/app_card.dart';
 import '../../app_lock/confirm_identity.dart';
 import '../chat_controller.dart';
+import 'chat_look.dart';
 
 /// The morning summary of a run that worked under a permission bundle
 /// (docs/OVERNIGHT-PERMISSIONS-PLAN.md §5.6): what it did on its own, and each
@@ -74,8 +75,9 @@ class _BundleSummaryCardState extends ConsumerState<BundleSummaryCard> {
     final muted = context.textTheme.bodySmall?.copyWith(
       color: scheme.onSurfaceVariant,
     );
-    return AppCard(
-      key: Key('bundleSummary-${e.runId}'),
+    return ChatLook.constrain(
+      AppCard(
+        key: Key('bundleSummary-${e.runId}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -159,6 +161,7 @@ class _BundleSummaryCardState extends ConsumerState<BundleSummaryCard> {
               ),
           ],
         ],
+      ),
       ),
     );
   }

@@ -31,6 +31,28 @@ abstract class _$UpdateRoutineRequestCWProxy {
 
   UpdateRoutineRequest usesComputer(bool? usesComputer);
 
+  UpdateRoutineRequest events(List<String>? events);
+
+  UpdateRoutineRequest calendar(CalendarTriggerConfig? calendar);
+
+  UpdateRoutineRequest message(MessageTriggerConfig? message);
+
+  UpdateRoutineRequest device(DeviceTriggerConfig? device);
+
+  UpdateRoutineRequest appEvent(AppEventTriggerConfig? appEvent);
+
+  UpdateRoutineRequest webhook(WebhookTriggerConfig? webhook);
+
+  UpdateRoutineRequest match(List<EventMatchRule>? match);
+
+  UpdateRoutineRequest conditionMd(String? conditionMd);
+
+  UpdateRoutineRequest cooldownSeconds(int? cooldownSeconds);
+
+  UpdateRoutineRequest debounceSeconds(int? debounceSeconds);
+
+  UpdateRoutineRequest ignoreSelf(bool? ignoreSelf);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateRoutineRequest(...).copyWith.fieldName(value)`.
@@ -52,6 +74,17 @@ abstract class _$UpdateRoutineRequestCWProxy {
     UpdateRoutineRequestBrowserEnum? browser,
     UpdateRoutineRequestComputerEnum? computer,
     bool? usesComputer,
+    List<String>? events,
+    CalendarTriggerConfig? calendar,
+    MessageTriggerConfig? message,
+    DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    List<EventMatchRule>? match,
+    String? conditionMd,
+    int? cooldownSeconds,
+    int? debounceSeconds,
+    bool? ignoreSelf,
   });
 }
 
@@ -104,6 +137,48 @@ class _$UpdateRoutineRequestCWProxyImpl
   UpdateRoutineRequest usesComputer(bool? usesComputer) =>
       call(usesComputer: usesComputer);
 
+  @override
+  UpdateRoutineRequest events(List<String>? events) => call(events: events);
+
+  @override
+  UpdateRoutineRequest calendar(CalendarTriggerConfig? calendar) =>
+      call(calendar: calendar);
+
+  @override
+  UpdateRoutineRequest message(MessageTriggerConfig? message) =>
+      call(message: message);
+
+  @override
+  UpdateRoutineRequest device(DeviceTriggerConfig? device) =>
+      call(device: device);
+
+  @override
+  UpdateRoutineRequest appEvent(AppEventTriggerConfig? appEvent) =>
+      call(appEvent: appEvent);
+
+  @override
+  UpdateRoutineRequest webhook(WebhookTriggerConfig? webhook) =>
+      call(webhook: webhook);
+
+  @override
+  UpdateRoutineRequest match(List<EventMatchRule>? match) => call(match: match);
+
+  @override
+  UpdateRoutineRequest conditionMd(String? conditionMd) =>
+      call(conditionMd: conditionMd);
+
+  @override
+  UpdateRoutineRequest cooldownSeconds(int? cooldownSeconds) =>
+      call(cooldownSeconds: cooldownSeconds);
+
+  @override
+  UpdateRoutineRequest debounceSeconds(int? debounceSeconds) =>
+      call(debounceSeconds: debounceSeconds);
+
+  @override
+  UpdateRoutineRequest ignoreSelf(bool? ignoreSelf) =>
+      call(ignoreSelf: ignoreSelf);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateRoutineRequest(...).copyWith.fieldName(value)`.
@@ -126,6 +201,17 @@ class _$UpdateRoutineRequestCWProxyImpl
     Object? browser = const $CopyWithPlaceholder(),
     Object? computer = const $CopyWithPlaceholder(),
     Object? usesComputer = const $CopyWithPlaceholder(),
+    Object? events = const $CopyWithPlaceholder(),
+    Object? calendar = const $CopyWithPlaceholder(),
+    Object? message = const $CopyWithPlaceholder(),
+    Object? device = const $CopyWithPlaceholder(),
+    Object? appEvent = const $CopyWithPlaceholder(),
+    Object? webhook = const $CopyWithPlaceholder(),
+    Object? match = const $CopyWithPlaceholder(),
+    Object? conditionMd = const $CopyWithPlaceholder(),
+    Object? cooldownSeconds = const $CopyWithPlaceholder(),
+    Object? debounceSeconds = const $CopyWithPlaceholder(),
+    Object? ignoreSelf = const $CopyWithPlaceholder(),
   }) {
     return UpdateRoutineRequest(
       name: name == const $CopyWithPlaceholder()
@@ -176,6 +262,50 @@ class _$UpdateRoutineRequestCWProxyImpl
           ? _value.usesComputer
           // ignore: cast_nullable_to_non_nullable
           : usesComputer as bool?,
+      events: events == const $CopyWithPlaceholder()
+          ? _value.events
+          // ignore: cast_nullable_to_non_nullable
+          : events as List<String>?,
+      calendar: calendar == const $CopyWithPlaceholder()
+          ? _value.calendar
+          // ignore: cast_nullable_to_non_nullable
+          : calendar as CalendarTriggerConfig?,
+      message: message == const $CopyWithPlaceholder()
+          ? _value.message
+          // ignore: cast_nullable_to_non_nullable
+          : message as MessageTriggerConfig?,
+      device: device == const $CopyWithPlaceholder()
+          ? _value.device
+          // ignore: cast_nullable_to_non_nullable
+          : device as DeviceTriggerConfig?,
+      appEvent: appEvent == const $CopyWithPlaceholder()
+          ? _value.appEvent
+          // ignore: cast_nullable_to_non_nullable
+          : appEvent as AppEventTriggerConfig?,
+      webhook: webhook == const $CopyWithPlaceholder()
+          ? _value.webhook
+          // ignore: cast_nullable_to_non_nullable
+          : webhook as WebhookTriggerConfig?,
+      match: match == const $CopyWithPlaceholder()
+          ? _value.match
+          // ignore: cast_nullable_to_non_nullable
+          : match as List<EventMatchRule>?,
+      conditionMd: conditionMd == const $CopyWithPlaceholder()
+          ? _value.conditionMd
+          // ignore: cast_nullable_to_non_nullable
+          : conditionMd as String?,
+      cooldownSeconds: cooldownSeconds == const $CopyWithPlaceholder()
+          ? _value.cooldownSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : cooldownSeconds as int?,
+      debounceSeconds: debounceSeconds == const $CopyWithPlaceholder()
+          ? _value.debounceSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : debounceSeconds as int?,
+      ignoreSelf: ignoreSelf == const $CopyWithPlaceholder()
+          ? _value.ignoreSelf
+          // ignore: cast_nullable_to_non_nullable
+          : ignoreSelf as bool?,
     );
   }
 }
@@ -224,6 +354,56 @@ UpdateRoutineRequest _$UpdateRoutineRequestFromJson(
             $enumDecodeNullable(_$UpdateRoutineRequestComputerEnumEnumMap, v),
       ),
       usesComputer: $checkedConvert('uses_computer', (v) => v as bool?),
+      events: $checkedConvert(
+        'events',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+      ),
+      calendar: $checkedConvert(
+        'calendar',
+        (v) => v == null
+            ? null
+            : CalendarTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      message: $checkedConvert(
+        'message',
+        (v) => v == null
+            ? null
+            : MessageTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      device: $checkedConvert(
+        'device',
+        (v) => v == null
+            ? null
+            : DeviceTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      appEvent: $checkedConvert(
+        'app_event',
+        (v) => v == null
+            ? null
+            : AppEventTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      webhook: $checkedConvert(
+        'webhook',
+        (v) => v == null
+            ? null
+            : WebhookTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      match: $checkedConvert(
+        'match',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => EventMatchRule.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      conditionMd: $checkedConvert('condition_md', (v) => v as String?),
+      cooldownSeconds: $checkedConvert(
+        'cooldown_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      debounceSeconds: $checkedConvert(
+        'debounce_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      ignoreSelf: $checkedConvert('ignore_self', (v) => v as bool?),
     );
     return val;
   },
@@ -233,6 +413,11 @@ UpdateRoutineRequest _$UpdateRoutineRequestFromJson(
     'endsAt': 'ends_at',
     'maxRuns': 'max_runs',
     'usesComputer': 'uses_computer',
+    'appEvent': 'app_event',
+    'conditionMd': 'condition_md',
+    'cooldownSeconds': 'cooldown_seconds',
+    'debounceSeconds': 'debounce_seconds',
+    'ignoreSelf': 'ignore_self',
   },
 );
 
@@ -251,6 +436,17 @@ Map<String, dynamic> _$UpdateRoutineRequestToJson(
   'browser': ?_$UpdateRoutineRequestBrowserEnumEnumMap[instance.browser],
   'computer': ?_$UpdateRoutineRequestComputerEnumEnumMap[instance.computer],
   'uses_computer': ?instance.usesComputer,
+  'events': ?instance.events,
+  'calendar': ?instance.calendar?.toJson(),
+  'message': ?instance.message?.toJson(),
+  'device': ?instance.device?.toJson(),
+  'app_event': ?instance.appEvent?.toJson(),
+  'webhook': ?instance.webhook?.toJson(),
+  'match': ?instance.match?.map((e) => e.toJson()).toList(),
+  'condition_md': ?instance.conditionMd,
+  'cooldown_seconds': ?instance.cooldownSeconds,
+  'debounce_seconds': ?instance.debounceSeconds,
+  'ignore_self': ?instance.ignoreSelf,
 };
 
 const _$UpdateRoutineRequestBrowserEnumEnumMap = {

@@ -1,6 +1,11 @@
 import 'package:casama_api/src/model/about_you.dart';
+import 'package:casama_api/src/model/abuse_cluster.dart';
+import 'package:casama_api/src/model/abuse_cluster_action_request.dart';
+import 'package:casama_api/src/model/abuse_cluster_list.dart';
 import 'package:casama_api/src/model/abuse_event.dart';
 import 'package:casama_api/src/model/abuse_event_list.dart';
+import 'package:casama_api/src/model/abuse_override.dart';
+import 'package:casama_api/src/model/abuse_override_list.dart';
 import 'package:casama_api/src/model/accept_bot_link_request.dart';
 import 'package:casama_api/src/model/accept_skill_proposal_request.dart';
 import 'package:casama_api/src/model/accept_suggestion_request.dart';
@@ -119,11 +124,13 @@ import 'package:casama_api/src/model/announce_inactivity_result.dart';
 import 'package:casama_api/src/model/announcement.dart';
 import 'package:casama_api/src/model/answer_browser_choice_request.dart';
 import 'package:casama_api/src/model/answer_mcp_question_body.dart';
+import 'package:casama_api/src/model/anti_abuse_settings.dart';
 import 'package:casama_api/src/model/app_browser_numbers.dart';
 import 'package:casama_api/src/model/app_browser_settings.dart';
 import 'package:casama_api/src/model/app_browser_settings_reasons.dart';
 import 'package:casama_api/src/model/app_browser_state.dart';
 import 'package:casama_api/src/model/app_catalog.dart';
+import 'package:casama_api/src/model/app_event_trigger_config.dart';
 import 'package:casama_api/src/model/app_mention_ref.dart';
 import 'package:casama_api/src/model/apple_sign_in_token_request.dart';
 import 'package:casama_api/src/model/apple_sign_in_token_result.dart';
@@ -145,6 +152,10 @@ import 'package:casama_api/src/model/ask_device_permission_request.dart';
 import 'package:casama_api/src/model/ask_device_permission_result.dart';
 import 'package:casama_api/src/model/attach_integration_request.dart';
 import 'package:casama_api/src/model/attribution_status.dart';
+import 'package:casama_api/src/model/available_app_trigger.dart';
+import 'package:casama_api/src/model/available_app_trigger_accounts_inner.dart';
+import 'package:casama_api/src/model/available_app_trigger_config_fields_inner.dart';
+import 'package:casama_api/src/model/available_app_trigger_list.dart';
 import 'package:casama_api/src/model/billing_settings.dart';
 import 'package:casama_api/src/model/billing_summary.dart';
 import 'package:casama_api/src/model/billing_summary_comp.dart';
@@ -291,6 +302,7 @@ import 'package:casama_api/src/model/computer_history.dart';
 import 'package:casama_api/src/model/computer_history_entry.dart';
 import 'package:casama_api/src/model/computer_in_use_by.dart';
 import 'package:casama_api/src/model/computer_list.dart';
+import 'package:casama_api/src/model/computer_meter.dart';
 import 'package:casama_api/src/model/computer_operation.dart';
 import 'package:casama_api/src/model/computer_process.dart';
 import 'package:casama_api/src/model/computer_process_list.dart';
@@ -317,6 +329,7 @@ import 'package:casama_api/src/model/conversation.dart';
 import 'package:casama_api/src/model/conversation_list.dart';
 import 'package:casama_api/src/model/conversation_outcome.dart';
 import 'package:casama_api/src/model/conversation_thread.dart';
+import 'package:casama_api/src/model/create_abuse_override_request.dart';
 import 'package:casama_api/src/model/create_action_rule_request.dart';
 import 'package:casama_api/src/model/create_admin_discount_request.dart';
 import 'package:casama_api/src/model/create_admin_partner_code_request.dart';
@@ -463,6 +476,7 @@ import 'package:casama_api/src/model/email_copy_settings.dart';
 import 'package:casama_api/src/model/email_preferences.dart';
 import 'package:casama_api/src/model/encryption_status.dart';
 import 'package:casama_api/src/model/ended_rule_bundle.dart';
+import 'package:casama_api/src/model/event_match_rule.dart';
 import 'package:casama_api/src/model/export_pack_request.dart';
 import 'package:casama_api/src/model/export_pack_request_look.dart';
 import 'package:casama_api/src/model/fare_watch.dart';
@@ -548,6 +562,7 @@ import 'package:casama_api/src/model/glance_task.dart';
 import 'package:casama_api/src/model/glance_tasks.dart';
 import 'package:casama_api/src/model/glance_tasks_counts.dart';
 import 'package:casama_api/src/model/grant_comp_request.dart';
+import 'package:casama_api/src/model/grant_org_free_credits200_response.dart';
 import 'package:casama_api/src/model/group_chat_list.dart';
 import 'package:casama_api/src/model/health.dart';
 import 'package:casama_api/src/model/health_pool.dart';
@@ -878,7 +893,10 @@ import 'package:casama_api/src/model/review_report_request.dart';
 import 'package:casama_api/src/model/revoked_key.dart';
 import 'package:casama_api/src/model/revoked_link_key.dart';
 import 'package:casama_api/src/model/revoked_mcp_connection.dart';
+import 'package:casama_api/src/model/rotate_webhook_secret_response.dart';
 import 'package:casama_api/src/model/routine.dart';
+import 'package:casama_api/src/model/routine_delivery.dart';
+import 'package:casama_api/src/model/routine_delivery_list.dart';
 import 'package:casama_api/src/model/routine_idea.dart';
 import 'package:casama_api/src/model/routine_idea_list.dart';
 import 'package:casama_api/src/model/routine_list.dart';
@@ -1027,6 +1045,7 @@ import 'package:casama_api/src/model/start_welcome_request.dart';
 import 'package:casama_api/src/model/stopped_process.dart';
 import 'package:casama_api/src/model/storage_category.dart';
 import 'package:casama_api/src/model/store_subscription_notice.dart';
+import 'package:casama_api/src/model/stream_meter.dart';
 import 'package:casama_api/src/model/stream_session.dart';
 import 'package:casama_api/src/model/stream_session_request.dart';
 import 'package:casama_api/src/model/submit_testimonial_request.dart';
@@ -1087,6 +1106,8 @@ import 'package:casama_api/src/model/template_routines_inner.dart';
 import 'package:casama_api/src/model/template_season.dart';
 import 'package:casama_api/src/model/test_credential_request.dart';
 import 'package:casama_api/src/model/test_own_coding_agent_request.dart';
+import 'package:casama_api/src/model/test_routine_trigger_request.dart';
+import 'package:casama_api/src/model/test_routine_trigger_response.dart';
 import 'package:casama_api/src/model/testimonial_ask.dart';
 import 'package:casama_api/src/model/text_starter.dart';
 import 'package:casama_api/src/model/tool_completed_event.dart';
@@ -1107,6 +1128,7 @@ import 'package:casama_api/src/model/ui_action_part.dart';
 import 'package:casama_api/src/model/ui_shown_event.dart';
 import 'package:casama_api/src/model/ui_shown_event_payload.dart';
 import 'package:casama_api/src/model/update_about_you_request.dart';
+import 'package:casama_api/src/model/update_admin_abuse_settings_request.dart';
 import 'package:casama_api/src/model/update_admin_discount_request.dart';
 import 'package:casama_api/src/model/update_admin_partner_code_request.dart';
 import 'package:casama_api/src/model/update_admin_partner_commission_request.dart';
@@ -1221,6 +1243,7 @@ import 'package:casama_api/src/model/watch_self_update.dart';
 import 'package:casama_api/src/model/watch_signed_out.dart';
 import 'package:casama_api/src/model/watcher.dart';
 import 'package:casama_api/src/model/watcher_list.dart';
+import 'package:casama_api/src/model/webhook_trigger_config.dart';
 import 'package:casama_api/src/model/welcome_chat.dart';
 import 'package:casama_api/src/model/widget_key.dart';
 import 'package:casama_api/src/model/widget_key_create.dart';
@@ -1259,10 +1282,20 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (value is double ? value : double.parse('$value')) as ReturnType;
         case 'AboutYou':
           return AboutYou.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseCluster':
+          return AbuseCluster.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseClusterActionRequest':
+          return AbuseClusterActionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseClusterList':
+          return AbuseClusterList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseEvent':
           return AbuseEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseEventList':
           return AbuseEventList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseOverride':
+          return AbuseOverride.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseOverrideList':
+          return AbuseOverrideList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AcceptBotLinkRequest':
           return AcceptBotLinkRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AcceptSkillProposalRequest':
@@ -1505,6 +1538,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AnswerBrowserChoiceRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AnswerMcpQuestionBody':
           return AnswerMcpQuestionBody.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AntiAbuseSettings':
+          return AntiAbuseSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppBrowserNumbers':
           return AppBrowserNumbers.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppBrowserSettings':
@@ -1515,6 +1550,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AppBrowserState.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppCatalog':
           return AppCatalog.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppEventTriggerConfig':
+          return AppEventTriggerConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppMentionRef':
           return AppMentionRef.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppleSignInTokenRequest':
@@ -1563,6 +1600,14 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'Autonomy':
           
           
+        case 'AvailableAppTrigger':
+          return AvailableAppTrigger.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AvailableAppTriggerAccountsInner':
+          return AvailableAppTriggerAccountsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AvailableAppTriggerConfigFieldsInner':
+          return AvailableAppTriggerConfigFieldsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AvailableAppTriggerList':
+          return AvailableAppTriggerList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BillingSettings':
           return BillingSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BillingSource':
@@ -1867,6 +1912,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ComputerInUseBy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ComputerList':
           return ComputerList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ComputerMeter':
+          return ComputerMeter.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ComputerOperation':
           return ComputerOperation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ComputerProcess':
@@ -1931,6 +1978,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'CostSource':
           
           
+        case 'CreateAbuseOverrideRequest':
+          return CreateAbuseOverrideRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreateActionRuleRequest':
           return CreateActionRuleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreateAdminDiscountRequest':
@@ -2235,6 +2284,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return EncryptionStatus.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EndedRuleBundle':
           return EndedRuleBundle.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EventMatchRule':
+          return EventMatchRule.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ExportPackRequest':
           return ExportPackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ExportPackRequestLook':
@@ -2423,6 +2474,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GlanceTasksCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GrantCompRequest':
           return GrantCompRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GrantOrgFreeCredits200Response':
+          return GrantOrgFreeCredits200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GroupChatList':
           return GroupChatList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Health':
@@ -3146,8 +3199,17 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'Risk':
           
           
+        case 'RotateWebhookSecretResponse':
+          return RotateWebhookSecretResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Routine':
           return Routine.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RoutineDelivery':
+          return RoutineDelivery.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RoutineDeliveryList':
+          return RoutineDeliveryList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RoutineDeliveryStatus':
+          
+          
         case 'RoutineIdea':
           return RoutineIdea.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RoutineIdeaList':
@@ -3459,6 +3521,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return StorageCategory.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StoreSubscriptionNotice':
           return StoreSubscriptionNotice.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StreamMeter':
+          return StreamMeter.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StreamMode':
           
           
@@ -3594,6 +3658,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TestCredentialRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TestOwnCodingAgentRequest':
           return TestOwnCodingAgentRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TestRoutineTriggerRequest':
+          return TestRoutineTriggerRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TestRoutineTriggerResponse':
+          return TestRoutineTriggerResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TestimonialAsk':
           return TestimonialAsk.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TestimonialPlace':
@@ -3643,6 +3711,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return UiShownEventPayload.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateAboutYouRequest':
           return UpdateAboutYouRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UpdateAdminAbuseSettingsRequest':
+          return UpdateAdminAbuseSettingsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateAdminDiscountRequest':
           return UpdateAdminDiscountRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateAdminPartnerCodeRequest':
@@ -3892,6 +3962,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Watcher.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WatcherList':
           return WatcherList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WebhookProvider':
+          
+          
+        case 'WebhookTriggerConfig':
+          return WebhookTriggerConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WelcomeChat':
           return WelcomeChat.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WidgetKey':

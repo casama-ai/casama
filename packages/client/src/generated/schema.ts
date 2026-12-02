@@ -2437,6 +2437,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/routines/{id}/claim-webhook-secret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reveal a bot-created webhook routine's signing secret once (creator-only, 15-min TTL) */
+        post: operations["claimRoutineWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/integrations": {
         parameters: {
             query?: never;
@@ -2531,7 +2548,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Custom webhook for a routine (X-Casama-Signature: sha256=HMAC-SHA256 of the body) */
+        /** Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer) */
         post: operations["customWebhook"];
         delete?: never;
         options?: never;
@@ -2657,6 +2674,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/apps/triggers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List available app_event triggers for connected Composio apps in a workspace (optionally scoped to a bot) */
+        get: operations["listAppTriggers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/approvals": {
         parameters: {
             query?: never;
@@ -2665,6 +2699,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listApprovals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/routines/{id}/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent event deliveries for an event-triggered routine (matched, filtered, skipped, errors) */
+        get: operations["listRoutineDeliveries"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2716,6 +2767,40 @@ export interface paths {
         get: operations["listTemplates"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/routines/{id}/rotate-webhook-secret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate a webhook or GitHub routine's signing secret (returned once) */
+        post: operations["rotateRoutineWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hooks/routine/{routine_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer) */
+        post: operations["routineWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2784,6 +2869,23 @@ export interface paths {
         put?: never;
         /** List tools to prove the connection works (refreshes the tool cache) */
         post: operations["testIntegration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/routines/{id}/test-trigger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test an event routine's filters and semantic gate (dry-run by default) or fire a live test run */
+        post: operations["testRoutineTrigger"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3200,6 +3302,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/abuse/clusters/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Allow, hold free credits, or suspend all free workspaces in a cluster (owner only) */
+        post: operations["adminAbuseClusterAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/abuse/clusters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detected multi-account abuse clusters (owner only) */
+        get: operations["adminAbuseClusters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/abuse": {
         parameters: {
             query?: never;
@@ -3215,6 +3351,42 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/abuse/overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List anti-abuse domain and user overrides (owner only) */
+        get: operations["adminAbuseOverrides"];
+        put?: never;
+        /** Add or update an anti-abuse domain or user override (owner only) */
+        post: operations["createAdminAbuseOverride"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/abuse/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current anti-abuse policy settings (owner only) */
+        get: operations["adminAbuseSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update anti-abuse policy settings (owner only) */
+        patch: operations["updateAdminAbuseSettings"];
         trace?: never;
     };
     "/v1/admin/agent/requests/{id}": {
@@ -3841,6 +4013,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/abuse/overrides/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove an anti-abuse override (owner only) */
+        delete: operations["deleteAdminAbuseOverride"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/agent/requests/{id}/deny": {
         parameters: {
             query?: never;
@@ -3869,6 +4058,23 @@ export interface paths {
         put?: never;
         /** End an agent's grant now: the owner's Stop or the agent's own done (owner only) */
         post: operations["endAdminAgentRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/orgs/{id}/grant-free-credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Override anti-abuse and grant this month's free credits to a workspace (owner only) */
+        post: operations["grantOrgFreeCredits"];
         delete?: never;
         options?: never;
         head?: never;
@@ -12633,6 +12839,8 @@ export interface components {
         StartWelcomeRequest: {
             first_name?: string;
             bot_name?: string;
+            install_id?: string;
+            device_claim_id?: string;
         };
         SwitchBranchResponse: {
             /** Format: uuid */
@@ -12791,6 +12999,22 @@ export interface components {
                 /** Format: uuid */
                 conversation_id: string | null;
             } | null;
+            /** @description Live compute metering inputs while running (running_since, usd_per_hour, today_usd, byo, provider); null when asleep or personal. */
+            meter?: {
+                /**
+                 * Format: date-time
+                 * @description When the current live compute interval started (UTC ISO).
+                 */
+                running_since: string;
+                /** @description Effective hourly rate in USD; 0 for BYO workspace credentials, local, or free providers. */
+                usd_per_hour: number;
+                /** @description Already-flushed computer_seconds cost for this computer today (UTC). */
+                today_usd: number;
+                /** @description True when the workspace supplies its own provider credentials ($0 billed by Casama). */
+                byo: boolean;
+                /** @description Sandbox provider id (e.g. instabox, e2b, daytona, docker). */
+                provider: string;
+            } | null;
         };
         /** @enum {string} */
         ComputerState: "provisioning" | "starting" | "running" | "idle" | "sleeping" | "stopped" | "error";
@@ -12919,6 +13143,7 @@ export interface components {
             ice_transport_policy: "all" | "relay";
             /** @description Fallback: poll about once a second */
             screenshot_url: string;
+            meter?: components["schemas"]["StreamMeter"];
         };
         /** @enum {string} */
         StreamMode: "view" | "control";
@@ -12926,6 +13151,21 @@ export interface components {
             urls: string[];
             username?: string;
             credential?: string;
+        };
+        StreamMeter: {
+            /**
+             * Format: date-time
+             * @description When the current live compute interval started (UTC ISO).
+             */
+            running_since: string;
+            /** @description Effective hourly rate in USD; 0 for BYO workspace credentials, local, or free providers. */
+            usd_per_hour: number;
+            /** @description Already-flushed computer_seconds cost for this computer today (UTC). */
+            today_usd: number;
+            /** @description True when the workspace supplies its own provider credentials ($0 billed by Casama). */
+            byo: boolean;
+            /** @description Sandbox provider id (e.g. instabox, e2b, daytona, docker). */
+            provider: string;
         };
         StreamSessionRequest: {
             mode?: components["schemas"]["StreamMode"];
@@ -13332,6 +13572,17 @@ export interface components {
             tool_allowlist?: string[];
             account_ids?: string[] | null;
         };
+        RotateWebhookSecretResponse: {
+            webhook_url: string;
+            /** @description Shown once; store securely */
+            webhook_secret: string;
+            provider: components["schemas"]["WebhookProvider"];
+        };
+        /**
+         * @description Signing/auth scheme for webhook routines: standard (Standard Webhooks), github, linear, sentry, stripe, custom (X-Casama-Signature), or bearer
+         * @enum {string}
+         */
+        WebhookProvider: "standard" | "github" | "linear" | "sentry" | "stripe" | "custom" | "bearer";
         Integration: {
             /** Format: uuid */
             id: string;
@@ -13418,10 +13669,10 @@ export interface components {
             webhook_secret?: string;
         };
         /**
-         * @description schedule repeats on a cron; once runs a single time at run_at
+         * @description schedule repeats on a cron; once runs a single time at run_at; app_event, github, webhook, calendar_event, message and device run on events
          * @enum {string}
          */
-        RoutineTrigger: "schedule" | "once" | "github" | "webhook" | "calendar_event" | "message" | "device";
+        RoutineTrigger: "schedule" | "once" | "app_event" | "github" | "webhook" | "calendar_event" | "message" | "device";
         CalendarTriggerConfig: {
             /**
              * Format: uuid
@@ -13472,6 +13723,36 @@ export interface components {
             /** @description file_added and download_done: a file name pattern like *.pdf */
             pattern?: string;
         } | null;
+        AppEventTriggerConfig: {
+            /**
+             * Format: uuid
+             * @description Connected Composio integration id
+             */
+            integration_id: string;
+            /**
+             * Format: uuid
+             * @description Optional integration_accounts.id when multiple accounts are connected
+             */
+            account_id?: string | null;
+            /** @description Composio toolkit slug (e.g. github, slack, gmail) */
+            toolkit: string;
+            /** @description Composio trigger slug (e.g. GITHUB_PULL_REQUEST_EVENT) */
+            trigger_slug: string;
+            trigger_config?: {
+                [key: string]: unknown;
+            };
+        } | null;
+        WebhookTriggerConfig: {
+            provider?: components["schemas"]["WebhookProvider"];
+            events?: string[];
+        } | null;
+        EventMatchRule: {
+            /** @description Dot-path into the event payload (e.g. action, repository.full_name) */
+            path: string;
+            /** @enum {string} */
+            op: "eq" | "neq" | "contains" | "not_contains" | "in" | "exists" | "gt" | "lt";
+            value?: string | number | boolean | string[];
+        };
         Routine: {
             /** Format: uuid */
             id: string;
@@ -13485,6 +13766,20 @@ export interface components {
             calendar?: components["schemas"]["CalendarTriggerConfig"];
             message?: components["schemas"]["MessageTriggerConfig"];
             device?: components["schemas"]["DeviceTriggerConfig"];
+            app_event?: components["schemas"]["AppEventTriggerConfig"];
+            webhook?: components["schemas"]["WebhookTriggerConfig"];
+            match?: components["schemas"]["EventMatchRule"][];
+            /** @description Optional natural-language filter evaluated by the Decision Model before waking the bot */
+            condition_md?: string | null;
+            cooldown_seconds?: number;
+            debounce_seconds?: number;
+            ignore_self?: boolean;
+            /**
+             * @description Subscription health for app_event routines
+             * @enum {string|null}
+             */
+            trigger_status?: "pending" | "active" | "error" | "removing" | null;
+            trigger_error?: string | null;
             notify: boolean;
             enabled: boolean;
             /** Format: date-time */
@@ -13540,6 +13835,15 @@ export interface components {
             calendar?: components["schemas"]["CalendarTriggerConfig"] & unknown;
             message?: components["schemas"]["MessageTriggerConfig"] & unknown;
             device?: components["schemas"]["DeviceTriggerConfig"] & unknown;
+            app_event?: components["schemas"]["AppEventTriggerConfig"] & unknown;
+            webhook?: components["schemas"]["WebhookTriggerConfig"] & unknown;
+            /** @description Deterministic JSON-path payload filters (AND-combined; zero LLM tokens) */
+            match?: components["schemas"]["EventMatchRule"][];
+            /** @description Optional natural-language filter evaluated by the Decision Model (event_gate) */
+            condition_md?: string;
+            cooldown_seconds?: number;
+            debounce_seconds?: number;
+            ignore_self?: boolean;
             /**
              * Format: date-time
              * @description Repeating and event routines: switch off for good at this time
@@ -13762,12 +14066,58 @@ export interface components {
             /** @description Stored in Vault; never returned, logged or shown to the bot */
             value: string;
         };
+        AvailableAppTriggerList: {
+            items: components["schemas"]["AvailableAppTrigger"][];
+        };
+        AvailableAppTrigger: {
+            /** Format: uuid */
+            integration_id: string;
+            toolkit: string;
+            app_id: string | null;
+            app_name: string;
+            slug: string;
+            label: string;
+            description: string;
+            default_uses_computer: boolean;
+            config_fields?: {
+                name: string;
+                label: string;
+                required: boolean;
+                placeholder?: string;
+            }[];
+            accounts?: {
+                /** Format: uuid */
+                id: string;
+                label: string | null;
+                account_identifier: string | null;
+                is_default: boolean;
+            }[];
+        };
         ApprovalList: {
             items: components["schemas"]["Approval"][];
         };
         IntegrationList: {
             items: components["schemas"]["Integration"][];
         };
+        RoutineDeliveryList: {
+            items: components["schemas"]["RoutineDelivery"][];
+        };
+        RoutineDelivery: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            routine_id: string;
+            trigger_type: string;
+            event_name: string | null;
+            status: components["schemas"]["RoutineDeliveryStatus"];
+            reason: string | null;
+            /** Format: uuid */
+            run_id: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        /** @enum {string} */
+        RoutineDeliveryStatus: "started" | "batched" | "filtered" | "gate_skipped" | "deduped" | "cooldown" | "rate_limited" | "loop_paused" | "daily_cap" | "bad_signature" | "error" | "dry_run_match" | "dry_run_skip";
         RoutineList: {
             items: components["schemas"]["Routine"][];
         };
@@ -13872,6 +14222,23 @@ export interface components {
             tools: string[];
             error?: string;
         };
+        TestRoutineTriggerResponse: {
+            would_fire: boolean;
+            status: components["schemas"]["RoutineDeliveryStatus"];
+            reason?: string | null;
+            gate_score?: number | null;
+            event_preview?: string | null;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        TestRoutineTriggerRequest: {
+            /** @description Default true: test filters & gate without spending a run */
+            dry_run?: boolean;
+            event_name?: string;
+            payload?: {
+                [key: string]: unknown;
+            };
+        };
         UpdateRoutineRequest: {
             name?: string;
             instructions?: string;
@@ -13904,6 +14271,17 @@ export interface components {
             computer?: "bot_computer" | "my_computer";
             /** @description Whether its runs may use a computer at all (D-627). Off: no files, shell or computer browser, and no computer is started. Defaults to off for briefs and check-ins, on otherwise */
             uses_computer?: boolean;
+            events?: string[] | null;
+            calendar?: components["schemas"]["CalendarTriggerConfig"];
+            message?: components["schemas"]["MessageTriggerConfig"];
+            device?: components["schemas"]["DeviceTriggerConfig"];
+            app_event?: components["schemas"]["AppEventTriggerConfig"];
+            webhook?: components["schemas"]["WebhookTriggerConfig"];
+            match?: components["schemas"]["EventMatchRule"][] | null;
+            condition_md?: string | null;
+            cooldown_seconds?: number | null;
+            debounce_seconds?: number | null;
+            ignore_self?: boolean | null;
         };
         UpdateTaskRequest: {
             title?: string;
@@ -14193,10 +14571,10 @@ export interface components {
             /** @description In-app browser: every bot the person can chat with may use it; false limits it to allowed_bot_ids */
             all_bots?: boolean;
             /**
-             * @description In-app browser: "ask" (choice card when it helps), "computer" (always the bot's computer), "device" (prefer this device for sign-ins and blocked sites), "always" (every page in this device's browser while the person has the chat open there)
+             * @description In-app browser: "auto" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), "always" (every page in this device's browser while the person has the chat open there), "ask" (choice card when it helps), "device" (legacy alias for "auto"), "computer" (always the bot's computer)
              * @enum {string}
              */
-            browser_mode?: "ask" | "computer" | "device" | "always";
+            browser_mode?: "auto" | "always" | "ask" | "device" | "computer";
             /** @description Browser: sites bots may act on without asking (D-323 C6) */
             allowed_sites?: string[];
             /** @description Browser: sites bots may never act on */
@@ -14337,7 +14715,7 @@ export interface components {
             allowed_bot_ids?: string[];
             all_bots?: boolean;
             /** @enum {string} */
-            browser_mode?: "ask" | "computer" | "device" | "always";
+            browser_mode?: "auto" | "always" | "ask" | "device" | "computer";
             allowed_sites?: string[];
             blocked_sites?: string[];
             never_ask_sites?: string[];
@@ -14363,6 +14741,27 @@ export interface components {
             /** @enum {string} */
             scope?: "full" | "read";
         };
+        AbuseCluster: {
+            /** Format: uuid */
+            id: string;
+            signal_kind: string;
+            label: string | null;
+            account_count: number;
+            free_spend_usd: number;
+            referral_usd: number;
+            /** @enum {string} */
+            status: "open" | "allowed" | "held" | "suspended";
+            created_at: string;
+            updated_at: string;
+        };
+        AbuseClusterActionRequest: {
+            /** @enum {string} */
+            action: "allow" | "hold_free" | "suspend";
+            note?: string;
+        };
+        AbuseClusterList: {
+            items: components["schemas"]["AbuseCluster"][];
+        };
         AbuseEventList: {
             items: components["schemas"]["AbuseEvent"][];
         };
@@ -14380,6 +14779,41 @@ export interface components {
                 [key: string]: unknown;
             };
             created_at: string;
+        };
+        AbuseOverrideList: {
+            items: components["schemas"]["AbuseOverride"][];
+        };
+        AbuseOverride: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "allow_domain" | "allow_user" | "block_domain" | "hold_user_free";
+            target: string;
+            cap: number | null;
+            note: string | null;
+            created_at: string;
+        };
+        AntiAbuseSettings: {
+            /** @enum {string} */
+            disposable_signup: "off" | "enforce";
+            /** @enum {string} */
+            inbox_dedupe: "off" | "shadow" | "enforce";
+            /** @enum {string} */
+            oauth_sub_dedupe: "off" | "shadow" | "enforce";
+            /** @enum {string} */
+            custom_domain_mode: "off" | "shadow" | "enforce";
+            custom_domain_free_cap: number;
+            /** @enum {string} */
+            alias_domain_mode: "off" | "shadow" | "enforce";
+            /** @enum {string} */
+            device_dedupe_mode: "off" | "shadow" | "enforce";
+            device_free_cap: number;
+            /** @enum {string} */
+            ip_velocity_mode: "off" | "shadow" | "enforce";
+            ip_24h_free_cap: number;
+            subnet_24h_free_cap: number;
+            /** @enum {string} */
+            referral_guard_mode: "off" | "shadow" | "enforce";
         };
         AdminAgentRequest: {
             /** Format: uuid */
@@ -14705,6 +15139,11 @@ export interface components {
                     quick_above: number;
                 };
                 watcher_gate: {
+                    /** @enum {string} */
+                    mode: "off" | "shadow" | "on";
+                    skip_below: number;
+                };
+                event_gate?: {
                     /** @enum {string} */
                     mode: "off" | "shadow" | "on";
                     skip_below: number;
@@ -15209,6 +15648,13 @@ export interface components {
             reason: string;
             minutes?: number;
         };
+        CreateAbuseOverrideRequest: {
+            /** @enum {string} */
+            kind: "allow_domain" | "allow_user" | "block_domain" | "hold_user_free";
+            target: string;
+            cap?: number | null;
+            note?: string;
+        };
         ReportedCreationList: {
             items: components["schemas"]["ReportedCreation"][];
         };
@@ -15502,6 +15948,10 @@ export interface components {
             casama_models?: "on" | "off";
             /** @description Optional note from the instance owner when Casama's models are turned off (§3.3) */
             casama_models_note?: string | null;
+            /** @description True when free monthly credits were withheld on this Free workspace (MULTI-ACCOUNT-ABUSE-PLAN) */
+            free_credits_withheld?: boolean;
+            /** @description Plain-language explanation shown when free credits were withheld on this workspace */
+            free_credits_note?: string | null;
             subscriptions: components["schemas"]["Subscription"][];
             providers: components["schemas"]["BillingSource"][];
         };
@@ -29837,6 +30287,55 @@ export interface operations {
             };
         };
     };
+    claimRoutineWebhookSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Claimed secret */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RotateWebhookSecretResponse"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listIntegrations: {
         parameters: {
             query: {
@@ -30458,6 +30957,8 @@ export interface operations {
             query?: {
                 /** @description true: include browser trigger events (site_opened, download_done, bookmark_added) in `device`; app builds before D-323 can't read them */
                 all_events?: "true" | "false";
+                /** @description true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails */
+                all_triggers?: "true" | "false";
             };
             header?: never;
             path: {
@@ -30749,6 +31250,40 @@ export interface operations {
             };
         };
     };
+    listAppTriggers: {
+        parameters: {
+            query: {
+                org_id: string;
+                bot_id?: string;
+                integration_id?: string;
+                toolkit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Available app triggers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailableAppTriggerList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listApprovals: {
         parameters: {
             query: {
@@ -30781,11 +31316,55 @@ export interface operations {
             };
         };
     };
+    listRoutineDeliveries: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deliveries */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineDeliveryList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRoutines: {
         parameters: {
             query?: {
                 /** @description true: include browser trigger events (site_opened, download_done, bookmark_added) in `device`; app builds before D-323 can't read them */
                 all_events?: "true" | "false";
+                /** @description true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails */
+                all_triggers?: "true" | "false";
             };
             header?: never;
             path: {
@@ -30881,6 +31460,84 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
+            };
+        };
+    };
+    rotateRoutineWebhookSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Rotated secret */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RotateWebhookSecretResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    routineWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                routine_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accepted for verification */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Accepted"];
+                };
+            };
+            /** @description Body too large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -31084,6 +31741,59 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testRoutineTrigger: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestRoutineTriggerRequest"];
+            };
+        };
+        responses: {
+            /** @description Test result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestRoutineTriggerResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32464,6 +33174,97 @@ export interface operations {
             };
         };
     };
+    adminAbuseClusterAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AbuseClusterActionRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated cluster */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbuseCluster"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAbuseClusters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Detected multi-account abuse clusters (owner only) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbuseClusterList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     adminAbuseEvents: {
         parameters: {
             query?: never;
@@ -32480,6 +33281,205 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AbuseEventList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAbuseOverrides: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List anti-abuse domain and user overrides (owner only) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbuseOverrideList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createAdminAbuseOverride: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAbuseOverrideRequest"];
+            };
+        };
+        responses: {
+            /** @description Created override */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbuseOverride"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAbuseSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current anti-abuse policy settings (owner only) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AntiAbuseSettings"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateAdminAbuseSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    disposable_signup?: "off" | "enforce";
+                    /** @enum {string} */
+                    inbox_dedupe?: "off" | "shadow" | "enforce";
+                    /** @enum {string} */
+                    oauth_sub_dedupe?: "off" | "shadow" | "enforce";
+                    /** @enum {string} */
+                    custom_domain_mode?: "off" | "shadow" | "enforce";
+                    custom_domain_free_cap?: number;
+                    /** @enum {string} */
+                    alias_domain_mode?: "off" | "shadow" | "enforce";
+                    /** @enum {string} */
+                    device_dedupe_mode?: "off" | "shadow" | "enforce";
+                    device_free_cap?: number;
+                    /** @enum {string} */
+                    ip_velocity_mode?: "off" | "shadow" | "enforce";
+                    ip_24h_free_cap?: number;
+                    subnet_24h_free_cap?: number;
+                    /** @enum {string} */
+                    referral_guard_mode?: "off" | "shadow" | "enforce";
+                };
+            };
+        };
+        responses: {
+            /** @description Updated settings */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AntiAbuseSettings"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description Not authenticated */
@@ -33273,7 +34273,7 @@ export interface operations {
         parameters: {
             query?: {
                 days?: number;
-                use?: "scan_gate" | "reply_check" | "push_score" | "tool_gate" | "long_run" | "effort" | "watcher_gate";
+                use?: "scan_gate" | "reply_check" | "push_score" | "tool_gate" | "long_run" | "effort" | "watcher_gate" | "event_gate";
             };
             header?: never;
             path?: never;
@@ -34846,6 +35846,53 @@ export interface operations {
             };
         };
     };
+    deleteAdminAbuseOverride: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     denyAdminAgentRequest: {
         parameters: {
             query?: never;
@@ -34989,6 +36036,58 @@ export interface operations {
             };
             /** @description Rate limited */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    grantOrgFreeCredits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Granted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                        granted_usd: number;
+                    };
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

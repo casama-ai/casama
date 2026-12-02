@@ -205,6 +205,10 @@ String tabTitleFor(String? fullPath, AppLocalizations l10n, {String? botName}) {
     '/settings/account' => l10n.account,
     '/settings/workspace' => l10n.workspaceSettings,
     '/settings/people' => l10n.people,
+    '/settings/notifications' => l10n.settingsNotificationsTitle,
+    '/settings/security' => l10n.settingsSecuritySection,
+    '/settings/advanced' => l10n.advanced,
+    '/settings/sandbox-provider' => l10n.settingsSandboxProviderTitle,
     '/debug/cards' => 'Card Gallery', // l10n-ok: debug-only card gallery
     // /welcome, /joined/:orgId and /run-routine/:ref only pass through on the way to another page.
     _ => null,

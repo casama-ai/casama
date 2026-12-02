@@ -302,26 +302,41 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
         // Placed from the message's laid-out position rather than a CompositedTransformFollower:
         // the buttons' tooltips need a paint transform during layout, which a follower layer
         // can't give ("The paint transform cannot be reliably computed").
-        child: OverlayPortal.overlayChildLayoutBuilder(
-          controller: _bar,
-          overlayChildBuilder: (_, info) {
-            final rect = MatrixUtils.transformRect(info.childPaintTransform, Offset.zero & info.childSize);
-            return Stack(
-              children: [
-                Positioned(
-                  top: rect.bottom - 6,
-                  left: end ? null : rect.left + 6,
-                  right: end ? info.overlaySize.width - rect.right + 6 : null,
-                  child: MouseRegion(
-                    onEnter: (_) => _pointer(bar: true),
-                    onExit: (_) => _pointer(bar: false),
-                    child: _hoverBar(context),
+        //
+        // Isolate the portal's traversalParentIdentifier / traversalChildIdentifier with
+        // Semantics(container: true) so Tooltips inside the message or hover bar don't merge into
+        // the same SemanticsNode and orphan their overlay in macOS AXTree updates.
+        child: Semantics(
+          container: true,
+          child: OverlayPortal.overlayChildLayoutBuilder(
+            controller: _bar,
+            overlayChildBuilder: (_, info) {
+              final rect = MatrixUtils.transformRect(info.childPaintTransform, Offset.zero & info.childSize);
+              return Stack(
+                children: [
+                  Positioned(
+                    top: rect.bottom - 6,
+                    left: end ? null : rect.left + 6,
+                    right: end ? info.overlaySize.width - rect.right + 6 : null,
+                    child: Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      child: MouseRegion(
+                        onEnter: (_) => _pointer(bar: true),
+                        onExit: (_) => _pointer(bar: false),
+                        child: _hoverBar(context),
+                      ),
+                    ),
                   ),
-                ),
-              ],
-            );
-          },
-          child: selectable,
+                ],
+              );
+            },
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              child: selectable,
+            ),
+          ),
         ),
       );
     }

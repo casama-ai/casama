@@ -28,14 +28,22 @@ class InstallTracker {
 
   /// Kept in the keychain too: on iOS it outlives deleting the app, so a reinstall shows as one.
   static const _keptKey = 'casama.install_id.kept';
+
+  /// Immutable device-level claim id in iOS/macOS Keychain (MULTI-ACCOUNT-ABUSE-PLAN):
+  /// never overwritten on reinstall, so deleting and reinstalling cannot reset free-tier claims.
+  static const _deviceClaimKey = 'casama.device_claim_id';
   static const _secure = FlutterSecureStorage();
 
   static String? _id;
+  static String? _deviceClaimId;
   static var _reinstall = false;
   static Future<void> Function(Map<String, Object?> body)? _send;
 
   /// This install's id once made; null before [start] or where it isn't used.
   static String? get installId => _id;
+
+  /// Persistent device claim id (survives iOS/macOS reinstalls); falls back to [installId].
+  static String? get deviceClaimId => _deviceClaimId ?? _id;
 
   /// Makes or reads the install id and sends the first open once. [cloud]: the server is Casama
   /// Cloud. Never throws.
@@ -61,6 +69,18 @@ class InstallTracker {
         }
       }
       _id = id;
+      if (keychain && _usesKeychain) {
+        final existingClaim = await _readSecure(_deviceClaimKey);
+        if (existingClaim != null && _validId(existingClaim)) {
+          _deviceClaimId = existingClaim;
+        } else {
+          final fresh = _newId();
+          _deviceClaimId = fresh;
+          unawaited(_secure.write(key: _deviceClaimKey, value: fresh).catchError((_) {}));
+        }
+      } else {
+        _deviceClaimId = id;
+      }
       if (p.getBool(_openSentKey) == true) return;
       final web = Attribution.initialWeb;
       final play = await (playReferrer ?? _playReferrer)();
@@ -115,6 +135,7 @@ class InstallTracker {
   @visibleForTesting
   static void reset() {
     _id = null;
+    _deviceClaimId = null;
     _send = null;
     _reinstall = false;
   }
@@ -124,9 +145,11 @@ class InstallTracker {
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS);
 
-  static Future<String?> _readKept() async {
+  static Future<String?> _readKept() => _readSecure(_keptKey);
+
+  static Future<String?> _readSecure(String key) async {
     try {
-      return await _secure.read(key: _keptKey);
+      return await _secure.read(key: key);
     } catch (_) {
       return null;
     }

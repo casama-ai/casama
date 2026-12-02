@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/stream_mode.dart';
 import 'package:casama_api/src/model/ice_server.dart';
+import 'package:casama_api/src/model/stream_meter.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -35,6 +36,8 @@ class StreamSession {
     required  this.iceTransportPolicy,
 
     required  this.screenshotUrl,
+
+     this.meter,
   });
 
       /// WebSocket URL (Neko signaling protocol, proxied by the API); includes the token
@@ -124,6 +127,18 @@ class StreamSession {
 
 
 
+  @JsonKey(
+    
+    name: r'meter',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final StreamMeter? meter;
+
+
+
 
 
     @override
@@ -134,7 +149,8 @@ class StreamSession {
       other.expiresAt == expiresAt &&
       other.iceServers == iceServers &&
       other.iceTransportPolicy == iceTransportPolicy &&
-      other.screenshotUrl == screenshotUrl;
+      other.screenshotUrl == screenshotUrl &&
+      other.meter == meter;
 
     @override
     int get hashCode =>
@@ -144,7 +160,8 @@ class StreamSession {
         expiresAt.hashCode +
         iceServers.hashCode +
         iceTransportPolicy.hashCode +
-        screenshotUrl.hashCode;
+        screenshotUrl.hashCode +
+        meter.hashCode;
 
   factory StreamSession.fromJson(Map<String, dynamic> json) => _$StreamSessionFromJson(json);
 

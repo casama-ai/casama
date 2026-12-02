@@ -28,6 +28,7 @@ import 'package:casama/ui/tool_words.dart';
 import 'package:casama/l10n/generated/app_localizations_en.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -265,17 +266,16 @@ void main() {
         isTrue,
       );
 
-      // Browser mode setting (§3).
+      // Browser mode setting (SMART-BROWSER-ROUTING-PLAN §1 #3): Smart ("auto") + Always + Ask + Computer.
+      expect(find.byKey(const Key('appBrowserMode-auto')), findsOneWidget);
       expect(find.byKey(const Key('appBrowserMode-ask')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('appBrowserMode-device')));
-      await tester.pumpAndSettle();
-      expect(backend.appBrowserUpdates.last, 'mode:device');
       // "Always this device" (APP-BROWSER-ALWAYS-PLAN §3 B).
       await tester.tap(find.byKey(const Key('appBrowserMode-always')));
       await tester.pumpAndSettle();
       expect(backend.appBrowserUpdates.last, 'mode:always');
-      await tester.tap(find.byKey(const Key('appBrowserMode-device')));
+      await tester.tap(find.byKey(const Key('appBrowserMode-auto')));
       await tester.pumpAndSettle();
+      expect(backend.appBrowserUpdates.last, 'mode:auto');
 
       // All bots is on by default (§1.4); turning it off reveals per-bot switches.
       expect(
@@ -435,14 +435,19 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('shop.example'), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserSite')), findsOneWidget);
+      expect(find.text('shop.example'), findsWidgets);
       expect(find.byKey(const Key('appBrowserLock')), findsOneWidget);
       expect(find.text('Ada is working'), findsOneWidget);
       expect(find.byKey(const Key('fakeWebArea')), findsOneWidget);
+      expect(find.byKey(const Key('liveActivityTray')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('appBrowserTakeOver')));
       await tester.pump();
-      expect(find.text('Ada is paused while you use the page'), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPausedBanner')), findsOneWidget);
+      // No duplicate Hand Back button in the top banner — the unified dock holds the single Hand Back CTA.
+      expect(find.byKey(const Key('appBrowserHandBackBanner')), findsNothing);
+      expect(find.byKey(const Key('appBrowserNavBar')), findsOneWidget);
       await tester.tap(find.byKey(const Key('appBrowserHandBack')));
       await tester.pump();
       expect(find.byKey(const Key('appBrowserTakeOver')), findsOneWidget);
@@ -474,19 +479,19 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('Your turn'), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserYourTurn')), findsOneWidget);
       expect(find.text('Type the code we sent you'), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('appBrowserStop')));
+      await tester.tap(find.byKey(const Key('liveTrayStop')));
       await tester.pump();
       expect(find.text('Ada is working'), findsNothing);
-      expect(find.byKey(const Key('appBrowserStop')), findsNothing);
+      expect(find.byKey(const Key('liveTrayStop')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     },
   );
 
   testWidgets(
-    'the full view says when the bot is done: Stay Here keeps the page, Back to Chat leaves',
+    'the full view says when the bot is done in the unified tray and Back to Chat leaves',
     (tester) async {
       await setSize(tester, const Size(400, 800));
       await tester.pumpWidget(
@@ -523,28 +528,20 @@ void main() {
           ),
         );
         await tester.pump();
-        expect(find.byKey(const Key('appBrowserDone')), findsNothing);
+        expect(find.byKey(const Key('liveTrayOpenChat')), findsNothing);
         browser.runOver('conv1');
         await tester.pumpAndSettle();
       }
 
       await runAndFinish('run1');
-      expect(find.byKey(const Key('appBrowserDone')), findsOneWidget);
-      expect(find.text('Ada is done'), findsOneWidget);
-      expect(
-        find.text(
-          'The answer is in your chat. This page stays open if you want to look around.',
-        ),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const Key('appBrowserDoneStay')));
-      await tester.pumpAndSettle();
+      // Unified tray shows the finished state without blocking the webpage with a modal card.
       expect(find.byKey(const Key('appBrowserDone')), findsNothing);
-      expect(find.byType(AppBrowserScreen), findsOneWidget);
+      expect(find.byKey(const Key('liveActivityTray')), findsOneWidget);
+      expect(find.text('Ada is done'), findsWidgets);
+      expect(find.byKey(const Key('liveTrayOpenChat')), findsOneWidget);
       expect(find.byKey(const Key('fakeWebArea')), findsOneWidget);
 
-      await runAndFinish('run2');
-      await tester.tap(find.byKey(const Key('appBrowserDoneBack')));
+      await tester.tap(find.byKey(const Key('liveTrayOpenChat')));
       await tester.pumpAndSettle();
       expect(find.byType(AppBrowserScreen), findsNothing);
       expect(find.byKey(const Key('openBrowser')), findsOneWidget);
@@ -552,7 +549,7 @@ void main() {
     },
   );
 
-  testWidgets('Stop shows no done card: the person knows', (tester) async {
+  testWidgets('Stop shows no done state: the person knows', (tester) async {
     await setSize(tester, const Size(400, 800));
     await tester.pumpWidget(app(const AppBrowserScreen()));
     await tester.pumpAndSettle();
@@ -566,9 +563,43 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.byKey(const Key('appBrowserStop')));
+    await tester.tap(find.byKey(const Key('liveTrayStop')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('appBrowserDone')), findsNothing);
+    expect(find.byKey(const Key('liveTrayOpenChat')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Desktop Focus Mode (fromPanel) closes on Escape when no text field has focus', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1280, 800));
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              key: const Key('openFocus'),
+              onPressed: () => Navigator.of(context, rootNavigator: true).push(
+                MaterialPageRoute<void>(
+                  fullscreenDialog: true,
+                  builder: (_) => const AppBrowserScreen(fromPanel: true, botId: 'bot1'),
+                ),
+              ),
+              child: const Text('focus'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('openFocus')));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBrowserScreen), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBrowserScreen), findsNothing);
+    expect(find.byKey(const Key('openFocus')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

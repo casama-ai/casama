@@ -40,6 +40,8 @@ class DecisionSettingsUses {
     required  this.effort,
 
     required  this.watcherGate,
+
+     this.eventGate,
   });
 
   @JsonKey(
@@ -126,6 +128,18 @@ class DecisionSettingsUses {
 
 
 
+  @JsonKey(
+    
+    name: r'event_gate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DecisionSettingsUsesWatcherGate? eventGate;
+
+
+
 
 
     @override
@@ -136,7 +150,8 @@ class DecisionSettingsUses {
       other.toolGate == toolGate &&
       other.longRun == longRun &&
       other.effort == effort &&
-      other.watcherGate == watcherGate;
+      other.watcherGate == watcherGate &&
+      other.eventGate == eventGate;
 
     @override
     int get hashCode =>
@@ -146,7 +161,8 @@ class DecisionSettingsUses {
         toolGate.hashCode +
         longRun.hashCode +
         effort.hashCode +
-        watcherGate.hashCode;
+        watcherGate.hashCode +
+        eventGate.hashCode;
 
   factory DecisionSettingsUses.fromJson(Map<String, dynamic> json) => _$DecisionSettingsUsesFromJson(json);
 

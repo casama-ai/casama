@@ -6801,6 +6801,12 @@
   "notifGotIt": "Đã hiểu",
   "notifRemindMe": "Nhắc tôi",
   "notifLater": "Để sau",
+  "notifBrowserChannel": "Tác vụ trình duyệt",
+  "notifBrowserUsing": "{bot} đang dùng trình duyệt của bạn",
+  "notifBrowserUsingSite": "{bot} đang dùng trình duyệt của bạn · {site}",
+  "notifBrowserPausedBattery": "Đã tạm dừng để tiết kiệm pin",
+  "notifBrowserPaused": "Đã tạm dừng tác vụ trình duyệt",
+  "notifBrowserCarryOn": "Mở Casama để tiếp tục.",
   "watchTurnOn": "Bật",
   "watchGotIt": "Đã hiểu",
   "watchRemindMe": "Nhắc nhở",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối và thử lại.",
   "cardProductsView": "Xem",
   "cardProductsViewAt": "Xem tại {store}",
-  "connectedAccountNumbered": "Tài khoản {n}"
+  "connectedAccountNumbered": "Tài khoản {n}",
+  "settingsNotificationsTitle": "Thông báo & email",
+  "settingsNotificationsRow": "Giờ yên tĩnh, thông báo đẩy và cập nhật email",
+  "settingsSecurityRow": "Tài khoản, đăng nhập hai bước, khóa đăng nhập và khóa ứng dụng",
+  "settingsAdvancedRow": "Máy tính, bí mật, khóa, thiết bị và tùy chọn trò chuyện",
+  "settingsAdvancedInfraSection": "Hạ tầng & khóa",
+  "settingsAdvancedDevicesSection": "Thiết bị & bề mặt",
+  "settingsAdvancedChatSection": "Hành vi trò chuyện & ứng dụng",
+  "settingsSandboxProviderTitle": "Nhà cung cấp sandbox",
+  "settingsSandboxProviderRow": "Chọn nơi máy tính bot chạy hoặc dùng khóa API của riêng bạn"
 }

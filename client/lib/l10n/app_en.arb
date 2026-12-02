@@ -2486,6 +2486,7 @@
   },
   "retryingNow": "Trying…",
   "upgradeTitle": "Upgrade Your Plan",
+  "upgrade": "Upgrade",
   "notNow": "Not Now",
   "seePlans": "See plans",
   "billing": "Billing",
@@ -7573,6 +7574,10 @@
   "aboutMeHint": "Your work, the people in your life, what you're into. Anything that helps.",
   "replyStyle": "How I like replies",
   "replyStyleHint": "For example: short answers, no emoji, explain things like I'm new to them",
+  "replyStylePresetShort": "Short & direct",
+  "replyStylePresetWarm": "Warm & casual",
+  "replyStylePresetDetailed": "Detailed",
+  "replyStylePresetPlain": "No bullet points",
   "learnAboutMe": "Learn About Me from Chats",
   "learnAboutMeHelp": "Bots save facts about you. Edit them any time.",
   "adultSites": "Adult sites",
@@ -14841,6 +14846,18 @@
   "cardSecondsShort": "sec",
   "cardServings": "Servings",
   "cardShareImage": "Share as picture",
+  "cardShowMore": "Show {count} more",
+  "@cardShowMore": {
+    "description": "Inline button on a Results or DataTable card to expand remaining hidden rows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardShowLess": "Show less",
+  "cardViewFullTable": "View full table",
+  "cardCopyTable": "Copy table",
   "cardStandings": "Standings",
   "cardStorms": "Tropical storms",
   "cardSunMoon": "Sun and moon",
@@ -20716,6 +20733,43 @@
   "@notifLater": {
     "description": "Notification button (phone and desktop). Snooze a suggestion until the next brief. Max 12 chars."
   },
+  "notifBrowserChannel": "Browser tasks",
+  "@notifBrowserChannel": {
+    "description": "Android notification channel name for the in-app browser working in the background."
+  },
+  "notifBrowserUsing": "{bot} is using your browser",
+  "@notifBrowserUsing": {
+    "description": "Android notification title while a bot uses the in-app browser in the background. {bot} is the bot's name.",
+    "placeholders": {
+      "bot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBrowserUsingSite": "{bot} is using your browser · {site}",
+  "@notifBrowserUsingSite": {
+    "description": "Same title with the website. {bot} is the bot's name, {site} the website's host.",
+    "placeholders": {
+      "bot": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBrowserPausedBattery": "Paused to save battery",
+  "@notifBrowserPausedBattery": {
+    "description": "Android notification title: a background browser task stopped because the battery is low."
+  },
+  "notifBrowserPaused": "Browser task paused",
+  "@notifBrowserPaused": {
+    "description": "Android notification title: a background browser task stopped after its time limit."
+  },
+  "notifBrowserCarryOn": "Open Casama to carry on.",
+  "@notifBrowserCarryOn": {
+    "description": "Android notification body under a paused browser task: open the app to continue."
+  },
   "watchTurnOn": "Turn on",
   "@watchTurnOn": {
     "description": "Watch button (tiny screen, max 12 chars). Turn on a suggested routine."
@@ -20822,6 +20876,97 @@
       }
     }
   },
+  "costTabConsumables": "Consumables",
+  "costTabFixed": "Fixed costs",
+  "costSectionLabel": "Cost type",
+  "costCurrencyLabel": "Currency",
+  "costCurrencyUsd": "USD",
+  "costCurrencyPhp": "PHP",
+  "costFxRateNote": "Converted from USD at 1 USD = ₱{rate} ({date}).",
+  "@costFxRateNote": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "costFxRateFallback": "Converted from USD at 1 USD = ₱{rate} (estimated rate).",
+  "@costFxRateFallback": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "costFixedMonthlyTotal": "Monthly total",
+  "costFixedYearlyTotal": "Yearly total",
+  "costFixedSubscriptions": "Subscriptions",
+  "costFixedNextRenewal": "Next renewal",
+  "costFixedSummary": "Recurring subscriptions and renewals",
+  "costFixedCycleMonthly": "Monthly",
+  "costFixedCycleQuarterly": "Quarterly",
+  "costFixedCycleYearly": "Yearly",
+  "costFixedCycleMonths": "Every {months} months",
+  "@costFixedCycleMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "costFixedPerMonth": "{amount}/mo",
+  "@costFixedPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costFixedPerYear": "{amount}/yr",
+  "@costFixedPerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costFixedPerPeriod": "{amount} / {months} mo",
+  "@costFixedPerPeriod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "costFixedRenewsOn": "Renews {date}",
+  "@costFixedRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "costFixedNoPrice": "Price not set",
+  "costFixedUnpricedCount": "{count, plural, =1{1 without a price} other{{count} without a price}}",
+  "@costFixedUnpricedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "costFixedColService": "Service",
+  "costFixedColPeriod": "Billing period",
+  "costFixedColRenews": "Next renewal",
+  "costFixedColAmount": "Amount",
+  "costFixedEmpty": "No fixed subscriptions configured yet. Add renewal prices in Vendors.",
+  "costFixedNote": "Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.",
   "vendorBillingFree": "Free plan",
   "vendorBillingMetered": "Metered",
   "vendorBillingFreeHelp": "Usage stops at the cap and counts as $0 paid.",
@@ -21388,5 +21533,69 @@
   },
   "mentionTip": "Type @ to mention another bot or app",
   "topicsSheetTitle": "Topics",
-  "workingEllipsis": "Working…"
+  "workingEllipsis": "Working…",
+  "settingsNotificationsTitle": "Notifications & emails",
+  "settingsNotificationsRow": "Quiet hours, push alerts and email updates",
+  "settingsSecurityRow": "Account, two-step sign-in, passkeys and app lock",
+  "settingsAdvancedRow": "Computers, secrets, keys, devices and chat options",
+  "settingsAdvancedInfraSection": "Infrastructure & keys",
+  "settingsAdvancedDevicesSection": "Devices & surfaces",
+  "settingsAdvancedChatSection": "Chat & app behavior",
+  "settingsSandboxProviderTitle": "Sandbox provider",
+  "settingsSandboxProviderRow": "Choose where bot computers run or bring your own API key",
+  "reachabilityOfflineTitle": "Can't reach server",
+  "reachabilityDockerTitle": "Docker isn't running",
+  "reachabilityReconnecting": "Reconnecting…",
+  "reachabilityBackOnline": "Back online",
+  "reachabilityOfflineHint": "Retrying automatically",
+  "reachabilityDockerHint": "Open Docker to start your server",
+  "reachabilityServerOfflineHint": "Check that the host computer is awake",
+  "reachabilityRetry": "Retry",
+  "liveTrayWaitingForYou": "Waiting for you",
+  "liveTrayThinking": "Thinking…",
+  "liveTrayReplyHint": "Reply to {name}…",
+  "@liveTrayReplyHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveTrayStop": "Stop",
+  "liveTrayNoMessages": "No messages yet",
+  "liveTrayExpand": "Show recent messages",
+  "liveTrayCollapse": "Hide recent messages",
+  "liveTrayOpening": "Opening {target}",
+  "@liveTrayOpening": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "liveTrayClicking": "Clicking {target}",
+  "@liveTrayClicking": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "liveTrayTyping": "Typing…",
+  "liveTrayReadingPage": "Reading page",
+  "liveTrayPressing": "Pressing {key}",
+  "@liveTrayPressing": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "liveTrayUsingDesktop": "Using desktop",
+  "appBrowserModeAuto": "Smart (Recommended)",
+  "appBrowserModeAutoHelp": "Uses this device when you're here on desktop, or when a site needs you; uses the bot's computer for routines and background tasks.",
+  "sidePanelBrowser": "Browser",
+  "liveStatusWorking": "Working",
+  "liveStatusInControl": "In control",
+  "liveStatusInteractive": "Interactive"
 }

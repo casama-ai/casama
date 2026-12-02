@@ -4,11 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/analytics.dart';
 import '../../core/haptics.dart';
+import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/bot_avatar.dart';
 import '../../ui/bot_cursor.dart';
+import '../../ui/glow_button.dart';
+import '../live/live_surface_chrome.dart';
 import 'app_browser_ask.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_flag.dart';
@@ -17,19 +22,25 @@ import 'app_browser_linux.dart';
 import 'app_browser_view.dart';
 
 // The parts of the in-app browser that the full view (AppBrowserScreen) and the side panel on wide
-// windows (AppBrowserPanel) share, so the two can't drift apart (APP-BROWSER-PANEL-PLAN §4.1).
+// windows (AppBrowserPanel) share, so the two can't drift apart (APP-BROWSER-PANEL-PLAN §4.1,
+// UNIFIED-LIVE-BROWSER-PLAN §2).
 
-/// The site with its lock and, while the bot works, "(bot) is working".
+/// The site with its lock and, optionally while the bot works, "(bot) is working".
 class AppBrowserSiteTitle extends StatelessWidget {
   const AppBrowserSiteTitle({
     super.key,
     required this.session,
     this.compact = false,
+    this.showSubtitle = false,
   });
   final AppBrowserSession session;
 
   /// The panel's smaller header.
   final bool compact;
+
+  /// Legacy two-line subtitle; off in the unified header where [AppBrowserStatusBadge] +
+  /// [AppBrowserControlDock] carry the bot's status cleanly.
+  final bool showSubtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -65,15 +76,19 @@ class AppBrowserSiteTitle extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: compact
-                    ? context.textTheme.titleSmall
-                    : context.textTheme.titleMedium,
+                    ? context.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      )
+                    : context.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
               ),
             ),
           ],
         ),
-        // Paused and "Your turn" have their own banner below.
-        if (s.phase == AppBrowserPhase.working ||
-            s.phase == AppBrowserPhase.asking)
+        if (showSubtitle &&
+            (s.phase == AppBrowserPhase.working ||
+                s.phase == AppBrowserPhase.asking))
           Text(
             l10n.appBrowserWorking(s.run?.botName ?? ''),
             key: const Key('appBrowserBot'),
@@ -88,83 +103,352 @@ class AppBrowserSiteTitle extends StatelessWidget {
   }
 }
 
-/// Take Over, Hand Back and Stop, as the session allows. With [icons] (the side panel's header) they
-/// are icon buttons with tooltips, like the panel's other header buttons, so the site keeps room.
-List<Widget> appBrowserRunActions(
-  BuildContext context,
-  AppBrowserSession s,
-  AppBrowserController controller, {
-  bool icons = false,
-}) {
-  final l10n = context.l10n;
-  final held =
-      s.phase == AppBrowserPhase.tookOver ||
-      s.phase == AppBrowserPhase.yourTurn;
-  void stop() {
-    Haptic.press();
-    controller.stopBot();
-  }
+/// Compact capsule status badge for the In-App Browser header, matching [LiveViewScreen]'s pill.
+class AppBrowserStatusBadge extends StatelessWidget {
+  const AppBrowserStatusBadge({super.key, required this.session});
 
-  void takeOver() {
-    Haptic.tap();
-    controller.takeOver();
-  }
+  final AppBrowserSession session;
 
-  void handBack() {
-    Haptic.confirm();
-    controller.handBack();
-  }
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.appColors;
+    final scheme = context.colorScheme;
+    if (session.person && !session.botActive) return const SizedBox.shrink();
 
-  if (icons) {
-    return [
-      if (s.botActive && !held)
-        IconButton(
-          key: const Key('appBrowserTakeOver'),
-          tooltip: l10n.appBrowserTakeOver,
-          icon: const Icon(LucideIcons.hand, size: 18),
-          onPressed: takeOver,
-        ),
-      if (held)
-        IconButton(
-          key: const Key('appBrowserHandBack'),
-          tooltip: l10n.appBrowserHandBack,
-          icon: const Icon(LucideIcons.play, size: 18),
-          onPressed: handBack,
-        ),
-      if (s.botActive)
-        IconButton(
-          key: const Key('appBrowserStop'),
-          tooltip: l10n.stop,
-          color: context.appColors.negative,
-          icon: const Icon(LucideIcons.square, size: 18),
-          onPressed: stop,
-        ),
-    ];
+    return switch (session.phase) {
+      AppBrowserPhase.working => LiveStatusBadge(
+        key: const Key('appBrowserStatus'),
+        color: colors.working,
+        label: l10n.liveStatusWorking,
+        glow: true,
+        tooltip: l10n.appBrowserWorking(session.run?.botName ?? ''),
+      ),
+      AppBrowserPhase.asking || AppBrowserPhase.yourTurn => LiveStatusBadge(
+        key: const Key('appBrowserStatus'),
+        color: colors.waiting,
+        label: l10n.appBrowserYourTurn,
+        tooltip: session.handoffReason,
+      ),
+      AppBrowserPhase.tookOver => LiveStatusBadge(
+        key: const Key('appBrowserStatus'),
+        color: colors.positive,
+        label: l10n.liveStatusInControl,
+        tooltip: l10n.appBrowserPaused(session.run?.botName ?? ''),
+      ),
+      AppBrowserPhase.away when session.run != null => LiveStatusBadge(
+        key: const Key('appBrowserStatus'),
+        color: scheme.outline,
+        label: l10n.paused,
+      ),
+      AppBrowserPhase.idle when session.doneRun != null => LiveStatusBadge(
+        key: const Key('appBrowserStatus'),
+        color: colors.positive,
+        label: l10n.taskDone,
+      ),
+      _ => const SizedBox.shrink(),
+    };
   }
-  return [
-    if (s.botActive && !held)
-      TextButton(
-        key: const Key('appBrowserTakeOver'),
-        onPressed: takeOver,
-        child: Text(l10n.appBrowserTakeOver),
-      ),
-    if (held)
-      TextButton(
-        key: const Key('appBrowserHandBack'),
-        onPressed: handBack,
-        child: Text(l10n.appBrowserHandBack),
-      ),
-    if (s.botActive)
-      TextButton.icon(
-        key: const Key('appBrowserStop'),
-        style: TextButton.styleFrom(
-          foregroundColor: context.appColors.negative,
+}
+
+/// Unified bottom control dock for [AppBrowserScreen] and [AppBrowserPanel], matching
+/// [LiveViewScreen]'s bottom dock layout and button placement.
+class AppBrowserControlDock extends ConsumerWidget {
+  const AppBrowserControlDock({
+    super.key,
+    required this.session,
+    required this.controller,
+    this.compact = false,
+    this.embedded = false,
+    this.person = false,
+    this.addressOpen = false,
+    this.onToggleAddress,
+    this.onFindInPage,
+    this.onToggleDesktop,
+    this.desktopModeOn = false,
+    this.onAllowSite,
+    this.onStop,
+  });
+
+  final AppBrowserSession session;
+  final AppBrowserController controller;
+  final bool compact;
+  final bool embedded;
+  final bool person;
+  final bool addressOpen;
+  final VoidCallback? onToggleAddress;
+  final VoidCallback? onFindInPage;
+  final VoidCallback? onToggleDesktop;
+  final bool desktopModeOn;
+  final VoidCallback? onAllowSite;
+  final VoidCallback? onStop;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final colors = context.appColors;
+    final scheme = context.colorScheme;
+    final s = session;
+    final held = s.phase == AppBrowserPhase.tookOver ||
+        s.phase == AppBrowserPhase.yourTurn;
+    final placement = embedded ? 'panel' : 'full';
+    final runBotId = s.run?.botId ?? s.doneRun?.botId;
+    final bot = runBotId != null && runBotId.isNotEmpty
+        ? ref.watch(botProvider(runBotId))
+        : null;
+    final botName = s.run?.botName ?? s.doneRun?.botName ?? bot?.name ?? '';
+
+    void takeControl() {
+      Haptic.tap();
+      Analytics.log('live_control_action', {
+        'surface': 'app_browser',
+        'placement': placement,
+        'action': 'take_control',
+      });
+      controller.takeOver();
+    }
+
+    void handBack() {
+      Haptic.confirm();
+      Analytics.log('live_control_action', {
+        'surface': 'app_browser',
+        'placement': placement,
+        'action': 'hand_back',
+      });
+      controller.handBack();
+    }
+
+    void stopBot() {
+      Haptic.press();
+      Analytics.log('live_control_action', {
+        'surface': 'app_browser',
+        'placement': placement,
+        'action': 'stop',
+      });
+      if (onStop != null) {
+        onStop!();
+      } else {
+        controller.stopBot();
+      }
+    }
+
+    // 1. User holds control (Take Control / Your turn): quick tools on left, Hand Back on right.
+    if (held) {
+      final isYourTurn = s.phase == AppBrowserPhase.yourTurn;
+      final handBackBtn = isYourTurn
+          ? GlowButton.icon(
+              key: const Key('appBrowserHandBack'),
+              onPressed: handBack,
+              icon: const Icon(LucideIcons.undo2, size: 17),
+              label: Text(
+                l10n.handBack,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            )
+          : FilledButton.tonalIcon(
+              key: const Key('appBrowserHandBack'),
+              onPressed: handBack,
+              style: compact
+                  ? FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      visualDensity: VisualDensity.compact,
+                    )
+                  : null,
+              icon: const Icon(LucideIcons.undo2, size: 17),
+              label: Text(
+                l10n.handBack,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+      return LiveControlDock(
+        compact: compact,
+        children: [
+          if (onFindInPage != null)
+            LiveDockToolButton(
+              key: const Key('appBrowserDockFind'),
+              icon: LucideIcons.search,
+              tooltip: 'Find in page',
+              compact: compact,
+              onPressed: onFindInPage,
+            ),
+          if (onToggleDesktop != null)
+            LiveDockToolButton(
+              key: const Key('appBrowserDockDesktop'),
+              icon: LucideIcons.monitor,
+              tooltip: 'Request Desktop Site',
+              selected: desktopModeOn,
+              compact: compact,
+              onPressed: onToggleDesktop,
+            ),
+          if (embedded)
+            LiveDockToolButton(
+              key: const Key('appBrowserStop'),
+              icon: LucideIcons.square,
+              tooltip: l10n.stop,
+              compact: compact,
+              foregroundColor: colors.negative,
+              onPressed: stopBot,
+            ),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: handBackBtn,
+            ),
+          ),
+        ],
+      );
+    }
+
+    // 2. Bot is actively working/asking: avatar + status on left, primary Take Control on right.
+    if (s.botActive) {
+      return LiveControlDock(
+        compact: compact,
+        children: [
+          if (bot != null)
+            BotAvatar(
+              name: bot.name,
+              avatar: bot.avatarUrl,
+              size: 20,
+              animate: false,
+            )
+          else
+            Icon(
+              LucideIcons.globe,
+              size: 18,
+              color: colors.working,
+            ),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Text(
+              l10n.appBrowserWorking(botName),
+              key: const Key('appBrowserBot'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          if (embedded) ...[
+            const SizedBox(width: AppSpace.xs),
+            IconButton(
+              key: const Key('appBrowserStop'),
+              tooltip: l10n.stop,
+              color: colors.negative,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(LucideIcons.square, size: 17),
+              onPressed: stopBot,
+            ),
+          ],
+          const SizedBox(width: AppSpace.xs),
+          GlowButton.icon(
+            key: const Key('appBrowserTakeOver'),
+            onPressed: takeControl,
+            icon: const Icon(LucideIcons.hand, size: 17),
+            label: Text(l10n.takeControl),
+          ),
+        ],
+      );
+    }
+
+    // 3. Manual Sign In to a Site mode (person: true): Let My Bots Use This Site CTA.
+    if (person) {
+      final allowed = s.host != null && controller.siteAllowed(s.host!);
+      return LiveControlDock(
+        compact: compact,
+        children: [
+          if (allowed) ...[
+            Icon(
+              LucideIcons.check,
+              size: 18,
+              color: scheme.primary,
+            ),
+            const SizedBox(width: AppSpace.xs),
+            Expanded(
+              child: Text(
+                l10n.appBrowserSiteAdded(s.host!),
+                key: const Key('appBrowserSiteAllowed'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.bodyMedium,
+              ),
+            ),
+          ] else
+            Expanded(
+              child: FilledButton.icon(
+                key: const Key('appBrowserAllowSite'),
+                onPressed: s.host == null ? null : onAllowSite,
+                icon: const Icon(LucideIcons.check, size: 18),
+                label: Text(l10n.appBrowserAllowSite),
+              ),
+            ),
+        ],
+      );
+    }
+
+    // 4. Idle / post-run interactive browsing (page stays open beside chat or in full view).
+    final hostAllowed = s.host != null && controller.siteAllowed(s.host!);
+    return LiveControlDock(
+      compact: compact,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: s.doneRun != null ? colors.positive : scheme.outline,
+          ),
         ),
-        onPressed: stop,
-        icon: const Icon(LucideIcons.square, size: 16),
-        label: Text(l10n.stop),
-      ),
-  ];
+        const SizedBox(width: AppSpace.xs),
+        Expanded(
+          child: Text(
+            s.doneRun != null
+                ? l10n.appBrowserDone(botName)
+                : l10n.liveStatusInteractive,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        if (s.host != null && !hostAllowed && onAllowSite != null) ...[
+          const SizedBox(width: AppSpace.xs),
+          FilledButton.tonalIcon(
+            key: const Key('appBrowserAllowSite'),
+            onPressed: onAllowSite,
+            style: FilledButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            ),
+            icon: const Icon(LucideIcons.check, size: 15),
+            label: Text(l10n.allow),
+          ),
+        ] else if (onToggleAddress != null) ...[
+          const SizedBox(width: AppSpace.xs),
+          FilledButton.tonalIcon(
+            key: const Key('appBrowserToggleAddress'),
+            onPressed: onToggleAddress,
+            style: FilledButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            ),
+            icon: Icon(
+              addressOpen ? LucideIcons.x : LucideIcons.globe,
+              size: 15,
+            ),
+            label: Text(l10n.appBrowserAddress),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 /// The page: the "paused", "Your turn" or "away" banner, the web area, the bot's cursor over it
@@ -175,6 +459,7 @@ class AppBrowserPageArea extends ConsumerWidget {
     this.showAsk = true,
     this.cursorSize = BotCursorSize.large,
     this.frozen = false,
+    this.showBannerAction = false,
   });
 
   /// The panel leaves the ask to the card at the bottom of the chat beside it, so it isn't shown
@@ -185,6 +470,10 @@ class AppBrowserPageArea extends ConsumerWidget {
   /// A picture of the page in place of the page, while the panel's edge is dragged: on a Mac the
   /// page's native view takes the mouse as soon as the pointer crosses it.
   final bool frozen;
+
+  /// Off by default because [AppBrowserControlDock] always carries the primary Hand Back button
+  /// at the bottom of the screen/panel, avoiding duplicate Hand Back controls.
+  final bool showBannerAction;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -197,6 +486,7 @@ class AppBrowserPageArea extends ConsumerWidget {
       Haptic.confirm();
       controller.handBack();
     }
+
     final banner = switch (s.phase) {
       AppBrowserPhase.yourTurn => AppBrowserBanner(
         key: const Key('appBrowserYourTurn'),
@@ -204,22 +494,26 @@ class AppBrowserPageArea extends ConsumerWidget {
         icon: LucideIcons.hand,
         title: l10n.appBrowserYourTurn,
         message: s.handoffReason,
-        action: TextButton(
-          key: const Key('appBrowserHandBackBanner'),
-          onPressed: handBack,
-          child: Text(l10n.appBrowserHandBack),
-        ),
+        action: showBannerAction
+            ? TextButton(
+                key: const Key('appBrowserHandBackBanner'),
+                onPressed: handBack,
+                child: Text(l10n.appBrowserHandBack),
+              )
+            : null,
       ),
       AppBrowserPhase.tookOver => AppBrowserBanner(
         key: const Key('appBrowserPausedBanner'),
         color: colors.working,
         icon: LucideIcons.pause,
         title: l10n.appBrowserPaused(bot),
-        action: TextButton(
-          key: const Key('appBrowserHandBackBanner'),
-          onPressed: handBack,
-          child: Text(l10n.appBrowserHandBack),
-        ),
+        action: showBannerAction
+            ? TextButton(
+                key: const Key('appBrowserHandBackBanner'),
+                onPressed: handBack,
+                child: Text(l10n.appBrowserHandBack),
+              )
+            : null,
       ),
       AppBrowserPhase.away when s.run != null => AppBrowserBanner(
         color: context.colorScheme.onSurfaceVariant,
@@ -234,51 +528,56 @@ class AppBrowserPageArea extends ConsumerWidget {
         ?banner,
         Expanded(
           // The glow around the page while a bot drives it (APP-BROWSER-GLOW-PLAN).
-          child: AppBrowserDriveGlow(child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (frozen)
-                const _PagePicture(key: Key('appBrowserFrozen'))
-              else
-                ref.watch(appBrowserWebAreaProvider)(context),
-              // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
-              // no touches, so the page still gets every one. On Linux the live page is a GTK
-              // layer above Flutter, so native draws it there instead; this one only shows over
-              // the page's picture.
-              ValueListenableBuilder<bool>(
-                valueListenable: AppBrowserLinuxLive.showing,
-                builder: (context, nativeCursor, _) => ValueListenableBuilder<Size?>(
-                  valueListenable: AppBrowserLinuxLive.pictureOf,
-                  builder: (context, pictureOf, _) => BotCursor(
-                    controller: controller.cursor,
-                    // Over a Wayland picture of the whole page, fitted like the picture.
-                    fit: pictureOf == null
-                        ? BotCursorFits.points
-                        : (at, of, box) => BotCursorFits.contain(
-                            Alignment.topCenter,
-                          )(at, pictureOf, box),
-                    size: cursorSize,
-                    label: s.run?.botName,
-                    reportsArea: true,
-                    drift: ref.watch(appBrowserGlowMotionProvider),
-                    visible: !((defaultTargetPlatform == TargetPlatform.linux ||
-                            defaultTargetPlatform == TargetPlatform.windows) &&
-                        nativeCursor),
-                  ),
+          child: AppBrowserDriveGlow(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (frozen)
+                  const _PagePicture(key: Key('appBrowserFrozen'))
+                else
+                  ref.watch(appBrowserWebAreaProvider)(context),
+                // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
+                // no touches, so the page still gets every one. On Linux the live page is a GTK
+                // layer above Flutter, so native draws it there instead; this one only shows over
+                // the page's picture.
+                ValueListenableBuilder<bool>(
+                  valueListenable: AppBrowserLinuxLive.showing,
+                  builder: (context, nativeCursor, _) =>
+                      ValueListenableBuilder<Size?>(
+                        valueListenable: AppBrowserLinuxLive.pictureOf,
+                        builder: (context, pictureOf, _) => BotCursor(
+                          controller: controller.cursor,
+                          // Over a Wayland picture of the whole page, fitted like the picture.
+                          fit: pictureOf == null
+                              ? BotCursorFits.points
+                              : (at, of, box) => BotCursorFits.contain(
+                                  Alignment.topCenter,
+                                )(at, pictureOf, box),
+                          size: cursorSize,
+                          label: s.run?.botName,
+                          reportsArea: true,
+                          drift: ref.watch(appBrowserGlowMotionProvider),
+                          visible: !((defaultTargetPlatform ==
+                                      TargetPlatform.linux ||
+                                  defaultTargetPlatform ==
+                                      TargetPlatform.windows) &&
+                              nativeCursor),
+                        ),
+                      ),
                 ),
-              ),
-              if (ask != null)
-                Positioned(
-                  left: AppSpace.sm,
-                  right: AppSpace.sm,
-                  bottom: AppSpace.sm,
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: AppBrowserAskCard(ask: ask),
+                if (ask != null)
+                  Positioned(
+                    left: AppSpace.sm,
+                    right: AppSpace.sm,
+                    bottom: AppSpace.sm,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: AppBrowserAskCard(ask: ask),
+                    ),
                   ),
-                ),
-            ],
-          )),
+              ],
+            ),
+          ),
         ),
       ],
     );

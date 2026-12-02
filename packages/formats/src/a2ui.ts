@@ -362,6 +362,7 @@ const CARDS: Record<
         price: "text",
         url: "text",
         badge: "text",
+        group: "text",
       },
       20,
     ],
@@ -452,6 +453,24 @@ function checkCard(c: Record<string, unknown>, t = false) {
     });
   }
   if (c.component === "Stats") checkStats(c, where, t);
+  if (
+    c.source !== undefined &&
+    ["Results", "Details", "Stats", "Agenda"].includes(String(c.component)) &&
+    !(t && bound(c.source))
+  ) {
+    const s = c.source as { name?: unknown; url?: unknown } | null;
+    if (!s || typeof s !== "object" || typeof s.name !== "string" || !s.name.trim()) {
+      throw new UiCheckError(`${where}: source is {name, url?}: where this came from.`);
+    }
+    if (
+      s.url !== undefined &&
+      s.url !== null &&
+      !(t && bound(s.url)) &&
+      (typeof s.url !== "string" || !/^https?:\/\/\S+$/i.test(s.url))
+    ) {
+      throw new UiCheckError(`${where}: source.url must be an http or https link.`);
+    }
+  }
 }
 
 function checkStats(c: Record<string, unknown>, where: string, t = false) {
@@ -624,4 +643,259 @@ export function ensureWayOut(components: Array<Record<string, unknown>>) {
     { id: row, component: "Row", children: [onlyId, skip] },
     ...added,
   ];
+}
+
+export interface NormalizeUiResult {
+  components: Array<Record<string, unknown>>;
+  normalized: boolean;
+  truncated?: { component: string; key: string; from: number; to: number };
+}
+
+const HTTPS_URL = /^https:\/\/\S+$/i;
+const HTTP_OR_HTTPS_URL = /^https?:\/\/\S+$/i;
+const STRICT_MEDIA_URL_KEYS = new Set(["imageUrl", "avatarUrl", "audioUrl", "posterUrl"]);
+const CLICKABLE_URL_KEYS = new Set(["url"]);
+const NUMERIC_COERCE_KEYS = new Set([
+  "rating",
+  "reviews",
+  "servings",
+  "calories",
+  "ratingMax",
+  "qty",
+  "amount",
+  "total",
+  "daily",
+  "best",
+  "answer",
+  "highlightRow",
+]);
+const OPTIONAL_DROP_ON_BAD_NUM = new Set(["rating", "reviews", "servings", "ratingMax"]);
+const ROW_CAPS: Record<string, [string, number]> = {
+  Results: ["items", 20],
+  Details: ["rows", 30],
+  Steps: ["steps", 20],
+  Timeline: ["events", 30],
+  Comparison: ["rows", 20],
+  DataTable: ["rows", 40],
+  Agenda: ["events", 40],
+  MessageList: ["messages", 25],
+  Checklist: ["items", 40],
+};
+
+function parseLooseNumber(v: unknown): number | null {
+  if (typeof v === "number" && Number.isFinite(v)) return v;
+  if (typeof v !== "string") return null;
+  const cleaned = v.trim().replaceAll(",", "");
+  if (!cleaned || !/^-?\d+(?:\.\d+)?$/.test(cleaned)) return null;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : null;
+}
+
+function cleanObjectFields(obj: Record<string, unknown>, mark: () => void) {
+  for (const key of Object.keys(obj)) {
+    const v = obj[key];
+    if (CLICKABLE_URL_KEYS.has(key)) {
+      if (typeof v === "string") {
+        const trimmed = v.trim();
+        if (!trimmed) {
+          delete obj[key];
+          mark();
+        } else if (trimmed !== v) {
+          obj[key] = trimmed;
+          mark();
+        }
+      }
+      continue;
+    }
+    if (STRICT_MEDIA_URL_KEYS.has(key)) {
+      if (typeof v === "string") {
+        const trimmed = v.trim();
+        if (!trimmed || !HTTPS_URL.test(trimmed)) {
+          delete obj[key];
+          mark();
+        } else if (trimmed !== v) {
+          obj[key] = trimmed;
+          mark();
+        }
+      }
+      continue;
+    }
+    if (NUMERIC_COERCE_KEYS.has(key) && typeof v === "string") {
+      const parsed = parseLooseNumber(v);
+      if (parsed !== null) {
+        obj[key] = parsed;
+        mark();
+      } else if (OPTIONAL_DROP_ON_BAD_NUM.has(key)) {
+        delete obj[key];
+        mark();
+      }
+    }
+  }
+}
+
+/**
+ * Self-healing normalization for LLM-authored `ui.show` component lists
+ * (docs/STRUCTURED-REPLIES-PLAN.md §3.3). Fixes trivial formatting slips without relaxing
+ * security or confirmation invariants (`DATA_CARDS`, reserved events, single confirm card).
+ */
+export function normalizeUiComponents(input: Array<Record<string, unknown>>): NormalizeUiResult {
+  let normalized = false;
+  let truncated: NormalizeUiResult["truncated"];
+  const mark = () => {
+    normalized = true;
+  };
+
+  const components = input.map((raw) => {
+    if (!raw || typeof raw !== "object") return raw;
+    const c: Record<string, unknown> = { ...raw };
+    const name = String(c.component ?? "");
+
+    // Normalize `source: "Jobstreet"` → `{ name: "Jobstreet" }` (except Translation where source is text).
+    if (name !== "Translation" && typeof c.source === "string") {
+      const trimmed = c.source.trim();
+      if (trimmed) {
+        c.source = { name: trimmed };
+      } else {
+        delete c.source;
+      }
+      mark();
+    } else if (name !== "Translation" && c.source && typeof c.source === "object") {
+      const s = { ...(c.source as Record<string, unknown>) };
+      if (typeof s.url === "string") {
+        const trimmed = s.url.trim();
+        if (!trimmed || !HTTP_OR_HTTPS_URL.test(trimmed)) {
+          delete s.url;
+          mark();
+        } else if (trimmed !== s.url) {
+          s.url = trimmed;
+          mark();
+        }
+      }
+      c.source = s;
+    }
+
+    cleanObjectFields(c, mark);
+
+    // Slice overly long scraped lists cleanly to the catalog cap.
+    const cap = ROW_CAPS[name];
+    if (cap) {
+      const [key, max] = cap;
+      const arr = c[key];
+      if (Array.isArray(arr) && arr.length > max) {
+        truncated ??= { component: name, key, from: arr.length, to: max };
+        c[key] = arr.slice(0, max);
+        mark();
+      }
+    }
+
+    // Normalize row objects inside arrays (Results.items, Steps.steps, Details.rows, etc.).
+    for (const arrKey of [
+      "items",
+      "rows",
+      "steps",
+      "events",
+      "facts",
+      "links",
+      "ingredients",
+      "places",
+      "people",
+      "messages",
+      "jobs",
+      "stats",
+      "lines",
+      "fees",
+    ]) {
+      const arr = c[arrKey];
+      if (!Array.isArray(arr)) continue;
+      if (name === "DataTable" && arrKey === "rows") {
+        c[arrKey] = arr.map((row) =>
+          Array.isArray(row)
+            ? row.map((cell) => {
+                if (cell === null || cell === undefined) {
+                  mark();
+                  return "—";
+                }
+                if (typeof cell === "boolean") {
+                  mark();
+                  return cell ? "Yes" : "No";
+                }
+                return cell;
+              })
+            : row,
+        );
+        continue;
+      }
+      c[arrKey] = arr.map((item) => {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return item;
+        const row: Record<string, unknown> = { ...(item as Record<string, unknown>) };
+        cleanObjectFields(row, mark);
+        if (name === "Results" && typeof row.price === "number") {
+          row.price = String(row.price);
+          mark();
+        }
+        if (name === "Results" && typeof row.url === "string" && !HTTP_OR_HTTPS_URL.test(row.url)) {
+          delete row.url;
+          mark();
+        }
+        if (name === "Comparison" && Array.isArray(row.values)) {
+          row.values = row.values.map((cell) => {
+            if (cell === null || cell === undefined) {
+              mark();
+              return "—";
+            }
+            if (typeof cell === "number" || typeof cell === "boolean") {
+              mark();
+              return String(cell);
+            }
+            return cell;
+          });
+        }
+        return row;
+      });
+    }
+
+    return c;
+  });
+
+  // Single-component surface missing "root" id → assign id: "root".
+  if (components.length === 1 && components[0] && components[0].id !== "root") {
+    components[0] = { ...components[0], id: "root" };
+    mark();
+  }
+
+  return { components, normalized, ...(truncated ? { truncated } : {}) };
+}
+
+const ALWAYS_BLOCKING_COMPONENTS = new Set([
+  "ChoicePicker",
+  "TextField",
+  "CheckBox",
+  "Slider",
+  "DateTimeInput",
+  "MessageDraft",
+  "Checkout",
+  "PersonPicker",
+  "FlightSearch",
+  "StaySearch",
+  "Quiz",
+  "Checklist",
+  "Schedule",
+]);
+
+/**
+ * Whether a surface asks the person for an interactive decision/input (ending the turn to wait
+ * for their reply) vs a pure display card (Results, Comparison, ProsCons, Details, Summary,
+ * Steps, Timeline, Stats, DataTable, etc.).
+ */
+export function isBlockingUi(components: Array<Record<string, unknown>>): boolean {
+  for (const c of components) {
+    if (!c || typeof c !== "object") continue;
+    const name = String(c.component ?? "");
+    if (ALWAYS_BLOCKING_COMPONENTS.has(name)) return true;
+    if (name === "Button" && c.action !== undefined) return true;
+    if (name === "Event" && c.actions !== false) return true;
+    if (name === "MessageList" && c.reply !== false) return true;
+    if (name === "Results" && c.choose === true) return true;
+  }
+  return false;
 }

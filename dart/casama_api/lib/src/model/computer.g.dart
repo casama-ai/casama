@@ -51,6 +51,8 @@ abstract class _$ComputerCWProxy {
 
   Computer inUseBy(ComputerInUseBy? inUseBy);
 
+  Computer meter(ComputerMeter? meter);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `Computer(...).copyWith.fieldName(value)`.
@@ -82,6 +84,7 @@ abstract class _$ComputerCWProxy {
     DateTime? updateAvailableSince,
     DateTime? filesRemovedAt,
     ComputerInUseBy? inUseBy,
+    ComputerMeter? meter,
   });
 }
 
@@ -163,6 +166,9 @@ class _$ComputerCWProxyImpl implements _$ComputerCWProxy {
   @override
   Computer inUseBy(ComputerInUseBy? inUseBy) => call(inUseBy: inUseBy);
 
+  @override
+  Computer meter(ComputerMeter? meter) => call(meter: meter);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `Computer(...).copyWith.fieldName(value)`.
@@ -195,6 +201,7 @@ class _$ComputerCWProxyImpl implements _$ComputerCWProxy {
     Object? updateAvailableSince = const $CopyWithPlaceholder(),
     Object? filesRemovedAt = const $CopyWithPlaceholder(),
     Object? inUseBy = const $CopyWithPlaceholder(),
+    Object? meter = const $CopyWithPlaceholder(),
   }) {
     return Computer(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -287,6 +294,10 @@ class _$ComputerCWProxyImpl implements _$ComputerCWProxy {
           ? _value.inUseBy
           // ignore: cast_nullable_to_non_nullable
           : inUseBy as ComputerInUseBy?,
+      meter: meter == const $CopyWithPlaceholder()
+          ? _value.meter
+          // ignore: cast_nullable_to_non_nullable
+          : meter as ComputerMeter?,
     );
   }
 }
@@ -390,6 +401,12 @@ Computer _$ComputerFromJson(Map<String, dynamic> json) => $checkedCreate(
             ? null
             : ComputerInUseBy.fromJson(v as Map<String, dynamic>),
       ),
+      meter: $checkedConvert(
+        'meter',
+        (v) => v == null
+            ? null
+            : ComputerMeter.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -431,6 +448,7 @@ Map<String, dynamic> _$ComputerToJson(Computer instance) => <String, dynamic>{
   'update_available_since': ?instance.updateAvailableSince?.toIso8601String(),
   'files_removed_at': ?instance.filesRemovedAt?.toIso8601String(),
   'in_use_by': ?instance.inUseBy?.toJson(),
+  'meter': ?instance.meter?.toJson(),
 };
 
 const _$ComputerKindEnumEnumMap = {

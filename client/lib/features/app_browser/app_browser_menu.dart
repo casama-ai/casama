@@ -30,6 +30,7 @@ Future<void> showAppBrowserQuickMenu(
   return showAdaptiveSheet<void>(
     context: context,
     builder: (ctx) => _AppBrowserQuickMenuSheet(
+      parentContext: context,
       session: session,
       browser: browser,
       onFindInPage: onFindInPage,
@@ -47,17 +48,23 @@ Future<void> showGranularClearDataSheet(
   final release = AppBrowserOverlayGuard.suppress();
   return showAdaptiveSheet<void>(
     context: context,
-    builder: (ctx) => _GranularClearSheet(host: host, source: source),
+    builder: (ctx) => _GranularClearSheet(
+      parentContext: context,
+      host: host,
+      source: source,
+    ),
   ).whenComplete(release);
 }
 
 class _AppBrowserQuickMenuSheet extends ConsumerWidget {
   const _AppBrowserQuickMenuSheet({
+    required this.parentContext,
     required this.session,
     required this.browser,
     this.onFindInPage,
   });
 
+  final BuildContext parentContext;
   final AppBrowserSession session;
   final AppBrowserController browser;
   final VoidCallback? onFindInPage;
@@ -102,7 +109,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
       await browser.applyConfig(host: host);
       await browser.reload();
       Analytics.log('app_browser_setting_changed', {
-        'setting': 'desktop_mode',
+        'setting': appBrowserIsDesktopApp ? 'mobile_mode' : 'desktop_mode',
         'scope': host != null ? 'site' : 'global',
         'source': 'menu',
         'system': ?appBrowserSystem,
@@ -146,7 +153,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuReload'),
                   tooltip: session.loading ? 'Stop' : 'Reload',
-                  onPressed: url == null
+                  onPressed: url == null || url == 'about:blank'
                       ? null
                       : () {
                           Navigator.of(context).pop();
@@ -158,14 +165,25 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpace.sm),
             const Divider(height: 1),
-            SwitchListTile(
-              key: const Key('appBrowserMenuDesktop'),
-              secondary: const Icon(LucideIcons.monitor, size: 20),
-              title: const Text('Request Desktop Site'),
-              subtitle: host != null ? Text('Remembered for $host') : null,
-              value: desktopOn,
-              onChanged: toggleDesktop,
-            ),
+            // Phones ask for mobile sites unless this is on; desktop apps for desktop ones.
+            if (appBrowserIsDesktopApp)
+              SwitchListTile(
+                key: const Key('appBrowserMenuMobile'),
+                secondary: const Icon(LucideIcons.smartphone, size: 20),
+                title: const Text('Request Mobile Site'),
+                subtitle: host != null ? Text('Remembered for $host') : null,
+                value: !desktopOn,
+                onChanged: (v) => toggleDesktop(!v),
+              )
+            else
+              SwitchListTile(
+                key: const Key('appBrowserMenuDesktop'),
+                secondary: const Icon(LucideIcons.monitor, size: 20),
+                title: const Text('Request Desktop Site'),
+                subtitle: host != null ? Text('Remembered for $host') : null,
+                value: desktopOn,
+                onChanged: toggleDesktop,
+              ),
             ListTile(
               leading: const Icon(LucideIcons.zoomIn, size: 20),
               title: const Text('Page Zoom'),
@@ -225,10 +243,8 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                     'action': 'copy_url',
                     'system': ?appBrowserSystem,
                   });
-                  if (context.mounted) {
-                    Navigator.of(context).pop();
-                    showMessage(context, 'Link copied');
-                  }
+                  if (context.mounted) Navigator.of(context).pop();
+                  if (parentContext.mounted) showMessage(parentContext, 'Link copied');
                 },
               ),
               ListTile(
@@ -236,12 +252,18 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 leading: const Icon(LucideIcons.share2, size: 20),
                 title: const Text('Share Page'),
                 onTap: () async {
+                  final box = context.findRenderObject() as RenderBox?;
+                  final origin = box != null && box.hasSize
+                      ? box.localToGlobal(Offset.zero) & box.size
+                      : const Rect.fromLTWH(0, 0, 1, 1);
                   Navigator.of(context).pop();
                   Analytics.log('app_browser_menu_action', {
                     'action': 'share',
                     'system': ?appBrowserSystem,
                   });
-                  await SharePlus.instance.share(ShareParams(text: url));
+                  await SharePlus.instance.share(
+                    ShareParams(text: url, sharePositionOrigin: origin),
+                  );
                 },
               ),
               ListTile(
@@ -268,9 +290,10 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 title: Text('Clear Data for $host…'),
                 onTap: () {
                   Navigator.of(context).pop();
+                  if (!parentContext.mounted) return;
                   unawaited(
                     showGranularClearDataSheet(
-                      context,
+                      parentContext,
                       ref,
                       host: host,
                       source: 'menu',
@@ -288,7 +311,9 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                   'action': 'settings',
                   'system': ?appBrowserSystem,
                 });
-                context.push('/settings/browser');
+                if (parentContext.mounted) {
+                  parentContext.push('/settings/phone-browser');
+                }
               },
             ),
           ],
@@ -299,7 +324,12 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
 }
 
 class _GranularClearSheet extends ConsumerWidget {
-  const _GranularClearSheet({required this.host, required this.source});
+  const _GranularClearSheet({
+    required this.parentContext,
+    required this.host,
+    required this.source,
+  });
+  final BuildContext parentContext;
   final String? host;
   final String source;
 
@@ -310,17 +340,20 @@ class _GranularClearSheet extends ConsumerWidget {
 
     Future<void> clear(String kinds, List<String> scopes, String doneMsg) async {
       Navigator.of(context).pop();
-      await runGuarded(
-        context,
-        () => browser.clearData(host: host, scopes: scopes),
-      );
+      if (!parentContext.mounted) return;
+      var ok = false;
+      await runGuarded(parentContext, () async {
+        await browser.clearData(host: host, scopes: scopes);
+        ok = true;
+      });
+      if (!ok) return;
       Analytics.log('app_browser_data_cleared', {
         'scope': host != null ? 'site' : 'all',
         'kinds': kinds,
         'source': source,
         'system': ?appBrowserSystem,
       });
-      if (context.mounted) showMessage(context, doneMsg);
+      if (parentContext.mounted) showMessage(parentContext, doneMsg);
     }
 
     return SafeArea(

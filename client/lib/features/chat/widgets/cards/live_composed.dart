@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/analytics.dart';
 import '../../../../core/haptics.dart';
 import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
@@ -907,6 +908,256 @@ class _QuizState extends State<_Quiz> {
         ],
       ),
       footer: null,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// DataTable (general 2–6 column structured table, STRUCTURED-REPLIES-PLAN §5.4)
+// ---------------------------------------------------------------------------------------------
+
+const _dataTableInitialRows = 8;
+
+final dataTableComponent = liveCard(
+  'DataTable',
+  const ['title', 'columns', 'rows', 'align', 'highlightRow', 'footer', 'source'],
+  (context, p, ctl) {
+    final columns = p.texts('columns');
+    final rawRows = p['rows'];
+    if (columns.length < 2 || rawRows is! List) return null;
+    final rows = <List<String>>[
+      for (final r in rawRows.take(40))
+        if (r is List && r.length == columns.length)
+          [for (final cell in r) cell?.toString().trim() ?? '—'],
+    ];
+    if (rows.isEmpty) return null;
+    final alignRaw = p.texts('align');
+    final aligns = List<TextAlign>.generate(columns.length, (i) {
+      final a = i < alignRaw.length ? alignRaw[i] : 'left';
+      return switch (a) {
+        'right' => TextAlign.end,
+        'center' => TextAlign.center,
+        _ => TextAlign.start,
+      };
+    });
+    final highlight = p.n('highlightRow')?.toInt();
+    return _DataTableBody(
+      title: p.s('title'),
+      columns: columns,
+      rows: rows,
+      aligns: aligns,
+      highlightRow: highlight,
+      footer: p.s('footer'),
+      composedFooter: composedFooter(context, p),
+    );
+  },
+);
+
+class _DataTableBody extends StatefulWidget {
+  const _DataTableBody({
+    required this.title,
+    required this.columns,
+    required this.rows,
+    required this.aligns,
+    required this.highlightRow,
+    required this.footer,
+    required this.composedFooter,
+  });
+  final String? title;
+  final List<String> columns;
+  final List<List<String>> rows;
+  final List<TextAlign> aligns;
+  final int? highlightRow;
+  final String? footer;
+  final LiveFooter composedFooter;
+
+  @override
+  State<_DataTableBody> createState() => _DataTableBodyState();
+}
+
+class _DataTableBodyState extends State<_DataTableBody> {
+  bool _expanded = false;
+
+  Widget _buildGrid(BuildContext context, List<List<String>> visibleRows) {
+    final scheme = context.colorScheme;
+    final tt = context.textTheme;
+    final colCount = widget.columns.length;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 280),
+        child: Table(
+          defaultColumnWidth: const IntrinsicColumnWidth(),
+          border: TableBorder(
+            horizontalInside: BorderSide(color: context.appColors.hairline, width: 1),
+          ),
+          children: [
+            TableRow(
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+              ),
+              children: [
+                for (var c = 0; c < colCount; c++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    child: Text(
+                      widget.columns[c],
+                      textAlign: widget.aligns[c],
+                      style: tt.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            for (final (rIdx, row) in visibleRows.indexed)
+              TableRow(
+                decoration: widget.highlightRow == rIdx
+                    ? BoxDecoration(color: scheme.primary.withValues(alpha: 0.08))
+                    : null,
+                children: [
+                  for (var c = 0; c < colCount; c++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      child: Text(
+                        row[c],
+                        textAlign: widget.aligns[c],
+                        style: tt.bodySmall?.copyWith(
+                          fontWeight: c == 0 || widget.highlightRow == rIdx
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          fontFeatures: widget.aligns[c] == TextAlign.end
+                              ? AppText.tabular
+                              : null,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openFullTable(BuildContext context) {
+    Haptic.tap();
+    Analytics.log('card_interacted', {
+      'card': 'DataTable',
+      'action': 'expand_more',
+      'surface': 'chat',
+    });
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.72,
+        maxChildSize: 0.92,
+        builder: (ctx, scroll) => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.title ?? ctx.l10n.cardViewFullTable,
+                      style: ctx.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(LucideIcons.x, size: 18),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: SingleChildScrollView(
+                  controller: scroll,
+                  child: _buildGrid(ctx, widget.rows),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final total = widget.rows.length;
+    final canCollapse = total > _dataTableInitialRows;
+    final visible = _expanded || !canCollapse
+        ? widget.rows
+        : widget.rows.take(_dataTableInitialRows).toList(growable: false);
+    final hidden = total - visible.length;
+    return LiveLayout(
+      header: LiveHeader(
+        icon: LucideIcons.table2,
+        title: widget.title ?? context.l10n.cardViewFullTable,
+        titleMaxLines: 2,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildGrid(context, visible),
+          if (canCollapse)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  TextButton(
+                    key: const Key('datatable-toggle-more'),
+                    onPressed: () {
+                      Haptic.tap();
+                      final next = !_expanded;
+                      Analytics.log('card_interacted', {
+                        'card': 'DataTable',
+                        'action': next ? 'expand_more' : 'collapse',
+                        'surface': 'chat',
+                      });
+                      setState(() => _expanded = next);
+                    },
+                    child: Text(
+                      _expanded
+                          ? context.l10n.cardShowLess
+                          : context.l10n.cardShowMore(hidden),
+                    ),
+                  ),
+                  TextButton.icon(
+                    key: const Key('datatable-full-sheet'),
+                    onPressed: () => _openFullTable(context),
+                    icon: const Icon(LucideIcons.maximize2, size: 14),
+                    label: Text(context.l10n.cardViewFullTable),
+                  ),
+                ],
+              ),
+            ),
+          if (widget.footer != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                widget.footer!,
+                style: context.textTheme.bodySmall?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+        ],
+      ),
+      footer: widget.composedFooter,
     );
   }
 }

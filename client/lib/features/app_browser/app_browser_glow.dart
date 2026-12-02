@@ -66,9 +66,21 @@ final appBrowserGlowMotionProvider = Provider<bool>((ref) => true);
 /// Linux, where the GTK overlay covers Flutter, and not on macOS, where anything Flutter paints over
 /// the page takes the mouse from it, `IgnorePointer` or not. Takes no touches.
 class AppBrowserDriveGlow extends ConsumerStatefulWidget {
-  const AppBrowserDriveGlow({super.key, required this.child});
+  const AppBrowserDriveGlow({
+    super.key,
+    required this.child,
+    this.look,
+    this.semanticsLabel,
+  });
 
   final Widget child;
+
+  /// Optional explicit glow state (used by [LiveViewScreen] when a bot drives a VM).
+  /// When null, derives the state from [appBrowserProvider].
+  final AppBrowserGlow? look;
+
+  /// Optional semantics label when [look] is provided explicitly.
+  final String? semanticsLabel;
 
   /// How far the page moves in while a frame shows.
   static const margin = 8.0;
@@ -109,19 +121,21 @@ class _AppBrowserDriveGlowState extends ConsumerState<AppBrowserDriveGlow>
   AppBrowserGlow _look = AppBrowserGlow.off;
   bool _moves = true;
   int? _lastStep;
-  late final BotCursorController _cursor;
+  BotCursorController? _cursor;
 
   @override
   void initState() {
     super.initState();
-    _cursor = ref.read(appBrowserProvider.notifier).cursor;
-    _cursor.addListener(_onCursor);
+    if (widget.look == null) {
+      _cursor = ref.read(appBrowserProvider.notifier).cursor;
+      _cursor!.addListener(_onCursor);
+    }
     _drive.addListener(_retint);
   }
 
   @override
   void dispose() {
-    _cursor.removeListener(_onCursor);
+    _cursor?.removeListener(_onCursor);
     _show.dispose();
     _lap.dispose();
     _pulse.dispose();
@@ -134,7 +148,7 @@ class _AppBrowserDriveGlowState extends ConsumerState<AppBrowserDriveGlow>
   }
 
   void _onCursor() {
-    final step = _cursor.target?.step;
+    final step = _cursor?.target?.step;
     if (step == null || step == _lastStep) return;
     _lastStep = step;
     if (_moves && _look == AppBrowserGlow.driving) _pulse.forward(from: 0);
@@ -176,7 +190,7 @@ class _AppBrowserDriveGlowState extends ConsumerState<AppBrowserDriveGlow>
 
   @override
   Widget build(BuildContext context) {
-    final look = appBrowserGlowFor(ref.watch(appBrowserProvider));
+    final look = widget.look ?? appBrowserGlowFor(ref.watch(appBrowserProvider));
     final moves =
         ref.watch(appBrowserGlowMotionProvider) &&
         !MediaQuery.disableAnimationsOf(context);
@@ -199,9 +213,14 @@ class _AppBrowserDriveGlowState extends ConsumerState<AppBrowserDriveGlow>
         defaultTargetPlatform == TargetPlatform.android;
     final semantics = look == AppBrowserGlow.off
         ? null
-        : context.l10n.appBrowserWorking(
-            ref.watch(appBrowserProvider.select((s) => s.run?.botName ?? '')),
-          );
+        : (widget.semanticsLabel ??
+            (widget.look == null
+                ? context.l10n.appBrowserWorking(
+                    ref.watch(
+                      appBrowserProvider.select((s) => s.run?.botName ?? ''),
+                    ),
+                  )
+                : null));
 
     return AnimatedBuilder(
       animation: _show,

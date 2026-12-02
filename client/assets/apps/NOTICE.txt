@@ -5,6 +5,6 @@ Brand logos, shown only to identify each app. Trademarks belong to their owners.
 - The vendor's own site icon, background removed where it had one: adapty (adapty.io), superwall
   (superwall.com), composio (composio.dev logo, wordmark removed).
 - Drawn for Casama after the vendor's mark, as single-colour shapes: monday, pipedream, context7,
-  trustmrr, google_contacts, microsoft_outlook, microsoft_calendar, microsoft_onedrive,
-  microsoft_teams, microsoft_excel, microsoft_onenote, dropbox, typeform, clickup, trello,
-  calendly, quickbooks.
+  trustmrr, monid, o11, treg, apify, google_contacts, microsoft_outlook, microsoft_calendar,
+  microsoft_onedrive, microsoft_teams, microsoft_excel, microsoft_onenote, dropbox, typeform,
+  clickup, trello, calendly, quickbooks.

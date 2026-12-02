@@ -132,11 +132,16 @@ void main() {
     }
   });
 
-  testWidgets('tablets get a rail with the three places, search, and the avatar for Settings', (tester) async {
+  testWidgets('tablets get a rail with the three places, apps, search, and the avatar for Settings', (tester) async {
     await _pumpApp(tester, const Size(900, 1000));
     final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
     expect(rail.destinations, hasLength(3));
+    expect(find.byKey(const Key('railApps')), findsOneWidget);
     expect(find.byKey(const Key('railSearch')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('railApps')));
+    await tester.pumpAndSettle();
+    expect(find.byType(IntegrationsScreen), findsOneWidget);
+    expect(GoRouter.of(tester.element(find.byType(IntegrationsScreen))).state.uri.path, '/settings/integrations');
     await tester.tap(find.byKey(const Key('railMe')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
@@ -151,20 +156,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('wide windows list Needs you and Casama over the chats, Library, Tasks and the person under them', (tester) async {
+  testWidgets('wide windows list Needs you and Casama over the chats, Library, Tasks, Apps and the person under them', (tester) async {
     await _pumpApp(tester, const Size(1600, 1000));
     expect(find.byKey(const Key('sidebar-needs-you')), findsOneWidget);
     expect(find.byKey(const Key('sidebar-updates')), findsOneWidget);
     expect(find.byKey(const Key('sidebar-nav-/library')), findsOneWidget);
     expect(find.byKey(const Key('sidebar-nav-/tasks')), findsOneWidget);
+    expect(find.byKey(const Key('sidebar-nav-apps')), findsOneWidget);
     expect(
       tester.getTopLeft(find.byKey(const Key('sidebar-nav-/library'))).dy,
       lessThan(tester.getTopLeft(find.byKey(const Key('sidebar-nav-/tasks'))).dy),
+    );
+    expect(
+      tester.getTopLeft(find.byKey(const Key('sidebar-nav-/tasks'))).dy,
+      lessThan(tester.getTopLeft(find.byKey(const Key('sidebar-nav-apps'))).dy),
     );
     expect(find.byKey(const Key('sidebarMe')), findsOneWidget);
     for (final gone in ['sidebar-nav-/inbox', 'sidebarPages', 'sidebar-nav-/computer', 'sidebar-nav-/settings']) {
       expect(find.byKey(Key(gone)), findsNothing, reason: gone);
     }
+    await tester.tap(find.byKey(const Key('sidebar-nav-apps')));
+    await tester.pumpAndSettle();
+    expect(find.byType(IntegrationsScreen), findsOneWidget);
+    expect(GoRouter.of(tester.element(find.byType(IntegrationsScreen))).state.uri.path, '/settings/integrations');
     await tester.tap(find.byKey(const Key('sidebarMe')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);

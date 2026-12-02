@@ -38,7 +38,6 @@ import '../../ui/bot_cursor.dart';
 import '../../ui/page.dart';
 import '../../ui/shell_header.dart';
 import '../chat/chat_screen.dart';
-import '../voice/active_call.dart' show liveViewPath;
 import '../files/file_preview.dart';
 import '../../ui/glow_button.dart';
 import '../../ui/live_frames.dart';
@@ -415,9 +414,6 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
   Timer? _poll;
   late final AppLifecycleListener _lifecycle;
   String? _action; // 'start' | 'sleep' while a button's request runs
-  // The side panel does not open the live stream just because the computer is already on (a bot
-  // may have started it). It opens after this person wakes it or asks to watch.
-  var _watchLive = false;
   // The tab that's open, by name, so it keeps its place when Terminal and Checkpoints come and go.
   late var _tab = widget.initialTab ?? 'screen';
   var _tabIds = const <String>[];
@@ -432,16 +428,6 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
   @override
   void didUpdateWidget(ComputerPanel old) {
     super.didUpdateWidget(old);
-    if (old.computer.id != widget.computer.id) {
-      _watchLive = false;
-    } else if (_watchLive &&
-        _computerAwake(old.computer.state) &&
-        !_computerAwake(widget.computer.state) &&
-        _action != 'start' &&
-        !computerWaking(widget.computer.state)) {
-      // It went to sleep on its own. A later wake (often a bot) should not reopen the stream.
-      _watchLive = false;
-    }
     if (old.computer.state != widget.computer.state ||
         resetRunning(old.computer) != resetRunning(widget.computer)) {
       _schedule();
@@ -459,9 +445,6 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
       });
     }
   }
-
-  bool _computerAwake(ComputerState s) =>
-      s == ComputerState.running || s == ComputerState.idle;
 
   void _schedule() {
     _poll?.cancel();
@@ -505,22 +488,15 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
 
   Future<void> _wake() async {
     setState(() => _action = 'start');
-    var waking = false;
     try {
       await ref.read(backendProvider).startComputer(widget.computer.id);
-      waking = true;
     } catch (e) {
-      if (problemOf(e)?.code == 'starting') {
-        waking = true;
-      } else if (mounted) {
+      if (problemOf(e)?.code != 'starting' && mounted) {
         showError(context, e);
       }
     }
     if (!mounted) return;
-    setState(() {
-      _action = null;
-      if (waking) _watchLive = true;
-    });
+    setState(() => _action = null);
     _refresh();
   }
 
@@ -528,18 +504,13 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
   /// ways, without a trip to Settings > Computers.
   Future<void> _switchProfile({required bool toDesktop}) async {
     final computer = widget.computer;
-    final running =
-        computer.state == ComputerState.running ||
-        computer.state == ComputerState.idle;
-    final done = await switchComputerProfile(
+    await switchComputerProfile(
       context,
       ref,
       computer,
       toDesktop: toDesktop,
       run: (call) => _run('profile', call),
     );
-    // Once the desktop is up, the side panel opens its live view.
-    if (done && mounted) setState(() => _watchLive = toDesktop && running);
   }
 
   Future<void> _switchToDesktop() => _switchProfile(toDesktop: true);
@@ -615,15 +586,12 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
                         label: l10n.computerSleep,
                         onPressed: _action != null
                             ? null
-                            : () {
-                                setState(() => _watchLive = false);
-                                _run(
+                            : () => _run(
                                   'sleep',
                                   () => ref
                                       .read(backendProvider)
                                       .stopComputer(computer.id),
-                                );
-                              },
+                                ),
                       )
                     : _HeaderAction(
                         key: const Key('computerStart'),
@@ -697,16 +665,10 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
                                         switching: _action == 'profile',
                                       ),
                                       Expanded(
-                                        child: widget.embedded
-                                            ? _InlineLive(
-                                                computer: computer,
-                                                botId: widget.botId,
-                                                watching: _watchLive,
-                                                onWatch: () => setState(
-                                                  () => _watchLive = true,
-                                                ),
-                                              )
-                                            : _LiveEntry(computer: computer, botId: widget.botId),
+                                        child: _InlineLive(
+                                          computer: computer,
+                                          botId: widget.botId,
+                                        ),
                                       ),
                                     ],
                                   )
@@ -875,6 +837,10 @@ class _ComputerHeader extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            if (running && computer.meter != null) ...[
+                              const SizedBox(width: AppSpace.xs),
+                              Flexible(child: LiveCostPill.computer(computer.meter!)),
+                            ],
                           ],
                         ],
                       ),
@@ -1227,270 +1193,16 @@ class _IconTab extends StatelessWidget {
   }
 }
 
-/// A desktop computer's Screen tab before the live view opens: a monitor showing a fresh
-/// screenshot while the computer is on (so you see what the bot is doing at a glance), dark and
-/// asleep otherwise. Tapping the monitor does what [action] does.
-class _ScreenStage extends ConsumerStatefulWidget {
-  const _ScreenStage({
-    required this.computer,
-    required this.message,
-    required this.action,
-    this.onTapScreen,
-    this.waking = false,
-  });
-  final Computer computer;
-  final String message;
-  final Widget action;
-  final VoidCallback? onTapScreen;
-  final bool waking;
-
-  @override
-  ConsumerState<_ScreenStage> createState() => _ScreenStageState();
-}
-
-class _ScreenStageState extends ConsumerState<_ScreenStage> {
-  Uint8List? _shot;
-  final _frames = LiveFrames();
-  Timer? _timer;
-
-  bool get _awake =>
-      widget.computer.state == ComputerState.running ||
-      widget.computer.state == ComputerState.idle;
-
-  @override
-  void initState() {
-    super.initState();
-    _sync();
-  }
-
-  @override
-  void didUpdateWidget(_ScreenStage old) {
-    super.didUpdateWidget(old);
-    final wasAwake =
-        old.computer.state == ComputerState.running ||
-        old.computer.state == ComputerState.idle;
-    if (old.computer.id != widget.computer.id || wasAwake != _awake) _sync();
-  }
-
-  // Screenshots only while it's on: asking never wakes it, and a sleeping screen is dark anyway.
-  void _sync() {
-    _timer?.cancel();
-    _timer = null;
-    if (!_awake) {
-      _shot = null;
-      return;
-    }
-    _load();
-    _timer = Timer.periodic(const Duration(seconds: 10), (_) => _load());
-  }
-
-  Future<void> _load() async {
-    final life = WidgetsBinding.instance.lifecycleState;
-    if (life == AppLifecycleState.paused ||
-        life == AppLifecycleState.hidden ||
-        life == AppLifecycleState.detached) {
-      return;
-    }
-    final id = widget.computer.id;
-    final png = await ref.read(backendProvider).screenshot(id);
-    if (!mounted || png == null || !_awake || widget.computer.id != id) return;
-    setState(() => _shot = png.isEmpty ? null : png);
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _frames.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final colors = context.appColors;
-    final awake = _awake;
-    final shot = _shot;
-    // The screen itself is always dark, like a real monitor, in either theme.
-    const glass = Color(0xFF0D0E13);
-    final monitor = AspectRatio(
-      aspectRatio: 16 / 10,
-      child: Material(
-        color: glass,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          side: BorderSide(
-            color: awake
-                ? scheme.primary.withValues(alpha: 0.35)
-                : colors.hairline,
-            width: 1.5,
-          ),
-        ),
-        child: InkWell(
-          onTap: widget.onTapScreen,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedSwitcher(
-                duration: AppMotion.duration,
-                child: shot != null
-                    ? Image(
-                        image: _frames.track(MemoryImage(shot)),
-                        key: const ValueKey('shot'),
-                        fit: BoxFit.cover,
-                        gaplessPlayback: true,
-                      )
-                    : DecoratedBox(
-                        key: ValueKey(awake),
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            center: const Alignment(0, -0.4),
-                            radius: 1.1,
-                            colors: [
-                              scheme.primary.withValues(
-                                alpha: awake ? 0.3 : 0.1,
-                              ),
-                              glass,
-                            ],
-                          ),
-                        ),
-                      ),
-              ),
-              // Awake, the screen speaks for itself (the button below opens the live view);
-              // only a sleeping or waking computer gets a sign over it.
-              if (!awake) Center(child: _disc(context)),
-            ],
-          ),
-        ),
-      ),
-    );
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          // Near the top on phones (the tabs above lead into it); centered where it's tall.
-          child: Align(
-            alignment: constraints.maxHeight > 900
-                ? Alignment.center
-                : Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpace.md,
-                  AppSpace.lg,
-                  AppSpace.md,
-                  AppSpace.xl,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    monitor,
-                    const SizedBox(height: 8),
-                    // The stand, so it reads as a computer at a glance.
-                    Container(
-                      width: 64,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: colors.hairline,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpace.xl),
-                    Text(
-                      widget.message,
-                      textAlign: TextAlign.center,
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        height: 1.45,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpace.lg),
-                    widget.action,
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// A moon (or progress while it wakes) while it sleeps.
-  Widget _disc(BuildContext context) {
-    return Container(
-      width: 56,
-      height: 56,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.08),
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
-      ),
-      alignment: Alignment.center,
-      child: widget.waking
-          ? const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: Colors.white70,
-              ),
-            )
-          : const Icon(LucideIcons.moon, size: 24, color: Colors.white70),
-    );
-  }
-}
-
-/// Desktop computers open the live view (it starts the computer if it is asleep, and says so).
-class _LiveEntry extends ConsumerWidget {
-  const _LiveEntry({required this.computer, this.botId});
-  final Computer computer;
-  final String? botId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final awake =
-        computer.state == ComputerState.running ||
-        computer.state == ComputerState.idle;
-    Future<void> open() async {
-      await GoRouter.of(context).pushOnce(liveViewPath(computer.id, botId: botId));
-      // The live view may have woken it up.
-      ref.invalidate(computersProvider);
-    }
-
-    return _ScreenStage(
-      computer: computer,
-      waking: computerWaking(computer.state),
-      message: awake ? l10n.liveViewHelp : l10n.liveViewWakesHelp,
-      onTapScreen: open,
-      action: GlowButton.icon(
-        key: const Key('openLiveView'),
-        onPressed: open,
-        icon: Icon(awake ? LucideIcons.play : LucideIcons.sunrise),
-        label: Text(awake ? l10n.openLiveView : l10n.wakeAndWatch),
-      ),
-    );
-  }
-}
-
-/// The live view inside the side panel. It stays closed until [watching] (this person woke the
-/// computer or asked to watch). Asleep, it offers to wake the computer here; while the full-screen
-/// view is open it steps aside, so there is one stream, not two.
+/// Unified live view for desktop computers. Awake, it connects directly inline; asleep, it
+/// renders the same layout with a Wake overlay without waking the computer (D-226). While the
+/// full-screen view is open it steps aside so there is one stream, not two.
 class _InlineLive extends ConsumerStatefulWidget {
   const _InlineLive({
     required this.computer,
     this.botId,
-    required this.watching,
-    required this.onWatch,
   });
   final Computer computer;
   final String? botId;
-
-  /// This person started, woke, or opened the live view during this visit to the panel.
-  final bool watching;
-  final VoidCallback onWatch;
 
   @override
   ConsumerState<_InlineLive> createState() => _InlineLiveState();
@@ -1502,7 +1214,15 @@ class _InlineLiveState extends ConsumerState<_InlineLive> {
 
   Future<void> _expand() async {
     setState(() => _expanded = true);
-    await GoRouter.of(context).pushOnce(liveViewPath(widget.computer.id, botId: widget.botId));
+    await Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => LiveViewScreen(
+          computerId: widget.computer.id,
+          botId: widget.botId,
+        ),
+      ),
+    );
     if (!mounted) return;
     setState(() => _expanded = false);
     ref.invalidate(computersProvider);
@@ -1510,20 +1230,15 @@ class _InlineLiveState extends ConsumerState<_InlineLive> {
 
   Future<void> _wake() async {
     setState(() => _waking = true);
-    var waking = false;
     try {
       await ref.read(backendProvider).startComputer(widget.computer.id);
-      waking = true;
     } catch (e) {
-      if (problemOf(e)?.code == 'starting') {
-        waking = true;
-      } else if (mounted) {
+      if (problemOf(e)?.code != 'starting' && mounted) {
         showError(context, e);
       }
     }
     if (!mounted) return;
     setState(() => _waking = false);
-    if (waking) widget.onWatch();
     ref.invalidate(computersProvider);
   }
 
@@ -1544,46 +1259,14 @@ class _InlineLiveState extends ConsumerState<_InlineLive> {
         ),
       );
     }
-    // Already on, but this person has not asked to watch: leave the stream closed.
-    if (awake && !widget.watching) {
-      return _ScreenStage(
-        computer: c,
-        message: l10n.liveViewHelp,
-        onTapScreen: widget.onWatch,
-        action: GlowButton.icon(
-          key: const Key('openLiveView'),
-          onPressed: widget.onWatch,
-          icon: const Icon(LucideIcons.play),
-          label: Text(l10n.openLiveView),
-        ),
-      );
-    }
-    if (!awake) {
-      final waking = _waking || computerWaking(c.state);
-      return _ScreenStage(
-        computer: c,
-        waking: waking,
-        message: l10n.liveViewWakesHelp,
-        onTapScreen: waking ? null : _wake,
-        action: GlowButton.icon(
-          key: const Key('openLiveView'),
-          onPressed: waking ? null : _wake,
-          icon: waking
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(LucideIcons.sunrise),
-          label: Text(waking ? l10n.stateStarting : l10n.wakeAndWatch),
-        ),
-      );
-    }
     return LiveViewScreen(
       key: ValueKey(c.id),
       computerId: c.id,
       botId: widget.botId,
       embedded: true,
+      asleep: !awake,
+      waking: _waking || computerWaking(c.state),
+      onWake: _wake,
       onExpand: _expand,
     );
   }

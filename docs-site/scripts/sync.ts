@@ -81,7 +81,9 @@ console.log(`synced OpenAPI ${version}`);
   walk(here, "");
   writeFileSync(
     new URL("public/llms-full.txt", here),
-    pages.map((p) => `<!-- page: ${site}${p.clean} -->\n${replaceReels(p.source, p.file)}\n`).join("\n"),
+    pages
+      .map((p) => `<!-- page: ${site}${p.clean} -->\n${replaceReels(p.source, p.file)}\n`)
+      .join("\n"),
   );
 
   /** The markdown copy's URL: /develop/plugins.md, and /self-hosting/index.md for a folder. */

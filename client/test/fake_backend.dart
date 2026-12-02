@@ -5938,6 +5938,9 @@ class FakeBackend implements Backend {
   @override
   Future<List<Routine>> routines(String botId) async => routineList;
   MessageTriggerConfig? createdMessageTrigger;
+  AppEventTriggerConfig? createdAppEventTrigger;
+  WebhookTriggerConfig? createdWebhookTrigger;
+  DeviceTriggerConfig? createdDeviceTrigger;
   @override
   Future<CreatedRoutine> createRoutine(
     String botId, {
@@ -5949,11 +5952,19 @@ class FakeBackend implements Backend {
     DateTime? runAt,
     CalendarTriggerConfig? calendar,
     MessageTriggerConfig? message,
+    DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    String? conditionMd,
+    int? cooldownSeconds,
     DateTime? endsAt,
     int? maxRuns,
   }) async {
     createdCalendar = calendar;
     createdMessageTrigger = message;
+    createdDeviceTrigger = device;
+    createdAppEventTrigger = appEvent;
+    createdWebhookTrigger = webhook;
     final r = CreatedRoutine(
       id: 'r${routineList.length + 1}',
       botId: botId,
@@ -5962,6 +5973,13 @@ class FakeBackend implements Backend {
       scheduleCron: trigger == 'schedule' ? cron : null,
       timezone: timezone ?? 'America/Chicago',
       trigger: RoutineTrigger.values.firstWhere((t) => t.value == trigger),
+      calendar: calendar,
+      message: message,
+      device: device,
+      appEvent: appEvent,
+      webhook: webhook,
+      conditionMd: conditionMd,
+      cooldownSeconds: cooldownSeconds,
       notify: true,
       enabled: true,
       nextRunAt: trigger == 'schedule'
@@ -5979,15 +5997,19 @@ class FakeBackend implements Backend {
             'once',
             'calendar_event',
             'message',
+            'device',
+            'app_event',
           ].contains(trigger)
           ? null
-          : 'http://localhost/hooks/custom/r1',
+          : 'http://localhost/hooks/routine/r1',
       webhookSecret:
           const [
             'schedule',
             'once',
             'calendar_event',
             'message',
+            'device',
+            'app_event',
           ].contains(trigger)
           ? null
           : 'whsec_test',
@@ -6018,8 +6040,32 @@ class FakeBackend implements Backend {
   /// Routine changes saved from the edit sheet: (id, fields).
   final routineUpdates = <(String, Map<String, Object?>)>[];
   @override
-  Future<void> updateRoutine(String routineId, {String? name, String? instructions, String? scheduleCron, String? timezone, DateTime? runAt, String? computer, bool? usesComputer}) async {
-    routineUpdates.add((routineId, {'name': name, 'instructions': instructions, 'schedule_cron': scheduleCron, 'timezone': timezone, 'run_at': runAt, 'computer': ?computer, 'uses_computer': ?usesComputer}));
+  Future<void> updateRoutine(
+    String routineId, {
+    String? name,
+    String? instructions,
+    String? scheduleCron,
+    String? timezone,
+    DateTime? runAt,
+    String? computer,
+    bool? usesComputer,
+    String? conditionMd,
+    int? cooldownSeconds,
+  }) async {
+    routineUpdates.add((
+      routineId,
+      {
+        'name': name,
+        'instructions': instructions,
+        'schedule_cron': scheduleCron,
+        'timezone': timezone,
+        'run_at': runAt,
+        'computer': ?computer,
+        'uses_computer': ?usesComputer,
+        'condition_md': ?conditionMd,
+        'cooldown_seconds': ?cooldownSeconds,
+      },
+    ));
     final i = routineList.indexWhere((r) => r.id == routineId);
     if (i >= 0) {
       routineList[i] = Routine.fromJson({
@@ -6029,6 +6075,8 @@ class FakeBackend implements Backend {
         'schedule_cron': ?scheduleCron,
         'timezone': ?timezone,
         'uses_computer': ?usesComputer,
+        'condition_md': ?conditionMd,
+        'cooldown_seconds': ?cooldownSeconds,
         if (runAt != null) 'next_run_at': runAt.toUtc().toIso8601String(),
       });
     }
@@ -6038,6 +6086,41 @@ class FakeBackend implements Backend {
   List<RunSummary> routineRunList = [];
   @override
   Future<List<RunSummary>> routineRuns(String routineId) async => routineRunList;
+
+  List<RoutineDelivery> routineDeliveryList = [];
+  @override
+  Future<List<RoutineDelivery>> routineDeliveries(String routineId) async => routineDeliveryList;
+
+  TestRoutineTriggerResponse? testTriggerResponse;
+  @override
+  Future<TestRoutineTriggerResponse> testRoutineTrigger(String routineId, {bool dryRun = true}) async =>
+      testTriggerResponse ??
+      TestRoutineTriggerResponse(
+        wouldFire: true,
+        status: dryRun ? RoutineDeliveryStatus.dryRunMatch : RoutineDeliveryStatus.started,
+        eventPreview: 'Event: test.event',
+      );
+
+  @override
+  Future<RotateWebhookSecretResponse> rotateRoutineWebhookSecret(String routineId) async =>
+      RotateWebhookSecretResponse(
+        webhookUrl: 'http://localhost/hooks/routine/$routineId',
+        webhookSecret: 'whsec_rotated_test',
+        provider: WebhookProvider.standard,
+      );
+
+  @override
+  Future<RotateWebhookSecretResponse> claimRoutineWebhookSecret(String routineId) async =>
+      RotateWebhookSecretResponse(
+        webhookUrl: 'http://localhost/hooks/routine/$routineId',
+        webhookSecret: 'whsec_claimed_test',
+        provider: WebhookProvider.standard,
+      );
+
+  List<AvailableAppTrigger> appTriggerList = [];
+  @override
+  Future<List<AvailableAppTrigger>> availableAppTriggers(String orgId, {String? botId}) async =>
+      appTriggerList;
 
   @override
   Future<String> runRoutine(String routineId) async {
@@ -6940,6 +7023,12 @@ class FakeBackend implements Backend {
   }
 
   @override
+  Future<List<AbuseCluster>> adminAbuseClusters() async => [];
+
+  @override
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action) async {}
+
+  @override
   Future<List<AbuseEvent>> adminAbuseEvents() async => [
     AbuseEvent(
       id: '99999999-9999-4999-8999-999999999999',
@@ -7081,6 +7170,89 @@ class FakeBackend implements Backend {
   @override
   Future<AdminModelAccess> setAdminModelAccess(AdminModelAccess access) async =>
       modelAccess = access;
+  @override
+  Future<Map<String, dynamic>> workspaceSandboxProvider(String orgId) async => {
+        'provider': 'default',
+        'defaultProvider': 'docker',
+        'byoEnabled': true,
+        'values': const <String, dynamic>{},
+        'savedSecrets': const <String, dynamic>{},
+        'providers': const <Map<String, dynamic>>[],
+      };
+  @override
+  Future<Map<String, dynamic>> verifyWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async => {'ok': true};
+  @override
+  Future<Map<String, dynamic>> saveWorkspaceSandboxProvider(
+    String orgId,
+    String provider,
+    Map<String, String> values,
+  ) async => workspaceSandboxProvider(orgId);
+  @override
+  Future<Map<String, dynamic>> deleteWorkspaceSandboxProvider(String orgId) async =>
+      workspaceSandboxProvider(orgId);
+  @override
+  Future<Map<String, dynamic>> adminSandboxProvider() async => {
+        'provider': 'default',
+        'ownProvidersEnabled': true,
+        'values': const <String, dynamic>{},
+        'savedSecrets': const <String, dynamic>{},
+        'providers': const <Map<String, dynamic>>[],
+      };
+  @override
+  Future<Map<String, dynamic>> verifyAdminSandboxProvider(
+    String provider,
+    Map<String, String> values,
+  ) async => {'ok': true};
+  @override
+  Future<Map<String, dynamic>> saveAdminSandboxProvider({
+    String? provider,
+    Map<String, String>? values,
+    bool? ownProvidersEnabled,
+  }) async => adminSandboxProvider();
+  @override
+  Future<Map<String, dynamic>> deleteAdminSandboxProvider() async => adminSandboxProvider();
+  @override
+  Future<Map<String, dynamic>> startWorkspaceSandboxProviderOAuth(
+    String orgId,
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async => {
+    'flow_id': 'fake-flow',
+    'url': 'https://boat.dev/api/boat/oauth2/authorize',
+    'expires_at': DateTime.now().add(const Duration(minutes: 10)).toIso8601String(),
+  };
+  @override
+  Future<Map<String, dynamic>> workspaceSandboxProviderOAuthStatus(
+    String orgId,
+    String provider,
+    String flowId,
+  ) async => {
+    'status': 'completed',
+    'provider_view': await workspaceSandboxProvider(orgId),
+  };
+  @override
+  Future<Map<String, dynamic>> startAdminSandboxProviderOAuth(
+    String provider, {
+    String? apiUrl,
+    bool returnToApp = false,
+  }) async => {
+    'flow_id': 'fake-flow',
+    'url': 'https://boat.dev/api/boat/oauth2/authorize',
+    'expires_at': DateTime.now().add(const Duration(minutes: 10)).toIso8601String(),
+  };
+  @override
+  Future<Map<String, dynamic>> adminSandboxProviderOAuthStatus(
+    String provider,
+    String flowId,
+  ) async => {
+    'status': 'completed',
+    'provider_view': await adminSandboxProvider(),
+  };
   var pricing = AdminPricing(
     billingEnabled: true,
     plans: [
@@ -9009,6 +9181,8 @@ class FakeBackend implements Backend {
   /// Set to have live view refused (a server reached from away whose plan has no live video).
   Object? streamSessionError;
 
+  StreamMeter? streamMeter;
+
   @override
   Future<StreamSession> streamSession(
     String computerId, {
@@ -9029,6 +9203,7 @@ class FakeBackend implements Backend {
     ],
     iceTransportPolicy: StreamSessionIceTransportPolicyEnum.relay,
     screenshotUrl: 'http://localhost/v1/computers/$computerId/screenshot',
+    meter: streamMeter,
   );
 
   @override

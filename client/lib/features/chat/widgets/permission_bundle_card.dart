@@ -16,6 +16,7 @@ import '../../../ui/action_buttons.dart';
 import '../../../ui/app_card.dart';
 import '../../../ui/glow_button.dart';
 import '../../app_lock/confirm_identity.dart';
+import 'chat_look.dart';
 
 /// Native Phase 2 card for `permissions.request` overnight/task permission bundles
 /// (docs/OVERNIGHT-PERMISSIONS-PLAN.md §3, §6).
@@ -254,8 +255,10 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
       for (final h in const [2, 4, 8, 12]) now.add(Duration(hours: h)),
     ];
 
-    return AppCard(
-      key: Key('bundleCard-${widget.approvalId}'),
+    return ChatLook.constrain(
+      maxWidth: ChatLook.richCardMaxWidth,
+      AppCard(
+        key: Key('bundleCard-${widget.approvalId}'),
       borderColor: scheme.primary.withValues(alpha: context.isDark ? 0.4 : 0.3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -492,6 +495,7 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
             ],
           ),
         ],
+      ),
       ),
     );
   }

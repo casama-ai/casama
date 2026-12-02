@@ -548,7 +548,7 @@ body {
   border-radius: 999px;
   background: rgba(18, 12, 24, 0.78);
   color: #fff;
-  font: 500 12px/1.1 var(--vp-font-family-mono);
+  font: 500 12px / 1.1 var(--vp-font-family-mono);
 }
 .vp-reel-video {
   display: block;
@@ -564,7 +564,7 @@ body {
   gap: 4px;
 }
 .vp-reel-eyebrow {
-  font: 500 11px/1.2 var(--vp-font-family-mono);
+  font: 500 11px / 1.2 var(--vp-font-family-mono);
   color: var(--casama-accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -635,7 +635,7 @@ body {
   margin-right: 10px;
 }
 .vp-reel-dialog-head span {
-  font: 400 12px/1 var(--vp-font-family-mono);
+  font: 400 12px / 1 var(--vp-font-family-mono);
   color: rgba(255, 255, 255, 0.65);
 }
 .vp-reel-dialog-close {

@@ -3295,39 +3295,49 @@ class _ActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    return Container(
-      padding: ChatLook.cardPadding,
-      decoration: ChatLook.card(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(color: ChatLook.fieldFill(context), borderRadius: BorderRadius.circular(9)),
-                alignment: Alignment.center,
-                child: Icon(icon, size: 17, color: accent),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(title, style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.3)),
-          if (subtitle != null && subtitle!.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(subtitle!, style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4)),
+    return ChatLook.constrain(
+      Container(
+        padding: ChatLook.cardPadding,
+        decoration: ChatLook.card(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(color: ChatLook.fieldFill(context), borderRadius: BorderRadius.circular(8)),
+                  alignment: Alignment.center,
+                  child: Icon(icon, size: 15, color: accent),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          const SizedBox(height: 14),
-          body,
-          const SizedBox(height: 14),
-          footer,
-        ],
+            const SizedBox(height: 10),
+            Text(title, style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.3)),
+            if (subtitle != null && subtitle!.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(subtitle!, style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4)),
+              ),
+            const SizedBox(height: 12),
+            body,
+            const SizedBox(height: 14),
+            footer,
+          ],
+        ),
       ),
     );
   }

@@ -1,14 +1,21 @@
+import 'dart:ui' as ui;
+
 import 'package:a2ui_flutter/a2ui_flutter.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:json_schema_builder/json_schema_builder.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../core/analytics.dart';
+import '../../../core/link_browser.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
-import '../../integrations/app_logo.dart';
-import '../../../core/link_browser.dart';
 import '../../../ui/decode_size.dart';
+import '../../integrations/app_logo.dart';
 
 /// What a card's own button does: an event with its values, and the label the chat shows for it.
 typedef CardAction = void Function(
@@ -106,7 +113,14 @@ Future<void> cardOpenUrl(String? url) async {
   await openWebLink(uri);
 }
 
-/// A card's top line: an app mark or icon, the title, and a status pill.
+/// Clean host label for a clickable card link (e.g. "jobstreet.com.ph").
+String? cardHostOf(String? url) {
+  final uri = url == null ? null : Uri.tryParse(url);
+  if (uri == null || uri.host.isEmpty) return null;
+  return uri.host.toLowerCase().replaceFirst(RegExp(r'^(www\d?|m)\.'), '');
+}
+
+/// A card's top line: an app mark or icon, the title, an optional pill, and an optional trailing menu.
 class CardHeader extends StatelessWidget {
   const CardHeader({
     super.key,
@@ -115,12 +129,14 @@ class CardHeader extends StatelessWidget {
     this.icon,
     this.pill,
     this.pillColor,
+    this.trailing,
   });
   final String title;
   final String? app;
   final IconData? icon;
   final String? pill;
   final Color? pillColor;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -137,17 +153,22 @@ class CardHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: context.textTheme.titleSmall?.copyWith(
               fontFamily: AppFonts.sans,
               fontWeight: FontWeight.w600,
+              height: 1.25,
             ),
           ),
         ),
         if (pill != null) ...[
           const SizedBox(width: AppSpace.xs),
           CardPill(text: pill!, dot: pillColor ?? scheme.onSurfaceVariant),
+        ],
+        if (trailing != null) ...[
+          const SizedBox(width: 4),
+          trailing!,
         ],
       ],
     );
@@ -193,25 +214,219 @@ class CardPill extends StatelessWidget {
 }
 
 /// The plain panel a card's content sits on, inside the chat card's fill.
+/// Set [bordered] to false on display cards already framed by [BotUiCard] (Calm UI one-container rule).
 class CardPanel extends StatelessWidget {
   const CardPanel({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.symmetric(horizontal: 14),
+    this.bordered = true,
   });
   final Widget child;
   final EdgeInsets padding;
+  final bool bordered;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: context.colorScheme.surface,
-      borderRadius: BorderRadius.circular(AppRadius.tile),
-      border: Border.all(color: context.appColors.hairline),
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context) => bordered
+      ? Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: context.colorScheme.surface,
+            borderRadius: BorderRadius.circular(AppRadius.tile),
+            border: Border.all(color: context.appColors.hairline),
+          ),
+          child: child,
+        )
+      : Padding(padding: padding, child: child);
+}
+
+/// Wraps a D-337 display card in a [RepaintBoundary] so its [CardActionsMenu] can share it as PNG.
+class DisplayCardShell extends StatefulWidget {
+  const DisplayCardShell({
+    super.key,
+    required this.cardName,
+    required this.copyText,
+    required this.builder,
+  });
+  final String cardName;
+  final String copyText;
+  final Widget Function(BuildContext context, Widget menu) builder;
+
+  @override
+  State<DisplayCardShell> createState() => _DisplayCardShellState();
+}
+
+class _DisplayCardShellState extends State<DisplayCardShell> {
+  final _boundary = GlobalKey();
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.copyText));
+    Analytics.log('card_interacted', {
+      'card': widget.cardName,
+      'action': 'copy',
+      'surface': 'chat',
+    });
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(context.l10n.cardCopied)),
+    );
+  }
+
+  Future<void> _shareImage() async {
+    try {
+      final b = _boundary.currentContext?.findRenderObject();
+      if (b is! RenderRepaintBoundary) {
+        await _copy();
+        return;
+      }
+      final image = await b.toImage(pixelRatio: 3);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      if (data == null) {
+        await _copy();
+        return;
+      }
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              data.buffer.asUint8List(),
+              mimeType: 'image/png',
+              name: 'casama-${widget.cardName.toLowerCase()}.png',
+            ),
+          ],
+          text: widget.copyText,
+        ),
+      );
+      Analytics.log('card_interacted', {
+        'card': widget.cardName,
+        'action': 'share_image',
+        'surface': 'chat',
+      });
+    } catch (_) {
+      await _copy();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final menu = SizedBox(
+      width: 28,
+      height: 28,
+      child: PopupMenuButton<String>(
+        tooltip: l.cardMore,
+        padding: EdgeInsets.zero,
+        iconSize: 17,
+        icon: Icon(
+          LucideIcons.ellipsis,
+          size: 17,
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+        onSelected: (v) {
+          if (v == 'copy') _copy();
+          if (v == 'share') _shareImage();
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem(
+            value: 'copy',
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.copy, size: 16),
+                const SizedBox(width: 10),
+                Text(l.cardCopy),
+              ],
+            ),
+          ),
+          PopupMenuItem(
+            value: 'share',
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.share2, size: 16),
+                const SizedBox(width: 10),
+                Text(l.cardShareImage),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return RepaintBoundary(
+      key: _boundary,
+      child: widget.builder(context, menu),
+    );
+  }
+}
+
+/// Calm uppercase section label inside a grouped display card (e.g. Results).
+class CardSectionLabel extends StatelessWidget {
+  const CardSectionLabel({super.key, required this.text, this.topPadding = 10});
+  final String text;
+  final double topPadding;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Padding(
+      padding: EdgeInsets.only(top: topPadding, bottom: 4),
+      child: Text(
+        text.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: context.textTheme.labelSmall?.copyWith(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.55,
+        ),
+      ),
+    );
+  }
+}
+
+/// Muted provenance footer for D-337 display cards when `source: {name, url?}` is provided.
+class CardSourceFooter extends StatelessWidget {
+  const CardSourceFooter({super.key, required this.source});
+  final Object? source;
+
+  @override
+  Widget build(BuildContext context) {
+    if (source is! Map) return const SizedBox.shrink();
+    final map = source as Map<Object?, Object?>;
+    final name = cardText(map['name']);
+    if (name == null) return const SizedBox.shrink();
+    final url = cardText(map['url']);
+    final scheme = context.colorScheme;
+    final label = Text(
+      name,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: context.textTheme.labelSmall?.copyWith(
+        color: scheme.onSurfaceVariant,
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: url == null
+          ? label
+          : InkWell(
+              onTap: () => cardOpenUrl(url),
+              borderRadius: BorderRadius.circular(6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: label),
+                  const SizedBox(width: 4),
+                  Icon(
+                    LucideIcons.arrowUpRight,
+                    size: 12,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
 }
 
 /// Rows on a panel with hairlines between them.

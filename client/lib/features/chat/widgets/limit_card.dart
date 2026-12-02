@@ -11,6 +11,7 @@ import '../../../theme/app_tokens.dart';
 import '../../billing/out_of_credits.dart';
 import '../../billing/paywall.dart';
 import '../chat_controller.dart';
+import 'chat_look.dart';
 
 /// Error codes that should render as a calm, plain limit card instead of a raw failure notice
 /// (docs/CONVERSION-FUNNEL-PLAN.md §5).
@@ -90,16 +91,17 @@ class LimitCard extends ConsumerWidget {
       }
     }
 
-    return Container(
-      key: Key('limitCard-$code'),
-      width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: AppSpace.xs),
-      padding: const EdgeInsets.all(AppSpace.md),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        borderRadius: AppRadius.cardAll,
-        border: Border.all(color: context.appColors.hairline),
-      ),
+    return ChatLook.constrain(
+      Container(
+        key: Key('limitCard-$code'),
+        width: double.infinity,
+        margin: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+        padding: const EdgeInsets.all(AppSpace.md),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: AppRadius.cardAll,
+          border: Border.all(color: context.appColors.hairline),
+        ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -172,6 +174,7 @@ class LimitCard extends ConsumerWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

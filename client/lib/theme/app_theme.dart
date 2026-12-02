@@ -112,11 +112,11 @@ abstract final class AppTheme {
     final textTheme = typography(base.textTheme).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
     final sheetColor = isDark ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest;
     // Text fields read as places to type on any surface: a fill a step lighter than sheets and
-    // dialogs in dark mode, and a visible outline (the page hairline vanishes on dark sheets).
-    final fieldFill = isDark ? scheme.surfaceContainerHighest : scheme.surfaceContainerLowest;
+    // Calm UI text inputs: soft tonal fill with no border at rest; borders appear on focus/error.
+    final fieldFill = isDark ? scheme.surfaceContainerHighest : scheme.surfaceContainerHigh;
     final fieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: scheme.outlineVariant),
+      borderSide: BorderSide.none,
     );
 
     return base.copyWith(
@@ -145,7 +145,6 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.cardAll,
-          side: BorderSide(color: colors.hairline),
         ),
       ),
       dividerTheme: DividerThemeData(color: colors.hairline, thickness: 1, space: 1),
@@ -161,8 +160,10 @@ abstract final class AppTheme {
         fillColor: fieldFill,
         border: fieldBorder,
         enabledBorder: fieldBorder,
-        disabledBorder: fieldBorder.copyWith(borderSide: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5))),
+        disabledBorder: fieldBorder,
         focusedBorder: fieldBorder.copyWith(borderSide: BorderSide(color: scheme.primary, width: 1.5)),
+        errorBorder: fieldBorder.copyWith(borderSide: BorderSide(color: scheme.error, width: 1.5)),
+        focusedErrorBorder: fieldBorder.copyWith(borderSide: BorderSide(color: scheme.error, width: 1.5)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         helperMaxLines: 3,
         errorMaxLines: 3,
@@ -202,20 +203,16 @@ abstract final class AppTheme {
         selectedColor: scheme.onSurface,
       ),
       chipTheme: base.chipTheme.copyWith(
+        backgroundColor: isDark ? scheme.surfaceContainerHigh : scheme.surfaceContainer,
         selectedColor: scheme.surfaceContainerHighest,
         secondarySelectedColor: scheme.surfaceContainerHighest,
         checkmarkColor: scheme.onSurface,
+        shape: const StadiumBorder(),
         secondaryLabelStyle: textTheme.labelLarge?.copyWith(
           color: scheme.onSurface,
           fontWeight: FontWeight.w600,
         ),
-        side: WidgetStateBorderSide.resolveWith(
-          (states) => BorderSide(
-            color: states.contains(WidgetState.selected)
-                ? Colors.transparent
-                : colors.hairline,
-          ),
-        ),
+        side: BorderSide.none,
       ),
       // Calm UI §3: selected tab is marked in the accent with no filled pill behind it.
       tabBarTheme: base.tabBarTheme.copyWith(

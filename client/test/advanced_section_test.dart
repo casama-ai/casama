@@ -63,33 +63,31 @@ void main() {
     expect((await SharedPreferences.getInstance()).getStringList('advanced.open'), isNull);
   });
 
-  testWidgets('Settings keeps secrets, computers and devices under Advanced, everyday options outside', (tester) async {
+  testWidgets('Settings keeps secrets, computers and devices on Advanced subpage, everyday options outside', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await setSize(tester, const Size(430, 3200));
     await tester.pumpWidget(harness(FakeBackend(), const SettingsScreen()));
     await tester.pumpAndSettle();
-    for (final everyday in ['Model keys', 'Skills', 'People', 'Quiet hours', 'Appearance']) {
+    for (final everyday in ['Skills', 'People', 'Appearance', 'Notifications & emails', 'Sign-in & security']) {
       expect(find.text(everyday), findsWidgets, reason: everyday);
     }
-    for (final key in ['settingsSecrets', 'settingsComputers', 'settingsDevices']) {
+    for (final key in ['settingsSecrets', 'settingsComputers', 'settingsDevices', 'showBotSteps', 'showReplyUsage']) {
       expect(find.byKey(Key(key)), findsNothing, reason: key);
     }
-    // Bot steps is an everyday switch now; light/dark, themes and fewer effects sit behind Appearance.
-    expect(find.byKey(const Key('showBotSteps')), findsOneWidget);
-    // Usage on replies (D-307) sits next to it, off by default.
-    expect(tester.widget<Switch>(find.byKey(const Key('showReplyUsage'))).value, isFalse);
     expect(find.byKey(const Key('settingsAppearance')), findsOneWidget);
+    expect(find.byKey(const Key('settingsNotifications')), findsOneWidget);
+    expect(find.byKey(const Key('settingsSecurity')), findsOneWidget);
+    expect(find.byKey(const Key('settingsAdvanced')), findsOneWidget);
     expect(find.byKey(const Key('settingsThemes')), findsNothing);
     expect(find.byKey(const Key('settingsFonts')), findsNothing);
 
-    await tester.scrollUntilVisible(find.byKey(const Key('advanced-settings')), 300, scrollable: find.byType(Scrollable).first);
-    // Fully on screen (the Notifications row, D-325, made the list longer).
-    await tester.ensureVisible(find.byKey(const Key('advanced-settings')));
+    // Advanced subpage holds infrastructure, devices, and power-user chat switches.
+    await tester.pumpWidget(harness(FakeBackend(), const AdvancedSettingsScreen()));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('advanced-settings')));
-    await tester.pumpAndSettle();
-    for (final key in ['settingsSecrets', 'settingsComputers', 'settingsDevices']) {
+    for (final key in ['settingsSecrets', 'settingsComputers', 'settingsDevices', 'showBotSteps']) {
       expect(find.byKey(Key(key)), findsOneWidget, reason: key);
     }
+    expect(find.text('Model keys'), findsWidgets);
+    expect(tester.widget<Switch>(find.byKey(const Key('showReplyUsage'))).value, isFalse);
   });
 }

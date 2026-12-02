@@ -6801,6 +6801,12 @@
   "notifGotIt": "Anladım",
   "notifRemindMe": "Bana hatırlat",
   "notifLater": "Daha sonra",
+  "notifBrowserChannel": "Tarayıcı görevleri",
+  "notifBrowserUsing": "{bot} tarayıcını kullanıyor",
+  "notifBrowserUsingSite": "{bot} tarayıcını kullanıyor · {site}",
+  "notifBrowserPausedBattery": "Pil tasarrufu için duraklatıldı",
+  "notifBrowserPaused": "Tarayıcı görevi duraklatıldı",
+  "notifBrowserCarryOn": "Devam etmek için Casama'yı aç.",
   "watchTurnOn": "Aç",
   "watchGotIt": "Anladım",
   "watchRemindMe": "Hatırlat",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Güncellemeler kontrol edilemedi. Bağlantını kontrol edip tekrar dene.",
   "cardProductsView": "Görüntüle",
   "cardProductsViewAt": "{store} sitesinde görüntüle",
-  "connectedAccountNumbered": "Hesap {n}"
+  "connectedAccountNumbered": "Hesap {n}",
+  "settingsNotificationsTitle": "Bildirimler ve e-postalar",
+  "settingsNotificationsRow": "Sessiz saatler, anlık uyarılar ve e-posta güncellemeleri",
+  "settingsSecurityRow": "Hesap, iki adımlı giriş, geçiş anahtarları ve uygulama kilidi",
+  "settingsAdvancedRow": "Bilgisayarlar, gizli anahtarlar, cihazlar ve sohbet seçenekleri",
+  "settingsAdvancedInfraSection": "Altyapı ve anahtarlar",
+  "settingsAdvancedDevicesSection": "Cihazlar ve yüzeyler",
+  "settingsAdvancedChatSection": "Sohbet ve uygulama davranışı",
+  "settingsSandboxProviderTitle": "Sandbox sağlayıcısı",
+  "settingsSandboxProviderRow": "Bot bilgisayarlarının nerede çalışacağını seçin veya kendi API anahtarınızı kullanın"
 }

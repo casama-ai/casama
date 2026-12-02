@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,22 +10,39 @@ import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/shell_header.dart';
 import '../chat/chat_controller.dart';
+import '../live/live_activity_tray.dart';
+import '../live/live_surface_chrome.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_done.dart';
 import 'app_browser_flag.dart';
+import 'app_browser_linux.dart';
 import 'app_browser_menu.dart';
 import 'app_browser_pane.dart';
-import 'app_browser_linux.dart';
+import 'app_browser_prefs.dart';
 
-/// The phone browser full size (plan §8.7): the site's name with a lock for https, the bot's name
-/// while it works, Stop, Take Over and Hand Back, "Your turn" for a handoff, and the asks over the
-/// page. With [person] it's the person's own browsing (Sign In to a Site): an address field,
-/// back, forward, reload and "Let My Bots Use This Site".
+/// The in-app browser full size (and Desktop Focus Mode): unified top header, contextual browser
+/// nav bar while you hold control, the live webpage with driving glow and bot cursor, the shared
+/// collapsible [LiveActivityTray], and the shared [AppBrowserControlDock] at the bottom.
 class AppBrowserScreen extends ConsumerStatefulWidget {
-  const AppBrowserScreen({super.key, this.person = false, this.startUrl});
+  const AppBrowserScreen({
+    super.key,
+    this.person = false,
+    this.startUrl,
+    this.botId,
+    this.fromPanel = false,
+  });
+
   final bool person;
   final String? startUrl;
+
+  /// Optional bot whose chat opened this browser, keeping [LiveActivityTray] wired even after the
+  /// bot finishes or while browsing from that chat.
+  final String? botId;
+
+  /// Opened via Maximize (⤢) from the Desktop side panel: shows Minimize (⤡) back to split.
+  final bool fromPanel;
 
   @override
   ConsumerState<AppBrowserScreen> createState() => _AppBrowserScreenState();
@@ -37,9 +55,12 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   final _find = TextEditingController();
   final _findFocus = FocusNode();
   bool _finding = false;
+  bool _addressOpen = false;
+  bool _replyFocused = false;
+  String? _lastBotId;
   late final AppBrowserController _controller;
   VoidCallback? _releaseAskOverlay;
-  // The done card showing now, so closing the view with it up counts as an answer.
+  // The done state showing now, so closing the view with it up counts as an answer.
   bool _doneShowing = false;
 
   void _syncAskOverlay(bool hasAsk) {
@@ -55,24 +76,20 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   void initState() {
     super.initState();
     _controller = ref.read(appBrowserProvider.notifier);
+    _lastBotId = widget.botId ?? ref.read(appBrowserProvider).run?.botId;
     // Leaving the field without going anywhere shows where the page really is again.
     _addressFocus.addListener(() {
       if (_addressFocus.hasFocus || !mounted) return;
       final url = ref.read(appBrowserProvider).url;
       if (url != null && url != 'about:blank') _address.text = url;
     });
-    // The page already showing (the web area lives as long as the app) is in the field from the
-    // start: the listener below only hears later changes, so a first open showed an empty field
-    // over a loaded page (customer build 128, NF14).
     final shown = widget.startUrl ?? ref.read(appBrowserProvider).url;
     if (shown != null && shown != 'about:blank') {
       _address.text = shown;
     }
-    // After this frame: a provider can't change while the tree builds.
     if (widget.person) {
       Future.microtask(() => _controller.openForPerson(widget.startUrl));
     } else {
-      // The done card is for a finish watched here; one from before this opened is old news.
       Future.microtask(_controller.dismissDone);
     }
   }
@@ -105,6 +122,9 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
       _answerDone('closed');
       Future.microtask(_controller.dismissDone);
     }
+    if (_finding) {
+      Future.microtask(() => _controller.findInPage(''));
+    }
     _releaseAskOverlay?.call();
     _releaseAskOverlay = null;
     if (widget.person) Future.microtask(_controller.closePerson);
@@ -116,7 +136,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   }
 
   Future<void> _go(String text) async {
-    // Hand the field back so later page changes show in it.
     _addressFocus.unfocus();
     final ok = await _controller.loadForPerson(text);
     if (!ok && mounted) {
@@ -127,10 +146,30 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   Future<void> _allowSite() async {
     final host = await runGuarded(context, _controller.allowCurrentSite);
     if (host != null && mounted) {
-      // The button gives way to "added" for this site.
       setState(() {});
       showSuccess(context, context.l10n.appBrowserSiteAdded(host));
     }
+  }
+
+  Future<void> _toggleDesktop(AppBrowserSession s) async {
+    final prefs = ref.read(appBrowserPrefsProvider);
+    final notifier = ref.read(appBrowserPrefsProvider.notifier);
+    final host = appBrowserHostOf(s.url);
+    final next = !prefs.effectiveDesktopMode(host);
+    Haptic.toggle(next);
+    if (host != null) {
+      await notifier.updateSite(host, (v) => v.copyWith(desktopMode: next));
+    } else {
+      await notifier.update((p) => p.copyWith(desktopMode: next));
+    }
+    await _controller.applyConfig(host: host);
+    await _controller.reload();
+    Analytics.log('app_browser_setting_changed', {
+      'setting': 'desktop_mode',
+      'scope': host != null ? 'site' : 'global',
+      'source': 'menu',
+      'system': ?appBrowserSystem,
+    });
   }
 
   @override
@@ -140,17 +179,23 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
       return const Scaffold();
     }
     final s = ref.watch(appBrowserProvider);
+    final prefs = ref.watch(appBrowserPrefsProvider);
+    final host = appBrowserHostOf(s.url);
+    final desktopOn = prefs.effectiveDesktopMode(host);
+    if (s.run != null && s.run!.botId.isNotEmpty) {
+      _lastBotId = s.run!.botId;
+    } else if (s.doneRun != null && s.doneRun!.botId.isNotEmpty) {
+      _lastBotId = s.doneRun!.botId;
+    }
+
     _syncAskOverlay(s.ask != null);
     ref.listen(appBrowserProvider.select((v) => v.url), (_, url) {
-      if (widget.person &&
-          url != null &&
-          url != 'about:blank' &&
-          !_addressFocus.hasFocus) {
+      if (url != null && url != 'about:blank' && !_addressFocus.hasFocus) {
         _address.text = url;
       }
     });
     // The chat underneath is covered while this is open, so its overlay may not see the reply
-    // end; without this a run that finished during Take Over left the page "paused" for good.
+    // end; without this a run that finished during Take Control left the page "paused" for good.
     final run = s.run;
     if (run != null && run.botId.isNotEmpty && run.conversationId != null) {
       ref.listen(
@@ -164,7 +209,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
         },
       );
     }
-    // The bot finished with the page while the person watched: say so, with the way back.
+
     final done = widget.person ? null : s.doneRun;
     final outcome = done == null || done.botId.isEmpty
         ? (failed: false, preview: null)
@@ -174,7 +219,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
           );
     ref.listen(appBrowserProvider.select((v) => v.doneRun), (was, now) {
       if (widget.person || now == null || was != null) return;
-      // Read after the frame: the chat's last reply may land in the same moment.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || ref.read(appBrowserProvider).doneRun == null) return;
         final o = now.botId.isEmpty
@@ -192,22 +236,56 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
         });
       });
     });
-    return Scaffold(
+
+    final held = s.phase == AppBrowserPhase.tookOver ||
+        s.phase == AppBrowserPhase.yourTurn;
+    final showNavBar = widget.person || held || _addressOpen;
+    final trayBotId = (!widget.person || s.botActive || done != null)
+        ? (s.run?.botId.isNotEmpty == true
+              ? s.run!.botId
+              : (done?.botId.isNotEmpty == true ? done!.botId : _lastBotId))
+        : null;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final hideDockForKeyboard =
+        keyboardOpen &&
+        (_replyFocused ||
+            _addressFocus.hasFocus ||
+            _findFocus.hasFocus ||
+            (widget.person && !s.botActive));
+
+    final scaffold = Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          key: const Key('appBrowserClose'),
-          tooltip: l10n.close,
-          icon: const Icon(LucideIcons.x),
-          onPressed: () => Navigator.of(context).maybePop(),
+        automaticallyImplyLeading: false,
+        toolbarHeight: 56,
+        leadingWidth: 56,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Center(
+            child: HeaderIconButton(
+              key: const Key('appBrowserClose'),
+              tooltip: widget.fromPanel ? l10n.liveMinimize : l10n.close,
+              icon: widget.fromPanel ? LucideIcons.minimize2 : LucideIcons.x,
+              onPressed: () {
+                if (widget.fromPanel) {
+                  Analytics.log('live_focus_toggled', {
+                    'surface': 'app_browser',
+                    'expanded': false,
+                  });
+                }
+                Navigator.of(context).maybePop();
+              },
+            ),
+          ),
         ),
-        titleSpacing: 0,
+        titleSpacing: 4,
         title: AppBrowserSiteTitle(session: s),
         actions: [
-          ...appBrowserRunActions(context, s, _controller),
-          IconButton(
+          Center(child: AppBrowserStatusBadge(session: s)),
+          const SizedBox(width: 6),
+          HeaderIconButton(
             key: const Key('appBrowserQuickMenu'),
             tooltip: 'Browser options',
-            icon: const Icon(LucideIcons.ellipsis),
+            icon: LucideIcons.ellipsis,
             onPressed: () => showAppBrowserQuickMenu(
               context,
               ref,
@@ -219,7 +297,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
               },
             ),
           ),
-          const SizedBox(width: AppSpace.xs),
+          const SizedBox(width: 12),
         ],
         bottom: s.loading
             ? const PreferredSize(
@@ -230,20 +308,34 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
       ),
       body: SafeArea(
         top: false,
+        bottom: false,
         child: Column(
           children: [
-            if (widget.person)
-              _AddressBar(
-                controller: _address,
-                focusNode: _addressFocus,
-                session: s,
-                onGo: _go,
-                browser: _controller,
+            if (showNavBar)
+              LiveBrowserToolbar(
+                key: const Key('appBrowserNavBar'),
+                backKey: const Key('appBrowserBack'),
+                forwardKey: const Key('appBrowserForward'),
+                reloadKey: const Key('appBrowserReload'),
+                addressKey: const Key('appBrowserAddress'),
+                onBack: s.canGoBack ? _controller.back : null,
+                onForward: s.canGoForward ? _controller.forward : null,
+                onReload: s.url == null ? null : _controller.reload,
+                onStopLoading: _controller.stopLoading,
+                loading: s.loading,
+                addressController: _address,
+                addressFocus: _addressFocus,
+                onAddressSubmitted: _go,
               ),
             if (_finding)
               Padding(
                 key: const Key('appBrowserFindBar'),
-                padding: const EdgeInsets.fromLTRB(AppSpace.xs, 0, AppSpace.xs, AppSpace.xs),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpace.xs,
+                  AppSpace.xs,
+                  AppSpace.xs,
+                  AppSpace.xs,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -256,7 +348,9 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                           hintText: 'Find in page',
                           isDense: true,
                           prefixIcon: const Icon(LucideIcons.search, size: 17),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                         onChanged: (q) => unawaited(_controller.findInPage(q)),
                         onSubmitted: (q) => unawaited(_controller.findInPage(q)),
@@ -266,13 +360,16 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                       key: const Key('appBrowserFindPrev'),
                       tooltip: 'Previous match',
                       icon: const Icon(LucideIcons.chevronUp, size: 18),
-                      onPressed: () => unawaited(_controller.findInPage(_find.text, backwards: true)),
+                      onPressed: () => unawaited(
+                        _controller.findInPage(_find.text, backwards: true),
+                      ),
                     ),
                     IconButton(
                       key: const Key('appBrowserFindNext'),
                       tooltip: 'Next match',
                       icon: const Icon(LucideIcons.chevronDown, size: 18),
-                      onPressed: () => unawaited(_controller.findInPage(_find.text)),
+                      onPressed: () =>
+                          unawaited(_controller.findInPage(_find.text)),
                     ),
                     IconButton(
                       key: const Key('appBrowserFindClose'),
@@ -294,7 +391,10 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 return Material(
                   color: Theme.of(context).colorScheme.secondaryContainer,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpace.sm,
+                      vertical: 6,
+                    ),
                     child: Row(
                       children: [
                         const Icon(LucideIcons.shieldAlert, size: 16),
@@ -317,7 +417,10 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                               'system': ?appBrowserSystem,
                             });
                             if (uri != null) {
-                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                              await launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                              );
                             }
                           },
                           child: const Text('Open'),
@@ -325,7 +428,8 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                         IconButton(
                           tooltip: l10n.close,
                           visualDensity: VisualDensity.compact,
-                          onPressed: () => _controller.blockedExternalLink.value = null,
+                          onPressed: () =>
+                              _controller.blockedExternalLink.value = null,
                           icon: const Icon(LucideIcons.x, size: 16),
                         ),
                       ],
@@ -339,150 +443,117 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 fit: StackFit.expand,
                 children: [
                   const AppBrowserPageArea(),
-                  Positioned(
-                    left: AppSpace.sm,
-                    right: AppSpace.sm,
-                    bottom: AppSpace.sm,
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      transitionBuilder: (child, a) => FadeTransition(
-                        opacity: a,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(0, 0.25),
-                            end: Offset.zero,
-                          ).animate(a),
-                          child: child,
+                  // Only show the modal done card when there is no LiveActivityTray to carry it.
+                  if (trayBotId == null && done != null)
+                    Positioned(
+                      left: AppSpace.sm,
+                      right: AppSpace.sm,
+                      bottom: AppSpace.sm,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: AppBrowserDoneCard(
+                          botName: done.botName,
+                          outcome: outcome,
+                          onBackToChat: _backToChat,
+                          onStay: _stay,
                         ),
                       ),
-                      child: done == null
-                          ? const SizedBox.shrink()
-                          : Material(
-                              type: MaterialType.transparency,
-                              child: AppBrowserDoneCard(
-                                botName: done.botName,
-                                outcome: outcome,
-                                onBackToChat: _backToChat,
-                                onStay: _stay,
-                              ),
-                            ),
                     ),
-                  ),
                 ],
               ),
             ),
-            // Not while typing: the keyboard leaves little room, and the page needs it.
-            if (widget.person && MediaQuery.viewInsetsOf(context).bottom == 0)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpace.md,
-                  AppSpace.xs,
-                  AppSpace.md,
-                  AppSpace.xs,
-                ),
-                // A site bots may already use says so instead of offering the button again.
-                child: s.host != null && _controller.siteAllowed(s.host!)
-                    ? Row(
-                        key: const Key('appBrowserSiteAllowed'),
-                        children: [
-                          Icon(
-                            LucideIcons.check,
-                            size: 18,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                          const SizedBox(width: AppSpace.xs),
-                          Expanded(
-                            child: Text(
-                              l10n.appBrowserSiteAdded(s.host!),
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ),
-                        ],
-                      )
-                    : SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.icon(
-                          key: const Key('appBrowserAllowSite'),
-                          onPressed: s.host == null ? null : _allowSite,
-                          icon: const Icon(LucideIcons.check, size: 18),
-                          label: Text(l10n.appBrowserAllowSite),
-                        ),
-                      ),
+            if (trayBotId != null)
+              LiveActivityTray(
+                botId: trayBotId,
+                controlling: held,
+                forceRunning: s.botActive,
+                surface: 'app_browser',
+                layout: widget.fromPanel ? 'focus' : 'compact',
+                activeUrlOverride: s.url,
+                adjustForKeyboard: false,
+                onReplyFocusChanged: (focused) {
+                  if (_replyFocused != focused && mounted) {
+                    setState(() => _replyFocused = focused);
+                  }
+                },
+                done: done != null && !s.botActive,
+                doneFailed: outcome.failed,
+                onOpenChat: _backToChat,
+                onTakeControl: () {
+                  Haptic.tap();
+                  _controller.takeOver();
+                },
+                onStop: () {
+                  Haptic.press();
+                  _controller.stopBot();
+                  unawaited(
+                    ref.read(chatControllerProvider(trayBotId).notifier).cancel(),
+                  );
+                },
+              ),
+            if (!hideDockForKeyboard)
+              AppBrowserControlDock(
+                session: s,
+                controller: _controller,
+                person: widget.person,
+                addressOpen: _addressOpen,
+                onToggleAddress: () {
+                  final next = !_addressOpen;
+                  setState(() => _addressOpen = next);
+                  Analytics.log('live_control_action', {
+                    'surface': 'app_browser',
+                    'placement': 'full',
+                    'action': 'nav_bar',
+                  });
+                  if (next) Future.microtask(_addressFocus.requestFocus);
+                },
+                onFindInPage: s.url != null && s.url != 'about:blank'
+                    ? () {
+                        setState(() => _finding = true);
+                        Future.microtask(_findFocus.requestFocus);
+                      }
+                    : null,
+                onToggleDesktop: () => unawaited(_toggleDesktop(s)),
+                desktopModeOn: desktopOn,
+                onAllowSite: _allowSite,
+                onStop: () {
+                  _controller.stopBot();
+                  if (trayBotId != null) {
+                    unawaited(
+                      ref
+                          .read(chatControllerProvider(trayBotId).notifier)
+                          .cancel(),
+                    );
+                  }
+                },
               ),
           ],
         ),
       ),
     );
-  }
-}
-
-class _AddressBar extends StatelessWidget {
-  const _AddressBar({
-    required this.controller,
-    required this.focusNode,
-    required this.session,
-    required this.onGo,
-    required this.browser,
-  });
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final AppBrowserSession session;
-  final ValueChanged<String> onGo;
-  final AppBrowserController browser;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpace.xs,
-        0,
-        AppSpace.xs,
-        AppSpace.xs,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            key: const Key('appBrowserBack'),
-            tooltip: l10n.appBrowserBack,
-            icon: const Icon(LucideIcons.chevronLeft),
-            onPressed: session.canGoBack ? browser.back : null,
-          ),
-          IconButton(
-            key: const Key('appBrowserForward'),
-            tooltip: l10n.appBrowserForward,
-            icon: const Icon(LucideIcons.chevronRight),
-            onPressed: session.canGoForward ? browser.forward : null,
-          ),
-          Expanded(
-            child: TextField(
-              key: const Key('appBrowserAddress'),
-              controller: controller,
-              focusNode: focusNode,
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.go,
-              autocorrect: false,
-              decoration: InputDecoration(
-                hintText: l10n.appBrowserAddress,
-                isDense: true,
-                prefixIcon: const Icon(LucideIcons.globe, size: 18),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              onSubmitted: onGo,
-            ),
-          ),
-          IconButton(
-            key: const Key('appBrowserReload'),
-            tooltip: l10n.appBrowserReload,
-            icon: const Icon(LucideIcons.rotateCw),
-            onPressed: session.url == null ? null : browser.reload,
-          ),
-        ],
-      ),
+    if (!widget.fromPanel) return scaffold;
+    return Focus(
+      autofocus: true,
+      skipTraversal: true,
+      onKeyEvent: (_, e) {
+        if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.escape) {
+          return KeyEventResult.ignored;
+        }
+        final focused = FocusManager.instance.primaryFocus?.context;
+        if (focused != null &&
+            (focused.widget is EditableText ||
+                focused.findAncestorWidgetOfExactType<EditableText>() !=
+                    null)) {
+          return KeyEventResult.ignored;
+        }
+        Analytics.log('live_focus_toggled', {
+          'surface': 'app_browser',
+          'expanded': false,
+        });
+        Navigator.of(context).maybePop();
+        return KeyEventResult.handled;
+      },
+      child: scaffold,
     );
   }
 }

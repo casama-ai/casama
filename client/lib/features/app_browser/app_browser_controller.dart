@@ -303,6 +303,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       _idle?.cancel();
       _endRun(answer: 'away');
       cursor.dispose();
+      blockedExternalLink.dispose();
       unawaited(ScreenAwake.set(false, by: 'browser'));
     });
     return const AppBrowserSession();
@@ -1028,6 +1029,25 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     );
   }
 
+  /// Releases the bot's active session on the in-app browser when the same chat hands off to the
+  /// VM computer: the last page stays passively open (idle, no glow/dot/done banner), and the run
+  /// isn't marked stopped so it can switch back to the in-app browser later if asked.
+  void releaseToComputer(String? conversationId) {
+    if (!ref.mounted || conversationId == null) return;
+    if (state.run?.conversationId != conversationId) return;
+    if (!state.botActive && state.phase != AppBrowserPhase.away) return;
+    _endRun(answer: 'away');
+    _set(
+      state.copyWith(
+        phase: AppBrowserPhase.idle,
+        clearRun: true,
+        clearAsk: true,
+        clearHandoff: true,
+        loading: false,
+      ),
+    );
+  }
+
   /// The chat [conversationId] has no reply in progress any more: its run is over, however it
   /// ended (done, stopped, failed). The page stays; the "working" state and its card go.
   void runOver(String? conversationId) {
@@ -1094,10 +1114,15 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         clearHandoff: away,
       ),
     );
-    if (url != null) await loadForPerson(url);
+    if (url != null) {
+      await loadForPerson(url);
+    } else {
+      await applyConfig();
+    }
   }
 
   void closePerson() {
+    blockedExternalLink.value = null;
     if (ref.mounted) _set(state.copyWith(person: false));
   }
 
@@ -1113,6 +1138,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         is! AppSiteAllowed) {
       return false;
     }
+    blockedExternalLink.value = null;
     await applyConfig(host: appBrowserHostOf(url));
     _set(state.copyWith(url: url, loading: true));
     await _channel.load(url);
@@ -1263,7 +1289,15 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   }
 
   @override
-  void pageStarted(String url) => _set(state.copyWith(url: url, loading: true));
+  void pageStarted(String url) {
+    final prevHost = appBrowserHostOf(state.url);
+    final nextHost = appBrowserHostOf(url);
+    if (nextHost != null && nextHost != prevHost) {
+      blockedExternalLink.value = null;
+      unawaited(applyConfig(host: nextHost));
+    }
+    _set(state.copyWith(url: url, loading: true));
+  }
 
   @override
   void pageFinished(String url, String title) {

@@ -301,9 +301,9 @@ class AppBrowserKeepAlive : Service() {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             val title = if (s.site.isNotBlank()) {
-                "${s.bot} is using your browser · ${s.site}"
+                context.getString(R.string.notif_browser_using_site).replace("{bot}", s.bot).replace("{site}", s.site)
             } else {
-                "${s.bot} is using your browser"
+                context.getString(R.string.notif_browser_using).replace("{bot}", s.bot)
             }
             return NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
@@ -331,7 +331,7 @@ class AppBrowserKeepAlive : Service() {
             source: String = "notification",
         ) {
             val channelId = if (highPriority) "needs_you" else CHANNEL_ID
-            if (!highPriority) ensureChannel(context, "Browser tasks")
+            if (!highPriority) ensureChannel(context, context.getString(R.string.notif_browser_channel))
             val openIntent = PendingIntent.getActivity(
                 context,
                 tag.hashCode(),

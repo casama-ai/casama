@@ -237,14 +237,16 @@ class UpdateLocalDeviceRequest {
 
 
 enum UpdateLocalDeviceRequestBrowserModeEnum {
+@JsonValue(r'auto')
+auto(r'auto'),
+@JsonValue(r'always')
+always(r'always'),
 @JsonValue(r'ask')
 ask(r'ask'),
-@JsonValue(r'computer')
-computer(r'computer'),
 @JsonValue(r'device')
 device(r'device'),
-@JsonValue(r'always')
-always(r'always');
+@JsonValue(r'computer')
+computer(r'computer');
 
 const UpdateLocalDeviceRequestBrowserModeEnum(this.value);
 

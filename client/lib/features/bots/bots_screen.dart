@@ -32,7 +32,6 @@ import '../../ui/bot_avatar.dart';
 import '../../ui/calm_surface.dart';
 import '../../ui/ambient_motion.dart';
 import '../../ui/mascot.dart';
-import '../../ui/page.dart';
 import '../../ui/tab_reselect.dart';
 import '../../ui/shell_header.dart';
 import '../../ui/shell_layout.dart';
@@ -223,6 +222,7 @@ class BotsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final orgs = ref.watch(organizationsProvider);
     final bots = ref.watch(botsProvider);
     final archived = ref.watch(archivedBotsProvider).value ?? const <Bot>[];
     final groupsAsync = ref.watch(groupChatsProvider);
@@ -230,8 +230,13 @@ class BotsList extends ConsumerWidget {
     final groupsPending = !groupsAsync.hasValue && !groupsAsync.hasError;
 
     return AsyncView(
-      value: bots.hasValue && groupsPending ? const AsyncLoading<List<Bot>>() : bots,
-      onRetry: () => ref.invalidate(botsProvider),
+      value: orgs.hasError
+          ? AsyncError<List<Bot>>(orgs.error!, orgs.stackTrace ?? StackTrace.current)
+          : (bots.hasValue && groupsPending ? const AsyncLoading<List<Bot>>() : bots),
+      onRetry: () {
+        ref.invalidate(organizationsProvider);
+        ref.invalidate(botsProvider);
+      },
       loading: const _BotsListSkeleton(),
       data: (all) {
         final focusFilter = ref.watch(focusFilterProvider);
@@ -322,27 +327,33 @@ class BotsList extends ConsumerWidget {
           }),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final side = pageSide(constraints.maxWidth);
+              final center = AppBreakpoints.centeringInset(constraints.maxWidth);
+              final isSheet = CalmSurface.isSheet(context);
+              const gutter = EdgeInsets.symmetric(horizontal: AppSpace.gutter);
               return ListView(
                 padding: EdgeInsets.fromLTRB(
-                  side,
+                  center,
                   AppSpace.xs,
-                  side,
+                  center,
                   AppSpace.xl + MediaQuery.paddingOf(context).bottom,
                 ),
                 children: [
-                  const FocusFilterChip(),
+                  const Padding(padding: gutter, child: FocusFilterChip()),
                   if (pinnedShown.isNotEmpty) ...[
-                    _PinnedBotsRow(
-                      bots: pinnedShown,
-                      selectedBotId: selectedBotId,
-                      totalPinned: pinnedShown.length,
+                    Padding(
+                      padding: gutter,
+                      child: _PinnedBotsRow(
+                        bots: pinnedShown,
+                        selectedBotId: selectedBotId,
+                        totalPinned: pinnedShown.length,
+                      ),
                     ),
                     const SizedBox(height: AppSpace.sm),
                   ],
-                  const _NeedsYouPill(),
+                  const Padding(padding: gutter, child: _NeedsYouPill()),
                   if (entries.isNotEmpty)
                     CalmList(
+                      margin: isSheet ? gutter : EdgeInsets.zero,
                       dividerIndent: 76,
                       children: [
                         for (var i = 0; i < entries.length; i++)
@@ -727,14 +738,15 @@ class _BotsListSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = context.textTheme;
+    final isSheet = CalmSurface.isSheet(context);
     return SkeletonPage(
       children: [
         CalmList(
-          dividerIndent: 76,
+          dividerIndent: isSheet ? 76 : 60,
           children: [
             for (var i = 0; i < _names.length; i++)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 12),
+                padding: EdgeInsets.symmetric(horizontal: isSheet ? AppSpace.md : 0, vertical: 12),
                 child: Row(
                   children: [
                     const SkeletonBone(width: 46, height: 46, radius: 46 * 0.32),

@@ -64,6 +64,10 @@ class BillingSummary {
 
      this.casamaModelsNote,
 
+     this.freeCreditsWithheld,
+
+     this.freeCreditsNote,
+
     required  this.subscriptions,
 
     required  this.providers,
@@ -303,6 +307,32 @@ class BillingSummary {
 
 
 
+      /// True when free monthly credits were withheld on this Free workspace (MULTI-ACCOUNT-ABUSE-PLAN)
+  @JsonKey(
+    
+    name: r'free_credits_withheld',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? freeCreditsWithheld;
+
+
+
+      /// Plain-language explanation shown when free credits were withheld on this workspace
+  @JsonKey(
+    
+    name: r'free_credits_note',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? freeCreditsNote;
+
+
+
   @JsonKey(
     
     name: r'subscriptions',
@@ -350,6 +380,8 @@ class BillingSummary {
       other.comp == comp &&
       other.casamaModels == casamaModels &&
       other.casamaModelsNote == casamaModelsNote &&
+      other.freeCreditsWithheld == freeCreditsWithheld &&
+      other.freeCreditsNote == freeCreditsNote &&
       other.subscriptions == subscriptions &&
       other.providers == providers;
 
@@ -374,6 +406,8 @@ class BillingSummary {
         (comp == null ? 0 : comp.hashCode) +
         casamaModels.hashCode +
         (casamaModelsNote == null ? 0 : casamaModelsNote.hashCode) +
+        freeCreditsWithheld.hashCode +
+        (freeCreditsNote == null ? 0 : freeCreditsNote.hashCode) +
         subscriptions.hashCode +
         providers.hashCode;
 

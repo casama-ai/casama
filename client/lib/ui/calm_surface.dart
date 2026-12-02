@@ -297,10 +297,7 @@ class CalmRow extends StatelessWidget {
     this.selected = false,
     this.onTap,
     this.onLongPress,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: AppSpace.md,
-      vertical: 12,
-    ),
+    this.padding,
   });
 
   final Widget? leading;
@@ -310,12 +307,17 @@ class CalmRow extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
-  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final rowRadius = BorderRadius.circular(AppRadius.tile);
+    final effectivePadding = padding ??
+        EdgeInsets.symmetric(
+          horizontal: CalmSurface.isSheet(context) ? AppSpace.md : 0,
+          vertical: 12,
+        );
     return Material(
       color: selected ? scheme.surfaceContainerHigh : Colors.transparent,
       borderRadius: selected ? rowRadius : BorderRadius.zero,
@@ -325,7 +327,7 @@ class CalmRow extends StatelessWidget {
         onLongPress: onLongPress,
         borderRadius: selected ? rowRadius : null,
         child: Padding(
-          padding: padding,
+          padding: effectivePadding,
           child: Row(
             children: [
               if (leading != null) ...[leading!, const SizedBox(width: 14)],

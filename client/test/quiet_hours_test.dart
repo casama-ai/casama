@@ -10,7 +10,7 @@ void main() {
   testWidgets('quiet hours turn on from settings', (tester) async {
     await setSize(tester, const Size(800, 2400));
     final backend = FakeBackend();
-    await tester.pumpWidget(harness(backend, const SettingsScreen()));
+    await tester.pumpWidget(harness(backend, const NotificationsSettingsScreen()));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('settingsQuietHours')));
     await tester.tap(find.byKey(const Key('settingsQuietHours')));

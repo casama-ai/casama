@@ -4248,6 +4248,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upgradeTitle => '升级你的方案';
 
   @override
+  String get upgrade => 'Upgrade';
+
+  @override
   String get notNow => '暂不';
 
   @override
@@ -12205,6 +12208,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get replyStyleHint => '例如：简短回答、不用表情符号、把我不熟悉的内容当新手来解释';
+
+  @override
+  String get replyStylePresetShort => 'Short & direct';
+
+  @override
+  String get replyStylePresetWarm => 'Warm & casual';
+
+  @override
+  String get replyStylePresetDetailed => 'Detailed';
+
+  @override
+  String get replyStylePresetPlain => 'No bullet points';
 
   @override
   String get learnAboutMe => '从聊天中了解我';
@@ -22146,6 +22161,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardShareImage => '分享为图片';
 
   @override
+  String cardShowMore(int count) {
+    return 'Show $count more';
+  }
+
+  @override
+  String get cardShowLess => 'Show less';
+
+  @override
+  String get cardViewFullTable => 'View full table';
+
+  @override
+  String get cardCopyTable => 'Copy table';
+
+  @override
   String get cardStandings => '积分榜';
 
   @override
@@ -29089,6 +29118,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifLater => '稍后';
 
   @override
+  String get notifBrowserChannel => '浏览器任务';
+
+  @override
+  String notifBrowserUsing(String bot) {
+    return '$bot 正在使用你的浏览器';
+  }
+
+  @override
+  String notifBrowserUsingSite(String bot, String site) {
+    return '$bot 正在使用你的浏览器 · $site';
+  }
+
+  @override
+  String get notifBrowserPausedBattery => '为节省电量已暂停';
+
+  @override
+  String get notifBrowserPaused => '浏览器任务已暂停';
+
+  @override
+  String get notifBrowserCarryOn => '打开 Casama 继续。';
+
+  @override
   String get watchTurnOn => '开启';
 
   @override
@@ -29181,6 +29232,117 @@ class AppLocalizationsZh extends AppLocalizations {
   ) {
     return '过去 30 天支出：实付 $paid，已收 $charged，按标价利润率 $margin';
   }
+
+  @override
+  String get costTabConsumables => 'Consumables';
+
+  @override
+  String get costTabFixed => 'Fixed costs';
+
+  @override
+  String get costSectionLabel => 'Cost type';
+
+  @override
+  String get costCurrencyLabel => 'Currency';
+
+  @override
+  String get costCurrencyUsd => 'USD';
+
+  @override
+  String get costCurrencyPhp => 'PHP';
+
+  @override
+  String costFxRateNote(String rate, String date) {
+    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+  }
+
+  @override
+  String costFxRateFallback(String rate) {
+    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+  }
+
+  @override
+  String get costFixedMonthlyTotal => 'Monthly total';
+
+  @override
+  String get costFixedYearlyTotal => 'Yearly total';
+
+  @override
+  String get costFixedSubscriptions => 'Subscriptions';
+
+  @override
+  String get costFixedNextRenewal => 'Next renewal';
+
+  @override
+  String get costFixedSummary => 'Recurring subscriptions and renewals';
+
+  @override
+  String get costFixedCycleMonthly => 'Monthly';
+
+  @override
+  String get costFixedCycleQuarterly => 'Quarterly';
+
+  @override
+  String get costFixedCycleYearly => 'Yearly';
+
+  @override
+  String costFixedCycleMonths(int months) {
+    return 'Every $months months';
+  }
+
+  @override
+  String costFixedPerMonth(String amount) {
+    return '$amount/mo';
+  }
+
+  @override
+  String costFixedPerYear(String amount) {
+    return '$amount/yr';
+  }
+
+  @override
+  String costFixedPerPeriod(String amount, int months) {
+    return '$amount / $months mo';
+  }
+
+  @override
+  String costFixedRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get costFixedNoPrice => 'Price not set';
+
+  @override
+  String costFixedUnpricedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count without a price',
+      one: '1 without a price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get costFixedColService => 'Service';
+
+  @override
+  String get costFixedColPeriod => 'Billing period';
+
+  @override
+  String get costFixedColRenews => 'Next renewal';
+
+  @override
+  String get costFixedColAmount => 'Amount';
+
+  @override
+  String get costFixedEmpty =>
+      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+
+  @override
+  String get costFixedNote =>
+      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
 
   @override
   String get vendorBillingFree => '免费套餐';
@@ -29834,6 +29996,124 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get workingEllipsis => '处理中…';
+
+  @override
+  String get settingsNotificationsTitle => '通知与邮件';
+
+  @override
+  String get settingsNotificationsRow => '免打扰时段、推送提醒和邮件更新';
+
+  @override
+  String get settingsSecurityRow => '账号、两步验证、通行密钥和应用锁';
+
+  @override
+  String get settingsAdvancedRow => '电脑、密钥、接口密钥、设备和聊天选项';
+
+  @override
+  String get settingsAdvancedInfraSection => '基础设施与密钥';
+
+  @override
+  String get settingsAdvancedDevicesSection => '设备与界面';
+
+  @override
+  String get settingsAdvancedChatSection => '聊天与应用行为';
+
+  @override
+  String get settingsSandboxProviderTitle => '沙箱提供商';
+
+  @override
+  String get settingsSandboxProviderRow => '选择机器人电脑的运行位置或使用你自己的 API 密钥';
+
+  @override
+  String get reachabilityOfflineTitle => 'Can\'t reach server';
+
+  @override
+  String get reachabilityDockerTitle => 'Docker isn\'t running';
+
+  @override
+  String get reachabilityReconnecting => 'Reconnecting…';
+
+  @override
+  String get reachabilityBackOnline => 'Back online';
+
+  @override
+  String get reachabilityOfflineHint => 'Retrying automatically';
+
+  @override
+  String get reachabilityDockerHint => 'Open Docker to start your server';
+
+  @override
+  String get reachabilityServerOfflineHint =>
+      'Check that the host computer is awake';
+
+  @override
+  String get reachabilityRetry => 'Retry';
+
+  @override
+  String get liveTrayWaitingForYou => 'Waiting for you';
+
+  @override
+  String get liveTrayThinking => 'Thinking…';
+
+  @override
+  String liveTrayReplyHint(String name) {
+    return 'Reply to $name…';
+  }
+
+  @override
+  String get liveTrayStop => 'Stop';
+
+  @override
+  String get liveTrayNoMessages => 'No messages yet';
+
+  @override
+  String get liveTrayExpand => 'Show recent messages';
+
+  @override
+  String get liveTrayCollapse => 'Hide recent messages';
+
+  @override
+  String liveTrayOpening(String target) {
+    return 'Opening $target';
+  }
+
+  @override
+  String liveTrayClicking(String target) {
+    return 'Clicking $target';
+  }
+
+  @override
+  String get liveTrayTyping => 'Typing…';
+
+  @override
+  String get liveTrayReadingPage => 'Reading page';
+
+  @override
+  String liveTrayPressing(String key) {
+    return 'Pressing $key';
+  }
+
+  @override
+  String get liveTrayUsingDesktop => 'Using desktop';
+
+  @override
+  String get appBrowserModeAuto => 'Smart (Recommended)';
+
+  @override
+  String get appBrowserModeAutoHelp =>
+      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+
+  @override
+  String get sidePanelBrowser => 'Browser';
+
+  @override
+  String get liveStatusWorking => 'Working';
+
+  @override
+  String get liveStatusInControl => 'In control';
+
+  @override
+  String get liveStatusInteractive => 'Interactive';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -54692,6 +54972,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifLater => '稍後再說';
 
   @override
+  String get notifBrowserChannel => '瀏覽器任務';
+
+  @override
+  String notifBrowserUsing(String bot) {
+    return '$bot 正在使用你的瀏覽器';
+  }
+
+  @override
+  String notifBrowserUsingSite(String bot, String site) {
+    return '$bot 正在使用你的瀏覽器 · $site';
+  }
+
+  @override
+  String get notifBrowserPausedBattery => '為節省電量已暫停';
+
+  @override
+  String get notifBrowserPaused => '瀏覽器任務已暫停';
+
+  @override
+  String get notifBrowserCarryOn => '開啟 Casama 繼續。';
+
+  @override
   String get watchTurnOn => '開啟';
 
   @override
@@ -55002,4 +55304,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get workingEllipsis => '處理中…';
+
+  @override
+  String get settingsNotificationsTitle => '通知與郵件';
+
+  @override
+  String get settingsNotificationsRow => '勿擾時段、推播提醒與郵件更新';
+
+  @override
+  String get settingsSecurityRow => '帳號、兩步驟驗證、通行密鑰與應用程式鎖定';
+
+  @override
+  String get settingsAdvancedRow => '電腦、密鑰、API 金鑰、裝置與聊天選項';
+
+  @override
+  String get settingsAdvancedInfraSection => '基礎設施與金鑰';
+
+  @override
+  String get settingsAdvancedDevicesSection => '裝置與介面';
+
+  @override
+  String get settingsAdvancedChatSection => '聊天與應用程式行為';
+
+  @override
+  String get settingsSandboxProviderTitle => '沙箱供應商';
+
+  @override
+  String get settingsSandboxProviderRow => '選擇機器人電腦的執行位置或使用你自己的 API 金鑰';
 }

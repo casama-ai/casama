@@ -6801,6 +6801,12 @@
   "notifGotIt": "Entendido",
   "notifRemindMe": "Recordarme",
   "notifLater": "Más tarde",
+  "notifBrowserChannel": "Tareas del navegador",
+  "notifBrowserUsing": "{bot} está usando tu navegador",
+  "notifBrowserUsingSite": "{bot} está usando tu navegador · {site}",
+  "notifBrowserPausedBattery": "En pausa para ahorrar batería",
+  "notifBrowserPaused": "Tarea del navegador en pausa",
+  "notifBrowserCarryOn": "Abre Casama para continuar.",
   "watchTurnOn": "Activar",
   "watchGotIt": "Entendido",
   "watchRemindMe": "Recordar",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "No se pudieron buscar actualizaciones. Comprueba tu conexión e inténtalo de nuevo.",
   "cardProductsView": "Ver",
   "cardProductsViewAt": "Ver en {store}",
-  "connectedAccountNumbered": "Cuenta {n}"
+  "connectedAccountNumbered": "Cuenta {n}",
+  "settingsNotificationsTitle": "Notificaciones y correos",
+  "settingsNotificationsRow": "Horas de silencio, alertas push y correos",
+  "settingsSecurityRow": "Cuenta, verificación en dos pasos, llaves de acceso y bloqueo",
+  "settingsAdvancedRow": "Equipos, secretos, claves, dispositivos y opciones de chat",
+  "settingsAdvancedInfraSection": "Infraestructura y claves",
+  "settingsAdvancedDevicesSection": "Dispositivos y superficies",
+  "settingsAdvancedChatSection": "Chat y comportamiento de la app",
+  "settingsSandboxProviderTitle": "Proveedor de sandbox",
+  "settingsSandboxProviderRow": "Elige dónde se ejecutan los equipos o usa tu propia clave API"
 }

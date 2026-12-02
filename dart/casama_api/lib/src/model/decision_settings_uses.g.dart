@@ -21,6 +21,8 @@ abstract class _$DecisionSettingsUsesCWProxy {
 
   DecisionSettingsUses watcherGate(DecisionSettingsUsesWatcherGate watcherGate);
 
+  DecisionSettingsUses eventGate(DecisionSettingsUsesWatcherGate? eventGate);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `DecisionSettingsUses(...).copyWith.fieldName(value)`.
@@ -37,6 +39,7 @@ abstract class _$DecisionSettingsUsesCWProxy {
     DecisionSettingsUsesLongRun longRun,
     DecisionSettingsUsesEffort effort,
     DecisionSettingsUsesWatcherGate watcherGate,
+    DecisionSettingsUsesWatcherGate? eventGate,
   });
 }
 
@@ -77,6 +80,10 @@ class _$DecisionSettingsUsesCWProxyImpl
     DecisionSettingsUsesWatcherGate watcherGate,
   ) => call(watcherGate: watcherGate);
 
+  @override
+  DecisionSettingsUses eventGate(DecisionSettingsUsesWatcherGate? eventGate) =>
+      call(eventGate: eventGate);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `DecisionSettingsUses(...).copyWith.fieldName(value)`.
@@ -94,6 +101,7 @@ class _$DecisionSettingsUsesCWProxyImpl
     Object? longRun = const $CopyWithPlaceholder(),
     Object? effort = const $CopyWithPlaceholder(),
     Object? watcherGate = const $CopyWithPlaceholder(),
+    Object? eventGate = const $CopyWithPlaceholder(),
   }) {
     return DecisionSettingsUses(
       scanGate: scanGate == const $CopyWithPlaceholder() || scanGate == null
@@ -126,6 +134,10 @@ class _$DecisionSettingsUsesCWProxyImpl
           ? _value.watcherGate
           // ignore: cast_nullable_to_non_nullable
           : watcherGate as DecisionSettingsUsesWatcherGate,
+      eventGate: eventGate == const $CopyWithPlaceholder()
+          ? _value.eventGate
+          // ignore: cast_nullable_to_non_nullable
+          : eventGate as DecisionSettingsUsesWatcherGate?,
     );
   }
 }
@@ -192,6 +204,14 @@ DecisionSettingsUses _$DecisionSettingsUsesFromJson(
         (v) =>
             DecisionSettingsUsesWatcherGate.fromJson(v as Map<String, dynamic>),
       ),
+      eventGate: $checkedConvert(
+        'event_gate',
+        (v) => v == null
+            ? null
+            : DecisionSettingsUsesWatcherGate.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
     );
     return val;
   },
@@ -202,6 +222,7 @@ DecisionSettingsUses _$DecisionSettingsUsesFromJson(
     'toolGate': 'tool_gate',
     'longRun': 'long_run',
     'watcherGate': 'watcher_gate',
+    'eventGate': 'event_gate',
   },
 );
 
@@ -215,4 +236,5 @@ Map<String, dynamic> _$DecisionSettingsUsesToJson(
   'long_run': instance.longRun.toJson(),
   'effort': instance.effort.toJson(),
   'watcher_gate': instance.watcherGate.toJson(),
+  'event_gate': ?instance.eventGate?.toJson(),
 };

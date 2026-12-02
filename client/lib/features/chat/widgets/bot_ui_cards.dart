@@ -201,25 +201,41 @@ class BotEventCard extends StatelessWidget {
 
 final agendaComponent = casamaCard(
   'Agenda',
-  const ['title', 'date', 'events'],
+  const ['title', 'date', 'events', 'source', 'summary'],
   (context, props, act) {
     final events = [
       for (final m in cardRows(props['events']))
         ?EventSpec.fromMap(m, actions: false),
     ]..sort((a, b) => a.start.compareTo(b.start));
     if (events.isEmpty) return null;
+    final title = cardText(props['title']);
+    final fallback = [
+      ?title,
+      for (final e in events.take(40))
+        '${e.start.toIso8601String()} ${e.title}${e.location != null ? ' (${e.location})' : ''}',
+    ].join('\n');
     return BotAgendaCard(
-      title: cardText(props['title']),
+      title: title,
       events: events.take(40).toList(),
+      source: props['source'],
+      copyText: cardText(props['summary']) ?? fallback,
     );
   },
 );
 
 /// A day or a week of events.
 class BotAgendaCard extends StatelessWidget {
-  const BotAgendaCard({super.key, this.title, required this.events});
+  const BotAgendaCard({
+    super.key,
+    this.title,
+    required this.events,
+    this.source,
+    this.copyText,
+  });
   final String? title;
   final List<EventSpec> events;
+  final Object? source;
+  final String? copyText;
 
   @override
   Widget build(BuildContext context) {
@@ -305,21 +321,38 @@ class BotAgendaCard extends StatelessWidget {
         ),
       );
     }
-    return CardLayout(
-      header: CardHeader(
-        title:
-            title ??
-            (oneDay
-                ? cardDay(context, events.first.start)
-                : context.l10n.botCardAgenda),
-        icon: LucideIcons.calendarDays,
-      ),
-      body: CardPanel(
-        padding: const EdgeInsets.fromLTRB(14, 4, 14, 6),
-        child: Column(
+    final headerTitle =
+        title ??
+        (oneDay
+            ? cardDay(context, events.first.start)
+            : context.l10n.botCardAgenda);
+    final effectiveCopy =
+        copyText ??
+        [headerTitle, for (final e in events) '${e.start.toIso8601String()} ${e.title}'].join('\n');
+    return DisplayCardShell(
+      cardName: 'Agenda',
+      copyText: effectiveCopy,
+      builder: (context, menu) => CardLayout(
+        header: CardHeader(
+          title: headerTitle,
+          icon: LucideIcons.calendarDays,
+          trailing: menu,
+        ),
+        body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
-          children: rows,
+          children: [
+            CardPanel(
+              bordered: false,
+              padding: EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: rows,
+              ),
+            ),
+            CardSourceFooter(source: source),
+          ],
         ),
       ),
     );
@@ -404,7 +437,7 @@ final scheduleComponent = casamaCard(
 
 final detailsComponent = casamaCard(
   'Details',
-  const ['title', 'rows', 'footer'],
+  const ['title', 'rows', 'footer', 'source', 'summary'],
   (context, props, act) {
     final rows = [
       for (final r in cardRows(props['rows']))
@@ -417,58 +450,77 @@ final detailsComponent = casamaCard(
     final tt = context.textTheme;
     final title = cardText(props['title']);
     final footer = cardText(props['footer']);
-    return CardLayout(
-      header: title == null
-          ? null
-          : CardHeader(title: title, icon: LucideIcons.receiptText),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CardPanel(
-            child: CardRows(
-              children: [
-                for (final r in rows.take(30))
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            r.label,
-                            style: tt.bodyMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
+    final source = props['source'];
+    final copyText =
+        cardText(props['summary']) ??
+        [
+          ?title,
+          for (final r in rows.take(30)) '${r.label}: ${r.value}',
+          ?footer,
+        ].join('\n');
+    return DisplayCardShell(
+      cardName: 'Details',
+      copyText: copyText,
+      builder: (context, menu) => CardLayout(
+        header: title != null
+            ? CardHeader(
+                title: title,
+                icon: LucideIcons.receiptText,
+                trailing: menu,
+              )
+            : Align(alignment: Alignment.centerRight, child: menu),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CardPanel(
+              bordered: false,
+              padding: EdgeInsets.zero,
+              child: CardRows(
+                children: [
+                  for (final r in rows.take(30))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              r.label,
+                              style: tt.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AppSpace.sm),
-                        Expanded(
-                          flex: 3,
-                          child: SelectableText(
-                            r.value,
-                            textAlign: TextAlign.end,
-                            style: tt.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w500,
+                          const SizedBox(width: AppSpace.sm),
+                          Expanded(
+                            flex: 3,
+                            child: SelectableText(
+                              r.value,
+                              textAlign: TextAlign.end,
+                              style: tt.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-          if (footer != null)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpace.xs),
-              child: Text(
-                footer,
-                style: tt.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                ],
               ),
             ),
-        ],
+            if (footer != null)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.xs),
+                child: Text(
+                  footer,
+                  style: tt.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ),
+            CardSourceFooter(source: source),
+          ],
+        ),
       ),
     );
   },
@@ -478,72 +530,89 @@ final detailsComponent = casamaCard(
 // Stats
 // ---------------------------------------------------------------------------------------------
 
-final statsComponent = casamaCard('Stats', const ['title', 'stats', 'chart'], (
-  context,
-  props,
-  act,
-) {
-  final stats = [
-    for (final s in cardRows(props['stats']).take(8))
-      if (cardText(s['label']) case final label?)
-        if (cardText(s['value']) case final value?)
-          (
-            label: label,
-            value: value,
-            unit: cardText(s['unit']),
-            change: cardText(s['change']),
-            trend: cardText(s['trend']),
-            good: cardText(s['good']),
-          ),
-  ];
-  final chart = ChartSpec.of(props['chart']);
-  if (stats.isEmpty && chart == null) return null;
-  final title = cardText(props['title']);
-  return CardLayout(
-    header: title == null
-        ? null
-        : CardHeader(title: title, icon: LucideIcons.chartLine),
-    body: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (stats.isNotEmpty)
-          LayoutBuilder(
-            builder: (context, box) {
-              final perRow = box.maxWidth >= 420 ? 3 : 2;
-              final width =
-                  (box.maxWidth - AppSpace.xs * (perRow - 1)) / perRow;
-              return Wrap(
-                spacing: AppSpace.xs,
-                runSpacing: AppSpace.xs,
-                children: [
-                  for (final s in stats)
-                    SizedBox(
-                      width: stats.length == 1 ? box.maxWidth : width,
-                      child: _StatTile(
-                        label: s.label,
-                        value: s.value,
-                        unit: s.unit,
-                        change: s.change,
-                        trend: s.trend,
-                        good: s.good,
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-        if (stats.isNotEmpty && chart != null)
-          const SizedBox(height: AppSpace.xs),
-        if (chart != null)
-          CardPanel(
-            padding: const EdgeInsets.fromLTRB(8, 14, 14, 8),
-            child: _Chart(spec: chart),
-          ),
-      ],
-    ),
-  );
-});
+final statsComponent = casamaCard(
+  'Stats',
+  const ['title', 'stats', 'chart', 'source', 'summary'],
+  (context, props, act) {
+    final stats = [
+      for (final s in cardRows(props['stats']).take(8))
+        if (cardText(s['label']) case final label?)
+          if (cardText(s['value']) case final value?)
+            (
+              label: label,
+              value: value,
+              unit: cardText(s['unit']),
+              change: cardText(s['change']),
+              trend: cardText(s['trend']),
+              good: cardText(s['good']),
+            ),
+    ];
+    final chart = ChartSpec.of(props['chart']);
+    if (stats.isEmpty && chart == null) return null;
+    final title = cardText(props['title']);
+    final source = props['source'];
+    final copyText =
+        cardText(props['summary']) ??
+        [
+          ?title,
+          for (final s in stats)
+            '${s.label}: ${s.value}${s.unit != null ? ' ${s.unit}' : ''}${s.change != null ? ' (${s.change})' : ''}',
+        ].join('\n');
+    return DisplayCardShell(
+      cardName: 'Stats',
+      copyText: copyText,
+      builder: (context, menu) => CardLayout(
+        header: title != null
+            ? CardHeader(
+                title: title,
+                icon: LucideIcons.chartLine,
+                trailing: menu,
+              )
+            : Align(alignment: Alignment.centerRight, child: menu),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (stats.isNotEmpty)
+              LayoutBuilder(
+                builder: (context, box) {
+                  final perRow = box.maxWidth >= 420 ? 3 : 2;
+                  final width =
+                      (box.maxWidth - AppSpace.xs * (perRow - 1)) / perRow;
+                  return Wrap(
+                    spacing: AppSpace.xs,
+                    runSpacing: AppSpace.xs,
+                    children: [
+                      for (final s in stats)
+                        SizedBox(
+                          width: stats.length == 1 ? box.maxWidth : width,
+                          child: _StatTile(
+                            label: s.label,
+                            value: s.value,
+                            unit: s.unit,
+                            change: s.change,
+                            trend: s.trend,
+                            good: s.good,
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            if (stats.isNotEmpty && chart != null)
+              const SizedBox(height: AppSpace.xs),
+            if (chart != null)
+              CardPanel(
+                padding: const EdgeInsets.fromLTRB(8, 14, 14, 8),
+                child: _Chart(spec: chart),
+              ),
+            CardSourceFooter(source: source),
+          ],
+        ),
+      ),
+    );
+  },
+);
 
 class _StatTile extends StatelessWidget {
   const _StatTile({

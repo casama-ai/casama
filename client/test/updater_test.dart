@@ -82,7 +82,7 @@ void main() {
       );
       readUpdateFeed = () async => (status: 200, body: '<rss><channel><title>Casama</title></channel></rss>');
       await setSize(tester, const Size(430, 4000));
-      await tester.pumpWidget(harness(FakeBackend(), const SettingsScreen()));
+      await tester.pumpWidget(harness(FakeBackend(), const AdvancedSettingsScreen()));
       await tester.pumpAndSettle();
       final row = find.byKey(const Key('settingsCheckUpdates'));
       await tester.ensureVisible(row);

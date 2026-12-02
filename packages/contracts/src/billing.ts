@@ -122,6 +122,14 @@ export const BillingSummary = z
       description:
         "Optional note from the instance owner when Casama's models are turned off (§3.3)",
     }),
+    free_credits_withheld: z.boolean().optional().openapi({
+      description:
+        "True when free monthly credits were withheld on this Free workspace (MULTI-ACCOUNT-ABUSE-PLAN)",
+    }),
+    free_credits_note: z.string().nullable().optional().openapi({
+      description:
+        "Plain-language explanation shown when free credits were withheld on this workspace",
+    }),
     subscriptions: z.array(Subscription),
     providers: z.array(Source),
   })

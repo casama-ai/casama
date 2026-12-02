@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app_browser_flag.dart';
+
 /// User-Agent presets supported by the in-app browser (docs/APP-BROWSER-CONTROLS-PLAN.md §2.2).
 enum AppBrowserUaPreset {
   automatic,
@@ -136,6 +138,7 @@ class SiteBrowserPrefs {
 class AppBrowserPrefs {
   const AppBrowserPrefs({
     this.desktopMode = false,
+    this.mobileMode = false,
     this.userAgentPreset = AppBrowserUaPreset.automatic,
     this.customUserAgent = '',
     this.pageZoom = 100,
@@ -148,7 +151,11 @@ class AppBrowserPrefs {
     this.sites = const {},
   });
 
+  /// Phones: ask for desktop sites by default.
   final bool desktopMode;
+
+  /// Desktop apps: ask for mobile sites by default (they ask for desktop ones otherwise).
+  final bool mobileMode;
   final AppBrowserUaPreset userAgentPreset;
   final String customUserAgent;
   final int pageZoom;
@@ -161,8 +168,11 @@ class AppBrowserPrefs {
   final Map<String, SiteBrowserPrefs> sites;
 
   /// Effective settings for a specific [host] (lowercase, no port).
-  bool effectiveDesktopMode(String? host) =>
-      (host != null ? sites[host]?.desktopMode : null) ?? desktopMode;
+  /// A site's override wins; else the phone default (mobile unless [desktopMode]) or the desktop
+  /// app default (desktop unless [mobileMode]).
+  bool effectiveDesktopMode(String? host, {bool? desktopApp}) =>
+      (host != null ? sites[host]?.desktopMode : null) ??
+      ((desktopApp ?? appBrowserIsDesktopApp) ? !mobileMode : desktopMode);
 
   int effectivePageZoom(String? host) =>
       (host != null ? sites[host]?.pageZoom : null) ?? pageZoom;
@@ -178,12 +188,29 @@ class AppBrowserPrefs {
   }
 
   /// Config map sent to native via `setConfig` (`PROTOCOL.md §3`).
-  Map<String, Object?> toNativeConfig({String? host, bool? forceDesktop}) {
-    final desktop = forceDesktop ?? effectiveDesktopMode(host);
+  ///
+  /// A desktop app showing a mobile site sends the phone agent of its own engine (WebKit on Mac
+  /// and Linux, Chromium on Windows) and turns off the narrow-pane zoom-out (`fitZoom`).
+  Map<String, Object?> toNativeConfig({
+    String? host,
+    bool? forceDesktop,
+    bool? desktopApp,
+    String? system,
+  }) {
+    final onDesktopApp = desktopApp ?? appBrowserIsDesktopApp;
+    final desktop = forceDesktop ?? effectiveDesktopMode(host, desktopApp: onDesktopApp);
     final zoom = effectivePageZoom(host);
+    var agent = effectiveUserAgent(host);
+    if (onDesktopApp && !desktop && agent == null) {
+      agent = ((system ?? appBrowserSystem) == 'windows'
+              ? AppBrowserUaPreset.mobileChrome
+              : AppBrowserUaPreset.mobileSafari)
+          .userAgent();
+    }
     return {
       'desktopMode': desktop,
-      'userAgent': effectiveUserAgent(host),
+      'fitZoom': desktop,
+      'userAgent': agent,
       'pageZoom': zoom / 100.0,
       'blockExternalApps': blockExternalApps,
       'popupPolicy': popupPolicy.name,
@@ -196,6 +223,7 @@ class AppBrowserPrefs {
 
   AppBrowserPrefs copyWith({
     bool? desktopMode,
+    bool? mobileMode,
     AppBrowserUaPreset? userAgentPreset,
     String? customUserAgent,
     int? pageZoom,
@@ -208,6 +236,7 @@ class AppBrowserPrefs {
     Map<String, SiteBrowserPrefs>? sites,
   }) => AppBrowserPrefs(
     desktopMode: desktopMode ?? this.desktopMode,
+    mobileMode: mobileMode ?? this.mobileMode,
     userAgentPreset: userAgentPreset ?? this.userAgentPreset,
     customUserAgent: customUserAgent ?? this.customUserAgent,
     pageZoom: pageZoom ?? this.pageZoom,
@@ -223,6 +252,7 @@ class AppBrowserPrefs {
 
   Map<String, Object?> toJson() => {
     'desktopMode': desktopMode,
+    'mobileMode': mobileMode,
     'userAgentPreset': userAgentPreset.key,
     'customUserAgent': customUserAgent,
     'pageZoom': pageZoom,
@@ -250,6 +280,7 @@ class AppBrowserPrefs {
     }
     return AppBrowserPrefs(
       desktopMode: m['desktopMode'] == true,
+      mobileMode: m['mobileMode'] == true,
       userAgentPreset: AppBrowserUaPreset.fromKey(m['userAgentPreset'] as String?),
       customUserAgent: (m['customUserAgent'] as String?) ?? '',
       pageZoom: m['pageZoom'] is num ? (m['pageZoom'] as num).toInt().clamp(50, 200) : 100,

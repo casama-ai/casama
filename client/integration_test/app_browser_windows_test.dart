@@ -108,6 +108,9 @@ class _Events implements AppBrowserNativeEvents {
   void reminderOpened({required String source, required String link}) {}
 
   @override
+  void externalLinkBlocked({required String url, required String scheme}) {}
+
+  @override
   void userTouched() => log.add('touched');
 
   @override

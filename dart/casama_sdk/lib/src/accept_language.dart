@@ -18,7 +18,15 @@ abstract final class AcceptLanguage {
   }
 }
 
-/// Adds [AcceptLanguage] to a Dio client's requests, unless a request already names a language.
+/// The API level this build's generated client understands. Builds without the header get older
+/// enum values from the server (`apps/server/src/api/middleware/legacy-clients.ts`): level 2 knows
+/// `browser_mode: auto` and the `app_event` routine trigger. Raise it with the server's level when
+/// a response gains a value older builds can't decode.
+const casamaApiLevelHeader = 'x-casama-api-level';
+const casamaApiLevel = '2';
+
+/// Adds [AcceptLanguage] and the API level to a Dio client's requests, unless a request already
+/// names a language.
 class AcceptLanguageInterceptor extends Interceptor {
   const AcceptLanguageInterceptor();
 
@@ -26,6 +34,7 @@ class AcceptLanguageInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final named = options.headers.keys.any((k) => k.toLowerCase() == 'accept-language');
     if (!named) options.headers.addAll(AcceptLanguage.headers);
+    options.headers[casamaApiLevelHeader] = casamaApiLevel;
     handler.next(options);
   }
 }

@@ -209,7 +209,7 @@ void main() {
     (tester) async {
       await setSize(tester, const Size(500, 2400));
       await tester.pumpWidget(
-        app(FakeBackend(), FakeMoveApi(), const SettingsScreen()),
+        app(FakeBackend(), FakeMoveApi(), const AdvancedSettingsScreen()),
       );
       await settle(tester);
       expect(find.byKey(const Key('settingsMove')), findsOneWidget);
@@ -221,7 +221,7 @@ void main() {
         app(
           FakeBackend(),
           FakeMoveApi(),
-          const SettingsScreen(key: Key('off')),
+          const AdvancedSettingsScreen(key: Key('off')),
         ),
       );
       await settle(tester);
@@ -232,7 +232,7 @@ void main() {
         app(
           FakeBackend()..orgRole = OrgRole.member,
           FakeMoveApi(),
-          const SettingsScreen(key: Key('member')),
+          const AdvancedSettingsScreen(key: Key('member')),
         ),
       );
       await settle(tester);

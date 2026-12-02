@@ -41,6 +41,28 @@ export const ComputerUser = z
   })
   .openapi("ComputerUser");
 
+export const StreamMeter = z
+  .object({
+    running_since: ts.openapi({
+      description: "When the current live compute interval started (UTC ISO).",
+    }),
+    usd_per_hour: z.number().min(0).openapi({
+      description:
+        "Effective hourly rate in USD; 0 for BYO workspace credentials, local, or free providers.",
+    }),
+    today_usd: z.number().min(0).openapi({
+      description: "Already-flushed computer_seconds cost for this computer today (UTC).",
+    }),
+    byo: z.boolean().openapi({
+      description:
+        "True when the workspace supplies its own provider credentials ($0 billed by Casama).",
+    }),
+    provider: z.string().openapi({
+      description: "Sandbox provider id (e.g. instabox, e2b, daytona, docker).",
+    }),
+  })
+  .openapi("StreamMeter");
+
 export const Computer = z
   .object({
     id: Uuid,
@@ -91,6 +113,10 @@ export const Computer = z
     in_use_by: ComputerUser.nullable().optional().openapi({
       description:
         "The bot driving its screen right now (a browser or desktop step in a working run, within the last 2 minutes); null when none. A team computer's every chat shows the same screen, so the panel says whose work it is (D-617).",
+    }),
+    meter: StreamMeter.nullable().optional().openapi({
+      description:
+        "Live compute metering inputs while running (running_since, usd_per_hour, today_usd, byo, provider); null when asleep or personal.",
     }),
   })
   .openapi("Computer");
@@ -300,6 +326,7 @@ export const StreamSession = z
     ice_servers: z.array(IceServer),
     ice_transport_policy: z.enum(["all", "relay"]),
     screenshot_url: z.string().openapi({ description: "Fallback: poll about once a second" }),
+    meter: StreamMeter.optional(),
   })
   .openapi("StreamSession");
 

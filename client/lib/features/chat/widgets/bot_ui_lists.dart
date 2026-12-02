@@ -1,12 +1,14 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/analytics.dart';
+import '../../../core/haptics.dart';
 import '../../../core/number_format.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
-import 'bot_ui_kit.dart';
 import '../../../ui/decode_size.dart';
+import 'bot_ui_kit.dart';
 
 // Casama's cards for lists: messages, tasks, results and people (D-337).
 
@@ -316,11 +318,34 @@ typedef ResultItem = ({
   String? price,
   String? url,
   String? badge,
+  String? group,
 });
+
+const _resultsInitialVisible = 6;
+
+String _resultsFallbackCopy(String? title, List<ResultItem> items) {
+  final buf = StringBuffer();
+  if (title != null) buf.writeln(title);
+  String? lastGroup;
+  for (final (i, r) in items.indexed) {
+    if (r.group != null && r.group != lastGroup) {
+      buf.writeln('\n${r.group}');
+      lastGroup = r.group;
+    }
+    final parts = <String>[
+      '${i + 1}. ${r.title}${r.badge != null ? ' [${r.badge}]' : ''}',
+      if (r.price != null) r.price!,
+      if (r.subtitle != null) r.subtitle!,
+      if (r.url != null) r.url!,
+    ];
+    buf.writeln(parts.join(' — '));
+  }
+  return buf.toString().trim();
+}
 
 final resultsComponent = casamaCard(
   'Results',
-  const ['title', 'layout', 'items', 'choose'],
+  const ['title', 'layout', 'items', 'choose', 'source', 'summary'],
   (context, props, act) {
     final items = <ResultItem>[
       for (final m in cardRows(props['items']).take(20))
@@ -337,55 +362,179 @@ final resultsComponent = casamaCard(
             price: cardText(m['price']),
             url: cardText(m['url']),
             badge: cardText(m['badge']),
+            group: cardText(m['group']),
           ),
     ];
     if (items.isEmpty) return null;
     final choose = props['choose'] == true;
     final title = cardText(props['title']);
+    final source = props['source'];
+    final copyText =
+        cardText(props['summary']) ?? _resultsFallbackCopy(title, items);
     final l10n = context.l10n;
-    void pick(ResultItem r) => act('result.choose', {
-      'id': ?r.id,
-      'title': r.title,
-    }, l10n.botCardChose(r.title));
+    void pick(ResultItem r) {
+      Analytics.log('card_interacted', {
+        'card': 'Results',
+        'action': 'choose',
+        'surface': 'chat',
+      });
+      act('result.choose', {
+        'id': ?r.id,
+        'title': r.title,
+      }, l10n.botCardChose(r.title));
+    }
+
     final carousel =
         props['layout'] != 'list' && items.any((r) => r.image != null);
-    return CardLayout(
-      header: title == null
-          ? null
-          : CardHeader(title: title, icon: LucideIcons.layoutGrid),
-      body: carousel
-          ? SizedBox(
-              height: choose ? 292 : 252,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: items.length,
-                separatorBuilder: (_, _) => const SizedBox(width: AppSpace.xs),
-                itemBuilder: (context, i) => SizedBox(
-                  width: 196,
-                  child: _ResultTile(
-                    key: Key('result-$i'),
-                    item: items[i],
-                    onChoose: choose ? () => pick(items[i]) : null,
+    return DisplayCardShell(
+      cardName: 'Results',
+      copyText: copyText,
+      builder: (context, menu) => CardLayout(
+        header: title != null
+            ? CardHeader(
+                title: title,
+                icon: LucideIcons.layoutGrid,
+                trailing: menu,
+              )
+            : Align(alignment: Alignment.centerRight, child: menu),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (carousel)
+              SizedBox(
+                height: choose ? 292 : 252,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: AppSpace.xs),
+                  itemBuilder: (context, i) => SizedBox(
+                    width: 196,
+                    child: _ResultTile(
+                      key: Key('result-$i'),
+                      item: items[i],
+                      onChoose: choose ? () => pick(items[i]) : null,
+                    ),
                   ),
                 ),
+              )
+            else
+              _ResultsListBody(
+                items: items,
+                choose: choose,
+                onPick: pick,
               ),
-            )
-          : CardPanel(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: CardRows(
-                children: [
-                  for (final (i, r) in items.indexed)
-                    _ResultRow(
-                      key: Key('result-$i'),
-                      item: r,
-                      onChoose: choose ? () => pick(r) : null,
-                    ),
-                ],
-              ),
-            ),
+            CardSourceFooter(source: source),
+          ],
+        ),
+      ),
     );
   },
 );
+
+class _ResultsListBody extends StatefulWidget {
+  const _ResultsListBody({
+    required this.items,
+    required this.choose,
+    required this.onPick,
+  });
+  final List<ResultItem> items;
+  final bool choose;
+  final void Function(ResultItem) onPick;
+
+  @override
+  State<_ResultsListBody> createState() => _ResultsListBodyState();
+}
+
+class _ResultsListBodyState extends State<_ResultsListBody> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final total = widget.items.length;
+    final canCollapse = total > _resultsInitialVisible;
+    final visible = _expanded || !canCollapse
+        ? widget.items
+        : widget.items.take(_resultsInitialVisible).toList(growable: false);
+    final hidden = total - visible.length;
+    final rows = <Widget>[];
+    String? lastGroup;
+
+    for (final (i, r) in visible.indexed) {
+      final grp = r.group;
+      if (grp != null && grp != lastGroup) {
+        rows.add(
+          CardSectionLabel(
+            key: Key('result-group-$i'),
+            text: grp,
+            topPadding: i == 0 ? 2 : 12,
+          ),
+        );
+        lastGroup = grp;
+      } else if (i > 0) {
+        rows.add(
+          Divider(height: 1, thickness: 1, color: context.appColors.hairline),
+        );
+      }
+      rows.add(
+        _ResultRow(
+          key: Key('result-$i'),
+          item: r,
+          onChoose: widget.choose ? () => widget.onPick(r) : null,
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ...rows,
+        if (canCollapse) ...[
+          Divider(height: 1, thickness: 1, color: context.appColors.hairline),
+          InkWell(
+            key: const Key('results-toggle-more'),
+            borderRadius: BorderRadius.circular(8),
+            onTap: () {
+              Haptic.tap();
+              setState(() => _expanded = !_expanded);
+              Analytics.log('card_interacted', {
+                'card': 'Results',
+                'action': _expanded ? 'expand_more' : 'collapse',
+                'surface': 'chat',
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    _expanded
+                        ? context.l10n.cardShowLess
+                        : context.l10n.cardShowMore(hidden),
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    _expanded
+                        ? LucideIcons.chevronUp
+                        : LucideIcons.chevronDown,
+                    size: 14,
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
 
 class _ResultMeta extends StatelessWidget {
   const _ResultMeta({required this.item});
@@ -417,7 +566,10 @@ class _ResultMeta extends StatelessWidget {
         if (item.price != null)
           Text(
             item.price!,
-            style: tt.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+            style: tt.labelLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              fontFeatures: AppText.tabular,
+            ),
           ),
       ],
     );
@@ -543,11 +695,22 @@ class _ResultRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final tt = context.textTheme;
+    final host = cardHostOf(item.url);
     return InkWell(
-      onTap: item.url == null ? null : () => cardOpenUrl(item.url),
+      onTap: item.url == null
+          ? null
+          : () {
+              Analytics.log('card_interacted', {
+                'card': 'Results',
+                'action': 'open_link',
+                'surface': 'chat',
+              });
+              cardOpenUrl(item.url);
+            },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (item.image != null) ...[
               ClipRRect(
@@ -561,14 +724,16 @@ class _ResultRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Flexible(
                         child: Text(
                           item.title,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: tt.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w600,
+                            height: 1.3,
                           ),
                         ),
                       ),
@@ -579,18 +744,51 @@ class _ResultRow extends StatelessWidget {
                     ],
                   ),
                   if (item.subtitle != null)
-                    Text(
-                      item.subtitle!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: tt.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  if (item.rating != null || item.price != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: _ResultMeta(item: item),
+                      child: Text(
+                        item.subtitle!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: tt.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  if (item.rating != null || item.price != null || host != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Row(
+                        children: [
+                          if (host != null &&
+                              item.rating == null &&
+                              item.price == null)
+                            Expanded(
+                              child: Text(
+                                host,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: tt.labelSmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            )
+                          else if (item.rating != null || item.price != null)
+                            Expanded(child: _ResultMeta(item: item)),
+                          if (host != null &&
+                              (item.rating != null || item.price != null)) ...[
+                            const SizedBox(width: 8),
+                            Text(
+                              host,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: tt.labelSmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                 ],
               ),
@@ -600,6 +798,16 @@ class _ResultRow extends StatelessWidget {
               CardButton(
                 label: context.l10n.botCardChoose,
                 onPressed: onChoose,
+              ),
+            ] else if (item.url != null) ...[
+              const SizedBox(width: 6),
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Icon(
+                  LucideIcons.arrowUpRight,
+                  size: 14,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ],
           ],

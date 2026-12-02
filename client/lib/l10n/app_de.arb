@@ -6801,6 +6801,12 @@
   "notifGotIt": "Verstanden",
   "notifRemindMe": "Mich erinnern",
   "notifLater": "Später",
+  "notifBrowserChannel": "Browser-Aufgaben",
+  "notifBrowserUsing": "{bot} nutzt deinen Browser",
+  "notifBrowserUsingSite": "{bot} nutzt deinen Browser · {site}",
+  "notifBrowserPausedBattery": "Pausiert, um Akku zu sparen",
+  "notifBrowserPaused": "Browser-Aufgabe pausiert",
+  "notifBrowserCarryOn": "Öffne Casama, um weiterzumachen.",
   "watchTurnOn": "Einschalten",
   "watchGotIt": "Verstanden",
   "watchRemindMe": "Erinnern",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Nach Updates konnte nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.",
   "cardProductsView": "Ansehen",
   "cardProductsViewAt": "Bei {store} ansehen",
-  "connectedAccountNumbered": "Konto {n}"
+  "connectedAccountNumbered": "Konto {n}",
+  "settingsNotificationsTitle": "Benachrichtigungen & E-Mails",
+  "settingsNotificationsRow": "Ruhezeiten, Push-Meldungen und E-Mail-Updates",
+  "settingsSecurityRow": "Konto, Zwei-Faktor-Anmeldung, Passkeys und App-Sperre",
+  "settingsAdvancedRow": "Computer, Secrets, Schlüssel, Geräte und Chat-Optionen",
+  "settingsAdvancedInfraSection": "Infrastruktur & Schlüssel",
+  "settingsAdvancedDevicesSection": "Geräte & Oberflächen",
+  "settingsAdvancedChatSection": "Chat- & App-Verhalten",
+  "settingsSandboxProviderTitle": "Sandbox-Anbieter",
+  "settingsSandboxProviderRow": "Wähle, wo Bot-Computer laufen, oder nutze einen eigenen API-Schlüssel"
 }

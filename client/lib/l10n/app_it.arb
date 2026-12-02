@@ -6801,6 +6801,12 @@
   "notifGotIt": "Ho capito",
   "notifRemindMe": "Ricordamelo",
   "notifLater": "Più tardi",
+  "notifBrowserChannel": "Attività del browser",
+  "notifBrowserUsing": "{bot} sta usando il tuo browser",
+  "notifBrowserUsingSite": "{bot} sta usando il tuo browser · {site}",
+  "notifBrowserPausedBattery": "In pausa per risparmiare batteria",
+  "notifBrowserPaused": "Attività del browser in pausa",
+  "notifBrowserCarryOn": "Apri Casama per continuare.",
   "watchTurnOn": "Attiva",
   "watchGotIt": "Ho capito",
   "watchRemindMe": "Ricorda",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Impossibile cercare aggiornamenti. Controlla la connessione e riprova.",
   "cardProductsView": "Vedi",
   "cardProductsViewAt": "Vedi su {store}",
-  "connectedAccountNumbered": "Account {n}"
+  "connectedAccountNumbered": "Account {n}",
+  "settingsNotificationsTitle": "Notifiche ed email",
+  "settingsNotificationsRow": "Ore silenziose, avvisi push e aggiornamenti email",
+  "settingsSecurityRow": "Account, verifica in due passaggi, passkey e blocco app",
+  "settingsAdvancedRow": "Computer, segreti, chiavi, dispositivi e opzioni chat",
+  "settingsAdvancedInfraSection": "Infrastruttura e chiavi",
+  "settingsAdvancedDevicesSection": "Dispositivi e superfici",
+  "settingsAdvancedChatSection": "Chat e comportamento dell'app",
+  "settingsSandboxProviderTitle": "Provider sandbox",
+  "settingsSandboxProviderRow": "Scegli dove girano i computer dei bot o usa la tua chiave API"
 }

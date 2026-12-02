@@ -260,10 +260,71 @@ export const AttachIntegrationRequest = z
   .openapi("AttachIntegrationRequest");
 
 export const RoutineTrigger = z
-  .enum(["schedule", "once", "github", "webhook", "calendar_event", "message", "device"])
+  .enum([
+    "schedule",
+    "once",
+    "app_event",
+    "github",
+    "webhook",
+    "calendar_event",
+    "message",
+    "device",
+  ])
   .openapi("RoutineTrigger", {
-    description: "schedule repeats on a cron; once runs a single time at run_at",
+    description:
+      "schedule repeats on a cron; once runs a single time at run_at; app_event, github, webhook, calendar_event, message and device run on events",
   });
+
+export const EventMatchRule = z
+  .object({
+    path: z
+      .string()
+      .min(1)
+      .max(120)
+      .regex(/^[a-zA-Z0-9_.[\]-]+$/)
+      .openapi({
+        description: "Dot-path into the event payload (e.g. action, repository.full_name)",
+      }),
+    op: z.enum(["eq", "neq", "contains", "not_contains", "in", "exists", "gt", "lt"]),
+    value: z
+      .union([z.string().max(300), z.number(), z.boolean(), z.array(z.string().max(200)).max(20)])
+      .optional(),
+  })
+  .openapi("EventMatchRule");
+
+export const WebhookProvider = z
+  .enum(["standard", "github", "linear", "sentry", "stripe", "custom", "bearer"])
+  .openapi("WebhookProvider", {
+    description:
+      "Signing/auth scheme for webhook routines: standard (Standard Webhooks), github, linear, sentry, stripe, custom (X-Casama-Signature), or bearer",
+  });
+
+export const WebhookTriggerConfig = z
+  .object({
+    provider: WebhookProvider.optional(),
+    events: z.array(z.string().min(1).max(100)).max(50).optional(),
+  })
+  .openapi("WebhookTriggerConfig");
+
+export const AppEventTriggerConfig = z
+  .object({
+    integration_id: Uuid.openapi({ description: "Connected Composio integration id" }),
+    account_id: Uuid.nullable().optional().openapi({
+      description: "Optional integration_accounts.id when multiple accounts are connected",
+    }),
+    toolkit: z
+      .string()
+      .min(1)
+      .max(80)
+      .openapi({ description: "Composio toolkit slug (e.g. github, slack, gmail)" }),
+    trigger_slug: z
+      .string()
+      .min(1)
+      .max(160)
+      .openapi({ description: "Composio trigger slug (e.g. GITHUB_PULL_REQUEST_EVENT)" }),
+    trigger_config: z.record(z.string(), z.unknown()).optional(),
+  })
+  .openapi("AppEventTriggerConfig");
 
 export const CalendarTriggerConfig = z
   .object({
@@ -395,6 +456,24 @@ export const Routine = z
     calendar: CalendarTriggerConfig.nullable().optional(),
     message: MessageTriggerConfig.nullable().optional(),
     device: DeviceTriggerConfig.nullable().optional(),
+    app_event: AppEventTriggerConfig.nullable().optional(),
+    webhook: WebhookTriggerConfig.nullable().optional(),
+    match: z.array(EventMatchRule).max(8).optional(),
+    condition_md: z.string().max(500).nullable().optional().openapi({
+      description:
+        "Optional natural-language filter evaluated by the Decision Model before waking the bot",
+    }),
+    cooldown_seconds: z.number().int().min(0).max(86400).optional(),
+    debounce_seconds: z.number().int().min(0).max(300).optional(),
+    ignore_self: z.boolean().optional(),
+    trigger_status: z
+      .enum(["pending", "active", "error", "removing"])
+      .nullable()
+      .optional()
+      .openapi({
+        description: "Subscription health for app_event routines",
+      }),
+    trigger_error: z.string().nullable().optional(),
     notify: z.boolean(),
     enabled: z.boolean(),
     next_run_at: ts.nullable(),
@@ -471,6 +550,22 @@ export const CreateRoutineRequest = z
     device: DeviceTriggerConfig.optional().openapi({
       description: "Required for device triggers: the event on your own phone or computer",
     }),
+    app_event: AppEventTriggerConfig.optional().openapi({
+      description: "Required for app_event triggers: connected app, account, and trigger slug",
+    }),
+    webhook: WebhookTriggerConfig.optional().openapi({
+      description:
+        "Optional webhook provider preset and event allowlist for webhook/github triggers",
+    }),
+    match: z.array(EventMatchRule).max(8).optional().openapi({
+      description: "Deterministic JSON-path payload filters (AND-combined; zero LLM tokens)",
+    }),
+    condition_md: z.string().trim().min(1).max(500).optional().openapi({
+      description: "Optional natural-language filter evaluated by the Decision Model (event_gate)",
+    }),
+    cooldown_seconds: z.number().int().min(0).max(86400).optional(),
+    debounce_seconds: z.number().int().min(0).max(300).optional(),
+    ignore_self: z.boolean().optional(),
     ends_at: z.iso.datetime({ offset: true }).optional().openapi({
       description: "Repeating and event routines: switch off for good at this time",
     }),
@@ -540,8 +635,113 @@ export const UpdateRoutineRequest = z
       description:
         "Whether its runs may use a computer at all (D-627). Off: no files, shell or computer browser, and no computer is started. Defaults to off for briefs and check-ins, on otherwise",
     }),
+    events: z.array(z.string().max(100)).max(50).nullable().optional(),
+    calendar: CalendarTriggerConfig.optional(),
+    message: MessageTriggerConfig.optional(),
+    device: DeviceTriggerConfig.optional(),
+    app_event: AppEventTriggerConfig.optional(),
+    webhook: WebhookTriggerConfig.optional(),
+    match: z.array(EventMatchRule).max(8).nullable().optional(),
+    condition_md: z.string().max(500).nullable().optional(),
+    cooldown_seconds: z.number().int().min(0).max(86400).nullable().optional(),
+    debounce_seconds: z.number().int().min(0).max(300).nullable().optional(),
+    ignore_self: z.boolean().nullable().optional(),
   })
   .openapi("UpdateRoutineRequest");
+
+export const RoutineDeliveryStatus = z
+  .enum([
+    "started",
+    "batched",
+    "filtered",
+    "gate_skipped",
+    "deduped",
+    "cooldown",
+    "rate_limited",
+    "loop_paused",
+    "daily_cap",
+    "bad_signature",
+    "error",
+    "dry_run_match",
+    "dry_run_skip",
+  ])
+  .openapi("RoutineDeliveryStatus");
+
+export const RoutineDelivery = z
+  .object({
+    id: Uuid,
+    routine_id: Uuid,
+    trigger_type: z.string(),
+    event_name: z.string().nullable(),
+    status: RoutineDeliveryStatus,
+    reason: z.string().nullable(),
+    run_id: Uuid.nullable(),
+    created_at: ts,
+  })
+  .openapi("RoutineDelivery");
+
+export const TestRoutineTriggerRequest = z
+  .object({
+    dry_run: z
+      .boolean()
+      .optional()
+      .openapi({ description: "Default true: test filters & gate without spending a run" }),
+    event_name: z.string().max(160).optional(),
+    payload: z.record(z.string(), z.unknown()).optional(),
+  })
+  .openapi("TestRoutineTriggerRequest");
+
+export const TestRoutineTriggerResponse = z
+  .object({
+    would_fire: z.boolean(),
+    status: RoutineDeliveryStatus,
+    reason: z.string().nullable().optional(),
+    gate_score: z.number().nullable().optional(),
+    event_preview: z.string().nullable().optional(),
+    run_id: Uuid.nullable().optional(),
+  })
+  .openapi("TestRoutineTriggerResponse");
+
+export const RotateWebhookSecretResponse = z
+  .object({
+    webhook_url: z.string(),
+    webhook_secret: z.string().openapi({ description: "Shown once; store securely" }),
+    provider: WebhookProvider,
+  })
+  .openapi("RotateWebhookSecretResponse");
+
+export const AvailableAppTrigger = z
+  .object({
+    integration_id: Uuid,
+    toolkit: z.string(),
+    app_id: z.string().nullable(),
+    app_name: z.string(),
+    slug: z.string(),
+    label: z.string(),
+    description: z.string(),
+    default_uses_computer: z.boolean(),
+    config_fields: z
+      .array(
+        z.object({
+          name: z.string(),
+          label: z.string(),
+          required: z.boolean(),
+          placeholder: z.string().optional(),
+        }),
+      )
+      .optional(),
+    accounts: z
+      .array(
+        z.object({
+          id: Uuid,
+          label: z.string().nullable(),
+          account_identifier: z.string().nullable(),
+          is_default: z.boolean(),
+        }),
+      )
+      .optional(),
+  })
+  .openapi("AvailableAppTrigger");
 
 export const Template = z
   .object({

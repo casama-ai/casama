@@ -131,6 +131,34 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "live_view_failed": [
     "fallback"
   ],
+  "live_view_reattached": [
+    "age_s"
+  ],
+  "live_keyboard_key": [
+    "key"
+  ],
+  "live_tray_toggled": [
+    "expanded",
+    "surface",
+    "layout"
+  ],
+  "live_tray_action": [
+    "action",
+    "surface"
+  ],
+  "live_control_action": [
+    "surface",
+    "placement",
+    "action"
+  ],
+  "side_panel_stage_changed": [
+    "tab",
+    "trigger"
+  ],
+  "live_focus_toggled": [
+    "surface",
+    "expanded"
+  ],
   "screen_card_shown": [
     "trigger"
   ],
@@ -515,6 +543,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "mode",
     "reason"
   ],
+  "card_interacted": [
+    "card",
+    "action",
+    "surface"
+  ],
   "product_link_opened": [
     "from"
   ],
@@ -558,6 +591,13 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "scope",
     "current_provider",
     "byo_enabled"
+  ],
+  "free_tier_notice_shown": [
+    "surface"
+  ],
+  "free_tier_notice_action": [
+    "surface",
+    "action"
   ]
 };
 

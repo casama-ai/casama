@@ -156,4 +156,10 @@
     <string name="notif_open">開く</string>
     <string name="notif_got_it">了解</string>
     <string name="notif_remind_me">リマインド</string>
+    <string name="notif_browser_channel">ブラウザのタスク</string>
+    <string name="notif_browser_using">{bot}がブラウザを使っています</string>
+    <string name="notif_browser_using_site">{bot}がブラウザを使っています · {site}</string>
+    <string name="notif_browser_paused_battery">バッテリー節約のため一時停止</string>
+    <string name="notif_browser_paused">ブラウザのタスクを一時停止しました</string>
+    <string name="notif_browser_carry_on">続けるにはCasamaを開いてください。</string>
 </resources>

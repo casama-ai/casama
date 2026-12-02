@@ -27,6 +27,24 @@ abstract class _$CreatedRoutineCWProxy {
 
   CreatedRoutine device(DeviceTriggerConfig? device);
 
+  CreatedRoutine appEvent(AppEventTriggerConfig? appEvent);
+
+  CreatedRoutine webhook(WebhookTriggerConfig? webhook);
+
+  CreatedRoutine match(List<EventMatchRule>? match);
+
+  CreatedRoutine conditionMd(String? conditionMd);
+
+  CreatedRoutine cooldownSeconds(int? cooldownSeconds);
+
+  CreatedRoutine debounceSeconds(int? debounceSeconds);
+
+  CreatedRoutine ignoreSelf(bool? ignoreSelf);
+
+  CreatedRoutine triggerStatus(CreatedRoutineTriggerStatusEnum? triggerStatus);
+
+  CreatedRoutine triggerError(String? triggerError);
+
   CreatedRoutine notify(bool notify);
 
   CreatedRoutine enabled(bool enabled);
@@ -76,6 +94,15 @@ abstract class _$CreatedRoutineCWProxy {
     CalendarTriggerConfig? calendar,
     MessageTriggerConfig? message,
     DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    List<EventMatchRule>? match,
+    String? conditionMd,
+    int? cooldownSeconds,
+    int? debounceSeconds,
+    bool? ignoreSelf,
+    CreatedRoutineTriggerStatusEnum? triggerStatus,
+    String? triggerError,
     bool notify,
     bool enabled,
     DateTime? nextRunAt,
@@ -134,6 +161,41 @@ class _$CreatedRoutineCWProxyImpl implements _$CreatedRoutineCWProxy {
 
   @override
   CreatedRoutine device(DeviceTriggerConfig? device) => call(device: device);
+
+  @override
+  CreatedRoutine appEvent(AppEventTriggerConfig? appEvent) =>
+      call(appEvent: appEvent);
+
+  @override
+  CreatedRoutine webhook(WebhookTriggerConfig? webhook) =>
+      call(webhook: webhook);
+
+  @override
+  CreatedRoutine match(List<EventMatchRule>? match) => call(match: match);
+
+  @override
+  CreatedRoutine conditionMd(String? conditionMd) =>
+      call(conditionMd: conditionMd);
+
+  @override
+  CreatedRoutine cooldownSeconds(int? cooldownSeconds) =>
+      call(cooldownSeconds: cooldownSeconds);
+
+  @override
+  CreatedRoutine debounceSeconds(int? debounceSeconds) =>
+      call(debounceSeconds: debounceSeconds);
+
+  @override
+  CreatedRoutine ignoreSelf(bool? ignoreSelf) => call(ignoreSelf: ignoreSelf);
+
+  @override
+  CreatedRoutine triggerStatus(
+    CreatedRoutineTriggerStatusEnum? triggerStatus,
+  ) => call(triggerStatus: triggerStatus);
+
+  @override
+  CreatedRoutine triggerError(String? triggerError) =>
+      call(triggerError: triggerError);
 
   @override
   CreatedRoutine notify(bool notify) => call(notify: notify);
@@ -206,6 +268,15 @@ class _$CreatedRoutineCWProxyImpl implements _$CreatedRoutineCWProxy {
     Object? calendar = const $CopyWithPlaceholder(),
     Object? message = const $CopyWithPlaceholder(),
     Object? device = const $CopyWithPlaceholder(),
+    Object? appEvent = const $CopyWithPlaceholder(),
+    Object? webhook = const $CopyWithPlaceholder(),
+    Object? match = const $CopyWithPlaceholder(),
+    Object? conditionMd = const $CopyWithPlaceholder(),
+    Object? cooldownSeconds = const $CopyWithPlaceholder(),
+    Object? debounceSeconds = const $CopyWithPlaceholder(),
+    Object? ignoreSelf = const $CopyWithPlaceholder(),
+    Object? triggerStatus = const $CopyWithPlaceholder(),
+    Object? triggerError = const $CopyWithPlaceholder(),
     Object? notify = const $CopyWithPlaceholder(),
     Object? enabled = const $CopyWithPlaceholder(),
     Object? nextRunAt = const $CopyWithPlaceholder(),
@@ -265,6 +336,42 @@ class _$CreatedRoutineCWProxyImpl implements _$CreatedRoutineCWProxy {
           ? _value.device
           // ignore: cast_nullable_to_non_nullable
           : device as DeviceTriggerConfig?,
+      appEvent: appEvent == const $CopyWithPlaceholder()
+          ? _value.appEvent
+          // ignore: cast_nullable_to_non_nullable
+          : appEvent as AppEventTriggerConfig?,
+      webhook: webhook == const $CopyWithPlaceholder()
+          ? _value.webhook
+          // ignore: cast_nullable_to_non_nullable
+          : webhook as WebhookTriggerConfig?,
+      match: match == const $CopyWithPlaceholder()
+          ? _value.match
+          // ignore: cast_nullable_to_non_nullable
+          : match as List<EventMatchRule>?,
+      conditionMd: conditionMd == const $CopyWithPlaceholder()
+          ? _value.conditionMd
+          // ignore: cast_nullable_to_non_nullable
+          : conditionMd as String?,
+      cooldownSeconds: cooldownSeconds == const $CopyWithPlaceholder()
+          ? _value.cooldownSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : cooldownSeconds as int?,
+      debounceSeconds: debounceSeconds == const $CopyWithPlaceholder()
+          ? _value.debounceSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : debounceSeconds as int?,
+      ignoreSelf: ignoreSelf == const $CopyWithPlaceholder()
+          ? _value.ignoreSelf
+          // ignore: cast_nullable_to_non_nullable
+          : ignoreSelf as bool?,
+      triggerStatus: triggerStatus == const $CopyWithPlaceholder()
+          ? _value.triggerStatus
+          // ignore: cast_nullable_to_non_nullable
+          : triggerStatus as CreatedRoutineTriggerStatusEnum?,
+      triggerError: triggerError == const $CopyWithPlaceholder()
+          ? _value.triggerError
+          // ignore: cast_nullable_to_non_nullable
+          : triggerError as String?,
       notify: notify == const $CopyWithPlaceholder() || notify == null
           ? _value.notify
           // ignore: cast_nullable_to_non_nullable
@@ -393,6 +500,39 @@ CreatedRoutine _$CreatedRoutineFromJson(
             ? null
             : DeviceTriggerConfig.fromJson(v as Map<String, dynamic>),
       ),
+      appEvent: $checkedConvert(
+        'app_event',
+        (v) => v == null
+            ? null
+            : AppEventTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      webhook: $checkedConvert(
+        'webhook',
+        (v) => v == null
+            ? null
+            : WebhookTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      match: $checkedConvert(
+        'match',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => EventMatchRule.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      conditionMd: $checkedConvert('condition_md', (v) => v as String?),
+      cooldownSeconds: $checkedConvert(
+        'cooldown_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      debounceSeconds: $checkedConvert(
+        'debounce_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      ignoreSelf: $checkedConvert('ignore_self', (v) => v as bool?),
+      triggerStatus: $checkedConvert(
+        'trigger_status',
+        (v) => $enumDecodeNullable(_$CreatedRoutineTriggerStatusEnumEnumMap, v),
+      ),
+      triggerError: $checkedConvert('trigger_error', (v) => v as String?),
       notify: $checkedConvert('notify', (v) => v as bool),
       enabled: $checkedConvert('enabled', (v) => v as bool),
       nextRunAt: $checkedConvert(
@@ -433,6 +573,13 @@ CreatedRoutine _$CreatedRoutineFromJson(
     'botId': 'bot_id',
     'instructionsMd': 'instructions_md',
     'scheduleCron': 'schedule_cron',
+    'appEvent': 'app_event',
+    'conditionMd': 'condition_md',
+    'cooldownSeconds': 'cooldown_seconds',
+    'debounceSeconds': 'debounce_seconds',
+    'ignoreSelf': 'ignore_self',
+    'triggerStatus': 'trigger_status',
+    'triggerError': 'trigger_error',
     'nextRunAt': 'next_run_at',
     'lastRunAt': 'last_run_at',
     'endsAt': 'ends_at',
@@ -459,6 +606,16 @@ Map<String, dynamic> _$CreatedRoutineToJson(CreatedRoutine instance) =>
       'calendar': ?instance.calendar?.toJson(),
       'message': ?instance.message?.toJson(),
       'device': ?instance.device?.toJson(),
+      'app_event': ?instance.appEvent?.toJson(),
+      'webhook': ?instance.webhook?.toJson(),
+      'match': ?instance.match?.map((e) => e.toJson()).toList(),
+      'condition_md': ?instance.conditionMd,
+      'cooldown_seconds': ?instance.cooldownSeconds,
+      'debounce_seconds': ?instance.debounceSeconds,
+      'ignore_self': ?instance.ignoreSelf,
+      'trigger_status':
+          ?_$CreatedRoutineTriggerStatusEnumEnumMap[instance.triggerStatus],
+      'trigger_error': ?instance.triggerError,
       'notify': instance.notify,
       'enabled': instance.enabled,
       'next_run_at': instance.nextRunAt?.toIso8601String(),
@@ -479,11 +636,19 @@ Map<String, dynamic> _$CreatedRoutineToJson(CreatedRoutine instance) =>
 const _$RoutineTriggerEnumMap = {
   RoutineTrigger.schedule: 'schedule',
   RoutineTrigger.once: 'once',
+  RoutineTrigger.appEvent: 'app_event',
   RoutineTrigger.github: 'github',
   RoutineTrigger.webhook: 'webhook',
   RoutineTrigger.calendarEvent: 'calendar_event',
   RoutineTrigger.message: 'message',
   RoutineTrigger.device: 'device',
+};
+
+const _$CreatedRoutineTriggerStatusEnumEnumMap = {
+  CreatedRoutineTriggerStatusEnum.pending: 'pending',
+  CreatedRoutineTriggerStatusEnum.active: 'active',
+  CreatedRoutineTriggerStatusEnum.error: 'error',
+  CreatedRoutineTriggerStatusEnum.removing: 'removing',
 };
 
 const _$CreatedRoutineBrowserEnumEnumMap = {

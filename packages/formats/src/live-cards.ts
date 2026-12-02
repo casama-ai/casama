@@ -61,6 +61,7 @@ export const COMPOSED_CARDS = [
   "Quiz",
   "Nutrition",
   "Status",
+  "DataTable",
   // A form with airport lookup that asks for a trip (docs/FLIGHT-CARDS-PLAN.md §3.5).
   "FlightSearch",
   // docs/STAYS-AND-SHOPPING-PLAN.md: a stay search form, a check before paying, a booking, an order.
@@ -295,6 +296,10 @@ const SPECS: Record<ComposedCard, Spec> = {
     ],
     enums: { kind: ["pr", "issue", "ci", "deploy", "task", "service", "order", "other"] },
   },
+  DataTable: {
+    fields: { title: "text", footer: "text", highlightRow: "index" },
+    lists: [["columns", 2, 6]],
+  },
   FlightSearch: {
     fields: {
       title: "text",
@@ -466,10 +471,13 @@ function checkFields(
   }
 }
 
-function checkUrl(where: string, key: string, v: unknown) {
+function checkUrl(where: string, key: string, v: unknown, allowHttp = false) {
   if (v === undefined || v === null || bound(v)) return;
-  if (typeof v !== "string" || !/^https:\/\/\S+$/i.test(v))
-    throw new UiCheckError(`${where}: ${key} must be an https link.`);
+  const re = allowHttp ? /^https?:\/\/\S+$/i : /^https:\/\/\S+$/i;
+  if (typeof v !== "string" || !re.test(v))
+    throw new UiCheckError(
+      `${where}: ${key} must be an ${allowHttp ? "http or https" : "https"} link.`,
+    );
 }
 
 /**
@@ -543,7 +551,8 @@ export function checkLiveCard(
       checkFields(`${where}, ${key} ${i + 1}`, r as Record<string, unknown>, fields, t);
     });
   }
-  for (const key of ["imageUrl", "avatarUrl", "audioUrl", "url"]) checkUrl(where, key, c[key]);
+  for (const key of ["imageUrl", "avatarUrl", "audioUrl"]) checkUrl(where, key, c[key], false);
+  checkUrl(where, "url", c.url, true);
   // A Translation's `source` is the text it translates; every other card's names where it came from.
   for (const key of name === "Translation" ? [] : ["source"]) {
     const s = c[key];
@@ -551,7 +560,38 @@ export function checkLiveCard(
     const { name: n, url } = (s ?? {}) as { name?: unknown; url?: unknown };
     if (typeof n !== "string" || !n.trim())
       throw new UiCheckError(`${where}: source is {name, url?}: where this came from.`);
-    checkUrl(where, "source.url", url);
+    checkUrl(where, "source.url", url, true);
+  }
+  if (name === "DataTable" && !t) {
+    const cols = c.columns as unknown[];
+    const rows = c.rows;
+    if (!Array.isArray(rows) || rows.length < 1 || rows.length > 40)
+      throw new UiCheckError(`${where} needs rows: a list of 1 to 40 rows.`);
+    rows.forEach((r, i) => {
+      if (
+        !Array.isArray(r) ||
+        r.length !== cols.length ||
+        r.some((cell) => typeof cell !== "string" && typeof cell !== "number")
+      ) {
+        throw new UiCheckError(
+          `${where}, row ${i + 1}: each row must have ${cols.length} text or number cells.`,
+        );
+      }
+    });
+    if (c.align !== undefined) {
+      if (
+        !Array.isArray(c.align) ||
+        c.align.length !== cols.length ||
+        c.align.some((a) => a !== "left" && a !== "right" && a !== "center")
+      ) {
+        throw new UiCheckError(
+          `${where}: align must have ${cols.length} entries ("left", "right", or "center").`,
+        );
+      }
+    }
+    if (typeof c.highlightRow === "number" && c.highlightRow >= rows.length) {
+      throw new UiCheckError(`${where}: highlightRow is a row position, 0 to ${rows.length - 1}.`);
+    }
   }
   // Card-specific rules.
   if (name === "WorldClock")

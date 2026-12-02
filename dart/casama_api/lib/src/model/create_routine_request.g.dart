@@ -31,6 +31,20 @@ abstract class _$CreateRoutineRequestCWProxy {
 
   CreateRoutineRequest device(DeviceTriggerConfig? device);
 
+  CreateRoutineRequest appEvent(AppEventTriggerConfig? appEvent);
+
+  CreateRoutineRequest webhook(WebhookTriggerConfig? webhook);
+
+  CreateRoutineRequest match(List<EventMatchRule>? match);
+
+  CreateRoutineRequest conditionMd(String? conditionMd);
+
+  CreateRoutineRequest cooldownSeconds(int? cooldownSeconds);
+
+  CreateRoutineRequest debounceSeconds(int? debounceSeconds);
+
+  CreateRoutineRequest ignoreSelf(bool? ignoreSelf);
+
   CreateRoutineRequest endsAt(DateTime? endsAt);
 
   CreateRoutineRequest maxRuns(int? maxRuns);
@@ -64,6 +78,13 @@ abstract class _$CreateRoutineRequestCWProxy {
     CalendarTriggerConfig? calendar,
     MessageTriggerConfig? message,
     DeviceTriggerConfig? device,
+    AppEventTriggerConfig? appEvent,
+    WebhookTriggerConfig? webhook,
+    List<EventMatchRule>? match,
+    String? conditionMd,
+    int? cooldownSeconds,
+    int? debounceSeconds,
+    bool? ignoreSelf,
     DateTime? endsAt,
     int? maxRuns,
     String? galleryId,
@@ -124,6 +145,33 @@ class _$CreateRoutineRequestCWProxyImpl
       call(device: device);
 
   @override
+  CreateRoutineRequest appEvent(AppEventTriggerConfig? appEvent) =>
+      call(appEvent: appEvent);
+
+  @override
+  CreateRoutineRequest webhook(WebhookTriggerConfig? webhook) =>
+      call(webhook: webhook);
+
+  @override
+  CreateRoutineRequest match(List<EventMatchRule>? match) => call(match: match);
+
+  @override
+  CreateRoutineRequest conditionMd(String? conditionMd) =>
+      call(conditionMd: conditionMd);
+
+  @override
+  CreateRoutineRequest cooldownSeconds(int? cooldownSeconds) =>
+      call(cooldownSeconds: cooldownSeconds);
+
+  @override
+  CreateRoutineRequest debounceSeconds(int? debounceSeconds) =>
+      call(debounceSeconds: debounceSeconds);
+
+  @override
+  CreateRoutineRequest ignoreSelf(bool? ignoreSelf) =>
+      call(ignoreSelf: ignoreSelf);
+
+  @override
   CreateRoutineRequest endsAt(DateTime? endsAt) => call(endsAt: endsAt);
 
   @override
@@ -167,6 +215,13 @@ class _$CreateRoutineRequestCWProxyImpl
     Object? calendar = const $CopyWithPlaceholder(),
     Object? message = const $CopyWithPlaceholder(),
     Object? device = const $CopyWithPlaceholder(),
+    Object? appEvent = const $CopyWithPlaceholder(),
+    Object? webhook = const $CopyWithPlaceholder(),
+    Object? match = const $CopyWithPlaceholder(),
+    Object? conditionMd = const $CopyWithPlaceholder(),
+    Object? cooldownSeconds = const $CopyWithPlaceholder(),
+    Object? debounceSeconds = const $CopyWithPlaceholder(),
+    Object? ignoreSelf = const $CopyWithPlaceholder(),
     Object? endsAt = const $CopyWithPlaceholder(),
     Object? maxRuns = const $CopyWithPlaceholder(),
     Object? galleryId = const $CopyWithPlaceholder(),
@@ -224,6 +279,34 @@ class _$CreateRoutineRequestCWProxyImpl
           ? _value.device
           // ignore: cast_nullable_to_non_nullable
           : device as DeviceTriggerConfig?,
+      appEvent: appEvent == const $CopyWithPlaceholder()
+          ? _value.appEvent
+          // ignore: cast_nullable_to_non_nullable
+          : appEvent as AppEventTriggerConfig?,
+      webhook: webhook == const $CopyWithPlaceholder()
+          ? _value.webhook
+          // ignore: cast_nullable_to_non_nullable
+          : webhook as WebhookTriggerConfig?,
+      match: match == const $CopyWithPlaceholder()
+          ? _value.match
+          // ignore: cast_nullable_to_non_nullable
+          : match as List<EventMatchRule>?,
+      conditionMd: conditionMd == const $CopyWithPlaceholder()
+          ? _value.conditionMd
+          // ignore: cast_nullable_to_non_nullable
+          : conditionMd as String?,
+      cooldownSeconds: cooldownSeconds == const $CopyWithPlaceholder()
+          ? _value.cooldownSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : cooldownSeconds as int?,
+      debounceSeconds: debounceSeconds == const $CopyWithPlaceholder()
+          ? _value.debounceSeconds
+          // ignore: cast_nullable_to_non_nullable
+          : debounceSeconds as int?,
+      ignoreSelf: ignoreSelf == const $CopyWithPlaceholder()
+          ? _value.ignoreSelf
+          // ignore: cast_nullable_to_non_nullable
+          : ignoreSelf as bool?,
       endsAt: endsAt == const $CopyWithPlaceholder()
           ? _value.endsAt
           // ignore: cast_nullable_to_non_nullable
@@ -308,6 +391,34 @@ CreateRoutineRequest _$CreateRoutineRequestFromJson(
             ? null
             : DeviceTriggerConfig.fromJson(v as Map<String, dynamic>),
       ),
+      appEvent: $checkedConvert(
+        'app_event',
+        (v) => v == null
+            ? null
+            : AppEventTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      webhook: $checkedConvert(
+        'webhook',
+        (v) => v == null
+            ? null
+            : WebhookTriggerConfig.fromJson(v as Map<String, dynamic>),
+      ),
+      match: $checkedConvert(
+        'match',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => EventMatchRule.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      conditionMd: $checkedConvert('condition_md', (v) => v as String?),
+      cooldownSeconds: $checkedConvert(
+        'cooldown_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      debounceSeconds: $checkedConvert(
+        'debounce_seconds',
+        (v) => (v as num?)?.toInt(),
+      ),
+      ignoreSelf: $checkedConvert('ignore_self', (v) => v as bool?),
       endsAt: $checkedConvert(
         'ends_at',
         (v) => v == null ? null : DateTime.parse(v as String),
@@ -331,6 +442,11 @@ CreateRoutineRequest _$CreateRoutineRequestFromJson(
     'botId': 'bot_id',
     'scheduleCron': 'schedule_cron',
     'runAt': 'run_at',
+    'appEvent': 'app_event',
+    'conditionMd': 'condition_md',
+    'cooldownSeconds': 'cooldown_seconds',
+    'debounceSeconds': 'debounce_seconds',
+    'ignoreSelf': 'ignore_self',
     'endsAt': 'ends_at',
     'maxRuns': 'max_runs',
     'galleryId': 'gallery_id',
@@ -353,6 +469,13 @@ Map<String, dynamic> _$CreateRoutineRequestToJson(
   'calendar': ?instance.calendar?.toJson(),
   'message': ?instance.message?.toJson(),
   'device': ?instance.device?.toJson(),
+  'app_event': ?instance.appEvent?.toJson(),
+  'webhook': ?instance.webhook?.toJson(),
+  'match': ?instance.match?.map((e) => e.toJson()).toList(),
+  'condition_md': ?instance.conditionMd,
+  'cooldown_seconds': ?instance.cooldownSeconds,
+  'debounce_seconds': ?instance.debounceSeconds,
+  'ignore_self': ?instance.ignoreSelf,
   'ends_at': ?instance.endsAt?.toIso8601String(),
   'max_runs': ?instance.maxRuns,
   'gallery_id': ?instance.galleryId,
@@ -364,6 +487,7 @@ Map<String, dynamic> _$CreateRoutineRequestToJson(
 const _$RoutineTriggerEnumMap = {
   RoutineTrigger.schedule: 'schedule',
   RoutineTrigger.once: 'once',
+  RoutineTrigger.appEvent: 'app_event',
   RoutineTrigger.github: 'github',
   RoutineTrigger.webhook: 'webhook',
   RoutineTrigger.calendarEvent: 'calendar_event',

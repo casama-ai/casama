@@ -23,6 +23,10 @@ class StartWelcomeRequest {
      this.firstName,
 
      this.botName,
+
+     this.installId,
+
+     this.deviceClaimId,
   });
 
   @JsonKey(
@@ -49,17 +53,45 @@ class StartWelcomeRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'install_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? installId;
+
+
+
+  @JsonKey(
+    
+    name: r'device_claim_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? deviceClaimId;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is StartWelcomeRequest &&
       other.firstName == firstName &&
-      other.botName == botName;
+      other.botName == botName &&
+      other.installId == installId &&
+      other.deviceClaimId == deviceClaimId;
 
     @override
     int get hashCode =>
         firstName.hashCode +
-        botName.hashCode;
+        botName.hashCode +
+        installId.hashCode +
+        deviceClaimId.hashCode;
 
   factory StartWelcomeRequest.fromJson(Map<String, dynamic> json) => _$StartWelcomeRequestFromJson(json);
 

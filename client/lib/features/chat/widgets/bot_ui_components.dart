@@ -70,35 +70,57 @@ Widget _card(BuildContext context, ComponentNode<ComponentImplementation> node, 
   );
 }
 
+/// Exposes currently connected app ids to A2UI buttons inside a card without requiring Riverpod
+/// inside standalone catalog tests.
+class ConnectedAppsScope extends InheritedWidget {
+  const ConnectedAppsScope({super.key, required this.connectedIds, required super.child});
+  final Set<String> connectedIds;
+
+  static Set<String> of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ConnectedAppsScope>()?.connectedIds ?? const <String>{};
+
+  @override
+  bool updateShouldNotify(ConnectedAppsScope old) =>
+      old.connectedIds.length != connectedIds.length || !old.connectedIds.containsAll(connectedIds);
+}
+
 // Buttons: compact pills sized to their label.
 Widget _button(BuildContext context, ComponentNode<ComponentImplementation> node, ComponentProps props, ChildWidgetBuilder buildChild) {
   final child = props.child('child');
   final scheme = context.colorScheme;
   final text0 = child == null ? const SizedBox.shrink() : buildChild(child);
-  // A button that connects an app (D-256) carries the app's mark, tinted like the label.
-  final app = _connectApp(node);
-  final label = app == null
+  // A button that connects an app (D-256) carries the app's mark, tinted like the label, and flips
+  // to a check state once that app is connected (unless the button explicitly adds another account).
+  final info = _connectAppInfo(node);
+  final app = info?.logo;
+  final isConnected = info != null && !info.addAnother && ConnectedAppsScope.of(context).contains(info.appId);
+  final label = (app == null && !isConnected)
       ? text0
       : Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Builder(
-              builder: (context) => SvgPicture.asset(
-                'assets/apps/$app.svg',
-                width: 17,
-                height: 17,
-                colorFilter: ColorFilter.mode(
-                  IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color ?? scheme.onSurface,
-                  BlendMode.srcIn,
+            if (isConnected) ...[
+              Icon(LucideIcons.check, size: 16, color: context.appColors.positive),
+              const SizedBox(width: 6),
+            ] else if (app != null) ...[
+              Builder(
+                builder: (context) => SvgPicture.asset(
+                  'assets/apps/$app.svg',
+                  width: 17,
+                  height: 17,
+                  colorFilter: ColorFilter.mode(
+                    IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color ?? scheme.onSurface,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
+              const SizedBox(width: 8),
+            ],
             Flexible(child: text0),
           ],
         );
   final VoidCallback? onPressed = props.isValid ? props.action('action') : null;
-  final variant = props.string('variant');
+  final variant = isConnected ? 'default' : props.string('variant');
   final text = context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, height: 1.2);
   final style = ButtonStyle(
     minimumSize: const WidgetStatePropertyAll(Size(0, 38)),
@@ -113,10 +135,10 @@ Widget _button(BuildContext context, ComponentNode<ComponentImplementation> node
     'primary' => FilledButton(onPressed: onPressed, style: style, child: label),
     'borderless' => TextButton(onPressed: onPressed, style: style, child: label),
     _ => OutlinedButton(
-      onPressed: onPressed,
+      onPressed: isConnected ? null : onPressed,
       style: style.copyWith(
-        foregroundColor: WidgetStatePropertyAll(scheme.onSurface),
-        side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+        foregroundColor: WidgetStatePropertyAll(isConnected ? scheme.onSurfaceVariant : scheme.onSurface),
+        side: WidgetStatePropertyAll(BorderSide(color: isConnected ? context.appColors.positive.withValues(alpha: 0.45) : scheme.outlineVariant)),
       ),
       child: label,
     ),
@@ -125,12 +147,20 @@ Widget _button(BuildContext context, ComponentNode<ComponentImplementation> node
   return reason == null ? button : Tooltip(message: reason, child: button);
 }
 
-/// The app a button connects ("app:connect" with an `app` in its context), when its mark is bundled.
-String? _connectApp(ComponentNode<ComponentImplementation> node) {
+/// The app a button connects ("app:connect" with an `app` in its context), its bundled mark if any,
+/// and whether it's explicitly adding a second account.
+({String appId, String? logo, bool addAnother})? _connectAppInfo(ComponentNode<ComponentImplementation> node) {
   // The resolved props hold the action as a callback; its definition is on the component model.
   final raw = node.context?.componentModel.properties;
-  if (raw case {'action': {'event': {'name': 'app:connect', 'context': {'app': final String app}}}}) {
-    return hasBundledAppLogo(app) ? app : null;
+  if (raw case {'action': {'event': {'name': 'app:connect', 'context': final Map<Object?, Object?> ctx}}}) {
+    final app = ctx['app'];
+    if (app is String && app.isNotEmpty) {
+      return (
+        appId: app,
+        logo: hasBundledAppLogo(app) ? app : null,
+        addAnother: ctx['add_another'] == true,
+      );
+    }
   }
   return null;
 }

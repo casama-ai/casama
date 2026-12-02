@@ -462,10 +462,11 @@ const _$LocalDeviceSystemEnumEnumMap = {
 };
 
 const _$LocalDeviceBrowserModeEnumEnumMap = {
-  LocalDeviceBrowserModeEnum.ask: 'ask',
-  LocalDeviceBrowserModeEnum.computer: 'computer',
-  LocalDeviceBrowserModeEnum.device: 'device',
+  LocalDeviceBrowserModeEnum.auto: 'auto',
   LocalDeviceBrowserModeEnum.always: 'always',
+  LocalDeviceBrowserModeEnum.ask: 'ask',
+  LocalDeviceBrowserModeEnum.device: 'device',
+  LocalDeviceBrowserModeEnum.computer: 'computer',
 };
 
 const _$SiteKindEnumMap = {

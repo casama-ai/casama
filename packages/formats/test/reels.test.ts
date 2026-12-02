@@ -32,9 +32,9 @@ const raw = JSON.parse(readFileSync(new URL("../src/reels.json", import.meta.url
 };
 
 describe("reels registry (packages/formats/src/reels.json)", () => {
-  it("lists all 27 unique marketing reels with valid metadata", () => {
+  it("lists all 34 unique marketing reels with valid metadata", () => {
     expect(raw.media_base).toMatch(/^https:\/\/[a-z0-9.-]+\/reels$/);
-    expect(raw.reels.length).toBe(27);
+    expect(raw.reels.length).toBe(34);
 
     const ids = new Set<string>();
     const files = new Set<string>();
@@ -74,6 +74,6 @@ describe("reels registry (packages/formats/src/reels.json)", () => {
 
     expect(raw.reels.filter((r) => r.group === "why").length).toBe(6);
     expect(raw.reels.filter((r) => r.group === "dev").length).toBe(9);
-    expect(raw.reels.filter((r) => r.group === "everyday").length).toBe(12);
+    expect(raw.reels.filter((r) => r.group === "everyday").length).toBe(19);
   });
 });

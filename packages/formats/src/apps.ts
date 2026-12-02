@@ -577,6 +577,109 @@ export const APP_CATALOG: CatalogApp[] = [
       "Browse startups for sale",
     ],
   },
+  // Pay-per-call tool gateways: one balance reaches hundreds of data, scraping and enrichment APIs
+  // (jobs, salaries, social feeds, e-commerce, leads, SEO, cars) without separate subscriptions.
+  {
+    id: "monid",
+    name: "Monid",
+    description:
+      "Pay-per-call jobs, salaries, scraping, leads, SEO and 100+ data APIs from one balance.",
+    category: "data",
+    color: "0016D7",
+    homepage: "https://monid.ai",
+    url: "https://mcp.monid.ai/v1",
+    auth: ["oauth", "api_key"],
+    oauthClient: "dcr",
+    apiKey: {
+      label: "API key",
+      url: "https://app.monid.ai/access/api-keys",
+      steps: [
+        "Sign in to app.monid.ai and open Access → API keys.",
+        "Create a key and paste it here.",
+      ],
+    },
+    note: "Pay-per-call from your own Monid wallet (no subscription). Bots inspect prices before running.",
+    capabilities: [
+      "Find jobs, salaries and company reviews",
+      "Scrape LinkedIn, X, TikTok, Reddit and Amazon",
+      "Enrich leads (Apollo), SEO (Ahrefs) and Carfax",
+    ],
+    popular: true,
+  },
+  {
+    id: "o11",
+    name: "o11",
+    description: "One wallet and spend-limited cards for 8,000+ paid APIs and data tools.",
+    category: "data",
+    color: "111827",
+    homepage: "https://o11.ai",
+    url: "https://go.o11.ai/mcp",
+    auth: ["oauth", "api_key"],
+    oauthClient: "dcr",
+    apiKey: {
+      label: "Card access key",
+      url: "https://go.o11.ai/",
+      steps: [
+        "Open go.o11.ai and create an o11 card with the services and monthly allowance you want.",
+        "Copy the card's access key and paste it here.",
+      ],
+    },
+    note: "Funded from your own o11 wallet. Use o11 cards to cap what a bot can spend.",
+    capabilities: [
+      "Access 8,000+ paid tools across 500+ providers",
+      "Set per-agent monthly allowances with o11 cards",
+      "Mix your own provider keys with wallet-funded tools",
+    ],
+  },
+  {
+    id: "treg",
+    name: "Treg",
+    description:
+      "Open-source pay-per-call catalog for SEO, ads, social trends and lead enrichment.",
+    category: "data",
+    color: "18181B",
+    homepage: "https://treg.to",
+    url: "https://treg.to/mcp/",
+    auth: ["oauth", "api_key"],
+    oauthClient: "dcr",
+    apiKey: {
+      label: "API token",
+      url: "https://treg.to/",
+      steps: ["Sign in at treg.to and copy your team API token.", "Paste the token here."],
+    },
+    note: "Pay-per-call from your own Treg balance, or bring your own provider keys inside Treg.",
+    capabilities: [
+      "SEO, backlinks and SERP data (Semrush, Moz, DataForSEO)",
+      "Social trends and competitor ads",
+      "People and company enrichment across 4,200+ endpoints",
+    ],
+  },
+  {
+    id: "apify",
+    name: "Apify",
+    description: "Run scrapers and automations for LinkedIn, Indeed, Amazon, X, TikTok and more.",
+    category: "data",
+    color: "00A86B",
+    homepage: "https://apify.com",
+    url: "https://mcp.apify.com",
+    auth: ["oauth", "api_key"],
+    oauthClient: "dcr",
+    apiKey: {
+      label: "Personal API token",
+      placeholder: "apify_api_…",
+      url: "https://console.apify.com/settings/integrations",
+      steps: [
+        "Open Apify Console → Settings → Integrations.",
+        "Copy your Personal API token and paste it here.",
+      ],
+    },
+    note: "Runs Actors on your own Apify account (free tier included, then pay-per-usage).",
+    capabilities: [
+      "Scrape job boards, LinkedIn and Google Maps",
+      "Extract X, TikTok, Instagram, YouTube and Amazon data",
+      "Run any Actor from the Apify Store",
+    ],
+  },
   // ------------------------------------------------------------ automation
   // Hubs: one sign-in reaches many apps, and each app is connected inside the hub. Also the way in
   // for apps whose own sign-in needs a client this server doesn't have (see HUB_APPS).
@@ -1094,6 +1197,12 @@ export const APP_CATALOG: CatalogApp[] = [
  * server can still be reached through one of these.
  */
 export const HUB_APPS = ["composio", "pipedream", "zapier"] as const;
+
+/**
+ * Pay-per-call tool gateways: one user-owned balance reaches hundreds of data, scraping and
+ * enrichment endpoints. Kept separate from Casama Cloud billing (users bring their own account).
+ */
+export const TOOL_GATEWAY_APPS = ["monid", "o11", "treg", "apify"] as const;
 
 /** Ids that were merged into another app: Gmail inbox is now part of Gmail. */
 const RENAMED_APPS: Record<string, string> = { gmail_inbox: "gmail" };

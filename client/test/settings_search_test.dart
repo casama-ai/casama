@@ -88,7 +88,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('settingsAboutYou')), findsOneWidget);
     expect(find.byKey(const Key('settingsAppearance')), findsOneWidget);
-    expect(find.byKey(const Key('settingsQuietHours')), findsOneWidget);
+    expect(find.byKey(const Key('settingsNotifications')), findsOneWidget);
+    expect(find.byKey(const Key('settingsSecurity')), findsOneWidget);
+    expect(find.byKey(const Key('settingsAdvanced')), findsOneWidget);
     expect(find.text('No settings match “zzzz”.'), findsNothing);
+  });
+
+  testWidgets('search finds settings inside Notifications, Security, and Advanced subpages', (tester) async {
+    await _open(tester);
+    await _type(tester, 'quiet');
+    expect(find.byKey(const Key('settingsQuietHours')), findsOneWidget);
+    await _type(tester, 'two-step');
+    expect(find.byKey(const Key('settingsTwoStep')), findsOneWidget);
+    await _type(tester, 'bot steps');
+    expect(find.byKey(const Key('showBotSteps')), findsOneWidget);
   });
 }

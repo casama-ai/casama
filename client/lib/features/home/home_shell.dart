@@ -73,6 +73,7 @@ import '../voice/phone_calls.dart';
 import '../voice/wake_word.dart';
 import '../../ui/mascot.dart';
 import '../../ui/labeled_icon_button.dart';
+import '../../ui/server_reachability_bar.dart';
 import '../../core/review_prompt.dart';
 import '../../core/shortcuts.dart' show modShortcut;
 
@@ -83,6 +84,9 @@ class ComputerPanelOpen extends Notifier<bool> {
   @override
   bool build() => true;
   void toggle() => state = !state;
+  void open() {
+    if (!state) state = true;
+  }
 }
 
 final computerPanelProvider = NotifierProvider<ComputerPanelOpen, bool>(
@@ -95,7 +99,7 @@ const double _settingsListWidth = 360;
 
 /// The computer panel's width on wide screens: dragged by its edge, kept on this device.
 class ComputerPanelWidth extends Notifier<double> {
-  static const defaultWidth = 420.0;
+  static const defaultWidth = 440.0;
   static const min = 360.0;
   static const _key = 'layout.computerPanelWidth';
 
@@ -432,14 +436,6 @@ class HomeShell extends ConsumerWidget {
           dot: d.path == '/library' && libraryDot,
         ),
     ];
-    // Connecting more apps (and MCP servers) sits beside the tabs; search sits in
-    // the Chats header next to "+" (Cmd/Ctrl+K on larger windows, D-103).
-    final apps = FloatingTabAction(
-      key: const Key('tabApps'),
-      icon: LucideIcons.puzzle,
-      label: context.l10n.connectAppsTitle,
-      onPressed: () => context.pushOnce('/settings/integrations'),
-    );
     // What a screen needs to know about the shell around it (ui/shell_layout.dart).
     Widget scope(Widget child, {required NavKind nav, PaneRole pane = PaneRole.single, Rect? slot}) => ShellLayout(
       size: size,
@@ -531,6 +527,7 @@ class HomeShell extends ConsumerWidget {
     // Screens inside the shell have their own Scaffolds and make room for the keyboard
     // themselves; resizing here too would take the keyboard's height off twice.
     if (size == LayoutSize.tablet) {
+      final appsOpen = location.startsWith('/settings/integrations');
       return Scaffold(
         resizeToAvoidBottomInset: false,
         body: Row(
@@ -541,7 +538,8 @@ class HomeShell extends ConsumerWidget {
                 index: _index,
                 badge: badge,
                 onSelected: go,
-                settingsOpen: location.startsWith('/settings'),
+                appsOpen: appsOpen,
+                settingsOpen: location.startsWith('/settings') && !appsOpen,
               ),
             ),
             Expanded(
@@ -563,7 +561,6 @@ class HomeShell extends ConsumerWidget {
         badge: badge,
         dests: dests,
         tabs: tabs,
-        apps: apps,
         go: go,
         child: child,
       );
@@ -639,13 +636,9 @@ class HomeShell extends ConsumerWidget {
                       // on top of the computer's card.
                       child: SafeArea(
                         left: false,
-                        child: AppBrowserSidePane(
+                        child: SidePanelTabs(
                           botId: _botId,
-                          // Two tabs: the computer, and what the bot made (Library Phase 4).
-                          computer: SidePanelTabs(
-                            botId: _botId,
-                            computer: ComputerScreen(botId: _botId, embedded: true),
-                          ),
+                          computer: ComputerScreen(botId: _botId, embedded: true),
                         ),
                       ),
                     )
@@ -703,7 +696,6 @@ class _SplitShell extends ConsumerWidget {
     required this.badge,
     required this.dests,
     required this.tabs,
-    required this.apps,
     required this.go,
     required this.child,
   });
@@ -712,7 +704,6 @@ class _SplitShell extends ConsumerWidget {
   final int badge;
   final List<_Dest> dests;
   final List<FloatingTabDestination> tabs;
-  final FloatingTabAction apps;
   final void Function(int) go;
   final Widget child;
 
@@ -825,6 +816,7 @@ class _SplitShell extends ConsumerWidget {
 
     final Widget body;
     if (nav == NavKind.rail) {
+      final appsOpen = location.startsWith('/settings/integrations');
       body = Row(
         children: [
           _NavSurface(
@@ -833,7 +825,8 @@ class _SplitShell extends ConsumerWidget {
               index: shell._index,
               badge: badge,
               onSelected: go,
-              settingsOpen: location.startsWith('/settings'),
+              appsOpen: appsOpen,
+              settingsOpen: location.startsWith('/settings') && !appsOpen,
             ),
           ),
           // The rail's own width decides where the panes start.
@@ -1068,12 +1061,14 @@ class _Rail extends ConsumerWidget {
     required this.index,
     required this.badge,
     required this.onSelected,
+    this.appsOpen = false,
     required this.settingsOpen,
   });
   final List<_Dest> dests;
   final int index;
   final int badge;
   final ValueChanged<int> onSelected;
+  final bool appsOpen;
   final bool settingsOpen;
 
   @override
@@ -1081,8 +1076,8 @@ class _Rail extends ConsumerWidget {
     final scheme = context.colorScheme;
     final tt = context.textTheme;
     final libraryDot = ref.watch(libraryHasNewProvider).value ?? false;
-    // A phone on its side is too short for labelled places plus the switcher, search and avatar:
-    // the rail overflowed by about 20 px. There the places show as icons only.
+    // A phone on its side is too short for labelled places plus the switcher, apps, search and
+    // avatar: there the places show as icons only and trailing controls tighten up.
     final short = MediaQuery.sizeOf(context).height < 560;
     return NavigationRail(
       backgroundColor: Colors.transparent,
@@ -1100,26 +1095,46 @@ class _Rail extends ConsumerWidget {
         color: scheme.onSurfaceVariant,
         fontWeight: FontWeight.w500,
       ),
-      leading: const Padding(
-        padding: EdgeInsets.only(top: 12, bottom: 20),
-        child: WorkspaceSwitcher(compact: true),
+      leading: Padding(
+        padding: EdgeInsets.only(top: short ? 6 : 12, bottom: short ? 8 : 20),
+        child: const WorkspaceSwitcher(compact: true),
       ),
-      // Search under the places; the person's avatar (Settings) at the bottom, as in the sidebar.
+      // Apps and Search under the places; the person's avatar (Settings) at the bottom, as in the sidebar.
       trailingAtBottom: true,
       trailing: Padding(
-        padding: const EdgeInsets.only(bottom: 16),
+        padding: EdgeInsets.only(bottom: short ? 8 : 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            LabeledIconButton(
+              key: const Key('railApps'),
+              label: context.l10n.mentionSectionApps,
+              tooltip: context.l10n.connectAppsTitle,
+              icon: LucideIcons.puzzle,
+              iconColor: appsOpen ? scheme.primary : scheme.onSurfaceVariant,
+              visualDensity: short ? VisualDensity.compact : null,
+              onPressed: () {
+                unawaited(
+                  Analytics.capture(
+                    'connect_apps_opened',
+                    properties: {'source': 'rail'},
+                  ),
+                );
+                context.go('/settings/integrations');
+              },
+            ),
+            SizedBox(height: short ? 2 : 6),
             LabeledIconButton(
               key: const Key('railSearch'),
               label: context.l10n.search,
               tooltip: '${context.l10n.search} (${modShortcut('K')})',
               icon: LucideIcons.search,
               iconColor: scheme.onSurfaceVariant,
+              visualDensity: short ? VisualDensity.compact : null,
               onPressed: () => showWorkspaceSearch(context),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: short ? 6 : 12),
+            const ServerReachabilityRailIndicator(),
             DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -1644,12 +1659,35 @@ class _SidebarBody extends ConsumerWidget {
                   onTap: () => onSelected(i),
                 ),
             _SidebarItem(
+              key: const Key('sidebar-nav-apps'),
+              leading: Icon(
+                LucideIcons.puzzle,
+                size: 21,
+                color: location.startsWith('/settings/integrations')
+                    ? scheme.primary
+                    : scheme.onSurfaceVariant,
+              ),
+              label: l10n.mentionSectionApps,
+              selected: location.startsWith('/settings/integrations'),
+              onTap: () {
+                unawaited(
+                  Analytics.capture(
+                    'connect_apps_opened',
+                    properties: {'source': 'sidebar'},
+                  ),
+                );
+                context.go('/settings/integrations');
+              },
+            ),
+            const ServerReachabilitySidebarCard(),
+            _SidebarItem(
               key: const Key('sidebarMe'),
               height: 52,
               leading: const MeAvatar(size: 30),
               label: meLabel(ref),
               subtitle: l10n.settings,
-              selected: location.startsWith('/settings'),
+              selected: location.startsWith('/settings') &&
+                  !location.startsWith('/settings/integrations'),
               onTap: () => context.go('/settings'),
             ),
             const SizedBox(height: 8),
@@ -1857,8 +1895,24 @@ class _SelectBotPlaceholderState extends ConsumerState<_SelectBotPlaceholder> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final orgs = ref.watch(organizationsProvider);
     final bots = ref.watch(botsProvider);
     final orgId = ref.watch(currentOrgIdProvider);
+    if (widget.quiet) return const SizedBox.expand();
+    // Surface workspace or bot-list load errors (e.g. 401) on large screens too, never fake "No bots yet".
+    if (orgs.hasError || bots.hasError) {
+      final err = orgs.hasError
+          ? AsyncError<List<Bot>>(orgs.error!, orgs.stackTrace ?? StackTrace.current)
+          : bots;
+      return AsyncView(
+        value: err,
+        onRetry: () {
+          ref.invalidate(organizationsProvider);
+          ref.invalidate(botsProvider);
+        },
+        data: (_) => const SizedBox.shrink(),
+      );
+    }
     // Still loading (or another workspace's bots, about to be replaced): a spinner, not "No bots
     // yet" with a New bot button.
     if ((!bots.hasValue && !bots.hasError) || bots.isReloading) return const Center(child: CircularProgressIndicator());
@@ -1867,7 +1921,6 @@ class _SelectBotPlaceholderState extends ConsumerState<_SelectBotPlaceholder> {
       _openChat(orgId);
       return const SizedBox.expand();
     }
-    if (widget.quiet) return const SizedBox.expand();
     return EmptyState(
       icon: LucideIcons.messagesSquare,
       illustration: const BlankBotImage(size: 132),
@@ -1906,9 +1959,9 @@ class _ResizablePanelState extends ConsumerState<_ResizablePanel> {
 
   double _max(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
-    return (w * 0.6).clamp(
+    return (w * 0.65).clamp(
       ComputerPanelWidth.min,
-      (w - 280 - 420).clamp(ComputerPanelWidth.min, double.infinity),
+      (w - 280 - 380).clamp(ComputerPanelWidth.min, double.infinity),
     );
   }
 

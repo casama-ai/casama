@@ -78,105 +78,108 @@ class AppBrowserAskCard extends ConsumerWidget {
           ),
         ),
     ];
-    return Container(
-      key: const Key('appBrowserAsk'),
-      padding: ChatLook.cardPadding,
-      decoration: ChatLook.card(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: ChatLook.fieldFill(context),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  site ? LucideIcons.globe : LucideIcons.mousePointerClick,
-                  size: 17,
-                  color: context.appColors.working,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w500,
+    return ChatLook.constrain(
+      Container(
+        key: const Key('appBrowserAsk'),
+        padding: ChatLook.cardPadding,
+        decoration: ChatLook.card(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: ChatLook.fieldFill(context),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    site ? LucideIcons.globe : LucideIcons.mousePointerClick,
+                    size: 15,
+                    color: context.appColors.working,
                   ),
                 ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              title,
+              style: context.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.3,
               ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              height: 1.3,
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              subtitle,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-                height: 1.4,
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                subtitle,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  height: 1.4,
+                ),
               ),
             ),
-          ),
-          if (body.isNotEmpty) ...[const SizedBox(height: 14), ...body],
-          const SizedBox(height: 14),
-          if (site)
-            ActionButtons(
-              actions: [
-                OutlinedButton(
-                  key: const Key('appBrowserNever'),
-                  onPressed: () =>
-                      controller.answerSite(AppBrowserSiteAnswer.never),
-                  child: Text(l10n.appBrowserNever),
-                ),
-                GlowButton(
-                  key: const Key('appBrowserOnce'),
-                  onPressed: () =>
-                      controller.answerSite(AppBrowserSiteAnswer.once),
-                  child: Text(l10n.appBrowserOnce),
-                ),
-              ],
-              extra: [
-                TextButton(
-                  key: const Key('appBrowserAlways'),
-                  onPressed: () =>
-                      controller.answerSite(AppBrowserSiteAnswer.always),
-                  child: Text(l10n.appBrowserAlways),
-                ),
-              ],
-            )
-          else
-            ActionButtons(
-              actions: [
-                OutlinedButton(
-                  key: const Key('appBrowserDeny'),
-                  onPressed: () => controller.answerStep(false),
-                  child: Text(l10n.appBrowserDontAllow),
-                ),
-                GlowButton.icon(
-                  key: const Key('appBrowserAllow'),
-                  onPressed: () => controller.answerStep(true),
-                  icon: const Icon(LucideIcons.check, size: 18),
-                  label: Text(l10n.allow),
-                ),
-              ],
-            ),
-        ],
+            if (body.isNotEmpty) ...[const SizedBox(height: 12), ...body],
+            const SizedBox(height: 14),
+            if (site)
+              ActionButtons(
+                actions: [
+                  OutlinedButton(
+                    key: const Key('appBrowserNever'),
+                    onPressed: () =>
+                        controller.answerSite(AppBrowserSiteAnswer.never),
+                    child: Text(l10n.appBrowserNever),
+                  ),
+                  GlowButton(
+                    key: const Key('appBrowserOnce'),
+                    onPressed: () =>
+                        controller.answerSite(AppBrowserSiteAnswer.once),
+                    child: Text(l10n.appBrowserOnce),
+                  ),
+                ],
+                extra: [
+                  TextButton(
+                    key: const Key('appBrowserAlways'),
+                    onPressed: () =>
+                        controller.answerSite(AppBrowserSiteAnswer.always),
+                    child: Text(l10n.appBrowserAlways),
+                  ),
+                ],
+              )
+            else
+              ActionButtons(
+                actions: [
+                  OutlinedButton(
+                    key: const Key('appBrowserDeny'),
+                    onPressed: () => controller.answerStep(false),
+                    child: Text(l10n.appBrowserDontAllow),
+                  ),
+                  GlowButton.icon(
+                    key: const Key('appBrowserAllow'),
+                    onPressed: () => controller.answerStep(true),
+                    icon: const Icon(LucideIcons.check, size: 18),
+                    label: Text(l10n.allow),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }

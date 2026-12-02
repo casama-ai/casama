@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import 'calm_surface.dart';
 import 'glass.dart';
 import 'pressable_scale.dart';
 
@@ -33,9 +34,10 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showBorder = borderColor != null || CalmSurface.isSheet(context);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor ?? context.appColors.hairline, width: borderWidth),
+      side: showBorder ? BorderSide(color: borderColor ?? context.appColors.hairline, width: borderWidth) : BorderSide.none,
     );
     final pad = Padding(padding: padding, child: child);
     // Ink rather than a DecoratedBox so the InkWell's ripple still draws over the tint.

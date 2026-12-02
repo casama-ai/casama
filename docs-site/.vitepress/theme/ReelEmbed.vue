@@ -60,7 +60,13 @@ function onPlayClick() {
 
 function closeModal() {
   const v = videoEl.value;
-  if (v && v.duration && Number.isFinite(v.duration) && v.currentTime > 0.5 && v.currentTime / v.duration < 0.25) {
+  if (
+    v &&
+    v.duration &&
+    Number.isFinite(v.duration) &&
+    v.currentTime > 0.5 &&
+    v.currentTime / v.duration < 0.25
+  ) {
     sendProgress("close_early");
   }
   v?.pause();
@@ -83,7 +89,8 @@ function onEnded() {
 function onError(e: Event) {
   const v = e.target as HTMLVideoElement;
   const code = v.error?.code ?? 0;
-  const reason = code === 2 ? "network" : code === 3 ? "decode" : code === 4 ? "unsupported" : "network";
+  const reason =
+    code === 2 ? "network" : code === 3 ? "decode" : code === 4 ? "unsupported" : "network";
   sendProgress("error", reason);
   errored.value = true;
 }
@@ -96,7 +103,8 @@ function onCtaClick(via: "card_cta" | "lightbox_cta") {
 let observer: IntersectionObserver | null = null;
 let impTimer: ReturnType<typeof setTimeout> | null = null;
 onMounted(() => {
-  if (props.compact || !rootEl.value || !reel.value || typeof IntersectionObserver === "undefined") return;
+  if (props.compact || !rootEl.value || !reel.value || typeof IntersectionObserver === "undefined")
+    return;
   const id = reel.value.id;
   observer = new IntersectionObserver(
     (entries) => {

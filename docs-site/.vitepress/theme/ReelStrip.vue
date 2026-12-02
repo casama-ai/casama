@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import ReelEmbed from "./ReelEmbed.vue";
 import { countDocsEvent } from "./index";
+import ReelEmbed from "./ReelEmbed.vue";
 
 const props = defineProps<{
   ids: string[];

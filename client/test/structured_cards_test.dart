@@ -1,0 +1,141 @@
+import 'package:casama/core/backend.dart';
+import 'package:casama/features/chat/chat_screen.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'app_test.dart' show harness, setSize;
+import 'fake_backend.dart';
+
+Future<void> _showCard(WidgetTester tester, Map<String, Object?> card) async {
+  await setSize(tester, const Size(500, 1200));
+  final backend = FakeBackend()
+    ..storedMessages = [
+      ChatMessageView(
+        id: 'msg-1',
+        role: 'assistant',
+        text: 'Here is what I found.',
+        createdAt: DateTime(2026),
+        ui: [
+          UiPart(
+            surfaceId: 'ui_struct',
+            messages: [
+              {
+                'version': '1.0',
+                'createSurface': {
+                  'surfaceId': 'ui_struct',
+                  'catalogId': 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
+                },
+              },
+              {
+                'version': '1.0',
+                'updateComponents': {
+                  'surfaceId': 'ui_struct',
+                  'components': [
+                    {'id': 'root', ...card},
+                  ],
+                },
+              },
+            ],
+          ),
+        ],
+      ),
+    ];
+  await tester.pumpWidget(
+    harness(backend, const ChatScreen(botId: botId, conversationId: convId)),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('Results card renders group headers, link arrows, source footer, and 6-row collapse', (
+    tester,
+  ) async {
+    final items = [
+      for (var i = 0; i < 8; i++)
+        {
+          'group': i < 3 ? 'Best for pay · ₱25k+' : 'Solid mid-range',
+          'title': 'Plumber Role ${i + 1}',
+          'subtitle': 'Metro Manila · Full-time',
+          'price': '₱${28 - i},000/mo',
+          'url': 'https://ph.jobstreet.com/job/${i + 1}',
+        },
+    ];
+
+    await _showCard(tester, {
+      'component': 'Results',
+      'title': 'Plumber Jobs — Manila',
+      'layout': 'list',
+      'items': items,
+      'source': {'name': 'Jobstreet & Indeed'},
+    });
+
+    expect(find.text('BEST FOR PAY · ₱25K+'), findsOneWidget);
+    expect(find.text('SOLID MID-RANGE'), findsOneWidget);
+    expect(find.text('Plumber Role 1'), findsOneWidget);
+    expect(find.text('Plumber Role 6'), findsOneWidget);
+    expect(find.text('Plumber Role 7'), findsNothing);
+    expect(find.text('Show 2 more'), findsOneWidget);
+    expect(find.text('ph.jobstreet.com'), findsWidgets);
+    expect(find.byIcon(LucideIcons.arrowUpRight), findsWidgets);
+    expect(find.text('Jobstreet & Indeed'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('results-toggle-more')));
+    await tester.tap(find.byKey(const Key('results-toggle-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('Plumber Role 7'), findsOneWidget);
+    expect(find.text('Plumber Role 8'), findsOneWidget);
+    expect(find.text('Show less'), findsOneWidget);
+  });
+
+  testWidgets('DataTable card renders columns, rows, and 8-row collapse with full table sheet', (
+    tester,
+  ) async {
+    final rows = [
+      for (var i = 0; i < 10; i++) ['Category ${i + 1}', '\$${(i + 1) * 100}', 'OK'],
+    ];
+    await _showCard(tester, {
+      'component': 'DataTable',
+      'title': 'Monthly Budget',
+      'columns': ['Category', 'Amount', 'Status'],
+      'align': ['left', 'right', 'center'],
+      'highlightRow': 0,
+      'rows': rows,
+      'footer': 'Q1 2026',
+    });
+
+    expect(find.text('Monthly Budget'), findsOneWidget);
+    expect(find.text('Category 1'), findsOneWidget);
+    expect(find.text('Category 8'), findsOneWidget);
+    expect(find.text('Category 9'), findsNothing);
+    expect(find.text('Show 2 more'), findsOneWidget);
+    expect(find.text('View full table'), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('datatable-toggle-more')));
+    await tester.tap(find.byKey(const Key('datatable-toggle-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('Category 10'), findsOneWidget);
+  });
+
+  testWidgets('Details card renders Calm UI rows with source footer and Copy/Share menu', (
+    tester,
+  ) async {
+    await _showCard(tester, {
+      'component': 'Details',
+      'title': 'Booking Summary',
+      'rows': [
+        {'label': 'Hotel', 'value': 'Grand Hyatt BGC'},
+        {'label': 'Total', 'value': '₱18,500'},
+      ],
+      'source': {'name': 'Booking.com'},
+    });
+
+    expect(find.text('Booking Summary'), findsOneWidget);
+    expect(find.text('Grand Hyatt BGC'), findsOneWidget);
+    expect(find.text('Booking.com'), findsOneWidget);
+    expect(find.byIcon(LucideIcons.ellipsis), findsWidgets);
+  });
+}

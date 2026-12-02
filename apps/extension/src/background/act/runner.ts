@@ -650,9 +650,28 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       const gate = await siteGate(job, a.url, call.policy);
       if (gate) return gate;
       alive(signal);
-      job.current = await newTab(job, a.url);
-      await attachTo(job, job.current);
-      await page.settle(job.current);
+      // Reuse an existing empty/blank tab in the bot's group instead of piling up blank tabs.
+      const tabs = await groupTabs(await liveGroup(job));
+      const blank = tabs.find((t) => {
+        const u = (t.url ?? "").trim().toLowerCase();
+        return (
+          t.id != null &&
+          (u === "" ||
+            u === "about:blank" ||
+            u === "about:newtab" ||
+            u === "chrome://newtab/" ||
+            u === "edge://newtab/")
+        );
+      });
+      if (blank?.id != null) {
+        job.current = blank.id;
+        await attachTo(job, job.current);
+        await page.navigate(job.current, a.url);
+      } else {
+        job.current = await newTab(job, a.url);
+        await attachTo(job, job.current);
+        await page.settle(job.current);
+      }
       step(job, `Opened ${hostOf(a.url) ?? a.url} in a new tab`);
       return okText(`Opened ${a.url} in a new tab.`, await tabUrl(job.current));
     }

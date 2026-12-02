@@ -6801,6 +6801,12 @@
   "notifGotIt": "Compris",
   "notifRemindMe": "Me le rappeler",
   "notifLater": "Plus tard",
+  "notifBrowserChannel": "Tâches du navigateur",
+  "notifBrowserUsing": "{bot} utilise votre navigateur",
+  "notifBrowserUsingSite": "{bot} utilise votre navigateur · {site}",
+  "notifBrowserPausedBattery": "En pause pour économiser la batterie",
+  "notifBrowserPaused": "Tâche du navigateur en pause",
+  "notifBrowserCarryOn": "Ouvrez Casama pour continuer.",
   "watchTurnOn": "Activer",
   "watchGotIt": "Compris",
   "watchRemindMe": "Rappeler",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Impossible de rechercher les mises à jour. Vérifiez votre connexion et réessayez.",
   "cardProductsView": "Voir",
   "cardProductsViewAt": "Voir sur {store}",
-  "connectedAccountNumbered": "Compte {n}"
+  "connectedAccountNumbered": "Compte {n}",
+  "settingsNotificationsTitle": "Notifications et e-mails",
+  "settingsNotificationsRow": "Heures calmes, alertes push et e-mails",
+  "settingsSecurityRow": "Compte, validation en deux étapes, clés d'accès et verrouillage",
+  "settingsAdvancedRow": "Ordinateurs, secrets, clés, appareils et options de chat",
+  "settingsAdvancedInfraSection": "Infrastructure et clés",
+  "settingsAdvancedDevicesSection": "Appareils et surfaces",
+  "settingsAdvancedChatSection": "Chat et comportement de l'app",
+  "settingsSandboxProviderTitle": "Fournisseur de sandbox",
+  "settingsSandboxProviderRow": "Choisissez où tournent les ordinateurs ou utilisez votre propre clé API"
 }

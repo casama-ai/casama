@@ -48,6 +48,11 @@ String? get appBrowserSystem => kIsWeb
         _ => null,
       };
 
+/// True on the Mac, Linux and Windows apps. Their browser asks for desktop sites unless the person
+/// turns on "Request Mobile Site"; phones ask for mobile sites unless "Request Desktop Site" is on.
+bool get appBrowserIsDesktopApp =>
+    appBrowserSystem == 'macos' || appBrowserSystem == 'linux' || appBrowserSystem == 'windows';
+
 /// Whether this build has the phone browser ([kAppBrowser]); tests override it.
 final appBrowserBuildProvider = Provider<bool>((ref) => kAppBrowser);
 

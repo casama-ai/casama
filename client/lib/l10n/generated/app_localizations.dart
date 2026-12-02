@@ -6868,6 +6868,12 @@ abstract class AppLocalizations {
   /// **'Upgrade Your Plan'**
   String get upgradeTitle;
 
+  /// No description provided for @upgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get upgrade;
+
   /// No description provided for @notNow.
   ///
   /// In en, this message translates to:
@@ -19821,6 +19827,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For example: short answers, no emoji, explain things like I\'m new to them'**
   String get replyStyleHint;
+
+  /// No description provided for @replyStylePresetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short & direct'**
+  String get replyStylePresetShort;
+
+  /// No description provided for @replyStylePresetWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm & casual'**
+  String get replyStylePresetWarm;
+
+  /// No description provided for @replyStylePresetDetailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get replyStylePresetDetailed;
+
+  /// No description provided for @replyStylePresetPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'No bullet points'**
+  String get replyStylePresetPlain;
 
   /// No description provided for @learnAboutMe.
   ///
@@ -36669,6 +36699,30 @@ abstract class AppLocalizations {
   /// **'Share as picture'**
   String get cardShareImage;
 
+  /// Inline button on a Results or DataTable card to expand remaining hidden rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} more'**
+  String cardShowMore(int count);
+
+  /// No description provided for @cardShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get cardShowLess;
+
+  /// No description provided for @cardViewFullTable.
+  ///
+  /// In en, this message translates to:
+  /// **'View full table'**
+  String get cardViewFullTable;
+
+  /// No description provided for @cardCopyTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy table'**
+  String get cardCopyTable;
+
   /// No description provided for @cardStandings.
   ///
   /// In en, this message translates to:
@@ -47833,6 +47887,42 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get notifLater;
 
+  /// Android notification channel name for the in-app browser working in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser tasks'**
+  String get notifBrowserChannel;
+
+  /// Android notification title while a bot uses the in-app browser in the background. {bot} is the bot's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} is using your browser'**
+  String notifBrowserUsing(String bot);
+
+  /// Same title with the website. {bot} is the bot's name, {site} the website's host.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} is using your browser · {site}'**
+  String notifBrowserUsingSite(String bot, String site);
+
+  /// Android notification title: a background browser task stopped because the battery is low.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused to save battery'**
+  String get notifBrowserPausedBattery;
+
+  /// Android notification title: a background browser task stopped after its time limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser task paused'**
+  String get notifBrowserPaused;
+
+  /// Android notification body under a paused browser task: open the app to continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Casama to carry on.'**
+  String get notifBrowserCarryOn;
+
   /// Watch button (tiny screen, max 12 chars). Turn on a suggested routine.
   ///
   /// In en, this message translates to:
@@ -47970,6 +48060,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spend in the last 30 days: {paid} paid, {charged} charged, {margin} margin at list prices'**
   String costSpendCardPaidSemantics(String paid, String charged, String margin);
+
+  /// No description provided for @costTabConsumables.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumables'**
+  String get costTabConsumables;
+
+  /// No description provided for @costTabFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed costs'**
+  String get costTabFixed;
+
+  /// No description provided for @costSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost type'**
+  String get costSectionLabel;
+
+  /// No description provided for @costCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get costCurrencyLabel;
+
+  /// No description provided for @costCurrencyUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'USD'**
+  String get costCurrencyUsd;
+
+  /// No description provided for @costCurrencyPhp.
+  ///
+  /// In en, this message translates to:
+  /// **'PHP'**
+  String get costCurrencyPhp;
+
+  /// No description provided for @costFxRateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted from USD at 1 USD = ₱{rate} ({date}).'**
+  String costFxRateNote(String rate, String date);
+
+  /// No description provided for @costFxRateFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted from USD at 1 USD = ₱{rate} (estimated rate).'**
+  String costFxRateFallback(String rate);
+
+  /// No description provided for @costFixedMonthlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly total'**
+  String get costFixedMonthlyTotal;
+
+  /// No description provided for @costFixedYearlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly total'**
+  String get costFixedYearlyTotal;
+
+  /// No description provided for @costFixedSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get costFixedSubscriptions;
+
+  /// No description provided for @costFixedNextRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next renewal'**
+  String get costFixedNextRenewal;
+
+  /// No description provided for @costFixedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring subscriptions and renewals'**
+  String get costFixedSummary;
+
+  /// No description provided for @costFixedCycleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get costFixedCycleMonthly;
+
+  /// No description provided for @costFixedCycleQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get costFixedCycleQuarterly;
+
+  /// No description provided for @costFixedCycleYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get costFixedCycleYearly;
+
+  /// No description provided for @costFixedCycleMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {months} months'**
+  String costFixedCycleMonths(int months);
+
+  /// No description provided for @costFixedPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/mo'**
+  String costFixedPerMonth(String amount);
+
+  /// No description provided for @costFixedPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/yr'**
+  String costFixedPerYear(String amount);
+
+  /// No description provided for @costFixedPerPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / {months} mo'**
+  String costFixedPerPeriod(String amount, int months);
+
+  /// No description provided for @costFixedRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String costFixedRenewsOn(String date);
+
+  /// No description provided for @costFixedNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not set'**
+  String get costFixedNoPrice;
+
+  /// No description provided for @costFixedUnpricedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 without a price} other{{count} without a price}}'**
+  String costFixedUnpricedCount(int count);
+
+  /// No description provided for @costFixedColService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get costFixedColService;
+
+  /// No description provided for @costFixedColPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing period'**
+  String get costFixedColPeriod;
+
+  /// No description provided for @costFixedColRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Next renewal'**
+  String get costFixedColRenews;
+
+  /// No description provided for @costFixedColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get costFixedColAmount;
+
+  /// No description provided for @costFixedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixed subscriptions configured yet. Add renewal prices in Vendors.'**
+  String get costFixedEmpty;
+
+  /// No description provided for @costFixedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.'**
+  String get costFixedNote;
 
   /// No description provided for @vendorBillingFree.
   ///
@@ -49068,6 +49332,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working…'**
   String get workingEllipsis;
+
+  /// No description provided for @settingsNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications & emails'**
+  String get settingsNotificationsTitle;
+
+  /// No description provided for @settingsNotificationsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours, push alerts and email updates'**
+  String get settingsNotificationsRow;
+
+  /// No description provided for @settingsSecurityRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, two-step sign-in, passkeys and app lock'**
+  String get settingsSecurityRow;
+
+  /// No description provided for @settingsAdvancedRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Computers, secrets, keys, devices and chat options'**
+  String get settingsAdvancedRow;
+
+  /// No description provided for @settingsAdvancedInfraSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Infrastructure & keys'**
+  String get settingsAdvancedInfraSection;
+
+  /// No description provided for @settingsAdvancedDevicesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices & surfaces'**
+  String get settingsAdvancedDevicesSection;
+
+  /// No description provided for @settingsAdvancedChatSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat & app behavior'**
+  String get settingsAdvancedChatSection;
+
+  /// No description provided for @settingsSandboxProviderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox provider'**
+  String get settingsSandboxProviderTitle;
+
+  /// No description provided for @settingsSandboxProviderRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where bot computers run or bring your own API key'**
+  String get settingsSandboxProviderRow;
+
+  /// No description provided for @reachabilityOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach server'**
+  String get reachabilityOfflineTitle;
+
+  /// No description provided for @reachabilityDockerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Docker isn\'t running'**
+  String get reachabilityDockerTitle;
+
+  /// No description provided for @reachabilityReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get reachabilityReconnecting;
+
+  /// No description provided for @reachabilityBackOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online'**
+  String get reachabilityBackOnline;
+
+  /// No description provided for @reachabilityOfflineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying automatically'**
+  String get reachabilityOfflineHint;
+
+  /// No description provided for @reachabilityDockerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Docker to start your server'**
+  String get reachabilityDockerHint;
+
+  /// No description provided for @reachabilityServerOfflineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the host computer is awake'**
+  String get reachabilityServerOfflineHint;
+
+  /// No description provided for @reachabilityRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get reachabilityRetry;
+
+  /// No description provided for @liveTrayWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get liveTrayWaitingForYou;
+
+  /// No description provided for @liveTrayThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get liveTrayThinking;
+
+  /// No description provided for @liveTrayReplyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to {name}…'**
+  String liveTrayReplyHint(String name);
+
+  /// No description provided for @liveTrayStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get liveTrayStop;
+
+  /// No description provided for @liveTrayNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get liveTrayNoMessages;
+
+  /// No description provided for @liveTrayExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show recent messages'**
+  String get liveTrayExpand;
+
+  /// No description provided for @liveTrayCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide recent messages'**
+  String get liveTrayCollapse;
+
+  /// No description provided for @liveTrayOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {target}'**
+  String liveTrayOpening(String target);
+
+  /// No description provided for @liveTrayClicking.
+  ///
+  /// In en, this message translates to:
+  /// **'Clicking {target}'**
+  String liveTrayClicking(String target);
+
+  /// No description provided for @liveTrayTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Typing…'**
+  String get liveTrayTyping;
+
+  /// No description provided for @liveTrayReadingPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading page'**
+  String get liveTrayReadingPage;
+
+  /// No description provided for @liveTrayPressing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressing {key}'**
+  String liveTrayPressing(String key);
+
+  /// No description provided for @liveTrayUsingDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Using desktop'**
+  String get liveTrayUsingDesktop;
+
+  /// No description provided for @appBrowserModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart (Recommended)'**
+  String get appBrowserModeAuto;
+
+  /// No description provided for @appBrowserModeAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.'**
+  String get appBrowserModeAutoHelp;
+
+  /// No description provided for @sidePanelBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser'**
+  String get sidePanelBrowser;
+
+  /// No description provided for @liveStatusWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get liveStatusWorking;
+
+  /// No description provided for @liveStatusInControl.
+  ///
+  /// In en, this message translates to:
+  /// **'In control'**
+  String get liveStatusInControl;
+
+  /// No description provided for @liveStatusInteractive.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive'**
+  String get liveStatusInteractive;
 }
 
 class _AppLocalizationsDelegate

@@ -123,6 +123,10 @@ abstract class LiveConnection {
 
   /// Puts [text] on the computer's clipboard (only while in control).
   void setClipboard(String text);
+
+  /// Runs a native VM browser toolbar action on the server (`open`, `back`, `forward`, `reload`,
+  /// `stop`, `clear_data`) so it launches or focuses Chromium reliably regardless of desktop focus.
+  void browserAction(String action, {String? url});
   /// Round trip over the data channel in ms (null if no answer).
   Future<double?> ping();
 
@@ -325,6 +329,9 @@ class _WebRtcConnection implements LiveConnection {
 
   @override
   void setClipboard(String text) => _sendJson('clipboard/set', {'text': text});
+  @override
+  void browserAction(String action, {String? url}) =>
+      _sendJson('browser/action', {'action': action, 'url': ?url});
   @override
   void presence() => _sendJson('presence');
   @override

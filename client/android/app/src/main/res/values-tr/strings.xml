@@ -156,4 +156,10 @@
     <string name="notif_open">Aç</string>
     <string name="notif_got_it">Anladım</string>
     <string name="notif_remind_me">Bana hatırlat</string>
+    <string name="notif_browser_channel">Tarayıcı görevleri</string>
+    <string name="notif_browser_using">{bot} tarayıcını kullanıyor</string>
+    <string name="notif_browser_using_site">{bot} tarayıcını kullanıyor · {site}</string>
+    <string name="notif_browser_paused_battery">Pil tasarrufu için duraklatıldı</string>
+    <string name="notif_browser_paused">Tarayıcı görevi duraklatıldı</string>
+    <string name="notif_browser_carry_on">Devam etmek için Casama\'yı aç.</string>
 </resources>

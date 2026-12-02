@@ -93,6 +93,27 @@ void main() {
           Reachability.ok,
         );
       }
+      // A 502/503/504 with an RFC 7807 problem body came from the Casama API itself (e.g. a
+      // computer VM unreachable), not a dead tunnel or proxy — the server is still up.
+      for (final status in [502, 503, 504]) {
+        final problemErr = DioException(
+          requestOptions: RequestOptions(path: '/v1/computers/c1/start'),
+          type: DioExceptionType.badResponse,
+          response: Response(
+            requestOptions: RequestOptions(path: '/v1/computers/c1/start'),
+            statusCode: status,
+            data: {
+              'type': 'https://casama.ai/problems/computer_unavailable',
+              'title': 'Service Unavailable',
+              'status': status,
+              'code': 'computer_unavailable',
+              'detail': 'The computer could not be reached.',
+            },
+          ),
+        );
+        expect(reachabilityOf(problemErr, home), Reachability.ok);
+        expect(reachabilityOf(problemErr, cloud), Reachability.ok);
+      }
       // A slow answer or a cancelled request says nothing either way.
       expect(
         reachabilityOf(failure(DioExceptionType.receiveTimeout), home),

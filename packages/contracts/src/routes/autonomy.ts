@@ -4,6 +4,7 @@ import {
   Approval,
   ApprovalDecisionRequest,
   AttachIntegrationRequest,
+  AvailableAppTrigger,
   BotSecretRequest,
   CreatedRoutine,
   CreateIntegrationRequest,
@@ -15,11 +16,15 @@ import {
   Integration,
   IntegrationTestResult,
   McpQuestion,
+  RotateWebhookSecretResponse,
   Routine,
+  RoutineDelivery,
   Secret,
   Task,
   TaskComment,
   Template,
+  TestRoutineTriggerRequest,
+  TestRoutineTriggerResponse,
   UpdateRoutineRequest,
   UpdateTaskRequest,
 } from "../autonomy.ts";
@@ -266,11 +271,15 @@ export const attachIntegration = createRoute({
   },
 });
 
-/** Casama for Chrome's trigger events are left out of `device` unless asked (D-323 Phase 4). */
+/** Backward-compatibility flags for older app builds that strictly decode enums. */
 const AllEventsQuery = z.object({
   all_events: z.enum(["true", "false"]).optional().openapi({
     description:
       "true: include browser trigger events (site_opened, download_done, bookmark_added) in `device`; app builds before D-323 can't read them",
+  }),
+  all_triggers: z.enum(["true", "false"]).optional().openapi({
+    description:
+      "true: return trigger='app_event' verbatim; older app builds without app_event receive it projected as 'webhook' so strict Dart enum decoding never fails",
   }),
 });
 
@@ -332,6 +341,98 @@ export const runRoutine = createRoute({
     202: jsonResponse("Started", z.object({ run_id: Uuid }).openapi("RunStarted")),
     401: e401,
     404: e404,
+  },
+});
+
+export const listRoutineDeliveries = createRoute({
+  operationId: "listRoutineDeliveries",
+  method: "get",
+  path: "/v1/routines/{id}/deliveries",
+  tags: ["routines"],
+  security,
+  summary:
+    "Recent event deliveries for an event-triggered routine (matched, filtered, skipped, errors)",
+  request: {
+    params: idParam,
+    query: z.object({ limit: z.coerce.number().int().min(1).max(100).optional() }),
+  },
+  responses: {
+    200: jsonResponse("Deliveries", list("RoutineDeliveryList", RoutineDelivery)),
+    401: e401,
+    404: e404,
+  },
+});
+
+export const testRoutineTrigger = createRoute({
+  operationId: "testRoutineTrigger",
+  method: "post",
+  path: "/v1/routines/{id}/test-trigger",
+  tags: ["routines"],
+  security,
+  summary:
+    "Test an event routine's filters and semantic gate (dry-run by default) or fire a live test run",
+  request: { params: idParam, body: jsonBody(TestRoutineTriggerRequest) },
+  responses: {
+    200: jsonResponse("Test result", TestRoutineTriggerResponse),
+    400: e400,
+    401: e401,
+    404: e404,
+  },
+});
+
+export const rotateRoutineWebhookSecret = createRoute({
+  operationId: "rotateRoutineWebhookSecret",
+  method: "post",
+  path: "/v1/routines/{id}/rotate-webhook-secret",
+  tags: ["routines"],
+  security,
+  summary: "Rotate a webhook or GitHub routine's signing secret (returned once)",
+  request: { params: idParam },
+  responses: {
+    200: jsonResponse("Rotated secret", RotateWebhookSecretResponse),
+    400: e400,
+    401: e401,
+    404: e404,
+  },
+});
+
+export const claimRoutineWebhookSecret = createRoute({
+  operationId: "claimRoutineWebhookSecret",
+  method: "post",
+  path: "/v1/routines/{id}/claim-webhook-secret",
+  tags: ["routines"],
+  security,
+  summary: "Reveal a bot-created webhook routine's signing secret once (creator-only, 15-min TTL)",
+  request: { params: idParam },
+  responses: {
+    200: jsonResponse("Claimed secret", RotateWebhookSecretResponse),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+
+export const listAppTriggers = createRoute({
+  operationId: "listAppTriggers",
+  method: "get",
+  path: "/v1/apps/triggers",
+  tags: ["routines"],
+  security,
+  summary:
+    "List available app_event triggers for connected Composio apps in a workspace (optionally scoped to a bot)",
+  request: {
+    query: orgQuery.extend({
+      bot_id: Uuid.optional(),
+      integration_id: Uuid.optional(),
+      toolkit: z.string().max(80).optional(),
+    }),
+  },
+  responses: {
+    200: jsonResponse(
+      "Available app triggers",
+      list("AvailableAppTriggerList", AvailableAppTrigger),
+    ),
+    401: e401,
   },
 });
 
@@ -411,16 +512,17 @@ export const createTaskComment = createRoute({
   responses: { 201: jsonResponse("Posted", TaskComment), 400: e400, 401: e401, 404: e404 },
 });
 
-const webhook = (kind: "github" | "custom") =>
+const webhook = (kind: "github" | "custom" | "routine") =>
   createRoute({
-    operationId: kind === "github" ? "githubWebhook" : "customWebhook",
+    operationId:
+      kind === "github" ? "githubWebhook" : kind === "custom" ? "customWebhook" : "routineWebhook",
     method: "post",
     path: `/hooks/${kind}/{routine_id}`,
     tags: ["webhooks"],
     summary:
       kind === "github"
         ? "GitHub webhook for a routine (X-Hub-Signature-256)"
-        : "Custom webhook for a routine (X-Casama-Signature: sha256=HMAC-SHA256 of the body)",
+        : "Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer)",
     request: { params: z.object({ routine_id: Uuid }) },
     responses: {
       202: jsonResponse(
@@ -432,3 +534,4 @@ const webhook = (kind: "github" | "custom") =>
   });
 export const githubWebhook = webhook("github");
 export const customWebhook = webhook("custom");
+export const routineWebhook = webhook("routine");

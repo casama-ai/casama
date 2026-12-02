@@ -108,6 +108,27 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
     if (ok == true && learn == null) showSuccess(context, context.l10n.saved);
   }
 
+  void _toggleStylePreset(String phrase) {
+    final parts = _style.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    final lower = phrase.toLowerCase();
+    final idx = parts.indexWhere((p) => p.toLowerCase() == lower);
+    if (idx >= 0) {
+      parts.removeAt(idx);
+    } else {
+      parts.add(phrase);
+    }
+    final next = parts.join(', ');
+    if (next.length > 600) return;
+    setState(() {
+      _style.text = next;
+      _style.selection = TextSelection.collapsed(offset: next.length);
+    });
+  }
+
   /// Adult sites (D-522): turning it on asks the person to confirm they're 18 or older.
   Future<void> _setAdultSites(bool on) async {
     final l10n = context.l10n;
@@ -214,6 +235,10 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
                 maxLines: 5,
                 decoration: InputDecoration(labelText: l10n.replyStyle, hintText: l10n.replyStyleHint, alignLabelWithHint: true),
                 onChanged: (_) => setState(() {}),
+              ),
+              _ReplyStylePresets(
+                current: _style.text,
+                onToggle: _toggleStylePreset,
               ),
               TextField(
                 key: const Key('aboutMe'),
@@ -487,6 +512,42 @@ class _FactFormState extends State<_FactForm> {
       submitKey: const Key('factSave'),
       onSubmit: _text.text.trim().isEmpty ? null : () => Navigator.pop(context, _text.text.trim()),
       children: [TextField(key: const Key('factText'), controller: _text, autofocus: true, maxLength: 500, minLines: 2, maxLines: 6, onChanged: (_) => setState(() {}))],
+    );
+  }
+}
+
+class _ReplyStylePresets extends StatelessWidget {
+  const _ReplyStylePresets({required this.current, required this.onToggle});
+  final String current;
+  final ValueChanged<String> onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final active = current
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    final presets = [
+      ('short', l10n.replyStylePresetShort),
+      ('warm', l10n.replyStylePresetWarm),
+      ('detailed', l10n.replyStylePresetDetailed),
+      ('plain', l10n.replyStylePresetPlain),
+    ];
+    return Wrap(
+      spacing: AppSpace.xs,
+      runSpacing: AppSpace.xxs,
+      children: [
+        for (final (id, label) in presets)
+          FilterChip(
+            key: Key('aboutStylePreset_$id'),
+            label: Text(label),
+            selected: active.contains(label.toLowerCase()),
+            visualDensity: VisualDensity.compact,
+            onSelected: (_) => onToggle(label),
+          ),
+      ],
     );
   }
 }

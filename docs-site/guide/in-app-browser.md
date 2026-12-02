@@ -4,7 +4,7 @@ Your bots already browse on their own computer. On iPhone, iPad, Android, Mac (m
 and Linux (with WebKitGTK 4.1, 2.40 or newer), they can also use a small browser right inside
 Casama while you watch.
 
-<ReelStrip :ids="['a1', 'a11']" />
+<ReelStrip :ids="['a1', 'a11', 'a16', 'b9']" />
 
 ## When it's used
 

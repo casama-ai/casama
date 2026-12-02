@@ -45,6 +45,10 @@ abstract class _$BillingSummaryCWProxy {
 
   BillingSummary casamaModelsNote(String? casamaModelsNote);
 
+  BillingSummary freeCreditsWithheld(bool? freeCreditsWithheld);
+
+  BillingSummary freeCreditsNote(String? freeCreditsNote);
+
   BillingSummary subscriptions(List<Subscription> subscriptions);
 
   BillingSummary providers(List<BillingSource> providers);
@@ -77,6 +81,8 @@ abstract class _$BillingSummaryCWProxy {
     BillingSummaryComp? comp,
     BillingSummaryCasamaModelsEnum? casamaModels,
     String? casamaModelsNote,
+    bool? freeCreditsWithheld,
+    String? freeCreditsNote,
     List<Subscription> subscriptions,
     List<BillingSource> providers,
   });
@@ -154,6 +160,14 @@ class _$BillingSummaryCWProxyImpl implements _$BillingSummaryCWProxy {
       call(casamaModelsNote: casamaModelsNote);
 
   @override
+  BillingSummary freeCreditsWithheld(bool? freeCreditsWithheld) =>
+      call(freeCreditsWithheld: freeCreditsWithheld);
+
+  @override
+  BillingSummary freeCreditsNote(String? freeCreditsNote) =>
+      call(freeCreditsNote: freeCreditsNote);
+
+  @override
   BillingSummary subscriptions(List<Subscription> subscriptions) =>
       call(subscriptions: subscriptions);
 
@@ -190,6 +204,8 @@ class _$BillingSummaryCWProxyImpl implements _$BillingSummaryCWProxy {
     Object? comp = const $CopyWithPlaceholder(),
     Object? casamaModels = const $CopyWithPlaceholder(),
     Object? casamaModelsNote = const $CopyWithPlaceholder(),
+    Object? freeCreditsWithheld = const $CopyWithPlaceholder(),
+    Object? freeCreditsNote = const $CopyWithPlaceholder(),
     Object? subscriptions = const $CopyWithPlaceholder(),
     Object? providers = const $CopyWithPlaceholder(),
   }) {
@@ -273,6 +289,14 @@ class _$BillingSummaryCWProxyImpl implements _$BillingSummaryCWProxy {
           ? _value.casamaModelsNote
           // ignore: cast_nullable_to_non_nullable
           : casamaModelsNote as String?,
+      freeCreditsWithheld: freeCreditsWithheld == const $CopyWithPlaceholder()
+          ? _value.freeCreditsWithheld
+          // ignore: cast_nullable_to_non_nullable
+          : freeCreditsWithheld as bool?,
+      freeCreditsNote: freeCreditsNote == const $CopyWithPlaceholder()
+          ? _value.freeCreditsNote
+          // ignore: cast_nullable_to_non_nullable
+          : freeCreditsNote as String?,
       subscriptions:
           subscriptions == const $CopyWithPlaceholder() || subscriptions == null
           ? _value.subscriptions
@@ -375,6 +399,14 @@ BillingSummary _$BillingSummaryFromJson(
         'casama_models_note',
         (v) => v as String?,
       ),
+      freeCreditsWithheld: $checkedConvert(
+        'free_credits_withheld',
+        (v) => v as bool?,
+      ),
+      freeCreditsNote: $checkedConvert(
+        'free_credits_note',
+        (v) => v as String?,
+      ),
       subscriptions: $checkedConvert(
         'subscriptions',
         (v) => (v as List<dynamic>)
@@ -402,6 +434,8 @@ BillingSummary _$BillingSummaryFromJson(
     'computerHours': 'computer_hours',
     'casamaModels': 'casama_models',
     'casamaModelsNote': 'casama_models_note',
+    'freeCreditsWithheld': 'free_credits_withheld',
+    'freeCreditsNote': 'free_credits_note',
   },
 );
 
@@ -427,6 +461,8 @@ Map<String, dynamic> _$BillingSummaryToJson(BillingSummary instance) =>
       'casama_models':
           ?_$BillingSummaryCasamaModelsEnumEnumMap[instance.casamaModels],
       'casama_models_note': ?instance.casamaModelsNote,
+      'free_credits_withheld': ?instance.freeCreditsWithheld,
+      'free_credits_note': ?instance.freeCreditsNote,
       'subscriptions': instance.subscriptions.map((e) => e.toJson()).toList(),
       'providers': instance.providers
           .map((e) => _$BillingSourceEnumMap[e]!)

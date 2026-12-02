@@ -13,6 +13,7 @@ export const DECISION_USES = [
   "long_run",
   "effort",
   "watcher_gate",
+  "event_gate",
 ] as const;
 export type DecisionUse = (typeof DECISION_USES)[number];
 export type DecisionMode = "off" | "shadow" | "on";
@@ -34,6 +35,8 @@ export const DECISION_THRESHOLDS = {
   effort: { quick_above: 0.9 },
   // The change clearly doesn't match the watcher's condition: no run.
   watcher_gate: { skip_below: 0.1 },
+  // The event clearly doesn't match the routine's natural-language condition: no run.
+  event_gate: { skip_below: 0.15 },
 } as const satisfies Record<DecisionUse, Record<string, number>>;
 
 export type DecisionThresholds<U extends DecisionUse> = {

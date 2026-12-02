@@ -66,9 +66,9 @@ class GlowButton extends StatelessWidget {
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [top, fill]),
             boxShadow: [
               BoxShadow(
-                color: base.withValues(alpha: pressed ? 0.14 : (hovered ? 0.34 : 0.24)),
-                blurRadius: pressed ? 4 : (hovered ? 18 : 12),
-                offset: Offset(0, pressed ? 1 : (hovered ? 6 : 4)),
+                color: base.withValues(alpha: pressed ? 0.08 : (hovered ? 0.20 : 0.12)),
+                blurRadius: pressed ? 3 : (hovered ? 10 : 6),
+                offset: Offset(0, pressed ? 1 : (hovered ? 3 : 2)),
               ),
             ],
           ),

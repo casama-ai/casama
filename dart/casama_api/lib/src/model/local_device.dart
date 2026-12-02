@@ -215,7 +215,7 @@ class LocalDevice {
 
 
 
-      /// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
+      /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
   @JsonKey(
     
     name: r'browser_mode',
@@ -458,20 +458,23 @@ String toString() => value;
 }
 
 
-/// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
+/// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
 enum LocalDeviceBrowserModeEnum {
-    /// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
+    /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
+@JsonValue(r'auto')
+auto(r'auto'),
+    /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
+@JsonValue(r'always')
+always(r'always'),
+    /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
 @JsonValue(r'ask')
 ask(r'ask'),
-    /// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
-@JsonValue(r'computer')
-computer(r'computer'),
-    /// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
+    /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
 @JsonValue(r'device')
 device(r'device'),
-    /// In-app browser: \"ask\" (choice card when it helps), \"computer\" (always the bot's computer), \"device\" (prefer this device for sign-ins and blocked sites), \"always\" (every page in this device's browser while the person has the chat open there)
-@JsonValue(r'always')
-always(r'always');
+    /// In-app browser: \"auto\" (Smart: desktop open-window chat uses this device; routines/background/local/DevTools use the bot's computer; mobile foreground uses this device for interactive/signed-in/blocked sites), \"always\" (every page in this device's browser while the person has the chat open there), \"ask\" (choice card when it helps), \"device\" (legacy alias for \"auto\"), \"computer\" (always the bot's computer)
+@JsonValue(r'computer')
+computer(r'computer');
 
 const LocalDeviceBrowserModeEnum(this.value);
 

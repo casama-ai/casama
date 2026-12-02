@@ -156,4 +156,10 @@
     <string name="notif_open">Öffnen</string>
     <string name="notif_got_it">Verstanden</string>
     <string name="notif_remind_me">Mich erinnern</string>
+    <string name="notif_browser_channel">Browser-Aufgaben</string>
+    <string name="notif_browser_using">{bot} nutzt deinen Browser</string>
+    <string name="notif_browser_using_site">{bot} nutzt deinen Browser · {site}</string>
+    <string name="notif_browser_paused_battery">Pausiert, um Akku zu sparen</string>
+    <string name="notif_browser_paused">Browser-Aufgabe pausiert</string>
+    <string name="notif_browser_carry_on">Öffne Casama, um weiterzumachen.</string>
 </resources>

@@ -156,4 +156,10 @@
     <string name="notif_open">Mở</string>
     <string name="notif_got_it">Đã hiểu</string>
     <string name="notif_remind_me">Nhắc tôi</string>
+    <string name="notif_browser_channel">Tác vụ trình duyệt</string>
+    <string name="notif_browser_using">{bot} đang dùng trình duyệt của bạn</string>
+    <string name="notif_browser_using_site">{bot} đang dùng trình duyệt của bạn · {site}</string>
+    <string name="notif_browser_paused_battery">Đã tạm dừng để tiết kiệm pin</string>
+    <string name="notif_browser_paused">Đã tạm dừng tác vụ trình duyệt</string>
+    <string name="notif_browser_carry_on">Mở Casama để tiếp tục.</string>
 </resources>

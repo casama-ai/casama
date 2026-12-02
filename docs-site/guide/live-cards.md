@@ -8,7 +8,7 @@ card says where its numbers came from and when, and keeps itself up to date whil
 
 ## What bots show as cards
 
-<ReelStrip :ids="['a1', 'a11']" />
+<ReelStrip :ids="['a1', 'a11', 'a9', 'a7']" />
 
 | Ask about | You get |
 |---|---|

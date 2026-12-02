@@ -680,7 +680,12 @@ final class IslandController: NSObject {
     popover.behavior = .transient
     // Like a menu: no animation (an animated close never finishes while the app is inactive).
     popover.animates = false
-    popover.contentViewController = NSHostingController(rootView: MenuPanelView(model: model, controller: self))
+    let host = NSHostingController(rootView: MenuPanelView(model: model, controller: self))
+    // Keep preferredContentSize synced to SwiftUI's fitted size so NSPopover positions its arrow
+    // against the real dimensions instead of AppKit's 320x320 default (which leaves a ~100pt gap
+    // below the menu bar and shifts the popover horizontally).
+    host.sizingOptions = [.preferredContentSize]
+    popover.contentViewController = host
     return popover
   }
 

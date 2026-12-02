@@ -16,7 +16,7 @@ import 'app_browser_background.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_flag.dart';
 import 'app_browser_panel.dart' show appBrowserInPanelProvider;
-import 'app_browser_settings.dart' show openAppBrowser;
+import 'app_browser_settings.dart' show openAppBrowser, openAppBrowserByHand;
 import '../../ui/decode_size.dart';
 
 /// The phone browser over a phone chat (plan §4, SCREEN-CARD-PLAN): while a bot works on this
@@ -146,7 +146,7 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
                 ref
                     .read(appBrowserAwaySummaryProvider.notifier)
                     .clear(widget.conversationId);
-                openAppBrowser(context);
+                openAppBrowserByHand(context, ref, botId: s.run?.botId);
               },
               onDismiss: () => ref
                   .read(appBrowserAwaySummaryProvider.notifier)
@@ -168,7 +168,9 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
                 state: tileState,
                 botName: s.run?.botName ?? '',
                 aspectRatio: aspect,
-                onTap: () => openAppBrowser(context),
+                onTap: () => widget.layout == LayoutSize.desktop
+                    ? openAppBrowserByHand(context, ref, botId: s.run?.botId)
+                    : openAppBrowser(context, botId: s.run?.botId),
                 onClose: () => setState(() => _hiddenRun = s.run?.id),
               ),
             ),

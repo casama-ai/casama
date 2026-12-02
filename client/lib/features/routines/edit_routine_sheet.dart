@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:casama_sdk/casama_sdk.dart';
@@ -13,6 +14,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
+import '../../ui/property_row.dart';
 import '../computer/bot_places.dart';
 import '../timeline/timeline_screen.dart' show runStatusStyle;
 import 'cron_words.dart';
@@ -21,6 +23,12 @@ import 'cron_words.dart';
 final routineRunsProvider = FutureProvider.autoDispose
     .family<List<RunSummary>, String>(
       (ref, routineId) => ref.watch(backendProvider).routineRuns(routineId),
+    );
+
+/// Recent event deliveries for an event-triggered routine (EVENT-TRIGGERS-PLAN §7.2).
+final routineDeliveriesProvider = FutureProvider.autoDispose
+    .family<List<RoutineDelivery>, String>(
+      (ref, routineId) => ref.watch(backendProvider).routineDeliveries(routineId),
     );
 
 /// Edit a routine: its name, instructions and when it runs, with its recent runs below
@@ -55,8 +63,18 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
   /// Whether its runs may use a computer at all (D-627).
   late var _usesComputer = widget.routine.usesComputer ?? true;
 
+  /// Event routine guardrails (EVENT-TRIGGERS-PLAN §7.2).
+  late final _conditionMd = TextEditingController(text: widget.routine.conditionMd ?? '');
+  late var _cooldownSeconds = widget.routine.cooldownSeconds ?? 0;
+  var _testing = false;
+  var _secretBusy = false;
+
   bool get _schedule => widget.routine.trigger == RoutineTrigger.schedule;
   bool get _once => widget.routine.trigger == RoutineTrigger.once;
+  bool get _isEvent => !_schedule && !_once;
+  bool get _isWebhook =>
+      widget.routine.trigger == RoutineTrigger.webhook ||
+      widget.routine.trigger == RoutineTrigger.github;
 
   @override
   void dispose() {
@@ -64,6 +82,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
     _instructions.dispose();
     _cron.dispose();
     _timezone.dispose();
+    _conditionMd.dispose();
     super.dispose();
   }
 
@@ -108,13 +127,17 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
     final runAt = _once && _runAtChanged ? _runAt : null;
     final computer = _computer == (r.computer?.value ?? 'bot_computer') ? null : _computer;
     final usesComputer = _usesComputer == (r.usesComputer ?? true) ? null : _usesComputer;
+    final conditionMd = _isEvent ? changed(_conditionMd.text, r.conditionMd ?? '') : null;
+    final cooldownSeconds = _isEvent && _cooldownSeconds != (r.cooldownSeconds ?? 0) ? _cooldownSeconds : null;
     if (name == null &&
         instructions == null &&
         cron == null &&
         timezone == null &&
         runAt == null &&
         computer == null &&
-        usesComputer == null) {
+        usesComputer == null &&
+        conditionMd == null &&
+        cooldownSeconds == null) {
       Navigator.of(context).pop(false);
       return;
     }
@@ -131,6 +154,8 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             runAt: runAt,
             computer: computer,
             usesComputer: usesComputer,
+            conditionMd: conditionMd,
+            cooldownSeconds: cooldownSeconds,
           );
       return true;
     });
@@ -222,6 +247,200 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             ),
             onTap: _pickTime,
           ),
+        if (_isEvent) ...[
+          if (widget.routine.trigger == RoutineTrigger.appEvent && widget.routine.triggerStatus != null)
+            Row(
+              children: [
+                StatusLabel(
+                  key: const Key('editTriggerHealth'),
+                  text: switch (widget.routine.triggerStatus!) {
+                    RoutineTriggerStatusEnum.active => 'Listening',
+                    RoutineTriggerStatusEnum.pending => 'Setting up…',
+                    RoutineTriggerStatusEnum.error => 'Needs attention',
+                    RoutineTriggerStatusEnum.removing => 'Removing',
+                  },
+                  color: switch (widget.routine.triggerStatus!) {
+                    RoutineTriggerStatusEnum.active => scheme.primary,
+                    RoutineTriggerStatusEnum.pending => context.appColors.warning,
+                    RoutineTriggerStatusEnum.error => scheme.error,
+                    RoutineTriggerStatusEnum.removing => scheme.onSurfaceVariant,
+                  },
+                  pill: true,
+                  icon: LucideIcons.zap,
+                ),
+                if (widget.routine.triggerError != null) ...[
+                  const SizedBox(width: AppSpace.sm),
+                  Expanded(
+                    child: Text(
+                      widget.routine.triggerError!,
+                      style: context.textTheme.bodySmall?.copyWith(color: scheme.error),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          TextField(
+            key: const Key('editRoutineCondition'),
+            controller: _conditionMd,
+            minLines: 1,
+            maxLines: 3,
+            decoration: const InputDecoration(
+              labelText: 'Only when… (optional)',
+              hintText: 'e.g. urgent customer bug or VIP sender',
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          GroupedCard(
+            children: [
+              PropertyRow<int>(
+                key: const Key('editRoutineCooldown'),
+                icon: LucideIcons.timer,
+                title: 'Cooldown',
+                value: switch (_cooldownSeconds) {
+                  <= 0 => 'No cooldown',
+                  60 => '1 min',
+                  300 => '5 min',
+                  900 => '15 min',
+                  3600 => '1 hour',
+                  final s when s % 3600 == 0 => '${s ~/ 3600} hr',
+                  final s when s % 60 == 0 => '${s ~/ 60} min',
+                  final s => '${s}s',
+                },
+                options: [
+                  for (final o in const [(0, 'No cooldown'), (60, '1 min'), (300, '5 min'), (900, '15 min'), (3600, '1 hour')])
+                    PropertyOption(value: o.$1, label: o.$2, selected: o.$1 == _cooldownSeconds),
+                ],
+                onSelected: (v) => setState(() => _cooldownSeconds = v),
+              ),
+            ],
+          ),
+          Wrap(
+            spacing: AppSpace.xs,
+            runSpacing: AppSpace.xs,
+            children: [
+              OutlinedButton.icon(
+                key: const Key('testTriggerButton'),
+                icon: const Icon(LucideIcons.flaskConical, size: 16),
+                label: Text(_testing ? 'Testing…' : 'Test trigger'),
+                onPressed: _testing
+                    ? null
+                    : () async {
+                        setState(() => _testing = true);
+                        final res = await runGuarded(
+                          context,
+                          () => ref.read(backendProvider).testRoutineTrigger(widget.routine.id, dryRun: true),
+                        );
+                        if (!context.mounted) return;
+                        setState(() => _testing = false);
+                        ref.invalidate(routineDeliveriesProvider(widget.routine.id));
+                        if (res != null) {
+                          showMessage(
+                            context,
+                            res.wouldFire
+                                ? 'Test event matched — this routine would fire.'
+                                : 'Test event skipped (${res.reason ?? res.status.value}).',
+                          );
+                        }
+                      },
+              ),
+              if (_isWebhook) ...[
+                OutlinedButton.icon(
+                  key: const Key('claimWebhookSecretButton'),
+                  icon: const Icon(LucideIcons.eye, size: 16),
+                  label: const Text('Reveal secret'),
+                  onPressed: _busy || _secretBusy
+                      ? null
+                      : () async {
+                          setState(() => _secretBusy = true);
+                          try {
+                            final claimed = await runGuarded(
+                              context,
+                              () => ref.read(backendProvider).claimRoutineWebhookSecret(widget.routine.id),
+                            );
+                            if (!context.mounted || claimed == null) return;
+                            await Clipboard.setData(ClipboardData(text: claimed.webhookSecret));
+                            if (!context.mounted) return;
+                            showSuccess(context, 'Signing secret copied to clipboard (shown once).');
+                          } finally {
+                            if (mounted) setState(() => _secretBusy = false);
+                          }
+                        },
+                ),
+                OutlinedButton.icon(
+                  key: const Key('rotateWebhookSecretButton'),
+                  icon: const Icon(LucideIcons.keyRound, size: 16),
+                  label: const Text('Rotate secret'),
+                  onPressed: _busy || _secretBusy
+                      ? null
+                      : () async {
+                          setState(() => _secretBusy = true);
+                          try {
+                            final rotated = await runGuarded(
+                              context,
+                              () => ref.read(backendProvider).rotateRoutineWebhookSecret(widget.routine.id),
+                            );
+                            if (!context.mounted || rotated == null) return;
+                            await Clipboard.setData(ClipboardData(text: rotated.webhookSecret));
+                            if (!context.mounted) return;
+                            showSuccess(context, 'New signing secret copied to clipboard.');
+                          } finally {
+                            if (mounted) setState(() => _secretBusy = false);
+                          }
+                        },
+                ),
+              ],
+            ],
+          ),
+          Text(
+            'Recent events',
+            style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          ref.watch(routineDeliveriesProvider(widget.routine.id)).when(
+            loading: () => const SkeletonText(widthFactor: 0.6),
+            error: (_, _) => Text(l10n.somethingWentWrong, style: TextStyle(color: scheme.error)),
+            data: (deliveries) => deliveries.isEmpty
+                ? Text(
+                    'No events received yet.',
+                    key: const Key('routineNoDeliveries'),
+                    style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                  )
+                : Column(
+                    key: const Key('routineDeliveries'),
+                    children: [
+                      for (final d in deliveries.take(10))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            children: [
+                              StatusLabel(
+                                text: d.status.value.replaceAll('_', ' '),
+                                color: switch (d.status) {
+                                  RoutineDeliveryStatus.started || RoutineDeliveryStatus.dryRunMatch => scheme.primary,
+                                  RoutineDeliveryStatus.badSignature || RoutineDeliveryStatus.loopPaused || RoutineDeliveryStatus.error => scheme.error,
+                                  _ => scheme.onSurfaceVariant,
+                                },
+                                pill: true,
+                              ),
+                              const SizedBox(width: AppSpace.sm),
+                              Expanded(
+                                child: Text(
+                                  d.eventName ?? d.reason ?? d.triggerType,
+                                  style: context.textTheme.bodySmall,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              TimeAgo(
+                                d.createdAt,
+                                style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+        ],
         SwitchListTile(
           key: const Key('editRoutineUsesComputer'),
           contentPadding: EdgeInsets.zero,

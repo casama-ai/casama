@@ -124,6 +124,14 @@ class BotUiHost {
       if (c['action'] case {'event': {'name': 'app:connect', 'context': {'app': final String app}}}) app,
   };
 
+  /// Whether any Connect button on [surfaceId] is optional (pick any single app to continue).
+  bool hasOptionalConnect(String surfaceId) => (_components[surfaceId] ?? const {}).values.any(
+    (c) => switch (c['action']) {
+      {'event': {'name': 'app:connect', 'context': {'optional': true}}} => true,
+      _ => false,
+    },
+  );
+
   /// Whether [surfaceId] shows one of Casama's cards with its own buttons (D-335, D-337): those
   /// answer it, so the card doesn't add "Sent" under it (the person's next message says which).
   bool isDraft(String surfaceId) => (_components[surfaceId] ?? const {}).values.any((c) => ownButtonCards.contains(c['component']));
@@ -134,6 +142,12 @@ class BotUiHost {
   bool hasSelfFramedCards(String surfaceId) => (_components[surfaceId] ?? const {}).values.any((c) {
     final name = c['component'];
     return name == 'Card' || name == 'Weather' || name == 'Dashboard' || name == 'Carousel';
+  });
+
+  /// Whether [surfaceId] contains a data-dense A2UI widget that benefits from the wider card tier.
+  bool isRichCard(String surfaceId) => (_components[surfaceId] ?? const {}).values.any((c) {
+    final name = c['component'];
+    return ownButtonCards.contains(name) || name == 'Dashboard' || name == 'Carousel' || name == 'Weather';
   });
 
   /// The surface for [surfaceId], built from [messages] the first time it is asked for. Null when
@@ -180,25 +194,33 @@ class BotUiCard extends ConsumerWidget {
     final scheme = context.colorScheme;
     final surface = host.surface(surfaceId, messages);
     final apps = host.connectApps(surfaceId);
-    final connected = apps.isNotEmpty && (ref.watch(connectedAppIdsProvider).value?.containsAll(apps) ?? false);
-    final answered = this.answered || connected;
+    final connectedIds = ref.watch(connectedAppIdsProvider).value ?? const <String>{};
+    final optional = host.hasOptionalConnect(surfaceId);
+    final allConnected = apps.isNotEmpty && connectedIds.containsAll(apps);
+    final anyConnected = apps.isNotEmpty && apps.any(connectedIds.contains);
+    final connected = optional ? (this.answered && anyConnected) : allConnected;
+    final answered = this.answered || allConnected;
     final Widget body = surface == null
         ? Text(context.l10n.botUiBroken, style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant))
         // Plain text in the card takes the body style; buttons and chips set their own.
-        : DefaultTextStyle.merge(
-            style: context.textTheme.bodyMedium?.copyWith(height: 1.45, color: scheme.onSurface),
-            child: A2uiSurface(key: ObjectKey(surface), surface: surface),
+        : ConnectedAppsScope(
+            connectedIds: connectedIds,
+            child: DefaultTextStyle.merge(
+              style: context.textTheme.bodyMedium?.copyWith(height: 1.45, color: scheme.onSurface),
+              child: A2uiSurface(key: ObjectKey(surface), surface: surface),
+            ),
           );
     final selfFramed = surface != null && host.hasSelfFramedCards(surfaceId);
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
-        // The chat's card look (D-256): the bubble's fill, a hairline edge, even corners. A surface
-        // that draws nothing (a component this build doesn't know, one that hasn't arrived, a live
-        // card without data) leaves no empty pill behind: the frame goes with it.
-        // Surfaces that already contain self-framed cards render bare (CALM-UI-PLAN §3 #3).
-        child: FrameUnlessEmpty(
+    final maxWidth = surface != null && host.isRichCard(surfaceId)
+        ? ChatLook.richCardMaxWidth
+        : ChatLook.compactCardMaxWidth;
+    return ChatLook.constrain(
+      maxWidth: maxWidth,
+      // The chat's card look (D-256): the bubble's fill, a hairline edge, even corners. A surface
+      // that draws nothing (a component this build doesn't know, one that hasn't arrived, a live
+      // card without data) leaves no empty pill behind: the frame goes with it.
+      // Surfaces that already contain self-framed cards render bare (CALM-UI-PLAN §3 #3).
+      FrameUnlessEmpty(
           key: Key('botUi-$surfaceId'),
           padding: selfFramed ? EdgeInsets.zero : ChatLook.cardPadding,
           decoration: selfFramed ? const BoxDecoration() : ChatLook.card(context),
@@ -230,7 +252,6 @@ class BotUiCard extends ConsumerWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }

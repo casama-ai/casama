@@ -81,13 +81,14 @@ class AppBrowserDoneCard extends StatelessWidget {
     final failed = outcome.failed;
     final tint = failed ? colors.negative : colors.positive;
     final preview = outcome.preview;
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      child: Container(
-        key: const Key('appBrowserDone'),
-        padding: ChatLook.cardPadding,
-        decoration: ChatLook.card(context),
+    return ChatLook.constrain(
+      Semantics(
+        container: true,
+        liveRegion: true,
+        child: Container(
+          key: const Key('appBrowserDone'),
+          padding: ChatLook.cardPadding,
+          decoration: ChatLook.card(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -153,6 +154,7 @@ class AppBrowserDoneCard extends StatelessWidget {
               ],
             ),
           ],
+        ),
         ),
       ),
     );

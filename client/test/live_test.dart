@@ -333,15 +333,8 @@ void main() {
     ));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    // Already running: the panel waits until the person opens the live view.
-    expect(find.byKey(const Key('liveSurface')), findsNothing);
-    expect(live.session, isNull);
-    expect(find.byKey(const Key('openLiveView')), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('openLiveView')));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    // Inline: the stream is open in the panel, with control and a full-screen button.
+    // Already running: opens directly into the unified live view inline, with control and expand.
+    expect(find.byKey(const Key('openLiveView')), findsNothing);
     expect(find.byKey(const Key('liveSurface')), findsOneWidget);
     expect(find.byKey(const Key('takeControl')), findsOneWidget);
     expect(live.session?.mode, StreamMode.control);
@@ -357,6 +350,35 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('liveExpand')), findsOneWidget);
+  });
+
+  testWidgets('asleep desktop renders the unified live view layout without waking or connecting', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = _AsleepDesktop();
+    final live = FakeLiveConnector();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        unlockersProvider.overrideWithValue(FakeUnlockers()),
+        liveConnectorProvider.overrideWithValue(live),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: SizedBox(width: 420, child: ComputerScreen(embedded: true))),
+      ),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    // Unified LiveViewScreen chrome is rendered, but no WebRTC stream is opened while asleep.
+    expect(find.byType(LiveViewScreen), findsOneWidget);
+    expect(find.byKey(const Key('liveStatus')), findsOneWidget);
+    expect(find.byKey(const Key('liveExpand')), findsOneWidget);
+    expect(find.byKey(const Key('openLiveView')), findsOneWidget);
+    expect(find.byKey(const Key('liveSurface')), findsNothing);
+    expect(live.session, isNull);
+    expect(live.connects, 0);
+    await tester.pumpWidget(const SizedBox());
   });
   testWidgets('a desktop computer switches back to browser-only from the same panel, asking first', (tester) async {
     await setSize(tester, const Size(1300, 900));
@@ -395,8 +417,6 @@ void main() {
     ));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.byKey(const Key('openLiveView')));
-    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     // The Screen tab names the bot driving it (the customer's build 117 round, check 33).
     expect(find.text('Ada is using this computer'), findsOneWidget);
@@ -447,9 +467,6 @@ void main() {
       overrides: [backendProvider.overrideWithValue(backend), unlockersProvider.overrideWithValue(FakeUnlockers()), liveConnectorProvider.overrideWithValue(live)],
       child: MaterialApp.router(routerConfig: router, localizationsDelegates: testLocalizationsDelegates, supportedLocales: AppLocalizations.supportedLocales),
     ));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.byKey(const Key('openLiveView')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const Key('takeControl')));
@@ -521,6 +538,186 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('liveScreenshot')), findsOneWidget);
     expect(find.byKey(const Key('teachStart')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('reopening the live view soon after leaving reuses the same video, with no reconnect', (tester) async {
+    LiveConnectionPool.enabledForTest = true;
+    addTearDown(() {
+      LiveConnectionPool.clear();
+      LiveConnectionPool.enabledForTest = null;
+    });
+    final backend = FakeBackend();
+    final live = FakeLiveConnector();
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(live.connects, 1);
+
+    // Back to the chat: the connection is parked, not closed.
+    await tester.pumpWidget(liveHarness(backend, live, const SizedBox()));
+    await tester.pump();
+    expect(live.connection.closed, isFalse);
+
+    // Open again from the floating card: the parked one comes back.
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(live.connects, 1, reason: 'no second stream session or WebRTC dial');
+    expect(live.connection.closed, isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('maximizing and minimizing live view hands off the same connection with zero reconnects', (tester) async {
+    LiveConnectionPool.enabledForTest = true;
+    addTearDown(() {
+      LiveConnectionPool.clear();
+      LiveConnectionPool.enabledForTest = null;
+    });
+    await setSize(tester, const Size(1300, 900));
+    final backend = _AwakeDesktop();
+    final live = FakeLiveConnector();
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SizedBox(width: 420, child: ComputerScreen(embedded: true)))),
+      GoRoute(path: '/computer/live', builder: (_, s) => LiveViewScreen(computerId: s.uri.queryParameters['c']!)),
+    ]);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        unlockersProvider.overrideWithValue(FakeUnlockers()),
+        liveConnectorProvider.overrideWithValue(live),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        localizationsDelegates: testLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(live.connects, 1);
+
+    await tester.tap(find.byKey(const Key('liveExpand')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const Key('liveMinimize')), findsOneWidget);
+    expect(live.connects, 1, reason: 'expanding reuses the live connection without reconnecting');
+
+    await tester.tap(find.byKey(const Key('liveMinimize')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const Key('liveExpand')), findsOneWidget);
+    expect(live.connects, 1, reason: 'minimizing back reuses the same connection too');
+  });
+
+  testWidgets('browser toolbar buttons and Go to URL send server-backed browser actions', (tester) async {
+    await setSize(tester, const Size(900, 900));
+    final backend = FakeBackend();
+    final live = FakeLiveConnector();
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('takeControl')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    await tester.tap(find.byKey(const Key('vmBrowserBack')));
+    await tester.tap(find.byKey(const Key('vmBrowserForward')));
+    await tester.tap(find.byKey(const Key('vmBrowserReload')));
+    await tester.tap(find.byKey(const Key('vmBrowserStop')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('vmBrowserGoToUrl')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'example.com');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pumpAndSettle();
+
+    expect(live.connection.browserActions, [
+      (action: 'back', url: null),
+      (action: 'forward', url: null),
+      (action: 'reload', url: null),
+      (action: 'stop', url: null),
+      (action: 'open', url: 'https://example.com'),
+    ]);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('live cost pill ticks estimated USD and shows BYO when workspace-billed', (tester) async {
+    await setSize(tester, const Size(1000, 800));
+    final backend = FakeBackend()
+      ..streamMeter = StreamMeter(
+        runningSince: DateTime.now().toUtc().subtract(const Duration(minutes: 2)),
+        usdPerHour: 0.18,
+        todayUsd: 0.001,
+        byo: false,
+        provider: 'instabox',
+      );
+    final live = FakeLiveConnector();
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const Key('liveCostPill')), findsOneWidget);
+    // 2 min at $0.18/hr = $0.0060 + $0.0010 today = $0.0070
+    expect(find.textContaining('\$0.007'), findsOneWidget);
+    expect(find.textContaining('2m '), findsOneWidget);
+
+    // BYO provider displays BYO + elapsed time.
+    final byoBackend = FakeBackend()
+      ..streamMeter = StreamMeter(
+        runningSince: DateTime.now().toUtc().subtract(const Duration(seconds: 45)),
+        usdPerHour: 0,
+        todayUsd: 0,
+        byo: true,
+        provider: 'instabox',
+      );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    await tester.pumpWidget(liveHarness(byoBackend, FakeLiveConnector(), const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.textContaining('BYO · '), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the phone keyboard leaves the screen where it is and puts a key bar above itself', (tester) async {
+    final backend = FakeBackend();
+    final live = FakeLiveConnector();
+    await setSize(tester, const Size(390, 844));
+    await tester.pumpWidget(liveHarness(backend, live, const LiveViewScreen(computerId: computerId)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('takeControl')));
+    await tester.pump();
+    await tester.pump();
+
+    final surface = find.byKey(const Key('liveSurface'));
+    final before = surface.evaluate().isEmpty ? null : tester.getRect(surface.first);
+    expect(find.byKey(const Key('liveKeyboardBar')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('liveKeyboard')));
+    tester.view.viewInsets = FakeViewPadding(bottom: 300 * tester.view.devicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pump();
+    await tester.pump();
+
+    final bar = find.byKey(const Key('liveKeyboardBar'));
+    expect(bar, findsOneWidget);
+    expect(tester.getRect(bar).bottom, closeTo(844 - 300, 0.5), reason: 'the bar sits right on the keyboard');
+    if (before != null) expect(tester.getRect(surface.first), before, reason: 'the screen does not move or shrink');
+    expect(tester.widget<Scaffold>(find.byType(Scaffold).first).resizeToAvoidBottomInset, isFalse);
+
+    // Esc reaches the computer.
+    final sentBefore = live.connection.sent.length;
+    await tester.tap(find.byKey(const Key('liveKeyEsc')));
+    await tester.pump();
+    expect(live.connection.sent.length, sentBefore + 2, reason: 'key down and key up');
+
+    // Hide closes it again.
+    await tester.tap(find.byKey(const Key('liveKeyHide')));
+    tester.view.resetViewInsets();
+    await tester.pump();
+    expect(find.byKey(const Key('liveKeyboardBar')), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -711,5 +908,12 @@ class _AwakeDesktop extends FakeBackend {
   @override
   Future<List<Computer>> computers(String orgId) async => [
     for (final c in await super.computers(orgId)) c.copyWith(profile: ComputerProfileEnum.desktop, state: ComputerState.running),
+  ];
+}
+
+class _AsleepDesktop extends FakeBackend {
+  @override
+  Future<List<Computer>> computers(String orgId) async => [
+    for (final c in await super.computers(orgId)) c.copyWith(profile: ComputerProfileEnum.desktop, state: ComputerState.sleeping),
   ];
 }

@@ -6801,6 +6801,12 @@
   "notifGotIt": "Mengerti",
   "notifRemindMe": "Ingatkan saya",
   "notifLater": "Nanti",
+  "notifBrowserChannel": "Tugas browser",
+  "notifBrowserUsing": "{bot} sedang memakai browsermu",
+  "notifBrowserUsingSite": "{bot} sedang memakai browsermu · {site}",
+  "notifBrowserPausedBattery": "Dijeda untuk menghemat baterai",
+  "notifBrowserPaused": "Tugas browser dijeda",
+  "notifBrowserCarryOn": "Buka Casama untuk melanjutkan.",
   "watchTurnOn": "Nyalakan",
   "watchGotIt": "Mengerti",
   "watchRemindMe": "Ingatkan",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "Tidak dapat memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.",
   "cardProductsView": "Lihat",
   "cardProductsViewAt": "Lihat di {store}",
-  "connectedAccountNumbered": "Akun {n}"
+  "connectedAccountNumbered": "Akun {n}",
+  "settingsNotificationsTitle": "Notifikasi & email",
+  "settingsNotificationsRow": "Jam tenang, peringatan push, dan pembaruan email",
+  "settingsSecurityRow": "Akun, masuk dua langkah, kunci sandi, dan kunci aplikasi",
+  "settingsAdvancedRow": "Komputer, rahasia, kunci, perangkat, dan opsi obrolan",
+  "settingsAdvancedInfraSection": "Infrastruktur & kunci",
+  "settingsAdvancedDevicesSection": "Perangkat & tampilan",
+  "settingsAdvancedChatSection": "Perilaku obrolan & aplikasi",
+  "settingsSandboxProviderTitle": "Penyedia sandbox",
+  "settingsSandboxProviderRow": "Pilih tempat komputer bot berjalan atau gunakan kunci API sendiri"
 }

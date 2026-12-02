@@ -68,6 +68,34 @@ void main() {
     expect(find.text('Lives near the coast.'), findsOneWidget);
   });
 
+  testWidgets('About you style preset chips toggle cleanly and save', (tester) async {
+    await setSize(tester, const Size(900, 2600));
+    final backend = FakeBackend()..about = const AboutYouView(displayName: 'Robin Park');
+    await tester.pumpWidget(harness(backend, const AboutYouScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('aboutStylePreset_short')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('aboutStylePreset_plain')));
+    await tester.pump();
+    expect(
+      tester.widget<TextField>(find.byKey(const Key('aboutStyle'))).controller!.text,
+      'Short & direct, No bullet points',
+    );
+
+    // Tapping an active preset removes it cleanly.
+    await tester.tap(find.byKey(const Key('aboutStylePreset_short')));
+    await tester.pump();
+    expect(
+      tester.widget<TextField>(find.byKey(const Key('aboutStyle'))).controller!.text,
+      'No bullet points',
+    );
+
+    await tester.tap(find.byKey(const Key('aboutSave')));
+    await tester.pumpAndSettle();
+    expect(backend.about.replyStyle, 'No bullet points');
+  });
+
   testWidgets('adult sites: asks for 18+ before turning on, and stays out of store builds', (tester) async {
     await setSize(tester, const Size(900, 2600));
     final backend = FakeBackend()..about = const AboutYouView(displayName: 'Robin Park');

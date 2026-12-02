@@ -12,7 +12,19 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/shell_header.dart';
-import '../chat/chat_controller.dart' show chatControllerProvider;
+import '../app_browser/app_browser_controller.dart';
+import '../app_browser/app_browser_flag.dart';
+import '../app_browser/app_browser_panel.dart';
+import '../app_browser/app_browser_settings.dart' show appBrowserReadyProvider;
+import '../chat/chat_controller.dart'
+    show
+        ChatState,
+        MessageEntry,
+        NoticeEntry,
+        NoticeKind,
+        ToolEntry,
+        ToolStatus,
+        chatControllerProvider;
 import 'creation_detail.dart';
 import 'creation_tile.dart';
 
@@ -277,11 +289,33 @@ class MadeHereButton extends ConsumerWidget {
 
 /// Which tab the desktop side panel shows for each bot: its computer (false) or Made here (true).
 /// Kept while the app runs.
+/// Which tab is active in the Desktop right workspace stage (UNIFIED-LIVE-BROWSER-PLAN §3.2).
+enum SidePanelTab { browser, computer, madeHere }
+
+/// Selected tab in the desktop side panel per bot.
+class SidePanelTabState extends Notifier<Map<String, SidePanelTab>> {
+  @override
+  Map<String, SidePanelTab> build() => const {};
+
+  void set(String botId, SidePanelTab tab) => state = {...state, botId: tab};
+}
+
+final sidePanelTabProvider =
+    NotifierProvider<SidePanelTabState, Map<String, SidePanelTab>>(
+      SidePanelTabState.new,
+    );
+
+/// Legacy boolean adapter kept so existing callers (e.g. MadeHereButton) continue to work.
 class SidePanelMadeHere extends Notifier<Map<String, bool>> {
   @override
   Map<String, bool> build() => const {};
 
-  void set(String botId, bool madeHere) => state = {...state, botId: madeHere};
+  void set(String botId, bool madeHere) {
+    state = {...state, botId: madeHere};
+    ref
+        .read(sidePanelTabProvider.notifier)
+        .set(botId, madeHere ? SidePanelTab.madeHere : SidePanelTab.computer);
+  }
 }
 
 final sidePanelMadeHereProvider =
@@ -289,8 +323,10 @@ final sidePanelMadeHereProvider =
       SidePanelMadeHere.new,
     );
 
-/// The desktop side panel with two tabs, Computer and Made here (LIBRARY-PLAN §5.4). A creation
-/// picked in Made here opens in the panel with its native preview.
+/// The desktop right workspace stage: `Browser | Computer | Made Here` when the in-app browser
+/// is available on this device, or `Computer | Made Here` otherwise (LIBRARY-PLAN §5.4,
+/// UNIFIED-LIVE-BROWSER-PLAN §3.2). Auto-follows active browser runs and stays on Browser after
+/// finish so the webpage remains right beside Chat.
 class SidePanelTabs extends ConsumerStatefulWidget {
   const SidePanelTabs({super.key, required this.botId, required this.computer});
   final String? botId;
@@ -302,11 +338,17 @@ class SidePanelTabs extends ConsumerStatefulWidget {
 
 class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
   String? _open;
+  String? _autoFollowedRunKey;
+  String? _autoFollowedComputerRunId;
 
   @override
   void didUpdateWidget(SidePanelTabs old) {
     super.didUpdateWidget(old);
-    if (old.botId != widget.botId) _open = null;
+    if (old.botId != widget.botId) {
+      _open = null;
+      _autoFollowedRunKey = null;
+      _autoFollowedComputerRunId = null;
+    }
   }
 
   @override
@@ -314,10 +356,120 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
     final botId = widget.botId;
     if (botId == null) return widget.computer;
     final l10n = context.l10n;
-    final madeHere = ref.watch(sidePanelMadeHereProvider)[botId] ?? false;
-    final conversationId = ref.watch(
-      chatControllerProvider(botId).select((c) => c.conversationId),
+    final colors = context.appColors;
+    final chatInfo = ref.watch(
+      chatControllerProvider(botId).select(
+        (c) => (
+          conversationId: c.conversationId,
+          activeRunId: c.activeRunId,
+          running: c.running,
+          usesComputer: _chatUsesComputer(c),
+        ),
+      ),
     );
+    final conversationId = chatInfo.conversationId;
+    final browserOn = kAppBrowserCode && ref.watch(appBrowserOnProvider);
+    final browserReady = browserOn && ref.watch(appBrowserReadyProvider);
+    final browserSession = browserOn ? ref.watch(appBrowserProvider) : null;
+    final browserRunHere =
+        browserSession != null &&
+        conversationId != null &&
+        browserSession.run?.conversationId == conversationId &&
+        (browserSession.botActive ||
+            browserSession.phase == AppBrowserPhase.away);
+    final showBrowserTab = browserReady || browserRunHere;
+
+    final computers = ref.watch(computersProvider).value ?? const <Computer>[];
+    final botComputerId = (ref.watch(botsProvider).value ?? const <Bot>[])
+        .where((b) => b.id == botId)
+        .map((b) => b.defaultComputerId)
+        .firstOrNull;
+    final computerInUseRunId = computers
+        .where((c) => c.inUseBy?.botId == botId)
+        .map((c) => c.inUseBy?.runId)
+        .firstOrNull;
+    final computerWaking =
+        chatInfo.running &&
+        computers.any(
+          (c) =>
+              (c.inUseBy?.botId == botId ||
+                  (botComputerId != null && c.id == botComputerId)) &&
+              (c.state == ComputerState.provisioning ||
+                  c.state == ComputerState.starting),
+        );
+    final vmToolsHere = chatInfo.usesComputer || computerWaking;
+    // Mutual exclusion: when the active run in this chat hands off to the VM computer, release the
+    // in-app browser's active bot session (leaving its last page passively open) so only one tab
+    // ever shows as active.
+    if (vmToolsHere && browserRunHere) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref.read(appBrowserProvider.notifier).releaseToComputer(conversationId);
+      });
+    }
+    final activeBrowserRunHere = browserRunHere && !vmToolsHere;
+    final computerFollowKey = !activeBrowserRunHere &&
+            (computerInUseRunId != null || vmToolsHere)
+        ? (computerInUseRunId ?? chatInfo.activeRunId ?? conversationId ?? botId)
+        : null;
+    final computerRunHere = computerFollowKey != null;
+
+    // Auto-switch to Browser when a bot starts or navigates a new step in this chat (and stay
+    // sticky on Browser after the run finishes instead of snapping back to a sleeping VM).
+    if (activeBrowserRunHere) {
+      final runKey = '${browserSession.run?.id}:${browserSession.url}:${browserSession.phase == AppBrowserPhase.asking || browserSession.phase == AppBrowserPhase.yourTurn}';
+      if (_autoFollowedRunKey != runKey) {
+        _autoFollowedRunKey = runKey;
+        final current = ref.read(sidePanelTabProvider)[botId];
+        if (current != SidePanelTab.browser) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            ref
+                .read(sidePanelTabProvider.notifier)
+                .set(botId, SidePanelTab.browser);
+            Analytics.log('side_panel_stage_changed', {
+              'tab': 'browser',
+              'trigger': 'auto_browser',
+            });
+          });
+        }
+      }
+    } else if (computerFollowKey != null &&
+        _autoFollowedComputerRunId != computerFollowKey) {
+      _autoFollowedComputerRunId = computerFollowKey;
+      final current = ref.read(sidePanelTabProvider)[botId];
+      if (current != SidePanelTab.computer) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          ref
+              .read(sidePanelTabProvider.notifier)
+              .set(botId, SidePanelTab.computer);
+          Analytics.log('side_panel_stage_changed', {
+            'tab': 'computer',
+            'trigger': 'auto_computer',
+          });
+        });
+      }
+    }
+
+    var selected = ref.watch(sidePanelTabProvider)[botId];
+    if (selected == null) {
+      final legacyMadeHere = ref.watch(sidePanelMadeHereProvider)[botId] ?? false;
+      selected = legacyMadeHere
+          ? SidePanelTab.madeHere
+          : (computerRunHere
+                ? SidePanelTab.computer
+                : (showBrowserTab ? SidePanelTab.browser : SidePanelTab.computer));
+    }
+    if (!showBrowserTab && selected == SidePanelTab.browser) {
+      selected = SidePanelTab.computer;
+    }
+
+    final browserNeedsYou =
+        activeBrowserRunHere &&
+        (browserSession.phase == AppBrowserPhase.asking ||
+            browserSession.phase == AppBrowserPhase.yourTurn);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -325,63 +477,119 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
           type: MaterialType.transparency,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpace.md,
+              AppSpace.sm,
               AppSpace.xs,
-              AppSpace.md,
+              AppSpace.sm,
               AppSpace.xs,
             ),
-            child: SegmentedButton<bool>(
+            child: SegmentedButton<SidePanelTab>(
               key: const Key('sidePanelTabs'),
               showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                textStyle: context.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               segments: [
+                if (showBrowserTab)
+                  ButtonSegment(
+                    value: SidePanelTab.browser,
+                    icon: activeBrowserRunHere
+                        ? Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: browserNeedsYou
+                                  ? colors.waiting
+                                  : colors.working,
+                            ),
+                          )
+                        : const Icon(LucideIcons.globe, size: 15),
+                    label: Text(
+                      l10n.sidePanelBrowser,
+                      key: const Key('sidePanelBrowser'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ButtonSegment(
-                  value: false,
-                  icon: const Icon(LucideIcons.monitor, size: 16),
+                  value: SidePanelTab.computer,
+                  icon: computerRunHere
+                      ? Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: colors.positive,
+                          ),
+                        )
+                      : const Icon(LucideIcons.monitor, size: 15),
                   label: Text(
                     l10n.sidePanelComputer,
                     key: const Key('sidePanelComputer'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 ButtonSegment(
-                  value: true,
-                  icon: const Icon(LucideIcons.library, size: 16),
+                  value: SidePanelTab.madeHere,
+                  icon: const Icon(LucideIcons.library, size: 15),
                   label: Text(
                     l10n.madeHere,
                     key: const Key('sidePanelMadeHere'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
-              selected: {madeHere},
-              onSelectionChanged: (v) => ref
-                  .read(sidePanelMadeHereProvider.notifier)
-                  .set(botId, v.first),
+              selected: {selected},
+              onSelectionChanged: (v) {
+                final next = v.first;
+                ref.read(sidePanelTabProvider.notifier).set(botId, next);
+                Analytics.log('side_panel_stage_changed', {
+                  'tab': switch (next) {
+                    SidePanelTab.browser => 'browser',
+                    SidePanelTab.computer => 'computer',
+                    SidePanelTab.madeHere => 'made_here',
+                  },
+                  'trigger': 'user',
+                });
+              },
             ),
           ),
         ),
         Expanded(
-          child: !madeHere
-              ? widget.computer
-              : _open != null
-              ? CreationDetailView(
-                  key: ValueKey(_open),
-                  creationId: _open!,
-                  pane: true,
-                  onClose: () => setState(() => _open = null),
-                  onChanged: (c, {removed = false}) {
-                    ref.invalidate(
-                      madeHereProvider((
-                        botId: botId,
-                        conversationId: conversationId,
-                      )),
-                    );
-                    if (removed) setState(() => _open = null);
-                  },
-                )
-              : MadeHereList(
-                  botId: botId,
-                  conversationId: conversationId,
-                  onOpen: (c) => setState(() => _open = c.id),
-                ),
+          child: switch (selected) {
+            SidePanelTab.browser => AppBrowserPanel(
+              key: const Key('appBrowserPanel'),
+              botId: botId,
+            ),
+            SidePanelTab.computer => widget.computer,
+            SidePanelTab.madeHere => _open != null
+                ? CreationDetailView(
+                    key: ValueKey(_open),
+                    creationId: _open!,
+                    pane: true,
+                    onClose: () => setState(() => _open = null),
+                    onChanged: (c, {removed = false}) {
+                      ref.invalidate(
+                        madeHereProvider((
+                          botId: botId,
+                          conversationId: conversationId,
+                        )),
+                      );
+                      if (removed) setState(() => _open = null);
+                    },
+                  )
+                : MadeHereList(
+                    botId: botId,
+                    conversationId: conversationId,
+                    onOpen: (c) => setState(() => _open = c.id),
+                  ),
+          },
         ),
       ],
     );
@@ -450,4 +658,35 @@ class MadeForTicket extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Whether the active run in [c] is currently using or waking the bot's VM computer (ignoring
+/// failed attempts that fell back to the in-app browser).
+bool _chatUsesComputer(ChatState c) {
+  if (!c.running) return false;
+  for (var i = c.entries.length - 1; i >= 0; i--) {
+    final e = c.entries[i];
+    if (e is MessageEntry && e.role == 'user') return false;
+    if (e is ToolEntry) {
+      if (e.status == ToolStatus.failed) continue;
+      if (e.tool.startsWith('browser') &&
+          const ['app', 'phone', 'mine'].contains(e.args['where'])) {
+        return false;
+      }
+      if (const [
+        'shell',
+        'desktop',
+        'computer',
+        'checkpoint',
+        'browser',
+        'files',
+      ].any(e.tool.startsWith)) {
+        return true;
+      }
+    }
+    if (e is NoticeEntry && e.kind == NoticeKind.computer) {
+      return !const {'sleeping', 'stopped', 'error'}.contains(e.text);
+    }
+  }
+  return false;
 }

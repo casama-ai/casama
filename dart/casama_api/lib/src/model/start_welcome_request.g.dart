@@ -11,6 +11,10 @@ abstract class _$StartWelcomeRequestCWProxy {
 
   StartWelcomeRequest botName(String? botName);
 
+  StartWelcomeRequest installId(String? installId);
+
+  StartWelcomeRequest deviceClaimId(String? deviceClaimId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StartWelcomeRequest(...).copyWith.fieldName(value)`.
@@ -19,7 +23,12 @@ abstract class _$StartWelcomeRequestCWProxy {
   /// ```dart
   /// StartWelcomeRequest(...).copyWith(id: 12, name: "My name")
   /// ```
-  StartWelcomeRequest call({String? firstName, String? botName});
+  StartWelcomeRequest call({
+    String? firstName,
+    String? botName,
+    String? installId,
+    String? deviceClaimId,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -36,6 +45,14 @@ class _$StartWelcomeRequestCWProxyImpl implements _$StartWelcomeRequestCWProxy {
   @override
   StartWelcomeRequest botName(String? botName) => call(botName: botName);
 
+  @override
+  StartWelcomeRequest installId(String? installId) =>
+      call(installId: installId);
+
+  @override
+  StartWelcomeRequest deviceClaimId(String? deviceClaimId) =>
+      call(deviceClaimId: deviceClaimId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StartWelcomeRequest(...).copyWith.fieldName(value)`.
@@ -48,6 +65,8 @@ class _$StartWelcomeRequestCWProxyImpl implements _$StartWelcomeRequestCWProxy {
   StartWelcomeRequest call({
     Object? firstName = const $CopyWithPlaceholder(),
     Object? botName = const $CopyWithPlaceholder(),
+    Object? installId = const $CopyWithPlaceholder(),
+    Object? deviceClaimId = const $CopyWithPlaceholder(),
   }) {
     return StartWelcomeRequest(
       firstName: firstName == const $CopyWithPlaceholder()
@@ -58,6 +77,14 @@ class _$StartWelcomeRequestCWProxyImpl implements _$StartWelcomeRequestCWProxy {
           ? _value.botName
           // ignore: cast_nullable_to_non_nullable
           : botName as String?,
+      installId: installId == const $CopyWithPlaceholder()
+          ? _value.installId
+          // ignore: cast_nullable_to_non_nullable
+          : installId as String?,
+      deviceClaimId: deviceClaimId == const $CopyWithPlaceholder()
+          ? _value.deviceClaimId
+          // ignore: cast_nullable_to_non_nullable
+          : deviceClaimId as String?,
     );
   }
 }
@@ -75,17 +102,34 @@ extension $StartWelcomeRequestCopyWith on StartWelcomeRequest {
 // **************************************************************************
 
 StartWelcomeRequest _$StartWelcomeRequestFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('StartWelcomeRequest', json, ($checkedConvert) {
-      final val = StartWelcomeRequest(
-        firstName: $checkedConvert('first_name', (v) => v as String?),
-        botName: $checkedConvert('bot_name', (v) => v as String?),
-      );
-      return val;
-    }, fieldKeyMap: const {'firstName': 'first_name', 'botName': 'bot_name'});
+    $checkedCreate(
+      'StartWelcomeRequest',
+      json,
+      ($checkedConvert) {
+        final val = StartWelcomeRequest(
+          firstName: $checkedConvert('first_name', (v) => v as String?),
+          botName: $checkedConvert('bot_name', (v) => v as String?),
+          installId: $checkedConvert('install_id', (v) => v as String?),
+          deviceClaimId: $checkedConvert(
+            'device_claim_id',
+            (v) => v as String?,
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'firstName': 'first_name',
+        'botName': 'bot_name',
+        'installId': 'install_id',
+        'deviceClaimId': 'device_claim_id',
+      },
+    );
 
 Map<String, dynamic> _$StartWelcomeRequestToJson(
   StartWelcomeRequest instance,
 ) => <String, dynamic>{
   'first_name': ?instance.firstName,
   'bot_name': ?instance.botName,
+  'install_id': ?instance.installId,
+  'device_claim_id': ?instance.deviceClaimId,
 };

@@ -156,4 +156,10 @@
     <string name="notif_open">Abrir</string>
     <string name="notif_got_it">Entendi</string>
     <string name="notif_remind_me">Lembrar-me</string>
+    <string name="notif_browser_channel">Tarefas do navegador</string>
+    <string name="notif_browser_using">{bot} está usando seu navegador</string>
+    <string name="notif_browser_using_site">{bot} está usando seu navegador · {site}</string>
+    <string name="notif_browser_paused_battery">Pausado para economizar bateria</string>
+    <string name="notif_browser_paused">Tarefa do navegador pausada</string>
+    <string name="notif_browser_carry_on">Abra o Casama para continuar.</string>
 </resources>

@@ -1,3 +1,4 @@
+import 'package:casama/core/providers.dart' show computersProvider;
 import 'package:casama/features/app_browser/app_browser_chat.dart';
 import 'package:casama/features/app_browser/app_browser_controller.dart';
 import 'package:casama/features/app_browser/app_browser_panel.dart';
@@ -5,7 +6,9 @@ import 'package:casama/features/app_browser/app_browser_service.dart'
     show MemoryAppBrowserTokenStore;
 import 'package:casama/features/app_browser/app_browser_view.dart';
 import 'package:casama/features/chat/chat_controller.dart';
+import 'package:casama/features/library/made_here.dart' show SidePanelTabs;
 import 'package:casama/ui/shell_layout.dart';
+import 'package:casama_sdk/casama_sdk.dart' show ComputerInUseBy;
 import 'package:flutter/foundation.dart'
     show debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -208,7 +211,8 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
       expect(find.text('Pick your seat'), findsWidgets);
-      expect(find.byKey(const Key('appBrowserHandBackBanner')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserHandBackBanner')), findsNothing);
+      expect(find.byKey(const Key('appBrowserHandBack')), findsOneWidget);
 
       // The run's call waits on the page until Hand Back; the panel stays on the page meanwhile.
       var answer = <String, Object?>{};
@@ -221,7 +225,7 @@ void main() {
       expect(answer, isEmpty);
       expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('appBrowserHandBackBanner')));
+      await tester.tap(find.byKey(const Key('appBrowserHandBack')));
       await tester.pump();
       await tester.runAsync(() => held);
       expect(answer['ok'], isTrue);
@@ -328,6 +332,134 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       expect(last()['visible'], false);
       debugDefaultTargetPlatformOverride = null;
+    },
+  );
+
+  testWidgets(
+    'Desktop SidePanelTabs shows Browser | Computer | Made Here, auto-follows browser, and stays on Browser after finish',
+    (tester) async {
+      await setSize(tester, const Size(1400, 900));
+      await backend.pairAppBrowser(orgId, name: 'Mac', clientId: 'dev-mac', system: 'macos');
+      await tester.pumpWidget(
+        harness(
+          backend,
+          const Scaffold(
+            body: Row(
+              children: [
+                Expanded(
+                  child: AppBrowserChatOverlay(
+                    conversationId: 'conv1',
+                    layout: LayoutSize.desktop,
+                    running: true,
+                  ),
+                ),
+                SizedBox(
+                  width: 440,
+                  child: SidePanelTabs(botId: 'bot1', computer: computer),
+                ),
+              ],
+            ),
+          ),
+          overrides: appBrowserOverrides(
+            channel: channel,
+            focus: () => 'conv1',
+            tokens: MemoryAppBrowserTokenStore(),
+            timings: const AppBrowserTimings(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final browser = await openChat(tester);
+
+      // All three desktop stage tabs are visible, defaulting to Browser (zero-cost) for new bots.
+      expect(find.byKey(const Key('sidePanelBrowser')), findsOneWidget);
+      expect(find.byKey(const Key('sidePanelComputer')), findsOneWidget);
+      expect(find.byKey(const Key('sidePanelMadeHere')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
+
+      // Switching to Computer manually works, and a subsequent in-app browser run auto-follows back.
+      await tester.tap(find.byKey(const Key('sidePanelComputer')));
+      await tester.pump();
+      expect(find.byKey(const Key('computer')), findsOneWidget);
+
+      // When a bot opens a page in the in-app browser, the stage auto-follows to Browser.
+      await tester.runAsync(
+        () => browser.handle(
+          browserCall('open', args: {'url': 'https://shop.example/'}),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
+      expect(find.byKey(const Key('computer')), findsNothing);
+
+      // When the run finishes, Browser stays open beside Chat instead of snapping back to Computer.
+      browser.runOver('conv1');
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
+      expect(find.byKey(const Key('computer')), findsNothing);
+
+      // The person can still switch to Computer at any time with 1 tap.
+      await tester.tap(find.byKey(const Key('sidePanelComputer')));
+      await tester.pump();
+      expect(find.byKey(const Key('computer')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPanel')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'SidePanelTabs fits cleanly at 360px min width, shows browser empty state, and auto-follows VM computer runs',
+    (tester) async {
+      await setSize(tester, const Size(1400, 900));
+      await backend.pairAppBrowser(orgId, name: 'Mac', clientId: 'dev-mac', system: 'macos');
+      await tester.pumpWidget(
+        harness(
+          backend,
+          const Scaffold(
+            body: Row(
+              children: [
+                Expanded(child: SizedBox()),
+                SizedBox(
+                  width: 360,
+                  child: SidePanelTabs(botId: 'bot1', computer: computer),
+                ),
+              ],
+            ),
+          ),
+          overrides: appBrowserOverrides(
+            channel: channel,
+            focus: () => 'conv1',
+            tokens: MemoryAppBrowserTokenStore(),
+            timings: const AppBrowserTimings(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch manually to Browser at 360px min panel width with no URL loaded: calm empty state + address bar, zero overflow.
+      await tester.tap(find.byKey(const Key('sidePanelBrowser')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPanelEmpty')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserAddress')), findsOneWidget);
+
+      // When this bot starts using its VM computer, the stage auto-follows back to Computer.
+      backend.computerInUseBy = ComputerInUseBy(
+        botId: 'bot1',
+        botName: 'Ada',
+        runId: 'vm-run-1',
+        conversationId: 'conv1',
+      );
+      final c = ProviderScope.containerOf(
+        tester.element(find.byType(SidePanelTabs)),
+      );
+      c.invalidate(computersProvider);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('computer')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPanel')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
     },
   );
 }

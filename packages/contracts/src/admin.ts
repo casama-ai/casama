@@ -419,6 +419,66 @@ export const AbuseEvent = z
   })
   .openapi("AbuseEvent");
 
+export const AbuseCluster = z
+  .object({
+    id: Uuid,
+    signal_kind: z.string(),
+    label: z.string().nullable(),
+    account_count: z.number().int(),
+    free_spend_usd: z.number(),
+    referral_usd: z.number(),
+    status: z.enum(["open", "allowed", "held", "suspended"]),
+    created_at: z.string(),
+    updated_at: z.string(),
+  })
+  .openapi("AbuseCluster");
+
+export const AbuseClusterActionRequest = z
+  .object({
+    action: z.enum(["allow", "hold_free", "suspend"]),
+    note: z.string().trim().max(300).optional(),
+  })
+  .openapi("AbuseClusterActionRequest");
+
+export const AbuseOverride = z
+  .object({
+    id: Uuid,
+    kind: z.enum(["allow_domain", "allow_user", "block_domain", "hold_user_free"]),
+    target: z.string(),
+    cap: z.number().int().nullable(),
+    note: z.string().nullable(),
+    created_at: z.string(),
+  })
+  .openapi("AbuseOverride");
+
+export const CreateAbuseOverrideRequest = z
+  .object({
+    kind: z.enum(["allow_domain", "allow_user", "block_domain", "hold_user_free"]),
+    target: z.string().trim().min(1).max(200),
+    cap: z.number().int().min(0).max(10000).nullable().optional(),
+    note: z.string().trim().max(300).optional(),
+  })
+  .openapi("CreateAbuseOverrideRequest");
+
+const AbuseRuleMode = z.enum(["off", "shadow", "enforce"]);
+
+export const AntiAbuseSettings = z
+  .object({
+    disposable_signup: z.enum(["off", "enforce"]),
+    inbox_dedupe: AbuseRuleMode,
+    oauth_sub_dedupe: AbuseRuleMode,
+    custom_domain_mode: AbuseRuleMode,
+    custom_domain_free_cap: z.number().int().min(0).max(100),
+    alias_domain_mode: AbuseRuleMode,
+    device_dedupe_mode: AbuseRuleMode,
+    device_free_cap: z.number().int().min(1).max(20),
+    ip_velocity_mode: AbuseRuleMode,
+    ip_24h_free_cap: z.number().int().min(1).max(100),
+    subnet_24h_free_cap: z.number().int().min(1).max(200),
+    referral_guard_mode: AbuseRuleMode,
+  })
+  .openapi("AntiAbuseSettings");
+
 export const SetOrgLimitsRequest = z
   .object({
     limits: z.record(z.string(), z.number().min(0)).openapi({
@@ -694,6 +754,7 @@ export const DecisionSettings = z
       }),
       effort: z.object({ mode: decisionMode, quick_above: prob }),
       watcher_gate: z.object({ mode: decisionMode, skip_below: prob }),
+      event_gate: z.object({ mode: decisionMode, skip_below: prob }).optional(),
     }),
   })
   .openapi("DecisionSettings");

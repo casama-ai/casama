@@ -83,8 +83,13 @@ lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/deserialize.dart
 lib/src/model/about_you.dart
+lib/src/model/abuse_cluster.dart
+lib/src/model/abuse_cluster_action_request.dart
+lib/src/model/abuse_cluster_list.dart
 lib/src/model/abuse_event.dart
 lib/src/model/abuse_event_list.dart
+lib/src/model/abuse_override.dart
+lib/src/model/abuse_override_list.dart
 lib/src/model/accept_bot_link_request.dart
 lib/src/model/accept_skill_proposal_request.dart
 lib/src/model/accept_suggestion_request.dart
@@ -205,11 +210,13 @@ lib/src/model/announce_inactivity_result.dart
 lib/src/model/announcement.dart
 lib/src/model/answer_browser_choice_request.dart
 lib/src/model/answer_mcp_question_body.dart
+lib/src/model/anti_abuse_settings.dart
 lib/src/model/app_browser_numbers.dart
 lib/src/model/app_browser_settings.dart
 lib/src/model/app_browser_settings_reasons.dart
 lib/src/model/app_browser_state.dart
 lib/src/model/app_catalog.dart
+lib/src/model/app_event_trigger_config.dart
 lib/src/model/app_mention_ref.dart
 lib/src/model/apple_sign_in_token_request.dart
 lib/src/model/apple_sign_in_token_result.dart
@@ -233,6 +240,10 @@ lib/src/model/attach_integration_request.dart
 lib/src/model/attribution_platform.dart
 lib/src/model/attribution_status.dart
 lib/src/model/autonomy.dart
+lib/src/model/available_app_trigger.dart
+lib/src/model/available_app_trigger_accounts_inner.dart
+lib/src/model/available_app_trigger_config_fields_inner.dart
+lib/src/model/available_app_trigger_list.dart
 lib/src/model/billing_settings.dart
 lib/src/model/billing_source.dart
 lib/src/model/billing_summary.dart
@@ -383,6 +394,7 @@ lib/src/model/computer_history.dart
 lib/src/model/computer_history_entry.dart
 lib/src/model/computer_in_use_by.dart
 lib/src/model/computer_list.dart
+lib/src/model/computer_meter.dart
 lib/src/model/computer_operation.dart
 lib/src/model/computer_process.dart
 lib/src/model/computer_process_list.dart
@@ -413,6 +425,7 @@ lib/src/model/conversation_thread.dart
 lib/src/model/cost_group.dart
 lib/src/model/cost_row_billing.dart
 lib/src/model/cost_source.dart
+lib/src/model/create_abuse_override_request.dart
 lib/src/model/create_action_rule_request.dart
 lib/src/model/create_admin_discount_request.dart
 lib/src/model/create_admin_partner_code_request.dart
@@ -563,6 +576,7 @@ lib/src/model/email_copy_settings.dart
 lib/src/model/email_preferences.dart
 lib/src/model/encryption_status.dart
 lib/src/model/ended_rule_bundle.dart
+lib/src/model/event_match_rule.dart
 lib/src/model/export_pack_request.dart
 lib/src/model/export_pack_request_look.dart
 lib/src/model/fare_watch.dart
@@ -654,6 +668,7 @@ lib/src/model/glance_task.dart
 lib/src/model/glance_tasks.dart
 lib/src/model/glance_tasks_counts.dart
 lib/src/model/grant_comp_request.dart
+lib/src/model/grant_org_free_credits200_response.dart
 lib/src/model/group_chat_list.dart
 lib/src/model/health.dart
 lib/src/model/health_pool.dart
@@ -1005,7 +1020,11 @@ lib/src/model/revoked_key.dart
 lib/src/model/revoked_link_key.dart
 lib/src/model/revoked_mcp_connection.dart
 lib/src/model/risk.dart
+lib/src/model/rotate_webhook_secret_response.dart
 lib/src/model/routine.dart
+lib/src/model/routine_delivery.dart
+lib/src/model/routine_delivery_list.dart
+lib/src/model/routine_delivery_status.dart
 lib/src/model/routine_idea.dart
 lib/src/model/routine_idea_list.dart
 lib/src/model/routine_list.dart
@@ -1159,6 +1178,7 @@ lib/src/model/start_welcome_request.dart
 lib/src/model/stopped_process.dart
 lib/src/model/storage_category.dart
 lib/src/model/store_subscription_notice.dart
+lib/src/model/stream_meter.dart
 lib/src/model/stream_mode.dart
 lib/src/model/stream_session.dart
 lib/src/model/stream_session_request.dart
@@ -1224,6 +1244,8 @@ lib/src/model/template_routines_inner.dart
 lib/src/model/template_season.dart
 lib/src/model/test_credential_request.dart
 lib/src/model/test_own_coding_agent_request.dart
+lib/src/model/test_routine_trigger_request.dart
+lib/src/model/test_routine_trigger_response.dart
 lib/src/model/testimonial_ask.dart
 lib/src/model/testimonial_place.dart
 lib/src/model/testimonial_source.dart
@@ -1247,6 +1269,7 @@ lib/src/model/ui_action_part.dart
 lib/src/model/ui_shown_event.dart
 lib/src/model/ui_shown_event_payload.dart
 lib/src/model/update_about_you_request.dart
+lib/src/model/update_admin_abuse_settings_request.dart
 lib/src/model/update_admin_discount_request.dart
 lib/src/model/update_admin_partner_code_request.dart
 lib/src/model/update_admin_partner_commission_request.dart
@@ -1368,6 +1391,8 @@ lib/src/model/watch_signed_out.dart
 lib/src/model/watch_surface.dart
 lib/src/model/watcher.dart
 lib/src/model/watcher_list.dart
+lib/src/model/webhook_provider.dart
+lib/src/model/webhook_trigger_config.dart
 lib/src/model/welcome_chat.dart
 lib/src/model/widget_key.dart
 lib/src/model/widget_key_create.dart

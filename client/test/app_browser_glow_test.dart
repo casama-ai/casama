@@ -131,14 +131,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
       expect(glow, findsOneWidget);
-      // The panel's header buttons are all icons with tooltips (no "Stop" label).
+      // Unified dock: Stop is a compact icon button and Take Control is the primary GlowButton.
       expect(
         tester.widget(find.byKey(const Key('appBrowserStop'))),
         isA<IconButton>(),
       );
       expect(
         tester.widget(find.byKey(const Key('appBrowserTakeOver'))),
-        isA<IconButton>(),
+        isA<FilledButton>(),
       );
       expect(
         find.descendant(

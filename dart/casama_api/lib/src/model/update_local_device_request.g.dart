@@ -292,10 +292,11 @@ Map<String, dynamic> _$UpdateLocalDeviceRequestToJson(
 };
 
 const _$UpdateLocalDeviceRequestBrowserModeEnumEnumMap = {
-  UpdateLocalDeviceRequestBrowserModeEnum.ask: 'ask',
-  UpdateLocalDeviceRequestBrowserModeEnum.computer: 'computer',
-  UpdateLocalDeviceRequestBrowserModeEnum.device: 'device',
+  UpdateLocalDeviceRequestBrowserModeEnum.auto: 'auto',
   UpdateLocalDeviceRequestBrowserModeEnum.always: 'always',
+  UpdateLocalDeviceRequestBrowserModeEnum.ask: 'ask',
+  UpdateLocalDeviceRequestBrowserModeEnum.device: 'device',
+  UpdateLocalDeviceRequestBrowserModeEnum.computer: 'computer',
 };
 
 const _$SiteKindEnumMap = {

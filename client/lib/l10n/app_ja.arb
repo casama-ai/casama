@@ -6801,6 +6801,12 @@
   "notifGotIt": "了解",
   "notifRemindMe": "リマインド",
   "notifLater": "あとで",
+  "notifBrowserChannel": "ブラウザのタスク",
+  "notifBrowserUsing": "{bot}がブラウザを使っています",
+  "notifBrowserUsingSite": "{bot}がブラウザを使っています · {site}",
+  "notifBrowserPausedBattery": "バッテリー節約のため一時停止",
+  "notifBrowserPaused": "ブラウザのタスクを一時停止しました",
+  "notifBrowserCarryOn": "続けるにはCasamaを開いてください。",
   "watchTurnOn": "オンにする",
   "watchGotIt": "了解",
   "watchRemindMe": "リマインド",
@@ -6882,5 +6888,14 @@
   "updateCheckFailed": "アップデートを確認できませんでした。接続を確認してもう一度お試しください。",
   "cardProductsView": "見る",
   "cardProductsViewAt": "{store}で見る",
-  "connectedAccountNumbered": "アカウント {n}"
+  "connectedAccountNumbered": "アカウント {n}",
+  "settingsNotificationsTitle": "通知とメール",
+  "settingsNotificationsRow": "おやすみ時間、プッシュ通知、メール配信",
+  "settingsSecurityRow": "アカウント、2段階認証、パスキー、アプリロック",
+  "settingsAdvancedRow": "コンピューター、シークレット、キー、デバイス、チャット設定",
+  "settingsAdvancedInfraSection": "インフラとキー",
+  "settingsAdvancedDevicesSection": "デバイスとサーフェス",
+  "settingsAdvancedChatSection": "チャットとアプリの動作",
+  "settingsSandboxProviderTitle": "サンドボックスプロバイダー",
+  "settingsSandboxProviderRow": "ボットの実行先を選ぶか、独自のAPIキーを使用"
 }

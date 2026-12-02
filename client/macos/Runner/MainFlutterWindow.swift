@@ -763,9 +763,14 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   static let shared = AppBrowser()
   /// Fixed identifier for the bots' separate cookie store (requires macOS 14+).
   private static let store = UUID(uuidString: "6B0F4C1E-5C0A-4A7E-9C2B-CA5A3A0B0751")!
-  /// Safari on iPhone, sent while the window is phone-narrow (see decidePolicyFor).
-  fileprivate static let phoneUserAgent =
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"
+  /// Appended to WebKit's own Mac agent so sites see desktop Safari, not an unknown embedded
+  /// browser. The page is a desktop one even in a narrow pane (an iPhone agent there got "use our
+  /// app" walls), unless the person turns on Request Mobile Site (see `fitZoom` for narrow panes).
+  fileprivate static let safariAppName = "Version/26.0 Safari/605.1.15"
+  /// Below this width the page is zoomed out so it lays out near tablet width.
+  fileprivate static let fitWidth: CGFloat = 800
+  /// The smallest zoom `fitZoom` uses, so text stays readable.
+  fileprivate static let minFitZoom: CGFloat = 0.7
   private var channel: FlutterMethodChannel?
   private var registrar: FlutterPluginRegistrar?
   private weak var mainWindow: NSWindow?
@@ -946,6 +951,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     config.websiteDataStore = WKWebsiteDataStore(forIdentifier: AppBrowser.store)
     config.mediaTypesRequiringUserActionForPlayback = .all
     config.preferences.javaScriptCanOpenWindowsAutomatically = false
+    config.applicationNameForUserAgent = AppBrowser.safariAppName
     // On macOS the asset key is a path from the app bundle's root
     // ("Contents/Frameworks/App.framework/Resources/flutter_assets/…"), not a
     // resource name as on iOS, so `Bundle.main.path(forResource:)` never finds
@@ -965,6 +971,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     w.uiDelegate = self
     w.allowsBackForwardNavigationGestures = true
     w.onUserInput = { [weak self] in self?.channel?.invokeMethod("userTouched", arguments: nil) }
+    w.onResize = { [weak self] in self?.applyZoom() }
     #if DEBUG
     w.isInspectable = true
     #endif
@@ -1061,7 +1068,10 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   // MARK: Navigation & Config
 
+  /// Dart sends a phone user agent itself when the person asks for mobile sites.
   private var cfgDesktopMode = false
+  /// Off while the person asks for mobile sites: those lay out at the pane's own width.
+  private var cfgFitZoom = true
   private var cfgUserAgent: String? = nil
   private var cfgPageZoom: CGFloat = 1.0
   private var cfgBlockExternalApps = true
@@ -1071,6 +1081,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   private func applyConfig(_ args: [String: Any]) {
     if let d = args["desktopMode"] as? Bool { cfgDesktopMode = d }
+    if let f = args["fitZoom"] as? Bool { cfgFitZoom = f }
     if args.keys.contains("userAgent") {
       let ua = args["userAgent"] as? String
       cfgUserAgent = (ua?.isEmpty ?? true) ? nil : ua
@@ -1083,13 +1094,26 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     if let j = args["javascriptEnabled"] as? Bool { cfgJavascriptEnabled = j }
     if let a = args["appearance"] as? String { cfgAppearance = a }
     guard let w = web else { return }
-    if w.pageZoom != cfgPageZoom { w.pageZoom = cfgPageZoom }
+    applyZoom()
     switch cfgAppearance {
     case "light": w.appearance = NSAppearance(named: .aqua)
     case "dark": w.appearance = NSAppearance(named: .darkAqua)
     default: w.appearance = nil
     }
-    if let ua = cfgUserAgent, w.customUserAgent != ua { w.customUserAgent = ua }
+    if w.customUserAgent != cfgUserAgent { w.customUserAgent = cfgUserAgent }
+  }
+
+  /// The person's zoom, scaled down while the pane is narrower than `fitWidth`, so a desktop page
+  /// lays out at a usable width instead of its phone layout.
+  static func fitZoom(width: CGFloat, base: CGFloat) -> CGFloat {
+    guard width > 0, width < fitWidth else { return base }
+    return base * max(minFitZoom, width / fitWidth)
+  }
+
+  private func applyZoom() {
+    guard let w = web else { return }
+    let z = cfgFitZoom ? AppBrowser.fitZoom(width: w.bounds.width, base: cfgPageZoom) : cfgPageZoom
+    if abs(w.pageZoom - z) > 0.01 { w.pageZoom = z }
   }
 
   private var approved = Set<String>()
@@ -1115,9 +1139,8 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       channel?.invokeMethod("externalLinkBlocked", arguments: ["url": raw, "scheme": scheme])
       return decisionHandler(.cancel, preferences)
     }
-    let narrow = webView.bounds.width > 0 && webView.bounds.width < 600
-    let agent: String? = cfgUserAgent ?? (cfgDesktopMode ? nil : (narrow ? AppBrowser.phoneUserAgent : nil))
-    if webView.customUserAgent != agent { webView.customUserAgent = agent }
+    // Only a user agent the person picked in settings; otherwise WebKit's desktop Safari agent.
+    if webView.customUserAgent != cfgUserAgent { webView.customUserAgent = cfgUserAgent }
     if raw == "about:blank" || approved.remove(raw) != nil {
       return decisionHandler(.allow, preferences)
     }
@@ -1262,6 +1285,12 @@ private final class AppBrowserMacContainer: NSView {
 
 private final class CasamaMacWebView: WKWebView {
   var onUserInput: (() -> Void)?
+  var onResize: (() -> Void)?
+  override func setFrameSize(_ newSize: NSSize) {
+    let changed = newSize.width != frame.size.width
+    super.setFrameSize(newSize)
+    if changed { onResize?() }
+  }
   /// True while the page waits off screen (see `park`): it then ignores the
   /// mouse and keyboard.
   var parked = false {

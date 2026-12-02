@@ -41,7 +41,7 @@ final appBrowserHereProvider = Provider<({String id, String mode})?>((ref) {
   if (status == null || !status.available || d == null || !d.enabled) {
     return null;
   }
-  return (id: d.id, mode: d.browserMode?.value ?? 'ask');
+  return (id: d.id, mode: d.browserMode?.value ?? 'auto');
 });
 
 class AppBrowserHeaderButton extends ConsumerWidget {
@@ -91,7 +91,7 @@ class _BrowserMenuState extends ConsumerState<_BrowserMenu> {
 
   Future<void> _setAlways(({String id, String mode}) here, bool on) async {
     final before = ref.read(_modeBeforeAlwaysProvider);
-    final mode = on ? 'always' : (before ?? 'ask');
+    final mode = on ? 'always' : (before ?? 'auto');
     if (on && here.mode != 'always') {
       ref.read(_modeBeforeAlwaysProvider.notifier).set(here.mode);
     }

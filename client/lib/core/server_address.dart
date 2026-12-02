@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +21,11 @@ class ServerAddress {
     try {
       final prefs = await SharedPreferences.getInstance().timeout(const Duration(seconds: 2));
       final saved = prefs.getString(_key);
-      if (saved != null && saved.isNotEmpty) return AppConfig(apiUrl: saved);
+      if (saved != null && saved.isNotEmpty) {
+        final normalized = normalize(saved);
+        if (normalized != saved) unawaited(prefs.setString(_key, normalized));
+        return AppConfig(apiUrl: normalized);
+      }
     } catch (_) {}
     if (kIsWeb && fallback.apiUrl.isEmpty) return AppConfig(apiUrl: Uri.base.origin);
     return fallback;
@@ -31,11 +36,18 @@ class ServerAddress {
   static Future<void> clear() async => (await SharedPreferences.getInstance()).remove(_key);
 
   /// "casama.example.com" -> "https://casama.example.com"; strips trailing slashes.
+  /// Also upgrades `http://*.casama.ai` to `https://` so an http->https 301 redirect never strips
+  /// the `Authorization: Bearer` header in Dart's HttpClient.
   static String normalize(String input) {
     var s = input.trim().replaceAll(RegExp(r'/+$'), '');
     if (!s.startsWith('http://') && !s.startsWith('https://')) {
       final local = s.startsWith('localhost') || s.startsWith('127.') || s.startsWith('10.') || s.startsWith('192.168.');
       s = '${local ? 'http' : 'https'}://$s';
+    } else if (s.startsWith('http://')) {
+      final host = Uri.tryParse(s)?.host.toLowerCase() ?? '';
+      if (host == 'casama.ai' || host.endsWith('.casama.ai')) {
+        s = 'https://${s.substring(7)}';
+      }
     }
     return s;
   }

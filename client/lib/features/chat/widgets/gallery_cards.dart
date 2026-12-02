@@ -140,53 +140,56 @@ class _GalleryCardFrame extends StatelessWidget {
   final Widget footer;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: ChatLook.cardPadding,
-    decoration: ChatLook.card(context),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            leading,
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w500,
+  Widget build(BuildContext context) => ChatLook.constrain(
+    Container(
+      padding: ChatLook.cardPadding,
+      decoration: ChatLook.card(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              leading,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        Text(
-          title,
-          style: context.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-            height: 1.3,
+            ],
           ),
-        ),
-        ...children,
-        const SizedBox(height: 14),
-        footer,
-      ],
+          const SizedBox(height: 10),
+          Text(
+            title,
+            style: context.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              height: 1.3,
+            ),
+          ),
+          ...children,
+          const SizedBox(height: 14),
+          footer,
+        ],
+      ),
     ),
   );
 }
 
 Widget _iconBox(BuildContext context, IconData icon, Color color) => Container(
-  width: 30,
-  height: 30,
+  width: 26,
+  height: 26,
   decoration: BoxDecoration(
     color: ChatLook.fieldFill(context),
-    borderRadius: BorderRadius.circular(9),
+    borderRadius: BorderRadius.circular(8),
   ),
   alignment: Alignment.center,
-  child: Icon(icon, size: 17, color: color),
+  child: Icon(icon, size: 15, color: color),
 );
 
 /// A finished card folded into one quiet line.

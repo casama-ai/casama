@@ -28,6 +28,13 @@ const analyticsClientEvents = <String>{
   'connection_failed',
   'attachment_too_large',
   'live_view_failed',
+  'live_view_reattached',
+  'live_keyboard_key',
+  'live_tray_toggled',
+  'live_tray_action',
+  'live_control_action',
+  'side_panel_stage_changed',
+  'live_focus_toggled',
   'screen_card_shown',
   'screen_card_opened',
   'screen_card_hidden',
@@ -133,6 +140,7 @@ const analyticsClientEvents = <String>{
   'full_app_prompt_opened',
   'snap_plug_missing',
   'admin_setting_save_failed',
+  'card_interacted',
   'product_link_opened',
   'identity_check_result',
   'update_check',
@@ -146,6 +154,8 @@ const analyticsClientEvents = <String>{
   'topic_switcher_dismissed',
   'connect_apps_opened',
   'sandbox_provider_settings_viewed',
+  'free_tier_notice_shown',
+  'free_tier_notice_action',
 };
 
 /// The closed list of `feature_used` features.

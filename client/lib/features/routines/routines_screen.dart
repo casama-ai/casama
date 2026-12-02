@@ -36,7 +36,14 @@ import '../widgets/widget_nudge.dart';
 import '../widgets/glance_sync.dart' show refreshGlance;
 import '../siri/siri_index.dart';
 
-/// A bot's routines: one-time, repeating (cron in a timezone), or webhook-triggered.
+/// Available Composio `app_event` triggers for the current workspace and bot.
+final appTriggersProvider = FutureProvider.autoDispose.family<List<AvailableAppTrigger>, String>((ref, botId) async {
+  final orgId = ref.watch(currentOrgIdProvider);
+  if (orgId == null) return const [];
+  return ref.watch(backendProvider).availableAppTriggers(orgId, botId: botId);
+});
+
+/// A bot's routines: one-time, repeating (cron in a timezone), or event-triggered.
 class RoutinesScreen extends ConsumerWidget {
   const RoutinesScreen({super.key, required this.botId});
   final String botId;
@@ -204,8 +211,15 @@ class _RoutineCard extends ConsumerWidget {
     final (icon, schedule) = switch (r.trigger) {
       RoutineTrigger.schedule => (LucideIcons.repeat, l10n.routineSchedule(scheduleWords(context, r.scheduleCron.orPlaceholder()), r.timezone)),
       RoutineTrigger.once => (LucideIcons.alarmClock, l10n.routineOnce),
+      RoutineTrigger.appEvent => (
+        LucideIcons.zap,
+        'When ${r.appEvent?.toolkit ?? 'app'}: ${(r.appEvent?.triggerSlug ?? 'event').replaceAll('_', ' ').toLowerCase()}',
+      ),
       RoutineTrigger.github => (LucideIcons.codeXml, l10n.routineGithub),
-      RoutineTrigger.webhook => (LucideIcons.webhook, l10n.routineWebhook),
+      RoutineTrigger.webhook => (
+        LucideIcons.webhook,
+        r.webhook?.provider != null ? '${l10n.routineWebhook} (${r.webhook!.provider!.value})' : l10n.routineWebhook,
+      ),
       RoutineTrigger.calendarEvent => (LucideIcons.calendarClock, l10n.routineCalendar(r.calendar?.offsetMinutes ?? 0)),
       RoutineTrigger.message => (LucideIcons.mailOpen, l10n.routineMessage),
       RoutineTrigger.device => (LucideIcons.smartphone, l10n.routineDevice(r.device?.event.value.replaceAll('_', ' ') ?? '', r.device?.place ?? r.device?.app ?? r.device?.folder ?? '')),
@@ -348,9 +362,17 @@ class _RoutineCard extends ConsumerWidget {
 /// How often a repeating routine runs, picked without cron (D-182). Each writes a cron string.
 const repeatChoices = ['daily', 'weekdays', 'weekly', 'hourly'];
 
-/// The triggers most people use; GitHub and webhooks wait under Advanced (D-182).
+/// The triggers most people use; GitHub, webhooks, app events and device triggers wait under Advanced / Event chips.
 const _mainTriggers = ['once', 'schedule', 'calendar_event', 'message'];
-const _advancedTriggers = ['github', 'webhook'];
+const _advancedTriggers = ['app_event', 'device', 'github', 'webhook'];
+
+const _cooldownOptions = <(int, String)>[
+  (0, 'No cooldown'),
+  (60, '1 min'),
+  (300, '5 min'),
+  (900, '15 min'),
+  (3600, '1 hour'),
+];
 
 class NewRoutineSheet extends ConsumerStatefulWidget {
   const NewRoutineSheet({super.key, required this.botId});
@@ -385,6 +407,20 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
   final _msgTag = TextEditingController();
   bool _msgUnconfirmed = false;
   bool _msgAutomatic = false;
+  // App event triggers (EVENT-TRIGGERS-PLAN §3)
+  AvailableAppTrigger? _appTrigger;
+  String? _appAccountId;
+  final Map<String, TextEditingController> _appConfigControllers = {};
+  // Device triggers (D-151)
+  DeviceTriggerConfigEventEnum _deviceEvent = DeviceTriggerConfigEventEnum.wake;
+  final _deviceTarget = TextEditingController();
+  final _devicePattern = TextEditingController();
+  // Webhook provider preset (EVENT-TRIGGERS-PLAN §4)
+  WebhookProvider _webhookProvider = WebhookProvider.standard;
+  // Shared event guardrails (EVENT-TRIGGERS-PLAN §5)
+  final _conditionMd = TextEditingController();
+  var _cooldownSeconds = 0;
+  var _nudgeLogged = false;
   DateTime _runAt = DateTime.now().add(const Duration(hours: 1));
   // How a repeating or event routine ends (D-262).
   var _end = RoutineEnd.never;
@@ -394,10 +430,35 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
 
   @override
   void dispose() {
-    for (final c in [_name, _instructions, _cron, _timezone, _titleMatch]) {
+    for (final c in [
+      _name,
+      _instructions,
+      _cron,
+      _timezone,
+      _titleMatch,
+      _msgSender,
+      _msgSubject,
+      _msgText,
+      _msgTag,
+      _deviceTarget,
+      _devicePattern,
+      _conditionMd,
+      ..._appConfigControllers.values,
+    ]) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  TextEditingController _configCtrl(String key) => _appConfigControllers.putIfAbsent(key, TextEditingController.new);
+
+  bool get _isEventTrigger => _trigger != 'once' && _trigger != 'schedule';
+
+  bool get _shouldNudgeEvent {
+    if (_trigger != 'schedule') return false;
+    if (_repeat == 'hourly') return true;
+    final text = '${_name.text} ${_instructions.text}'.toLowerCase();
+    return RegExp(r'\b(email|gmail|inbox|slack|github|pull request|pr|linear|sentry|stripe|webhook|message)\b').hasMatch(text);
   }
 
   String _repeatLabel(String key) {
@@ -470,6 +531,20 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
     final l10n = context.l10n;
     final calendars = (ref.watch(integrationsProvider).value ?? const <Integration>[]).where((i) => i.appId == 'google_calendar' || i.name.contains('calendar') || i.name.contains('outlook')).toList();
     _calendarId ??= calendars.firstOrNull?.id;
+    final appTriggers = ref.watch(appTriggersProvider(widget.botId)).value ?? const <AvailableAppTrigger>[];
+    _appTrigger ??= appTriggers.firstOrNull;
+    if (_appTrigger != null && _appAccountId == null && (_appTrigger!.accounts?.isNotEmpty ?? false)) {
+      _appAccountId = _appTrigger!.accounts!.first.id;
+    }
+    final appEventValid = _trigger != 'app_event' ||
+        (_appTrigger != null &&
+            (_appTrigger!.configFields ?? const []).every((f) => !f.required_ || _configCtrl(f.name).text.trim().isNotEmpty));
+    final deviceNeedsTarget = _deviceEvent == DeviceTriggerConfigEventEnum.arrive ||
+        _deviceEvent == DeviceTriggerConfigEventEnum.leave ||
+        _deviceEvent == DeviceTriggerConfigEventEnum.notification ||
+        _deviceEvent == DeviceTriggerConfigEventEnum.fileAdded ||
+        _deviceEvent == DeviceTriggerConfigEventEnum.siteOpened;
+    final deviceValid = _trigger != 'device' || !deviceNeedsTarget || _deviceTarget.text.trim().isNotEmpty;
     final valid =
         _name.text.trim().isNotEmpty &&
         _instructions.text.trim().isNotEmpty &&
@@ -477,7 +552,13 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
         (_trigger == 'once' || _end != RoutineEnd.onDate || _endsAt.isAfter(DateTime.now())) &&
         (_trigger != 'schedule' || _cron.text.trim().isNotEmpty) &&
         (_trigger != 'calendar_event' || _calendarId != null) &&
-        (_trigger != 'message' || _msgKind != null || [_msgSender, _msgSubject, _msgText, _msgTag].any((c) => c.text.trim().isNotEmpty));
+        (_trigger != 'message' || _msgKind != null || [_msgSender, _msgSubject, _msgText, _msgTag].any((c) => c.text.trim().isNotEmpty)) &&
+        appEventValid &&
+        deviceValid;
+    if (_shouldNudgeEvent && !_nudgeLogged) {
+      _nudgeLogged = true;
+      Analytics.capture('routine_trigger_nudge', properties: {'action': 'shown'});
+    }
     final now = DateTime.now();
     final tomorrow9 = DateTime(now.year, now.month, now.day + 1, 9);
     final quick = <(String, DateTime)>[(l10n.inMinutes(15), now.add(const Duration(minutes: 15))), (l10n.inHours(1), now.add(const Duration(hours: 1))), (l10n.routineTomorrowAt(tomorrow9.formattedTime(context)), tomorrow9)];
@@ -731,6 +812,206 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
               ),
             ],
+            if (_shouldNudgeEvent) ...[
+              const SizedBox(height: AppSpace.sm),
+              CalmSheet(
+                key: const Key('cronToEventNudge'),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpace.sm),
+                  child: Row(
+                    children: [
+                      Icon(LucideIcons.zap, size: 18, color: context.colorScheme.primary),
+                      const SizedBox(width: AppSpace.sm),
+                      Expanded(
+                        child: Text(
+                          'React instantly with zero empty runs — switch to an event trigger?',
+                          style: context.textTheme.bodySmall,
+                        ),
+                      ),
+                      TextButton(
+                        key: const Key('acceptEventNudge'),
+                        onPressed: () {
+                          Analytics.capture('routine_trigger_nudge', properties: {'action': 'accepted'});
+                          setState(() => _trigger = appTriggers.isNotEmpty ? 'app_event' : 'webhook');
+                        },
+                        child: const Text('Use event'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+          if (_trigger == 'app_event') ...[
+            const SizedBox(height: AppSpace.sm),
+            if (appTriggers.isEmpty)
+              Text(
+                'Connect an app (Gmail, GitHub, Slack, Typeform, HubSpot…) in Apps to trigger routines on real-time app events.',
+                key: const Key('noAppTriggers'),
+                style: context.textTheme.bodyMedium?.copyWith(color: context.colorScheme.onSurfaceVariant),
+              )
+            else ...[
+              GroupedCard(
+                children: [
+                  PropertyRow<AvailableAppTrigger>(
+                    key: const Key('routineAppTrigger'),
+                    icon: LucideIcons.zap,
+                    title: 'App event',
+                    value: _appTrigger != null ? '${_appTrigger!.appName} · ${_appTrigger!.label}' : '',
+                    options: [
+                      for (final t in appTriggers)
+                        PropertyOption(
+                          value: t,
+                          label: '${t.appName} · ${t.label}',
+                          selected: t.slug == _appTrigger?.slug && t.integrationId == _appTrigger?.integrationId,
+                        ),
+                    ],
+                    onSelected: (v) => setState(() {
+                      _appTrigger = v;
+                      _appAccountId = v.accounts?.firstOrNull?.id;
+                    }),
+                  ),
+                  if ((_appTrigger?.accounts?.length ?? 0) >= 2)
+                    PropertyRow<String>(
+                      key: const Key('routineAppAccount'),
+                      icon: LucideIcons.userCheck,
+                      title: 'Account',
+                      value: _appTrigger!.accounts!.where((a) => a.id == _appAccountId).firstOrNull?.label ??
+                          _appTrigger!.accounts!.where((a) => a.id == _appAccountId).firstOrNull?.accountIdentifier ??
+                          '',
+                      options: [
+                        for (final a in _appTrigger!.accounts!)
+                          PropertyOption(
+                            value: a.id,
+                            label: a.label ?? a.accountIdentifier ?? a.id,
+                            selected: a.id == _appAccountId,
+                          ),
+                      ],
+                      onSelected: (v) => setState(() => _appAccountId = v),
+                    ),
+                ],
+              ),
+              for (final f in _appTrigger?.configFields ?? const <AvailableAppTriggerConfigFieldsInner>[]) ...[
+                const SizedBox(height: AppSpace.sm),
+                TextField(
+                  key: Key('appConfig-${f.name}'),
+                  controller: _configCtrl(f.name),
+                  decoration: InputDecoration(
+                    labelText: f.required_ ? '${f.label} *' : f.label,
+                    hintText: f.placeholder,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ],
+            ],
+          ],
+          if (_trigger == 'device') ...[
+            const SizedBox(height: AppSpace.sm),
+            GroupedCard(
+              children: [
+                PropertyRow<DeviceTriggerConfigEventEnum>(
+                  key: const Key('routineDeviceEvent'),
+                  icon: LucideIcons.smartphone,
+                  title: 'Device event',
+                  value: _deviceEvent.value.replaceAll('_', ' '),
+                  options: [
+                    for (final ev in DeviceTriggerConfigEventEnum.values)
+                      PropertyOption(value: ev, label: ev.value.replaceAll('_', ' '), selected: ev == _deviceEvent),
+                  ],
+                  onSelected: (v) => setState(() => _deviceEvent = v),
+                ),
+              ],
+            ),
+            if (deviceNeedsTarget) ...[
+              const SizedBox(height: AppSpace.sm),
+              TextField(
+                key: const Key('routineDeviceTarget'),
+                controller: _deviceTarget,
+                decoration: InputDecoration(
+                  labelText: switch (_deviceEvent) {
+                    DeviceTriggerConfigEventEnum.arrive || DeviceTriggerConfigEventEnum.leave => 'Place name (e.g. Home, Work)',
+                    DeviceTriggerConfigEventEnum.notification => 'App name',
+                    DeviceTriggerConfigEventEnum.fileAdded => 'Folder name (e.g. Downloads)',
+                    DeviceTriggerConfigEventEnum.siteOpened => 'Website host (e.g. github.com)',
+                    _ => 'Target',
+                  },
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ],
+            if (_deviceEvent == DeviceTriggerConfigEventEnum.fileAdded || _deviceEvent == DeviceTriggerConfigEventEnum.downloadDone) ...[
+              const SizedBox(height: AppSpace.sm),
+              TextField(
+                controller: _devicePattern,
+                decoration: const InputDecoration(labelText: 'File pattern (optional, e.g. *.pdf)'),
+              ),
+            ],
+          ],
+          if (_trigger == 'webhook') ...[
+            const SizedBox(height: AppSpace.sm),
+            GroupedCard(
+              children: [
+                PropertyRow<WebhookProvider>(
+                  key: const Key('routineWebhookProvider'),
+                  icon: LucideIcons.shieldCheck,
+                  title: 'Webhook format',
+                  value: switch (_webhookProvider) {
+                    WebhookProvider.standard => 'Standard Webhooks (Recommended)',
+                    WebhookProvider.github => 'GitHub',
+                    WebhookProvider.linear => 'Linear',
+                    WebhookProvider.sentry => 'Sentry',
+                    WebhookProvider.stripe => 'Stripe',
+                    WebhookProvider.custom => 'Custom HMAC (X-Casama-Signature)',
+                    WebhookProvider.bearer => 'Bearer token',
+                  },
+                  options: [
+                    for (final p in WebhookProvider.values)
+                      PropertyOption(
+                        value: p,
+                        label: switch (p) {
+                          WebhookProvider.standard => 'Standard Webhooks (Recommended)',
+                          WebhookProvider.github => 'GitHub',
+                          WebhookProvider.linear => 'Linear',
+                          WebhookProvider.sentry => 'Sentry',
+                          WebhookProvider.stripe => 'Stripe',
+                          WebhookProvider.custom => 'Custom HMAC',
+                          WebhookProvider.bearer => 'Bearer token',
+                        },
+                        selected: p == _webhookProvider,
+                      ),
+                  ],
+                  onSelected: (v) => setState(() => _webhookProvider = v),
+                ),
+              ],
+            ),
+          ],
+          if (_isEventTrigger) ...[
+            const SizedBox(height: AppSpace.sm),
+            TextField(
+              key: const Key('routineCondition'),
+              controller: _conditionMd,
+              decoration: const InputDecoration(
+                labelText: 'Only when… (optional)',
+                hintText: 'e.g. urgent customer bug or invoice over \$500',
+              ),
+              maxLines: 2,
+              minLines: 1,
+            ),
+            const SizedBox(height: AppSpace.sm),
+            GroupedCard(
+              children: [
+                PropertyRow<int>(
+                  key: const Key('routineCooldown'),
+                  icon: LucideIcons.timer,
+                  title: 'Cooldown',
+                  value: _cooldownOptions.firstWhere((o) => o.$1 == _cooldownSeconds, orElse: () => _cooldownOptions.first).$2,
+                  options: [
+                    for (final o in _cooldownOptions) PropertyOption(value: o.$1, label: o.$2, selected: o.$1 == _cooldownSeconds),
+                  ],
+                  onSelected: (v) => setState(() => _cooldownSeconds = v),
+                ),
+              ],
+            ),
           ],
           if (_trigger != 'once') ...[
             const SizedBox(height: AppSpace.sm),
@@ -757,7 +1038,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               AppSegmentedControl<String>(
                 key: const Key('routineAdvancedTrigger'),
                 values: _advancedTriggers,
-                labels: {'github': l10n.triggerGithub, 'webhook': l10n.triggerWebhook},
+                labels: {'app_event': 'App event', 'device': 'Device', 'github': l10n.triggerGithub, 'webhook': l10n.triggerWebhook},
                 groupValue: _trigger,
                 onValueChanged: (v) => setState(() => _trigger = v),
               ),
@@ -823,6 +1104,33 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                                     includeAutomatic: _msgAutomatic ? true : null,
                                   )
                                 : null,
+                            device: _trigger == 'device'
+                                ? DeviceTriggerConfig(
+                                    event: _deviceEvent,
+                                    place: (_deviceEvent == DeviceTriggerConfigEventEnum.arrive || _deviceEvent == DeviceTriggerConfigEventEnum.leave) ? _deviceTarget.text.trim() : null,
+                                    app: _deviceEvent == DeviceTriggerConfigEventEnum.notification ? _deviceTarget.text.trim() : null,
+                                    folder: _deviceEvent == DeviceTriggerConfigEventEnum.fileAdded ? _deviceTarget.text.trim() : null,
+                                    site: _deviceEvent == DeviceTriggerConfigEventEnum.siteOpened ? _deviceTarget.text.trim() : null,
+                                    pattern: _devicePattern.text.trim().isEmpty ? null : _devicePattern.text.trim(),
+                                  )
+                                : null,
+                            appEvent: _trigger == 'app_event' && _appTrigger != null
+                                ? AppEventTriggerConfig(
+                                    integrationId: _appTrigger!.integrationId,
+                                    accountId: _appAccountId,
+                                    toolkit: _appTrigger!.toolkit,
+                                    triggerSlug: _appTrigger!.slug,
+                                    triggerConfig: {
+                                      for (final f in _appTrigger!.configFields ?? const <AvailableAppTriggerConfigFieldsInner>[])
+                                        if (_configCtrl(f.name).text.trim().isNotEmpty) f.name: _configCtrl(f.name).text.trim(),
+                                    },
+                                  )
+                                : null,
+                            webhook: _trigger == 'webhook'
+                                ? WebhookTriggerConfig(provider: _webhookProvider)
+                                : null,
+                            conditionMd: _isEventTrigger && _conditionMd.text.trim().isNotEmpty ? _conditionMd.text.trim() : null,
+                            cooldownSeconds: _isEventTrigger && _cooldownSeconds > 0 ? _cooldownSeconds : null,
                             endsAt: _trigger != 'once' && _end == RoutineEnd.onDate ? _endsAt : null,
                             maxRuns: _trigger != 'once' && _end == RoutineEnd.afterRuns ? _maxRuns : null,
                           ),

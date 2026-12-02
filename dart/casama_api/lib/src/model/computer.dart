@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/computer_size.dart';
+import 'package:casama_api/src/model/computer_meter.dart';
 import 'package:casama_api/src/model/computer_in_use_by.dart';
 import 'package:casama_api/src/model/computer_state.dart';
 import 'package:casama_api/src/model/computer_operation.dart';
@@ -68,6 +69,8 @@ class Computer {
      this.filesRemovedAt,
 
      this.inUseBy,
+
+     this.meter,
   });
 
   @JsonKey(
@@ -340,6 +343,18 @@ class Computer {
 
 
 
+  @JsonKey(
+    
+    name: r'meter',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ComputerMeter? meter;
+
+
+
 
 
     @override
@@ -365,7 +380,8 @@ class Computer {
       other.operation == operation &&
       other.updateAvailableSince == updateAvailableSince &&
       other.filesRemovedAt == filesRemovedAt &&
-      other.inUseBy == inUseBy;
+      other.inUseBy == inUseBy &&
+      other.meter == meter;
 
     @override
     int get hashCode =>
@@ -390,7 +406,8 @@ class Computer {
         (operation == null ? 0 : operation.hashCode) +
         (updateAvailableSince == null ? 0 : updateAvailableSince.hashCode) +
         (filesRemovedAt == null ? 0 : filesRemovedAt.hashCode) +
-        (inUseBy == null ? 0 : inUseBy.hashCode);
+        (inUseBy == null ? 0 : inUseBy.hashCode) +
+        (meter == null ? 0 : meter.hashCode);
 
   factory Computer.fromJson(Map<String, dynamic> json) => _$ComputerFromJson(json);
 

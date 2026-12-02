@@ -89,7 +89,11 @@ Class | Method | HTTP request | Description
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**endActionRuleBundle**](doc/ActionRulesApi.md#endactionrulebundle) | **POST** /v1/action-rules/bundles/{id}/end | End an active overnight permission bundle early
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**listActionRules**](doc/ActionRulesApi.md#listactionrules) | **GET** /v1/action-rules | A bot&#39;s rules plus the workspace&#39;s (or only the workspace&#39;s without bot_id)
 [*AdminApi*](doc/AdminApi.md) | [**addAdminDeviceKey**](doc/AdminApi.md#addadmindevicekey) | **POST** /v1/admin/devices | Add this device&#39;s key (owner only; a fresh passkey, Face ID or sign-in, not the PIN)
+[*AdminApi*](doc/AdminApi.md) | [**adminAbuseClusterAction**](doc/AdminApi.md#adminabuseclusteraction) | **POST** /v1/admin/abuse/clusters/{id}/action | Allow, hold free credits, or suspend all free workspaces in a cluster (owner only)
+[*AdminApi*](doc/AdminApi.md) | [**adminAbuseClusters**](doc/AdminApi.md#adminabuseclusters) | **GET** /v1/admin/abuse/clusters | Detected multi-account abuse clusters (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAbuseEvents**](doc/AdminApi.md#adminabuseevents) | **GET** /v1/admin/abuse | Recent abuse signals and actions (owner only)
+[*AdminApi*](doc/AdminApi.md) | [**adminAbuseOverrides**](doc/AdminApi.md#adminabuseoverrides) | **GET** /v1/admin/abuse/overrides | List anti-abuse domain and user overrides (owner only)
+[*AdminApi*](doc/AdminApi.md) | [**adminAbuseSettings**](doc/AdminApi.md#adminabusesettings) | **GET** /v1/admin/abuse/settings | Current anti-abuse policy settings (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAddWaitlistEntries**](doc/AdminApi.md#adminaddwaitlistentries) | **POST** /v1/admin/waitlist/entries | Let addresses in by hand (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAdmitWaitlist**](doc/AdminApi.md#adminadmitwaitlist) | **POST** /v1/admin/waitlist/admit | Let people in: chosen entries, or the next N (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAgentRequest**](doc/AdminApi.md#adminagentrequest) | **GET** /v1/admin/agent/requests/{id} | One agent request: waiting, approved, denied, expired or ended (owner only)
@@ -155,10 +159,13 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**askAdminAgentRequest**](doc/AdminApi.md#askadminagentrequest) | **POST** /v1/admin/agent/requests | An agent asks the owner for admin changes (owner only; the agent key&#39;s fresh check)
 [*AdminApi*](doc/AdminApi.md) | [**checkAdminVendor**](doc/AdminApi.md#checkadminvendor) | **POST** /v1/admin/vendors/{vendor}/check | 
 [*AdminApi*](doc/AdminApi.md) | [**checkRemoteAccess**](doc/AdminApi.md#checkremoteaccess) | **POST** /v1/admin/remote-access/check | Check the address now: Casama Cloud, the connector, and the address from outside
+[*AdminApi*](doc/AdminApi.md) | [**createAdminAbuseOverride**](doc/AdminApi.md#createadminabuseoverride) | **POST** /v1/admin/abuse/overrides | Add or update an anti-abuse domain or user override (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**createBusinessLicense**](doc/AdminApi.md#createbusinesslicense) | **POST** /v1/admin/selfhost/licenses | Make a business license key (instance owner); the key is shown once and emailed
+[*AdminApi*](doc/AdminApi.md) | [**deleteAdminAbuseOverride**](doc/AdminApi.md#deleteadminabuseoverride) | **DELETE** /v1/admin/abuse/overrides/{id} | Remove an anti-abuse override (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**denyAdminAgentRequest**](doc/AdminApi.md#denyadminagentrequest) | **POST** /v1/admin/agent/requests/{id}/deny | Deny an agent&#39;s request (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**endAdminAgentRequest**](doc/AdminApi.md#endadminagentrequest) | **POST** /v1/admin/agent/requests/{id}/end | End an agent&#39;s grant now: the owner&#39;s Stop or the agent&#39;s own done (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**getSupportWebStats**](doc/AdminApi.md#getsupportwebstats) | **GET** /v1/admin/support-web | Today&#39;s use of the website assistant and the questions it couldn&#39;t answer (instance owners)
+[*AdminApi*](doc/AdminApi.md) | [**grantOrgFreeCredits**](doc/AdminApi.md#grantorgfreecredits) | **POST** /v1/admin/orgs/{id}/grant-free-credits | Override anti-abuse and grant this month&#39;s free credits to a workspace (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**listContentReports**](doc/AdminApi.md#listcontentreports) | **GET** /v1/admin/content-reports | Reports from inside the app, open first (instance owners)
 [*AdminApi*](doc/AdminApi.md) | [**listFeedback**](doc/AdminApi.md#listfeedback) | **GET** /v1/admin/feedback | Feedback sent from the app, newest first (instance owners)
 [*AdminApi*](doc/AdminApi.md) | [**listReportedCreations**](doc/AdminApi.md#listreportedcreations) | **GET** /v1/admin/reports | Public links people reported, most reported first (owner only; D-281)
@@ -201,6 +208,7 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**takeDownCreation**](doc/AdminApi.md#takedowncreation) | **POST** /v1/admin/creations/{id}/takedown | Stop a creation&#39;s public link at once, or lift that (owner only; D-281)
 [*AdminApi*](doc/AdminApi.md) | [**unsuspendLinkServer**](doc/AdminApi.md#unsuspendlinkserver) | **DELETE** /v1/admin/link/servers/{id}/suspend | Lift a server&#39;s suspension; it gets its tunnel back when it next checks in
 [*AdminApi*](doc/AdminApi.md) | [**unsuspendOrg**](doc/AdminApi.md#unsuspendorg) | **DELETE** /v1/admin/orgs/{id}/suspend | Lift a workspace&#39;s suspension
+[*AdminApi*](doc/AdminApi.md) | [**updateAdminAbuseSettings**](doc/AdminApi.md#updateadminabusesettings) | **PATCH** /v1/admin/abuse/settings | Update anti-abuse policy settings (owner only)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**createAdminDiscount**](doc/AdminDiscountsApi.md#createadmindiscount) | **POST** /v1/admin/discounts | Make a Dodo discount code (instance owner)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**deleteAdminDiscount**](doc/AdminDiscountsApi.md#deleteadmindiscount) | **DELETE** /v1/admin/discounts/{id} | Delete an unused Dodo discount code (instance owner)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**listAdminDiscounts**](doc/AdminDiscountsApi.md#listadmindiscounts) | **GET** /v1/admin/discounts | Every Dodo discount code and the active plans (instance owner)
@@ -638,11 +646,16 @@ Class | Method | HTTP request | Description
 [*ReplaysApi*](doc/ReplaysApi.md) | [**listReplays**](doc/ReplaysApi.md#listreplays) | **GET** /v1/replays | A bot&#39;s saved replays
 [*ReplaysApi*](doc/ReplaysApi.md) | [**replayFromTeach**](doc/ReplaysApi.md#replayfromteach) | **POST** /v1/teach/{id}/replay | Save a teach recording as a replay
 [*ReplaysApi*](doc/ReplaysApi.md) | [**runReplay**](doc/ReplaysApi.md#runreplay) | **POST** /v1/replays/{id}/run | Run a replay without the model; the bot takes over if a step fails
+[*RoutinesApi*](doc/RoutinesApi.md) | [**claimRoutineWebhookSecret**](doc/RoutinesApi.md#claimroutinewebhooksecret) | **POST** /v1/routines/{id}/claim-webhook-secret | Reveal a bot-created webhook routine&#39;s signing secret once (creator-only, 15-min TTL)
 [*RoutinesApi*](doc/RoutinesApi.md) | [**createRoutine**](doc/RoutinesApi.md#createroutine) | **POST** /v1/routines | Schedule a routine (cron in a timezone) or create a GitHub/custom webhook trigger
 [*RoutinesApi*](doc/RoutinesApi.md) | [**deleteRoutine**](doc/RoutinesApi.md#deleteroutine) | **DELETE** /v1/routines/{id} | Delete a routine (its past runs and conversation are kept)
+[*RoutinesApi*](doc/RoutinesApi.md) | [**listAppTriggers**](doc/RoutinesApi.md#listapptriggers) | **GET** /v1/apps/triggers | List available app_event triggers for connected Composio apps in a workspace (optionally scoped to a bot)
+[*RoutinesApi*](doc/RoutinesApi.md) | [**listRoutineDeliveries**](doc/RoutinesApi.md#listroutinedeliveries) | **GET** /v1/routines/{id}/deliveries | Recent event deliveries for an event-triggered routine (matched, filtered, skipped, errors)
 [*RoutinesApi*](doc/RoutinesApi.md) | [**listRoutineIdeas**](doc/RoutinesApi.md#listroutineideas) | **GET** /v1/routine-ideas | Routine ideas from the gallery, to fill in a new routine
 [*RoutinesApi*](doc/RoutinesApi.md) | [**listRoutines**](doc/RoutinesApi.md#listroutines) | **GET** /v1/bots/{id}/routines | 
+[*RoutinesApi*](doc/RoutinesApi.md) | [**rotateRoutineWebhookSecret**](doc/RoutinesApi.md#rotateroutinewebhooksecret) | **POST** /v1/routines/{id}/rotate-webhook-secret | Rotate a webhook or GitHub routine&#39;s signing secret (returned once)
 [*RoutinesApi*](doc/RoutinesApi.md) | [**runRoutine**](doc/RoutinesApi.md#runroutine) | **POST** /v1/routines/{id}/run | Run a routine now
+[*RoutinesApi*](doc/RoutinesApi.md) | [**testRoutineTrigger**](doc/RoutinesApi.md#testroutinetrigger) | **POST** /v1/routines/{id}/test-trigger | Test an event routine&#39;s filters and semantic gate (dry-run by default) or fire a live test run
 [*RoutinesApi*](doc/RoutinesApi.md) | [**updateRoutine**](doc/RoutinesApi.md#updateroutine) | **PATCH** /v1/routines/{id} | 
 [*RunsApi*](doc/RunsApi.md) | [**cancelRun**](doc/RunsApi.md#cancelrun) | **POST** /v1/runs/{id}/cancel | Cancel a run and its subruns
 [*RunsApi*](doc/RunsApi.md) | [**getRun**](doc/RunsApi.md#getrun) | **GET** /v1/runs/{id} | 
@@ -768,8 +781,9 @@ Class | Method | HTTP request | Description
 [*WatchersApi*](doc/WatchersApi.md) | [**deleteWatcher**](doc/WatchersApi.md#deletewatcher) | **DELETE** /v1/watchers/{id} | 
 [*WatchersApi*](doc/WatchersApi.md) | [**listWatchers**](doc/WatchersApi.md#listwatchers) | **GET** /v1/watchers | 
 [*WatchersApi*](doc/WatchersApi.md) | [**updateWatcher**](doc/WatchersApi.md#updatewatcher) | **PATCH** /v1/watchers/{id} | Pause or resume a watcher
-[*WebhooksApi*](doc/WebhooksApi.md) | [**customWebhook**](doc/WebhooksApi.md#customwebhook) | **POST** /hooks/custom/{routine_id} | Custom webhook for a routine (X-Casama-Signature: sha256&#x3D;HMAC-SHA256 of the body)
+[*WebhooksApi*](doc/WebhooksApi.md) | [**customWebhook**](doc/WebhooksApi.md#customwebhook) | **POST** /hooks/custom/{routine_id} | Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer)
 [*WebhooksApi*](doc/WebhooksApi.md) | [**githubWebhook**](doc/WebhooksApi.md#githubwebhook) | **POST** /hooks/github/{routine_id} | GitHub webhook for a routine (X-Hub-Signature-256)
+[*WebhooksApi*](doc/WebhooksApi.md) | [**routineWebhook**](doc/WebhooksApi.md#routinewebhook) | **POST** /hooks/routine/{routine_id} | Webhook for a routine (Standard Webhooks, GitHub, Linear, Sentry, Stripe, X-Casama-Signature, or Bearer)
 [*WidgetsApi*](doc/WidgetsApi.md) | [**createWidgetKey**](doc/WidgetsApi.md#createwidgetkey) | **POST** /v1/widget-keys | A key this device&#39;s widgets fetch the glance with, shown once. It reads the glance and creation covers and nothing else
 [*WidgetsApi*](doc/WidgetsApi.md) | [**deleteCanvas**](doc/WidgetsApi.md#deletecanvas) | **DELETE** /v1/canvases/{id} | Clear a canvas (also Not now on a bot&#39;s first preview)
 [*WidgetsApi*](doc/WidgetsApi.md) | [**deleteWidgetKey**](doc/WidgetsApi.md#deletewidgetkey) | **DELETE** /v1/widget-keys/{id} | Forget a widget key (sign-out): its widgets stop fetching
@@ -819,8 +833,13 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [AboutYou](doc/AboutYou.md)
+ - [AbuseCluster](doc/AbuseCluster.md)
+ - [AbuseClusterActionRequest](doc/AbuseClusterActionRequest.md)
+ - [AbuseClusterList](doc/AbuseClusterList.md)
  - [AbuseEvent](doc/AbuseEvent.md)
  - [AbuseEventList](doc/AbuseEventList.md)
+ - [AbuseOverride](doc/AbuseOverride.md)
+ - [AbuseOverrideList](doc/AbuseOverrideList.md)
  - [AcceptBotLinkRequest](doc/AcceptBotLinkRequest.md)
  - [AcceptSkillProposalRequest](doc/AcceptSkillProposalRequest.md)
  - [AcceptSuggestionRequest](doc/AcceptSuggestionRequest.md)
@@ -941,11 +960,13 @@ Class | Method | HTTP request | Description
  - [Announcement](doc/Announcement.md)
  - [AnswerBrowserChoiceRequest](doc/AnswerBrowserChoiceRequest.md)
  - [AnswerMcpQuestionBody](doc/AnswerMcpQuestionBody.md)
+ - [AntiAbuseSettings](doc/AntiAbuseSettings.md)
  - [AppBrowserNumbers](doc/AppBrowserNumbers.md)
  - [AppBrowserSettings](doc/AppBrowserSettings.md)
  - [AppBrowserSettingsReasons](doc/AppBrowserSettingsReasons.md)
  - [AppBrowserState](doc/AppBrowserState.md)
  - [AppCatalog](doc/AppCatalog.md)
+ - [AppEventTriggerConfig](doc/AppEventTriggerConfig.md)
  - [AppMentionRef](doc/AppMentionRef.md)
  - [AppleSignInTokenRequest](doc/AppleSignInTokenRequest.md)
  - [AppleSignInTokenResult](doc/AppleSignInTokenResult.md)
@@ -969,6 +990,10 @@ Class | Method | HTTP request | Description
  - [AttributionPlatform](doc/AttributionPlatform.md)
  - [AttributionStatus](doc/AttributionStatus.md)
  - [Autonomy](doc/Autonomy.md)
+ - [AvailableAppTrigger](doc/AvailableAppTrigger.md)
+ - [AvailableAppTriggerAccountsInner](doc/AvailableAppTriggerAccountsInner.md)
+ - [AvailableAppTriggerConfigFieldsInner](doc/AvailableAppTriggerConfigFieldsInner.md)
+ - [AvailableAppTriggerList](doc/AvailableAppTriggerList.md)
  - [BillingSettings](doc/BillingSettings.md)
  - [BillingSource](doc/BillingSource.md)
  - [BillingSummary](doc/BillingSummary.md)
@@ -1119,6 +1144,7 @@ Class | Method | HTTP request | Description
  - [ComputerHistoryEntry](doc/ComputerHistoryEntry.md)
  - [ComputerInUseBy](doc/ComputerInUseBy.md)
  - [ComputerList](doc/ComputerList.md)
+ - [ComputerMeter](doc/ComputerMeter.md)
  - [ComputerOperation](doc/ComputerOperation.md)
  - [ComputerProcess](doc/ComputerProcess.md)
  - [ComputerProcessList](doc/ComputerProcessList.md)
@@ -1149,6 +1175,7 @@ Class | Method | HTTP request | Description
  - [CostGroup](doc/CostGroup.md)
  - [CostRowBilling](doc/CostRowBilling.md)
  - [CostSource](doc/CostSource.md)
+ - [CreateAbuseOverrideRequest](doc/CreateAbuseOverrideRequest.md)
  - [CreateActionRuleRequest](doc/CreateActionRuleRequest.md)
  - [CreateAdminDiscountRequest](doc/CreateAdminDiscountRequest.md)
  - [CreateAdminPartnerCodeRequest](doc/CreateAdminPartnerCodeRequest.md)
@@ -1299,6 +1326,7 @@ Class | Method | HTTP request | Description
  - [EmailPreferences](doc/EmailPreferences.md)
  - [EncryptionStatus](doc/EncryptionStatus.md)
  - [EndedRuleBundle](doc/EndedRuleBundle.md)
+ - [EventMatchRule](doc/EventMatchRule.md)
  - [ExportPackRequest](doc/ExportPackRequest.md)
  - [ExportPackRequestLook](doc/ExportPackRequestLook.md)
  - [FareWatch](doc/FareWatch.md)
@@ -1390,6 +1418,7 @@ Class | Method | HTTP request | Description
  - [GlanceTasks](doc/GlanceTasks.md)
  - [GlanceTasksCounts](doc/GlanceTasksCounts.md)
  - [GrantCompRequest](doc/GrantCompRequest.md)
+ - [GrantOrgFreeCredits200Response](doc/GrantOrgFreeCredits200Response.md)
  - [GroupChatList](doc/GroupChatList.md)
  - [Health](doc/Health.md)
  - [HealthPool](doc/HealthPool.md)
@@ -1741,7 +1770,11 @@ Class | Method | HTTP request | Description
  - [RevokedLinkKey](doc/RevokedLinkKey.md)
  - [RevokedMcpConnection](doc/RevokedMcpConnection.md)
  - [Risk](doc/Risk.md)
+ - [RotateWebhookSecretResponse](doc/RotateWebhookSecretResponse.md)
  - [Routine](doc/Routine.md)
+ - [RoutineDelivery](doc/RoutineDelivery.md)
+ - [RoutineDeliveryList](doc/RoutineDeliveryList.md)
+ - [RoutineDeliveryStatus](doc/RoutineDeliveryStatus.md)
  - [RoutineIdea](doc/RoutineIdea.md)
  - [RoutineIdeaList](doc/RoutineIdeaList.md)
  - [RoutineList](doc/RoutineList.md)
@@ -1895,6 +1928,7 @@ Class | Method | HTTP request | Description
  - [StoppedProcess](doc/StoppedProcess.md)
  - [StorageCategory](doc/StorageCategory.md)
  - [StoreSubscriptionNotice](doc/StoreSubscriptionNotice.md)
+ - [StreamMeter](doc/StreamMeter.md)
  - [StreamMode](doc/StreamMode.md)
  - [StreamSession](doc/StreamSession.md)
  - [StreamSessionRequest](doc/StreamSessionRequest.md)
@@ -1960,6 +1994,8 @@ Class | Method | HTTP request | Description
  - [TemplateSeason](doc/TemplateSeason.md)
  - [TestCredentialRequest](doc/TestCredentialRequest.md)
  - [TestOwnCodingAgentRequest](doc/TestOwnCodingAgentRequest.md)
+ - [TestRoutineTriggerRequest](doc/TestRoutineTriggerRequest.md)
+ - [TestRoutineTriggerResponse](doc/TestRoutineTriggerResponse.md)
  - [TestimonialAsk](doc/TestimonialAsk.md)
  - [TestimonialPlace](doc/TestimonialPlace.md)
  - [TestimonialSource](doc/TestimonialSource.md)
@@ -1983,6 +2019,7 @@ Class | Method | HTTP request | Description
  - [UiShownEvent](doc/UiShownEvent.md)
  - [UiShownEventPayload](doc/UiShownEventPayload.md)
  - [UpdateAboutYouRequest](doc/UpdateAboutYouRequest.md)
+ - [UpdateAdminAbuseSettingsRequest](doc/UpdateAdminAbuseSettingsRequest.md)
  - [UpdateAdminDiscountRequest](doc/UpdateAdminDiscountRequest.md)
  - [UpdateAdminPartnerCodeRequest](doc/UpdateAdminPartnerCodeRequest.md)
  - [UpdateAdminPartnerCommissionRequest](doc/UpdateAdminPartnerCommissionRequest.md)
@@ -2104,6 +2141,8 @@ Class | Method | HTTP request | Description
  - [WatchSurface](doc/WatchSurface.md)
  - [Watcher](doc/Watcher.md)
  - [WatcherList](doc/WatcherList.md)
+ - [WebhookProvider](doc/WebhookProvider.md)
+ - [WebhookTriggerConfig](doc/WebhookTriggerConfig.md)
  - [WelcomeChat](doc/WelcomeChat.md)
  - [WidgetKey](doc/WidgetKey.md)
  - [WidgetKeyCreate](doc/WidgetKeyCreate.md)

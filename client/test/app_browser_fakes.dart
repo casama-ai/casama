@@ -215,6 +215,14 @@ class FakeAppBrowserChannel implements AppBrowserChannel {
 
   final List<Map<String, Object?>> configs = [];
 
+  final List<({String query, bool backwards})> findCalls = [];
+
+  @override
+  Future<bool> findInPage(String query, {bool backwards = false}) async {
+    findCalls.add((query: query, backwards: backwards));
+    return query.isNotEmpty;
+  }
+
   @override
   Future<void> setConfig(Map<String, Object?> config) async =>
       configs.add(Map<String, Object?>.from(config));
