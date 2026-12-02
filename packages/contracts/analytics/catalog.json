@@ -3360,6 +3360,45 @@
       "funnels": []
     },
     {
+      "name": "support_chat_started",
+      "by": ["client"],
+      "description": "Someone started a Casama Help AI chat from Help & support or a billing link.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["input", "starter", "billing_link"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "support_contact_opened",
+      "by": ["client"],
+      "description": "Someone opened the human Contact support form, either after chatting with Casama Help or via the no-assistant fallback.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["handoff", "chat_header", "error", "fallback"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "support_ticket_sent",
+      "by": ["client"],
+      "description": "Someone submitted a support ticket to the support team. Topic and whether it came from an AI handoff only, never the text.",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "values": ["billing", "broken", "account", "question", "other"]
+        },
+        "from_handoff": {
+          "type": "boolean"
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "feedback_sent",
       "by": ["client"],
       "description": "Someone sent feedback from Help & support (D-536). The kind only, never the text.",

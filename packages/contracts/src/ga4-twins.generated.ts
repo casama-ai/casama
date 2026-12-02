@@ -382,6 +382,16 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "place_id",
     "from"
   ],
+  "support_chat_started": [
+    "source"
+  ],
+  "support_contact_opened": [
+    "source"
+  ],
+  "support_ticket_sent": [
+    "topic",
+    "from_handoff"
+  ],
   "feedback_sent": [
     "kind"
   ],

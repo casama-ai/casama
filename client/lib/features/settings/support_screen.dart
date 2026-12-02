@@ -226,6 +226,10 @@ class _ContactSupportSheetState extends ConsumerState<ContactSupportSheet> {
       if (!mounted) return;
       setState(() => _busy = false);
       if (sent == null) return;
+      Analytics.log('support_ticket_sent', {
+        'topic': topic.value,
+        'from_handoff': widget.message?.isNotEmpty == true,
+      });
       // This sheet's context dies with it, so the next one opens from the navigator's (and reads
       // its colors from its own); using ours crashed the app after a message was sent.
       final navigator = Navigator.of(context);
@@ -700,7 +704,11 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
     _toBottom();
   }
 
-  void _contactPerson({SupportChatReplyHandoff? handoff}) {
+  void _contactPerson({
+    SupportChatReplyHandoff? handoff,
+    String source = 'chat_header',
+  }) {
+    Analytics.log('support_contact_opened', {'source': source});
     final chat = ref.read(helpChatProvider);
     final h = handoff ?? chat.handoff;
     showContactSupport(
@@ -722,7 +730,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
       appBar: ShellHeader(
         title: l10n.casamaHelp,
         actions: [
-          if (started)
+          if (started) ...[
             HeaderIconButton(
               key: const Key('supportNewChat'),
               icon: LucideIcons.squarePen,
@@ -731,12 +739,13 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
                   ? null
                   : () => ref.read(helpChatProvider.notifier).reset(),
             ),
-          HeaderIconButton(
-            key: const Key('supportChatEmail'),
-            icon: LucideIcons.mail,
-            tooltip: l10n.contactSupport,
-            onPressed: () => _contactPerson(),
-          ),
+            HeaderIconButton(
+              key: const Key('supportChatEmail'),
+              icon: LucideIcons.mail,
+              tooltip: l10n.contactSupport,
+              onPressed: () => _contactPerson(source: 'chat_header'),
+            ),
+          ],
         ],
       ),
       body: Column(
@@ -766,7 +775,10 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
                     for (final line in chat.lines)
                       _HelpBubble(
                         line: line,
-                        onContact: () => _contactPerson(handoff: line.handoff),
+                        onContact: () => _contactPerson(
+                          handoff: line.handoff,
+                          source: line.error ? 'error' : 'handoff',
+                        ),
                       ),
                     if (chat.waiting) const _HelpTyping(),
                   ],
@@ -1181,8 +1193,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
     if (mounted) showMessage(context, context.l10n.copied);
   }
 
-  void _openChat([String? q]) {
+  void _openChat([String? q, String source = 'input']) {
     final text = q?.trim() ?? '';
+    Analytics.log('support_chat_started', {'source': source});
     _question.clear();
     context.pushOnce(
       text.isEmpty
@@ -1288,7 +1301,7 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
                       ActionChip(
                         label: Text(s),
                         visualDensity: VisualDensity.compact,
-                        onPressed: () => _openChat(s),
+                        onPressed: () => _openChat(s, 'starter'),
                       ),
                   ],
                 ),
@@ -1303,19 +1316,30 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
             icon: LucideIcons.server,
             color: context.appColors.warning,
           ),
-        SectionHeader(title: l10n.supportTalkToPerson),
+        SectionHeader(
+          title: assistant ? l10n.cardMore : l10n.supportTalkToPerson,
+        ),
         GroupedCard(
           children: [
-            GroupedTile(
-              key: const Key('supportContact'),
-              icon: LucideIcons.mail,
-              title: l10n.contactSupport,
-              subtitle: l10n.contactSupportRow(config?.email ?? kSupportEmail),
-              onTap: () => showContactSupport(
-                context,
-                transcript: ref.read(helpChatProvider).transcript,
+            // When Casama Help is on, people go through the AI assistant first and reach a person
+            // via handoff (or the chat header after asking). Keep direct contact as the fallback
+            // when the assistant is unavailable.
+            if (!assistant)
+              GroupedTile(
+                key: const Key('supportContact'),
+                icon: LucideIcons.mail,
+                title: l10n.contactSupport,
+                subtitle: l10n.contactSupportRow(config?.email ?? kSupportEmail),
+                onTap: () {
+                  Analytics.log('support_contact_opened', {
+                    'source': 'fallback',
+                  });
+                  showContactSupport(
+                    context,
+                    transcript: ref.read(helpChatProvider).transcript,
+                  );
+                },
               ),
-            ),
             // Older servers don't take feedback (D-536).
             if (config?.feedback == true)
               GroupedTile(
@@ -1436,11 +1460,17 @@ class PurchaseHelpLink extends ConsumerWidget {
           key: const Key('purchaseHelp'),
           icon: const Icon(LucideIcons.lifeBuoy, size: 18),
           label: Text(l10n.purchaseHelp),
-          onPressed: () => assistant
-              ? context.pushOnce(
-                  '/settings/support/chat?q=${Uri.encodeQueryComponent(l10n.supportStarterPurchase)}',
-                )
-              : showContactSupport(context, topic: SupportTopic.billing),
+          onPressed: () {
+            if (assistant) {
+              Analytics.log('support_chat_started', {'source': 'billing_link'});
+              context.pushOnce(
+                '/settings/support/chat?q=${Uri.encodeQueryComponent(l10n.supportStarterPurchase)}',
+              );
+            } else {
+              Analytics.log('support_contact_opened', {'source': 'fallback'});
+              showContactSupport(context, topic: SupportTopic.billing);
+            }
+          },
         ),
       ),
     );

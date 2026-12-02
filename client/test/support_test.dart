@@ -52,10 +52,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('supportAssistantCard')), findsOneWidget);
-      expect(
-        find.text('Write to our team at support@casama.ai'),
-        findsOneWidget,
-      );
+      // When Casama Help is on, people go through the AI first instead of bypassing to email.
+      expect(find.byKey(const Key('supportContact')), findsNothing);
 
       await tester.tap(find.byKey(const Key('supportDocs')));
       await tester.pumpAndSettle();
@@ -198,8 +196,11 @@ void main() {
       );
       await tester.pumpWidget(_app(backend, const SupportChatScreen()));
       await tester.pumpAndSettle();
+      // Header email button appears only after chatting with Casama Help.
+      expect(find.byKey(const Key('supportChatEmail')), findsNothing);
       await tester.tap(find.byKey(const Key('supportStarter-0')));
       await tester.pumpAndSettle();
+      expect(find.byKey(const Key('supportChatEmail')), findsOneWidget);
 
       final asked = backend.supportAsked.single;
       expect(asked.messages.single.content, "My purchase didn't go through");
