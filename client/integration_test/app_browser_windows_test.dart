@@ -130,6 +130,9 @@ class _Events implements AppBrowserNativeEvents {
 
   @override
   void pageWindowClosed() => log.add('pageWindowClosed');
+
+  @override
+  void fileChooserState({required bool open}) => log.add('fileChooserState $open');
 }
 
 void main() {
