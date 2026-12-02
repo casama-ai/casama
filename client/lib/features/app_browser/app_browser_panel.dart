@@ -183,7 +183,6 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
   late final AppBrowserInPanel _shown;
   final _address = TextEditingController();
   final _addressFocus = FocusNode();
-  bool _addressOpen = false;
 
   @override
   void initState() {
@@ -257,10 +256,22 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
       }
     });
 
-    final held = s.phase == AppBrowserPhase.tookOver ||
-        s.phase == AppBrowserPhase.yourTurn;
-    final showNavBar =
-        held || _addressOpen || (!s.botActive && (s.url == null || s.url == 'about:blank'));
+    // Mirror AppBrowserScreen: if the run's chat is not in front (e.g. switched chats on desktop),
+    // its overlay isn't watching `running`, so listen to the run's bot here and end the working
+    // state (stopping shimmer, cursor drift, and glow) as soon as the run finishes.
+    final run = s.run;
+    if (run != null && run.botId.isNotEmpty && run.conversationId != null) {
+      ref.listen(
+        chatControllerProvider(run.botId).select(
+          (c) => c.conversationId == run.conversationId && c.running,
+        ),
+        (was, now) {
+          if ((was ?? false) && !now) {
+            Future.microtask(() => controller.runOver(run.conversationId));
+          }
+        },
+      );
+    }
 
     return Column(
       children: [
@@ -278,7 +289,7 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
               AppBrowserStatusBadge(session: s),
               IconButton(
                 key: const Key('appBrowserPanelMore'),
-                tooltip: 'Browser options',
+                tooltip: l10n.appBrowserOptions,
                 icon: const Icon(LucideIcons.ellipsis, size: 18),
                 onPressed: () =>
                     showAppBrowserQuickMenu(context, ref, s, controller),
@@ -318,22 +329,21 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
           height: 2,
           child: s.loading ? const LinearProgressIndicator(minHeight: 2) : null,
         ),
-        if (showNavBar)
-          LiveBrowserToolbar(
-            key: const Key('appBrowserPanelNavBar'),
-            backKey: const Key('appBrowserBack'),
-            forwardKey: const Key('appBrowserForward'),
-            reloadKey: const Key('appBrowserReload'),
-            addressKey: const Key('appBrowserAddress'),
-            onBack: s.canGoBack ? controller.back : null,
-            onForward: s.canGoForward ? controller.forward : null,
-            onReload: s.url == null ? null : controller.reload,
-            onStopLoading: controller.stopLoading,
-            loading: s.loading,
-            addressController: _address,
-            addressFocus: _addressFocus,
-            onAddressSubmitted: _go,
-          ),
+        LiveBrowserToolbar(
+          key: const Key('appBrowserPanelNavBar'),
+          backKey: const Key('appBrowserBack'),
+          forwardKey: const Key('appBrowserForward'),
+          reloadKey: const Key('appBrowserReload'),
+          addressKey: const Key('appBrowserAddress'),
+          onBack: s.canGoBack ? controller.back : null,
+          onForward: s.canGoForward ? controller.forward : null,
+          onReload: s.url == null ? null : controller.reload,
+          onStopLoading: controller.stopLoading,
+          loading: s.loading,
+          addressController: _address,
+          addressFocus: _addressFocus,
+          onAddressSubmitted: _go,
+        ),
         Divider(height: 1, thickness: 1, color: context.appColors.hairline),
         // A strip beside the page for the panel's resize handle: on a Mac the page's native view
         // takes every click over it, so a handle drawn over the page can't be grabbed.
@@ -385,17 +395,6 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
           controller: controller,
           compact: true,
           embedded: true,
-          addressOpen: _addressOpen,
-          onToggleAddress: () {
-            final next = !_addressOpen;
-            setState(() => _addressOpen = next);
-            Analytics.log('live_control_action', {
-              'surface': 'app_browser',
-              'placement': 'panel',
-              'action': 'nav_bar',
-            });
-            if (next) Future.microtask(_addressFocus.requestFocus);
-          },
           onToggleDesktop: () => unawaited(_toggleDesktop(s)),
           desktopModeOn: desktopOn,
           onAllowSite: _allowSite,

@@ -14,6 +14,7 @@ import 'core/local_cache.dart';
 import 'core/ads_attribution.dart';
 import 'core/tracking_permission.dart';
 import 'core/ai_consent_device.dart';
+import 'core/client_tuning.dart';
 import 'core/config.dart';
 import 'core/desktop_window.dart';
 import 'core/inline_replies.dart';
@@ -138,7 +139,7 @@ Future<Appearance?> _savedLookWithFonts() async {
 /// Replaces the saved server settings with the server's; offline, the saved ones stay.
 Future<void> _refreshServerConfig(String apiUrl, CasamaClient api, SupabaseBackend backend, PublicConfig saved, VoidCallback? onServerMoved) async {
   try {
-    final fresh = (await api.system.getConfig()).data;
+    final fresh = (await api.system.getConfig(headers: await clientTargetHeaders())).data;
     if (fresh == null) return;
     await ServerConfigCache.write(apiUrl, fresh);
     backend.config = fresh;

@@ -6,6 +6,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
+import 'client_tuning.dart';
 import 'distribution.dart';
 import 'remote_config.dart';
 
@@ -85,9 +86,9 @@ class ReviewRules {
       }
       return ReviewRules(
         name: 'eager_android',
-        minDays: 2,
+        minDays: ClientTuning.hasRemote ? ClientTuning.reviewMinDays : 2,
         minAgeDays: 1,
-        gapDays: 30,
+        gapDays: ClientTuning.hasRemote ? ClientTuning.reviewGapDays : 30,
         milestones: _androidMilestone,
         onboarding: onboarding,
       );
@@ -95,14 +96,23 @@ class ReviewRules {
     if (apple) {
       return ReviewRules(
         name: 'apple',
-        minDays: 3,
+        minDays: ClientTuning.hasRemote ? ClientTuning.reviewMinDays : 3,
         minAgeDays: 3,
-        gapDays: 90,
+        gapDays: ClientTuning.hasRemote ? ClientTuning.reviewGapDays : 90,
         milestones: _defaultMilestone,
         onboarding: flags['review_prompt_onboarding_ios'] == true,
       );
     }
-    return defaults;
+    return ClientTuning.hasRemote
+        ? ReviewRules(
+            name: defaults.name,
+            minDays: ClientTuning.reviewMinDays,
+            minAgeDays: defaults.minAgeDays,
+            gapDays: ClientTuning.reviewGapDays,
+            milestones: defaults.milestones,
+            onboarding: defaults.onboarding,
+          )
+        : defaults;
   }
 }
 

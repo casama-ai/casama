@@ -1,0 +1,153 @@
+import 'package:casama/features/admin/admin_screen.dart';
+import 'package:casama/features/admin/health_tab.dart';
+import 'package:casama/features/admin/promotions_tab.dart';
+import 'package:casama/features/admin/trust_safety_tab.dart';
+import 'package:casama/features/admin/user_detail_view.dart';
+import 'package:casama/features/admin/workspace_detail_view.dart';
+import 'package:casama/features/owner_live/owner_live_journey.dart';
+import 'package:casama/features/owner_live/owner_live_models.dart';
+import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'admin_test_helpers.dart';
+import 'app_test.dart' show harness, setSize;
+import 'fake_backend.dart';
+
+void main() {
+  testWidgets('AdminUserDetailView displays spend, messages, workspaces and actions', (tester) async {
+    await setSize(tester, const Size(900, 1200));
+    final backend = FakeBackend();
+    final users = await backend.adminUsers();
+    final uid = users.first.id;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Scaffold(body: AdminUserDetailView(userId: uid, onClose: () {})),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('adminUserDetail-$uid')), findsOneWidget);
+    expect(find.text('30d Spend'), findsOneWidget);
+    expect(find.text('Messages'), findsOneWidget);
+    expect(find.text('Usage & Spend'), findsOneWidget);
+  });
+
+  testWidgets('AdminWorkspaceDetailView displays members and usage', (tester) async {
+    await setSize(tester, const Size(900, 1200));
+    final backend = FakeBackend();
+    final orgs = await backend.adminOrgs();
+    final oid = orgs.first.id;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Scaffold(body: AdminWorkspaceDetailView(orgId: oid, onClose: () {})),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('adminOrgDetail-$oid')), findsOneWidget);
+    expect(find.text('Usage & Spend'), findsOneWidget);
+  });
+
+  testWidgets('AdminScreen deep-links straight to user detail via ?tab=users&user=<id>', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = FakeBackend();
+    final uid = (await backend.adminUsers()).first.id;
+    await tester.pumpWidget(
+      harness(backend, AdminScreen(tab: 'users', user: uid)),
+    );
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    expect(find.byKey(const Key('adminInspectorPanel')), findsOneWidget);
+    expect(find.byKey(Key('adminUserDetail-$uid')), findsOneWidget);
+  });
+
+  testWidgets('AdminScreen omnibox finds users and opens detail panel', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = FakeBackend();
+    final u = (await backend.adminUsers()).first;
+    final query = (u.email ?? u.id).substring(0, 4);
+    await tester.pumpWidget(harness(backend, const AdminScreen()));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    await tester.enterText(find.byKey(const Key('adminConsoleSearch')), query);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    final hit = find.byKey(Key('adminEntityFind-user-${u.id}'));
+    expect(hit, findsOneWidget);
+    await tester.tap(hit);
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('adminUserDetail-${u.id}')), findsOneWidget);
+  });
+
+  testWidgets('TrustSafetyTab switches between Reports, Abuse, and Rules & Overrides', (tester) async {
+    await setSize(tester, const Size(1000, 900));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const Scaffold(body: TrustSafetyTab())));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('trustSafetySubTabs')), findsOneWidget);
+    await tester.tap(find.text('Rules & Overrides'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('adminAbuseSettingsCard')), findsOneWidget);
+    expect(find.byKey(const Key('addAbuseOverrideBtn')), findsOneWidget);
+  });
+
+  testWidgets('PromotionsTab switches between Discounts, Free plans, and Resets', (tester) async {
+    await setSize(tester, const Size(1000, 900));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const Scaffold(body: PromotionsTab())));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('promotionsSubTabs')), findsOneWidget);
+  });
+
+  testWidgets('HealthTab shows Failed Runs sub-tab', (tester) async {
+    await setSize(tester, const Size(1000, 900));
+    final backend = FakeBackend()
+      ..fakeFailedRuns = [
+        AdminFailedRun(
+          id: '11111111-1111-4111-8111-111111111111',
+          createdAt: DateTime.now().toUtc(),
+          orgId: '00000000-0000-4000-8000-000000000001',
+          orgName: 'Test Org',
+          userId: null,
+          userEmail: null,
+          botId: null,
+          botName: 'Helper',
+          trigger: 'chat',
+          model: 'openai/gpt-4o',
+          errorCode: 'upstream_timeout',
+          errorMessage: 'Provider timed out',
+        ),
+      ];
+    await tester.pumpWidget(harness(backend, const Scaffold(body: HealthTab(initialSubTab: 'failures'))));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('adminFailedRunsList')), findsOneWidget);
+    expect(find.text('upstream_timeout'), findsOneWidget);
+  });
+
+  testWidgets('LiveJourneySheet displays enriched usage stats and Full profile button', (tester) async {
+    await setSize(tester, const Size(500, 900));
+    final backend = FakeBackend();
+    backend.liveJourneys['j-1'] = LiveJourneyDetail(
+        journey: const LiveJourney(id: 'j-1'),
+        events: const [],
+        person: LiveJourneyPerson(
+          userId: 'u-123',
+          email: 'alice@example.com',
+          name: 'Alice',
+          messages: 15,
+          bots: 2,
+          cost30dUsd: 3.45,
+          activeDays30d: 6,
+          topModel: 'anthropic/claude-sonnet',
+        ),
+      );
+    await tester.pumpWidget(
+      harness(backend, const Scaffold(body: LiveJourneySheet(journeyId: 'j-1'))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('\$3.45'), findsOneWidget);
+    expect(find.text('anthropic/claude-sonnet'), findsOneWidget);
+    expect(find.text('Full profile & usage'), findsOneWidget);
+  });
+}

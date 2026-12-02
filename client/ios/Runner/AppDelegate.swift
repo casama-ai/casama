@@ -1795,6 +1795,14 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
   }
 
+  func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+    channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
+  }
+
+  func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+    channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
+  }
+
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
     channel?.invokeMethod("gone", arguments: ["reason": "killed"])
   }

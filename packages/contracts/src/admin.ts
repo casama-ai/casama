@@ -40,6 +40,31 @@ export const AdminAttention = z
       description: "Domain orders that need the owner: approval, a retry, or a stuck refund",
     }),
     failed_runs_24h: z.number().int().openapi({ description: "As in the admin overview" }),
+    new_feedback: z
+      .number()
+      .int()
+      .optional()
+      .openapi({ description: "Unread in-app feedback items" }),
+    draft_testimonials: z
+      .number()
+      .int()
+      .optional()
+      .openapi({ description: "Testimonial drafts awaiting owner review" }),
+    applied_partners: z
+      .number()
+      .int()
+      .optional()
+      .openapi({ description: "Creator partner applications awaiting review" }),
+    auto_paused_mail: z
+      .number()
+      .int()
+      .optional()
+      .openapi({ description: "Hosted bot mail addresses automatically paused for health" }),
+    pending_agent_requests: z
+      .number()
+      .int()
+      .optional()
+      .openapi({ description: "Pending admin agent approval requests" }),
   })
   .openapi("AdminAttention");
 
@@ -907,6 +932,64 @@ export const SnoozeCapacityAlarmRequest = z
   })
   .openapi("SnoozeCapacityAlarmRequest");
 
+/** A cloud computer provider's alarm (PROVIDER-MONITORING-PLAN): like CapacityAlarm, per provider. */
+export const ProviderAlarm = z
+  .object({
+    level: z.number().int().openapi({
+      description:
+        "0 = no alarm; 70, 80, 90 or 95 = percent of its fullest start quota or machines; 100 = refusing starts",
+    }),
+    started_at: z.string().nullable(),
+    last_push_at: z.string().nullable(),
+    snoozed_until: z.string().nullable(),
+    ended_at: z.string().nullable(),
+  })
+  .openapi("ProviderAlarm");
+
+/** A cloud computer provider (InstaBox): quota use, credit, refused starts and start times. */
+export const ProviderCapacity = z
+  .object({
+    provider: z.string(),
+    name: z.string(),
+    latest: z
+      .object({
+        at: z.string(),
+        tier: z.string().nullable(),
+        running: z.number().int().nullable(),
+        machines: z.number().int().nullable(),
+        machines_max: z.number().int().nullable(),
+        starts_hour_used: z.number().int().nullable(),
+        starts_hour_max: z.number().int().nullable(),
+        starts_day_used: z.number().int().nullable(),
+        starts_day_max: z.number().int().nullable(),
+        extra_starts_allowed: z.boolean().nullable(),
+        cost_usd: z.number().nullable(),
+        credit_remaining_usd: z.number().nullable(),
+      })
+      .nullable(),
+    alarm: ProviderAlarm,
+    refusals_24h: z.array(
+      z.object({ reason: z.string(), result: z.string(), count: z.number().int() }),
+    ),
+    refusals_7d: z.number().int(),
+    start_times_7d: z.array(
+      z.object({
+        provider: z.string(),
+        count: z.number().int(),
+        p50_ms: z.number().int(),
+        p90_ms: z.number().int(),
+      }),
+    ),
+    days: z.array(
+      z.object({
+        day: z.string(),
+        peak_hour_pct: z.number().int().nullable(),
+        peak_day_pct: z.number().int().nullable(),
+      }),
+    ),
+  })
+  .openapi("ProviderCapacity");
+
 /** How full the server is and when it runs out of room for computers (D-252). */
 export const ServerCapacity = z
   .object({
@@ -962,8 +1045,63 @@ export const ServerCapacity = z
       })
       .optional()
       .openapi({ description: "Wake timings, OOM kills, shell programs, and job-box stats (7d)" }),
+    providers: z.array(ProviderCapacity).optional().openapi({
+      description: "Cloud computer providers in use (InstaBox); missing on older servers",
+    }),
   })
   .openapi("ServerCapacity");
+
+/** One window of chat model speed on the server's model key (FAST-BOTS-PLAN Phase 1). */
+export const ModelSpeedWindow = z
+  .object({
+    calls: z.number().int(),
+    ttft_p50_ms: z.number().int().nullable().openapi({ description: "Median time to first token" }),
+    ttft_p90_ms: z.number().int().nullable(),
+    model_p50_ms: z
+      .number()
+      .int()
+      .nullable()
+      .openapi({ description: "Median whole model call, request to finish" }),
+    model_p90_ms: z.number().int().nullable(),
+    cache_hit_rate: z
+      .number()
+      .nullable()
+      .openapi({ description: "Cached share of the prompt tokens, 0-1; null without calls" }),
+  })
+  .openapi("ModelSpeedWindow");
+
+/**
+ * How fast chat replies start (FAST-BOTS-PLAN Phase 1): chat calls a person waited on, on the
+ * server's model key, by window and by the OpenRouter host that served them, and the hosts the
+ * provider guard is skipping now.
+ */
+export const ModelSpeed = z
+  .object({
+    slow_ms: z.number().int().openapi({ description: "The alarm line for the median first token" }),
+    hour: ModelSpeedWindow,
+    day: ModelSpeedWindow,
+    providers: z.array(
+      z.object({
+        provider: z.string().openapi({ description: "The host's name as OpenRouter gives it" }),
+        slug: z.string(),
+        calls_1h: z.number().int(),
+        ttft_p50_1h_ms: z.number().int().nullable(),
+        calls_1d: z.number().int(),
+        ttft_p50_1d_ms: z.number().int().nullable(),
+      }),
+    ),
+    ignored: z.array(
+      z.object({
+        provider: z.string().openapi({ description: "OpenRouter slug" }),
+        since: z.string(),
+        until: z.string(),
+        p50_ttft_ms: z.number().int(),
+        window_calls: z.number().int(),
+        strikes: z.number().int().openapi({ description: "Times skipped today (UTC)" }),
+      }),
+    ),
+  })
+  .openapi("ModelSpeed");
 
 /** A public link someone reported (D-281). */
 export const ReportedCreation = z
@@ -1027,3 +1165,257 @@ export const AdminModelAccess = z
     }),
   })
   .openapi("AdminModelAccess");
+
+// --- Admin Console v2: Unified User/Workspace detail, Omnibox search & Failed runs --------------
+
+export const AdminUsageSlice = z
+  .object({
+    key: z.string(),
+    cost_usd: z.number(),
+    calls: z.number().int(),
+  })
+  .openapi("AdminUsageSlice");
+
+export const AdminUserDailyActivity = z
+  .object({
+    date: z.string(),
+    messages: z.number().int(),
+    cost_usd: z.number(),
+  })
+  .openapi("AdminUserDailyActivity");
+
+export const AdminUserWorkspaceSummary = z
+  .object({
+    id: Uuid,
+    name: z.string(),
+    role: z.string(),
+    plan_code: z.string().nullable(),
+    plan_status: z.string().nullable(),
+    bots: z.number().int(),
+    members: z.number().int(),
+    cost_30d_usd: z.number(),
+    credit_balance_usd: z.number(),
+    monthly_cap_usd: z.number().nullable(),
+    suspended_at: ts.nullable(),
+    suspended_reason: z.string().nullable(),
+    free_credits_withheld: z.boolean(),
+  })
+  .openapi("AdminUserWorkspaceSummary");
+
+export const AdminUserCompSummary = z
+  .object({
+    id: Uuid,
+    org_id: Uuid,
+    plan_code: z.string(),
+    ends_at: ts,
+    ended_at: ts.nullable(),
+    note: z.string().nullable(),
+  })
+  .openapi("AdminUserCompSummary");
+
+export const AdminUserResetSummary = z
+  .object({
+    id: Uuid,
+    org_id: Uuid,
+    action: z.string(),
+    created_at: ts,
+    detail: z.string().nullable(),
+  })
+  .openapi("AdminUserResetSummary");
+
+export const AdminUserDeviceSummary = z
+  .object({
+    id: z.string(),
+    platform: z.string(),
+    app_version: z.string().nullable(),
+    last_seen_at: ts.nullable(),
+  })
+  .openapi("AdminUserDeviceSummary");
+
+export const AdminUserJourneyEvent = z
+  .object({
+    id: z.number().int(),
+    kind: z.string(),
+    title: z.string(),
+    body: z.string(),
+    created_at: ts,
+  })
+  .openapi("AdminUserJourneyEvent");
+
+export const AdminUserJourneySummary = z
+  .object({
+    id: z.string(),
+    source: z.string().nullable(),
+    medium: z.string().nullable(),
+    campaign: z.string().nullable(),
+    country: z.string().nullable(),
+    platform: z.string().nullable(),
+    distribution: z.string().nullable(),
+    app_version: z.string().nullable(),
+    steps: z.object({
+      click: z.boolean(),
+      open: z.boolean(),
+      signup: z.boolean(),
+      chat: z.boolean(),
+      paying: z.boolean(),
+    }),
+    events: z.array(AdminUserJourneyEvent),
+  })
+  .openapi("AdminUserJourneySummary");
+
+export const AdminUserTicketSummary = z
+  .object({
+    id: Uuid,
+    reference: z.string(),
+    subject: z.string(),
+    status: z.string(),
+    created_at: ts,
+  })
+  .openapi("AdminUserTicketSummary");
+
+export const AdminUserAbuseSummary = z
+  .object({
+    id: Uuid,
+    kind: z.string(),
+    action: z.string().nullable(),
+    created_at: ts,
+  })
+  .openapi("AdminUserAbuseSummary");
+
+/** Unified user profile for Admin Console v2 (metadata, usage, billing, journey — never chat text). */
+export const AdminUserDetail = z
+  .object({
+    user: AdminUser,
+    display_name: z.string().nullable(),
+    online: z
+      .object({
+        active: z.boolean(),
+        in_chat: z.boolean(),
+        platform: z.string().nullable(),
+        last_seen_at: ts.nullable(),
+      })
+      .nullable(),
+    usage: z.object({
+      cost_7d_usd: z.number(),
+      cost_30d_usd: z.number(),
+      cost_all_usd: z.number(),
+      charged_30d_usd: z.number(),
+      messages_total: z.number().int(),
+      messages_30d: z.number().int(),
+      runs_30d: z.number().int(),
+      failed_runs_30d: z.number().int(),
+      active_days_30d: z.number().int(),
+      by_kind_30d: z.array(AdminUsageSlice),
+      top_models_30d: z.array(AdminUsageSlice),
+      by_day_14d: z.array(AdminUserDailyActivity),
+    }),
+    workspaces: z.array(AdminUserWorkspaceSummary),
+    comps: z.array(AdminUserCompSummary),
+    recent_resets: z.array(AdminUserResetSummary),
+    devices: z.array(AdminUserDeviceSummary),
+    journey: AdminUserJourneySummary.nullable(),
+    tickets: z.array(AdminUserTicketSummary),
+    abuse_events: z.array(AdminUserAbuseSummary),
+  })
+  .openapi("AdminUserDetail");
+
+export const AdminOrgMemberSummary = z
+  .object({
+    user_id: Uuid,
+    email: z.string().nullable(),
+    display_name: z.string().nullable(),
+    role: z.string(),
+    last_active_at: ts.nullable(),
+  })
+  .openapi("AdminOrgMemberSummary");
+
+export const AdminOrgBotSummary = z
+  .object({
+    id: Uuid,
+    name: z.string(),
+    created_at: ts,
+  })
+  .openapi("AdminOrgBotSummary");
+
+export const AdminOrgDomainSummary = z
+  .object({
+    id: Uuid,
+    name: z.string(),
+    status: z.string(),
+    suspended: z.boolean(),
+  })
+  .openapi("AdminOrgDomainSummary");
+
+export const AdminOrgMailSummary = z
+  .object({
+    id: Uuid,
+    address: z.string(),
+    status: z.string(),
+    auto_paused: z.boolean(),
+  })
+  .openapi("AdminOrgMailSummary");
+
+/** Unified workspace profile for Admin Console v2. */
+export const AdminOrgDetail = z
+  .object({
+    org: AdminOrg,
+    plan_status: z.string().nullable(),
+    credit_balance_usd: z.number(),
+    free_credits_withheld: z.boolean(),
+    usage: z.object({
+      cost_7d_usd: z.number(),
+      cost_30d_usd: z.number(),
+      cost_all_usd: z.number(),
+      charged_30d_usd: z.number(),
+      runs_30d: z.number().int(),
+      failed_runs_30d: z.number().int(),
+      by_kind_30d: z.array(AdminUsageSlice),
+      top_models_30d: z.array(AdminUsageSlice),
+    }),
+    members: z.array(AdminOrgMemberSummary),
+    bots: z.array(AdminOrgBotSummary),
+    domains: z.array(AdminOrgDomainSummary),
+    mail_addresses: z.array(AdminOrgMailSummary),
+    comps: z.array(AdminUserCompSummary),
+    abuse_events: z.array(AdminUserAbuseSummary),
+  })
+  .openapi("AdminOrgDetail");
+
+export const AdminSearchHit = z
+  .object({
+    kind: z.enum(["user", "workspace", "domain", "ticket", "discount", "license"]),
+    id: z.string(),
+    title: z.string(),
+    subtitle: z.string().nullable(),
+    meta: z.string().nullable(),
+  })
+  .openapi("AdminSearchHit");
+
+export const AdminSearchResponse = z
+  .object({
+    items: z.array(AdminSearchHit),
+  })
+  .openapi("AdminSearchResponse");
+
+export const AdminFailedRun = z
+  .object({
+    id: Uuid,
+    created_at: ts,
+    org_id: Uuid,
+    org_name: z.string().nullable(),
+    user_id: Uuid.nullable(),
+    user_email: z.string().nullable(),
+    bot_id: Uuid.nullable(),
+    bot_name: z.string().nullable(),
+    trigger: z.string().nullable(),
+    model: z.string().nullable(),
+    error_code: z.string().nullable(),
+    error_message: z.string().nullable(),
+  })
+  .openapi("AdminFailedRun");
+
+export const AdminFailedRunList = z
+  .object({
+    items: z.array(AdminFailedRun),
+  })
+  .openapi("AdminFailedRunList");

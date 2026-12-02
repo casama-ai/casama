@@ -367,7 +367,7 @@ class AsyncView<T> extends StatelessWidget {
     return EmptyState(
       icon: isUnauthorized ? LucideIcons.logIn : LucideIcons.cloudOff,
       title: isUnauthorized ? context.l10n.signIn : context.l10n.somethingWentWrong,
-      message: isUnauthorized ? 'Your session expired or needs a fresh sign-in.' : errorText(context, e),
+      message: isUnauthorized ? context.l10n.sessionExpiredMessage : errorText(context, e),
       isError: true,
       action: isUnauthorized
           ? Consumer(

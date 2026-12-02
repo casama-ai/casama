@@ -441,6 +441,8 @@ void main() {
       expect(find.text('Ada is working'), findsOneWidget);
       expect(find.byKey(const Key('fakeWebArea')), findsOneWidget);
       expect(find.byKey(const Key('liveActivityTray')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserNavBar')), findsOneWidget);
+      final webRectWorking = tester.getRect(find.byKey(const Key('fakeWebArea')));
 
       await tester.tap(find.byKey(const Key('appBrowserTakeOver')));
       await tester.pump();
@@ -448,9 +450,18 @@ void main() {
       // No duplicate Hand Back button in the top banner — the unified dock holds the single Hand Back CTA.
       expect(find.byKey(const Key('appBrowserHandBackBanner')), findsNothing);
       expect(find.byKey(const Key('appBrowserNavBar')), findsOneWidget);
+      // Taking control must not resize or shift the web area under the user's pointer.
+      expect(
+        tester.getRect(find.byKey(const Key('fakeWebArea'))),
+        webRectWorking,
+      );
       await tester.tap(find.byKey(const Key('appBrowserHandBack')));
       await tester.pump();
       expect(find.byKey(const Key('appBrowserTakeOver')), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(const Key('fakeWebArea'))),
+        webRectWorking,
+      );
 
       // A new site asks over the page.
       // The gate's lists were loaded in real time above, so this runs in real time too.

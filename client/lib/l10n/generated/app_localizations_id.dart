@@ -4574,6 +4574,26 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get redeemCodeAppsTitle => 'Get the Casama apps';
+
+  @override
+  String redeemCodeAppsBody(String plan) {
+    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+  }
+
+  @override
+  String get redeemCodeDownloadApps => 'Download the apps';
+
+  @override
+  String get redeemCodeStartWeb => 'Start on the web';
+
+  @override
+  String get redeemCodeStartNow => 'Start chatting';
+
+  @override
+  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+
+  @override
   String get redeemCodeOpenBilling => 'Buka Tagihan';
 
   @override
@@ -7375,6 +7395,76 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String adminCapacityShellPrograms(String list) {
     return 'Top shell programs: $list';
+  }
+
+  @override
+  String get adminSpeedTitle => 'Chat speed';
+
+  @override
+  String adminSpeedFirstToken(String p50, String p90) {
+    return 'First token: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedLastHour(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last hour, $count calls',
+      one: 'Last hour, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedModel(String p50, String p90) {
+    return 'Model step: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedCache(int percent) {
+    return 'Prompt cache: $percent% of prompt tokens';
+  }
+
+  @override
+  String adminSpeedDay(String p50, String p90, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '24 hours: first token $p50 p50 / $p90 p90, $count calls',
+      one: '24 hours: first token $p50 p50 / $p90 p90, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedSlowAt(String limit) {
+    return 'Slow above $limit';
+  }
+
+  @override
+  String get adminSpeedNoCalls =>
+      'No chat calls on the server\'s model key in the last hour.';
+
+  @override
+  String get adminSpeedHosts => 'Hosts';
+
+  @override
+  String adminSpeedHost(String hour, int hourCalls, String day, int dayCalls) {
+    return '$hour last hour ($hourCalls) · $day 24 hours ($dayCalls)';
+  }
+
+  @override
+  String get adminSpeedSkipped => 'Skipped as slow';
+
+  @override
+  String adminSpeedSkip(String provider, String p50, int count, String until) {
+    return '$provider: $p50 p50 over $count calls, back at $until';
+  }
+
+  @override
+  String adminSpeedSkipDay(String provider, String p50, int count) {
+    return '$provider: $p50 p50 over $count calls, out until midnight UTC (third time today)';
   }
 
   @override
@@ -12130,6 +12220,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get replyUsageTime => 'Waktu';
+
+  @override
+  String get replyUsageSpeed => 'Kecepatan';
+
+  @override
+  String replyUsageTps(String rate) {
+    return '$rate tok/d';
+  }
 
   @override
   String get replyUsageTokensLabel => 'Token';
@@ -30296,6 +30394,77 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifBrowserCarryOn => 'Buka Casama untuk melanjutkan.';
 
   @override
+  String adminProviderTitle(String name) {
+    return 'Komputer $name';
+  }
+
+  @override
+  String adminProviderPlan(String tier, int running) {
+    return 'Paket $tier · $running berjalan';
+  }
+
+  @override
+  String adminProviderStartsHour(int used, int max) {
+    return 'Start jam ini: $used dari $max';
+  }
+
+  @override
+  String adminProviderStartsDay(int used, int max) {
+    return 'Start hari ini: $used dari $max';
+  }
+
+  @override
+  String adminProviderMachines(int used, int max) {
+    return 'Mesin: $used dari $max';
+  }
+
+  @override
+  String adminProviderCredit(String credit, String cost) {
+    return 'Sisa kredit: $credit · terpakai $cost periode ini';
+  }
+
+  @override
+  String get adminProviderExtraStarts =>
+      'Start tambahan dibayar, tidak ditolak';
+
+  @override
+  String adminProviderRefusals(int day, int week) {
+    return 'Start ditolak: $day hari ini, $week minggu ini';
+  }
+
+  @override
+  String adminProviderRefusalRow(String reason, String result, int count) {
+    return '$reason: $count ($result)';
+  }
+
+  @override
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  ) {
+    return 'Start $provider: $typical biasa, $slow lambat ($count)';
+  }
+
+  @override
+  String adminProviderAlarm(String name, int level) {
+    return '$name di $level% batasnya';
+  }
+
+  @override
+  String adminProviderAlarmFull(String name) {
+    return '$name menolak start komputer';
+  }
+
+  @override
+  String get adminProviderNoData =>
+      'Belum ada sampel. Yang pertama datang dalam 5 menit setelah komputer menyala di sana.';
+
+  @override
+  String get adminProviderSnoozeTwoHours => 'Bisukan 2 jam';
+
+  @override
   String get watchTurnOn => 'Nyalakan';
 
   @override
@@ -31288,4 +31457,371 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get liveStatusInteractive => 'Interactive';
+
+  @override
+  String get appBrowserRequestMobileSite => 'Minta situs seluler';
+
+  @override
+  String get appBrowserRequestDesktopSite => 'Minta situs desktop';
+
+  @override
+  String appBrowserRememberedFor(String host) {
+    return 'Diingat untuk $host';
+  }
+
+  @override
+  String get appBrowserPageZoom => 'Zoom halaman';
+
+  @override
+  String get appBrowserFindInPageItem => 'Cari di halaman';
+
+  @override
+  String get appBrowserFindInPage => 'Cari di halaman';
+
+  @override
+  String get appBrowserCopyLink => 'Salin tautan';
+
+  @override
+  String get appBrowserLinkCopied => 'Tautan disalin';
+
+  @override
+  String get appBrowserSharePage => 'Bagikan halaman';
+
+  @override
+  String get appBrowserOpenInSystemBrowser => 'Buka di browser sistem';
+
+  @override
+  String appBrowserClearDataFor(String host) {
+    return 'Hapus data untuk $host…';
+  }
+
+  @override
+  String appBrowserClearDataForTitle(String host) {
+    return 'Hapus data untuk $host';
+  }
+
+  @override
+  String get appBrowserSettingsItem => 'Pengaturan browser';
+
+  @override
+  String get appBrowserClearBrowserData => 'Hapus data browser';
+
+  @override
+  String get appBrowserClearCache => 'Hapus cache';
+
+  @override
+  String get appBrowserClearCacheHelp =>
+      'Memperbaiki halaman usang tanpa mengeluarkan Anda';
+
+  @override
+  String get appBrowserClearCookies => 'Hapus cookie & sesi masuk';
+
+  @override
+  String get appBrowserClearCookiesHelp => 'Mengeluarkan Anda dari situs';
+
+  @override
+  String get appBrowserClearStorage => 'Hapus penyimpanan situs';
+
+  @override
+  String get appBrowserClearStorageHelp =>
+      'Penyimpanan lokal, IndexedDB, dan service worker';
+
+  @override
+  String get appBrowserClearEverything => 'Hapus semuanya';
+
+  @override
+  String appBrowserClearEverythingHelp(String site) {
+    return 'Cache, cookie, dan penyimpanan untuk $site';
+  }
+
+  @override
+  String get appBrowserOptions => 'Opsi browser';
+
+  @override
+  String appBrowserExternalBlocked(String scheme) {
+    return 'Pembukaan aplikasi eksternal diblokir ($scheme://)';
+  }
+
+  @override
+  String get appBrowserOpenAnyway => 'Buka';
+
+  @override
+  String get appBrowserUserAgent => 'User-Agent';
+
+  @override
+  String get appBrowserCustomUserAgent => 'User-Agent kustom';
+
+  @override
+  String get appBrowserDefaultZoom => 'Zoom halaman default';
+
+  @override
+  String get appBrowserPageAppearance => 'Tampilan halaman';
+
+  @override
+  String get appBrowserFollowCasama => 'Ikuti Casama';
+
+  @override
+  String get appBrowserMediaAutoplay => 'Putar media otomatis';
+
+  @override
+  String get appBrowserAutoplayRequireTap => 'Perlu ketuk';
+
+  @override
+  String get appBrowserAutoplayAllowMuted => 'Izinkan tanpa suara';
+
+  @override
+  String get appBrowserDisplayIdentity => 'Tampilan & identitas';
+
+  @override
+  String get appBrowserDefaultSitesHelp =>
+      'Default untuk semua situs (juga bisa diubah per situs di menu browser)';
+
+  @override
+  String get appBrowserPrivacyContent => 'Privasi & konten';
+
+  @override
+  String get appBrowserBlockExternal => 'Blokir tautan aplikasi eksternal';
+
+  @override
+  String get appBrowserBlockExternalHelp =>
+      'Mencegah situs mengalihkan Anda keluar dari Casama ke aplikasi lain';
+
+  @override
+  String get appBrowserBlockPopups => 'Blokir jendela pop-up';
+
+  @override
+  String get appBrowserPopupsBlocked => 'Pop-up diblokir';
+
+  @override
+  String get appBrowserPopupsSameTab => 'Pop-up dibuka di tab yang sama';
+
+  @override
+  String get appBrowserJavaScript => 'JavaScript';
+
+  @override
+  String get appBrowserJavaScriptHelp =>
+      'Diperlukan agar bot dapat membaca dan berinteraksi dengan halaman';
+
+  @override
+  String get appBrowserBlockThirdPartyCookies => 'Blokir cookie pihak ketiga';
+
+  @override
+  String get appBrowserBlockThirdPartyCookiesHelp =>
+      'Membatasi pelacakan lintas situs';
+
+  @override
+  String get appBrowserSiteOverrides => 'Pengaturan khusus situs';
+
+  @override
+  String get appBrowserResetOverride => 'Reset pengaturan situs';
+
+  @override
+  String get sessionExpiredMessage =>
+      'Sesi Anda berakhir atau perlu masuk lagi.';
+
+  @override
+  String get outOfCreditsUnavailableTitle => 'Kredit gratis tidak tersedia';
+
+  @override
+  String get outOfCreditsUnavailableBody =>
+      'Anda bisa menambahkan kunci model sendiri, upgrade, atau menghubungi dukungan.';
+
+  @override
+  String get liveClearBrowserData => 'Hapus data browser…';
+
+  @override
+  String get liveGoToUrl => 'Buka URL';
+
+  @override
+  String get liveGoToUrlHelp => 'Membuka alamat di browser komputer.';
+
+  @override
+  String get routineTriggerListening => 'Mendengarkan';
+
+  @override
+  String get routineTriggerSettingUp => 'Menyiapkan…';
+
+  @override
+  String get routineTriggerRemoving => 'Menghapus';
+
+  @override
+  String get routineConditionLabel => 'Hanya jika… (opsional)';
+
+  @override
+  String get routineConditionHintVip =>
+      'mis. bug pelanggan mendesak atau pengirim VIP';
+
+  @override
+  String get routineConditionHintInvoice =>
+      'mis. bug pelanggan mendesak atau faktur di atas \$500';
+
+  @override
+  String get routineCooldown => 'Jeda';
+
+  @override
+  String get routineTestTesting => 'Menguji…';
+
+  @override
+  String get routineTestTrigger => 'Uji pemicu';
+
+  @override
+  String get routineTestMatched =>
+      'Peristiwa uji cocok — rutinitas ini akan berjalan.';
+
+  @override
+  String routineTestSkipped(String reason) {
+    return 'Peristiwa uji dilewati ($reason).';
+  }
+
+  @override
+  String get routineRevealSecret => 'Tampilkan rahasia';
+
+  @override
+  String get routineSecretCopiedOnce =>
+      'Rahasia penandatanganan disalin ke papan klip (ditampilkan sekali).';
+
+  @override
+  String get routineRotateSecret => 'Ganti rahasia';
+
+  @override
+  String get routineSecretRotated =>
+      'Rahasia penandatanganan baru disalin ke papan klip.';
+
+  @override
+  String get routineRecentEvents => 'Peristiwa terbaru';
+
+  @override
+  String get routineNoEvents => 'Belum ada peristiwa yang diterima.';
+
+  @override
+  String get routineNudgeEvent =>
+      'Bereaksi seketika tanpa eksekusi kosong — beralih ke pemicu peristiwa?';
+
+  @override
+  String get routineNudgeUse => 'Pakai peristiwa';
+
+  @override
+  String get routineNoAppTriggers =>
+      'Hubungkan aplikasi (Gmail, GitHub, Slack, Typeform, HubSpot…) di Aplikasi untuk memicu rutinitas dari peristiwa aplikasi secara real-time.';
+
+  @override
+  String get routineAppEvent => 'Peristiwa aplikasi';
+
+  @override
+  String get routineDeviceEvent => 'Peristiwa perangkat';
+
+  @override
+  String get routineTargetPlace => 'Nama tempat (mis. Rumah, Kantor)';
+
+  @override
+  String get routineTargetApp => 'Nama aplikasi';
+
+  @override
+  String get routineTargetFolder => 'Nama folder (mis. Unduhan)';
+
+  @override
+  String get routineTargetSite => 'Host situs web (mis. github.com)';
+
+  @override
+  String get routineTargetGeneric => 'Target';
+
+  @override
+  String get routineFilePattern => 'Pola berkas (opsional, mis. *.pdf)';
+
+  @override
+  String get routineWebhookFormat => 'Format webhook';
+
+  @override
+  String get routineWebhookStandard => 'Standard Webhooks (disarankan)';
+
+  @override
+  String get routineWebhookBearer => 'Token bearer';
+
+  @override
+  String get sandboxByoTitle => 'Gunakan penyedia sandbox Anda sendiri';
+
+  @override
+  String get sandboxByoHelp =>
+      'Pilih tempat komputer bot baru berjalan. Komputer yang memakai kunci API Anda sendiri ditagih langsung oleh penyedia itu dan tidak memakai jam komputer Casama (\$0).';
+
+  @override
+  String get sandboxByoDisabled =>
+      'Penyedia sandbox sendiri saat ini dinonaktifkan oleh administrator server ini.';
+
+  @override
+  String get sandboxRunOn => 'Komputer baru berjalan di';
+
+  @override
+  String sandboxDefaultProvider(String provider) {
+    return 'Default ($provider)';
+  }
+
+  @override
+  String get sandboxHideManualKey => 'Sembunyikan kolom kunci API manual';
+
+  @override
+  String sandboxConnectWithKey(String provider) {
+    return 'Atau hubungkan dengan kunci API $provider';
+  }
+
+  @override
+  String get sandboxTestConnection => 'Uji koneksi';
+
+  @override
+  String get sandboxSavedKeep => 'Tersimpan — kosongkan untuk tetap memakainya';
+
+  @override
+  String get sandboxAdminTitle => 'Penyedia sandbox (Komputer)';
+
+  @override
+  String get sandboxAdminAllowOwn =>
+      'Izinkan ruang kerja memakai kunci API sandbox sendiri';
+
+  @override
+  String get sandboxAdminDefaultProvider =>
+      'Penyedia default untuk komputer baru';
+
+  @override
+  String get sandboxAdminDefaultDocker => 'Default (Docker / .env)';
+
+  @override
+  String get sandboxAdminSave => 'Simpan pengaturan sandbox';
+
+  @override
+  String sandboxSignInWith(String provider) {
+    return 'Masuk dengan $provider';
+  }
+
+  @override
+  String sandboxReauthHelp(String provider) {
+    return 'Koneksi $provider Anda berakhir atau terputus. Masuk lagi dengan $provider untuk melanjutkan komputer.';
+  }
+
+  @override
+  String sandboxConnectedHelp(String provider) {
+    return 'Casama memperbarui akses $provider Anda secara otomatis. Tidak ada kunci API untuk disalin atau diganti.';
+  }
+
+  @override
+  String sandboxConnectHelp(String provider) {
+    return 'Hubungkan akun $provider Anda dengan satu klik tanpa menyalin kunci API. Anda yang memilih izin untuk Casama.';
+  }
+
+  @override
+  String sandboxMissingScopes(String scopes) {
+    return 'Izin yang kurang: $scopes. Hubungkan ulang dan biarkan terpilih agar Casama dapat memulai dan menghentikan komputer.';
+  }
+
+  @override
+  String sandboxWaitingSignIn(String provider) {
+    return 'Menunggu masuk ke $provider di browser Anda…';
+  }
+
+  @override
+  String sandboxReconnectWith(String provider) {
+    return 'Hubungkan ulang dengan $provider';
+  }
+
+  @override
+  String get openLinkInCasama => 'Open in Casama';
 }

@@ -1170,7 +1170,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'admin',
-                pageBuilder: _page((_, s) => AdminScreen(tab: s.uri.queryParameters['tab'])),
+                pageBuilder: _page(
+                  (_, s) => AdminScreen(
+                    tab: s.uri.queryParameters['tab'],
+                    sub: s.uri.queryParameters['sub'],
+                    user: s.uri.queryParameters['user'],
+                    org: s.uri.queryParameters['org'],
+                  ),
+                ),
                 routes: [
                   // Older servers' domain-approval notifications.
                   GoRoute(path: 'domains', redirect: (_, _) => '/settings/admin?tab=domains'),

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'idle_frame_watch.dart';
+import 'screen_awake.dart';
 
 /// Whether the desktop window is on screen, as the Mac says over `casama/window`
 /// (`WindowVisibilityBridge` in macos/Runner/MainFlutterWindow.swift). Flutter's lifecycle can't
@@ -24,6 +25,7 @@ class BackgroundTickers extends StatefulWidget {
     required this.child,
     this.desktop,
     this.keepRunningInDebug,
+    this.isActive,
   });
 
   final Widget child;
@@ -34,6 +36,10 @@ class BackgroundTickers extends StatefulWidget {
   /// Keeps animations running while unfocused in real debug builds so side-by-side dev windows
   /// don't look frozen; release/profile builds still mute unfocused windows (D-615).
   final bool? keepRunningInDebug;
+
+  /// Returns true while a bot or other live activity is intentionally animating without user input,
+  /// so debug [IdleFrameWatch] doesn't report active working animations as idle leaks.
+  final bool Function()? isActive;
 
   static bool get _isDesktop =>
       !kIsWeb &&
@@ -74,7 +80,9 @@ class _BackgroundTickersState extends State<BackgroundTickers> {
     }
     // Debug builds only: says in the log when something keeps asking for frames while idle.
     if (kDebugMode && WidgetsBinding.instance is WidgetsFlutterBinding) {
-      _watch = IdleFrameWatch()..start();
+      _watch = IdleFrameWatch(
+        isActive: () => ScreenAwake.on || (widget.isActive?.call() ?? false),
+      )..start();
     }
   }
 

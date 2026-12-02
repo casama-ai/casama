@@ -14,6 +14,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
 import 'admin_nav.dart';
+import 'growth_tab.dart' show SelfhostGrowthSection, adminSelfhostStatsProvider;
 import 'ui/admin_ui.dart';
 
 /// What the list asks Casama Cloud for: a search (email, customer or account id) and an edition.
@@ -70,6 +71,7 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
   }
 
   Future<void> _refresh() async {
+    ref.invalidate(adminSelfhostStatsProvider);
     ref.invalidate(adminSelfhostLicensesProvider(_key));
     await ref.read(adminSelfhostLicensesProvider(_key).future).catchError((_) => <LicenseRecord>[]);
   }
@@ -158,6 +160,8 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
         onRefresh: _refresh,
         children: [
           header,
+          const SelfhostGrowthSection(),
+          const SizedBox(height: AppSpace.md),
           toolbar,
           if (rows.isEmpty)
             AdminEmptyCard(icon: LucideIcons.keyRound, message: _query.isEmpty && _edition == null ? l10n.adminSelfhostNone : l10n.adminUsersNoMatch)

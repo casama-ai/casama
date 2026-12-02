@@ -16,6 +16,7 @@ import {
   AdminDeviceCheckRequest,
   AdminDeviceKey,
   AdminDeviceKeyList,
+  AdminFailedRunList,
   AdminGrowth,
   AdminInactivity,
   AdminLiveGa4,
@@ -25,14 +26,17 @@ import {
   AdminMargin,
   AdminModelAccess,
   AdminOrg,
+  AdminOrgDetail,
   AdminOverview,
   AdminPasskeyCheckRequest,
   AdminPinCheckRequest,
   AdminPinState,
   AdminPlan,
   AdminPricing,
+  AdminSearchResponse,
   AdminService,
   AdminUser,
+  AdminUserDetail,
   AntiAbuseSettings,
   AskAdminAgentRequest,
   BillingSettings,
@@ -42,6 +46,8 @@ import {
   CreateAbuseOverrideRequest,
   DecisionResults,
   DecisionSettings,
+  ModelSpeed,
+  ProviderAlarm,
   ReportedCreation,
   ResumeWorkspaceMailResponse,
   SaveCreditPackRequest,
@@ -104,12 +110,47 @@ export const adminMargin = createRoute({
     403: e403,
   },
 });
-export const adminUsers = get(
-  "adminUsers",
-  "/v1/admin/users",
-  "Everyone on this instance",
-  z.object({ items: z.array(AdminUser) }).openapi("AdminUserList"),
-);
+export const adminUsers = createRoute({
+  operationId: "adminUsers",
+  method: "get",
+  path: "/v1/admin/users",
+  tags: ["admin"],
+  security,
+  summary: "Everyone on this instance (supports search, filter, sort and paging)",
+  request: {
+    query: z.object({
+      q: z.string().max(200).optional(),
+      filter: z.enum(["all", "active", "resting", "removal_soon", "kept"]).optional(),
+      sort: z.enum(["last_active", "created_at", "email", "workspaces"]).optional(),
+      limit: z.coerce.number().int().min(1).max(1000).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
+  responses: {
+    200: jsonResponse(
+      "Everyone on this instance",
+      z
+        .object({
+          items: z.array(AdminUser),
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+        })
+        .openapi("AdminUserList"),
+    ),
+    401: e401,
+    403: e403,
+  },
+});
+export const adminUserDetail = createRoute({
+  operationId: "adminUserDetail",
+  method: "get",
+  path: "/v1/admin/users/{id}",
+  tags: ["admin"],
+  security,
+  summary: "Unified profile, usage, billing, workspaces, journey and safety metadata for one user",
+  request: { params: z.object({ id: Uuid }) },
+  responses: { 200: jsonResponse("User detail", AdminUserDetail), 401: e401, 403: e403, 404: e404 },
+});
 // Inactive accounts (docs/INACTIVE-ACCOUNTS-PLAN.md): the steps' modes, the last run, the
 // announcement, and keeping one account whatever happens.
 export const adminInactivity = get(
@@ -200,12 +241,84 @@ export const adminLiveOnline = createRoute({
   },
   responses: { 200: jsonResponse("Online users", AdminLiveOnline), 401: e401, 403: e403 },
 });
-export const adminOrgs = get(
-  "adminOrgs",
-  "/v1/admin/orgs",
-  "Workspaces with their limits and spend",
-  z.object({ items: z.array(AdminOrg) }).openapi("AdminOrgList"),
-);
+export const adminOrgs = createRoute({
+  operationId: "adminOrgs",
+  method: "get",
+  path: "/v1/admin/orgs",
+  tags: ["admin"],
+  security,
+  summary: "Workspaces with their limits and spend (supports search, filter, sort and paging)",
+  request: {
+    query: z.object({
+      q: z.string().max(200).optional(),
+      filter: z.enum(["all", "quotas", "near_cap", "suspended"]).optional(),
+      sort: z.enum(["cost", "members", "bots", "name", "created_at"]).optional(),
+      limit: z.coerce.number().int().min(1).max(1000).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
+  responses: {
+    200: jsonResponse(
+      "Workspaces with their limits and spend",
+      z
+        .object({
+          items: z.array(AdminOrg),
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+        })
+        .openapi("AdminOrgList"),
+    ),
+    401: e401,
+    403: e403,
+  },
+});
+export const adminOrgDetail = createRoute({
+  operationId: "adminOrgDetail",
+  method: "get",
+  path: "/v1/admin/orgs/{id}",
+  tags: ["admin"],
+  security,
+  summary:
+    "Unified profile, usage, members, bots, domains, mail and billing metadata for one workspace",
+  request: { params: z.object({ id: Uuid }) },
+  responses: {
+    200: jsonResponse("Workspace detail", AdminOrgDetail),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+export const adminSearch = createRoute({
+  operationId: "adminSearch",
+  method: "get",
+  path: "/v1/admin/search",
+  tags: ["admin"],
+  security,
+  summary:
+    "Search users, workspaces, domains, support tickets, discount codes and self-host licenses",
+  request: {
+    query: z.object({
+      q: z.string().min(1).max(200),
+      limit: z.coerce.number().int().min(1).max(30).optional(),
+    }),
+  },
+  responses: { 200: jsonResponse("Search hits", AdminSearchResponse), 401: e401, 403: e403 },
+});
+export const adminFailedRuns = createRoute({
+  operationId: "adminFailedRuns",
+  method: "get",
+  path: "/v1/admin/failed-runs",
+  tags: ["admin"],
+  security,
+  summary: "Recent failed runs with error details, user and workspace (owner only)",
+  request: {
+    query: z.object({
+      hours: z.coerce.number().int().min(1).max(720).optional(),
+      limit: z.coerce.number().int().min(1).max(200).optional(),
+    }),
+  },
+  responses: { 200: jsonResponse("Failed runs", AdminFailedRunList), 401: e401, 403: e403 },
+});
 export const adminServices = get(
   "adminServices",
   "/v1/admin/services",
@@ -493,6 +606,13 @@ export const adminCapacity = get(
   ServerCapacity,
 );
 
+export const adminModelSpeed = get(
+  "adminModelSpeed",
+  "/v1/admin/capacity/speed",
+  "How fast chat replies start: time to first token and model call times for the last hour and day, by OpenRouter host, the prompt cache hit rate and the hosts being skipped (owner only, FAST-BOTS-PLAN)",
+  ModelSpeed,
+);
+
 export const snoozeCapacityAlarm = createRoute({
   operationId: "snoozeCapacityAlarm",
   method: "post",
@@ -503,6 +623,21 @@ export const snoozeCapacityAlarm = createRoute({
     "Snooze the capacity alarm's repeat pushes for an hour, or two for \"I'm upgrading\" (owner only, D-601)",
   request: { body: jsonBody(SnoozeCapacityAlarmRequest) },
   responses: { 200: jsonResponse("Snoozed", CapacityAlarm), 401: e401, 403: e403 },
+});
+
+export const snoozeProviderAlarm = createRoute({
+  operationId: "snoozeProviderAlarm",
+  method: "post",
+  path: "/v1/admin/capacity/providers/{provider}/alarm/snooze",
+  tags: ["admin"],
+  security,
+  summary:
+    "Snooze a cloud computer provider's alarm repeats for an hour or two (owner only, PROVIDER-MONITORING-PLAN)",
+  request: {
+    params: z.object({ provider: z.string().regex(/^[a-z0-9_-]{1,40}$/) }),
+    body: jsonBody(SnoozeCapacityAlarmRequest),
+  },
+  responses: { 200: jsonResponse("Snoozed", ProviderAlarm), 401: e401, 403: e403 },
 });
 
 export const adminPricing = get(

@@ -3,9 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart' show AdminVendor;
 
 import '../../core/providers.dart';
-
 import '../../theme/app_colors.dart';
-
 import '../../theme/app_tokens.dart';
 import 'admin_nav.dart';
 import 'ui/admin_ui.dart';
@@ -18,18 +16,26 @@ class AdminBadge {
   final AdminTone tone;
 }
 
-/// Counts from the server's one small attention call (docs/ADMIN-CONSOLE-REDESIGN-PLAN.md §7), so
+/// Counts from the server's one small attention call (docs/ADMIN-CONSOLE-V2-PLAN.md), so
 /// the badges don't load every section's data. Empty until it answers, or on an older server.
 final adminAttentionCountsProvider = FutureProvider.autoDispose<Map<AdminSection, AdminBadge>>((ref) async {
   try {
     final a = await ref.watch(backendProvider).adminAttention();
-    // Failed runs aren't here: the overview has them already.
+    final supportCount = a.openTickets + (a.newFeedback ?? 0);
+    final safetyCount = a.newReports + a.abuse24h;
     return {
-      AdminSection.support: AdminBadge(a.openTickets),
-      AdminSection.reports: AdminBadge(a.newReports),
+      AdminSection.health: AdminBadge(a.failedRuns24h, tone: AdminTone.negative),
+      AdminSection.support: AdminBadge(supportCount),
+      AdminSection.trustSafety: AdminBadge(
+        safetyCount,
+        tone: a.abuse24h > 0 ? AdminTone.negative : AdminTone.warning,
+      ),
       AdminSection.waitlist: AdminBadge(a.waitlistWaiting, tone: AdminTone.info),
-      AdminSection.abuse: AdminBadge(a.abuse24h, tone: AdminTone.negative),
       AdminSection.domains: AdminBadge(a.domainOrdersPending),
+      AdminSection.testimonials: AdminBadge(a.draftTestimonials ?? 0, tone: AdminTone.info),
+      AdminSection.partners: AdminBadge(a.appliedPartners ?? 0, tone: AdminTone.warning),
+      AdminSection.mail: AdminBadge(a.autoPausedMail ?? 0, tone: AdminTone.warning),
+      AdminSection.security: AdminBadge(a.pendingAgentRequests ?? 0, tone: AdminTone.warning),
     };
   } catch (_) {
     // An older server without the call: no badges rather than an error.

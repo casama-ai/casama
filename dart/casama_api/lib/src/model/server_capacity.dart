@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/server_capacity_latest.dart';
+import 'package:casama_api/src/model/provider_capacity.dart';
 import 'package:casama_api/src/model/server_capacity_computer_metrics.dart';
 import 'package:casama_api/src/model/server_capacity_days_inner.dart';
 import 'package:casama_api/src/model/capacity_alarm.dart';
@@ -40,6 +41,8 @@ class ServerCapacity {
      this.alarm,
 
      this.computerMetrics,
+
+     this.providers,
   });
 
       /// Memory hosted computers may use (COMPUTER_HOST_MEMORY_GB); 0 = none set
@@ -140,6 +143,19 @@ class ServerCapacity {
 
 
 
+      /// Cloud computer providers in use (InstaBox); missing on older servers
+  @JsonKey(
+    
+    name: r'providers',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<ProviderCapacity>? providers;
+
+
+
 
 
     @override
@@ -151,7 +167,8 @@ class ServerCapacity {
       other.fullInWeeks == fullInWeeks &&
       other.alerts == alerts &&
       other.alarm == alarm &&
-      other.computerMetrics == computerMetrics;
+      other.computerMetrics == computerMetrics &&
+      other.providers == providers;
 
     @override
     int get hashCode =>
@@ -162,7 +179,8 @@ class ServerCapacity {
         (fullInWeeks == null ? 0 : fullInWeeks.hashCode) +
         alerts.hashCode +
         alarm.hashCode +
-        computerMetrics.hashCode;
+        computerMetrics.hashCode +
+        providers.hashCode;
 
   factory ServerCapacity.fromJson(Map<String, dynamic> json) => _$ServerCapacityFromJson(json);
 

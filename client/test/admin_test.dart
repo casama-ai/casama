@@ -158,6 +158,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(backend.connectionSettings.google.value, 'direct');
     expect(backend.connectionSettings.composio.value, 'server');
+    // Scrolling to the second choice can carry the first one under the header.
+    await tester.ensureVisible(find.byKey(const Key('connectionsGoogleComposio')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('connectionsGoogleComposio')));
     await tester.pumpAndSettle();
     expect(backend.connectionSettings.google.value, 'composio');
@@ -190,9 +193,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(backend.suspendedReason, isNull);
 
-    // Abuse is the last tab, past Reports and Support (D-301, D-303).
+    // Abuse lives inside Trust & Safety (ADMIN-CONSOLE-V2-PLAN).
     await tester.pumpAndSettle();
-    await openAdminSection(tester, 'abuse');
+    await openAdminSection(tester, 'trust-safety');
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byKey(const Key('trustSafetySubTabs')), matching: find.text('Abuse')));
     await tester.pumpAndSettle();
     expect(find.text('Crypto mining blocked'), findsOneWidget);
     expect(find.textContaining('xmr.nanopool.org:443'), findsOneWidget);

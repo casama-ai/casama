@@ -48,7 +48,8 @@ void returnToApp(WidgetTester tester) {
 
 void main() {
   tearDown(() {
-    AdminSecurity.forgetVerification();
+    AdminSecurity.clearSession();
+    AdminSecurity.now = DateTime.now;
     AdminSecurity.codeSentTo = null;
   });
 
@@ -309,4 +310,86 @@ void main() {
     expect(AdminSecurity.recentlyVerified('me'), isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets(
+    'unlock survives leaving the console and expires after 5 minutes',
+    (tester) async {
+      var fakeNow = DateTime(2026, 12, 3, 5, 0, 0);
+      AdminSecurity.now = () => fakeNow;
+      final backend = FakeBackend();
+      await tester.pumpWidget(
+        harness(backend, const AdminSecurityGate(child: Text('private data'))),
+      );
+      await tester.pumpAndSettle();
+      await unlockAdmin(tester);
+      expect(find.text('private data'), findsOneWidget);
+
+      // Navigate away from the admin console (gate disposes).
+      await tester.pumpWidget(harness(backend, const Text('other screen')));
+      await tester.pumpAndSettle();
+
+      // Return 4 minutes later: still unlocked without re-signing in.
+      fakeNow = fakeNow.add(const Duration(minutes: 4));
+      await tester.pumpWidget(
+        harness(backend, const AdminSecurityGate(child: Text('private data'))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('private data'), findsOneWidget);
+
+      // Navigate away again and wait past the 5-minute window.
+      await tester.pumpWidget(harness(backend, const Text('other screen')));
+      await tester.pumpAndSettle();
+      fakeNow = fakeNow.add(const Duration(minutes: 5));
+      await tester.pumpWidget(
+        harness(backend, const AdminSecurityGate(child: Text('private data'))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('private data'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
+    'backgrounding the app while away from the console locks the session',
+    (tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final backend = FakeBackend();
+      await tester.pumpWidget(
+        AdminSessionLifecycle(
+          child: harness(
+            backend,
+            const AdminSecurityGate(child: Text('private data')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await unlockAdmin(tester);
+      expect(find.text('private data'), findsOneWidget);
+
+      // Leave the console to another screen.
+      await tester.pumpWidget(
+        AdminSessionLifecycle(child: harness(backend, const Text('chat'))),
+      );
+      await tester.pumpAndSettle();
+
+      // Background the app while on Chat.
+      leaveApp(tester);
+      await tester.pump();
+      returnToApp(tester);
+      await tester.pump();
+
+      // Returning to the admin console now requires unlocking again.
+      await tester.pumpWidget(
+        AdminSessionLifecycle(
+          child: harness(
+            backend,
+            const AdminSecurityGate(child: Text('private data')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('private data'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 }

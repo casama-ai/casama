@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart' show AdminPinState;
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -123,6 +122,41 @@ Future<bool> enrollAdminDevice(BuildContext context, WidgetRef ref) async {
   return ok == true;
 }
 
+/// Locks the shared in-memory admin session if the user backgrounds the app while away from the
+/// admin console. Mount once near the root of the app.
+class AdminSessionLifecycle extends StatefulWidget {
+  const AdminSessionLifecycle({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<AdminSessionLifecycle> createState() => _AdminSessionLifecycleState();
+}
+
+class _AdminSessionLifecycleState extends State<AdminSessionLifecycle>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_leftApp(state) && AdminSecurity.systemSheets == 0) {
+      AdminSecurity.lockSession();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Console authentication is deliberately separate from the ordinary app session.
 class AdminSecurityGate extends ConsumerStatefulWidget {
   const AdminSecurityGate({super.key, required this.child});
@@ -140,8 +174,6 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
   int _generation = 0;
   String? _identity;
   Backend? _backendIdentity;
-  GoRouter? _router;
-  String? _routePath;
   late final Future<bool> Function(bool) _authenticate = _confirm;
   bool _isUnlocked() =>
       mounted &&
@@ -157,43 +189,29 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
     AdminSecurity.authenticate = _authenticate;
     AdminSecurity.isUnlocked = _isUnlocked;
     AdminSecurity.lock = _lockCallback;
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final router = GoRouter.maybeOf(context);
-    if (!identical(router, _router)) {
-      _router?.routerDelegate.removeListener(_routeChanged);
-      _router = router;
-      _routePath = router == null ? null : _topPath(router);
-      router?.routerDelegate.addListener(_routeChanged);
+    final backend = ref.read(backendProvider);
+    final remaining = AdminSecurity.remainingUnlock(backend, backend.userId);
+    if (remaining != null) {
+      _backendIdentity = backend;
+      _identity = backend.userId;
+      _unlocked = true;
+      _scheduleIdle(remaining);
     }
   }
 
-  /// The page on top, pushed or not. Not the address: phones open the console with a push, which
-  /// leaves the address on the page below (/bots), so every router refresh (the unlock form
-  /// closing, a token refresh) looked like leaving the console and locked it again.
-  static String? _topPath(GoRouter router) {
-    try {
-      return router.state.uri.path;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  void _routeChanged() {
-    final router = _router;
-    if (router == null) return;
-    final path = _topPath(router);
-    if (path != _routePath) _lock('route $_routePath -> $path');
+  void _scheduleIdle(Duration delay) {
+    _idle?.cancel();
+    _idle = Timer(delay, () => _lock('idle'));
   }
 
   void _activity() {
     if (!_unlocked) return;
-    _idle?.cancel();
-    _idle = Timer(AdminSecurity.idleLimit, () => _lock('idle'));
-    AdminSecurity.lockAt.value = DateTime.now().add(AdminSecurity.idleLimit);
+    final backend = _backendIdentity;
+    final identity = _identity;
+    if (backend != null && identity != null) {
+      AdminSecurity.touchSession(backend, identity);
+    }
+    _scheduleIdle(AdminSecurity.idleLimit);
   }
 
   DateTime? _unlockedAt;
@@ -213,9 +231,8 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
     }
     _unlockedAt = null;
     _idle?.cancel();
-    AdminSecurity.lockAt.value = null;
     _generation++;
-    AdminSecurity.forgetVerification();
+    AdminSecurity.clearSession();
     if (mounted) {
       // Sensitive forms use root popup routes. Remove them too, so locking cannot
       // leave a quota form or confirmation visible above the locked console.
@@ -234,11 +251,16 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
   }
 
   void _unlock() {
-    _backendIdentity = ref.read(backendProvider);
-    _identity = ref.read(backendProvider).userId;
+    final backend = ref.read(backendProvider);
+    final userId = backend.userId;
+    _backendIdentity = backend;
+    _identity = userId;
     _unlockedAt = DateTime.now();
+    if (userId != null) {
+      AdminSecurity.unlockSession(backend, userId);
+    }
     setState(() => _unlocked = true);
-    _activity();
+    _scheduleIdle(AdminSecurity.idleLimit);
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerDeviceKey());
   }
 
@@ -318,9 +340,7 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
   @override
   void dispose() {
     _idle?.cancel();
-    AdminSecurity.lockAt.value = null;
     WidgetsBinding.instance.removeObserver(this);
-    _router?.routerDelegate.removeListener(_routeChanged);
     if (identical(AdminSecurity.authenticate, _authenticate)) {
       AdminSecurity.authenticate = null;
       AdminSecurity.isUnlocked = null;

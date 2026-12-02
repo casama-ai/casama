@@ -17,6 +17,7 @@ import '../../../theme/app_tokens.dart';
 import '../../../ui/adaptive_modal.dart';
 import '../../../ui/form_sheet.dart';
 import '../../../ui/segmented.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_view.dart';
 
@@ -270,6 +271,82 @@ class _CostExportButtonState extends ConsumerState<CostExportButton> {
   }
 }
 
+/// Consumables vs Fixed costs: keeps real metered consumption apart from recurring subscriptions.
+class CostSectionControl extends ConsumerWidget {
+  const CostSectionControl({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Semantics(
+      label: l10n.costSectionLabel,
+      container: true,
+      child: AppSegmentedControl<CostSection>(
+        key: const Key('costSection'),
+        values: CostSection.values,
+        labels: {
+          CostSection.consumables: l10n.costTabConsumables,
+          CostSection.fixed: l10n.costTabFixed,
+        },
+        groupValue: ref.watch(costSectionProvider),
+        onValueChanged: (s) {
+          HapticsHelper.selection();
+          ref.read(costSectionProvider.notifier).set(s);
+        },
+      ),
+    );
+  }
+}
+
+/// USD vs PHP currency toggle (live USD → PHP rate).
+class CostCurrencyControl extends ConsumerWidget {
+  const CostCurrencyControl({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    return Semantics(
+      label: l10n.costCurrencyLabel,
+      container: true,
+      child: AppSegmentedControl<CostCurrency>(
+        key: const Key('costCurrency'),
+        values: CostCurrency.values,
+        labels: {
+          CostCurrency.usd: l10n.costCurrencyUsd,
+          CostCurrency.php: l10n.costCurrencyPhp,
+        },
+        groupValue: ref.watch(costCurrencyProvider),
+        onValueChanged: (c) {
+          HapticsHelper.selection();
+          ref.read(costCurrencyProvider.notifier).set(c);
+        },
+      ),
+    );
+  }
+}
+
+/// Footnote showing the active USD → PHP conversion rate whenever PHP is selected.
+class CostFxRateNote extends ConsumerWidget {
+  const CostFxRateNote({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final money = ref.watch(costMoneyProvider);
+    if (!money.isPhp) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final rate = money.phpPerUsd.toStringAsFixed(2);
+    final date = money.rateDate;
+    final text = date != null
+        ? l10n.costFxRateNote(rate, date)
+        : l10n.costFxRateFallback(rate);
+    return FormNote(
+      text,
+      key: const Key('costFxRateNote'),
+      icon: LucideIcons.arrowLeftRight,
+    );
+  }
+}
+
 /// Paid or Estimated (REAL-COSTS-PLAN): what actually leaves the account, or the same usage at
 /// list prices. Flipping it never asks the server again.
 class CostBasisControl extends ConsumerWidget {
@@ -298,57 +375,6 @@ class CostBasisControl extends ConsumerWidget {
   }
 }
 
-/// "Include fixed bills": adds subscriptions and renewals, spread over their periods, to spent.
-class CostFixedSwitch extends ConsumerWidget {
-  const CostFixedSwitch({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final on = ref.watch(costViewProvider.select((v) => v.includeFixed));
-    void set(bool v) {
-      HapticsHelper.selection();
-      ref.read(costViewProvider.notifier).setIncludeFixed(v);
-    }
-
-    return MergeSemantics(
-      child: Tooltip(
-        message: l10n.costIncludeFixedHelp,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.row),
-          onTap: () => set(!on),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppSpace.xs),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    l10n.costIncludeFixed,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textTheme.bodyMedium,
-                  ),
-                ),
-                const SizedBox(width: AppSpace.xxs),
-                Transform.scale(
-                  scale: 0.8,
-                  child: Switch(
-                    key: const Key('costIncludeFixed'),
-                    value: on,
-                    onChanged: set,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// The phone's one button for the period and the filters, and the sheet behind it.
 class CostOptionsButton extends ConsumerWidget {
   const CostOptionsButton({super.key, this.from, this.to});
@@ -359,9 +385,7 @@ class CostOptionsButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final count = ref.watch(
-      costViewProvider.select(
-        (v) => v.filters.length + (v.includeFixed ? 1 : 0),
-      ),
+      costViewProvider.select((v) => v.filters.length),
     );
     return Badge(
       isLabelVisible: count > 0,
@@ -400,6 +424,8 @@ class _CostOptionsSheet extends ConsumerWidget {
       showCancel: false,
       onSubmit: () => Navigator.pop(context),
       children: [
+        Text(l10n.costCurrencyLabel, style: label),
+        const CostCurrencyControl(),
         Text(l10n.costPeriod, style: label),
         const CostPeriodControl(),
         if (view.period == CostPeriod.custom &&
@@ -435,12 +461,6 @@ class _CostOptionsSheet extends ConsumerWidget {
         ),
         Text(l10n.costFilters, style: label),
         const CostFilterChips(),
-        FormSwitch(
-          title: l10n.costIncludeFixed,
-          subtitle: l10n.costIncludeFixedHelp,
-          value: view.includeFixed,
-          onChanged: ref.read(costViewProvider.notifier).setIncludeFixed,
-        ),
         CostExportButton(query: view.query, from: from, to: to, expand: true),
       ],
     );

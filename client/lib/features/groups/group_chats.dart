@@ -10,6 +10,7 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../../core/backend.dart' show MessageAppMention;
 import '../../core/display_text.dart';
 import '../../core/local_cache.dart';
@@ -229,8 +230,8 @@ class _NewGroup extends ConsumerStatefulWidget {
   ConsumerState<_NewGroup> createState() => _NewGroupState();
 }
 
-/// The most bots a group chat can hold (the server's rule, D-118).
-const _maxGroupBots = 10;
+/// The most bots a group chat can hold (the server's rule, D-118; remotely tunable).
+int get _maxGroupBots => ClientTuning.maxGroupBots;
 
 /// New group chat: who's in it (the lead first) at the top, then a name, then the bots to pick.
 class _NewGroupState extends ConsumerState<_NewGroup> {

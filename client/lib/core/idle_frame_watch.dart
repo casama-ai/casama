@@ -9,10 +9,19 @@ import 'package:flutter/scheduler.dart';
 /// and, at most once per [stackEvery], the code that started each of them, so a long idle session
 /// shows which animation never stops. Never started in release or profile builds, or in tests.
 class IdleFrameWatch {
-  IdleFrameWatch({this.every = const Duration(seconds: 30), this.stackEvery = const Duration(minutes: 5)});
+  IdleFrameWatch({
+    this.every = const Duration(seconds: 30),
+    this.stackEvery = const Duration(minutes: 5),
+    this.isActive,
+  });
 
   final Duration every;
   final Duration stackEvery;
+
+  /// Returns true while the app is intentionally animating without pointer input (e.g. a bot is
+  /// actively working or a voice call is live). Resets the idle clock so working animations don't
+  /// false-alarm while still catching anything left running once work stops.
+  final bool Function()? isActive;
 
   Timer? _timer;
   DateTime _lastInput = DateTime.now();
@@ -37,6 +46,10 @@ class IdleFrameWatch {
 
   /// One look; public for tests.
   void check() {
+    if (isActive?.call() == true) {
+      _lastInput = DateTime.now();
+      return;
+    }
     final n = SchedulerBinding.instance.transientCallbackCount;
     lastCount = n;
     if (n == 0) return;

@@ -138,6 +138,7 @@ abstract interface class AppBrowserChannel {
 
   /// Android and iOS: whether the page may open the soft keyboard. Shut while a bot drives the
   /// page, open once the person has it (Take Over, "Your turn"); a real touch opens it natively.
+  /// macOS: open makes the page take the keyboard, shut hands it back to the app.
   Future<void> keyboard({required bool allowed});
 
   /// A JPEG of the web area, base64; null when there is none yet.

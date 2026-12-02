@@ -5,6 +5,7 @@ import '../../core/haptics.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/motion.dart';
 import '../../ui/page.dart';
 
 /// Capsule status indicator used in both the In-App Browser and VM Live View headers.
@@ -14,6 +15,7 @@ class LiveStatusBadge extends StatelessWidget {
     required this.color,
     required this.label,
     this.glow = false,
+    this.shimmer = false,
     this.onDark = false,
     this.tooltip,
   });
@@ -21,16 +23,34 @@ class LiveStatusBadge extends StatelessWidget {
   final Color color;
   final String label;
   final bool glow;
+  final bool shimmer;
   final bool onDark;
   final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
     final text = onDark ? Colors.white : context.colorScheme.onSurface;
+    final baseColor = shimmer
+        ? (onDark ? Colors.white70 : context.colorScheme.onSurfaceVariant)
+        : text;
     final style = context.textTheme.labelMedium?.copyWith(
-      color: text,
+      color: baseColor,
       fontWeight: FontWeight.w700,
     );
+    Widget labelText = Text(
+      label,
+      style: style,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+    if (shimmer) {
+      labelText = Shimmer(
+        color: text,
+        band: 0.35,
+        duration: const Duration(milliseconds: 1100),
+        child: labelText,
+      );
+    }
     final pill = Container(
       height: 30,
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -62,12 +82,7 @@ class LiveStatusBadge extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: style,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          labelText,
         ],
       ),
     );
@@ -227,7 +242,7 @@ class LiveBrowserToolbar extends StatelessWidget {
                 ),
                 icon: const Icon(LucideIcons.globe, size: 16),
                 label: Text(
-                  goToUrlLabel ?? 'Go to URL',
+                  goToUrlLabel ?? context.l10n.liveGoToUrl,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -296,7 +311,10 @@ class LiveControlDock extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: kPageMaxWidth),
             child: Padding(
               padding: EdgeInsets.fromLTRB(gutter, 10, gutter, 10),
-              child: row,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: row,
+              ),
             ),
           ),
         ),

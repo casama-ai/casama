@@ -126,7 +126,8 @@ void main() {
 
     backend.computerInUseBy = ComputerInUseBy(botId: botId, botName: 'UT Shopper', runId: runId, conversationId: null);
     await tester.pumpWidget(harness(backend, const Scaffold(body: ComputerScreen(embedded: true))));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('UT Shopper is using this computer'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });

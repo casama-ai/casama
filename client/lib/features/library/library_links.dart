@@ -4,10 +4,16 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/analytics.dart';
+import '../../core/backend.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_tokens.dart';
 import '../chat/chat_controller.dart' show ToolEntry, ToolStatus;
+import '../chat/media/attachment_view.dart' show PageCard;
+import '../pages/pages_screen.dart' show pageOpenerProvider;
 
 /// The Library item for a page or a picture or video a chat shows, or null when it isn't found.
 /// The chat's parts carry the page or media id, not the creation's, so it is looked up: by title
@@ -111,20 +117,25 @@ Future<void> pinFromChat(
   );
 }
 
-/// The page a finished `pages.publish` step made or replaced: its id when the step knows it (a
-/// republish names `page_id`; the result says `(page <id>, …)`) and its title. Null when none of
-/// [steps] published a page.
+/// The page a finished `pages.publish` step made or replaced: its id when the step knows it
+/// (`artifactPath: "page:<id>"`, a republish's `page_id`, or `(page <id>, …)` in output) and its
+/// title. Null when none of [steps] published a page.
 ({String? pageId, String? title})? publishedPageOf(Iterable<ToolEntry> steps) {
   final step = steps
       .where((t) => t.tool == 'pages.publish' && t.status == ToolStatus.done)
       .lastOrNull;
   if (step == null) return null;
+  final artifact = step.artifactPath;
+  final fromArtifact = artifact != null && artifact.startsWith('page:') && artifact.length > 5
+      ? artifact.substring(5)
+      : null;
   final fromArgs = step.args['page_id'];
-  final id = fromArgs is String && fromArgs.isNotEmpty
-      ? fromArgs
-      : RegExp(r'\(page ([0-9a-fA-F-]{36})')
-            .firstMatch('${step.output} ${step.preview ?? ''}')
-            ?.group(1);
+  final id = fromArtifact ??
+      (fromArgs is String && fromArgs.isNotEmpty
+          ? fromArgs
+          : RegExp(r'\(page ([0-9a-fA-F-]{36})')
+                .firstMatch('${step.output} ${step.preview ?? ''}')
+                ?.group(1));
   final title = step.args['title'];
   return (
     pageId: id,
@@ -168,6 +179,150 @@ Future<Creation?> findPublishedPage(
         items.firstOrNull;
   } catch (_) {
     return null;
+  }
+}
+
+/// Direct 1-tap preview card for a finished `pages.publish` step before the turn's final reply
+/// attaches its own [PageCard]. Uses [PageCard] directly when the step carries the page id; on
+/// older servers that omit it, looks up the published page on tap and opens it directly, falling
+/// back to the Library only if the page cannot be found.
+class PublishedPageCard extends ConsumerStatefulWidget {
+  const PublishedPageCard({
+    super.key,
+    required this.botId,
+    required this.steps,
+  });
+  final String botId;
+  final List<ToolEntry> steps;
+
+  @override
+  ConsumerState<PublishedPageCard> createState() => _PublishedPageCardState();
+}
+
+class _PublishedPageCardState extends ConsumerState<PublishedPageCard> {
+  var _busy = false;
+
+  Future<void> _openByLookup(({String? pageId, String? title})? page) async {
+    final router = GoRouter.maybeOf(context);
+    setState(() => _busy = true);
+    final c = await findPublishedPage(
+      ref,
+      botId: widget.botId,
+      pageId: page?.pageId,
+      title: page?.title,
+    );
+    if (!mounted) return;
+    if (c?.pageId != null) {
+      final url = await runGuarded(
+        context,
+        () => ref.read(backendProvider).pageViewLink(c!.pageId!),
+      );
+      if (mounted) setState(() => _busy = false);
+      if (url != null) {
+        Analytics.log('page_opened', {'source': 'chat_publish_step'});
+        await ref.read(pageOpenerProvider)(Uri.parse(url));
+      }
+      return;
+    }
+    setState(() => _busy = false);
+    if (router == null) return;
+    router.pushOnce(
+      c != null ? '/library/${c.id}' : '/library?kind=page&bot=${widget.botId}',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Keeps the workspace loaded, so fallback lookup has it when tapped.
+    ref.watch(currentOrgIdProvider);
+    final page = publishedPageOf(widget.steps);
+    final pageId = page?.pageId;
+    final title = (page?.title ?? '').trim();
+    if (pageId != null && pageId.isNotEmpty) {
+      return ShowInLibraryMenu(
+        pageId: pageId,
+        title: title.isEmpty ? null : title,
+        child: PageCard(
+          attachment: AttachmentRef(
+            path: 'page:$pageId',
+            name: title,
+            mimeType: 'text/html',
+            size: 0,
+          ),
+          source: 'chat_publish_step',
+        ),
+      );
+    }
+    final scheme = context.colorScheme;
+    final displayTitle = title.isEmpty ? context.l10n.pages : title;
+    return Material(
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.rowAll,
+        side: BorderSide(color: context.appColors.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _busy ? null : () => _openByLookup(page),
+        customBorder: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: scheme.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(AppRadius.icon),
+                ),
+                alignment: Alignment.center,
+                child: _busy
+                    ? SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: scheme.primary,
+                        ),
+                      )
+                    : Icon(LucideIcons.globe, size: 18, color: scheme.primary),
+              ),
+              const SizedBox(width: AppSpace.xs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 240),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      displayTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      context.l10n.pageCardOpen,
+                      style: context.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpace.xs),
+              Icon(
+                LucideIcons.externalLink,
+                size: 16,
+                color: scheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

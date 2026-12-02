@@ -12,9 +12,9 @@ extension PhoneNumberText on String {
 
     try {
       final PhoneNumber phone = PhoneNumber.parse('+$digits');
-      final String national = phone.formatNsn(format: NsnFormat.international);
+      final String formatted = phone.format(format: PhoneNumberFormat.international);
 
-      return national.isEmpty ? '+${phone.countryCode}' : '+${phone.countryCode} $national';
+      return formatted.isEmpty ? '+${phone.countryCode}' : formatted;
     } catch (_) {
       // Not a known country code yet (still typing): keep the digits.
       return '+$digits';

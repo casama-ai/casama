@@ -7,6 +7,7 @@ import 'package:casama/features/admin/admin_screen.dart';
 import 'package:casama/features/admin/admin_nav.dart';
 import 'package:casama/features/admin/costs/cost_colors.dart';
 import 'package:casama/features/admin/costs/cost_controls.dart';
+import 'package:casama/features/admin/costs/cost_currency.dart';
 import 'package:casama/features/admin/costs/cost_format.dart';
 import 'package:casama/features/admin/costs/cost_view.dart';
 import 'package:casama/features/admin/costs/costs_tab.dart';
@@ -157,9 +158,9 @@ void main() {
   });
 
   test('the request carries the grouping, the period and the filters', () {
-    // Paid is the default, and fixed bills are real money: the first view includes them.
+    // Consumables tab never mixes fixed subscriptions into usage spend.
     const view = CostView();
-    expect(view.query, const CostQuery(includeFixed: true));
+    expect(view.query, const CostQuery(includeFixed: false));
     final q = costFiltered(
       view.query,
       CostGroup.service,
@@ -173,7 +174,7 @@ void main() {
       const CostQuery(
         group: CostGroup.key,
         filters: {CostGroup.service: 'openrouter'},
-        includeFixed: true,
+        includeFixed: false,
       ),
     );
     expect(q == view.query, isFalse);
@@ -287,8 +288,8 @@ void main() {
     );
     expect(find.text(r'$0.00'), findsNothing);
 
-    // Fixed bills and own-key usage are said, not silently folded in or dropped.
-    expect(find.textContaining(r'$31.50 in fixed bills'), findsOneWidget);
+    // Own-key usage is called out; fixed bills live on their own Fixed costs tab.
+    expect(find.textContaining(r'in fixed bills'), findsNothing);
     expect(
       find.textContaining(r'Workspaces paid $2.18 on their own keys'),
       findsOneWidget,
@@ -715,7 +716,7 @@ void main() {
     },
   );
 
-  testWidgets('phone: the period, filters and fixed bills live in one sheet', (
+  testWidgets('phone: the period, currency and filters live in one sheet', (
     tester,
   ) async {
     final backend = _backend();
@@ -726,35 +727,21 @@ void main() {
     await tester.tap(find.text('90 days'));
     await tester.pumpAndSettle();
     expect(backend.costQueries.last.days, 90);
-    await tester.tap(find.text('Include fixed bills'));
-    await tester.pumpAndSettle();
-    expect(backend.costQueries.last.includeFixed, isTrue);
-    expect(backend.costQueries.last.days, 90);
+    expect(backend.costQueries.last.includeFixed, isFalse);
     await tester.tap(find.byKey(const Key('costOptionsDone')));
     await tester.pumpAndSettle();
     expect(find.text('Last 90 days'), findsOneWidget);
-    expect(find.textContaining('in fixed bills'), findsNothing);
   });
 
-  testWidgets('wide: include fixed bills and export', (tester) async {
+  testWidgets('wide: export CSV for consumables', (tester) async {
     final backend = _backend()
       ..costsCsv = 'service,spent_usd\nopenrouter,4.44\n';
     await _open(tester, backend, _wide);
-    await tester.tap(find.byKey(const Key('costIncludeFixed')));
-    await tester.pumpAndSettle();
-    // That view was already loaded for Paid, so it is shown without asking again.
     expect(
       ProviderScope.containerOf(
         tester.element(find.byType(CostsTab)),
       ).read(costViewProvider).query.includeFixed,
-      isTrue,
-    );
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('costTile-spent')),
-        matching: find.text(r'$37.41'),
-      ),
-      findsOneWidget,
+      isFalse,
     );
 
     final shared = <(String, String)>[];
@@ -1484,9 +1471,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Spend, last 30 days'), findsOneWidget);
         expect(
-          // Paid, with the fixed bills: real money.
+          // Consumables only (no fixed subscriptions mixed in).
           tester.widget<Text>(find.byKey(const Key('spendCard-spent'))).data,
-          r'$37.41',
+          r'$5.91',
         );
         expect(
           tester.widget<Text>(find.byKey(const Key('spendCard-charged'))).data,
@@ -1505,7 +1492,7 @@ void main() {
         // The card's request is the tab's first view: nothing is fetched twice.
         expect(
           backend.costQueries
-              .where((q) => q == const CostQuery(includeFixed: true))
+              .where((q) => q == const CostQuery(includeFixed: false))
               .length,
           1,
         );
@@ -1597,7 +1584,7 @@ void main() {
             const CostQuery(
               group: CostGroup.key,
               filters: {CostGroup.service: 'apple_developer'},
-              includeFixed: true,
+              includeFixed: false,
             ),
           ),
         );
@@ -1668,7 +1655,7 @@ void main() {
           .map((t) => t.data ?? '')
           .join(' | ');
 
-      expect(backend.costQueries.last.includeFixed, isTrue);
+      expect(backend.costQueries.last.includeFixed, isFalse);
       expect(tile('costTile-spent'), contains('Paid'));
       expect(
         tile('costTile-spent'),
@@ -1684,7 +1671,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      // Estimated starts without fixed bills, as before.
+      // Both Paid and Estimated stay on consumables only (no fixed bills).
       expect(backend.costQueries.last.includeFixed, isFalse);
       final estimated = _withPaid(const CostView(includeFixed: false).query);
       expect(tile('costTile-spent'), contains('Estimated'));
@@ -1707,6 +1694,79 @@ void main() {
         tile('costTile-spent'),
         contains(costUsd(costs.totals.paidUsd!, 'en')),
       );
+    },
+  );
+
+  testWidgets(
+    'currency toggle switches Consumables and Fixed costs between USD and PHP',
+    (tester) async {
+      debugCostRateFetcher = () async => const CostExchangeRate(
+        phpPerUsd: 60.0,
+        date: '2026-11-30',
+        live: true,
+      );
+      addTearDown(() => debugCostRateFetcher = null);
+
+      final backend = _RenewalVendor()
+        ..costs = everydayCosts
+        ..costKeys = everydayKeys();
+      await _open(tester, backend, _wide);
+
+      // Starts in USD.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('costTile-spent')),
+          matching: find.text(r'$5.91'),
+        ),
+        findsOneWidget,
+      );
+
+      // Switch to PHP and verify conversion using the live rate (60 PHP/USD).
+      final expectedPhp = costCurrencyAmount(
+        everydayCosts(const CostQuery()).totals.spentUsd,
+        'en',
+        currency: CostCurrency.php,
+        phpPerUsd: 60.0,
+      );
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('costCurrency')),
+          matching: find.text('PHP'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('costTile-spent')),
+          matching: find.text(expectedPhp),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('costFxRateNote')), findsOneWidget);
+
+      // Switch to Fixed costs tab: Apple Developer ($99/yr = ₱5,940.00/yr).
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('costSection')),
+          matching: find.text('Fixed costs'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('fixedCostsTable')), findsOneWidget);
+      expect(find.byKey(const Key('fixedRow-apple_developer')), findsOneWidget);
+      expect(find.text('Yearly'), findsOneWidget);
+      expect(find.text('₱5,940.00/yr'), findsOneWidget);
+
+      // Switch back to USD on Fixed costs tab.
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('costCurrency')),
+          matching: find.text('USD'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(r'$99.00/yr'), findsOneWidget);
+      expect(find.byKey(const Key('costFxRateNote')), findsNothing);
     },
   );
 }
@@ -1763,7 +1823,7 @@ class _VendorsThenCostsState extends State<_VendorsThenCosts> {
   @override
   Widget build(BuildContext context) => AdminNav(
     current: _section,
-    onOpen: (s) => setState(() => _section = s),
+    onOpen: (s, {subTab}) => setState(() => _section = s),
     child: Scaffold(body: _section == AdminSection.costs ? const CostsTab() : const VendorsTab()),
   );
 }

@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../core/date_format.dart';
 import '../../core/providers.dart';
@@ -17,6 +19,9 @@ import '../../ui/app_card.dart';
 import '../../ui/page.dart';
 import 'billing_screen.dart' show platformProvider;
 
+/// Canonical download page for all native Casama apps (iPhone, Android, Mac, Windows, Linux).
+final casamaDownloadUrl = Uri.parse('https://casama.ai/download');
+
 /// Where the redeem screen lives, with a code to fill in.
 String redeemCodePath([String? code]) => Uri(
   path: '/settings/billing/redeem',
@@ -26,9 +31,24 @@ String redeemCodePath([String? code]) => Uri(
 /// Redeem a gift code for a free plan (docs/COMP-PLANS-PLAN.md). Only where [giftCodesAllowed]
 /// says so: the web app and the direct-download desktop builds, never the store apps.
 class RedeemCodeScreen extends ConsumerStatefulWidget {
-  const RedeemCodeScreen({super.key, this.code});
+  const RedeemCodeScreen({
+    super.key,
+    this.code,
+    this.initialDone,
+    this.isWebOverride,
+    this.onOpenDownload,
+  });
 
   final String? code;
+
+  /// Pre-populates the redeemed confirmation state (for tests and local previews).
+  final RedeemedComp? initialDone;
+
+  /// Overrides [kIsWeb] in tests and previews.
+  final bool? isWebOverride;
+
+  /// Overrides opening [casamaDownloadUrl] in tests.
+  final Future<void> Function(Uri url)? onOpenDownload;
 
   @override
   ConsumerState<RedeemCodeScreen> createState() => _RedeemCodeScreenState();
@@ -42,12 +62,14 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
   var _invalid = false;
   var _busy = false;
   String? _orgId;
-  RedeemedComp? _done;
+  late RedeemedComp? _done = widget.initialDone;
 
   @override
   void initState() {
     super.initState();
-    if (_code.text.trim().isNotEmpty) Future.microtask(_check);
+    if (_done == null && _code.text.trim().isNotEmpty) {
+      Future.microtask(_check);
+    }
   }
 
   @override
@@ -104,13 +126,51 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
     if (r != null) ref.invalidate(billingProvider);
   }
 
+  bool get _isWeb => widget.isWebOverride ?? kIsWeb;
+
+  void _logNextStep(RedeemedComp done, String action) {
+    Analytics.log('comp_redeem_next_step', {
+      'action': action,
+      'surface': _isWeb ? 'web' : 'app',
+      'plan': done.planCode,
+    });
+  }
+
+  Future<void> _openDownload(RedeemedComp done) async {
+    _logNextStep(done, 'download_apps');
+    final handler = widget.onOpenDownload;
+    if (handler != null) {
+      await handler(casamaDownloadUrl);
+      return;
+    }
+    try {
+      await launchUrl(
+        casamaDownloadUrl,
+        mode: LaunchMode.externalApplication,
+        webOnlyWindowName: '_blank',
+      );
+    } catch (_) {
+      // No browser to hand the link to.
+    }
+  }
+
+  void _startNow(RedeemedComp done) {
+    _logNextStep(done, 'start_chatting');
+    context.go('/bots');
+  }
+
+  void _openBilling(RedeemedComp done) {
+    _logNextStep(done, 'open_billing');
+    context.go('/settings/billing');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final allowed = giftCodesAllowed(
       platform: ref.watch(platformProvider),
-      isWeb: kIsWeb,
+      isWeb: _isWeb,
     );
     final orgs =
         (ref.watch(organizationsProvider).value ??
@@ -134,6 +194,7 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
         child: Text(l10n.redeemCodeUnavailable, textAlign: TextAlign.center),
       );
     } else if (_done case final done?) {
+      final positive = context.appColors.positive;
       body = PageColumn(
         children: [
           AppCard(
@@ -142,15 +203,19 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  LucideIcons.gift,
-                  size: 32,
-                  color: context.appColors.positive,
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: positive.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(LucideIcons.gift, size: 24, color: positive),
                 ),
-                const SizedBox(height: AppSpace.sm),
+                const SizedBox(height: AppSpace.md),
                 Text(
                   l10n.redeemCodeDoneTitle(done.planName),
-                  style: context.textTheme.titleLarge?.copyWith(
+                  style: context.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -162,13 +227,98 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
                   ),
                   style: muted,
                 ),
-                const SizedBox(height: AppSpace.md),
-                FilledButton(
-                  key: const Key('redeemCodeOpenBilling'),
-                  onPressed: () => context.go('/settings/billing'),
-                  child: Text(l10n.redeemCodeOpenBilling),
-                ),
+                if (!_isWeb) ...[
+                  const SizedBox(height: AppSpace.lg),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      key: const Key('redeemCodeStartNow'),
+                      onPressed: () => _startNow(done),
+                      icon: const Icon(LucideIcons.messageSquare, size: 18),
+                      label: Text(l10n.redeemCodeStartNow),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpace.sm),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      key: const Key('redeemCodeDownloadApps'),
+                      onPressed: () => _openDownload(done),
+                      icon: const Icon(LucideIcons.download, size: 18),
+                      label: Text(l10n.redeemCodeOtherDevices),
+                    ),
+                  ),
+                ],
               ],
+            ),
+          ),
+          if (_isWeb) ...[
+            const SizedBox(height: AppSpace.md),
+            AppCard(
+              key: const Key('redeemCodeAppsCard'),
+              padding: const EdgeInsets.all(AppSpace.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        LucideIcons.smartphone,
+                        size: 20,
+                        color: scheme.primary,
+                      ),
+                      const SizedBox(width: AppSpace.xs),
+                      Icon(
+                        LucideIcons.laptop,
+                        size: 20,
+                        color: scheme.primary,
+                      ),
+                      const SizedBox(width: AppSpace.sm),
+                      Expanded(
+                        child: Text(
+                          l10n.redeemCodeAppsTitle,
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpace.xs),
+                  Text(
+                    l10n.redeemCodeAppsBody(done.planName),
+                    style: muted,
+                  ),
+                  const SizedBox(height: AppSpace.md),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      key: const Key('redeemCodeDownloadApps'),
+                      onPressed: () => _openDownload(done),
+                      icon: const Icon(LucideIcons.download, size: 18),
+                      label: Text(l10n.redeemCodeDownloadApps),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpace.md),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const Key('redeemCodeStartNow'),
+                onPressed: () => _startNow(done),
+                icon: const Icon(LucideIcons.arrowRight, size: 18),
+                label: Text(l10n.redeemCodeStartWeb),
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpace.xs),
+          Center(
+            child: TextButton(
+              key: const Key('redeemCodeOpenBilling'),
+              onPressed: () => _openBilling(done),
+              child: Text(l10n.redeemCodeOpenBilling),
             ),
           ),
         ],

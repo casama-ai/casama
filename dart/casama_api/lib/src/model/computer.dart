@@ -280,7 +280,7 @@ class Computer {
 
 
 
-      /// Minutes without activity before it sleeps (D-240); 5 unless changed
+      /// Minutes without activity before it sleeps (D-240); 1 unless changed
   @JsonKey(
     
     name: r'idle_sleep_minutes',

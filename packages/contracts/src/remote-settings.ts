@@ -96,3 +96,66 @@ export const SaveCallLimitsRequest = z
     }),
   })
   .openapi("SaveCallLimitsRequest");
+
+const RemoteOverrideRuleShape = z.object({
+  platforms: z.array(z.string()).optional(),
+  min_version: z.string().optional(),
+  max_version: z.string().optional(),
+  min_build: z.number().int().optional(),
+  max_build: z.number().int().optional(),
+  values: z.record(z.string(), z.unknown()),
+});
+
+export const AdminComputerSleep = z
+  .object({
+    config: z.record(z.string(), z.unknown()).openapi({
+      description: "Saved computer_sleep overrides (including optional platform/version overrides)",
+    }),
+    built_in: z.record(z.string(), z.unknown()).openapi({ description: "Defaults in code" }),
+    in_use: z.record(z.string(), z.unknown()).openapi({
+      description: "Effective base values in use now (before per-client overrides)",
+    }),
+    ranges: z.record(z.string(), z.tuple([z.number().int(), z.number().int()])).openapi({
+      description: "Allowed min/max range per numeric field",
+    }),
+  })
+  .openapi("AdminComputerSleep");
+
+export const SaveComputerSleepRequest = z
+  .object({
+    config: z
+      .record(z.string(), z.unknown())
+      .and(z.object({ overrides: z.array(RemoteOverrideRuleShape).optional() }))
+      .openapi({
+        description:
+          "Replaces saved computer_sleep settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build.",
+      }),
+  })
+  .openapi("SaveComputerSleepRequest");
+
+export const AdminClientTuning = z
+  .object({
+    config: z.record(z.string(), z.unknown()).openapi({
+      description: "Saved client_tuning overrides (including optional platform/version overrides)",
+    }),
+    built_in: z.record(z.string(), z.number().int()).openapi({ description: "Defaults in code" }),
+    in_use: z.record(z.string(), z.number().int()).openapi({
+      description: "Effective base values in use now (before per-client overrides)",
+    }),
+    ranges: z.record(z.string(), z.tuple([z.number().int(), z.number().int()])).openapi({
+      description: "Allowed min/max range per setting",
+    }),
+  })
+  .openapi("AdminClientTuning");
+
+export const SaveClientTuningRequest = z
+  .object({
+    config: z
+      .record(z.string(), z.unknown())
+      .and(z.object({ overrides: z.array(RemoteOverrideRuleShape).optional() }))
+      .openapi({
+        description:
+          "Replaces saved client_tuning settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build.",
+      }),
+  })
+  .openapi("SaveClientTuningRequest");

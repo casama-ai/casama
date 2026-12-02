@@ -240,6 +240,7 @@ export const runEventPayloads = {
     tokens_in: z.number().int().nonnegative(),
     tokens_out: z.number().int().nonnegative(),
     cost_usd: z.number().nonnegative(),
+    generation_ms: z.number().int().nonnegative().optional(),
   }),
   /** The run moved past a model it could not use, such as a ChatGPT plan at its limit. */
   "model.fallback": z.object({ from_model: z.string(), reason: z.string(), message: z.string() }),

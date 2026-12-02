@@ -137,8 +137,40 @@ export const BROWSER_ACTIONS = [
   "stop",
   // The in-app browser only: show "Your turn" so the person does a step and taps Hand Back (D-571).
   "handoff",
+  // Several steps in one call (FAST-BOTS-PLAN Phase 4, `browser.act`). The in-app browser runs them
+  // on the device when it says it can (`features` in its hello); otherwise the worker sends them one
+  // at a time. `args.steps` is a list of `BrowserBatchStep`.
+  "act",
 ] as const;
 export type BrowserAction = (typeof BROWSER_ACTIONS)[number];
+
+/** One step of an `act` call, as the worker sends it (`check` and `select` already turned into these). */
+export interface BrowserBatchStep {
+  action: "click" | "fill" | "press" | "wait";
+  args: Record<string, unknown>;
+}
+
+/** What happened to one step of an `act` call. `code` and `message` on a step that failed. */
+export interface BrowserStepResult {
+  /** The step's place in the call's `steps` (from 0). */
+  step?: number;
+  ok: boolean;
+  text?: string;
+  code?: string;
+  message?: string;
+  url?: string;
+}
+
+/**
+ * How long a call spent on each hop (FAST-BOTS-PLAN Phase 5), for timelines and analytics only,
+ * never the model: `device_ms` is the server's round trips to the device, `page_ms` the device's
+ * own time answering them (older apps don't say), `hops` how many round trips there were.
+ */
+export interface BrowserTiming {
+  device_ms: number;
+  page_ms?: number;
+  hops: number;
+}
 
 /** One call from the worker. `run` names who is asking; `watcher` is set for page checks instead. */
 export interface BrowserCall {
@@ -158,8 +190,30 @@ export type BrowserResult =
       /** A downloaded file, base64 (at most 20 MB). */
       file?: { name: string; media_type: string; data: string };
       url?: string;
+      /**
+       * The interactive snapshot taken right after the step, when the worker asked for one
+       * (`args.snapshot`) and the device takes it in the same call (FAST-BOTS-PLAN Phase 4).
+       */
+      snapshot?: string;
+      /** An `act` call: each step's outcome, in order, and why it stopped early. */
+      steps?: BrowserStepResult[];
+      stopped?: "done" | "failed" | "navigated" | "ask_denied" | "hand_off";
+      timing?: BrowserTiming;
     }
-  | { ok: false; code: string; message: string };
+  | {
+      ok: false;
+      code: string;
+      message: string;
+      /** An `act` call that ended on this step: the steps before it, done. */
+      steps?: BrowserStepResult[];
+      timing?: BrowserTiming;
+      /**
+       * A step handed to the person (code `handed_off`, the server's in-app browser rules): the
+       * "Your turn" line the page shows, and what kind of step it is (FAST-BOTS-PLAN Phase 3).
+       */
+      turn?: string;
+      kind?: string;
+    };
 
 export const BrowserCallBody = z.object({
   action: z.enum(BROWSER_ACTIONS),

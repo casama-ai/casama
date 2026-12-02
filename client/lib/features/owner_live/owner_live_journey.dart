@@ -365,10 +365,14 @@ class _LiveJourneySheetState extends ConsumerState<LiveJourneySheet> {
               OutlinedButton.icon(
                 key: const Key('liveOpenAdmin'),
                 icon: const Icon(LucideIcons.shieldCheck, size: 16),
-                label: Text(l10n.liveJourneyOpenAdmin),
+                label: Text(person?.userId != null ? 'Full profile & usage' : l10n.liveJourneyOpenAdmin),
                 onPressed: () {
                   Navigator.of(context).pop();
-                  GoRouter.of(context).push('/settings/admin?tab=users');
+                  final uid = person?.userId;
+                  final uri = uid != null && uid.isNotEmpty
+                      ? '/settings/admin?tab=users&user=${Uri.encodeQueryComponent(uid)}'
+                      : '/settings/admin?tab=users';
+                  GoRouter.of(context).push(uri);
                 },
               ),
             ],
@@ -470,6 +474,12 @@ class _LiveJourneySheetState extends ConsumerState<LiveJourneySheet> {
             ),
           _fact(context, l10n.liveJourneyMessages, '${p.messages}'),
           _fact(context, l10n.liveJourneyBots, '${p.bots}'),
+          if (p.cost30dUsd != null)
+            _fact(context, '30d spend', '\$${p.cost30dUsd!.toStringAsFixed(2)}'),
+          if (p.activeDays30d != null)
+            _fact(context, 'Active days (30d)', '${p.activeDays30d}'),
+          if (p.topModel != null)
+            _fact(context, 'Top model', p.topModel!),
           if (p.devices.isNotEmpty)
             _fact(
               context,

@@ -4,6 +4,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:casama/core/analytics.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/features/bots/channels_screen.dart';
 import 'package:casama/features/bots/slack_install.dart';
@@ -11,6 +12,7 @@ import 'package:casama/features/chat/chat_controller.dart';
 import 'package:casama/features/chat/chat_share.dart';
 import 'package:casama/features/library/creation_detail.dart';
 import 'package:casama/features/library/library_links.dart';
+import 'package:casama/features/pages/pages_screen.dart' show pageOpenerProvider;
 import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,12 +84,14 @@ class _ShareHost extends ConsumerWidget {
 ToolEntry _publish({
   Map<String, Object?> args = const {'title': 'Space Dodger'},
   String output = '',
+  String? artifactPath,
   ToolStatus status = ToolStatus.done,
 }) => ToolEntry(
   callId: 'call-1',
   tool: 'pages.publish',
   args: args,
   output: output,
+  artifactPath: artifactPath,
   status: status,
   preview: 'Space Dodger',
 );
@@ -265,6 +269,12 @@ void main() {
       ));
       expect(
         publishedPageOf([
+          _publish(artifactPath: 'page:p-artifact'),
+        ])?.pageId,
+        'p-artifact',
+      );
+      expect(
+        publishedPageOf([
           _publish(args: {'title': 'Space Dodger', 'page_id': 'p-9'}),
         ])?.pageId,
         'p-9',
@@ -334,6 +344,79 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Show in Library'));
+      await tester.pumpAndSettle();
+      expect(find.text('library:kind=page&bot=$botId'), findsOneWidget);
+    });
+  });
+
+  group('Direct preview card after publishing', () {
+    testWidgets('opens the published page directly in one tap when artifactPath carries page id', (
+      tester,
+    ) async {
+      final opened = <Uri>[];
+      final events = <(String, Map<String, Object>?)>[];
+      Analytics.onCaptureForTest = (e, p) => events.add((e, p));
+      addTearDown(() => Analytics.onCaptureForTest = null);
+      await tester.pumpWidget(
+        _routed(
+          FakeBackend(),
+          PublishedPageCard(
+            botId: botId,
+            steps: [_publish(artifactPath: 'page:p-coffee')],
+          ),
+          overrides: [
+            pageOpenerProvider.overrideWithValue((u) async => opened.add(u)),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Show in Library'), findsNothing);
+      expect(find.text('Space Dodger'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('pageCard-p-coffee')));
+      await tester.pumpAndSettle();
+      expect(opened, hasLength(1));
+      expect(opened.single.toString(), contains('p-coffee'));
+      expect(
+        events.where((e) => e.$1 == 'page_opened' && e.$2?['source'] == 'chat_publish_step'),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('looks up and opens the published page directly on older servers without artifactPath', (
+      tester,
+    ) async {
+      final opened = <Uri>[];
+      final backend = FakeBackend()
+        ..creationList = [
+          fakeCreation('c-game', title: 'Space Dodger', pageId: 'p-lookup'),
+        ];
+      await tester.pumpWidget(
+        _routed(
+          backend,
+          PublishedPageCard(botId: botId, steps: [_publish()]),
+          overrides: [
+            pageOpenerProvider.overrideWithValue((u) async => opened.add(u)),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Space Dodger'));
+      await tester.pumpAndSettle();
+      expect(opened, hasLength(1));
+      expect(opened.single.toString(), contains('p-lookup'));
+    });
+
+    testWidgets('falls back to Library only when fallback lookup finds nothing', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _routed(
+          FakeBackend(),
+          PublishedPageCard(botId: botId, steps: [_publish()]),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Space Dodger'));
       await tester.pumpAndSettle();
       expect(find.text('library:kind=page&bot=$botId'), findsOneWidget);
     });

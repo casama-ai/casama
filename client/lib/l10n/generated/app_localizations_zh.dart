@@ -4450,6 +4450,26 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get redeemCodeAppsTitle => 'Get the Casama apps';
+
+  @override
+  String redeemCodeAppsBody(String plan) {
+    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+  }
+
+  @override
+  String get redeemCodeDownloadApps => 'Download the apps';
+
+  @override
+  String get redeemCodeStartWeb => 'Start on the web';
+
+  @override
+  String get redeemCodeStartNow => 'Start chatting';
+
+  @override
+  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+
+  @override
   String get redeemCodeOpenBilling => '打开账单';
 
   @override
@@ -7131,6 +7151,76 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String adminCapacityShellPrograms(String list) {
     return 'Top shell programs: $list';
+  }
+
+  @override
+  String get adminSpeedTitle => 'Chat speed';
+
+  @override
+  String adminSpeedFirstToken(String p50, String p90) {
+    return 'First token: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedLastHour(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last hour, $count calls',
+      one: 'Last hour, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedModel(String p50, String p90) {
+    return 'Model step: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedCache(int percent) {
+    return 'Prompt cache: $percent% of prompt tokens';
+  }
+
+  @override
+  String adminSpeedDay(String p50, String p90, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '24 hours: first token $p50 p50 / $p90 p90, $count calls',
+      one: '24 hours: first token $p50 p50 / $p90 p90, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedSlowAt(String limit) {
+    return 'Slow above $limit';
+  }
+
+  @override
+  String get adminSpeedNoCalls =>
+      'No chat calls on the server\'s model key in the last hour.';
+
+  @override
+  String get adminSpeedHosts => 'Hosts';
+
+  @override
+  String adminSpeedHost(String hour, int hourCalls, String day, int dayCalls) {
+    return '$hour last hour ($hourCalls) · $day 24 hours ($dayCalls)';
+  }
+
+  @override
+  String get adminSpeedSkipped => 'Skipped as slow';
+
+  @override
+  String adminSpeedSkip(String provider, String p50, int count, String until) {
+    return '$provider: $p50 p50 over $count calls, back at $until';
+  }
+
+  @override
+  String adminSpeedSkipDay(String provider, String p50, int count) {
+    return '$provider: $p50 p50 over $count calls, out until midnight UTC (third time today)';
   }
 
   @override
@@ -11701,6 +11791,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get replyUsageTime => '耗时';
+
+  @override
+  String get replyUsageSpeed => '速度';
+
+  @override
+  String replyUsageTps(String rate) {
+    return '$rate tok/秒';
+  }
 
   @override
   String get replyUsageTokensLabel => 'Token';
@@ -29140,6 +29238,75 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifBrowserCarryOn => '打开 Casama 继续。';
 
   @override
+  String adminProviderTitle(String name) {
+    return '$name 电脑';
+  }
+
+  @override
+  String adminProviderPlan(String tier, int running) {
+    return '$tier 套餐 · $running 台运行中';
+  }
+
+  @override
+  String adminProviderStartsHour(int used, int max) {
+    return '本小时启动：$used / $max';
+  }
+
+  @override
+  String adminProviderStartsDay(int used, int max) {
+    return '今日启动：$used / $max';
+  }
+
+  @override
+  String adminProviderMachines(int used, int max) {
+    return '机器：$used / $max';
+  }
+
+  @override
+  String adminProviderCredit(String credit, String cost) {
+    return '剩余额度：$credit · 本周期已花费 $cost';
+  }
+
+  @override
+  String get adminProviderExtraStarts => '超出的启动会计费，不会被拒绝';
+
+  @override
+  String adminProviderRefusals(int day, int week) {
+    return '被拒绝的启动：今天 $day 次，本周 $week 次';
+  }
+
+  @override
+  String adminProviderRefusalRow(String reason, String result, int count) {
+    return '$reason：$count（$result）';
+  }
+
+  @override
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  ) {
+    return '$provider 启动：通常 $typical，慢时 $slow（$count 次）';
+  }
+
+  @override
+  String adminProviderAlarm(String name, int level) {
+    return '$name 已达上限的 $level%';
+  }
+
+  @override
+  String adminProviderAlarmFull(String name) {
+    return '$name 正在拒绝电脑启动';
+  }
+
+  @override
+  String get adminProviderNoData => '还没有数据。那里有电脑启动后 5 分钟内会有第一条数据。';
+
+  @override
+  String get adminProviderSnoozeTwoHours => '静音 2 小时';
+
+  @override
   String get watchTurnOn => '开启';
 
   @override
@@ -30114,6 +30281,356 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get liveStatusInteractive => 'Interactive';
+
+  @override
+  String get appBrowserRequestMobileSite => '请求移动版网站';
+
+  @override
+  String get appBrowserRequestDesktopSite => '请求桌面版网站';
+
+  @override
+  String appBrowserRememberedFor(String host) {
+    return '已为 $host 记住';
+  }
+
+  @override
+  String get appBrowserPageZoom => '页面缩放';
+
+  @override
+  String get appBrowserFindInPageItem => '在页面中查找';
+
+  @override
+  String get appBrowserFindInPage => '在页面中查找';
+
+  @override
+  String get appBrowserCopyLink => '复制链接';
+
+  @override
+  String get appBrowserLinkCopied => '链接已复制';
+
+  @override
+  String get appBrowserSharePage => '分享页面';
+
+  @override
+  String get appBrowserOpenInSystemBrowser => '在系统浏览器中打开';
+
+  @override
+  String appBrowserClearDataFor(String host) {
+    return '清除 $host 的数据…';
+  }
+
+  @override
+  String appBrowserClearDataForTitle(String host) {
+    return '清除 $host 的数据';
+  }
+
+  @override
+  String get appBrowserSettingsItem => '浏览器设置';
+
+  @override
+  String get appBrowserClearBrowserData => '清除浏览器数据';
+
+  @override
+  String get appBrowserClearCache => '清除缓存';
+
+  @override
+  String get appBrowserClearCacheHelp => '修复过期页面,同时保持登录状态';
+
+  @override
+  String get appBrowserClearCookies => '清除 Cookie 和登录信息';
+
+  @override
+  String get appBrowserClearCookiesHelp => '会退出各网站的登录';
+
+  @override
+  String get appBrowserClearStorage => '清除网站存储';
+
+  @override
+  String get appBrowserClearStorageHelp => '本地存储、IndexedDB 和 Service Worker';
+
+  @override
+  String get appBrowserClearEverything => '全部清除';
+
+  @override
+  String appBrowserClearEverythingHelp(String site) {
+    return '$site 的缓存、Cookie 和存储';
+  }
+
+  @override
+  String get appBrowserOptions => '浏览器选项';
+
+  @override
+  String appBrowserExternalBlocked(String scheme) {
+    return '已阻止打开外部应用 ($scheme://)';
+  }
+
+  @override
+  String get appBrowserOpenAnyway => '打开';
+
+  @override
+  String get appBrowserUserAgent => 'User-Agent';
+
+  @override
+  String get appBrowserCustomUserAgent => '自定义 User-Agent';
+
+  @override
+  String get appBrowserDefaultZoom => '默认页面缩放';
+
+  @override
+  String get appBrowserPageAppearance => '页面外观';
+
+  @override
+  String get appBrowserFollowCasama => '跟随 Casama';
+
+  @override
+  String get appBrowserMediaAutoplay => '媒体自动播放';
+
+  @override
+  String get appBrowserAutoplayRequireTap => '需要点按';
+
+  @override
+  String get appBrowserAutoplayAllowMuted => '允许静音播放';
+
+  @override
+  String get appBrowserDisplayIdentity => '显示与标识';
+
+  @override
+  String get appBrowserDefaultSitesHelp => '所有网站的默认设置(也可在浏览器菜单中按网站切换)';
+
+  @override
+  String get appBrowserPrivacyContent => '隐私与内容';
+
+  @override
+  String get appBrowserBlockExternal => '阻止外部应用链接';
+
+  @override
+  String get appBrowserBlockExternalHelp => '阻止网站将你从 Casama 跳转到其他应用';
+
+  @override
+  String get appBrowserBlockPopups => '阻止弹出窗口';
+
+  @override
+  String get appBrowserPopupsBlocked => '弹出窗口已被阻止';
+
+  @override
+  String get appBrowserPopupsSameTab => '弹出窗口在同一标签页中打开';
+
+  @override
+  String get appBrowserJavaScript => 'JavaScript';
+
+  @override
+  String get appBrowserJavaScriptHelp => '机器人读取和操作页面所必需';
+
+  @override
+  String get appBrowserBlockThirdPartyCookies => '阻止第三方 Cookie';
+
+  @override
+  String get appBrowserBlockThirdPartyCookiesHelp => '限制跨网站跟踪';
+
+  @override
+  String get appBrowserSiteOverrides => '网站专属设置';
+
+  @override
+  String get appBrowserResetOverride => '重置网站设置';
+
+  @override
+  String get sessionExpiredMessage => '你的会话已过期,或需要重新登录。';
+
+  @override
+  String get outOfCreditsUnavailableTitle => '免费额度不可用';
+
+  @override
+  String get outOfCreditsUnavailableBody => '你可以添加自己的模型密钥、升级套餐,或联系支持团队。';
+
+  @override
+  String get liveClearBrowserData => '清除浏览器数据…';
+
+  @override
+  String get liveGoToUrl => '前往网址';
+
+  @override
+  String get liveGoToUrlHelp => '在电脑的浏览器中打开该地址。';
+
+  @override
+  String get routineTriggerListening => '监听中';
+
+  @override
+  String get routineTriggerSettingUp => '设置中…';
+
+  @override
+  String get routineTriggerRemoving => '移除中';
+
+  @override
+  String get routineConditionLabel => '仅当……(可选)';
+
+  @override
+  String get routineConditionHintVip => '例如:紧急的客户故障或 VIP 发件人';
+
+  @override
+  String get routineConditionHintInvoice => '例如:紧急的客户故障或超过 500 美元的发票';
+
+  @override
+  String get routineCooldown => '冷却时间';
+
+  @override
+  String get routineTestTesting => '测试中…';
+
+  @override
+  String get routineTestTrigger => '测试触发器';
+
+  @override
+  String get routineTestMatched => '测试事件已匹配,此例程会被触发。';
+
+  @override
+  String routineTestSkipped(String reason) {
+    return '测试事件已跳过($reason)。';
+  }
+
+  @override
+  String get routineRevealSecret => '显示密钥';
+
+  @override
+  String get routineSecretCopiedOnce => '签名密钥已复制到剪贴板(仅显示一次)。';
+
+  @override
+  String get routineRotateSecret => '轮换密钥';
+
+  @override
+  String get routineSecretRotated => '新的签名密钥已复制到剪贴板。';
+
+  @override
+  String get routineRecentEvents => '最近的事件';
+
+  @override
+  String get routineNoEvents => '尚未收到任何事件。';
+
+  @override
+  String get routineNudgeEvent => '即时响应,没有空跑 —— 要改用事件触发吗?';
+
+  @override
+  String get routineNudgeUse => '使用事件';
+
+  @override
+  String get routineNoAppTriggers =>
+      '在“应用”中连接一个应用(Gmail、GitHub、Slack、Typeform、HubSpot 等),即可用实时应用事件触发例程。';
+
+  @override
+  String get routineAppEvent => '应用事件';
+
+  @override
+  String get routineDeviceEvent => '设备事件';
+
+  @override
+  String get routineTargetPlace => '地点名称(例如:家、公司)';
+
+  @override
+  String get routineTargetApp => '应用名称';
+
+  @override
+  String get routineTargetFolder => '文件夹名称(例如:下载)';
+
+  @override
+  String get routineTargetSite => '网站主机(例如:github.com)';
+
+  @override
+  String get routineTargetGeneric => '目标';
+
+  @override
+  String get routineFilePattern => '文件模式(可选,例如:*.pdf)';
+
+  @override
+  String get routineWebhookFormat => 'Webhook 格式';
+
+  @override
+  String get routineWebhookStandard => 'Standard Webhooks(推荐)';
+
+  @override
+  String get routineWebhookBearer => 'Bearer 令牌';
+
+  @override
+  String get sandboxByoTitle => '使用你自己的沙盒提供商';
+
+  @override
+  String get sandboxByoHelp =>
+      '选择新的机器人电脑在哪里运行。使用你自己 API 密钥的电脑由该提供商直接计费,不占用 Casama 电脑时长(\$0)。';
+
+  @override
+  String get sandboxByoDisabled => '此服务器的管理员目前已禁用自带沙盒提供商。';
+
+  @override
+  String get sandboxRunOn => '新电脑运行于';
+
+  @override
+  String sandboxDefaultProvider(String provider) {
+    return '默认($provider)';
+  }
+
+  @override
+  String get sandboxHideManualKey => '隐藏手动 API 密钥字段';
+
+  @override
+  String sandboxConnectWithKey(String provider) {
+    return '或改用 $provider API 密钥连接';
+  }
+
+  @override
+  String get sandboxTestConnection => '测试连接';
+
+  @override
+  String get sandboxSavedKeep => '已保存 —— 留空则保持不变';
+
+  @override
+  String get sandboxAdminTitle => '沙盒提供商(电脑)';
+
+  @override
+  String get sandboxAdminAllowOwn => '允许工作区使用自己的沙盒 API 密钥';
+
+  @override
+  String get sandboxAdminDefaultProvider => '新电脑的默认提供商';
+
+  @override
+  String get sandboxAdminDefaultDocker => '默认(Docker / .env)';
+
+  @override
+  String get sandboxAdminSave => '保存沙盒设置';
+
+  @override
+  String sandboxSignInWith(String provider) {
+    return '使用 $provider 登录';
+  }
+
+  @override
+  String sandboxReauthHelp(String provider) {
+    return '你的 $provider 连接已过期或已断开。请重新使用 $provider 登录以恢复运行电脑。';
+  }
+
+  @override
+  String sandboxConnectedHelp(String provider) {
+    return 'Casama 会自动刷新你的 $provider 访问权限,无需复制或轮换 API 密钥。';
+  }
+
+  @override
+  String sandboxConnectHelp(String provider) {
+    return '无需复制 API 密钥,一键连接你的 $provider 账号。你可以选择授予 Casama 哪些权限。';
+  }
+
+  @override
+  String sandboxMissingScopes(String scopes) {
+    return '缺少权限:$scopes。请重新连接并保持选中,以便 Casama 启动和停止电脑。';
+  }
+
+  @override
+  String sandboxWaitingSignIn(String provider) {
+    return '正在等待在浏览器中完成 $provider 登录…';
+  }
+
+  @override
+  String sandboxReconnectWith(String provider) {
+    return '重新连接 $provider';
+  }
+
+  @override
+  String get openLinkInCasama => 'Open in Casama';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -40273,6 +40790,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get replyUsageTime => '時間';
+
+  @override
+  String get replyUsageSpeed => '速度';
+
+  @override
+  String replyUsageTps(String rate) {
+    return '$rate tok/秒';
+  }
 
   @override
   String get replyUsageTokensLabel => 'Token 數';
@@ -54994,6 +55519,75 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifBrowserCarryOn => '開啟 Casama 繼續。';
 
   @override
+  String adminProviderTitle(String name) {
+    return '$name 電腦';
+  }
+
+  @override
+  String adminProviderPlan(String tier, int running) {
+    return '$tier 方案 · $running 台執行中';
+  }
+
+  @override
+  String adminProviderStartsHour(int used, int max) {
+    return '本小時啟動：$used / $max';
+  }
+
+  @override
+  String adminProviderStartsDay(int used, int max) {
+    return '今日啟動：$used / $max';
+  }
+
+  @override
+  String adminProviderMachines(int used, int max) {
+    return '機器：$used / $max';
+  }
+
+  @override
+  String adminProviderCredit(String credit, String cost) {
+    return '剩餘額度：$credit · 本週期已花費 $cost';
+  }
+
+  @override
+  String get adminProviderExtraStarts => '超出的啟動會計費，不會被拒絕';
+
+  @override
+  String adminProviderRefusals(int day, int week) {
+    return '被拒絕的啟動：今天 $day 次，本週 $week 次';
+  }
+
+  @override
+  String adminProviderRefusalRow(String reason, String result, int count) {
+    return '$reason：$count（$result）';
+  }
+
+  @override
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  ) {
+    return '$provider 啟動：通常 $typical，慢時 $slow（$count 次）';
+  }
+
+  @override
+  String adminProviderAlarm(String name, int level) {
+    return '$name 已達上限的 $level%';
+  }
+
+  @override
+  String adminProviderAlarmFull(String name) {
+    return '$name 正在拒絕電腦啟動';
+  }
+
+  @override
+  String get adminProviderNoData => '還沒有資料。那裡有電腦啟動後 5 分鐘內會有第一筆資料。';
+
+  @override
+  String get adminProviderSnoozeTwoHours => '靜音 2 小時';
+
+  @override
   String get watchTurnOn => '開啟';
 
   @override
@@ -55331,4 +55925,351 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsSandboxProviderRow => '選擇機器人電腦的執行位置或使用你自己的 API 金鑰';
+
+  @override
+  String get appBrowserRequestMobileSite => '請求行動版網站';
+
+  @override
+  String get appBrowserRequestDesktopSite => '請求桌面版網站';
+
+  @override
+  String appBrowserRememberedFor(String host) {
+    return '已為 $host 記住';
+  }
+
+  @override
+  String get appBrowserPageZoom => '頁面縮放';
+
+  @override
+  String get appBrowserFindInPageItem => '在頁面中尋找';
+
+  @override
+  String get appBrowserFindInPage => '在頁面中尋找';
+
+  @override
+  String get appBrowserCopyLink => '複製連結';
+
+  @override
+  String get appBrowserLinkCopied => '連結已複製';
+
+  @override
+  String get appBrowserSharePage => '分享頁面';
+
+  @override
+  String get appBrowserOpenInSystemBrowser => '在系統瀏覽器中開啟';
+
+  @override
+  String appBrowserClearDataFor(String host) {
+    return '清除 $host 的資料…';
+  }
+
+  @override
+  String appBrowserClearDataForTitle(String host) {
+    return '清除 $host 的資料';
+  }
+
+  @override
+  String get appBrowserSettingsItem => '瀏覽器設定';
+
+  @override
+  String get appBrowserClearBrowserData => '清除瀏覽器資料';
+
+  @override
+  String get appBrowserClearCache => '清除快取';
+
+  @override
+  String get appBrowserClearCacheHelp => '修復過期頁面,同時保持登入狀態';
+
+  @override
+  String get appBrowserClearCookies => '清除 Cookie 和登入資訊';
+
+  @override
+  String get appBrowserClearCookiesHelp => '會登出各網站的帳號';
+
+  @override
+  String get appBrowserClearStorage => '清除網站儲存空間';
+
+  @override
+  String get appBrowserClearStorageHelp => '本機儲存空間、IndexedDB 和 Service Worker';
+
+  @override
+  String get appBrowserClearEverything => '全部清除';
+
+  @override
+  String appBrowserClearEverythingHelp(String site) {
+    return '$site 的快取、Cookie 和儲存空間';
+  }
+
+  @override
+  String get appBrowserOptions => '瀏覽器選項';
+
+  @override
+  String appBrowserExternalBlocked(String scheme) {
+    return '已封鎖開啟外部 App ($scheme://)';
+  }
+
+  @override
+  String get appBrowserOpenAnyway => '開啟';
+
+  @override
+  String get appBrowserUserAgent => 'User-Agent';
+
+  @override
+  String get appBrowserCustomUserAgent => '自訂 User-Agent';
+
+  @override
+  String get appBrowserDefaultZoom => '預設頁面縮放';
+
+  @override
+  String get appBrowserPageAppearance => '頁面外觀';
+
+  @override
+  String get appBrowserFollowCasama => '跟隨 Casama';
+
+  @override
+  String get appBrowserMediaAutoplay => '媒體自動播放';
+
+  @override
+  String get appBrowserAutoplayRequireTap => '需要點一下';
+
+  @override
+  String get appBrowserAutoplayAllowMuted => '允許靜音播放';
+
+  @override
+  String get appBrowserDisplayIdentity => '顯示與識別';
+
+  @override
+  String get appBrowserDefaultSitesHelp => '所有網站的預設值(也可在瀏覽器選單中依網站切換)';
+
+  @override
+  String get appBrowserPrivacyContent => '隱私與內容';
+
+  @override
+  String get appBrowserBlockExternal => '封鎖外部 App 連結';
+
+  @override
+  String get appBrowserBlockExternalHelp => '阻止網站將你從 Casama 跳轉到其他 App';
+
+  @override
+  String get appBrowserBlockPopups => '封鎖彈出視窗';
+
+  @override
+  String get appBrowserPopupsBlocked => '彈出視窗已被封鎖';
+
+  @override
+  String get appBrowserPopupsSameTab => '彈出視窗會在同一個分頁開啟';
+
+  @override
+  String get appBrowserJavaScript => 'JavaScript';
+
+  @override
+  String get appBrowserJavaScriptHelp => '機器人讀取和操作頁面所必需';
+
+  @override
+  String get appBrowserBlockThirdPartyCookies => '封鎖第三方 Cookie';
+
+  @override
+  String get appBrowserBlockThirdPartyCookiesHelp => '限制跨網站追蹤';
+
+  @override
+  String get appBrowserSiteOverrides => '網站專屬設定';
+
+  @override
+  String get appBrowserResetOverride => '重設網站設定';
+
+  @override
+  String get sessionExpiredMessage => '你的工作階段已過期,或需要重新登入。';
+
+  @override
+  String get outOfCreditsUnavailableTitle => '免費額度無法使用';
+
+  @override
+  String get outOfCreditsUnavailableBody => '你可以新增自己的模型金鑰、升級方案,或聯絡支援團隊。';
+
+  @override
+  String get liveClearBrowserData => '清除瀏覽器資料…';
+
+  @override
+  String get liveGoToUrl => '前往網址';
+
+  @override
+  String get liveGoToUrlHelp => '在電腦的瀏覽器中開啟該網址。';
+
+  @override
+  String get routineTriggerListening => '監聽中';
+
+  @override
+  String get routineTriggerSettingUp => '設定中…';
+
+  @override
+  String get routineTriggerRemoving => '移除中';
+
+  @override
+  String get routineConditionLabel => '僅當……(選填)';
+
+  @override
+  String get routineConditionHintVip => '例如:緊急的客戶錯誤或 VIP 寄件者';
+
+  @override
+  String get routineConditionHintInvoice => '例如:緊急的客戶錯誤或超過 500 美元的發票';
+
+  @override
+  String get routineCooldown => '冷卻時間';
+
+  @override
+  String get routineTestTesting => '測試中…';
+
+  @override
+  String get routineTestTrigger => '測試觸發器';
+
+  @override
+  String get routineTestMatched => '測試事件已符合,此例行工作會被觸發。';
+
+  @override
+  String routineTestSkipped(String reason) {
+    return '測試事件已略過($reason)。';
+  }
+
+  @override
+  String get routineRevealSecret => '顯示密鑰';
+
+  @override
+  String get routineSecretCopiedOnce => '簽署密鑰已複製到剪貼簿(僅顯示一次)。';
+
+  @override
+  String get routineRotateSecret => '輪替密鑰';
+
+  @override
+  String get routineSecretRotated => '新的簽署密鑰已複製到剪貼簿。';
+
+  @override
+  String get routineRecentEvents => '最近的事件';
+
+  @override
+  String get routineNoEvents => '尚未收到任何事件。';
+
+  @override
+  String get routineNudgeEvent => '即時回應,沒有空跑 —— 要改用事件觸發嗎?';
+
+  @override
+  String get routineNudgeUse => '使用事件';
+
+  @override
+  String get routineNoAppTriggers =>
+      '在「App」中連接一個 App(Gmail、GitHub、Slack、Typeform、HubSpot 等),即可用即時 App 事件觸發例行工作。';
+
+  @override
+  String get routineAppEvent => 'App 事件';
+
+  @override
+  String get routineDeviceEvent => '裝置事件';
+
+  @override
+  String get routineTargetPlace => '地點名稱(例如:家、公司)';
+
+  @override
+  String get routineTargetApp => 'App 名稱';
+
+  @override
+  String get routineTargetFolder => '資料夾名稱(例如:下載項目)';
+
+  @override
+  String get routineTargetSite => '網站主機(例如:github.com)';
+
+  @override
+  String get routineTargetGeneric => '目標';
+
+  @override
+  String get routineFilePattern => '檔案模式(選填,例如:*.pdf)';
+
+  @override
+  String get routineWebhookFormat => 'Webhook 格式';
+
+  @override
+  String get routineWebhookStandard => 'Standard Webhooks(建議)';
+
+  @override
+  String get routineWebhookBearer => 'Bearer 權杖';
+
+  @override
+  String get sandboxByoTitle => '使用你自己的沙盒供應商';
+
+  @override
+  String get sandboxByoHelp =>
+      '選擇新的機器人電腦要在哪裡執行。使用你自己 API 金鑰的電腦由該供應商直接計費,不佔用 Casama 電腦時數(\$0)。';
+
+  @override
+  String get sandboxByoDisabled => '此伺服器的管理員目前已停用自帶沙盒供應商。';
+
+  @override
+  String get sandboxRunOn => '新電腦執行於';
+
+  @override
+  String sandboxDefaultProvider(String provider) {
+    return '預設($provider)';
+  }
+
+  @override
+  String get sandboxHideManualKey => '隱藏手動 API 金鑰欄位';
+
+  @override
+  String sandboxConnectWithKey(String provider) {
+    return '或改用 $provider API 金鑰連線';
+  }
+
+  @override
+  String get sandboxTestConnection => '測試連線';
+
+  @override
+  String get sandboxSavedKeep => '已儲存 —— 留空則保持不變';
+
+  @override
+  String get sandboxAdminTitle => '沙盒供應商(電腦)';
+
+  @override
+  String get sandboxAdminAllowOwn => '允許工作區使用自己的沙盒 API 金鑰';
+
+  @override
+  String get sandboxAdminDefaultProvider => '新電腦的預設供應商';
+
+  @override
+  String get sandboxAdminDefaultDocker => '預設(Docker / .env)';
+
+  @override
+  String get sandboxAdminSave => '儲存沙盒設定';
+
+  @override
+  String sandboxSignInWith(String provider) {
+    return '使用 $provider 登入';
+  }
+
+  @override
+  String sandboxReauthHelp(String provider) {
+    return '你的 $provider 連線已過期或已中斷。請重新使用 $provider 登入以恢復執行電腦。';
+  }
+
+  @override
+  String sandboxConnectedHelp(String provider) {
+    return 'Casama 會自動更新你的 $provider 存取權限,無需複製或輪替 API 金鑰。';
+  }
+
+  @override
+  String sandboxConnectHelp(String provider) {
+    return '無需複製 API 金鑰,一鍵連接你的 $provider 帳號。你可以選擇授予 Casama 哪些權限。';
+  }
+
+  @override
+  String sandboxMissingScopes(String scopes) {
+    return '缺少權限:$scopes。請重新連線並保持選取,讓 Casama 可以啟動和停止電腦。';
+  }
+
+  @override
+  String sandboxWaitingSignIn(String provider) {
+    return '正在等待在瀏覽器中完成 $provider 登入…';
+  }
+
+  @override
+  String sandboxReconnectWith(String provider) {
+    return '重新連接 $provider';
+  }
 }

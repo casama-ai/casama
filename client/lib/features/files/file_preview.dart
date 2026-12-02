@@ -310,14 +310,30 @@ class FileLinkScope extends InheritedWidget {
       oldWidget.open != open || oldWidget.computerId != computerId;
 }
 
+/// One file in a multi-file preview gallery (e.g. a chat message with several images).
+class PreviewFileItem {
+  const PreviewFileItem({
+    required this.computerId,
+    required this.path,
+    this.name,
+  });
+
+  final String computerId;
+  final String path;
+  final String? name;
+}
+
 /// Shows a file from a bot's computer or chat media: spacious 92% desktop modal (up to 1280×900)
-/// with full-screen toggle, or a 94%-height sheet on phones.
+/// with full-screen toggle, or a 94%-height sheet on phones. When [items] has more than one entry,
+/// shows Previous / Next navigation, a `1 / N` counter, and Left / Right arrow-key support.
 Future<void> showComputerFile(
   BuildContext context, {
   required String computerId,
   required String path,
   String? name,
   String surface = 'chat',
+  List<PreviewFileItem>? items,
+  int initialIndex = 0,
 }) {
   final size = MediaQuery.sizeOf(context);
   final maxW = (size.width * 0.92).clamp(640.0, 1280.0);
@@ -334,6 +350,8 @@ Future<void> showComputerFile(
       path: path,
       name: name,
       surface: surface,
+      items: items,
+      initialIndex: initialIndex,
     ),
   );
 }
@@ -362,6 +380,8 @@ class FilePreview extends ConsumerStatefulWidget {
     required this.path,
     this.name,
     this.surface = 'chat',
+    this.items,
+    this.initialIndex = 0,
   });
 
   /// The bot's computer; empty for chat media (`media:<id>` paths).
@@ -374,6 +394,12 @@ class FilePreview extends ConsumerStatefulWidget {
   /// Where this preview was opened from (`chat`, `library`, `computer_files`).
   final String surface;
 
+  /// Optional multi-file gallery (e.g. a chat message with multiple images).
+  final List<PreviewFileItem>? items;
+
+  /// Starting index inside [items].
+  final int initialIndex;
+
   @override
   ConsumerState<FilePreview> createState() => _FilePreviewState();
 }
@@ -381,17 +407,62 @@ class FilePreview extends ConsumerStatefulWidget {
 class _FilePreviewState extends ConsumerState<FilePreview> {
   final List<_NestedPreviewItem> _nestedStack = [];
   bool _trackedOpen = false;
+  late int _index;
 
-  String get _rootName => widget.name ?? fileNameOf(widget.path);
+  List<PreviewFileItem> get _items =>
+      widget.items != null && widget.items!.isNotEmpty
+          ? widget.items!
+          : [PreviewFileItem(computerId: widget.computerId, path: widget.path, name: widget.name)];
+
+  PreviewFileItem get _current => _items[_index.clamp(0, _items.length - 1)];
+  String get _currentComputerId => _current.computerId;
+  String get _currentPath => _current.path;
+  String get _rootName => _current.name ?? fileNameOf(_currentPath);
   String get _activeName => _nestedStack.isNotEmpty ? _nestedStack.last.name : _rootName;
+
+  bool get _hasGallery => _nestedStack.isEmpty && _items.length > 1;
+  bool get _hasPrev => _hasGallery && _index > 0;
+  bool get _hasNext => _hasGallery && _index < _items.length - 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _index = widget.initialIndex.clamp(0, _items.length - 1);
+  }
 
   @override
   void didUpdateWidget(covariant FilePreview oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.path != widget.path || oldWidget.computerId != widget.computerId) {
+    if (oldWidget.path != widget.path ||
+        oldWidget.computerId != widget.computerId ||
+        oldWidget.initialIndex != widget.initialIndex ||
+        oldWidget.items != widget.items) {
+      _index = widget.initialIndex.clamp(0, _items.length - 1);
       _nestedStack.clear();
       _trackedOpen = false;
     }
+  }
+
+  void _goTo(int nextIndex) {
+    final clamped = nextIndex.clamp(0, _items.length - 1);
+    if (clamped == _index) return;
+    PreviewAnalytics.interacted(
+      viewerKind: mediaKindOf(_rootName).name,
+      action: 'gallery_nav',
+    );
+    setState(() {
+      _index = clamped;
+      _nestedStack.clear();
+      _trackedOpen = false;
+    });
+  }
+
+  void _goPrev() {
+    if (_hasPrev) _goTo(_index - 1);
+  }
+
+  void _goNext() {
+    if (_hasNext) _goTo(_index + 1);
   }
 
   Future<void> _open(BuildContext context, Uint8List bytes, {Rect? origin}) {
@@ -454,8 +525,8 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
         pageBuilder: (ctx, _, _) => _FullscreenPreviewPage(
           name: _activeName,
           bytes: bytes,
-          computerId: _nestedStack.isNotEmpty ? '' : widget.computerId,
-          path: _nestedStack.isNotEmpty ? _activeName : widget.path,
+          computerId: _nestedStack.isNotEmpty ? '' : _currentComputerId,
+          path: _nestedStack.isNotEmpty ? _activeName : _currentPath,
           onOpen: () => _open(ctx, bytes),
           onSave: () => _save(ctx, bytes),
           onShare: _desktop ? () => _share(ctx, bytes) : null,
@@ -474,8 +545,22 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
     final scheme = context.colorScheme;
     final name = _activeName;
     final isNested = _nestedStack.isNotEmpty;
-    final data = ref.watch(computerFileProvider((widget.computerId, widget.path)));
+    final currentComputerId = _currentComputerId;
+    final currentPath = _currentPath;
+    final data = ref.watch(computerFileProvider((currentComputerId, currentPath)));
     final bytes = isNested ? _nestedStack.last.bytes : data.value;
+
+    // Warm adjacent gallery images so Next / Previous feels instant.
+    if (_hasGallery) {
+      if (_index > 0) {
+        final prev = _items[_index - 1];
+        ref.read(computerFileProvider((prev.computerId, prev.path)));
+      }
+      if (_index < _items.length - 1) {
+        final next = _items[_index + 1];
+        ref.read(computerFileProvider((next.computerId, next.path)));
+      }
+    }
 
     if (!_trackedOpen && bytes != null) {
       _trackedOpen = true;
@@ -484,7 +569,7 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
         mediaKind: mediaKindOf(_rootName).name,
         fileName: _rootName,
         byteSize: bytes.length,
-        isChatMedia: widget.path.startsWith('media:'),
+        isChatMedia: currentPath.startsWith('media:'),
       );
     }
 
@@ -497,12 +582,13 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
         ? _nestedStack[_nestedStack.length - 2].name
         : _rootName;
     final subtitleText = [
+      if (_hasGallery) '${_index + 1} / ${_items.length}',
       if (isNested) parentName,
       if (extBadge.isNotEmpty) extBadge,
-      if (!isNested && !widget.path.startsWith('media:'))
-        widget.path.startsWith('~/') || widget.path.startsWith('/')
-            ? widget.path
-            : 'workspace/${widget.path}',
+      if (!isNested && !currentPath.startsWith('media:'))
+        currentPath.startsWith('~/') || currentPath.startsWith('/')
+            ? currentPath
+            : 'workspace/$currentPath',
       if (bytes != null) formatBytes(bytes.length, l10n.localeName),
     ].join(' · ');
 
@@ -531,13 +617,21 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
             Navigator.of(context).maybePop();
           }
         },
+        if (_hasPrev)
+          const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+            if (!isEditingText) _goPrev();
+          },
+        if (_hasNext)
+          const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+            if (!isEditingText) _goNext();
+          },
         if (bytes != null)
           const SingleActivator(LogicalKeyboardKey.keyF): () {
             if (!isEditingText) _openFullscreenOverlay(context, bytes);
           },
       },
       child: Focus(
-        autofocus: false,
+        autofocus: _hasGallery,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -765,28 +859,187 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
               ),
             ),
             Expanded(
-              child: isNested
-                  ? _Body(
-                      name: name,
-                      bytes: bytes!,
-                      computerId: '',
-                      path: name,
-                      onOpen: () => _open(context, bytes),
-                      onOpenNested: _pushInnerFile,
-                    )
-                  : AsyncView(
-                      value: data,
-                      onRetry: () => ref.invalidate(computerFileProvider((widget.computerId, widget.path))),
-                      loading: _PreviewSkeleton(name: name),
-                      data: (b) => _Body(
-                        name: name,
-                        bytes: b,
-                        computerId: widget.computerId,
-                        path: widget.path,
-                        onOpen: () => _open(context, b),
-                        onOpenNested: _pushInnerFile,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: isNested
+                        ? _Body(
+                            name: name,
+                            bytes: bytes!,
+                            computerId: '',
+                            path: name,
+                            onOpen: () => _open(context, bytes),
+                            onOpenNested: _pushInnerFile,
+                          )
+                        : AsyncView(
+                            value: data,
+                            onRetry: () => ref.invalidate(
+                              computerFileProvider((currentComputerId, currentPath)),
+                            ),
+                            loading: _PreviewSkeleton(name: name),
+                            data: (b) => KeyedSubtree(
+                              key: ValueKey((currentComputerId, currentPath)),
+                              child: _Body(
+                                name: name,
+                                bytes: b,
+                                computerId: currentComputerId,
+                                path: currentPath,
+                                onOpen: () => _open(context, b),
+                                onOpenNested: _pushInnerFile,
+                              ),
+                            ),
+                          ),
+                  ),
+                  if (_hasGallery) ...[
+                    if (_hasPrev)
+                      Positioned(
+                        left: 12,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(
+                          child: _GalleryNavButton(
+                            key: const Key('filePreviewPrev'),
+                            icon: LucideIcons.chevronLeft,
+                            tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+                            onPressed: _goPrev,
+                          ),
+                        ),
+                      ),
+                    if (_hasNext)
+                      Positioned(
+                        right: 12,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(
+                          child: _GalleryNavButton(
+                            key: const Key('filePreviewNext'),
+                            icon: LucideIcons.chevronRight,
+                            tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                            onPressed: _goNext,
+                          ),
+                        ),
+                      ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 14,
+                      child: Center(
+                        child: _GalleryCounterPill(
+                          key: const Key('filePreviewCounter'),
+                          index: _index,
+                          total: _items.length,
+                          onPrev: _hasPrev ? _goPrev : null,
+                          onNext: _hasNext ? _goNext : null,
+                        ),
                       ),
                     ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryNavButton extends StatelessWidget {
+  const _GalleryNavButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: scheme.surfaceContainerHigh.withValues(alpha: 0.88),
+        elevation: 2,
+        shadowColor: Colors.black.withValues(alpha: 0.22),
+        shape: CircleBorder(
+          side: BorderSide(color: context.appColors.hairline.withValues(alpha: 0.8)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Icon(icon, size: 20, color: scheme.onSurface),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryCounterPill extends StatelessWidget {
+  const _GalleryCounterPill({
+    super.key,
+    required this.index,
+    required this.total,
+    required this.onPrev,
+    required this.onNext,
+  });
+
+  final int index;
+  final int total;
+  final VoidCallback? onPrev;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Material(
+      color: scheme.surfaceContainerHigh.withValues(alpha: 0.9),
+      elevation: 2,
+      shadowColor: Colors.black.withValues(alpha: 0.2),
+      shape: StadiumBorder(
+        side: BorderSide(color: context.appColors.hairline.withValues(alpha: 0.8)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+              padding: EdgeInsets.zero,
+              iconSize: 16,
+              tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+              onPressed: onPrev,
+              icon: const Icon(LucideIcons.chevronLeft),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Text(
+                '${index + 1} / $total',
+                style: context.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+              padding: EdgeInsets.zero,
+              iconSize: 16,
+              tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+              onPressed: onNext,
+              icon: const Icon(LucideIcons.chevronRight),
             ),
           ],
         ),

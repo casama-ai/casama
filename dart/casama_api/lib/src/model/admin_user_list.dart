@@ -22,6 +22,10 @@ class AdminUserList {
   AdminUserList({
 
     required  this.items,
+
+     this.total,
+
+     this.hasMore,
   });
 
   @JsonKey(
@@ -36,15 +40,43 @@ class AdminUserList {
 
 
 
+  @JsonKey(
+    
+    name: r'total',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? total;
+
+
+
+  @JsonKey(
+    
+    name: r'has_more',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? hasMore;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminUserList &&
-      other.items == items;
+      other.items == items &&
+      other.total == total &&
+      other.hasMore == hasMore;
 
     @override
     int get hashCode =>
-        items.hashCode;
+        items.hashCode +
+        total.hashCode +
+        hasMore.hashCode;
 
   factory AdminUserList.fromJson(Map<String, dynamic> json) => _$AdminUserListFromJson(json);
 

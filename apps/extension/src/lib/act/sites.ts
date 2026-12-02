@@ -15,6 +15,8 @@ export interface SitePolicy {
   allowed_sites: string[];
   allowed_kinds: string[];
   own_urls: string[];
+  /** Bot is "Act on its own" or workspace has Full access: ordinary sites open without asking. */
+  autonomous?: boolean;
 }
 
 export interface LocalSiteRules {
@@ -110,6 +112,6 @@ export function siteDecision(
   )
     return { kind: "ask", host, reason: GUARD_REASON[kindAllowed], kindOfSite: kindAllowed };
   const allowed = [...policy.allowed_sites, ...(local.managedAllowed ?? []), ...(local.once ?? [])];
-  if (allowed.some((p) => siteMatches(host, p))) return { kind: "allowed" };
+  if (policy.autonomous || allowed.some((p) => siteMatches(host, p))) return { kind: "allowed" };
   return { kind: "ask", host, reason: "A bot wants to work on this site." };
 }

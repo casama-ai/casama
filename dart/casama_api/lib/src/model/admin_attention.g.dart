@@ -19,6 +19,16 @@ abstract class _$AdminAttentionCWProxy {
 
   AdminAttention failedRuns24h(int failedRuns24h);
 
+  AdminAttention newFeedback(int? newFeedback);
+
+  AdminAttention draftTestimonials(int? draftTestimonials);
+
+  AdminAttention appliedPartners(int? appliedPartners);
+
+  AdminAttention autoPausedMail(int? autoPausedMail);
+
+  AdminAttention pendingAgentRequests(int? pendingAgentRequests);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAttention(...).copyWith.fieldName(value)`.
@@ -34,6 +44,11 @@ abstract class _$AdminAttentionCWProxy {
     int abuse24h,
     int domainOrdersPending,
     int failedRuns24h,
+    int? newFeedback,
+    int? draftTestimonials,
+    int? appliedPartners,
+    int? autoPausedMail,
+    int? pendingAgentRequests,
   });
 }
 
@@ -65,6 +80,26 @@ class _$AdminAttentionCWProxyImpl implements _$AdminAttentionCWProxy {
   AdminAttention failedRuns24h(int failedRuns24h) =>
       call(failedRuns24h: failedRuns24h);
 
+  @override
+  AdminAttention newFeedback(int? newFeedback) =>
+      call(newFeedback: newFeedback);
+
+  @override
+  AdminAttention draftTestimonials(int? draftTestimonials) =>
+      call(draftTestimonials: draftTestimonials);
+
+  @override
+  AdminAttention appliedPartners(int? appliedPartners) =>
+      call(appliedPartners: appliedPartners);
+
+  @override
+  AdminAttention autoPausedMail(int? autoPausedMail) =>
+      call(autoPausedMail: autoPausedMail);
+
+  @override
+  AdminAttention pendingAgentRequests(int? pendingAgentRequests) =>
+      call(pendingAgentRequests: pendingAgentRequests);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAttention(...).copyWith.fieldName(value)`.
@@ -81,6 +116,11 @@ class _$AdminAttentionCWProxyImpl implements _$AdminAttentionCWProxy {
     Object? abuse24h = const $CopyWithPlaceholder(),
     Object? domainOrdersPending = const $CopyWithPlaceholder(),
     Object? failedRuns24h = const $CopyWithPlaceholder(),
+    Object? newFeedback = const $CopyWithPlaceholder(),
+    Object? draftTestimonials = const $CopyWithPlaceholder(),
+    Object? appliedPartners = const $CopyWithPlaceholder(),
+    Object? autoPausedMail = const $CopyWithPlaceholder(),
+    Object? pendingAgentRequests = const $CopyWithPlaceholder(),
   }) {
     return AdminAttention(
       openTickets:
@@ -114,6 +154,26 @@ class _$AdminAttentionCWProxyImpl implements _$AdminAttentionCWProxy {
           ? _value.failedRuns24h
           // ignore: cast_nullable_to_non_nullable
           : failedRuns24h as int,
+      newFeedback: newFeedback == const $CopyWithPlaceholder()
+          ? _value.newFeedback
+          // ignore: cast_nullable_to_non_nullable
+          : newFeedback as int?,
+      draftTestimonials: draftTestimonials == const $CopyWithPlaceholder()
+          ? _value.draftTestimonials
+          // ignore: cast_nullable_to_non_nullable
+          : draftTestimonials as int?,
+      appliedPartners: appliedPartners == const $CopyWithPlaceholder()
+          ? _value.appliedPartners
+          // ignore: cast_nullable_to_non_nullable
+          : appliedPartners as int?,
+      autoPausedMail: autoPausedMail == const $CopyWithPlaceholder()
+          ? _value.autoPausedMail
+          // ignore: cast_nullable_to_non_nullable
+          : autoPausedMail as int?,
+      pendingAgentRequests: pendingAgentRequests == const $CopyWithPlaceholder()
+          ? _value.pendingAgentRequests
+          // ignore: cast_nullable_to_non_nullable
+          : pendingAgentRequests as int?,
     );
   }
 }
@@ -129,53 +189,73 @@ extension $AdminAttentionCopyWith on AdminAttention {
 // JsonSerializableGenerator
 // **************************************************************************
 
-AdminAttention _$AdminAttentionFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'AdminAttention',
+AdminAttention _$AdminAttentionFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'AdminAttention',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
       json,
-      ($checkedConvert) {
-        $checkKeys(
-          json,
-          requiredKeys: const [
-            'open_tickets',
-            'new_reports',
-            'waitlist_waiting',
-            'abuse_24h',
-            'domain_orders_pending',
-            'failed_runs_24h',
-          ],
-        );
-        final val = AdminAttention(
-          openTickets: $checkedConvert(
-            'open_tickets',
-            (v) => (v as num).toInt(),
-          ),
-          newReports: $checkedConvert('new_reports', (v) => (v as num).toInt()),
-          waitlistWaiting: $checkedConvert(
-            'waitlist_waiting',
-            (v) => (v as num).toInt(),
-          ),
-          abuse24h: $checkedConvert('abuse_24h', (v) => (v as num).toInt()),
-          domainOrdersPending: $checkedConvert(
-            'domain_orders_pending',
-            (v) => (v as num).toInt(),
-          ),
-          failedRuns24h: $checkedConvert(
-            'failed_runs_24h',
-            (v) => (v as num).toInt(),
-          ),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'openTickets': 'open_tickets',
-        'newReports': 'new_reports',
-        'waitlistWaiting': 'waitlist_waiting',
-        'abuse24h': 'abuse_24h',
-        'domainOrdersPending': 'domain_orders_pending',
-        'failedRuns24h': 'failed_runs_24h',
-      },
+      requiredKeys: const [
+        'open_tickets',
+        'new_reports',
+        'waitlist_waiting',
+        'abuse_24h',
+        'domain_orders_pending',
+        'failed_runs_24h',
+      ],
     );
+    final val = AdminAttention(
+      openTickets: $checkedConvert('open_tickets', (v) => (v as num).toInt()),
+      newReports: $checkedConvert('new_reports', (v) => (v as num).toInt()),
+      waitlistWaiting: $checkedConvert(
+        'waitlist_waiting',
+        (v) => (v as num).toInt(),
+      ),
+      abuse24h: $checkedConvert('abuse_24h', (v) => (v as num).toInt()),
+      domainOrdersPending: $checkedConvert(
+        'domain_orders_pending',
+        (v) => (v as num).toInt(),
+      ),
+      failedRuns24h: $checkedConvert(
+        'failed_runs_24h',
+        (v) => (v as num).toInt(),
+      ),
+      newFeedback: $checkedConvert('new_feedback', (v) => (v as num?)?.toInt()),
+      draftTestimonials: $checkedConvert(
+        'draft_testimonials',
+        (v) => (v as num?)?.toInt(),
+      ),
+      appliedPartners: $checkedConvert(
+        'applied_partners',
+        (v) => (v as num?)?.toInt(),
+      ),
+      autoPausedMail: $checkedConvert(
+        'auto_paused_mail',
+        (v) => (v as num?)?.toInt(),
+      ),
+      pendingAgentRequests: $checkedConvert(
+        'pending_agent_requests',
+        (v) => (v as num?)?.toInt(),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'openTickets': 'open_tickets',
+    'newReports': 'new_reports',
+    'waitlistWaiting': 'waitlist_waiting',
+    'abuse24h': 'abuse_24h',
+    'domainOrdersPending': 'domain_orders_pending',
+    'failedRuns24h': 'failed_runs_24h',
+    'newFeedback': 'new_feedback',
+    'draftTestimonials': 'draft_testimonials',
+    'appliedPartners': 'applied_partners',
+    'autoPausedMail': 'auto_paused_mail',
+    'pendingAgentRequests': 'pending_agent_requests',
+  },
+);
 
 Map<String, dynamic> _$AdminAttentionToJson(AdminAttention instance) =>
     <String, dynamic>{
@@ -185,4 +265,9 @@ Map<String, dynamic> _$AdminAttentionToJson(AdminAttention instance) =>
       'abuse_24h': instance.abuse24h,
       'domain_orders_pending': instance.domainOrdersPending,
       'failed_runs_24h': instance.failedRuns24h,
+      'new_feedback': ?instance.newFeedback,
+      'draft_testimonials': ?instance.draftTestimonials,
+      'applied_partners': ?instance.appliedPartners,
+      'auto_paused_mail': ?instance.autoPausedMail,
+      'pending_agent_requests': ?instance.pendingAgentRequests,
     };

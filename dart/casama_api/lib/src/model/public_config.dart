@@ -3,9 +3,11 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/public_config_client_tuning.dart';
 import 'package:casama_api/src/model/public_config_cloud_models.dart';
 import 'package:casama_api/src/model/public_config_signup_gate.dart';
 import 'package:casama_api/src/model/sites_config.dart';
+import 'package:casama_api/src/model/public_config_computer_sleep.dart';
 import 'package:casama_api/src/model/public_config_key_providers.dart';
 import 'package:casama_api/src/model/moved_to.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -72,6 +74,10 @@ class PublicConfig {
      this.cloudModels,
 
      this.keyProviders,
+
+     this.computerSleep,
+
+     this.clientTuning,
 
      this.movedTo,
   });
@@ -367,6 +373,30 @@ class PublicConfig {
 
   @JsonKey(
     
+    name: r'computer_sleep',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final PublicConfigComputerSleep? computerSleep;
+
+
+
+  @JsonKey(
+    
+    name: r'client_tuning',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final PublicConfigClientTuning? clientTuning;
+
+
+
+  @JsonKey(
+    
     name: r'moved_to',
     required: false,
     includeIfNull: false,
@@ -405,6 +435,8 @@ class PublicConfig {
       other.sites == sites &&
       other.cloudModels == cloudModels &&
       other.keyProviders == keyProviders &&
+      other.computerSleep == computerSleep &&
+      other.clientTuning == clientTuning &&
       other.movedTo == movedTo;
 
     @override
@@ -433,6 +465,8 @@ class PublicConfig {
         sites.hashCode +
         cloudModels.hashCode +
         keyProviders.hashCode +
+        computerSleep.hashCode +
+        clientTuning.hashCode +
         movedTo.hashCode;
 
   factory PublicConfig.fromJson(Map<String, dynamic> json) => _$PublicConfigFromJson(json);

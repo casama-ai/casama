@@ -62,9 +62,9 @@ Future<void> openOutOfCredits(
     final action = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Free credits unavailable'),
+        title: Text(context.l10n.outOfCreditsUnavailableTitle),
         content: Text(
-          billing?.freeCreditsNote ?? 'You can add your own model key, upgrade, or contact support for help.',
+          billing?.freeCreditsNote ?? context.l10n.outOfCreditsUnavailableBody,
         ),
         actions: [
           TextButton(

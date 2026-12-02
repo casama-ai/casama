@@ -3635,6 +3635,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/failed-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent failed runs with error details, user and workspace (owner only) */
+        get: operations["adminFailedRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/growth": {
         parameters: {
             query?: never;
@@ -3774,6 +3791,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/capacity/speed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How fast chat replies start: time to first token and model call times for the last hour and day, by OpenRouter host, the prompt cache hit rate and the hosts being skipped (owner only, FAST-BOTS-PLAN) */
+        get: operations["adminModelSpeed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/orgs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unified profile, usage, members, bots, domains, mail and billing metadata for one workspace */
+        get: operations["adminOrgDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/orgs": {
         parameters: {
             query?: never;
@@ -3781,7 +3832,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Workspaces with their limits and spend */
+        /** Workspaces with their limits and spend (supports search, filter, sort and paging) */
         get: operations["adminOrgs"];
         put?: never;
         post?: never;
@@ -3878,6 +3929,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search users, workspaces, domains, support tickets, discount codes and self-host licenses */
+        get: operations["adminSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/services": {
         parameters: {
             query?: never;
@@ -3912,6 +3980,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unified profile, usage, billing, workspaces, journey and safety metadata for one user */
+        get: operations["adminUserDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/users": {
         parameters: {
             query?: never;
@@ -3919,7 +4004,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Everyone on this instance */
+        /** Everyone on this instance (supports search, filter, sort and paging) */
         get: operations["adminUsers"];
         put?: never;
         post?: never;
@@ -4278,6 +4363,23 @@ export interface paths {
         put?: never;
         /** Snooze the capacity alarm's repeat pushes for an hour, or two for "I'm upgrading" (owner only, D-601) */
         post: operations["snoozeCapacityAlarm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/capacity/providers/{provider}/alarm/snooze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Snooze a cloud computer provider's alarm repeats for an hour or two (owner only, PROVIDER-MONITORING-PLAN) */
+        post: operations["snoozeProviderAlarm"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9606,6 +9708,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/client-tuning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Client limits, polling gaps, and growth prompt cadences (owner only) */
+        get: operations["adminClientTuning"];
+        /** Replace saved client tuning limits and per-platform/version overrides (owner only) */
+        put: operations["saveClientTuning"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/computer-sleep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Computer idle-sleep and keep-awake timers: saved, defaults, in-use and ranges (owner only) */
+        get: operations["adminComputerSleep"];
+        /** Replace saved computer sleep timers and per-platform/version overrides (owner only) */
+        put: operations["saveComputerSleep"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/model-catalog": {
         parameters: {
             query?: never;
@@ -11427,6 +11565,7 @@ export interface components {
                 tokens_in: number;
                 tokens_out: number;
                 cost_usd: number;
+                generation_ms?: number;
             };
         };
         ModelFallbackEvent: {
@@ -11704,6 +11843,33 @@ export interface components {
                 hints?: {
                     [key: string]: string;
                 };
+            };
+            computer_sleep?: {
+                default_idle_sleep_minutes: number;
+                idle_sleep_choices: number[];
+                presence_interval_seconds: number;
+                recent_input_seconds: number;
+                still_watching_seconds: number;
+                answer_window_seconds: number;
+                live_pool_ttl_seconds: number;
+            };
+            client_tuning?: {
+                max_file_bytes: number;
+                pack_max_bytes: number;
+                max_group_bots: number;
+                glance_gap_seconds: number;
+                cloud_models_refresh_seconds: number;
+                review_min_days: number;
+                review_gap_days: number;
+                pay_feedback_min_days: number;
+                invite_min_replies: number;
+                invite_gap_days: number;
+                star_min_days: number;
+                star_min_replies: number;
+                star_gap_days: number;
+                testimonial_min_days: number;
+                testimonial_min_replies: number;
+                testimonial_gap_days: number;
             };
             moved_to?: components["schemas"]["MovedTo"];
         };
@@ -12639,6 +12805,8 @@ export interface components {
             tokens_in: number;
             tokens_out: number;
             duration_ms: number | null;
+            /** @description Cumulative LLM output generation time in milliseconds (first output chunk to finish per step), for tokens/sec */
+            generation_ms?: number;
             tool_calls: number;
             subruns: number;
             items: {
@@ -12960,7 +13128,7 @@ export interface components {
                 last_seen_at: string | null;
                 capabilities: components["schemas"]["LocalCapabilities"];
             } | null;
-            /** @description Minutes without activity before it sleeps (D-240); 5 unless changed */
+            /** @description Minutes without activity before it sleeps (D-240); 1 unless changed */
             idle_sleep_minutes?: number;
             /** @description The last reset: in progress, done (with its undo point) or failed (D-240) */
             operation?: {
@@ -13286,7 +13454,7 @@ export interface components {
             profile?: "headless" | "desktop";
             /** @description Team computers only */
             max_desktops?: number;
-            /** @description Minutes without activity before it sleeps: 5, 15, 30 or 60 */
+            /** @description Minutes without activity before it sleeps: 1, 5, 15, 30 or 60 */
             idle_sleep_minutes?: number;
         };
         UploadResult: {
@@ -14863,6 +15031,16 @@ export interface components {
             domain_orders_pending: number;
             /** @description As in the admin overview */
             failed_runs_24h: number;
+            /** @description Unread in-app feedback items */
+            new_feedback?: number;
+            /** @description Testimonial drafts awaiting owner review */
+            draft_testimonials?: number;
+            /** @description Creator partner applications awaiting review */
+            applied_partners?: number;
+            /** @description Hosted bot mail addresses automatically paused for health */
+            auto_paused_mail?: number;
+            /** @description Pending admin agent approval requests */
+            pending_agent_requests?: number;
         };
         AdminBotSetting: {
             enabled: boolean;
@@ -14927,6 +15105,8 @@ export interface components {
                     p90_ms: number | null;
                 };
             };
+            /** @description Cloud computer providers in use (InstaBox); missing on older servers */
+            providers?: components["schemas"]["ProviderCapacity"][];
         };
         /** @description Missing on servers before D-601 */
         CapacityAlarm: {
@@ -14934,6 +15114,50 @@ export interface components {
             level: number;
             started_at: string | null;
             level_since: string | null;
+            last_push_at: string | null;
+            snoozed_until: string | null;
+            ended_at: string | null;
+        };
+        ProviderCapacity: {
+            provider: string;
+            name: string;
+            latest: {
+                at: string;
+                tier: string | null;
+                running: number | null;
+                machines: number | null;
+                machines_max: number | null;
+                starts_hour_used: number | null;
+                starts_hour_max: number | null;
+                starts_day_used: number | null;
+                starts_day_max: number | null;
+                extra_starts_allowed: boolean | null;
+                cost_usd: number | null;
+                credit_remaining_usd: number | null;
+            } | null;
+            alarm: components["schemas"]["ProviderAlarm"];
+            refusals_24h: {
+                reason: string;
+                result: string;
+                count: number;
+            }[];
+            refusals_7d: number;
+            start_times_7d: {
+                provider: string;
+                count: number;
+                p50_ms: number;
+                p90_ms: number;
+            }[];
+            days: {
+                day: string;
+                peak_hour_pct: number | null;
+                peak_day_pct: number | null;
+            }[];
+        };
+        ProviderAlarm: {
+            /** @description 0 = no alarm; 70, 80, 90 or 95 = percent of its fullest start quota or machines; 100 = refusing starts */
+            level: number;
+            started_at: string | null;
             last_push_at: string | null;
             snoozed_until: string | null;
             ended_at: string | null;
@@ -15170,6 +15394,28 @@ export interface components {
         };
         AdminDeviceKeyList: {
             items: components["schemas"]["AdminDeviceKey"][];
+        };
+        AdminFailedRunList: {
+            items: components["schemas"]["AdminFailedRun"][];
+        };
+        AdminFailedRun: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            org_id: string;
+            org_name: string | null;
+            /** Format: uuid */
+            user_id: string | null;
+            user_email: string | null;
+            /** Format: uuid */
+            bot_id: string | null;
+            bot_name: string | null;
+            trigger: string | null;
+            model: string | null;
+            error_code: string | null;
+            error_message: string | null;
         };
         AdminGrowth: {
             days: number;
@@ -15459,8 +15705,63 @@ export interface components {
             /** @description Optional note shown on the blocked card when Casama's models are off. */
             note: string | null;
         };
-        AdminOrgList: {
-            items: components["schemas"]["AdminOrg"][];
+        ModelSpeed: {
+            /** @description The alarm line for the median first token */
+            slow_ms: number;
+            hour: components["schemas"]["ModelSpeedWindow"];
+            day: components["schemas"]["ModelSpeedWindow"];
+            providers: {
+                /** @description The host's name as OpenRouter gives it */
+                provider: string;
+                slug: string;
+                calls_1h: number;
+                ttft_p50_1h_ms: number | null;
+                calls_1d: number;
+                ttft_p50_1d_ms: number | null;
+            }[];
+            ignored: {
+                /** @description OpenRouter slug */
+                provider: string;
+                since: string;
+                until: string;
+                p50_ttft_ms: number;
+                window_calls: number;
+                /** @description Times skipped today (UTC) */
+                strikes: number;
+            }[];
+        };
+        ModelSpeedWindow: {
+            calls: number;
+            /** @description Median time to first token */
+            ttft_p50_ms: number | null;
+            ttft_p90_ms: number | null;
+            /** @description Median whole model call, request to finish */
+            model_p50_ms: number | null;
+            model_p90_ms: number | null;
+            /** @description Cached share of the prompt tokens, 0-1; null without calls */
+            cache_hit_rate: number | null;
+        };
+        AdminOrgDetail: {
+            org: components["schemas"]["AdminOrg"];
+            plan_status: string | null;
+            credit_balance_usd: number;
+            free_credits_withheld: boolean;
+            usage: {
+                cost_7d_usd: number;
+                cost_30d_usd: number;
+                cost_all_usd: number;
+                charged_30d_usd: number;
+                runs_30d: number;
+                failed_runs_30d: number;
+                by_kind_30d: components["schemas"]["AdminUsageSlice"][];
+                top_models_30d: components["schemas"]["AdminUsageSlice"][];
+            };
+            members: components["schemas"]["AdminOrgMemberSummary"][];
+            bots: components["schemas"]["AdminOrgBotSummary"][];
+            domains: components["schemas"]["AdminOrgDomainSummary"][];
+            mail_addresses: components["schemas"]["AdminOrgMailSummary"][];
+            comps: components["schemas"]["AdminUserCompSummary"][];
+            abuse_events: components["schemas"]["AdminUserAbuseSummary"][];
         };
         AdminOrg: {
             /** Format: uuid */
@@ -15475,6 +15776,66 @@ export interface components {
             cost_30d_usd: number;
             suspended_at?: string | null;
             suspended_reason?: string | null;
+        };
+        AdminUsageSlice: {
+            key: string;
+            cost_usd: number;
+            calls: number;
+        };
+        AdminOrgMemberSummary: {
+            /** Format: uuid */
+            user_id: string;
+            email: string | null;
+            display_name: string | null;
+            role: string;
+            /** Format: date-time */
+            last_active_at: string | null;
+        };
+        AdminOrgBotSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminOrgDomainSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            status: string;
+            suspended: boolean;
+        };
+        AdminOrgMailSummary: {
+            /** Format: uuid */
+            id: string;
+            address: string;
+            status: string;
+            auto_paused: boolean;
+        };
+        AdminUserCompSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            org_id: string;
+            plan_code: string;
+            /** Format: date-time */
+            ends_at: string;
+            /** Format: date-time */
+            ended_at: string | null;
+            note: string | null;
+        };
+        AdminUserAbuseSummary: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            action: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminOrgList: {
+            items: components["schemas"]["AdminOrg"][];
+            total?: number;
+            has_more?: boolean;
         };
         AdminOverview: {
             version: string;
@@ -15543,6 +15904,17 @@ export interface components {
             /** @description Multiplier on what Casama pays for usage on its own keys (1.3 = 30% over cost) */
             markup: number;
         };
+        AdminSearchResponse: {
+            items: components["schemas"]["AdminSearchHit"][];
+        };
+        AdminSearchHit: {
+            /** @enum {string} */
+            kind: "user" | "workspace" | "domain" | "ticket" | "discount" | "license";
+            id: string;
+            title: string;
+            subtitle: string | null;
+            meta: string | null;
+        };
         AdminServiceList: {
             items: components["schemas"]["AdminService"][];
         };
@@ -15558,8 +15930,37 @@ export interface components {
             update_available: boolean;
             url: string | null;
         };
-        AdminUserList: {
-            items: components["schemas"]["AdminUser"][];
+        AdminUserDetail: {
+            user: components["schemas"]["AdminUser"];
+            display_name: string | null;
+            online: {
+                active: boolean;
+                in_chat: boolean;
+                platform: string | null;
+                /** Format: date-time */
+                last_seen_at: string | null;
+            } | null;
+            usage: {
+                cost_7d_usd: number;
+                cost_30d_usd: number;
+                cost_all_usd: number;
+                charged_30d_usd: number;
+                messages_total: number;
+                messages_30d: number;
+                runs_30d: number;
+                failed_runs_30d: number;
+                active_days_30d: number;
+                by_kind_30d: components["schemas"]["AdminUsageSlice"][];
+                top_models_30d: components["schemas"]["AdminUsageSlice"][];
+                by_day_14d: components["schemas"]["AdminUserDailyActivity"][];
+            };
+            workspaces: components["schemas"]["AdminUserWorkspaceSummary"][];
+            comps: components["schemas"]["AdminUserCompSummary"][];
+            recent_resets: components["schemas"]["AdminUserResetSummary"][];
+            devices: components["schemas"]["AdminUserDeviceSummary"][];
+            journey: components["schemas"]["AdminUserJourneySummary"];
+            tickets: components["schemas"]["AdminUserTicketSummary"][];
+            abuse_events: components["schemas"]["AdminUserAbuseSummary"][];
         };
         AdminUser: {
             /** Format: uuid */
@@ -15577,6 +15978,85 @@ export interface components {
             keep?: boolean;
             team?: boolean;
             owner?: boolean;
+        };
+        AdminUserDailyActivity: {
+            date: string;
+            messages: number;
+            cost_usd: number;
+        };
+        AdminUserWorkspaceSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            role: string;
+            plan_code: string | null;
+            plan_status: string | null;
+            bots: number;
+            members: number;
+            cost_30d_usd: number;
+            credit_balance_usd: number;
+            monthly_cap_usd: number | null;
+            /** Format: date-time */
+            suspended_at: string | null;
+            suspended_reason: string | null;
+            free_credits_withheld: boolean;
+        };
+        AdminUserResetSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            org_id: string;
+            action: string;
+            /** Format: date-time */
+            created_at: string;
+            detail: string | null;
+        };
+        AdminUserDeviceSummary: {
+            id: string;
+            platform: string;
+            app_version: string | null;
+            /** Format: date-time */
+            last_seen_at: string | null;
+        };
+        AdminUserJourneySummary: {
+            id: string;
+            source: string | null;
+            medium: string | null;
+            campaign: string | null;
+            country: string | null;
+            platform: string | null;
+            distribution: string | null;
+            app_version: string | null;
+            steps: {
+                click: boolean;
+                open: boolean;
+                signup: boolean;
+                chat: boolean;
+                paying: boolean;
+            };
+            events: components["schemas"]["AdminUserJourneyEvent"][];
+        } | null;
+        AdminUserJourneyEvent: {
+            id: number;
+            kind: string;
+            title: string;
+            body: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminUserTicketSummary: {
+            /** Format: uuid */
+            id: string;
+            reference: string;
+            subject: string;
+            status: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminUserList: {
+            items: components["schemas"]["AdminUser"][];
+            total?: number;
+            has_more?: boolean;
         };
         AdminVendorList: {
             items: components["schemas"]["AdminVendor"][];
@@ -20707,6 +21187,7 @@ export interface components {
             person: components["schemas"]["OwnerJourneyPerson"];
         };
         OwnerJourneyPerson: {
+            user_id?: string | null;
             email: string | null;
             name: string | null;
             created_at: string | null;
@@ -20716,6 +21197,9 @@ export interface components {
             bots: number;
             devices: string[];
             last_active_at: string | null;
+            cost_30d_usd?: number;
+            active_days_30d?: number;
+            top_model?: string | null;
         } | null;
         OwnerOk: {
             /** @enum {boolean} */
@@ -20784,6 +21268,48 @@ export interface components {
                 ];
             };
         };
+        AdminClientTuning: {
+            /** @description Saved client_tuning overrides (including optional platform/version overrides) */
+            config: {
+                [key: string]: unknown;
+            };
+            /** @description Defaults in code */
+            built_in: {
+                [key: string]: number;
+            };
+            /** @description Effective base values in use now (before per-client overrides) */
+            in_use: {
+                [key: string]: number;
+            };
+            /** @description Allowed min/max range per setting */
+            ranges: {
+                [key: string]: [
+                    number,
+                    number
+                ];
+            };
+        };
+        AdminComputerSleep: {
+            /** @description Saved computer_sleep overrides (including optional platform/version overrides) */
+            config: {
+                [key: string]: unknown;
+            };
+            /** @description Defaults in code */
+            built_in: {
+                [key: string]: unknown;
+            };
+            /** @description Effective base values in use now (before per-client overrides) */
+            in_use: {
+                [key: string]: unknown;
+            };
+            /** @description Allowed min/max range per numeric field */
+            ranges: {
+                [key: string]: [
+                    number,
+                    number
+                ];
+            };
+        };
         AdminModelCatalog: {
             /** @description What's saved: default_models, small_models, test_models, featured_models, models (price rows), image_prices. Anything left out uses the value in code; {} is all code. */
             catalog: {
@@ -20820,6 +21346,40 @@ export interface components {
             /** @description silence_seconds, heartbeat_seconds, abandoned_seconds, max_call_minutes, warning_seconds, ring_daily_cap, ring_cooldown_minutes. Replaces the saved values; a name left out or null uses the default */
             limits: {
                 [key: string]: number | null;
+            };
+        };
+        SaveClientTuningRequest: {
+            /** @description Replaces saved client_tuning settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build. */
+            config: {
+                [key: string]: unknown;
+            } & {
+                overrides?: {
+                    platforms?: string[];
+                    min_version?: string;
+                    max_version?: string;
+                    min_build?: number;
+                    max_build?: number;
+                    values: {
+                        [key: string]: unknown;
+                    };
+                }[];
+            };
+        };
+        SaveComputerSleepRequest: {
+            /** @description Replaces saved computer_sleep settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build. */
+            config: {
+                [key: string]: unknown;
+            } & {
+                overrides?: {
+                    platforms?: string[];
+                    min_version?: string;
+                    max_version?: string;
+                    min_build?: number;
+                    max_build?: number;
+                    values: {
+                        [key: string]: unknown;
+                    };
+                }[];
             };
         };
         /** @description Replaces the saved catalog after it's checked */
@@ -34546,6 +35106,47 @@ export interface operations {
             };
         };
     };
+    adminFailedRuns: {
+        parameters: {
+            query?: {
+                hours?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Failed runs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFailedRunList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     adminGrowth: {
         parameters: {
             query?: {
@@ -34995,9 +35596,102 @@ export interface operations {
             };
         };
     };
-    adminOrgs: {
+    adminModelSpeed: {
         parameters: {
             query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description How fast chat replies start: time to first token and model call times for the last hour and day, by OpenRouter host, the prompt cache hit rate and the hosts being skipped (owner only, FAST-BOTS-PLAN) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelSpeed"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminOrgDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Workspace detail */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrgDetail"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminOrgs: {
+        parameters: {
+            query?: {
+                q?: string;
+                filter?: "all" | "quotas" | "near_cap" | "suspended";
+                sort?: "cost" | "members" | "bots" | "name" | "created_at";
+                limit?: number;
+                offset?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -35455,6 +36149,47 @@ export interface operations {
             };
         };
     };
+    adminSearch: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Search hits */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSearchResponse"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     adminServices: {
         parameters: {
             query?: never;
@@ -35531,9 +36266,64 @@ export interface operations {
             };
         };
     };
-    adminUsers: {
+    adminUserDetail: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description User detail */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserDetail"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminUsers: {
+        parameters: {
+            query?: {
+                q?: string;
+                filter?: "all" | "active" | "resting" | "removal_soon" | "kept";
+                sort?: "last_active" | "created_at" | "email" | "workspaces";
+                limit?: number;
+                offset?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -36711,6 +37501,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CapacityAlarm"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    snoozeProviderAlarm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnoozeCapacityAlarmRequest"];
+            };
+        };
+        responses: {
+            /** @description Snoozed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderAlarm"];
                 };
             };
             /** @description Not authenticated */
@@ -56486,6 +57320,184 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminCallLimits"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminClientTuning: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Client tuning config */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminClientTuning"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveClientTuning: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveClientTuningRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminClientTuning"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminComputerSleep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Computer sleep config */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminComputerSleep"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveComputerSleep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveComputerSleepRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminComputerSleep"];
                 };
             };
             /** @description Validation failed */

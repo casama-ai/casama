@@ -11,6 +11,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/motion.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
+import 'provider_capacity_card.dart';
 import 'ui/admin_ui.dart';
 
 /// Server capacity (D-250): null when the server has no capacity report (an older server).
@@ -285,6 +286,8 @@ class CapacityCard extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpace.lg),
+        for (final p in c.providers ?? const <ProviderCapacity>[])
+          ProviderCapacityCard(provider: p),
       ],
     );
   }

@@ -57,6 +57,10 @@ abstract class _$PublicConfigCWProxy {
 
   PublicConfig keyProviders(PublicConfigKeyProviders? keyProviders);
 
+  PublicConfig computerSleep(PublicConfigComputerSleep? computerSleep);
+
+  PublicConfig clientTuning(PublicConfigClientTuning? clientTuning);
+
   PublicConfig movedTo(MovedTo? movedTo);
 
   /// Creates a new instance with the provided field values.
@@ -92,6 +96,8 @@ abstract class _$PublicConfigCWProxy {
     SitesConfig? sites,
     PublicConfigCloudModels? cloudModels,
     PublicConfigKeyProviders? keyProviders,
+    PublicConfigComputerSleep? computerSleep,
+    PublicConfigClientTuning? clientTuning,
     MovedTo? movedTo,
   });
 }
@@ -195,6 +201,14 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
       call(keyProviders: keyProviders);
 
   @override
+  PublicConfig computerSleep(PublicConfigComputerSleep? computerSleep) =>
+      call(computerSleep: computerSleep);
+
+  @override
+  PublicConfig clientTuning(PublicConfigClientTuning? clientTuning) =>
+      call(clientTuning: clientTuning);
+
+  @override
   PublicConfig movedTo(MovedTo? movedTo) => call(movedTo: movedTo);
 
   /// Creates a new instance with the provided field values.
@@ -231,6 +245,8 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
     Object? sites = const $CopyWithPlaceholder(),
     Object? cloudModels = const $CopyWithPlaceholder(),
     Object? keyProviders = const $CopyWithPlaceholder(),
+    Object? computerSleep = const $CopyWithPlaceholder(),
+    Object? clientTuning = const $CopyWithPlaceholder(),
     Object? movedTo = const $CopyWithPlaceholder(),
   }) {
     return PublicConfig(
@@ -340,6 +356,14 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
           ? _value.keyProviders
           // ignore: cast_nullable_to_non_nullable
           : keyProviders as PublicConfigKeyProviders?,
+      computerSleep: computerSleep == const $CopyWithPlaceholder()
+          ? _value.computerSleep
+          // ignore: cast_nullable_to_non_nullable
+          : computerSleep as PublicConfigComputerSleep?,
+      clientTuning: clientTuning == const $CopyWithPlaceholder()
+          ? _value.clientTuning
+          // ignore: cast_nullable_to_non_nullable
+          : clientTuning as PublicConfigClientTuning?,
       movedTo: movedTo == const $CopyWithPlaceholder()
           ? _value.movedTo
           // ignore: cast_nullable_to_non_nullable
@@ -449,6 +473,18 @@ PublicConfig _$PublicConfigFromJson(
             ? null
             : PublicConfigKeyProviders.fromJson(v as Map<String, dynamic>),
       ),
+      computerSleep: $checkedConvert(
+        'computer_sleep',
+        (v) => v == null
+            ? null
+            : PublicConfigComputerSleep.fromJson(v as Map<String, dynamic>),
+      ),
+      clientTuning: $checkedConvert(
+        'client_tuning',
+        (v) => v == null
+            ? null
+            : PublicConfigClientTuning.fromJson(v as Map<String, dynamic>),
+      ),
       movedTo: $checkedConvert(
         'moved_to',
         (v) => v == null ? null : MovedTo.fromJson(v as Map<String, dynamic>),
@@ -478,6 +514,8 @@ PublicConfig _$PublicConfigFromJson(
     'pushSenderId': 'push_sender_id',
     'cloudModels': 'cloud_models',
     'keyProviders': 'key_providers',
+    'computerSleep': 'computer_sleep',
+    'clientTuning': 'client_tuning',
     'movedTo': 'moved_to',
   },
 );
@@ -514,6 +552,8 @@ Map<String, dynamic> _$PublicConfigToJson(PublicConfig instance) =>
       'sites': ?instance.sites?.toJson(),
       'cloud_models': ?instance.cloudModels?.toJson(),
       'key_providers': ?instance.keyProviders?.toJson(),
+      'computer_sleep': ?instance.computerSleep?.toJson(),
+      'client_tuning': ?instance.clientTuning?.toJson(),
       'moved_to': ?instance.movedTo?.toJson(),
     };
 

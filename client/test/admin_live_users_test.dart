@@ -237,9 +237,8 @@ void main() {
       await tester.tap(find.byKey(const Key('livePerson-u1')));
       await tester.pumpAndSettle();
 
-      // Now on Admin -> Users with search pre-filled to alice@example.com.
-      expect(find.byKey(const Key('adminUsersSearch')), findsOneWidget);
-      expect(find.text('alice@example.com'), findsWidgets);
+      // Opens the unified user detail view directly inside the console.
+      expect(find.byKey(const Key('adminUserDetail-u1')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

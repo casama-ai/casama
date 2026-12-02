@@ -20,6 +20,8 @@ class OwnerJourneyPerson {
   /// Returns a new [OwnerJourneyPerson] instance.
   OwnerJourneyPerson({
 
+     this.userId,
+
     required  this.email,
 
     required  this.name,
@@ -37,7 +39,25 @@ class OwnerJourneyPerson {
     required  this.devices,
 
     required  this.lastActiveAt,
+
+     this.cost30dUsd,
+
+     this.activeDays30d,
+
+     this.topModel,
   });
+
+  @JsonKey(
+    
+    name: r'user_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? userId;
+
+
 
   @JsonKey(
     
@@ -147,10 +167,47 @@ class OwnerJourneyPerson {
 
 
 
+  @JsonKey(
+    
+    name: r'cost_30d_usd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? cost30dUsd;
+
+
+
+  @JsonKey(
+    
+    name: r'active_days_30d',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? activeDays30d;
+
+
+
+  @JsonKey(
+    
+    name: r'top_model',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? topModel;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is OwnerJourneyPerson &&
+      other.userId == userId &&
       other.email == email &&
       other.name == name &&
       other.createdAt == createdAt &&
@@ -159,10 +216,14 @@ class OwnerJourneyPerson {
       other.messages == messages &&
       other.bots == bots &&
       other.devices == devices &&
-      other.lastActiveAt == lastActiveAt;
+      other.lastActiveAt == lastActiveAt &&
+      other.cost30dUsd == cost30dUsd &&
+      other.activeDays30d == activeDays30d &&
+      other.topModel == topModel;
 
     @override
     int get hashCode =>
+        (userId == null ? 0 : userId.hashCode) +
         (email == null ? 0 : email.hashCode) +
         (name == null ? 0 : name.hashCode) +
         (createdAt == null ? 0 : createdAt.hashCode) +
@@ -171,7 +232,10 @@ class OwnerJourneyPerson {
         messages.hashCode +
         bots.hashCode +
         devices.hashCode +
-        (lastActiveAt == null ? 0 : lastActiveAt.hashCode);
+        (lastActiveAt == null ? 0 : lastActiveAt.hashCode) +
+        cost30dUsd.hashCode +
+        activeDays30d.hashCode +
+        (topModel == null ? 0 : topModel.hashCode);
 
   factory OwnerJourneyPerson.fromJson(Map<String, dynamic> json) => _$OwnerJourneyPersonFromJson(json);
 

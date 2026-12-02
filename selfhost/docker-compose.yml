@@ -239,6 +239,11 @@ x-casama: &casama
     CLOUD_MODEL_PROVIDER_SORT: ${CLOUD_MODEL_PROVIDER_SORT:-}
     CLOUD_MODEL_PROVIDERS: ${CLOUD_MODEL_PROVIDERS:-}
     CLOUD_MODEL_CHAT_SORT: ${CLOUD_MODEL_CHAT_SORT:-}
+    # Precisions chat steps may run at (FAST-BOTS-PLAN D2): unset = no 4- or 6-bit hosts; off = any.
+    CLOUD_MODEL_CHAT_QUANTIZATIONS: ${CLOUD_MODEL_CHAT_QUANTIZATIONS:-}
+    # One call on a stronger model when a run is stuck (FAST-BOTS-PLAN D4): unset = off. Must be on
+    # the shared key's OpenRouter allowlist (D-364).
+    CLOUD_MODEL_SMART: ${CLOUD_MODEL_SMART:-}
     # Help & support (D-298): the support inbox and the free assistant's limits.
     SUPPORT_INBOX: ${SUPPORT_INBOX:-}
     SUPPORT_ASSISTANT: ${SUPPORT_ASSISTANT:-}

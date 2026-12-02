@@ -11,6 +11,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/app_card.dart';
 import '../../../ui/motion.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_parts.dart';
 import 'cost_view.dart';
@@ -25,11 +26,12 @@ class CostSpendCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // The same request the Costs tab starts with, so opening the tab shows at once.
     final costs = ref.watch(adminCostsProvider(const CostView().query)).value;
+    final money = ref.watch(costMoneyProvider);
     // It loads after the screen: it slides in rather than pushing what's around it.
-    return ShowHide(child: costs == null ? null : _card(context, costs));
+    return ShowHide(child: costs == null ? null : _card(context, costs, money));
   }
 
-  Widget _card(BuildContext context, AdminCosts costs) {
+  Widget _card(BuildContext context, AdminCosts costs, CostMoney money) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
     final t = costs.totals;
@@ -52,13 +54,13 @@ class CostSpendCard extends ConsumerWidget {
         button: true,
         label: basis == CostBasis.paid
             ? l10n.costSpendCardPaidSemantics(
-                costUsd(t.spentUsd, locale),
-                costUsd(t.chargedUsd, locale),
+                money.format(t.spentUsd, locale),
+                money.format(t.chargedUsd, locale),
                 costPercent(margin),
               )
             : l10n.costSpendCardSemantics(
-                costUsd(t.spentUsd, locale),
-                costUsd(t.chargedUsd, locale),
+                money.format(t.spentUsd, locale),
+                money.format(t.chargedUsd, locale),
                 costPercent(margin),
               ),
         hint: l10n.costSpendCardHint,
@@ -108,7 +110,7 @@ class CostSpendCard extends ConsumerWidget {
                       children: [
                         CostFact(
                           label: costSpendLabel(l10n, basis),
-                          value: costUsd(t.spentUsd, locale),
+                          value: money.format(t.spentUsd, locale),
                           valueKey: const Key('spendCard-spent'),
                         ),
                         CostChangeText(
@@ -124,7 +126,7 @@ class CostSpendCard extends ConsumerWidget {
                     flex: 3,
                     child: CostFact(
                       label: l10n.costCharged,
-                      value: costUsd(t.chargedUsd, locale),
+                      value: money.format(t.chargedUsd, locale),
                       valueKey: const Key('spendCard-charged'),
                     ),
                   ),

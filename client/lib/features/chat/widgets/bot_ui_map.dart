@@ -408,32 +408,29 @@ class _MapViewState extends State<_MapView> {
         if (onGoogle)
           GoogleMapsAttribution(credit: _googleCredit)
         else
-          RichAttributionWidget(
-            alignment: AttributionAlignment.bottomLeft,
-            showFlutterMapAttribution: false,
-            attributions: [
-              if (onHere)
-                TextSourceAttribution(
-                  '© ${DateTime.now().year} HERE',
-                  onTap: () => openWebLink(
-                    Uri.parse('https://legal.here.com/en-gb/terms'),
-                  ),
-                ),
-              if (onMapTiler)
-                TextSourceAttribution(
-                  'MapTiler',
-                  onTap: () => openWebLink(
-                    Uri.parse('https://www.maptiler.com/copyright/'),
-                  ),
-                ),
-              if (!onHere)
-                TextSourceAttribution(
-                  'OpenStreetMap contributors',
-                  onTap: () => openWebLink(
-                    Uri.parse('https://www.openstreetmap.org/copyright'),
-                  ),
-                ),
-            ],
+          ExpandableAttributionLayer(
+            alignment: Alignment.bottomLeft,
+            expandedBuilder: (context) {
+              final items = <(String, String)>[
+                if (onHere)
+                  ('© ${DateTime.now().year} HERE', 'https://legal.here.com/en-gb/terms'),
+                if (onMapTiler)
+                  ('MapTiler', 'https://www.maptiler.com/copyright/'),
+                if (!onHere)
+                  ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'),
+              ];
+              return Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final (label, url) in items)
+                    GestureDetector(
+                      onTap: () => openWebLink(Uri.parse(url)),
+                      child: Text(label),
+                    ),
+                ],
+              );
+            },
           ),
       ],
     );

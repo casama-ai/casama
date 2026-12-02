@@ -22,10 +22,28 @@ import '../settings/sandbox_provider_screen.dart';
 import '../app_browser/app_browser_admin.dart';
 import '../app_browser/app_browser_flag.dart';
 
-final _adminServicesProvider = FutureProvider<List<AdminService>>((r) => r.watch(backendProvider).adminServices());
+final adminServicesProvider = FutureProvider<List<AdminService>>((r) => r.watch(backendProvider).adminServices());
 final _connectionSettingsProvider = FutureProvider.autoDispose<ConnectionSettings>((r) => r.watch(backendProvider).adminConnectionSettings());
 final _cloudModelsProvider = FutureProvider.autoDispose<CloudModels>((r) => r.watch(backendProvider).adminCloudModels());
 final _modelAccessProvider = FutureProvider.autoDispose<AdminModelAccess>((r) => r.watch(backendProvider).adminModelAccess());
+
+/// Standalone service health card used by Admin → Health & Speed.
+class ServiceHealthCard extends ConsumerWidget {
+  const ServiceHealthCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AsyncView<List<AdminService>>(
+      value: ref.watch(adminServicesProvider),
+      onRetry: () => ref.invalidate(adminServicesProvider),
+      loading: const _ServicesSkeleton(),
+      data: (items) {
+        final sorted = [...items]..sort((a, b) => _healthOf(a).index.compareTo(_healthOf(b).index));
+        return _ServiceHealth(items: sorted);
+      },
+    );
+  }
+}
 
 /// How a service is doing, worst first: the order the health list sorts by.
 enum _Health { down, ok, off }
@@ -43,18 +61,18 @@ class ServicesTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final services = ref.watch(_adminServicesProvider);
+    final services = ref.watch(adminServicesProvider);
     Future<void> refresh() async {
-      ref.invalidate(_adminServicesProvider);
+      ref.invalidate(adminServicesProvider);
       ref.invalidate(_connectionSettingsProvider);
       ref.invalidate(_cloudModelsProvider);
       ref.invalidate(_modelAccessProvider);
-      await ref.read(_adminServicesProvider.future).then<void>((_) {}, onError: (_) {});
+      await ref.read(adminServicesProvider.future).then<void>((_) {}, onError: (_) {});
     }
 
     return AsyncView(
       value: services,
-      onRetry: () => ref.invalidate(_adminServicesProvider),
+      onRetry: () => ref.invalidate(adminServicesProvider),
       loading: const _ServicesSkeleton(),
       data: (items) {
         final sorted = [...items]..sort((a, b) => _healthOf(a).index.compareTo(_healthOf(b).index));
@@ -86,6 +104,8 @@ class ServicesTab extends ConsumerWidget {
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.modelCatalog),
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.browserGuard),
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.callLimits),
+                  AdminJsonSettingTile(kind: AdminJsonSettingKind.computerSleep),
+                  AdminJsonSettingTile(kind: AdminJsonSettingKind.clientTuning),
                   HapticsLabAdminTile(),
                 ],
               ),

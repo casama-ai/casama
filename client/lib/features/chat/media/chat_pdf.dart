@@ -362,7 +362,7 @@ class _PdfPagesState extends State<PdfPages> {
         controller: _controller,
         params: PdfViewerParams(
           backgroundColor: _nightPaper ? const Color(0xFF1A1917) : skeletonColors(context).bone,
-          margin: 12,
+          layoutStrategy: const SequentialPagesLayout(margin: 12),
           textSelectionParams: const PdfTextSelectionParams(),
           onViewerReady: (document, controller) async {
             _document = document;

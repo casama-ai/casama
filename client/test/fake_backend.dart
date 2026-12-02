@@ -7028,6 +7028,227 @@ class FakeBackend implements Backend {
   @override
   Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action) async {}
 
+  AntiAbuseSettings fakeAbuseSettings = AntiAbuseSettings(
+    disposableSignup: AntiAbuseSettingsDisposableSignupEnum.values.first,
+    inboxDedupe: AntiAbuseSettingsInboxDedupeEnum.values.first,
+    oauthSubDedupe: AntiAbuseSettingsOauthSubDedupeEnum.values.first,
+    customDomainMode: AntiAbuseSettingsCustomDomainModeEnum.values.first,
+    customDomainFreeCap: 2,
+    aliasDomainMode: AntiAbuseSettingsAliasDomainModeEnum.values.first,
+    deviceDedupeMode: AntiAbuseSettingsDeviceDedupeModeEnum.values.first,
+    deviceFreeCap: 1,
+    ipVelocityMode: AntiAbuseSettingsIpVelocityModeEnum.values.first,
+    ip24hFreeCap: 3,
+    subnet24hFreeCap: 10,
+    referralGuardMode: AntiAbuseSettingsReferralGuardModeEnum.values.first,
+  );
+  List<AbuseOverride> fakeAbuseOverrides = [];
+  int grantedFreeCreditsCount = 0;
+  int resumedWorkspaceMailCount = 0;
+  List<AdminFailedRun> fakeFailedRuns = [];
+
+  @override
+  Future<AntiAbuseSettings> adminAbuseSettings() async => fakeAbuseSettings;
+
+  @override
+  Future<AntiAbuseSettings> updateAdminAbuseSettings(UpdateAdminAbuseSettingsRequest settings) async {
+    fakeAbuseSettings = fakeAbuseSettings.copyWith(
+      customDomainFreeCap: settings.customDomainFreeCap ?? fakeAbuseSettings.customDomainFreeCap,
+      deviceFreeCap: settings.deviceFreeCap ?? fakeAbuseSettings.deviceFreeCap,
+      ip24hFreeCap: settings.ip24hFreeCap ?? fakeAbuseSettings.ip24hFreeCap,
+      subnet24hFreeCap: settings.subnet24hFreeCap ?? fakeAbuseSettings.subnet24hFreeCap,
+    );
+    return fakeAbuseSettings;
+  }
+
+  @override
+  Future<List<AbuseOverride>> adminAbuseOverrides() async => fakeAbuseOverrides;
+
+  @override
+  Future<AbuseOverride> createAdminAbuseOverride(CreateAbuseOverrideRequest request) async {
+    final created = AbuseOverride(
+      id: 'ov-${fakeAbuseOverrides.length + 1}',
+      kind: AbuseOverrideKindEnum.values.firstWhere(
+        (e) => e.value == request.kind.value,
+        orElse: () => AbuseOverrideKindEnum.values.first,
+      ),
+      target: request.target,
+      cap: request.cap,
+      note: request.note,
+      createdAt: DateTime.now().toUtc().toIso8601String(),
+    );
+    fakeAbuseOverrides = [created, ...fakeAbuseOverrides];
+    return created;
+  }
+
+  @override
+  Future<void> deleteAdminAbuseOverride(String id) async {
+    fakeAbuseOverrides = fakeAbuseOverrides.where((o) => o.id != id).toList();
+  }
+
+  @override
+  Future<num> grantOrgFreeCredits(String orgId) async {
+    grantedFreeCreditsCount++;
+    return 5.0;
+  }
+
+  @override
+  Future<bool> resumeWorkspaceMail(String orgId) async {
+    resumedWorkspaceMailCount++;
+    return true;
+  }
+
+  @override
+  Future<AdminUserList> adminUsersPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  }) async {
+    final all = await adminUsers();
+    final q = (query ?? '').trim().toLowerCase();
+    final filtered = [
+      for (final u in all)
+        if (q.isEmpty || (u.email ?? '').toLowerCase().contains(q) || u.id.toLowerCase().contains(q)) u,
+    ];
+    final page = filtered.skip(offset).take(limit).toList();
+    return AdminUserList(
+      items: page,
+      total: filtered.length,
+      hasMore: offset + page.length < filtered.length,
+    );
+  }
+
+  @override
+  Future<AdminUserDetail> adminUserDetail(String userId) async {
+    final users = await adminUsers();
+    final u = users.where((x) => x.id == userId).firstOrNull ?? users.first;
+    final orgs = await adminOrgs();
+    return AdminUserDetail(
+      user: u,
+      displayName: u.email?.split('@').first,
+      online: null,
+      usage: AdminUserDetailUsage(
+        cost7dUsd: 1.25,
+        cost30dUsd: 4.5,
+        costAllUsd: 9.0,
+        charged30dUsd: 5.0,
+        messagesTotal: 42,
+        messages30d: 18,
+        runs30d: 12,
+        failedRuns30d: 1,
+        activeDays30d: 7,
+        byKind30d: [AdminUsageSlice(key: 'chat', costUsd: 4.5, calls: 12)],
+        topModels30d: [AdminUsageSlice(key: 'openai/gpt-4o', costUsd: 4.5, calls: 12)],
+        byDay14d: [AdminUserDailyActivity(date: '2026-12-01', messages: 5, costUsd: 0.5)],
+      ),
+      workspaces: [
+        for (final o in orgs)
+          AdminUserWorkspaceSummary(
+            id: o.id,
+            name: o.name,
+            role: 'owner',
+            planCode: o.planCode,
+            planStatus: 'active',
+            bots: o.bots,
+            members: o.members,
+            cost30dUsd: o.cost30dUsd,
+            creditBalanceUsd: 10.0,
+            monthlyCapUsd: o.limits['monthly_usd'],
+            suspendedAt: o.suspendedAt == null ? null : DateTime.tryParse(o.suspendedAt!),
+            suspendedReason: o.suspendedReason,
+            freeCreditsWithheld: false,
+          ),
+      ],
+      comps: const [],
+      recentResets: const [],
+      devices: const [],
+      journey: null,
+      tickets: const [],
+      abuseEvents: const [],
+    );
+  }
+
+  @override
+  Future<AdminOrgList> adminOrgsPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  }) async {
+    final all = await adminOrgs();
+    final q = (query ?? '').trim().toLowerCase();
+    final filtered = [
+      for (final o in all)
+        if (q.isEmpty || o.name.toLowerCase().contains(q) || o.id.toLowerCase().contains(q)) o,
+    ];
+    final page = filtered.skip(offset).take(limit).toList();
+    return AdminOrgList(
+      items: page,
+      total: filtered.length,
+      hasMore: offset + page.length < filtered.length,
+    );
+  }
+
+  @override
+  Future<AdminOrgDetail> adminOrgDetail(String orgId) async {
+    final orgs = await adminOrgs();
+    final o = orgs.where((x) => x.id == orgId).firstOrNull ?? orgs.first;
+    final users = await adminUsers();
+    return AdminOrgDetail(
+      org: o,
+      planStatus: 'active',
+      creditBalanceUsd: 10.0,
+      freeCreditsWithheld: false,
+      usage: AdminOrgDetailUsage(
+        cost7dUsd: 1.25,
+        cost30dUsd: o.cost30dUsd,
+        costAllUsd: o.cost30dUsd,
+        charged30dUsd: o.cost30dUsd,
+        runs30d: 12,
+        failedRuns30d: 0,
+        byKind30d: [AdminUsageSlice(key: 'chat', costUsd: o.cost30dUsd, calls: 12)],
+        topModels30d: const [],
+      ),
+      members: [
+        for (final u in users)
+          AdminOrgMemberSummary(
+            userId: u.id,
+            email: u.email,
+            displayName: u.email?.split('@').first,
+            role: 'owner',
+            lastActiveAt: u.lastActiveAt,
+          ),
+      ],
+      bots: const [],
+      domains: const [],
+      mailAddresses: const [],
+      comps: const [],
+      abuseEvents: const [],
+    );
+  }
+
+  @override
+  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15}) async {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    final users = await adminUsers();
+    final orgs = await adminOrgs();
+    return [
+      for (final u in users)
+        if ((u.email ?? '').toLowerCase().contains(q) || u.id.toLowerCase().contains(q))
+          AdminSearchHit(kind: AdminSearchHitKindEnum.user, id: u.id, title: u.email ?? u.id, subtitle: null, meta: null),
+      for (final o in orgs)
+        if (o.name.toLowerCase().contains(q) || o.id.toLowerCase().contains(q))
+          AdminSearchHit(kind: AdminSearchHitKindEnum.workspace, id: o.id, title: o.name, subtitle: o.planCode, meta: null),
+    ].take(limit).toList();
+  }
+
+  @override
+  Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50}) async => fakeFailedRuns;
+
   @override
   Future<List<AbuseEvent>> adminAbuseEvents() async => [
     AbuseEvent(
@@ -7144,6 +7365,10 @@ class FakeBackend implements Backend {
   ServerCapacity capacity = ServerCapacity(budgetMb: 9216, latest: null, days: const [], refusals30d: 0, fullInWeeks: null, alerts: const []);
   @override
   Future<ServerCapacity> adminCapacity() async => capacity;
+  /// What the Admin screen's chat speed card shows (FAST-BOTS-PLAN Phase 1); null = an older server.
+  ModelSpeed? modelSpeed;
+  @override
+  Future<ModelSpeed> adminModelSpeed() async => modelSpeed ?? (throw StateError('no speed report'));
   /// Snooze lengths asked for, newest last (D-601).
   final List<int> capacitySnoozes = [];
   @override
@@ -7153,6 +7378,13 @@ class FakeBackend implements Backend {
     final snoozed = a.copyWith(snoozedUntil: DateTime.now().add(Duration(minutes: minutes)).toUtc().toIso8601String());
     capacity = capacity.copyWith(alarm: snoozed);
     return snoozed;
+  }
+  /// Provider snoozes asked for, as `provider:minutes` (PROVIDER-MONITORING-PLAN).
+  final List<String> providerSnoozes = [];
+  @override
+  Future<ProviderAlarm> snoozeProviderAlarm(String provider, int minutes) async {
+    providerSnoozes.add('$provider:$minutes');
+    return ProviderAlarm(level: 0, startedAt: null, lastPushAt: null, snoozedUntil: DateTime.now().add(Duration(minutes: minutes)).toUtc().toIso8601String(), endedAt: null);
   }
   @override
   Future<CloudModels> setAdminCloudModels(CloudModels models) async =>

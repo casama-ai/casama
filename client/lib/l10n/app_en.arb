@@ -2656,6 +2656,19 @@
       }
     }
   },
+  "redeemCodeAppsTitle": "Get the Casama apps",
+  "redeemCodeAppsBody": "Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your {plan} plan is already there.",
+  "@redeemCodeAppsBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "redeemCodeDownloadApps": "Download the apps",
+  "redeemCodeStartWeb": "Start on the web",
+  "redeemCodeStartNow": "Start chatting",
+  "redeemCodeOtherDevices": "Get Casama on other devices",
   "redeemCodeOpenBilling": "Open Billing",
   "redeemCodeNoWorkspace": "A gift code goes to a workspace you own. Create one first, then open the link again.",
   "redeemCodeUnavailable": "This isn't available in this version of the app.",
@@ -4418,6 +4431,118 @@
     "placeholders": {
       "list": {
         "type": "String"
+      }
+    }
+  },
+  "adminSpeedTitle": "Chat speed",
+  "adminSpeedFirstToken": "First token: {p50} p50 / {p90} p90",
+  "@adminSpeedFirstToken": {
+    "placeholders": {
+      "p50": {
+        "type": "String"
+      },
+      "p90": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSpeedLastHour": "{count, plural, =1{Last hour, 1 call} other{Last hour, {count} calls}}",
+  "@adminSpeedLastHour": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSpeedModel": "Model step: {p50} p50 / {p90} p90",
+  "@adminSpeedModel": {
+    "placeholders": {
+      "p50": {
+        "type": "String"
+      },
+      "p90": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSpeedCache": "Prompt cache: {percent}% of prompt tokens",
+  "@adminSpeedCache": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSpeedDay": "{count, plural, =1{24 hours: first token {p50} p50 / {p90} p90, 1 call} other{24 hours: first token {p50} p50 / {p90} p90, {count} calls}}",
+  "@adminSpeedDay": {
+    "placeholders": {
+      "p50": {
+        "type": "String"
+      },
+      "p90": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSpeedSlowAt": "Slow above {limit}",
+  "@adminSpeedSlowAt": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSpeedNoCalls": "No chat calls on the server's model key in the last hour.",
+  "adminSpeedHosts": "Hosts",
+  "adminSpeedHost": "{hour} last hour ({hourCalls}) · {day} 24 hours ({dayCalls})",
+  "@adminSpeedHost": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      },
+      "hourCalls": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      },
+      "dayCalls": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSpeedSkipped": "Skipped as slow",
+  "adminSpeedSkip": "{provider}: {p50} p50 over {count} calls, back at {until}",
+  "@adminSpeedSkip": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "p50": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSpeedSkipDay": "{provider}: {p50} p50 over {count} calls, out until midnight UTC (third time today)",
+  "@adminSpeedSkipDay": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "p50": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -7239,6 +7364,16 @@
   "replyUsageYourKeys": "On your own keys",
   "replyUsageTotal": "Total",
   "replyUsageTime": "Time",
+  "replyUsageSpeed": "Speed",
+  "replyUsageTps": "{rate} tok/s",
+  "@replyUsageTps": {
+    "description": "Output generation speed on a reply's usage line and breakdown, e.g. '48 tok/s'.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "replyUsageTokensLabel": "Tokens",
   "replyUsageSteps": "Steps",
   "replyUsageHelpers": "{n, plural, =1{Includes 1 helper run} other{Includes {n} helper runs}}",
@@ -20770,6 +20905,153 @@
   "@notifBrowserCarryOn": {
     "description": "Android notification body under a paused browser task: open the app to continue."
   },
+  "adminProviderTitle": "{name} computers",
+  "@adminProviderTitle": {
+    "description": "Admin → Server capacity: heading of a cloud computer provider's card. {name} is the provider, e.g. InstaBox.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProviderPlan": "{tier} plan · {running} running",
+  "@adminProviderPlan": {
+    "description": "Provider card: its plan and how many computers run there now.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "running": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderStartsHour": "Starts this hour: {used} of {max}",
+  "@adminProviderStartsHour": {
+    "description": "Provider card: computer starts used this hour against the plan's limit.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderStartsDay": "Starts today: {used} of {max}",
+  "@adminProviderStartsDay": {
+    "description": "Provider card: computer starts used today against the plan's limit.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderMachines": "Machines: {used} of {max}",
+  "@adminProviderMachines": {
+    "description": "Provider card: machines kept (running or stopped) against the plan's limit.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderCredit": "Credit left: {credit} · spent {cost} this period",
+  "@adminProviderCredit": {
+    "description": "Provider card: credit left and spend this billing period. Both are dollar amounts like $12.40.",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProviderExtraStarts": "Extra starts are paid for, not refused",
+  "@adminProviderExtraStarts": {
+    "description": "Provider card: starts past the included ones are paid for instead of refused."
+  },
+  "adminProviderRefusals": "Refused starts: {day} today, {week} this week",
+  "@adminProviderRefusals": {
+    "description": "Provider card: computer starts the provider refused (they start on our own server instead).",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderRefusalRow": "{reason}: {count} ({result})",
+  "@adminProviderRefusalRow": {
+    "description": "Provider card: one row of refused starts. {reason} is a code like starts_per_hour, {result} is what the fallback did (ready, failed, skipped).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderStartTimes": "{provider} starts: {typical} typical, {slow} slow ({count})",
+  "@adminProviderStartTimes": {
+    "description": "Provider card: how long computers took to start over 7 days. {typical} and {slow} are durations like 4.2s.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "typical": {
+        "type": "String"
+      },
+      "slow": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderAlarm": "{name} at {level}% of its limits",
+  "@adminProviderAlarm": {
+    "description": "Provider card alarm title: the provider is at this percent of its fullest limit.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "adminProviderAlarmFull": "{name} is refusing computer starts",
+  "@adminProviderAlarmFull": {
+    "description": "Provider card alarm title: the provider is refusing computer starts.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProviderNoData": "No sample yet. The first comes within 5 minutes of a computer starting there.",
+  "@adminProviderNoData": {
+    "description": "Provider card: no usage sample yet."
+  },
+  "adminProviderSnoozeTwoHours": "Snooze 2 hours",
+  "@adminProviderSnoozeTwoHours": {
+    "description": "Button: snooze the provider alarm's repeat pushes for 2 hours."
+  },
   "watchTurnOn": "Turn on",
   "@watchTurnOn": {
     "description": "Watch button (tiny screen, max 12 chars). Turn on a suggested routine."
@@ -21597,5 +21879,504 @@
   "sidePanelBrowser": "Browser",
   "liveStatusWorking": "Working",
   "liveStatusInControl": "In control",
-  "liveStatusInteractive": "Interactive"
+  "liveStatusInteractive": "Interactive",
+  "appBrowserRequestMobileSite": "Request Mobile Site",
+  "@appBrowserRequestMobileSite": {
+    "description": "Browser quick menu and settings: switch asking sites for their mobile version (desktop apps)."
+  },
+  "appBrowserRequestDesktopSite": "Request Desktop Site",
+  "@appBrowserRequestDesktopSite": {
+    "description": "Browser quick menu, dock and settings: switch asking sites for their desktop version."
+  },
+  "appBrowserRememberedFor": "Remembered for {host}",
+  "@appBrowserRememberedFor": {
+    "description": "Under the browser's site-mode switch: the choice is saved for this site.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "appBrowserPageZoom": "Page Zoom",
+  "@appBrowserPageZoom": {
+    "description": "Browser quick menu: row with zoom out / zoom in buttons."
+  },
+  "appBrowserFindInPageItem": "Find in Page",
+  "@appBrowserFindInPageItem": {
+    "description": "Browser quick menu item that opens the find-in-page bar."
+  },
+  "appBrowserFindInPage": "Find in page",
+  "@appBrowserFindInPage": {
+    "description": "Hint in the find-in-page field and tooltip on the dock's find button."
+  },
+  "appBrowserCopyLink": "Copy Link",
+  "@appBrowserCopyLink": {
+    "description": "Browser quick menu item: copies the page address."
+  },
+  "appBrowserLinkCopied": "Link copied",
+  "@appBrowserLinkCopied": {
+    "description": "Toast after copying the page address from the browser menu."
+  },
+  "appBrowserSharePage": "Share Page",
+  "@appBrowserSharePage": {
+    "description": "Browser quick menu item: opens the system share sheet for the page."
+  },
+  "appBrowserOpenInSystemBrowser": "Open in System Browser",
+  "@appBrowserOpenInSystemBrowser": {
+    "description": "Browser quick menu item: opens the page in the device's own browser."
+  },
+  "appBrowserClearDataFor": "Clear Data for {host}…",
+  "@appBrowserClearDataFor": {
+    "description": "Browser quick menu item that opens the clear-data sheet for the current site.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "appBrowserClearDataForTitle": "Clear Data for {host}",
+  "@appBrowserClearDataForTitle": {
+    "description": "Title of the clear-data sheet when opened for one site.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "appBrowserSettingsItem": "Browser Settings",
+  "@appBrowserSettingsItem": {
+    "description": "Browser quick menu item that opens the browser settings page."
+  },
+  "appBrowserClearBrowserData": "Clear Browser Data",
+  "@appBrowserClearBrowserData": {
+    "description": "Title of the clear-data sheet when opened for all sites."
+  },
+  "appBrowserClearCache": "Clear Cache",
+  "@appBrowserClearCache": {
+    "description": "Clear-data sheet row: removes the browser cache only."
+  },
+  "appBrowserClearCacheHelp": "Fixes stale pages while keeping you signed in",
+  "@appBrowserClearCacheHelp": {
+    "description": "Help under Clear Cache."
+  },
+  "appBrowserClearCookies": "Clear Cookies & Sign-ins",
+  "@appBrowserClearCookies": {
+    "description": "Clear-data sheet row: removes cookies and saved sign-ins."
+  },
+  "appBrowserClearCookiesHelp": "Signs you out of sites",
+  "@appBrowserClearCookiesHelp": {
+    "description": "Help under Clear Cookies & Sign-ins."
+  },
+  "appBrowserClearStorage": "Clear Site Storage",
+  "@appBrowserClearStorage": {
+    "description": "Clear-data sheet row: removes site storage data."
+  },
+  "appBrowserClearStorageHelp": "Local storage, IndexedDB, and service workers",
+  "@appBrowserClearStorageHelp": {
+    "description": "Help under Clear Site Storage (technical web storage kinds)."
+  },
+  "appBrowserClearEverything": "Clear Everything",
+  "@appBrowserClearEverything": {
+    "description": "Clear-data sheet row: removes cache, cookies and storage."
+  },
+  "appBrowserClearEverythingHelp": "Cache, cookies, and storage for {site}",
+  "@appBrowserClearEverythingHelp": {
+    "description": "Help under Clear Everything; {site} is a host name or the words for all sites.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "appBrowserOptions": "Browser options",
+  "@appBrowserOptions": {
+    "description": "Tooltip on the browser's three-dot menu button."
+  },
+  "appBrowserExternalBlocked": "Blocked opening external app ({scheme}://)",
+  "@appBrowserExternalBlocked": {
+    "description": "Banner in the browser when a site tried to open another app; {scheme} is the link scheme.",
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      }
+    }
+  },
+  "appBrowserOpenAnyway": "Open",
+  "@appBrowserOpenAnyway": {
+    "description": "Button on the blocked-external-app banner: open the app anyway."
+  },
+  "appBrowserUserAgent": "User-Agent",
+  "@appBrowserUserAgent": {
+    "description": "Browser settings row and sheet title: the identity the browser sends to sites."
+  },
+  "appBrowserCustomUserAgent": "Custom User-Agent",
+  "@appBrowserCustomUserAgent": {
+    "description": "Dialog title where a custom user-agent text is typed."
+  },
+  "appBrowserDefaultZoom": "Default Page Zoom",
+  "@appBrowserDefaultZoom": {
+    "description": "Browser settings row and sheet title for the zoom used on every page."
+  },
+  "appBrowserPageAppearance": "Page Appearance",
+  "@appBrowserPageAppearance": {
+    "description": "Browser settings row and sheet title: light or dark pages."
+  },
+  "appBrowserFollowCasama": "Follow Casama",
+  "@appBrowserFollowCasama": {
+    "description": "Page appearance choice: pages follow Casama's light or dark theme."
+  },
+  "appBrowserMediaAutoplay": "Media Autoplay",
+  "@appBrowserMediaAutoplay": {
+    "description": "Browser settings row and sheet title: when videos and audio may start by themselves."
+  },
+  "appBrowserAutoplayRequireTap": "Require tap",
+  "@appBrowserAutoplayRequireTap": {
+    "description": "Media autoplay choice: nothing plays until you tap."
+  },
+  "appBrowserAutoplayAllowMuted": "Allow muted",
+  "@appBrowserAutoplayAllowMuted": {
+    "description": "Media autoplay choice: only muted media starts by itself."
+  },
+  "appBrowserDisplayIdentity": "Display & Identity",
+  "@appBrowserDisplayIdentity": {
+    "description": "Browser settings section header: desktop/mobile mode, zoom, user-agent, appearance."
+  },
+  "appBrowserDefaultSitesHelp": "Default for all sites (can also toggle per site in the browser menu)",
+  "@appBrowserDefaultSitesHelp": {
+    "description": "Help under the mobile/desktop site switch in browser settings."
+  },
+  "appBrowserPrivacyContent": "Privacy & Content",
+  "@appBrowserPrivacyContent": {
+    "description": "Browser settings section header: external links, pop-ups, autoplay, JavaScript, cookies."
+  },
+  "appBrowserBlockExternal": "Block External App Links",
+  "@appBrowserBlockExternal": {
+    "description": "Browser settings switch: stop sites from opening other apps."
+  },
+  "appBrowserBlockExternalHelp": "Stops sites from redirecting out of Casama into other apps",
+  "@appBrowserBlockExternalHelp": {
+    "description": "Help under Block External App Links."
+  },
+  "appBrowserBlockPopups": "Block Pop-up Windows",
+  "@appBrowserBlockPopups": {
+    "description": "Browser settings switch for pop-up windows."
+  },
+  "appBrowserPopupsBlocked": "Pop-ups are blocked",
+  "@appBrowserPopupsBlocked": {
+    "description": "Help under the pop-up switch when it is on."
+  },
+  "appBrowserPopupsSameTab": "Pop-ups open in the same tab",
+  "@appBrowserPopupsSameTab": {
+    "description": "Help under the pop-up switch when it is off."
+  },
+  "appBrowserJavaScript": "JavaScript",
+  "@appBrowserJavaScript": {
+    "description": "Browser settings switch for JavaScript (a technical term, kept as is in most languages)."
+  },
+  "appBrowserJavaScriptHelp": "Required for bots to read and interact with pages",
+  "@appBrowserJavaScriptHelp": {
+    "description": "Help under the JavaScript switch."
+  },
+  "appBrowserBlockThirdPartyCookies": "Block Third-Party Cookies",
+  "@appBrowserBlockThirdPartyCookies": {
+    "description": "Browser settings switch for third-party cookies."
+  },
+  "appBrowserBlockThirdPartyCookiesHelp": "Limits cross-site tracking",
+  "@appBrowserBlockThirdPartyCookiesHelp": {
+    "description": "Help under Block Third-Party Cookies."
+  },
+  "appBrowserSiteOverrides": "Site Overrides",
+  "@appBrowserSiteOverrides": {
+    "description": "Browser settings section header: sites with their own settings."
+  },
+  "appBrowserResetOverride": "Reset override",
+  "@appBrowserResetOverride": {
+    "description": "Tooltip on the button that removes one site's own settings."
+  },
+  "sessionExpiredMessage": "Your session expired or needs a fresh sign-in.",
+  "@sessionExpiredMessage": {
+    "description": "Message in an error card when the server answers 401."
+  },
+  "outOfCreditsUnavailableTitle": "Free credits unavailable",
+  "@outOfCreditsUnavailableTitle": {
+    "description": "Dialog title when free credits can't be used."
+  },
+  "outOfCreditsUnavailableBody": "You can add your own model key, upgrade, or contact support for help.",
+  "@outOfCreditsUnavailableBody": {
+    "description": "Dialog body when free credits can't be used and the server gave no note."
+  },
+  "liveClearBrowserData": "Clear browser data…",
+  "@liveClearBrowserData": {
+    "description": "Menu item in the live view: clears the bot computer browser's data."
+  },
+  "liveGoToUrl": "Go to URL",
+  "@liveGoToUrl": {
+    "description": "Title of the live view's address sheet and label of the go-to-address button."
+  },
+  "liveGoToUrlHelp": "Opens the address in the computer browser.",
+  "@liveGoToUrlHelp": {
+    "description": "Subtitle of the live view's go-to-address sheet."
+  },
+  "routineTriggerListening": "Listening",
+  "@routineTriggerListening": {
+    "description": "Routine trigger health: the event trigger is set up and waiting."
+  },
+  "routineTriggerSettingUp": "Setting up…",
+  "@routineTriggerSettingUp": {
+    "description": "Routine trigger health: the trigger is being set up."
+  },
+  "routineTriggerRemoving": "Removing",
+  "@routineTriggerRemoving": {
+    "description": "Routine trigger health: the trigger is being removed."
+  },
+  "routineConditionLabel": "Only when… (optional)",
+  "@routineConditionLabel": {
+    "description": "Label of the optional condition field on an event routine."
+  },
+  "routineConditionHintVip": "e.g. urgent customer bug or VIP sender",
+  "@routineConditionHintVip": {
+    "description": "Example text in the condition field of an event routine."
+  },
+  "routineConditionHintInvoice": "e.g. urgent customer bug or invoice over $500",
+  "@routineConditionHintInvoice": {
+    "description": "Example text in the condition field when creating an event routine."
+  },
+  "routineCooldown": "Cooldown",
+  "@routineCooldown": {
+    "description": "Row title for the minimum wait between two runs of an event routine."
+  },
+  "routineTestTesting": "Testing…",
+  "@routineTestTesting": {
+    "description": "Test trigger button label while the test runs."
+  },
+  "routineTestTrigger": "Test trigger",
+  "@routineTestTrigger": {
+    "description": "Button that sends a dry-run test event to the routine's trigger."
+  },
+  "routineTestMatched": "Test event matched — this routine would fire.",
+  "@routineTestMatched": {
+    "description": "Toast after a dry-run test where the routine would have run."
+  },
+  "routineTestSkipped": "Test event skipped ({reason}).",
+  "@routineTestSkipped": {
+    "description": "Toast after a dry-run test where the routine would not have run; {reason} says why.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "routineRevealSecret": "Reveal secret",
+  "@routineRevealSecret": {
+    "description": "Button on a webhook routine: copies the signing secret (shown once)."
+  },
+  "routineSecretCopiedOnce": "Signing secret copied to clipboard (shown once).",
+  "@routineSecretCopiedOnce": {
+    "description": "Toast after copying a webhook signing secret that can't be shown again."
+  },
+  "routineRotateSecret": "Rotate secret",
+  "@routineRotateSecret": {
+    "description": "Button on a webhook routine: makes a new signing secret."
+  },
+  "routineSecretRotated": "New signing secret copied to clipboard.",
+  "@routineSecretRotated": {
+    "description": "Toast after rotating a webhook signing secret."
+  },
+  "routineRecentEvents": "Recent events",
+  "@routineRecentEvents": {
+    "description": "Heading above the list of events an event routine received."
+  },
+  "routineNoEvents": "No events received yet.",
+  "@routineNoEvents": {
+    "description": "Empty state under Recent events."
+  },
+  "routineNudgeEvent": "React instantly with zero empty runs — switch to an event trigger?",
+  "@routineNudgeEvent": {
+    "description": "Suggestion shown when a routine checks on a schedule that an event trigger could replace."
+  },
+  "routineNudgeUse": "Use event",
+  "@routineNudgeUse": {
+    "description": "Button on the event-trigger suggestion."
+  },
+  "routineNoAppTriggers": "Connect an app (Gmail, GitHub, Slack, Typeform, HubSpot…) in Apps to trigger routines on real-time app events.",
+  "@routineNoAppTriggers": {
+    "description": "Shown when no connected app offers an event trigger."
+  },
+  "routineAppEvent": "App event",
+  "@routineAppEvent": {
+    "description": "Row title: which app event triggers the routine."
+  },
+  "routineDeviceEvent": "Device event",
+  "@routineDeviceEvent": {
+    "description": "Row title: which device event triggers the routine."
+  },
+  "routineTargetPlace": "Place name (e.g. Home, Work)",
+  "@routineTargetPlace": {
+    "description": "Field label for an arrive or leave device trigger."
+  },
+  "routineTargetApp": "App name",
+  "@routineTargetApp": {
+    "description": "Field label for a notification device trigger."
+  },
+  "routineTargetFolder": "Folder name (e.g. Downloads)",
+  "@routineTargetFolder": {
+    "description": "Field label for a file-added device trigger."
+  },
+  "routineTargetSite": "Website host (e.g. github.com)",
+  "@routineTargetSite": {
+    "description": "Field label for a site-opened device trigger."
+  },
+  "routineTargetGeneric": "Target",
+  "@routineTargetGeneric": {
+    "description": "Fallback field label for a device trigger's target."
+  },
+  "routineFilePattern": "File pattern (optional, e.g. *.pdf)",
+  "@routineFilePattern": {
+    "description": "Field label for an optional file-name pattern on file device triggers."
+  },
+  "routineWebhookFormat": "Webhook format",
+  "@routineWebhookFormat": {
+    "description": "Row title: which service's webhook format an inbound webhook trigger accepts."
+  },
+  "routineWebhookStandard": "Standard Webhooks (Recommended)",
+  "@routineWebhookStandard": {
+    "description": "Webhook format choice: the open Standard Webhooks signing scheme."
+  },
+  "routineWebhookBearer": "Bearer token",
+  "@routineWebhookBearer": {
+    "description": "Webhook format choice: the sender passes a bearer token."
+  },
+  "sandboxByoTitle": "Bring your own sandbox provider",
+  "@sandboxByoTitle": {
+    "description": "Card heading on the sandbox provider settings page."
+  },
+  "sandboxByoHelp": "Choose where new bot computers run. Computers using your own API key are billed directly by that provider and cost $0 in Casama computer hours.",
+  "@sandboxByoHelp": {
+    "description": "Help under the sandbox provider heading when own providers are allowed."
+  },
+  "sandboxByoDisabled": "Bring-your-own sandbox providers are currently disabled by this server's administrator.",
+  "@sandboxByoDisabled": {
+    "description": "Help under the sandbox provider heading when the server admin turned own providers off."
+  },
+  "sandboxRunOn": "New computers run on",
+  "@sandboxRunOn": {
+    "description": "Dropdown label: which provider new bot computers use."
+  },
+  "sandboxDefaultProvider": "Default ({provider})",
+  "@sandboxDefaultProvider": {
+    "description": "Dropdown choice: the server's default provider, named in parentheses.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxHideManualKey": "Hide manual API key fields",
+  "@sandboxHideManualKey": {
+    "description": "Button that collapses the manual API key fields under an account sign-in."
+  },
+  "sandboxConnectWithKey": "Or connect with a {provider} API key instead",
+  "@sandboxConnectWithKey": {
+    "description": "Button that shows the manual API key fields for a provider.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxTestConnection": "Test connection",
+  "@sandboxTestConnection": {
+    "description": "Button that checks the provider connection works."
+  },
+  "sandboxSavedKeep": "Saved — leave blank to keep",
+  "@sandboxSavedKeep": {
+    "description": "Hint in a secret field that already has a saved value."
+  },
+  "sandboxAdminTitle": "Sandbox provider (Computers)",
+  "@sandboxAdminTitle": {
+    "description": "Heading of the server settings card for the sandbox provider."
+  },
+  "sandboxAdminAllowOwn": "Allow workspaces to bring their own sandbox API key",
+  "@sandboxAdminAllowOwn": {
+    "description": "Server settings switch: let workspaces use their own sandbox provider keys."
+  },
+  "sandboxAdminDefaultProvider": "Default provider for new computers",
+  "@sandboxAdminDefaultProvider": {
+    "description": "Server settings dropdown label."
+  },
+  "sandboxAdminDefaultDocker": "Default (Docker / .env)",
+  "@sandboxAdminDefaultDocker": {
+    "description": "Server settings dropdown choice: use the server's own Docker setup."
+  },
+  "sandboxAdminSave": "Save sandbox settings",
+  "@sandboxAdminSave": {
+    "description": "Server settings button."
+  },
+  "sandboxSignInWith": "Sign in with {provider}",
+  "@sandboxSignInWith": {
+    "description": "Title and button for connecting a sandbox provider account.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxReauthHelp": "Your {provider} connection expired or was disconnected. Sign in with {provider} again to resume running computers.",
+  "@sandboxReauthHelp": {
+    "description": "Shown when a provider's sign-in expired.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxConnectedHelp": "Casama refreshes your {provider} access automatically. No API key to copy or rotate.",
+  "@sandboxConnectedHelp": {
+    "description": "Shown when a provider is connected through sign-in.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxConnectHelp": "Connect your {provider} account in one click without copying an API key. You choose which permissions Casama gets.",
+  "@sandboxConnectHelp": {
+    "description": "Shown before a provider account is connected through sign-in.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxMissingScopes": "Missing permissions: {scopes}. Reconnect and keep them selected so Casama can start and stop computers.",
+  "@sandboxMissingScopes": {
+    "description": "Shown when a provider connection lacks permissions Casama needs.",
+    "placeholders": {
+      "scopes": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxWaitingSignIn": "Waiting for {provider} sign-in in your browser…",
+  "@sandboxWaitingSignIn": {
+    "description": "Shown while a provider sign-in is open in the browser.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxReconnectWith": "Reconnect with {provider}",
+  "@sandboxReconnectWith": {
+    "description": "Button to sign in again with a provider after the connection lapsed.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "openLinkInCasama": "Open in Casama",
+  "@openLinkInCasama": {
+    "description": "Desktop right-click context menu item on a web link: opens the link in Casama's in-app browser."
+  }
 }

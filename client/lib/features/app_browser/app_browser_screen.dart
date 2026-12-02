@@ -55,7 +55,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
   final _find = TextEditingController();
   final _findFocus = FocusNode();
   bool _finding = false;
-  bool _addressOpen = false;
   bool _replyFocused = false;
   String? _lastBotId;
   late final AppBrowserController _controller;
@@ -239,7 +238,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
 
     final held = s.phase == AppBrowserPhase.tookOver ||
         s.phase == AppBrowserPhase.yourTurn;
-    final showNavBar = widget.person || held || _addressOpen;
     final trayBotId = (!widget.person || s.botActive || done != null)
         ? (s.run?.botId.isNotEmpty == true
               ? s.run!.botId
@@ -284,7 +282,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
           const SizedBox(width: 6),
           HeaderIconButton(
             key: const Key('appBrowserQuickMenu'),
-            tooltip: 'Browser options',
+            tooltip: l10n.appBrowserOptions,
             icon: LucideIcons.ellipsis,
             onPressed: () => showAppBrowserQuickMenu(
               context,
@@ -299,34 +297,33 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
           ),
           const SizedBox(width: 12),
         ],
-        bottom: s.loading
-            ? const PreferredSize(
-                preferredSize: Size.fromHeight(2),
-                child: LinearProgressIndicator(minHeight: 2),
-              )
-            : null,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(2),
+          child: s.loading
+              ? const LinearProgressIndicator(minHeight: 2)
+              : const SizedBox.shrink(),
+        ),
       ),
       body: SafeArea(
         top: false,
         bottom: false,
         child: Column(
           children: [
-            if (showNavBar)
-              LiveBrowserToolbar(
-                key: const Key('appBrowserNavBar'),
-                backKey: const Key('appBrowserBack'),
-                forwardKey: const Key('appBrowserForward'),
-                reloadKey: const Key('appBrowserReload'),
-                addressKey: const Key('appBrowserAddress'),
-                onBack: s.canGoBack ? _controller.back : null,
-                onForward: s.canGoForward ? _controller.forward : null,
-                onReload: s.url == null ? null : _controller.reload,
-                onStopLoading: _controller.stopLoading,
-                loading: s.loading,
-                addressController: _address,
-                addressFocus: _addressFocus,
-                onAddressSubmitted: _go,
-              ),
+            LiveBrowserToolbar(
+              key: const Key('appBrowserNavBar'),
+              backKey: const Key('appBrowserBack'),
+              forwardKey: const Key('appBrowserForward'),
+              reloadKey: const Key('appBrowserReload'),
+              addressKey: const Key('appBrowserAddress'),
+              onBack: s.canGoBack ? _controller.back : null,
+              onForward: s.canGoForward ? _controller.forward : null,
+              onReload: s.url == null ? null : _controller.reload,
+              onStopLoading: _controller.stopLoading,
+              loading: s.loading,
+              addressController: _address,
+              addressFocus: _addressFocus,
+              onAddressSubmitted: _go,
+            ),
             if (_finding)
               Padding(
                 key: const Key('appBrowserFindBar'),
@@ -345,7 +342,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                         focusNode: _findFocus,
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
-                          hintText: 'Find in page',
+                          hintText: l10n.appBrowserFindInPage,
                           isDense: true,
                           prefixIcon: const Icon(LucideIcons.search, size: 17),
                           border: OutlineInputBorder(
@@ -358,7 +355,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                     ),
                     IconButton(
                       key: const Key('appBrowserFindPrev'),
-                      tooltip: 'Previous match',
+                      tooltip: l10n.findPrevious,
                       icon: const Icon(LucideIcons.chevronUp, size: 18),
                       onPressed: () => unawaited(
                         _controller.findInPage(_find.text, backwards: true),
@@ -366,7 +363,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                     ),
                     IconButton(
                       key: const Key('appBrowserFindNext'),
-                      tooltip: 'Next match',
+                      tooltip: l10n.findNext,
                       icon: const Icon(LucideIcons.chevronDown, size: 18),
                       onPressed: () =>
                           unawaited(_controller.findInPage(_find.text)),
@@ -401,7 +398,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                         const SizedBox(width: AppSpace.xs),
                         Expanded(
                           child: Text(
-                            'Blocked opening external app (${blocked.scheme}://)',
+                            l10n.appBrowserExternalBlocked(blocked.scheme),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodySmall,
@@ -423,7 +420,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                               );
                             }
                           },
-                          child: const Text('Open'),
+                          child: Text(l10n.appBrowserOpenAnyway),
                         ),
                         IconButton(
                           tooltip: l10n.close,
@@ -496,17 +493,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 session: s,
                 controller: _controller,
                 person: widget.person,
-                addressOpen: _addressOpen,
-                onToggleAddress: () {
-                  final next = !_addressOpen;
-                  setState(() => _addressOpen = next);
-                  Analytics.log('live_control_action', {
-                    'surface': 'app_browser',
-                    'placement': 'full',
-                    'action': 'nav_bar',
-                  });
-                  if (next) Future.microtask(_addressFocus.requestFocus);
-                },
                 onFindInPage: s.url != null && s.url != 'about:blank'
                     ? () {
                         setState(() => _finding = true);

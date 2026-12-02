@@ -696,14 +696,14 @@ void main() {
 
     // The computer panel is resized by dragging its left edge.
     double panelWidth() => tester.getSize(find.byType(ComputerScreen)).width;
-    expect(panelWidth(), 420);
+    expect(panelWidth(), 440);
     await tester.drag(
       find.byKey(const Key('computerPanelResize')),
       const Offset(-120, 0),
     );
     await tester.pumpAndSettle();
     // The edge follows the pointer exactly, with no start threshold eating the first pixels.
-    expect(panelWidth(), 540);
+    expect(panelWidth(), 560);
     // Grabbing again right away keeps dragging (it isn't a double click), and never below 360.
     await tester.drag(
       find.byKey(const Key('computerPanelResize')),
@@ -716,7 +716,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     await tester.tap(find.byKey(const Key('computerPanelResize')));
     await tester.pumpAndSettle();
-    expect(panelWidth(), 420);
+    expect(panelWidth(), 440);
   });
 
   testWidgets('onboarding advances after creating a workspace', (tester) async {

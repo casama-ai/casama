@@ -1,3 +1,6 @@
+import 'dart:async' show unawaited;
+
+import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -41,7 +44,9 @@ class ChatMarkdown extends StatefulWidget {
 }
 
 class _ChatMarkdownState extends State<ChatMarkdown> {
-  var _generator = MarkdownGenerator(generators: [shortLinkGenerator]);
+  late MarkdownGenerator _generator = MarkdownGenerator(
+    generators: [_linkGenerator(onSecondaryTap: _showLinkContextMenu)],
+  );
 
   /// The group's members when the reply is in a group chat: their @mentions show as pills.
   String? _mentions;
@@ -50,6 +55,69 @@ class _ChatMarkdownState extends State<ChatMarkdown> {
   MarkdownConfig? _config;
   String? _data;
   Widget? _built;
+
+  Future<void> _showLinkContextMenu(String url, Offset globalPosition) async {
+    if (!mounted || !isDesktopLinkBrowser) return;
+    final uri = Uri.tryParse(url);
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) return;
+    final overlay = Overlay.maybeOf(context)?.context.findRenderObject() as RenderBox?;
+    if (overlay == null) return;
+    final l10n = context.l10n;
+    final choice = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromRect(
+        Rect.fromLTWH(globalPosition.dx, globalPosition.dy, 0, 0),
+        Offset.zero & overlay.size,
+      ),
+      items: [
+        if (linkBrowserChoiceShown)
+          PopupMenuItem<String>(
+            value: 'in_app',
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.globe, size: 16),
+                const SizedBox(width: 8),
+                Text(l10n.openLinkInCasama),
+              ],
+            ),
+          ),
+        PopupMenuItem<String>(
+          value: 'external',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(LucideIcons.externalLink, size: 16),
+              const SizedBox(width: 8),
+              Text(l10n.appBrowserOpenInSystemBrowser),
+            ],
+          ),
+        ),
+        PopupMenuItem<String>(
+          value: 'copy',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(LucideIcons.copy, size: 16),
+              const SizedBox(width: 8),
+              Text(l10n.copyLink),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case 'in_app':
+        widget.onLinkTap?.call(url);
+        unawaited(openWebLink(uri, inApp: true, trigger: 'context_menu'));
+      case 'external':
+        widget.onLinkTap?.call(url);
+        unawaited(openWebLink(uri, inApp: false, trigger: 'context_menu'));
+      case 'copy':
+        unawaited(Clipboard.setData(ClipboardData(text: url)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +128,8 @@ class _ChatMarkdownState extends State<ChatMarkdown> {
     final scope = MentionScope.maybeOf(context);
     if (scope?.signature != _mentions) {
       _mentions = scope?.signature;
-      _generator = scope == null ? MarkdownGenerator(generators: [shortLinkGenerator]) : mentionMarkdownGenerator(scope, extra: [shortLinkGenerator]);
+      final linkGen = _linkGenerator(onSecondaryTap: _showLinkContextMenu);
+      _generator = scope == null ? MarkdownGenerator(generators: [linkGen]) : mentionMarkdownGenerator(scope, extra: [linkGen]);
       _blocks = {};
       _built = null;
     }
@@ -548,12 +617,21 @@ String healStreamingMarkdown(String text) {
 
 /// Links whose words are a long address of their own (a bare URL, or `[url](url)`) show short
 /// (F5); the tap and the tooltip keep the whole address.
-final shortLinkGenerator = SpanNodeGeneratorWithTag(
+final shortLinkGenerator = _linkGenerator();
+
+SpanNodeGeneratorWithTag _linkGenerator({
+  void Function(String url, Offset position)? onSecondaryTap,
+}) => SpanNodeGeneratorWithTag(
   tag: MarkdownTag.a.name,
   generator: (e, config, visitor) {
     final text = e.textContent;
     final href = e.attributes['href'] ?? '';
-    return _ShortLinkNode({...e.attributes, 'href': ownAddressTarget(text, href)}, config.a, text);
+    return _ShortLinkNode(
+      {...e.attributes, 'href': ownAddressTarget(text, href)},
+      config.a,
+      text,
+      onSecondaryTap: onSecondaryTap,
+    );
   },
 );
 
@@ -570,15 +648,30 @@ String ownAddressTarget(String text, String href) {
 }
 
 class _ShortLinkNode extends LinkNode {
-  _ShortLinkNode(super.attributes, super.linkConfig, this.text);
+  _ShortLinkNode(super.attributes, super.linkConfig, this.text, {this.onSecondaryTap});
   final String text;
+  final void Function(String url, Offset position)? onSecondaryTap;
 
   @override
   InlineSpan build() {
     final url = attributes['href'] ?? '';
     final label = shortLinkLabel(text, url);
-    if (label == null) return super.build();
     void open() => linkConfig.onTap?.call(url);
+    final secondary = onSecondaryTap;
+    if (label == null) {
+      if (secondary == null) return super.build();
+      return TextSpan(
+        children: [
+          for (final child in children)
+            _withLinkGestures(
+              child.build(),
+              onTap: open,
+              onSecondaryTap: (pos) => secondary(url, pos),
+            ),
+          if (children.isNotEmpty) const TextSpan(text: ' '),
+        ],
+      );
+    }
     return TextSpan(
       children: [
         WidgetSpan(
@@ -592,6 +685,7 @@ class _ShortLinkNode extends LinkNode {
               child: GestureDetector(
                 key: const Key('shortLink'),
                 onTap: open,
+                onSecondaryTapUp: secondary == null ? null : (d) => secondary(url, d.globalPosition),
                 child: Text(label, style: style, semanticsLabel: text.trim()),
               ),
             ),
@@ -601,6 +695,44 @@ class _ShortLinkNode extends LinkNode {
       ],
     );
   }
+}
+
+InlineSpan _withLinkGestures(
+  InlineSpan span, {
+  required VoidCallback onTap,
+  required void Function(Offset position) onSecondaryTap,
+}) {
+  if (span is TextSpan) {
+    final recognizer = TapGestureRecognizer()
+      ..onTap = onTap
+      ..onSecondaryTapUp = (d) => onSecondaryTap(d.globalPosition);
+    return TextSpan(
+      text: span.text,
+      children: span.children
+          ?.map((e) => _withLinkGestures(e, onTap: onTap, onSecondaryTap: onSecondaryTap))
+          .toList(),
+      style: span.style,
+      recognizer: recognizer,
+      onEnter: span.onEnter,
+      onExit: span.onExit,
+      semanticsLabel: span.semanticsLabel,
+      locale: span.locale,
+      spellOut: span.spellOut,
+    );
+  }
+  if (span is WidgetSpan) {
+    return WidgetSpan(
+      child: GestureDetector(
+        onTap: onTap,
+        onSecondaryTapUp: (d) => onSecondaryTap(d.globalPosition),
+        child: span.child,
+      ),
+      alignment: span.alignment,
+      baseline: span.baseline,
+      style: span.style,
+    );
+  }
+  return span;
 }
 
 /// A link's words are longer than this, and only the address: they show short.

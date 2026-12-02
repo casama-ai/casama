@@ -119,16 +119,24 @@ void main() {
 
   final glow = find.byKey(const Key('appBrowserGlow'));
 
+  // The run's dock keeps a loader turning while a bot works, so the tree never settles: step
+  // through fake time instead (no real waiting).
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
   testWidgets(
     'the frame shows while the bot drives, goes on Take Over, and comes back on Hand Back',
     (tester) async {
       await setSize(tester, const Size(1400, 900));
       await tester.pumpWidget(chatWithPanel());
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(glow, findsNothing);
 
       await startRun(tester);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
       expect(glow, findsOneWidget);
       // Unified dock: Stop is a compact icon button and Take Control is the primary GlowButton.
@@ -159,7 +167,7 @@ void main() {
       );
 
       await tester.tap(find.byKey(const Key('appBrowserTakeOver')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(glow, findsNothing);
       expect(
         tester.getRect(find.byKey(const Key('fakeWebArea'))),
@@ -167,11 +175,11 @@ void main() {
       );
 
       await tester.tap(find.byKey(const Key('appBrowserHandBack')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(glow, findsOneWidget);
 
       await tester.tap(find.byKey(const Key('appBrowserStop')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(glow, findsNothing);
       await tester.pumpWidget(const SizedBox());
     },
@@ -184,9 +192,9 @@ void main() {
         debugDefaultTargetPlatformOverride = platform;
         await setSize(tester, const Size(1400, 900));
         await tester.pumpWidget(chatWithPanel());
-        await tester.pumpAndSettle();
+        await settle(tester);
         await startRun(tester);
-        await tester.pumpAndSettle();
+        await settle(tester);
         expect(glow, findsOneWidget);
         final on = find
             .byKey(const Key('appBrowserGlowWash'))
@@ -208,7 +216,7 @@ void main() {
     (tester) async {
       await setSize(tester, const Size(1400, 900));
       await tester.pumpWidget(chatWithPanel(glowMotion: true));
-      await tester.pumpAndSettle();
+      await settle(tester);
       final browser = await startRun(tester);
       await tester.pump(const Duration(milliseconds: 500));
       expect(glow, findsOneWidget);
@@ -248,7 +256,7 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await settle(tester);
     final c = ProviderScope.containerOf(
       tester.element(find.byType(AppBrowserDriveGlow)),
     );
@@ -259,7 +267,7 @@ void main() {
     );
     await tester.pump();
     // Settles: nothing repeats.
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(c.read(appBrowserProvider).phase, AppBrowserPhase.working);
     expect(glow, findsOneWidget);
     await tester.pumpWidget(const SizedBox());

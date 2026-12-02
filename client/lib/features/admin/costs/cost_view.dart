@@ -20,6 +20,24 @@ enum CostPeriod {
   final int days;
 }
 
+/// The two top-level tabs inside Admin → Costs: real metered/counted consumables, and recurring
+/// fixed subscriptions/renewals kept apart from daily usage spend.
+enum CostSection { consumables, fixed }
+
+class CostSectionNotifier extends Notifier<CostSection> {
+  @override
+  CostSection build() => CostSection.consumables;
+
+  void set(CostSection section) {
+    if (section == state) return;
+    state = section;
+  }
+}
+
+final costSectionProvider = NotifierProvider<CostSectionNotifier, CostSection>(
+  CostSectionNotifier.new,
+);
+
 /// Which cost the tab shows (REAL-COSTS-PLAN): [paid] is money that actually leaves the account
 /// (free plans and own-server shares are \$0, included credit is taken off); [estimated] is the
 /// same usage at list prices.
@@ -35,7 +53,7 @@ class CostBasisNotifier extends Notifier<CostBasis> {
     SharedPreferences.getInstance()
         .then((p) {
           if (_picked || p.getString(_key) != CostBasis.estimated.name) return;
-          _apply(CostBasis.estimated);
+          state = CostBasis.estimated;
         })
         .catchError((_) {});
     return CostBasis.paid;
@@ -44,18 +62,10 @@ class CostBasisNotifier extends Notifier<CostBasis> {
   void set(CostBasis basis) {
     _picked = true;
     if (basis == state) return;
-    _apply(basis);
+    state = basis;
     SharedPreferences.getInstance()
         .then((p) => p.setString(_key, basis.name))
         .catchError((_) => false);
-  }
-
-  /// Fixed bills are real money: Paid shows them, Estimated starts without them, as before.
-  void _apply(CostBasis basis) {
-    state = basis;
-    ref
-        .read(costViewProvider.notifier)
-        .setIncludeFixed(basis == CostBasis.paid);
   }
 }
 
@@ -91,7 +101,7 @@ class CostView {
     this.to,
     this.group = CostGroup.service,
     this.filters = const {},
-    this.includeFixed = true,
+    this.includeFixed = false,
     this.sort = CostColumn.spent,
     this.ascending = false,
     this.selectedId,

@@ -23,6 +23,7 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/fold_split.dart';
 import '../../ui/form_sheet.dart';
+import '../../ui/motion.dart';
 import '../../ui/shell_header.dart';
 import '../../ui/side_strip.dart';
 import '../../ui/glow_button.dart';
@@ -45,7 +46,7 @@ import '../../ui/live_frames.dart';
 /// Keeps a live WebRTC [LiveConnection] warm for a short window after leaving [LiveViewScreen]
 /// so reopening the computer from the floating chat preview attaches instantly without redialing.
 abstract final class LiveConnectionPool {
-  static const Duration ttl = Duration(seconds: 45);
+  static Duration get ttl => KeepAwake.livePoolTtl;
   static final _entries = <String, _ParkedLive>{};
 
   /// The parked connection for [computerId] and how long it waited, when it is still live and
@@ -63,7 +64,7 @@ abstract final class LiveConnectionPool {
   }
 
   static bool canPark(LiveConnection conn) =>
-      _enabled && !conn.dropped && conn.state.value == LiveState.live;
+      _enabled && ttl > Duration.zero && !conn.dropped && conn.state.value == LiveState.live;
 
   static void park(String computerId, LiveConnection conn, {StreamMeter? meter}) {
     evict(computerId);
@@ -396,6 +397,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     }
     if (_disposed || !mounted || _idle.active || _conn == null) return;
     setState(() => _stillWatching = true);
+    Analytics.log('live_view_idle_prompt', {'action': 'shown'});
     _answerTimer?.cancel();
     _answerTimer = Timer(KeepAwake.answerWindow, _pauseToSavePower);
   }
@@ -407,12 +409,17 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   void _keepWatching() {
     _answerTimer?.cancel();
     _idleRecheck?.cancel();
-    if (_stillWatching && !_disposed && mounted) setState(() => _stillWatching = false);
+    if (_stillWatching && !_disposed && mounted) {
+      setState(() => _stillWatching = false);
+      _conn?.presence();
+      Analytics.log('live_view_idle_prompt', {'action': 'kept_watching'});
+    }
   }
 
   void _pauseToSavePower() {
     if (_disposed || !mounted) return;
     _closeStream();
+    Analytics.log('live_view_idle_prompt', {'action': 'paused_to_save_power'});
     setState(() {
       _stillWatching = false;
       _powerPaused = true;
@@ -421,6 +428,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
 
   /// Resume after a pause to save power: reconnecting wakes the computer.
   void _resume() {
+    Analytics.log('live_view_idle_prompt', {'action': 'resumed'});
     setState(() => _powerPaused = false);
     _connect();
   }
@@ -769,8 +777,8 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         child: Row(
           children: [
             const SizedBox(width: AppSpace.xs),
-            _KeyCap(key: const Key('liveKeyEsc'), label: 'Esc', onPressed: () => _barKey('escape', 0xff1b)),
-            _KeyCap(key: const Key('liveKeyTab'), label: 'Tab', onPressed: () => _barKey('tab', 0xff09)),
+            _KeyCap(key: const Key('liveKeyEsc'), label: 'Esc', onPressed: () => _barKey('escape', 0xff1b)), // l10n-ok: key cap name, same on every keyboard
+            _KeyCap(key: const Key('liveKeyTab'), label: 'Tab', onPressed: () => _barKey('tab', 0xff09)), // l10n-ok: key cap name, same on every keyboard
             _KeyCap(key: const Key('liveKeyLeft'), icon: LucideIcons.arrowLeft, onPressed: () => _barKey('left', 0xff51)),
             _KeyCap(key: const Key('liveKeyRight'), icon: LucideIcons.arrowRight, onPressed: () => _barKey('right', 0xff53)),
             _KeyCap(
@@ -1260,7 +1268,13 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     final canvas = AppBrowserDriveGlow(
       look: glowLook,
       semanticsLabel: _botInControlName() != null ? l10n.computerInUseBy(_botInControlName()!) : null,
-      child: _canvas(context, conn: conn, state: state, hint: !immersive && !widget.embedded && AppBreakpoints.of(media.size.width) == WindowSize.compact),
+      child: _canvas(
+        context,
+        conn: conn,
+        state: state,
+        hint: !immersive && !widget.embedded && AppBreakpoints.of(media.size.width) == WindowSize.compact,
+        onDark: immersive,
+      ),
     );
     final dock = LiveControlDock(floating: immersive, compact: widget.embedded, children: _dockChildren(context, holder: holder));
     final typing = _typingField();
@@ -1277,7 +1291,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         body: FoldSplit(
           whole: const SizedBox.shrink(),
           first: ColoredBox(
-            color: Colors.black,
+            color: context.colorScheme.surfaceContainerLow,
             child: SafeArea(child: canvas),
           ),
           second: SafeArea(
@@ -1620,10 +1634,10 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
             child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.camera, size: 20), title: Text(l10n.liveSaveScreenshot)),
           ),
           if (_controlling)
-            const PopupMenuItem(
-              key: Key('liveClearBrowserData'),
+            PopupMenuItem(
+              key: const Key('liveClearBrowserData'),
               value: 'clearBrowserData',
-              child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(LucideIcons.eraser, size: 20), title: Text('Clear browser data…')),
+              child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.eraser, size: 20), title: Text(l10n.liveClearBrowserData)),
             ),
           if (canTeach)
             PopupMenuItem(
@@ -1683,7 +1697,22 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         },
         const SizedBox(width: AppSpace.xs),
         Expanded(
-          child: Text(holder, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          child: _botInControlId() != null
+              ? Shimmer(
+                  color: context.colorScheme.onSurface,
+                  band: 0.35,
+                  duration: const Duration(milliseconds: 1100),
+                  child: Text(
+                    holder,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                )
+              : Text(holder, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
         ),
         const SizedBox(width: AppSpace.sm),
         GlowButton.icon(
@@ -1780,15 +1809,21 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     ];
   }
 
-  /// The computer's screen on black, pinch to zoom; touches and keys go to the computer while you
-  /// have control.
-  Widget _canvas(BuildContext context, {required LiveConnection? conn, required LiveState state, required bool hint}) {
+  /// The computer's screen, pinch to zoom; touches and keys go to the computer while you have
+  /// control. Follows the app theme unless [onDark] is set (immersive landscape mode).
+  Widget _canvas(BuildContext context, {required LiveConnection? conn, required LiveState state, required bool hint, required bool onDark}) {
     final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    final isDarkSurface = onDark || scheme.brightness == Brightness.dark;
+    final canvasBg = onDark ? Colors.black : scheme.surfaceContainerLow;
+    final mutedText = onDark ? Colors.white70 : scheme.onSurfaceVariant;
+    final subtleText = onDark ? Colors.white54 : scheme.onSurfaceVariant;
+    final subtleIcon = onDark ? Colors.white38 : scheme.onSurfaceVariant.withValues(alpha: 0.7);
     final size = conn?.screenSize.value ?? const Size(1280, 800);
     final renderer = conn?.renderer;
     final hasLiveVideo = state == LiveState.live && renderer != null && (renderer.videoWidth > 0 || conn?.screenSize.value != null);
     final preview = _shot == null
-        ? Center(child: Text(state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive, style: const TextStyle(color: Colors.white70)))
+        ? Center(child: Text(state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive, style: TextStyle(color: mutedText)))
         : Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain);
     final video = state == LiveState.fallback || state == LiveState.reconnecting || renderer == null
         ? preview
@@ -1801,13 +1836,13 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
           );
     if (widget.asleep) {
       return ColoredBox(
-        color: Colors.black,
+        color: canvasBg,
         child: Stack(
           fit: StackFit.expand,
           children: [
             if (_shot != null)
               Opacity(
-                opacity: 0.35,
+                opacity: isDarkSurface ? 0.35 : 0.18,
                 child: Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain),
               ),
             Center(
@@ -1821,7 +1856,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                       Text(
                         l10n.liveViewWakesHelp,
                         textAlign: TextAlign.center,
-                        style: context.textTheme.bodyMedium?.copyWith(color: Colors.white70, height: 1.45),
+                        style: context.textTheme.bodyMedium?.copyWith(color: mutedText, height: 1.45),
                       ),
                       const SizedBox(height: AppSpace.md),
                       GlowButton.icon(
@@ -1847,7 +1882,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     }
     if (_powerPaused) return _PausedToSavePower(onResume: _resume);
     return ColoredBox(
-      color: Colors.black,
+      color: canvasBg,
       child: LayoutBuilder(
         builder: (context, area) {
           // Room left under the screen on a phone held upright: say it gets bigger sideways.
@@ -1962,9 +1997,9 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                       key: const Key('liveRotateHint'),
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(LucideIcons.smartphone, size: 16, color: Colors.white38),
+                        Icon(LucideIcons.smartphone, size: 16, color: subtleIcon),
                         const SizedBox(width: AppSpace.xs),
-                        Flexible(child: Text(l10n.liveRotateHint, textAlign: TextAlign.center, style: context.textTheme.bodySmall?.copyWith(color: Colors.white54))),
+                        Flexible(child: Text(l10n.liveRotateHint, textAlign: TextAlign.center, style: context.textTheme.bodySmall?.copyWith(color: subtleText))),
                       ],
                     ),
                   ),
@@ -2164,7 +2199,15 @@ class _StatusChip extends StatelessWidget {
           children: [
             _Pulse(color: dot, on: state == LiveState.live),
             const SizedBox(width: 8),
-            Text(label, style: style),
+            if (waking || (!asleep && (state == LiveState.connecting || state == LiveState.reconnecting)))
+              Shimmer(
+                color: text,
+                band: 0.35,
+                duration: const Duration(milliseconds: 1100),
+                child: Text(label, style: style?.copyWith(color: muted)),
+              )
+            else
+              Text(label, style: style),
             if (rtt != null && state == LiveState.live) ...[
               Text('  ·  ', style: style?.copyWith(color: muted)),
               Text(l10n.latencyMs(rtt!.round()), key: const Key('latency'), style: style?.copyWith(color: muted, fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()])),
@@ -2590,9 +2633,9 @@ class _VmUrlSheetState extends State<_VmUrlSheet> {
     final text = _url.text.trim();
     return FormSheet(
       icon: LucideIcons.globe,
-      title: 'Go to URL',
-      subtitle: 'Opens the address in the computer browser.',
-      submitLabel: 'Go',
+      title: l10n.liveGoToUrl,
+      subtitle: l10n.liveGoToUrlHelp,
+      submitLabel: l10n.previewGo,
       submitKey: const Key('vmUrlSubmit'),
       onSubmit: text.isNotEmpty ? () => Navigator.pop(context, text) : null,
       children: [

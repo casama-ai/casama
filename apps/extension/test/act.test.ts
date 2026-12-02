@@ -341,6 +341,27 @@ describe("sites", () => {
       "allowed",
     );
     expect(siteDecision("about:blank", policy).kind).toBe("allowed");
+
+    // Autonomous / Full access: ordinary sites open without asking, while Casama, blocked,
+    // never-list, and sensitive categories still enforce their gates.
+    const auto = { ...policy, allowed_kinds: ["banking"], autonomous: true };
+    expect(siteDecision("https://shop.example.net/", auto).kind).toBe("allowed");
+    expect(siteDecision("https://casama.ai/", auto).kind).toBe("refused");
+    expect(siteDecision("https://evil.test/", auto).kind).toBe("refused");
+    expect(
+      siteDecision("https://secret.corp/", auto, { managedBlocked: ["secret.corp"] }).kind,
+    ).toBe("refused");
+    expect(
+      siteDecision("https://private.example/", auto, { neverList: ["private.example"] }).kind,
+    ).toBe("refused");
+    expect(siteDecision("https://1password.com/", auto).kind).toBe("refused");
+    expect(siteDecision("https://www.chase.com/", auto)).toMatchObject({
+      kind: "ask",
+      kindOfSite: "banking",
+    });
+    expect(siteDecision("https://www.chase.com/", auto, { once: ["chase.com"] }).kind).toBe(
+      "allowed",
+    );
   });
 
   it("matches site patterns as the server does, and keeps Casama's domains in step with it", () => {

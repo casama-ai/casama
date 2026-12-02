@@ -85,7 +85,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  tearDown(AdminSecurity.forgetVerification);
+  tearDown(() {
+    AdminSecurity.clearSession();
+    AdminSecurity.now = DateTime.now;
+  });
 
   test('an unsigned Mac build has no screen-lock check (D-507)', () async {
     // Signed Mac builds (CASAMA_SIGNED_MAC, with the provisioning profile) keep a Secure Enclave
@@ -119,14 +122,35 @@ void main() {
     expect(find.byType(AdminAuthentication), findsNothing);
   });
 
-  testWidgets('another page over the console still locks it', (tester) async {
+  testWidgets('navigating away and returning within 5 minutes stays unlocked', (
+    tester,
+  ) async {
     await openConsole(tester);
     await unlockWithPasskey(tester);
     unawaited(router.push('/settings/fold'));
     await tester.pumpAndSettle();
-    expect(AdminSecurity.isUnlocked?.call(), isFalse);
     router.pop();
     await tester.pumpAndSettle();
+    expect(AdminSecurity.isUnlocked?.call(), isTrue);
+    expect(find.byType(AdminAuthentication), findsNothing);
+    // Leaving the app still locks it immediately.
+    for (final s in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(s);
+    }
+    await tester.pumpAndSettle();
+    for (final s in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(s);
+    }
+    await tester.pumpAndSettle();
+    expect(AdminSecurity.isUnlocked?.call(), isFalse);
     expect(find.byKey(const Key('adminPasskey')), findsOneWidget);
   });
 }

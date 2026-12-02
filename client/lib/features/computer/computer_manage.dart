@@ -12,6 +12,7 @@ import '../../core/haptics.dart';
 import '../../core/number_format.dart';
 import '../../core/providers.dart';
 import '../../core/share.dart';
+import '../../core/user_activity.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -476,7 +477,7 @@ class _ManageTabState extends ConsumerState<ManageTab> {
       ...fix,
       _UsageSection(usage: _usage!),
       _SleepTimer(
-        minutes: _c.idleSleepMinutes ?? 5,
+        minutes: _c.idleSleepMinutes ?? KeepAwake.defaultIdleSleepMinutes,
         busy: _busy == 'sleep',
         onPick: (m) async {
           final l10n = context.l10n;
@@ -1600,7 +1601,7 @@ class _SleepTimer extends StatelessWidget {
                 spacing: AppSpace.xs,
                 runSpacing: AppSpace.xs,
                 children: [
-                  for (final m in const [5, 15, 30, 60])
+                  for (final m in KeepAwake.idleSleepChoices)
                     ChoiceChip(
                       key: Key('sleep-$m'),
                       label: Text(

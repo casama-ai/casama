@@ -32,10 +32,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('sidebarMe')));
     await tester.pumpAndSettle();
-    // Model keys sits under Connections, in the right-hand column (D-176).
-    await tester.ensureVisible(find.text('Model keys').first);
+    // Model keys lives under Advanced (docs/SETTINGS-REORG-PLAN.md): Advanced opens beside the
+    // list, and Model keys opens from there, still beside it.
+    await tester.ensureVisible(find.byKey(const Key('settingsAdvanced')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Model keys').first);
+    await tester.tap(find.byKey(const Key('settingsAdvanced')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('settingsPane')), findsOneWidget);
+    final modelKeys = find.descendant(of: find.byType(AdvancedSettingsScreen), matching: find.text('Model keys'));
+    await tester.ensureVisible(modelKeys);
+    await tester.pumpAndSettle();
+    await tester.tap(modelKeys);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('settingsPane')), findsOneWidget);
     expect(find.byType(ModelKeysScreen), findsOneWidget);

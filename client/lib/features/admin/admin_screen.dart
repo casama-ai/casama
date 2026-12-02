@@ -1,20 +1,21 @@
 import 'dart:async';
 
-import 'package:casama_sdk/casama_sdk.dart' show AdminOverview;
+import 'package:casama_sdk/casama_sdk.dart' show AdminOverview, AdminSearchHit, AdminSearchHitKindEnum;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../core/haptics.dart';
+import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../../ui/page.dart';
 import '../../ui/shell_header.dart';
-import 'abuse_tab.dart';
 import 'admin_attention.dart';
 import 'admin_lock_chip.dart';
 import 'admin_nav.dart';
@@ -22,37 +23,47 @@ import 'admin_search.dart';
 import 'admin_security_gate.dart';
 import 'costs/costs_tab.dart';
 import 'domains_tab.dart';
-import 'discounts_tab.dart';
-import 'mail_tab.dart';
 import 'growth_tab.dart';
+import 'health_tab.dart';
+import 'mail_tab.dart';
 import 'overview_tab.dart';
+import 'partners_tab.dart';
 import 'pricing_tab.dart';
-import 'reports_tab.dart';
-import 'resets_tab.dart';
+import 'promotions_tab.dart';
+import 'reports_tab.dart' show SupportTicketsTab;
 import 'security_tab.dart';
+import 'selfhost_licenses_tab.dart';
 import 'services_tab.dart';
 import 'testimonials_tab.dart';
+import 'trust_safety_tab.dart';
+import 'user_detail_view.dart';
 import 'users_tab.dart';
 import 'vendors_tab.dart';
-import 'free_plans_tab.dart';
-import 'partners_tab.dart';
-import 'selfhost_licenses_tab.dart';
 import 'waitlist_tab.dart';
+import 'workspace_detail_view.dart';
 import 'workspaces_tab.dart';
 
 export 'overview_tab.dart' show adminOverviewProvider;
 
-/// Owner admin console (docs/ADMIN-CONSOLE-REDESIGN-PLAN.md). Wide windows: a grouped side list
-/// beside the open section. Phones: the overview is home, with the sections listed under it, and
-/// each section opens over it with a back arrow.
+/// Minimum width to show the unified User/Workspace detail inspector beside the list.
+const double _kInspectorPanelMinWidth = 1080;
+const double _kInspectorPanelWidth = 480;
+
+/// Owner admin console (docs/ADMIN-CONSOLE-V2-PLAN.md). Wide windows: a grouped side list
+/// beside the open section, plus an optional side inspector for User / Workspace detail.
+/// Phones: the overview is home, with the sections listed under it, and each section or detail
+/// view opens inside the console with a back arrow.
 ///
-/// Sections are state inside the console, never routes: a new route counts as leaving the page
-/// on top and locks the console (D-507).
+/// Sections and detail views are state inside the console, never GoRouter routes: a new route
+/// counts as leaving the page on top and locks the console (D-507).
 class AdminScreen extends ConsumerWidget {
-  const AdminScreen({super.key, this.tab});
+  const AdminScreen({super.key, this.tab, this.sub, this.user, this.org});
 
   /// The section to open on (`?tab=domains` from a notification), or the overview.
   final String? tab;
+  final String? sub;
+  final String? user;
+  final String? org;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -63,13 +74,18 @@ class AdminScreen extends ConsumerWidget {
         body: EmptyState(icon: LucideIcons.lock, message: context.l10n.notInstanceOwner),
       );
     }
-    return AdminSecurityGate(child: _UnlockedAdminScreen(tab: tab));
+    return AdminSecurityGate(
+      child: _UnlockedAdminScreen(tab: tab, sub: sub, user: user, org: org),
+    );
   }
 }
 
 class _UnlockedAdminScreen extends ConsumerStatefulWidget {
-  const _UnlockedAdminScreen({this.tab});
+  const _UnlockedAdminScreen({this.tab, this.sub, this.user, this.org});
   final String? tab;
+  final String? sub;
+  final String? user;
+  final String? org;
 
   @override
   ConsumerState<_UnlockedAdminScreen> createState() => _UnlockedAdminScreenState();
@@ -77,12 +93,10 @@ class _UnlockedAdminScreen extends ConsumerStatefulWidget {
 
 class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
   /// Null is home: the overview (on phones, with the section list).
-  late AdminSection? _section = _initial(widget.tab);
-
-  static AdminSection? _initial(String? tab) {
-    final s = AdminSection.fromId(tab);
-    return s == AdminSection.overview ? null : s;
-  }
+  late AdminSection? _section;
+  String? _subTab;
+  String? _inspectUserId;
+  String? _inspectOrgId;
 
   /// The console search (side list on wide windows, the home page on phones).
   final _search = TextEditingController();
@@ -91,6 +105,26 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
   /// The setting a search result opens; its AdminAnchor scrolls to it and clears this.
   final _target = ValueNotifier<String?>(null);
   Timer? _targetTimeout;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyParams(widget.tab, widget.sub, widget.user, widget.org);
+  }
+
+  void _applyParams(String? tab, String? sub, String? user, String? org) {
+    final resolved = AdminSection.resolve(tab);
+    final s = resolved?.$1;
+    _section = s == AdminSection.overview ? null : s;
+    _subTab = sub ?? resolved?.$2;
+    _inspectUserId = (user != null && user.isNotEmpty) ? user : null;
+    _inspectOrgId = (org != null && org.isNotEmpty) ? org : null;
+    if (_inspectUserId != null && _section == null) {
+      _section = AdminSection.users;
+    } else if (_inspectOrgId != null && _section == null) {
+      _section = AdminSection.workspaces;
+    }
+  }
 
   @override
   void dispose() {
@@ -104,7 +138,9 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
   @override
   void didUpdateWidget(_UnlockedAdminScreen old) {
     super.didUpdateWidget(old);
-    if (old.tab != widget.tab) _section = _initial(widget.tab);
+    if (old.tab != widget.tab || old.sub != widget.sub || old.user != widget.user || old.org != widget.org) {
+      _applyParams(widget.tab, widget.sub, widget.user, widget.org);
+    }
   }
 
   List<AdminSection> _sections(bool billingEnabled) =>
@@ -112,18 +148,55 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
 
   /// Sections that only mean something where billing is on (Casama Cloud).
   static const _billingOnly = {
-    AdminSection.resets,
+    AdminSection.promotions,
     AdminSection.partners,
-    AdminSection.freePlans,
-    AdminSection.discounts,
     AdminSection.selfhost,
   };
 
-  void _open(AdminSection section) {
+  void _open(AdminSection section, {String? subTab}) {
     final next = section == AdminSection.overview ? null : section;
-    if (next == _section) return;
     HapticsHelper.selection();
-    setState(() => _section = next);
+    setState(() {
+      _section = next;
+      _subTab = subTab;
+      // Switching to a different top-level section closes the phone-mode full detail view.
+      _inspectUserId = null;
+      _inspectOrgId = null;
+    });
+    unawaited(
+      Analytics.capture(
+        'admin_section_switched',
+        properties: {
+          'section': section.id,
+          'sub_tab': ?subTab,
+        },
+      ),
+    );
+  }
+
+  void _openUser(String userId, {String source = 'users_list'}) {
+    HapticsHelper.selection();
+    setState(() {
+      _inspectUserId = userId;
+      _inspectOrgId = null;
+    });
+    unawaited(Analytics.capture('admin_user_detail_opened', properties: {'source': source}));
+  }
+
+  void _openWorkspace(String orgId, {String source = 'workspaces_list'}) {
+    HapticsHelper.selection();
+    setState(() {
+      _inspectOrgId = orgId;
+      _inspectUserId = null;
+    });
+    unawaited(Analytics.capture('admin_workspace_detail_opened', properties: {'source': source}));
+  }
+
+  void _closeInspector() {
+    setState(() {
+      _inspectUserId = null;
+      _inspectOrgId = null;
+    });
   }
 
   /// Opens a search result: its section, then scrolls to the setting. A setting that never shows
@@ -132,34 +205,69 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     _targetTimeout?.cancel();
     _target.value = place.anchor;
     if (place.anchor != null) _targetTimeout = Timer(const Duration(seconds: 6), () => _target.value = null);
+    unawaited(
+      Analytics.capture(
+        'admin_omnibox_selected',
+        properties: {'kind': place.isSection ? 'section' : 'setting'},
+      ),
+    );
     _open(place.section);
   }
 
+  void _goToEntity(AdminSearchHit hit) {
+    unawaited(
+      Analytics.capture('admin_omnibox_selected', properties: {'kind': hit.kind.value}),
+    );
+    switch (hit.kind) {
+      case AdminSearchHitKindEnum.user:
+        _open(AdminSection.users);
+        _openUser(hit.id, source: 'search');
+      case AdminSearchHitKindEnum.workspace:
+        _open(AdminSection.workspaces);
+        _openWorkspace(hit.id, source: 'search');
+      case AdminSearchHitKindEnum.domain:
+        _open(AdminSection.domains);
+      case AdminSearchHitKindEnum.ticket:
+        _open(AdminSection.support);
+      case AdminSearchHitKindEnum.discount:
+        _open(AdminSection.promotions, subTab: 'discounts');
+      case AdminSearchHitKindEnum.license:
+        _open(AdminSection.selfhost);
+    }
+  }
+
   Future<void> _pick(List<AdminSection> sections) async {
-    final picked = await showAdminSectionPicker(context, sections: sections, current: _section ?? AdminSection.overview);
-    if (picked != null && mounted) _goTo(picked);
+    final picked = await showAdminSectionPicker(
+      context,
+      sections: sections,
+      current: _section ?? AdminSection.overview,
+    );
+    if (picked == null || !mounted) return;
+    if (picked is AdminPlace) {
+      _goTo(picked);
+    } else if (picked is AdminSearchHit) {
+      _goToEntity(picked);
+    }
   }
 
   Widget _body(AdminSection section) => switch (section) {
     AdminSection.overview => const OverviewTab(),
-    AdminSection.growth => const GrowthTab(),
+    AdminSection.growth => GrowthTab(initialSubTab: _subTab),
+    AdminSection.health => HealthTab(initialSubTab: _subTab),
     AdminSection.costs => const CostsTab(),
-    AdminSection.pricing => PricingTab(),
+    AdminSection.pricing => const PricingTab(),
     AdminSection.vendors => const VendorsTab(),
-    AdminSection.resets => const ResetsTab(),
+    AdminSection.promotions => PromotionsTab(initialSubTab: _subTab),
     AdminSection.partners => const PartnersTab(),
-    AdminSection.freePlans => const FreePlansTab(),
-    AdminSection.discounts => const DiscountsTab(),
     AdminSection.selfhost => const SelfhostLicensesTab(),
     AdminSection.users => const UsersTab(),
     AdminSection.workspaces => const WorkspacesTab(),
-    AdminSection.waitlist => AdminWaitlistTab(),
-    AdminSection.support => SupportTicketsTab(),
-    AdminSection.reports => ReportsTab(),
+    AdminSection.waitlist => const AdminWaitlistTab(),
+    AdminSection.support => const SupportTicketsTab(),
+    AdminSection.trustSafety => TrustSafetyTab(initialSubTab: _subTab),
     AdminSection.testimonials => const TestimonialsTab(),
-    AdminSection.abuse => const AbuseTab(),
     AdminSection.services => const ServicesTab(),
-    AdminSection.domains => AdminDomainsTab(),
+    AdminSection.domains => const AdminDomainsTab(),
     AdminSection.mail => const AdminMailTab(),
     AdminSection.security => const AdminSecurityTab(),
   };
@@ -179,18 +287,41 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     child: KeyedSubtree(key: ValueKey(section), child: _body(section)),
   );
 
+  Widget? _inspector({required bool isPanel}) {
+    if (_inspectUserId != null) {
+      return AdminUserDetailView(
+        key: ValueKey('inspect-user-$_inspectUserId'),
+        userId: _inspectUserId!,
+        onClose: _closeInspector,
+        isPanel: isPanel,
+      );
+    }
+    if (_inspectOrgId != null) {
+      return AdminWorkspaceDetailView(
+        key: ValueKey('inspect-org-$_inspectOrgId'),
+        orgId: _inspectOrgId!,
+        onClose: _closeInspector,
+        isPanel: isPanel,
+      );
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final billingEnabled = ref.watch(billingProvider).value?.enabled ?? false;
     final sections = _sections(billingEnabled);
-    // A link to Resets on a server without billing lands on the overview.
     final section = sections.contains(_section) ? _section : null;
-    final wide = MediaQuery.sizeOf(context).width >= AppBreakpoints.split;
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= AppBreakpoints.split;
+    final canSidePanel = width >= _kInspectorPanelMinWidth;
     final current = section ?? AdminSection.overview;
+    final hasInspector = _inspectUserId != null || _inspectOrgId != null;
 
     final Widget page;
     if (wide) {
+      final inspector = _inspector(isPanel: canSidePanel);
       page = Scaffold(
         appBar: ShellHeader(title: l10n.adminConsole, actions: const [AdminLockChip()]),
         body: Row(
@@ -199,14 +330,48 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
             AdminSideNav(
               sections: sections,
               selected: current,
-              onSelect: _open,
+              onSelect: (s) => _open(s),
               search: _search,
               searchFocus: _searchFocus,
               onFind: _goTo,
+              onFindEntity: _goToEntity,
             ),
             VerticalDivider(width: 1, thickness: 1, color: context.appColors.hairline),
-            Expanded(child: _content(current)),
+            if (inspector != null && !canSidePanel)
+              Expanded(child: inspector)
+            else ...[
+              Expanded(child: _content(current)),
+              if (inspector != null && canSidePanel)
+                Container(
+                  key: const Key('adminInspectorPanel'),
+                  width: _kInspectorPanelWidth,
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.surfaceContainerLow.withValues(
+                      alpha: context.isDark ? 0.5 : 0.6,
+                    ),
+                    border: BorderDirectional(
+                      start: BorderSide(color: context.appColors.hairline),
+                    ),
+                  ),
+                  child: inspector,
+                ),
+            ],
           ],
+        ),
+      );
+    } else if (hasInspector) {
+      page = PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _closeInspector();
+        },
+        child: Scaffold(
+          appBar: ShellHeader(
+            title: _inspectUserId != null ? l10n.adminUsers : l10n.adminWorkspaces,
+            leading: BackButton(key: const Key('adminInspectorBack'), onPressed: _closeInspector),
+            actions: const [AdminLockChip()],
+          ),
+          body: _inspector(isPanel: false)!,
         ),
       );
     } else if (section == null) {
@@ -216,13 +381,13 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
           sections: sections,
           search: _search,
           searchFocus: _searchFocus,
-          onSelect: _open,
+          onSelect: (s) => _open(s),
           onFind: _goTo,
+          onFindEntity: _goToEntity,
         ),
       );
     } else {
       page = PopScope(
-        // Back from a section goes to the console's home, not out of the console.
         canPop: false,
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) _open(AdminSection.overview);
@@ -243,12 +408,13 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     return AdminNav(
       current: current,
       onOpen: _open,
+      onOpenUser: _openUser,
+      onOpenWorkspace: _openWorkspace,
       target: _target,
       child: CallbackShortcuts(
         bindings: {
           const SingleActivator(LogicalKeyboardKey.keyK, meta: true): () => _pick(sections),
           const SingleActivator(LogicalKeyboardKey.keyK, control: true): () => _pick(sections),
-          // ⌘F / Ctrl+F: the search box, where there is one on screen.
           const SingleActivator(LogicalKeyboardKey.keyF, meta: true): () => _focusSearch(wide, section, sections),
           const SingleActivator(LogicalKeyboardKey.keyF, control: true): () => _focusSearch(wide, section, sections),
         },
@@ -257,6 +423,36 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     );
   }
 }
+
+final _adminEntitySearchProvider = FutureProvider.autoDispose.family<List<AdminSearchHit>, String>(
+  (ref, query) async {
+    final q = query.trim();
+    if (q.length < 2) return const [];
+    try {
+      return await ref.watch(backendProvider).adminSearch(q, limit: 12);
+    } catch (_) {
+      return const [];
+    }
+  },
+);
+
+IconData _entityIcon(AdminSearchHitKindEnum kind) => switch (kind) {
+  AdminSearchHitKindEnum.user => LucideIcons.user,
+  AdminSearchHitKindEnum.workspace => LucideIcons.boxes,
+  AdminSearchHitKindEnum.domain => LucideIcons.globe,
+  AdminSearchHitKindEnum.ticket => LucideIcons.lifeBuoy,
+  AdminSearchHitKindEnum.discount => LucideIcons.percent,
+  AdminSearchHitKindEnum.license => LucideIcons.keyRound,
+};
+
+String _entityKindLabel(AdminSearchHitKindEnum kind) => switch (kind) {
+  AdminSearchHitKindEnum.user => 'User',
+  AdminSearchHitKindEnum.workspace => 'Workspace',
+  AdminSearchHitKindEnum.domain => 'Domain',
+  AdminSearchHitKindEnum.ticket => 'Ticket',
+  AdminSearchHitKindEnum.discount => 'Discount',
+  AdminSearchHitKindEnum.license => 'License',
+};
 
 /// The grouped section list beside the content on wide windows.
 class AdminSideNav extends ConsumerStatefulWidget {
@@ -268,21 +464,38 @@ class AdminSideNav extends ConsumerStatefulWidget {
     required this.search,
     this.searchFocus,
     required this.onFind,
+    this.onFindEntity,
   });
   final List<AdminSection> sections;
   final AdminSection selected;
   final ValueChanged<AdminSection> onSelect;
-
-  /// Typing here swaps the groups for the sections and settings that match.
   final TextEditingController search;
   final FocusNode? searchFocus;
   final ValueChanged<AdminPlace> onFind;
+  final ValueChanged<AdminSearchHit>? onFindEntity;
 
   @override
   ConsumerState<AdminSideNav> createState() => _AdminSideNavState();
 }
 
 class _AdminSideNavState extends ConsumerState<AdminSideNav> {
+  String _debouncedQuery = '';
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String v) {
+    setState(() {});
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 220), () {
+      if (mounted) setState(() => _debouncedQuery = v.trim());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final badges = ref.watch(adminBadgesProvider);
@@ -290,6 +503,9 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
     final query = widget.search.text;
     final searching = query.trim().isNotEmpty;
     final matches = searching ? searchAdminPlaces(context, adminPlaces(context, sections), query) : const <AdminPlace>[];
+    final entities = searching && _debouncedQuery.length >= 2
+        ? (ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value ?? const <AdminSearchHit>[])
+        : const <AdminSearchHit>[];
     return SizedBox(
       width: 232,
       child: Column(
@@ -300,9 +516,13 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
             child: AdminConsoleSearchField(
               controller: widget.search,
               focusNode: widget.searchFocus,
-              onChanged: (_) => setState(() {}),
+              onChanged: _onSearchChanged,
               onSubmitted: (_) {
-                if (matches.isNotEmpty) widget.onFind(matches.first);
+                if (matches.isNotEmpty) {
+                  widget.onFind(matches.first);
+                } else if (entities.isNotEmpty) {
+                  widget.onFindEntity?.call(entities.first);
+                }
               },
             ),
           ),
@@ -310,9 +530,40 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.sm, AppSpace.xl),
               children: [
-                if (searching)
-                  AdminSearchResults(matches: matches, query: query, onOpen: widget.onFind, dense: true)
-                else
+                if (searching) ...[
+                  if (entities.isNotEmpty && widget.onFindEntity != null) ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.sm, AppSpace.xxs),
+                      child: Text(
+                        'RECORDS',
+                        style: context.textTheme.labelSmall?.copyWith(
+                          color: context.colorScheme.onSurfaceVariant,
+                          letterSpacing: 0.8,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    for (final e in entities)
+                      ListTile(
+                        key: Key('adminEntityFind-${e.kind.value}-${e.id}'),
+                        dense: true,
+                        visualDensity: VisualDensity.compact,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpace.sm),
+                        shape: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
+                        leading: Icon(_entityIcon(e.kind), size: 17),
+                        minLeadingWidth: 18,
+                        title: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(
+                          [_entityKindLabel(e.kind), if (e.subtitle != null) e.subtitle!].join(' · '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onTap: () => widget.onFindEntity!(e),
+                      ),
+                  ],
+                  if (matches.isNotEmpty || entities.isEmpty)
+                    AdminSearchResults(matches: matches, query: query, onOpen: widget.onFind, dense: true),
+                ] else
                   ..._groups(context, badges),
               ],
             ),
@@ -327,42 +578,74 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
     final selected = widget.selected;
     final onSelect = widget.onSelect;
     return [
-          for (final group in AdminGroup.values) ...[
-            if (group != AdminGroup.home)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.lg, AppSpace.sm, AppSpace.xxs),
-                child: Text(
-                  adminGroupLabel(context, group).toUpperCase(),
-                  style: context.textTheme.labelSmall?.copyWith(color: context.colorScheme.onSurfaceVariant, letterSpacing: 0.8, fontWeight: FontWeight.w600),
-                ),
+      for (final group in AdminGroup.values) ...[
+        if (group != AdminGroup.home)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.lg, AppSpace.sm, AppSpace.xxs),
+            child: Text(
+              adminGroupLabel(context, group).toUpperCase(),
+              style: context.textTheme.labelSmall?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+                letterSpacing: 0.8,
+                fontWeight: FontWeight.w600,
               ),
-            for (final s in sections.where((s) => s.group == group))
-              _SideNavItem(section: s, selected: s == selected, badge: badges[s], onTap: () => onSelect(s)),
-          ],
+            ),
+          ),
+        for (final s in sections.where((s) => s.group == group))
+          _SideNavItem(section: s, selected: s == selected, badge: badges[s], onTap: () => onSelect(s)),
+      ],
     ];
   }
 }
 
 /// A phone's console home: the search box, then the overview with the sections under it, or,
-/// while searching, the sections and settings that match.
-class _PhoneHome extends StatefulWidget {
-  const _PhoneHome({required this.sections, required this.search, required this.searchFocus, required this.onSelect, required this.onFind});
+/// while searching, the sections, settings, and entities that match.
+class _PhoneHome extends ConsumerStatefulWidget {
+  const _PhoneHome({
+    required this.sections,
+    required this.search,
+    required this.searchFocus,
+    required this.onSelect,
+    required this.onFind,
+    this.onFindEntity,
+  });
   final List<AdminSection> sections;
   final TextEditingController search;
   final FocusNode searchFocus;
   final ValueChanged<AdminSection> onSelect;
   final ValueChanged<AdminPlace> onFind;
+  final ValueChanged<AdminSearchHit>? onFindEntity;
 
   @override
-  State<_PhoneHome> createState() => _PhoneHomeState();
+  ConsumerState<_PhoneHome> createState() => _PhoneHomeState();
 }
 
-class _PhoneHomeState extends State<_PhoneHome> {
+class _PhoneHomeState extends ConsumerState<_PhoneHome> {
+  String _debouncedQuery = '';
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String v) {
+    setState(() {});
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 220), () {
+      if (mounted) setState(() => _debouncedQuery = v.trim());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final query = widget.search.text;
     final searching = query.trim().isNotEmpty;
     final matches = searching ? searchAdminPlaces(context, adminPlaces(context, widget.sections), query) : const <AdminPlace>[];
+    final entities = searching && _debouncedQuery.length >= 2
+        ? (ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value ?? const <AdminSearchHit>[])
+        : const <AdminSearchHit>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -371,9 +654,13 @@ class _PhoneHomeState extends State<_PhoneHome> {
           child: AdminConsoleSearchField(
             controller: widget.search,
             focusNode: widget.searchFocus,
-            onChanged: (_) => setState(() {}),
+            onChanged: _onSearchChanged,
             onSubmitted: (_) {
-              if (matches.isNotEmpty) widget.onFind(matches.first);
+              if (matches.isNotEmpty) {
+                widget.onFind(matches.first);
+              } else if (entities.isNotEmpty) {
+                widget.onFindEntity?.call(entities.first);
+              }
             },
           ),
         ),
@@ -381,8 +668,32 @@ class _PhoneHomeState extends State<_PhoneHome> {
           child: searching
               ? ListView(
                   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: EdgeInsets.fromLTRB(AppSpace.gutter, AppSpace.xs, AppSpace.gutter, AppSpace.xxl + MediaQuery.paddingOf(context).bottom),
-                  children: [AdminSearchResults(matches: matches, query: query, onOpen: widget.onFind)],
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpace.gutter,
+                    AppSpace.xs,
+                    AppSpace.gutter,
+                    AppSpace.xxl + MediaQuery.paddingOf(context).bottom,
+                  ),
+                  children: [
+                    if (entities.isNotEmpty && widget.onFindEntity != null) ...[
+                      const SectionHeader(title: 'Records'),
+                      GroupedCard(
+                        children: [
+                          for (final e in entities)
+                            GroupedTile(
+                              key: Key('adminEntityFind-${e.kind.value}-${e.id}'),
+                              icon: _entityIcon(e.kind),
+                              title: e.title,
+                              subtitle: [_entityKindLabel(e.kind), if (e.subtitle != null) e.subtitle!].join(' · '),
+                              onTap: () => widget.onFindEntity!(e),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpace.md),
+                    ],
+                    if (matches.isNotEmpty || entities.isEmpty)
+                      AdminSearchResults(matches: matches, query: query, onOpen: widget.onFind),
+                  ],
                 )
               : OverviewTab(sectionList: AdminSectionLinks(sections: widget.sections, onSelect: widget.onSelect)),
         ),
@@ -451,68 +762,72 @@ class AdminSectionLinks extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The home group's own sections (Growth) come first, without a heading; the overview is
-        // the page this list sits on.
         for (final group in AdminGroup.values)
           if (sections.any((s) => s.group == group && s != AdminSection.overview)) ...[
-          if (group == AdminGroup.home)
-            const SizedBox(height: AppSpace.md)
-          else
-            SectionHeader(title: adminGroupLabel(context, group)),
-          GroupedCard(
-            children: [
-              for (final s in sections.where((s) => s.group == group && s != AdminSection.overview))
-                GroupedTile(
-                  key: Key('adminNav-${s.id}'),
-                  icon: s.icon,
-                  title: s.label(context),
-                  subtitle: s.description(context),
-                  trailing: badges[s] == null
-                      ? null
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            AdminBadgeDot(badges[s]!),
-                            Icon(LucideIcons.chevronRight, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)),
-                          ],
-                        ),
-                  onTap: () => onSelect(s),
-                ),
-            ],
-          ),
-        ],
+            if (group == AdminGroup.home)
+              const SizedBox(height: AppSpace.md)
+            else
+              SectionHeader(title: adminGroupLabel(context, group)),
+            GroupedCard(
+              children: [
+                for (final s in sections.where((s) => s.group == group && s != AdminSection.overview))
+                  GroupedTile(
+                    key: Key('adminNav-${s.id}'),
+                    icon: s.icon,
+                    title: s.label(context),
+                    subtitle: s.description(context),
+                    trailing: badges[s] == null
+                        ? null
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AdminBadgeDot(badges[s]!),
+                              Icon(LucideIcons.chevronRight, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                            ],
+                          ),
+                    onTap: () => onSelect(s),
+                  ),
+              ],
+            ),
+          ],
       ],
     );
   }
 }
 
-/// "Go to": type to find a section or a setting, Enter opens the first match. ⌘K / Ctrl+K, or the
-/// title on a phone.
-Future<AdminPlace?> showAdminSectionPicker(
+/// "Go to": type to find a section, setting, or live record (user/workspace/domain/ticket/license).
+/// ⌘K / Ctrl+K, or the title on a phone. Returns [AdminPlace] or [AdminSearchHit].
+Future<Object?> showAdminSectionPicker(
   BuildContext context, {
   required List<AdminSection> sections,
   required AdminSection current,
 }) {
-  return showDialog<AdminPlace>(
+  return showDialog<Object>(
     context: context,
     builder: (c) => _SectionPicker(sections: sections, current: current),
   );
 }
 
-class _SectionPicker extends StatefulWidget {
+class _SectionPicker extends ConsumerStatefulWidget {
   const _SectionPicker({required this.sections, required this.current});
   final List<AdminSection> sections;
   final AdminSection current;
 
   @override
-  State<_SectionPicker> createState() => _SectionPickerState();
+  ConsumerState<_SectionPicker> createState() => _SectionPickerState();
 }
 
-class _SectionPickerState extends State<_SectionPicker> {
+class _SectionPickerState extends ConsumerState<_SectionPicker> {
   String _query = '';
+  String _debounced = '';
+  Timer? _debounce;
 
-  // Empty: the sections. Typing: sections and settings, names that start with it first ("mai" is
-  // Mail before Domains).
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
   List<AdminPlace> _matches(BuildContext context) {
     final places = adminPlaces(context, widget.sections);
     if (_query.trim().isEmpty) return [for (final p in places) if (p.isSection) p];
@@ -522,10 +837,13 @@ class _SectionPickerState extends State<_SectionPicker> {
   @override
   Widget build(BuildContext context) {
     final matches = _matches(context);
+    final entities = _debounced.length >= 2
+        ? (ref.watch(_adminEntitySearchProvider(_debounced)).value ?? const <AdminSearchHit>[])
+        : const <AdminSearchHit>[];
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.xxl),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 440, maxHeight: 560),
+        constraints: const BoxConstraints(maxWidth: 460, maxHeight: 580),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -539,9 +857,19 @@ class _SectionPickerState extends State<_SectionPicker> {
                   hintText: context.l10n.adminGoToSection,
                   prefixIcon: const Icon(LucideIcons.search, size: 18),
                 ),
-                onChanged: (v) => setState(() => _query = v),
+                onChanged: (v) {
+                  setState(() => _query = v);
+                  _debounce?.cancel();
+                  _debounce = Timer(const Duration(milliseconds: 220), () {
+                    if (mounted) setState(() => _debounced = v.trim());
+                  });
+                },
                 onSubmitted: (_) {
-                  if (matches.isNotEmpty) Navigator.pop(context, matches.first);
+                  if (matches.isNotEmpty) {
+                    Navigator.pop(context, matches.first);
+                  } else if (entities.isNotEmpty) {
+                    Navigator.pop(context, entities.first);
+                  }
                 },
               ),
             ),
@@ -550,6 +878,18 @@ class _SectionPickerState extends State<_SectionPicker> {
                 shrinkWrap: true,
                 padding: const EdgeInsets.only(bottom: AppSpace.sm),
                 children: [
+                  for (final e in entities)
+                    ListTile(
+                      key: Key('adminPickEntity-${e.kind.value}-${e.id}'),
+                      leading: Icon(_entityIcon(e.kind), size: 20),
+                      title: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(
+                        [_entityKindLabel(e.kind), if (e.subtitle != null) e.subtitle!].join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      onTap: () => Navigator.pop(context, e),
+                    ),
                   for (final p in matches)
                     ListTile(
                       key: Key('adminPick-${p.id}'),
@@ -559,7 +899,7 @@ class _SectionPickerState extends State<_SectionPicker> {
                       selected: p.isSection && p.section == widget.current,
                       onTap: () => Navigator.pop(context, p),
                     ),
-                  if (matches.isEmpty)
+                  if (matches.isEmpty && entities.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(AppSpace.lg),
                       child: Text(context.l10n.adminNoSectionMatch, textAlign: TextAlign.center),

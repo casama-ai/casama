@@ -13,10 +13,13 @@ import '../../../ui/form_sheet.dart';
 import '../../../ui/page.dart';
 import '../admin_nav.dart';
 import '../ui/admin_ui.dart';
+import '../vendors_tab.dart';
 import 'cost_chart.dart';
 import 'cost_colors.dart';
 import 'cost_controls.dart';
+import 'cost_currency.dart';
 import 'cost_detail.dart';
+import 'cost_fixed_view.dart';
 import 'cost_format.dart';
 import 'cost_skeleton.dart';
 import 'cost_table.dart';
@@ -45,11 +48,34 @@ class _CostsTabState extends ConsumerState<CostsTab> {
   void _refresh() {
     refreshCosts(ref);
     ref.invalidate(adminCostKeysProvider);
+    ref.invalidate(adminVendorsProvider);
+    if (ref.read(costCurrencyProvider) == CostCurrency.php) {
+      ref.invalidate(costPhpRateProvider);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final section = ref.watch(costSectionProvider);
+    // Rebuild the entire Costs tree whenever the display currency or live FX rate updates.
+    ref.watch(costMoneyProvider);
+
+    if (section == CostSection.fixed) {
+      return LayoutBuilder(
+        builder: (context, box) {
+          final wide = box.maxWidth >= 720;
+          final side = pageSide(box.maxWidth, maxWidth: kWidePageMaxWidth);
+          return FixedCostsView(
+            wide: wide,
+            across: box.maxWidth >= 540 ? 4 : 2,
+            side: side,
+            onRefresh: _refresh,
+          );
+        },
+      );
+    }
+
     final view = ref.watch(costViewProvider);
     final query = view.query;
     final async = ref.watch(adminCostsProvider(query));
@@ -265,6 +291,7 @@ class _CostsBody extends ConsumerWidget {
       child: child,
     );
 
+    final money = ref.watch(costMoneyProvider);
     final paid = ref.watch(costBasisProvider) == CostBasis.paid;
     final emptyText = view.filters.isNotEmpty
         ? (paid ? l10n.costEmptyPaidFiltered : l10n.costEmptyFiltered)
@@ -344,6 +371,25 @@ class _CostsBody extends ConsumerWidget {
                       CostOptionsButton(from: costs.from, to: costs.to),
                     ],
                   ),
+          ),
+          const SizedBox(height: AppSpace.xs),
+          pad(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpace.sm,
+              runSpacing: AppSpace.xs,
+              children: [
+                SizedBox(
+                  width: wide ? 260 : double.infinity,
+                  child: const CostSectionControl(),
+                ),
+                SizedBox(
+                  width: wide ? 132 : double.infinity,
+                  child: const CostCurrencyControl(),
+                ),
+              ],
+            ),
           ),
           // Always there, so the page doesn't shift when a load starts or ends.
           pad(
@@ -446,9 +492,7 @@ class _CostsBody extends ConsumerWidget {
                     width: 76,
                     child: Text(l10n.costFilters, style: label),
                   ),
-                  const Expanded(flex: 3, child: CostFilterChips()),
-                  const SizedBox(width: AppSpace.sm),
-                  const Flexible(flex: 2, child: CostFixedSwitch()),
+                  const Expanded(child: CostFilterChips()),
                   const SizedBox(width: AppSpace.sm),
                   CostExportButton(
                     query: view.query,
@@ -518,23 +562,17 @@ class _CostsBody extends ConsumerWidget {
                 child: FormNote(l10n.costAppsNote),
               ),
             ),
-          if (!costs.includeFixed && t.fixedUsd > 0)
+          if (t.ownUsd > 0)
             pad(
               Padding(
-                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                padding: EdgeInsets.only(bottom: money.isPhp ? AppSpace.xs : 0),
                 child: FormNote(
-                  l10n.costFixedLeftOut(costUsd(t.fixedUsd, locale)),
-                  icon: LucideIcons.receipt,
+                  l10n.costOwnKeys(money.format(t.ownUsd, locale)),
+                  icon: LucideIcons.keyRound,
                 ),
               ),
             ),
-          if (t.ownUsd > 0)
-            pad(
-              FormNote(
-                l10n.costOwnKeys(costUsd(t.ownUsd, locale)),
-                icon: LucideIcons.keyRound,
-              ),
-            ),
+          if (money.isPhp) pad(const CostFxRateNote()),
         ],
       ),
     );

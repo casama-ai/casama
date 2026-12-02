@@ -43,6 +43,7 @@ import '../groups/empty_group.dart';
 import 'delete_chat.dart';
 import '../groups/group_chats.dart';
 import '../integrations/integrations_screen.dart' show HubApp, hubAppsProvider;
+import '../library/library_links.dart' show PublishedPageCard;
 import '../island/run_tracker.dart';
 import '../billing/out_of_credits.dart';
 import '../billing/paywall.dart';
@@ -87,6 +88,7 @@ import 'widgets/screen_held_actions.dart';
 import 'widgets/reactions.dart';
 import 'widgets/shared_files.dart';
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../../core/snap_plugs.dart';
 import 'widgets/intro_video.dart';
 import '../permissions/permissions_card.dart';
@@ -444,7 +446,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _pickedSkills = <String>[];
   var _dragging = false;
 
-  static const _maxFileBytes = 25 * 1024 * 1024;
+  static int get _maxFileBytes => ClientTuning.maxFileBytes;
 
   /// File links found in each reply (by entry: a changed reply is a new entry).
   final _sharedFiles = Expando<List<AttachmentRef>>();
@@ -773,9 +775,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
   }
 
+  Timer? _convoRefreshTimer;
+
+  /// Coalesces conversation-list invalidations onto the next turn so simultaneous changes to
+  /// `botProvider`, `runTrackerProvider`, and `chatControllerProvider` never rebuild
+  /// `conversationsProvider(botId)` twice in the same Riverpod flush.
+  void _scheduleConversationsRefresh() {
+    if (_convoRefreshTimer?.isActive ?? false) return;
+    _convoRefreshTimer = Timer(Duration.zero, () {
+      if (!mounted) return;
+      ref.invalidate(conversationsProvider(widget.botId));
+    });
+  }
+
   @override
   void dispose() {
     _goneTimer?.cancel();
+    _convoRefreshTimer?.cancel();
     serverReachability.removeListener(_serverBack);
     DroppedFiles.release(_droppedFromApp);
     _chatFocus.close(_focusedConversation);
@@ -1516,7 +1532,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     // A topic that finishes, or starts needing the person, while another one is on screen: its
     // chip follows (D-413). The chips used to keep "working" until this chat itself changed.
     ref.listen(botProvider(widget.botId).select((b) => b?.status), (prev, next) {
-      if (prev != next) ref.invalidate(conversationsProvider(widget.botId));
+      if (prev != next) _scheduleConversationsRefresh();
     });
     ref.listen(
       runTrackerProvider.select(
@@ -1526,13 +1542,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ].join(','),
       ),
       (prev, next) {
-        if (prev != next) ref.invalidate(conversationsProvider(widget.botId));
+        if (prev != next) _scheduleConversationsRefresh();
       },
     );
     ref.listen(chatControllerProvider(widget.botId), (prev, next) {
       // General and topics (D-253): the chips and statuses follow what happens here.
       if (prev?.conversationId != next.conversationId || (prev?.running ?? false) != next.running) {
-        ref.invalidate(conversationsProvider(widget.botId));
+        _scheduleConversationsRefresh();
       }
       final opened = (prev?.loading ?? false) && !next.loading;
       _followIfAtBottom(
@@ -2088,18 +2104,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     };
 
     // A bot that publishes the same page several times in one turn (fix, check, fix again) gets
-    // one Show in Library button, after its last publish, not one after each.
+    // one direct preview card after its last publish, unless the turn's reply already carries a
+    // page card of its own (no duplicate card and no "Show in Library" detour).
     final lastPublish = <String>{};
     String? pending;
+    var turnHasPageCard = false;
     for (final e in entries) {
       if (e is MessageEntry && e.role == 'user') {
-        if (pending != null) lastPublish.add(pending);
+        if (pending != null && !turnHasPageCard) lastPublish.add(pending);
         pending = null;
+        turnHasPageCard = false;
+      } else if (e is MessageEntry && e.role == 'assistant' && e.attachments.any((a) => a.isPage)) {
+        turnHasPageCard = true;
       } else if (e is ToolEntry && e.tool == 'pages.publish' && e.status == ToolStatus.done) {
         pending = e.callId;
       }
     }
-    if (pending != null) lastPublish.add(pending);
+    if (pending != null && !turnHasPageCard) lastPublish.add(pending);
 
     // Older messages exist (Fix 10): scrolling here loads them; the button is the same thing by hand.
     if (chat.hasEarlier) {
@@ -2296,7 +2317,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           if (showSteps) {
             rows.add(_Row(ValueKey('tools-${e.callId}'), rows.last.header ? 0 : AppSpace.sm, () => ToolGroupCard(steps: group), inputs: _Same(group)));
           }
-          // A published page is in the Library (D-274); the reply's page card opens it in the browser.
+          // Direct 1-tap preview card for a published page before the final reply attaches its own
+          // PageCard (long-press / right-click still offers Show in Library).
           if (published) {
             rows.add(
               _Row(
@@ -2304,13 +2326,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 AppSpace.xs,
                 () => Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton.icon(
+                  child: PublishedPageCard(
                     key: Key('openPages-${e.callId}'),
-                    icon: const Icon(LucideIcons.library, size: 16),
-                    label: Text(context.l10n.showInLibrary),
-                    onPressed: () => context.pushOnce('/library?kind=page&bot=${e.botId ?? widget.botId}'),
+                    botId: e.botId ?? widget.botId,
+                    steps: group,
                   ),
                 ),
+                inputs: _Same(group),
               ),
             );
           }
@@ -2469,13 +2491,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           if (n.kind == NoticeKind.memory && prev is NoticeEntry && prev.kind == NoticeKind.memory) continue;
           // A routine's run starts a new stretch of the chat, often hours after the last message.
           if (n.kind == NoticeKind.routine) timeBreak(n.at?.toLocal(), 'notice-$i');
+          // A computer notice is about the computer it names: a bot may work on two (its own and
+          // the person's, computer places), and Restart and the wording belong to that one.
+          final about = n.kind == NoticeKind.computer && n.refId != null
+              ? ((ref.read(computersProvider).value ?? const <Computer>[]).where((c) => c.id == n.refId).firstOrNull ?? computer)
+              : computer;
+          // Don't flash a stale "Computer error" pill once that computer is already booting or up.
+          if (n.kind == NoticeKind.computer &&
+              n.text == 'error' &&
+              about != null &&
+              const {
+                ComputerState.running,
+                ComputerState.idle,
+                ComputerState.starting,
+              }.contains(about.state)) {
+            continue;
+          }
           rows.add(
             _Row(ValueKey('notice-$i'), AppSpace.sm, () {
-              // A computer notice is about the computer it names: a bot may work on two (its own
-              // and the person's, computer places), and Restart and the wording belong to that one.
-              final about = n.kind == NoticeKind.computer && n.refId != null
-                  ? ((ref.read(computersProvider).value ?? const <Computer>[]).where((c) => c.id == n.refId).firstOrNull ?? computer)
-                  : computer;
               final line = NoticeLine(
                 plain: !showSteps,
                 entry: n,

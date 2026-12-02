@@ -9,6 +9,10 @@ part of 'admin_org_list.dart';
 abstract class _$AdminOrgListCWProxy {
   AdminOrgList items(List<AdminOrg> items);
 
+  AdminOrgList total(int? total);
+
+  AdminOrgList hasMore(bool? hasMore);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgList(...).copyWith.fieldName(value)`.
@@ -17,7 +21,7 @@ abstract class _$AdminOrgListCWProxy {
   /// ```dart
   /// AdminOrgList(...).copyWith(id: 12, name: "My name")
   /// ```
-  AdminOrgList call({List<AdminOrg> items});
+  AdminOrgList call({List<AdminOrg> items, int? total, bool? hasMore});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -30,6 +34,12 @@ class _$AdminOrgListCWProxyImpl implements _$AdminOrgListCWProxy {
   @override
   AdminOrgList items(List<AdminOrg> items) => call(items: items);
 
+  @override
+  AdminOrgList total(int? total) => call(total: total);
+
+  @override
+  AdminOrgList hasMore(bool? hasMore) => call(hasMore: hasMore);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgList(...).copyWith.fieldName(value)`.
@@ -39,12 +49,24 @@ class _$AdminOrgListCWProxyImpl implements _$AdminOrgListCWProxy {
   /// AdminOrgList(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  AdminOrgList call({Object? items = const $CopyWithPlaceholder()}) {
+  AdminOrgList call({
+    Object? items = const $CopyWithPlaceholder(),
+    Object? total = const $CopyWithPlaceholder(),
+    Object? hasMore = const $CopyWithPlaceholder(),
+  }) {
     return AdminOrgList(
       items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminOrg>,
+      total: total == const $CopyWithPlaceholder()
+          ? _value.total
+          // ignore: cast_nullable_to_non_nullable
+          : total as int?,
+      hasMore: hasMore == const $CopyWithPlaceholder()
+          ? _value.hasMore
+          // ignore: cast_nullable_to_non_nullable
+          : hasMore as bool?,
     );
   }
 }
@@ -70,9 +92,15 @@ AdminOrgList _$AdminOrgListFromJson(Map<String, dynamic> json) =>
               .map((e) => AdminOrg.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
+        hasMore: $checkedConvert('has_more', (v) => v as bool?),
       );
       return val;
-    });
+    }, fieldKeyMap: const {'hasMore': 'has_more'});
 
 Map<String, dynamic> _$AdminOrgListToJson(AdminOrgList instance) =>
-    <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': ?instance.total,
+      'has_more': ?instance.hasMore,
+    };

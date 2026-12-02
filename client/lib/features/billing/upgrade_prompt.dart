@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../../core/billing.dart';
 import '../../core/providers.dart';
 import '../../core/router.dart';
@@ -113,7 +114,7 @@ class PayFeedbackTracker {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_askedKey) == true) return false;
     final days = prefs.getStringList(_daysKey) ?? const <String>[];
-    return days.length >= 2;
+    return days.length >= ClientTuning.payFeedbackMinDays;
   }
 
   static Future<void> markAsked() async {

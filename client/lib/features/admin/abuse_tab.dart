@@ -105,39 +105,66 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
     final l10n = context.l10n;
     final clusters =
         ref.watch(_abuseClustersProvider).value ?? const <AbuseCluster>[];
-    final clusterRows = [
-      for (final cluster in clusters)
-        ListTile(
-          title: Text(cluster.label ?? cluster.signalKind.replaceAll('_', ' ')),
-          subtitle: Text(
-            '${cluster.accountCount} accounts · ${cluster.status.name}',
-          ),
-          trailing: PopupMenuButton<AbuseClusterActionRequestActionEnum>(
-            onSelected: (action) => _act(cluster, action),
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: AbuseClusterActionRequestActionEnum.allow,
-                child: Text('Allow'),
-              ),
-              PopupMenuItem(
-                value: AbuseClusterActionRequestActionEnum.holdFree,
-                child: Text('Hold free credits'),
-              ),
-              PopupMenuItem(
-                value: AbuseClusterActionRequestActionEnum.suspend,
-                child: Text('Suspend free workspaces'),
-              ),
-            ],
-          ),
-        ),
-    ];
+    final clusterSection = clusters.isEmpty
+        ? const <Widget>[]
+        : <Widget>[
+            SectionHeader(title: 'Multi-account clusters', count: '${clusters.length}'),
+            GroupedCard(
+              key: const Key('adminAbuseClusters'),
+              children: [
+                for (final cluster in clusters)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, AppSpace.xs, 10),
+                    child: Row(
+                      children: [
+                        Icon(LucideIcons.users, size: 18, color: adminToneColor(context, AdminTone.warning)),
+                        const SizedBox(width: AppSpace.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                cluster.label ?? cluster.signalKind.replaceAll('_', ' '),
+                                style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                              Text(
+                                '${cluster.accountCount} accounts · ${cluster.status.name}',
+                                style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                        PopupMenuButton<AbuseClusterActionRequestActionEnum>(
+                          onSelected: (action) => _act(cluster, action),
+                          itemBuilder: (context) => const [
+                            PopupMenuItem(
+                              value: AbuseClusterActionRequestActionEnum.allow,
+                              child: Text('Allow'),
+                            ),
+                            PopupMenuItem(
+                              value: AbuseClusterActionRequestActionEnum.holdFree,
+                              child: Text('Hold free credits'),
+                            ),
+                            PopupMenuItem(
+                              value: AbuseClusterActionRequestActionEnum.suspend,
+                              child: Text('Suspend free workspaces'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpace.md),
+          ];
     return AsyncView<List<AbuseEvent>>(
       value: ref.watch(_adminAbuseProvider),
       onRetry: () => ref.invalidate(_adminAbuseProvider),
       loading: const AdminPeopleSkeleton(stats: 0),
       data: (items) {
         final header = AdminSectionHeader(
-          section: AdminSection.abuse,
+          section: AdminSection.trustSafety,
           onRefresh: _refresh,
         );
         if (items.isEmpty) {
@@ -145,7 +172,7 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
             onRefresh: _refresh,
             children: [
               header,
-              ...clusterRows,
+              ...clusterSection,
               AdminEmptyCard(
                 icon: LucideIcons.shieldCheck,
                 message: l10n.adminNoAbuse,
@@ -169,7 +196,7 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
           onRefresh: _refresh,
           children: [
             header,
-            ...clusterRows,
+            ...clusterSection,
             AdminListToolbar(
               filters: AdminFilterChips<_AbuseFilter>(
                 values: _AbuseFilter.values,

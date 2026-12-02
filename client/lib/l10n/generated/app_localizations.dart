@@ -7174,6 +7174,42 @@ abstract class AppLocalizations {
   /// **'Your workspace has {plan} free until {date}. Open Casama on any device to use it.'**
   String redeemCodeDoneBody(String plan, String date);
 
+  /// No description provided for @redeemCodeAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Casama apps'**
+  String get redeemCodeAppsTitle;
+
+  /// No description provided for @redeemCodeAppsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your {plan} plan is already there.'**
+  String redeemCodeAppsBody(String plan);
+
+  /// No description provided for @redeemCodeDownloadApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the apps'**
+  String get redeemCodeDownloadApps;
+
+  /// No description provided for @redeemCodeStartWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on the web'**
+  String get redeemCodeStartWeb;
+
+  /// No description provided for @redeemCodeStartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chatting'**
+  String get redeemCodeStartNow;
+
+  /// No description provided for @redeemCodeOtherDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Casama on other devices'**
+  String get redeemCodeOtherDevices;
+
   /// No description provided for @redeemCodeOpenBilling.
   ///
   /// In en, this message translates to:
@@ -11643,6 +11679,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top shell programs: {list}'**
   String adminCapacityShellPrograms(String list);
+
+  /// No description provided for @adminSpeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat speed'**
+  String get adminSpeedTitle;
+
+  /// No description provided for @adminSpeedFirstToken.
+  ///
+  /// In en, this message translates to:
+  /// **'First token: {p50} p50 / {p90} p90'**
+  String adminSpeedFirstToken(String p50, String p90);
+
+  /// No description provided for @adminSpeedLastHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last hour, 1 call} other{Last hour, {count} calls}}'**
+  String adminSpeedLastHour(int count);
+
+  /// No description provided for @adminSpeedModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model step: {p50} p50 / {p90} p90'**
+  String adminSpeedModel(String p50, String p90);
+
+  /// No description provided for @adminSpeedCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt cache: {percent}% of prompt tokens'**
+  String adminSpeedCache(int percent);
+
+  /// No description provided for @adminSpeedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{24 hours: first token {p50} p50 / {p90} p90, 1 call} other{24 hours: first token {p50} p50 / {p90} p90, {count} calls}}'**
+  String adminSpeedDay(String p50, String p90, int count);
+
+  /// No description provided for @adminSpeedSlowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow above {limit}'**
+  String adminSpeedSlowAt(String limit);
+
+  /// No description provided for @adminSpeedNoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No chat calls on the server\'s model key in the last hour.'**
+  String get adminSpeedNoCalls;
+
+  /// No description provided for @adminSpeedHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts'**
+  String get adminSpeedHosts;
+
+  /// No description provided for @adminSpeedHost.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour} last hour ({hourCalls}) · {day} 24 hours ({dayCalls})'**
+  String adminSpeedHost(String hour, int hourCalls, String day, int dayCalls);
+
+  /// No description provided for @adminSpeedSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped as slow'**
+  String get adminSpeedSkipped;
+
+  /// No description provided for @adminSpeedSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {p50} p50 over {count} calls, back at {until}'**
+  String adminSpeedSkip(String provider, String p50, int count, String until);
+
+  /// No description provided for @adminSpeedSkipDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {p50} p50 over {count} calls, out until midnight UTC (third time today)'**
+  String adminSpeedSkipDay(String provider, String p50, int count);
 
   /// No description provided for @adminNoAbuse.
   ///
@@ -18975,6 +19089,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get replyUsageTime;
+
+  /// No description provided for @replyUsageSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get replyUsageSpeed;
+
+  /// Output generation speed on a reply's usage line and breakdown, e.g. '48 tok/s'.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} tok/s'**
+  String replyUsageTps(String rate);
 
   /// No description provided for @replyUsageTokensLabel.
   ///
@@ -47923,6 +48049,95 @@ abstract class AppLocalizations {
   /// **'Open Casama to carry on.'**
   String get notifBrowserCarryOn;
 
+  /// Admin → Server capacity: heading of a cloud computer provider's card. {name} is the provider, e.g. InstaBox.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} computers'**
+  String adminProviderTitle(String name);
+
+  /// Provider card: its plan and how many computers run there now.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} plan · {running} running'**
+  String adminProviderPlan(String tier, int running);
+
+  /// Provider card: computer starts used this hour against the plan's limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts this hour: {used} of {max}'**
+  String adminProviderStartsHour(int used, int max);
+
+  /// Provider card: computer starts used today against the plan's limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts today: {used} of {max}'**
+  String adminProviderStartsDay(int used, int max);
+
+  /// Provider card: machines kept (running or stopped) against the plan's limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines: {used} of {max}'**
+  String adminProviderMachines(int used, int max);
+
+  /// Provider card: credit left and spend this billing period. Both are dollar amounts like $12.40.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit left: {credit} · spent {cost} this period'**
+  String adminProviderCredit(String credit, String cost);
+
+  /// Provider card: starts past the included ones are paid for instead of refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra starts are paid for, not refused'**
+  String get adminProviderExtraStarts;
+
+  /// Provider card: computer starts the provider refused (they start on our own server instead).
+  ///
+  /// In en, this message translates to:
+  /// **'Refused starts: {day} today, {week} this week'**
+  String adminProviderRefusals(int day, int week);
+
+  /// Provider card: one row of refused starts. {reason} is a code like starts_per_hour, {result} is what the fallback did (ready, failed, skipped).
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}: {count} ({result})'**
+  String adminProviderRefusalRow(String reason, String result, int count);
+
+  /// Provider card: how long computers took to start over 7 days. {typical} and {slow} are durations like 4.2s.
+  ///
+  /// In en, this message translates to:
+  /// **'{provider} starts: {typical} typical, {slow} slow ({count})'**
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  );
+
+  /// Provider card alarm title: the provider is at this percent of its fullest limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} at {level}% of its limits'**
+  String adminProviderAlarm(String name, int level);
+
+  /// Provider card alarm title: the provider is refusing computer starts.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is refusing computer starts'**
+  String adminProviderAlarmFull(String name);
+
+  /// Provider card: no usage sample yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sample yet. The first comes within 5 minutes of a computer starting there.'**
+  String get adminProviderNoData;
+
+  /// Button: snooze the provider alarm's repeat pushes for 2 hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 2 hours'**
+  String get adminProviderSnoozeTwoHours;
+
   /// Watch button (tiny screen, max 12 chars). Turn on a suggested routine.
   ///
   /// In en, this message translates to:
@@ -49548,6 +49763,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Interactive'**
   String get liveStatusInteractive;
+
+  /// Browser quick menu and settings: switch asking sites for their mobile version (desktop apps).
+  ///
+  /// In en, this message translates to:
+  /// **'Request Mobile Site'**
+  String get appBrowserRequestMobileSite;
+
+  /// Browser quick menu, dock and settings: switch asking sites for their desktop version.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Desktop Site'**
+  String get appBrowserRequestDesktopSite;
+
+  /// Under the browser's site-mode switch: the choice is saved for this site.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered for {host}'**
+  String appBrowserRememberedFor(String host);
+
+  /// Browser quick menu: row with zoom out / zoom in buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Page Zoom'**
+  String get appBrowserPageZoom;
+
+  /// Browser quick menu item that opens the find-in-page bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Find in Page'**
+  String get appBrowserFindInPageItem;
+
+  /// Hint in the find-in-page field and tooltip on the dock's find button.
+  ///
+  /// In en, this message translates to:
+  /// **'Find in page'**
+  String get appBrowserFindInPage;
+
+  /// Browser quick menu item: copies the page address.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Link'**
+  String get appBrowserCopyLink;
+
+  /// Toast after copying the page address from the browser menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get appBrowserLinkCopied;
+
+  /// Browser quick menu item: opens the system share sheet for the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Page'**
+  String get appBrowserSharePage;
+
+  /// Browser quick menu item: opens the page in the device's own browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in System Browser'**
+  String get appBrowserOpenInSystemBrowser;
+
+  /// Browser quick menu item that opens the clear-data sheet for the current site.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Data for {host}…'**
+  String appBrowserClearDataFor(String host);
+
+  /// Title of the clear-data sheet when opened for one site.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Data for {host}'**
+  String appBrowserClearDataForTitle(String host);
+
+  /// Browser quick menu item that opens the browser settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser Settings'**
+  String get appBrowserSettingsItem;
+
+  /// Title of the clear-data sheet when opened for all sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Browser Data'**
+  String get appBrowserClearBrowserData;
+
+  /// Clear-data sheet row: removes the browser cache only.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cache'**
+  String get appBrowserClearCache;
+
+  /// Help under Clear Cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixes stale pages while keeping you signed in'**
+  String get appBrowserClearCacheHelp;
+
+  /// Clear-data sheet row: removes cookies and saved sign-ins.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cookies & Sign-ins'**
+  String get appBrowserClearCookies;
+
+  /// Help under Clear Cookies & Sign-ins.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs you out of sites'**
+  String get appBrowserClearCookiesHelp;
+
+  /// Clear-data sheet row: removes site storage data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Site Storage'**
+  String get appBrowserClearStorage;
+
+  /// Help under Clear Site Storage (technical web storage kinds).
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage, IndexedDB, and service workers'**
+  String get appBrowserClearStorageHelp;
+
+  /// Clear-data sheet row: removes cache, cookies and storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Everything'**
+  String get appBrowserClearEverything;
+
+  /// Help under Clear Everything; {site} is a host name or the words for all sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache, cookies, and storage for {site}'**
+  String appBrowserClearEverythingHelp(String site);
+
+  /// Tooltip on the browser's three-dot menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser options'**
+  String get appBrowserOptions;
+
+  /// Banner in the browser when a site tried to open another app; {scheme} is the link scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked opening external app ({scheme}://)'**
+  String appBrowserExternalBlocked(String scheme);
+
+  /// Button on the blocked-external-app banner: open the app anyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get appBrowserOpenAnyway;
+
+  /// Browser settings row and sheet title: the identity the browser sends to sites.
+  ///
+  /// In en, this message translates to:
+  /// **'User-Agent'**
+  String get appBrowserUserAgent;
+
+  /// Dialog title where a custom user-agent text is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom User-Agent'**
+  String get appBrowserCustomUserAgent;
+
+  /// Browser settings row and sheet title for the zoom used on every page.
+  ///
+  /// In en, this message translates to:
+  /// **'Default Page Zoom'**
+  String get appBrowserDefaultZoom;
+
+  /// Browser settings row and sheet title: light or dark pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Page Appearance'**
+  String get appBrowserPageAppearance;
+
+  /// Page appearance choice: pages follow Casama's light or dark theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Casama'**
+  String get appBrowserFollowCasama;
+
+  /// Browser settings row and sheet title: when videos and audio may start by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Autoplay'**
+  String get appBrowserMediaAutoplay;
+
+  /// Media autoplay choice: nothing plays until you tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Require tap'**
+  String get appBrowserAutoplayRequireTap;
+
+  /// Media autoplay choice: only muted media starts by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow muted'**
+  String get appBrowserAutoplayAllowMuted;
+
+  /// Browser settings section header: desktop/mobile mode, zoom, user-agent, appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Display & Identity'**
+  String get appBrowserDisplayIdentity;
+
+  /// Help under the mobile/desktop site switch in browser settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Default for all sites (can also toggle per site in the browser menu)'**
+  String get appBrowserDefaultSitesHelp;
+
+  /// Browser settings section header: external links, pop-ups, autoplay, JavaScript, cookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Content'**
+  String get appBrowserPrivacyContent;
+
+  /// Browser settings switch: stop sites from opening other apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Block External App Links'**
+  String get appBrowserBlockExternal;
+
+  /// Help under Block External App Links.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops sites from redirecting out of Casama into other apps'**
+  String get appBrowserBlockExternalHelp;
+
+  /// Browser settings switch for pop-up windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Block Pop-up Windows'**
+  String get appBrowserBlockPopups;
+
+  /// Help under the pop-up switch when it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop-ups are blocked'**
+  String get appBrowserPopupsBlocked;
+
+  /// Help under the pop-up switch when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop-ups open in the same tab'**
+  String get appBrowserPopupsSameTab;
+
+  /// Browser settings switch for JavaScript (a technical term, kept as is in most languages).
+  ///
+  /// In en, this message translates to:
+  /// **'JavaScript'**
+  String get appBrowserJavaScript;
+
+  /// Help under the JavaScript switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for bots to read and interact with pages'**
+  String get appBrowserJavaScriptHelp;
+
+  /// Browser settings switch for third-party cookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Block Third-Party Cookies'**
+  String get appBrowserBlockThirdPartyCookies;
+
+  /// Help under Block Third-Party Cookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits cross-site tracking'**
+  String get appBrowserBlockThirdPartyCookiesHelp;
+
+  /// Browser settings section header: sites with their own settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Site Overrides'**
+  String get appBrowserSiteOverrides;
+
+  /// Tooltip on the button that removes one site's own settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset override'**
+  String get appBrowserResetOverride;
+
+  /// Message in an error card when the server answers 401.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired or needs a fresh sign-in.'**
+  String get sessionExpiredMessage;
+
+  /// Dialog title when free credits can't be used.
+  ///
+  /// In en, this message translates to:
+  /// **'Free credits unavailable'**
+  String get outOfCreditsUnavailableTitle;
+
+  /// Dialog body when free credits can't be used and the server gave no note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add your own model key, upgrade, or contact support for help.'**
+  String get outOfCreditsUnavailableBody;
+
+  /// Menu item in the live view: clears the bot computer browser's data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear browser data…'**
+  String get liveClearBrowserData;
+
+  /// Title of the live view's address sheet and label of the go-to-address button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to URL'**
+  String get liveGoToUrl;
+
+  /// Subtitle of the live view's go-to-address sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the address in the computer browser.'**
+  String get liveGoToUrlHelp;
+
+  /// Routine trigger health: the event trigger is set up and waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get routineTriggerListening;
+
+  /// Routine trigger health: the trigger is being set up.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up…'**
+  String get routineTriggerSettingUp;
+
+  /// Routine trigger health: the trigger is being removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing'**
+  String get routineTriggerRemoving;
+
+  /// Label of the optional condition field on an event routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when… (optional)'**
+  String get routineConditionLabel;
+
+  /// Example text in the condition field of an event routine.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. urgent customer bug or VIP sender'**
+  String get routineConditionHintVip;
+
+  /// Example text in the condition field when creating an event routine.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. urgent customer bug or invoice over \$500'**
+  String get routineConditionHintInvoice;
+
+  /// Row title for the minimum wait between two runs of an event routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooldown'**
+  String get routineCooldown;
+
+  /// Test trigger button label while the test runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get routineTestTesting;
+
+  /// Button that sends a dry-run test event to the routine's trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Test trigger'**
+  String get routineTestTrigger;
+
+  /// Toast after a dry-run test where the routine would have run.
+  ///
+  /// In en, this message translates to:
+  /// **'Test event matched — this routine would fire.'**
+  String get routineTestMatched;
+
+  /// Toast after a dry-run test where the routine would not have run; {reason} says why.
+  ///
+  /// In en, this message translates to:
+  /// **'Test event skipped ({reason}).'**
+  String routineTestSkipped(String reason);
+
+  /// Button on a webhook routine: copies the signing secret (shown once).
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal secret'**
+  String get routineRevealSecret;
+
+  /// Toast after copying a webhook signing secret that can't be shown again.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing secret copied to clipboard (shown once).'**
+  String get routineSecretCopiedOnce;
+
+  /// Button on a webhook routine: makes a new signing secret.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate secret'**
+  String get routineRotateSecret;
+
+  /// Toast after rotating a webhook signing secret.
+  ///
+  /// In en, this message translates to:
+  /// **'New signing secret copied to clipboard.'**
+  String get routineSecretRotated;
+
+  /// Heading above the list of events an event routine received.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent events'**
+  String get routineRecentEvents;
+
+  /// Empty state under Recent events.
+  ///
+  /// In en, this message translates to:
+  /// **'No events received yet.'**
+  String get routineNoEvents;
+
+  /// Suggestion shown when a routine checks on a schedule that an event trigger could replace.
+  ///
+  /// In en, this message translates to:
+  /// **'React instantly with zero empty runs — switch to an event trigger?'**
+  String get routineNudgeEvent;
+
+  /// Button on the event-trigger suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Use event'**
+  String get routineNudgeUse;
+
+  /// Shown when no connected app offers an event trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an app (Gmail, GitHub, Slack, Typeform, HubSpot…) in Apps to trigger routines on real-time app events.'**
+  String get routineNoAppTriggers;
+
+  /// Row title: which app event triggers the routine.
+  ///
+  /// In en, this message translates to:
+  /// **'App event'**
+  String get routineAppEvent;
+
+  /// Row title: which device event triggers the routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Device event'**
+  String get routineDeviceEvent;
+
+  /// Field label for an arrive or leave device trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name (e.g. Home, Work)'**
+  String get routineTargetPlace;
+
+  /// Field label for a notification device trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'App name'**
+  String get routineTargetApp;
+
+  /// Field label for a file-added device trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name (e.g. Downloads)'**
+  String get routineTargetFolder;
+
+  /// Field label for a site-opened device trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Website host (e.g. github.com)'**
+  String get routineTargetSite;
+
+  /// Fallback field label for a device trigger's target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get routineTargetGeneric;
+
+  /// Field label for an optional file-name pattern on file device triggers.
+  ///
+  /// In en, this message translates to:
+  /// **'File pattern (optional, e.g. *.pdf)'**
+  String get routineFilePattern;
+
+  /// Row title: which service's webhook format an inbound webhook trigger accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook format'**
+  String get routineWebhookFormat;
+
+  /// Webhook format choice: the open Standard Webhooks signing scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Webhooks (Recommended)'**
+  String get routineWebhookStandard;
+
+  /// Webhook format choice: the sender passes a bearer token.
+  ///
+  /// In en, this message translates to:
+  /// **'Bearer token'**
+  String get routineWebhookBearer;
+
+  /// Card heading on the sandbox provider settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own sandbox provider'**
+  String get sandboxByoTitle;
+
+  /// Help under the sandbox provider heading when own providers are allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where new bot computers run. Computers using your own API key are billed directly by that provider and cost \$0 in Casama computer hours.'**
+  String get sandboxByoHelp;
+
+  /// Help under the sandbox provider heading when the server admin turned own providers off.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring-your-own sandbox providers are currently disabled by this server\'s administrator.'**
+  String get sandboxByoDisabled;
+
+  /// Dropdown label: which provider new bot computers use.
+  ///
+  /// In en, this message translates to:
+  /// **'New computers run on'**
+  String get sandboxRunOn;
+
+  /// Dropdown choice: the server's default provider, named in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'Default ({provider})'**
+  String sandboxDefaultProvider(String provider);
+
+  /// Button that collapses the manual API key fields under an account sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide manual API key fields'**
+  String get sandboxHideManualKey;
+
+  /// Button that shows the manual API key fields for a provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Or connect with a {provider} API key instead'**
+  String sandboxConnectWithKey(String provider);
+
+  /// Button that checks the provider connection works.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get sandboxTestConnection;
+
+  /// Hint in a secret field that already has a saved value.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved — leave blank to keep'**
+  String get sandboxSavedKeep;
+
+  /// Heading of the server settings card for the sandbox provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox provider (Computers)'**
+  String get sandboxAdminTitle;
+
+  /// Server settings switch: let workspaces use their own sandbox provider keys.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow workspaces to bring their own sandbox API key'**
+  String get sandboxAdminAllowOwn;
+
+  /// Server settings dropdown label.
+  ///
+  /// In en, this message translates to:
+  /// **'Default provider for new computers'**
+  String get sandboxAdminDefaultProvider;
+
+  /// Server settings dropdown choice: use the server's own Docker setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Default (Docker / .env)'**
+  String get sandboxAdminDefaultDocker;
+
+  /// Server settings button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save sandbox settings'**
+  String get sandboxAdminSave;
+
+  /// Title and button for connecting a sandbox provider account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with {provider}'**
+  String sandboxSignInWith(String provider);
+
+  /// Shown when a provider's sign-in expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {provider} connection expired or was disconnected. Sign in with {provider} again to resume running computers.'**
+  String sandboxReauthHelp(String provider);
+
+  /// Shown when a provider is connected through sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama refreshes your {provider} access automatically. No API key to copy or rotate.'**
+  String sandboxConnectedHelp(String provider);
+
+  /// Shown before a provider account is connected through sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your {provider} account in one click without copying an API key. You choose which permissions Casama gets.'**
+  String sandboxConnectHelp(String provider);
+
+  /// Shown when a provider connection lacks permissions Casama needs.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing permissions: {scopes}. Reconnect and keep them selected so Casama can start and stop computers.'**
+  String sandboxMissingScopes(String scopes);
+
+  /// Shown while a provider sign-in is open in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {provider} sign-in in your browser…'**
+  String sandboxWaitingSignIn(String provider);
+
+  /// Button to sign in again with a provider after the connection lapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect with {provider}'**
+  String sandboxReconnectWith(String provider);
+
+  /// Desktop right-click context menu item on a web link: opens the link in Casama's in-app browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Casama'**
+  String get openLinkInCasama;
 }
 
 class _AppLocalizationsDelegate

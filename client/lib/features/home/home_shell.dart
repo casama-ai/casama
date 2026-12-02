@@ -1898,9 +1898,10 @@ class _SelectBotPlaceholderState extends ConsumerState<_SelectBotPlaceholder> {
     final orgs = ref.watch(organizationsProvider);
     final bots = ref.watch(botsProvider);
     final orgId = ref.watch(currentOrgIdProvider);
-    if (widget.quiet) return const SizedBox.expand();
     // Surface workspace or bot-list load errors (e.g. 401) on large screens too, never fake "No bots yet".
+    // Beside a list that already shows the error, stay empty instead of showing it twice.
     if (orgs.hasError || bots.hasError) {
+      if (widget.quiet) return const SizedBox.expand();
       final err = orgs.hasError
           ? AsyncError<List<Bot>>(orgs.error!, orgs.stackTrace ?? StackTrace.current)
           : bots;
@@ -1915,12 +1916,15 @@ class _SelectBotPlaceholderState extends ConsumerState<_SelectBotPlaceholder> {
     }
     // Still loading (or another workspace's bots, about to be replaced): a spinner, not "No bots
     // yet" with a New bot button.
-    if ((!bots.hasValue && !bots.hasError) || bots.isReloading) return const Center(child: CircularProgressIndicator());
+    if ((!bots.hasValue && !bots.hasError) || bots.isReloading) {
+      return widget.quiet ? const SizedBox.expand() : const Center(child: CircularProgressIndicator());
+    }
     final hasBots = orgId != null && (bots.value ?? const <Bot>[]).any((b) => b.orgId == orgId);
     if (hasBots) {
       _openChat(orgId);
       return const SizedBox.expand();
     }
+    if (widget.quiet) return const SizedBox.expand();
     return EmptyState(
       icon: LucideIcons.messagesSquare,
       illustration: const BlankBotImage(size: 132),

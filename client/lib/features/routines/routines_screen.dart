@@ -824,7 +824,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                       const SizedBox(width: AppSpace.sm),
                       Expanded(
                         child: Text(
-                          'React instantly with zero empty runs — switch to an event trigger?',
+                          context.l10n.routineNudgeEvent,
                           style: context.textTheme.bodySmall,
                         ),
                       ),
@@ -834,7 +834,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                           Analytics.capture('routine_trigger_nudge', properties: {'action': 'accepted'});
                           setState(() => _trigger = appTriggers.isNotEmpty ? 'app_event' : 'webhook');
                         },
-                        child: const Text('Use event'),
+                        child: Text(context.l10n.routineNudgeUse),
                       ),
                     ],
                   ),
@@ -846,7 +846,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             const SizedBox(height: AppSpace.sm),
             if (appTriggers.isEmpty)
               Text(
-                'Connect an app (Gmail, GitHub, Slack, Typeform, HubSpot…) in Apps to trigger routines on real-time app events.',
+                context.l10n.routineNoAppTriggers,
                 key: const Key('noAppTriggers'),
                 style: context.textTheme.bodyMedium?.copyWith(color: context.colorScheme.onSurfaceVariant),
               )
@@ -856,7 +856,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                   PropertyRow<AvailableAppTrigger>(
                     key: const Key('routineAppTrigger'),
                     icon: LucideIcons.zap,
-                    title: 'App event',
+                    title: context.l10n.routineAppEvent,
                     value: _appTrigger != null ? '${_appTrigger!.appName} · ${_appTrigger!.label}' : '',
                     options: [
                       for (final t in appTriggers)
@@ -875,7 +875,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                     PropertyRow<String>(
                       key: const Key('routineAppAccount'),
                       icon: LucideIcons.userCheck,
-                      title: 'Account',
+                      title: context.l10n.account,
                       value: _appTrigger!.accounts!.where((a) => a.id == _appAccountId).firstOrNull?.label ??
                           _appTrigger!.accounts!.where((a) => a.id == _appAccountId).firstOrNull?.accountIdentifier ??
                           '',
@@ -912,7 +912,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 PropertyRow<DeviceTriggerConfigEventEnum>(
                   key: const Key('routineDeviceEvent'),
                   icon: LucideIcons.smartphone,
-                  title: 'Device event',
+                  title: context.l10n.routineDeviceEvent,
                   value: _deviceEvent.value.replaceAll('_', ' '),
                   options: [
                     for (final ev in DeviceTriggerConfigEventEnum.values)
@@ -929,11 +929,11 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 controller: _deviceTarget,
                 decoration: InputDecoration(
                   labelText: switch (_deviceEvent) {
-                    DeviceTriggerConfigEventEnum.arrive || DeviceTriggerConfigEventEnum.leave => 'Place name (e.g. Home, Work)',
-                    DeviceTriggerConfigEventEnum.notification => 'App name',
-                    DeviceTriggerConfigEventEnum.fileAdded => 'Folder name (e.g. Downloads)',
-                    DeviceTriggerConfigEventEnum.siteOpened => 'Website host (e.g. github.com)',
-                    _ => 'Target',
+                    DeviceTriggerConfigEventEnum.arrive || DeviceTriggerConfigEventEnum.leave => context.l10n.routineTargetPlace,
+                    DeviceTriggerConfigEventEnum.notification => context.l10n.routineTargetApp,
+                    DeviceTriggerConfigEventEnum.fileAdded => context.l10n.routineTargetFolder,
+                    DeviceTriggerConfigEventEnum.siteOpened => context.l10n.routineTargetSite,
+                    _ => context.l10n.routineTargetGeneric,
                   },
                 ),
                 onChanged: (_) => setState(() {}),
@@ -943,7 +943,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               const SizedBox(height: AppSpace.sm),
               TextField(
                 controller: _devicePattern,
-                decoration: const InputDecoration(labelText: 'File pattern (optional, e.g. *.pdf)'),
+                decoration: InputDecoration(labelText: context.l10n.routineFilePattern),
               ),
             ],
           ],
@@ -954,28 +954,28 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 PropertyRow<WebhookProvider>(
                   key: const Key('routineWebhookProvider'),
                   icon: LucideIcons.shieldCheck,
-                  title: 'Webhook format',
+                  title: context.l10n.routineWebhookFormat,
                   value: switch (_webhookProvider) {
-                    WebhookProvider.standard => 'Standard Webhooks (Recommended)',
+                    WebhookProvider.standard => context.l10n.routineWebhookStandard,
                     WebhookProvider.github => 'GitHub',
-                    WebhookProvider.linear => 'Linear',
-                    WebhookProvider.sentry => 'Sentry',
-                    WebhookProvider.stripe => 'Stripe',
+                    WebhookProvider.linear => 'Linear', // l10n-ok: brand name
+                    WebhookProvider.sentry => 'Sentry', // l10n-ok: brand name
+                    WebhookProvider.stripe => 'Stripe', // l10n-ok: brand name
                     WebhookProvider.custom => 'Custom HMAC (X-Casama-Signature)',
-                    WebhookProvider.bearer => 'Bearer token',
+                    WebhookProvider.bearer => context.l10n.routineWebhookBearer,
                   },
                   options: [
                     for (final p in WebhookProvider.values)
                       PropertyOption(
                         value: p,
                         label: switch (p) {
-                          WebhookProvider.standard => 'Standard Webhooks (Recommended)',
+                          WebhookProvider.standard => context.l10n.routineWebhookStandard,
                           WebhookProvider.github => 'GitHub',
-                          WebhookProvider.linear => 'Linear',
-                          WebhookProvider.sentry => 'Sentry',
-                          WebhookProvider.stripe => 'Stripe',
-                          WebhookProvider.custom => 'Custom HMAC',
-                          WebhookProvider.bearer => 'Bearer token',
+                          WebhookProvider.linear => 'Linear', // l10n-ok: brand name
+                          WebhookProvider.sentry => 'Sentry', // l10n-ok: brand name
+                          WebhookProvider.stripe => 'Stripe', // l10n-ok: brand name
+                          WebhookProvider.custom => 'Custom HMAC', // l10n-ok: technical term
+                          WebhookProvider.bearer => context.l10n.routineWebhookBearer,
                         },
                         selected: p == _webhookProvider,
                       ),
@@ -990,9 +990,9 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             TextField(
               key: const Key('routineCondition'),
               controller: _conditionMd,
-              decoration: const InputDecoration(
-                labelText: 'Only when… (optional)',
-                hintText: 'e.g. urgent customer bug or invoice over \$500',
+              decoration: InputDecoration(
+                labelText: context.l10n.routineConditionLabel,
+                hintText: context.l10n.routineConditionHintInvoice,
               ),
               maxLines: 2,
               minLines: 1,
@@ -1003,7 +1003,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 PropertyRow<int>(
                   key: const Key('routineCooldown'),
                   icon: LucideIcons.timer,
-                  title: 'Cooldown',
+                  title: context.l10n.routineCooldown,
                   value: _cooldownOptions.firstWhere((o) => o.$1 == _cooldownSeconds, orElse: () => _cooldownOptions.first).$2,
                   options: [
                     for (final o in _cooldownOptions) PropertyOption(value: o.$1, label: o.$2, selected: o.$1 == _cooldownSeconds),

@@ -31,6 +31,16 @@ class AdminAttention {
     required  this.domainOrdersPending,
 
     required  this.failedRuns24h,
+
+     this.newFeedback,
+
+     this.draftTestimonials,
+
+     this.appliedPartners,
+
+     this.autoPausedMail,
+
+     this.pendingAgentRequests,
   });
 
       /// Support tickets still open
@@ -111,6 +121,71 @@ class AdminAttention {
 
 
 
+      /// Unread in-app feedback items
+  @JsonKey(
+    
+    name: r'new_feedback',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? newFeedback;
+
+
+
+      /// Testimonial drafts awaiting owner review
+  @JsonKey(
+    
+    name: r'draft_testimonials',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? draftTestimonials;
+
+
+
+      /// Creator partner applications awaiting review
+  @JsonKey(
+    
+    name: r'applied_partners',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? appliedPartners;
+
+
+
+      /// Hosted bot mail addresses automatically paused for health
+  @JsonKey(
+    
+    name: r'auto_paused_mail',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? autoPausedMail;
+
+
+
+      /// Pending admin agent approval requests
+  @JsonKey(
+    
+    name: r'pending_agent_requests',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? pendingAgentRequests;
+
+
+
 
 
     @override
@@ -120,7 +195,12 @@ class AdminAttention {
       other.waitlistWaiting == waitlistWaiting &&
       other.abuse24h == abuse24h &&
       other.domainOrdersPending == domainOrdersPending &&
-      other.failedRuns24h == failedRuns24h;
+      other.failedRuns24h == failedRuns24h &&
+      other.newFeedback == newFeedback &&
+      other.draftTestimonials == draftTestimonials &&
+      other.appliedPartners == appliedPartners &&
+      other.autoPausedMail == autoPausedMail &&
+      other.pendingAgentRequests == pendingAgentRequests;
 
     @override
     int get hashCode =>
@@ -129,7 +209,12 @@ class AdminAttention {
         waitlistWaiting.hashCode +
         abuse24h.hashCode +
         domainOrdersPending.hashCode +
-        failedRuns24h.hashCode;
+        failedRuns24h.hashCode +
+        newFeedback.hashCode +
+        draftTestimonials.hashCode +
+        appliedPartners.hashCode +
+        autoPausedMail.hashCode +
+        pendingAgentRequests.hashCode;
 
   factory AdminAttention.fromJson(Map<String, dynamic> json) => _$AdminAttentionFromJson(json);
 

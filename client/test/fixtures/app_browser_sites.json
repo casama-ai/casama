@@ -30,6 +30,20 @@
     "banking"
    ],
    "own_urls": []
+  },
+  "autonomous": {
+   "blocked_sites": [
+    "ads.example",
+    "*.tracker.example"
+   ],
+   "allowed_sites": [],
+   "allowed_kinds": [
+    "banking"
+   ],
+   "own_urls": [
+    "https://api.myserver.example:8443"
+   ],
+   "autonomous": true
   }
  },
  "cases": [
@@ -2177,6 +2191,699 @@
    "expect": {
     "kind": "ask",
     "host": "accounts.google.com"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "about:blank",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "file:///etc/passwd",
+   "expect": {
+    "kind": "refused",
+    "host": "",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "javascript:alert(1)",
+   "expect": {
+    "kind": "refused",
+    "host": "",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "ftp://shop.example/",
+   "expect": {
+    "kind": "refused",
+    "host": "shop.example",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "not a url",
+   "expect": {
+    "kind": "refused",
+    "host": "not a url",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://chromewebstore.google.com/detail/x",
+   "expect": {
+    "kind": "refused",
+    "host": "chromewebstore.google.com",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://casama.ai/",
+   "expect": {
+    "kind": "refused",
+    "host": "casama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://app.casama.ai/c/1",
+   "expect": {
+    "kind": "refused",
+    "host": "app.casama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://x.casama.link/",
+   "expect": {
+    "kind": "refused",
+    "host": "x.casama.link",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://kasama.ai",
+   "expect": {
+    "kind": "refused",
+    "host": "kasama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://notcasama.ai/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://api.myserver.example:8443/v1",
+   "expect": {
+    "kind": "refused",
+    "host": "api.myserver.example",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://api.myserver.example/other-port",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "http://localhost:54321/auth",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://shop.example/basket",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://www.shop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://WWW.Shop.Example./orders",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://pay.shop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://notshop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://docs.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://a.docs.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://ads.example/x",
+   "expect": {
+    "kind": "refused",
+    "host": "ads.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://cdn.ads.example/x",
+   "expect": {
+    "kind": "refused",
+    "host": "cdn.ads.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://tracker.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://a.tracker.example/",
+   "expect": {
+    "kind": "refused",
+    "host": "a.tracker.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://news.example/story",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://www.paypal.com/signin",
+   "expect": {
+    "kind": "ask",
+    "host": "paypal.com",
+    "site_kind": "banking"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://chase.com/",
+   "expect": {
+    "kind": "ask",
+    "host": "chase.com",
+    "site_kind": "banking"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://secure.bankofexample.com/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://1password.com/",
+   "expect": {
+    "kind": "refused",
+    "host": "1password.com",
+    "why": "passwords"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://my.healthportal.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://www.irs.gov/",
+   "expect": {
+    "kind": "refused",
+    "host": "irs.gov",
+    "why": "government"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [],
+   "url": "https://accounts.google.com/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "about:blank",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "file:///etc/passwd",
+   "expect": {
+    "kind": "refused",
+    "host": "",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "javascript:alert(1)",
+   "expect": {
+    "kind": "refused",
+    "host": "",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "ftp://shop.example/",
+   "expect": {
+    "kind": "refused",
+    "host": "shop.example",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "not a url",
+   "expect": {
+    "kind": "refused",
+    "host": "not a url",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://chromewebstore.google.com/detail/x",
+   "expect": {
+    "kind": "refused",
+    "host": "chromewebstore.google.com",
+    "why": "not_web"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://casama.ai/",
+   "expect": {
+    "kind": "refused",
+    "host": "casama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://app.casama.ai/c/1",
+   "expect": {
+    "kind": "refused",
+    "host": "app.casama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://x.casama.link/",
+   "expect": {
+    "kind": "refused",
+    "host": "x.casama.link",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://kasama.ai",
+   "expect": {
+    "kind": "refused",
+    "host": "kasama.ai",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://notcasama.ai/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://api.myserver.example:8443/v1",
+   "expect": {
+    "kind": "refused",
+    "host": "api.myserver.example",
+    "why": "casama"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://api.myserver.example/other-port",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "http://localhost:54321/auth",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://shop.example/basket",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://www.shop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://WWW.Shop.Example./orders",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://pay.shop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://notshop.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://docs.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://a.docs.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://ads.example/x",
+   "expect": {
+    "kind": "refused",
+    "host": "ads.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://cdn.ads.example/x",
+   "expect": {
+    "kind": "refused",
+    "host": "cdn.ads.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://tracker.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://a.tracker.example/",
+   "expect": {
+    "kind": "refused",
+    "host": "a.tracker.example",
+    "why": "blocked"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://news.example/story",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://www.paypal.com/signin",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://chase.com/",
+   "expect": {
+    "kind": "ask",
+    "host": "chase.com",
+    "site_kind": "banking"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://secure.bankofexample.com/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://1password.com/",
+   "expect": {
+    "kind": "refused",
+    "host": "1password.com",
+    "why": "passwords"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://my.healthportal.example/",
+   "expect": {
+    "kind": "allowed"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://www.irs.gov/",
+   "expect": {
+    "kind": "refused",
+    "host": "irs.gov",
+    "why": "government"
+   }
+  },
+  {
+   "policy": "autonomous",
+   "once": [
+    "news.example",
+    "paypal.com"
+   ],
+   "url": "https://accounts.google.com/",
+   "expect": {
+    "kind": "allowed"
    }
   }
  ]

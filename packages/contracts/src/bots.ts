@@ -373,6 +373,10 @@ export const RunUsage = z
     tokens_in: z.number().int(),
     tokens_out: z.number().int(),
     duration_ms: z.number().int().nullable(),
+    generation_ms: z.number().int().nonnegative().optional().openapi({
+      description:
+        "Cumulative LLM output generation time in milliseconds (first output chunk to finish per step), for tokens/sec",
+    }),
     tool_calls: z.number().int(),
     subruns: z.number().int(),
     items: z.array(

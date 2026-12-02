@@ -70,6 +70,15 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
     final c = _controller;
     if (c != null && left != widget.conversationId) {
       Future.microtask(() => c.leftChat(left));
+      // Switching back to a chat whose run ended while another chat was in front on desktop:
+      // end its working state right away instead of waiting for desktopIdle.
+      final conv = widget.conversationId;
+      if (!widget.running && conv != null && kAppBrowserCode && ref.read(appBrowserOnProvider)) {
+        final s = ref.read(appBrowserProvider);
+        if (s.run?.conversationId == conv && s.botActive) {
+          Future.microtask(() => c.runOver(conv));
+        }
+      }
     } else if (c != null && old.running && !widget.running) {
       Future.microtask(() => c.runOver(widget.conversationId));
     }

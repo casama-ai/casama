@@ -1,28 +1,65 @@
 import 'dart:async';
 
+import 'package:casama_sdk/casama_sdk.dart' show PublicConfigComputerSleep;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// Activity-based keep-awake (D-195, refines D-178). A computer sleeps after 5 idle minutes
-/// (`IDLE_SLEEP_MS` on the server); an open live view or terminal keeps it awake only while a
-/// person is actually there. The server touches the computer at most once per 30 s per connection
-/// (`TOUCH_THROTTLE_MS` in apps/server/src/api/keep-awake.ts).
+/// Activity-based keep-awake (D-195, refines D-178). Timings come from the server in `GET /v1/config`
+/// (`computer_sleep`) so they can be tuned remotely without a new app build; the defaults below are
+/// the fallback for offline launches or older servers.
 abstract final class KeepAwake {
+  static const _defaultPresenceInterval = Duration(seconds: 30);
+  static const _defaultRecentInput = Duration(seconds: 45);
+  static const _defaultStillWatchingAfter = Duration(seconds: 60);
+  static const _defaultAnswerWindow = Duration(seconds: 30);
+  static const _defaultLivePoolTtl = Duration(seconds: 45);
+  static const _defaultIdleSleepMinutes = 1;
+  static const _defaultIdleSleepChoices = [1, 5, 15, 30, 60];
+
   /// How often the live view and terminal send `{"event":"presence"}` while the person is there.
-  static const presenceInterval = Duration(seconds: 60);
+  static Duration presenceInterval = _defaultPresenceInterval;
 
   /// The person counts as there while they touched the app (pointer, key or scroll) this recently
   /// and the window is visible and focused.
-  static const recentInput = Duration(minutes: 3);
+  static Duration recentInput = _defaultRecentInput;
 
   /// The live view asks "Still watching?" after this long without input, unless a bot is working.
-  /// Presence stops 3 minutes after the last input and an idle computer sleeps 5 minutes after
-  /// that, so asking at 5 (paused at 6) comes before the computer would drop the stream.
-  static const stillWatchingAfter = Duration(minutes: 5);
+  static Duration stillWatchingAfter = _defaultStillWatchingAfter;
 
   /// Unanswered for this long, the live view closes its stream ("Paused to save power").
-  static const answerWindow = Duration(seconds: 60);
+  static Duration answerWindow = _defaultAnswerWindow;
+
+  /// How long a live WebRTC connection stays parked warm after leaving live view.
+  static Duration livePoolTtl = _defaultLivePoolTtl;
+
+  /// Default per-computer idle sleep timeout (minutes) when the computer has no override.
+  static int defaultIdleSleepMinutes = _defaultIdleSleepMinutes;
+
+  /// Choices shown in the computer sleep timer picker (minutes).
+  static List<int> idleSleepChoices = _defaultIdleSleepChoices;
+
+  /// Applies server-supplied timings from `/v1/config` (`computer_sleep`), or resets to defaults.
+  static void applyRemote(PublicConfigComputerSleep? remote) {
+    if (remote == null) {
+      presenceInterval = _defaultPresenceInterval;
+      recentInput = _defaultRecentInput;
+      stillWatchingAfter = _defaultStillWatchingAfter;
+      answerWindow = _defaultAnswerWindow;
+      livePoolTtl = _defaultLivePoolTtl;
+      defaultIdleSleepMinutes = _defaultIdleSleepMinutes;
+      idleSleepChoices = _defaultIdleSleepChoices;
+      return;
+    }
+    presenceInterval = Duration(seconds: remote.presenceIntervalSeconds.clamp(10, 120));
+    recentInput = Duration(seconds: remote.recentInputSeconds.clamp(15, 300));
+    stillWatchingAfter = Duration(seconds: remote.stillWatchingSeconds.clamp(20, 600));
+    answerWindow = Duration(seconds: remote.answerWindowSeconds.clamp(10, 120));
+    livePoolTtl = Duration(seconds: remote.livePoolTtlSeconds.clamp(0, 300));
+    defaultIdleSleepMinutes = remote.defaultIdleSleepMinutes.clamp(1, 60);
+    final choices = remote.idleSleepChoices.where((m) => m >= 1 && m <= 60).toSet().toList()..sort();
+    idleSleepChoices = choices.isEmpty ? _defaultIdleSleepChoices : choices;
+  }
 }
 
 /// Input anywhere in the app: pointer down, move, hover or scroll, and hardware keys. Listeners

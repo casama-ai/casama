@@ -13,6 +13,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/bot_cursor.dart';
 import '../../ui/glow_button.dart';
+import '../../ui/motion.dart';
 import '../live/live_surface_chrome.dart';
 import 'app_browser_ask.dart';
 import 'app_browser_controller.dart';
@@ -89,13 +90,18 @@ class AppBrowserSiteTitle extends StatelessWidget {
         if (showSubtitle &&
             (s.phase == AppBrowserPhase.working ||
                 s.phase == AppBrowserPhase.asking))
-          Text(
-            l10n.appBrowserWorking(s.run?.botName ?? ''),
-            key: const Key('appBrowserBot'),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
+          Shimmer(
+            color: scheme.onSurface,
+            band: 0.35,
+            duration: const Duration(milliseconds: 1100),
+            child: Text(
+              l10n.appBrowserWorking(s.run?.botName ?? ''),
+              key: const Key('appBrowserBot'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ),
       ],
@@ -122,6 +128,7 @@ class AppBrowserStatusBadge extends StatelessWidget {
         color: colors.working,
         label: l10n.liveStatusWorking,
         glow: true,
+        shimmer: true,
         tooltip: l10n.appBrowserWorking(session.run?.botName ?? ''),
       ),
       AppBrowserPhase.asking || AppBrowserPhase.yourTurn => LiveStatusBadge(
@@ -272,7 +279,7 @@ class AppBrowserControlDock extends ConsumerWidget {
             LiveDockToolButton(
               key: const Key('appBrowserDockFind'),
               icon: LucideIcons.search,
-              tooltip: 'Find in page',
+              tooltip: context.l10n.appBrowserFindInPage,
               compact: compact,
               onPressed: onFindInPage,
             ),
@@ -280,7 +287,7 @@ class AppBrowserControlDock extends ConsumerWidget {
             LiveDockToolButton(
               key: const Key('appBrowserDockDesktop'),
               icon: LucideIcons.monitor,
-              tooltip: 'Request Desktop Site',
+              tooltip: context.l10n.appBrowserRequestDesktopSite,
               selected: desktopModeOn,
               compact: compact,
               onPressed: onToggleDesktop,
@@ -325,13 +332,19 @@ class AppBrowserControlDock extends ConsumerWidget {
             ),
           const SizedBox(width: AppSpace.xs),
           Expanded(
-            child: Text(
-              l10n.appBrowserWorking(botName),
-              key: const Key('appBrowserBot'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+            child: Shimmer(
+              color: context.colorScheme.onSurface,
+              band: 0.35,
+              duration: const Duration(milliseconds: 1100),
+              child: Text(
+                l10n.appBrowserWorking(botName),
+                key: const Key('appBrowserBot'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
@@ -523,63 +536,71 @@ class AppBrowserPageArea extends ConsumerWidget {
       _ => null,
     };
     final ask = showAsk ? s.ask : null;
-    return Column(
-      children: [
-        ?banner,
-        Expanded(
-          // The glow around the page while a bot drives it (APP-BROWSER-GLOW-PLAN).
-          child: AppBrowserDriveGlow(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if (frozen)
-                  const _PagePicture(key: Key('appBrowserFrozen'))
-                else
-                  ref.watch(appBrowserWebAreaProvider)(context),
-                // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
-                // no touches, so the page still gets every one. On Linux the live page is a GTK
-                // layer above Flutter, so native draws it there instead; this one only shows over
-                // the page's picture.
-                ValueListenableBuilder<bool>(
-                  valueListenable: AppBrowserLinuxLive.showing,
-                  builder: (context, nativeCursor, _) =>
-                      ValueListenableBuilder<Size?>(
-                        valueListenable: AppBrowserLinuxLive.pictureOf,
-                        builder: (context, pictureOf, _) => BotCursor(
-                          controller: controller.cursor,
-                          // Over a Wayland picture of the whole page, fitted like the picture.
-                          fit: pictureOf == null
-                              ? BotCursorFits.points
-                              : (at, of, box) => BotCursorFits.contain(
-                                  Alignment.topCenter,
-                                )(at, pictureOf, box),
-                          size: cursorSize,
-                          label: s.run?.botName,
-                          reportsArea: true,
-                          drift: ref.watch(appBrowserGlowMotionProvider),
-                          visible: !((defaultTargetPlatform ==
-                                      TargetPlatform.linux ||
-                                  defaultTargetPlatform ==
-                                      TargetPlatform.windows) &&
-                              nativeCursor),
-                        ),
-                      ),
-                ),
-                if (ask != null)
-                  Positioned(
-                    left: AppSpace.sm,
-                    right: AppSpace.sm,
-                    bottom: AppSpace.sm,
-                    child: Material(
-                      type: MaterialType.transparency,
-                      child: AppBrowserAskCard(ask: ask),
-                    ),
+    // Keep the web area's bounds fixed across working/tookOver/yourTurn so clicking the page to
+    // take control never shifts the target under the pointer: banners float inside the Stack.
+    return AppBrowserDriveGlow(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (frozen)
+            const _PagePicture(key: Key('appBrowserFrozen'))
+          else
+            ref.watch(appBrowserWebAreaProvider)(context),
+          // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
+          // no touches, so the page still gets every one. On Linux the live page is a GTK
+          // layer above Flutter, so native draws it there instead; this one only shows over
+          // the page's picture.
+          ValueListenableBuilder<bool>(
+            valueListenable: AppBrowserLinuxLive.showing,
+            builder: (context, nativeCursor, _) =>
+                ValueListenableBuilder<Size?>(
+                  valueListenable: AppBrowserLinuxLive.pictureOf,
+                  builder: (context, pictureOf, _) => BotCursor(
+                    controller: controller.cursor,
+                    // Over a Wayland picture of the whole page, fitted like the picture.
+                    fit: pictureOf == null
+                        ? BotCursorFits.points
+                        : (at, of, box) => BotCursorFits.contain(
+                            Alignment.topCenter,
+                          )(at, pictureOf, box),
+                    size: cursorSize,
+                    label: s.run?.botName,
+                    reportsArea: true,
+                    drift: ref.watch(appBrowserGlowMotionProvider),
+                    visible: !((defaultTargetPlatform == TargetPlatform.linux ||
+                            defaultTargetPlatform == TargetPlatform.windows) &&
+                        nativeCursor),
                   ),
-              ],
-            ),
+                ),
           ),
-        ),
-      ],
+          if (banner != null)
+            Positioned(
+              top: AppSpace.sm,
+              left: AppSpace.sm,
+              right: AppSpace.sm,
+              child: IgnorePointer(
+                ignoring: !showBannerAction,
+                child: Material(
+                  color: context.colorScheme.surface.withValues(alpha: 0.94),
+                  elevation: 2,
+                  borderRadius: BorderRadius.circular(12),
+                  clipBehavior: Clip.antiAlias,
+                  child: banner,
+                ),
+              ),
+            ),
+          if (ask != null)
+            Positioned(
+              left: AppSpace.sm,
+              right: AppSpace.sm,
+              bottom: AppSpace.sm,
+              child: Material(
+                type: MaterialType.transparency,
+                child: AppBrowserAskCard(ask: ask),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

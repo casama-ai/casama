@@ -7,6 +7,8 @@ part of 'owner_journey_person.dart';
 // **************************************************************************
 
 abstract class _$OwnerJourneyPersonCWProxy {
+  OwnerJourneyPerson userId(String? userId);
+
   OwnerJourneyPerson email(String? email);
 
   OwnerJourneyPerson name(String? name);
@@ -25,6 +27,12 @@ abstract class _$OwnerJourneyPersonCWProxy {
 
   OwnerJourneyPerson lastActiveAt(String? lastActiveAt);
 
+  OwnerJourneyPerson cost30dUsd(num? cost30dUsd);
+
+  OwnerJourneyPerson activeDays30d(int? activeDays30d);
+
+  OwnerJourneyPerson topModel(String? topModel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OwnerJourneyPerson(...).copyWith.fieldName(value)`.
@@ -34,6 +42,7 @@ abstract class _$OwnerJourneyPersonCWProxy {
   /// OwnerJourneyPerson(...).copyWith(id: 12, name: "My name")
   /// ```
   OwnerJourneyPerson call({
+    String? userId,
     String? email,
     String? name,
     String? createdAt,
@@ -43,6 +52,9 @@ abstract class _$OwnerJourneyPersonCWProxy {
     int bots,
     List<String> devices,
     String? lastActiveAt,
+    num? cost30dUsd,
+    int? activeDays30d,
+    String? topModel,
   });
 }
 
@@ -52,6 +64,9 @@ class _$OwnerJourneyPersonCWProxyImpl implements _$OwnerJourneyPersonCWProxy {
   const _$OwnerJourneyPersonCWProxyImpl(this._value);
 
   final OwnerJourneyPerson _value;
+
+  @override
+  OwnerJourneyPerson userId(String? userId) => call(userId: userId);
 
   @override
   OwnerJourneyPerson email(String? email) => call(email: email);
@@ -82,6 +97,17 @@ class _$OwnerJourneyPersonCWProxyImpl implements _$OwnerJourneyPersonCWProxy {
   OwnerJourneyPerson lastActiveAt(String? lastActiveAt) =>
       call(lastActiveAt: lastActiveAt);
 
+  @override
+  OwnerJourneyPerson cost30dUsd(num? cost30dUsd) =>
+      call(cost30dUsd: cost30dUsd);
+
+  @override
+  OwnerJourneyPerson activeDays30d(int? activeDays30d) =>
+      call(activeDays30d: activeDays30d);
+
+  @override
+  OwnerJourneyPerson topModel(String? topModel) => call(topModel: topModel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OwnerJourneyPerson(...).copyWith.fieldName(value)`.
@@ -92,6 +118,7 @@ class _$OwnerJourneyPersonCWProxyImpl implements _$OwnerJourneyPersonCWProxy {
   /// ```
   @override
   OwnerJourneyPerson call({
+    Object? userId = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
@@ -101,8 +128,15 @@ class _$OwnerJourneyPersonCWProxyImpl implements _$OwnerJourneyPersonCWProxy {
     Object? bots = const $CopyWithPlaceholder(),
     Object? devices = const $CopyWithPlaceholder(),
     Object? lastActiveAt = const $CopyWithPlaceholder(),
+    Object? cost30dUsd = const $CopyWithPlaceholder(),
+    Object? activeDays30d = const $CopyWithPlaceholder(),
+    Object? topModel = const $CopyWithPlaceholder(),
   }) {
     return OwnerJourneyPerson(
+      userId: userId == const $CopyWithPlaceholder()
+          ? _value.userId
+          // ignore: cast_nullable_to_non_nullable
+          : userId as String?,
       email: email == const $CopyWithPlaceholder()
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
@@ -139,6 +173,18 @@ class _$OwnerJourneyPersonCWProxyImpl implements _$OwnerJourneyPersonCWProxy {
           ? _value.lastActiveAt
           // ignore: cast_nullable_to_non_nullable
           : lastActiveAt as String?,
+      cost30dUsd: cost30dUsd == const $CopyWithPlaceholder()
+          ? _value.cost30dUsd
+          // ignore: cast_nullable_to_non_nullable
+          : cost30dUsd as num?,
+      activeDays30d: activeDays30d == const $CopyWithPlaceholder()
+          ? _value.activeDays30d
+          // ignore: cast_nullable_to_non_nullable
+          : activeDays30d as int?,
+      topModel: topModel == const $CopyWithPlaceholder()
+          ? _value.topModel
+          // ignore: cast_nullable_to_non_nullable
+          : topModel as String?,
     );
   }
 }
@@ -175,6 +221,7 @@ OwnerJourneyPerson _$OwnerJourneyPersonFromJson(Map<String, dynamic> json) =>
           ],
         );
         final val = OwnerJourneyPerson(
+          userId: $checkedConvert('user_id', (v) => v as String?),
           email: $checkedConvert('email', (v) => v as String?),
           name: $checkedConvert('name', (v) => v as String?),
           createdAt: $checkedConvert('created_at', (v) => v as String?),
@@ -187,18 +234,29 @@ OwnerJourneyPerson _$OwnerJourneyPersonFromJson(Map<String, dynamic> json) =>
             (v) => (v as List<dynamic>).map((e) => e as String).toList(),
           ),
           lastActiveAt: $checkedConvert('last_active_at', (v) => v as String?),
+          cost30dUsd: $checkedConvert('cost_30d_usd', (v) => v as num?),
+          activeDays30d: $checkedConvert(
+            'active_days_30d',
+            (v) => (v as num?)?.toInt(),
+          ),
+          topModel: $checkedConvert('top_model', (v) => v as String?),
         );
         return val;
       },
       fieldKeyMap: const {
+        'userId': 'user_id',
         'createdAt': 'created_at',
         'planStatus': 'plan_status',
         'lastActiveAt': 'last_active_at',
+        'cost30dUsd': 'cost_30d_usd',
+        'activeDays30d': 'active_days_30d',
+        'topModel': 'top_model',
       },
     );
 
 Map<String, dynamic> _$OwnerJourneyPersonToJson(OwnerJourneyPerson instance) =>
     <String, dynamic>{
+      'user_id': ?instance.userId,
       'email': instance.email,
       'name': instance.name,
       'created_at': instance.createdAt,
@@ -208,4 +266,7 @@ Map<String, dynamic> _$OwnerJourneyPersonToJson(OwnerJourneyPerson instance) =>
       'bots': instance.bots,
       'devices': instance.devices,
       'last_active_at': instance.lastActiveAt,
+      'cost_30d_usd': ?instance.cost30dUsd,
+      'active_days_30d': ?instance.activeDays30d,
+      'top_model': ?instance.topModel,
     };

@@ -97,7 +97,7 @@ export const Computer = z
       description: "Personal computers only: the paired device",
     }),
     idle_sleep_minutes: z.number().int().optional().openapi({
-      description: "Minutes without activity before it sleeps (D-240); 5 unless changed",
+      description: "Minutes without activity before it sleeps (D-240); 1 unless changed",
     }),
     operation: ComputerOperation.nullable().optional().openapi({
       description: "The last reset: in progress, done (with its undo point) or failed (D-240)",
@@ -189,10 +189,10 @@ export const UpdateComputerRequest = z
     idle_sleep_minutes: z
       .number()
       .int()
-      .min(5)
+      .min(1)
       .max(60)
       .optional()
-      .openapi({ description: "Minutes without activity before it sleeps: 5, 15, 30 or 60" }),
+      .openapi({ description: "Minutes without activity before it sleeps: 1, 5, 15, 30 or 60" }),
   })
   .openapi("UpdateComputerRequest");
 

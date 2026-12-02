@@ -417,6 +417,8 @@ class ChatState {
     this.lastRunId,
     this.costUsd = 0,
     this.tokens = 0,
+    this.tokensOut = 0,
+    this.generationMs = 0,
     this.lastSent,
     this.answeredUi = const {},
     this.offline = false,
@@ -467,6 +469,8 @@ class ChatState {
   final String? lastRunId;
   final double costUsd;
   final int tokens;
+  final int tokensOut;
+  final int generationMs;
   final SentMessage? lastSent;
 
   /// The last message sent from here can be sent again (words, files, or both).
@@ -486,6 +490,8 @@ class ChatState {
     String? lastRunId,
     double? costUsd,
     int? tokens,
+    int? tokensOut,
+    int? generationMs,
     SentMessage? lastSent,
     Set<String>? answeredUi,
     bool? offline,
@@ -512,6 +518,8 @@ class ChatState {
     lastRunId: lastRunId ?? this.lastRunId,
     costUsd: costUsd ?? this.costUsd,
     tokens: tokens ?? this.tokens,
+    tokensOut: tokensOut ?? this.tokensOut,
+    generationMs: generationMs ?? this.generationMs,
     lastSent: lastSent ?? this.lastSent,
     answeredUi: answeredUi ?? this.answeredUi,
     offline: offline ?? this.offline,
@@ -1618,7 +1626,9 @@ class ChatController extends Notifier<ChatState> {
           state = state.copyWith(conversationId: conversationId);
           _follow(conversationId);
         }
-        ref.invalidate(conversationsProvider(botId));
+        Timer.run(() {
+          if (ref.mounted) ref.invalidate(conversationsProvider(botId));
+        });
       }
       if (createdNewConversation && trimmed.isNotEmpty) {
         final targetConv = conversationId;
@@ -1965,7 +1975,14 @@ class ChatController extends Notifier<ChatState> {
     _sub?.cancel();
     if (_followedRun != runId) _releaseRun();
     final fresh = afterSeq == 0;
-    state = state.copyWith(activeRunId: runId, lastRunId: runId, costUsd: fresh ? 0 : null, tokens: fresh ? 0 : null);
+    state = state.copyWith(
+      activeRunId: runId,
+      lastRunId: runId,
+      costUsd: fresh ? 0 : null,
+      tokens: fresh ? 0 : null,
+      tokensOut: fresh ? 0 : null,
+      generationMs: fresh ? 0 : null,
+    );
     _appliedSeq = afterSeq;
     _silentTicks = 0;
     _quietChecks = 0;
@@ -2412,18 +2429,37 @@ class ChatController extends Notifier<ChatState> {
       case CheckpointCreatedItem(:final event):
         entries.add(NoticeEntry(kind: NoticeKind.checkpoint, text: event.payload.label, refId: event.payload.checkpointId));
       case ComputerStateItem(:final event):
-        final last = entries.isEmpty ? null : entries.last;
         final text = event.payload.state.value;
         // Which computer it is about: a bot may work on two (computer places), and the notice's
         // words and its Restart belong to that one.
         final about = event.payload.computerId;
+        // Once the computer is waking or running again, clear any stale error notice for it in the
+        // current turn so it doesn't linger or jump back in after recovery.
+        if (const {'running', 'idle', 'starting', 'creating', 'restoring'}.contains(text)) {
+          final turnStart = entries.lastIndexWhere((x) => x is MessageEntry && x.role == 'user');
+          for (var j = entries.length - 1; j > turnStart; j--) {
+            final x = entries[j];
+            if (x is NoticeEntry &&
+                x.kind == NoticeKind.computer &&
+                x.text == 'error' &&
+                (x.refId == null || x.refId == about)) {
+              entries.removeAt(j);
+            }
+          }
+        }
+        final last = entries.isEmpty ? null : entries.last;
         if (last is NoticeEntry && last.kind == NoticeKind.computer && (last.refId == null || last.refId == about)) {
           entries[entries.length - 1] = NoticeEntry(kind: NoticeKind.computer, text: text, refId: about);
         } else {
           entries.add(NoticeEntry(kind: NoticeKind.computer, text: text, refId: about));
         }
       case UsageItem(:final event):
-        state = state.copyWith(costUsd: event.payload.costUsd.toDouble(), tokens: (event.payload.tokensIn + event.payload.tokensOut).toInt());
+        state = state.copyWith(
+          costUsd: event.payload.costUsd.toDouble(),
+          tokens: (event.payload.tokensIn + event.payload.tokensOut).toInt(),
+          tokensOut: event.payload.tokensOut.toInt(),
+          generationMs: event.payload.generationMs ?? state.generationMs,
+        );
         return;
       case RunFailedItem(:final event) when state.activeRunId != null:
         _runs.chatEnded(state.activeRunId!, RunStatus.failed);

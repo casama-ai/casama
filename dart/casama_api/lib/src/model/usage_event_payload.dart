@@ -25,6 +25,8 @@ class UsageEventPayload {
     required  this.tokensOut,
 
     required  this.costUsd,
+
+     this.generationMs,
   });
 
           // minimum: 0
@@ -66,19 +68,34 @@ class UsageEventPayload {
 
 
 
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'generation_ms',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? generationMs;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is UsageEventPayload &&
       other.tokensIn == tokensIn &&
       other.tokensOut == tokensOut &&
-      other.costUsd == costUsd;
+      other.costUsd == costUsd &&
+      other.generationMs == generationMs;
 
     @override
     int get hashCode =>
         tokensIn.hashCode +
         tokensOut.hashCode +
-        costUsd.hashCode;
+        costUsd.hashCode +
+        generationMs.hashCode;
 
   factory UsageEventPayload.fromJson(Map<String, dynamic> json) => _$UsageEventPayloadFromJson(json);
 

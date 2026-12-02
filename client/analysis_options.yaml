@@ -2,9 +2,11 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - lib/l10n/generated/**
+    - test/.generated/**
     - build/**
     - third_party/**
     - android/**
+    - wear/**
     - ios/**
     - web/**
     - windows/**

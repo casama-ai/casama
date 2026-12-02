@@ -9,6 +9,7 @@ import '../../../theme/app_tokens.dart';
 import '../../../ui/adaptive_modal.dart';
 import '../../../ui/app_card.dart';
 import '../../../ui/form_sheet.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_parts.dart';
 import 'cost_view.dart';
@@ -44,6 +45,7 @@ class CostTiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final t = costs.totals;
     final p = costs.previous;
     // The margin is always at list prices, so a free plan never shows as a 100% margin.
@@ -61,7 +63,7 @@ class CostTiles extends StatelessWidget {
       CostTile(
         key: const Key('costTile-spent'),
         label: costSpendLabel(l10n, basis),
-        value: costUsd(t.spentUsd, locale),
+        value: money.format(t.spentUsd, locale),
         headline: true,
         change: CostChange.of(l10n, t.spentUsd, p?.spentUsd),
         changeSuffix: before,
@@ -69,7 +71,7 @@ class CostTiles extends StatelessWidget {
       CostTile(
         key: const Key('costTile-charged'),
         label: l10n.costCharged,
-        value: costUsd(t.chargedUsd, locale),
+        value: money.format(t.chargedUsd, locale),
         change: CostChange.of(l10n, t.chargedUsd, p?.chargedUsd),
         changeSuffix: before,
       ),
@@ -98,7 +100,7 @@ class CostTiles extends StatelessWidget {
       CostTile(
         key: const Key('costTile-notRecorded'),
         label: l10n.costNotRecorded,
-        value: known ? costUsd(t.notRecordedUsd, locale) : kMissingValue,
+        value: known ? money.format(t.notRecordedUsd, locale) : kMissingValue,
         caption: !known
             ? l10n.costNoVendorFigures
             : filtered || services == null
@@ -277,6 +279,7 @@ Future<void> showNotRecordedSheet(
     builder: (sheet) {
       final l10n = sheet.l10n;
       final locale = l10n.localeName;
+      final money = costMoneyOf(context);
       final text = sheet.textTheme;
       final muted = sheet.colorScheme.onSurfaceVariant;
       final gaps = costGaps(services);
@@ -325,8 +328,8 @@ Future<void> showNotRecordedSheet(
                               ),
                               Text(
                                 l10n.costTheySayWeRecorded(
-                                  costUsd(r.reportedUsd, locale),
-                                  costUsd(listRowSpentUsd(r), locale),
+                                  money.format(r.reportedUsd, locale),
+                                  money.format(listRowSpentUsd(r), locale),
                                 ),
                                 style: text.bodySmall?.copyWith(color: muted),
                               ),
@@ -335,7 +338,10 @@ Future<void> showNotRecordedSheet(
                         ),
                         const SizedBox(width: AppSpace.sm),
                         Text(
-                          costUsd(r.reportedUsd! - listRowSpentUsd(r), locale),
+                          money.format(
+                            r.reportedUsd! - listRowSpentUsd(r),
+                            locale,
+                          ),
                           style: text.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
                             fontFeatures: AppText.tabular,

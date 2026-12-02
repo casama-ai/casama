@@ -930,6 +930,22 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       w.find(query, configuration: cfg) { findResult in
         result(["found": findResult.matchFound])
       }
+    case "keyboard":
+      // The person has the page (Take Over, "Your turn"): it takes the keyboard at once, so what
+      // they type reaches the page and not Flutter, where Space or Enter pressed the focused Hand
+      // Back (2026-12-02 e2e run: "I cannot type"). When the bot drives again, the keyboard goes
+      // back to the app's message box. iOS and Android shut or open the soft keyboard instead.
+      let allowed = args["allowed"] as? Bool ?? false
+      web?.personHasIt = allowed
+      if let w = web, let win = w.window {
+        if allowed, !w.parked, !w.isHidden {
+          win.makeFirstResponder(w)
+        } else if !allowed, let fr = win.firstResponder as? NSView, fr.isDescendant(of: w),
+                  let root = mainWindow?.contentView {
+          win.makeFirstResponder(root)
+        }
+      }
+      result(nil)
     case "setConfig":
       applyConfig(args)
       result(nil)
@@ -1037,6 +1053,13 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     w.frame = holder.bounds
     w.autoresizingMask = [.width, .height]
     holder.addSubview(w)
+    // Shown again while the page is the person's: it takes the keyboard (see "keyboard").
+    if let cw = w as? CasamaMacWebView, cw.personHasIt {
+      DispatchQueue.main.async { [weak cw] in
+        guard let cw, !cw.parked, let win = cw.window else { return }
+        win.makeFirstResponder(cw)
+      }
+    }
   }
 
   // MARK: Page script
@@ -1174,6 +1197,14 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
   }
 
+  func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+    channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
+  }
+
+  func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+    channel?.invokeMethod("pageFinished", arguments: ["url": webView.url?.absoluteString ?? "", "title": webView.title ?? ""])
+  }
+
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
     endNapPrevention()
     channel?.invokeMethod("gone", arguments: ["reason": "killed"])
@@ -1300,12 +1331,16 @@ private final class CasamaMacWebView: WKWebView {
     parked ? nil : super.hitTest(point)
   }
   override var acceptsFirstResponder: Bool { parked ? false : super.acceptsFirstResponder }
+  /// True while the page is the person's (Take Over, "Your turn"): it may take the keyboard
+  /// without a click, since they're about to type into it.
+  var personHasIt = false
   /// True when the person already focused the page or is clicking into it now. The page itself
   /// (`autofocus` on load, script `focus()`, or a bot click) never takes the keyboard from
   /// Flutter's message box (checked from `MainFlutterWindow.makeFirstResponder`, before AppKit
   /// asks `FlutterView` to resign; D-549 G1/G2).
   func allowsFocus(in win: NSWindow) -> Bool {
     guard !parked else { return false }
+    if personHasIt { return true }
     if let fr = win.firstResponder as? NSView, fr.isDescendant(of: self) { return true }
     guard let event = NSApp.currentEvent, event.window === win,
           [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type),

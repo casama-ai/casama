@@ -27,7 +27,9 @@ class AppBrowserWebArea extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) => switch (defaultTargetPlatform) {
+  Widget build(BuildContext context) => _CountedWebArea(child: _area());
+
+  Widget _area() => switch (defaultTargetPlatform) {
     TargetPlatform.iOS => UiKitView(
       viewType: MethodAppBrowserChannel.viewType,
       gestureRecognizers: _gestures,
@@ -46,6 +48,34 @@ class AppBrowserWebArea extends StatelessWidget {
     TargetPlatform.windows => _LinuxAppBrowserWebArea(suppressed: suppressed),
     _ => const SizedBox.shrink(),
   };
+}
+
+/// Counts itself in [AppBrowserShown] while it is in the tree, so the bot's cursor waits its beat
+/// only while someone can see the page (FAST-BOTS-PLAN Phase 5).
+class _CountedWebArea extends StatefulWidget {
+  const _CountedWebArea({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_CountedWebArea> createState() => _CountedWebAreaState();
+}
+
+class _CountedWebAreaState extends State<_CountedWebArea> {
+  @override
+  void initState() {
+    super.initState();
+    AppBrowserShown.areas++;
+  }
+
+  @override
+  void dispose() {
+    AppBrowserShown.areas--;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Hosts the WebKitGTK `WebKitWebView` inside the Linux window's `GtkOverlay` (§4.2): sends this

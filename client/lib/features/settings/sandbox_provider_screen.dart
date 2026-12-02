@@ -315,7 +315,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
     final showFields = !isOAuthProvider || _showManualApiKey || manualConnected;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sandbox provider')),
+      appBar: AppBar(title: Text(context.l10n.settingsSandboxProviderTitle)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -325,7 +325,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                 children: [
                   Text(_error!),
                   const SizedBox(height: 12),
-                  FilledButton(onPressed: _load, child: const Text('Retry')),
+                  FilledButton(onPressed: _load, child: Text(context.l10n.reachabilityRetry)),
                 ],
               ),
             )
@@ -336,15 +336,15 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Bring your own sandbox provider',
+                      Text(
+                        context.l10n.sandboxByoTitle,
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         byoEnabled
-                            ? 'Choose where new bot computers run. Computers using your own API key are billed directly by that provider and cost \$0 in Casama computer hours.'
-                            : 'Bring-your-own sandbox providers are currently disabled by this server\'s administrator.',
+                            ? context.l10n.sandboxByoHelp
+                            : context.l10n.sandboxByoDisabled,
                         style: TextStyle(color: muted),
                       ),
                     ],
@@ -359,14 +359,14 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                         DropdownButtonFormField<String>(
                           key: ValueKey(_selected),
                           initialValue: _selected,
-                          decoration: const InputDecoration(
-                            labelText: 'New computers run on',
+                          decoration: InputDecoration(
+                            labelText: context.l10n.sandboxRunOn,
                             border: OutlineInputBorder(),
                           ),
                           items: [
                             DropdownMenuItem(
                               value: 'default',
-                              child: Text('Default ($defaultProvider)'),
+                              child: Text(context.l10n.sandboxDefaultProvider(defaultProvider)),
                             ),
                             for (final p in providers)
                               DropdownMenuItem(
@@ -434,8 +434,8 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                               ),
                               label: Text(
                                 showFields
-                                    ? 'Hide manual API key fields'
-                                    : 'Or connect with a $selectedName API key instead',
+                                    ? context.l10n.sandboxHideManualKey
+                                    : context.l10n.sandboxConnectWithKey(selectedName),
                               ),
                             ),
                             if (showFields) const SizedBox(height: 8),
@@ -474,7 +474,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                                       ? null
                                       : () => _verify(selectedDesc),
                                   icon: const Icon(LucideIcons.plugZap, size: 16),
-                                  label: const Text('Test connection'),
+                                  label: Text(context.l10n.sandboxTestConnection),
                                 ),
                                 const SizedBox(width: 12),
                               ],
@@ -495,7 +495,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
                                         height: 16,
                                         child: CircularProgressIndicator(strokeWidth: 2),
                                       )
-                                    : const Text('Save'),
+                                    : Text(context.l10n.save),
                               ),
                             ],
                           ),
@@ -539,7 +539,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
         onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
           labelText: required ? '$label *' : label,
-          hintText: isSavedSecret ? 'Saved — leave blank to keep' : placeholder,
+          hintText: isSavedSecret ? context.l10n.sandboxSavedKeep : placeholder,
           border: const OutlineInputBorder(),
         ),
       ),
@@ -834,14 +834,14 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Sandbox provider (Computers)',
+          Text(
+            context.l10n.sandboxAdminTitle,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Allow workspaces to bring their own sandbox API key'),
+            title: Text(context.l10n.sandboxAdminAllowOwn),
             value: _ownEnabled,
             onChanged: _busy ? null : (v) => setState(() => _ownEnabled = v),
           ),
@@ -849,12 +849,12 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
           DropdownButtonFormField<String>(
             key: ValueKey(_selected),
             initialValue: _selected,
-            decoration: const InputDecoration(
-              labelText: 'Default provider for new computers',
+            decoration: InputDecoration(
+              labelText: context.l10n.sandboxAdminDefaultProvider,
               border: OutlineInputBorder(),
             ),
             items: [
-              const DropdownMenuItem(value: 'default', child: Text('Default (Docker / .env)')),
+              DropdownMenuItem(value: 'default', child: Text(context.l10n.sandboxAdminDefaultDocker)),
               for (final p in providers)
                 DropdownMenuItem(
                   value: p['id'] as String,
@@ -909,8 +909,8 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
                 ),
                 label: Text(
                   showFields
-                      ? 'Hide manual API key fields'
-                      : 'Or connect with a $selectedName API key instead',
+                      ? context.l10n.sandboxHideManualKey
+                      : context.l10n.sandboxConnectWithKey(selectedName),
                 ),
               ),
               if (showFields) const SizedBox(height: 8),
@@ -927,7 +927,7 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
                     decoration: InputDecoration(
                       labelText: raw['required'] == true ? '${raw['label']} *' : raw['label'] as String,
                       hintText: active == _selected && savedSecrets[raw['key']] == true
-                          ? 'Saved — leave blank to keep'
+                          ? context.l10n.sandboxSavedKeep
                           : raw['placeholder']?.toString(),
                       border: const OutlineInputBorder(),
                     ),
@@ -951,11 +951,11 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
                   OutlinedButton.icon(
                     onPressed: _busy || _oauthPending || !canSubmit ? null : () => _verify(selectedDesc),
                     icon: const Icon(LucideIcons.plugZap, size: 16),
-                    label: const Text('Test connection'),
+                    label: Text(context.l10n.sandboxTestConnection),
                   ),
                 FilledButton(
                   onPressed: _busy || _oauthPending || !canSubmit ? null : () => _save(selectedDesc),
-                  child: const Text('Save sandbox settings'),
+                  child: Text(context.l10n.sandboxAdminSave),
                 ),
               ],
             ),
@@ -1042,7 +1042,7 @@ class _ProviderOAuthCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  connected ? connectedTitle : 'Sign in with $providerName',
+                  connected ? connectedTitle : context.l10n.sandboxSignInWith(providerName),
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -1051,16 +1051,16 @@ class _ProviderOAuthCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             needsReauth
-                ? 'Your $providerName connection expired or was disconnected. Sign in with $providerName again to resume running computers.'
+                ? context.l10n.sandboxReauthHelp(providerName)
                 : connected
-                    ? 'Casama refreshes your $providerName access automatically. No API key to copy or rotate.'
-                    : 'Connect your $providerName account in one click without copying an API key. You choose which permissions Casama gets.',
+                    ? context.l10n.sandboxConnectedHelp(providerName)
+                    : context.l10n.sandboxConnectHelp(providerName),
             style: TextStyle(fontSize: 13, color: needsReauth ? cs.error : cs.onSurfaceVariant),
           ),
           if (missingScopes.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Missing permissions: ${missingScopes.join(', ')}. Reconnect and keep them selected so Casama can start and stop computers.',
+              context.l10n.sandboxMissingScopes(missingScopes.join(', ')),
               style: TextStyle(fontSize: 12, color: cs.error, fontWeight: FontWeight.w500),
             ),
           ],
@@ -1074,8 +1074,8 @@ class _ProviderOAuthCard extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 10),
-                Expanded(child: Text('Waiting for $providerName sign-in in your browser…')),
-                TextButton(onPressed: onCancel, child: const Text('Cancel')),
+                Expanded(child: Text(context.l10n.sandboxWaitingSignIn(providerName))),
+                TextButton(onPressed: onCancel, child: Text(context.l10n.cancel)),
               ],
             )
           else
@@ -1086,18 +1086,18 @@ class _ProviderOAuthCard extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: busy ? null : onSignIn,
                   icon: const Icon(LucideIcons.logIn, size: 16),
-                  label: Text(connected ? 'Reconnect with $providerName' : 'Sign in with $providerName'),
+                  label: Text(connected ? context.l10n.sandboxReconnectWith(providerName) : context.l10n.sandboxSignInWith(providerName)),
                 ),
                 if (connected && onVerify != null)
                   OutlinedButton.icon(
                     onPressed: busy ? null : onVerify,
                     icon: const Icon(LucideIcons.plugZap, size: 16),
-                    label: const Text('Test connection'),
+                    label: Text(context.l10n.sandboxTestConnection),
                   ),
                 if (connected && onDisconnect != null)
                   OutlinedButton(
                     onPressed: busy ? null : onDisconnect,
-                    child: const Text('Disconnect'),
+                    child: Text(context.l10n.disconnect),
                   ),
               ],
             ),

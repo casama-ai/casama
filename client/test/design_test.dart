@@ -161,7 +161,7 @@ void main() {
     },
   );
 
-  testWidgets('a page published three times in one turn gets one Show in Library button', (tester) async {
+  testWidgets('a page published three times in one turn gets one preview card, replaced by the reply page card', (tester) async {
     tester.view.physicalSize = const Size(500, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -178,15 +178,76 @@ void main() {
       backend.runEventsController
         ..add(ev(seq++, 'message.delta', {'message_id': 'm$n', 'text': 'Fixing it, take $n.'}))
         ..add(ev(seq++, 'message.completed', {'message_id': 'm$n', 'content': [{'type': 'text', 'text': 'Fixing it, take $n.'}]}))
-        ..add(ev(seq++, 'tool.started', {'call_id': 'p$n', 'tool': 'pages.publish', 'args_redacted': <String, Object?>{}}))
-        ..add(ev(seq++, 'tool.completed', {'call_id': 'p$n', 'result_preview': 'ok', 'artifact_path': null, 'duration_ms': 20}));
+        ..add(ev(seq++, 'tool.started', {'call_id': 'p$n', 'tool': 'pages.publish', 'args_redacted': <String, Object?>{'title': 'Coffee'}}))
+        ..add(ev(seq++, 'tool.completed', {'call_id': 'p$n', 'result_preview': 'Coffee', 'artifact_path': 'page:page-1', 'duration_ms': 20}));
     }
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Fixing it, take 3.'), findsOneWidget);
+    expect(find.text('Show in Library'), findsNothing);
     expect(find.byKey(const Key('openPages-p3')), findsOneWidget);
+    expect(find.byKey(const Key('pageCard-page-1')), findsOneWidget);
     expect(find.byKey(const Key('openPages-p1')), findsNothing);
     expect(find.byKey(const Key('openPages-p2')), findsNothing);
+    // Once the final reply attaches its own page card, the tool-level card steps aside.
+    backend.runEventsController.add(ev(seq++, 'message.completed', {
+      'message_id': 'm-final',
+      'content': [
+        {'type': 'text', 'text': 'All set.'},
+        {'type': 'page', 'page_id': 'page-1', 'title': 'Coffee', 'version': 3},
+      ],
+    }));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('openPages-p3')), findsNothing);
+    expect(find.byKey(const Key('pageCard-page-1')), findsOneWidget);
+  });
+
+  testWidgets('a stale computer error notice disappears once the computer is running', (tester) async {
+    tester.view.physicalSize = const Size(500, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final backend = FakeBackend()..teamComputerState = ComputerState.error;
+    await tester.pumpWidget(_app(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('messageInput')), 'run something');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pump();
+    backend.runEventsController
+      ..add(ev(1, 'run.started', {'trigger': 'chat', 'model': 'm', 'computer_id': computerId}))
+      ..add(ev(2, 'computer.state', {'computer_id': computerId, 'state': 'error'}))
+      ..add(ev(3, 'message.delta', {'message_id': 'm1', 'text': 'Retrying...'}))
+      ..add(ev(4, 'message.completed', {'message_id': 'm1', 'content': [{'type': 'text', 'text': 'Retrying...'}]}));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('noticeRestartComputer')), findsOneWidget);
+    // Once the computer recovers and emits running, the stale error pill is removed.
+    backend.runEventsController.add(ev(5, 'computer.state', {'computer_id': computerId, 'state': 'running'}));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('noticeRestartComputer')), findsNothing);
+    expect(find.byKey(const Key('noticeMoreFixes')), findsNothing);
+  });
+
+  testWidgets('a replayed computer error notice is hidden when the computer is already running', (tester) async {
+    tester.view.physicalSize = const Size(500, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final backend = FakeBackend()..teamComputerState = ComputerState.running;
+    await tester.pumpWidget(_app(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('messageInput')), 'check it');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pump();
+    backend.runEventsController
+      ..add(ev(1, 'run.started', {'trigger': 'chat', 'model': 'm', 'computer_id': computerId}))
+      ..add(ev(2, 'computer.state', {'computer_id': computerId, 'state': 'error'}));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('noticeRestartComputer')), findsNothing);
+    expect(find.byKey(const Key('noticeMoreFixes')), findsNothing);
   });
 
   testWidgets(

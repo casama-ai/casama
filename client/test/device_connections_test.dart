@@ -244,6 +244,8 @@ void main() {
     expect(backend.grants, isEmpty);
 
     // A bot can be allowed from here too, without waiting for it to ask.
+    await tester.ensureVisible(find.byKey(const Key('grantAdd-calendar')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('grantAdd-calendar')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('grantPick-$botId')));

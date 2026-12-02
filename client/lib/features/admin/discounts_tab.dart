@@ -293,7 +293,7 @@ class _DiscountsTabState extends ConsumerState<DiscountsTab> {
       onRefresh: _refresh,
       children: [
         AdminSectionHeader(
-          section: AdminSection.discounts,
+          section: AdminSection.promotions,
           actions: [
             FilledButton.icon(
               key: const Key('discountNew'),

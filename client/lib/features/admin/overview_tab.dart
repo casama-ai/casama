@@ -13,12 +13,9 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/motion.dart';
 import '../../ui/app_card.dart';
-import 'capacity_card.dart';
-import 'inactivity_card.dart';
 import 'live_users_card.dart' show adminLiveOnlineProvider;
 import 'costs/spend_card.dart';
 import 'admin_nav.dart';
-import 'admin_search.dart';
 import 'ui/admin_ui.dart';
 
 final adminOverviewProvider = FutureProvider<AdminOverview?>((ref) async {
@@ -100,24 +97,23 @@ class OverviewTab extends ConsumerWidget {
                 ),
                 AdminStat(icon: LucideIcons.user, label: l10n.adminUsers, value: o.users.humanizedCount(locale), onTap: () => open(AdminSection.users)),
                 AdminStat(icon: LucideIcons.boxes, label: l10n.adminWorkspaces, value: o.orgs.humanizedCount(locale), onTap: () => open(AdminSection.workspaces)),
-                AdminStat(icon: LucideIcons.bot, label: l10n.bots, value: o.bots.humanizedCount(locale)),
+                AdminStat(icon: LucideIcons.bot, label: l10n.bots, value: o.bots.humanizedCount(locale), onTap: () => open(AdminSection.workspaces)),
                 AdminStat(icon: LucideIcons.banknote, label: l10n.cost24h, value: formatUsd(o.cost24hUsd, locale), onTap: () => open(AdminSection.costs)),
-                AdminStat(icon: LucideIcons.circlePlay, label: l10n.runs24h, value: o.runs24h.humanizedCount(locale), tone: AdminTone.info),
+                AdminStat(icon: LucideIcons.circlePlay, label: l10n.runs24h, value: o.runs24h.humanizedCount(locale), tone: AdminTone.info, onTap: () => open(AdminSection.growth)),
                 AdminStat(
                   icon: LucideIcons.circleAlert,
                   label: l10n.failedRuns24h,
                   value: o.failedRuns24h.humanizedCount(locale),
                   tone: o.failedRuns24h > 0 ? AdminTone.negative : AdminTone.positive,
+                  onTap: () => AdminNav.open(context, AdminSection.health, subTab: 'failures'),
                 ),
-                AdminStat(icon: LucideIcons.monitor, label: l10n.computersRunning, value: o.computersRunning.humanizedCount(locale)),
-                AdminStat(icon: LucideIcons.monitorSmartphone, label: l10n.devicesOnline, value: o.devicesOnline.humanizedCount(locale)),
+                AdminStat(icon: LucideIcons.monitor, label: l10n.computersRunning, value: o.computersRunning.humanizedCount(locale), onTap: () => open(AdminSection.health)),
+                AdminStat(icon: LucideIcons.monitorSmartphone, label: l10n.devicesOnline, value: o.devicesOnline.humanizedCount(locale), onTap: () => open(AdminSection.growth)),
               ],
             ),
             if (sectionList != null) ...[sectionList!, const SizedBox(height: AppSpace.md)],
             // Spent, charged and margin at a glance; the Costs section has the rest.
             CostSpendCard(onOpen: () => open(AdminSection.costs)),
-            const AdminAnchor(id: AdminAnchors.capacity, child: CapacityCard()),
-            const AdminAnchor(id: AdminAnchors.inactivity, child: InactivityCard()),
           ],
         );
       },
@@ -127,12 +123,13 @@ class OverviewTab extends ConsumerWidget {
 
 /// One row of "Needs attention".
 class _Item {
-  const _Item({required this.key, required this.icon, required this.title, required this.tone, this.section});
+  const _Item({required this.key, required this.icon, required this.title, required this.tone, this.section, this.subTab});
   final String key;
   final IconData icon;
   final String title;
   final AdminTone tone;
   final AdminSection? section;
+  final String? subTab;
 }
 
 /// What's waiting, at the top of the overview, each row opening its section. Nothing waiting:
@@ -150,17 +147,36 @@ class _Attention extends ConsumerWidget {
       if (badges[AdminSection.vendors] != null)
         _Item(key: 'vendors', icon: LucideIcons.gauge, title: l10n.adminAttentionVendors(badges[AdminSection.vendors]!.count), tone: badges[AdminSection.vendors]!.tone, section: AdminSection.vendors),
       if (overview.failedRuns24h > 0)
-        _Item(key: 'runs', icon: LucideIcons.circleAlert, title: l10n.adminAttentionFailedRuns(overview.failedRuns24h.toInt()), tone: AdminTone.negative),
+        _Item(
+          key: 'runs',
+          icon: LucideIcons.circleAlert,
+          title: l10n.adminAttentionFailedRuns(overview.failedRuns24h.toInt()),
+          tone: AdminTone.negative,
+          section: AdminSection.health,
+          subTab: 'failures',
+        ),
       if (badges[AdminSection.support] != null)
         _Item(key: 'support', icon: LucideIcons.lifeBuoy, title: l10n.adminAttentionTickets(count(AdminSection.support)), tone: badges[AdminSection.support]!.tone, section: AdminSection.support),
-      if (badges[AdminSection.reports] != null)
-        _Item(key: 'reports', icon: LucideIcons.flag, title: l10n.adminAttentionReports(count(AdminSection.reports)), tone: badges[AdminSection.reports]!.tone, section: AdminSection.reports),
-      if (badges[AdminSection.abuse] != null)
-        _Item(key: 'abuse', icon: LucideIcons.shieldAlert, title: l10n.adminAttentionAbuse(count(AdminSection.abuse)), tone: badges[AdminSection.abuse]!.tone, section: AdminSection.abuse),
+      if (badges[AdminSection.trustSafety] != null)
+        _Item(
+          key: 'safety',
+          icon: LucideIcons.shieldAlert,
+          title: '${count(AdminSection.trustSafety)} Trust & Safety item${count(AdminSection.trustSafety) == 1 ? '' : 's'}',
+          tone: badges[AdminSection.trustSafety]!.tone,
+          section: AdminSection.trustSafety,
+        ),
       if (badges[AdminSection.waitlist] != null)
         _Item(key: 'waitlist', icon: LucideIcons.listOrdered, title: l10n.adminAttentionWaitlist(count(AdminSection.waitlist)), tone: badges[AdminSection.waitlist]!.tone, section: AdminSection.waitlist),
       if (badges[AdminSection.domains] != null)
         _Item(key: 'domains', icon: LucideIcons.globe, title: l10n.adminAttentionDomains(count(AdminSection.domains)), tone: badges[AdminSection.domains]!.tone, section: AdminSection.domains),
+      if (badges[AdminSection.testimonials] != null)
+        _Item(key: 'testimonials', icon: LucideIcons.quote, title: '${count(AdminSection.testimonials)} testimonial draft${count(AdminSection.testimonials) == 1 ? '' : 's'}', tone: badges[AdminSection.testimonials]!.tone, section: AdminSection.testimonials),
+      if (badges[AdminSection.partners] != null)
+        _Item(key: 'partners', icon: LucideIcons.handshake, title: '${count(AdminSection.partners)} partner application${count(AdminSection.partners) == 1 ? '' : 's'}', tone: badges[AdminSection.partners]!.tone, section: AdminSection.partners),
+      if (badges[AdminSection.mail] != null)
+        _Item(key: 'mail', icon: LucideIcons.mail, title: '${count(AdminSection.mail)} auto-paused mail address${count(AdminSection.mail) == 1 ? '' : 'es'}', tone: badges[AdminSection.mail]!.tone, section: AdminSection.mail),
+      if (badges[AdminSection.security] != null)
+        _Item(key: 'security', icon: LucideIcons.lockKeyhole, title: '${count(AdminSection.security)} pending agent request${count(AdminSection.security) == 1 ? '' : 's'}', tone: badges[AdminSection.security]!.tone, section: AdminSection.security),
     ];
     if (items.isEmpty) {
       return Padding(
@@ -189,7 +205,7 @@ class _Attention extends ConsumerWidget {
                 icon: i.icon,
                 iconColor: adminToneColor(context, i.tone),
                 title: i.title,
-                onTap: i.section == null ? null : () => AdminNav.open(context, i.section!),
+                onTap: i.section == null ? null : () => AdminNav.open(context, i.section!, subTab: i.subTab),
               ),
           ],
         ),

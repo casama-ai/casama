@@ -4,9 +4,11 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:casama_sdk/casama_sdk.dart' show PackExportFile, PackFileInput;
 
-/// A pack holds at most 400 files and 10 MB (docs/PLUGINS-AND-PACKS-PLAN.md A.4).
+import '../../core/client_tuning.dart';
+
+/// A pack holds at most 400 files and [packMaxBytes] (docs/PLUGINS-AND-PACKS-PLAN.md A.4).
 const packMaxFiles = 400;
-const packMaxBytes = 10 * 1024 * 1024;
+int get packMaxBytes => ClientTuning.packMaxBytes;
 
 /// Why a picked file can't be a pack.
 enum PackFileProblem { unreadable, tooBig }

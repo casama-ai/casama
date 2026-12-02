@@ -22,6 +22,7 @@ import '../../ui/glow_button.dart';
 import '../desktop/desktop_context.dart';
 import '../files/file_preview.dart' show mimeFor;
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../siri/siri_index.dart';
 
 /// Quick ask (global shortcut, share-to-bot target): pick a bot, type, send; opens the chat.
@@ -77,7 +78,7 @@ class _QuickAskScreenState extends ConsumerState<QuickAskScreen> {
     super.dispose();
   }
 
-  static const _maxFileBytes = 25 * 1024 * 1024;
+  static int get _maxFileBytes => ClientTuning.maxFileBytes;
 
   Future<void> _send() async {
     final bot = _botId;

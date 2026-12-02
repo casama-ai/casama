@@ -34,6 +34,8 @@ import 'package:casama_api/src/model/admin_bot_setting.dart';
 import 'package:casama_api/src/model/admin_browser_guard.dart';
 import 'package:casama_api/src/model/admin_call_limits.dart';
 import 'package:casama_api/src/model/admin_check.dart';
+import 'package:casama_api/src/model/admin_client_tuning.dart';
+import 'package:casama_api/src/model/admin_computer_sleep.dart';
 import 'package:casama_api/src/model/admin_cost_key.dart';
 import 'package:casama_api/src/model/admin_cost_key_list.dart';
 import 'package:casama_api/src/model/admin_cost_row.dart';
@@ -54,6 +56,8 @@ import 'package:casama_api/src/model/admin_domain.dart';
 import 'package:casama_api/src/model/admin_domain_order.dart';
 import 'package:casama_api/src/model/admin_domains.dart';
 import 'package:casama_api/src/model/admin_domains_counts.dart';
+import 'package:casama_api/src/model/admin_failed_run.dart';
+import 'package:casama_api/src/model/admin_failed_run_list.dart';
 import 'package:casama_api/src/model/admin_growth.dart';
 import 'package:casama_api/src/model/admin_growth_cohort.dart';
 import 'package:casama_api/src/model/admin_growth_cohort_week.dart';
@@ -90,7 +94,13 @@ import 'package:casama_api/src/model/admin_model_access.dart';
 import 'package:casama_api/src/model/admin_model_access_casama_models.dart';
 import 'package:casama_api/src/model/admin_model_catalog.dart';
 import 'package:casama_api/src/model/admin_org.dart';
+import 'package:casama_api/src/model/admin_org_bot_summary.dart';
+import 'package:casama_api/src/model/admin_org_detail.dart';
+import 'package:casama_api/src/model/admin_org_detail_usage.dart';
+import 'package:casama_api/src/model/admin_org_domain_summary.dart';
 import 'package:casama_api/src/model/admin_org_list.dart';
+import 'package:casama_api/src/model/admin_org_mail_summary.dart';
+import 'package:casama_api/src/model/admin_org_member_summary.dart';
 import 'package:casama_api/src/model/admin_overview.dart';
 import 'package:casama_api/src/model/admin_partner.dart';
 import 'package:casama_api/src/model/admin_partner_code.dart';
@@ -104,12 +114,28 @@ import 'package:casama_api/src/model/admin_pin_state.dart';
 import 'package:casama_api/src/model/admin_plan.dart';
 import 'package:casama_api/src/model/admin_price_tables.dart';
 import 'package:casama_api/src/model/admin_pricing.dart';
+import 'package:casama_api/src/model/admin_search_hit.dart';
+import 'package:casama_api/src/model/admin_search_response.dart';
 import 'package:casama_api/src/model/admin_service.dart';
 import 'package:casama_api/src/model/admin_service_list.dart';
 import 'package:casama_api/src/model/admin_testimonial.dart';
 import 'package:casama_api/src/model/admin_testimonials.dart';
+import 'package:casama_api/src/model/admin_usage_slice.dart';
 import 'package:casama_api/src/model/admin_user.dart';
+import 'package:casama_api/src/model/admin_user_abuse_summary.dart';
+import 'package:casama_api/src/model/admin_user_comp_summary.dart';
+import 'package:casama_api/src/model/admin_user_daily_activity.dart';
+import 'package:casama_api/src/model/admin_user_detail.dart';
+import 'package:casama_api/src/model/admin_user_detail_online.dart';
+import 'package:casama_api/src/model/admin_user_detail_usage.dart';
+import 'package:casama_api/src/model/admin_user_device_summary.dart';
+import 'package:casama_api/src/model/admin_user_journey_event.dart';
+import 'package:casama_api/src/model/admin_user_journey_summary.dart';
+import 'package:casama_api/src/model/admin_user_journey_summary_steps.dart';
 import 'package:casama_api/src/model/admin_user_list.dart';
+import 'package:casama_api/src/model/admin_user_reset_summary.dart';
+import 'package:casama_api/src/model/admin_user_ticket_summary.dart';
+import 'package:casama_api/src/model/admin_user_workspace_summary.dart';
 import 'package:casama_api/src/model/admin_vendor.dart';
 import 'package:casama_api/src/model/admin_vendor_list.dart';
 import 'package:casama_api/src/model/admit_waitlist_request.dart';
@@ -689,6 +715,10 @@ import 'package:casama_api/src/model/model_fallback_event_payload.dart';
 import 'package:casama_api/src/model/model_option.dart';
 import 'package:casama_api/src/model/model_option_list.dart';
 import 'package:casama_api/src/model/model_policy.dart';
+import 'package:casama_api/src/model/model_speed.dart';
+import 'package:casama_api/src/model/model_speed_ignored_inner.dart';
+import 'package:casama_api/src/model/model_speed_providers_inner.dart';
+import 'package:casama_api/src/model/model_speed_window.dart';
 import 'package:casama_api/src/model/move_check.dart';
 import 'package:casama_api/src/model/move_check_after.dart';
 import 'package:casama_api/src/model/move_check_after_invites_inner.dart';
@@ -829,12 +859,20 @@ import 'package:casama_api/src/model/project_milestone.dart';
 import 'package:casama_api/src/model/project_run.dart';
 import 'package:casama_api/src/model/provider_account.dart';
 import 'package:casama_api/src/model/provider_account_list.dart';
+import 'package:casama_api/src/model/provider_alarm.dart';
 import 'package:casama_api/src/model/provider_app.dart';
 import 'package:casama_api/src/model/provider_app_list.dart';
+import 'package:casama_api/src/model/provider_capacity.dart';
+import 'package:casama_api/src/model/provider_capacity_days_inner.dart';
+import 'package:casama_api/src/model/provider_capacity_latest.dart';
+import 'package:casama_api/src/model/provider_capacity_refusals24h_inner.dart';
+import 'package:casama_api/src/model/provider_capacity_start_times7d_inner.dart';
 import 'package:casama_api/src/model/provider_connect_request.dart';
 import 'package:casama_api/src/model/provider_connect_response.dart';
 import 'package:casama_api/src/model/public_config.dart';
+import 'package:casama_api/src/model/public_config_client_tuning.dart';
 import 'package:casama_api/src/model/public_config_cloud_models.dart';
+import 'package:casama_api/src/model/public_config_computer_sleep.dart';
 import 'package:casama_api/src/model/public_config_key_providers.dart';
 import 'package:casama_api/src/model/public_config_signup_gate.dart';
 import 'package:casama_api/src/model/public_testimonial.dart';
@@ -920,6 +958,11 @@ import 'package:casama_api/src/model/run_usage_items_inner.dart';
 import 'package:casama_api/src/model/save_app_browser_request.dart';
 import 'package:casama_api/src/model/save_app_browser_request_reasons.dart';
 import 'package:casama_api/src/model/save_call_limits_request.dart';
+import 'package:casama_api/src/model/save_client_tuning_request.dart';
+import 'package:casama_api/src/model/save_client_tuning_request_config.dart';
+import 'package:casama_api/src/model/save_client_tuning_request_config_all_of_overrides_inner.dart';
+import 'package:casama_api/src/model/save_computer_sleep_request.dart';
+import 'package:casama_api/src/model/save_computer_sleep_request_config.dart';
 import 'package:casama_api/src/model/save_credit_pack_request.dart';
 import 'package:casama_api/src/model/save_device_place_request.dart';
 import 'package:casama_api/src/model/save_device_source_request.dart';
@@ -1355,6 +1398,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminCallLimits.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCheck':
           return AdminCheck.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminClientTuning':
+          return AdminClientTuning.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminComputerSleep':
+          return AdminComputerSleep.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostKey':
           return AdminCostKey.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostKeyList':
@@ -1398,6 +1445,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminDomains.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminDomainsCounts':
           return AdminDomainsCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminFailedRun':
+          return AdminFailedRun.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminFailedRunList':
+          return AdminFailedRunList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowth':
           return AdminGrowth.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthCohort':
@@ -1470,8 +1521,20 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminModelCatalog.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrg':
           return AdminOrg.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgBotSummary':
+          return AdminOrgBotSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgDetail':
+          return AdminOrgDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgDetailUsage':
+          return AdminOrgDetailUsage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgDomainSummary':
+          return AdminOrgDomainSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgList':
           return AdminOrgList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgMailSummary':
+          return AdminOrgMailSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgMemberSummary':
+          return AdminOrgMemberSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOverview':
           return AdminOverview.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPartner':
@@ -1498,6 +1561,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminPriceTables.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPricing':
           return AdminPricing.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminSearchHit':
+          return AdminSearchHit.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminSearchResponse':
+          return AdminSearchResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminService':
           return AdminService.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminServiceList':
@@ -1506,10 +1573,38 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminTestimonial.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminTestimonials':
           return AdminTestimonials.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUsageSlice':
+          return AdminUsageSlice.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUser':
           return AdminUser.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserAbuseSummary':
+          return AdminUserAbuseSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserCompSummary':
+          return AdminUserCompSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDailyActivity':
+          return AdminUserDailyActivity.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDetail':
+          return AdminUserDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDetailOnline':
+          return AdminUserDetailOnline.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDetailUsage':
+          return AdminUserDetailUsage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserDeviceSummary':
+          return AdminUserDeviceSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserJourneyEvent':
+          return AdminUserJourneyEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserJourneySummary':
+          return AdminUserJourneySummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserJourneySummarySteps':
+          return AdminUserJourneySummarySteps.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserList':
           return AdminUserList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserResetSummary':
+          return AdminUserResetSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserTicketSummary':
+          return AdminUserTicketSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserWorkspaceSummary':
+          return AdminUserWorkspaceSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminVendor':
           return AdminVendor.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminVendorList':
@@ -2746,6 +2841,14 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ModelOptionList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ModelPolicy':
           return ModelPolicy.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ModelSpeed':
+          return ModelSpeed.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ModelSpeedIgnoredInner':
+          return ModelSpeedIgnoredInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ModelSpeedProvidersInner':
+          return ModelSpeedProvidersInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ModelSpeedWindow':
+          return ModelSpeedWindow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MoveCheck':
           return MoveCheck.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MoveCheckAfter':
@@ -3053,10 +3156,22 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ProviderAccount.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProviderAccountList':
           return ProviderAccountList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderAlarm':
+          return ProviderAlarm.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProviderApp':
           return ProviderApp.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProviderAppList':
           return ProviderAppList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderCapacity':
+          return ProviderCapacity.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderCapacityDaysInner':
+          return ProviderCapacityDaysInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderCapacityLatest':
+          return ProviderCapacityLatest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderCapacityRefusals24hInner':
+          return ProviderCapacityRefusals24hInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProviderCapacityStartTimes7dInner':
+          return ProviderCapacityStartTimes7dInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProviderConnectRequest':
           return ProviderConnectRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProviderConnectResponse':
@@ -3066,8 +3181,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'PublicConfig':
           return PublicConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicConfigClientTuning':
+          return PublicConfigClientTuning.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicConfigCloudModels':
           return PublicConfigCloudModels.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicConfigComputerSleep':
+          return PublicConfigComputerSleep.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicConfigKeyProviders':
           return PublicConfigKeyProviders.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicConfigSignupGate':
@@ -3262,6 +3381,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SaveAppBrowserRequestReasons.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SaveCallLimitsRequest':
           return SaveCallLimitsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SaveClientTuningRequest':
+          return SaveClientTuningRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SaveClientTuningRequestConfig':
+          return SaveClientTuningRequestConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SaveClientTuningRequestConfigAllOfOverridesInner':
+          return SaveClientTuningRequestConfigAllOfOverridesInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SaveComputerSleepRequest':
+          return SaveComputerSleepRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SaveComputerSleepRequestConfig':
+          return SaveComputerSleepRequestConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SaveCreditPackRequest':
           return SaveCreditPackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SaveDevicePlaceRequest':

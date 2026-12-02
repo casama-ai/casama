@@ -56,6 +56,7 @@ class AppSitePolicy {
     this.allowedSites = const [],
     this.allowedKinds = const [],
     this.ownUrls = const [],
+    this.autonomous = false,
   });
 
   factory AppSitePolicy.fromJson(Map<String, dynamic>? json) {
@@ -68,6 +69,7 @@ class AppSitePolicy {
       allowedSites: list('allowed_sites'),
       allowedKinds: list('allowed_kinds'),
       ownUrls: list('own_urls'),
+      autonomous: json?['autonomous'] == true,
     );
   }
 
@@ -77,6 +79,9 @@ class AppSitePolicy {
 
   /// This server's own addresses (API, web app, sign-in), refused like Casama's domains.
   final List<String> ownUrls;
+
+  /// Bot is "Act on its own" or workspace has Full access: ordinary sites open without asking.
+  final bool autonomous;
 
   /// This policy with the person's answers in this session added (an "always" or "never" saved on
   /// the device before the server's next call carries it).
@@ -88,6 +93,7 @@ class AppSitePolicy {
     allowedSites: [...allowedSites, ...allowed],
     allowedKinds: allowedKinds,
     ownUrls: ownUrls,
+    autonomous: autonomous,
   );
 }
 
@@ -162,7 +168,8 @@ AppSiteDecision appSiteDecision(
   if (kind != null && !once.any((p) => siteMatches(host, p))) {
     return AppSiteAsk(host, siteKind: kind);
   }
-  if ([...policy.allowedSites, ...once].any((p) => siteMatches(host, p))) {
+  if (policy.autonomous ||
+      [...policy.allowedSites, ...once].any((p) => siteMatches(host, p))) {
     return const AppSiteAllowed();
   }
   return AppSiteAsk(host);

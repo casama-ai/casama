@@ -14,6 +14,7 @@ import '../../core/app_language.dart';
 import '../../core/analytics.dart';
 import '../../core/backend.dart';
 import '../../core/mobile_extras.dart' show appGroupId;
+import '../../core/client_tuning.dart';
 import '../../core/providers.dart';
 import '../../core/push.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -49,8 +50,8 @@ const androidWidgetProviders = [
   'CanvasWidget',
 ];
 
-/// How often the glance is fetched at most while things change (§8.3: once in 15 seconds).
-const glanceGap = Duration(seconds: 15);
+/// How often the glance is fetched at most while things change (§8.3; remotely tunable).
+Duration get glanceGap => ClientTuning.glanceGap;
 
 /// The words widgets show, keyed as native code reads them (§17). Placeholders stay in braces
 /// (`{bot}`, `{time}`, `{n}`, `{amount}`): native code fills them in.
@@ -324,7 +325,9 @@ Future<bool> pinBotShortcut(Bot bot) async {
 
 /// Keeps the widgets' store in step with the app. Public for tests.
 class GlanceSync {
-  GlanceSync(this._ref, this._surface, {this.gap = glanceGap, DateTime Function()? now}) : _now = now ?? DateTime.now;
+  GlanceSync(this._ref, this._surface, {Duration? gap, DateTime Function()? now})
+    : gap = gap ?? glanceGap,
+      _now = now ?? DateTime.now;
 
   final Ref _ref;
   final WidgetSurface _surface;

@@ -41,15 +41,20 @@ class ReplyUsageLine extends ConsumerWidget {
     final locale = context.l10n.localeName;
     // While this run goes, the chat's usage events are the live numbers.
     final live = ref.watch(
-      chatControllerProvider(botId)
-          .select((s) => s.activeRunId == runId ? (s.costUsd, s.tokens) : null),
+      chatControllerProvider(botId).select(
+        (s) => s.activeRunId == runId
+            ? (s.costUsd, s.tokens, s.tokensOut, s.generationMs)
+            : null,
+      ),
     );
     final String? text;
     if (live != null) {
+      final tps = formatTokensPerSecond(live.$3, live.$4);
       text = [
         context.l10n.replyUsageSoFar(formatUsdFine(live.$1, locale)),
         if (live.$2 > 0)
           context.l10n.replyUsageTokens(live.$2.humanizedCompact(locale)),
+        if (tps != null) context.l10n.replyUsageTps(tps),
       ].join(' · ');
     } else {
       text = switch (ref.watch(runUsageProvider(runId))) {
@@ -117,6 +122,7 @@ String replyUsageSummary(BuildContext context, RunUsage u) {
         (i) => i.source_ == RunUsageItemsInnerSource_Enum.chatgptPlan,
       );
   final tokens = u.tokensIn + u.tokensOut;
+  final tps = formatTokensPerSecond(u.tokensOut, u.generationMs);
   return [
     // Credits first: that's what Casama charges. Own keys are shown when that's all there was.
     if (u.chargedUsd > 0 || (ownKeys <= 0 && !onPlan))
@@ -124,9 +130,18 @@ String replyUsageSummary(BuildContext context, RunUsage u) {
     if (ownKeys > 0) l10n.replyUsageOnYourKeys(formatUsdFine(ownKeys, locale)),
     if (onPlan) l10n.replyUsageOnPlan,
     if (tokens > 0) l10n.replyUsageTokens(tokens.humanizedCompact(locale)),
+    if (tps != null) l10n.replyUsageTps(tps),
     if (u.durationMs case final ms? when ms > 0)
       formatRunDuration(Duration(milliseconds: ms)),
   ].join(' · ');
+}
+
+/// Output tokens per second from cumulative generation time; null when too short to be meaningful.
+String? formatTokensPerSecond(int tokensOut, int? generationMs) {
+  if (tokensOut <= 0 || generationMs == null || generationMs < 100) return null;
+  final tps = tokensOut / (generationMs / 1000);
+  if (tps < 0.1) return null;
+  return tps < 10 ? tps.toStringAsFixed(1) : tps.round().toString();
 }
 
 /// 850 ms → "0.9s", 32 s → "32s", 2 min 5 s → "2m 5s", over an hour → "1h 4m".
@@ -233,54 +248,69 @@ class _Breakdown extends StatelessWidget {
     final u = usage;
     final ownKeys = u.costUsd.toDouble() - u.chargedUsd.toDouble();
     final tokens = u.tokensIn + u.tokensOut;
-    Widget stat(String label, String value, {Key? key}) => Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            value,
-            key: key,
-            style: context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              fontFeatures: AppText.tabular,
-            ),
+    final tps = formatTokensPerSecond(u.tokensOut, u.generationMs);
+    Widget statBlock(String label, String value, {Key? key}) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          key: key,
+          style: context.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            fontFeatures: AppText.tabular,
           ),
-          Text(
-            label,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+        ),
+        Text(
+          label,
+          style: context.textTheme.labelSmall?.copyWith(
+            color: scheme.onSurfaceVariant,
           ),
-        ],
-      ),
+        ),
+      ],
     );
+    Widget stat(String label, String value, {Key? key}) =>
+        Expanded(child: statBlock(label, value, key: key));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpace.md,
         children: [
-          Row(
+          Wrap(
+            spacing: AppSpace.lg,
+            runSpacing: AppSpace.sm,
             children: [
-              stat(
+              statBlock(
                 l10n.replyUsageFromCredits,
                 formatUsdFine(u.chargedUsd, locale),
                 key: const Key('replyUsageCharged'),
               ),
               if (ownKeys > 0)
-                stat(l10n.replyUsageYourKeys, formatUsdFine(ownKeys, locale)),
+                statBlock(
+                  l10n.replyUsageYourKeys,
+                  formatUsdFine(ownKeys, locale),
+                ),
               if (tokens > 0)
-                stat(
+                statBlock(
                   l10n.replyUsageTokensLabel,
                   tokens.humanizedCompact(locale),
                 ),
+              if (tps != null)
+                statBlock(
+                  l10n.replyUsageSpeed,
+                  l10n.replyUsageTps(tps),
+                  key: const Key('replyUsageSpeed'),
+                ),
               if (u.durationMs case final ms? when ms > 0)
-                stat(
+                statBlock(
                   l10n.replyUsageTime,
                   formatRunDuration(Duration(milliseconds: ms)),
                 ),
               if (u.toolCalls > 0)
-                stat(l10n.replyUsageSteps, u.toolCalls.humanizedCount(locale)),
+                statBlock(
+                  l10n.replyUsageSteps,
+                  u.toolCalls.humanizedCount(locale),
+                ),
             ],
           ),
           // The server's own cost, only ever sent to whoever runs the server (D-395).

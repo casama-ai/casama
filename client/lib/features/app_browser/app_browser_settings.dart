@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/age_range.dart' show isTeenModeProvider;
 import '../../core/analytics.dart';
 import '../../core/haptics.dart';
+import '../../core/link_browser.dart' show DesktopLinkOutcome;
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -152,6 +155,53 @@ Future<void> openAppBrowserByHand(
     person: !ref.read(appBrowserProvider).botActive,
     botId: resolvedBotId,
   );
+}
+
+/// Opens a clicked web link in the desktop in-app browser:
+/// - If a bot is actively using the browser, returns [DesktopLinkOutcome.botActive] so the caller
+///   falls back to the external browser without interrupting the bot.
+/// - On a wide desktop window while inside a bot chat (and not in Teen Mode), auto-unhides the
+///   right-hand side pane and switches to the `Browser` tab.
+/// - On narrow windows (or outside a bot chat, such as Settings/Library/Help), opens full-window
+///   Focus Mode on the root navigator.
+Future<DesktopLinkOutcome> openDesktopWebLinkInApp(
+  BuildContext? context,
+  WidgetRef ref,
+  Uri uri, {
+  required String location,
+  String trigger = 'click',
+}) async {
+  if (context == null ||
+      !context.mounted ||
+      !kAppBrowserCode ||
+      !ref.read(appBrowserOnProvider)) {
+    return DesktopLinkOutcome.unavailable;
+  }
+  if (ref.read(appBrowserProvider).botActive) {
+    return DesktopLinkOutcome.botActive;
+  }
+  final ok = await ref
+      .read(appBrowserProvider.notifier)
+      .openForPerson(uri.toString());
+  if (!ok) return DesktopLinkOutcome.siteRefused;
+  if (!context.mounted) return DesktopLinkOutcome.unavailable;
+
+  final layout = layoutFor(MediaQuery.sizeOf(context).width);
+  final botId = RegExp(r'^/bots/([^/]+)/chat').firstMatch(location)?.group(1);
+  if (layout == LayoutSize.desktop &&
+      botId != null &&
+      !ref.read(isTeenModeProvider)) {
+    ref.read(computerPanelProvider.notifier).open();
+    ref.read(sidePanelTabProvider.notifier).set(botId, SidePanelTab.browser);
+    Analytics.log('side_panel_stage_changed', {
+      'tab': 'browser',
+      'trigger': 'link_click',
+    });
+    return DesktopLinkOutcome.sidePane;
+  }
+
+  unawaited(openAppBrowser(context, person: true, botId: botId));
+  return DesktopLinkOutcome.focusMode;
 }
 
 /// Opens the full-window browser on the root navigator so it never covers Chat inside the middle
@@ -714,7 +764,7 @@ class _AppBrowserSettingsScreenState
     Future<void> pickUserAgent() async {
       final picked = await showChoiceSheet<AppBrowserUaPreset>(
         context,
-        title: 'User-Agent',
+        title: context.l10n.appBrowserUserAgent,
         choices: [
           for (final p in AppBrowserUaPreset.values)
             Choice(value: p, label: uaLabel(p)),
@@ -727,15 +777,15 @@ class _AppBrowserSettingsScreenState
         final custom = await showDialog<String>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: const Text('Custom User-Agent'),
+            title: Text(context.l10n.appBrowserCustomUserAgent),
             content: TextField(
               controller: ctrl,
               autofocus: true,
-              decoration: const InputDecoration(hintText: 'Mozilla/5.0 …'),
+              decoration: const InputDecoration(hintText: 'Mozilla/5.0 …'), // l10n-ok: sample user-agent text
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-              FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: const Text('Save')),
+              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
+              FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(context.l10n.save)),
             ],
           ),
         );
@@ -761,7 +811,7 @@ class _AppBrowserSettingsScreenState
     Future<void> pickZoom() async {
       final picked = await showChoiceSheet<int>(
         context,
-        title: 'Default Page Zoom',
+        title: context.l10n.appBrowserDefaultZoom,
         choices: [for (final z in kAppBrowserZoomLevels) Choice(value: z, label: '$z%')],
         selected: prefs.pageZoom,
       );
@@ -772,11 +822,11 @@ class _AppBrowserSettingsScreenState
     Future<void> pickAppearance() async {
       final picked = await showChoiceSheet<AppBrowserAppearance>(
         context,
-        title: 'Page Appearance',
-        choices: const [
-          Choice(value: AppBrowserAppearance.followApp, label: 'Follow Casama'),
-          Choice(value: AppBrowserAppearance.light, label: 'Light'),
-          Choice(value: AppBrowserAppearance.dark, label: 'Dark'),
+        title: context.l10n.appBrowserPageAppearance,
+        choices: [
+          Choice(value: AppBrowserAppearance.followApp, label: context.l10n.appBrowserFollowCasama),
+          Choice(value: AppBrowserAppearance.light, label: context.l10n.themeLight),
+          Choice(value: AppBrowserAppearance.dark, label: context.l10n.themeDark),
         ],
         selected: prefs.appearance,
       );
@@ -787,11 +837,11 @@ class _AppBrowserSettingsScreenState
     Future<void> pickAutoplay() async {
       final picked = await showChoiceSheet<AppBrowserAutoplayPolicy>(
         context,
-        title: 'Media Autoplay',
-        choices: const [
-          Choice(value: AppBrowserAutoplayPolicy.requireTap, label: 'Require tap'),
-          Choice(value: AppBrowserAutoplayPolicy.allowMuted, label: 'Allow muted'),
-          Choice(value: AppBrowserAutoplayPolicy.allow, label: 'Allow'),
+        title: context.l10n.appBrowserMediaAutoplay,
+        choices: [
+          Choice(value: AppBrowserAutoplayPolicy.requireTap, label: context.l10n.appBrowserAutoplayRequireTap),
+          Choice(value: AppBrowserAutoplayPolicy.allowMuted, label: context.l10n.appBrowserAutoplayAllowMuted),
+          Choice(value: AppBrowserAutoplayPolicy.allow, label: context.l10n.allow),
         ],
         selected: prefs.autoplayPolicy,
       );
@@ -800,15 +850,15 @@ class _AppBrowserSettingsScreenState
     }
 
     return [
-      const SectionHeader(title: 'Display & Identity'),
+      SectionHeader(title: context.l10n.appBrowserDisplayIdentity),
       GroupedCard(
         children: [
           if (appBrowserIsDesktopApp)
             GroupedTile(
               key: const Key('appBrowserPrefMobile'),
               icon: LucideIcons.smartphone,
-              title: 'Request Mobile Site',
-              subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
+              title: context.l10n.appBrowserRequestMobileSite,
+              subtitle: context.l10n.appBrowserDefaultSitesHelp,
               onTap: () {
                 final next = !prefs.mobileMode;
                 Haptic.toggle(next);
@@ -825,8 +875,8 @@ class _AppBrowserSettingsScreenState
             GroupedTile(
               key: const Key('appBrowserPrefDesktop'),
               icon: LucideIcons.monitor,
-              title: 'Request Desktop Site',
-              subtitle: 'Default for all sites (can also toggle per site in the browser menu)',
+              title: context.l10n.appBrowserRequestDesktopSite,
+              subtitle: context.l10n.appBrowserDefaultSitesHelp,
               onTap: () {
                 final next = !prefs.desktopMode;
                 Haptic.toggle(next);
@@ -842,39 +892,39 @@ class _AppBrowserSettingsScreenState
           GroupedTile(
             key: const Key('appBrowserPrefZoom'),
             icon: LucideIcons.zoomIn,
-            title: 'Default Page Zoom',
+            title: context.l10n.appBrowserDefaultZoom,
             subtitle: '${prefs.pageZoom}%',
             onTap: pickZoom,
           ),
           GroupedTile(
             key: const Key('appBrowserPrefUa'),
             icon: LucideIcons.fingerprint,
-            title: 'User-Agent',
+            title: context.l10n.appBrowserUserAgent,
             subtitle: uaLabel(prefs.userAgentPreset),
             onTap: pickUserAgent,
           ),
           GroupedTile(
             key: const Key('appBrowserPrefAppearance'),
             icon: LucideIcons.contrast,
-            title: 'Page Appearance',
+            title: context.l10n.appBrowserPageAppearance,
             subtitle: switch (prefs.appearance) {
-              AppBrowserAppearance.followApp => 'Follow Casama',
-              AppBrowserAppearance.light => 'Light',
-              AppBrowserAppearance.dark => 'Dark',
+              AppBrowserAppearance.followApp => context.l10n.appBrowserFollowCasama,
+              AppBrowserAppearance.light => context.l10n.themeLight,
+              AppBrowserAppearance.dark => context.l10n.themeDark,
             },
             onTap: pickAppearance,
           ),
         ],
       ),
       const SizedBox(height: AppSpace.md),
-      const SectionHeader(title: 'Privacy & Content'),
+      SectionHeader(title: context.l10n.appBrowserPrivacyContent),
       GroupedCard(
         children: [
           GroupedTile(
             key: const Key('appBrowserPrefBlockExternal'),
             icon: LucideIcons.shieldAlert,
-            title: 'Block External App Links',
-            subtitle: 'Stops sites from redirecting out of Casama into other apps',
+            title: context.l10n.appBrowserBlockExternal,
+            subtitle: context.l10n.appBrowserBlockExternalHelp,
             onTap: () {
               final next = !prefs.blockExternalApps;
               Haptic.toggle(next);
@@ -896,10 +946,10 @@ class _AppBrowserSettingsScreenState
           GroupedTile(
             key: const Key('appBrowserPrefPopups'),
             icon: LucideIcons.appWindow,
-            title: 'Block Pop-up Windows',
+            title: context.l10n.appBrowserBlockPopups,
             subtitle: prefs.popupPolicy == AppBrowserPopupPolicy.block
-                ? 'Pop-ups are blocked'
-                : 'Pop-ups open in the same tab',
+                ? context.l10n.appBrowserPopupsBlocked
+                : context.l10n.appBrowserPopupsSameTab,
             onTap: () {
               final next = prefs.popupPolicy != AppBrowserPopupPolicy.block;
               Haptic.toggle(next);
@@ -929,19 +979,19 @@ class _AppBrowserSettingsScreenState
           GroupedTile(
             key: const Key('appBrowserPrefAutoplay'),
             icon: LucideIcons.playCircle,
-            title: 'Media Autoplay',
+            title: context.l10n.appBrowserMediaAutoplay,
             subtitle: switch (prefs.autoplayPolicy) {
-              AppBrowserAutoplayPolicy.requireTap => 'Require tap',
-              AppBrowserAutoplayPolicy.allowMuted => 'Allow muted',
-              AppBrowserAutoplayPolicy.allow => 'Allow',
+              AppBrowserAutoplayPolicy.requireTap => context.l10n.appBrowserAutoplayRequireTap,
+              AppBrowserAutoplayPolicy.allowMuted => context.l10n.appBrowserAutoplayAllowMuted,
+              AppBrowserAutoplayPolicy.allow => context.l10n.allow,
             },
             onTap: pickAutoplay,
           ),
           GroupedTile(
             key: const Key('appBrowserPrefJs'),
             icon: LucideIcons.code,
-            title: 'JavaScript',
-            subtitle: 'Required for bots to read and interact with pages',
+            title: context.l10n.appBrowserJavaScript,
+            subtitle: context.l10n.appBrowserJavaScriptHelp,
             onTap: () {
               final next = !prefs.javascriptEnabled;
               Haptic.toggle(next);
@@ -963,8 +1013,8 @@ class _AppBrowserSettingsScreenState
           GroupedTile(
             key: const Key('appBrowserPrefThirdPartyCookies'),
             icon: LucideIcons.cookie,
-            title: 'Block Third-Party Cookies',
-            subtitle: 'Limits cross-site tracking',
+            title: context.l10n.appBrowserBlockThirdPartyCookies,
+            subtitle: context.l10n.appBrowserBlockThirdPartyCookiesHelp,
             onTap: () {
               final next = !prefs.blockThirdPartyCookies;
               Haptic.toggle(next);
@@ -987,7 +1037,7 @@ class _AppBrowserSettingsScreenState
       ),
       if (prefs.sites.isNotEmpty) ...[
         const SizedBox(height: AppSpace.md),
-        const SectionHeader(title: 'Site Overrides'),
+        SectionHeader(title: context.l10n.appBrowserSiteOverrides),
         GroupedCard(
           children: [
             for (final entry in prefs.sites.entries)
@@ -1001,7 +1051,7 @@ class _AppBrowserSettingsScreenState
                   if (entry.value.userAgentPreset != null) entry.value.userAgentPreset!.name,
                 ].join(' · '),
                 trailing: IconButton(
-                  tooltip: 'Reset override',
+                  tooltip: context.l10n.appBrowserResetOverride,
                   icon: const Icon(LucideIcons.x, size: 18),
                   onPressed: () => apply(
                     'desktop_mode',

@@ -28,6 +28,7 @@ import '../../core/share.dart';
 import '../../core/user_activity.dart';
 import '../../core/widgets.dart';
 import '../../core/haptics.dart';
+import '../../ui/motion.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
@@ -1290,11 +1291,16 @@ class ComputerInUseLine extends StatelessWidget {
           Icon(LucideIcons.mousePointer2, size: 14, color: scheme.primary),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(
-              context.l10n.computerInUseBy(name),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+            child: Shimmer(
+              color: scheme.onSurface,
+              band: 0.35,
+              duration: const Duration(milliseconds: 1100),
+              child: Text(
+                context.l10n.computerInUseBy(name),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+              ),
             ),
           ),
         ],

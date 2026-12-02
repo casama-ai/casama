@@ -64,6 +64,7 @@ void main() {
         'platform': 'app',
         'version': '1.2.3',
         'visible': true,
+        'features': ['act', 'facts', 'snapshot_after'],
       });
       await Future<void>.delayed(const Duration(milliseconds: 120));
       expect(c.sent.where((m) => m['type'] == 'hello').length, greaterThan(1));
@@ -91,6 +92,7 @@ void main() {
         'own_urls': ['https://api.example'],
       },
       'expect': 'fp1',
+      'expect_full': 'ff1',
     });
     await settle();
     final call = calls.single;
@@ -101,10 +103,13 @@ void main() {
     expect(call.policy.blockedSites, ['ads.example']);
     expect(call.policy.ownUrls, ['https://api.example']);
     expect(call.expect, 'fp1');
+    expect(call.expectFull, 'ff1');
     final frames = c.framesFor('r1');
     expect([for (final f in frames) f['type']], ['response', 'chunk', 'end']);
     expect(frames.first['status'], 200);
-    expect(c.resultFor('r1'), {'ok': true, 'text': 'did snapshot'});
+    final result = c.resultFor('r1')!;
+    expect(result['page_ms'], isA<int>());
+    expect(result..remove('page_ms'), {'ok': true, 'text': 'did snapshot'});
   });
 
   test('health answers ok; anything else is not found', () async {

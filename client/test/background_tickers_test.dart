@@ -1,6 +1,7 @@
 // No endless animation runs while a desktop window is in the background (D-615): the customer's
 // build 108 Mac used 61–67% CPU hidden with every bot idle.
 import 'package:casama/core/background_tickers.dart';
+import 'package:casama/core/idle_frame_watch.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -105,5 +106,32 @@ void main() {
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
+  });
+
+  testWidgets('IdleFrameWatch skips logging while active work is in progress', (tester) async {
+    var active = true;
+    final logs = <String>[];
+    final prevPrint = debugPrint;
+    debugPrint = (String? msg, {int? wrapWidth}) {
+      if (msg != null) logs.add(msg);
+    };
+    addTearDown(() => debugPrint = prevPrint);
+
+    final watch = IdleFrameWatch(every: Duration.zero, isActive: () => active);
+    // Start a real repeating animation so transientCallbackCount > 0.
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: CircularProgressIndicator(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+
+    watch.check();
+    expect(logs, isEmpty);
+
+    active = false;
+    watch.check();
+    expect(logs.any((l) => l.contains('[idle-frames]')), isTrue);
   });
 }

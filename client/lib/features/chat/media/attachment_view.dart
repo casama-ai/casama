@@ -5,6 +5,7 @@ import 'package:casama_sdk/casama_sdk.dart' show Computer, ComputerState, Creati
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/analytics.dart';
 import '../../../core/backend.dart';
 import '../../../core/media_cache.dart';
 import '../../../core/providers.dart';
@@ -237,8 +238,9 @@ class FileCard extends StatelessWidget {
 /// A page the bot published (`page:<id>`): its title, and a tap opens it in the browser through a
 /// single-use view link, the same way Pages does.
 class PageCard extends ConsumerWidget {
-  const PageCard({super.key, required this.attachment});
+  const PageCard({super.key, required this.attachment, this.source = 'chat_card'});
   final AttachmentRef attachment;
+  final String source;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -246,7 +248,10 @@ class PageCard extends ConsumerWidget {
     final title = attachment.name.trim().isEmpty ? context.l10n.pages : attachment.name.trim();
     Future<void> open() async {
       final url = await runGuarded(context, () => ref.read(backendProvider).pageViewLink(attachment.pageId!));
-      if (url != null) await ref.read(pageOpenerProvider)(Uri.parse(url));
+      if (url != null) {
+        Analytics.log('page_opened', {'source': source});
+        await ref.read(pageOpenerProvider)(Uri.parse(url));
+      }
     }
 
     // Newer servers name the page's Library item: its cover goes on the card once it has one.
@@ -385,6 +390,14 @@ class _PictureGrid extends StatelessWidget {
       final side = (width - gap) / 2;
       final shown = pictures.take(4).toList();
       final more = pictures.length - shown.length;
+      final gallery = [
+        for (final p in pictures)
+          PreviewFileItem(
+            computerId: p.isChatMedia ? '' : (computerId ?? ''),
+            path: p.isChatMedia ? p.path : (computerPathFromLink(p.path) ?? p.path),
+            name: p.isChatMedia ? p.name : null,
+          ),
+      ];
       return SizedBox(
         width: width,
         child: Wrap(
@@ -398,13 +411,13 @@ class _PictureGrid extends StatelessWidget {
                     attachment: shown[i],
                     computerId: computerId,
                     fit: Size.square(side),
-                    onTap: () => openChatFile(
+                    onTap: () => showComputerFile(
                       context,
-                      shown[i].isChatMedia
-                          ? shown[i].path
-                          : (computerPathFromLink(shown[i].path) ??
-                                shown[i].path),
-                      name: shown[i].isChatMedia ? shown[i].name : null,
+                      computerId: gallery[i].computerId,
+                      path: gallery[i].path,
+                      name: gallery[i].name,
+                      items: gallery,
+                      initialIndex: i,
                     ),
                   ),
                   if (i == 3 && more > 0)

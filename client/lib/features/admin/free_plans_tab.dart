@@ -173,7 +173,7 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
       onRefresh: _refresh,
       children: [
         AdminSectionHeader(
-          section: AdminSection.freePlans,
+          section: AdminSection.promotions,
           actions: [
             OutlinedButton.icon(
               key: const Key('freeGive'),

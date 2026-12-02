@@ -565,6 +565,25 @@
       "funnels": []
     },
     {
+      "name": "comp_redeem_next_step",
+      "by": ["client"],
+      "description": "What a person clicked on the gift-code redeemed confirmation screen (download native apps, start chatting, or view billing).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["download_apps", "start_chatting", "open_billing"]
+        },
+        "surface": {
+          "type": "string",
+          "values": ["web", "app"]
+        },
+        "plan": {
+          "type": "string"
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "comp_ended",
       "by": ["server"],
       "description": "A free plan ended: its time ran out, the owner ended it, or a paid plan at least as high took over (COMP-PLANS-PLAN).",
@@ -1074,6 +1093,18 @@
         "visibility": {
           "type": "string",
           "values": ["private", "workspace", "public"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "page_opened",
+      "by": ["app"],
+      "description": "The user opened a published page in the browser.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["chat_card", "chat_publish_step", "library"]
         }
       },
       "funnels": []
@@ -1684,7 +1715,7 @@
         },
         "trigger": {
           "type": "string",
-          "values": ["user", "auto_browser", "auto_computer", "globe_button"]
+          "values": ["user", "auto_browser", "auto_computer", "globe_button", "link_click"]
         }
       },
       "funnels": []
@@ -2535,6 +2566,45 @@
       "funnels": []
     },
     {
+      "name": "link_browser_setting_changed",
+      "by": ["client"],
+      "description": "The person toggled Settings -> App -> Open links in the app.",
+      "properties": {
+        "in_app": {
+          "type": "boolean"
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "web_link_opened",
+      "by": ["client"],
+      "description": "A web link inside the app opened in the external browser or in-app browser (desktop side pane, Focus Mode, or mobile browser sheet).",
+      "properties": {
+        "target": {
+          "type": "string",
+          "values": ["external", "side_pane", "focus_mode", "in_app_sheet"]
+        },
+        "trigger": {
+          "type": "string",
+          "values": ["click", "alt_click", "context_menu"]
+        },
+        "fallback_reason": {
+          "type": "string",
+          "values": ["bot_active", "site_refused", "unavailable"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "app_browser_data_cleared",
       "by": ["client"],
       "description": "The person cleared cache, cookies, site storage, or all data in the in-app browser.",
@@ -2587,6 +2657,141 @@
           "type": "string",
           "values": ["ios", "android", "macos", "linux", "windows"]
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sign_in_code_filled",
+      "by": ["server"],
+      "description": "A one-time sign-in code saved for this run (found by mail.find_code, typed in the chat or given on a card) was typed into a page for the person, once (FAST-BOTS-PLAN D1). source: where the code came from. seconds_since_found: from saving the code to typing it.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["bot_mail", "gmail", "outlook", "chat", "card", "unknown"]
+        },
+        "seconds_since_found": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sign_in_code_handed_off",
+      "by": ["server"],
+      "description": "A bot tried to type into a one-time-code field in the in-app browser and the server handed the field to the person instead (FAST-BOTS-PLAN D1). reason: no_code (the text wasn't exactly one code Casama saved, such as digits the bot read itself), no_domain (the code has no site recorded), earlier_run, used, or domain_mismatch (the code was sent by another site than the page).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["no_code", "no_domain", "earlier_run", "used", "domain_mismatch"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "browser_hand_off_yielded",
+      "by": ["server"],
+      "description": "A step in the in-app browser was handed to the person and the run began waiting for Hand Back (FAST-BOTS-PLAN Phase 3, D-571). kind: what the step was. said_first: the bot first wrote a line on what to do (a chat; false only for runs without one). How the wait ended is app_browser_wait_resolved (kind hand_back).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": [
+            "code",
+            "card",
+            "password",
+            "sign_in_form",
+            "purchase",
+            "password_change",
+            "out_of_sight",
+            "other"
+          ]
+        },
+        "said_first": {
+          "type": "boolean"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "intent_ask_skipped",
+      "by": ["server"],
+      "description": "The person's own message asked the bot to sign them up or sign them in, so the sign-in or sign-up button on the site the run opened for it went ahead without the confirm card (FAST-BOTS-PLAN D3). step: click or press (Enter in the form).",
+      "properties": {
+        "step": {
+          "type": "string",
+          "values": ["click", "press"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "sign_in_code_found",
+      "by": ["server"],
+      "description": "mail.find_code looked for a one-time sign-in code a site sent (FAST-BOTS-PLAN Phase 2). source: where it was found (bot_mail: the bot's own mailbox, gmail or outlook: the person's connected mail, chat: typed in the chat) or none. outcome: found, not_found (nothing arrived before the wait ended) or no_code (mail from the site arrived but held no clear code). waited_s: how long it looked. Never the code, the sender or the mail.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["bot_mail", "gmail", "outlook", "chat", "none"]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["found", "not_found", "no_code"]
+        },
+        "waited_s": {
+          "type": "number"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "tools_load_over_budget",
+      "by": ["server"],
+      "description": "A bot called tools.load for more tool definitions than fit its budget (about 8k tokens, FAST-BOTS-PLAN Phase 2). mode: group (a whole group asked for: nothing loaded, the names listed instead) or names (tools asked for by name: those that fit loaded, the rest listed). size_bucket: how big the request was. loaded and listed: how many tools.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "values": ["group", "names"]
+        },
+        "size_bucket": {
+          "type": "string",
+          "values": ["8_20k", "20_50k", "50_100k", "100k_plus"]
+        },
+        "loaded": {
+          "type": "integer"
+        },
+        "listed": {
+          "type": "integer"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "browser_batch_done",
+      "by": ["server"],
+      "description": "A browser.act call finished (FAST-BOTS-PLAN Phase 4): several page steps in one tool call. steps: how many were asked; done_steps: how many ran. stopped: done (all ran), ask_denied (the person said no to a step), hand_off (a step was handed to the person), failed (a step failed or an element changed) or navigated (a step opened another page before the last one). where: which browser (app = the in-app browser, run on the device in one call when the app can; the others one step at a time).",
+      "properties": {
+        "steps": { "type": "integer" },
+        "done_steps": { "type": "integer" },
+        "stopped": {
+          "type": "string",
+          "values": ["done", "ask_denied", "hand_off", "failed", "navigated"]
+        },
+        "where": {
+          "type": "string",
+          "values": ["app", "computer", "my_computer", "mine"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "model_escalated",
+      "by": ["server"],
+      "description": "A stuck run's next model call went to the stronger model in CLOUD_MODEL_SMART (FAST-BOTS-PLAN Phase 4, D4): the same step failed twice in a row, or two steps in a row were handed to the person. Only Casama's own key with the default Cloud model, never a workspace's own key or model. trigger: repeat_fail or repeat_hand_off. helped: the step after that call worked.",
+      "properties": {
+        "trigger": {
+          "type": "string",
+          "values": ["repeat_fail", "repeat_hand_off"]
+        },
+        "helped": { "type": "boolean" }
       },
       "funnels": []
     },
@@ -4396,6 +4601,50 @@
       "funnels": ["F3"]
     },
     {
+      "name": "computer_idle_sleep_changed",
+      "by": ["server"],
+      "description": "A person changed a computer's auto-sleep timer.",
+      "properties": {
+        "org_id": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "previous_minutes": {
+          "type": "number"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "live_view_idle_prompt",
+      "by": ["client"],
+      "description": "The live view idle keep-awake prompt was shown, answered, paused, or resumed.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["shown", "kept_watching", "paused_to_save_power", "resumed"]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "admin_remote_config_saved",
+      "by": ["server"],
+      "description": "An instance owner saved a remote config section (REMOTE-CONFIG-V2-PLAN).",
+      "properties": {
+        "section": {
+          "type": "string",
+          "values": ["computer_sleep", "client_tuning"]
+        },
+        "override_count": {
+          "type": "number"
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
       "name": "file_preview_opened",
       "by": ["client"],
       "description": "A person opened a file in the native file previewer (FILE-PREVIEWS-PLAN §7).",
@@ -4513,6 +4762,7 @@
             "search",
             "sheet_switch",
             "slide_nav",
+            "gallery_nav",
             "notes_toggle",
             "filmstrip_toggle",
             "mode_toggle",
@@ -5365,9 +5615,42 @@
       "funnels": []
     },
     {
+      "name": "provider_alarm_pushed",
+      "by": ["server"],
+      "description": "A cloud computer provider alarm push went to an instance owner (PROVIDER-MONITORING-PLAN): a start-quota or machines level (70/80/90/95), full (starts refused), back to normal, or credit low. Owner-only.",
+      "properties": {
+        "provider": { "type": "string" },
+        "level": { "type": "integer" },
+        "push": { "type": "string", "values": ["up", "repeat", "normal", "credit_low"] },
+        "reason": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "provider_alarm_snoozed",
+      "by": ["server"],
+      "description": "An instance owner snoozed a cloud computer provider alarm from Admin → Server capacity (PROVIDER-MONITORING-PLAN).",
+      "properties": {
+        "provider": { "type": "string" },
+        "level": { "type": "integer" },
+        "minutes": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_provider_card_viewed",
+      "by": ["client"],
+      "description": "The cloud computer provider card (InstaBox quotas, credit, refusals) was shown in Admin → Server capacity (PROVIDER-MONITORING-PLAN). Owner-only.",
+      "properties": {
+        "provider": { "type": "string" },
+        "level": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
       "name": "sandbox_provider_usage_sampled",
       "by": ["server"],
-      "description": "Hourly sample of a cloud sandbox provider account's plan and start-quota use (InstaBox /v1/usage), so we see how close computer starts run to its per-hour and per-day limits before starts are refused. No workspace or person; workspaces' own provider keys are left out.",
+      "description": "Sample every 5 minutes of a cloud sandbox provider account's plan and start-quota use (InstaBox /v1/usage), so we see how close computer starts run to its per-hour and per-day limits before starts are refused. Attributed to the latest workspace on that provider (a stand-in: the account is Casama's); workspaces' own provider keys are left out. Also saved in provider_usage_samples for Admin (PROVIDER-MONITORING-PLAN).",
       "properties": {
         "provider": { "type": "string" },
         "tier": { "type": "string" },
@@ -5509,6 +5792,160 @@
         "action": {
           "type": "string",
           "values": ["shown", "accepted"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "run_timing",
+      "by": ["server"],
+      "description": "A person's chat run ended (never routines, bots, check-ins or runs another run started): where its time went (FAST-BOTS-PLAN Phase 1, §6). Model time is the sum of each call's total time; person_wait_ms is approvals, secrets, the screen and in-app browser hand-offs; tool_ms leaves the hand-off waits out. In-app browser runs add browser_steps and their time hop by hop (FAST-BOTS-PLAN Phase 5): browser_step_ms as the worker saw it, browser_device_ms the server's round trips to the device, browser_page_ms the device's own part (newer apps only). No content, only counts.",
+      "properties": {
+        "model_calls": { "type": "number" },
+        "model_ms": { "type": "number" },
+        "model_p50_ms": { "type": "number" },
+        "model_max_ms": { "type": "number" },
+        "tool_ms": { "type": "number" },
+        "person_wait_ms": { "type": "number" },
+        "prompt_tokens_max": { "type": "number" },
+        "cache_hit_ratio": {
+          "type": "string",
+          "values": ["none", "low", "mid", "high", "unknown"]
+        },
+        "provider": { "type": "string" },
+        "browser": {
+          "type": "string",
+          "values": ["app", "computer", "mine", "my_computer", "none"]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["completed", "failed", "cancelled", "other"]
+        },
+        "browser_steps": { "type": "number" },
+        "browser_step_ms": { "type": "number" },
+        "browser_device_ms": { "type": "number" },
+        "browser_page_ms": { "type": "number" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "model_provider_ignored",
+      "by": ["server"],
+      "personless": true,
+      "description": "The provider guard started skipping a slow OpenRouter host for chat calls on Casama's key (FAST-BOTS-PLAN Phase 1): its median time to first token over 15 minutes passed 4 s, or 2x the median of all chat calls. provider is OpenRouter's slug; until_midnight is its third skip that UTC day.",
+      "properties": {
+        "provider": { "type": "string" },
+        "p50_ttft_ms": { "type": "number" },
+        "window_calls": { "type": "number" },
+        "overall_p50_ttft_ms": { "type": "number" },
+        "reason": {
+          "type": "string",
+          "values": ["slow", "relative"]
+        },
+        "until_midnight": { "type": "boolean" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_user_detail_opened",
+      "by": ["client"],
+      "description": "Instance owner opened the unified Admin User Detail view (ADMIN-CONSOLE-V2-PLAN).",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": [
+            "users_list",
+            "live_journey",
+            "whos_online",
+            "search",
+            "workspace_detail",
+            "support",
+            "trust_safety",
+            "waitlist",
+            "promotions",
+            "failed_runs",
+            "deep_link"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_workspace_detail_opened",
+      "by": ["client"],
+      "description": "Instance owner opened the unified Admin Workspace Detail view (ADMIN-CONSOLE-V2-PLAN).",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": [
+            "workspaces_list",
+            "user_detail",
+            "search",
+            "costs",
+            "domains",
+            "mail",
+            "trust_safety",
+            "failed_runs",
+            "deep_link"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_omnibox_selected",
+      "by": ["client"],
+      "description": "Instance owner picked a result from the Admin Console omnibox or ⌘K search (ADMIN-CONSOLE-V2-PLAN).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": [
+            "section",
+            "setting",
+            "user",
+            "workspace",
+            "domain",
+            "ticket",
+            "discount",
+            "license"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_section_switched",
+      "by": ["client"],
+      "description": "Instance owner switched sections or sub-tabs inside the Admin Console (ADMIN-CONSOLE-V2-PLAN).",
+      "properties": {
+        "section": { "type": "string" },
+        "sub_tab": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "admin_quick_action_run",
+      "by": ["client"],
+      "description": "Instance owner ran a one-off customer/workspace action from a detail or triage view (ADMIN-CONSOLE-V2-PLAN).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": [
+            "keep",
+            "team",
+            "reset",
+            "grant_credits",
+            "suspend",
+            "unsuspend",
+            "resume_mail",
+            "draft_testimonial",
+            "abuse_settings",
+            "abuse_override"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "values": ["user_detail", "workspace_detail", "support", "mail", "trust_safety"]
         }
       },
       "funnels": []

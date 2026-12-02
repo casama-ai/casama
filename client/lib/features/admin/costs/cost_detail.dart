@@ -16,6 +16,7 @@ import '../../../ui/page.dart';
 import '../../../ui/segmented.dart';
 import 'cost_chart.dart';
 import 'cost_colors.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_parts.dart';
 import 'cost_table.dart';
@@ -58,6 +59,7 @@ class _CostDetailState extends ConsumerState<CostDetail> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = ref.watch(costMoneyProvider);
     final text = context.textTheme;
     final scheme = context.colorScheme;
     final muted = scheme.onSurfaceVariant;
@@ -122,12 +124,12 @@ class _CostDetailState extends ConsumerState<CostDetail> {
             ),
             CostFact(
               label: l10n.costColFees,
-              value: costUsd(spent, locale),
+              value: money.format(spent, locale),
               valueKey: const Key('costDetail-spent'),
             ),
             CostFact(
               label: l10n.costTokenCost,
-              value: costUsd(row.tokenUsdEst, locale),
+              value: money.format(row.tokenUsdEst, locale),
               note: row.tokenUsdEst == null ? null : l10n.costEstimated,
               valueKey: const Key('costDetail-tokens'),
             ),
@@ -135,15 +137,15 @@ class _CostDetailState extends ConsumerState<CostDetail> {
         : [
             CostFact(
               label: costSpendLabel(l10n, basis),
-              value: costUsd(spent, locale),
+              value: money.format(spent, locale),
               note: basis == CostBasis.paid && (listSpent - spent).abs() > 0.000001
-                  ? l10n.costAtListPrices(costUsd(listSpent, locale))
+                  ? l10n.costAtListPrices(money.format(listSpent, locale))
                   : null,
               valueKey: const Key('costDetail-spent'),
             ),
             CostFact(
               label: l10n.costCharged,
-              value: costUsdOrDash(row.chargedUsd, locale),
+              value: money.formatOrDash(row.chargedUsd, locale),
               valueKey: const Key('costDetail-charged'),
             ),
             CostFact(
@@ -154,7 +156,7 @@ class _CostDetailState extends ConsumerState<CostDetail> {
             CostFact(
               label: l10n.costColCalls,
               value: row.calls.humanizedCount(locale),
-              note: costPlanNote(l10n, row),
+              note: costPlanNote(l10n, row, money),
               valueKey: const Key('costDetail-calls'),
             ),
             if (row.capLimit != null && row.capLimit! > 0)
@@ -225,7 +227,10 @@ class _CostDetailState extends ConsumerState<CostDetail> {
             children: [
               if (widget.onClose == null) CostDot(color, size: 12),
               Text(
-                [costGroupLabel(l10n, group), ?costRowTags(l10n, row)].join(' · '),
+                [
+                  costGroupLabel(l10n, group),
+                  ?costRowTags(l10n, row, money),
+                ].join(' · '),
                 style: text.bodySmall?.copyWith(color: muted),
               ),
               CostSourceBadge(row.source_),
@@ -398,6 +403,7 @@ class _Reported extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final muted = context.colorScheme.onSurfaceVariant;
     final r = reported;
     if (r == null) {
@@ -435,13 +441,13 @@ class _Reported extends StatelessWidget {
     return Text(
       gap > 0.00005
           ? l10n.costReported(
-              costUsd(r, locale),
-              costUsd(recorded, locale),
-              costUsd(gap, locale),
+              money.format(r, locale),
+              money.format(recorded, locale),
+              money.format(gap, locale),
             )
           : l10n.costReportedMatch(
-              costUsd(r, locale),
-              costUsd(recorded, locale),
+              money.format(r, locale),
+              money.format(recorded, locale),
             ),
       key: const Key('costReported'),
       style: context.textTheme.bodySmall?.copyWith(
@@ -505,10 +511,10 @@ class _KeyFacts extends StatelessWidget {
             _Prop(
               l10n.costKeyCap,
               left == null
-                  ? costUsd(cap, locale)
+                  ? costMoneyOf(context).format(cap, locale)
                   : l10n.costKeyCapLeft(
-                      costUsd(left, locale),
-                      costUsd(cap, locale),
+                      costMoneyOf(context).format(left, locale),
+                      costMoneyOf(context).format(cap, locale),
                     ),
             ),
             if (left != null && cap > 0)
@@ -654,7 +660,9 @@ class _AppTools extends ConsumerWidget {
                     if (r.id.isNotEmpty && rate != null)
                       l10n.costFailedShare(costPercent(rate)),
                     if (r.tokenUsdEst != null)
-                      l10n.costTokensEstimated(costUsd(r.tokenUsdEst, locale)),
+                      l10n.costTokensEstimated(
+                        costMoneyOf(context).format(r.tokenUsdEst, locale),
+                      ),
                   ].join(' \u00B7 ');
                   return Semantics(
                     container: true,
@@ -728,6 +736,7 @@ class _SplitRows extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final text = context.textTheme;
     final muted = context.colorScheme.onSurfaceVariant;
     final rows = [...costs.rows]
@@ -755,7 +764,7 @@ class _SplitRows extends StatelessWidget {
             Semantics(
               label: [
                 costRowLabel(l10n, r.id, r.label),
-                costUsd(r.spentUsd, locale),
+                money.format(r.spentUsd, locale),
                 if (costAgo(context, r.lastUsedAt) case final ago?)
                   l10n.costLastUsed(ago),
               ].join(', '),
@@ -794,7 +803,7 @@ class _SplitRows extends StatelessWidget {
                         ],
                         const SizedBox(width: AppSpace.sm),
                         Text(
-                          costUsd(r.spentUsd, locale),
+                          money.format(r.spentUsd, locale),
                           maxLines: 1,
                           style: text.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w700,

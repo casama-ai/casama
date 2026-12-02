@@ -8,6 +8,7 @@ import '../../../core/number_format.dart';
 import '../../../core/providers.dart' show formatUsd;
 import '../../../core/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'cost_currency.dart';
 
 /// The chart's stack for everything outside the biggest groups.
 const kCostOtherId = '__other';
@@ -22,6 +23,31 @@ String costUsd(num? value, String locale) {
     return '<${0.01.humanizedCurrency(locale, 'USD', decimalDigits: 2)}';
   }
   return value.humanizedCurrency(locale, 'USD', decimalDigits: 2);
+}
+
+/// Formats a USD amount in either USD or PHP (converted at [phpPerUsd]).
+String costCurrencyAmount(
+  num? usd,
+  String locale, {
+  CostCurrency currency = CostCurrency.usd,
+  double phpPerUsd = kFallbackPhpPerUsd,
+}) {
+  if (currency == CostCurrency.usd) return costUsd(usd, locale);
+  if (usd == null) return kMissingValue;
+  final value = usd.toDouble() * phpPerUsd;
+  if (value < 0) {
+    return '−${costCurrencyAmount(-usd, locale, currency: currency, phpPerUsd: phpPerUsd)}';
+  }
+  final fmt = NumberFormat.currency(
+    locale: locale,
+    name: 'PHP',
+    symbol: '₱',
+    decimalDigits: 2,
+  );
+  if (value > 0 && value < 0.01) {
+    return '<${fmt.format(0.01)}';
+  }
+  return fmt.format(value);
 }
 
 /// [costUsd] for an amount where zero means "nothing here" (charged on a service nobody is

@@ -1402,7 +1402,13 @@ enum AdminJsonSettingKind {
   browserGuard('/v1/admin/browser-guard'),
 
   /// Silence, longest call, warnings and ring limits for live calls (D-426).
-  callLimits('/v1/admin/call-limits');
+  callLimits('/v1/admin/call-limits'),
+
+  /// Computer idle-sleep and keep-awake timers (with optional platform/version overrides).
+  computerSleep('/v1/admin/computer-sleep'),
+
+  /// Client limits, polling gaps, and growth prompt cadences (with optional platform/version overrides).
+  clientTuning('/v1/admin/client-tuning');
 
   const AdminJsonSettingKind(this.path);
   final String path;
@@ -3106,7 +3112,27 @@ abstract class Backend {
   /// Usage on the server's keys charged against what it cost the server, over [days] (D-395).
   Future<AdminMargin> adminMargin({int days = 30});
   Future<List<AdminUser>> adminUsers();
+  Future<AdminUserList> adminUsersPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  });
+  Future<AdminUserDetail> adminUserDetail(String userId);
   Future<List<AdminOrg>> adminOrgs();
+  Future<AdminOrgList> adminOrgsPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  });
+  Future<AdminOrgDetail> adminOrgDetail(String orgId);
+  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15});
+  Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50});
+  Future<num> grantOrgFreeCredits(String orgId);
+  Future<bool> resumeWorkspaceMail(String orgId);
 
   /// The inactive-account steps and what the last daily run did (owner only,
   /// docs/INACTIVE-ACCOUNTS-PLAN.md).
@@ -3138,6 +3164,11 @@ abstract class Backend {
   Future<List<AbuseEvent>> adminAbuseEvents();
   Future<List<AbuseCluster>> adminAbuseClusters();
   Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action);
+  Future<AntiAbuseSettings> adminAbuseSettings();
+  Future<AntiAbuseSettings> updateAdminAbuseSettings(UpdateAdminAbuseSettingsRequest settings);
+  Future<List<AbuseOverride>> adminAbuseOverrides();
+  Future<AbuseOverride> createAdminAbuseOverride(CreateAbuseOverrideRequest request);
+  Future<void> deleteAdminAbuseOverride(String id);
 
   Future<AdminOrg> setOrgLimits(String orgId, Map<String, num> limits);
   Future<List<AdminService>> adminServices();
@@ -3171,8 +3202,15 @@ abstract class Backend {
   /// Server capacity for the Admin screen (D-252): memory, computers' share of the budget, 30-day peaks.
   Future<ServerCapacity> adminCapacity();
 
+  /// Chat model speed for the Admin Capacity card (FAST-BOTS-PLAN Phase 1): time to first token
+  /// and model time by window and serving host, the cache share, and hosts skipped as slow.
+  Future<ModelSpeed> adminModelSpeed();
+
   /// Snoozes the capacity alarm's repeat pushes for [minutes]: 60, or 120 for "I'm upgrading" (D-601).
   Future<CapacityAlarm> snoozeCapacityAlarm(int minutes);
+
+  /// Snoozes a cloud computer provider's alarm repeats for [minutes] (PROVIDER-MONITORING-PLAN).
+  Future<ProviderAlarm> snoozeProviderAlarm(String provider, int minutes);
   Future<CloudModels> setAdminCloudModels(CloudModels models);
 
   /// Model access switch (docs/OWN-KEYS-PLAN.md §3.3): own providers on Cloud, and Casama's models

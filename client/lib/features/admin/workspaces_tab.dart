@@ -152,6 +152,10 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
   };
 
   Future<void> _open(AdminOrg o, bool billing) async {
+    if (AdminNav.maybeOf(context)?.onOpenWorkspace != null) {
+      AdminNav.openWorkspace(context, o.id, source: 'workspaces_list');
+      return;
+    }
     final action = await showAdaptiveSheet<_WsAction>(
       context: context,
       builder: (_) => _WorkspaceSheet(org: o, billing: billing),

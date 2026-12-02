@@ -57,14 +57,23 @@ This Phone** (or **Browser on This Mac** / **Browser on This Computer**):
   cursor shows where it clicks and types. When the bot pauses to ask or hand over, the frame turns a
   steady amber. (With Reduce Motion on, the frame stays steady.)
 - **Touch or click the page and the bot pauses.** Tap **Hand Back** when you're done.
-- Before a step that sends, posts, deletes, shares or signs in, the bot asks.
+- Before a step that sends, posts, deletes, shares or signs in, the bot asks. When your message
+  asked it to sign you up or sign in ("sign me up on sitegpt.ai"), that counts as your yes for the
+  sign-up or sign-in button on the site it opened for it, in that run only; anything else still asks.
 - **Signing in:** when a site asks for a login, the bot shows a sign-in card with **Sign In on
   Page** (you take over and type it yourself) or **Share Login** (saved in the vault for that bot
   and site so Casama fills it in on that site's host only; the bot never sees the password). Google,
   Apple, Microsoft and PayPal always ask you to sign in on the page yourself.
 - Purchases and password changes are yours to finish: the bot stops and tells you what's left.
-- You type card numbers and one-time codes yourself; a bot never sees passwords, card numbers or
-  codes.
+- You type card numbers yourself. **Email codes:** when a site emails a one-time code while the bot
+  signs you up, the bot can find it in its own mailbox, your connected Gmail or Outlook, or a code you
+  typed in the chat. Casama fills it in on the site that sent it, once, during that run; it never goes
+  into another site, and the bot never sees it. Any other code field is yours to type.
+- **Your turn:** when a step needs you, the bot first says in the chat what to do (for example "Type
+  the code from your email into the box, then tap Hand Back"), the page shows the same line, and the
+  bot waits for **Hand Back**. It asks you for each field only once.
+- A bot never sees passwords, card numbers or codes. In its replies, your own account email and
+  phone show as "your email" and "your phone".
 - **Stop** ends it at once.
 
 ## Good to know

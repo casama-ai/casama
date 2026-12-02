@@ -4581,6 +4581,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get redeemCodeAppsTitle => 'Get the Casama apps';
+
+  @override
+  String redeemCodeAppsBody(String plan) {
+    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+  }
+
+  @override
+  String get redeemCodeDownloadApps => 'Download the apps';
+
+  @override
+  String get redeemCodeStartWeb => 'Start on the web';
+
+  @override
+  String get redeemCodeStartNow => 'Start chatting';
+
+  @override
+  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+
+  @override
   String get redeemCodeOpenBilling => 'Apri Fatturazione';
 
   @override
@@ -7386,6 +7406,76 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String adminCapacityShellPrograms(String list) {
     return 'Top shell programs: $list';
+  }
+
+  @override
+  String get adminSpeedTitle => 'Chat speed';
+
+  @override
+  String adminSpeedFirstToken(String p50, String p90) {
+    return 'First token: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedLastHour(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last hour, $count calls',
+      one: 'Last hour, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedModel(String p50, String p90) {
+    return 'Model step: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedCache(int percent) {
+    return 'Prompt cache: $percent% of prompt tokens';
+  }
+
+  @override
+  String adminSpeedDay(String p50, String p90, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '24 hours: first token $p50 p50 / $p90 p90, $count calls',
+      one: '24 hours: first token $p50 p50 / $p90 p90, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedSlowAt(String limit) {
+    return 'Slow above $limit';
+  }
+
+  @override
+  String get adminSpeedNoCalls =>
+      'No chat calls on the server\'s model key in the last hour.';
+
+  @override
+  String get adminSpeedHosts => 'Hosts';
+
+  @override
+  String adminSpeedHost(String hour, int hourCalls, String day, int dayCalls) {
+    return '$hour last hour ($hourCalls) · $day 24 hours ($dayCalls)';
+  }
+
+  @override
+  String get adminSpeedSkipped => 'Skipped as slow';
+
+  @override
+  String adminSpeedSkip(String provider, String p50, int count, String until) {
+    return '$provider: $p50 p50 over $count calls, back at $until';
+  }
+
+  @override
+  String adminSpeedSkipDay(String provider, String p50, int count) {
+    return '$provider: $p50 p50 over $count calls, out until midnight UTC (third time today)';
   }
 
   @override
@@ -12152,6 +12242,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get replyUsageTime => 'Tempo';
+
+  @override
+  String get replyUsageSpeed => 'Velocità';
+
+  @override
+  String replyUsageTps(String rate) {
+    return '$rate tok/s';
+  }
 
   @override
   String get replyUsageTokensLabel => 'Token';
@@ -30332,6 +30430,77 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notifBrowserCarryOn => 'Apri Casama per continuare.';
 
   @override
+  String adminProviderTitle(String name) {
+    return 'Computer $name';
+  }
+
+  @override
+  String adminProviderPlan(String tier, int running) {
+    return 'Piano $tier · $running attivi';
+  }
+
+  @override
+  String adminProviderStartsHour(int used, int max) {
+    return 'Avvii in quest\'ora: $used su $max';
+  }
+
+  @override
+  String adminProviderStartsDay(int used, int max) {
+    return 'Avvii oggi: $used su $max';
+  }
+
+  @override
+  String adminProviderMachines(int used, int max) {
+    return 'Macchine: $used su $max';
+  }
+
+  @override
+  String adminProviderCredit(String credit, String cost) {
+    return 'Credito residuo: $credit · spesi $cost in questo periodo';
+  }
+
+  @override
+  String get adminProviderExtraStarts =>
+      'Gli avvii extra si pagano, non vengono rifiutati';
+
+  @override
+  String adminProviderRefusals(int day, int week) {
+    return 'Avvii rifiutati: $day oggi, $week questa settimana';
+  }
+
+  @override
+  String adminProviderRefusalRow(String reason, String result, int count) {
+    return '$reason: $count ($result)';
+  }
+
+  @override
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  ) {
+    return 'Avvii $provider: $typical tipico, $slow lento ($count)';
+  }
+
+  @override
+  String adminProviderAlarm(String name, int level) {
+    return '$name al $level% dei suoi limiti';
+  }
+
+  @override
+  String adminProviderAlarmFull(String name) {
+    return '$name sta rifiutando avvii di computer';
+  }
+
+  @override
+  String get adminProviderNoData =>
+      'Ancora nessun campione. Il primo arriva entro 5 minuti dall\'avvio di un computer lì.';
+
+  @override
+  String get adminProviderSnoozeTwoHours => 'Silenzia 2 ore';
+
+  @override
   String get watchTurnOn => 'Attiva';
 
   @override
@@ -31321,4 +31490,374 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get liveStatusInteractive => 'Interactive';
+
+  @override
+  String get appBrowserRequestMobileSite => 'Richiedi sito mobile';
+
+  @override
+  String get appBrowserRequestDesktopSite => 'Richiedi sito desktop';
+
+  @override
+  String appBrowserRememberedFor(String host) {
+    return 'Ricordato per $host';
+  }
+
+  @override
+  String get appBrowserPageZoom => 'Zoom pagina';
+
+  @override
+  String get appBrowserFindInPageItem => 'Trova nella pagina';
+
+  @override
+  String get appBrowserFindInPage => 'Trova nella pagina';
+
+  @override
+  String get appBrowserCopyLink => 'Copia link';
+
+  @override
+  String get appBrowserLinkCopied => 'Link copiato';
+
+  @override
+  String get appBrowserSharePage => 'Condividi pagina';
+
+  @override
+  String get appBrowserOpenInSystemBrowser => 'Apri nel browser di sistema';
+
+  @override
+  String appBrowserClearDataFor(String host) {
+    return 'Cancella i dati di $host…';
+  }
+
+  @override
+  String appBrowserClearDataForTitle(String host) {
+    return 'Cancella i dati di $host';
+  }
+
+  @override
+  String get appBrowserSettingsItem => 'Impostazioni del browser';
+
+  @override
+  String get appBrowserClearBrowserData => 'Cancella i dati del browser';
+
+  @override
+  String get appBrowserClearCache => 'Svuota la cache';
+
+  @override
+  String get appBrowserClearCacheHelp =>
+      'Risolve le pagine obsolete senza disconnetterti';
+
+  @override
+  String get appBrowserClearCookies => 'Cancella cookie e accessi';
+
+  @override
+  String get appBrowserClearCookiesHelp => 'Ti disconnette dai siti';
+
+  @override
+  String get appBrowserClearStorage => 'Cancella l\'archiviazione dei siti';
+
+  @override
+  String get appBrowserClearStorageHelp =>
+      'Archiviazione locale, IndexedDB e service worker';
+
+  @override
+  String get appBrowserClearEverything => 'Cancella tutto';
+
+  @override
+  String appBrowserClearEverythingHelp(String site) {
+    return 'Cache, cookie e archiviazione per $site';
+  }
+
+  @override
+  String get appBrowserOptions => 'Opzioni del browser';
+
+  @override
+  String appBrowserExternalBlocked(String scheme) {
+    return 'Apertura di un\'app esterna bloccata ($scheme://)';
+  }
+
+  @override
+  String get appBrowserOpenAnyway => 'Apri';
+
+  @override
+  String get appBrowserUserAgent => 'User-Agent';
+
+  @override
+  String get appBrowserCustomUserAgent => 'User-Agent personalizzato';
+
+  @override
+  String get appBrowserDefaultZoom => 'Zoom pagina predefinito';
+
+  @override
+  String get appBrowserPageAppearance => 'Aspetto delle pagine';
+
+  @override
+  String get appBrowserFollowCasama => 'Come Casama';
+
+  @override
+  String get appBrowserMediaAutoplay => 'Riproduzione automatica dei contenuti';
+
+  @override
+  String get appBrowserAutoplayRequireTap => 'Richiedi tocco';
+
+  @override
+  String get appBrowserAutoplayAllowMuted => 'Consenti senza audio';
+
+  @override
+  String get appBrowserDisplayIdentity => 'Visualizzazione e identità';
+
+  @override
+  String get appBrowserDefaultSitesHelp =>
+      'Predefinito per tutti i siti (si può cambiare anche per sito dal menu del browser)';
+
+  @override
+  String get appBrowserPrivacyContent => 'Privacy e contenuti';
+
+  @override
+  String get appBrowserBlockExternal => 'Blocca i link alle app esterne';
+
+  @override
+  String get appBrowserBlockExternalHelp =>
+      'Impedisce ai siti di reindirizzarti fuori da Casama verso altre app';
+
+  @override
+  String get appBrowserBlockPopups => 'Blocca le finestre popup';
+
+  @override
+  String get appBrowserPopupsBlocked => 'I popup sono bloccati';
+
+  @override
+  String get appBrowserPopupsSameTab => 'I popup si aprono nella stessa scheda';
+
+  @override
+  String get appBrowserJavaScript => 'JavaScript';
+
+  @override
+  String get appBrowserJavaScriptHelp =>
+      'Necessario perché i bot possano leggere e usare le pagine';
+
+  @override
+  String get appBrowserBlockThirdPartyCookies =>
+      'Blocca i cookie di terze parti';
+
+  @override
+  String get appBrowserBlockThirdPartyCookiesHelp =>
+      'Limita il tracciamento tra siti';
+
+  @override
+  String get appBrowserSiteOverrides => 'Impostazioni per sito';
+
+  @override
+  String get appBrowserResetOverride => 'Reimposta le impostazioni del sito';
+
+  @override
+  String get sessionExpiredMessage =>
+      'La tua sessione è scaduta o richiede un nuovo accesso.';
+
+  @override
+  String get outOfCreditsUnavailableTitle => 'Crediti gratuiti non disponibili';
+
+  @override
+  String get outOfCreditsUnavailableBody =>
+      'Puoi aggiungere una tua chiave del modello, passare a un piano superiore o contattare l\'assistenza.';
+
+  @override
+  String get liveClearBrowserData => 'Cancella i dati del browser…';
+
+  @override
+  String get liveGoToUrl => 'Vai a un URL';
+
+  @override
+  String get liveGoToUrlHelp => 'Apre l\'indirizzo nel browser del computer.';
+
+  @override
+  String get routineTriggerListening => 'In ascolto';
+
+  @override
+  String get routineTriggerSettingUp => 'Configurazione…';
+
+  @override
+  String get routineTriggerRemoving => 'Rimozione';
+
+  @override
+  String get routineConditionLabel => 'Solo quando… (facoltativo)';
+
+  @override
+  String get routineConditionHintVip =>
+      'ad es. bug urgente di un cliente o mittente VIP';
+
+  @override
+  String get routineConditionHintInvoice =>
+      'ad es. bug urgente di un cliente o fattura superiore a 500 \$';
+
+  @override
+  String get routineCooldown => 'Intervallo di attesa';
+
+  @override
+  String get routineTestTesting => 'Test in corso…';
+
+  @override
+  String get routineTestTrigger => 'Prova il trigger';
+
+  @override
+  String get routineTestMatched =>
+      'L\'evento di prova corrisponde: questa routine verrebbe eseguita.';
+
+  @override
+  String routineTestSkipped(String reason) {
+    return 'Evento di prova saltato ($reason).';
+  }
+
+  @override
+  String get routineRevealSecret => 'Mostra il segreto';
+
+  @override
+  String get routineSecretCopiedOnce =>
+      'Segreto di firma copiato negli appunti (mostrato una sola volta).';
+
+  @override
+  String get routineRotateSecret => 'Ruota il segreto';
+
+  @override
+  String get routineSecretRotated =>
+      'Nuovo segreto di firma copiato negli appunti.';
+
+  @override
+  String get routineRecentEvents => 'Eventi recenti';
+
+  @override
+  String get routineNoEvents => 'Nessun evento ricevuto finora.';
+
+  @override
+  String get routineNudgeEvent =>
+      'Reagisci subito, senza esecuzioni a vuoto: passare a un trigger a evento?';
+
+  @override
+  String get routineNudgeUse => 'Usa evento';
+
+  @override
+  String get routineNoAppTriggers =>
+      'Collega un\'app (Gmail, GitHub, Slack, Typeform, HubSpot…) in App per avviare le routine con gli eventi delle app in tempo reale.';
+
+  @override
+  String get routineAppEvent => 'Evento dell\'app';
+
+  @override
+  String get routineDeviceEvent => 'Evento del dispositivo';
+
+  @override
+  String get routineTargetPlace => 'Nome del luogo (ad es. Casa, Lavoro)';
+
+  @override
+  String get routineTargetApp => 'Nome dell\'app';
+
+  @override
+  String get routineTargetFolder => 'Nome della cartella (ad es. Download)';
+
+  @override
+  String get routineTargetSite => 'Host del sito (ad es. github.com)';
+
+  @override
+  String get routineTargetGeneric => 'Destinazione';
+
+  @override
+  String get routineFilePattern =>
+      'Pattern del file (facoltativo, ad es. *.pdf)';
+
+  @override
+  String get routineWebhookFormat => 'Formato del webhook';
+
+  @override
+  String get routineWebhookStandard => 'Standard Webhooks (consigliato)';
+
+  @override
+  String get routineWebhookBearer => 'Token bearer';
+
+  @override
+  String get sandboxByoTitle => 'Porta il tuo provider di sandbox';
+
+  @override
+  String get sandboxByoHelp =>
+      'Scegli dove girano i nuovi computer dei bot. I computer che usano la tua chiave API sono fatturati direttamente da quel provider e costano 0 \$ in ore computer di Casama.';
+
+  @override
+  String get sandboxByoDisabled =>
+      'I provider di sandbox personali sono attualmente disattivati dall\'amministratore di questo server.';
+
+  @override
+  String get sandboxRunOn => 'I nuovi computer girano su';
+
+  @override
+  String sandboxDefaultProvider(String provider) {
+    return 'Predefinito ($provider)';
+  }
+
+  @override
+  String get sandboxHideManualKey =>
+      'Nascondi i campi della chiave API manuale';
+
+  @override
+  String sandboxConnectWithKey(String provider) {
+    return 'Oppure collegati con una chiave API di $provider';
+  }
+
+  @override
+  String get sandboxTestConnection => 'Prova la connessione';
+
+  @override
+  String get sandboxSavedKeep => 'Salvato: lascia vuoto per mantenerlo';
+
+  @override
+  String get sandboxAdminTitle => 'Provider di sandbox (computer)';
+
+  @override
+  String get sandboxAdminAllowOwn =>
+      'Consenti agli spazi di lavoro di usare la propria chiave API di sandbox';
+
+  @override
+  String get sandboxAdminDefaultProvider =>
+      'Provider predefinito per i nuovi computer';
+
+  @override
+  String get sandboxAdminDefaultDocker => 'Predefinito (Docker / .env)';
+
+  @override
+  String get sandboxAdminSave => 'Salva le impostazioni della sandbox';
+
+  @override
+  String sandboxSignInWith(String provider) {
+    return 'Accedi con $provider';
+  }
+
+  @override
+  String sandboxReauthHelp(String provider) {
+    return 'La connessione a $provider è scaduta o è stata interrotta. Accedi di nuovo con $provider per riavviare i computer.';
+  }
+
+  @override
+  String sandboxConnectedHelp(String provider) {
+    return 'Casama rinnova automaticamente il tuo accesso a $provider. Nessuna chiave API da copiare o ruotare.';
+  }
+
+  @override
+  String sandboxConnectHelp(String provider) {
+    return 'Collega il tuo account $provider con un clic, senza copiare una chiave API. Scegli tu quali permessi concedere a Casama.';
+  }
+
+  @override
+  String sandboxMissingScopes(String scopes) {
+    return 'Permessi mancanti: $scopes. Ricollega lasciandoli selezionati, così Casama può avviare e arrestare i computer.';
+  }
+
+  @override
+  String sandboxWaitingSignIn(String provider) {
+    return 'In attesa dell\'accesso a $provider nel browser…';
+  }
+
+  @override
+  String sandboxReconnectWith(String provider) {
+    return 'Ricollega con $provider';
+  }
+
+  @override
+  String get openLinkInCasama => 'Open in Casama';
 }

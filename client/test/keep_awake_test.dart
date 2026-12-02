@@ -43,23 +43,21 @@ void main() {
     }
   }
 
-  testWidgets('presence goes out every minute only while the person touched the app recently', (tester) async {
+  testWidgets('presence goes out only while the person touched the app recently', (tester) async {
     final (_, live) = await open(tester);
     final conn = live.connection;
     await tester.pump(KeepAwake.presenceInterval);
     expect(conn.presences, 1);
 
-    // No input for longer than the recent-input window: the beats stop.
-    await tester.pump(KeepAwake.recentInput);
-    final quiet = conn.presences;
-    // Still quiet, and short of the "Still watching?" question.
-    await tester.pump(KeepAwake.stillWatchingAfter - KeepAwake.presenceInterval - KeepAwake.recentInput - const Duration(seconds: 10));
-    expect(conn.presences, quiet);
+    // Advance past recentInput (45s) and across the next presence tick (60s) before answerWindow
+    // closes the stream: no new presence beat fires while quiet.
+    await tester.pump(KeepAwake.presenceInterval);
+    expect(conn.presences, 1);
 
-    // A touch anywhere brings them back.
+    // A touch brings presence back.
     await tester.tap(find.byKey(const Key('liveStatus')));
     await tester.pump(KeepAwake.presenceInterval);
-    expect(conn.presences, quiet + 1);
+    expect(conn.presences, greaterThan(1));
   });
 
   testWidgets('hidden closes the stream with no presence; resumed reconnects', (tester) async {
@@ -125,16 +123,45 @@ void main() {
     expect(find.text('Paused to save power'), findsNothing);
   });
 
-  testWidgets('Keep watching keeps the stream', (tester) async {
+  testWidgets('Keep watching keeps the stream and sends presence immediately', (tester) async {
     final (_, live) = await open(tester);
     await tester.pump(KeepAwake.stillWatchingAfter + const Duration(seconds: 1));
     expect(find.byKey(const Key('stillWatching')), findsOneWidget);
+    final before = live.connection.presences;
     await tester.tap(find.byKey(const Key('keepWatching')));
     await tester.pump();
     expect(find.byKey(const Key('stillWatching')), findsNothing);
+    expect(live.connection.presences, greaterThan(before));
     await tester.pump(KeepAwake.answerWindow * 2);
     expect(live.connection.closed, isFalse);
     expect(find.text('Paused to save power'), findsNothing);
+  });
+
+  test('KeepAwake.applyRemote updates timings from server config and resets on null', () {
+    KeepAwake.applyRemote(
+      PublicConfigComputerSleep(
+        defaultIdleSleepMinutes: 5,
+        idleSleepChoices: const [1, 5, 15],
+        presenceIntervalSeconds: 20,
+        recentInputSeconds: 40,
+        stillWatchingSeconds: 90,
+        answerWindowSeconds: 25,
+        livePoolTtlSeconds: 15,
+      ),
+    );
+    expect(KeepAwake.defaultIdleSleepMinutes, 5);
+    expect(KeepAwake.idleSleepChoices, [1, 5, 15]);
+    expect(KeepAwake.presenceInterval, const Duration(seconds: 20));
+    expect(KeepAwake.recentInput, const Duration(seconds: 40));
+    expect(KeepAwake.stillWatchingAfter, const Duration(seconds: 90));
+    expect(KeepAwake.answerWindow, const Duration(seconds: 25));
+    expect(KeepAwake.livePoolTtl, const Duration(seconds: 15));
+
+    KeepAwake.applyRemote(null);
+    expect(KeepAwake.defaultIdleSleepMinutes, 1);
+    expect(KeepAwake.presenceInterval, const Duration(seconds: 30));
+    expect(KeepAwake.stillWatchingAfter, const Duration(seconds: 60));
+    expect(KeepAwake.livePoolTtl, const Duration(seconds: 45));
   });
 
   testWidgets('no "Still watching?" while a bot is working on this computer', (tester) async {

@@ -350,6 +350,11 @@ can make every later code) or the code you see now. A message that is only a 6 t
 sent while a code card is open or while the bot is signing in, answers it too, and the chat shows
 dots instead of the digits. One-time codes are deleted when the run ends.
 
+Codes a site sends by email during a sign-up work the same way: the bot looks in its own mailbox,
+your connected Gmail or Outlook (one search for that sender, since the run started) and the chat,
+and gets back only a placeholder. Casama types the code only into the site that sent it (the same
+domain, such as `sitegpt.ai` for `app.sitegpt.ai`), once, during that run.
+
 Casama supports time-based codes: SHA-1, SHA-256 or SHA-512, 6 to 8 digits, with periods from 10
 to 300 seconds.
 

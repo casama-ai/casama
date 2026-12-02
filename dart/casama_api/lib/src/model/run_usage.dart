@@ -38,6 +38,8 @@ class RunUsage {
 
     required  this.durationMs,
 
+     this.generationMs,
+
     required  this.toolCalls,
 
     required  this.subruns,
@@ -144,6 +146,20 @@ class RunUsage {
 
 
 
+      /// Cumulative LLM output generation time in milliseconds (first output chunk to finish per step), for tokens/sec
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'generation_ms',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? generationMs;
+
+
+
   @JsonKey(
     
     name: r'tool_calls',
@@ -192,6 +208,7 @@ class RunUsage {
       other.tokensIn == tokensIn &&
       other.tokensOut == tokensOut &&
       other.durationMs == durationMs &&
+      other.generationMs == generationMs &&
       other.toolCalls == toolCalls &&
       other.subruns == subruns &&
       other.items == items;
@@ -206,6 +223,7 @@ class RunUsage {
         tokensIn.hashCode +
         tokensOut.hashCode +
         (durationMs == null ? 0 : durationMs.hashCode) +
+        generationMs.hashCode +
         toolCalls.hashCode +
         subruns.hashCode +
         items.hashCode;

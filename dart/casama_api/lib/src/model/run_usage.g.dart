@@ -23,6 +23,8 @@ abstract class _$RunUsageCWProxy {
 
   RunUsage durationMs(int? durationMs);
 
+  RunUsage generationMs(int? generationMs);
+
   RunUsage toolCalls(int toolCalls);
 
   RunUsage subruns(int subruns);
@@ -46,6 +48,7 @@ abstract class _$RunUsageCWProxy {
     int tokensIn,
     int tokensOut,
     int? durationMs,
+    int? generationMs,
     int toolCalls,
     int subruns,
     List<RunUsageItemsInner> items,
@@ -85,6 +88,9 @@ class _$RunUsageCWProxyImpl implements _$RunUsageCWProxy {
   RunUsage durationMs(int? durationMs) => call(durationMs: durationMs);
 
   @override
+  RunUsage generationMs(int? generationMs) => call(generationMs: generationMs);
+
+  @override
   RunUsage toolCalls(int toolCalls) => call(toolCalls: toolCalls);
 
   @override
@@ -111,6 +117,7 @@ class _$RunUsageCWProxyImpl implements _$RunUsageCWProxy {
     Object? tokensIn = const $CopyWithPlaceholder(),
     Object? tokensOut = const $CopyWithPlaceholder(),
     Object? durationMs = const $CopyWithPlaceholder(),
+    Object? generationMs = const $CopyWithPlaceholder(),
     Object? toolCalls = const $CopyWithPlaceholder(),
     Object? subruns = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
@@ -149,6 +156,10 @@ class _$RunUsageCWProxyImpl implements _$RunUsageCWProxy {
           ? _value.durationMs
           // ignore: cast_nullable_to_non_nullable
           : durationMs as int?,
+      generationMs: generationMs == const $CopyWithPlaceholder()
+          ? _value.generationMs
+          // ignore: cast_nullable_to_non_nullable
+          : generationMs as int?,
       toolCalls: toolCalls == const $CopyWithPlaceholder() || toolCalls == null
           ? _value.toolCalls
           // ignore: cast_nullable_to_non_nullable
@@ -207,6 +218,10 @@ RunUsage _$RunUsageFromJson(Map<String, dynamic> json) => $checkedCreate(
       tokensIn: $checkedConvert('tokens_in', (v) => (v as num).toInt()),
       tokensOut: $checkedConvert('tokens_out', (v) => (v as num).toInt()),
       durationMs: $checkedConvert('duration_ms', (v) => (v as num?)?.toInt()),
+      generationMs: $checkedConvert(
+        'generation_ms',
+        (v) => (v as num?)?.toInt(),
+      ),
       toolCalls: $checkedConvert('tool_calls', (v) => (v as num).toInt()),
       subruns: $checkedConvert('subruns', (v) => (v as num).toInt()),
       items: $checkedConvert(
@@ -226,6 +241,7 @@ RunUsage _$RunUsageFromJson(Map<String, dynamic> json) => $checkedCreate(
     'tokensIn': 'tokens_in',
     'tokensOut': 'tokens_out',
     'durationMs': 'duration_ms',
+    'generationMs': 'generation_ms',
     'toolCalls': 'tool_calls',
   },
 );
@@ -239,6 +255,7 @@ Map<String, dynamic> _$RunUsageToJson(RunUsage instance) => <String, dynamic>{
   'tokens_in': instance.tokensIn,
   'tokens_out': instance.tokensOut,
   'duration_ms': instance.durationMs,
+  'generation_ms': ?instance.generationMs,
   'tool_calls': instance.toolCalls,
   'subruns': instance.subruns,
   'items': instance.items.map((e) => e.toJson()).toList(),

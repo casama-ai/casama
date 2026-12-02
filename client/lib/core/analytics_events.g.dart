@@ -12,6 +12,7 @@ const analyticsClientEvents = <String>{
   'onboarding_complete',
   'invite_shared',
   'referral_shared',
+  'comp_redeem_next_step',
   'join_completed',
   'bot_picture_set',
   'bot_picture_crop_cancelled',
@@ -70,6 +71,8 @@ const analyticsClientEvents = <String>{
   'app_browser_background_stopped',
   'app_browser_keep_going_setting',
   'app_browser_setting_changed',
+  'link_browser_setting_changed',
+  'web_link_opened',
   'app_browser_data_cleared',
   'app_browser_external_link_blocked',
   'app_browser_menu_action',
@@ -128,6 +131,7 @@ const analyticsClientEvents = <String>{
   'pay_feedback_submitted',
   'permission_bundle_fix',
   'bundle_summary_opened',
+  'live_view_idle_prompt',
   'file_preview_opened',
   'file_preview_rendered',
   'file_preview_failed',
@@ -156,6 +160,12 @@ const analyticsClientEvents = <String>{
   'sandbox_provider_settings_viewed',
   'free_tier_notice_shown',
   'free_tier_notice_action',
+  'admin_provider_card_viewed',
+  'admin_user_detail_opened',
+  'admin_workspace_detail_opened',
+  'admin_omnibox_selected',
+  'admin_section_switched',
+  'admin_quick_action_run',
 };
 
 /// The closed list of `feature_used` features.

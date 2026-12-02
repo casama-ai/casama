@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
@@ -6,14 +8,22 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import 'admin_nav.dart';
+import 'admin_search.dart';
 import 'growth_tab.dart' show adminGrowthProvider;
+import 'inactivity_card.dart';
 import 'live_users_card.dart' show adminLiveOnlineProvider;
 import 'ui/admin_ui.dart';
 import 'workspaces_tab.dart' show AdminDetailSheet, AdminIdRow, AdminPeopleSkeleton;
 
+typedef AdminUsersQuery = ({String query, int limit});
+
 final adminUsersProvider = FutureProvider<List<AdminUser>>((r) => r.watch(backendProvider).adminUsers());
+final adminUsersPageProvider = FutureProvider.autoDispose.family<AdminUserList, AdminUsersQuery>(
+  (r, q) => r.watch(backendProvider).adminUsersPage(query: q.query, limit: q.limit),
+);
 
 /// One-shot search query handed off when another section (such as Growth's Who's online list)
 /// jumps straight to a person in Users.
@@ -84,10 +94,16 @@ class UsersTab extends ConsumerStatefulWidget {
 }
 
 class _UsersTabState extends ConsumerState<UsersTab> {
+  static const _pageSize = 200;
   final _searchController = TextEditingController();
+  Timer? _debounce;
   String _query = '';
+  String _serverQuery = '';
+  int _limit = _pageSize;
   _UserFilter _filter = _UserFilter.all;
   _UserSort _sort = _UserSort.lastActive;
+
+  AdminUsersQuery get _pageKey => (query: _serverQuery, limit: _limit);
 
   @override
   void initState() {
@@ -96,6 +112,7 @@ class _UsersTabState extends ConsumerState<UsersTab> {
     if (jump != null && jump.isNotEmpty) {
       _searchController.text = jump;
       _query = jump;
+      _serverQuery = jump;
       Future.microtask(() {
         if (mounted) ref.read(adminUsersJumpProvider.notifier).set(null);
       });
@@ -104,13 +121,27 @@ class _UsersTabState extends ConsumerState<UsersTab> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
+  void _onSearchChanged(String v) {
+    setState(() => _query = v);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _serverQuery = v.trim();
+        _limit = _pageSize;
+      });
+    });
+  }
+
   Future<void> _refresh() async {
     ref.invalidate(adminUsersProvider);
-    await ref.read(adminUsersProvider.future).catchError((_) => <AdminUser>[]);
+    ref.invalidate(adminUsersPageProvider(_pageKey));
+    await ref.read(adminUsersPageProvider(_pageKey).future).then<void>((_) {}, onError: (_) {});
   }
 
   Future<void> _setKeep(AdminUser u, bool keep) async {
@@ -128,6 +159,7 @@ class _UsersTabState extends ConsumerState<UsersTab> {
     if (!mounted) return;
     if (done != null) showSuccess(context, keep ? l10n.adminUsersKeptDone(email) : l10n.adminUsersUnkeptDone(email));
     ref.invalidate(adminUsersProvider);
+    ref.invalidate(adminUsersPageProvider);
   }
 
   /// Team accounts are left out of Growth (D-530); an owner always is, so it has no switch.
@@ -137,6 +169,7 @@ class _UsersTabState extends ConsumerState<UsersTab> {
     if (!mounted) return;
     if (done != null) showSuccess(context, team ? l10n.adminUsersTeamDone(_email(u)) : l10n.adminUsersCustomerDone(_email(u)));
     ref.invalidate(adminUsersProvider);
+    ref.invalidate(adminUsersPageProvider);
     ref.invalidate(adminGrowthProvider);
     ref.invalidate(adminLiveOnlineProvider);
   }
@@ -158,6 +191,10 @@ class _UsersTabState extends ConsumerState<UsersTab> {
   }
 
   Future<void> _open(AdminUser u) async {
+    if (AdminNav.maybeOf(context)?.onOpenUser != null) {
+      AdminNav.openUser(context, u.id, source: 'users_list');
+      return;
+    }
     final keep = await showAdaptiveSheet<bool>(context: context, builder: (_) => _UserSheet(user: u));
     if (keep == null || !mounted) return;
     await _setKeep(u, keep);
@@ -185,18 +222,27 @@ class _UsersTabState extends ConsumerState<UsersTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AsyncView<List<AdminUser>>(
-      value: ref.watch(adminUsersProvider),
-      onRetry: () => ref.invalidate(adminUsersProvider),
+    return AsyncView<AdminUserList>(
+      value: ref.watch(adminUsersPageProvider(_pageKey)),
+      onRetry: () => ref.invalidate(adminUsersPageProvider(_pageKey)),
       loading: const AdminPeopleSkeleton(),
-      data: (users) {
-        final header = AdminSectionHeader(section: AdminSection.users, onRefresh: _refresh);
-        if (users.isEmpty) {
+      data: (page) {
+        final users = page.items;
+        final header = AdminSectionHeader(
+          section: AdminSection.users,
+          summary: page.total != null && page.total! > users.length
+              ? 'Showing ${users.length} of ${page.total}'
+              : null,
+          onRefresh: _refresh,
+        );
+        if (users.isEmpty && _serverQuery.isEmpty) {
           return AdminSectionList(
             onRefresh: _refresh,
             children: [
               header,
               AdminEmptyCard(icon: LucideIcons.users, message: l10n.adminUsersNone),
+              const SizedBox(height: AppSpace.md),
+              const AdminAnchor(id: AdminAnchors.inactivity, child: InactivityCard()),
             ],
           );
         }
@@ -217,7 +263,7 @@ class _UsersTabState extends ConsumerState<UsersTab> {
             header,
             AdminStatStrip(
               stats: [
-                AdminStat(label: l10n.adminUsers, value: '${users.length}', icon: LucideIcons.users),
+                AdminStat(label: l10n.adminUsers, value: '${page.total ?? users.length}', icon: LucideIcons.users),
                 AdminStat(label: l10n.adminUsersActive7d, value: '$active7d', icon: LucideIcons.activity),
                 AdminStat(label: l10n.inactivityStateResting, value: '${users.where(_resting).length}', icon: LucideIcons.moon),
                 AdminStat(label: l10n.inactivityKept, value: '${counts[_UserFilter.kept]}', icon: LucideIcons.shieldCheck),
@@ -228,7 +274,7 @@ class _UsersTabState extends ConsumerState<UsersTab> {
                 key: const Key('adminUsersSearch'),
                 controller: _searchController,
                 hint: l10n.adminUsersSearch,
-                onChanged: (v) => setState(() => _query = v),
+                onChanged: _onSearchChanged,
               ),
               filters: AdminFilterChips<_UserFilter>(
                 values: _UserFilter.values,
@@ -302,6 +348,19 @@ class _UsersTabState extends ConsumerState<UsersTab> {
                   ),
                 ],
               ),
+            if (page.hasMore == true)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('adminUsersLoadMore'),
+                    onPressed: () => setState(() => _limit += _pageSize),
+                    child: const Text('Load more users'),
+                  ),
+                ),
+              ),
+            const SizedBox(height: AppSpace.lg),
+            const AdminAnchor(id: AdminAnchors.inactivity, child: InactivityCard()),
           ],
         );
       },

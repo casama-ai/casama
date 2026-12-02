@@ -848,7 +848,7 @@ List<Widget> _buildAdvancedChatRows(BuildContext context, WidgetRef ref) {
         onChanged: hapticOnChanged(ref.read(showReplyUsageProvider.notifier).set),
       ),
     ),
-    // Phones: links open in the system's in-app browser or the default browser app.
+    // Phones and desktop: links open in the in-app browser or the default browser app.
     if (linkBrowserChoiceShown)
       GroupedTile(
         icon: LucideIcons.globe,

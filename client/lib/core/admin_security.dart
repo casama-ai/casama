@@ -4,16 +4,77 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
-/// Mounted only while the native admin screen is available. Never persists an unlock.
+/// Manages the in-memory admin console unlock state. Never persists an unlock to disk.
 class AdminSecurity {
   static Future<bool> Function(bool sensitive)? authenticate;
   static bool Function()? isUnlocked;
   static void Function()? lock;
 
-  /// When the open console locks itself for being idle; null while it's locked. Read by the
-  /// countdown chip in the console's header.
+  /// Clock used for the in-memory unlock window; overridable in tests.
+  static DateTime Function() now = DateTime.now;
+
+  /// When the unlocked console session expires; null while locked. Read by the countdown chip in
+  /// the console's header and preserved across navigation inside the app for [idleLimit].
   static const idleLimit = Duration(minutes: 5);
   static final lockAt = ValueNotifier<DateTime?>(null);
+
+  static Object? _unlockedBackend;
+  static String? _unlockedUserId;
+
+  /// Records an unlocked admin session in memory for [idleLimit].
+  static void unlockSession(Object backend, String userId) {
+    _unlockedBackend = backend;
+    _unlockedUserId = userId;
+    lockAt.value = now().add(idleLimit);
+  }
+
+  /// Extends the active unlocked session by [idleLimit] if it still belongs to [backend]/[userId].
+  static void touchSession(Object backend, String userId) {
+    if (!hasActiveUnlock(backend, userId)) return;
+    lockAt.value = now().add(idleLimit);
+  }
+
+  /// True when an in-memory unlock for [backend]/[userId] is still within [idleLimit].
+  static bool hasActiveUnlock(Object? backend, String? userId) {
+    final at = lockAt.value;
+    if (at == null ||
+        backend == null ||
+        userId == null ||
+        !identical(_unlockedBackend, backend) ||
+        _unlockedUserId != userId) {
+      return false;
+    }
+    if (!now().isBefore(at)) {
+      clearSession();
+      return false;
+    }
+    return true;
+  }
+
+  /// Time remaining in the active unlock session, or null if locked / expired.
+  static Duration? remainingUnlock(Object? backend, String? userId) {
+    if (!hasActiveUnlock(backend, userId)) return null;
+    final left = lockAt.value!.difference(now());
+    return left > Duration.zero ? left : null;
+  }
+
+  /// Clears the in-memory unlock session without triggering a mounted gate callback.
+  static void clearSession() {
+    _unlockedBackend = null;
+    _unlockedUserId = null;
+    lockAt.value = null;
+    forgetVerification();
+  }
+
+  /// Locks the console immediately (whether mounted or not).
+  static void lockSession() {
+    final mountedLock = lock;
+    if (mountedLock != null) {
+      mountedLock();
+    } else {
+      clearSession();
+    }
+  }
 
   /// Owner actions outside the console (approving an admin bot card, making a sign-in code): a
   /// fresh sign-in in a dialog over whatever screen is open. Set once by the app.

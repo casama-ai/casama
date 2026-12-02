@@ -162,7 +162,7 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
-        AdminSectionHeader(section: AdminSection.reports, onRefresh: _refresh),
+        AdminSectionHeader(section: AdminSection.trustSafety, onRefresh: _refresh),
         SectionHeader(title: l10n.reportsInApp, count: '${items.length}'),
         if (items.isEmpty)
           AdminEmptyCard(icon: LucideIcons.shieldCheck, message: l10n.reportsNone)

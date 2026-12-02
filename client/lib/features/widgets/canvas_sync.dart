@@ -114,7 +114,9 @@ Map<String, Object?> widgetCanvasJson(CanvasList list, {required bool private}) 
 
 /// Keeps the Canvas widgets in step with the app. Public for tests.
 class CanvasSync {
-  CanvasSync(this._ref, this._surface, {this.gap = glanceGap, DateTime Function()? now}) : _now = now ?? DateTime.now;
+  CanvasSync(this._ref, this._surface, {Duration? gap, DateTime Function()? now})
+    : gap = gap ?? glanceGap,
+      _now = now ?? DateTime.now;
 
   final Ref _ref;
   final CanvasSurface _surface;

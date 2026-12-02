@@ -69,8 +69,8 @@ class UpdateComputerRequest {
 
 
 
-      /// Minutes without activity before it sleeps: 5, 15, 30 or 60
-          // minimum: 5
+      /// Minutes without activity before it sleeps: 1, 5, 15, 30 or 60
+          // minimum: 1
           // maximum: 60
   @JsonKey(
     

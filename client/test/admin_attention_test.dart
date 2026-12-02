@@ -43,17 +43,17 @@ Future<Map<AdminSection, AdminBadge>> _badges(
 void main() {
   testWidgets('the server counts become section badges', (tester) async {
     final badges = await _badges(tester, _withCounts());
+    expect(badges[AdminSection.health]?.count, 5);
+    expect(badges[AdminSection.health]?.tone, AdminTone.negative);
     expect(badges[AdminSection.support]?.count, 2);
     expect(badges[AdminSection.support]?.tone, AdminTone.warning);
-    expect(badges[AdminSection.reports]?.count, 3);
-    expect(badges[AdminSection.reports]?.tone, AdminTone.warning);
+    expect(badges[AdminSection.trustSafety]?.count, 4);
+    expect(badges[AdminSection.trustSafety]?.tone, AdminTone.negative);
     expect(badges[AdminSection.waitlist]?.count, 40);
     expect(badges[AdminSection.waitlist]?.tone, AdminTone.info);
-    expect(badges[AdminSection.abuse]?.count, 1);
-    expect(badges[AdminSection.abuse]?.tone, AdminTone.negative);
-    // Zero gives no badge, and failed runs stay with the overview.
+    // Zero gives no badge.
     expect(badges.containsKey(AdminSection.domains), isFalse);
-    expect(badges[AdminSection.overview]?.count, 46);
+    expect(badges[AdminSection.overview]?.count, 51);
     expect(badges[AdminSection.overview]?.tone, AdminTone.negative);
   });
 
@@ -80,7 +80,7 @@ void main() {
       harness(_withCounts(), const Scaffold(body: OverviewTab())),
     );
     await tester.pumpAndSettle();
-    for (final key in ['support', 'reports', 'waitlist', 'abuse', 'runs']) {
+    for (final key in ['support', 'safety', 'waitlist', 'runs']) {
       expect(
         find.byKey(Key('adminAttention-$key')),
         findsOneWidget,
@@ -103,7 +103,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final key in ['support', 'reports', 'waitlist', 'abuse', 'domains']) {
+    for (final key in ['support', 'safety', 'waitlist', 'domains']) {
       expect(find.byKey(Key('adminAttention-$key')), findsNothing, reason: key);
     }
     // The overview's own failed-run count still shows.

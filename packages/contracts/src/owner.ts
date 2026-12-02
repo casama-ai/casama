@@ -124,6 +124,7 @@ export const OwnerActivity = z
 /** What the owner knows about the person behind a journey now (D-537). */
 export const OwnerJourneyPerson = z
   .object({
+    user_id: z.string().nullable().optional(),
     email: z.string().nullable(),
     name: z.string().nullable(),
     created_at: z.string().nullable(),
@@ -133,6 +134,9 @@ export const OwnerJourneyPerson = z
     bots: z.number().int(),
     devices: z.array(z.string()),
     last_active_at: z.string().nullable(),
+    cost_30d_usd: z.number().optional(),
+    active_days_30d: z.number().int().optional(),
+    top_model: z.string().nullable().optional(),
   })
   .openapi("OwnerJourneyPerson");
 

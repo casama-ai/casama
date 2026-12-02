@@ -13,6 +13,8 @@ abstract class _$UsageEventPayloadCWProxy {
 
   UsageEventPayload costUsd(num costUsd);
 
+  UsageEventPayload generationMs(int? generationMs);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UsageEventPayload(...).copyWith.fieldName(value)`.
@@ -21,7 +23,12 @@ abstract class _$UsageEventPayloadCWProxy {
   /// ```dart
   /// UsageEventPayload(...).copyWith(id: 12, name: "My name")
   /// ```
-  UsageEventPayload call({int tokensIn, int tokensOut, num costUsd});
+  UsageEventPayload call({
+    int tokensIn,
+    int tokensOut,
+    num costUsd,
+    int? generationMs,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +47,10 @@ class _$UsageEventPayloadCWProxyImpl implements _$UsageEventPayloadCWProxy {
   @override
   UsageEventPayload costUsd(num costUsd) => call(costUsd: costUsd);
 
+  @override
+  UsageEventPayload generationMs(int? generationMs) =>
+      call(generationMs: generationMs);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UsageEventPayload(...).copyWith.fieldName(value)`.
@@ -53,6 +64,7 @@ class _$UsageEventPayloadCWProxyImpl implements _$UsageEventPayloadCWProxy {
     Object? tokensIn = const $CopyWithPlaceholder(),
     Object? tokensOut = const $CopyWithPlaceholder(),
     Object? costUsd = const $CopyWithPlaceholder(),
+    Object? generationMs = const $CopyWithPlaceholder(),
   }) {
     return UsageEventPayload(
       tokensIn: tokensIn == const $CopyWithPlaceholder() || tokensIn == null
@@ -67,6 +79,10 @@ class _$UsageEventPayloadCWProxyImpl implements _$UsageEventPayloadCWProxy {
           ? _value.costUsd
           // ignore: cast_nullable_to_non_nullable
           : costUsd as num,
+      generationMs: generationMs == const $CopyWithPlaceholder()
+          ? _value.generationMs
+          // ignore: cast_nullable_to_non_nullable
+          : generationMs as int?,
     );
   }
 }
@@ -96,6 +112,10 @@ UsageEventPayload _$UsageEventPayloadFromJson(Map<String, dynamic> json) =>
           tokensIn: $checkedConvert('tokens_in', (v) => (v as num).toInt()),
           tokensOut: $checkedConvert('tokens_out', (v) => (v as num).toInt()),
           costUsd: $checkedConvert('cost_usd', (v) => v as num),
+          generationMs: $checkedConvert(
+            'generation_ms',
+            (v) => (v as num?)?.toInt(),
+          ),
         );
         return val;
       },
@@ -103,6 +123,7 @@ UsageEventPayload _$UsageEventPayloadFromJson(Map<String, dynamic> json) =>
         'tokensIn': 'tokens_in',
         'tokensOut': 'tokens_out',
         'costUsd': 'cost_usd',
+        'generationMs': 'generation_ms',
       },
     );
 
@@ -111,4 +132,5 @@ Map<String, dynamic> _$UsageEventPayloadToJson(UsageEventPayload instance) =>
       'tokens_in': instance.tokensIn,
       'tokens_out': instance.tokensOut,
       'cost_usd': instance.costUsd,
+      'generation_ms': ?instance.generationMs,
     };

@@ -368,6 +368,16 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
       ),
     );
     final conversationId = chatInfo.conversationId;
+    ref.listen(
+      chatControllerProvider(botId).select((c) => c.running),
+      (prev, next) {
+        if (prev == true && !next) {
+          ref.invalidate(
+            madeHereProvider((botId: botId, conversationId: conversationId)),
+          );
+        }
+      },
+    );
     final browserOn = kAppBrowserCode && ref.watch(appBrowserOnProvider);
     final browserReady = browserOn && ref.watch(appBrowserReadyProvider);
     final browserSession = browserOn ? ref.watch(appBrowserProvider) : null;
@@ -377,7 +387,8 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
         browserSession.run?.conversationId == conversationId &&
         (browserSession.botActive ||
             browserSession.phase == AppBrowserPhase.away);
-    final showBrowserTab = browserReady || browserRunHere;
+    final showBrowserTab =
+        browserReady || browserRunHere || (browserSession?.person ?? false);
 
     final computers = ref.watch(computersProvider).value ?? const <Computer>[];
     final botComputerId = (ref.watch(botsProvider).value ?? const <Bot>[])
@@ -549,6 +560,14 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
               onSelectionChanged: (v) {
                 final next = v.first;
                 ref.read(sidePanelTabProvider.notifier).set(botId, next);
+                if (next == SidePanelTab.madeHere) {
+                  ref.invalidate(
+                    madeHereProvider((
+                      botId: botId,
+                      conversationId: conversationId,
+                    )),
+                  );
+                }
                 Analytics.log('side_panel_stage_changed', {
                   'tab': switch (next) {
                     SidePanelTab.browser => 'browser',

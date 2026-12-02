@@ -272,12 +272,63 @@ void main() {
           'tokens_in': 1000,
           'tokens_out': 50,
           'cost_usd': 0.0021,
+          'generation_ms': 1000,
         }),
       );
     await tester.pump();
-    expect(find.text(r'$0.0021 so far · 1.05K tokens'), findsOneWidget);
+    expect(find.text(r'$0.0021 so far · 1.05K tokens · 50 tok/s'), findsOneWidget);
     // Live numbers come from the chat's events; the server isn't asked until the run ends.
     expect(backend.usageAsked, isEmpty);
+  });
+
+  testWidgets('on: shows TPS on reply line and breakdown sheet when generationMs is set', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'chat.showUsage': true});
+    await setSize(tester, const Size(500, 900));
+    final backend = FakeBackend()
+      ..storedMessages = [
+        ChatMessageView(
+          id: 'a1',
+          role: 'assistant',
+          text: 'Done.',
+          createdAt: DateTime(2026),
+          runId: _runA,
+        ),
+      ]
+      ..usageOfRun = RunUsage(
+        runId: _runA,
+        status: RunStatus.completed,
+        costUsd: 0.01,
+        chargedUsd: 0.01,
+        tokensIn: 800,
+        tokensOut: 240,
+        durationMs: 6000,
+        generationMs: 5000,
+        toolCalls: 0,
+        subruns: 0,
+        items: const [],
+      );
+    await tester.pumpWidget(
+      harness(backend, const ChatScreen(botId: botId, conversationId: convId)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(r'$0.0100 · 1.04K tokens · 48 tok/s · 6.0s'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('replyUsage-$_runA')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const Key('replyUsageSpeed'))).data,
+      '48 tok/s',
+    );
+  });
+
+  test('tokens per second formats cleanly and hides tiny samples', () {
+    expect(formatTokensPerSecond(0, 1000), isNull);
+    expect(formatTokensPerSecond(50, null), isNull);
+    expect(formatTokensPerSecond(50, 99), isNull);
+    expect(formatTokensPerSecond(48, 10000), '4.8');
+    expect(formatTokensPerSecond(240, 5000), '48');
+    expect(formatTokensPerSecond(1500, 10000), '150');
   });
 
   test('durations read short', () {

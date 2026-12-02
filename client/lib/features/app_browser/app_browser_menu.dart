@@ -130,7 +130,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               children: [
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuBack'),
-                  tooltip: 'Back',
+                  tooltip: context.l10n.appBrowserBack,
                   onPressed: session.canGoBack
                       ? () {
                           Navigator.of(context).pop();
@@ -141,7 +141,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 ),
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuForward'),
-                  tooltip: 'Forward',
+                  tooltip: context.l10n.appBrowserForward,
                   onPressed: session.canGoForward
                       ? () {
                           Navigator.of(context).pop();
@@ -152,7 +152,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                 ),
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuReload'),
-                  tooltip: session.loading ? 'Stop' : 'Reload',
+                  tooltip: session.loading ? context.l10n.stop : context.l10n.appBrowserReload,
                   onPressed: url == null || url == 'about:blank'
                       ? null
                       : () {
@@ -170,8 +170,8 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               SwitchListTile(
                 key: const Key('appBrowserMenuMobile'),
                 secondary: const Icon(LucideIcons.smartphone, size: 20),
-                title: const Text('Request Mobile Site'),
-                subtitle: host != null ? Text('Remembered for $host') : null,
+                title: Text(context.l10n.appBrowserRequestMobileSite),
+                subtitle: host != null ? Text(context.l10n.appBrowserRememberedFor(host)) : null,
                 value: !desktopOn,
                 onChanged: (v) => toggleDesktop(!v),
               )
@@ -179,20 +179,20 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               SwitchListTile(
                 key: const Key('appBrowserMenuDesktop'),
                 secondary: const Icon(LucideIcons.monitor, size: 20),
-                title: const Text('Request Desktop Site'),
-                subtitle: host != null ? Text('Remembered for $host') : null,
+                title: Text(context.l10n.appBrowserRequestDesktopSite),
+                subtitle: host != null ? Text(context.l10n.appBrowserRememberedFor(host)) : null,
                 value: desktopOn,
                 onChanged: toggleDesktop,
               ),
             ListTile(
               leading: const Icon(LucideIcons.zoomIn, size: 20),
-              title: const Text('Page Zoom'),
+              title: Text(context.l10n.appBrowserPageZoom),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
                     key: const Key('appBrowserMenuZoomOut'),
-                    tooltip: 'Zoom out',
+                    tooltip: context.l10n.previewZoomOut,
                     onPressed: canZoomOut
                         ? () {
                             final idx = zoomIndex > 0 ? zoomIndex - 1 : 0;
@@ -204,7 +204,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                   Text('$zoom%', style: Theme.of(context).textTheme.labelLarge),
                   IconButton(
                     key: const Key('appBrowserMenuZoomIn'),
-                    tooltip: 'Zoom in',
+                    tooltip: context.l10n.previewZoomIn,
                     onPressed: canZoomIn
                         ? () {
                             final idx = zoomIndex >= 0 && zoomIndex < kAppBrowserZoomLevels.length - 1
@@ -222,7 +222,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               ListTile(
                 key: const Key('appBrowserMenuFindInPage'),
                 leading: const Icon(LucideIcons.search, size: 20),
-                title: const Text('Find in Page'),
+                title: Text(context.l10n.appBrowserFindInPageItem),
                 onTap: () {
                   Navigator.of(context).pop();
                   Analytics.log('app_browser_menu_action', {
@@ -236,7 +236,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               ListTile(
                 key: const Key('appBrowserMenuCopyLink'),
                 leading: const Icon(LucideIcons.copy, size: 20),
-                title: const Text('Copy Link'),
+                title: Text(context.l10n.appBrowserCopyLink),
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: url));
                   Analytics.log('app_browser_menu_action', {
@@ -244,13 +244,13 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                     'system': ?appBrowserSystem,
                   });
                   if (context.mounted) Navigator.of(context).pop();
-                  if (parentContext.mounted) showMessage(parentContext, 'Link copied');
+                  if (parentContext.mounted) showMessage(parentContext, parentContext.l10n.appBrowserLinkCopied);
                 },
               ),
               ListTile(
                 key: const Key('appBrowserMenuShare'),
                 leading: const Icon(LucideIcons.share2, size: 20),
-                title: const Text('Share Page'),
+                title: Text(context.l10n.appBrowserSharePage),
                 onTap: () async {
                   final box = context.findRenderObject() as RenderBox?;
                   final origin = box != null && box.hasSize
@@ -269,7 +269,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               ListTile(
                 key: const Key('appBrowserMenuOpenExternal'),
                 leading: const Icon(LucideIcons.externalLink, size: 20),
-                title: const Text('Open in System Browser'),
+                title: Text(context.l10n.appBrowserOpenInSystemBrowser),
                 onTap: () async {
                   Navigator.of(context).pop();
                   Analytics.log('app_browser_menu_action', {
@@ -287,7 +287,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
               ListTile(
                 key: const Key('appBrowserMenuClearSite'),
                 leading: const Icon(LucideIcons.eraser, size: 20),
-                title: Text('Clear Data for $host…'),
+                title: Text(context.l10n.appBrowserClearDataFor(host)),
                 onTap: () {
                   Navigator.of(context).pop();
                   if (!parentContext.mounted) return;
@@ -304,7 +304,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
             ListTile(
               key: const Key('appBrowserMenuSettings'),
               leading: const Icon(LucideIcons.slidersHorizontal, size: 20),
-              title: const Text('Browser Settings'),
+              title: Text(context.l10n.appBrowserSettingsItem),
               onTap: () {
                 Navigator.of(context).pop();
                 Analytics.log('app_browser_menu_action', {
@@ -364,39 +364,39 @@ class _GranularClearSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              host != null ? 'Clear Data for $host' : 'Clear Browser Data',
+              host != null ? context.l10n.appBrowserClearDataForTitle(host!) : context.l10n.appBrowserClearBrowserData,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpace.xs),
             ListTile(
               key: const Key('clearBrowserCache'),
               leading: const Icon(LucideIcons.refreshCw, size: 20),
-              title: const Text('Clear Cache'),
-              subtitle: const Text('Fixes stale pages while keeping you signed in'),
+              title: Text(context.l10n.appBrowserClearCache),
+              subtitle: Text(context.l10n.appBrowserClearCacheHelp),
               onTap: () => clear('cache', const ['cache'], 'Cleared cache for $label'),
             ),
             ListTile(
               key: const Key('clearBrowserCookies'),
               leading: const Icon(LucideIcons.cookie, size: 20),
-              title: const Text('Clear Cookies & Sign-ins'),
-              subtitle: const Text('Signs you out of sites'),
+              title: Text(context.l10n.appBrowserClearCookies),
+              subtitle: Text(context.l10n.appBrowserClearCookiesHelp),
               onTap: () => clear('cookies', const ['cookies'], 'Cleared cookies for $label'),
             ),
             ListTile(
               key: const Key('clearBrowserStorage'),
               leading: const Icon(LucideIcons.database, size: 20),
-              title: const Text('Clear Site Storage'),
-              subtitle: const Text('Local storage, IndexedDB, and service workers'),
+              title: Text(context.l10n.appBrowserClearStorage),
+              subtitle: Text(context.l10n.appBrowserClearStorageHelp),
               onTap: () => clear('storage', const ['storage'], 'Cleared site storage for $label'),
             ),
             ListTile(
               key: const Key('appBrowserClearDataConfirm'),
               leading: Icon(LucideIcons.trash2, size: 20, color: Theme.of(context).colorScheme.error),
               title: Text(
-                'Clear Everything',
+                context.l10n.appBrowserClearEverything,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-              subtitle: Text('Cache, cookies, and storage for $label'),
+              subtitle: Text(context.l10n.appBrowserClearEverythingHelp(label)),
               onTap: () => clear(
                 'all',
                 const ['cache', 'cookies', 'storage'],

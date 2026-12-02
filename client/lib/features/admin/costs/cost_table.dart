@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/app_card.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_parts.dart';
 import 'cost_view.dart';
@@ -68,7 +69,11 @@ String? costRowTag(AdminCostRow r) {
 
 /// What a row's plan means for its paid figure (REAL-COSTS-PLAN): a free plan, a share of our
 /// own servers, or a plan's included monthly credit. Null when it is paid as recorded.
-String? costPlanNote(AppLocalizations l10n, AdminCostRow r) {
+String? costPlanNote(
+  AppLocalizations l10n,
+  AdminCostRow r, [
+  CostMoney money = const CostMoney(),
+]) {
   final locale = l10n.localeName;
   return switch (r.billing) {
     CostRowBilling.free => l10n.costFreePlanCalls(
@@ -77,14 +82,18 @@ String? costPlanNote(AppLocalizations l10n, AdminCostRow r) {
     CostRowBilling.ownServers => l10n.costShareOfOwnServers,
     _ =>
       (r.includedUsd ?? 0) > 0
-          ? l10n.costIncludedCredit(costUsd(r.includedUsd, locale))
+          ? l10n.costIncludedCredit(money.format(r.includedUsd, locale))
           : null,
   };
 }
 
 /// The small words beside a row's name: its tag, then what its plan means.
-String? costRowTags(AppLocalizations l10n, AdminCostRow r) {
-  final parts = [?costRowTag(r), ?costPlanNote(l10n, r)];
+String? costRowTags(
+  AppLocalizations l10n,
+  AdminCostRow r, [
+  CostMoney money = const CostMoney(),
+]) {
+  final parts = [?costRowTag(r), ?costPlanNote(l10n, r, money)];
   return parts.isEmpty ? null : parts.join(' · ');
 }
 
@@ -116,28 +125,29 @@ String costRowSpoken(
   num total,
   CostGroup group, [
   CostBasis basis = CostBasis.paid,
+  CostMoney money = const CostMoney(),
 ]) {
   final locale = l10n.localeName;
   final rate = costFailureRate(r);
   return [
     costRowLabel(l10n, r.id, r.label),
     ?costRowTag(r),
-    ?costPlanNote(l10n, r),
+    ?costPlanNote(l10n, r, money),
     if (group == CostGroup.app)
-      l10n.costSpokenFees(costUsd(r.spentUsd, locale))
+      l10n.costSpokenFees(money.format(r.spentUsd, locale))
     else if (basis == CostBasis.paid)
-      l10n.costSpokenPaid(costUsd(r.spentUsd, locale))
+      l10n.costSpokenPaid(money.format(r.spentUsd, locale))
     else
-      l10n.costSpokenEstimated(costUsd(r.spentUsd, locale)),
+      l10n.costSpokenEstimated(money.format(r.spentUsd, locale)),
     if (group != CostGroup.app && total > 0)
       l10n.costSpokenShare(costShare(r.spentUsd, total)),
     CostChange.of(l10n, r.spentUsd, r.previousSpentUsd).spoken,
     l10n.costSpokenCalls(r.calls.humanizedCount(locale)),
     if (rate != null) l10n.costSpokenFailed(costPercent(rate)),
     if (r.tokenUsdEst != null)
-      l10n.costSpokenTokens(costUsd(r.tokenUsdEst, locale)),
+      l10n.costSpokenTokens(money.format(r.tokenUsdEst, locale)),
     if (group != CostGroup.app && r.chargedUsd > 0)
-      l10n.costSpokenCharged(costUsd(r.chargedUsd, locale)),
+      l10n.costSpokenCharged(money.format(r.chargedUsd, locale)),
     costSourceLabel(l10n, r.source_),
   ].join(', ');
 }
@@ -409,11 +419,12 @@ class _WideRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final scheme = context.colorScheme;
     final text = context.textTheme;
     final number = text.bodyMedium?.copyWith(fontFeatures: AppText.tabular);
     final muted = scheme.onSurfaceVariant;
-    final tag = costRowTags(l10n, row);
+    final tag = costRowTags(l10n, row, money);
     final rate = costFailureRate(row);
 
     Widget fit(Widget child) => FittedBox(
@@ -424,7 +435,7 @@ class _WideRow extends StatelessWidget {
     Widget cell(CostColumn c) => switch (c) {
       CostColumn.spent => fit(
         Text(
-          costUsd(row.spentUsd, locale),
+          money.format(row.spentUsd, locale),
           maxLines: 1,
           style: number?.copyWith(fontWeight: FontWeight.w700),
         ),
@@ -446,7 +457,7 @@ class _WideRow extends StatelessWidget {
         Text(row.calls.humanizedCount(locale), maxLines: 1, style: number),
       ),
       CostColumn.charged => fit(
-        Text(costUsdOrDash(row.chargedUsd, locale), maxLines: 1, style: number),
+        Text(money.formatOrDash(row.chargedUsd, locale), maxLines: 1, style: number),
       ),
       CostColumn.failed => fit(
         Text(
@@ -465,7 +476,7 @@ class _WideRow extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           fit(
-            Text(costUsd(row.tokenUsdEst, locale), maxLines: 1, style: number),
+            Text(money.format(row.tokenUsdEst, locale), maxLines: 1, style: number),
           ),
           if (row.tokenUsdEst != null)
             fit(
@@ -483,7 +494,7 @@ class _WideRow extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: costRowSpoken(l10n, row, total, group, costBasisOf(context)),
+      label: costRowSpoken(l10n, row, total, group, costBasisOf(context), money),
       hint: l10n.costOpenRowHint,
       onTap: onOpen,
       excludeSemantics: true,
@@ -596,6 +607,7 @@ class CostList extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final text = context.textTheme;
     final muted = context.colorScheme.onSurfaceVariant;
     final biggest = rows.fold<num>(
@@ -618,7 +630,14 @@ class CostList extends StatelessWidget {
               ),
             Semantics(
               button: true,
-              label: costRowSpoken(l10n, r, total, group, costBasisOf(context)),
+              label: costRowSpoken(
+                l10n,
+                r,
+                total,
+                group,
+                costBasisOf(context),
+                money,
+              ),
               hint: l10n.costOpenRowHint,
               onTap: () => onOpen(r),
               excludeSemantics: true,
@@ -654,7 +673,7 @@ class CostList extends StatelessWidget {
                           ),
                           const SizedBox(width: AppSpace.sm),
                           Text(
-                            costUsd(r.spentUsd, locale),
+                            money.format(r.spentUsd, locale),
                             maxLines: 1,
                             style: text.bodyLarge?.copyWith(
                               fontWeight: FontWeight.w700,
@@ -726,6 +745,7 @@ class _PhoneMeta extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final change = CostChange.of(l10n, row.spentUsd, row.previousSpentUsd);
     final rate = costFailureRate(row);
     final before = group == CostGroup.app
@@ -733,9 +753,9 @@ class _PhoneMeta extends StatelessWidget {
             l10n.costCallsCount(row.calls.humanizedCount(locale)),
             if (rate != null) l10n.costFailedShare(costPercent(rate)),
             if (row.tokenUsdEst != null)
-              l10n.costTokensEstimated(costUsd(row.tokenUsdEst, locale)),
+              l10n.costTokensEstimated(money.format(row.tokenUsdEst, locale)),
           ]
-        : [costShare(row.spentUsd, total), ?costPlanNote(l10n, row)];
+        : [costShare(row.spentUsd, total), ?costPlanNote(l10n, row, money)];
     return Text.rich(
       TextSpan(
         children: [

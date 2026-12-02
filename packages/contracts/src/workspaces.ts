@@ -367,6 +367,45 @@ export const PublicConfig = z
       })
       .optional(),
     /**
+     * Remote computer idle-sleep and keep-awake timers (instance_settings key `computer_sleep`,
+     * resolved per platform/version). Apps without it fall back to built-in defaults.
+     */
+    computer_sleep: z
+      .object({
+        default_idle_sleep_minutes: z.number().int(),
+        idle_sleep_choices: z.array(z.number().int()),
+        presence_interval_seconds: z.number().int(),
+        recent_input_seconds: z.number().int(),
+        still_watching_seconds: z.number().int(),
+        answer_window_seconds: z.number().int(),
+        live_pool_ttl_seconds: z.number().int(),
+      })
+      .optional(),
+    /**
+     * Remote client limits, polling intervals, and growth prompt cadences (instance_settings key
+     * `client_tuning`, resolved per platform/version). Apps without it use built-in defaults.
+     */
+    client_tuning: z
+      .object({
+        max_file_bytes: z.number().int(),
+        pack_max_bytes: z.number().int(),
+        max_group_bots: z.number().int(),
+        glance_gap_seconds: z.number().int(),
+        cloud_models_refresh_seconds: z.number().int(),
+        review_min_days: z.number().int(),
+        review_gap_days: z.number().int(),
+        pay_feedback_min_days: z.number().int(),
+        invite_min_replies: z.number().int(),
+        invite_gap_days: z.number().int(),
+        star_min_days: z.number().int(),
+        star_min_replies: z.number().int(),
+        star_gap_days: z.number().int(),
+        testimonial_min_days: z.number().int(),
+        testimonial_min_replies: z.number().int(),
+        testimonial_gap_days: z.number().int(),
+      })
+      .optional(),
+    /**
      * Where this server's workspace moved (docs/SELFHOST-CLOUD-MODELS-PLAN.md §13.4), when every
      * workspace on it moved. Old apps ignore it; they see the refusals' words instead.
      */

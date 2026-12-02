@@ -3,10 +3,14 @@ import { jsonBody, jsonResponse, problemResponses } from "../common.ts";
 import {
   AdminBrowserGuard,
   AdminCallLimits,
+  AdminClientTuning,
+  AdminComputerSleep,
   AdminModelCatalog,
   AdminPriceTables,
   BrowserGuardSites,
   SaveCallLimitsRequest,
+  SaveClientTuningRequest,
+  SaveComputerSleepRequest,
   SaveModelCatalogRequest,
   SavePriceTablesRequest,
 } from "../remote-settings.ts";
@@ -106,4 +110,51 @@ export const saveCallLimits = createRoute({
   summary: "Replace the saved call limits; refused when a value is unknown or out of range",
   request: { body: jsonBody(SaveCallLimitsRequest) },
   responses: { 200: jsonResponse("Saved", AdminCallLimits), 400: e400, 401: e401, 403: e403 },
+});
+
+export const adminComputerSleep = createRoute({
+  operationId: "adminComputerSleep",
+  method: "get",
+  path: "/v1/admin/computer-sleep",
+  tags: ["admin"],
+  security,
+  summary:
+    "Computer idle-sleep and keep-awake timers: saved, defaults, in-use and ranges (owner only)",
+  responses: {
+    200: jsonResponse("Computer sleep config", AdminComputerSleep),
+    401: e401,
+    403: e403,
+  },
+});
+
+export const saveComputerSleep = createRoute({
+  operationId: "saveComputerSleep",
+  method: "put",
+  path: "/v1/admin/computer-sleep",
+  tags: ["admin"],
+  security,
+  summary: "Replace saved computer sleep timers and per-platform/version overrides (owner only)",
+  request: { body: jsonBody(SaveComputerSleepRequest) },
+  responses: { 200: jsonResponse("Saved", AdminComputerSleep), 400: e400, 401: e401, 403: e403 },
+});
+
+export const adminClientTuning = createRoute({
+  operationId: "adminClientTuning",
+  method: "get",
+  path: "/v1/admin/client-tuning",
+  tags: ["admin"],
+  security,
+  summary: "Client limits, polling gaps, and growth prompt cadences (owner only)",
+  responses: { 200: jsonResponse("Client tuning config", AdminClientTuning), 401: e401, 403: e403 },
+});
+
+export const saveClientTuning = createRoute({
+  operationId: "saveClientTuning",
+  method: "put",
+  path: "/v1/admin/client-tuning",
+  tags: ["admin"],
+  security,
+  summary: "Replace saved client tuning limits and per-platform/version overrides (owner only)",
+  request: { body: jsonBody(SaveClientTuningRequest) },
+  responses: { 200: jsonResponse("Saved", AdminClientTuning), 400: e400, 401: e401, 403: e403 },
 });

@@ -70,6 +70,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "place",
     "named"
   ],
+  "comp_redeem_next_step": [
+    "action",
+    "surface",
+    "plan"
+  ],
   "join_completed": [
     "status",
     "via"
@@ -292,6 +297,16 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "source",
     "system"
   ],
+  "link_browser_setting_changed": [
+    "in_app",
+    "system"
+  ],
+  "web_link_opened": [
+    "target",
+    "trigger",
+    "fallback_reason",
+    "system"
+  ],
   "app_browser_data_cleared": [
     "scope",
     "kinds",
@@ -484,6 +499,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "steps_done",
     "steps_waited"
   ],
+  "live_view_idle_prompt": [
+    "action"
+  ],
   "file_preview_opened": [
     "surface",
     "media_kind",
@@ -598,6 +616,27 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "free_tier_notice_action": [
     "surface",
     "action"
+  ],
+  "admin_provider_card_viewed": [
+    "provider",
+    "level"
+  ],
+  "admin_user_detail_opened": [
+    "source"
+  ],
+  "admin_workspace_detail_opened": [
+    "source"
+  ],
+  "admin_omnibox_selected": [
+    "kind"
+  ],
+  "admin_section_switched": [
+    "section",
+    "sub_tab"
+  ],
+  "admin_quick_action_run": [
+    "action",
+    "surface"
   ]
 };
 

@@ -254,10 +254,10 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                 StatusLabel(
                   key: const Key('editTriggerHealth'),
                   text: switch (widget.routine.triggerStatus!) {
-                    RoutineTriggerStatusEnum.active => 'Listening',
-                    RoutineTriggerStatusEnum.pending => 'Setting up…',
-                    RoutineTriggerStatusEnum.error => 'Needs attention',
-                    RoutineTriggerStatusEnum.removing => 'Removing',
+                    RoutineTriggerStatusEnum.active => l10n.routineTriggerListening,
+                    RoutineTriggerStatusEnum.pending => l10n.routineTriggerSettingUp,
+                    RoutineTriggerStatusEnum.error => l10n.statusNeedsAttention,
+                    RoutineTriggerStatusEnum.removing => l10n.routineTriggerRemoving,
                   },
                   color: switch (widget.routine.triggerStatus!) {
                     RoutineTriggerStatusEnum.active => scheme.primary,
@@ -285,9 +285,9 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             controller: _conditionMd,
             minLines: 1,
             maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Only when… (optional)',
-              hintText: 'e.g. urgent customer bug or VIP sender',
+            decoration: InputDecoration(
+              labelText: l10n.routineConditionLabel,
+              hintText: l10n.routineConditionHintVip,
             ),
             onChanged: (_) => setState(() {}),
           ),
@@ -296,7 +296,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
               PropertyRow<int>(
                 key: const Key('editRoutineCooldown'),
                 icon: LucideIcons.timer,
-                title: 'Cooldown',
+                title: l10n.routineCooldown,
                 value: switch (_cooldownSeconds) {
                   <= 0 => 'No cooldown',
                   60 => '1 min',
@@ -322,7 +322,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
               OutlinedButton.icon(
                 key: const Key('testTriggerButton'),
                 icon: const Icon(LucideIcons.flaskConical, size: 16),
-                label: Text(_testing ? 'Testing…' : 'Test trigger'),
+                label: Text(_testing ? l10n.routineTestTesting : l10n.routineTestTrigger),
                 onPressed: _testing
                     ? null
                     : () async {
@@ -338,8 +338,8 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                           showMessage(
                             context,
                             res.wouldFire
-                                ? 'Test event matched — this routine would fire.'
-                                : 'Test event skipped (${res.reason ?? res.status.value}).',
+                                ? l10n.routineTestMatched
+                                : l10n.routineTestSkipped(res.reason ?? res.status.value),
                           );
                         }
                       },
@@ -348,7 +348,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                 OutlinedButton.icon(
                   key: const Key('claimWebhookSecretButton'),
                   icon: const Icon(LucideIcons.eye, size: 16),
-                  label: const Text('Reveal secret'),
+                  label: Text(l10n.routineRevealSecret),
                   onPressed: _busy || _secretBusy
                       ? null
                       : () async {
@@ -361,7 +361,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                             if (!context.mounted || claimed == null) return;
                             await Clipboard.setData(ClipboardData(text: claimed.webhookSecret));
                             if (!context.mounted) return;
-                            showSuccess(context, 'Signing secret copied to clipboard (shown once).');
+                            showSuccess(context, l10n.routineSecretCopiedOnce);
                           } finally {
                             if (mounted) setState(() => _secretBusy = false);
                           }
@@ -370,7 +370,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                 OutlinedButton.icon(
                   key: const Key('rotateWebhookSecretButton'),
                   icon: const Icon(LucideIcons.keyRound, size: 16),
-                  label: const Text('Rotate secret'),
+                  label: Text(l10n.routineRotateSecret),
                   onPressed: _busy || _secretBusy
                       ? null
                       : () async {
@@ -383,7 +383,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
                             if (!context.mounted || rotated == null) return;
                             await Clipboard.setData(ClipboardData(text: rotated.webhookSecret));
                             if (!context.mounted) return;
-                            showSuccess(context, 'New signing secret copied to clipboard.');
+                            showSuccess(context, l10n.routineSecretRotated);
                           } finally {
                             if (mounted) setState(() => _secretBusy = false);
                           }
@@ -393,7 +393,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             ],
           ),
           Text(
-            'Recent events',
+            l10n.routineRecentEvents,
             style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           ref.watch(routineDeliveriesProvider(widget.routine.id)).when(
@@ -401,7 +401,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             error: (_, _) => Text(l10n.somethingWentWrong, style: TextStyle(color: scheme.error)),
             data: (deliveries) => deliveries.isEmpty
                 ? Text(
-                    'No events received yet.',
+                    l10n.routineNoEvents,
                     key: const Key('routineNoDeliveries'),
                     style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                   )

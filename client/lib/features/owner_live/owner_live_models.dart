@@ -147,6 +147,7 @@ class LiveJourney {
 /// What the owner knows about the person behind a journey now.
 class LiveJourneyPerson {
   const LiveJourneyPerson({
+    this.userId,
     this.email,
     this.name,
     this.createdAt,
@@ -156,7 +157,11 @@ class LiveJourneyPerson {
     this.bots = 0,
     this.devices = const [],
     this.lastActiveAt,
+    this.cost30dUsd,
+    this.activeDays30d,
+    this.topModel,
   });
+  final String? userId;
   final String? email;
   final String? name;
   final DateTime? createdAt;
@@ -166,8 +171,12 @@ class LiveJourneyPerson {
   final int bots;
   final List<String> devices;
   final DateTime? lastActiveAt;
+  final double? cost30dUsd;
+  final int? activeDays30d;
+  final String? topModel;
 
   factory LiveJourneyPerson.fromJson(Map<String, dynamic> j) => LiveJourneyPerson(
+    userId: _text(j['user_id']),
     email: _text(j['email']),
     name: _text(j['name']),
     createdAt: _time(j['created_at']),
@@ -177,6 +186,9 @@ class LiveJourneyPerson {
     bots: (j['bots'] as num?)?.toInt() ?? 0,
     devices: [for (final d in (j['devices'] as List? ?? const [])) '$d'],
     lastActiveAt: _time(j['last_active_at']),
+    cost30dUsd: (j['cost_30d_usd'] as num?)?.toDouble(),
+    activeDays30d: (j['active_days_30d'] as num?)?.toInt(),
+    topModel: _text(j['top_model']),
   );
 }
 

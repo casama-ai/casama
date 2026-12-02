@@ -4,7 +4,8 @@ import 'dart:convert';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show FocusManager;
+import 'package:flutter/widgets.dart'
+    show AppLifecycleState, FocusManager, WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analytics.dart';
@@ -179,7 +180,10 @@ class AppBrowserTimings {
   const AppBrowserTimings({
     this.ask = const Duration(minutes: 5),
     this.takeOver = const Duration(minutes: 8),
-    this.settle = const Duration(seconds: 15),
+    this.settle = const Duration(seconds: 8),
+    this.settleQuiet = const Duration(milliseconds: 600),
+    this.settlePoll = const Duration(milliseconds: 150),
+    this.navWatch = const Duration(milliseconds: 300),
     this.dialog = const Duration(seconds: 30),
     this.commandMs = 30000,
     this.cursorBeat = const Duration(milliseconds: 250),
@@ -196,8 +200,20 @@ class AppBrowserTimings {
   /// Calls wait this long for Hand Back after the person took over.
   final Duration takeOver;
 
-  /// `open` waits this long for the page to settle.
+  /// `open` waits at most this long for the page to settle (FAST-BOTS-PLAN Phase 5: 8 s, then the
+  /// bot is told the page is still loading).
   final Duration settle;
+
+  /// A page counts as settled once its document is interactive and no new navigation started for
+  /// this long, even while pictures and other requests still load.
+  final Duration settleQuiet;
+
+  /// How often the page is asked whether it is ready while it settles.
+  final Duration settlePoll;
+
+  /// After a click or Enter in the middle of an `act`, how long the phone watches for a new page
+  /// starting before it runs the next step.
+  final Duration navWatch;
 
   /// A page dialog the bot doesn't answer is dismissed.
   final Duration dialog;
@@ -210,6 +226,24 @@ class AppBrowserTimings {
 
 final appBrowserTimingsProvider = Provider<AppBrowserTimings>(
   (ref) => const AppBrowserTimings(),
+);
+
+/// Whether the page can be seen now: a web area is in the tree and the app is in front.
+abstract final class AppBrowserShown {
+  /// Web areas in the tree now (`AppBrowserWebArea` counts itself).
+  static var areas = 0;
+
+  static bool now() {
+    if (areas <= 0) return false;
+    final s = WidgetsBinding.instance.lifecycleState;
+    return s == null || s == AppLifecycleState.resumed;
+  }
+}
+
+/// Whether the bot's cursor is on screen to be seen; its beat is waited only then (FAST-BOTS-PLAN
+/// Phase 5). Tests put their own answer in.
+final appBrowserShownProvider = Provider<bool Function()>(
+  (ref) => AppBrowserShown.now,
 );
 
 /// The lists shipped with the app (PROTOCOL.md §2).
@@ -280,6 +314,11 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   Future<void> _askQueue = Future.value();
   Completer<bool>? _handBack;
   Completer<_Nav>? _nav;
+
+  /// Pages started since the app started, and the wait for the next one (an `act` watching for a
+  /// step that took the page somewhere new).
+  var _navStarts = 0;
+  Completer<void>? _navStarted;
   ({String kind, String message})? _dialog;
   Timer? _dialogTimer;
   DateTime? _ownTapAt;
@@ -328,6 +367,14 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         unawaited(
           _channel.keyboard(allowed: allowed).then((_) {}, onError: (_) {}),
         );
+      }
+      // On a Mac the page takes the keyboard natively once it's the person's: Flutter's focus
+      // goes too, so a Space or Enter meant for the page can't press the focused Hand Back
+      // (2026-12-02 e2e run: a hand-off "ended" by itself and the page took no typing).
+      if (allowed == true &&
+          !kIsWeb &&
+          defaultTargetPlatform == TargetPlatform.macOS) {
+        FocusManager.instance.primaryFocus?.unfocus();
       }
     }
     // The screen stays on while a bot works the page or waits on the person, who is only
@@ -391,6 +438,8 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       of: Size.zero,
       act: act,
     );
+    // Nobody sees the cursor land while the page is off screen: no beat then.
+    if (!ref.read(appBrowserShownProvider)()) return;
     final beat = _timings.cursorBeat;
     if (beat > Duration.zero) await Future<void>.delayed(beat);
   }
@@ -552,11 +601,29 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       ref.mounted && state.phase == AppBrowserPhase.tookOver ||
       state.phase == AppBrowserPhase.yourTurn;
 
+  /// Steps that take the page's snapshot in the same call when asked (`snapshot: true`).
+  static const _snapshotAfter = {'open', 'click', 'fill', 'type', 'press'};
+
   Future<Map<String, Object?>> _dispatch(AppBrowserCall call) async {
     final a = call.args;
+    if (a['snapshot'] == true && _snapshotAfter.contains(call.action)) {
+      final started = _navStarts;
+      final r = await _dispatch(
+        call.step(
+          call.action,
+          {...a}..remove('snapshot'),
+          expect: call.expect,
+          expectFull: call.expectFull,
+        ),
+      );
+      if (r['ok'] != true) return r;
+      return _withSnapshot(r, call, started: started, mayNavigate: call.action != 'open');
+    }
     // Every step, a read or a wait too, shows the bot is still here.
     if (state.phase == AppBrowserPhase.working) cursor.keepAlive();
     switch (call.action) {
+      case 'act':
+        return _act(call);
       case 'open':
         return _open('${a['url'] ?? ''}', call, desktop: a['desktop'] == true);
       case 'switch_tab':
@@ -566,7 +633,14 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       case 'snapshot' || 'read' || 'extract' || 'scroll' || 'wait':
         if (_pageLost) return _lost();
         if (call.action == 'scroll') cursor.scroll(down: a['direction'] != 'up');
-        return _pageResult(await _command(call.action, a));
+        final r = await _command(call.action, a);
+        final out = _pageResult(r);
+        // Each ref's facts with a snapshot (FAST-BOTS-PLAN Phase 5): the server keeps them and
+        // never shows them to the bot.
+        if (call.action == 'snapshot' && r['ok'] == true && r['facts'] != null) {
+          out['facts'] = r['facts'];
+        }
+        return out;
       case 'url':
         final p = await _refreshPage();
         return _ok(p.url, url: p.url);
@@ -616,6 +690,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
             await _command('locate', {
               'ref': a['ref'],
               'fingerprint': ?call.expect,
+              'full_fingerprint': ?call.expectFull,
             }),
             BotCursorAct.typing,
           );
@@ -625,6 +700,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         final typed = await _command(call.action, {
           ...a,
           'fingerprint': ?call.expect,
+          'full_fingerprint': ?call.expectFull,
         });
         cursor.settle();
         return _pageResult(typed);
@@ -715,14 +791,9 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     await applyConfig(host: host, forceDesktop: desktop ? true : null);
     final nav = _nav = Completer<_Nav>();
     _set(state.copyWith(url: url, loading: true));
+    final started = _navStarts;
     await _channel.load(url);
-    final outcome = await _race(
-      nav.future,
-      _timings.settle,
-      const _Nav.settled(),
-      call.cancelled,
-      const _Nav.settled(),
-    );
+    final outcome = await _settle(nav, call, since: started);
     if (identical(_nav, nav)) _nav = null;
     if (outcome.refused != null) return _refusedResult(outcome.refused!);
     if (outcome.denied != null) {
@@ -733,7 +804,173 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     }
     if (outcome.error != null) return _fail('error', outcome.error!);
     final p = await _refreshPage();
-    return _ok('Opened ${p.title.isEmpty ? p.url : p.title}', url: p.url);
+    final where = p.title.isEmpty ? p.url : p.title;
+    return _ok(
+      outcome.capped ? 'Opened $where (still loading)' : 'Opened $where',
+      url: p.url,
+    );
+  }
+
+  /// Waits for the page [nav] follows to settle: it finished loading, or its document is
+  /// interactive with no new navigation for [AppBrowserTimings.settleQuiet] (pictures and other
+  /// requests may still load), at most [AppBrowserTimings.settle] (then `capped`).
+  Future<_Nav> _settle(
+    Completer<_Nav> nav,
+    AppBrowserCall call, {
+    required int since,
+  }) => _race(
+    Future.any([nav.future, _readySoon(nav, since)]),
+    _timings.settle,
+    const _Nav.capped(),
+    call.cancelled,
+    const _Nav.settled(),
+  );
+
+  /// Settles once a page started after [since] answers the page script's `ready` as interactive
+  /// and nothing new started for [AppBrowserTimings.settleQuiet]. Gives up quietly (never wins the
+  /// race) once [nav] is over.
+  Future<_Nav> _readySoon(Completer<_Nav> nav, int since) async {
+    var seen = _navStarts;
+    var quiet = Duration.zero;
+    final never = Completer<_Nav>().future;
+    while (true) {
+      await Future<void>.delayed(_timings.settlePoll);
+      if (nav.isCompleted || !identical(_nav, nav) || !ref.mounted) return never;
+      // The old page answers too until the new one has started.
+      if (_navStarts == since || _navStarts != seen || _pageLost) {
+        seen = _navStarts;
+        quiet = Duration.zero;
+        continue;
+      }
+      Map<String, dynamic> r;
+      try {
+        r = await _command('ready', const {});
+      } catch (_) {
+        quiet = Duration.zero;
+        continue;
+      }
+      final ready = r['ok'] == true &&
+          (r['state'] == 'interactive' || r['state'] == 'complete');
+      if (!ready || _navStarts != seen) {
+        seen = _navStarts;
+        quiet = Duration.zero;
+        continue;
+      }
+      quiet += _timings.settlePoll;
+      if (quiet >= _timings.settleQuiet) return const _Nav.settled();
+    }
+  }
+
+  /// Whether a new page started since [since], watching [AppBrowserTimings.navWatch] for one.
+  Future<bool> _navigatedSince(int since, AppBrowserCall call) async {
+    if (_navStarts != since) return true;
+    final c = _navStarted ??= Completer<void>();
+    await _race(c.future, _timings.navWatch, null, call.cancelled, null);
+    return _navStarts != since;
+  }
+
+  /// [r] with the page's snapshot and its refs' facts taken right after the step (FAST-BOTS-PLAN
+  /// Phase 4: the bot needn't ask for one). A step that started a new page waits for it to settle
+  /// first. No snapshot when the page can't give one; the step's answer stands.
+  Future<Map<String, Object?>> _withSnapshot(
+    Map<String, Object?> r,
+    AppBrowserCall call, {
+    required int started,
+    required bool mayNavigate,
+  }) async {
+    try {
+      if (mayNavigate && await _navigatedSince(started, call)) {
+        final nav = _nav ??= Completer<_Nav>();
+        if (state.loading) await _settle(nav, call, since: started);
+        if (identical(_nav, nav)) _nav = null;
+      }
+      if (call.isCancelled || _pageLost) return r;
+      final snap = await _command('snapshot', const {'facts': true});
+      if (snap['ok'] != true) return r;
+      return {
+        ...r,
+        'snapshot': '${snap['text'] ?? ''}',
+        'snapshot_facts': ?snap['facts'],
+        if (snap['url'] is String) 'url': snap['url'],
+      };
+    } catch (_) {
+      return r;
+    }
+  }
+
+  /// What an `act` step may be (the server turns `check` into a click and `select` into a fill).
+  static const _actActions = {'click', 'fill', 'press', 'wait'};
+
+  /// Up to ten steps in one call (FAST-BOTS-PLAN Phase 4): each runs as its own call would, and the
+  /// batch stops at the first that fails (a changed element included) or that took the page
+  /// somewhere new. Answers one result per step that ran, and why it stopped.
+  Future<Map<String, Object?>> _act(AppBrowserCall call) async {
+    if (_pageLost) return _lost();
+    final raw = call.args['steps'];
+    if (raw is! List || raw.isEmpty) {
+      return _fail('bad_args', 'The steps to run are missing.');
+    }
+    final started = _navStarts;
+    final results = <Map<String, Object?>>[];
+    var stopped = 'done';
+    var lastMayNavigate = false;
+    for (var i = 0; i < raw.length; i++) {
+      if (call.isCancelled || _stopped.contains(call.run.id)) break;
+      final step = (raw[i] as Map?)?.cast<String, dynamic>() ?? const {};
+      final action = '${step['action'] ?? ''}';
+      if (!_actActions.contains(action)) {
+        results.add(_fail('unsupported', "A step can't be $action."));
+        stopped = 'failed';
+        break;
+      }
+      final args = (step['args'] as Map?)?.cast<String, dynamic>() ?? {};
+      final before = _navStarts;
+      final r = await _dispatch(
+        call.step(
+          action,
+          {...args}..remove('snapshot'),
+          expect: step['expect'] as String?,
+          expectFull: step['expect_full'] as String?,
+        ),
+      );
+      results.add(r);
+      if (r['ok'] != true) {
+        stopped = 'failed';
+        break;
+      }
+      final mayNavigate = action == 'click' ||
+          (action == 'press' && _mayNavigateKey(args['key']));
+      lastMayNavigate = mayNavigate;
+      if (i < raw.length - 1 &&
+          mayNavigate &&
+          await _navigatedSince(before, call)) {
+        stopped = 'navigated';
+        break;
+      }
+    }
+    final done = results.where((r) => r['ok'] == true).length;
+    final out = <String, Object?>{
+      'ok': true,
+      'text': 'Ran $done of ${raw.length} steps.',
+      'url': state.url,
+      'steps': results,
+      'stopped': stopped,
+    };
+    if (call.args['snapshot'] == true && stopped != 'failed') {
+      return _withSnapshot(
+        out,
+        call,
+        started: started,
+        mayNavigate: stopped == 'navigated' || lastMayNavigate,
+      );
+    }
+    return out;
+  }
+
+  /// Keys that can take the page somewhere new.
+  static bool _mayNavigateKey(Object? key) {
+    final k = '${key ?? ''}'.replaceAll(' ', '').toLowerCase();
+    return k == 'enter' || k == 'return' || k == 'space' || _historyAction(key) != null;
   }
 
   /// Keys a real browser handles itself: back, forward and reload. The page script only sends
@@ -808,6 +1045,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         await _command('locate', {
           'ref': a['ref'],
           'fingerprint': ?call.expect,
+          'full_fingerprint': ?call.expectFull,
         }),
         BotCursorAct.click,
       );
@@ -815,6 +1053,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         await _command('click', {
           ...a,
           'fingerprint': ?call.expect,
+          'full_fingerprint': ?call.expectFull,
           'synthetic': true,
         }),
       );
@@ -822,6 +1061,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     final at = await _command('locate', {
       'ref': a['ref'],
       'fingerprint': ?call.expect,
+      'full_fingerprint': ?call.expectFull,
     });
     if (at['ok'] != true) return _pageFail(at);
     await _pointAt(at, BotCursorAct.click);
@@ -1099,9 +1339,17 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     if (ref.mounted && state.botActive) _goAway();
   }
 
-  /// Opens the browser for the person (Sign In to a Site).
-  Future<void> openForPerson([String? url]) async {
-    if (!ref.mounted) return;
+  /// Opens the browser for the person (Sign In to a Site, or clicking a link in-app).
+  /// Returns false when [url] was refused by the site guard.
+  Future<bool> openForPerson([String? url]) async {
+    if (!ref.mounted) return false;
+    if (url != null) {
+      final ok = await loadForPerson(url);
+      if (!ok || !ref.mounted) return false;
+    } else {
+      await applyConfig();
+      if (!ref.mounted) return false;
+    }
     // A run that lost the phone (its chat was left) has nothing more to say here.
     final away = state.phase == AppBrowserPhase.away;
     _set(
@@ -1114,11 +1362,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         clearHandoff: away,
       ),
     );
-    if (url != null) {
-      await loadForPerson(url);
-    } else {
-      await applyConfig();
-    }
+    return true;
   }
 
   void closePerson() {
@@ -1157,7 +1401,13 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   Future<void> back() => _channel.back();
   Future<void> forward() => _channel.forward();
   Future<void> reload() => _channel.reload();
-  Future<void> stopLoading() => _channel.stop();
+  Future<void> stopLoading() async {
+    _set(state.copyWith(loading: false));
+    _completeNav(const _Nav.settled());
+    try {
+      await _channel.stop();
+    } catch (_) {}
+  }
 
   /// Finds [query] in the current page; empty query clears selection/highlights.
   Future<bool> findInPage(String query, {bool backwards = false}) =>
@@ -1290,6 +1540,10 @@ class AppBrowserController extends Notifier<AppBrowserSession>
 
   @override
   void pageStarted(String url) {
+    _navStarts++;
+    final started = _navStarted;
+    _navStarted = null;
+    if (started != null && !started.isCompleted) started.complete();
     final prevHost = appBrowserHostOf(state.url);
     final nextHost = appBrowserHostOf(url);
     if (nextHost != null && nextHost != prevHost) {
@@ -1567,11 +1821,24 @@ class AppBrowserController extends Notifier<AppBrowserSession>
 
 /// How a navigation the bot started ended.
 class _Nav {
-  const _Nav.settled() : refused = null, denied = null, error = null;
-  const _Nav.refused(AppSiteRefused this.refused) : denied = null, error = null;
-  const _Nav.denied(String this.denied) : refused = null, error = null;
-  const _Nav.error(String this.error) : refused = null, denied = null;
+  const _Nav.settled() : refused = null, denied = null, error = null, capped = false;
+  const _Nav.capped() : refused = null, denied = null, error = null, capped = true;
+  const _Nav.refused(AppSiteRefused this.refused)
+    : denied = null,
+      error = null,
+      capped = false;
+  const _Nav.denied(String this.denied)
+    : refused = null,
+      error = null,
+      capped = false;
+  const _Nav.error(String this.error)
+    : refused = null,
+      denied = null,
+      capped = false;
   final AppSiteRefused? refused;
+
+  /// The page was still loading when the wait for it ran out.
+  final bool capped;
 
   /// The site the person said no to on the way.
   final String? denied;

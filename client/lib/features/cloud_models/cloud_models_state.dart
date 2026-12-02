@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/date_format.dart';
+import '../../core/client_tuning.dart';
 import '../../core/providers.dart';
 import '../../core/selfhost_api.dart' show isCasamaCloud;
 import '../../core/widgets.dart';
@@ -43,8 +44,8 @@ final cloudModelsStateProvider = FutureProvider<CloudModelsState>((ref) async {
   }
 });
 
-/// How often a connected server's state is read again while the app is open.
-const cloudModelsRefreshEvery = Duration(minutes: 5);
+/// How often a connected server's state is read again while the app is open (remotely tunable).
+Duration get cloudModelsRefreshEvery => ClientTuning.cloudModelsRefresh;
 
 /// Why Casama Cloud isn't answering on this server (§9), from the most to the least specific.
 enum CloudStop {

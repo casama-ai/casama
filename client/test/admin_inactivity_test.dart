@@ -17,6 +17,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    await openAdminSection(tester, 'users');
+    await tester.pumpAndSettle();
     final card = find.byKey(const Key('inactivityCard'));
     await tester.scrollUntilVisible(
       card,

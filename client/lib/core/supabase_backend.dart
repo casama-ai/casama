@@ -28,6 +28,8 @@ import 'install_id.dart';
 import 'install_tracker.dart';
 import 'passkeys.dart';
 import 'server_reachability.dart';
+import 'client_tuning.dart';
+import 'user_activity.dart';
 import 'web_auth_sheet.dart';
 import 'backend.dart';
 import 'chatgpt_connect.dart';
@@ -45,7 +47,9 @@ const _finishedStatus = {RunStatus.completed, RunStatus.failed, RunStatus.cancel
 
 /// Backend on Supabase (auth, reads, simple writes, Realtime) and the Casama API (commands).
 class SupabaseBackend implements Backend {
-  SupabaseBackend(this.supabase, this.api, {this.config}) {
+  SupabaseBackend(this.supabase, this.api, {PublicConfig? config}) : _config = config {
+    KeepAwake.applyRemote(config?.computerSleep);
+    ClientTuning.applyRemote(config?.clientTuning);
     // A reset link or code signs in with a passwordRecovery event: ask for a new password.
     supabase.auth.onAuthStateChange.listen((e) {
       if (e.event == sb.AuthChangeEvent.passwordRecovery) {
@@ -74,7 +78,13 @@ class SupabaseBackend implements Backend {
   final CasamaClient api;
 
   /// The server's public settings: saved ones at launch, replaced once the server's arrive (D-158).
-  PublicConfig? config;
+  PublicConfig? _config;
+  PublicConfig? get config => _config;
+  set config(PublicConfig? value) {
+    _config = value;
+    KeepAwake.applyRemote(value?.computerSleep);
+    ClientTuning.applyRemote(value?.clientTuning);
+  }
 
   /// The server's default models, from its model catalog (D-373). Every server since D-064 sends
   /// `default_models` in /v1/config, and the app always starts with a saved or fetched config, so
@@ -5060,6 +5070,8 @@ class SupabaseBackend implements Backend {
       AdminJsonSettingKind.priceTables => value,
       AdminJsonSettingKind.browserGuard => {'hosts': value},
       AdminJsonSettingKind.callLimits => {'limits': value},
+      AdminJsonSettingKind.computerSleep => {'config': value},
+      AdminJsonSettingKind.clientTuning => {'config': value},
     };
     return _jsonSetting(kind, (await api.api.dio.put<Map<String, dynamic>>(kind.path, data: body)).data!);
   }
@@ -5071,6 +5083,16 @@ class SupabaseBackend implements Backend {
       AdminJsonSettingKind.browserGuard => AdminJsonSetting(saved: map(j['hosts']), builtIn: map(j['built_in'])),
       AdminJsonSettingKind.callLimits => AdminJsonSetting(
         saved: map(j['limits']),
+        builtIn: map(j['built_in']),
+        extra: {'in_use': map(j['in_use']), 'ranges': map(j['ranges'])},
+      ),
+      AdminJsonSettingKind.computerSleep => AdminJsonSetting(
+        saved: map(j['config']),
+        builtIn: map(j['built_in']),
+        extra: {'in_use': map(j['in_use']), 'ranges': map(j['ranges'])},
+      ),
+      AdminJsonSettingKind.clientTuning => AdminJsonSetting(
+        saved: map(j['config']),
         builtIn: map(j['built_in']),
         extra: {'in_use': map(j['in_use']), 'ranges': map(j['ranges'])},
       ),
@@ -6071,8 +6093,56 @@ class SupabaseBackend implements Backend {
   Future<List<AdminUser>> adminUsers() async =>
       (await api.admin.adminUsers()).data!.items;
   @override
+  Future<AdminUserList> adminUsersPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  }) async =>
+      (await api.admin.adminUsers(
+        q: query?.trim().isEmpty == true ? null : query?.trim(),
+        filter: filter,
+        sort: sort,
+        limit: limit,
+        offset: offset,
+      )).data!;
+  @override
+  Future<AdminUserDetail> adminUserDetail(String userId) async =>
+      (await api.admin.adminUserDetail(id: userId)).data!;
+  @override
   Future<List<AdminOrg>> adminOrgs() async =>
       (await api.admin.adminOrgs()).data!.items;
+  @override
+  Future<AdminOrgList> adminOrgsPage({
+    String? query,
+    String? filter,
+    String? sort,
+    int limit = 200,
+    int offset = 0,
+  }) async =>
+      (await api.admin.adminOrgs(
+        q: query?.trim().isEmpty == true ? null : query?.trim(),
+        filter: filter,
+        sort: sort,
+        limit: limit,
+        offset: offset,
+      )).data!;
+  @override
+  Future<AdminOrgDetail> adminOrgDetail(String orgId) async =>
+      (await api.admin.adminOrgDetail(id: orgId)).data!;
+  @override
+  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15}) async =>
+      (await api.admin.adminSearch(q: query, limit: limit)).data!.items;
+  @override
+  Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50}) async =>
+      (await api.admin.adminFailedRuns(hours: hours, limit: limit)).data!.items;
+  @override
+  Future<num> grantOrgFreeCredits(String orgId) async =>
+      (await api.admin.grantOrgFreeCredits(id: orgId)).data!.grantedUsd;
+  @override
+  Future<bool> resumeWorkspaceMail(String orgId) async =>
+      (await api.admin.resumeWorkspaceMail(orgId: orgId)).data!.resumed;
   @override
   Future<AdminInactivity> adminInactivity() async =>
       (await api.admin.adminInactivity()).data!;
@@ -6134,6 +6204,27 @@ class SupabaseBackend implements Backend {
       id: id,
       abuseClusterActionRequest: AbuseClusterActionRequest(action: action),
     );
+  }
+
+  @override
+  Future<AntiAbuseSettings> adminAbuseSettings() async =>
+      (await api.admin.adminAbuseSettings()).data!;
+
+  @override
+  Future<AntiAbuseSettings> updateAdminAbuseSettings(UpdateAdminAbuseSettingsRequest settings) async =>
+      (await api.admin.updateAdminAbuseSettings(updateAdminAbuseSettingsRequest: settings)).data!;
+
+  @override
+  Future<List<AbuseOverride>> adminAbuseOverrides() async =>
+      (await api.admin.adminAbuseOverrides()).data!.items;
+
+  @override
+  Future<AbuseOverride> createAdminAbuseOverride(CreateAbuseOverrideRequest request) async =>
+      (await api.admin.createAdminAbuseOverride(createAbuseOverrideRequest: request)).data!;
+
+  @override
+  Future<void> deleteAdminAbuseOverride(String id) async {
+    await api.admin.deleteAdminAbuseOverride(id: id);
   }
   @override
   Future<List<AdminVendor>> adminVendors() async => (await api.admin.adminVendors()).data!.items;
@@ -6208,9 +6299,17 @@ class SupabaseBackend implements Backend {
   @override
   Future<ServerCapacity> adminCapacity() async => (await api.admin.adminCapacity()).data!;
   @override
+  Future<ModelSpeed> adminModelSpeed() async => (await api.admin.adminModelSpeed()).data!;
+  @override
   Future<CapacityAlarm> snoozeCapacityAlarm(int minutes) async => (await api.admin.snoozeCapacityAlarm(
     snoozeCapacityAlarmRequest: SnoozeCapacityAlarmRequest(minutes: minutes),
   )).data!;
+  @override
+  Future<ProviderAlarm> snoozeProviderAlarm(String provider, int minutes) async =>
+      (await api.admin.snoozeProviderAlarm(
+        provider: provider,
+        snoozeCapacityAlarmRequest: SnoozeCapacityAlarmRequest(minutes: minutes),
+      )).data!;
   @override
   Future<CloudModels> setAdminCloudModels(CloudModels models) async =>
       (await api.admin.setAdminCloudModels(cloudModels: models)).data!;

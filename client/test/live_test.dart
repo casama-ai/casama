@@ -378,6 +378,14 @@ void main() {
     expect(find.byKey(const Key('liveSurface')), findsNothing);
     expect(live.session, isNull);
     expect(live.connects, 0);
+    // On light theme, the embedded asleep canvas follows the theme surface rather than solid black.
+    final canvasBox = tester.widget<ColoredBox>(
+      find.ancestor(of: find.byKey(const Key('openLiveView')), matching: find.byType(ColoredBox)).first,
+    );
+    final scheme = Theme.of(tester.element(find.byKey(const Key('openLiveView')))).colorScheme;
+    expect(canvasBox.color, scheme.surfaceContainerLow);
+    final helpText = tester.widget<Text>(find.textContaining('This computer is asleep'));
+    expect(helpText.style?.color, scheme.onSurfaceVariant);
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets('a desktop computer switches back to browser-only from the same panel, asking first', (tester) async {

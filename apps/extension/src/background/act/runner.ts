@@ -50,6 +50,7 @@ export interface Job {
   botId: string;
   botName: string;
   watcher: boolean;
+  autonomous: boolean;
   groupId: number | null;
   current: number | null;
   refs: Record<string, Ref & { tabId: number }>;
@@ -451,6 +452,7 @@ async function verdictGate(job: Job, v: Verdict, what: string): Promise<BrowserR
       `${v.reason}. This step is the person's to do: tell them what's left, and don't try another way.`,
     );
   }
+  if (job.autonomous) return null;
   const a = await asking(job, () =>
     ask({
       kind: "step",
@@ -498,6 +500,7 @@ function jobFor(call: Call): Job {
       botId: who?.bot_id ?? "",
       botName: who?.bot_name ?? "Bot",
       watcher: !call.run,
+      autonomous: call.policy.autonomous === true,
       groupId: null,
       current: null,
       refs: {},
@@ -511,6 +514,7 @@ function jobFor(call: Call): Job {
     };
     JOBS.set(key, j);
   }
+  j.autonomous = call.policy.autonomous === true;
   return j;
 }
 

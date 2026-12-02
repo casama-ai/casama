@@ -9,6 +9,7 @@ import '../../../core/date_format.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
+import 'cost_currency.dart';
 import 'cost_format.dart';
 import 'cost_parts.dart';
 
@@ -50,13 +51,16 @@ class CostChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = l10n.localeName;
+    final money = costMoneyOf(context);
     final scheme = context.colorScheme;
     final days = costs.byDay;
-    final totals = [
+    final rawTotals = [
       for (final d in days)
         d.values.fold<double>(0, (n, v) => n + v.toDouble()),
     ];
+    final totals = [for (final t in rawTotals) money.convert(t)];
     final peak = totals.fold<double>(0, math.max);
+    final rawPeak = rawTotals.fold<double>(0, math.max);
     final step = _niceStep(peak / 3);
     final top = peak <= 0 ? 1.0 : (peak / step).ceil() * step;
     final every = (days.length / 8).ceil().clamp(1, 62);
@@ -73,9 +77,9 @@ class CostChart extends StatelessWidget {
           ? l10n.costChartSemanticsEmpty(days.length)
           : l10n.costChartSemantics(
               days.length,
-              costUsd(totals.fold<double>(0, (n, v) => n + v), locale),
+              money.format(rawTotals.fold<double>(0, (n, v) => n + v), locale),
               peakDay.formattedWeekdayDate(context),
-              costUsd(peak, locale),
+              money.format(rawPeak, locale),
             ),
       child: ExcludeSemantics(
         child: SizedBox(
@@ -103,7 +107,7 @@ class CostChart extends StatelessWidget {
                     leftTitles: AxisTitles(
                       sideTitles: SideTitles(
                         showTitles: true,
-                        reservedSize: 52,
+                        reservedSize: money.isPhp ? 60 : 52,
                         interval: peak <= 0 ? 1 : step,
                         getTitlesWidget: (v, meta) => Padding(
                           padding: const EdgeInsetsDirectional.only(end: 6),
@@ -111,7 +115,7 @@ class CostChart extends StatelessWidget {
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerEnd,
                             child: Text(
-                              _axisUsd(v, step, locale),
+                              _axisMoney(v, step, locale, money.currency),
                               maxLines: 1,
                               style: axis,
                             ),
@@ -176,7 +180,7 @@ class CostChart extends StatelessWidget {
                               (x, days[i].values[s]),
                         ];
                         return BarTooltipItem(
-                          '${day?.formattedWeekdayDate(context) ?? days[i].date}  ${costUsd(totals[i], locale)}',
+                          '${day?.formattedWeekdayDate(context) ?? days[i].date}  ${money.format(rawTotals[i], locale)}',
                           base.copyWith(fontWeight: FontWeight.w700),
                           textAlign: TextAlign.start,
                           children: [
@@ -194,7 +198,7 @@ class CostChart extends StatelessWidget {
                                 ),
                               ),
                               TextSpan(
-                                text: costUsd(value, locale),
+                                text: money.format(value, locale),
                                 style: base.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -217,7 +221,7 @@ class CostChart extends StatelessWidget {
                             borderRadius: BorderRadius.vertical(
                               top: Radius.circular(math.min(4, width / 2)),
                             ),
-                            rodStackItems: _stack(d.values),
+                            rodStackItems: _stack(d.values, money),
                           ),
                         ],
                       ),
@@ -231,11 +235,11 @@ class CostChart extends StatelessWidget {
     );
   }
 
-  List<BarChartRodStackItem> _stack(List<num> values) {
+  List<BarChartRodStackItem> _stack(List<num> values, CostMoney money) {
     final out = <BarChartRodStackItem>[];
     var from = 0.0;
     for (final (i, s) in series.indexed) {
-      final v = i < values.length ? values[i].toDouble() : 0.0;
+      final v = i < values.length ? money.convert(values[i]) : 0.0;
       if (v <= 0) continue;
       out.add(BarChartRodStackItem(from, from + v, s.color));
       from += v;
@@ -268,9 +272,9 @@ double _niceStep(double raw) {
   return nice * power;
 }
 
-/// Axis labels: whole dollars when the steps are whole, cents otherwise, and more decimals only
+/// Axis labels: whole units when the steps are whole, cents otherwise, and more decimals only
 /// when the steps are smaller than a cent.
-String _axisUsd(double v, double step, String locale) {
+String _axisMoney(double v, double step, String locale, CostCurrency currency) {
   var digits = 0;
   if (step % 1 != 0) {
     digits = 2;
@@ -281,6 +285,14 @@ String _axisUsd(double v, double step, String locale) {
             1e-6) {
       digits++;
     }
+  }
+  if (currency == CostCurrency.php) {
+    return NumberFormat.currency(
+      locale: locale,
+      name: 'PHP',
+      symbol: '₱',
+      decimalDigits: v == 0 ? 0 : digits,
+    ).format(v);
   }
   return NumberFormat.simpleCurrency(
     locale: locale,
@@ -298,6 +310,7 @@ class CostLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = context.l10n.localeName;
+    final money = costMoneyOf(context);
     final text = context.textTheme;
     final muted = context.colorScheme.onSurfaceVariant;
     // A stack with nothing in it is left out of the key, unless the whole period is empty.
@@ -310,7 +323,7 @@ class CostLegend extends StatelessWidget {
         for (final s in shown)
           Semantics(
             container: true,
-            label: '${s.label}, ${costUsd(s.total, locale)}',
+            label: '${s.label}, ${money.format(s.total, locale)}',
             excludeSemantics: true,
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -334,7 +347,7 @@ class CostLegend extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  costUsd(s.total, locale),
+                  money.format(s.total, locale),
                   maxLines: 1,
                   style: text.bodySmall?.copyWith(
                     color: muted,

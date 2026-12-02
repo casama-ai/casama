@@ -2654,6 +2654,10 @@
               "cost_usd": {
                 "type": "number",
                 "minimum": 0
+              },
+              "generation_ms": {
+                "type": "integer",
+                "minimum": 0
               }
             },
             "required": [
@@ -3644,6 +3648,115 @@
               "more",
               "cloud",
               "runs_chat"
+            ]
+          },
+          "computer_sleep": {
+            "type": "object",
+            "properties": {
+              "default_idle_sleep_minutes": {
+                "type": "integer"
+              },
+              "idle_sleep_choices": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "presence_interval_seconds": {
+                "type": "integer"
+              },
+              "recent_input_seconds": {
+                "type": "integer"
+              },
+              "still_watching_seconds": {
+                "type": "integer"
+              },
+              "answer_window_seconds": {
+                "type": "integer"
+              },
+              "live_pool_ttl_seconds": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "default_idle_sleep_minutes",
+              "idle_sleep_choices",
+              "presence_interval_seconds",
+              "recent_input_seconds",
+              "still_watching_seconds",
+              "answer_window_seconds",
+              "live_pool_ttl_seconds"
+            ]
+          },
+          "client_tuning": {
+            "type": "object",
+            "properties": {
+              "max_file_bytes": {
+                "type": "integer"
+              },
+              "pack_max_bytes": {
+                "type": "integer"
+              },
+              "max_group_bots": {
+                "type": "integer"
+              },
+              "glance_gap_seconds": {
+                "type": "integer"
+              },
+              "cloud_models_refresh_seconds": {
+                "type": "integer"
+              },
+              "review_min_days": {
+                "type": "integer"
+              },
+              "review_gap_days": {
+                "type": "integer"
+              },
+              "pay_feedback_min_days": {
+                "type": "integer"
+              },
+              "invite_min_replies": {
+                "type": "integer"
+              },
+              "invite_gap_days": {
+                "type": "integer"
+              },
+              "star_min_days": {
+                "type": "integer"
+              },
+              "star_min_replies": {
+                "type": "integer"
+              },
+              "star_gap_days": {
+                "type": "integer"
+              },
+              "testimonial_min_days": {
+                "type": "integer"
+              },
+              "testimonial_min_replies": {
+                "type": "integer"
+              },
+              "testimonial_gap_days": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "max_file_bytes",
+              "pack_max_bytes",
+              "max_group_bots",
+              "glance_gap_seconds",
+              "cloud_models_refresh_seconds",
+              "review_min_days",
+              "review_gap_days",
+              "pay_feedback_min_days",
+              "invite_min_replies",
+              "invite_gap_days",
+              "star_min_days",
+              "star_min_replies",
+              "star_gap_days",
+              "testimonial_min_days",
+              "testimonial_min_replies",
+              "testimonial_gap_days"
             ]
           },
           "moved_to": {
@@ -7000,6 +7113,11 @@
               "null"
             ]
           },
+          "generation_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cumulative LLM output generation time in milliseconds (first output chunk to finish per step), for tokens/sec"
+          },
           "tool_calls": {
             "type": "integer"
           },
@@ -8151,7 +8269,7 @@
           },
           "idle_sleep_minutes": {
             "type": "integer",
-            "description": "Minutes without activity before it sleeps (D-240); 5 unless changed"
+            "description": "Minutes without activity before it sleeps (D-240); 1 unless changed"
           },
           "operation": {
             "type": [
@@ -9211,9 +9329,9 @@
           },
           "idle_sleep_minutes": {
             "type": "integer",
-            "minimum": 5,
+            "minimum": 1,
             "maximum": 60,
-            "description": "Minutes without activity before it sleeps: 5, 15, 30 or 60"
+            "description": "Minutes without activity before it sleeps: 1, 5, 15, 30 or 60"
           }
         }
       },
@@ -14714,6 +14832,26 @@
           "failed_runs_24h": {
             "type": "integer",
             "description": "As in the admin overview"
+          },
+          "new_feedback": {
+            "type": "integer",
+            "description": "Unread in-app feedback items"
+          },
+          "draft_testimonials": {
+            "type": "integer",
+            "description": "Testimonial drafts awaiting owner review"
+          },
+          "applied_partners": {
+            "type": "integer",
+            "description": "Creator partner applications awaiting review"
+          },
+          "auto_paused_mail": {
+            "type": "integer",
+            "description": "Hosted bot mail addresses automatically paused for health"
+          },
+          "pending_agent_requests": {
+            "type": "integer",
+            "description": "Pending admin agent approval requests"
           }
         },
         "required": [
@@ -14975,6 +15113,13 @@
               "job_boxes_7d"
             ],
             "description": "Wake timings, OOM kills, shell programs, and job-box stats (7d)"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderCapacity"
+            },
+            "description": "Cloud computer providers in use (InstaBox); missing on older servers"
           }
         },
         "required": [
@@ -15033,6 +15178,240 @@
           "ended_at"
         ],
         "description": "Missing on servers before D-601"
+      },
+      "ProviderCapacity": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latest": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "at": {
+                "type": "string"
+              },
+              "tier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "running": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "machines": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "machines_max": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "starts_hour_used": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "starts_hour_max": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "starts_day_used": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "starts_day_max": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "extra_starts_allowed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "cost_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "credit_remaining_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "at",
+              "tier",
+              "running",
+              "machines",
+              "machines_max",
+              "starts_hour_used",
+              "starts_hour_max",
+              "starts_day_used",
+              "starts_day_max",
+              "extra_starts_allowed",
+              "cost_usd",
+              "credit_remaining_usd"
+            ]
+          },
+          "alarm": {
+            "$ref": "#/components/schemas/ProviderAlarm"
+          },
+          "refusals_24h": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "reason",
+                "result",
+                "count"
+              ]
+            }
+          },
+          "refusals_7d": {
+            "type": "integer"
+          },
+          "start_times_7d": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "p50_ms": {
+                  "type": "integer"
+                },
+                "p90_ms": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "provider",
+                "count",
+                "p50_ms",
+                "p90_ms"
+              ]
+            }
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "peak_hour_pct": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "peak_day_pct": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "day",
+                "peak_hour_pct",
+                "peak_day_pct"
+              ]
+            }
+          }
+        },
+        "required": [
+          "provider",
+          "name",
+          "latest",
+          "alarm",
+          "refusals_24h",
+          "refusals_7d",
+          "start_times_7d",
+          "days"
+        ]
+      },
+      "ProviderAlarm": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "description": "0 = no alarm; 70, 80, 90 or 95 = percent of its fullest start quota or machines; 100 = refusing starts"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_push_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snoozed_until": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "level",
+          "started_at",
+          "last_push_at",
+          "snoozed_until",
+          "ended_at"
+        ]
       },
       "CloudModels": {
         "type": "object",
@@ -15983,6 +16362,107 @@
         },
         "required": [
           "items"
+        ]
+      },
+      "AdminFailedRunList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminFailedRun"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminFailedRun": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "org_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "user_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bot_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "bot_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trigger": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "org_id",
+          "org_name",
+          "user_id",
+          "user_email",
+          "bot_id",
+          "bot_name",
+          "trigger",
+          "model",
+          "error_code",
+          "error_message"
         ]
       },
       "AdminGrowth": {
@@ -17114,18 +17594,266 @@
           "note"
         ]
       },
-      "AdminOrgList": {
+      "ModelSpeed": {
         "type": "object",
         "properties": {
-          "items": {
+          "slow_ms": {
+            "type": "integer",
+            "description": "The alarm line for the median first token"
+          },
+          "hour": {
+            "$ref": "#/components/schemas/ModelSpeedWindow"
+          },
+          "day": {
+            "$ref": "#/components/schemas/ModelSpeedWindow"
+          },
+          "providers": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AdminOrg"
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "description": "The host's name as OpenRouter gives it"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "calls_1h": {
+                  "type": "integer"
+                },
+                "ttft_p50_1h_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "calls_1d": {
+                  "type": "integer"
+                },
+                "ttft_p50_1d_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "provider",
+                "slug",
+                "calls_1h",
+                "ttft_p50_1h_ms",
+                "calls_1d",
+                "ttft_p50_1d_ms"
+              ]
+            }
+          },
+          "ignored": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "description": "OpenRouter slug"
+                },
+                "since": {
+                  "type": "string"
+                },
+                "until": {
+                  "type": "string"
+                },
+                "p50_ttft_ms": {
+                  "type": "integer"
+                },
+                "window_calls": {
+                  "type": "integer"
+                },
+                "strikes": {
+                  "type": "integer",
+                  "description": "Times skipped today (UTC)"
+                }
+              },
+              "required": [
+                "provider",
+                "since",
+                "until",
+                "p50_ttft_ms",
+                "window_calls",
+                "strikes"
+              ]
             }
           }
         },
         "required": [
-          "items"
+          "slow_ms",
+          "hour",
+          "day",
+          "providers",
+          "ignored"
+        ]
+      },
+      "ModelSpeedWindow": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "integer"
+          },
+          "ttft_p50_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Median time to first token"
+          },
+          "ttft_p90_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model_p50_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Median whole model call, request to finish"
+          },
+          "model_p90_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cache_hit_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Cached share of the prompt tokens, 0-1; null without calls"
+          }
+        },
+        "required": [
+          "calls",
+          "ttft_p50_ms",
+          "ttft_p90_ms",
+          "model_p50_ms",
+          "model_p90_ms",
+          "cache_hit_rate"
+        ]
+      },
+      "AdminOrgDetail": {
+        "type": "object",
+        "properties": {
+          "org": {
+            "$ref": "#/components/schemas/AdminOrg"
+          },
+          "plan_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credit_balance_usd": {
+            "type": "number"
+          },
+          "free_credits_withheld": {
+            "type": "boolean"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "cost_7d_usd": {
+                "type": "number"
+              },
+              "cost_30d_usd": {
+                "type": "number"
+              },
+              "cost_all_usd": {
+                "type": "number"
+              },
+              "charged_30d_usd": {
+                "type": "number"
+              },
+              "runs_30d": {
+                "type": "integer"
+              },
+              "failed_runs_30d": {
+                "type": "integer"
+              },
+              "by_kind_30d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminUsageSlice"
+                }
+              },
+              "top_models_30d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminUsageSlice"
+                }
+              }
+            },
+            "required": [
+              "cost_7d_usd",
+              "cost_30d_usd",
+              "cost_all_usd",
+              "charged_30d_usd",
+              "runs_30d",
+              "failed_runs_30d",
+              "by_kind_30d",
+              "top_models_30d"
+            ]
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgMemberSummary"
+            }
+          },
+          "bots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgBotSummary"
+            }
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgDomainSummary"
+            }
+          },
+          "mail_addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgMailSummary"
+            }
+          },
+          "comps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserCompSummary"
+            }
+          },
+          "abuse_events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserAbuseSummary"
+            }
+          }
+        },
+        "required": [
+          "org",
+          "plan_status",
+          "credit_balance_usd",
+          "free_credits_withheld",
+          "usage",
+          "members",
+          "bots",
+          "domains",
+          "mail_addresses",
+          "comps",
+          "abuse_events"
         ]
       },
       "AdminOrg": {
@@ -17180,6 +17908,221 @@
           "members",
           "bots",
           "cost_30d_usd"
+        ]
+      },
+      "AdminUsageSlice": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "calls": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "cost_usd",
+          "calls"
+        ]
+      },
+      "AdminOrgMemberSummary": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "last_active_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "user_id",
+          "email",
+          "display_name",
+          "role",
+          "last_active_at"
+        ]
+      },
+      "AdminOrgBotSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at"
+        ]
+      },
+      "AdminOrgDomainSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "suspended": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "suspended"
+        ]
+      },
+      "AdminOrgMailSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auto_paused": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "address",
+          "status",
+          "auto_paused"
+        ]
+      },
+      "AdminUserCompSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "plan_code": {
+            "type": "string"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "plan_code",
+          "ends_at",
+          "ended_at",
+          "note"
+        ]
+      },
+      "AdminUserAbuseSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "action",
+          "created_at"
+        ]
+      },
+      "AdminOrgList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrg"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
         ]
       },
       "AdminOverview": {
@@ -17437,6 +18380,61 @@
           "markup"
         ]
       },
+      "AdminSearchResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminSearchHit"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AdminSearchHit": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "user",
+              "workspace",
+              "domain",
+              "ticket",
+              "discount",
+              "license"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "meta": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "subtitle",
+          "meta"
+        ]
+      },
       "AdminServiceList": {
         "type": "object",
         "properties": {
@@ -17506,18 +18504,167 @@
           "url"
         ]
       },
-      "AdminUserList": {
+      "AdminUserDetail": {
         "type": "object",
         "properties": {
-          "items": {
+          "user": {
+            "$ref": "#/components/schemas/AdminUser"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "online": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "in_chat": {
+                "type": "boolean"
+              },
+              "platform": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last_seen_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "active",
+              "in_chat",
+              "platform",
+              "last_seen_at"
+            ]
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "cost_7d_usd": {
+                "type": "number"
+              },
+              "cost_30d_usd": {
+                "type": "number"
+              },
+              "cost_all_usd": {
+                "type": "number"
+              },
+              "charged_30d_usd": {
+                "type": "number"
+              },
+              "messages_total": {
+                "type": "integer"
+              },
+              "messages_30d": {
+                "type": "integer"
+              },
+              "runs_30d": {
+                "type": "integer"
+              },
+              "failed_runs_30d": {
+                "type": "integer"
+              },
+              "active_days_30d": {
+                "type": "integer"
+              },
+              "by_kind_30d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminUsageSlice"
+                }
+              },
+              "top_models_30d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminUsageSlice"
+                }
+              },
+              "by_day_14d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminUserDailyActivity"
+                }
+              }
+            },
+            "required": [
+              "cost_7d_usd",
+              "cost_30d_usd",
+              "cost_all_usd",
+              "charged_30d_usd",
+              "messages_total",
+              "messages_30d",
+              "runs_30d",
+              "failed_runs_30d",
+              "active_days_30d",
+              "by_kind_30d",
+              "top_models_30d",
+              "by_day_14d"
+            ]
+          },
+          "workspaces": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AdminUser"
+              "$ref": "#/components/schemas/AdminUserWorkspaceSummary"
+            }
+          },
+          "comps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserCompSummary"
+            }
+          },
+          "recent_resets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserResetSummary"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserDeviceSummary"
+            }
+          },
+          "journey": {
+            "$ref": "#/components/schemas/AdminUserJourneySummary"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserTicketSummary"
+            }
+          },
+          "abuse_events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserAbuseSummary"
             }
           }
         },
         "required": [
-          "items"
+          "user",
+          "display_name",
+          "online",
+          "usage",
+          "workspaces",
+          "comps",
+          "recent_resets",
+          "devices",
+          "journey",
+          "tickets",
+          "abuse_events"
         ]
       },
       "AdminUser": {
@@ -17580,6 +18727,339 @@
           "created_at",
           "last_sign_in_at",
           "orgs"
+        ]
+      },
+      "AdminUserDailyActivity": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "integer"
+          },
+          "cost_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "messages",
+          "cost_usd"
+        ]
+      },
+      "AdminUserWorkspaceSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "plan_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bots": {
+            "type": "integer"
+          },
+          "members": {
+            "type": "integer"
+          },
+          "cost_30d_usd": {
+            "type": "number"
+          },
+          "credit_balance_usd": {
+            "type": "number"
+          },
+          "monthly_cap_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "suspended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "suspended_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "free_credits_withheld": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "plan_code",
+          "plan_status",
+          "bots",
+          "members",
+          "cost_30d_usd",
+          "credit_balance_usd",
+          "monthly_cap_usd",
+          "suspended_at",
+          "suspended_reason",
+          "free_credits_withheld"
+        ]
+      },
+      "AdminUserResetSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "action",
+          "created_at",
+          "detail"
+        ]
+      },
+      "AdminUserDeviceSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "app_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_seen_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "platform",
+          "app_version",
+          "last_seen_at"
+        ]
+      },
+      "AdminUserJourneySummary": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "medium": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "campaign": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "distribution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "app_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "steps": {
+            "type": "object",
+            "properties": {
+              "click": {
+                "type": "boolean"
+              },
+              "open": {
+                "type": "boolean"
+              },
+              "signup": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "paying": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "click",
+              "open",
+              "signup",
+              "chat",
+              "paying"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserJourneyEvent"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "medium",
+          "campaign",
+          "country",
+          "platform",
+          "distribution",
+          "app_version",
+          "steps",
+          "events"
+        ]
+      },
+      "AdminUserJourneyEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "created_at"
+        ]
+      },
+      "AdminUserTicketSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "subject",
+          "status",
+          "created_at"
+        ]
+      },
+      "AdminUserList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUser"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items"
         ]
       },
       "AdminVendorList": {
@@ -37209,6 +38689,12 @@
           "null"
         ],
         "properties": {
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "email": {
             "type": [
               "string",
@@ -37252,6 +38738,18 @@
             }
           },
           "last_active_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cost_30d_usd": {
+            "type": "number"
+          },
+          "active_days_30d": {
+            "type": "integer"
+          },
+          "top_model": {
             "type": [
               "string",
               "null"
@@ -37491,6 +38989,92 @@
           "ranges"
         ]
       },
+      "AdminClientTuning": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Saved client_tuning overrides (including optional platform/version overrides)"
+          },
+          "built_in": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Defaults in code"
+          },
+          "in_use": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Effective base values in use now (before per-client overrides)"
+          },
+          "ranges": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "description": "Allowed min/max range per setting"
+          }
+        },
+        "required": [
+          "config",
+          "built_in",
+          "in_use",
+          "ranges"
+        ]
+      },
+      "AdminComputerSleep": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Saved computer_sleep overrides (including optional platform/version overrides)"
+          },
+          "built_in": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Defaults in code"
+          },
+          "in_use": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "Effective base values in use now (before per-client overrides)"
+          },
+          "ranges": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "description": "Allowed min/max range per numeric field"
+          }
+        },
+        "required": [
+          "config",
+          "built_in",
+          "in_use",
+          "ranges"
+        ]
+      },
       "AdminModelCatalog": {
         "type": "object",
         "properties": {
@@ -37584,6 +39168,116 @@
         },
         "required": [
           "limits"
+        ]
+      },
+      "SaveClientTuningRequest": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "allOf": [
+              {
+                "type": "object",
+                "additionalProperties": {}
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "overrides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "platforms": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "min_version": {
+                          "type": "string"
+                        },
+                        "max_version": {
+                          "type": "string"
+                        },
+                        "min_build": {
+                          "type": "integer"
+                        },
+                        "max_build": {
+                          "type": "integer"
+                        },
+                        "values": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "values"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "Replaces saved client_tuning settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build."
+          }
+        },
+        "required": [
+          "config"
+        ]
+      },
+      "SaveComputerSleepRequest": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "allOf": [
+              {
+                "type": "object",
+                "additionalProperties": {}
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "overrides": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "platforms": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "min_version": {
+                          "type": "string"
+                        },
+                        "max_version": {
+                          "type": "string"
+                        },
+                        "min_build": {
+                          "type": "integer"
+                        },
+                        "max_build": {
+                          "type": "integer"
+                        },
+                        "values": {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "values"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "Replaces saved computer_sleep settings. Supports optional overrides[] matched by platforms, min_version, max_version, min_build, max_build."
+          }
+        },
+        "required": [
+          "config"
         ]
       },
       "SaveModelCatalogRequest": {
@@ -60028,6 +61722,74 @@
         }
       }
     },
+    "/v1/admin/failed-runs": {
+      "get": {
+        "operationId": "adminFailedRuns",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Recent failed runs with error details, user and workspace (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 720
+            },
+            "required": false,
+            "name": "hours",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Failed runs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminFailedRunList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/growth": {
       "get": {
         "operationId": "adminGrowth",
@@ -60626,6 +62388,119 @@
         }
       }
     },
+    "/v1/admin/capacity/speed": {
+      "get": {
+        "operationId": "adminModelSpeed",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "How fast chat replies start: time to first token and model call times for the last hour and day, by OpenRouter host, the prompt cache hit rate and the hosts being skipped (owner only, FAST-BOTS-PLAN)",
+        "responses": {
+          "200": {
+            "description": "How fast chat replies start: time to first token and model call times for the last hour and day, by OpenRouter host, the prompt cache hit rate and the hosts being skipped (owner only, FAST-BOTS-PLAN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSpeed"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/orgs/{id}": {
+      "get": {
+        "operationId": "adminOrgDetail",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Unified profile, usage, members, bots, domains, mail and billing metadata for one workspace",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workspace detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOrgDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/orgs": {
       "get": {
         "operationId": "adminOrgs",
@@ -60637,7 +62512,69 @@
             "bearerAuth": []
           }
         ],
-        "summary": "Workspaces with their limits and spend",
+        "summary": "Workspaces with their limits and spend (supports search, filter, sort and paging)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "quotas",
+                "near_cap",
+                "suspended"
+              ]
+            },
+            "required": false,
+            "name": "filter",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "cost",
+                "members",
+                "bots",
+                "name",
+                "created_at"
+              ]
+            },
+            "required": false,
+            "name": "sort",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Workspaces with their limits and spend",
@@ -61180,6 +63117,74 @@
         }
       }
     },
+    "/v1/admin/search": {
+      "get": {
+        "operationId": "adminSearch",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Search users, workspaces, domains, support tickets, discount codes and self-host licenses",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search hits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSearchResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/services": {
       "get": {
         "operationId": "adminServices",
@@ -61272,6 +63277,73 @@
         }
       }
     },
+    "/v1/admin/users/{id}": {
+      "get": {
+        "operationId": "adminUserDetail",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Unified profile, usage, billing, workspaces, journey and safety metadata for one user",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/users": {
       "get": {
         "operationId": "adminUsers",
@@ -61283,7 +63355,69 @@
             "bearerAuth": []
           }
         ],
-        "summary": "Everyone on this instance",
+        "summary": "Everyone on this instance (supports search, filter, sort and paging)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "active",
+                "resting",
+                "removal_soon",
+                "kept"
+              ]
+            },
+            "required": false,
+            "name": "filter",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "last_active",
+                "created_at",
+                "email",
+                "workspaces"
+              ]
+            },
+            "required": false,
+            "name": "sort",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Everyone on this instance",
@@ -62858,6 +64992,73 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CapacityAlarm"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/capacity/providers/{provider}/alarm/snooze": {
+      "post": {
+        "operationId": "snoozeProviderAlarm",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Snooze a cloud computer provider's alarm repeats for an hour or two (owner only, PROVIDER-MONITORING-PLAN)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]{1,40}$"
+            },
+            "required": true,
+            "name": "provider",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnoozeCapacityAlarmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Snoozed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderAlarm"
                 }
               }
             }
@@ -89965,6 +92166,226 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdminCallLimits"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/client-tuning": {
+      "get": {
+        "operationId": "adminClientTuning",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Client limits, polling gaps, and growth prompt cadences (owner only)",
+        "responses": {
+          "200": {
+            "description": "Client tuning config",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminClientTuning"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "saveClientTuning",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Replace saved client tuning limits and per-platform/version overrides (owner only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveClientTuningRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminClientTuning"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/computer-sleep": {
+      "get": {
+        "operationId": "adminComputerSleep",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Computer idle-sleep and keep-awake timers: saved, defaults, in-use and ranges (owner only)",
+        "responses": {
+          "200": {
+            "description": "Computer sleep config",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminComputerSleep"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "saveComputerSleep",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Replace saved computer sleep timers and per-platform/version overrides (owner only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveComputerSleepRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminComputerSleep"
                 }
               }
             }

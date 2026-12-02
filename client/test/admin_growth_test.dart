@@ -30,17 +30,17 @@ void main() {
         // 30 days of 94 runs with 6 failed each.
         expect(find.text('2,820 runs · 180 failed (6%)'), findsOneWidget);
 
-        await tester.scrollUntilVisible(
-          find.byKey(const Key('growthSpeed')),
-          400,
-          scrollable: find.byType(Scrollable).last,
-        );
+        // Retention & Sources sub-tab
+        await tester.tap(find.text('Retention & Sources'));
         await tester.pumpAndSettle();
         expect(
           find.text('90%'),
           findsOneWidget,
         ); // 18 of 20 in their first week
-        expect(find.text('cloud_daily_cap'), findsOneWidget);
+
+        // Revenue sub-tab
+        await tester.tap(find.text('Revenue'));
+        await tester.pumpAndSettle();
         expect(find.text('Paid in, ever'), findsOneWidget);
         expect(find.text('Kept, ever'), findsOneWidget);
         // Revenue (D-552): every platform's real charges in one place.

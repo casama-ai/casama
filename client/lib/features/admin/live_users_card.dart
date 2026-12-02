@@ -17,7 +17,6 @@ import '../../ui/app_card.dart';
 import '../../ui/motion.dart';
 import 'admin_nav.dart';
 import 'ui/admin_ui.dart';
-import 'users_tab.dart' show adminUsersJumpProvider;
 
 /// Signed-in people online right now from our own presence table (D-534). Pass `true` to also
 /// include team and owner accounts in `people` (customer counts stay unchanged).
@@ -282,11 +281,7 @@ class _LiveUsersCardState extends ConsumerState<LiveUsersCard>
                     ? null
                     : (person) {
                         HapticsHelper.selection();
-                        final query = (person.email?.trim().isNotEmpty == true)
-                            ? person.email!.trim()
-                            : person.userId;
-                        ref.read(adminUsersJumpProvider.notifier).set(query);
-                        AdminNav.open(context, AdminSection.users);
+                        AdminNav.openUser(context, person.userId, source: 'whos_online');
                       },
               ),
             ],

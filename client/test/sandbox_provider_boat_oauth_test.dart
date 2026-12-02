@@ -1,5 +1,7 @@
 import 'package:casama/core/providers.dart';
 import 'package:casama/core/sign_in_sheet.dart';
+import 'package:casama/l10n/delegates.dart';
+import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:casama/features/settings/sandbox_provider_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -151,7 +153,11 @@ void main() {
           backendProvider.overrideWithValue(backend),
           selectedOrgIdProvider.overrideWith(_FixedOrg.new),
         ],
-        child: const MaterialApp(home: SandboxProviderScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SandboxProviderScreen(),
+        ),
       ),
     );
     await tester.pumpAndSettle();

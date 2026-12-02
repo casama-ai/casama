@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/client_tuning.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
 import '../../core/review_prompt.dart';
@@ -237,9 +238,9 @@ class TestimonialAskPrompt {
   final DateTime Function() _now;
   final Duration _delay;
 
-  static const minDays = 5;
-  static const minReplies = 15;
-  static const gapDays = 90;
+  static int get minDays => ClientTuning.testimonialMinDays;
+  static int get minReplies => ClientTuning.testimonialMinReplies;
+  static int get gapDays => ClientTuning.testimonialGapDays;
 
   static const _repliesKey = 'casama.testimonial.replies';
   static const _askedKey = 'casama.testimonial.asked';

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
 import '../../core/review_prompt.dart';
@@ -186,8 +187,8 @@ class InviteAskPrompt {
   /// Where the sheet opens; the app's navigator unless a test gives one.
   final BuildContext? Function()? _context;
 
-  static const minReplies = 3;
-  static const gapDays = 7;
+  static int get minReplies => ClientTuning.inviteMinReplies;
+  static int get gapDays => ClientTuning.inviteGapDays;
 
   static const repliesKey = 'casama.inviteAsk.replies';
   static const askedKey = 'casama.inviteAsk.asked';
@@ -211,7 +212,7 @@ class InviteAskPrompt {
     final now = _now();
     for (final key in _otherAskedKeys) {
       final at = DateTime.tryParse(p.getString(key) ?? '');
-      if (at != null && now.difference(at) < const Duration(days: gapDays)) {
+      if (at != null && now.difference(at) < Duration(days: gapDays)) {
         return false;
       }
     }

@@ -44,6 +44,7 @@ class AdminPlace {
 /// Anchor ids, shared by the index below and the [AdminAnchor]s in the sections.
 abstract final class AdminAnchors {
   static const capacity = 'overview.capacity';
+  static const speed = 'overview.speed';
   static const inactivity = 'overview.inactivity';
   static const plans = 'pricing.plans';
   static const packs = 'pricing.packs';
@@ -75,18 +76,36 @@ List<AdminPlace> adminPlaces(BuildContext context, List<AdminSection> sections) 
     String words = '',
   }) => AdminPlace(id: id, section: s, icon: icon, title: title, subtitle: subtitle, anchor: anchor, words: words);
   final settings = <AdminSection, List<AdminPlace>>{
-    AdminSection.overview: [
+    AdminSection.health: [
+      setting(
+        'health',
+        AdminSection.health,
+        LucideIcons.activity,
+        l10n.adminServicesHealth,
+        AdminAnchors.health,
+        words: 'status down up ok uptime',
+      ),
       setting(
         'capacity',
-        AdminSection.overview,
+        AdminSection.health,
         LucideIcons.hardDrive,
         l10n.adminCapacityTitle,
         AdminAnchors.capacity,
-        words: 'disk memory cpu server full storage space',
+        words: 'disk memory cpu server full storage space instabox',
       ),
       setting(
+        'speed',
+        AdminSection.health,
+        LucideIcons.gauge,
+        l10n.adminSpeedTitle,
+        AdminAnchors.speed,
+        words: 'slow fast latency first token ttft model provider host cache openrouter',
+      ),
+    ],
+    AdminSection.users: [
+      setting(
         'inactivity',
-        AdminSection.overview,
+        AdminSection.users,
         LucideIcons.moon,
         l10n.adminInactivityTitle,
         AdminAnchors.inactivity,
@@ -212,14 +231,6 @@ List<AdminPlace> adminPlaces(BuildContext context, List<AdminSection> sections) 
       ),
     ],
     AdminSection.services: [
-      setting(
-        'health',
-        AdminSection.services,
-        LucideIcons.activity,
-        l10n.adminServicesHealth,
-        AdminAnchors.health,
-        words: 'status down up ok uptime',
-      ),
       setting(
         'cloudModels',
         AdminSection.services,
@@ -380,25 +391,23 @@ List<AdminPlace> adminPlaces(BuildContext context, List<AdminSection> sections) 
   const sectionWords = {
     AdminSection.overview: 'home dashboard attention stats version update',
     AdminSection.growth: 'charts signups retention revenue live online users analytics funnel',
-    AdminSection.costs: 'spend spending money usage ledger margin charts vendors period filters',
+    AdminSection.health: 'health capacity speed latency failed runs errors instabox server',
+    AdminSection.costs: 'spend spending money usage ledger margin charts vendors period filters revenue',
     AdminSection.pricing: 'prices billing',
     AdminSection.vendors: 'balance alerts limits openrouter providers keys',
-    AdminSection.resets: 'saved resets limits campaign grant gift',
+    AdminSection.promotions: 'discount codes promo coupon dodo gift comps free plan plus pro saved resets limits campaign grant',
     AdminSection.partners: 'affiliates referrals commissions payouts codes tolt',
-    AdminSection.freePlans: 'gift codes comps free plan plus pro friends grant redeem extend',
-    AdminSection.discounts: 'discount codes promo coupon dodo launch deal percent off channel',
     AdminSection.selfhost: 'self-hosted licenses keys business personal trial servers revoke',
-    AdminSection.users: 'accounts people email suspend ban search',
+    AdminSection.users: 'accounts people email suspend ban search inactive',
     AdminSection.workspaces: 'organizations orgs teams quotas limits suspend',
     AdminSection.waitlist: 'invites signups',
-    AdminSection.support: 'tickets help requests',
-    AdminSection.reports: 'flagged reported content take down moderation',
+    AdminSection.support: 'tickets help requests feedback',
+    AdminSection.trustSafety: 'flagged reported content take down moderation spam fraud signals blocked abuse clusters rules overrides',
     AdminSection.testimonials: 'quotes reviews',
-    AdminSection.abuse: 'spam fraud signals blocked',
-    AdminSection.services: 'models integrations settings config',
+    AdminSection.services: 'models integrations settings config configuration',
     AdminSection.domains: 'dns registrar sites orders balance',
     AdminSection.mail: 'email addresses bot inbox sending',
-    AdminSection.security: 'lock unlock',
+    AdminSection.security: 'lock unlock pin passkey agent',
   };
   return [
     for (final s in sections) ...[

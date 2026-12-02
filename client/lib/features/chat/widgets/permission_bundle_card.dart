@@ -447,16 +447,22 @@ class _PermissionBundleCardState extends ConsumerState<PermissionBundleCard> {
                   key: const Key('bundleUntilPicker'),
                   initialValue: 0,
                   isDense: true,
+                  // The card is capped in width: a long time choice shortens instead of overflowing.
+                  isExpanded: true,
                   items: [
                     DropdownMenuItem(
                       value: 0,
-                      child: Text(_formatUntil(timeChoices[0])),
+                      child: Text(
+                        _formatUntil(timeChoices[0]),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     for (var i = 1; i < timeChoices.length; i++)
                       DropdownMenuItem(
                         value: i,
                         child: Text(
                           '${_formatUntil(timeChoices[i])} (${l10n.bundleHoursOption(const [2, 4, 8, 12][i - 1])})',
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                   ],

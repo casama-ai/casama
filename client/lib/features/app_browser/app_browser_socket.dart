@@ -63,6 +63,7 @@ class AppBrowserCall {
     required this.run,
     this.policy = const AppSitePolicy(),
     this.expect,
+    this.expectFull,
   });
 
   factory AppBrowserCall.fromBody(String action, Map<String, dynamic> body) =>
@@ -76,6 +77,7 @@ class AppBrowserCall {
           (body['policy'] as Map?)?.cast<String, dynamic>(),
         ),
         expect: body['expect'] as String?,
+        expectFull: body['expect_full'] as String?,
       );
 
   final String action;
@@ -86,6 +88,10 @@ class AppBrowserCall {
   /// The element's fingerprint the server decided on; the page refuses when it changed.
   final String? expect;
 
+  /// With facts the server kept from a snapshot: a fingerprint of every fact it decided on, which
+  /// the page checks too (FAST-BOTS-PLAN Phase 5).
+  final String? expectFull;
+
   final _cancelled = Completer<void>();
 
   /// Completes when the server cancels the call or the socket closes.
@@ -94,7 +100,33 @@ class AppBrowserCall {
   void cancel() {
     if (!_cancelled.isCompleted) _cancelled.complete();
   }
+
+  /// One step of an `act` call (FAST-BOTS-PLAN Phase 4), as a call of its own for the same run:
+  /// cancelling this call cancels the step too.
+  AppBrowserCall step(
+    String action,
+    Map<String, dynamic> args, {
+    String? expect,
+    String? expectFull,
+  }) {
+    final s = AppBrowserCall(
+      action: action,
+      args: args,
+      run: run,
+      policy: policy,
+      expect: expect,
+      expectFull: expectFull,
+    );
+    cancelled.then((_) => s.cancel());
+    return s;
+  }
 }
+
+/// What this app's browser can do beyond the first protocol, sent in every hello (PROTOCOL.md §1,
+/// FAST-BOTS-PLAN Phases 4–5): `act` runs several steps in one call, `facts` gives each ref's facts
+/// with a snapshot, `snapshot_after` takes the snapshot right after a step in the same call. The
+/// server uses each only when the app names it.
+const appBrowserFeatures = ['act', 'facts', 'snapshot_after'];
 
 /// Answers one call with a `BrowserResult` map.
 typedef AppBrowserCallHandler = Future<Map<String, Object?>> Function(
@@ -269,6 +301,7 @@ class AppBrowserSocket {
       'platform': 'app',
       'version': version,
       'visible': _visible,
+      'features': appBrowserFeatures,
     }),
   );
 
@@ -323,11 +356,15 @@ class AppBrowserSocket {
     );
     _inflight[id] = call;
     Map<String, Object?> result;
+    // How long the phone itself took to answer (FAST-BOTS-PLAN Phase 5); the server takes it off
+    // before the answer goes on, and never shows it to the bot.
+    final took = Stopwatch()..start();
     try {
       result = await onCall(call);
     } catch (e) {
       result = {'ok': false, 'code': 'error', 'message': '$e'};
     }
+    result = {...result, 'page_ms': took.elapsedMilliseconds};
     final stillOurs = identical(_inflight.remove(id), call);
     if (_inflight.isEmpty && _drained != null && !_drained!.isCompleted) {
       _drained!.complete();

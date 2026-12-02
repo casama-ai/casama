@@ -36,18 +36,27 @@ Widget redeemApp(
   FakeBackend backend, {
   TargetPlatform platform = TargetPlatform.macOS,
   String? code,
+  bool? isWeb,
+  Future<void> Function(Uri url)? onOpenDownload,
 }) {
   final router = GoRouter(
     initialLocation: redeemCodePath(code),
     routes: [
+      GoRoute(
+        path: '/bots',
+        builder: (_, _) => const Text('bots page'),
+      ),
       GoRoute(
         path: '/settings/billing',
         builder: (_, _) => const Text('billing page'),
       ),
       GoRoute(
         path: '/settings/billing/redeem',
-        builder: (_, s) =>
-            RedeemCodeScreen(code: s.uri.queryParameters['code']),
+        builder: (_, s) => RedeemCodeScreen(
+          code: s.uri.queryParameters['code'],
+          isWebOverride: isWeb,
+          onOpenDownload: onOpenDownload,
+        ),
       ),
     ],
   );
@@ -252,5 +261,67 @@ void main() {
       find.text("This isn't available in this version of the app."),
       findsOneWidget,
     );
+  });
+
+  testWidgets('on web, redeeming encourages downloading native apps or starting on web', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(430, 1200));
+    final opened = <Uri>[];
+    final backend = FakeBackend()..billingEnabled = true;
+    await tester.pumpWidget(
+      redeemApp(
+        backend,
+        isWeb: true,
+        code: 'G-ABCDE-12345',
+        onOpenDownload: (u) async => opened.add(u),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('redeemCodeSubmit')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('redeemCodeAppsCard')), findsOneWidget);
+    expect(find.text('Download the apps'), findsOneWidget);
+    expect(find.text('Start on the web'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('redeemCodeDownloadApps')));
+    await tester.pumpAndSettle();
+    expect(opened, [casamaDownloadUrl]);
+
+    await tester.tap(find.byKey(const Key('redeemCodeStartNow')));
+    await tester.pumpAndSettle();
+    expect(find.text('bots page'), findsOneWidget);
+  });
+
+  testWidgets('on desktop, redeeming offers starting right away or getting other apps', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(430, 1200));
+    final opened = <Uri>[];
+    final backend = FakeBackend()..billingEnabled = true;
+    await tester.pumpWidget(
+      redeemApp(
+        backend,
+        isWeb: false,
+        code: 'G-ABCDE-12345',
+        onOpenDownload: (u) async => opened.add(u),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('redeemCodeSubmit')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('redeemCodeAppsCard')), findsNothing);
+    expect(find.text('Start chatting'), findsOneWidget);
+    expect(find.text('Get Casama on other devices'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('redeemCodeDownloadApps')));
+    await tester.pumpAndSettle();
+    expect(opened, [casamaDownloadUrl]);
+
+    await tester.tap(find.byKey(const Key('redeemCodeStartNow')));
+    await tester.pumpAndSettle();
+    expect(find.text('bots page'), findsOneWidget);
   });
 }

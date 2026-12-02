@@ -11,7 +11,8 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Offset, Size;
+import 'package:material_ui/material_ui.dart'
+    show Color, Focus, FocusNode, Offset, Size, SizedBox, WidgetsApp;
 
 import 'app_browser_fakes.dart';
 import 'fake_backend.dart';
@@ -811,6 +812,36 @@ void main() {
       expect(keys().last, 'keyboard true');
     });
 
+    testWidgets('on a Mac, "Your turn" takes Flutter\'s focus so typing can\'t press Hand Back', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        final focus = FocusNode();
+        await tester.pumpWidget(
+          WidgetsApp(
+            color: const Color(0xFF000000),
+            builder: (_, _) => Focus(focusNode: focus, child: const SizedBox()),
+          ),
+        );
+        focus.requestFocus();
+        await tester.pump();
+        expect(focus.hasFocus, isTrue);
+        await tester.runAsync(
+          () => controller().handle(
+            browserCall('handoff', args: {'reason': 'Type your password'}),
+          ),
+        );
+        await tester.pump();
+        expect(session().phase, AppBrowserPhase.yourTurn);
+        expect(channel.calls.last, 'keyboard true');
+        expect(focus.hasFocus, isFalse);
+        focus.dispose();
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
     test('while taken over, where the person\'s own link lands never asks for the bot', () async {
       await controller().handle(
         browserCall('open', args: {'url': 'https://shop.example/'}),
@@ -1003,4 +1034,273 @@ void main() {
       expect(channel.cleared, [null]);
     },
   );
+
+  test('stopLoading immediately clears loading state and stops native', () async {
+    await controller().openForPerson();
+    channel.autoFinish = false;
+    expect(await controller().loadForPerson('slow.example'), isTrue);
+    expect(session().loading, isTrue);
+    await controller().stopLoading();
+    expect(session().loading, isFalse);
+    expect(channel.calls, contains('stop'));
+  });
+
+  group('fast bots (FAST-BOTS-PLAN Phases 4-5)', () {
+    List<String> cmds() => [for (final c in channel.commands) '${c['cmd']}'];
+
+    test('act runs every step in one call, with each step\'s fingerprints', () async {
+      final r = await controller().handle(
+        browserCall(
+          'act',
+          args: {
+            'steps': [
+              {
+                'action': 'fill',
+                'args': {'ref': 'e1', 'text': 'ada@example.com'},
+                'expect': 'fp1',
+                'expect_full': 'full1',
+              },
+              {
+                'action': 'fill',
+                'args': {'ref': 'e2', 'text': 'Ada'},
+                'expect': 'fp2',
+              },
+              {
+                'action': 'press',
+                'args': {'key': 'Tab'},
+              },
+              {
+                'action': 'wait',
+                'args': {'ms': 10},
+              },
+            ],
+          },
+        ),
+      );
+      expect(r['ok'], isTrue);
+      expect(r['stopped'], 'done');
+      final steps = (r['steps'] as List).cast<Map<String, Object?>>();
+      expect(steps.length, 4);
+      expect(steps.every((s) => s['ok'] == true), isTrue);
+      expect(r.containsKey('snapshot'), isFalse);
+      expect(cmds(), ['locate', 'fill', 'locate', 'fill', 'press', 'wait']);
+      final first = channel.commands[1]['args'] as Map;
+      expect(first['fingerprint'], 'fp1');
+      expect(first['full_fingerprint'], 'full1');
+      final second = channel.commands[3]['args'] as Map;
+      expect(second['fingerprint'], 'fp2');
+      expect(second.containsKey('full_fingerprint'), isFalse);
+    });
+
+    test('act stops at the first step that fails; later steps never run', () async {
+      channel.answer = (c) =>
+          c['cmd'] == 'fill' && (c['args'] as Map)['ref'] == 'e2'
+          ? {
+              'id': c['id'],
+              'ok': false,
+              'code': 'page_changed',
+              'message': 'That element changed',
+            }
+          : {'id': c['id'], 'ok': true, 'text': '${c['cmd']} done'};
+      final r = await controller().handle(
+        browserCall(
+          'act',
+          args: {
+            'steps': [
+              {
+                'action': 'fill',
+                'args': {'ref': 'e1', 'text': 'a'},
+              },
+              {
+                'action': 'fill',
+                'args': {'ref': 'e2', 'text': 'b'},
+                'expect': 'fp2',
+                'expect_full': 'stale',
+              },
+              {
+                'action': 'click',
+                'args': {'ref': 'e3'},
+              },
+            ],
+            'snapshot': true,
+          },
+        ),
+      );
+      expect(r['ok'], isTrue);
+      expect(r['stopped'], 'failed');
+      final steps = (r['steps'] as List).cast<Map<String, Object?>>();
+      expect([for (final s in steps) s['ok']], [true, false]);
+      expect(steps.last['code'], 'page_changed');
+      expect(cmds(), isNot(contains('click')));
+      // No snapshot after a failed step: the server probes again.
+      expect(cmds(), isNot(contains('snapshot')));
+    });
+
+    test('act stops when a click takes the page somewhere new, and snapshots the new page', () async {
+      channel.answer = (c) {
+        if (c['cmd'] == 'click') {
+          channel.handler!.pageStarted('https://shop.example/next');
+          channel.handler!.pageFinished('https://shop.example/next', 'Next');
+        }
+        if (c['cmd'] == 'snapshot') {
+          return {
+            'id': c['id'],
+            'ok': true,
+            'text': '- button "Pay" [e1]',
+            'url': 'https://shop.example/next',
+            'facts': {
+              'e1': {'facts': {}, 'fingerprint': 'f', 'full': 'g'},
+            },
+          };
+        }
+        return {'id': c['id'], 'ok': true, 'text': '${c['cmd']} done'};
+      };
+      final r = await controller().handle(
+        browserCall(
+          'act',
+          args: {
+            'steps': [
+              {
+                'action': 'click',
+                'args': {'ref': 'e3'},
+              },
+              {
+                'action': 'fill',
+                'args': {'ref': 'e4', 'text': 'never'},
+              },
+            ],
+            'snapshot': true,
+          },
+        ),
+      );
+      expect(r['stopped'], 'navigated');
+      expect((r['steps'] as List).length, 1);
+      expect(cmds(), isNot(contains('fill')));
+      expect(r['snapshot'], '- button "Pay" [e1]');
+      expect((r['snapshot_facts'] as Map).keys, ['e1']);
+      expect(r['url'], 'https://shop.example/next');
+      expect(channel.commands.last['args'], {'facts': true});
+    });
+
+    test('a step asked for its snapshot answers with it in the same call', () async {
+      channel.answer = (c) => c['cmd'] == 'snapshot'
+          ? {
+              'id': c['id'],
+              'ok': true,
+              'text': '- textbox "Email" [e1]',
+              'facts': {
+                'e1': {'facts': {}, 'fingerprint': 'f', 'full': 'g'},
+              },
+            }
+          : {'id': c['id'], 'ok': true, 'text': 'Filled.'};
+      final r = await controller().handle(
+        browserCall(
+          'fill',
+          args: {'ref': 'e1', 'text': 'x', 'snapshot': true},
+          expect: 'fp1',
+        ),
+      );
+      expect(r['ok'], isTrue);
+      expect(r['text'], 'Filled.');
+      expect(r['snapshot'], '- textbox "Email" [e1]');
+      expect(r['snapshot_facts'], isA<Map>());
+      expect(cmds(), ['locate', 'fill', 'snapshot']);
+      // The page script never sees the snapshot flag.
+      expect((channel.commands[1]['args'] as Map).containsKey('snapshot'), isFalse);
+    });
+
+    test('a snapshot passes each ref\'s facts on', () async {
+      channel.answer = (c) => {
+        'id': c['id'],
+        'ok': true,
+        'text': '- link "Home" [e1]',
+        'facts': {
+          'e1': {'facts': {}, 'fingerprint': 'f', 'full': 'g'},
+        },
+      };
+      final r = await controller().handle(
+        browserCall('snapshot', args: {'facts': true}),
+      );
+      expect((r['facts'] as Map).keys, ['e1']);
+      expect(channel.commands.last['args'], {'facts': true});
+    });
+
+    test('no cursor beat while the page is off screen', () async {
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          ...appBrowserOverrides(
+            channel: channel,
+            focus: () => focus,
+            shown: () => false,
+            // A beat this long would outlast the test.
+            timings: const AppBrowserTimings(cursorBeat: Duration(minutes: 10)),
+          ),
+        ],
+      );
+      container.read(appBrowserProvider);
+      controller().device = backend.appBrowserDevice;
+      channel.support = const AppBrowserSupport(supported: true, realTaps: true);
+      channel.answer = (c) =>
+          {'id': c['id'], 'ok': true, 'x': 10, 'y': 20, 'fingerprint': 'fp1'};
+      final r = await controller().handle(
+        browserCall('click', args: {'ref': 'e2'}, expect: 'fp1'),
+      );
+      expect(r['ok'], isTrue);
+      expect(channel.taps, [(10.0, 20.0)]);
+    });
+
+    test('open settles once the page is interactive and quiet, before it finishes', () async {
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          ...appBrowserOverrides(
+            channel: channel,
+            focus: () => focus,
+            // Long enough that only the quick settle can answer in a test's time.
+            timings: const AppBrowserTimings(
+              settle: Duration(minutes: 10),
+              settleQuiet: Duration(milliseconds: 30),
+              settlePoll: Duration(milliseconds: 10),
+              cursorBeat: Duration.zero,
+            ),
+          ),
+        ],
+      );
+      container.read(appBrowserProvider);
+      controller().device = backend.appBrowserDevice;
+      channel.autoFinish = false;
+      channel.page = const AppBrowserPage(
+        url: 'https://shop.example/slow',
+        title: 'Slow',
+      );
+      channel.onLoad = (url) =>
+          scheduleMicrotask(() => channel.handler!.pageStarted(url));
+      channel.answer = (c) => c['cmd'] == 'ready'
+          ? {'id': c['id'], 'ok': true, 'state': 'interactive'}
+          : {'id': c['id'], 'ok': true};
+      final r = await controller().handle(
+        browserCall('open', args: {'url': 'https://shop.example/slow'}),
+      );
+      expect(r['text'], 'Opened Slow');
+      expect(cmds(), contains('ready'));
+    });
+
+    test('open says the page is still loading when the wait runs out', () async {
+      channel.autoFinish = false;
+      channel.page = const AppBrowserPage(
+        url: 'https://shop.example/slow',
+        title: 'Slow',
+      );
+      channel.onLoad = (url) =>
+          scheduleMicrotask(() => channel.handler!.pageStarted(url));
+      channel.answer = (c) => {'id': c['id'], 'ok': true, 'state': 'loading'};
+      final r = await controller().handle(
+        browserCall('open', args: {'url': 'https://shop.example/slow'}),
+      );
+      expect(r['text'], 'Opened Slow (still loading)');
+    });
+  });
 }

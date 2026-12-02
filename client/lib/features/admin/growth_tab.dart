@@ -15,6 +15,8 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
+import '../../ui/segmented.dart';
+import '../../core/analytics.dart';
 import 'admin_nav.dart';
 import 'costs/cost_format.dart' show costDay;
 import 'live_users_card.dart';
@@ -32,20 +34,30 @@ const kGrowthRanges = [7, 30, 90];
 /// The admin console's Growth section: signups, who's active, first steps, coming back, money,
 /// why runs failed and reply speed, all from the server's own tables.
 class GrowthTab extends ConsumerStatefulWidget {
-  const GrowthTab({super.key});
+  const GrowthTab({super.key, this.initialSubTab});
+  final String? initialSubTab;
 
   @override
   ConsumerState<GrowthTab> createState() => _GrowthTabState();
 }
 
 class _GrowthTabState extends ConsumerState<GrowthTab> {
+  static const _tabs = ['funnel', 'retention', 'revenue'];
   int _days = 30;
+  late String _sub = _tabs.contains(widget.initialSubTab) ? widget.initialSubTab! : 'funnel';
+
+  @override
+  void didUpdateWidget(GrowthTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialSubTab != oldWidget.initialSubTab && _tabs.contains(widget.initialSubTab)) {
+      setState(() => _sub = widget.initialSubTab!);
+    }
+  }
 
   Future<void> _refresh() async {
     ref.invalidate(adminLiveOnlineProvider);
     ref.invalidate(adminLiveGa4Provider);
     ref.invalidate(adminGrowthProvider(_days));
-    ref.invalidate(adminSelfhostStatsProvider);
     await ref.read(adminGrowthProvider(_days).future).catchError((_) => _empty);
   }
 
@@ -59,12 +71,30 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
       selected: _days,
       onSelected: (d) => setState(() => _days = d),
     );
+    final subTabs = Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.sm),
+      child: AppSegmentedControl<String>(
+        key: const Key('growthSubTabs'),
+        values: _tabs,
+        labels: const {
+          'funnel': 'Live & Funnel',
+          'retention': 'Retention & Sources',
+          'revenue': 'Revenue',
+        },
+        groupValue: _sub,
+        onValueChanged: (v) {
+          setState(() => _sub = v);
+          Analytics.capture('admin_section_switched', properties: {'section': 'growth', 'sub_tab': v});
+        },
+      ),
+    );
     return AsyncView<AdminGrowth>(
       value: ref.watch(adminGrowthProvider(_days)),
       onRetry: () => ref.invalidate(adminGrowthProvider(_days)),
       loading: AdminSectionList(
         children: [
           const AdminSectionHeader(section: AdminSection.growth),
+          subTabs,
           const LiveUsersCard(),
           range,
           const SizedBox(height: AppSpace.sm),
@@ -84,25 +114,27 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
             summary: l10n.adminGrowthTeamLeftOut(g.team),
             onRefresh: _refresh,
           ),
-          const LiveUsersCard(),
+          subTabs,
           range,
           const SizedBox(height: AppSpace.sm),
-          _Tiles(growth: g),
-          _PeopleCard(growth: g),
-          _RunsCard(growth: g),
-          _FirstStepsCard(steps: g.firstSteps),
-          if (g.conversion case final conv?)
-            _ConversionCard(conversion: conv, signedUp: g.firstSteps.signedUp),
-          _AcquisitionCard(
-            byPlatform: g.byPlatform ?? const [],
-            bySource: g.bySource ?? const [],
-          ),
-          _ComingBackCard(cohorts: g.comingBack),
-          _MoneyCard(money: g.money),
-          _RevenueCard(revenue: g.money.revenue),
-          _FailuresCard(failures: g.failures),
-          _SpeedCard(growth: g),
-          const SelfhostGrowthSection(),
+          if (_sub == 'funnel') ...[
+            const LiveUsersCard(),
+            _Tiles(growth: g),
+            _PeopleCard(growth: g),
+            _RunsCard(growth: g),
+            _FirstStepsCard(steps: g.firstSteps),
+            if (g.conversion case final conv?)
+              _ConversionCard(conversion: conv, signedUp: g.firstSteps.signedUp),
+          ] else if (_sub == 'retention') ...[
+            _AcquisitionCard(
+              byPlatform: g.byPlatform ?? const [],
+              bySource: g.bySource ?? const [],
+            ),
+            _ComingBackCard(cohorts: g.comingBack),
+          ] else ...[
+            _MoneyCard(money: g.money),
+            _RevenueCard(revenue: g.money.revenue),
+          ],
         ],
       ),
     );
@@ -1103,63 +1135,6 @@ class _RevenueCard extends StatelessWidget {
   }
 }
 
-class _FailuresCard extends StatelessWidget {
-  const _FailuresCard({required this.failures});
-  final List<AdminGrowthFailure> failures;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final locale = l10n.localeName;
-    final muted = context.textTheme.bodySmall?.copyWith(
-      color: context.colorScheme.onSurfaceVariant,
-    );
-    return _Card(
-      key: const Key('growthFailures'),
-      title: l10n.adminGrowthFailures,
-      child: failures.isEmpty
-          ? Text(l10n.adminGrowthNoFailures)
-          : Column(
-              children: [
-                for (final (i, f) in failures.indexed) ...[
-                  if (i > 0) const Divider(height: AppSpace.md),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              f.code,
-                              style: context.textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            if (f.message != null && f.message!.isNotEmpty)
-                              Text(
-                                f.message!,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: muted,
-                              ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: AppSpace.sm),
-                      AdminStatusPill(
-                        f.runs.humanizedCount(locale),
-                        tone: AdminTone.negative,
-                      ),
-                    ],
-                  ),
-                ],
-              ],
-            ),
-    );
-  }
-}
-
 class _AcquisitionCard extends StatelessWidget {
   const _AcquisitionCard({required this.byPlatform, required this.bySource});
   final List<AdminGrowthPlatform> byPlatform;
@@ -1230,45 +1205,6 @@ class _AcquisitionCard extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-class _SpeedCard extends StatelessWidget {
-  const _SpeedCard({required this.growth});
-  final AdminGrowth growth;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final days = growth.byDay;
-    final any = days.any((d) => d.ttftP50Ms != null);
-    String seconds(double ms) => l10n.adminGrowthSeconds(
-      NumberFormat('0.0', l10n.localeName).format(ms / 1000),
-    );
-    return _Card(
-      key: const Key('growthSpeed'),
-      title: l10n.adminGrowthReplySpeed,
-      help: l10n.adminGrowthReplySpeedHelp,
-      child: !any
-          ? Text(l10n.adminGrowthNoData)
-          : _DailyChart(
-              lines: true,
-              format: seconds,
-              dates: [for (final d in days) d.date],
-              series: [
-                (
-                  label: l10n.adminGrowthTypical,
-                  color: adminToneColor(context, AdminTone.positive),
-                  values: [for (final d in days) (d.ttftP50Ms ?? 0).toDouble()],
-                ),
-                (
-                  label: l10n.adminGrowthSlowest,
-                  color: adminToneColor(context, AdminTone.warning),
-                  values: [for (final d in days) (d.ttftP90Ms ?? 0).toDouble()],
-                ),
-              ],
-            ),
     );
   }
 }

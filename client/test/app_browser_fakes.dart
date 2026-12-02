@@ -29,6 +29,9 @@ class FakeAppBrowserChannel implements AppBrowserChannel {
   AppBrowserNativeEvents? handler;
   AppBrowserPage page = const AppBrowserPage(url: 'about:blank');
   bool autoFinish = true;
+
+  /// With [autoFinish] off: what happens when a page is asked for (a test starting it by hand).
+  void Function(String url)? onLoad;
   String? picture = pixelPng;
 
   /// Every call, as "method arg".
@@ -52,7 +55,10 @@ class FakeAppBrowserChannel implements AppBrowserChannel {
   @override
   Future<void> load(String url) async {
     calls.add('load $url');
-    if (!autoFinish) return;
+    if (!autoFinish) {
+      onLoad?.call(url);
+      return;
+    }
     scheduleMicrotask(() async {
       final h = handler;
       if (h == null) return;
@@ -309,6 +315,9 @@ const fastTimings = AppBrowserTimings(
   ask: Duration(milliseconds: 300),
   takeOver: Duration(milliseconds: 300),
   settle: Duration(milliseconds: 300),
+  settleQuiet: Duration(milliseconds: 30),
+  settlePoll: Duration(milliseconds: 10),
+  navWatch: Duration(milliseconds: 20),
   dialog: Duration(milliseconds: 100),
   // No wait for the bot's cursor to land: the tests that are about it set their own.
   cursorBeat: Duration.zero,
@@ -326,6 +335,8 @@ List<dynamic> appBrowserOverrides({
   // The app's own web area (Linux draws it in Flutter: the overlay host and its picture).
   bool realWebArea = false,
   bool glowMotion = false,
+  // Whether the page is on screen for the bot's cursor to be seen.
+  bool Function()? shown,
 }) => [
   appBrowserBuildProvider.overrideWithValue(on),
   appBrowserChannelProvider.overrideWithValue(channel),
@@ -336,6 +347,7 @@ List<dynamic> appBrowserOverrides({
   appBrowserFocusProvider.overrideWithValue(focus ?? () => null),
   appBrowserOpenedProvider.overrideWithValue(opened ?? (_) => false),
   appBrowserTimingsProvider.overrideWithValue(timings),
+  appBrowserShownProvider.overrideWithValue(shown ?? () => true),
   appBrowserClientIdProvider.overrideWith((ref) async => 'client-1'),
   appBrowserTokenStoreProvider.overrideWithValue(
     tokens ?? MemoryAppBrowserTokenStore(),
@@ -360,6 +372,7 @@ AppBrowserCall browserCall(
   String bot = 'Ada',
   AppSitePolicy policy = const AppSitePolicy(allowedSites: ['shop.example']),
   String? expect,
+  String? expectFull,
 }) => AppBrowserCall(
   action: action,
   args: args,
@@ -371,4 +384,5 @@ AppBrowserCall browserCall(
   ),
   policy: policy,
   expect: expect,
+  expectFull: expectFull,
 );

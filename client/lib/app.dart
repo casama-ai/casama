@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:casama_sdk/casama_sdk.dart' show BotStatusEnum;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,7 +26,10 @@ import 'features/billing/billing_screen.dart';
 import 'features/billing/out_of_credits.dart';
 
 import 'core/mobile_extras.dart';
+import 'core/link_browser.dart';
 import 'core/mac_bridge.dart';
+import 'features/app_browser/app_browser_settings.dart'
+    show openDesktopWebLinkInApp;
 import 'core/open_links.dart';
 import 'core/push.dart';
 import 'core/updater.dart';
@@ -129,8 +133,12 @@ class CasamaApp extends ConsumerWidget {
     // record after sign-in and RevenueCat's source fields. Casama Cloud only.
     keep(adsAttributionSyncProvider);
     // Signing out (or a session ending) wipes the offline cache on this device (D-112).
+    ref.listen(backendProvider, (prev, next) {
+      if (!identical(prev, next)) AdminSecurity.lockSession();
+    });
     ref.listen(signedInProvider, (prev, next) {
       if (prev?.value == true && next.value == false) {
+        AdminSecurity.lockSession();
         unawaited(cacheClear(ref.read(localCacheProvider)));
         unawaited(MediaCache.clear());
         // Signed out (or the session ended): say so, then start a new anonymous identity.
@@ -161,6 +169,16 @@ class CasamaApp extends ConsumerWidget {
     });
     final appearance = ref.watch(appearanceProvider);
     final router = ref.watch(routerProvider);
+    // Desktop web links opened in-app route into the right-hand Browser pane (wide windows) or
+    // Focus Mode (narrow windows / non-chat screens), falling back to external if a bot is active.
+    LinkBrowserInApp.desktopOpenHandler = (uri, {required trigger}) =>
+        openDesktopWebLinkInApp(
+          router.routerDelegate.navigatorKey.currentContext,
+          ref,
+          uri,
+          location: router.routerDelegate.currentConfiguration.uri.path,
+          trigger: trigger,
+        );
     // Owner actions outside the console (an admin bot approval, a sign-in code) confirm with a
     // fresh sign-in over whatever screen is open; the server asks for it.
     AdminSecurity.confirmAnywhere = () async {
@@ -196,7 +214,9 @@ class CasamaApp extends ConsumerWidget {
       // stays still while they change and never blacks out or reloads between them.
       // What the window is on a folding phone (D-411): its fold and its side strip, for everything.
       // No endless animation while a desktop window is in the background (D-615).
-      builder: (context, child) => BackgroundTickers(child: FoldScope(
+      builder: (context, child) => BackgroundTickers(
+        isActive: () => ref.read(botsProvider).value?.any((b) => b.status == BotStatusEnum.working) ?? false,
+        child: FoldScope(
         child: Effects(
         fewer: appearance.fewerEffects,
         child: Wallpaper(
@@ -206,7 +226,8 @@ class CasamaApp extends ConsumerWidget {
           context,
           // The app lock (D-375) covers everything under it: the lock screen, the setup a
           // workspace requires, and a cover while the app isn't in front.
-          AppLockGate(
+          AdminSessionLifecycle(
+          child: AppLockGate(
           child: _DismissKeyboard(
             // A bar while the server doesn't answer, once the app is open (D-296).
             child: ServerReachabilityBar(
@@ -230,6 +251,7 @@ class CasamaApp extends ConsumerWidget {
             ),
             ),
             ),
+          ),
           ),
           ),
         ),

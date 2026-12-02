@@ -50,6 +50,16 @@ class AdminJsonSettingTile extends StatelessWidget {
         l10n.adminCallLimits,
         l10n.adminCallLimitsHelp,
       ),
+      AdminJsonSettingKind.computerSleep => (
+        LucideIcons.moon,
+        'Computer sleep timers',
+        'Idle sleep, keep-awake heartbeats, live pool TTL, and per-platform/build overrides',
+      ),
+      AdminJsonSettingKind.clientTuning => (
+        LucideIcons.slidersHorizontal,
+        'Client limits & growth prompts',
+        'Upload caps, group caps, refresh gaps, and review/invite/star prompt cadences',
+      ),
     };
     return GroupedTile(
       key: Key('adminJson-${kind.name}'),
@@ -102,11 +112,17 @@ class _JsonSettingSheetState extends ConsumerState<_JsonSettingSheet> {
     AdminJsonSettingKind.priceTables => 'price_tables',
     AdminJsonSettingKind.browserGuard => 'browser_guard',
     AdminJsonSettingKind.callLimits => 'call_limits',
+    AdminJsonSettingKind.computerSleep => 'computer_sleep',
+    AdminJsonSettingKind.clientTuning => 'client_tuning',
   };
 
   @override
   void initState() {
     super.initState();
+    if (widget.kind == AdminJsonSettingKind.computerSleep ||
+        widget.kind == AdminJsonSettingKind.clientTuning) {
+      _mode = AdminSettingMode.json;
+    }
     trackAdminSettingOpened(_analyticsName, _mode);
     _load();
   }
@@ -141,6 +157,8 @@ class _JsonSettingSheetState extends ConsumerState<_JsonSettingSheet> {
   int _overrideCount() {
     switch (widget.kind) {
       case AdminJsonSettingKind.callLimits:
+      case AdminJsonSettingKind.computerSleep:
+      case AdminJsonSettingKind.clientTuning:
         return _data.length;
       case AdminJsonSettingKind.browserGuard:
         var n = 0;
@@ -287,6 +305,20 @@ class _JsonSettingSheetState extends ConsumerState<_JsonSettingSheet> {
       enabled: _loaded,
       onChanged: (v) => setState(() => _data = v),
     ),
+    AdminJsonSettingKind.computerSleep || AdminJsonSettingKind.clientTuning =>
+      AdminJsonEditor(
+        fieldKey: Key('adminJsonField-${widget.kind.name}'),
+        controller: _json,
+        enabled: _loaded,
+        error: _error,
+        minLines: 10,
+        maxLines: 20,
+        onValidChanged: (valid) => setState(() {
+          _jsonValid = valid;
+          _formValid = valid;
+          _error = null;
+        }),
+      ),
   };
 
   @override

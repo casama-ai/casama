@@ -4558,6 +4558,26 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get redeemCodeAppsTitle => 'Get the Casama apps';
+
+  @override
+  String redeemCodeAppsBody(String plan) {
+    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+  }
+
+  @override
+  String get redeemCodeDownloadApps => 'Download the apps';
+
+  @override
+  String get redeemCodeStartWeb => 'Start on the web';
+
+  @override
+  String get redeemCodeStartNow => 'Start chatting';
+
+  @override
+  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+
+  @override
   String get redeemCodeOpenBilling => 'Mở Thanh toán';
 
   @override
@@ -7355,6 +7375,76 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String adminCapacityShellPrograms(String list) {
     return 'Top shell programs: $list';
+  }
+
+  @override
+  String get adminSpeedTitle => 'Chat speed';
+
+  @override
+  String adminSpeedFirstToken(String p50, String p90) {
+    return 'First token: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedLastHour(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last hour, $count calls',
+      one: 'Last hour, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedModel(String p50, String p90) {
+    return 'Model step: $p50 p50 / $p90 p90';
+  }
+
+  @override
+  String adminSpeedCache(int percent) {
+    return 'Prompt cache: $percent% of prompt tokens';
+  }
+
+  @override
+  String adminSpeedDay(String p50, String p90, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '24 hours: first token $p50 p50 / $p90 p90, $count calls',
+      one: '24 hours: first token $p50 p50 / $p90 p90, 1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminSpeedSlowAt(String limit) {
+    return 'Slow above $limit';
+  }
+
+  @override
+  String get adminSpeedNoCalls =>
+      'No chat calls on the server\'s model key in the last hour.';
+
+  @override
+  String get adminSpeedHosts => 'Hosts';
+
+  @override
+  String adminSpeedHost(String hour, int hourCalls, String day, int dayCalls) {
+    return '$hour last hour ($hourCalls) · $day 24 hours ($dayCalls)';
+  }
+
+  @override
+  String get adminSpeedSkipped => 'Skipped as slow';
+
+  @override
+  String adminSpeedSkip(String provider, String p50, int count, String until) {
+    return '$provider: $p50 p50 over $count calls, back at $until';
+  }
+
+  @override
+  String adminSpeedSkipDay(String provider, String p50, int count) {
+    return '$provider: $p50 p50 over $count calls, out until midnight UTC (third time today)';
   }
 
   @override
@@ -12107,6 +12197,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get replyUsageTime => 'Thời gian';
+
+  @override
+  String get replyUsageSpeed => 'Tốc độ';
+
+  @override
+  String replyUsageTps(String rate) {
+    return '$rate tok/giây';
+  }
 
   @override
   String get replyUsageTokensLabel => 'Token';
@@ -30265,6 +30363,77 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notifBrowserCarryOn => 'Mở Casama để tiếp tục.';
 
   @override
+  String adminProviderTitle(String name) {
+    return 'Máy tính $name';
+  }
+
+  @override
+  String adminProviderPlan(String tier, int running) {
+    return 'Gói $tier · $running đang chạy';
+  }
+
+  @override
+  String adminProviderStartsHour(int used, int max) {
+    return 'Lượt khởi động giờ này: $used / $max';
+  }
+
+  @override
+  String adminProviderStartsDay(int used, int max) {
+    return 'Lượt khởi động hôm nay: $used / $max';
+  }
+
+  @override
+  String adminProviderMachines(int used, int max) {
+    return 'Máy: $used / $max';
+  }
+
+  @override
+  String adminProviderCredit(String credit, String cost) {
+    return 'Tín dụng còn lại: $credit · đã chi $cost kỳ này';
+  }
+
+  @override
+  String get adminProviderExtraStarts =>
+      'Lượt khởi động thêm được tính phí, không bị từ chối';
+
+  @override
+  String adminProviderRefusals(int day, int week) {
+    return 'Lượt khởi động bị từ chối: hôm nay $day, tuần này $week';
+  }
+
+  @override
+  String adminProviderRefusalRow(String reason, String result, int count) {
+    return '$reason: $count ($result)';
+  }
+
+  @override
+  String adminProviderStartTimes(
+    String provider,
+    String typical,
+    String slow,
+    int count,
+  ) {
+    return 'Khởi động trên $provider: thường $typical, chậm $slow ($count)';
+  }
+
+  @override
+  String adminProviderAlarm(String name, int level) {
+    return '$name đạt $level% giới hạn';
+  }
+
+  @override
+  String adminProviderAlarmFull(String name) {
+    return '$name đang từ chối khởi động máy tính';
+  }
+
+  @override
+  String get adminProviderNoData =>
+      'Chưa có dữ liệu. Mẫu đầu tiên đến trong 5 phút sau khi một máy tính khởi động ở đó.';
+
+  @override
+  String get adminProviderSnoozeTwoHours => 'Tạm tắt 2 giờ';
+
+  @override
   String get watchTurnOn => 'Bật';
 
   @override
@@ -31257,4 +31426,372 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get liveStatusInteractive => 'Interactive';
+
+  @override
+  String get appBrowserRequestMobileSite =>
+      'Yêu cầu trang web dành cho di động';
+
+  @override
+  String get appBrowserRequestDesktopSite =>
+      'Yêu cầu trang web dành cho máy tính';
+
+  @override
+  String appBrowserRememberedFor(String host) {
+    return 'Đã ghi nhớ cho $host';
+  }
+
+  @override
+  String get appBrowserPageZoom => 'Thu phóng trang';
+
+  @override
+  String get appBrowserFindInPageItem => 'Tìm trong trang';
+
+  @override
+  String get appBrowserFindInPage => 'Tìm trong trang';
+
+  @override
+  String get appBrowserCopyLink => 'Sao chép liên kết';
+
+  @override
+  String get appBrowserLinkCopied => 'Đã sao chép liên kết';
+
+  @override
+  String get appBrowserSharePage => 'Chia sẻ trang';
+
+  @override
+  String get appBrowserOpenInSystemBrowser => 'Mở trong trình duyệt hệ thống';
+
+  @override
+  String appBrowserClearDataFor(String host) {
+    return 'Xóa dữ liệu của $host…';
+  }
+
+  @override
+  String appBrowserClearDataForTitle(String host) {
+    return 'Xóa dữ liệu của $host';
+  }
+
+  @override
+  String get appBrowserSettingsItem => 'Cài đặt trình duyệt';
+
+  @override
+  String get appBrowserClearBrowserData => 'Xóa dữ liệu trình duyệt';
+
+  @override
+  String get appBrowserClearCache => 'Xóa bộ nhớ đệm';
+
+  @override
+  String get appBrowserClearCacheHelp =>
+      'Sửa các trang cũ mà vẫn giữ đăng nhập';
+
+  @override
+  String get appBrowserClearCookies => 'Xóa cookie và đăng nhập';
+
+  @override
+  String get appBrowserClearCookiesHelp => 'Đăng xuất bạn khỏi các trang web';
+
+  @override
+  String get appBrowserClearStorage => 'Xóa bộ nhớ của trang web';
+
+  @override
+  String get appBrowserClearStorageHelp =>
+      'Bộ nhớ cục bộ, IndexedDB và service worker';
+
+  @override
+  String get appBrowserClearEverything => 'Xóa tất cả';
+
+  @override
+  String appBrowserClearEverythingHelp(String site) {
+    return 'Bộ nhớ đệm, cookie và bộ nhớ của $site';
+  }
+
+  @override
+  String get appBrowserOptions => 'Tùy chọn trình duyệt';
+
+  @override
+  String appBrowserExternalBlocked(String scheme) {
+    return 'Đã chặn mở ứng dụng bên ngoài ($scheme://)';
+  }
+
+  @override
+  String get appBrowserOpenAnyway => 'Mở';
+
+  @override
+  String get appBrowserUserAgent => 'User-Agent';
+
+  @override
+  String get appBrowserCustomUserAgent => 'User-Agent tùy chỉnh';
+
+  @override
+  String get appBrowserDefaultZoom => 'Thu phóng trang mặc định';
+
+  @override
+  String get appBrowserPageAppearance => 'Giao diện trang';
+
+  @override
+  String get appBrowserFollowCasama => 'Theo Casama';
+
+  @override
+  String get appBrowserMediaAutoplay => 'Tự động phát phương tiện';
+
+  @override
+  String get appBrowserAutoplayRequireTap => 'Yêu cầu chạm';
+
+  @override
+  String get appBrowserAutoplayAllowMuted => 'Cho phép khi tắt tiếng';
+
+  @override
+  String get appBrowserDisplayIdentity => 'Hiển thị và nhận dạng';
+
+  @override
+  String get appBrowserDefaultSitesHelp =>
+      'Mặc định cho mọi trang web (cũng có thể đổi theo từng trang trong menu trình duyệt)';
+
+  @override
+  String get appBrowserPrivacyContent => 'Quyền riêng tư và nội dung';
+
+  @override
+  String get appBrowserBlockExternal => 'Chặn liên kết đến ứng dụng bên ngoài';
+
+  @override
+  String get appBrowserBlockExternalHelp =>
+      'Ngăn các trang web chuyển bạn ra khỏi Casama sang ứng dụng khác';
+
+  @override
+  String get appBrowserBlockPopups => 'Chặn cửa sổ bật lên';
+
+  @override
+  String get appBrowserPopupsBlocked => 'Cửa sổ bật lên bị chặn';
+
+  @override
+  String get appBrowserPopupsSameTab => 'Cửa sổ bật lên mở trong cùng tab';
+
+  @override
+  String get appBrowserJavaScript => 'JavaScript';
+
+  @override
+  String get appBrowserJavaScriptHelp =>
+      'Cần thiết để bot đọc và tương tác với các trang';
+
+  @override
+  String get appBrowserBlockThirdPartyCookies => 'Chặn cookie của bên thứ ba';
+
+  @override
+  String get appBrowserBlockThirdPartyCookiesHelp =>
+      'Hạn chế theo dõi giữa các trang web';
+
+  @override
+  String get appBrowserSiteOverrides => 'Cài đặt riêng theo trang';
+
+  @override
+  String get appBrowserResetOverride => 'Đặt lại cài đặt riêng';
+
+  @override
+  String get sessionExpiredMessage =>
+      'Phiên của bạn đã hết hạn hoặc cần đăng nhập lại.';
+
+  @override
+  String get outOfCreditsUnavailableTitle => 'Không có tín dụng miễn phí';
+
+  @override
+  String get outOfCreditsUnavailableBody =>
+      'Bạn có thể thêm khóa mô hình của riêng mình, nâng cấp hoặc liên hệ hỗ trợ.';
+
+  @override
+  String get liveClearBrowserData => 'Xóa dữ liệu trình duyệt…';
+
+  @override
+  String get liveGoToUrl => 'Đi tới URL';
+
+  @override
+  String get liveGoToUrlHelp => 'Mở địa chỉ trong trình duyệt của máy tính.';
+
+  @override
+  String get routineTriggerListening => 'Đang lắng nghe';
+
+  @override
+  String get routineTriggerSettingUp => 'Đang thiết lập…';
+
+  @override
+  String get routineTriggerRemoving => 'Đang gỡ';
+
+  @override
+  String get routineConditionLabel => 'Chỉ khi… (không bắt buộc)';
+
+  @override
+  String get routineConditionHintVip =>
+      'vd: lỗi khẩn cấp của khách hàng hoặc người gửi VIP';
+
+  @override
+  String get routineConditionHintInvoice =>
+      'vd: lỗi khẩn cấp của khách hàng hoặc hóa đơn trên 500 \$';
+
+  @override
+  String get routineCooldown => 'Thời gian chờ';
+
+  @override
+  String get routineTestTesting => 'Đang kiểm tra…';
+
+  @override
+  String get routineTestTrigger => 'Kiểm tra trình kích hoạt';
+
+  @override
+  String get routineTestMatched => 'Sự kiện thử khớp — thói quen này sẽ chạy.';
+
+  @override
+  String routineTestSkipped(String reason) {
+    return 'Đã bỏ qua sự kiện thử ($reason).';
+  }
+
+  @override
+  String get routineRevealSecret => 'Hiện khóa bí mật';
+
+  @override
+  String get routineSecretCopiedOnce =>
+      'Đã sao chép khóa bí mật ký vào bảng nhớ tạm (chỉ hiển thị một lần).';
+
+  @override
+  String get routineRotateSecret => 'Đổi khóa bí mật';
+
+  @override
+  String get routineSecretRotated =>
+      'Đã sao chép khóa bí mật ký mới vào bảng nhớ tạm.';
+
+  @override
+  String get routineRecentEvents => 'Sự kiện gần đây';
+
+  @override
+  String get routineNoEvents => 'Chưa nhận được sự kiện nào.';
+
+  @override
+  String get routineNudgeEvent =>
+      'Phản ứng tức thì mà không chạy trống — chuyển sang trình kích hoạt theo sự kiện?';
+
+  @override
+  String get routineNudgeUse => 'Dùng sự kiện';
+
+  @override
+  String get routineNoAppTriggers =>
+      'Kết nối một ứng dụng (Gmail, GitHub, Slack, Typeform, HubSpot…) trong Ứng dụng để kích hoạt thói quen theo sự kiện ứng dụng theo thời gian thực.';
+
+  @override
+  String get routineAppEvent => 'Sự kiện ứng dụng';
+
+  @override
+  String get routineDeviceEvent => 'Sự kiện thiết bị';
+
+  @override
+  String get routineTargetPlace => 'Tên địa điểm (vd: Nhà, Cơ quan)';
+
+  @override
+  String get routineTargetApp => 'Tên ứng dụng';
+
+  @override
+  String get routineTargetFolder => 'Tên thư mục (vd: Tải xuống)';
+
+  @override
+  String get routineTargetSite => 'Máy chủ trang web (vd: github.com)';
+
+  @override
+  String get routineTargetGeneric => 'Mục tiêu';
+
+  @override
+  String get routineFilePattern => 'Mẫu tệp (không bắt buộc, vd: *.pdf)';
+
+  @override
+  String get routineWebhookFormat => 'Định dạng webhook';
+
+  @override
+  String get routineWebhookStandard => 'Standard Webhooks (khuyến nghị)';
+
+  @override
+  String get routineWebhookBearer => 'Mã Bearer';
+
+  @override
+  String get sandboxByoTitle => 'Dùng nhà cung cấp sandbox của riêng bạn';
+
+  @override
+  String get sandboxByoHelp =>
+      'Chọn nơi chạy các máy tính mới của bot. Máy tính dùng khóa API của riêng bạn được nhà cung cấp đó tính phí trực tiếp và tốn 0 \$ giờ máy tính của Casama.';
+
+  @override
+  String get sandboxByoDisabled =>
+      'Quản trị viên máy chủ này hiện đã tắt nhà cung cấp sandbox riêng.';
+
+  @override
+  String get sandboxRunOn => 'Máy tính mới chạy trên';
+
+  @override
+  String sandboxDefaultProvider(String provider) {
+    return 'Mặc định ($provider)';
+  }
+
+  @override
+  String get sandboxHideManualKey => 'Ẩn các trường khóa API thủ công';
+
+  @override
+  String sandboxConnectWithKey(String provider) {
+    return 'Hoặc kết nối bằng khóa API $provider';
+  }
+
+  @override
+  String get sandboxTestConnection => 'Kiểm tra kết nối';
+
+  @override
+  String get sandboxSavedKeep => 'Đã lưu — để trống để giữ nguyên';
+
+  @override
+  String get sandboxAdminTitle => 'Nhà cung cấp sandbox (Máy tính)';
+
+  @override
+  String get sandboxAdminAllowOwn =>
+      'Cho phép không gian làm việc dùng khóa API sandbox riêng';
+
+  @override
+  String get sandboxAdminDefaultProvider =>
+      'Nhà cung cấp mặc định cho máy tính mới';
+
+  @override
+  String get sandboxAdminDefaultDocker => 'Mặc định (Docker / .env)';
+
+  @override
+  String get sandboxAdminSave => 'Lưu cài đặt sandbox';
+
+  @override
+  String sandboxSignInWith(String provider) {
+    return 'Đăng nhập bằng $provider';
+  }
+
+  @override
+  String sandboxReauthHelp(String provider) {
+    return 'Kết nối $provider của bạn đã hết hạn hoặc bị ngắt. Hãy đăng nhập lại bằng $provider để tiếp tục chạy máy tính.';
+  }
+
+  @override
+  String sandboxConnectedHelp(String provider) {
+    return 'Casama tự động làm mới quyền truy cập $provider của bạn. Không cần sao chép hay đổi khóa API.';
+  }
+
+  @override
+  String sandboxConnectHelp(String provider) {
+    return 'Kết nối tài khoản $provider chỉ với một cú nhấp mà không cần sao chép khóa API. Bạn chọn quyền cấp cho Casama.';
+  }
+
+  @override
+  String sandboxMissingScopes(String scopes) {
+    return 'Thiếu quyền: $scopes. Hãy kết nối lại và giữ chúng được chọn để Casama có thể bật và tắt máy tính.';
+  }
+
+  @override
+  String sandboxWaitingSignIn(String provider) {
+    return 'Đang chờ đăng nhập $provider trong trình duyệt…';
+  }
+
+  @override
+  String sandboxReconnectWith(String provider) {
+    return 'Kết nối lại với $provider';
+  }
+
+  @override
+  String get openLinkInCasama => 'Open in Casama';
 }

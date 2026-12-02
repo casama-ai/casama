@@ -142,8 +142,8 @@ void main() {
   }
 
   /// A carrier without the app's listeners, for driving it step by step.
-  GlanceSync carrier(ProviderContainer c, {Duration gap = glanceGap, DateTime Function()? now}) {
-    final p = Provider<GlanceSync>((ref) => GlanceSync(ref, surface, gap: gap, now: now));
+  GlanceSync carrier(ProviderContainer c, {Duration? gap, DateTime Function()? now}) {
+    final p = Provider<GlanceSync>((ref) => GlanceSync(ref, surface, gap: gap ?? glanceGap, now: now));
     final sync = c.read(p);
     addTearDown(sync.dispose);
     return sync;

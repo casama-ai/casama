@@ -114,13 +114,23 @@ void main() {
       expect(find.byKey(const Key('appBrowserFrozen')), findsNothing);
       expect(find.byKey(const Key('fakeWebArea')), findsOneWidget);
 
-      // Take Over and Hand Back from the panel's header.
+      // Take Over and Hand Back from the panel's dock without shifting the web area.
+      expect(find.byKey(const Key('appBrowserPanelNavBar')), findsOneWidget);
+      final webRectWorking = tester.getRect(find.byKey(const Key('fakeWebArea')));
       await tester.tap(find.byKey(const Key('appBrowserTakeOver')));
       await tester.pump();
       expect(find.byKey(const Key('appBrowserPausedBanner')), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(const Key('fakeWebArea'))),
+        webRectWorking,
+      );
       await tester.tap(find.byKey(const Key('appBrowserHandBack')));
       await tester.pump();
       expect(find.byKey(const Key('appBrowserTakeOver')), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(const Key('fakeWebArea'))),
+        webRectWorking,
+      );
 
       // Stop ends the run: back to the computer.
       await tester.tap(find.byKey(const Key('appBrowserStop')));

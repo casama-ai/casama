@@ -187,7 +187,7 @@ class PluginPermissionsPlatform implements PermissionsPlatform {
     if (!asked) return PermissionState.notAsked;
     final now = DateTime.now();
     final steps = await health.getTotalStepsInInterval(now.subtract(const Duration(days: 14)), now);
-    return (steps ?? 0) > 0 ? PermissionState.granted : PermissionState.denied;
+    return steps > 0 ? PermissionState.granted : PermissionState.denied;
   }
 
   @override

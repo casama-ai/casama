@@ -508,7 +508,12 @@ class AdminListToolbar extends StatelessWidget {
             return Row(
               children: [
                 if (search != null) Expanded(child: search!),
-                if (filters != null) ...[const SizedBox(width: AppSpace.sm), Flexible(flex: 0, child: filters!)],
+                // Beside a search box the chips keep their width and the box takes the rest; on
+                // their own they get the whole row and wrap onto a second line when they don't fit.
+                if (filters != null) ...[
+                  if (search != null) const SizedBox(width: AppSpace.sm),
+                  Flexible(flex: search != null ? 0 : 1, child: filters!),
+                ],
                 if (sort != null) ...[const SizedBox(width: AppSpace.xs), sort!],
               ],
             );

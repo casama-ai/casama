@@ -6,27 +6,25 @@ import '../../core/widgets.dart';
 /// The console's groups, in the order the side list shows them.
 enum AdminGroup { home, money, people, system }
 
-/// Every section of the admin console (docs/ADMIN-CONSOLE-REDESIGN-PLAN.md §3). Only the open one is
+/// Every section of the admin console (docs/ADMIN-CONSOLE-V2-PLAN.md). Only the open one is
 /// built: no swiping through neighbours, so nothing is built or fetched on the way past.
 enum AdminSection {
   overview('overview', AdminGroup.home, LucideIcons.layoutDashboard),
   growth('growth', AdminGroup.home, LucideIcons.trendingUp),
+  health('health', AdminGroup.home, LucideIcons.heartPulse),
   costs('costs', AdminGroup.money, LucideIcons.chartColumn),
   pricing('pricing', AdminGroup.money, LucideIcons.tag),
   vendors('vendors', AdminGroup.money, LucideIcons.gauge),
-  resets('resets', AdminGroup.money, LucideIcons.rotateCcw),
+  promotions('promotions', AdminGroup.money, LucideIcons.percent),
   partners('partners', AdminGroup.money, LucideIcons.handshake),
-  freePlans('free-plans', AdminGroup.money, LucideIcons.gift),
-  discounts('discounts', AdminGroup.money, LucideIcons.percent),
   selfhost('selfhost', AdminGroup.money, LucideIcons.keyRound),
   users('users', AdminGroup.people, LucideIcons.user),
   workspaces('workspaces', AdminGroup.people, LucideIcons.boxes),
   waitlist('waitlist', AdminGroup.people, LucideIcons.listOrdered),
   support('support', AdminGroup.people, LucideIcons.lifeBuoy),
-  reports('reports', AdminGroup.people, LucideIcons.flag),
+  trustSafety('trust-safety', AdminGroup.people, LucideIcons.shieldAlert),
   testimonials('testimonials', AdminGroup.people, LucideIcons.quote),
-  abuse('abuse', AdminGroup.people, LucideIcons.shieldAlert),
-  services('services', AdminGroup.system, LucideIcons.server),
+  services('services', AdminGroup.system, LucideIcons.slidersHorizontal),
   domains('domains', AdminGroup.system, LucideIcons.globe),
   mail('mail', AdminGroup.system, LucideIcons.mail),
   security('security', AdminGroup.system, LucideIcons.lockKeyhole);
@@ -38,34 +36,51 @@ enum AdminSection {
   final AdminGroup group;
   final IconData icon;
 
-  static AdminSection? fromId(String? id) {
+  /// Resolves a `?tab=` query parameter, including legacy section IDs (`reports`, `abuse`,
+  /// `discounts`, `free-plans`, `resets`), into `(section, subTab)`.
+  static (AdminSection, String?)? resolve(String? id) {
+    if (id == null || id.isEmpty) return null;
+    switch (id) {
+      case 'reports':
+        return (AdminSection.trustSafety, 'reports');
+      case 'abuse':
+        return (AdminSection.trustSafety, 'abuse');
+      case 'discounts':
+        return (AdminSection.promotions, 'discounts');
+      case 'free-plans':
+        return (AdminSection.promotions, 'free-plans');
+      case 'resets':
+        return (AdminSection.promotions, 'resets');
+      case 'failures':
+        return (AdminSection.health, 'failures');
+    }
     for (final s in values) {
-      if (s.id == id) return s;
+      if (s.id == id) return (s, null);
     }
     return null;
   }
+
+  static AdminSection? fromId(String? id) => resolve(id)?.$1;
 
   String label(BuildContext context) {
     final l10n = context.l10n;
     return switch (this) {
       overview => l10n.adminOverview,
       growth => l10n.adminGrowth,
+      health => 'Health & Speed',
       costs => l10n.adminCosts,
       pricing => l10n.adminPricing,
       vendors => l10n.adminVendors,
-      resets => l10n.adminResets,
+      promotions => 'Promotions',
       partners => l10n.adminPartners,
-      freePlans => l10n.adminFreePlans,
-      discounts => 'Discount Codes',
       selfhost => l10n.adminSelfhost,
       users => l10n.adminUsers,
       workspaces => l10n.adminWorkspaces,
       waitlist => l10n.adminWaitlist,
       support => l10n.adminSupport,
-      reports => l10n.adminReports,
+      trustSafety => 'Trust & Safety',
       testimonials => l10n.adminTestimonials,
-      abuse => l10n.adminAbuse,
-      services => l10n.adminServices,
+      services => 'Configuration',
       domains => l10n.adminDomains,
       mail => l10n.adminMail,
       security => l10n.adminSecurity,
@@ -78,22 +93,20 @@ enum AdminSection {
     return switch (this) {
       overview => l10n.adminAboutOverview,
       growth => l10n.adminAboutGrowth,
+      health => 'Service health, server and provider capacity, reply speed, and recent failed runs.',
       costs => l10n.adminAboutCosts,
       pricing => l10n.adminAboutPricing,
       vendors => l10n.adminAboutVendors,
-      resets => l10n.adminAboutResets,
+      promotions => 'Discount codes, free plans, and limit reset campaigns.',
       partners => l10n.adminAboutPartners,
-      freePlans => l10n.adminAboutFreePlans,
-      discounts => 'Dodo discount codes for web checkout: launch promos, channel codes, and limits.',
       selfhost => l10n.adminAboutSelfhost,
       users => l10n.adminAboutUsers,
       workspaces => l10n.adminAboutWorkspaces,
       waitlist => l10n.adminAboutWaitlist,
       support => l10n.adminAboutSupport,
-      reports => l10n.adminAboutReports,
+      trustSafety => 'Content reports, held links, abuse signals, clusters, and anti-abuse rules.',
       testimonials => l10n.adminAboutTestimonials,
-      abuse => l10n.adminAboutAbuse,
-      services => l10n.adminAboutServices,
+      services => 'Models, connections, sandbox provider, remote app settings, and advanced tables.',
       domains => l10n.adminAboutDomains,
       mail => l10n.adminAboutMail,
       security => l10n.adminAboutSecurity,
@@ -108,24 +121,48 @@ String adminGroupLabel(BuildContext context, AdminGroup group) => switch (group)
   AdminGroup.system => context.l10n.adminGroupSystem,
 };
 
-/// Moves between sections from inside one (a vendor's "See spend", the overview's attention rows).
-/// It replaces the old tab controller.
+/// Moves between sections and opens unified User / Workspace detail views from anywhere inside the
+/// console without leaving `/settings/admin` (preserving the D-507 lock).
 class AdminNav extends InheritedWidget {
-  const AdminNav({super.key, required this.current, required this.onOpen, this.target, required super.child});
+  const AdminNav({
+    super.key,
+    required this.current,
+    required this.onOpen,
+    this.onOpenUser,
+    this.onOpenWorkspace,
+    this.target,
+    required super.child,
+  });
 
   final AdminSection? current;
-  final ValueChanged<AdminSection> onOpen;
+  final void Function(AdminSection section, {String? subTab}) onOpen;
+  final void Function(String userId, {String source})? onOpenUser;
+  final void Function(String orgId, {String source})? onOpenWorkspace;
 
   /// The setting a search result asked for (an `AdminAnchor` id); the anchor clears it once shown.
   final ValueNotifier<String?>? target;
 
   static AdminNav? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AdminNav>();
 
-  /// Opens [section]; does nothing outside the console (a card shown elsewhere in a test).
-  static void open(BuildContext context, AdminSection section) => maybeOf(context)?.onOpen(section);
+  /// Opens [section] (with an optional [subTab]); does nothing outside the console.
+  static void open(BuildContext context, AdminSection section, {String? subTab}) =>
+      maybeOf(context)?.onOpen(section, subTab: subTab);
+
+  /// Opens the unified user detail view inside the console.
+  static void openUser(BuildContext context, String userId, {String source = 'users_list'}) =>
+      maybeOf(context)?.onOpenUser?.call(userId, source: source);
+
+  /// Opens the unified workspace detail view inside the console.
+  static void openWorkspace(BuildContext context, String orgId, {String source = 'workspaces_list'}) =>
+      maybeOf(context)?.onOpenWorkspace?.call(orgId, source: source);
 
   @override
-  bool updateShouldNotify(AdminNav old) => old.current != current || old.onOpen != onOpen || old.target != target;
+  bool updateShouldNotify(AdminNav old) =>
+      old.current != current ||
+      old.onOpen != onOpen ||
+      old.onOpenUser != onOpenUser ||
+      old.onOpenWorkspace != onOpenWorkspace ||
+      old.target != target;
 }
 
 /// Whether the shell already shows the section's name in the app bar (phones). Then

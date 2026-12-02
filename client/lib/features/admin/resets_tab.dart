@@ -187,7 +187,7 @@ class _ResetsTabState extends ConsumerState<ResetsTab> {
       onRefresh: _reload,
       children: [
         AdminSectionHeader(
-          section: AdminSection.resets,
+          section: AdminSection.promotions,
           onRefresh: _reload,
           actions: [
             FilledButton.icon(

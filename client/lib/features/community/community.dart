@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics.dart';
+import '../../core/client_tuning.dart';
 import '../../core/link_browser.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
@@ -170,9 +171,9 @@ class StarAskPrompt {
 
   static const devDays = 7;
   static const devReplies = 20;
-  static const minDays = 14;
-  static const minReplies = 40;
-  static const gapDays = 7;
+  static int get minDays => ClientTuning.starMinDays;
+  static int get minReplies => ClientTuning.starMinReplies;
+  static int get gapDays => ClientTuning.starGapDays;
 
   static const repliesKey = 'casama.starAsk.replies';
   static const askedKey = 'casama.starAsk.asked';
@@ -208,7 +209,7 @@ class StarAskPrompt {
     final now = _now();
     for (final key in [_reviewAskedKey, _testimonialAskedKey, _inviteAskedKey]) {
       final at = DateTime.tryParse(p.getString(key) ?? '');
-      if (at != null && now.difference(at) < const Duration(days: gapDays)) {
+      if (at != null && now.difference(at) < Duration(days: gapDays)) {
         return false;
       }
     }
