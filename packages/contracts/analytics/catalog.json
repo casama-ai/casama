@@ -1902,11 +1902,26 @@
     {
       "name": "paywall_view",
       "by": ["client"],
-      "description": "The paywall was opened: from a limit, from running out of credits, or from Billing.",
+      "description": "The paywall was opened: from a limit, from running out of credits, from a paid feature prompt, or from Billing.",
       "properties": {
         "source": {
           "type": "string",
-          "values": ["limit", "credits_depleted", "settings"]
+          "values": [
+            "limit",
+            "credits_depleted",
+            "settings",
+            "pricing_link",
+            "comp_ending",
+            "free_credits_withheld",
+            "own_provider_required",
+            "credits_meter",
+            "feature_bots",
+            "feature_proactive",
+            "feature_checkins",
+            "feature_computers",
+            "feature_domains",
+            "feature_email"
+          ]
         },
         "paywall_kind": {
           "type": "string",
@@ -1941,12 +1956,15 @@
         "interval": {
           "type": "string",
           "values": ["week", "month", "year"]
+        },
+        "source": {
+          "type": "string"
         }
       },
       "funnels": ["F6"],
       "ga4_twin": {
         "name": "select_item",
-        "params": ["plan", "interval"],
+        "params": ["plan", "interval", "source"],
         "set": {
           "item_list_id": "paywall",
           "item_list_name": "Casama plans"
@@ -1960,7 +1978,22 @@
       "properties": {
         "source": {
           "type": "string",
-          "values": ["limit", "credits_depleted", "settings"]
+          "values": [
+            "limit",
+            "credits_depleted",
+            "settings",
+            "pricing_link",
+            "comp_ending",
+            "free_credits_withheld",
+            "own_provider_required",
+            "credits_meter",
+            "feature_bots",
+            "feature_proactive",
+            "feature_checkins",
+            "feature_computers",
+            "feature_domains",
+            "feature_email"
+          ]
         }
       },
       "funnels": ["F6"]
@@ -1988,7 +2021,7 @@
       "funnels": ["F6"],
       "ga4_twin": {
         "name": "begin_checkout",
-        "params": ["store", "kind", "product_id"],
+        "params": ["store", "kind", "product_id", "source"],
         "set": {
           "currency": "USD"
         }
@@ -2075,6 +2108,9 @@
           "type": "string"
         },
         "error_code": {
+          "type": "string"
+        },
+        "source": {
           "type": "string"
         }
       },

@@ -48492,6 +48492,120 @@ abstract class AppLocalizations {
   /// **'Included in {plan} and above.'**
   String upgradePromptIncludedIn(String plan);
 
+  /// No description provided for @upgradePromptBotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need more bots?'**
+  String get upgradePromptBotsTitle;
+
+  /// No description provided for @upgradePromptBotsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan includes up to {count} bots. Upgrade to create more bots for your projects.'**
+  String upgradePromptBotsBody(int count);
+
+  /// No description provided for @upgradePromptComputersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need another cloud computer?'**
+  String get upgradePromptComputersTitle;
+
+  /// No description provided for @upgradePromptComputersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan includes {count, plural, =1{1 cloud computer} other{{count} cloud computers}}. Upgrade to run more computers in parallel.'**
+  String upgradePromptComputersBody(int count);
+
+  /// No description provided for @upgradePromptProactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More proactive bots'**
+  String get upgradePromptProactiveTitle;
+
+  /// No description provided for @upgradePromptProactiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan allows {count, plural, =1{1 proactive bot} other{{count} proactive bots}} checking in on its own. Upgrade to turn on check-ins for more bots.'**
+  String upgradePromptProactiveBody(int count);
+
+  /// No description provided for @upgradePromptCheckinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster check-ins'**
+  String get upgradePromptCheckinsTitle;
+
+  /// No description provided for @upgradePromptCheckinsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan checks in every {hours} hours at most. Upgrade for more frequent scans.'**
+  String upgradePromptCheckinsBody(int hours);
+
+  /// No description provided for @upgradePromptDomainsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a custom domain'**
+  String get upgradePromptDomainsTitle;
+
+  /// No description provided for @upgradePromptDomainsFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect or buy a custom domain for your published sites.'**
+  String get upgradePromptDomainsFreeBody;
+
+  /// No description provided for @upgradePromptDomainsLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan includes {count, plural, =1{1 custom domain} other{{count} custom domains}}. Upgrade to add more domains.'**
+  String upgradePromptDomainsLimitBody(int count);
+
+  /// No description provided for @upgradePromptEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More bot email'**
+  String get upgradePromptEmailTitle;
+
+  /// No description provided for @upgradePromptEmailAddressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.'**
+  String get upgradePromptEmailAddressBody;
+
+  /// No description provided for @upgradePromptEmailOutboundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email new people'**
+  String get upgradePromptEmailOutboundTitle;
+
+  /// No description provided for @upgradePromptEmailOutboundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.'**
+  String get upgradePromptEmailOutboundBody;
+
+  /// No description provided for @botEmailOutboundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send new emails'**
+  String get botEmailOutboundTitle;
+
+  /// No description provided for @botEmailOutboundFreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies only on Free — upgrade to email new people'**
+  String get botEmailOutboundFreeSubtitle;
+
+  /// No description provided for @creditsLowSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Low credits · See plans'**
+  String get creditsLowSeePlans;
+
+  /// No description provided for @paywallRolloverReassurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Unused credits roll over every month. Cancel anytime.'**
+  String get paywallRolloverReassurance;
+
   /// No description provided for @payFeedbackTitle.
   ///
   /// In en, this message translates to:

@@ -16,6 +16,9 @@ class _Recorder implements AppBrowserNativeEvents {
   void urlChanged(String url, String title) => calls.add('url $url $title');
 
   @override
+  void fileChooserState({required bool open}) => calls.add('chooser $open');
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
 
@@ -61,5 +64,25 @@ void main() {
           (_) {},
         );
     expect(recorder.calls, ['url https://shop.example/item/42 Item']);
+  });
+
+  test('file chooser open/close reaches the controller', () async {
+    final channel = MethodAppBrowserChannel();
+    final recorder = _Recorder();
+    channel.setHandler(recorder);
+    addTearDown(() => channel.setHandler(null));
+    Future<void> send(bool open) => TestDefaultBinaryMessengerBinding
+        .instance
+        .defaultBinaryMessenger
+        .handlePlatformMessage(
+          MethodAppBrowserChannel.name,
+          const StandardMethodCodec().encodeMethodCall(
+            MethodCall('fileChooserState', {'open': open}),
+          ),
+          (_) {},
+        );
+    await send(true);
+    await send(false);
+    expect(recorder.calls, ['chooser true', 'chooser false']);
   });
 }

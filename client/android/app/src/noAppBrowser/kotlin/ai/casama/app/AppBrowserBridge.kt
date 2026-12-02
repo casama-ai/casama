@@ -1,6 +1,7 @@
 package ai.casama.app
 
 import android.app.Activity
+import android.content.Intent
 import io.flutter.embedding.engine.FlutterEngine
 
 /**
@@ -11,5 +12,6 @@ object AppBrowserBridge {
     fun attach(engine: FlutterEngine, activity: Activity) {}
     fun onActivityPause() {}
     fun onActivityResume() {}
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean = false
     fun onNotificationOpen(link: String?, source: String?) {}
 }

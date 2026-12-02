@@ -12,6 +12,7 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../usage/usage_screen.dart';
+import 'paywall.dart';
 
 /// Fewer runs than this this month and the "runs left" guess is too shaky to show.
 const _minRunsForEstimate = 3;
@@ -158,6 +159,27 @@ class CreditsMeter extends ConsumerWidget {
         if (ref.watch(backendProvider).ownProviders) ...[
           const SizedBox(height: 4),
           Text(l10n.creditsOwnProviderNote, style: muted),
+        ],
+        if (billing.planCode == 'free' && share >= 0.8 && left > 0) ...[
+          const SizedBox(height: AppSpace.xs),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: InkWell(
+              key: const Key('creditsMeterSeePlans'),
+              borderRadius: BorderRadius.circular(6),
+              onTap: () => openPaywall(context, source: 'credits_meter'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Text(
+                  l10n.creditsLowSeePlans,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: scheme.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
         if (billing.daily case final daily?) ...[
           const SizedBox(height: AppSpace.md),

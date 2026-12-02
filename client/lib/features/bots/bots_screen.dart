@@ -38,6 +38,7 @@ import '../../ui/shell_layout.dart';
 import '../settings/me_avatar.dart';
 import 'bot_picture.dart';
 import '../settings/model_keys_screen.dart';
+import '../billing/upgrade_prompt.dart';
 import 'model_picker.dart';
 import 'template_picker.dart';
 import '../../ui/glow_button.dart';
@@ -898,6 +899,25 @@ class BotsScreen extends ConsumerWidget {
 }
 
 Future<void> showCreateBot(BuildContext context, WidgetRef ref) async {
+  final billing = ref.read(billingProvider).value;
+  if (billing != null && billing.enabled && !billing.unlimited) {
+    final maxBots = billing.limits['max_bots']?.toInt();
+    final count = ref.read(botsProvider).value?.length ?? 0;
+    if (maxBots != null && count >= maxBots) {
+      final l10n = context.l10n;
+      final tier = maxBots < 10 ? 'plus' : 'pro';
+      final planName = maxBots < 10 ? 'Plus' : 'Pro';
+      await showUpgradePrompt(
+        context,
+        feature: 'bots',
+        title: l10n.upgradePromptBotsTitle,
+        description: l10n.upgradePromptBotsBody(maxBots),
+        planName: planName,
+        tier: tier,
+      );
+      return;
+    }
+  }
   await showAdaptiveSheet<void>(
     context: context,
     contentPadsBottom: true,

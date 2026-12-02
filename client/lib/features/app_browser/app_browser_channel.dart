@@ -119,6 +119,10 @@ abstract interface class AppBrowserNativeEvents {
 
   /// Native intercepted a custom-scheme external app link (e.g. `fb://`, `itms-apps://`).
   void externalLinkBlocked({required String url, required String scheme}) {}
+
+  /// Android: system file picker opened/closed for `<input type="file">` (pauses while open
+  /// don't count as leaving the app).
+  void fileChooserState({required bool open}) {}
 }
 
 /// The `casama/app_browser` method channel (PROTOCOL.md §3): one web area per app, created on
@@ -594,6 +598,8 @@ class MethodAppBrowserChannel implements AppBrowserChannel {
         h.reminderOpened(source: s('source'), link: s('link'));
       case 'externalLinkBlocked':
         h.externalLinkBlocked(url: s('url'), scheme: s('scheme'));
+      case 'fileChooserState':
+        h.fileChooserState(open: a['open'] == true);
       default:
         throw MissingPluginException(
           'casama/app_browser has no ${call.method}',

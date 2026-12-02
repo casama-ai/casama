@@ -1631,6 +1631,12 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   }
 
   @override
+  void fileChooserState({required bool open}) {
+    if (!ref.mounted) return;
+    backgroundService?.setFileChooserOpen(open);
+  }
+
+  @override
   void backgroundStarted({
     required int battery,
     required bool notificationsEnabled,

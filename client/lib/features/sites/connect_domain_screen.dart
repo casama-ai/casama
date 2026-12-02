@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
+import '../billing/upgrade_prompt.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
@@ -116,6 +118,25 @@ class _ConnectDomainScreenState extends ConsumerState<ConnectDomainScreen> {
       });
     } catch (e) {
       if (!mounted) return;
+      if (problemOf(e)?.code == 'plan_limit') {
+        setState(() => _busy = false);
+        final billing = ref.read(billingProvider).value;
+        final maxDomains = billing?.limits['max_custom_domains']?.toInt() ?? 0;
+        final l10n = context.l10n;
+        final tier = maxDomains == 0 ? 'plus' : 'pro';
+        final planName = maxDomains == 0 ? 'Plus' : 'Pro';
+        await showUpgradePrompt(
+          context,
+          feature: 'domains',
+          title: l10n.upgradePromptDomainsTitle,
+          description: maxDomains == 0
+              ? l10n.upgradePromptDomainsFreeBody
+              : l10n.upgradePromptDomainsLimitBody(maxDomains),
+          planName: planName,
+          tier: tier,
+        );
+        return;
+      }
       setState(() {
         _busy = false;
         _error = errorText(context, e);

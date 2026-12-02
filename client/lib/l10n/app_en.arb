@@ -21263,6 +21263,60 @@
       }
     }
   },
+  "upgradePromptBotsTitle": "Need more bots?",
+  "upgradePromptBotsBody": "Your current plan includes up to {count} bots. Upgrade to create more bots for your projects.",
+  "@upgradePromptBotsBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePromptComputersTitle": "Need another cloud computer?",
+  "upgradePromptComputersBody": "Your current plan includes {count, plural, =1{1 cloud computer} other{{count} cloud computers}}. Upgrade to run more computers in parallel.",
+  "@upgradePromptComputersBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePromptProactiveTitle": "More proactive bots",
+  "upgradePromptProactiveBody": "Your current plan allows {count, plural, =1{1 proactive bot} other{{count} proactive bots}} checking in on its own. Upgrade to turn on check-ins for more bots.",
+  "@upgradePromptProactiveBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePromptCheckinsTitle": "Faster check-ins",
+  "upgradePromptCheckinsBody": "Your current plan checks in every {hours} hours at most. Upgrade for more frequent scans.",
+  "@upgradePromptCheckinsBody": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePromptDomainsTitle": "Use a custom domain",
+  "upgradePromptDomainsFreeBody": "Connect or buy a custom domain for your published sites.",
+  "upgradePromptDomainsLimitBody": "Your current plan includes {count, plural, =1{1 custom domain} other{{count} custom domains}}. Upgrade to add more domains.",
+  "@upgradePromptDomainsLimitBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePromptEmailTitle": "More bot email",
+  "upgradePromptEmailAddressBody": "You've reached your plan's limit for bot email addresses. Upgrade to give more bots their own inbox.",
+  "upgradePromptEmailOutboundTitle": "Email new people",
+  "upgradePromptEmailOutboundBody": "On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.",
+  "botEmailOutboundTitle": "Send new emails",
+  "botEmailOutboundFreeSubtitle": "Replies only on Free — upgrade to email new people",
+  "creditsLowSeePlans": "Low credits · See plans",
+  "paywallRolloverReassurance": "Unused credits roll over every month. Cancel anytime.",
   "payFeedbackTitle": "Quick question",
   "payFeedbackPrompt": "What would make Casama worth paying for to you?",
   "payFeedbackHint": "A feature, limit, or workflow you'd happily pay for…",

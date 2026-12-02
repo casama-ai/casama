@@ -814,7 +814,9 @@ class _ConversionCard extends StatelessWidget {
                       child: Text(s.source_, style: context.textTheme.bodySmall),
                     ),
                     Text(
-                      '${s.views.humanizedCount(locale)} views · ${s.checkouts.humanizedCount(locale)} checkouts',
+                      s.views > 0
+                          ? '${s.views.humanizedCount(locale)} views · ${s.checkouts.humanizedCount(locale)} checkouts (${(s.checkouts * 100 / s.views).round()}%)'
+                          : '${s.views.humanizedCount(locale)} views · ${s.checkouts.humanizedCount(locale)} checkouts',
                       style: muted,
                     ),
                   ],

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/billing.dart';
 import '../../core/date_format.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -12,6 +13,7 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/property_row.dart';
+import '../billing/upgrade_prompt.dart';
 
 /// Check-ins for one bot (D-114): off by default; a morning brief and a scan every few hours.
 final botCheckinsProvider = FutureProvider.family<BotCheckins, String>((ref, id) => ref.watch(backendProvider).botCheckins(id));
@@ -21,19 +23,41 @@ Future<void> showCheckins(BuildContext context, WidgetRef ref, String botId) asy
   if (current == null || !context.mounted) return;
   final next = await showAdaptiveSheet<BotCheckins>(context: context, builder: (_) => _CheckinsSheet(initial: current));
   if (next == null || !context.mounted) return;
-  await runGuarded(context, () => ref.read(backendProvider).setBotCheckins(botId, next));
+  try {
+    await ref.read(backendProvider).setBotCheckins(botId, next);
+  } catch (e) {
+    if (!context.mounted) return;
+    if (problemOf(e)?.code == 'plan_limit' && next.enabled && !current.enabled) {
+      final billing = ref.read(billingProvider).value;
+      final maxProactive = billing?.limits['max_proactive_bots']?.toInt() ?? 1;
+      final l10n = context.l10n;
+      final tier = maxProactive < 3 ? 'plus' : 'pro';
+      final planName = maxProactive < 3 ? 'Plus' : 'Pro';
+      await showUpgradePrompt(
+        context,
+        feature: 'proactive',
+        title: l10n.upgradePromptProactiveTitle,
+        description: l10n.upgradePromptProactiveBody(maxProactive),
+        planName: planName,
+        tier: tier,
+      );
+      return;
+    }
+    showError(context, e);
+    return;
+  }
   ref.invalidate(botCheckinsProvider(botId));
 }
 
-class _CheckinsSheet extends StatefulWidget {
+class _CheckinsSheet extends ConsumerStatefulWidget {
   const _CheckinsSheet({required this.initial});
   final BotCheckins initial;
 
   @override
-  State<_CheckinsSheet> createState() => _CheckinsSheetState();
+  ConsumerState<_CheckinsSheet> createState() => _CheckinsSheetState();
 }
 
-class _CheckinsSheetState extends State<_CheckinsSheet> {
+class _CheckinsSheetState extends ConsumerState<_CheckinsSheet> {
   late var _enabled = widget.initial.enabled;
   late var _time = widget.initial.briefTime;
   late var _every = widget.initial.scanEveryHours;
@@ -96,7 +120,26 @@ class _CheckinsSheetState extends State<_CheckinsSheet> {
               options: !_enabled
                   ? const []
                   : [for (final h in const [1, 2, 3, 4, 6, 12, 24]) PropertyOption(value: h, label: l10n.hours(h), selected: h == _every)],
-              onSelected: (v) => setState(() => _every = v),
+              onSelected: (v) {
+                final billing = ref.read(billingProvider).value;
+                final minScanHours = (billing != null && billing.enabled && !billing.unlimited)
+                    ? billing.limits['min_scan_hours']?.toInt()
+                    : null;
+                if (minScanHours != null && v < minScanHours) {
+                  final tier = minScanHours > 6 ? 'plus' : 'pro';
+                  final planName = minScanHours > 6 ? 'Plus' : 'Pro';
+                  showUpgradePrompt(
+                    context,
+                    feature: 'checkins',
+                    title: l10n.upgradePromptCheckinsTitle,
+                    description: l10n.upgradePromptCheckinsBody(minScanHours),
+                    planName: planName,
+                    tier: tier,
+                  );
+                  return;
+                }
+                setState(() => _every = v);
+              },
             ),
           ],
         ),

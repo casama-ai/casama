@@ -187,6 +187,13 @@ class MainActivity : FlutterFragmentActivity() {
         SignInSheet.resumed()
         AppBrowserBridge.onActivityResume()
     }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (AppBrowserBridge.onActivityResult(requestCode, resultCode, data)) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
 }
 
 /**

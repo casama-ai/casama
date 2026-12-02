@@ -3,6 +3,7 @@ package ai.casama.app
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
@@ -18,6 +19,7 @@ import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.webkit.JsPromptResult
 import android.webkit.JsResult
+import android.webkit.MimeTypeMap
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -40,6 +42,7 @@ import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.File
 
 /**
  * The browser inside the phone app (docs/PHONE-BROWSER-PLAN.md): one WebView a bot can drive while
@@ -60,6 +63,7 @@ object AppBrowserBridge {
     private const val WORLD = "casama"
     private const val DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     private const val JS_OBJECT = "casamaNative"
+    private const val FILE_CHOOSER_REQUEST_CODE = 17217
     private val ALL = setOf("*")
 
     private val main = Handler(Looper.getMainLooper())
@@ -85,6 +89,8 @@ object AppBrowserBridge {
     /** Addresses Dart already allowed, each good for one load. */
     private val approved = HashSet<String>()
     private var dialog: JsResult? = null
+    private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+    private var fileChooserOpenNotified = false
     private var scale = 1f
 
     /**
@@ -115,6 +121,7 @@ object AppBrowserBridge {
      * active and the user's setting is on.
      */
     fun onActivityPause() {
+        if (fileChooserCallback != null) return
         bgHidden = true
         val ctx = activity?.applicationContext ?: return
         val s = bgState
@@ -150,6 +157,105 @@ object AppBrowserBridge {
             AppBrowserKeepAlive.stop(ctx)
         }
         AppBrowserKeepAlive.cancelLocalReminder(ctx, lastReminderTag)
+    }
+
+    private fun notifyFileChooser(open: Boolean) {
+        if (fileChooserOpenNotified == open) return
+        fileChooserOpenNotified = open
+        val send = { channel?.invokeMethod("fileChooserState", mapOf("open" to open)) }
+        if (Looper.myLooper() == Looper.getMainLooper()) send() else main.post { send() }
+    }
+
+    private fun isSafePickerUri(ctx: Context, uri: Uri): Boolean {
+        val scheme = uri.scheme?.lowercase() ?: return false
+        if (scheme == "file") {
+            val rawPath = uri.path ?: return false
+            val dataDir = ctx.applicationInfo.dataDir ?: return false
+            return try {
+                val target = File(rawPath).canonicalPath
+                val appData = File(dataDir).canonicalPath
+                target != appData && !target.startsWith("$appData/")
+            } catch (_: Throwable) {
+                false
+            }
+        }
+        if (scheme == "content") {
+            val authority = uri.authority?.lowercase() ?: return false
+            val pkg = ctx.packageName.lowercase()
+            return authority != pkg && !authority.startsWith("$pkg.")
+        }
+        return false
+    }
+
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
+        if (requestCode != FILE_CHOOSER_REQUEST_CODE) return false
+        val cb = fileChooserCallback
+        fileChooserCallback = null
+        notifyFileChooser(false)
+        if (cb == null) return true
+        val raw: Array<Uri>? = if (resultCode == Activity.RESULT_OK && data != null) {
+            val clip = data.clipData
+            when {
+                clip != null && clip.itemCount > 0 ->
+                    (0 until clip.itemCount).mapNotNull { i -> clip.getItemAt(i).uri }.toTypedArray()
+                data.data != null -> arrayOf(data.data!!)
+                else -> WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+            }
+        } else {
+            null
+        }
+        val ctx = activity?.applicationContext
+        val uris = if (raw != null && ctx != null) {
+            raw.filter { isSafePickerUri(ctx, it) }.toTypedArray().takeIf { it.isNotEmpty() }
+        } else {
+            raw
+        }
+        cb.onReceiveValue(uris)
+        return true
+    }
+
+    private fun cancelFileChooser() {
+        val cb = fileChooserCallback
+        fileChooserCallback = null
+        notifyFileChooser(false)
+        cb?.onReceiveValue(null)
+    }
+
+    private fun buildFileChooserIntent(params: WebChromeClient.FileChooserParams): Intent {
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+        }
+        val mimeMap = MimeTypeMap.getSingleton()
+        val rawTypes = params.acceptTypes.orEmpty()
+            .flatMap { it?.split(",").orEmpty() }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        val resolved = LinkedHashSet<String>()
+        var allowAll = false
+        for (entry in rawTypes) {
+            when {
+                entry == "*/*" || entry == "*" -> allowAll = true
+                entry.startsWith(".") -> {
+                    val ext = entry.substring(1).lowercase()
+                    val mime = mimeMap.getMimeTypeFromExtension(ext)
+                    if (mime != null) resolved.add(mime) else allowAll = true
+                }
+                entry.contains("/") -> resolved.add(entry)
+                else -> allowAll = true
+            }
+        }
+        when {
+            allowAll || resolved.isEmpty() -> intent.type = "*/*"
+            resolved.size == 1 -> intent.type = resolved.first()
+            else -> {
+                intent.type = "*/*"
+                intent.putExtra(Intent.EXTRA_MIME_TYPES, resolved.toTypedArray())
+            }
+        }
+        if (params.mode == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE) {
+            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        }
+        return intent
     }
 
     fun onNotificationOpen(link: String?, source: String?) {
@@ -556,10 +662,33 @@ object AppBrowserBridge {
         override fun onJsPrompt(view: WebView, url: String?, message: String?, defaultValue: String?, result: JsPromptResult) =
             hold("prompt", message, result)
 
-        // A bot sets files through the page script; the system picker isn't offered.
-        override fun onShowFileChooser(webView: WebView, filePathCallback: ValueCallback<Array<Uri>>, fileChooserParams: FileChooserParams): Boolean {
-            filePathCallback.onReceiveValue(null)
-            return true
+        override fun onShowFileChooser(
+            webView: WebView,
+            filePathCallback: ValueCallback<Array<Uri>>,
+            fileChooserParams: FileChooserParams,
+        ): Boolean {
+            // A parked page or a bot's synthetic tap never pops up the system picker.
+            val act = activity
+            if (act == null || holder == null || web?.recentBotTap() == true) {
+                filePathCallback.onReceiveValue(null)
+                return true
+            }
+            cancelFileChooser()
+            fileChooserCallback = filePathCallback
+            val intent = buildFileChooserIntent(fileChooserParams)
+            val title = fileChooserParams.title?.takeIf { it.isNotBlank() }
+            notifyFileChooser(true)
+            return try {
+                @Suppress("DEPRECATION")
+                act.startActivityForResult(
+                    Intent.createChooser(intent, title),
+                    FILE_CHOOSER_REQUEST_CODE,
+                )
+                true
+            } catch (_: Throwable) {
+                cancelFileChooser()
+                true
+            }
         }
     }
 
@@ -654,6 +783,7 @@ object AppBrowserBridge {
         for (r in pending.values) r.success("""{"ok":false,"code":"error","message":"The page was closed"}""")
         pending.clear()
         top = null
+        cancelFileChooser()
         dialog?.cancel()
         dialog = null
         approved.clear()
@@ -688,9 +818,16 @@ object AppBrowserBridge {
     /** A WebView that says when a real finger touches it, and can tap for a bot. */
     private class BotWebView(context: Context) : WebView(context) {
         private var injecting = false
+        private var lastBotTapAt = 0L
+
+        /** True during a bot's injected tap and briefly after, since WebView fires
+         *  onShowFileChooser asynchronously after ACTION_UP finishes. */
+        fun recentBotTap(): Boolean =
+            injecting || (lastBotTapAt != 0L && SystemClock.uptimeMillis() - lastBotTapAt < 1000L)
 
         override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
             if (!injecting && ev.actionMasked == MotionEvent.ACTION_DOWN) {
+                lastBotTapAt = 0L
                 // A real finger is the person taking over: the keyboard may open for what they tap.
                 if (!keyboard) setKeyboard(true)
                 channel?.invokeMethod("userTouched", null)
@@ -709,6 +846,7 @@ object AppBrowserBridge {
         private fun touch(action: Int, down: Long, at: Long, x: Float, y: Float) {
             val e = MotionEvent.obtain(down, at, action, x, y, 0)
             e.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
+            lastBotTapAt = SystemClock.uptimeMillis()
             injecting = true
             try { super.dispatchTouchEvent(e) } finally { injecting = false }
             e.recycle()

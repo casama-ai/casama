@@ -30698,6 +30698,96 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get upgradePromptBotsTitle => 'Need more bots?';
+
+  @override
+  String upgradePromptBotsBody(int count) {
+    return 'Your current plan includes up to $count bots. Upgrade to create more bots for your projects.';
+  }
+
+  @override
+  String get upgradePromptComputersTitle => 'Need another cloud computer?';
+
+  @override
+  String upgradePromptComputersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cloud computers',
+      one: '1 cloud computer',
+    );
+    return 'Your current plan includes $_temp0. Upgrade to run more computers in parallel.';
+  }
+
+  @override
+  String get upgradePromptProactiveTitle => 'More proactive bots';
+
+  @override
+  String upgradePromptProactiveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proactive bots',
+      one: '1 proactive bot',
+    );
+    return 'Your current plan allows $_temp0 checking in on its own. Upgrade to turn on check-ins for more bots.';
+  }
+
+  @override
+  String get upgradePromptCheckinsTitle => 'Faster check-ins';
+
+  @override
+  String upgradePromptCheckinsBody(int hours) {
+    return 'Your current plan checks in every $hours hours at most. Upgrade for more frequent scans.';
+  }
+
+  @override
+  String get upgradePromptDomainsTitle => 'Use a custom domain';
+
+  @override
+  String get upgradePromptDomainsFreeBody =>
+      'Connect or buy a custom domain for your published sites.';
+
+  @override
+  String upgradePromptDomainsLimitBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count custom domains',
+      one: '1 custom domain',
+    );
+    return 'Your current plan includes $_temp0. Upgrade to add more domains.';
+  }
+
+  @override
+  String get upgradePromptEmailTitle => 'More bot email';
+
+  @override
+  String get upgradePromptEmailAddressBody =>
+      'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.';
+
+  @override
+  String get upgradePromptEmailOutboundTitle => 'Email new people';
+
+  @override
+  String get upgradePromptEmailOutboundBody =>
+      'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.';
+
+  @override
+  String get botEmailOutboundTitle => 'Send new emails';
+
+  @override
+  String get botEmailOutboundFreeSubtitle =>
+      'Replies only on Free — upgrade to email new people';
+
+  @override
+  String get creditsLowSeePlans => 'Low credits · See plans';
+
+  @override
+  String get paywallRolloverReassurance =>
+      'Unused credits roll over every month. Cancel anytime.';
+
+  @override
   String get payFeedbackTitle => 'Pertanyaan singkat';
 
   @override

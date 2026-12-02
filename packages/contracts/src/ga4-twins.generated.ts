@@ -199,7 +199,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "paywall_plan_select": [
     "plan",
-    "interval"
+    "interval",
+    "source"
   ],
   "paywall_dismiss": [
     "source"
@@ -230,7 +231,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "outcome",
     "store",
     "product_id",
-    "error_code"
+    "error_code",
+    "source"
   ],
   "restore_purchases": [
     "outcome",
@@ -706,7 +708,8 @@ export const GA4_CLIENT_TWINS: Record<string, { name: string; params: string[]; 
     "name": "select_item",
     "params": [
       "plan",
-      "interval"
+      "interval",
+      "source"
     ],
     "set": {
       "item_list_id": "paywall",
@@ -718,7 +721,8 @@ export const GA4_CLIENT_TWINS: Record<string, { name: string; params: string[]; 
     "params": [
       "store",
       "kind",
-      "product_id"
+      "product_id",
+      "source"
     ],
     "set": {
       "currency": "USD"

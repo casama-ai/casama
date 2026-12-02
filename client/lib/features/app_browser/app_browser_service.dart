@@ -132,6 +132,9 @@ class AppBrowserService with WidgetsBindingObserver {
   AppBrowserSocket? _socket;
   String? _socketDevice;
   bool _active = true;
+  bool _fileChooserOpen = false;
+  Timer? _fileChooserGrace;
+  AppLifecycleState? _lastLifecycle;
   bool _backgroundKeepGoing = false;
   bool _autoPairing = false;
   Future<LocalDevice>? _pairing;
@@ -163,9 +166,40 @@ class AppBrowserService with WidgetsBindingObserver {
   bool get _isIosPhone =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
+  /// Android: system file picker opened/closed for `<input type="file">`. Opening the picker
+  /// pauses MainActivity; keep the session active so a bot handoff ("Your turn" / Take Over)
+  /// isn't aborted or pushed into background keep-going while the person chooses a file.
+  void setFileChooserOpen(bool open) {
+    if (_disposed) return;
+    _fileChooserGrace?.cancel();
+    _fileChooserGrace = null;
+    _fileChooserOpen = open;
+    if (!open) {
+      // onActivityResult arrives right before onResume(), while lifecycle is still paused.
+      // Give Android a beat to resume; if the app stayed away, catch up then.
+      _fileChooserGrace = Timer(const Duration(seconds: 1), () {
+        _fileChooserGrace = null;
+        if (_disposed || _fileChooserOpen) return;
+        final current =
+            _lastLifecycle ?? WidgetsBinding.instance.lifecycleState;
+        if (!_isActive(current) && _active) {
+          _active = false;
+          unawaited(_onPaused());
+        }
+      });
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    _lastLifecycle = state;
     final nowActive = _isActive(state);
+    if (nowActive) {
+      _fileChooserGrace?.cancel();
+      _fileChooserGrace = null;
+    } else if (_fileChooserOpen) {
+      return;
+    }
     if (nowActive == _active) return;
     _active = nowActive;
     if (!nowActive) {
@@ -544,6 +578,8 @@ class AppBrowserService with WidgetsBindingObserver {
   void dispose() {
     _disposed = true;
     _recheck?.cancel();
+    _fileChooserGrace?.cancel();
+    _fileChooserGrace = null;
     _cancelBackgroundTimers();
     _backend.removeBeforeSignOut(unpairOnSignOut);
     WidgetsBinding.instance.removeObserver(this);

@@ -117,7 +117,7 @@ Map<String, Object> ga4SuperParams({
   'platform': platform ?? Telemetry.platformName,
   'distribution': distribution ?? Telemetry.distributionName,
   'server_kind': serverKind ?? Telemetry.serverKind,
-  'event_source': 'client',
+  'event_origin': 'client',
 };
 
 /// The GA4 events for a catalog event: the event, then its recommended twin when the catalog names one

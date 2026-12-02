@@ -15,6 +15,7 @@ import 'package:casama/features/app_browser/app_browser_linux_io.dart';
 import 'package:casama/features/app_browser/app_browser_screen.dart';
 import 'package:casama/features/app_browser/app_browser_service.dart';
 import 'package:casama/features/app_browser/app_browser_sites.dart';
+import 'package:casama/features/app_browser/app_browser_socket.dart';
 import 'package:casama/features/app_browser/app_browser_ws_io.dart' show windowsOsLabel;
 import 'package:casama/features/app_browser/app_browser_settings.dart';
 import 'package:casama/features/chat/chat_controller.dart'
@@ -1291,6 +1292,53 @@ void main() {
         isNot(AppBrowserPhase.tookOver),
       );
       await tester.pump(const Duration(seconds: 1));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'Android: opening the system file picker keeps AppBrowserService connected while paused',
+    (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await setSize(tester, const Size(400, 800));
+      late AppBrowserService service;
+      await tester.pumpWidget(
+        app(
+          Consumer(
+            builder: (context, ref, _) {
+              service = ref.watch(appBrowserServiceProvider);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(service.link.value, isNot(AppBrowserLink.off));
+
+      // System file picker opens: pausing MainActivity must not drop the socket.
+      channel.handler!.fileChooserState(open: true);
+      service.didChangeAppLifecycleState(AppLifecycleState.hidden);
+      service.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await tester.pump();
+      expect(service.link.value, isNot(AppBrowserLink.off));
+      expect(service.backgroundKeepGoing, isFalse);
+
+      // File picked -> onActivityResult closes chooser right before onResume.
+      channel.handler!.fileChooserState(open: false);
+      await tester.pump(const Duration(milliseconds: 200));
+      service.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 2));
+      expect(service.link.value, isNot(AppBrowserLink.off));
+
+      // Leaving the app after chooser closes (without resuming) still pauses after grace.
+      channel.handler!.fileChooserState(open: true);
+      service.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await tester.pump();
+      channel.handler!.fileChooserState(open: false);
+      await tester.pump(const Duration(seconds: 2));
+      expect(service.link.value, AppBrowserLink.off);
+
       await tester.pumpWidget(const SizedBox());
     },
   );

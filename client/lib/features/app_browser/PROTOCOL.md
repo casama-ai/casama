@@ -178,6 +178,7 @@ Methods native calls on Dart:
 | `landed` | `url` (the address actually committed, after redirects) | `true` to keep it; `false` makes native load `about:blank` (it can also wait for a site ask) |
 | `userTouched` | | (a real finger touched the web area; **never** for native's own `tap`. Dart also ignores one within 800 ms of a `tap` it sent) |
 | `dialog` | `kind` (`alert`/`confirm`/`prompt`), `message` | (answered later with `answerDialog`) |
+| `fileChooserState` | `open: bool` | (Android: system file picker opened/closed for `<input type="file">`; pauses while open don't count as leaving the app) |
 | `gone` | `reason` | (the web content process ended; the page is lost) |
 
 ## 4. Build switch

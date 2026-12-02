@@ -559,6 +559,20 @@ gboolean OnScriptDialog(WebKitWebView*,
   return TRUE;
 }
 
+bool PageWindowShown();
+
+gboolean OnRunFileChooser(WebKitWebView*,
+                          WebKitFileChooserRequest* request,
+                          gpointer) {
+  // A parked/hidden page (bot driving off screen) never pops up a file picker.
+  if (!g_state || (!g_state->overlay_visible && !PageWindowShown())) {
+    webkit_file_chooser_request_cancel(request);
+    return TRUE;
+  }
+  // Visible page: let WebKitGTK's default GtkFileChooserNative handle it.
+  return FALSE;
+}
+
 gboolean OnUserInput(GtkWidget*, GdkEvent*, gpointer) {
   InvokeDart("userTouched");
   return FALSE;
@@ -814,6 +828,7 @@ WebKitWebView* EnsureWebView() {
   g_signal_connect(web, "web-process-terminated",
                    G_CALLBACK(OnWebProcessTerminated), nullptr);
   g_signal_connect(web, "script-dialog", G_CALLBACK(OnScriptDialog), nullptr);
+  g_signal_connect(web, "run-file-chooser", G_CALLBACK(OnRunFileChooser), nullptr);
   g_signal_connect(web, "size-allocate", G_CALLBACK(OnWebResized), nullptr);
 
   gtk_widget_add_events(g_state->web_view,

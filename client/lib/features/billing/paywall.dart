@@ -260,6 +260,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           'store': store,
           'kind': 'subscription',
           'product_id': productId,
+          'source': widget.source,
         },
       ),
     );
@@ -665,6 +666,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                         Analytics.log('paywall_plan_select', {
                                           'plan': picked.code,
                                           'interval': picked.interval.value,
+                                          'source': widget.source,
                                         });
                                         unawaited(
                                           ref.read(backendProvider).recordFunnelEvent(
@@ -736,6 +738,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                         Analytics.log('paywall_plan_select', {
                                           'plan': picked.code,
                                           'interval': picked.interval.value,
+                                          'source': widget.source,
                                         });
                                         unawaited(
                                           ref.read(backendProvider).recordFunnelEvent(
@@ -1589,7 +1592,12 @@ class _TierCard extends StatelessWidget {
         : Text(tagline!, style: context.textTheme.bodySmall?.copyWith(color: muted, height: 1.3));
     final factsText = Text(
       facts.join(' · '),
-      style: context.textTheme.labelSmall?.copyWith(color: muted, height: 1.4),
+      key: Key('paywallFacts-$tierCode'),
+      style: context.textTheme.bodySmall?.copyWith(
+        color: selected ? scheme.onSurface : muted,
+        fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
+        height: 1.4,
+      ),
     );
 
     final body = vertical
@@ -1655,6 +1663,10 @@ class _TierCard extends StatelessWidget {
                             ],
                           ),
                         const SizedBox(height: AppSpace.xs),
+                        if (selected) ...[
+                          Divider(height: 1, color: context.appColors.hairline),
+                          const SizedBox(height: AppSpace.xs),
+                        ],
                         factsText,
                       ],
                     );
@@ -1734,6 +1746,17 @@ class _BuyBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                child: Text(
+                  context.l10n.paywallRolloverReassurance,
+                  key: const Key('paywallReassurance'),
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
               GlowButton(
                 key: const Key('paywallBuy'),
                 style: FilledButton.styleFrom(

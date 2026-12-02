@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/billing.dart';
 import '../../core/providers.dart';
+import '../billing/upgrade_prompt.dart';
 import '../../core/widgets.dart';
 import '../../core/haptics.dart';
 import '../../theme/app_colors.dart';
@@ -55,6 +57,27 @@ class _ComputersScreenState extends ConsumerState<ComputersScreen> {
   }
 
   Future<void> _create() async {
+    final billing = ref.read(billingProvider).value;
+    if (billing != null && billing.enabled && !billing.unlimited) {
+      final maxComputers = billing.limits['max_computers']?.toInt();
+      final cloudCount = (ref.read(computersProvider).value ?? const <Computer>[])
+          .where((c) => !isPersonalComputer(c))
+          .length;
+      if (maxComputers != null && cloudCount >= maxComputers) {
+        final l10n = context.l10n;
+        final tier = maxComputers < 3 ? 'pro' : 'team';
+        final planName = maxComputers < 3 ? 'Pro' : 'Team';
+        await showUpgradePrompt(
+          context,
+          feature: 'computers',
+          title: l10n.upgradePromptComputersTitle,
+          description: l10n.upgradePromptComputersBody(maxComputers),
+          planName: planName,
+          tier: tier,
+        );
+        return;
+      }
+    }
     final created = await showAdaptiveSheet<bool>(context: context, builder: (_) => const NewComputerSheet());
     if (created == true) ref.invalidate(computersProvider);
   }

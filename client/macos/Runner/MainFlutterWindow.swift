@@ -799,6 +799,8 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   private var holders: [WeakHolder] = []
   private var holder: NSView? { holders.last?.view }
   private var dialog: ((Bool, String?) -> Void)?
+  private weak var openPanel: NSOpenPanel?
+  private var openPanelDone: (([URL]?) -> Void)?
   private var napToken: NSObjectProtocol?
 
   private var world: WKContentWorld { WKContentWorld.world(name: "casama") }
@@ -937,7 +939,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
       // back to the app's message box. iOS and Android shut or open the soft keyboard instead.
       let allowed = args["allowed"] as? Bool ?? false
       web?.personHasIt = allowed
-      if let w = web, let win = w.window {
+      if openPanel == nil, let w = web, let win = w.window {
         if allowed, !w.parked, !w.isHidden {
           win.makeFirstResponder(w)
         } else if !allowed, let fr = win.firstResponder as? NSView, fr.isDescendant(of: w),
@@ -1237,6 +1239,57 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     hold("prompt", prompt) { accept, text in completionHandler(accept ? (text ?? "") : nil) }
   }
 
+  func webView(
+    _ webView: WKWebView,
+    runOpenPanelWith parameters: WKOpenPanelParameters,
+    initiatedByFrame frame: WKFrameInfo,
+    completionHandler: @escaping ([URL]?) -> Void
+  ) {
+    // A parked page (bot driving off screen) never pops up a file picker.
+    if (webView as? CasamaMacWebView)?.parked == true {
+      return completionHandler(nil)
+    }
+    cancelOpenPanel()
+    var finished = false
+    let finish: ([URL]?) -> Void = { [weak self] urls in
+      if finished { return }
+      finished = true
+      self?.openPanel = nil
+      self?.openPanelDone = nil
+      completionHandler(urls)
+    }
+    let panel = NSOpenPanel()
+    panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+    panel.canChooseDirectories = parameters.allowsDirectories
+    panel.canChooseFiles = !parameters.allowsDirectories
+    openPanel = panel
+    openPanelDone = finish
+    if let win = webView.window ?? mainWindow, win.isVisible {
+      panel.beginSheetModal(for: win) { response in
+        finish(response == .OK ? panel.urls : nil)
+      }
+    } else {
+      panel.begin { response in
+        finish(response == .OK ? panel.urls : nil)
+      }
+    }
+  }
+
+  private func cancelOpenPanel() {
+    let panel = openPanel
+    let done = openPanelDone
+    openPanel = nil
+    openPanelDone = nil
+    if let panel {
+      if let parent = panel.sheetParent {
+        parent.endSheet(panel, returnCode: .cancel)
+      } else {
+        panel.cancel(nil)
+      }
+    }
+    done?(nil)
+  }
+
   // MARK: Data
 
   private func clearData(_ host: String?, scopes: [String]? = nil, _ done: @escaping () -> Void) {
@@ -1275,6 +1328,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   private func dispose() {
     endNapPrevention()
+    cancelOpenPanel()
     dialog?(false, nil)
     dialog = nil
     approved.removeAll()

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -14,6 +15,7 @@ import '../../ui/app_card.dart';
 import '../../ui/glow_button.dart';
 import '../../ui/page.dart';
 import '../../ui/shell_header.dart';
+import '../billing/upgrade_prompt.dart';
 import 'domain_buying.dart';
 import 'domains_providers.dart';
 
@@ -23,13 +25,52 @@ import 'domains_providers.dart';
 class DomainsScreen extends ConsumerWidget {
   const DomainsScreen({super.key});
 
+  bool _atDomainLimit(WidgetRef ref, String? orgId) {
+    final billing = ref.read(billingProvider).value;
+    if (billing == null || !billing.enabled || billing.unlimited) return false;
+    final maxDomains = billing.limits['max_custom_domains']?.toInt();
+    if (maxDomains == null) return false;
+    final count = orgId == null ? 0 : (ref.read(orgDomainsProvider(orgId)).value?.length ?? 0);
+    return count >= maxDomains;
+  }
+
+  Future<void> _showDomainUpgrade(BuildContext context, WidgetRef ref) async {
+    final billing = ref.read(billingProvider).value;
+    final maxDomains = billing?.limits['max_custom_domains']?.toInt() ?? 0;
+    final l10n = context.l10n;
+    final tier = maxDomains == 0 ? 'plus' : 'pro';
+    final planName = maxDomains == 0 ? 'Plus' : 'Pro';
+    await showUpgradePrompt(
+      context,
+      feature: 'domains',
+      title: l10n.upgradePromptDomainsTitle,
+      description: maxDomains == 0
+          ? l10n.upgradePromptDomainsFreeBody
+          : l10n.upgradePromptDomainsLimitBody(maxDomains),
+      planName: planName,
+      tier: tier,
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final orgId = ref.watch(currentOrgIdProvider);
     final canBuy = ref.watch(canBuyDomainsProvider);
-    void connect() => unawaited(context.pushOnce('/settings/domains/connect'));
-    void find() => unawaited(context.pushOnce('/settings/domains/find'));
+    void connect() {
+      if (_atDomainLimit(ref, orgId)) {
+        unawaited(_showDomainUpgrade(context, ref));
+        return;
+      }
+      unawaited(context.pushOnce('/settings/domains/connect'));
+    }
+    void find() {
+      if (_atDomainLimit(ref, orgId)) {
+        unawaited(_showDomainUpgrade(context, ref));
+        return;
+      }
+      unawaited(context.pushOnce('/settings/domains/find'));
+    }
     final connectButton = canBuy
         ? OutlinedButton.icon(
             key: const Key('domainsConnect'),

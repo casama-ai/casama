@@ -328,10 +328,29 @@ void main() {
         expect(e.params['platform'], 'ios');
         expect(e.params['distribution'], 'app_store');
         expect(e.params['server_kind'], 'cloud');
-        expect(e.params['event_source'], 'client');
+        expect(e.params['event_origin'], 'client');
       }
       expect(events[1].name, 'select_item');
       expect(events[1].params['plan'], 'pro_yearly');
+    });
+
+    test('event source is preserved as event_source and never clobbered by super properties', () {
+      final superProps = ga4SuperParams(
+        environment: 'production',
+        platform: 'android',
+        distribution: 'google_play',
+        serverKind: 'cloud',
+      );
+      final events = ga4Events(
+        'paywall_view',
+        {'source': 'feature_bots', 'paywall_kind': 'regular'},
+        superProps: superProps,
+      );
+      expect(events, hasLength(2));
+      for (final e in events) {
+        expect(e.params['event_source'], 'feature_bots');
+        expect(e.params['event_origin'], 'client');
+      }
     });
   });
 }

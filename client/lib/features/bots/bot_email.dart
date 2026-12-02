@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/billing.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/share.dart';
@@ -18,6 +19,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
+import '../billing/upgrade_prompt.dart';
 import 'channels_screen.dart';
 
 /// A bot's hosted email address (BOT-EMAIL-PLAN), or null when it has none.
@@ -129,19 +131,32 @@ class _ClaimFormState extends ConsumerState<_ClaimForm> {
 
   Future<void> _submit() async {
     setState(() => _busy = true);
-    final claimed = await runGuarded(
-      context,
-      () => ref.read(backendProvider).claimMailAddress(widget.botId, _typed, surface: widget.surface),
-    );
+    try {
+      await ref.read(backendProvider).claimMailAddress(widget.botId, _typed, surface: widget.surface);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      if (problemOf(e)?.code == 'plan_limit') {
+        final l10n = context.l10n;
+        await showUpgradePrompt(
+          context,
+          feature: 'email',
+          title: l10n.upgradePromptEmailTitle,
+          description: l10n.upgradePromptEmailAddressBody,
+          planName: 'Plus',
+          tier: 'plus',
+        );
+        return;
+      }
+      showError(context, e);
+      _schedule();
+      return;
+    }
     if (!mounted) return;
     setState(() => _busy = false);
-    if (claimed != null) {
-      HapticsHelper.success();
-      ref.invalidate(mailAddressProvider(widget.botId));
-      ref.invalidate(channelsProvider(widget.botId));
-    } else {
-      _schedule();
-    }
+    HapticsHelper.success();
+    ref.invalidate(mailAddressProvider(widget.botId));
+    ref.invalidate(channelsProvider(widget.botId));
   }
 
   @override
@@ -335,6 +350,22 @@ class _AddressView extends ConsumerWidget {
                     }
                   },
                 ),
+                if (ref.watch(billingProvider).value case final b?
+                    when b.enabled && !b.unlimited && (b.limits['mail_new_day'] ?? 1) <= 0)
+                  GroupedTile(
+                    key: const Key('mailOutboundUpgrade'),
+                    icon: LucideIcons.send,
+                    title: l10n.botEmailOutboundTitle,
+                    subtitle: l10n.botEmailOutboundFreeSubtitle,
+                    onTap: () => showUpgradePrompt(
+                      context,
+                      feature: 'email',
+                      title: l10n.upgradePromptEmailOutboundTitle,
+                      description: l10n.upgradePromptEmailOutboundBody,
+                      planName: 'Plus',
+                      tier: 'plus',
+                    ),
+                  ),
               ],
             ),
           ),
