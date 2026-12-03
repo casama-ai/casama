@@ -120,6 +120,64 @@ void main() {
     expect(find.text('Category 10'), findsOneWidget);
   });
 
+  testWidgets('DataTable fits 3-column table with long venue names inside phone width', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(390, 844));
+    final backend = FakeBackend()
+      ..storedMessages = [
+        ChatMessageView(
+          id: 'msg-tour',
+          role: 'assistant',
+          text: 'Two Asia dates announced.',
+          createdAt: DateTime(2026),
+          ui: [
+            UiPart(
+              surfaceId: 'ui_tour',
+              messages: [
+                {
+                  'version': '1.0',
+                  'createSurface': {
+                    'surfaceId': 'ui_tour',
+                    'catalogId': 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
+                  },
+                },
+                {
+                  'version': '1.0',
+                  'updateComponents': {
+                    'surfaceId': 'ui_tour',
+                    'components': [
+                      {
+                        'id': 'root',
+                        'component': 'DataTable',
+                        'title': 'Limp Bizkit in Asia',
+                        'columns': ['Date', 'City / Venue', 'Price (PHP)'],
+                        'align': ['left', 'left', 'right'],
+                        'rows': [
+                          ['Wed 9 Dec 2026', 'Kuala Lumpur, National Hockey Stadium', '₱6,120–₱12,086'],
+                          ['Sat 23 Jan 2027', 'Mumbai, Mahalaxmi Racecourse', '₱5,515+'],
+                        ],
+                      },
+                    ],
+                  },
+                },
+              ],
+            ),
+          ],
+        ),
+      ];
+    await tester.pumpWidget(
+      harness(backend, const ChatScreen(botId: botId, conversationId: convId)),
+    );
+    await tester.pumpAndSettle();
+
+    final priceFinder = find.text('₱6,120–₱12,086');
+    expect(priceFinder, findsOneWidget);
+    // Price column must be inside the 390px phone viewport, not clipped off-screen.
+    final priceRect = tester.getRect(priceFinder);
+    expect(priceRect.right, lessThanOrEqualTo(390));
+  });
+
   testWidgets('Details card renders Calm UI rows with source footer and Copy/Share menu', (
     tester,
   ) async {

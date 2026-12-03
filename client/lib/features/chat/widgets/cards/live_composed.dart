@@ -978,16 +978,41 @@ class _DataTableBody extends StatefulWidget {
 class _DataTableBodyState extends State<_DataTableBody> {
   bool _expanded = false;
 
+  /// Proportional column weights based on each column's longest label/cell, clamped so a
+  /// single verbose column (like a venue name) wraps cleanly instead of pushing prices off-screen.
+  Map<int, TableColumnWidth> _fittedColumnWidths(List<List<String>> visibleRows) {
+    final colCount = widget.columns.length;
+    final widths = <int, TableColumnWidth>{};
+    for (var c = 0; c < colCount; c++) {
+      var maxLen = widget.columns[c].length;
+      for (final row in visibleRows) {
+        if (row[c].length > maxLen) maxLen = row[c].length;
+      }
+      final weight = maxLen.clamp(8, 22).toDouble();
+      widths[c] = FlexColumnWidth(weight);
+    }
+    return widths;
+  }
+
   Widget _buildGrid(BuildContext context, List<List<String>> visibleRows) {
     final scheme = context.colorScheme;
     final tt = context.textTheme;
     final colCount = widget.columns.length;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 280),
-        child: Table(
-          defaultColumnWidth: const IntrinsicColumnWidth(),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxW = constraints.maxWidth;
+        // Fit 2–3 column tables (and wider screens where each column gets ≥84px) cleanly
+        // inside the card width so numeric/price columns are never clipped off-screen on phones.
+        final fitToWidth =
+            maxW.isFinite && maxW >= 240 && (colCount <= 3 || maxW / colCount >= 84);
+        final cellPad = fitToWidth
+            ? const EdgeInsets.symmetric(horizontal: 8, vertical: 8)
+            : const EdgeInsets.symmetric(horizontal: 10, vertical: 8);
+        final table = Table(
+          columnWidths: fitToWidth ? _fittedColumnWidths(visibleRows) : null,
+          defaultColumnWidth: fitToWidth
+              ? const FlexColumnWidth()
+              : const MinColumnWidth(IntrinsicColumnWidth(), FixedColumnWidth(180)),
           border: TableBorder(
             horizontalInside: BorderSide(color: context.appColors.hairline, width: 1),
           ),
@@ -1000,7 +1025,7 @@ class _DataTableBodyState extends State<_DataTableBody> {
               children: [
                 for (var c = 0; c < colCount; c++)
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    padding: cellPad,
                     child: Text(
                       widget.columns[c],
                       textAlign: widget.aligns[c],
@@ -1020,7 +1045,7 @@ class _DataTableBodyState extends State<_DataTableBody> {
                 children: [
                   for (var c = 0; c < colCount; c++)
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: cellPad,
                       child: Text(
                         row[c],
                         textAlign: widget.aligns[c],
@@ -1037,8 +1062,38 @@ class _DataTableBodyState extends State<_DataTableBody> {
                 ],
               ),
           ],
-        ),
-      ),
+        );
+        if (fitToWidth) return table;
+        return Stack(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: maxW.isFinite ? maxW : 280),
+                child: table,
+              ),
+            ),
+            Positioned(
+              top: 0,
+              bottom: 0,
+              right: 0,
+              width: 18,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        scheme.surfaceContainerLow.withValues(alpha: 0),
+                        scheme.surfaceContainerLow.withValues(alpha: 0.9),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 

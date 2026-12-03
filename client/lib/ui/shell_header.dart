@@ -7,6 +7,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 import 'motion.dart';
+import 'server_reachability_bar.dart';
 import 'shell_layout.dart';
 import 'side_strip.dart';
 import 'labeled_icon_button.dart';
@@ -113,9 +114,10 @@ class ShellHeader extends StatelessWidget implements PreferredSizeWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _title(context),
-        // Coming and going (a bot starts or stops working) slides the title instead of jumping it.
-        ShowHide(
-          child: subtitle == null || subtitle!.isEmpty
+        // Coming and going (a bot starts or stops working, or server reconnects on mobile) slides
+        // within the fixed-height header instead of shifting anything below it.
+        ServerReachabilityHeaderSlot(
+          fallback: subtitle == null || subtitle!.isEmpty
               ? null
               : _SubtitleSwitcher(subtitle: subtitle!, shimmer: subtitleShimmer),
         ),

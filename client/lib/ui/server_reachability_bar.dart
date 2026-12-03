@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,13 +13,15 @@ import '../features/settings/about_you_screen.dart' show aboutYouProvider, userF
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import 'motion.dart';
 
 /// Shared state and actions for server reachability across the app.
 ///
 /// Owned by [ServerReachabilityBar] at the root and exposed via [ServerReachabilityScope] so
-/// wide-screen shells can dock the status into their sidebar or rail without duplicating polling
-/// or recovery logic. When no descendant host is mounted (phone layout, sign-in, full-screen
-/// routes), [ServerReachabilityBar] falls back to its slim top banner automatically.
+/// wide-screen shells can dock the status into their sidebar or rail, and compact/mobile screens
+/// can render it inline inside [ShellHeader] (Telegram/WhatsApp style) without shifting layout.
+/// When no descendant host is mounted (sign-in, bare full-screen routes), [ServerReachabilityBar]
+/// falls back to a floating pill overlay that still never shifts the viewport.
 class ServerReachabilityController extends ChangeNotifier {
   ServerReachabilityController({
     required Future<void> Function() onCheckNow,
@@ -37,20 +38,34 @@ class ServerReachabilityController extends ChangeNotifier {
   Reachability _reachability = serverReachability.value;
   bool _checking = false;
   bool _dockerDown = false;
+  bool _revealed = serverReachability.value != Reachability.ok;
   bool _recovered = false;
-  int _hosts = 0;
+  int _sidebarHosts = 0;
+  int _headerHosts = 0;
   bool _disposed = false;
 
   Reachability get reachability => _reachability;
   bool get checking => _checking;
   bool get dockerDown => _dockerDown;
 
-  /// Briefly true (~2 s) right after recovering from an unreachable state, so hosted cards and
-  /// banners can show a green "Back online" confirmation before collapsing smoothly.
+  /// True once an outage has outlasted the silent grace window (or was already offline on mount).
+  bool get revealed => _revealed;
+
+  /// Briefly true (~2 s) right after recovering from a visible outage, so hosted cards, headers,
+  /// and pills can show a green "Back online" confirmation before clearing smoothly.
   bool get recovered => _recovered;
 
-  bool get visible => _reachability != Reachability.ok || _recovered;
-  bool get isHosted => _hosts > 0;
+  bool get visible => (_reachability != Reachability.ok && _revealed) || _recovered;
+
+  /// True when a desktop sidebar card or tablet rail button is hosting the status.
+  bool get isSidebarHosted => _sidebarHosts > 0;
+
+  /// True when a [ShellHeader] is mounted and able to show inline mobile reachability status.
+  bool get isHeaderHosted => _headerHosts > 0;
+
+  /// True when any descendant host (sidebar, rail, or [ShellHeader]) owns the status UI.
+  bool get isHosted => _sidebarHosts > 0 || _headerHosts > 0;
+
   bool get isCasamaCloud => _checkCloud();
 
   Future<void> checkNow() => _checkNow();
@@ -59,12 +74,22 @@ class ServerReachabilityController extends ChangeNotifier {
   void openStatus() => openWebLink(remoteUri('status', 'https://status.casama.ai'));
 
   void addHost() {
-    _hosts++;
+    _sidebarHosts++;
     _notifySoon();
   }
 
   void removeHost() {
-    if (_hosts > 0) _hosts--;
+    if (_sidebarHosts > 0) _sidebarHosts--;
+    _notifySoon();
+  }
+
+  void addHeaderHost() {
+    _headerHosts++;
+    _notifySoon();
+  }
+
+  void removeHeaderHost() {
+    if (_headerHosts > 0) _headerHosts--;
     _notifySoon();
   }
 
@@ -72,17 +97,20 @@ class ServerReachabilityController extends ChangeNotifier {
     Reachability? reachability,
     bool? checking,
     bool? dockerDown,
+    bool? revealed,
     bool? recovered,
   }) {
     final changed =
         (reachability != null && reachability != _reachability) ||
         (checking != null && checking != _checking) ||
         (dockerDown != null && dockerDown != _dockerDown) ||
+        (revealed != null && revealed != _revealed) ||
         (recovered != null && recovered != _recovered);
     if (!changed) return;
     if (reachability != null) _reachability = reachability;
     if (checking != null) _checking = checking;
     if (dockerDown != null) _dockerDown = dockerDown;
+    if (revealed != null) _revealed = revealed;
     if (recovered != null) _recovered = recovered;
     if (!_disposed) notifyListeners();
   }
@@ -118,54 +146,84 @@ class ServerReachabilityScope extends InheritedNotifier<ServerReachabilityContro
   }
 }
 
-/// Root reachability controller and fallback top banner (D-296).
+/// Root reachability controller and zero-layout-shift floating fallback pill (D-296).
 ///
-/// Polls every few seconds while the server doesn't answer, checks whether local Docker stopped,
-/// refreshes providers on recovery, and shows a slim top bar whenever no sidebar or rail host is
-/// mounted (mobile layout, sign-in, full-screen views).
+/// Absorbs brief network blips (stale sockets on resume, Wi-Fi handoffs, short deploys) with a
+/// silent retry window ([graceDuration]) before showing any UI. Once revealed, polls with
+/// exponential backoff ([backoffDelays]), checks whether local Docker stopped, and refreshes
+/// providers on recovery.
 class ServerReachabilityBar extends ConsumerStatefulWidget {
-  const ServerReachabilityBar({super.key, required this.child});
+  const ServerReachabilityBar({
+    super.key,
+    required this.child,
+    this.graceDuration = defaultGraceDuration,
+  });
 
-  /// How long the green "Back online" confirmation lingers before collapsing.
+  /// Silent retry window before surfacing offline UI for a newly unreachable server.
+  static const defaultGraceDuration = Duration(seconds: 3);
+
+  /// First silent probe inside the grace window to recover quickly from transient blips.
+  static const silentProbeDelay = Duration(milliseconds: 1200);
+
+  /// Exponential backoff delays for ongoing reachability probes once an outage is confirmed.
+  static const backoffDelays = [
+    Duration(seconds: 2),
+    Duration(seconds: 4),
+    Duration(seconds: 8),
+    Duration(seconds: 15),
+    Duration(seconds: 30),
+  ];
+
+  /// How long the green "Back online" confirmation lingers before clearing smoothly.
   static const recoveredDuration = Duration(seconds: 2);
 
   final Widget child;
+  final Duration graceDuration;
 
   @override
   ConsumerState<ServerReachabilityBar> createState() => _ServerReachabilityBarState();
 }
 
 class _ServerReachabilityBarState extends ConsumerState<ServerReachabilityBar> {
-  static const _every = Duration(seconds: 10);
-
   late final ServerReachabilityController _controller;
-  Timer? _timer;
+  Timer? _graceTimer;
+  Timer? _pollTimer;
   Timer? _recoveredTimer;
   AppLifecycleListener? _lifecycle;
   Reachability _last = serverReachability.value;
+  int _backoffStep = 0;
 
   @override
   void initState() {
     super.initState();
     _controller = ServerReachabilityController(
-      onCheckNow: _check,
+      onCheckNow: _manualCheck,
       onOpenDocker: _openDocker,
-      isCasamaCloud: () => Uri.tryParse(ref.read(backendProvider).apiUrl)?.host == 'api.casama.ai',
+      isCasamaCloud: () => isCasamaCloud(ref.read(backendProvider).apiUrl),
     );
     serverReachability.addListener(_changed);
     _lifecycle = AppLifecycleListener(
       onResume: () {
-        if (serverReachability.value != Reachability.ok) unawaited(_check());
+        if (serverReachability.value != Reachability.ok) {
+          _backoffStep = 0;
+          unawaited(_check());
+        }
       },
     );
-    _changed();
+    if (_last != Reachability.ok) {
+      // Mounted while already offline: reveal immediately and start backoff polling.
+      _controller._update(reachability: _last, revealed: true, recovered: false);
+      _schedulePoll();
+      unawaited(_lookAtDocker());
+    }
   }
 
   @override
   void dispose() {
     serverReachability.removeListener(_changed);
     _lifecycle?.dispose();
-    _timer?.cancel();
+    _graceTimer?.cancel();
+    _pollTimer?.cancel();
     _recoveredTimer?.cancel();
     _controller.dispose();
     super.dispose();
@@ -173,26 +231,69 @@ class _ServerReachabilityBarState extends ConsumerState<ServerReachabilityBar> {
 
   void _changed() {
     final now = serverReachability.value;
-    final back = _last != Reachability.ok && now == Reachability.ok;
+    final wasOffline = _last != Reachability.ok;
+    final back = wasOffline && now == Reachability.ok;
     _last = now;
     if (now == Reachability.ok) {
-      _timer?.cancel();
-      _timer = null;
+      _graceTimer?.cancel();
+      _graceTimer = null;
+      _pollTimer?.cancel();
+      _pollTimer = null;
+      _backoffStep = 0;
       _recoveredTimer?.cancel();
-      if (back) {
-        _controller._update(reachability: now, dockerDown: false, recovered: true);
+      final wasVisible = _controller.revealed;
+      if (back && wasVisible) {
+        _controller._update(
+          reachability: now,
+          dockerDown: false,
+          revealed: false,
+          recovered: true,
+        );
         _recoveredTimer = Timer(ServerReachabilityBar.recoveredDuration, () {
           if (mounted) _controller._update(recovered: false);
         });
       } else {
-        _controller._update(reachability: now, dockerDown: false, recovered: false);
+        _controller._update(
+          reachability: now,
+          dockerDown: false,
+          revealed: false,
+          recovered: false,
+        );
       }
     } else {
       _recoveredTimer?.cancel();
       _recoveredTimer = null;
-      _controller._update(reachability: now, recovered: false);
-      _timer ??= Timer.periodic(_every, (_) => unawaited(_check()));
-      unawaited(_lookAtDocker());
+      if (!wasOffline) {
+        // Newly unreachable: stay silent during the grace window while probing once quickly.
+        _backoffStep = 0;
+        if (widget.graceDuration <= Duration.zero) {
+          _controller._update(reachability: now, revealed: true, recovered: false);
+          _schedulePoll();
+        } else {
+          _controller._update(reachability: now, revealed: false, recovered: false);
+          _graceTimer?.cancel();
+          _graceTimer = Timer(widget.graceDuration, () {
+            if (!mounted || serverReachability.value == Reachability.ok) return;
+            _controller._update(revealed: true);
+            if (_pollTimer == null && !_controller.checking) _schedulePoll();
+          });
+          _pollTimer?.cancel();
+          final silentDelay = ServerReachabilityBar.silentProbeDelay < widget.graceDuration
+              ? ServerReachabilityBar.silentProbeDelay
+              : widget.graceDuration;
+          _pollTimer = Timer(silentDelay, () {
+            _pollTimer = null;
+            if (mounted && serverReachability.value != Reachability.ok) {
+              unawaited(_check());
+            }
+          });
+        }
+        unawaited(_lookAtDocker());
+      } else {
+        // Still offline (e.g. unreachable <-> serverOffline): keep existing grace/backoff timers.
+        _controller._update(reachability: now, recovered: false);
+        unawaited(_lookAtDocker());
+      }
     }
     // Back: what's on screen came from the offline cache or failed to load; fetch it again.
     if (back) {
@@ -216,6 +317,19 @@ class _ServerReachabilityBarState extends ConsumerState<ServerReachabilityBar> {
     }
   }
 
+  void _schedulePoll() {
+    _pollTimer?.cancel();
+    final delays = ServerReachabilityBar.backoffDelays;
+    final delay = delays[_backoffStep.clamp(0, delays.length - 1)];
+    if (_backoffStep < delays.length - 1) _backoffStep++;
+    _pollTimer = Timer(delay, () {
+      _pollTimer = null;
+      if (mounted && serverReachability.value != Reachability.ok) {
+        unawaited(_check());
+      }
+    });
+  }
+
   Future<void> _lookAtDocker() async {
     final down = await checkLocalDocker(ref.read(backendProvider).apiUrl);
     if (mounted && serverReachability.value != Reachability.ok) {
@@ -223,49 +337,67 @@ class _ServerReachabilityBarState extends ConsumerState<ServerReachabilityBar> {
     }
   }
 
+  Future<void> _manualCheck() async {
+    _backoffStep = 0;
+    await _check();
+  }
+
   Future<void> _check() async {
     if (_controller.checking) return;
+    _pollTimer?.cancel();
+    _pollTimer = null;
     _controller._update(checking: true);
     try {
-      await checkServer(ref.read(backendProvider).apiUrl);
+      await probeServer(ref.read(backendProvider).apiUrl);
       if (serverReachability.value != Reachability.ok) await _lookAtDocker();
     } finally {
-      if (mounted) _controller._update(checking: false);
+      if (mounted) {
+        _controller._update(checking: false);
+        if (serverReachability.value != Reachability.ok) _schedulePoll();
+      }
     }
   }
 
   Future<void> _openDocker() async {
     await openDocker();
-    await _check();
+    await _manualCheck();
   }
 
   @override
   Widget build(BuildContext context) {
     // Watch backendProvider so the Casama Cloud status button stays in sync if the server changes.
-    final isCloud = Uri.tryParse(ref.watch(backendProvider).apiUrl)?.host == 'api.casama.ai';
+    final isCloud = isCasamaCloud(ref.watch(backendProvider).apiUrl);
     return ServerReachabilityScope(
       controller: _controller,
       child: ListenableBuilder(
         listenable: _controller,
         builder: (context, _) {
-          final showTopBar = _controller.visible && !_controller.isHosted;
-          // The same two children always, so the app below is never rebuilt from scratch when the
-          // bar comes and goes; only the top padding moves from the app to the bar.
-          return Column(
+          final showFallback = _controller.visible && !_controller.isHosted;
+          // Overlaid in a Stack so the app beneath never shifts vertically or toggles top padding.
+          return Stack(
             children: [
-              AnimatedSize(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOutCubic,
-                alignment: Alignment.topCenter,
-                child: !showTopBar
-                    ? const SizedBox(width: double.infinity)
-                    : _TopReachabilityBanner(controller: _controller, isCloud: isCloud),
-              ),
-              Expanded(
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: showTopBar,
-                  child: widget.child,
+              widget.child,
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: IgnorePointer(
+                  ignoring: !showFallback,
+                  child: SafeArea(
+                    bottom: false,
+                    child: AnimatedSlide(
+                      offset: showFallback ? Offset.zero : const Offset(0, -1.5),
+                      duration: AppMotion.of(context, AppMotion.fast),
+                      curve: Curves.easeOutCubic,
+                      child: AnimatedOpacity(
+                        opacity: showFallback ? 1 : 0,
+                        duration: AppMotion.of(context, AppMotion.fast),
+                        child: showFallback
+                            ? _FloatingReachabilityPill(controller: _controller, isCloud: isCloud)
+                            : const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -276,8 +408,8 @@ class _ServerReachabilityBarState extends ConsumerState<ServerReachabilityBar> {
   }
 }
 
-class _TopReachabilityBanner extends StatelessWidget {
-  const _TopReachabilityBanner({required this.controller, required this.isCloud});
+class _FloatingReachabilityPill extends StatelessWidget {
+  const _FloatingReachabilityPill({required this.controller, required this.isCloud});
 
   final ServerReachabilityController controller;
   final bool isCloud;
@@ -288,35 +420,34 @@ class _TopReachabilityBanner extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final appColors = context.appColors;
+    final dark = context.isDark;
 
     if (controller.reachability == Reachability.ok && controller.recovered) {
       final bg = appColors.positive;
       final bgBrightness = ThemeData.estimateBrightnessForColor(bg);
       final fg = bgBrightness == Brightness.light ? Colors.black87 : Colors.white;
-      final statusBarStyle = SystemUiOverlayStyle(
-        statusBarBrightness: bgBrightness,
-        statusBarIconBrightness: bgBrightness == Brightness.light ? Brightness.dark : Brightness.light,
-      );
-      return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: statusBarStyle,
-        child: Material(
-          key: const Key('serverReachabilityRecoveredBar'),
-          color: bg,
-          child: SafeArea(
-            bottom: false,
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.sm, 0),
+          child: Material(
+            key: const Key('serverReachabilityRecoveredBar'),
+            color: bg,
+            elevation: dark ? 8 : 4,
+            shadowColor: Colors.black.withValues(alpha: dark ? 0.45 : 0.18),
+            shape: const StadiumBorder(),
+            clipBehavior: Clip.antiAlias,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.xs),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(LucideIcons.check, size: 16, color: fg),
+                  Icon(LucideIcons.check, size: 15, color: fg),
                   const SizedBox(width: AppSpace.xs),
-                  Expanded(
-                    child: Text(
-                      l10n.reachabilityBackOnline,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodyMedium?.copyWith(color: fg, fontWeight: FontWeight.w600),
-                    ),
+                  Text(
+                    l10n.reachabilityBackOnline,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelLarge?.copyWith(color: fg, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -327,75 +458,90 @@ class _TopReachabilityBanner extends StatelessWidget {
     }
 
     final state = controller.reachability;
-    final barBrightness = ThemeData.estimateBrightnessForColor(scheme.inverseSurface);
-    final statusBarStyle = SystemUiOverlayStyle(
-      statusBarBrightness: barBrightness,
-      statusBarIconBrightness: barBrightness == Brightness.light ? Brightness.dark : Brightness.light,
-    );
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: statusBarStyle,
-      child: Material(
-        key: const Key('serverReachabilityBar'),
-        color: scheme.inverseSurface,
-        child: SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
-            child: Row(
-              children: [
-                Icon(
-                  state == Reachability.serverOffline || controller.dockerDown
-                      ? LucideIcons.serverOff
-                      : LucideIcons.wifiOff,
-                  size: 18,
-                  color: scheme.onInverseSurface,
-                ),
-                const SizedBox(width: AppSpace.sm),
-                Expanded(
-                  child: Text(
-                    controller.dockerDown
-                        ? l10n.localDockerStopped
-                        : state == Reachability.serverOffline
-                        ? l10n.serverOfflineTitle
-                        : l10n.cannotReachServer,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onInverseSurface,
-                      fontWeight: FontWeight.w600,
+    final accent = _accentFor(context, controller);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.sm, 0),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 540),
+          child: Material(
+            key: const Key('serverReachabilityBar'),
+            color: scheme.inverseSurface,
+            elevation: dark ? 10 : 6,
+            shadowColor: Colors.black.withValues(alpha: dark ? 0.5 : 0.2),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.tile),
+              side: BorderSide(color: accent.withValues(alpha: 0.45)),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    state == Reachability.serverOffline || controller.dockerDown
+                        ? LucideIcons.serverOff
+                        : LucideIcons.wifiOff,
+                    size: 17,
+                    color: accent,
+                  ),
+                  const SizedBox(width: AppSpace.sm),
+                  Flexible(
+                    child: Text(
+                      controller.dockerDown
+                          ? l10n.localDockerStopped
+                          : state == Reachability.serverOffline
+                          ? l10n.serverOfflineTitle
+                          : l10n.cannotReachServer,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onInverseSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-                // Casama Cloud's public status page (D-304): is it us or them?
-                if (isCloud)
+                  // Casama Cloud's public status page (D-304): is it us or them?
+                  if (isCloud)
+                    TextButton(
+                      key: const Key('serverReachabilityStatus'),
+                      onPressed: controller.openStatus,
+                      style: TextButton.styleFrom(
+                        foregroundColor: scheme.inversePrimary,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: Text(l10n.serviceStatus),
+                    ),
+                  if (controller.dockerDown && canOpenDocker())
+                    TextButton(
+                      key: const Key('serverReachabilityOpenDocker'),
+                      onPressed: controller.checking ? null : controller.openDocker,
+                      style: TextButton.styleFrom(
+                        foregroundColor: scheme.inversePrimary,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: Text(l10n.setupDockerOpen),
+                    ),
                   TextButton(
-                    key: const Key('serverReachabilityStatus'),
-                    onPressed: controller.openStatus,
-                    style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
-                    child: Text(l10n.serviceStatus),
+                    key: const Key('serverReachabilityRetry'),
+                    onPressed: controller.checking ? null : controller.checkNow,
+                    style: TextButton.styleFrom(
+                      foregroundColor: scheme.inversePrimary,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    child: controller.checking
+                        ? SizedBox.square(
+                            dimension: 15,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: scheme.inversePrimary,
+                            ),
+                          )
+                        : Text(l10n.retry),
                   ),
-                if (controller.dockerDown && canOpenDocker())
-                  TextButton(
-                    key: const Key('serverReachabilityOpenDocker'),
-                    onPressed: controller.checking ? null : controller.openDocker,
-                    style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
-                    child: Text(l10n.setupDockerOpen),
-                  ),
-                TextButton(
-                  key: const Key('serverReachabilityRetry'),
-                  onPressed: controller.checking ? null : controller.checkNow,
-                  style: TextButton.styleFrom(foregroundColor: scheme.inversePrimary),
-                  child: controller.checking
-                      ? SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: scheme.inversePrimary,
-                          ),
-                        )
-                      : Text(l10n.retry),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -405,7 +551,7 @@ class _TopReachabilityBanner extends StatelessWidget {
 }
 
 /// Mixin that registers a docked reachability widget with [ServerReachabilityScope] so the root
-/// top banner steps aside while the sidebar or rail hosts the status.
+/// fallback pill steps aside while the sidebar or rail hosts the status.
 mixin _ReachabilityHostMixin<T extends StatefulWidget> on State<T> {
   ServerReachabilityController? _hostController;
 
@@ -428,6 +574,140 @@ mixin _ReachabilityHostMixin<T extends StatefulWidget> on State<T> {
     _hostController = null;
     super.dispose();
   }
+}
+
+/// Inline Telegram/WhatsApp-style reachability status for [ShellHeader].
+///
+/// Registers as a header host so the root fallback pill stays hidden on mobile screens that have a
+/// [ShellHeader]. When a sidebar or rail is already hosting reachability (tablet/desktop), this
+/// renders [fallback] unchanged. When offline on compact/mobile, it morphs the subtitle slot in
+/// place inside the fixed-height header and opens a details sheet on tap.
+class ServerReachabilityHeaderSlot extends StatefulWidget {
+  const ServerReachabilityHeaderSlot({
+    super.key,
+    required this.fallback,
+  });
+
+  final Widget? fallback;
+
+  @override
+  State<ServerReachabilityHeaderSlot> createState() => _ServerReachabilityHeaderSlotState();
+}
+
+class _ServerReachabilityHeaderSlotState extends State<ServerReachabilityHeaderSlot> {
+  ServerReachabilityController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = ServerReachabilityScope.maybeOf(context);
+    if (!identical(next, _controller)) {
+      _controller?.removeHeaderHost();
+      _controller = next;
+      _controller?.addHeaderHost();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.removeHeaderHost();
+    _controller = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _controller;
+    final showInline = c != null && c.visible && !c.isSidebarHosted;
+    if (!showInline) {
+      return ShowHide(child: widget.fallback);
+    }
+
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final accent = _accentFor(context, c);
+    final isRecovered = c.reachability == Reachability.ok && c.recovered;
+    final title = _compactTitle(l10n, c);
+
+    final statusRow = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (isRecovered)
+          Icon(LucideIcons.check, size: 12, color: accent)
+        else if (c.checking)
+          SizedBox.square(
+            dimension: 10,
+            child: CircularProgressIndicator(strokeWidth: 1.6, color: accent),
+          )
+        else
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+          ),
+        const SizedBox(width: 5),
+        Flexible(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: text.bodySmall?.copyWith(
+              color: accent,
+              fontWeight: FontWeight.w600,
+              height: 1.25,
+            ),
+          ),
+        ),
+        if (!isRecovered) ...[
+          const SizedBox(width: 2),
+          Icon(LucideIcons.chevronRight, size: 12, color: accent.withValues(alpha: 0.8)),
+        ],
+      ],
+    );
+
+    final Widget content = isRecovered
+        ? KeyedSubtree(
+            key: const Key('serverReachabilityHeaderRecovered'),
+            child: statusRow,
+          )
+        : Semantics(
+            button: true,
+            label: title,
+            child: InkWell(
+              key: const Key('serverReachabilityHeaderStatus'),
+              borderRadius: AppRadius.rowAll,
+              onTap: () => showServerReachabilityDetails(context, c),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 1),
+                child: statusRow,
+              ),
+            ),
+          );
+
+    return ShowHide(child: content);
+  }
+}
+
+/// Opens the reachability details sheet (mobile) or dialog (tablet/desktop) with Retry, Status,
+/// and Open Docker actions. Auto-closes after recovery finishes.
+Future<void> showServerReachabilityDetails(
+  BuildContext context,
+  ServerReachabilityController controller,
+) async {
+  final compact = AppBreakpoints.of(MediaQuery.sizeOf(context).width) == WindowSize.compact;
+  if (compact) {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => _ReachabilityDetailsContent(controller: controller, isSheet: true),
+    );
+    return;
+  }
+  await showDialog<void>(
+    context: context,
+    builder: (_) => _ReachabilityDetailsContent(controller: controller, isSheet: false),
+  );
 }
 
 Color _accentFor(BuildContext context, ServerReachabilityController c) {
@@ -614,10 +894,7 @@ class ServerReachabilityRailIndicator extends StatefulWidget {
 class _ServerReachabilityRailIndicatorState extends State<ServerReachabilityRailIndicator>
     with _ReachabilityHostMixin<ServerReachabilityRailIndicator> {
   Future<void> _openPopover(ServerReachabilityController controller) async {
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => _ReachabilityPopoverDialog(controller: controller),
-    );
+    await showServerReachabilityDetails(context, controller);
   }
 
   @override
@@ -666,16 +943,17 @@ class _ServerReachabilityRailIndicatorState extends State<ServerReachabilityRail
   }
 }
 
-class _ReachabilityPopoverDialog extends StatefulWidget {
-  const _ReachabilityPopoverDialog({required this.controller});
+class _ReachabilityDetailsContent extends StatefulWidget {
+  const _ReachabilityDetailsContent({required this.controller, required this.isSheet});
 
   final ServerReachabilityController controller;
+  final bool isSheet;
 
   @override
-  State<_ReachabilityPopoverDialog> createState() => _ReachabilityPopoverDialogState();
+  State<_ReachabilityDetailsContent> createState() => _ReachabilityDetailsContentState();
 }
 
-class _ReachabilityPopoverDialogState extends State<_ReachabilityPopoverDialog> {
+class _ReachabilityDetailsContentState extends State<_ReachabilityDetailsContent> {
   var _popped = false;
 
   @override
@@ -711,81 +989,93 @@ class _ReachabilityPopoverDialogState extends State<_ReachabilityPopoverDialog> 
         final isOnline = controller.reachability == Reachability.ok;
         final showOpenDocker = !isOnline && controller.dockerDown && canOpenDocker();
 
+        final body = Padding(
+          padding: widget.isSheet
+              ? const EdgeInsets.fromLTRB(AppSpace.lg, 0, AppSpace.lg, AppSpace.lg)
+              : const EdgeInsets.all(AppSpace.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: AppSpace.xs),
+                  Expanded(
+                    child: Text(
+                      _compactTitle(l10n, controller),
+                      style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  if (!widget.isSheet)
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(LucideIcons.x, size: 18),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                ],
+              ),
+              if (!isOnline) ...[
+                const SizedBox(height: AppSpace.xs),
+                Text(
+                  _compactHint(l10n, controller),
+                  style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: AppSpace.md),
+                Wrap(
+                  spacing: AppSpace.xs,
+                  runSpacing: AppSpace.xs,
+                  children: [
+                    if (showOpenDocker)
+                      FilledButton.tonal(
+                        key: const Key('railReachabilityOpenDocker'),
+                        onPressed: controller.checking ? null : controller.openDocker,
+                        child: Text(l10n.setupDockerOpen),
+                      ),
+                    FilledButton(
+                      key: const Key('railReachabilityRetry'),
+                      onPressed: controller.checking ? null : controller.checkNow,
+                      child: controller.checking
+                          ? SizedBox.square(
+                              dimension: 15,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: scheme.onPrimary,
+                              ),
+                            )
+                          : Text(l10n.reachabilityRetry),
+                    ),
+                    if (controller.isCasamaCloud)
+                      TextButton(
+                        key: const Key('railReachabilityStatus'),
+                        onPressed: controller.openStatus,
+                        child: Text(l10n.serviceStatus),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        );
+
+        if (widget.isSheet) {
+          return KeyedSubtree(
+            key: const Key('serverReachabilityDetailsSheet'),
+            child: body,
+          );
+        }
+
         return Dialog(
           key: const Key('serverReachabilityRailPopover'),
           insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.card)),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 340),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpace.md),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-                      ),
-                      const SizedBox(width: AppSpace.xs),
-                      Expanded(
-                        child: Text(
-                          _compactTitle(l10n, controller),
-                          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        icon: const Icon(LucideIcons.x, size: 18),
-                        onPressed: () => Navigator.of(context).pop(),
-                      ),
-                    ],
-                  ),
-                  if (!isOnline) ...[
-                    const SizedBox(height: AppSpace.xs),
-                    Text(
-                      _compactHint(l10n, controller),
-                      style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: AppSpace.md),
-                    Wrap(
-                      spacing: AppSpace.xs,
-                      runSpacing: AppSpace.xs,
-                      children: [
-                        if (showOpenDocker)
-                          FilledButton.tonal(
-                            key: const Key('railReachabilityOpenDocker'),
-                            onPressed: controller.checking ? null : controller.openDocker,
-                            child: Text(l10n.setupDockerOpen),
-                          ),
-                        FilledButton(
-                          key: const Key('railReachabilityRetry'),
-                          onPressed: controller.checking ? null : controller.checkNow,
-                          child: controller.checking
-                              ? SizedBox.square(
-                                  dimension: 15,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: scheme.onPrimary,
-                                  ),
-                                )
-                              : Text(l10n.reachabilityRetry),
-                        ),
-                        if (controller.isCasamaCloud)
-                          TextButton(
-                            key: const Key('railReachabilityStatus'),
-                            onPressed: controller.openStatus,
-                            child: Text(l10n.serviceStatus),
-                          ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
+            child: body,
           ),
         );
       },

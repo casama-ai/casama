@@ -100,3 +100,7 @@ Future<bool> checkServer(String apiUrl) async {
     dio.close();
   }
 }
+
+/// Injectable probe used by [ServerReachabilityBar] for silent retries and backoff polling;
+/// defaults to [checkServer] and can be stubbed in tests.
+Future<bool> Function(String apiUrl) probeServer = checkServer;

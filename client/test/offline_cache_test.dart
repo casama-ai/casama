@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:drift/native.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,9 +67,13 @@ void main() {
     expect(find.byKey(const Key('offlineNote')), findsOneWidget);
   });
 
-  testWidgets('no second offline bar in chat while the top reachability bar is up, and no flash on reconnect', (tester) async {
+  testWidgets('no second offline bar in chat while reachability is hosted in header, and no flash on reconnect', (tester) async {
     await setSize(tester, const Size(700, 900));
-    addTearDown(() => serverReachability.value = Reachability.ok);
+    probeServer = (_) async => false;
+    addTearDown(() {
+      probeServer = checkServer;
+      serverReachability.value = Reachability.ok;
+    });
     final cache = MemoryCache();
     final backend = _HeldMessagesBackend()
       ..storedMessages = [
@@ -86,7 +89,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Server goes unreachable: top bar shows, chat keeps saved messages without stacking a second offline bar.
+    // Server goes unreachable: inline header status shows, chat keeps saved messages without stacking a second offline bar.
     backend.offline = true;
     serverReachability.value = Reachability.unreachable;
     await tester.pumpWidget(const SizedBox());
@@ -99,13 +102,14 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Two invoices are due.'), findsOneWidget);
-    expect(find.byKey(const Key('serverReachabilityBar')), findsOneWidget);
+    expect(find.byKey(const Key('serverReachabilityHeaderStatus')), findsOneWidget);
+    expect(find.byKey(const Key('serverReachabilityBar')), findsNothing);
     expect(find.byKey(const Key('offlineNote')), findsNothing);
 
-    // Self-hosted server offline: still only the top bar.
+    // Self-hosted server offline: still only the inline header status.
     serverReachability.value = Reachability.serverOffline;
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const Key('serverReachabilityBar')), findsOneWidget);
+    expect(find.byKey(const Key('serverReachabilityHeaderStatus')), findsOneWidget);
     expect(find.byKey(const Key('offlineNote')), findsNothing);
 
     // Server returns while the thread reload is still in flight: offlineNote must not flash.
@@ -121,18 +125,23 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('offlineNote')), findsNothing);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byKey(const Key('serverReachabilityBar')), findsNothing);
+    expect(find.byKey(const Key('serverReachabilityHeaderStatus')), findsNothing);
     expect(find.byKey(const Key('offlineNote')), findsNothing);
 
     gate.complete();
+    await tester.pump(ServerReachabilityBar.recoveredDuration);
     await tester.pumpAndSettle();
     expect(find.text('Both are paid now.'), findsOneWidget);
     expect(find.byKey(const Key('offlineNote')), findsNothing);
   });
 
-  testWidgets('reachability bar sets contrasting status bar brightness for its inverse surface', (tester) async {
+  testWidgets('floating reachability fallback overlays without shifting the app viewport', (tester) async {
     await setSize(tester, const Size(500, 800));
-    addTearDown(() => serverReachability.value = Reachability.ok);
+    probeServer = (_) async => false;
+    addTearDown(() {
+      probeServer = checkServer;
+      serverReachability.value = Reachability.ok;
+    });
     final backend = FakeBackend();
     serverReachability.value = Reachability.unreachable;
 
@@ -143,22 +152,18 @@ void main() {
           theme: AppTheme.dark(),
           localizationsDelegates: testLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const ServerReachabilityBar(child: SizedBox()),
+          home: const ServerReachabilityBar(
+            child: SizedBox.expand(key: Key('rootChild')),
+          ),
         ),
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
-    final region = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-      find.ancestor(
-        of: find.byKey(const Key('serverReachabilityBar')),
-        matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
-      ),
-    );
-    // Dark theme uses a light inverseSurface, so status bar icons must be dark (iOS brightness: light).
-    expect(region.value.statusBarBrightness, Brightness.light);
-    expect(region.value.statusBarIconBrightness, Brightness.dark);
+    expect(find.byKey(const Key('serverReachabilityBar')), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('rootChild'))).dy, 0);
 
     serverReachability.value = Reachability.ok;
+    await tester.pump(ServerReachabilityBar.recoveredDuration);
     await tester.pump(const Duration(milliseconds: 300));
   });
 }

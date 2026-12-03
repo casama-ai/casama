@@ -18,6 +18,7 @@ void main() {
   setUp(() {
     opened = 0;
     checkLocalDocker = (_) async => true;
+    probeServer = (_) async => false;
     openDocker = () async {
       opened++;
       return true;
@@ -27,6 +28,7 @@ void main() {
 
   tearDown(() {
     checkLocalDocker = localDockerDown;
+    probeServer = checkServer;
     serverReachability.value = Reachability.ok;
   });
 
@@ -39,6 +41,7 @@ void main() {
     );
     serverReachability.value = Reachability.unreachable;
     await tester.pump();
+    await tester.pump(ServerReachabilityBar.defaultGraceDuration);
     await tester.pump(const Duration(milliseconds: 300));
     expect(
       find.text("Docker isn't running, so your server is stopped"),
@@ -52,13 +55,16 @@ void main() {
     // Someone else's server, or Docker running: the usual wording, no Docker button.
     checkLocalDocker = (_) async => false;
     serverReachability.value = Reachability.ok;
+    await tester.pump(ServerReachabilityBar.recoveredDuration);
     await tester.pump(const Duration(milliseconds: 300));
     serverReachability.value = Reachability.unreachable;
     await tester.pump();
+    await tester.pump(ServerReachabilityBar.defaultGraceDuration);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text("Can't reach your Casama server"), findsOneWidget);
     expect(find.byKey(const Key('serverReachabilityOpenDocker')), findsNothing);
     serverReachability.value = Reachability.ok;
+    await tester.pump(ServerReachabilityBar.recoveredDuration);
     await tester.pump(const Duration(milliseconds: 300));
   });
 

@@ -140,10 +140,11 @@ class SupabaseBackend implements Backend {
       },
       isNetworkError: (e) => isCrashNoise(e) || e is! sb.AuthException,
     ));
-    // Every call says whether the server answers, for the bar over the app (D-296).
-    watchReachability(client.api.dio, apiUrl);
-    // A short "too many requests" is waited out and sent again once.
+    // A short "too many requests" or transient busy error is waited out and sent again before
+    // reachability sees it, so a retried 503 never triggers a false offline state.
     client.api.dio.interceptors.add(RateLimitRetryInterceptor(client.api.dio));
+    // Every call says whether the server answers, for reachability status (D-296).
+    watchReachability(client.api.dio, apiUrl);
     AdminSecurity.accessToken = () => supabase.auth.currentSession?.accessToken;
     client.api.dio.interceptors.add(AdminSecurityInterceptor(
       client.api.dio,
