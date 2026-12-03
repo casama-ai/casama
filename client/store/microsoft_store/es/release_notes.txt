@@ -1,1 +1,1 @@
-Mueve un espacio de trabajo entre Casama Cloud y tu propio servidor, mira con qué cuenta y servidor vas a iniciar sesión y disfruta de un ajuste de ventanas más fluido en Windows.
+Un navegador web integrado que compartes con tu bot, con sitios de escritorio, «Solicitar sitio móvil» y Alt+clic para abrir enlaces. Previsualiza PDF, diapositivas, hojas de cálculo, código y archivos comprimidos sin salir de Casama. Las rutinas ahora pueden iniciarse con eventos y webhooks, las apps conectadas admiten varias cuentas, y los ajustes y temas son más tranquilos y sencillos.

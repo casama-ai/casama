@@ -1,1 +1,1 @@
-Verschiebe Workspaces zwischen Casama Cloud und deinem eigenen Server, sieh beim Anmelden Konto und Server und erlebe flüssigeres Ändern der Fenstergröße unter Windows.
+Ein eingebauter Webbrowser, den du und dein Bot gemeinsam nutzt, mit Desktop-Websites, „Mobile Website anfordern“ und Alt+Klick zum Öffnen von Links. Sieh dir PDFs, Folien, Tabellen, Code und Archive direkt in Casama an. Routinen starten jetzt auch durch Ereignisse und Webhooks, verbundene Apps unterstützen mehrere Konten, und Einstellungen und Designs sind ruhiger und einfacher.

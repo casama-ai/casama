@@ -1,1 +1,1 @@
-Pindahkan ruang kerja antara Casama Cloud dan servermu sendiri, lihat akun dan server tujuan saat masuk, serta ubah ukuran jendela Windows dengan lebih mulus.
+Browser web bawaan yang kamu gunakan bersama bot-mu, dengan situs versi desktop, Minta Situs Seluler, dan Alt+Klik untuk membuka tautan. Pratinjau PDF, slide, spreadsheet, kode, dan arsip tanpa keluar dari Casama. Rutinitas kini bisa dimulai dari peristiwa dan webhook, aplikasi yang terhubung mendukung lebih dari satu akun, serta Pengaturan dan tema kini lebih tenang dan sederhana.

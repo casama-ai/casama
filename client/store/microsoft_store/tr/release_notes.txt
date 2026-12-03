@@ -1,1 +1,1 @@
-Çalışma alanınızı Casama Cloud ile kendi sunucunuz arasında taşıyın, hangi hesap ve sunucuya giriş yaptığınızı görün. Windows'ta pencere boyutlandırma artık daha akıcı.
+Botunla birlikte kullandığın yerleşik bir web tarayıcısı: masaüstü siteleri, Mobil Siteyi İste ve bağlantıları Alt+Tık ile açma desteğiyle. PDF'leri, slaytları, tabloları, kodu ve arşivleri Casama'dan çıkmadan önizle. Rutinler artık olaylar ve webhook'larla başlayabiliyor, bağlı uygulamalar birden fazla hesabı destekliyor; Ayarlar ve temalar daha sakin ve sade.

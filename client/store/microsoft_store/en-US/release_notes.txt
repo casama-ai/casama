@@ -1,1 +1,1 @@
-Move a workspace between Casama Cloud and your own server, see which account and server you are signing in to, and smoother window resizing on Windows.
+A built-in web browser that you and your bot share, with desktop sites, Request Mobile Site and Alt+Click to open links. Preview PDFs, slides, spreadsheets, code and archives without leaving Casama. Routines can now start from events and webhooks, connected apps support more than one account, and Settings and themes are calmer and simpler.

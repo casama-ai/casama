@@ -1,1 +1,1 @@
-Di chuyển không gian làm việc giữa Casama Cloud và máy chủ riêng của bạn, xem rõ tài khoản và máy chủ đang đăng nhập, cùng thao tác đổi kích thước cửa sổ mượt mà hơn trên Windows.
+Trình duyệt web tích hợp mà bạn và bot cùng dùng, hỗ trợ trang web bản máy tính, Yêu cầu trang web di động và Alt+Click để mở liên kết. Xem trước PDF, trang trình chiếu, bảng tính, mã và tệp nén ngay trong Casama. Quy trình giờ có thể bắt đầu từ sự kiện và webhook, ứng dụng đã kết nối hỗ trợ nhiều tài khoản, phần Cài đặt và giao diện cũng nhẹ nhàng, đơn giản hơn.
