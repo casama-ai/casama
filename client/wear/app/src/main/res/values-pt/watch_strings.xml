@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Tentar novamente</string>
     <string name="watch_server_too_old" formatted="false">Atualize seu servidor do Casama para usar o relógio</string>
     <string name="watch_out_of_credits" formatted="false">Sem créditos</string>
+    <string name="watch_daily_limit_reached" formatted="false">Limite diário atingido</string>
+    <string name="watch_plan_limit_reached" formatted="false">Limite do plano atingido</string>
     <string name="watch_talk_on_phone" formatted="false">Iniciando a chamada no seu celular</string>
     <string name="watch_sign_out" formatted="false">Desconectar este relógio</string>
     <string name="watch_hide_details" formatted="false">Ocultar detalhes ao abaixar o pulso</string>

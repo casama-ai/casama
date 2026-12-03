@@ -365,7 +365,7 @@ fun SuggestionScreen(nav: NavHostController, suggestionId: String) {
     var done by remember(suggestionId) { mutableStateOf<String?>(null) }
     var failed by remember(suggestionId) { mutableStateOf(false) }
     // A limit was reached (402): nothing started, and the suggestion is still there.
-    var outOfCredits by remember(suggestionId) { mutableStateOf(false) }
+    var limitCode by remember(suggestionId) { mutableStateOf<String?>(null) }
     var busy by remember(suggestionId) { mutableStateOf(false) }
     var elsewhere by remember(suggestionId) { mutableStateOf(false) }
 
@@ -403,11 +403,16 @@ fun SuggestionScreen(nav: NavHostController, suggestionId: String) {
                 if (e.elsewhere) elsewhere = true else done = context.getString(R.string.watch_already_answered)
             } catch (e: ApiError.Refused) {
                 graph.haptics.problem()
-                outOfCredits = e.status == 402
-                failed = !outOfCredits
+                if (e.status == 402) {
+                    limitCode = e.code ?: "out_of_credits"
+                    failed = false
+                } else {
+                    limitCode = null
+                    failed = true
+                }
             } catch (_: ApiError) {
                 graph.haptics.problem()
-                outOfCredits = false
+                limitCode = null
                 failed = true
             } finally {
                 busy = false
@@ -425,8 +430,18 @@ fun SuggestionScreen(nav: NavHostController, suggestionId: String) {
             item { Text(stringResource(R.string.watch_suggests, need.bot), style = MaterialTheme.typography.bodySmall, color = CasamaColors.Secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
             item { Words(need.text, maxLines = 3, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
         }
-        if (failed || outOfCredits) {
-            item { Text(stringResource(if (outOfCredits) R.string.watch_out_of_credits else R.string.watch_couldnt_reach), color = CasamaColors.Stop, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
+        if (failed || limitCode != null) {
+            val labelRes = if (limitCode != null) limitLabelRes(limitCode) else R.string.watch_couldnt_reach
+            item { Text(stringResource(labelRes), color = CasamaColors.Stop, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
+            if (limitCode != null) {
+                item {
+                    FilledTonalButton(
+                        onClick = { scope.launch { openOnPhone(context, "/settings/billing", context.getString(labelRes)) } },
+                        modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
+                        transformation = SurfaceTransformation(spec),
+                    ) { Text(stringResource(R.string.watch_open_on_phone)) }
+                }
+            }
         }
         item {
             FilledTonalButton(

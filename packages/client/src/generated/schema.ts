@@ -22201,6 +22201,8 @@ export interface components {
                 dictation: boolean;
                 speech: boolean;
                 out_of_credits: boolean;
+                /** @enum {string|null} */
+                limit_reason?: "out_of_credits" | "daily_cap" | "plan_limit" | null;
             };
             analytics_opt_out?: boolean;
             crash_reporter?: string;

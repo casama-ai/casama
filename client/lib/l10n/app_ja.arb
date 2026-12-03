@@ -4530,6 +4530,8 @@
   "watchTryAgain": "再試行",
   "watchServerTooOld": "ウォッチを使うにはCasamaサーバーをアップデートしてください",
   "watchOutOfCredits": "クレジット不足",
+  "watchDailyLimitReached": "1日の上限に達しました",
+  "watchPlanLimitReached": "プランの上限に達しました",
   "watchTalkOnPhone": "スマートフォンで通話を開始しています",
   "watchSignOut": "このウォッチからサインアウト",
   "watchHideDetails": "手首を下げたら詳細を隠す",

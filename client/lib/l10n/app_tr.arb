@@ -4530,6 +4530,8 @@
   "watchTryAgain": "Yeniden dene",
   "watchServerTooOld": "Saati kullanmak için Casama sunucunuzu güncelleyin",
   "watchOutOfCredits": "Kredi bitti",
+  "watchDailyLimitReached": "Günlük limite ulaşıldı",
+  "watchPlanLimitReached": "Plan limitine ulaşıldı",
   "watchTalkOnPhone": "Arama telefonunuzda başlatılıyor",
   "watchSignOut": "Bu saatten oturumu kapat",
   "watchHideDetails": "Bileğim aşağıdayken ayrıntıları gizle",

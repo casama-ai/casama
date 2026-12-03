@@ -1186,6 +1186,44 @@ fieldset.ui-choices.chips {
   background: var(--warning);
 }
 
+/* ---- Limit card: calm explanation when credits or a daily/plan limit stops a run ---------- */
+
+.limit-banner {
+  padding: 0 var(--s-sm) var(--s-xs);
+}
+.limit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--r-card, 12px);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--fg);
+  font-size: var(--t-small);
+  text-align: left;
+}
+.limit-card-title {
+  font-weight: 600;
+  color: var(--fg);
+}
+.limit-card-body,
+.limit-card-hint {
+  color: var(--muted);
+  line-height: 1.4;
+}
+.limit-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.msg.user > .limit-card {
+  max-width: 100%;
+  margin-top: 6px;
+}
+
 /* ---- Composer: one rounded box, the field over a row of icons and the round send ---------- */
 
 .composer {

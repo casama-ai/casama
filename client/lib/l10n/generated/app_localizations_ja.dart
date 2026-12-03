@@ -19036,6 +19036,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchOutOfCredits => 'クレジット不足';
 
   @override
+  String get watchDailyLimitReached => '1日の上限に達しました';
+
+  @override
+  String get watchPlanLimitReached => 'プランの上限に達しました';
+
+  @override
   String get watchTalkOnPhone => 'スマートフォンで通話を開始しています';
 
   @override

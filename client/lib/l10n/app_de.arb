@@ -4530,6 +4530,8 @@
   "watchTryAgain": "Erneut versuchen",
   "watchServerTooOld": "Aktualisiere deinen Casama-Server, um die Watch zu nutzen",
   "watchOutOfCredits": "Keine Credits mehr",
+  "watchDailyLimitReached": "Tageslimit erreicht",
+  "watchPlanLimitReached": "Tariflimit erreicht",
   "watchTalkOnPhone": "Starte den Anruf auf deinem Telefon",
   "watchSignOut": "Von dieser Watch abmelden",
   "watchHideDetails": "Details verbergen, wenn mein Handgelenk gesenkt ist",

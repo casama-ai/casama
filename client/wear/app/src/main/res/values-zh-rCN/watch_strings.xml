@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">重试</string>
     <string name="watch_server_too_old" formatted="false">请更新你的 Casama 服务器以使用手表应用</string>
     <string name="watch_out_of_credits" formatted="false">额度已用完</string>
+    <string name="watch_daily_limit_reached" formatted="false">已达每日上限</string>
+    <string name="watch_plan_limit_reached" formatted="false">已达套餐上限</string>
     <string name="watch_talk_on_phone" formatted="false">正在手机上发起通话</string>
     <string name="watch_sign_out" formatted="false">退出此手表的登录</string>
     <string name="watch_hide_details" formatted="false">垂下手腕时隐藏详情</string>

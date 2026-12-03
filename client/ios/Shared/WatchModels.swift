@@ -135,17 +135,27 @@ struct WatchSelf: Decodable, Equatable {
     var dictation: Bool
     var speech: Bool
     var outOfCredits: Bool
-    private enum CodingKeys: String, CodingKey { case dictation, speech, outOfCredits }
+    var limitReason: String?
+    var effectiveLimitReason: String? { limitReason ?? (outOfCredits ? "out_of_credits" : nil) }
+    var isLimited: Bool { effectiveLimitReason != nil }
+    private enum CodingKeys: String, CodingKey { case dictation, speech, outOfCredits, limitReason }
     init(from decoder: Decoder) throws {
       let c = try decoder.container(keyedBy: CodingKeys.self)
       dictation = c.flag(.dictation)
       speech = c.flag(.speech)
       outOfCredits = c.flag(.outOfCredits)
+      limitReason = (try? c.decodeIfPresent(String.self, forKey: .limitReason)) ?? nil
     }
-    init(dictation: Bool = false, speech: Bool = false, outOfCredits: Bool = false) {
+    init(
+      dictation: Bool = false,
+      speech: Bool = false,
+      outOfCredits: Bool = false,
+      limitReason: String? = nil
+    ) {
       self.dictation = dictation
       self.speech = speech
       self.outOfCredits = outOfCredits
+      self.limitReason = limitReason
     }
   }
 

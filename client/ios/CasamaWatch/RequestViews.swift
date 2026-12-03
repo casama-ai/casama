@@ -171,6 +171,8 @@ struct SuggestionView: View {
   @State private var note: String?
   /// It couldn't start from here (out of credits, another workspace): offer the phone.
   @State private var offerPhone = false
+  /// True when the refusal was a billing limit, so Open on iPhone goes straight to Billing.
+  @State private var offerBilling = false
 
   var body: some View {
     ScrollView {
@@ -186,7 +188,9 @@ struct SuggestionView: View {
         }
         if offerPhone {
           Button {
-            Task { await model.openOnPhone(link: PhoneRoutes.first(seed.link, else: PhoneRoutes.needsYou), title: seed.text) }
+            let link = offerBilling ? PhoneRoutes.billing : PhoneRoutes.first(seed.link, else: PhoneRoutes.needsYou)
+            let title = offerBilling ? (note ?? WatchL10n.outOfCredits) : seed.text
+            Task { await model.openOnPhone(link: link, title: title) }
           } label: {
             Label(WatchL10n.openOnIphone, systemImage: "iphone")
           }
@@ -221,11 +225,13 @@ struct SuggestionView: View {
       case .elsewhere:
         Haptic.problem()
         note = WatchL10n.notOnWatch
+        offerBilling = false
         offerPhone = true
       case .outOfCredits:
         // Nothing started and the suggestion is kept: the phone is where credits are topped up.
         Haptic.problem()
-        note = WatchL10n.outOfCredits
+        note = WatchLimitLabel.text(model.me?.features.effectiveLimitReason)
+        offerBilling = true
         offerPhone = true
       default:
         Haptic.problem()

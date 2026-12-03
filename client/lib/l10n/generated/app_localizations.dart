@@ -30760,6 +30760,18 @@ abstract class AppLocalizations {
   /// **'Out of credits'**
   String get watchOutOfCredits;
 
+  /// Shown on the watch app (D-410). Today's daily usage limit is used up; open the phone for plans or a reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit reached'**
+  String get watchDailyLimitReached;
+
+  /// Shown on the watch app (D-410). A plan limit stopped the action; open the phone to see plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan limit reached'**
+  String get watchPlanLimitReached;
+
   /// Shown on the watch app (D-410). Talk starts the call on the phone.
   ///
   /// In en, this message translates to:

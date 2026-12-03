@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Yeniden dene</string>
     <string name="watch_server_too_old" formatted="false">Saati kullanmak için Casama sunucunuzu güncelleyin</string>
     <string name="watch_out_of_credits" formatted="false">Kredi bitti</string>
+    <string name="watch_daily_limit_reached" formatted="false">Günlük limite ulaşıldı</string>
+    <string name="watch_plan_limit_reached" formatted="false">Plan limitine ulaşıldı</string>
     <string name="watch_talk_on_phone" formatted="false">Arama telefonunuzda başlatılıyor</string>
     <string name="watch_sign_out" formatted="false">Bu saatten oturumu kapat</string>
     <string name="watch_hide_details" formatted="false">Bileğim aşağıdayken ayrıntıları gizle</string>

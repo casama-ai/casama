@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Réessayer</string>
     <string name="watch_server_too_old" formatted="false">Mettez à jour votre serveur Casama pour utiliser la montre</string>
     <string name="watch_out_of_credits" formatted="false">Plus de crédits</string>
+    <string name="watch_daily_limit_reached" formatted="false">Limite quotidienne atteinte</string>
+    <string name="watch_plan_limit_reached" formatted="false">Limite du forfait atteinte</string>
     <string name="watch_talk_on_phone" formatted="false">Démarrage de l\'appel sur votre téléphone</string>
     <string name="watch_sign_out" formatted="false">Déconnecter cette montre</string>
     <string name="watch_hide_details" formatted="false">Masquer les détails poignet baissé</string>

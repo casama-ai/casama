@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Erneut versuchen</string>
     <string name="watch_server_too_old" formatted="false">Aktualisiere deinen Casama-Server, um die Watch zu nutzen</string>
     <string name="watch_out_of_credits" formatted="false">Keine Credits mehr</string>
+    <string name="watch_daily_limit_reached" formatted="false">Tageslimit erreicht</string>
+    <string name="watch_plan_limit_reached" formatted="false">Tariflimit erreicht</string>
     <string name="watch_talk_on_phone" formatted="false">Starte den Anruf auf deinem Telefon</string>
     <string name="watch_sign_out" formatted="false">Von dieser Watch abmelden</string>
     <string name="watch_hide_details" formatted="false">Details verbergen, wenn mein Handgelenk gesenkt ist</string>

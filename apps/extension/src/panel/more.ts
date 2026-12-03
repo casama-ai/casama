@@ -3,6 +3,7 @@
  * send these tabs), search (D4), routines with Run now and Pause (D6), usage (D7), settings.
  */
 
+import { billingUrl } from "../lib/billing.ts";
 import { canOpenShortcuts, FEATURES, openSettings, openShortcuts } from "../lib/browser.ts";
 import {
   type CaptionsState,
@@ -733,11 +734,7 @@ export class MoreView {
         h(
           "div",
           { className: "row" },
-          h(
-            "a",
-            { href: appUrl(account, "/settings/billing"), target: "_blank", rel: "noopener" },
-            "See plans",
-          ),
+          h("a", { href: billingUrl(account), target: "_blank", rel: "noopener" }, "See plans"),
           h(
             "a",
             { href: appUrl(account, "/settings/models"), target: "_blank", rel: "noopener" },

@@ -66,6 +66,7 @@ struct UpNextView: View {
   @EnvironmentObject private var model: AppModel
   @State private var busy: String?
   @State private var note: String?
+  @State private var offerBilling = false
 
   var body: some View {
     let routines = (model.glance?.next ?? []).filter(\.enabled)
@@ -73,7 +74,17 @@ struct UpNextView: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 6) {
         if !model.online { DatedBanner(savedAt: model.savedAt) }
-        if let note { Text(note).font(.watchCaption).foregroundStyle(WatchTheme.amber) }
+        if let note {
+          Text(note).font(.watchCaption).foregroundStyle(WatchTheme.amber)
+          if offerBilling {
+            Button {
+              Task { await model.openOnPhone(link: PhoneRoutes.billing, title: note) }
+            } label: {
+              Label(WatchL10n.openOnIphone, systemImage: "iphone")
+            }
+            .buttonStyle(PillStyle(tone: .main, small: true))
+          }
+        }
         if routines.isEmpty {
           MessageScreen(mascot: "sleepy", title: WatchL10n.noRoutines)
         }
@@ -104,6 +115,7 @@ struct UpNextView: View {
   private func run(_ id: String) {
     busy = id
     note = nil
+    offerBilling = false
     Task {
       let result = await model.runRoutine(id)
       busy = nil
@@ -112,8 +124,12 @@ struct UpNextView: View {
       case .elsewhere:
         Haptic.problem()
         note = WatchL10n.notOnWatch
+      case .outOfCredits:
+        Haptic.problem()
+        note = WatchLimitLabel.text(model.me?.features.effectiveLimitReason)
+        offerBilling = true
       default:
-        // Out of credits, a bot with no model: the server's reason, not "couldn't reach".
+        // A bot with no model or another refusal: the server's reason, not "couldn't reach".
         Haptic.problem()
         note = result.note ?? WatchL10n.couldntReach
       }

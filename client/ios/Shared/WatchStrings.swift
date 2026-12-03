@@ -236,6 +236,10 @@ enum WatchL10n {
   static var serverTooOld: String { localized("watchServerTooOld", "Update your Casama server to use the watch") }
   /// Shown on the watch app (D-410). Asking is off; answers still work.
   static var outOfCredits: String { localized("watchOutOfCredits", "Out of credits") }
+  /// Shown on the watch app (D-410). Today's daily usage limit is used up; open the phone for plans or a reset.
+  static var dailyLimitReached: String { localized("watchDailyLimitReached", "Daily limit reached") }
+  /// Shown on the watch app (D-410). A plan limit stopped the action; open the phone to see plans.
+  static var planLimitReached: String { localized("watchPlanLimitReached", "Plan limit reached") }
   /// Shown on the watch app (D-410). Talk starts the call on the phone.
   static var talkOnPhone: String { localized("watchTalkOnPhone", "Starting the call on your phone") }
   /// Shown on the watch app (D-410). Sign out.

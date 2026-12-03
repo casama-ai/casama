@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { resetAnalyticsForTest, trackFeature, trackTab } from "../src/lib/analytics.ts";
+import {
+  resetAnalyticsForTest,
+  trackFeature,
+  trackLimitCardAction,
+  trackLimitCardShown,
+  trackTab,
+} from "../src/lib/analytics.ts";
 import type { Account } from "../src/lib/store.ts";
 
 vi.mock("../src/lib/session.ts", () => ({
@@ -70,7 +76,46 @@ describe("extension analytics relay (D-533)", () => {
   it("never sends anything for self-hosted servers", async () => {
     trackFeature(selfHostAccount, "extension_capture");
     trackTab(selfHostAccount, "more");
+    trackLimitCardShown(selfHostAccount, "out_of_credits", "extension_chat");
+    trackLimitCardAction(selfHostAccount, "out_of_credits", "see_plans", "extension_chat");
     await new Promise((r) => setTimeout(r, 10));
     expect(calls).toHaveLength(0);
+  });
+
+  it("relays limit_card_shown (deduped) and limit_card_action on Casama Cloud", async () => {
+    trackLimitCardShown(cloudAccount, "cloud_daily_cap", "extension_chat");
+    trackLimitCardShown(cloudAccount, "cloud_daily_cap", "extension_chat");
+    trackLimitCardAction(cloudAccount, "cloud_daily_cap", "use_reset", "extension_chat");
+    trackLimitCardAction(cloudAccount, "cloud_daily_cap", "see_plans", "extension_chat");
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(calls).toHaveLength(3);
+    expect(calls[0]?.body).toEqual({
+      platform: "extension",
+      events: [
+        {
+          name: "limit_card_shown",
+          properties: { code: "cloud_daily_cap", surface: "extension_chat" },
+        },
+      ],
+    });
+    expect(calls[1]?.body).toEqual({
+      platform: "extension",
+      events: [
+        {
+          name: "limit_card_action",
+          properties: { code: "cloud_daily_cap", action: "use_reset", surface: "extension_chat" },
+        },
+      ],
+    });
+    expect(calls[2]?.body).toEqual({
+      platform: "extension",
+      events: [
+        {
+          name: "limit_card_action",
+          properties: { code: "cloud_daily_cap", action: "see_plans", surface: "extension_chat" },
+        },
+      ],
+    });
   });
 });

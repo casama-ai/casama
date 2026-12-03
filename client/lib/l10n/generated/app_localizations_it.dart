@@ -19533,6 +19533,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchOutOfCredits => 'Crediti esauriti';
 
   @override
+  String get watchDailyLimitReached => 'Limite giornaliero raggiunto';
+
+  @override
+  String get watchPlanLimitReached => 'Limite del piano raggiunto';
+
+  @override
   String get watchTalkOnPhone => 'Avvio chiamata sul telefono';
 
   @override

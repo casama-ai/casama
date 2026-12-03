@@ -19519,6 +19519,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get watchOutOfCredits => 'Kredi bitti';
 
   @override
+  String get watchDailyLimitReached => 'Günlük limite ulaşıldı';
+
+  @override
+  String get watchPlanLimitReached => 'Plan limitine ulaşıldı';
+
+  @override
   String get watchTalkOnPhone => 'Arama telefonunuzda başlatılıyor';
 
   @override

@@ -73,7 +73,7 @@ import {
 } from "./chat-widgets.ts";
 import { putInField } from "./page-tools.ts";
 import { isScreenTool, ScreenCard, type ScreenPointerEvent } from "./screen-card.ts";
-import { errorBox, failureBox, message, T, toast } from "./shared.ts";
+import { errorBox, failureBox, limitCard, message, T, toast } from "./shared.ts";
 
 /** One per panel: tells the server which chat is on screen, so its replies don't push (D-325). */
 let chatFocus: ChatFocus | null = null;
@@ -225,6 +225,16 @@ export class ChatView {
   private hasMoreThread = false;
   private thread = h("div", { className: "thread", "data-testid": "thread" });
   private live = h("div", { className: "live" });
+  private limitBanner = h("div", {
+    className: "limit-banner",
+    hidden: true,
+    "data-testid": "limit-banner",
+  });
+  private limitBannerDismissed = false;
+  private billingLimit: { resetsAt: string | null; availableResets: number } = {
+    resetsAt: null,
+    availableResets: 0,
+  };
   /** Why a run failed, by run id, so the reason stays under the message after the thread reloads. */
   private failures = new Map<string, { text: string; code: string | null }>();
   private chipRow = h("div", { className: "chips", "data-testid": "chips" });
@@ -462,13 +472,105 @@ export class ChatView {
       this.pageBefore,
       this.screenCard.el,
       this.thread,
+      this.limitBanner,
       form,
     );
+  }
+
+  private chatLimitOpts() {
+    return {
+      surface: "extension_chat",
+      resetsAt: this.billingLimit.resetsAt,
+      availableResets: this.billingLimit.availableResets,
+      onUseReset: () => this.redeemDailyReset(),
+    };
+  }
+
+  private async redeemDailyReset() {
+    await this.here.api.unwrap(
+      this.here.api.POST("/v1/orgs/{id}/billing/resets/redeem", {
+        params: { path: { id: this.here.org.id } },
+        signal: T(),
+      }),
+    );
+    toast("Daily limit reset applied.");
+    this.limitBannerDismissed = false;
+    await this.refreshBillingBanner();
+  }
+
+  private async refreshBillingBanner() {
+    try {
+      const [b, resets] = await Promise.all([
+        this.here.api
+          .unwrap(
+            this.here.api.GET("/v1/orgs/{id}/billing", {
+              params: { path: { id: this.here.org.id } },
+              signal: T(),
+            }),
+          )
+          .catch(() => null),
+        this.here.api
+          .unwrap(
+            this.here.api.GET("/v1/orgs/{id}/billing/resets", {
+              params: { path: { id: this.here.org.id } },
+              signal: T(),
+            }),
+          )
+          .catch(() => []),
+      ]);
+      const availResets = Array.isArray(resets)
+        ? resets.filter(
+            (r) =>
+              (r as { status?: string }).status === "available" ||
+              !(r as { redeemed_at?: string | null }).redeemed_at,
+          ).length
+        : 0;
+      this.billingLimit = {
+        resetsAt: b?.daily?.resets_at ?? null,
+        availableResets: availResets,
+      };
+      if (!b?.enabled || b.unlimited || this.limitBannerDismissed) {
+        this.limitBanner.hidden = true;
+        this.limitBanner.replaceChildren();
+        return;
+      }
+      let code: string | null = null;
+      let text = "";
+      if (b.credits_usd <= 0) {
+        code = "out_of_credits";
+        text = "Your workspace is out of credits.";
+      } else if (b.daily && b.daily.cap_usd > 0 && b.daily.used_usd >= b.daily.cap_usd) {
+        code = "cloud_daily_cap";
+        text = "Today's Casama Cloud limit is used up.";
+      }
+      if (!code) {
+        this.limitBanner.hidden = true;
+        this.limitBanner.replaceChildren();
+        return;
+      }
+      this.limitBanner.replaceChildren(
+        limitCard(text, {
+          ...this.chatLimitOpts(),
+          code,
+          surface: "extension_banner",
+          testId: "limit-banner-card",
+          onDismiss: () => {
+            this.limitBannerDismissed = true;
+            this.limitBanner.hidden = true;
+            this.limitBanner.replaceChildren();
+          },
+        }),
+      );
+      this.limitBanner.hidden = false;
+    } catch {
+      // Never block chat if billing summary is unreachable.
+    }
   }
 
   async load() {
     const s = await getSettings();
     this.chips = { ...s.chips };
+    void this.refreshBillingBanner();
     const tabReady = this.tabChanged();
     try {
       const [botsRes, groupsRes, intRes, compRes] = await Promise.all([
@@ -981,7 +1083,7 @@ export class ChatView {
     }
     if (m.role === "user" && record) el.append(this.sentDetails(record, m.run_id));
     const failed = m.role === "user" && m.run_id ? this.failures.get(m.run_id) : undefined;
-    if (failed) el.append(failureBox(failed.text, failed.code, "run-failed"));
+    if (failed) el.append(failureBox(failed.text, failed.code, "run-failed", this.chatLimitOpts()));
     return el;
   }
 
@@ -2449,7 +2551,7 @@ export class ChatView {
         const why = String(p.message ?? "The run failed.");
         const code = typeof p.error_code === "string" ? p.error_code : null;
         if (e.run_id) this.failures.set(String(e.run_id), { text: why, code });
-        extras.append(failureBox(why, code));
+        extras.append(failureBox(why, code, undefined, this.chatLimitOpts()));
         break;
       }
       case "run.cancelled":

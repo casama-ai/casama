@@ -19552,6 +19552,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get watchOutOfCredits => 'Sin créditos';
 
   @override
+  String get watchDailyLimitReached => 'Límite diario alcanzado';
+
+  @override
+  String get watchPlanLimitReached => 'Límite del plan alcanzado';
+
+  @override
   String get watchTalkOnPhone => 'Iniciando la llamada en tu teléfono';
 
   @override

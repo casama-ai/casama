@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Thử lại</string>
     <string name="watch_server_too_old" formatted="false">Cập nhật máy chủ Casama để dùng đồng hồ</string>
     <string name="watch_out_of_credits" formatted="false">Hết tín dụng</string>
+    <string name="watch_daily_limit_reached" formatted="false">Đã đạt giới hạn hằng ngày</string>
+    <string name="watch_plan_limit_reached" formatted="false">Đã đạt giới hạn gói</string>
     <string name="watch_talk_on_phone" formatted="false">Đang bắt đầu cuộc gọi trên điện thoại</string>
     <string name="watch_sign_out" formatted="false">Đăng xuất khỏi đồng hồ này</string>
     <string name="watch_hide_details" formatted="false">Ẩn chi tiết khi hạ cổ tay</string>

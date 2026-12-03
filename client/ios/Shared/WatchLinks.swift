@@ -109,6 +109,8 @@ enum PhoneRoutes {
   static let home = "/bots"
   /// Needs you: where requests and suggestions are listed (the link the glance gives a suggestion).
   static let needsYou = "/inbox?tab=0"
+  /// Billing & plans in the phone app (uses native IAP on iOS).
+  static let billing = "/settings/billing"
   static func call(bot: String) -> String { "/bots/\(bot)/call" }
   static func chat(bot: String, conversation: String?) -> String {
     "/bots/\(bot)/chat" + (conversation.map { "?c=\($0)" } ?? "")

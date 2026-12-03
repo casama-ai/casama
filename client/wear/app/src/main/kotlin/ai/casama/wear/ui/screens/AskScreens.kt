@@ -105,7 +105,7 @@ private sealed interface Stage {
     data object NoVoice : Stage
     data object MicDenied : Stage
     data object Failed : Stage
-    data object OutOfCredits : Stage
+    data class OutOfCredits(val reason: String? = null) : Stage
 }
 
 /**
@@ -124,9 +124,9 @@ fun AskScreen(nav: NavHostController, botId: String?, listen: Boolean, conversat
     val self by session.self.collectAsState()
     val bot: GlanceBot? = glance.glance?.bot(botId) ?: Logic.askBot(glance.glance, graph.settings.lastAskBotId, self?.askBotId)
     val dictation = self?.features?.dictation ?: true
-    val outOfCredits = self?.features?.outOfCredits == true
+    val limitReason = self?.features?.effectiveLimitReason
     val recorder = remember { Recorder(context) }
-    var stage by remember { mutableStateOf<Stage>(if (outOfCredits) Stage.OutOfCredits else Stage.Choose) }
+    var stage by remember { mutableStateOf<Stage>(if (limitReason != null) Stage.OutOfCredits(limitReason) else Stage.Choose) }
     var job by remember { mutableStateOf<Job?>(null) }
 
     DisposableEffect(Unit) { onDispose { recorder.stop(); job?.cancel() } }
@@ -182,7 +182,7 @@ fun AskScreen(nav: NavHostController, botId: String?, listen: Boolean, conversat
                 audioFile?.delete()
                 when {
                     e.code == "nothing_heard" -> Stage.Silent
-                    e.status == 402 -> Stage.OutOfCredits
+                    e.status == 402 -> Stage.OutOfCredits(e.code ?: limitReason)
                     else -> {
                         graph.haptics.problem()
                         Stage.Failed
@@ -194,7 +194,8 @@ fun AskScreen(nav: NavHostController, botId: String?, listen: Boolean, conversat
             } catch (_: ApiError.Forbidden) {
                 audioFile?.delete()
                 // Out of credits, or the bot is no longer this person's to ask.
-                if (session.self.value?.features?.outOfCredits == true) Stage.OutOfCredits else Stage.Failed
+                val r = session.self.value?.features?.effectiveLimitReason
+                if (r != null) Stage.OutOfCredits(r) else Stage.Failed
             } catch (_: ApiError) {
                 audioFile?.delete()
                 graph.haptics.problem()
@@ -269,7 +270,17 @@ fun AskScreen(nav: NavHostController, botId: String?, listen: Boolean, conversat
             },
         )
         Stage.Kept -> DoneScreen(stringResource(R.string.watch_kept_offline), null) { nav.popBackStack() }
-        Stage.OutOfCredits -> Message(stringResource(R.string.watch_out_of_credits), null, modifier = Modifier.fillMaxSize())
+        is Stage.OutOfCredits -> {
+            val labelRes = limitLabelRes(s.reason)
+            ListScreen(edgeButton = {
+                EdgeButton(
+                    onClick = { scope.launch { openOnPhone(context, "/settings/billing", context.getString(labelRes)) } },
+                    colors = ButtonDefaults.buttonColors(containerColor = CasamaColors.Orchid, contentColor = CasamaColors.OnOrchid),
+                ) { Text(stringResource(R.string.watch_open_on_phone)) }
+            }) { spec ->
+                item { Message(stringResource(labelRes), null, modifier = Modifier.transformedHeight(this, spec)) }
+            }
+        }
         else -> ListScreen(
             edgeButton = if (dictation && bot != null) {
                 {

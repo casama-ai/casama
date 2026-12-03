@@ -32,6 +32,7 @@ export type OtherDevicesTargetPlatform =
 const CLOUD_HOSTS = new Set(["api.casama.ai"]);
 const seenDaily = new Set<string>();
 const seenTabs = new Set<string>();
+const seenLimitCards = new Set<string>();
 
 function isCloudServer(server: string): boolean {
   try {
@@ -112,8 +113,34 @@ export function trackOtherDevicesDismissed(account: Account): void {
   ]);
 }
 
+export type LimitCardAction =
+  | "keep_going"
+  | "see_plans"
+  | "dismiss"
+  | "use_reset"
+  | "open_on_phone";
+
+/** Emits `limit_card_shown` at most once per (account, code, surface) per panel session. */
+export function trackLimitCardShown(account: Account, code: string, surface: string): void {
+  const key = `${account.id}|${code}|${surface}`;
+  if (seenLimitCards.has(key)) return;
+  seenLimitCards.add(key);
+  void sendEvents(account, [{ name: "limit_card_shown", properties: { code, surface } }]);
+}
+
+/** Emits `limit_card_action` when the person acts on a limit card or limit toast. */
+export function trackLimitCardAction(
+  account: Account,
+  code: string,
+  action: LimitCardAction,
+  surface: string,
+): void {
+  void sendEvents(account, [{ name: "limit_card_action", properties: { code, action, surface } }]);
+}
+
 /** Tests only: clear dedupe caches. */
 export function resetAnalyticsForTest(): void {
   seenDaily.clear();
   seenTabs.clear();
+  seenLimitCards.clear();
 }

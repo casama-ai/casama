@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">다시 시도</string>
     <string name="watch_server_too_old" formatted="false">워치를 사용하려면 Casama 서버를 업데이트하세요</string>
     <string name="watch_out_of_credits" formatted="false">크레딧 부족</string>
+    <string name="watch_daily_limit_reached" formatted="false">일일 한도 도달</string>
+    <string name="watch_plan_limit_reached" formatted="false">요금제 한도 도달</string>
     <string name="watch_talk_on_phone" formatted="false">휴대폰에서 통화를 시작하고 있어요</string>
     <string name="watch_sign_out" formatted="false">이 워치에서 로그아웃</string>
     <string name="watch_hide_details" formatted="false">손목을 내리면 세부 정보 숨기기</string>

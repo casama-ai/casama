@@ -12371,6 +12371,14 @@
   "@watchOutOfCredits": {
     "description": "Shown on the watch app (D-410). Asking is off; answers still work."
   },
+  "watchDailyLimitReached": "Daily limit reached",
+  "@watchDailyLimitReached": {
+    "description": "Shown on the watch app (D-410). Today's daily usage limit is used up; open the phone for plans or a reset."
+  },
+  "watchPlanLimitReached": "Plan limit reached",
+  "@watchPlanLimitReached": {
+    "description": "Shown on the watch app (D-410). A plan limit stopped the action; open the phone to see plans."
+  },
   "watchTalkOnPhone": "Starting the call on your phone",
   "@watchTalkOnPhone": {
     "description": "Shown on the watch app (D-410). Talk starts the call on the phone."

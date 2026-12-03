@@ -19409,6 +19409,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watchOutOfCredits => 'Out of credits';
 
   @override
+  String get watchDailyLimitReached => 'Daily limit reached';
+
+  @override
+  String get watchPlanLimitReached => 'Plan limit reached';
+
+  @override
   String get watchTalkOnPhone => 'Starting the call on your phone';
 
   @override

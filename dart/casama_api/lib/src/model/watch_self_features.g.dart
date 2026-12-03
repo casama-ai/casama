@@ -13,6 +13,8 @@ abstract class _$WatchSelfFeaturesCWProxy {
 
   WatchSelfFeatures outOfCredits(bool outOfCredits);
 
+  WatchSelfFeatures limitReason(WatchSelfFeaturesLimitReasonEnum? limitReason);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WatchSelfFeatures(...).copyWith.fieldName(value)`.
@@ -21,7 +23,12 @@ abstract class _$WatchSelfFeaturesCWProxy {
   /// ```dart
   /// WatchSelfFeatures(...).copyWith(id: 12, name: "My name")
   /// ```
-  WatchSelfFeatures call({bool dictation, bool speech, bool outOfCredits});
+  WatchSelfFeatures call({
+    bool dictation,
+    bool speech,
+    bool outOfCredits,
+    WatchSelfFeaturesLimitReasonEnum? limitReason,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -41,6 +48,11 @@ class _$WatchSelfFeaturesCWProxyImpl implements _$WatchSelfFeaturesCWProxy {
   WatchSelfFeatures outOfCredits(bool outOfCredits) =>
       call(outOfCredits: outOfCredits);
 
+  @override
+  WatchSelfFeatures limitReason(
+    WatchSelfFeaturesLimitReasonEnum? limitReason,
+  ) => call(limitReason: limitReason);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WatchSelfFeatures(...).copyWith.fieldName(value)`.
@@ -54,6 +66,7 @@ class _$WatchSelfFeaturesCWProxyImpl implements _$WatchSelfFeaturesCWProxy {
     Object? dictation = const $CopyWithPlaceholder(),
     Object? speech = const $CopyWithPlaceholder(),
     Object? outOfCredits = const $CopyWithPlaceholder(),
+    Object? limitReason = const $CopyWithPlaceholder(),
   }) {
     return WatchSelfFeatures(
       dictation: dictation == const $CopyWithPlaceholder() || dictation == null
@@ -69,6 +82,10 @@ class _$WatchSelfFeaturesCWProxyImpl implements _$WatchSelfFeaturesCWProxy {
           ? _value.outOfCredits
           // ignore: cast_nullable_to_non_nullable
           : outOfCredits as bool,
+      limitReason: limitReason == const $CopyWithPlaceholder()
+          ? _value.limitReason
+          // ignore: cast_nullable_to_non_nullable
+          : limitReason as WatchSelfFeaturesLimitReasonEnum?,
     );
   }
 }
@@ -86,22 +103,45 @@ extension $WatchSelfFeaturesCopyWith on WatchSelfFeatures {
 // **************************************************************************
 
 WatchSelfFeatures _$WatchSelfFeaturesFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('WatchSelfFeatures', json, ($checkedConvert) {
-      $checkKeys(
-        json,
-        requiredKeys: const ['dictation', 'speech', 'out_of_credits'],
-      );
-      final val = WatchSelfFeatures(
-        dictation: $checkedConvert('dictation', (v) => v as bool),
-        speech: $checkedConvert('speech', (v) => v as bool),
-        outOfCredits: $checkedConvert('out_of_credits', (v) => v as bool),
-      );
-      return val;
-    }, fieldKeyMap: const {'outOfCredits': 'out_of_credits'});
+    $checkedCreate(
+      'WatchSelfFeatures',
+      json,
+      ($checkedConvert) {
+        $checkKeys(
+          json,
+          requiredKeys: const ['dictation', 'speech', 'out_of_credits'],
+        );
+        final val = WatchSelfFeatures(
+          dictation: $checkedConvert('dictation', (v) => v as bool),
+          speech: $checkedConvert('speech', (v) => v as bool),
+          outOfCredits: $checkedConvert('out_of_credits', (v) => v as bool),
+          limitReason: $checkedConvert(
+            'limit_reason',
+            (v) => $enumDecodeNullable(
+              _$WatchSelfFeaturesLimitReasonEnumEnumMap,
+              v,
+            ),
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'outOfCredits': 'out_of_credits',
+        'limitReason': 'limit_reason',
+      },
+    );
 
 Map<String, dynamic> _$WatchSelfFeaturesToJson(WatchSelfFeatures instance) =>
     <String, dynamic>{
       'dictation': instance.dictation,
       'speech': instance.speech,
       'out_of_credits': instance.outOfCredits,
+      'limit_reason':
+          ?_$WatchSelfFeaturesLimitReasonEnumEnumMap[instance.limitReason],
     };
+
+const _$WatchSelfFeaturesLimitReasonEnumEnumMap = {
+  WatchSelfFeaturesLimitReasonEnum.outOfCredits: 'out_of_credits',
+  WatchSelfFeaturesLimitReasonEnum.dailyCap: 'daily_cap',
+  WatchSelfFeaturesLimitReasonEnum.planLimit: 'plan_limit',
+};

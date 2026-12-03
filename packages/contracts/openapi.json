@@ -42623,6 +42623,18 @@
               },
               "out_of_credits": {
                 "type": "boolean"
+              },
+              "limit_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "out_of_credits",
+                  "daily_cap",
+                  "plan_limit",
+                  null
+                ]
               }
             },
             "required": [

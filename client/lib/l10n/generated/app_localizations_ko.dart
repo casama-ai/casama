@@ -19067,6 +19067,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get watchOutOfCredits => '크레딧 부족';
 
   @override
+  String get watchDailyLimitReached => '일일 한도 도달';
+
+  @override
+  String get watchPlanLimitReached => '요금제 한도 도달';
+
+  @override
   String get watchTalkOnPhone => '휴대폰에서 통화를 시작하고 있어요';
 
   @override

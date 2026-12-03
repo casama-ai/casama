@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">再試行</string>
     <string name="watch_server_too_old" formatted="false">ウォッチを使うにはCasamaサーバーをアップデートしてください</string>
     <string name="watch_out_of_credits" formatted="false">クレジット不足</string>
+    <string name="watch_daily_limit_reached" formatted="false">1日の上限に達しました</string>
+    <string name="watch_plan_limit_reached" formatted="false">プランの上限に達しました</string>
     <string name="watch_talk_on_phone" formatted="false">スマートフォンで通話を開始しています</string>
     <string name="watch_sign_out" formatted="false">このウォッチからサインアウト</string>
     <string name="watch_hide_details" formatted="false">手首を下げたら詳細を隠す</string>

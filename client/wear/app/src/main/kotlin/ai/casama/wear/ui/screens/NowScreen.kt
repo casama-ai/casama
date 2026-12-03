@@ -88,13 +88,14 @@ fun NowScreen(nav: NavHostController) {
     val large = largeText()
     val scope = rememberCoroutineScope()
     var kept by remember { mutableStateOf(graph.outbox.awaitingConfirm()) }
-    val outOfCredits = self?.features?.outOfCredits == true
+    val limitReason = self?.features?.effectiveLimitReason
+    val isLimited = limitReason != null
 
     ListScreen(
         edgeButton = {
             EdgeButton(
                 onClick = { nav.go(Routes.ask(null, listen = true)) },
-                enabled = !outOfCredits,
+                enabled = !isLimited,
                 colors = ButtonDefaults.buttonColors(containerColor = CasamaColors.Orchid, contentColor = CasamaColors.OnOrchid),
             ) {
                 Icon(painterResource(R.drawable.ic_mic), contentDescription = null, modifier = Modifier.size(20.dp))
@@ -113,14 +114,15 @@ fun NowScreen(nav: NavHostController) {
             items(2) { Placeholder(spec) }
             return@ListScreen
         }
-        if (outOfCredits) {
+        if (isLimited) {
+            val labelRes = limitLabelRes(limitReason)
             item {
                 Card(
-                    onClick = { scope.launch { openOnPhone(context, "/settings/billing", context.getString(R.string.watch_out_of_credits)) } },
+                    onClick = { scope.launch { openOnPhone(context, "/settings/billing", context.getString(labelRes)) } },
                     modifier = Modifier.fillMaxWidth().transformedHeight(this, spec),
                     transformation = SurfaceTransformation(spec),
                 ) {
-                    Text(stringResource(R.string.watch_out_of_credits), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(labelRes), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.watch_open_on_phone), style = MaterialTheme.typography.bodySmall, color = CasamaColors.Secondary)
                 }
             }
@@ -356,6 +358,13 @@ fun untilText(at: Long): String = when (val u = Format.until(System.currentTimeM
  * Open on phone (§6.1 E): the phone link first (the phone opens it, or leaves a notification named
  * [title] when its app isn't in front), else a notification on the phone via the server.
  */
+fun limitLabelRes(reason: String?): Int = when (reason) {
+    "daily_cap", "cloud_daily_cap" -> R.string.watch_daily_limit_reached
+    "plan_limit", "workspace_limit", "quota_exceeded", "computer_hours_exceeded", "paid_plan_required" ->
+        R.string.watch_plan_limit_reached
+    else -> R.string.watch_out_of_credits
+}
+
 suspend fun openOnPhone(context: android.content.Context, link: String, title: String): Boolean {
     if (ai.casama.wear.link.PhoneLink.openOnPhone(context, link, title)) return true
     return runCatching { context.graph.session.call { handoff(link, title) } }.isSuccess

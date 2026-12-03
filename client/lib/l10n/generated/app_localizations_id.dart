@@ -19504,6 +19504,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get watchOutOfCredits => 'Kredit habis';
 
   @override
+  String get watchDailyLimitReached => 'Batas harian tercapai';
+
+  @override
+  String get watchPlanLimitReached => 'Batas paket tercapai';
+
+  @override
   String get watchTalkOnPhone => 'Memulai panggilan di ponselmu';
 
   @override

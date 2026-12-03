@@ -142,8 +142,10 @@ struct CanvasPictureFill: View {
 
   var body: some View {
     if let image = GlanceFetch.coverImage(file, pixels: pixels) {
-      picture(Image(decorative: image, scale: 1).resizable())
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      Color.clear
+        .overlay {
+          picture(Image(decorative: image, scale: 1).resizable())
+        }
         .clipped()
     }
   }

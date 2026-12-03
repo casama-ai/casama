@@ -4,9 +4,23 @@
  * that opens Billing in the web app. Nothing is bought in the extension.
  */
 import { CasamaError } from "@casama/client";
+import { IS_SAFARI } from "./browser.ts";
+import type { Account } from "./store.ts";
+import { appUrl } from "./workspace.ts";
 
 /** The web app's Billing page (client/lib/core/router.dart, settings → billing). */
 export const BILLING_PATH = "/settings/billing";
+
+/**
+ * URL to open Billing for [account].
+ *
+ * Safari's extension is bundled inside the iOS and macOS App Store apps, so it opens the native
+ * Casama app's billing route (`casama://settings/billing`, which uses Apple IAP) instead of an
+ * external web billing link (App Store Guideline 3.1.1). All other browsers open the web app.
+ */
+export function billingUrl(account: Account, isSafari: boolean = IS_SAFARI): string {
+  return isSafari ? "casama://settings/billing" : appUrl(account, BILLING_PATH);
+}
 
 /**
  * Codes whose fix is a plan or credits, as the app's chat reads them
@@ -15,6 +29,7 @@ export const BILLING_PATH = "/settings/billing";
  */
 export const PLAN_CODES = new Set([
   "out_of_credits",
+  "budget_exceeded",
   "quota_exceeded",
   "cloud_daily_cap",
   "computer_hours_exceeded",
@@ -24,10 +39,59 @@ export const PLAN_CODES = new Set([
   "paid_plan_required",
 ]);
 
+/** Extracts a limit/plan error code from an API error or raw code string, or null. */
+export function errorCodeOf(e: unknown): string | null {
+  if (typeof e === "string") return e || null;
+  if (e instanceof CasamaError) {
+    if (e.code) return e.code;
+    if (e.status === 402) return "out_of_credits";
+  }
+  return null;
+}
+
 /** Whether a failure (an API error, or a run's error code) is fixed in Billing. */
 export function needsPlan(e: unknown): boolean {
   if (typeof e === "string") return PLAN_CODES.has(e);
   return e instanceof CasamaError && (e.status === 402 || PLAN_CODES.has(e.code));
+}
+
+/** Calm heading for a limit card, matching client/lib/features/chat/widgets/limit_card.dart. */
+export function limitCardTitle(code: string | null | undefined): string {
+  switch (code) {
+    case "max_steps":
+    case "max_steps_exceeded":
+      return "Paused at this run's step limit";
+    case "cloud_daily_cap":
+      return "Reached today's free limit";
+    case "out_of_credits":
+    case "budget_exceeded":
+      return "Out of credits for now";
+    case "computer_hours_exceeded":
+      return "Reached this month's computer hours";
+    default:
+      return "Reached your plan limit";
+  }
+}
+
+/** Helpful reset/next-step line for a limit card, in the user's local time zone when known. */
+export function limitCardHint(
+  code: string | null | undefined,
+  dailyResetsAt?: string | null,
+): string | null {
+  if ((code === "cloud_daily_cap" || code === "budget_exceeded") && dailyResetsAt) {
+    const dt = new Date(dailyResetsAt);
+    if (!Number.isNaN(dt.getTime())) {
+      const local = dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      return `Resets at ${local} in your time zone. Your progress is saved.`;
+    }
+  }
+  if (code === "out_of_credits") {
+    return "Add credits or switch plans to keep going right away.";
+  }
+  if (code === "cloud_daily_cap") {
+    return "Resets at midnight UTC, or upgrade for higher daily limits.";
+  }
+  return null;
 }
 
 /**

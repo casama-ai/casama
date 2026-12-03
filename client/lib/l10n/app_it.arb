@@ -4530,6 +4530,8 @@
   "watchTryAgain": "Riprova",
   "watchServerTooOld": "Aggiorna il tuo server Casama per usare l’orologio",
   "watchOutOfCredits": "Crediti esauriti",
+  "watchDailyLimitReached": "Limite giornaliero raggiunto",
+  "watchPlanLimitReached": "Limite del piano raggiunto",
   "watchTalkOnPhone": "Avvio chiamata sul telefono",
   "watchSignOut": "Esci da questo orologio",
   "watchHideDetails": "Nascondi dettagli a polso abbassato",

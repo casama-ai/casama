@@ -19527,6 +19527,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get watchOutOfCredits => 'Sem créditos';
 
   @override
+  String get watchDailyLimitReached => 'Limite diário atingido';
+
+  @override
+  String get watchPlanLimitReached => 'Limite do plano atingido';
+
+  @override
   String get watchTalkOnPhone => 'Iniciando a chamada no seu celular';
 
   @override

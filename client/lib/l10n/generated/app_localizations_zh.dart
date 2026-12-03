@@ -18730,6 +18730,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get watchOutOfCredits => '额度已用完';
 
   @override
+  String get watchDailyLimitReached => '已达每日上限';
+
+  @override
+  String get watchPlanLimitReached => '已达套餐上限';
+
+  @override
   String get watchTalkOnPhone => '正在手机上发起通话';
 
   @override
@@ -47444,6 +47450,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get watchOutOfCredits => '額度已用盡';
+
+  @override
+  String get watchDailyLimitReached => '已達每日上限';
+
+  @override
+  String get watchPlanLimitReached => '已達方案上限';
 
   @override
   String get watchTalkOnPhone => '正在你的手機上發起通話';

@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Riprova</string>
     <string name="watch_server_too_old" formatted="false">Aggiorna il tuo server Casama per usare l’orologio</string>
     <string name="watch_out_of_credits" formatted="false">Crediti esauriti</string>
+    <string name="watch_daily_limit_reached" formatted="false">Limite giornaliero raggiunto</string>
+    <string name="watch_plan_limit_reached" formatted="false">Limite del piano raggiunto</string>
     <string name="watch_talk_on_phone" formatted="false">Avvio chiamata sul telefono</string>
     <string name="watch_sign_out" formatted="false">Esci da questo orologio</string>
     <string name="watch_hide_details" formatted="false">Nascondi dettagli a polso abbassato</string>

@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Coba lagi</string>
     <string name="watch_server_too_old" formatted="false">Perbarui server Casama-mu untuk memakai jam tangan</string>
     <string name="watch_out_of_credits" formatted="false">Kredit habis</string>
+    <string name="watch_daily_limit_reached" formatted="false">Batas harian tercapai</string>
+    <string name="watch_plan_limit_reached" formatted="false">Batas paket tercapai</string>
     <string name="watch_talk_on_phone" formatted="false">Memulai panggilan di ponselmu</string>
     <string name="watch_sign_out" formatted="false">Keluar dari jam tangan ini</string>
     <string name="watch_hide_details" formatted="false">Sembunyikan detail saat pergelangan tanganku turun</string>

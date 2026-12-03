@@ -128,6 +128,20 @@ enum WatchRefusal: Equatable {
   }
 }
 
+/// Accurate short label for a billing/usage limit code or `limit_reason` from `GET /v1/watch/me`.
+enum WatchLimitLabel {
+  static func text(_ code: String?) -> String {
+    switch code {
+    case "daily_cap", "cloud_daily_cap":
+      return WatchL10n.dailyLimitReached
+    case "plan_limit", "workspace_limit", "quota_exceeded", "computer_hours_exceeded", "paid_plan_required":
+      return WatchL10n.planLimitReached
+    default:
+      return WatchL10n.outOfCredits
+    }
+  }
+}
+
 /// Why a request is answered on the phone (`why_phone`, or `watch_allow_refused`'s detail), in
 /// the person's words. Nil for a reason the watch doesn't know.
 enum WatchWhy {

@@ -19600,6 +19600,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get watchOutOfCredits => 'Plus de crédits';
 
   @override
+  String get watchDailyLimitReached => 'Limite quotidienne atteinte';
+
+  @override
+  String get watchPlanLimitReached => 'Limite du forfait atteinte';
+
+  @override
   String get watchTalkOnPhone => 'Démarrage de l\'appel sur votre téléphone';
 
   @override

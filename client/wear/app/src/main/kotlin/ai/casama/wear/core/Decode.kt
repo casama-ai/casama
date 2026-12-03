@@ -156,6 +156,7 @@ object Decode {
                 dictation = features?.bool("dictation") ?: false,
                 speech = features?.bool("speech") ?: false,
                 outOfCredits = features?.bool("out_of_credits") ?: false,
+                limitReason = features?.strOrNull("limit_reason"),
             ),
             analyticsOptOut = o["analytics_opt_out"]?.let {
                 (it as? kotlinx.serialization.json.JsonPrimitive)?.content?.toBooleanStrictOrNull()

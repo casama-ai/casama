@@ -106,6 +106,8 @@
     <string name="watch_try_again" formatted="false">Try again</string>
     <string name="watch_server_too_old" formatted="false">Update your Casama server to use the watch</string>
     <string name="watch_out_of_credits" formatted="false">Out of credits</string>
+    <string name="watch_daily_limit_reached" formatted="false">Daily limit reached</string>
+    <string name="watch_plan_limit_reached" formatted="false">Plan limit reached</string>
     <string name="watch_talk_on_phone" formatted="false">Starting the call on your phone</string>
     <string name="watch_sign_out" formatted="false">Sign out of this watch</string>
     <string name="watch_hide_details" formatted="false">Hide details when my wrist is down</string>

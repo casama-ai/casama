@@ -35,8 +35,10 @@ struct TodayView: View {
         main(g)
         VStack(alignment: .leading, spacing: 0) {
           briefBlock(g, lines: 8)
-          Hairline()
-          strip(g, count: 3)
+          if !g.recent.isEmpty {
+            Hairline()
+            strip(g, count: 3)
+          }
           Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -46,8 +48,10 @@ struct TodayView: View {
         main(g)
         Hairline()
         briefBlock(g, lines: 5)
-        Hairline()
-        strip(g, count: 3)
+        if !g.recent.isEmpty {
+          Hairline()
+          strip(g, count: 3)
+        }
       }
     } else {
       main(g)
@@ -132,9 +136,8 @@ struct TodayView: View {
           CreationTile(creation: c, cover: entry.covers[c.id], words: w)
         }
       }
-      Spacer(minLength: 0)
     }
-    .frame(maxHeight: 110)
+    .frame(maxWidth: .infinity, maxHeight: 110)
   }
 }
 
@@ -275,10 +278,12 @@ struct CoverFill: View {
 
   var body: some View {
     if let cover, let image = GlanceFetch.coverImage(cover) {
-      Image(decorative: image, scale: 1)
-        .resizable()
-        .scaledToFill()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      Color.clear
+        .overlay {
+          Image(decorative: image, scale: 1)
+            .resizable()
+            .scaledToFill()
+        }
         .clipped()
     } else {
       LinearGradient(colors: CreationTile.colors(creation.kind), startPoint: .topLeading, endPoint: .bottomTrailing)

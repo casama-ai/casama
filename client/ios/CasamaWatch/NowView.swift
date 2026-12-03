@@ -19,6 +19,22 @@ struct NowView: View {
         if !model.online {
           DatedBanner(savedAt: model.savedAt)
         }
+        if let reason = model.me?.features.effectiveLimitReason {
+          let label = WatchLimitLabel.text(reason)
+          Button {
+            Task { await model.openOnPhone(link: PhoneRoutes.billing, title: label) }
+          } label: {
+            Card {
+              VStack(alignment: .leading, spacing: 2) {
+                Text(label).font(.watchBody.weight(.semibold)).foregroundStyle(WatchTheme.amber)
+                Label(WatchL10n.openOnIphone, systemImage: "iphone")
+                  .font(.watchCaption)
+                  .foregroundStyle(WatchTheme.secondary)
+              }
+            }
+          }
+          .buttonStyle(.plain)
+        }
         if let glance = model.glance {
           content(glance)
         } else {

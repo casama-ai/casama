@@ -490,7 +490,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "limit_card_action": [
     "code",
-    "action"
+    "action",
+    "surface"
   ],
   "upgrade_prompt_shown": [
     "feature",

@@ -118,7 +118,17 @@ data class WatchPrefs(
     val quickReplies: List<String>,
 )
 
-data class WatchFeatures(val dictation: Boolean, val speech: Boolean, val outOfCredits: Boolean)
+data class WatchFeatures(
+    val dictation: Boolean,
+    val speech: Boolean,
+    val outOfCredits: Boolean,
+    val limitReason: String? = null,
+) {
+    val effectiveLimitReason: String?
+        get() = limitReason ?: if (outOfCredits) "out_of_credits" else null
+    val isLimited: Boolean
+        get() = effectiveLimitReason != null
+}
 
 data class WatchSelf(
     val keyId: String,

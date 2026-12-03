@@ -19568,6 +19568,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get watchOutOfCredits => 'Keine Credits mehr';
 
   @override
+  String get watchDailyLimitReached => 'Tageslimit erreicht';
+
+  @override
+  String get watchPlanLimitReached => 'Tariflimit erreicht';
+
+  @override
   String get watchTalkOnPhone => 'Starte den Anruf auf deinem Telefon';
 
   @override

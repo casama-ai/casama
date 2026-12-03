@@ -1894,7 +1894,7 @@
         },
         "surface": {
           "type": "string",
-          "values": ["bot", "computer", "run", "call", "mail"]
+          "values": ["bot", "computer", "run", "call", "mail", "watch"]
         }
       },
       "funnels": ["F6"]
@@ -4278,7 +4278,7 @@
     {
       "name": "limit_card_shown",
       "by": ["client"],
-      "description": "A clear limit explanation card was shown in chat instead of a raw failure (CONVERSION-FUNNEL-PLAN §5).",
+      "description": "A clear limit explanation card was shown in chat or the browser extension instead of a raw failure (CONVERSION-FUNNEL-PLAN §5).",
       "properties": {
         "code": {
           "type": "string"
@@ -4291,15 +4291,18 @@
     },
     {
       "name": "limit_card_action",
-      "by": ["client"],
-      "description": "Person tapped an action on a chat limit card (CONVERSION-FUNNEL-PLAN §5).",
+      "by": ["client", "server"],
+      "description": "Person tapped an action on a limit card in chat, the browser extension, or a watch (CONVERSION-FUNNEL-PLAN §5).",
       "properties": {
         "code": {
           "type": "string"
         },
         "action": {
           "type": "string",
-          "values": ["keep_going", "see_plans", "dismiss"]
+          "values": ["keep_going", "see_plans", "dismiss", "use_reset", "open_on_phone"]
+        },
+        "surface": {
+          "type": "string"
         }
       },
       "funnels": ["F6"]

@@ -152,7 +152,9 @@ struct AskView: View {
   }
   private var botName: String { bot?.name ?? "" }
   private var dictation: Bool { model.me?.features.dictation ?? true }
-  private var outOfCredits: Bool { model.me?.features.outOfCredits ?? false }
+  private var limitReason: String? { model.me?.features.effectiveLimitReason }
+  private var isLimited: Bool { limitReason != nil }
+  @State private var offerBilling = false
 
   var body: some View {
     ScrollView {
@@ -182,11 +184,20 @@ struct AskView: View {
           .accessibilityElement(children: .combine)
         case .problem(let text):
           Text(text).font(.watchCaption).foregroundStyle(WatchTheme.amber).multilineTextAlignment(.center)
-          Button(WatchL10n.tryAgain) {
-            stage = .ready
-            listen()
+          if offerBilling {
+            Button {
+              Task { await model.openOnPhone(link: PhoneRoutes.billing, title: text) }
+            } label: {
+              Label(WatchL10n.openOnIphone, systemImage: "iphone")
+            }
+            .buttonStyle(PillStyle(tone: .main, small: true))
+          } else {
+            Button(WatchL10n.tryAgain) {
+              stage = .ready
+              listen()
+            }
+            .buttonStyle(PillStyle(tone: .main, small: true))
           }
-          .buttonStyle(PillStyle(tone: .main, small: true))
         }
       }
       .frame(maxWidth: .infinity)
@@ -195,7 +206,7 @@ struct AskView: View {
     .navigationTitle(WatchL10n.ask)
     .onAppear {
       if chosenBot == nil { chosenBot = botId ?? model.defaultAskBot }
-      if stage == .ready, dictation, !outOfCredits { listen() }
+      if stage == .ready, dictation, !isLimited { listen() }
     }
     .onChange(of: model.defaultAskBot) { _, next in
       if chosenBot == nil { chosenBot = next }
@@ -235,8 +246,15 @@ struct AskView: View {
 
   @ViewBuilder
   private var ready: some View {
-    if outOfCredits {
-      Text(WatchL10n.outOfCredits).font(.watchBody).foregroundStyle(WatchTheme.amber)
+    if let reason = limitReason {
+      let label = WatchLimitLabel.text(reason)
+      Text(label).font(.watchBody).foregroundStyle(WatchTheme.amber).multilineTextAlignment(.center)
+      Button {
+        Task { await model.openOnPhone(link: PhoneRoutes.billing, title: label) }
+      } label: {
+        Label(WatchL10n.openOnIphone, systemImage: "iphone")
+      }
+      .buttonStyle(PillStyle(tone: .main, small: true))
     } else {
       if recorder.state == .listening {
         Button { recorder.stop() } label: {
@@ -287,7 +305,7 @@ struct AskView: View {
   }
 
   private func listen() {
-    guard dictation, !outOfCredits else { return }
+    guard dictation, !isLimited else { return }
     Task {
       await recorder.start { url in
         if let url {
@@ -358,21 +376,26 @@ struct AskView: View {
       } catch WatchAPIError.forbidden {
         discardRecording()
         Haptic.problem()
-        stage = .problem(WatchL10n.outOfCredits)
+        offerBilling = true
+        stage = .problem(WatchLimitLabel.text(limitReason))
       } catch WatchAPIError.refused(let status, let problem) {
         discardRecording()
         Haptic.problem()
         // The recording had no words in it, or a limit was reached: neither is "couldn't reach".
         if problem?.code == "nothing_heard" || problem?.code == "bad_audio" {
+          offerBilling = false
           stage = .problem(WatchL10n.didntCatch)
         } else if status == 402 {
-          stage = .problem(WatchL10n.outOfCredits)
+          offerBilling = true
+          stage = .problem(WatchLimitLabel.text(problem?.code ?? limitReason))
         } else {
+          offerBilling = false
           stage = .problem(WatchL10n.couldntReach)
         }
       } catch {
         discardRecording()
         Haptic.problem()
+        offerBilling = false
         stage = .problem(WatchL10n.couldntReach)
       }
     }

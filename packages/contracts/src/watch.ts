@@ -141,6 +141,8 @@ export const WatchSelf = z
       speech: z.boolean(),
       /** Billing is on and the workspace is out of credits: Ask is off, answers still work. */
       out_of_credits: z.boolean(),
+      /** Specific billing limit blocking new runs, if any (distinguishes daily cap from credits). */
+      limit_reason: z.enum(["out_of_credits", "daily_cap", "plan_limit"]).nullable().optional(),
     }),
     /** The person or workspace turned off usage data and crash reports (D-539). Optional: older servers omit it. */
     analytics_opt_out: z.boolean().optional(),

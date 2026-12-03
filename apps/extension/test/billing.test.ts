@@ -1,8 +1,18 @@
 /** Billing parity with the app: plan and credit refusals, and live calls' server record (D-327). */
 import { CasamaError } from "@casama/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { needsPlan, planMessage, responseError, teachFailure } from "../src/lib/billing.ts";
+import {
+  billingUrl,
+  errorCodeOf,
+  limitCardHint,
+  limitCardTitle,
+  needsPlan,
+  planMessage,
+  responseError,
+  teachFailure,
+} from "../src/lib/billing.ts";
 import { HEARTBEAT_MS, LiveCall, type Session } from "../src/lib/live.ts";
+import type { Account } from "../src/lib/store.ts";
 
 const problem = (status: number, code: string, detail: string) =>
   new Response(JSON.stringify({ type: "about:blank", title: "T", status, code, detail }), {
@@ -152,5 +162,36 @@ describe("teachFailure (D-334)", () => {
       code: null,
       plans: false,
     });
+  });
+});
+
+describe("billingUrl and limit card copy", () => {
+  const account: Account = {
+    id: "a1",
+    userId: "u1",
+    email: "a@example.com",
+    server: "https://api.casama.ai",
+    authUrl: "https://auth.casama.ai",
+    anonKey: "k",
+    refreshToken: "r",
+    orgId: "o1",
+    addedAt: "2026-11-24T00:00:00Z",
+  };
+
+  it("opens casama://settings/billing on Safari and web billing on other browsers", () => {
+    expect(billingUrl(account, true)).toBe("casama://settings/billing");
+    expect(billingUrl(account, false)).toBe("https://app.casama.ai/settings/billing");
+  });
+
+  it("maps limit error codes to clear headings and hints", () => {
+    expect(limitCardTitle("cloud_daily_cap")).toBe("Reached today's free limit");
+    expect(limitCardTitle("out_of_credits")).toBe("Out of credits for now");
+    expect(limitCardTitle("computer_hours_exceeded")).toBe("Reached this month's computer hours");
+    expect(limitCardTitle("plan_limit")).toBe("Reached your plan limit");
+    expect(limitCardHint("out_of_credits")).toMatch(/Add credits/);
+    expect(limitCardHint("cloud_daily_cap", "2026-12-04T00:00:00Z")).toMatch(/Resets at/);
+    expect(errorCodeOf(new CasamaError(402, { code: "cloud_daily_cap", detail: "cap" }))).toBe(
+      "cloud_daily_cap",
+    );
   });
 });

@@ -19478,6 +19478,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchOutOfCredits => 'Hết tín dụng';
 
   @override
+  String get watchDailyLimitReached => 'Đã đạt giới hạn hằng ngày';
+
+  @override
+  String get watchPlanLimitReached => 'Đã đạt giới hạn gói';
+
+  @override
   String get watchTalkOnPhone => 'Đang bắt đầu cuộc gọi trên điện thoại';
 
   @override

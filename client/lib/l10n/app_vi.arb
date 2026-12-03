@@ -4530,6 +4530,8 @@
   "watchTryAgain": "Thử lại",
   "watchServerTooOld": "Cập nhật máy chủ Casama để dùng đồng hồ",
   "watchOutOfCredits": "Hết tín dụng",
+  "watchDailyLimitReached": "Đã đạt giới hạn hằng ngày",
+  "watchPlanLimitReached": "Đã đạt giới hạn gói",
   "watchTalkOnPhone": "Đang bắt đầu cuộc gọi trên điện thoại",
   "watchSignOut": "Đăng xuất khỏi đồng hồ này",
   "watchHideDetails": "Ẩn chi tiết khi hạ cổ tay",

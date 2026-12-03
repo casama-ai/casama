@@ -25,6 +25,8 @@ class WatchSelfFeatures {
     required  this.speech,
 
     required  this.outOfCredits,
+
+     this.limitReason,
   });
 
   @JsonKey(
@@ -63,19 +65,33 @@ class WatchSelfFeatures {
 
 
 
+  @JsonKey(
+    
+    name: r'limit_reason',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final WatchSelfFeaturesLimitReasonEnum? limitReason;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is WatchSelfFeatures &&
       other.dictation == dictation &&
       other.speech == speech &&
-      other.outOfCredits == outOfCredits;
+      other.outOfCredits == outOfCredits &&
+      other.limitReason == limitReason;
 
     @override
     int get hashCode =>
         dictation.hashCode +
         speech.hashCode +
-        outOfCredits.hashCode;
+        outOfCredits.hashCode +
+        (limitReason == null ? 0 : limitReason.hashCode);
 
   factory WatchSelfFeatures.fromJson(Map<String, dynamic> json) => _$WatchSelfFeaturesFromJson(json);
 
@@ -87,4 +103,22 @@ class WatchSelfFeatures {
   }
 
 }
+
+
+enum WatchSelfFeaturesLimitReasonEnum {
+@JsonValue(r'out_of_credits')
+outOfCredits(r'out_of_credits'),
+@JsonValue(r'daily_cap')
+dailyCap(r'daily_cap'),
+@JsonValue(r'plan_limit')
+planLimit(r'plan_limit');
+
+const WatchSelfFeaturesLimitReasonEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
 

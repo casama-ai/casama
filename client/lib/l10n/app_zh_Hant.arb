@@ -4530,6 +4530,8 @@
   "watchTryAgain": "重試",
   "watchServerTooOld": "請更新你的 Casama 伺服器以使用手錶功能",
   "watchOutOfCredits": "額度已用盡",
+  "watchDailyLimitReached": "已達每日上限",
+  "watchPlanLimitReached": "已達方案上限",
   "watchTalkOnPhone": "正在你的手機上發起通話",
   "watchSignOut": "登出此手錶",
   "watchHideDetails": "手腕放下時隱藏詳細資訊",

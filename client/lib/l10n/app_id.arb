@@ -4530,6 +4530,8 @@
   "watchTryAgain": "Coba lagi",
   "watchServerTooOld": "Perbarui server Casama-mu untuk memakai jam tangan",
   "watchOutOfCredits": "Kredit habis",
+  "watchDailyLimitReached": "Batas harian tercapai",
+  "watchPlanLimitReached": "Batas paket tercapai",
   "watchTalkOnPhone": "Memulai panggilan di ponselmu",
   "watchSignOut": "Keluar dari jam tangan ini",
   "watchHideDetails": "Sembunyikan detail saat pergelangan tanganku turun",
