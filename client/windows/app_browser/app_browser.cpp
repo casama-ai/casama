@@ -1336,7 +1336,7 @@ void OnMethodCall(const flutter::MethodCall<EncodableValue>& call, std::unique_p
         Microsoft::WRL::ComPtr<ICoreWebView2Settings2> settings2;
         if (SUCCEEDED(settings.As(&settings2)) && settings2) {
           const std::string ua = StringArg(args, "userAgent");
-          const std::wstring wua = Utf8ToWide(ua);
+          const std::wstring wua = Wide(ua);
           settings2->put_UserAgent(wua.c_str());
         }
       }
