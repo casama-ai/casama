@@ -169,6 +169,8 @@ const analyticsClientEvents = <String>{
   'admin_omnibox_selected',
   'admin_section_switched',
   'admin_quick_action_run',
+  'other_devices_opened',
+  'other_devices_link_clicked',
 };
 
 /// The closed list of `feature_used` features.

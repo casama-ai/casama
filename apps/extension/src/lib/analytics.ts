@@ -11,6 +11,24 @@ import type { Account } from "./store.ts";
 
 export type ExtensionFeature = "extension_panel" | "extension_chat" | "extension_capture";
 
+export type OtherDevicesSource = "settings" | "more_tab" | "panel_banner";
+
+export type OtherDevicesTargetPlatform =
+  | "ios"
+  | "macos"
+  | "watchos"
+  | "android"
+  | "wear_os"
+  | "windows"
+  | "linux"
+  | "chrome"
+  | "edge"
+  | "firefox"
+  | "opera"
+  | "safari"
+  | "web"
+  | "download_page";
+
 const CLOUD_HOSTS = new Set(["api.casama.ai"]);
 const seenDaily = new Set<string>();
 const seenTabs = new Set<string>();
@@ -59,6 +77,39 @@ export function trackTab(account: Account, tab: "chat" | "inbox" | "library" | "
   if (seenTabs.has(key)) return;
   seenTabs.add(key);
   void sendEvents(account, [{ name: "screen_view", properties: { screen: `/extension/${tab}` } }]);
+}
+
+/** Emits `other_devices_card_shown` when the post-first-value discovery banner renders. */
+export function trackOtherDevicesCardShown(account: Account): void {
+  void sendEvents(account, [
+    { name: "other_devices_card_shown", properties: { surface: "panel_banner" } },
+  ]);
+}
+
+/** Emits `other_devices_opened` when the person opens the other-devices dialog. */
+export function trackOtherDevicesOpened(account: Account, source: OtherDevicesSource): void {
+  void sendEvents(account, [{ name: "other_devices_opened", properties: { source } }]);
+}
+
+/** Emits `other_devices_link_clicked` when the person taps a platform link in the dialog. */
+export function trackOtherDevicesLinkClicked(
+  account: Account,
+  targetPlatform: OtherDevicesTargetPlatform,
+  source: OtherDevicesSource,
+): void {
+  void sendEvents(account, [
+    {
+      name: "other_devices_link_clicked",
+      properties: { target_platform: targetPlatform, source },
+    },
+  ]);
+}
+
+/** Emits `other_devices_dismissed` when the person dismisses the post-first-value banner. */
+export function trackOtherDevicesDismissed(account: Account): void {
+  void sendEvents(account, [
+    { name: "other_devices_dismissed", properties: { surface: "panel_banner" } },
+  ]);
 }
 
 /** Tests only: clear dedupe caches. */

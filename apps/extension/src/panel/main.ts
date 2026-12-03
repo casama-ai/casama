@@ -4,21 +4,32 @@
  */
 
 import { updateBadge } from "../lib/alerts.ts";
-import { trackFeature, trackTab } from "../lib/analytics.ts";
+import {
+  trackFeature,
+  trackOtherDevicesCardShown,
+  trackOtherDevicesDismissed,
+  trackTab,
+} from "../lib/analytics.ts";
 import { FEATURES, IS_SAFARI, openSettings, productName } from "../lib/browser.ts";
 import { hasConsent } from "../lib/consent.ts";
 import { installCrashReporting } from "../lib/crash.ts";
 import { Realtime } from "../lib/device/realtime.ts";
+import {
+  canOfferOtherDevicesLocally,
+  dismissOtherDevicesCard,
+  shouldOfferOtherDevices,
+} from "../lib/devices-card.ts";
 import { h } from "../lib/dom.ts";
 import { type Intent, takeIntent } from "../lib/intent.ts";
 import { workspaceAvatar } from "../lib/look.ts";
+import { openOtherDevicesDialog } from "../lib/other-devices.ts";
 import { activeTab, blockedReason, readTab } from "../lib/page.ts";
 import { dismissPairCard, shouldOfferPairing } from "../lib/pair-card.ts";
 import { gate, remoteConfig } from "../lib/remote-config.ts";
 import { accessToken, chooseWorkspace, switchAccount } from "../lib/session.ts";
 import { activeAccount, getLocal } from "../lib/store.ts";
 import { initTheme } from "../lib/theme.ts";
-import { type Here, here } from "../lib/workspace.ts";
+import { type Here, here, rest } from "../lib/workspace.ts";
 import { ChatView } from "./chat.ts";
 
 installCrashReporting("panel");
@@ -259,8 +270,68 @@ function shell(hereNow: Here) {
   );
   // Signed in but not paired: offer to let bots use this browser (D-549, A5). The button pairs
   // for all bots (the same message as More → Your browser); the card goes once paired.
-  void shouldOfferPairing().then((yes) => {
-    if (!yes) return;
+  // When pairing isn't offered, show a one-time post-first-value other-devices card if the person
+  // has no mobile device registered yet (CROSS-PLATFORM-DISCOVERY-PLAN §3.3).
+  void shouldOfferPairing().then(async (yes) => {
+    if (!yes) {
+      if (!(await canOfferOtherDevicesLocally())) return;
+      const devices = await rest(
+        hereNow.account,
+        `devices?user_id=eq.${hereNow.account.userId}&select=platform`,
+      )
+        .then((r) => r.json() as Promise<unknown>)
+        .catch(() => null);
+      if (!offer.isConnected) return;
+      const hasMobile =
+        !Array.isArray(devices) ||
+        devices.some(
+          (d) =>
+            typeof d === "object" &&
+            d !== null &&
+            ((d as { platform?: unknown }).platform === "ios" ||
+              (d as { platform?: unknown }).platform === "android"),
+        );
+      if (!(await shouldOfferOtherDevices(hasMobile))) return;
+      trackOtherDevicesCardShown(hereNow.account);
+      offer.replaceChildren(
+        h(
+          "div",
+          { className: "item", "data-testid": "other-devices-card" },
+          h("h3", {}, "Continue on your phone"),
+          h("p", {}, "Approve bot steps, chat and take voice calls from anywhere."),
+          h(
+            "div",
+            { className: "row" },
+            h(
+              "button",
+              {
+                className: "primary",
+                "data-testid": "other-devices-card-open",
+                onClick: () => {
+                  offer.replaceChildren();
+                  void dismissOtherDevicesCard();
+                  openOtherDevicesDialog(hereNow.account, "panel_banner");
+                },
+              },
+              "Get the app",
+            ),
+            h(
+              "button",
+              {
+                "data-testid": "other-devices-card-dismiss",
+                onClick: () => {
+                  offer.replaceChildren();
+                  trackOtherDevicesDismissed(hereNow.account);
+                  void dismissOtherDevicesCard();
+                },
+              },
+              "Not now",
+            ),
+          ),
+        ),
+      );
+      return;
+    }
     const setup = h(
       "button",
       {

@@ -161,7 +161,9 @@ class _LinkServerScreenState extends ConsumerState<LinkServerScreen> {
             key: const Key('linkServerCode'),
             controller: _typed,
             autocorrect: false,
+            enableSuggestions: false,
             textCapitalization: TextCapitalization.characters,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               labelText: l10n.linkServerEnterCode,
               hintText: 'K7QM-2XFD',

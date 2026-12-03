@@ -241,7 +241,16 @@ class _BotDraftCardState extends State<BotDraftCard> {
             DraftSpec.splitPeople(_to.text).isNotEmpty ||
             spec.to.isEmpty);
 
-    Widget field(String label, TextEditingController c, {bool show = true}) {
+    Widget field(
+      String label,
+      TextEditingController c, {
+      bool show = true,
+      TextInputType? keyboardType,
+      TextCapitalization textCapitalization = TextCapitalization.none,
+      bool autocorrect = true,
+      bool enableSuggestions = true,
+      TextInputAction textInputAction = TextInputAction.next,
+    }) {
       if (!show) return const SizedBox.shrink();
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -255,6 +264,11 @@ class _BotDraftCardState extends State<BotDraftCard> {
               child: _editing
                   ? TextField(
                       controller: c,
+                      keyboardType: keyboardType,
+                      textCapitalization: textCapitalization,
+                      autocorrect: autocorrect,
+                      enableSuggestions: enableSuggestions,
+                      textInputAction: textInputAction,
                       style: valueStyle,
                       decoration: _bare,
                       onChanged: (_) => setState(() {}),
@@ -291,17 +305,35 @@ class _BotDraftCardState extends State<BotDraftCard> {
           ),
         ),
       if (!spec.isPost)
-        field(l10n.draftTo, _to, show: spec.to.isNotEmpty || _editing),
+        field(
+          l10n.draftTo,
+          _to,
+          show: spec.to.isNotEmpty || _editing,
+          keyboardType: spec.isEmail ? TextInputType.emailAddress : null,
+          autocorrect: false,
+          enableSuggestions: false,
+        ),
       field(
         l10n.draftCc,
         _cc,
         show: spec.cc.isNotEmpty || (_editing && spec.isEmail),
+        keyboardType: TextInputType.emailAddress,
+        autocorrect: false,
+        enableSuggestions: false,
       ),
-      field(l10n.draftBcc, _bcc, show: spec.bcc.isNotEmpty),
+      field(
+        l10n.draftBcc,
+        _bcc,
+        show: spec.bcc.isNotEmpty,
+        keyboardType: TextInputType.emailAddress,
+        autocorrect: false,
+        enableSuggestions: false,
+      ),
       field(
         l10n.draftSubject,
         _subject,
         show: spec.subject != null || (_editing && spec.isEmail),
+        textCapitalization: TextCapitalization.sentences,
       ),
     ].where((w) => w is! SizedBox).toList();
 
@@ -315,6 +347,7 @@ class _BotDraftCardState extends State<BotDraftCard> {
               minLines: 3,
               maxLines: null,
               keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
               autofocus: true,
               onChanged: (_) => setState(() {}),
             )

@@ -360,6 +360,7 @@ class _CloudModelsSheetState extends State<_CloudModelsSheet> {
       key: key,
       controller: controller,
       autocorrect: false,
+      enableSuggestions: false,
       textInputAction: last ? TextInputAction.done : action,
       onSubmitted: last ? (_) => _submit() : null,
       onChanged: (_) {
@@ -529,6 +530,8 @@ class _ModelAccessSheetState extends State<_ModelAccessSheet> {
         TextField(
           key: const Key('adminModelAccessNote'),
           controller: _note,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.adminCasamaModelsNote),
         ),
       ],

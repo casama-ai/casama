@@ -628,6 +628,73 @@ details[open] > summary::before {
   transform: rotate(90deg);
 }
 
+dialog.other-devices-dialog {
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: var(--s-lg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-menu);
+}
+dialog.other-devices-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+dialog.other-devices-dialog h2 {
+  margin: 0 0 var(--s-xs);
+  font-size: var(--t-title-m);
+}
+dialog.other-devices-dialog > p {
+  margin: 0 0 var(--s-md);
+  font-size: var(--t-small);
+}
+.other-devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-xs);
+  margin-bottom: var(--s-md);
+}
+.other-devices-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  padding: var(--s-sm) var(--s-md);
+  border-radius: var(--r-row);
+  background: var(--surface-1);
+  color: var(--fg);
+  text-decoration: none;
+}
+.other-devices-item.clickable:hover {
+  background: var(--surface-2);
+}
+.other-devices-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+dialog.other-devices-dialog .other-devices-item-text strong {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+.other-devices-dialog a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h-button);
+  padding: 0 var(--s-md);
+  border-radius: var(--r-pill);
+  font-size: var(--t-label);
+  font-weight: 600;
+  text-decoration: none;
+}
+.other-devices-dialog a.button.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -257,6 +257,9 @@ class _AppBrowserAdminSheetState extends ConsumerState<AppBrowserAdminSheet> {
               controller: _testers,
               minLines: 2,
               maxLines: 6,
+              keyboardType: TextInputType.multiline,
+              autocorrect: false,
+              enableSuggestions: false,
               decoration: InputDecoration(
                 labelText: l10n.adminAppBrowserTesters,
                 helperText: l10n.adminAppBrowserTestersHelp,

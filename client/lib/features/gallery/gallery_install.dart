@@ -389,10 +389,14 @@ class _GalleryInstallWizardState extends ConsumerState<GalleryInstallWizard> {
           ),
         );
       default:
+        final isTimezone = input.type == 'timezone';
         return TextField(
           key: key,
           controller: _controllers[input.key],
           decoration: decoration,
+          textCapitalization: isTimezone ? TextCapitalization.none : TextCapitalization.sentences,
+          autocorrect: !isTimezone,
+          enableSuggestions: !isTimezone,
           textInputAction: TextInputAction.next,
         );
     }

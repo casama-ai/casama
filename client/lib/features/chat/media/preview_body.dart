@@ -1004,6 +1004,7 @@ class _CodeViewState extends State<_CodeView> {
               child: TextField(
                 controller: _searchCtrl,
                 autofocus: true,
+                textInputAction: TextInputAction.search,
                 style: context.textTheme.bodySmall,
                 decoration: InputDecoration(
                   isDense: true,

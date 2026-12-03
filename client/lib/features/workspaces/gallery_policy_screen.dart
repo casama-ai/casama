@@ -516,6 +516,7 @@ class _GalleryPickSheetState extends ConsumerState<_GalleryPickSheet> {
             key: const Key('galleryPolicySearch'),
             controller: _query,
             autofocus: true,
+            textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               hintText: l10n.galleryPolicySearch,
               prefixIcon: const Icon(LucideIcons.search, size: 18),

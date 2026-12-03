@@ -576,6 +576,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
           TextField(
             key: const Key('routineName'),
             controller: _name,
+            textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(labelText: l10n.routineName),
             onChanged: (_) => setState(() {}),
@@ -584,6 +585,9 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
           TextField(
             key: const Key('routineInstructions'),
             controller: _instructions,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.newline,
             decoration: InputDecoration(labelText: l10n.routineInstructions, hintText: l10n.routineInstructionsHint),
             maxLines: 4,
             minLines: 2,
@@ -673,6 +677,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               const SizedBox(height: AppSpace.sm),
               TextField(
                 controller: _titleMatch,
+                textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => create?.call(),
                 decoration: InputDecoration(labelText: l10n.calendarTitleMatch),
@@ -702,6 +707,8 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             TextField(
               key: const Key('messageSender'),
               controller: _msgSender,
+              autocorrect: false,
+              enableSuggestions: false,
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(labelText: l10n.messageTriggerSender),
@@ -710,6 +717,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             TextField(
               key: const Key('messageSubject'),
               controller: _msgSubject,
+              textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(labelText: l10n.messageTriggerSubject),
@@ -718,6 +726,7 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             TextField(
               key: const Key('messageText'),
               controller: _msgText,
+              textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(labelText: l10n.messageTriggerWords),
@@ -727,6 +736,8 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               TextField(
                 key: const Key('messageTag'),
                 controller: _msgTag,
+                autocorrect: false,
+                enableSuggestions: false,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => create?.call(),
                 onChanged: (_) => setState(() {}),
@@ -896,6 +907,9 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 TextField(
                   key: Key('appConfig-${f.name}'),
                   controller: _configCtrl(f.name),
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     labelText: f.required_ ? '${f.label} *' : f.label,
                     hintText: f.placeholder,
@@ -927,6 +941,20 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               TextField(
                 key: const Key('routineDeviceTarget'),
                 controller: _deviceTarget,
+                keyboardType: _deviceEvent == DeviceTriggerConfigEventEnum.siteOpened ? TextInputType.url : null,
+                textCapitalization:
+                    _deviceEvent == DeviceTriggerConfigEventEnum.arrive ||
+                        _deviceEvent == DeviceTriggerConfigEventEnum.leave ||
+                        _deviceEvent == DeviceTriggerConfigEventEnum.notification
+                    ? TextCapitalization.words
+                    : TextCapitalization.none,
+                autocorrect:
+                    _deviceEvent != DeviceTriggerConfigEventEnum.siteOpened &&
+                    _deviceEvent != DeviceTriggerConfigEventEnum.fileAdded,
+                enableSuggestions:
+                    _deviceEvent != DeviceTriggerConfigEventEnum.siteOpened &&
+                    _deviceEvent != DeviceTriggerConfigEventEnum.fileAdded,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
                   labelText: switch (_deviceEvent) {
                     DeviceTriggerConfigEventEnum.arrive || DeviceTriggerConfigEventEnum.leave => context.l10n.routineTargetPlace,
@@ -943,6 +971,9 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
               const SizedBox(height: AppSpace.sm),
               TextField(
                 controller: _devicePattern,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(labelText: context.l10n.routineFilePattern),
               ),
             ],
@@ -990,6 +1021,9 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
             TextField(
               key: const Key('routineCondition'),
               controller: _conditionMd,
+              keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.newline,
               decoration: InputDecoration(
                 labelText: context.l10n.routineConditionLabel,
                 hintText: context.l10n.routineConditionHintInvoice,
@@ -1047,6 +1081,8 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 TextField(
                   key: const Key('routineCron'),
                   controller: _cron,
+                  autocorrect: false,
+                  enableSuggestions: false,
                   textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.cronExpression, helperText: l10n.cronHelp),
                   onChanged: (_) => setState(_readCron),
@@ -1055,6 +1091,8 @@ class _NewRoutineSheetState extends ConsumerState<NewRoutineSheet> {
                 TextField(
                   key: const Key('routineTimezone'),
                   controller: _timezone,
+                  autocorrect: false,
+                  enableSuggestions: false,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => create?.call(),
                   decoration: InputDecoration(labelText: l10n.timezone),

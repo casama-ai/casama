@@ -4248,7 +4248,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upgradeTitle => '升级你的方案';
 
   @override
-  String get upgrade => 'Upgrade';
+  String get upgrade => '升级';
 
   @override
   String get notNow => '暂不';
@@ -4450,24 +4450,24 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get redeemCodeAppsTitle => 'Get the Casama apps';
+  String get redeemCodeAppsTitle => '获取 Casama 应用';
 
   @override
   String redeemCodeAppsBody(String plan) {
-    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+    return 'Casama 在 iPhone、Android、Mac、Windows 和 Linux 原生应用上体验最佳。使用此账号登录，你的 $plan 方案即可直接使用。';
   }
 
   @override
-  String get redeemCodeDownloadApps => 'Download the apps';
+  String get redeemCodeDownloadApps => '下载应用';
 
   @override
-  String get redeemCodeStartWeb => 'Start on the web';
+  String get redeemCodeStartWeb => '在网页端开始';
 
   @override
-  String get redeemCodeStartNow => 'Start chatting';
+  String get redeemCodeStartNow => '开始聊天';
 
   @override
-  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+  String get redeemCodeOtherDevices => '在其他设备上获取 Casama';
 
   @override
   String get redeemCodeOpenBilling => '打开账单';
@@ -8868,19 +8868,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String groupFromMentionTitle(String names) {
-    return 'Start a group chat with $names?';
+    return '要与 $names 发起群聊吗？';
   }
 
   @override
   String groupFromMentionBody(String bot, String names) {
-    return 'This chat is just with $bot, so $names won\'t read it here. A group chat has you, $bot and $names, and this message goes there.';
+    return '此聊天仅限你和 $bot，$names 在这里看不到消息。群聊包含你、$bot 和 $names，这条消息会发到群聊中。';
   }
 
   @override
-  String get groupFromMentionStart => 'Start group chat';
+  String get groupFromMentionStart => '发起群聊';
 
   @override
-  String get groupFromMentionSendHere => 'Send here';
+  String get groupFromMentionSendHere => '在此发送';
 
   @override
   String get groupChats => '群聊';
@@ -12308,16 +12308,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get replyStyleHint => '例如：简短回答、不用表情符号、把我不熟悉的内容当新手来解释';
 
   @override
-  String get replyStylePresetShort => 'Short & direct';
+  String get replyStylePresetShort => '简短直接';
 
   @override
-  String get replyStylePresetWarm => 'Warm & casual';
+  String get replyStylePresetWarm => '亲切随和';
 
   @override
-  String get replyStylePresetDetailed => 'Detailed';
+  String get replyStylePresetDetailed => '详细具体';
 
   @override
-  String get replyStylePresetPlain => 'No bullet points';
+  String get replyStylePresetPlain => '不用列表符号';
 
   @override
   String get learnAboutMe => '从聊天中了解我';
@@ -14232,6 +14232,133 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pairDeviceRow => '显示供手机扫描的二维码';
+
+  @override
+  String get otherDevicesTitle => 'Get Casama on other devices';
+
+  @override
+  String get otherDevicesRowApple =>
+      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+
+  @override
+  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+
+  @override
+  String get otherDevicesIntro =>
+      'Your chats, bots, approvals and Library stay in sync across your devices.';
+
+  @override
+  String get otherDevicesScanQr =>
+      'Scan on your phone to open casama.ai/download';
+
+  @override
+  String get otherDevicesAllDownloads => 'All downloads';
+
+  @override
+  String get otherDevicesItemMacTitle => 'Mac';
+
+  @override
+  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+
+  @override
+  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+
+  @override
+  String get otherDevicesItemIosSubtitle =>
+      'Chat, voice calls and approvals on the go';
+
+  @override
+  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+
+  @override
+  String get otherDevicesItemIosAppStoreSubtitle =>
+      'Available on the App Store';
+
+  @override
+  String get otherDevicesItemIosDownloadSubtitle =>
+      'Available via casama.ai/download';
+
+  @override
+  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+
+  @override
+  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+
+  @override
+  String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
+
+  @override
+  String get otherDevicesItemAppleWatchSubtitle =>
+      'Voice asks, approvals and complications on your wrist';
+
+  @override
+  String get otherDevicesItemSafariTitle => 'Safari extension';
+
+  @override
+  String get otherDevicesItemSafariSubtitle =>
+      'Ask about any tab right in Safari';
+
+  @override
+  String get otherDevicesItemWebTitle => 'Web app';
+
+  @override
+  String get otherDevicesItemWebSubtitle =>
+      'Open your workspace at app.casama.ai';
+
+  @override
+  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+
+  @override
+  String get otherDevicesItemWearOsSubtitle =>
+      'Voice, tiles and approvals on your wrist';
+
+  @override
+  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+
+  @override
+  String get otherDevicesItemAndroidSubtitle =>
+      'Phone, tablet and watch on Google Play';
+
+  @override
+  String get otherDevicesItemWindowsTitle => 'Windows';
+
+  @override
+  String get otherDevicesItemWindowsSubtitle =>
+      'Get Casama from the Microsoft Store';
+
+  @override
+  String get otherDevicesItemLinuxTitle => 'Linux';
+
+  @override
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+
+  @override
+  String get otherDevicesItemChromeTitle => 'Chrome extension';
+
+  @override
+  String get otherDevicesItemChromeSubtitle =>
+      'Side panel for Chrome, Brave, Arc and Vivaldi';
+
+  @override
+  String get otherDevicesItemEdgeTitle => 'Edge extension';
+
+  @override
+  String get otherDevicesItemEdgeSubtitle =>
+      'Ask about any tab right from Edge';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxSubtitle =>
+      'Available on Edge Add-ons and Firefox Add-ons';
+
+  @override
+  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+
+  @override
+  String get otherDevicesItemFirefoxSubtitle =>
+      'Sidebar for Firefox on desktop and Android';
 
   @override
   String get pairDeviceHelp => '使用手机相机扫描此代码。或在手机端 Casama 中依次选择“登录”、“扫码登录”。';
@@ -22260,17 +22387,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cardShowMore(int count) {
-    return 'Show $count more';
+    return '再显示 $count 项';
   }
 
   @override
-  String get cardShowLess => 'Show less';
+  String get cardShowLess => '收起';
 
   @override
-  String get cardViewFullTable => 'View full table';
+  String get cardViewFullTable => '查看完整表格';
 
   @override
-  String get cardCopyTable => 'Copy table';
+  String get cardCopyTable => '复制表格';
 
   @override
   String get cardStandings => '积分榜';
@@ -27771,6 +27898,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'qr code 二维码 scan 扫描 sign in 登录 pair 配对 phone 手机 another device 其他设备';
 
   @override
+  String get settingsWordsOtherDevices =>
+      'download apps devices watch desktop extension web companion';
+
+  @override
   String get settingsWordsPasskeys =>
       'passkey 通行密钥 face id 面容 touch id 触控 fingerprint 指纹 biometric 生物识别';
 
@@ -29239,45 +29370,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String adminProviderTitle(String name) {
-    return '$name 电脑';
+    return '$name computers';
   }
 
   @override
   String adminProviderPlan(String tier, int running) {
-    return '$tier 套餐 · $running 台运行中';
+    return '$tier plan · $running running';
   }
 
   @override
   String adminProviderStartsHour(int used, int max) {
-    return '本小时启动：$used / $max';
+    return 'Starts this hour: $used of $max';
   }
 
   @override
   String adminProviderStartsDay(int used, int max) {
-    return '今日启动：$used / $max';
+    return 'Starts today: $used of $max';
   }
 
   @override
   String adminProviderMachines(int used, int max) {
-    return '机器：$used / $max';
+    return 'Machines: $used of $max';
   }
 
   @override
   String adminProviderCredit(String credit, String cost) {
-    return '剩余额度：$credit · 本周期已花费 $cost';
+    return 'Credit left: $credit · spent $cost this period';
   }
 
   @override
-  String get adminProviderExtraStarts => '超出的启动会计费，不会被拒绝';
+  String get adminProviderExtraStarts =>
+      'Extra starts are paid for, not refused';
 
   @override
   String adminProviderRefusals(int day, int week) {
-    return '被拒绝的启动：今天 $day 次，本周 $week 次';
+    return 'Refused starts: $day today, $week this week';
   }
 
   @override
   String adminProviderRefusalRow(String reason, String result, int count) {
-    return '$reason：$count（$result）';
+    return '$reason: $count ($result)';
   }
 
   @override
@@ -29287,24 +29419,25 @@ class AppLocalizationsZh extends AppLocalizations {
     String slow,
     int count,
   ) {
-    return '$provider 启动：通常 $typical，慢时 $slow（$count 次）';
+    return '$provider starts: $typical typical, $slow slow ($count)';
   }
 
   @override
   String adminProviderAlarm(String name, int level) {
-    return '$name 已达上限的 $level%';
+    return '$name at $level% of its limits';
   }
 
   @override
   String adminProviderAlarmFull(String name) {
-    return '$name 正在拒绝电脑启动';
+    return '$name is refusing computer starts';
   }
 
   @override
-  String get adminProviderNoData => '还没有数据。那里有电脑启动后 5 分钟内会有第一条数据。';
+  String get adminProviderNoData =>
+      'No sample yet. The first comes within 5 minutes of a computer starting there.';
 
   @override
-  String get adminProviderSnoozeTwoHours => '静音 2 小时';
+  String get adminProviderSnoozeTwoHours => 'Snooze 2 hours';
 
   @override
   String get watchTurnOn => '开启';
@@ -29401,16 +29534,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get costTabConsumables => 'Consumables';
+  String get costTabConsumables => '消耗项';
 
   @override
-  String get costTabFixed => 'Fixed costs';
+  String get costTabFixed => '固定费用';
 
   @override
-  String get costSectionLabel => 'Cost type';
+  String get costSectionLabel => '费用类型';
 
   @override
-  String get costCurrencyLabel => 'Currency';
+  String get costCurrencyLabel => '货币';
 
   @override
   String get costCurrencyUsd => 'USD';
@@ -29420,96 +29553,93 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String costFxRateNote(String rate, String date) {
-    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+    return '按 1 USD = ₱$rate（$date）由 USD 换算。';
   }
 
   @override
   String costFxRateFallback(String rate) {
-    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+    return '按 1 USD = ₱$rate（估算汇率）由 USD 换算。';
   }
 
   @override
-  String get costFixedMonthlyTotal => 'Monthly total';
+  String get costFixedMonthlyTotal => '月度总计';
 
   @override
-  String get costFixedYearlyTotal => 'Yearly total';
+  String get costFixedYearlyTotal => '年度总计';
 
   @override
-  String get costFixedSubscriptions => 'Subscriptions';
+  String get costFixedSubscriptions => '订阅';
 
   @override
-  String get costFixedNextRenewal => 'Next renewal';
+  String get costFixedNextRenewal => '下次续订';
 
   @override
-  String get costFixedSummary => 'Recurring subscriptions and renewals';
+  String get costFixedSummary => '定期订阅与续订';
 
   @override
-  String get costFixedCycleMonthly => 'Monthly';
+  String get costFixedCycleMonthly => '按月';
 
   @override
-  String get costFixedCycleQuarterly => 'Quarterly';
+  String get costFixedCycleQuarterly => '每季度';
 
   @override
-  String get costFixedCycleYearly => 'Yearly';
+  String get costFixedCycleYearly => '按年';
 
   @override
   String costFixedCycleMonths(int months) {
-    return 'Every $months months';
+    return '每 $months 个月';
   }
 
   @override
   String costFixedPerMonth(String amount) {
-    return '$amount/mo';
+    return '$amount/月';
   }
 
   @override
   String costFixedPerYear(String amount) {
-    return '$amount/yr';
+    return '$amount/年';
   }
 
   @override
   String costFixedPerPeriod(String amount, int months) {
-    return '$amount / $months mo';
+    return '$amount / $months 个月';
   }
 
   @override
   String costFixedRenewsOn(String date) {
-    return 'Renews $date';
+    return '$date 续期';
   }
 
   @override
-  String get costFixedNoPrice => 'Price not set';
+  String get costFixedNoPrice => '未设置价格';
 
   @override
   String costFixedUnpricedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count without a price',
-      one: '1 without a price',
+      other: '$count 项未设置价格',
     );
     return '$_temp0';
   }
 
   @override
-  String get costFixedColService => 'Service';
+  String get costFixedColService => '服务';
 
   @override
-  String get costFixedColPeriod => 'Billing period';
+  String get costFixedColPeriod => '计费周期';
 
   @override
-  String get costFixedColRenews => 'Next renewal';
+  String get costFixedColRenews => '下次续订';
 
   @override
-  String get costFixedColAmount => 'Amount';
+  String get costFixedColAmount => '金额';
 
   @override
-  String get costFixedEmpty =>
-      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+  String get costFixedEmpty => '尚未配置固定订阅。请在“供应商”中添加续订价格。';
 
   @override
-  String get costFixedNote =>
-      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
+  String get costFixedNote => '固定订阅在“供应商”中管理，与每日消耗支出分开计算。';
 
   @override
   String get vendorBillingFree => '免费套餐';
@@ -29535,94 +29665,88 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get upgradePromptBotsTitle => 'Need more bots?';
+  String get upgradePromptBotsTitle => '需要更多机器人？';
 
   @override
   String upgradePromptBotsBody(int count) {
-    return 'Your current plan includes up to $count bots. Upgrade to create more bots for your projects.';
+    return '你当前的方案最多包含 $count 个机器人。升级即可为你的项目创建更多机器人。';
   }
 
   @override
-  String get upgradePromptComputersTitle => 'Need another cloud computer?';
+  String get upgradePromptComputersTitle => '需要另一台云电脑？';
 
   @override
   String upgradePromptComputersBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cloud computers',
-      one: '1 cloud computer',
+      other: '$count 台云电脑',
     );
-    return 'Your current plan includes $_temp0. Upgrade to run more computers in parallel.';
+    return '你当前的方案包含 $_temp0。升级即可同时运行更多电脑。';
   }
 
   @override
-  String get upgradePromptProactiveTitle => 'More proactive bots';
+  String get upgradePromptProactiveTitle => '更多主动型机器人';
 
   @override
   String upgradePromptProactiveBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count proactive bots',
-      one: '1 proactive bot',
+      other: '$count 个主动型机器人',
     );
-    return 'Your current plan allows $_temp0 checking in on its own. Upgrade to turn on check-ins for more bots.';
+    return '你当前的方案允许 $_temp0自行发送主动消息。升级即可为更多机器人开启主动消息。';
   }
 
   @override
-  String get upgradePromptCheckinsTitle => 'Faster check-ins';
+  String get upgradePromptCheckinsTitle => '更频繁的主动消息';
 
   @override
   String upgradePromptCheckinsBody(int hours) {
-    return 'Your current plan checks in every $hours hours at most. Upgrade for more frequent scans.';
+    return '你当前的方案最多每 $hours 小时发送一次主动消息。升级即可获得更高频的检查。';
   }
 
   @override
-  String get upgradePromptDomainsTitle => 'Use a custom domain';
+  String get upgradePromptDomainsTitle => '使用自定义域名';
 
   @override
-  String get upgradePromptDomainsFreeBody =>
-      'Connect or buy a custom domain for your published sites.';
+  String get upgradePromptDomainsFreeBody => '为你已发布的网站连接或购买自定义域名。';
 
   @override
   String upgradePromptDomainsLimitBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count custom domains',
-      one: '1 custom domain',
+      other: '$count 个自定义域名',
     );
-    return 'Your current plan includes $_temp0. Upgrade to add more domains.';
+    return '你当前的方案包含 $_temp0。升级即可添加更多域名。';
   }
 
   @override
-  String get upgradePromptEmailTitle => 'More bot email';
+  String get upgradePromptEmailTitle => '更多机器人邮箱';
 
   @override
   String get upgradePromptEmailAddressBody =>
-      'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.';
+      '你已达到当前方案的机器人邮箱数量上限。升级即可为更多机器人分配专属收件箱。';
 
   @override
-  String get upgradePromptEmailOutboundTitle => 'Email new people';
+  String get upgradePromptEmailOutboundTitle => '向新联系人发邮件';
 
   @override
   String get upgradePromptEmailOutboundBody =>
-      'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.';
+      '在免费版中，机器人可回复收到的邮件。升级即可让机器人主动发起新邮件。';
 
   @override
-  String get botEmailOutboundTitle => 'Send new emails';
+  String get botEmailOutboundTitle => '发送新邮件';
 
   @override
-  String get botEmailOutboundFreeSubtitle =>
-      'Replies only on Free — upgrade to email new people';
+  String get botEmailOutboundFreeSubtitle => '免费版仅支持回复——升级即可向新联系人发邮件';
 
   @override
-  String get creditsLowSeePlans => 'Low credits · See plans';
+  String get creditsLowSeePlans => '额度不足 · 查看方案';
 
   @override
-  String get paywallRolloverReassurance =>
-      'Unused credits roll over every month. Cancel anytime.';
+  String get paywallRolloverReassurance => '未用完的额度每月顺延至下个月。随时可取消。';
 
   @override
   String get payFeedbackTitle => '一个小问题';
@@ -29747,175 +29871,175 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String previewCouldNotExtract(String name) {
-    return 'Could not extract $name';
+    return '无法解压 $name';
   }
 
   @override
   String previewFilterFiles(int count) {
-    return 'Filter $count files…';
+    return '筛选 $count 个文件…';
   }
 
   @override
   String previewArchiveSummary(int count, String size) {
-    return '$count files · $size';
+    return '$count 个文件 · $size';
   }
 
   @override
-  String get previewNoFilesHere => 'No files here';
+  String get previewNoFilesHere => '这里没有文件';
 
   @override
-  String get previewGoToPage => 'Go to page';
+  String get previewGoToPage => '前往页面';
 
   @override
-  String get previewCancel => 'Cancel';
+  String get previewCancel => '取消';
 
   @override
-  String get previewGo => 'Go';
+  String get previewGo => '开始';
 
   @override
-  String get previewFindInDocument => 'Find in document…';
+  String get previewFindInDocument => '在文档中查找…';
 
   @override
-  String get previewPrevMatch => 'Previous match';
+  String get previewPrevMatch => '上一个匹配项';
 
   @override
-  String get previewNextMatch => 'Next match';
+  String get previewNextMatch => '下一个匹配项';
 
   @override
-  String get previewCloseSearch => 'Close search';
+  String get previewCloseSearch => '关闭搜索';
 
   @override
-  String get previewTocTooltip => 'Table of contents (T)';
+  String get previewTocTooltip => '目录 (T)';
 
   @override
-  String get previewThumbnailsTooltip => 'Page thumbnails';
+  String get previewThumbnailsTooltip => '页面缩略图';
 
   @override
-  String get previewSearchShortcutTooltip => 'Search (⌘F)';
+  String get previewSearchShortcutTooltip => '搜索 (⌘F)';
 
   @override
-  String get previewZoomOut => 'Zoom out';
+  String get previewZoomOut => '缩小';
 
   @override
-  String get previewZoomIn => 'Zoom in';
+  String get previewZoomIn => '放大';
 
   @override
-  String get previewNightPaper => 'Night paper mode';
+  String get previewNightPaper => '夜间纸张模式';
 
   @override
-  String get previewContents => 'Contents';
+  String get previewContents => '目录';
 
   @override
-  String get previewRotate90 => 'Rotate 90°';
+  String get previewRotate90 => '旋转 90°';
 
   @override
-  String get previewRotate => 'Rotate';
+  String get previewRotate => '旋转';
 
   @override
-  String get previewRendered => 'Rendered';
+  String get previewRendered => '已渲染';
 
   @override
-  String get previewSource => 'Source';
+  String get previewSource => '来源';
 
   @override
   String previewCodeLines(int count, String lang) {
-    return '$count lines$lang';
+    return '$count 行$lang';
   }
 
   @override
-  String get previewSearchCode => 'Search code';
+  String get previewSearchCode => '搜索代码';
 
   @override
-  String get previewDisableWordWrap => 'Disable word wrap';
+  String get previewDisableWordWrap => '关闭自动换行';
 
   @override
-  String get previewEnableWordWrap => 'Enable word wrap';
+  String get previewEnableWordWrap => '开启自动换行';
 
   @override
-  String get previewCopyAll => 'Copy all';
+  String get previewCopyAll => '复制全部';
 
   @override
-  String get previewCopied => 'Copied';
+  String get previewCopied => '已拷贝';
 
   @override
   String previewCopiedItem(String item) {
-    return 'Copied $item';
+    return '已复制 $item';
   }
 
   @override
-  String get previewFilterLines => 'Filter lines…';
+  String get previewFilterLines => '筛选行…';
 
   @override
-  String get previewRows => 'Rows';
+  String get previewRows => '行';
 
   @override
-  String get previewSchema => 'Schema';
+  String get previewSchema => '结构';
 
   @override
   String previewCouldNotOpenAttachment(String name) {
-    return 'Could not open attachment $name';
+    return '无法打开附件 $name';
   }
 
   @override
-  String get previewMailFrom => 'From';
+  String get previewMailFrom => '来自';
 
   @override
-  String get previewMailTo => 'To';
+  String get previewMailTo => '目的地';
 
   @override
-  String get previewMailCc => 'Cc';
+  String get previewMailCc => '抄送';
 
   @override
-  String get previewMailDate => 'Date';
+  String get previewMailDate => '日期';
 
   @override
-  String get previewEmptyMessageBody => '(Empty message body)';
+  String get previewEmptyMessageBody => '（邮件正文为空）';
 
   @override
   String previewEventNumber(int number) {
-    return 'Event $number';
+    return '日程 $number';
   }
 
   @override
-  String get previewStarts => 'Starts';
+  String get previewStarts => '开始时间';
 
   @override
-  String get previewEnds => 'Ends';
+  String get previewEnds => '结束';
 
   @override
-  String get previewLocation => 'Location';
+  String get previewLocation => '定位';
 
   @override
-  String get previewOrganizer => 'Organizer';
+  String get previewOrganizer => '组织者';
 
   @override
-  String get previewPhone => 'Phone';
+  String get previewPhone => '电话';
 
   @override
-  String get previewEmail => 'Email';
+  String get previewEmail => '电子邮件';
 
   @override
-  String get previewWeb => 'Web';
+  String get previewWeb => '网页';
 
   @override
   String previewSearchTranscript(int count) {
-    return 'Search transcript ($count cues)…';
+    return '搜索文字记录（$count 条字幕）…';
   }
 
   @override
-  String get previewTranscriptCopied => 'Transcript copied';
+  String get previewTranscriptCopied => '文字记录已复制';
 
   @override
-  String get previewLineCopied => 'Line copied';
+  String get previewLineCopied => '已复制该行';
 
   @override
-  String get previewPause => 'Pause';
+  String get previewPause => '暂停';
 
   @override
-  String get previewPlay => 'Play';
+  String get previewPlay => '播放';
 
   @override
-  String get previewTypeSampleText => 'Type sample text';
+  String get previewTypeSampleText => '输入示例文本';
 
   @override
   String previewPxSize(int size) {
@@ -29923,250 +30047,249 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get previewPreparingVideo => 'Preparing video preview…';
+  String get previewPreparingVideo => '正在准备视频预览…';
 
   @override
-  String get previewPreparingAudio => 'Preparing audio preview…';
+  String get previewPreparingAudio => '正在准备音频预览…';
 
   @override
-  String get previewVideoTruncatedNotice =>
-      'Preview of first 5 min (720p) — Open or Save for full file';
+  String get previewVideoTruncatedNotice => '仅预览前 5 分钟（720p）——打开或保存可查看完整文件';
 
   @override
   String previewMediaReady(String name, String size) {
-    return '$name · $size preview ready';
+    return '$name · $size 预览已就绪';
   }
 
   @override
-  String get previewPlayMp4 => 'Play MP4 preview';
+  String get previewPlayMp4 => '播放 MP4 预览';
 
   @override
-  String get previewPlayMp3 => 'Play MP3 preview';
+  String get previewPlayMp3 => '播放 MP3 预览';
 
   @override
-  String get previewTypeLabel => 'Type';
+  String get previewTypeLabel => '类型';
 
   @override
-  String get previewSizeLabel => 'Size';
+  String get previewSizeLabel => '大小';
 
   @override
-  String get previewCopy => 'Copy';
+  String get previewCopy => '拷贝';
 
   @override
   String previewLabelCopied(String label) {
-    return '$label copied';
+    return '已复制 $label';
   }
 
   @override
-  String get previewPreparingPresentation => 'Preparing presentation…';
+  String get previewPreparingPresentation => '正在准备演示文稿…';
 
   @override
-  String get previewPrevSlide => 'Previous slide (←)';
+  String get previewPrevSlide => '上一张幻灯片 (←)';
 
   @override
-  String get previewNextSlide => 'Next slide (→)';
+  String get previewNextSlide => '下一张幻灯片 (→)';
 
   @override
-  String get previewFilmstrip => 'Filmstrip (T)';
+  String get previewFilmstrip => '幻灯片条 (T)';
 
   @override
-  String get previewSpeakerNotesTooltip => 'Speaker notes (N)';
+  String get previewSpeakerNotesTooltip => '演讲者备注 (N)';
 
   @override
-  String get previewSlides => 'Slides';
+  String get previewSlides => '幻灯片';
 
   @override
-  String get previewAllPages => 'All Pages';
+  String get previewAllPages => '全部页面';
 
   @override
   String previewSpeakerNotesTitle(int number) {
-    return 'Speaker notes · Slide $number';
+    return '演讲者备注 · 幻灯片 $number';
   }
 
   @override
-  String get previewCopyNotes => 'Copy notes';
+  String get previewCopyNotes => '复制备注';
 
   @override
-  String get previewNotesCopied => 'Notes copied';
+  String get previewNotesCopied => '备注已复制';
 
   @override
-  String get previewNoSpeakerNotes => 'No speaker notes on this slide.';
+  String get previewNoSpeakerNotes => '此幻灯片没有演讲者备注。';
 
   @override
   String previewSlideTitle(int number, String title) {
-    return 'Slide $number$title';
+    return '幻灯片 $number$title';
   }
 
   @override
-  String get previewCouldNotOpenSpreadsheet => 'Could not open spreadsheet';
+  String get previewCouldNotOpenSpreadsheet => '无法打开电子表格';
 
   @override
-  String get previewReturnToGrid => 'Return to interactive grid';
+  String get previewReturnToGrid => '返回交互式表格';
 
   @override
-  String get previewFilterRows => 'Filter rows…';
+  String get previewFilterRows => '筛选行…';
 
   @override
-  String get previewCopyCell => 'Copy cell';
+  String get previewCopyCell => '复制单元格';
 
   @override
-  String get previewNoMatchingRows => 'No matching rows';
+  String get previewNoMatchingRows => '没有匹配的行';
 
   @override
-  String get previewEmptySheet => 'Empty sheet';
+  String get previewEmptySheet => '空白工作表';
 
   @override
   String previewLoadMoreRows(int loaded, int total) {
-    return 'Load more rows ($loaded of $total)';
+    return '加载更多行（已加载 $loaded / 共 $total）';
   }
 
   @override
   String previewSheetStatus(int rows, int cols) {
-    return '$rows rows · $cols cols';
+    return '$rows 行 · $cols 列';
   }
 
   @override
-  String get previewGrid => 'Grid';
+  String get previewGrid => '表格';
 
   @override
-  String get previewPrintPdf => 'Print PDF';
+  String get previewPrintPdf => '打印 PDF';
 
   @override
-  String get previewSearchSheet => 'Search sheet (⌘F)';
+  String get previewSearchSheet => '搜索工作表 (⌘F)';
 
   @override
-  String get previewDiff => 'Diff';
+  String get previewDiff => '差异对比';
 
   @override
-  String get previewRaw => 'Raw';
+  String get previewRaw => '原始内容';
 
   @override
-  String get previewTree => 'Tree';
+  String get previewTree => '树形视图';
 
   @override
-  String get previewFilterKeys => 'Filter keys…';
+  String get previewFilterKeys => '筛选键…';
 
   @override
-  String get previewNotebook => 'Notebook';
+  String get previewNotebook => '笔记本';
 
   @override
-  String get previewRawJson => 'Raw JSON';
+  String get previewRawJson => '原始 JSON';
 
   @override
-  String get previewCellCopied => 'Cell copied';
+  String get previewCellCopied => '单元格已复制';
 
   @override
   String previewBackTo(String name) {
-    return 'Back to $name';
+    return '返回 $name';
   }
 
   @override
-  String get previewFullScreen => 'Full screen (F)';
+  String get previewFullScreen => '全屏 (F)';
 
   @override
-  String get previewExitFullScreen => 'Exit full screen (Esc)';
+  String get previewExitFullScreen => '退出全屏 (Esc)';
 
   @override
   String approvalAccountLabel(String account) {
-    return 'Account: $account';
+    return '账号：$account';
   }
 
   @override
-  String get accountsSectionTitle => 'Accounts';
+  String get accountsSectionTitle => '创建账号';
 
   @override
-  String get botsWithAccessTitle => 'Bots with access';
+  String get botsWithAccessTitle => '有权访问的机器人';
 
   @override
-  String get accountDefaultBadge => 'Default';
+  String get accountDefaultBadge => '默认';
 
   @override
-  String get accountRenameAction => 'Rename';
+  String get accountRenameAction => '重命名';
 
   @override
-  String get accountSetDefaultAction => 'Set as default';
+  String get accountSetDefaultAction => '设为默认';
 
   @override
-  String get accountRenameTitle => 'Rename account';
+  String get accountRenameTitle => '重命名账号';
 
   @override
-  String get accountLabelField => 'Account label';
+  String get accountLabelField => '账号标签';
 
   @override
-  String get accountLabelOptionalField => 'Account label (optional)';
+  String get accountLabelOptionalField => '账号标签（可选）';
 
   @override
-  String get accountLabelHint => 'e.g. Work, Personal, Team';
+  String get accountLabelHint => '例如：工作、个人、团队';
 
   @override
   String addAnotherAppAccount(String app) {
-    return 'Add another $app account';
+    return '添加另一个 $app 账号';
   }
 
   @override
   String disconnectAccountTitle(String name) {
-    return 'Disconnect $name?';
+    return '断开 $name？';
   }
 
   @override
   String disconnectAccountBody(String sharedNote, String otherNote) {
-    return 'Bots will lose access to this account.$sharedNote$otherNote';
+    return '机器人将失去对此账号的访问权限。$sharedNote$otherNote';
   }
 
   @override
   String disconnectAllAccountsTitle(int count, String app) {
-    return 'Disconnect all $count $app accounts?';
+    return '要断开全部 $count 个 $app 账号的连接吗？';
   }
 
   @override
   String disconnectAllAccountsBody(String app) {
-    return 'Bots will lose access to every connected $app account.';
+    return '机器人将失去对所有已连接 $app 账号的访问权限。';
   }
 
   @override
   String disconnectAllAccountsButton(int count) {
-    return 'Disconnect all $count accounts';
+    return '断开全部 $count 个账号';
   }
 
   @override
-  String get noConnectedAccountsForApp => 'No connected accounts for this app.';
+  String get noConnectedAccountsForApp => '此应用暂无已连接的账号。';
 
   @override
   String accountsSharedWithNote(String apps) {
-    return 'Accounts here are shared with $apps.';
+    return '此处的账号与 $apps 共享。';
   }
 
   @override
   String botAccountAccessHelp(String app, String bot) {
-    return 'Choose which $app accounts $bot can use.';
+    return '选择 $bot 可以使用的 $app 账号。';
   }
 
   @override
   String allAppAccountsToggle(String app) {
-    return 'All $app accounts';
+    return '所有 $app 账号';
   }
 
   @override
   String accountIdentityConnected(String identity) {
-    return '$identity connected';
+    return '已连接 $identity';
   }
 
   @override
   String accountAlreadyConnectedMessage(String app) {
-    return '$app account is already connected.';
+    return '$app 账号已连接。';
   }
 
   @override
-  String get tryDifferentAccount => 'Try a different account';
+  String get tryDifferentAccount => '换一个账号试试';
 
   @override
   String connectedCountBadge(int count) {
-    return '$count connected';
+    return '已连接 $count 个';
   }
 
   @override
   String moreAccountsCount(int count) {
-    return '+$count more';
+    return '还有 $count 项';
   }
 
   @override
@@ -30208,15 +30331,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fullAppNeeded =>
-      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+  String get fullAppNeeded => '需要从 casama.ai 下载完整版 Linux 应用（AppImage 或 tar.gz）';
 
   @override
-  String get fullAppNeededShort => 'full app';
+  String get fullAppNeededShort => '完整版应用';
 
   @override
   String get snapMicNotAllowed =>
-      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+      'Casama 目前无法使用麦克风。请在 App Center → Casama → 权限中开启，或运行：snap connect casama:audio-record';
 
   @override
   String get pinBot => '置顶';
@@ -30282,95 +30404,94 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSandboxProviderRow => '选择机器人电脑的运行位置或使用你自己的 API 密钥';
 
   @override
-  String get reachabilityOfflineTitle => 'Can\'t reach server';
+  String get reachabilityOfflineTitle => '无法连接服务器';
 
   @override
-  String get reachabilityDockerTitle => 'Docker isn\'t running';
+  String get reachabilityDockerTitle => 'Docker 未运行';
 
   @override
-  String get reachabilityReconnecting => 'Reconnecting…';
+  String get reachabilityReconnecting => '正在重新连接…';
 
   @override
-  String get reachabilityBackOnline => 'Back online';
+  String get reachabilityBackOnline => '已重新上线';
 
   @override
-  String get reachabilityOfflineHint => 'Retrying automatically';
+  String get reachabilityOfflineHint => '正在自动重试';
 
   @override
-  String get reachabilityDockerHint => 'Open Docker to start your server';
+  String get reachabilityDockerHint => '打开 Docker 以启动你的服务器';
 
   @override
-  String get reachabilityServerOfflineHint =>
-      'Check that the host computer is awake';
+  String get reachabilityServerOfflineHint => '检查主机电脑是否已唤醒';
 
   @override
-  String get reachabilityRetry => 'Retry';
+  String get reachabilityRetry => '重试';
 
   @override
-  String get liveTrayWaitingForYou => 'Waiting for you';
+  String get liveTrayWaitingForYou => '等待你确认';
 
   @override
-  String get liveTrayThinking => 'Thinking…';
+  String get liveTrayThinking => '思考中…';
 
   @override
   String liveTrayReplyHint(String name) {
-    return 'Reply to $name…';
+    return '回复 $name…';
   }
 
   @override
-  String get liveTrayStop => 'Stop';
+  String get liveTrayStop => '停止';
 
   @override
-  String get liveTrayNoMessages => 'No messages yet';
+  String get liveTrayNoMessages => '暂无消息';
 
   @override
-  String get liveTrayExpand => 'Show recent messages';
+  String get liveTrayExpand => '显示最近消息';
 
   @override
-  String get liveTrayCollapse => 'Hide recent messages';
+  String get liveTrayCollapse => '隐藏最近消息';
 
   @override
   String liveTrayOpening(String target) {
-    return 'Opening $target';
+    return '正在打开 $target';
   }
 
   @override
   String liveTrayClicking(String target) {
-    return 'Clicking $target';
+    return '正在点击 $target';
   }
 
   @override
-  String get liveTrayTyping => 'Typing…';
+  String get liveTrayTyping => '正在输入…';
 
   @override
-  String get liveTrayReadingPage => 'Reading page';
+  String get liveTrayReadingPage => '正在读取页面';
 
   @override
   String liveTrayPressing(String key) {
-    return 'Pressing $key';
+    return '正在按下 $key';
   }
 
   @override
-  String get liveTrayUsingDesktop => 'Using desktop';
+  String get liveTrayUsingDesktop => '正在使用桌面';
 
   @override
-  String get appBrowserModeAuto => 'Smart (Recommended)';
+  String get appBrowserModeAuto => '智能（推荐）';
 
   @override
   String get appBrowserModeAutoHelp =>
-      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+      '你在桌面端操作或网站需要你处理时使用此设备；例行任务和后台任务则使用机器人的电脑。';
 
   @override
-  String get sidePanelBrowser => 'Browser';
+  String get sidePanelBrowser => '浏览器';
 
   @override
-  String get liveStatusWorking => 'Working';
+  String get liveStatusWorking => '工作中';
 
   @override
-  String get liveStatusInControl => 'In control';
+  String get liveStatusInControl => '控制中';
 
   @override
-  String get liveStatusInteractive => 'Interactive';
+  String get liveStatusInteractive => '可交互';
 
   @override
   String get appBrowserRequestMobileSite => '请求移动版网站';
@@ -30720,7 +30841,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get openLinkInCasama => 'Open in Casama';
+  String get openLinkInCasama => '在 Casama 中打开';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -33624,6 +33745,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get upgradeTitle => '升級你的方案';
 
   @override
+  String get upgrade => '升級';
+
+  @override
   String get notNow => '稍後再說';
 
   @override
@@ -33821,6 +33945,26 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String redeemCodeDoneBody(String plan, String date) {
     return '你的工作區在 $date 前可免費使用 $plan。在任何裝置開啟 Casama 即可使用。';
   }
+
+  @override
+  String get redeemCodeAppsTitle => '取得 Casama 應用程式';
+
+  @override
+  String redeemCodeAppsBody(String plan) {
+    return 'Casama 在 iPhone、Android、Mac、Windows 和 Linux 原生應用程式上體驗最佳。使用此帳號登入，你的 $plan 方案就能直接使用。';
+  }
+
+  @override
+  String get redeemCodeDownloadApps => '下載應用程式';
+
+  @override
+  String get redeemCodeStartWeb => '在網頁版開始';
+
+  @override
+  String get redeemCodeStartNow => '開始對話';
+
+  @override
+  String get redeemCodeOtherDevices => '在其他裝置上取得 Casama';
 
   @override
   String get redeemCodeOpenBilling => '開啟帳單';
@@ -37983,6 +38127,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get newGroupChat => '新群組對話';
 
   @override
+  String groupFromMentionTitle(String names) {
+    return '要與 $names 開始群組對話嗎？';
+  }
+
+  @override
+  String groupFromMentionBody(String bot, String names) {
+    return '這個對話只有你和 $bot，$names 在這裡看不到訊息。群組對話包含你、$bot 和 $names，這則訊息會傳送到那裡。';
+  }
+
+  @override
+  String get groupFromMentionStart => '開始群組對話';
+
+  @override
+  String get groupFromMentionSendHere => '在這裡傳送';
+
+  @override
   String get groupChats => '群組對話';
 
   @override
@@ -41396,6 +41556,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get replyStyleHint => '例如：回答簡潔一點、不要用表情符號、用初學者聽得懂的方式解釋';
+
+  @override
+  String get replyStylePresetShort => '簡短直接';
+
+  @override
+  String get replyStylePresetWarm => '親切隨和';
+
+  @override
+  String get replyStylePresetDetailed => '詳細具體';
+
+  @override
+  String get replyStylePresetPlain => '不用項目符號';
 
   @override
   String get learnAboutMe => '從對話中認識我';
@@ -50117,6 +50289,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cardShareImage => '分享為圖片';
 
   @override
+  String cardShowMore(int count) {
+    return '再顯示 $count 項';
+  }
+
+  @override
+  String get cardShowLess => '顯示較少';
+
+  @override
+  String get cardViewFullTable => '檢視完整表格';
+
+  @override
+  String get cardCopyTable => '複製表格';
+
+  @override
   String get cardStandings => '排名';
 
   @override
@@ -55609,75 +55795,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifBrowserCarryOn => '開啟 Casama 繼續。';
 
   @override
-  String adminProviderTitle(String name) {
-    return '$name 電腦';
-  }
-
-  @override
-  String adminProviderPlan(String tier, int running) {
-    return '$tier 方案 · $running 台執行中';
-  }
-
-  @override
-  String adminProviderStartsHour(int used, int max) {
-    return '本小時啟動：$used / $max';
-  }
-
-  @override
-  String adminProviderStartsDay(int used, int max) {
-    return '今日啟動：$used / $max';
-  }
-
-  @override
-  String adminProviderMachines(int used, int max) {
-    return '機器：$used / $max';
-  }
-
-  @override
-  String adminProviderCredit(String credit, String cost) {
-    return '剩餘額度：$credit · 本週期已花費 $cost';
-  }
-
-  @override
-  String get adminProviderExtraStarts => '超出的啟動會計費，不會被拒絕';
-
-  @override
-  String adminProviderRefusals(int day, int week) {
-    return '被拒絕的啟動：今天 $day 次，本週 $week 次';
-  }
-
-  @override
-  String adminProviderRefusalRow(String reason, String result, int count) {
-    return '$reason：$count（$result）';
-  }
-
-  @override
-  String adminProviderStartTimes(
-    String provider,
-    String typical,
-    String slow,
-    int count,
-  ) {
-    return '$provider 啟動：通常 $typical，慢時 $slow（$count 次）';
-  }
-
-  @override
-  String adminProviderAlarm(String name, int level) {
-    return '$name 已達上限的 $level%';
-  }
-
-  @override
-  String adminProviderAlarmFull(String name) {
-    return '$name 正在拒絕電腦啟動';
-  }
-
-  @override
-  String get adminProviderNoData => '還沒有資料。那裡有電腦啟動後 5 分鐘內會有第一筆資料。';
-
-  @override
-  String get adminProviderSnoozeTwoHours => '靜音 2 小時';
-
-  @override
   String get watchTurnOn => '開啟';
 
   @override
@@ -55772,6 +55889,114 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get costTabConsumables => '消耗項目';
+
+  @override
+  String get costTabFixed => '固定費用';
+
+  @override
+  String get costSectionLabel => '費用類型';
+
+  @override
+  String get costCurrencyLabel => '匯率';
+
+  @override
+  String get costCurrencyUsd => 'USD';
+
+  @override
+  String get costCurrencyPhp => 'PHP';
+
+  @override
+  String costFxRateNote(String rate, String date) {
+    return '以 1 USD = ₱$rate（$date）由 USD 換算。';
+  }
+
+  @override
+  String costFxRateFallback(String rate) {
+    return '以 1 USD = ₱$rate（預估匯率）由 USD 換算。';
+  }
+
+  @override
+  String get costFixedMonthlyTotal => '每月總計';
+
+  @override
+  String get costFixedYearlyTotal => '每年總計';
+
+  @override
+  String get costFixedSubscriptions => '訂閱';
+
+  @override
+  String get costFixedNextRenewal => '下次續訂';
+
+  @override
+  String get costFixedSummary => '定期訂閱與續訂';
+
+  @override
+  String get costFixedCycleMonthly => '每月';
+
+  @override
+  String get costFixedCycleQuarterly => '每季';
+
+  @override
+  String get costFixedCycleYearly => '每年';
+
+  @override
+  String costFixedCycleMonths(int months) {
+    return '每 $months 個月';
+  }
+
+  @override
+  String costFixedPerMonth(String amount) {
+    return '$amount/月';
+  }
+
+  @override
+  String costFixedPerYear(String amount) {
+    return '$amount/年';
+  }
+
+  @override
+  String costFixedPerPeriod(String amount, int months) {
+    return '$amount / $months 個月';
+  }
+
+  @override
+  String costFixedRenewsOn(String date) {
+    return '$date 續約';
+  }
+
+  @override
+  String get costFixedNoPrice => '未設定價格';
+
+  @override
+  String costFixedUnpricedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 項未設定價格',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get costFixedColService => '服務';
+
+  @override
+  String get costFixedColPeriod => '計費週期';
+
+  @override
+  String get costFixedColRenews => '下次續訂';
+
+  @override
+  String get costFixedColAmount => '金額';
+
+  @override
+  String get costFixedEmpty => '尚未設定固定訂閱。請在「供應商」中新增續訂價格。';
+
+  @override
+  String get costFixedNote => '固定訂閱在「供應商」中管理，與每日消耗支出分開計算。';
+
+  @override
   String get vendorBillingFree => '免費方案';
 
   @override
@@ -55793,6 +56018,90 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String upgradePromptIncludedIn(String plan) {
     return '包含在 $plan 及以上方案中。';
   }
+
+  @override
+  String get upgradePromptBotsTitle => '需要更多機器人？';
+
+  @override
+  String upgradePromptBotsBody(int count) {
+    return '你目前的方案最多包含 $count 個機器人。升級即可為你的專案建立更多機器人。';
+  }
+
+  @override
+  String get upgradePromptComputersTitle => '需要另一台雲端電腦？';
+
+  @override
+  String upgradePromptComputersBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 台雲端電腦',
+    );
+    return '你目前的方案包含 $_temp0。升級即可同時執行更多電腦。';
+  }
+
+  @override
+  String get upgradePromptProactiveTitle => '更多主動型機器人';
+
+  @override
+  String upgradePromptProactiveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個主動型機器人',
+    );
+    return '你目前的方案允許 $_temp0自行傳送主動訊息。升級即可為更多機器人開啟主動訊息。';
+  }
+
+  @override
+  String get upgradePromptCheckinsTitle => '更頻繁的主動訊息';
+
+  @override
+  String upgradePromptCheckinsBody(int hours) {
+    return '你目前的方案最多每 $hours 小時傳送一次主動訊息。升級即可獲得更頻繁的檢查。';
+  }
+
+  @override
+  String get upgradePromptDomainsTitle => '使用自訂網域';
+
+  @override
+  String get upgradePromptDomainsFreeBody => '為你已發布的網站連結或購買自訂網域。';
+
+  @override
+  String upgradePromptDomainsLimitBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個自訂網域',
+    );
+    return '你目前的方案包含 $_temp0。升級即可新增更多網域。';
+  }
+
+  @override
+  String get upgradePromptEmailTitle => '更多機器人電子郵件';
+
+  @override
+  String get upgradePromptEmailAddressBody =>
+      '你已達到目前方案的機器人電子郵件地址上限。升級即可讓更多機器人擁有專屬收件匣。';
+
+  @override
+  String get upgradePromptEmailOutboundTitle => '寄信給新聯絡人';
+
+  @override
+  String get upgradePromptEmailOutboundBody =>
+      '在免費版中，機器人可回覆收到的郵件。升級即可讓機器人主動開啟新的郵件對話。';
+
+  @override
+  String get botEmailOutboundTitle => '傳送新郵件';
+
+  @override
+  String get botEmailOutboundFreeSubtitle => '免費版僅限回覆——升級即可寄信給新聯絡人';
+
+  @override
+  String get creditsLowSeePlans => '額度不足 · 查看方案';
+
+  @override
+  String get paywallRolloverReassurance => '未用完的額度每月自動遞延至下個月。隨時可取消。';
 
   @override
   String get payFeedbackTitle => '一個小問題';
@@ -55916,6 +56225,429 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get bundleSummaryApproved => '已核准。正在完成中。';
 
   @override
+  String previewCouldNotExtract(String name) {
+    return '無法解壓縮 $name';
+  }
+
+  @override
+  String previewFilterFiles(int count) {
+    return '篩選 $count 個檔案…';
+  }
+
+  @override
+  String previewArchiveSummary(int count, String size) {
+    return '$count 個檔案 · $size';
+  }
+
+  @override
+  String get previewNoFilesHere => '這裡沒有檔案';
+
+  @override
+  String get previewGoToPage => '前往頁面';
+
+  @override
+  String get previewCancel => '取消';
+
+  @override
+  String get previewGo => '開始';
+
+  @override
+  String get previewFindInDocument => '在文件中尋找…';
+
+  @override
+  String get previewPrevMatch => '上一個相符項目';
+
+  @override
+  String get previewNextMatch => '下一個相符項目';
+
+  @override
+  String get previewCloseSearch => '關閉搜尋';
+
+  @override
+  String get previewTocTooltip => '目錄 (T)';
+
+  @override
+  String get previewThumbnailsTooltip => '頁面縮圖';
+
+  @override
+  String get previewSearchShortcutTooltip => '搜尋 (⌘F)';
+
+  @override
+  String get previewZoomOut => '縮小';
+
+  @override
+  String get previewZoomIn => '放大';
+
+  @override
+  String get previewNightPaper => '夜間紙張模式';
+
+  @override
+  String get previewContents => '目錄';
+
+  @override
+  String get previewRotate90 => '旋轉 90°';
+
+  @override
+  String get previewRotate => '旋轉';
+
+  @override
+  String get previewRendered => '已算繪';
+
+  @override
+  String get previewSource => '來源';
+
+  @override
+  String previewCodeLines(int count, String lang) {
+    return '$count 行$lang';
+  }
+
+  @override
+  String get previewSearchCode => '搜尋程式碼';
+
+  @override
+  String get previewDisableWordWrap => '停用自動換行';
+
+  @override
+  String get previewEnableWordWrap => '啟用自動換行';
+
+  @override
+  String get previewCopyAll => '複製全部';
+
+  @override
+  String get previewCopied => '已複製';
+
+  @override
+  String previewCopiedItem(String item) {
+    return '已複製 $item';
+  }
+
+  @override
+  String get previewFilterLines => '篩選行…';
+
+  @override
+  String get previewRows => '列';
+
+  @override
+  String get previewSchema => '結構';
+
+  @override
+  String previewCouldNotOpenAttachment(String name) {
+    return '無法開啟附件 $name';
+  }
+
+  @override
+  String get previewMailFrom => '來源';
+
+  @override
+  String get previewMailTo => '目的地';
+
+  @override
+  String get previewMailCc => '副本';
+
+  @override
+  String get previewMailDate => '日期';
+
+  @override
+  String get previewEmptyMessageBody => '（郵件內容為空）';
+
+  @override
+  String previewEventNumber(int number) {
+    return '活動 $number';
+  }
+
+  @override
+  String get previewStarts => '開始時間';
+
+  @override
+  String get previewEnds => '結束條件';
+
+  @override
+  String get previewLocation => '位置';
+
+  @override
+  String get previewOrganizer => '主辦人';
+
+  @override
+  String get previewPhone => '電話';
+
+  @override
+  String get previewEmail => '電子郵件';
+
+  @override
+  String get previewWeb => '網頁';
+
+  @override
+  String previewSearchTranscript(int count) {
+    return '搜尋逐字稿（$count 筆字幕）…';
+  }
+
+  @override
+  String get previewTranscriptCopied => '已複製逐字稿';
+
+  @override
+  String get previewLineCopied => '已複製該行';
+
+  @override
+  String get previewPause => '暫停';
+
+  @override
+  String get previewPlay => '播放';
+
+  @override
+  String get previewTypeSampleText => '輸入範例文字';
+
+  @override
+  String previewPxSize(int size) {
+    return '$size px';
+  }
+
+  @override
+  String get previewPreparingVideo => '正在準備影片預覽…';
+
+  @override
+  String get previewPreparingAudio => '正在準備音訊預覽…';
+
+  @override
+  String get previewVideoTruncatedNotice => '僅預覽前 5 分鐘（720p）——開啟或儲存可檢視完整檔案';
+
+  @override
+  String previewMediaReady(String name, String size) {
+    return '$name · $size 預覽已就緒';
+  }
+
+  @override
+  String get previewPlayMp4 => '播放 MP4 預覽';
+
+  @override
+  String get previewPlayMp3 => '播放 MP3 預覽';
+
+  @override
+  String get previewTypeLabel => '類型';
+
+  @override
+  String get previewSizeLabel => '大小';
+
+  @override
+  String get previewCopy => '複製';
+
+  @override
+  String previewLabelCopied(String label) {
+    return '已複製 $label';
+  }
+
+  @override
+  String get previewPreparingPresentation => '正在準備簡報…';
+
+  @override
+  String get previewPrevSlide => '上一張投影片 (←)';
+
+  @override
+  String get previewNextSlide => '下一張投影片 (→)';
+
+  @override
+  String get previewFilmstrip => '投影片列 (T)';
+
+  @override
+  String get previewSpeakerNotesTooltip => '演講者備忘稿 (N)';
+
+  @override
+  String get previewSlides => '投影片';
+
+  @override
+  String get previewAllPages => '全部頁面';
+
+  @override
+  String previewSpeakerNotesTitle(int number) {
+    return '演講者備忘稿 · 投影片 $number';
+  }
+
+  @override
+  String get previewCopyNotes => '複製備忘稿';
+
+  @override
+  String get previewNotesCopied => '已複製備忘稿';
+
+  @override
+  String get previewNoSpeakerNotes => '這張投影片沒有演講者備忘稿。';
+
+  @override
+  String previewSlideTitle(int number, String title) {
+    return '投影片 $number$title';
+  }
+
+  @override
+  String get previewCouldNotOpenSpreadsheet => '無法開啟試算表';
+
+  @override
+  String get previewReturnToGrid => '返回互動式表格';
+
+  @override
+  String get previewFilterRows => '篩選列…';
+
+  @override
+  String get previewCopyCell => '複製儲存格';
+
+  @override
+  String get previewNoMatchingRows => '找不到符合的列';
+
+  @override
+  String get previewEmptySheet => '空白工作表';
+
+  @override
+  String previewLoadMoreRows(int loaded, int total) {
+    return '載入更多列（已載入 $loaded / 共 $total）';
+  }
+
+  @override
+  String previewSheetStatus(int rows, int cols) {
+    return '$rows 列 · $cols 欄';
+  }
+
+  @override
+  String get previewGrid => '表格';
+
+  @override
+  String get previewPrintPdf => '列印 PDF';
+
+  @override
+  String get previewSearchSheet => '搜尋工作表 (⌘F)';
+
+  @override
+  String get previewDiff => '差異比對';
+
+  @override
+  String get previewRaw => '原始內容';
+
+  @override
+  String get previewTree => '樹狀檢視';
+
+  @override
+  String get previewFilterKeys => '篩選鍵…';
+
+  @override
+  String get previewNotebook => '筆記本';
+
+  @override
+  String get previewRawJson => '原始 JSON';
+
+  @override
+  String get previewCellCopied => '已複製儲存格';
+
+  @override
+  String previewBackTo(String name) {
+    return '返回 $name';
+  }
+
+  @override
+  String get previewFullScreen => '全螢幕 (F)';
+
+  @override
+  String get previewExitFullScreen => '結束全螢幕 (Esc)';
+
+  @override
+  String approvalAccountLabel(String account) {
+    return '帳號：$account';
+  }
+
+  @override
+  String get accountsSectionTitle => '註冊帳號';
+
+  @override
+  String get botsWithAccessTitle => '有權限使用的機器人';
+
+  @override
+  String get accountDefaultBadge => '預設';
+
+  @override
+  String get accountRenameAction => '重新命名';
+
+  @override
+  String get accountSetDefaultAction => '設為預設';
+
+  @override
+  String get accountRenameTitle => '重新命名帳號';
+
+  @override
+  String get accountLabelField => '帳號標籤';
+
+  @override
+  String get accountLabelOptionalField => '帳號標籤（選填）';
+
+  @override
+  String get accountLabelHint => '例如：工作、個人、團隊';
+
+  @override
+  String addAnotherAppAccount(String app) {
+    return '新增其他 $app 帳號';
+  }
+
+  @override
+  String disconnectAccountTitle(String name) {
+    return '要中斷連結 $name 嗎？';
+  }
+
+  @override
+  String disconnectAccountBody(String sharedNote, String otherNote) {
+    return '機器人將失去此帳號的存取權限。$sharedNote$otherNote';
+  }
+
+  @override
+  String disconnectAllAccountsTitle(int count, String app) {
+    return '要中斷全部 $count 個 $app 帳號的連結嗎？';
+  }
+
+  @override
+  String disconnectAllAccountsBody(String app) {
+    return '機器人將失去所有已連結 $app 帳號的存取權限。';
+  }
+
+  @override
+  String disconnectAllAccountsButton(int count) {
+    return '中斷全部 $count 個帳號的連結';
+  }
+
+  @override
+  String get noConnectedAccountsForApp => '此應用程式尚未連結任何帳號。';
+
+  @override
+  String accountsSharedWithNote(String apps) {
+    return '這裡的帳號會與 $apps 共用。';
+  }
+
+  @override
+  String botAccountAccessHelp(String app, String bot) {
+    return '選擇 $bot 可以使用的 $app 帳號。';
+  }
+
+  @override
+  String allAppAccountsToggle(String app) {
+    return '所有 $app 帳號';
+  }
+
+  @override
+  String accountIdentityConnected(String identity) {
+    return '已連結 $identity';
+  }
+
+  @override
+  String accountAlreadyConnectedMessage(String app) {
+    return '$app 帳號已經連結。';
+  }
+
+  @override
+  String get tryDifferentAccount => '改用其他帳號';
+
+  @override
+  String connectedCountBadge(int count) {
+    return '已連結 $count 個';
+  }
+
+  @override
+  String moreAccountsCount(int count) {
+    return '另有 $count 項';
+  }
+
+  @override
   String get identityConfirmBody =>
       '這是一項敏感操作，因此 Casama 會先向你確認。僅在你本人發起此操作時繼續。如果想改為輸入 PIN 碼，請在「應用程式鎖定」中設定。';
 
@@ -55952,6 +56684,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String connectedAccountNumbered(int n) {
     return '帳號 $n';
   }
+
+  @override
+  String get fullAppNeeded =>
+      '需要從 casama.ai 下載完整版 Linux 應用程式（AppImage 或 tar.gz）';
+
+  @override
+  String get fullAppNeededShort => '完整版應用程式';
+
+  @override
+  String get snapMicNotAllowed =>
+      'Casama 目前無法使用麥克風。請在 App Center → Casama → 權限中允許，或執行：snap connect casama:audio-record';
 
   @override
   String get pinBot => '釘選';
@@ -56015,6 +56758,96 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsSandboxProviderRow => '選擇機器人電腦的執行位置或使用你自己的 API 金鑰';
+
+  @override
+  String get reachabilityOfflineTitle => '無法連線至伺服器';
+
+  @override
+  String get reachabilityDockerTitle => 'Docker 目前未運作';
+
+  @override
+  String get reachabilityReconnecting => '重新連線中…';
+
+  @override
+  String get reachabilityBackOnline => '已重新上線';
+
+  @override
+  String get reachabilityOfflineHint => '正在自動重試';
+
+  @override
+  String get reachabilityDockerHint => '開啟 Docker 以啟動你的伺服器';
+
+  @override
+  String get reachabilityServerOfflineHint => '請確認主機電腦未休眠';
+
+  @override
+  String get reachabilityRetry => '重試';
+
+  @override
+  String get liveTrayWaitingForYou => '等待你回應';
+
+  @override
+  String get liveTrayThinking => '思考中…';
+
+  @override
+  String liveTrayReplyHint(String name) {
+    return '回覆 $name…';
+  }
+
+  @override
+  String get liveTrayStop => '停止';
+
+  @override
+  String get liveTrayNoMessages => '尚無訊息';
+
+  @override
+  String get liveTrayExpand => '顯示最近訊息';
+
+  @override
+  String get liveTrayCollapse => '隱藏最近訊息';
+
+  @override
+  String liveTrayOpening(String target) {
+    return '正在開啟 $target';
+  }
+
+  @override
+  String liveTrayClicking(String target) {
+    return '正在點擊 $target';
+  }
+
+  @override
+  String get liveTrayTyping => '正在輸入…';
+
+  @override
+  String get liveTrayReadingPage => '正在讀取頁面';
+
+  @override
+  String liveTrayPressing(String key) {
+    return '正在按下 $key';
+  }
+
+  @override
+  String get liveTrayUsingDesktop => '正在使用桌面';
+
+  @override
+  String get appBrowserModeAuto => '智慧（建議）';
+
+  @override
+  String get appBrowserModeAutoHelp =>
+      '你在桌面端操作或網站需要你處理時使用此裝置；例行任務和背景工作則使用機器人的電腦。';
+
+  @override
+  String get sidePanelBrowser => '瀏覽器';
+
+  @override
+  String get liveStatusWorking => '運作中';
+
+  @override
+  String get liveStatusInControl => '操作中';
+
+  @override
+  String get liveStatusInteractive => '可互動';
 
   @override
   String get appBrowserRequestMobileSite => '請求行動版網站';
@@ -56362,4 +57195,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String sandboxReconnectWith(String provider) {
     return '重新連接 $provider';
   }
+
+  @override
+  String get openLinkInCasama => '在 Casama 中開啟';
 }

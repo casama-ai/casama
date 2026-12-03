@@ -286,6 +286,11 @@ Future<String?> showTextPrompt(
   IconData? icon,
   IconData? fieldIcon,
   TextInputType? keyboardType,
+  TextCapitalization textCapitalization = TextCapitalization.none,
+  TextInputAction textInputAction = TextInputAction.done,
+  bool autocorrect = true,
+  bool enableSuggestions = true,
+  Iterable<String>? autofillHints,
   Key? fieldKey,
 }) {
   return showAdaptiveSheet<String>(
@@ -300,6 +305,11 @@ Future<String?> showTextPrompt(
       icon: icon,
       fieldIcon: fieldIcon,
       keyboardType: keyboardType,
+      textCapitalization: textCapitalization,
+      textInputAction: textInputAction,
+      autocorrect: autocorrect,
+      enableSuggestions: enableSuggestions,
+      autofillHints: autofillHints,
       fieldKey: fieldKey,
     ),
   );
@@ -316,6 +326,11 @@ class _TextPrompt extends StatefulWidget {
     this.icon,
     this.fieldIcon,
     this.keyboardType,
+    this.textCapitalization = TextCapitalization.none,
+    this.textInputAction = TextInputAction.done,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    this.autofillHints,
     this.fieldKey,
   });
   final String title;
@@ -327,6 +342,11 @@ class _TextPrompt extends StatefulWidget {
   final IconData? icon;
   final IconData? fieldIcon;
   final TextInputType? keyboardType;
+  final TextCapitalization textCapitalization;
+  final TextInputAction textInputAction;
+  final bool autocorrect;
+  final bool enableSuggestions;
+  final Iterable<String>? autofillHints;
   final Key? fieldKey;
 
   @override
@@ -373,6 +393,11 @@ class _TextPromptState extends State<_TextPrompt> {
           controller: _c,
           autofocus: true,
           keyboardType: widget.keyboardType,
+          textCapitalization: widget.textCapitalization,
+          textInputAction: widget.textInputAction,
+          autocorrect: widget.autocorrect,
+          enableSuggestions: widget.enableSuggestions,
+          autofillHints: widget.autofillHints,
           decoration: InputDecoration(
             labelText: widget.label,
             hintText: widget.hint,

@@ -169,9 +169,9 @@ class _GitSyncFormState extends ConsumerState<_GitSyncForm> {
               if (s != null && context.mounted) Navigator.pop(context, s);
             },
       children: [
-        TextField(key: const Key('gitRepo'), controller: _repo, textInputAction: TextInputAction.next, onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'owner/repository')),
-        TextField(key: const Key('gitBranch'), controller: _branch, textInputAction: TextInputAction.next, decoration: InputDecoration(labelText: l10n.gitBranch)),
-        TextField(key: const Key('gitPath'), controller: _path, textInputAction: TextInputAction.done, onSubmitted: (_) => submit?.call(), decoration: InputDecoration(labelText: l10n.gitFolder)),
+        TextField(key: const Key('gitRepo'), controller: _repo, autocorrect: false, enableSuggestions: false, textInputAction: TextInputAction.next, onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'owner/repository')),
+        TextField(key: const Key('gitBranch'), controller: _branch, autocorrect: false, enableSuggestions: false, textInputAction: TextInputAction.next, decoration: InputDecoration(labelText: l10n.gitBranch)),
+        TextField(key: const Key('gitPath'), controller: _path, autocorrect: false, enableSuggestions: false, textInputAction: TextInputAction.done, onSubmitted: (_) => submit?.call(), decoration: InputDecoration(labelText: l10n.gitFolder)),
         SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l10n.gitSyncOn), value: _enabled, onChanged: hapticOnChanged((v) => setState(() => _enabled = v))),
         if (widget.current?.configured == true)
           TextButton(

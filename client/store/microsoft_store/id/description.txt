@@ -26,7 +26,7 @@ Hubungkan Gmail, Google Calendar, Notion, Slack, Drive, dan banyak lagi. Info lo
 Open source, dan milikmu
 Casama bersifat open source: aplikasi, SDK, CLI, dan aturan keamanan yang menentukan apa yang boleh dilakukan bot terbuka untuk publik, jadi kamu bisa melihat persis kapan bot harus meminta izinmu dulu. Bot berjalan di Casama Cloud, tempat model AI dipilih untukmu tanpa perlu kunci API, atau kamu bisa menghubungkan kunci penyediamu sendiri.
 
-Chat yang sama di ponsel, Mac, dan di web. Casama Cloud punya paket Gratis.
+Chat yang sama di Windows, Mac, Linux, Android, iPhone, Edge, Chrome, Firefox, dan web. Casama Cloud punya paket Gratis.
 
 Ketentuan Penggunaan: https://casama.ai/terms
 Kebijakan Privasi: https://casama.ai/privacy

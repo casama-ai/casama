@@ -457,7 +457,15 @@ class _PlacesEditorState extends ConsumerState<_PlacesEditor> {
 
   Future<void> _addHere() async {
     final l10n = context.l10n;
-    final name = await showTextPrompt(context, title: l10n.placeAddHere, label: l10n.placeName, submitLabel: l10n.save, icon: LucideIcons.mapPin);
+    final name = await showTextPrompt(
+      context,
+      title: l10n.placeAddHere,
+      label: l10n.placeName,
+      submitLabel: l10n.save,
+      icon: LucideIcons.mapPin,
+      keyboardType: TextInputType.text,
+      textCapitalization: TextCapitalization.words,
+    );
     if (name == null || name.trim().isEmpty || !mounted) return;
     setState(() => _busy = true);
     await runGuarded(context, () async {
@@ -548,6 +556,10 @@ class _AppsEditorState extends State<_AppsEditor> {
         TextField(
           key: const Key('watchedAppInput'),
           controller: _app,
+          keyboardType: TextInputType.text,
+          textInputAction: TextInputAction.done,
+          autocorrect: false,
+          enableSuggestions: false,
           decoration: InputDecoration(labelText: l10n.watchedAppAdd, hintText: 'com.mybank.app', suffixIcon: IconButton(key: const Key('watchedAppSave'), icon: const Icon(LucideIcons.plus), onPressed: _add)),
           onSubmitted: (_) => _add(),
         ),

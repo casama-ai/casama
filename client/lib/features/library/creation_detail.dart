@@ -719,6 +719,8 @@ class _RenameSheetState extends State<_RenameSheet> {
           controller: _text,
           autofocus: true,
           maxLength: 200,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
           onChanged: (_) => setState(() {}),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),

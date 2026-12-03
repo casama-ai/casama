@@ -276,6 +276,9 @@ class _JsonTreeViewState extends State<JsonTreeView> {
                   width: 180,
                   height: 32,
                   child: TextField(
+                    textInputAction: TextInputAction.search,
+                    autocorrect: false,
+                    enableSuggestions: false,
                     style: context.textTheme.bodySmall,
                     decoration: InputDecoration(
                       isDense: true,

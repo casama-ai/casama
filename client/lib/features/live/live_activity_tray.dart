@@ -686,6 +686,8 @@ class _LiveActivityTrayState extends ConsumerState<LiveActivityTray> {
                                     key: const Key('liveTrayReplyField'),
                                     controller: _replyController,
                                     focusNode: _replyFocus,
+                                    textCapitalization:
+                                        TextCapitalization.sentences,
                                     textInputAction: TextInputAction.send,
                                     onSubmitted: (_) => unawaited(_sendReply()),
                                     style: text.bodySmall,

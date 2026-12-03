@@ -1211,7 +1211,9 @@ class _TicketFormState extends ConsumerState<_TicketForm> {
         TextField(
           key: const Key('ticketDetails'),
           controller: _details,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           minLines: 2,
           maxLines: 6,
           decoration: InputDecoration(labelText: l10n.ticketDetails),

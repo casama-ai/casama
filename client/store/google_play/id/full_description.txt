@@ -29,7 +29,7 @@ Casama bersifat open source: aplikasi, SDK, CLI, dan aturan keamanan yang menent
 Di jam tangan Wear OS-mu
 Casama punya aplikasi Wear OS. Tanya bot lewat suara, jawab persetujuan, dan ikuti pekerjaan yang sedang berjalan dari pergelangan tanganmu. Tambahkan kartu Casama ke jam tanganmu: Perlu kamu (setujui atau tolak permintaan), Tanya (satu ketukan untuk bicara dengan bot), Berikutnya (rutinitasmu berikutnya, dengan Jalankan sekarang), serta kartu khusus untuk satu bot. Tambahkan komplikasi Casama ke tampilan jam: berapa permintaan yang Perlu kamu tangani, kredit yang dipakai, dan tombol mikrofon untuk membuka Tanya.
 
-Chat yang sama di ponsel, komputer, jam tangan, dan web.
+Chat yang sama di Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox, dan web.
 
 Casama Cloud punya paket Gratis. Paket berbayar adalah langganan perpanjangan otomatis yang akan diperpanjang kecuali dibatalkan setidaknya 24 jam sebelum akhir periode berjalan. Kelola atau batalkan di Google Play, pada bagian Pembayaran & langganan.
 

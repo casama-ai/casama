@@ -934,6 +934,7 @@ class _DrawSheetState extends ConsumerState<_DrawSheet> {
                 maxLength: 400,
                 minLines: 1,
                 maxLines: 3,
+                textCapitalization: TextCapitalization.sentences,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _make(),
                 decoration: InputDecoration(

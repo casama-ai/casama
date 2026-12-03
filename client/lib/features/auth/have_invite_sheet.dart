@@ -282,6 +282,7 @@ class _HaveInviteSheetState extends ConsumerState<HaveInviteSheet> {
             controller: _email,
             autofocus: true,
             autocorrect: false,
+            enableSuggestions: false,
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
             textInputAction: TextInputAction.send,

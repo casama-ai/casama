@@ -176,6 +176,7 @@ class _ConnectDomainScreenState extends ConsumerState<ConnectDomainScreen> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.domainConnectField,
             hintText: 'bakery.com',

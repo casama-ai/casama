@@ -148,6 +148,7 @@ class _CheckinsSheetState extends ConsumerState<_CheckinsSheet> {
           controller: _cap,
           enabled: _enabled,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.dailyCap, prefixText: r'$ '),
           onChanged: (_) => setState(() {}),
         ),

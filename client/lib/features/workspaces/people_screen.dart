@@ -604,6 +604,8 @@ class _EmailInviteCardState extends ConsumerState<_EmailInviteCard> {
                 maxLines: 6,
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
                   labelText: l10n.emailAddresses,
                   hintText: 'ana@company.com, ben@company.com',

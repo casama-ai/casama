@@ -2496,6 +2496,9 @@ class _HandBackDialogState extends State<_HandBackDialog> {
           key: const Key('handBackNote'),
           controller: _note,
           autofocus: true,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(labelText: l10n.handBackNote, hintText: l10n.handBackNoteHint, alignLabelWithHint: true),
           minLines: 2,
           maxLines: 4,
@@ -2573,7 +2576,17 @@ class _SecretNameSheetState extends State<_SecretNameSheet> {
       submitKey: const Key('teachSecretSave'),
       onSubmit: valid ? () => Navigator.pop(context, name) : null,
       children: [
-        TextField(key: const Key('teachSecretName'), controller: _name, autofocus: true, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l10n.secretName, hintText: 'EMPLOYEE_ID')),
+        TextField(
+          key: const Key('teachSecretName'),
+          controller: _name,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          textInputAction: TextInputAction.done,
+          autocorrect: false,
+          enableSuggestions: false,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: l10n.secretName, hintText: 'EMPLOYEE_ID'),
+        ),
       ],
     );
   }
@@ -2645,6 +2658,8 @@ class _VmUrlSheetState extends State<_VmUrlSheet> {
           autofocus: true,
           keyboardType: TextInputType.url,
           textInputAction: TextInputAction.go,
+          autocorrect: false,
+          enableSuggestions: false,
           onChanged: (_) => setState(() {}),
           onSubmitted: (v) {
             if (v.trim().isNotEmpty) Navigator.pop(context, v.trim());

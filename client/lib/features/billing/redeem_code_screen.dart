@@ -345,6 +345,7 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
                   textCapitalization: TextCapitalization.characters,
                   autocorrect: false,
                   enableSuggestions: false,
+                  textInputAction: TextInputAction.done,
                   decoration: InputDecoration(
                     hintText: 'G-XXXXX-XXXXX',
                     labelText: l10n.redeemCodeLabel,

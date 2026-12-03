@@ -399,7 +399,9 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
           minLines: 2,
           maxLines: 5,
           maxLength: 280,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(hintText: l10n.testimonialAskHint),
         ),
         CheckboxListTile(

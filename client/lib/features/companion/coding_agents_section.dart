@@ -437,6 +437,9 @@ class _OwnAgentFormState extends ConsumerState<OwnAgentForm> {
         TextField(
           key: const Key('ownAgentLabel'),
           controller: _label,
+          keyboardType: TextInputType.text,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.ownAgentName,
             hintText: 'Aider',
@@ -445,6 +448,8 @@ class _OwnAgentFormState extends ConsumerState<OwnAgentForm> {
         TextField(
           key: const Key('ownAgentBin'),
           controller: _bin,
+          keyboardType: TextInputType.text,
+          textInputAction: TextInputAction.next,
           autocorrect: false,
           enableSuggestions: false,
           decoration: InputDecoration(
@@ -455,6 +460,8 @@ class _OwnAgentFormState extends ConsumerState<OwnAgentForm> {
         TextField(
           key: const Key('ownAgentCommand'),
           controller: _command,
+          keyboardType: TextInputType.text,
+          textInputAction: TextInputAction.next,
           autocorrect: false,
           enableSuggestions: false,
           minLines: 1,
@@ -504,7 +511,10 @@ class _OwnAgentFormState extends ConsumerState<OwnAgentForm> {
           TextField(
             key: const Key('ownAgentField'),
             controller: _field,
+            keyboardType: TextInputType.text,
+            textInputAction: TextInputAction.next,
             autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: l10n.ownAgentResultFieldName,
             ),
@@ -513,6 +523,7 @@ class _OwnAgentFormState extends ConsumerState<OwnAgentForm> {
           key: const Key('ownAgentTimeout'),
           controller: _timeout,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.ownAgentTimeLimit),
         ),
         Row(

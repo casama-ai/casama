@@ -343,7 +343,9 @@ class _ContactSupportSheetState extends ConsumerState<ContactSupportSheet> {
             required isFocused,
             maxLength,
           }) => null,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.supportMessageLabel,
             hintText: l10n.supportMessageHint,
@@ -507,7 +509,9 @@ class _FeedbackSheetState extends ConsumerState<FeedbackSheet> {
             required isFocused,
             maxLength,
           }) => null,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.feedbackMessageLabel,
             hintText: l10n.feedbackMessageHint,

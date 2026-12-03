@@ -23020,6 +23020,228 @@ abstract class AppLocalizations {
   /// **'Show a code your phone scans'**
   String get pairDeviceRow;
 
+  /// No description provided for @otherDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Casama on other devices'**
+  String get otherDevicesTitle;
+
+  /// No description provided for @otherDevicesRowApple.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone, iPad, Mac, Apple Watch, Safari and web'**
+  String get otherDevicesRowApple;
+
+  /// No description provided for @otherDevicesRowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone, watch, desktop, browser and web'**
+  String get otherDevicesRowAll;
+
+  /// No description provided for @otherDevicesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chats, bots, approvals and Library stay in sync across your devices.'**
+  String get otherDevicesIntro;
+
+  /// No description provided for @otherDevicesScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan on your phone to open casama.ai/download'**
+  String get otherDevicesScanQr;
+
+  /// No description provided for @otherDevicesAllDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'All downloads'**
+  String get otherDevicesAllDownloads;
+
+  /// No description provided for @otherDevicesItemMacTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mac'**
+  String get otherDevicesItemMacTitle;
+
+  /// No description provided for @otherDevicesItemMacSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Native Mac app for your desktop'**
+  String get otherDevicesItemMacSubtitle;
+
+  /// No description provided for @otherDevicesItemIosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone & iPad'**
+  String get otherDevicesItemIosTitle;
+
+  /// No description provided for @otherDevicesItemIosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat, voice calls and approvals on the go'**
+  String get otherDevicesItemIosSubtitle;
+
+  /// No description provided for @otherDevicesItemIosWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone, iPad & Apple Watch'**
+  String get otherDevicesItemIosWatchTitle;
+
+  /// No description provided for @otherDevicesItemIosAppStoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on the App Store'**
+  String get otherDevicesItemIosAppStoreSubtitle;
+
+  /// No description provided for @otherDevicesItemIosDownloadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available via casama.ai/download'**
+  String get otherDevicesItemIosDownloadSubtitle;
+
+  /// No description provided for @otherDevicesItemIosMacTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone, iPad & Mac'**
+  String get otherDevicesItemIosMacTitle;
+
+  /// No description provided for @otherDevicesItemIosMacSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile, watch and Mac apps'**
+  String get otherDevicesItemIosMacSubtitle;
+
+  /// No description provided for @otherDevicesItemAppleWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Watch'**
+  String get otherDevicesItemAppleWatchTitle;
+
+  /// No description provided for @otherDevicesItemAppleWatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice asks, approvals and complications on your wrist'**
+  String get otherDevicesItemAppleWatchSubtitle;
+
+  /// No description provided for @otherDevicesItemSafariTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safari extension'**
+  String get otherDevicesItemSafariTitle;
+
+  /// No description provided for @otherDevicesItemSafariSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about any tab right in Safari'**
+  String get otherDevicesItemSafariSubtitle;
+
+  /// No description provided for @otherDevicesItemWebTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Web app'**
+  String get otherDevicesItemWebTitle;
+
+  /// No description provided for @otherDevicesItemWebSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your workspace at app.casama.ai'**
+  String get otherDevicesItemWebSubtitle;
+
+  /// No description provided for @otherDevicesItemWearOsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear OS watch'**
+  String get otherDevicesItemWearOsTitle;
+
+  /// No description provided for @otherDevicesItemWearOsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice, tiles and approvals on your wrist'**
+  String get otherDevicesItemWearOsSubtitle;
+
+  /// No description provided for @otherDevicesItemAndroidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Android & Wear OS'**
+  String get otherDevicesItemAndroidTitle;
+
+  /// No description provided for @otherDevicesItemAndroidSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone, tablet and watch on Google Play'**
+  String get otherDevicesItemAndroidSubtitle;
+
+  /// No description provided for @otherDevicesItemWindowsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get otherDevicesItemWindowsTitle;
+
+  /// No description provided for @otherDevicesItemWindowsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Casama from the Microsoft Store'**
+  String get otherDevicesItemWindowsSubtitle;
+
+  /// No description provided for @otherDevicesItemLinuxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linux'**
+  String get otherDevicesItemLinuxTitle;
+
+  /// No description provided for @otherDevicesItemLinuxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AppImage, tarball and Snap'**
+  String get otherDevicesItemLinuxSubtitle;
+
+  /// No description provided for @otherDevicesItemChromeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chrome extension'**
+  String get otherDevicesItemChromeTitle;
+
+  /// No description provided for @otherDevicesItemChromeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Side panel for Chrome, Brave, Arc and Vivaldi'**
+  String get otherDevicesItemChromeSubtitle;
+
+  /// No description provided for @otherDevicesItemEdgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge extension'**
+  String get otherDevicesItemEdgeTitle;
+
+  /// No description provided for @otherDevicesItemEdgeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about any tab right from Edge'**
+  String get otherDevicesItemEdgeSubtitle;
+
+  /// No description provided for @otherDevicesItemEdgeFirefoxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge & Firefox extensions'**
+  String get otherDevicesItemEdgeFirefoxTitle;
+
+  /// No description provided for @otherDevicesItemEdgeFirefoxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on Edge Add-ons and Firefox Add-ons'**
+  String get otherDevicesItemEdgeFirefoxSubtitle;
+
+  /// No description provided for @otherDevicesItemFirefoxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox add-on'**
+  String get otherDevicesItemFirefoxTitle;
+
+  /// No description provided for @otherDevicesItemFirefoxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sidebar for Firefox on desktop and Android'**
+  String get otherDevicesItemFirefoxSubtitle;
+
   /// No description provided for @pairDeviceHelp.
   ///
   /// In en, this message translates to:
@@ -45504,6 +45726,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'qr code scan sign in pair phone another device'**
   String get settingsWordsPairDevice;
+
+  /// Settings search: extra words that find the row titled by the 'otherDevicesTitle' string. Not shown on screen. Space-separated, lower case; keep platform-neutral so Apple builds stay store-compliant.
+  ///
+  /// In en, this message translates to:
+  /// **'download apps devices watch desktop extension web companion'**
+  String get settingsWordsOtherDevices;
 
   /// Settings search: extra words that find the row titled by the 'passkeys' string. Not shown on screen. Space-separated, lower case; translate the words people would type and keep brand names and common English terms.
   ///

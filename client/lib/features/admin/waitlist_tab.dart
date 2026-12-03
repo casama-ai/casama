@@ -1008,7 +1008,9 @@ class _AddAddressesState extends State<_AddAddresses> {
           controller: _emails,
           autofocus: true,
           autocorrect: false,
+          enableSuggestions: false,
           keyboardType: TextInputType.multiline,
+          textInputAction: TextInputAction.newline,
           minLines: 3,
           maxLines: 8,
           decoration: InputDecoration(
@@ -1114,7 +1116,9 @@ class _NewCampaignState extends State<_NewCampaign> {
           controller: _code,
           autofocus: true,
           autocorrect: false,
+          enableSuggestions: false,
           textCapitalization: TextCapitalization.characters,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminCampaignCode,
             hintText: 'SHOWHN-DEC8',
@@ -1130,6 +1134,8 @@ class _NewCampaignState extends State<_NewCampaign> {
         TextField(
           key: const Key('campaignLabel'),
           controller: _label,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminCampaignLabel),
         ),
         Row(
@@ -1140,6 +1146,7 @@ class _NewCampaignState extends State<_NewCampaign> {
                 key: const Key('campaignTotal'),
                 controller: _total,
                 keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(labelText: l10n.adminCampaignTotal),
               ),
             ),
@@ -1148,6 +1155,7 @@ class _NewCampaignState extends State<_NewCampaign> {
                 key: const Key('campaignPerDay'),
                 controller: _perDay,
                 keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.done,
                 decoration: InputDecoration(labelText: l10n.adminCampaignPerDay),
               ),
             ),

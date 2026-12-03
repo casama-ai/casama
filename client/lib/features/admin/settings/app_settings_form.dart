@@ -393,6 +393,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                 TextField(
                   key: const Key('announcementTitle'),
                   controller: titleCtrl,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.adminAnnouncementTitle),
                   onChanged: (v) {
                     if (existing == null && idCtrl.text.isEmpty && v.trim().isNotEmpty) {
@@ -406,6 +408,9 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                   controller: bodyCtrl,
                   minLines: 2,
                   maxLines: 5,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.newline,
                   decoration: InputDecoration(labelText: l10n.adminAnnouncementBody),
                 ),
                 const SizedBox(height: AppSpace.sm),
@@ -425,18 +430,28 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                 TextField(
                   key: const Key('announcementUrl'),
                   controller: urlCtrl,
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.adminAnnouncementUrl),
                 ),
                 const SizedBox(height: AppSpace.sm),
                 TextField(
                   key: const Key('announcementStartsAt'),
                   controller: startsCtrl,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.adminAnnouncementStartsAt),
                 ),
                 const SizedBox(height: AppSpace.sm),
                 TextField(
                   key: const Key('announcementEndsAt'),
                   controller: endsCtrl,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.done,
                   decoration: InputDecoration(labelText: l10n.adminAnnouncementEndsAt),
                 ),
                 const SizedBox(height: AppSpace.sm),
@@ -606,6 +621,9 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                 enabled: widget.enabled,
                 minLines: 2,
                 maxLines: 4,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.newline,
                 decoration: InputDecoration(
                   labelText: l10n.adminMaintenanceMessage,
                   errorText: _errors['maintenance'],
@@ -708,6 +726,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                                 controller: _minVersionCtrls[p],
                                 enabled: widget.enabled,
                                 autocorrect: false,
+                                enableSuggestions: false,
+                                textInputAction: TextInputAction.next,
                                 decoration: InputDecoration(
                                   hintText: l10n.adminMinVersionHint,
                                   errorText: _errors['min_versions.$p'],
@@ -725,7 +745,10 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                                 key: Key('appSettingsUpdateUrl-$p'),
                                 controller: _updateUrlCtrls[p],
                                 enabled: widget.enabled,
+                                keyboardType: TextInputType.url,
                                 autocorrect: false,
+                                enableSuggestions: false,
+                                textInputAction: TextInputAction.next,
                                 decoration: InputDecoration(
                                   hintText: l10n.adminUpdateUrlHint,
                                   errorText: _errors['update_urls.$p'],
@@ -840,6 +863,9 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                     key: const Key('appSettingsReactionInput'),
                     controller: _reactionInput,
                     enabled: widget.enabled,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       hintText: l10n.adminQuickReactionsAddHint,
                       isDense: true,
@@ -896,6 +922,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                     controller: _flagInput,
                     enabled: widget.enabled,
                     autocorrect: false,
+                    enableSuggestions: false,
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       hintText: l10n.adminFlagNameHint,
                       errorText: _flagError,
@@ -951,6 +979,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                         controller: _linkKeyInput,
                         enabled: widget.enabled,
                         autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
                           hintText: 'docs',
                           isDense: true,
@@ -965,7 +995,10 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                       child: TextField(
                         controller: _linkUrlInput,
                         enabled: widget.enabled,
+                        keyboardType: TextInputType.url,
                         autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
                           hintText: 'https://...',
                           isDense: true,
@@ -1013,6 +1046,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                   controller: _promptKeyInput,
                   enabled: widget.enabled,
                   autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(
                     hintText: 'selection.explain',
                     isDense: true,
@@ -1027,6 +1062,8 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                       child: TextField(
                         controller: _promptValInput,
                         enabled: widget.enabled,
+                        textCapitalization: TextCapitalization.sentences,
+                        textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
                           hintText: 'Prompt text',
                           isDense: true,

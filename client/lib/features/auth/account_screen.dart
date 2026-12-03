@@ -100,6 +100,8 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                 textInputAction: TextInputAction.next,
                 autofocus: true,
                 obscureText: hidden,
+                autocorrect: false,
+                enableSuggestions: false,
                 autofillHints: const [AutofillHints.newPassword],
                 decoration: InputDecoration(
                   labelText: l10n.newPassword,
@@ -114,6 +116,8 @@ class _PasswordFormState extends ConsumerState<_PasswordForm> {
                 key: const Key('newPasswordAgain'),
                 controller: _again,
                 obscureText: hidden,
+                autocorrect: false,
+                enableSuggestions: false,
                 autofillHints: const [AutofillHints.newPassword],
                 decoration: InputDecoration(
                   labelText: l10n.newPasswordAgain,
@@ -242,6 +246,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       icon: LucideIcons.mail,
       fieldIcon: LucideIcons.atSign,
       keyboardType: TextInputType.emailAddress,
+      autocorrect: false,
+      enableSuggestions: false,
+      autofillHints: const [AutofillHints.email],
       fieldKey: const Key('newEmail'),
     );
     final value = email?.trim() ?? '';

@@ -2142,6 +2142,7 @@ class _TakeoverPromptState extends ConsumerState<TakeoverPrompt> {
                 enableSuggestions: false,
                 enableIMEPersonalizedLearning: false,
                 keyboardType: TextInputType.visiblePassword,
+                textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _share(),
@@ -2349,6 +2350,7 @@ class _SecretPromptState extends ConsumerState<SecretPrompt> {
             keyboardType: !e.totp && isEmailSecretName(e.name)
                 ? TextInputType.emailAddress
                 : TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
             autofillHints: const <String>[],
             onChanged: (_) => setState(() {}),
             style: context.textTheme.bodyLarge,
@@ -2554,6 +2556,7 @@ class _LoginRequestPromptState extends ConsumerState<LoginRequestPrompt> {
                 enableSuggestions: false,
                 enableIMEPersonalizedLearning: false,
                 keyboardType: TextInputType.visiblePassword,
+                textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _share(),
@@ -3028,6 +3031,7 @@ class _McpQuestionPromptState extends ConsumerState<McpQuestionPrompt> {
                 key: Key('mcpField-${f.name}'),
                 controller: _text[f.name],
                 keyboardType: f.type == 'string' ? TextInputType.text : const TextInputType.numberWithOptions(decimal: true, signed: true),
+                textInputAction: f == _fields.last ? TextInputAction.done : TextInputAction.next,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(labelText: f.title ?? f.name, helperText: f.description),
               ),

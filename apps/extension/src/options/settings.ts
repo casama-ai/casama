@@ -14,6 +14,7 @@ import {
   openShortcuts,
 } from "../lib/browser.ts";
 import { h } from "../lib/dom.ts";
+import { openOtherDevicesDialog } from "../lib/other-devices.ts";
 import { accessToken, signOut } from "../lib/session.ts";
 import {
   type Chips,
@@ -447,6 +448,15 @@ export async function settingsSection(
             { "data-testid": "open-shortcuts", onClick: () => void openShortcuts() },
             "Keyboard shortcuts",
           ),
+        h(
+          "button",
+          {
+            type: "button",
+            "data-testid": "settings-other-devices",
+            onClick: () => openOtherDevicesDialog(account, "settings"),
+          },
+          "Get Casama on other devices",
+        ),
         h(
           "a",
           { href: "https://casama.ai/chrome/whats-new", target: "_blank", rel: "noopener" },

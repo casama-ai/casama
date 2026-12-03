@@ -393,6 +393,8 @@ class _NewSpaceSheetState extends ConsumerState<NewSpaceSheet> {
         TextField(
           key: const Key('workspaceNameField'),
           controller: _name,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.workspaceName),
         ),
         _LookPicker(icon: _icon, color: _color, onIcon: (v) => setState(() => _icon = v), onColor: (v) => setState(() => _color = v)),
@@ -464,6 +466,8 @@ class _WorkspaceSettingsScreenState extends ConsumerState<WorkspaceSettingsScree
                       key: const Key('workspaceRename'),
                       controller: _name,
                       enabled: admin,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.done,
                       decoration: InputDecoration(labelText: l10n.workspaceName),
                       onSubmitted: (_) => _save(),
                     ),
@@ -843,6 +847,8 @@ class _MemoryBackendSheetState extends ConsumerState<_MemoryBackendSheet> {
         Revealable(builder: (context, hidden, toggle) => TextField(
           key: const Key('memoryApiKey'),
           controller: _key,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.next,
           obscureText: hidden,
           onChanged: (_) => setState(() {}),
@@ -852,12 +858,17 @@ class _MemoryBackendSheetState extends ConsumerState<_MemoryBackendSheet> {
           TextField(
             key: const Key('memoryWorkspace'),
             controller: _workspace,
+            autocorrect: false,
+            enableSuggestions: false,
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(labelText: l10n.memoryHonchoWorkspace, helperText: l10n.memoryHonchoWorkspaceHelp),
           ),
         TextField(
           key: const Key('memoryUrl'),
           controller: _url,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             if (!_busy && _key.text.trim().length >= 8) _save();
@@ -1064,6 +1075,8 @@ class _PhoneCallsSheetState extends ConsumerState<_PhoneCallsSheet> {
         TextField(
           key: const Key('twilioSid'),
           controller: _sid,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.twilioSid),
@@ -1071,6 +1084,8 @@ class _PhoneCallsSheetState extends ConsumerState<_PhoneCallsSheet> {
         Revealable(builder: (context, hidden, toggle) => TextField(
           key: const Key('twilioToken'),
           controller: _token,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.next,
           obscureText: hidden,
           onChanged: (_) => setState(() {}),
@@ -1081,6 +1096,8 @@ class _PhoneCallsSheetState extends ConsumerState<_PhoneCallsSheet> {
           controller: _from,
           textInputAction: TextInputAction.next,
           keyboardType: TextInputType.phone,
+          autocorrect: false,
+          enableSuggestions: false,
           inputFormatters: const [PhoneInputFormatter()],
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.twilioFrom),
@@ -1182,10 +1199,26 @@ class _PaymentsSheetState extends ConsumerState<_PaymentsSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     VoidCallback? submit;
-    Widget field(String key, TextEditingController c, String label, {bool secret = false, bool last = false}) => Revealable(builder: (context, hidden, toggle) => TextField(
+    Widget field(
+      String key,
+      TextEditingController c,
+      String label, {
+      bool secret = false,
+      bool last = false,
+      TextInputType? keyboardType,
+      TextCapitalization textCapitalization = TextCapitalization.none,
+      bool? autocorrect,
+      bool? enableSuggestions,
+      Iterable<String>? autofillHints,
+    }) => Revealable(builder: (context, hidden, toggle) => TextField(
       key: Key(key),
       controller: c,
       obscureText: hidden && (secret),
+      keyboardType: keyboardType,
+      textCapitalization: textCapitalization,
+      autocorrect: autocorrect ?? !secret,
+      enableSuggestions: enableSuggestions ?? !secret,
+      autofillHints: autofillHints,
       // Next moves down the form; Done on the last field saves it.
       textInputAction: last ? TextInputAction.done : TextInputAction.next,
       onSubmitted: last ? (_) => submit?.call() : null,
@@ -1235,15 +1268,15 @@ class _PaymentsSheetState extends ConsumerState<_PaymentsSheet> {
         if (widget.current.webhookUrl.isUsable) SelectableText('${l10n.paymentsWebhook}: ${widget.current.webhookUrl}'),
         field('stripeKey', _key, l10n.paymentsStripeKey, secret: true),
         field('stripeWebhookSecret', _whsec, l10n.paymentsWebhookSecret, secret: true),
-        field('cardholderName', _name, l10n.paymentsCardholder),
-        field('cardholderEmail', _email, l10n.email),
-        field('cardholderLine1', _line1, l10n.paymentsAddress),
-        field('cardholderCity', _city, l10n.paymentsCity),
-        field('cardholderState', _state, l10n.paymentsState),
-        field('cardholderZip', _zip, l10n.paymentsZip),
-        field('cardholderCountry', _country, l10n.paymentsCountry),
-        field('paymentsCap', _cap, l10n.paymentsCap),
-        field('paymentsBotCap', _botCap, l10n.paymentsBotCap, last: true),
+        field('cardholderName', _name, l10n.paymentsCardholder, keyboardType: TextInputType.name, textCapitalization: TextCapitalization.words, autofillHints: const [AutofillHints.name]),
+        field('cardholderEmail', _email, l10n.email, keyboardType: TextInputType.emailAddress, autocorrect: false, enableSuggestions: false, autofillHints: const [AutofillHints.email]),
+        field('cardholderLine1', _line1, l10n.paymentsAddress, keyboardType: TextInputType.streetAddress, textCapitalization: TextCapitalization.words, autofillHints: const [AutofillHints.streetAddressLine1]),
+        field('cardholderCity', _city, l10n.paymentsCity, textCapitalization: TextCapitalization.words, autofillHints: const [AutofillHints.addressCity]),
+        field('cardholderState', _state, l10n.paymentsState, textCapitalization: TextCapitalization.words, autofillHints: const [AutofillHints.addressState]),
+        field('cardholderZip', _zip, l10n.paymentsZip, textCapitalization: TextCapitalization.characters, autocorrect: false, enableSuggestions: false, autofillHints: const [AutofillHints.postalCode]),
+        field('cardholderCountry', _country, l10n.paymentsCountry, textCapitalization: TextCapitalization.characters, autocorrect: false, enableSuggestions: false, autofillHints: const [AutofillHints.countryCode]),
+        field('paymentsCap', _cap, l10n.paymentsCap, keyboardType: const TextInputType.numberWithOptions(decimal: true)),
+        field('paymentsBotCap', _botCap, l10n.paymentsBotCap, keyboardType: const TextInputType.numberWithOptions(decimal: true), last: true),
       ],
     );
   }
@@ -1313,10 +1346,26 @@ class _SecretStoreSheetState extends ConsumerState<_SecretStoreSheet> {
     final l10n = context.l10n;
     final valid = [_site, _project, _clientId, _clientSecret].every((c) => c.text.trim().isNotEmpty);
     VoidCallback? submit;
-    Widget field(String key, TextEditingController c, String label, {bool secret = false, bool last = false}) => Revealable(builder: (context, hidden, toggle) => TextField(
+    Widget field(
+      String key,
+      TextEditingController c,
+      String label, {
+      bool secret = false,
+      bool last = false,
+      TextInputType? keyboardType,
+      TextCapitalization textCapitalization = TextCapitalization.none,
+      bool? autocorrect,
+      bool? enableSuggestions,
+      Iterable<String>? autofillHints,
+    }) => Revealable(builder: (context, hidden, toggle) => TextField(
       key: Key(key),
       controller: c,
       obscureText: hidden && (secret),
+      keyboardType: keyboardType,
+      textCapitalization: textCapitalization,
+      autocorrect: autocorrect ?? !secret,
+      enableSuggestions: enableSuggestions ?? !secret,
+      autofillHints: autofillHints,
       // Next moves down the form; Done on the last field saves it.
       textInputAction: last ? TextInputAction.done : TextInputAction.next,
       onSubmitted: last ? (_) => submit?.call() : null,
@@ -1356,10 +1405,10 @@ class _SecretStoreSheetState extends ConsumerState<_SecretStoreSheet> {
               if (r != null) Navigator.pop(context, true);
             },
       children: [
-        field('infisicalSite', _site, l10n.secretStoreSite),
-        field('infisicalProject', _project, l10n.secretStoreProject),
-        field('infisicalEnv', _env, l10n.secretStoreEnv),
-        field('infisicalClientId', _clientId, l10n.secretStoreClientId),
+        field('infisicalSite', _site, l10n.secretStoreSite, keyboardType: TextInputType.url, autocorrect: false, enableSuggestions: false),
+        field('infisicalProject', _project, l10n.secretStoreProject, autocorrect: false, enableSuggestions: false),
+        field('infisicalEnv', _env, l10n.secretStoreEnv, autocorrect: false, enableSuggestions: false),
+        field('infisicalClientId', _clientId, l10n.secretStoreClientId, autocorrect: false, enableSuggestions: false),
         field('infisicalClientSecret', _clientSecret, l10n.secretStoreClientSecret, secret: true, last: true),
         SwitchListTile(key: const Key('infisicalMove'), contentPadding: EdgeInsets.zero, title: Text(l10n.secretStoreMove), value: _move, onChanged: hapticOnChanged((v) => setState(() => _move = v))),
         if (widget.current.provider == SecretStoreSettingsProviderEnum.infisical)

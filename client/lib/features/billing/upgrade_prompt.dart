@@ -155,6 +155,9 @@ Future<void> showPayFeedbackSheet(BuildContext context, Ref ref) async {
           TextField(
             key: const Key('payFeedbackInput'),
             controller: controller,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.newline,
             maxLines: 3,
             decoration: InputDecoration(
               hintText: ctx.l10n.payFeedbackHint,

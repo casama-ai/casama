@@ -431,6 +431,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 child: TextField(
                   controller: _searchCtrl,
                   autofocus: true,
+                  textInputAction: TextInputAction.search,
                   style: context.textTheme.bodySmall,
                   decoration: InputDecoration(
                     isDense: true,
@@ -870,6 +871,7 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                 height: 30,
                 child: TextField(
                   controller: _searchCtrl,
+                  textInputAction: TextInputAction.search,
                   style: context.textTheme.bodySmall,
                   decoration: InputDecoration(
                     isDense: true,

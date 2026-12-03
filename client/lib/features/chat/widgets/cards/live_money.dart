@@ -317,6 +317,7 @@ class _CurrencyState extends State<_Currency> {
                   child: TextField(
                     controller: _field,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textInputAction: TextInputAction.done,
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                     textAlign: TextAlign.right,
                     style: context.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular),

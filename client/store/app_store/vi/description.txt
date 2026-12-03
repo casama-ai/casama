@@ -29,7 +29,7 @@ Kết nối Gmail, Google Lịch, Notion, Slack, Drive cùng nhiều ứng dụn
 Mã nguồn mở và thuộc về bạn
 Casama là mã nguồn mở: các ứng dụng, SDK, CLI và những quy tắc an toàn quyết định bot được phép làm gì đều được công khai, giúp bạn biết chính xác khi nào bot phải hỏi ý kiến bạn trước. Bot chạy trên Casama Cloud — nơi mô hình AI được chọn sẵn cho bạn và không cần khóa API — hoặc bạn có thể kết nối khóa nhà cung cấp riêng.
 
-Đồng bộ các cuộc trò chuyện trên Mac và trình duyệt web.
+Đồng bộ các cuộc trò chuyện trên iPhone, iPad, Mac, Apple Watch, Safari và trình duyệt web.
 
 Casama Cloud có gói Miễn phí. Các gói trả phí là gói đăng ký tự động gia hạn: khoản thanh toán sẽ được tính vào Tài khoản Apple của bạn và gói sẽ tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc chu kỳ. Quản lý hoặc hủy gói trong phần cài đặt tài khoản App Store.
 

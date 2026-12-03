@@ -376,6 +376,8 @@ class _McpSettingsSectionState extends ConsumerState<McpSettingsSection> {
                 title: l10n.newApiKey,
                 label: l10n.apiKeyName,
                 submitLabel: l10n.create,
+                keyboardType: TextInputType.text,
+                textCapitalization: TextCapitalization.words,
                 fieldKey: const Key('mcpKeyName'),
               );
               if (name == null || name.trim().isEmpty || !context.mounted) {

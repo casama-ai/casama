@@ -193,6 +193,8 @@ class _AddSecretFormState extends State<_AddSecretForm> {
             errorText: _name.text.isNotEmpty && !nameOk ? l10n.secretNameHelp : null,
           ),
           textCapitalization: TextCapitalization.characters,
+          autocorrect: false,
+          enableSuggestions: false,
           onChanged: (v) {
             final upper = v.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9_]'), '_');
             if (upper != v) {
@@ -251,6 +253,7 @@ class _AddSecretFormState extends State<_AddSecretForm> {
           },
           keyboardType: TextInputType.url,
           autocorrect: false,
+          enableSuggestions: false,
           decoration: InputDecoration(
             labelText: l10n.allowedHosts,
             hintText: 'api.github.com',

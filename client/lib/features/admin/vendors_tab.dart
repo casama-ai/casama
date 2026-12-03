@@ -820,6 +820,7 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                               key: const Key('vendorBalanceWarning'),
                               controller: balanceWarning,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              textInputAction: TextInputAction.next,
                               decoration: InputDecoration(labelText: words.vendorBalanceWarning, prefixText: r'$ ', errorText: errors['balance']),
                             ),
                           ),
@@ -859,6 +860,7 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                           key: const Key('vendorLimit'),
                           controller: limit,
                           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                          textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: words.vendorLimit,
                             suffixText: _isMoney(v.unit) ? null : v.unit,
@@ -898,6 +900,7 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                               errorText: errors['includedUsd'],
                             ),
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            textInputAction: v.kind.value != 'balance' ? TextInputAction.next : TextInputAction.done,
                           ),
                         if (v.kind.value != 'balance') ...[
                           TextField(
@@ -905,12 +908,14 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                             controller: renewalUsd,
                             decoration: InputDecoration(labelText: words.vendorRenewalUsd, prefixText: r'$ ', errorText: errors['renewalUsd']),
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            textInputAction: TextInputAction.next,
                           ),
                           TextField(
                             key: const Key('vendorRenewalMonths'),
                             controller: renewalMonths,
                             decoration: InputDecoration(labelText: words.vendorRenewalMonths, errorText: errors['renewalMonths']),
                             keyboardType: TextInputType.number,
+                            textInputAction: TextInputAction.done,
                           ),
                         ],
                       ],

@@ -84,6 +84,7 @@ class _FontsPanelState extends ConsumerState<FontsPanel> {
         TextField(
           key: const Key('fontSearch'),
           controller: _search,
+          textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: l10n.searchFonts,
             prefixIcon: const Icon(LucideIcons.search, size: 20),

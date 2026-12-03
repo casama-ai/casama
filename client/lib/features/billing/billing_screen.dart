@@ -935,6 +935,9 @@ class _LinkCloudSection extends ConsumerWidget {
       submitLabel: l10n.create,
       icon: LucideIcons.cloud,
       fieldIcon: LucideIcons.server,
+      keyboardType: TextInputType.text,
+      autocorrect: false,
+      enableSuggestions: false,
       fieldKey: const Key('instanceName'),
     );
     if (name == null || name.isEmpty || !context.mounted) return;

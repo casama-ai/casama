@@ -193,6 +193,7 @@ class _NewProjectState extends ConsumerState<_NewProject> {
         TextField(
           key: const Key('projectTitle'),
           controller: _title,
+          textCapitalization: TextCapitalization.words,
           textInputAction: _alone ? TextInputAction.next : TextInputAction.done,
           autofocus: true,
           decoration: InputDecoration(labelText: l10n.projectName, hintText: l10n.projectNameHint),
@@ -229,8 +230,8 @@ class _NewProjectState extends ConsumerState<_NewProject> {
           onChanged: (v) => setState(() => _alone = v),
         ),
         if (_alone) ...[
-          TextField(key: const Key('projectGoal'), controller: _goal, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l10n.projectGoal, hintText: l10n.projectGoalHint), onChanged: (_) => setState(() {})),
-          TextField(key: const Key('projectDone'), controller: _done, minLines: 1, maxLines: 4, decoration: InputDecoration(labelText: l10n.projectDoneWhen, helperText: l10n.projectDoneHint)),
+          TextField(key: const Key('projectGoal'), controller: _goal, keyboardType: TextInputType.multiline, textCapitalization: TextCapitalization.sentences, textInputAction: TextInputAction.newline, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l10n.projectGoal, hintText: l10n.projectGoalHint), onChanged: (_) => setState(() {})),
+          TextField(key: const Key('projectDone'), controller: _done, keyboardType: TextInputType.multiline, textCapitalization: TextCapitalization.sentences, textInputAction: TextInputAction.newline, minLines: 1, maxLines: 4, decoration: InputDecoration(labelText: l10n.projectDoneWhen, helperText: l10n.projectDoneHint)),
           TextField(
             key: const Key('projectBudget'),
             controller: _budget,
@@ -319,8 +320,8 @@ class _WorkAloneState extends ConsumerState<_WorkAlone> {
               if (ok == true) Navigator.pop(context, true);
             },
       children: [
-        TextField(key: const Key('projectGoal'), controller: _goal, autofocus: true, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l10n.projectGoal, hintText: l10n.projectGoalHint), onChanged: (_) => setState(() {})),
-        TextField(key: const Key('projectDone'), controller: _done, minLines: 1, maxLines: 4, decoration: InputDecoration(labelText: l10n.projectDoneWhen, helperText: l10n.projectDoneHint)),
+        TextField(key: const Key('projectGoal'), controller: _goal, autofocus: true, keyboardType: TextInputType.multiline, textCapitalization: TextCapitalization.sentences, textInputAction: TextInputAction.newline, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l10n.projectGoal, hintText: l10n.projectGoalHint), onChanged: (_) => setState(() {})),
+        TextField(key: const Key('projectDone'), controller: _done, keyboardType: TextInputType.multiline, textCapitalization: TextCapitalization.sentences, textInputAction: TextInputAction.newline, minLines: 1, maxLines: 4, decoration: InputDecoration(labelText: l10n.projectDoneWhen, helperText: l10n.projectDoneHint)),
         TextField(
           key: const Key('projectBudget'),
           controller: _budget,

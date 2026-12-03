@@ -29,7 +29,7 @@ Casama es de código abierto: las apps, los SDK, la CLI y las reglas de segurida
 En tu reloj Wear OS
 Casama tiene app para Wear OS. Pídele algo a un bot con la voz, responde aprobaciones y sigue el trabajo en curso desde tu muñeca. Agrega tarjetas de Casama a tu reloj: Te necesita (aprueba o deniega solicitudes), Preguntar (un toque para hablar con un bot), A continuación (tu próxima rutina, con Ejecutar ahora) y una tarjeta para cualquier bot. Agrega complicaciones de Casama a la carátula de tu reloj: cuántas solicitudes te necesitan, tus créditos usados y un botón de micrófono que abre Preguntar.
 
-Los mismos chats en tu teléfono, tu computadora, tu reloj y la web.
+Los mismos chats en Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox y la web.
 
 Casama Cloud tiene un plan Gratis. Los planes de pago son suscripciones con renovación automática que se renuevan a menos que se cancelen al menos 24 horas antes del fin del período. Adminístralas o cancélalas en Google Play, en Pagos y suscripciones.
 

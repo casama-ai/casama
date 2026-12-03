@@ -109,6 +109,7 @@ class _AdminWorkspaceDetailViewState extends ConsumerState<AdminWorkspaceDetailV
             TextField(
               controller: reason,
               textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: l10n.suspendReason),
             ),
           ],

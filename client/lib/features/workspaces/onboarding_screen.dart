@@ -76,6 +76,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               controller: _workspace,
               autofocus: true,
               textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: l10n.workspaceName, hintText: l10n.workspaceNameHint),
             ),
             const SizedBox(height: AppSpace.sm),
@@ -103,6 +104,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Expanded(
                   child: TextField(
                     controller: _invite,
+                    textCapitalization: TextCapitalization.characters,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(labelText: l10n.inviteCode),
                   ),
                 ),

@@ -29,7 +29,7 @@ Casama açık kaynaklıdır: uygulamalar, SDK'lar, CLI ve bir botun neler yapabi
 Wear OS saatinizde
 Casama'nın bir Wear OS uygulaması vardır. Bileğinizden sesle bir bota sorun, onayları yanıtlayın ve süren işleri takip edin. Saatinize Casama kutucukları ekleyin: Sizden yanıt bekliyor (istekleri onaylayın veya reddedin), Sor (tek dokunuşla bir botla konuşun), Sıradaki (Şimdi çalıştır seçeneğiyle bir sonraki rutininiz) ve istediğiniz tek bir bot için özel kutucuk. Saat kadranınıza Casama komplikasyonları ekleyin: sizden yanıt bekleyen istek sayısı, kullandığınız kredi ve Sor ekranını açan mikrofon düğmesi.
 
-Aynı sohbetler telefonunuzda, bilgisayarınızda, saatinizde ve web'de de elinizin altında.
+Aynı sohbetler Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox ve web'de de elinizin altında.
 
 Casama Cloud'da Ücretsiz plan bulunur. Ücretli planlar, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenen aboneliklerdir. Planlarınızı Google Play'de Ödemeler ve abonelikler bölümünden yönetebilir veya iptal edebilirsiniz.
 

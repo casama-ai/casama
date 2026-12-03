@@ -138,6 +138,10 @@ class _ConfirmCloudDeleteState extends State<_ConfirmCloudDelete> {
           controller: _c,
           autofocus: true,
           keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.done,
+          autocorrect: false,
+          enableSuggestions: false,
+          autofillHints: const [AutofillHints.email],
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             labelText: l10n.email,

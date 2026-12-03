@@ -280,7 +280,9 @@ export default defineConfig({
         name: `${r.title} | Casama`,
         description: r.description,
         thumbnailUrl: [`${reelMediaBase}/${r.poster_jpg}`, `${reelMediaBase}/${r.poster_webp}`],
-        uploadDate: r.upload_date,
+        uploadDate: /^\d{4}-\d{2}-\d{2}$/.test(r.upload_date)
+          ? `${r.upload_date}T00:00:00Z`
+          : r.upload_date,
         duration: r.duration_iso,
         contentUrl: `${reelMediaBase}/${r.file}`,
         embedUrl: `${url}#reel-${r.id}`,

@@ -185,6 +185,7 @@ class _CallLimitsFormState extends State<CallLimitsForm> {
                       controller: _controllers[key],
                       enabled: widget.enabled,
                       keyboardType: TextInputType.number,
+                      textInputAction: key == CallLimitsForm.keys.last ? TextInputAction.done : TextInputAction.next,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: InputDecoration(
                         labelText: label,

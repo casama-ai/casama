@@ -197,6 +197,7 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
           key: const Key('editRoutineName'),
           controller: _name,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.routineName),
           onChanged: (_) => setState(() {}),
         ),
@@ -205,7 +206,9 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
           controller: _instructions,
           minLines: 3,
           maxLines: 8,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.routineInstructions,
             hintText: l10n.routineInstructionsHint,
@@ -217,6 +220,9 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
           TextField(
             key: const Key('editRoutineCron'),
             controller: _cron,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.next,
             decoration: InputDecoration(
               labelText: l10n.cronExpression,
               helperText: _cronLooksValid(_cron.text)
@@ -228,6 +234,9 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
           TextField(
             key: const Key('editRoutineTimezone'),
             controller: _timezone,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(labelText: l10n.timezone),
             onChanged: (_) => setState(() {}),
           ),
@@ -285,6 +294,9 @@ class _EditRoutineSheetState extends ConsumerState<EditRoutineSheet> {
             controller: _conditionMd,
             minLines: 1,
             maxLines: 3,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.newline,
             decoration: InputDecoration(
               labelText: l10n.routineConditionLabel,
               hintText: l10n.routineConditionHintVip,

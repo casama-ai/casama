@@ -712,6 +712,7 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
         key: const Key('appApiKey'),
         controller: _key,
         obscureText: !_showKey,
+        textInputAction: TextInputAction.done,
         autocorrect: false,
         enableSuggestions: false,
         decoration: InputDecoration(
@@ -913,6 +914,9 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
             key: const Key('connectAccountLabel'),
             controller: _label,
             maxLength: 40,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               labelText: l10n.accountLabelOptionalField,
               hintText: l10n.accountLabelHint,

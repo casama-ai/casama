@@ -771,6 +771,9 @@ class _RenameAccountSheetState extends State<_RenameAccountSheet> {
             controller: _controller,
             maxLength: 40,
             autofocus: true,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               labelText: l10n.accountLabelField,
               hintText: l10n.accountLabelHint,

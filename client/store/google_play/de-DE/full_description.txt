@@ -29,7 +29,7 @@ Casama ist Open Source: Die Apps, SDKs, CLI und die Sicherheitsregeln, die festl
 Auf deiner Wear OS-Uhr
 Casama hat eine Wear OS-App. Frag einen Bot per Sprache, gib Anfragen frei und verfolge laufende Arbeit direkt vom Handgelenk aus. Füge deiner Uhr Casama-Kacheln hinzu: „Braucht dich“ (Anfragen freigeben oder ablehnen), „Fragen“ (mit einem Tippen mit einem Bot sprechen), „Als Nächstes“ (deine nächste Routine mit „Jetzt ausführen“) sowie eine Kachel für einen einzelnen Bot. Ergänze dein Zifferblatt mit Casama-Komplikationen: wie viele Anfragen dich brauchen, deine genutzten Credits und eine Mikrofontaste, die „Fragen“ öffnet.
 
-Dieselben Chats auf deinem Smartphone, deinem Computer, deiner Uhr und im Web.
+Dieselben Chats auf Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox und im Web.
 
 Casama Cloud bietet ein Kostenlos-Abo. Bezahlte Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf des Zeitraums gekündigt werden. Verwalte oder kündige sie bei Google Play unter „Zahlungen & Abos“.
 

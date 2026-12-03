@@ -314,6 +314,8 @@ class _ComputerCard extends ConsumerWidget {
             initial: c.name,
             submitLabel: l10n.save,
             icon: LucideIcons.pencil,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.words,
           );
           if (name == null || !context.mounted) return;
           await runGuarded(context, () => backend.updateComputer(c.id, name: name));
@@ -522,6 +524,9 @@ class _NewComputerSheetState extends ConsumerState<NewComputerSheet> {
         TextField(
           key: const Key('computerName'),
           controller: _name,
+          keyboardType: TextInputType.text,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.computerName, prefixIcon: const Icon(LucideIcons.idCard, size: 20)),
           onChanged: (_) => setState(() {}),
         ),

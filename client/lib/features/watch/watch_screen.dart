@@ -538,6 +538,7 @@ class _QuickReplySheetState extends State<_QuickReplySheet> {
             autofocus: true,
             maxLength: WatchPrefsView.maxQuickReplyLength,
             maxLengthEnforcement: MaxLengthEnforcement.enforced,
+            textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(

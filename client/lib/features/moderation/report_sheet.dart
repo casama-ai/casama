@@ -156,7 +156,9 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
             required isFocused,
             maxLength,
           }) => null,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.reportNote,
             alignLabelWithHint: true,

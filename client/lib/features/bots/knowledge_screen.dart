@@ -205,11 +205,14 @@ class _AddSourceState extends ConsumerState<_AddSource> {
           TextField(
             key: const Key('knowledgeUrl'),
             controller: _url,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            enableSuggestions: false,
             textInputAction: TextInputAction.next,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(labelText: _kind == CreateKnowledgeSourceRequestKindEnum.website ? l10n.knowledgeWebsiteUrl : l10n.knowledgeRepoUrl),
           ),
-        TextField(key: const Key('knowledgeName'), controller: _name, textInputAction: TextInputAction.done, onSubmitted: (_) => _valid && !_busy ? _submit() : null, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l10n.botNameLabel)),
+        TextField(key: const Key('knowledgeName'), controller: _name, textCapitalization: TextCapitalization.words, textInputAction: TextInputAction.done, onSubmitted: (_) => _valid && !_busy ? _submit() : null, onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: l10n.botNameLabel)),
         if (admin)
           SwitchListTile(
             key: const Key('knowledgeShared'),

@@ -289,6 +289,8 @@ class _ConnectState extends ConsumerState<_Connect> {
         TextField(
           key: const Key('pmName'),
           controller: _name,
+          keyboardType: TextInputType.text,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.botNameLabel),
@@ -296,6 +298,9 @@ class _ConnectState extends ConsumerState<_Connect> {
         TextField(
           key: const Key('pmUrl'),
           controller: _url,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
@@ -309,6 +314,8 @@ class _ConnectState extends ConsumerState<_Connect> {
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => submit?.call(),
             obscureText: hidden,
+            autocorrect: false,
+            enableSuggestions: false,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               labelText: onePw ? l10n.pmConnectToken : l10n.pmBwToken,

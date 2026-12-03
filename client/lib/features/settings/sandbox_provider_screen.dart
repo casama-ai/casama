@@ -528,6 +528,9 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
     final key = field['key'] as String;
     final label = field['label'] as String;
     final isSecret = field['kind'] == 'secret';
+    final isUrl = key.toLowerCase().contains('url') ||
+        key.toLowerCase().contains('endpoint') ||
+        key.toLowerCase().contains('host');
     final required = field['required'] == true;
     final placeholder = field['placeholder']?.toString();
     return Padding(
@@ -535,6 +538,10 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
       child: TextField(
         controller: _ctrl(key),
         obscureText: isSecret,
+        keyboardType: isUrl ? TextInputType.url : TextInputType.text,
+        autocorrect: false,
+        enableSuggestions: false,
+        textInputAction: TextInputAction.next,
         enabled: !_busy,
         onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
@@ -916,23 +923,38 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
               if (showFields) const SizedBox(height: 8),
             ],
             if (showFields)
-              for (final raw in (selectedDesc['fields'] as List? ?? const []))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: TextField(
-                    controller: _ctrl((raw as Map<String, dynamic>)['key'] as String),
-                    obscureText: raw['kind'] == 'secret',
-                    enabled: !_busy && !_oauthPending,
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      labelText: raw['required'] == true ? '${raw['label']} *' : raw['label'] as String,
-                      hintText: active == _selected && savedSecrets[raw['key']] == true
-                          ? context.l10n.sandboxSavedKeep
-                          : raw['placeholder']?.toString(),
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
+              for (final raw in (selectedDesc['fields'] as List? ?? const [])) ...[
+                Builder(
+                  builder: (context) {
+                    final field = raw as Map<String, dynamic>;
+                    final key = field['key'] as String;
+                    final lowerKey = key.toLowerCase();
+                    final isUrl = lowerKey.contains('url') ||
+                        lowerKey.contains('endpoint') ||
+                        lowerKey.contains('host');
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TextField(
+                        controller: _ctrl(key),
+                        obscureText: field['kind'] == 'secret',
+                        keyboardType: isUrl ? TextInputType.url : TextInputType.text,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.next,
+                        enabled: !_busy && !_oauthPending,
+                        onChanged: (_) => setState(() {}),
+                        decoration: InputDecoration(
+                          labelText: field['required'] == true ? '${field['label']} *' : field['label'] as String,
+                          hintText: active == _selected && savedSecrets[key] == true
+                              ? context.l10n.sandboxSavedKeep
+                              : field['placeholder']?.toString(),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    );
+                  },
                 ),
+              ],
           ],
           if (_statusMsg != null) ...[
             const SizedBox(height: 8),

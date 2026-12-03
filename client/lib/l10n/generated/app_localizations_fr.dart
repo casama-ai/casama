@@ -4373,7 +4373,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get upgradeTitle => 'Changer de forfait';
 
   @override
-  String get upgrade => 'Upgrade';
+  String get upgrade => 'Changer de forfait';
 
   @override
   String get notNow => 'Pas maintenant';
@@ -4580,24 +4580,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get redeemCodeAppsTitle => 'Get the Casama apps';
+  String get redeemCodeAppsTitle => 'Télécharger les apps Casama';
 
   @override
   String redeemCodeAppsBody(String plan) {
-    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+    return 'Casama donne le meilleur de lui-même dans les apps natives pour iPhone, Android, Mac, Windows et Linux. Connectez-vous avec ce compte pour retrouver votre forfait $plan.';
   }
 
   @override
-  String get redeemCodeDownloadApps => 'Download the apps';
+  String get redeemCodeDownloadApps => 'Télécharger les apps';
 
   @override
-  String get redeemCodeStartWeb => 'Start on the web';
+  String get redeemCodeStartWeb => 'Commencer sur le web';
 
   @override
-  String get redeemCodeStartNow => 'Start chatting';
+  String get redeemCodeStartNow => 'Commencer à discuter';
 
   @override
-  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+  String get redeemCodeOtherDevices =>
+      'Installer Casama sur d\'autres appareils';
 
   @override
   String get redeemCodeOpenBilling => 'Ouvrir Facturation';
@@ -9207,19 +9208,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String groupFromMentionTitle(String names) {
-    return 'Start a group chat with $names?';
+    return 'Démarrer une discussion de groupe avec $names ?';
   }
 
   @override
   String groupFromMentionBody(String bot, String names) {
-    return 'This chat is just with $bot, so $names won\'t read it here. A group chat has you, $bot and $names, and this message goes there.';
+    return 'Cette discussion est uniquement avec $bot, donc $names ne la verront pas ici. Une discussion de groupe réunit vous, $bot et $names, et ce message y sera envoyé.';
   }
 
   @override
-  String get groupFromMentionStart => 'Start group chat';
+  String get groupFromMentionStart => 'Démarrer une discussion de groupe';
 
   @override
-  String get groupFromMentionSendHere => 'Send here';
+  String get groupFromMentionSendHere => 'Envoyer ici';
 
   @override
   String get groupChats => 'Discussions de groupe';
@@ -12839,16 +12840,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Par exemple : réponses courtes, pas d\'émojis, expliquez comme si je débutais';
 
   @override
-  String get replyStylePresetShort => 'Short & direct';
+  String get replyStylePresetShort => 'Court et direct';
 
   @override
-  String get replyStylePresetWarm => 'Warm & casual';
+  String get replyStylePresetWarm => 'Chaleureux et naturel';
 
   @override
-  String get replyStylePresetDetailed => 'Detailed';
+  String get replyStylePresetDetailed => 'Détaillé';
 
   @override
-  String get replyStylePresetPlain => 'No bullet points';
+  String get replyStylePresetPlain => 'Sans puces';
 
   @override
   String get learnAboutMe => 'Apprendre sur moi depuis les discussions';
@@ -14858,6 +14859,133 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pairDeviceRow => 'Afficher un code à scanner avec votre téléphone';
+
+  @override
+  String get otherDevicesTitle => 'Get Casama on other devices';
+
+  @override
+  String get otherDevicesRowApple =>
+      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+
+  @override
+  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+
+  @override
+  String get otherDevicesIntro =>
+      'Your chats, bots, approvals and Library stay in sync across your devices.';
+
+  @override
+  String get otherDevicesScanQr =>
+      'Scan on your phone to open casama.ai/download';
+
+  @override
+  String get otherDevicesAllDownloads => 'All downloads';
+
+  @override
+  String get otherDevicesItemMacTitle => 'Mac';
+
+  @override
+  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+
+  @override
+  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+
+  @override
+  String get otherDevicesItemIosSubtitle =>
+      'Chat, voice calls and approvals on the go';
+
+  @override
+  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+
+  @override
+  String get otherDevicesItemIosAppStoreSubtitle =>
+      'Available on the App Store';
+
+  @override
+  String get otherDevicesItemIosDownloadSubtitle =>
+      'Available via casama.ai/download';
+
+  @override
+  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+
+  @override
+  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+
+  @override
+  String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
+
+  @override
+  String get otherDevicesItemAppleWatchSubtitle =>
+      'Voice asks, approvals and complications on your wrist';
+
+  @override
+  String get otherDevicesItemSafariTitle => 'Safari extension';
+
+  @override
+  String get otherDevicesItemSafariSubtitle =>
+      'Ask about any tab right in Safari';
+
+  @override
+  String get otherDevicesItemWebTitle => 'Web app';
+
+  @override
+  String get otherDevicesItemWebSubtitle =>
+      'Open your workspace at app.casama.ai';
+
+  @override
+  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+
+  @override
+  String get otherDevicesItemWearOsSubtitle =>
+      'Voice, tiles and approvals on your wrist';
+
+  @override
+  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+
+  @override
+  String get otherDevicesItemAndroidSubtitle =>
+      'Phone, tablet and watch on Google Play';
+
+  @override
+  String get otherDevicesItemWindowsTitle => 'Windows';
+
+  @override
+  String get otherDevicesItemWindowsSubtitle =>
+      'Get Casama from the Microsoft Store';
+
+  @override
+  String get otherDevicesItemLinuxTitle => 'Linux';
+
+  @override
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+
+  @override
+  String get otherDevicesItemChromeTitle => 'Chrome extension';
+
+  @override
+  String get otherDevicesItemChromeSubtitle =>
+      'Side panel for Chrome, Brave, Arc and Vivaldi';
+
+  @override
+  String get otherDevicesItemEdgeTitle => 'Edge extension';
+
+  @override
+  String get otherDevicesItemEdgeSubtitle =>
+      'Ask about any tab right from Edge';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxSubtitle =>
+      'Available on Edge Add-ons and Firefox Add-ons';
+
+  @override
+  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+
+  @override
+  String get otherDevicesItemFirefoxSubtitle =>
+      'Sidebar for Firefox on desktop and Android';
 
   @override
   String get pairDeviceHelp =>
@@ -23253,17 +23381,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String cardShowMore(int count) {
-    return 'Show $count more';
+    return 'Afficher $count de plus';
   }
 
   @override
-  String get cardShowLess => 'Show less';
+  String get cardShowLess => 'Afficher moins';
 
   @override
-  String get cardViewFullTable => 'View full table';
+  String get cardViewFullTable => 'Voir le tableau complet';
 
   @override
-  String get cardCopyTable => 'Copy table';
+  String get cardCopyTable => 'Copier le tableau';
 
   @override
   String get cardStandings => 'Classement';
@@ -28968,6 +29096,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'code qr scanner se connecter associer téléphone autre appareil';
 
   @override
+  String get settingsWordsOtherDevices =>
+      'download apps devices watch desktop extension web companion';
+
+  @override
   String get settingsWordsPasskeys =>
       'clé d\'accès passkey face id touch id empreinte biométrie';
 
@@ -30522,46 +30654,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adminProviderTitle(String name) {
-    return 'Ordinateurs $name';
+    return '$name computers';
   }
 
   @override
   String adminProviderPlan(String tier, int running) {
-    return 'Forfait $tier · $running en marche';
+    return '$tier plan · $running running';
   }
 
   @override
   String adminProviderStartsHour(int used, int max) {
-    return 'Démarrages cette heure : $used sur $max';
+    return 'Starts this hour: $used of $max';
   }
 
   @override
   String adminProviderStartsDay(int used, int max) {
-    return 'Démarrages aujourd\'hui : $used sur $max';
+    return 'Starts today: $used of $max';
   }
 
   @override
   String adminProviderMachines(int used, int max) {
-    return 'Machines : $used sur $max';
+    return 'Machines: $used of $max';
   }
 
   @override
   String adminProviderCredit(String credit, String cost) {
-    return 'Crédit restant : $credit · $cost dépensés sur la période';
+    return 'Credit left: $credit · spent $cost this period';
   }
 
   @override
   String get adminProviderExtraStarts =>
-      'Les démarrages en plus sont payés, pas refusés';
+      'Extra starts are paid for, not refused';
 
   @override
   String adminProviderRefusals(int day, int week) {
-    return 'Démarrages refusés : $day aujourd\'hui, $week cette semaine';
+    return 'Refused starts: $day today, $week this week';
   }
 
   @override
   String adminProviderRefusalRow(String reason, String result, int count) {
-    return '$reason : $count ($result)';
+    return '$reason: $count ($result)';
   }
 
   @override
@@ -30571,25 +30703,25 @@ class AppLocalizationsFr extends AppLocalizations {
     String slow,
     int count,
   ) {
-    return 'Démarrages $provider : $typical habituel, $slow lent ($count)';
+    return '$provider starts: $typical typical, $slow slow ($count)';
   }
 
   @override
   String adminProviderAlarm(String name, int level) {
-    return '$name à $level % de ses limites';
+    return '$name at $level% of its limits';
   }
 
   @override
   String adminProviderAlarmFull(String name) {
-    return '$name refuse des démarrages d\'ordinateurs';
+    return '$name is refusing computer starts';
   }
 
   @override
   String get adminProviderNoData =>
-      'Pas encore de mesure. La première arrive dans les 5 minutes après le démarrage d\'un ordinateur.';
+      'No sample yet. The first comes within 5 minutes of a computer starting there.';
 
   @override
-  String get adminProviderSnoozeTwoHours => 'Mettre en sourdine 2 heures';
+  String get adminProviderSnoozeTwoHours => 'Snooze 2 hours';
 
   @override
   String get watchTurnOn => 'Activer';
@@ -30687,16 +30819,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get costTabConsumables => 'Consumables';
+  String get costTabConsumables => 'Consommables';
 
   @override
-  String get costTabFixed => 'Fixed costs';
+  String get costTabFixed => 'Coûts fixes';
 
   @override
-  String get costSectionLabel => 'Cost type';
+  String get costSectionLabel => 'Type de coût';
 
   @override
-  String get costCurrencyLabel => 'Currency';
+  String get costCurrencyLabel => 'Devise';
 
   @override
   String get costCurrencyUsd => 'USD';
@@ -30706,73 +30838,73 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String costFxRateNote(String rate, String date) {
-    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+    return 'Converti depuis USD à 1 USD = ₱$rate ($date).';
   }
 
   @override
   String costFxRateFallback(String rate) {
-    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+    return 'Converti depuis USD à 1 USD = ₱$rate (taux estimé).';
   }
 
   @override
-  String get costFixedMonthlyTotal => 'Monthly total';
+  String get costFixedMonthlyTotal => 'Total mensuel';
 
   @override
-  String get costFixedYearlyTotal => 'Yearly total';
+  String get costFixedYearlyTotal => 'Total annuel';
 
   @override
-  String get costFixedSubscriptions => 'Subscriptions';
+  String get costFixedSubscriptions => 'Abonnements';
 
   @override
-  String get costFixedNextRenewal => 'Next renewal';
+  String get costFixedNextRenewal => 'Prochain renouvellement';
 
   @override
-  String get costFixedSummary => 'Recurring subscriptions and renewals';
+  String get costFixedSummary => 'Abonnements récurrents et renouvellements';
 
   @override
-  String get costFixedCycleMonthly => 'Monthly';
+  String get costFixedCycleMonthly => 'Mensuel';
 
   @override
-  String get costFixedCycleQuarterly => 'Quarterly';
+  String get costFixedCycleQuarterly => 'Trimestriel';
 
   @override
-  String get costFixedCycleYearly => 'Yearly';
+  String get costFixedCycleYearly => 'Annuel';
 
   @override
   String costFixedCycleMonths(int months) {
-    return 'Every $months months';
+    return 'Tous les $months mois';
   }
 
   @override
   String costFixedPerMonth(String amount) {
-    return '$amount/mo';
+    return '$amount/mois';
   }
 
   @override
   String costFixedPerYear(String amount) {
-    return '$amount/yr';
+    return '$amount/an';
   }
 
   @override
   String costFixedPerPeriod(String amount, int months) {
-    return '$amount / $months mo';
+    return '$amount / $months mois';
   }
 
   @override
   String costFixedRenewsOn(String date) {
-    return 'Renews $date';
+    return 'Renouvellement $date';
   }
 
   @override
-  String get costFixedNoPrice => 'Price not set';
+  String get costFixedNoPrice => 'Prix non défini';
 
   @override
   String costFixedUnpricedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count without a price',
-      one: '1 without a price',
+      other: '$count sans prix',
+      one: '$count sans prix',
     );
     return '$_temp0';
   }
@@ -30781,21 +30913,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get costFixedColService => 'Service';
 
   @override
-  String get costFixedColPeriod => 'Billing period';
+  String get costFixedColPeriod => 'Période de facturation';
 
   @override
-  String get costFixedColRenews => 'Next renewal';
+  String get costFixedColRenews => 'Prochain renouvellement';
 
   @override
-  String get costFixedColAmount => 'Amount';
+  String get costFixedColAmount => 'Montant';
 
   @override
   String get costFixedEmpty =>
-      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+      'Aucun abonnement fixe configuré pour l\'instant. Ajoutez les prix de renouvellement dans Fournisseurs.';
 
   @override
   String get costFixedNote =>
-      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
+      'Les abonnements fixes sont gérés dans Fournisseurs et séparés des dépenses quotidiennes en consommables.';
 
   @override
   String get vendorBillingFree => 'Offre gratuite';
@@ -30824,94 +30956,97 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get upgradePromptBotsTitle => 'Need more bots?';
+  String get upgradePromptBotsTitle => 'Besoin de plus de bots ?';
 
   @override
   String upgradePromptBotsBody(int count) {
-    return 'Your current plan includes up to $count bots. Upgrade to create more bots for your projects.';
+    return 'Votre forfait actuel inclut jusqu\'à $count bots. Passez à un forfait supérieur pour créer plus de bots pour vos projets.';
   }
 
   @override
-  String get upgradePromptComputersTitle => 'Need another cloud computer?';
+  String get upgradePromptComputersTitle =>
+      'Besoin d\'un autre ordinateur cloud ?';
 
   @override
   String upgradePromptComputersBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cloud computers',
-      one: '1 cloud computer',
+      other: '$count ordinateurs cloud',
+      one: '$count ordinateur cloud',
     );
-    return 'Your current plan includes $_temp0. Upgrade to run more computers in parallel.';
+    return 'Votre forfait actuel inclut $_temp0. Passez à un forfait supérieur pour exécuter plus d\'ordinateurs en parallèle.';
   }
 
   @override
-  String get upgradePromptProactiveTitle => 'More proactive bots';
+  String get upgradePromptProactiveTitle => 'Plus de bots proactifs';
 
   @override
   String upgradePromptProactiveBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count proactive bots',
-      one: '1 proactive bot',
+      other: '$count bots proactifs',
+      one: '$count bot proactif',
     );
-    return 'Your current plan allows $_temp0 checking in on its own. Upgrade to turn on check-ins for more bots.';
+    return 'Votre forfait actuel autorise $_temp0 à faire un point régulier de sa propre initiative. Passez à un forfait supérieur pour activer les points réguliers sur plus de bots.';
   }
 
   @override
-  String get upgradePromptCheckinsTitle => 'Faster check-ins';
+  String get upgradePromptCheckinsTitle => 'Points réguliers plus fréquents';
 
   @override
   String upgradePromptCheckinsBody(int hours) {
-    return 'Your current plan checks in every $hours hours at most. Upgrade for more frequent scans.';
+    return 'Votre forfait actuel effectue un point régulier toutes les $hours heures au maximum. Passez à un forfait supérieur pour des vérifications plus fréquentes.';
   }
 
   @override
-  String get upgradePromptDomainsTitle => 'Use a custom domain';
+  String get upgradePromptDomainsTitle =>
+      'Utiliser un nom de domaine personnalisé';
 
   @override
   String get upgradePromptDomainsFreeBody =>
-      'Connect or buy a custom domain for your published sites.';
+      'Connectez ou achetez un nom de domaine personnalisé pour vos sites publiés.';
 
   @override
   String upgradePromptDomainsLimitBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count custom domains',
-      one: '1 custom domain',
+      other: '$count noms de domaine personnalisés',
+      one: '$count nom de domaine personnalisé',
     );
-    return 'Your current plan includes $_temp0. Upgrade to add more domains.';
+    return 'Votre forfait actuel inclut $_temp0. Passez à un forfait supérieur pour ajouter plus de noms de domaine.';
   }
 
   @override
-  String get upgradePromptEmailTitle => 'More bot email';
+  String get upgradePromptEmailTitle => 'Plus d\'e-mails pour vos bots';
 
   @override
   String get upgradePromptEmailAddressBody =>
-      'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.';
+      'Vous avez atteint la limite d\'adresses e-mail de bots de votre forfait. Passez à un forfait supérieur pour donner à plus de bots leur propre boîte de réception.';
 
   @override
-  String get upgradePromptEmailOutboundTitle => 'Email new people';
+  String get upgradePromptEmailOutboundTitle =>
+      'Écrire à de nouvelles personnes';
 
   @override
   String get upgradePromptEmailOutboundBody =>
-      'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.';
+      'Avec le forfait Gratuit, les bots peuvent répondre aux e-mails reçus. Passez à un forfait supérieur pour laisser les bots démarrer de nouveaux fils d\'e-mails.';
 
   @override
-  String get botEmailOutboundTitle => 'Send new emails';
+  String get botEmailOutboundTitle => 'Envoyer de nouveaux e-mails';
 
   @override
   String get botEmailOutboundFreeSubtitle =>
-      'Replies only on Free — upgrade to email new people';
+      'Réponses uniquement avec le forfait Gratuit – passez à un forfait supérieur pour écrire à de nouvelles personnes';
 
   @override
-  String get creditsLowSeePlans => 'Low credits · See plans';
+  String get creditsLowSeePlans => 'Crédits faibles · Voir les forfaits';
 
   @override
   String get paywallRolloverReassurance =>
-      'Unused credits roll over every month. Cancel anytime.';
+      'Les crédits non utilisés sont reportés chaque mois. Résiliez à tout moment.';
 
   @override
   String get payFeedbackTitle => 'Petite question';
@@ -31043,120 +31178,120 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String previewCouldNotExtract(String name) {
-    return 'Could not extract $name';
+    return 'Impossible d\'extraire $name';
   }
 
   @override
   String previewFilterFiles(int count) {
-    return 'Filter $count files…';
+    return 'Filtrer $count fichiers…';
   }
 
   @override
   String previewArchiveSummary(int count, String size) {
-    return '$count files · $size';
+    return '$count fichiers · $size';
   }
 
   @override
-  String get previewNoFilesHere => 'No files here';
+  String get previewNoFilesHere => 'Aucun fichier ici';
 
   @override
-  String get previewGoToPage => 'Go to page';
+  String get previewGoToPage => 'Aller à la page';
 
   @override
-  String get previewCancel => 'Cancel';
+  String get previewCancel => 'Annuler';
 
   @override
-  String get previewGo => 'Go';
+  String get previewGo => 'Lancer';
 
   @override
-  String get previewFindInDocument => 'Find in document…';
+  String get previewFindInDocument => 'Rechercher dans le document…';
 
   @override
-  String get previewPrevMatch => 'Previous match';
+  String get previewPrevMatch => 'Résultat précédent';
 
   @override
-  String get previewNextMatch => 'Next match';
+  String get previewNextMatch => 'Résultat suivant';
 
   @override
-  String get previewCloseSearch => 'Close search';
+  String get previewCloseSearch => 'Fermer la recherche';
 
   @override
-  String get previewTocTooltip => 'Table of contents (T)';
+  String get previewTocTooltip => 'Table des matières (T)';
 
   @override
-  String get previewThumbnailsTooltip => 'Page thumbnails';
+  String get previewThumbnailsTooltip => 'Vignettes de pages';
 
   @override
-  String get previewSearchShortcutTooltip => 'Search (⌘F)';
+  String get previewSearchShortcutTooltip => 'Rechercher (⌘F)';
 
   @override
-  String get previewZoomOut => 'Zoom out';
+  String get previewZoomOut => 'Zoom arrière';
 
   @override
-  String get previewZoomIn => 'Zoom in';
+  String get previewZoomIn => 'Zoom avant';
 
   @override
-  String get previewNightPaper => 'Night paper mode';
+  String get previewNightPaper => 'Mode papier nuit';
 
   @override
-  String get previewContents => 'Contents';
+  String get previewContents => 'Contenu';
 
   @override
-  String get previewRotate90 => 'Rotate 90°';
+  String get previewRotate90 => 'Pivoter de 90°';
 
   @override
-  String get previewRotate => 'Rotate';
+  String get previewRotate => 'Pivoter';
 
   @override
-  String get previewRendered => 'Rendered';
+  String get previewRendered => 'Rendu';
 
   @override
   String get previewSource => 'Source';
 
   @override
   String previewCodeLines(int count, String lang) {
-    return '$count lines$lang';
+    return '$count lignes$lang';
   }
 
   @override
-  String get previewSearchCode => 'Search code';
+  String get previewSearchCode => 'Rechercher dans le code';
 
   @override
-  String get previewDisableWordWrap => 'Disable word wrap';
+  String get previewDisableWordWrap => 'Désactiver le retour à la ligne';
 
   @override
-  String get previewEnableWordWrap => 'Enable word wrap';
+  String get previewEnableWordWrap => 'Activer le retour à la ligne';
 
   @override
-  String get previewCopyAll => 'Copy all';
+  String get previewCopyAll => 'Tout copier';
 
   @override
-  String get previewCopied => 'Copied';
+  String get previewCopied => 'Copié';
 
   @override
   String previewCopiedItem(String item) {
-    return 'Copied $item';
+    return 'Copié : $item';
   }
 
   @override
-  String get previewFilterLines => 'Filter lines…';
+  String get previewFilterLines => 'Filtrer les lignes…';
 
   @override
-  String get previewRows => 'Rows';
+  String get previewRows => 'Lignes';
 
   @override
-  String get previewSchema => 'Schema';
+  String get previewSchema => 'Schéma';
 
   @override
   String previewCouldNotOpenAttachment(String name) {
-    return 'Could not open attachment $name';
+    return 'Impossible d\'ouvrir la pièce jointe $name';
   }
 
   @override
-  String get previewMailFrom => 'From';
+  String get previewMailFrom => 'Depuis';
 
   @override
-  String get previewMailTo => 'To';
+  String get previewMailTo => 'Vers';
 
   @override
   String get previewMailCc => 'Cc';
@@ -31165,304 +31300,307 @@ class AppLocalizationsFr extends AppLocalizations {
   String get previewMailDate => 'Date';
 
   @override
-  String get previewEmptyMessageBody => '(Empty message body)';
+  String get previewEmptyMessageBody => '(Corps du message vide)';
 
   @override
   String previewEventNumber(int number) {
-    return 'Event $number';
+    return 'Événement $number';
   }
 
   @override
-  String get previewStarts => 'Starts';
+  String get previewStarts => 'Début';
 
   @override
-  String get previewEnds => 'Ends';
+  String get previewEnds => 'Fin';
 
   @override
-  String get previewLocation => 'Location';
+  String get previewLocation => 'Localisation';
 
   @override
-  String get previewOrganizer => 'Organizer';
+  String get previewOrganizer => 'Organisateur';
 
   @override
-  String get previewPhone => 'Phone';
+  String get previewPhone => 'Téléphone';
 
   @override
-  String get previewEmail => 'Email';
+  String get previewEmail => 'E-mail';
 
   @override
   String get previewWeb => 'Web';
 
   @override
   String previewSearchTranscript(int count) {
-    return 'Search transcript ($count cues)…';
+    return 'Rechercher dans la transcription ($count repères)…';
   }
 
   @override
-  String get previewTranscriptCopied => 'Transcript copied';
+  String get previewTranscriptCopied => 'Transcription copiée';
 
   @override
-  String get previewLineCopied => 'Line copied';
+  String get previewLineCopied => 'Ligne copiée';
 
   @override
-  String get previewPause => 'Pause';
+  String get previewPause => 'Mettre en pause';
 
   @override
-  String get previewPlay => 'Play';
+  String get previewPlay => 'Lire';
 
   @override
-  String get previewTypeSampleText => 'Type sample text';
+  String get previewTypeSampleText => 'Saisir un texte d\'exemple';
 
   @override
   String previewPxSize(int size) {
-    return '$size px';
+    return '$size px';
   }
 
   @override
-  String get previewPreparingVideo => 'Preparing video preview…';
+  String get previewPreparingVideo => 'Préparation de l\'aperçu vidéo…';
 
   @override
-  String get previewPreparingAudio => 'Preparing audio preview…';
+  String get previewPreparingAudio => 'Préparation de l\'aperçu audio…';
 
   @override
   String get previewVideoTruncatedNotice =>
-      'Preview of first 5 min (720p) — Open or Save for full file';
+      'Aperçu des 5 premières minutes (720p) – ouvrez ou enregistrez pour le fichier complet';
 
   @override
   String previewMediaReady(String name, String size) {
-    return '$name · $size preview ready';
+    return '$name · aperçu de $size prêt';
   }
 
   @override
-  String get previewPlayMp4 => 'Play MP4 preview';
+  String get previewPlayMp4 => 'Lire l\'aperçu MP4';
 
   @override
-  String get previewPlayMp3 => 'Play MP3 preview';
+  String get previewPlayMp3 => 'Lire l\'aperçu MP3';
 
   @override
   String get previewTypeLabel => 'Type';
 
   @override
-  String get previewSizeLabel => 'Size';
+  String get previewSizeLabel => 'Taille';
 
   @override
-  String get previewCopy => 'Copy';
+  String get previewCopy => 'Copier';
 
   @override
   String previewLabelCopied(String label) {
-    return '$label copied';
+    return 'Copié : $label';
   }
 
   @override
-  String get previewPreparingPresentation => 'Preparing presentation…';
+  String get previewPreparingPresentation => 'Préparation de la présentation…';
 
   @override
-  String get previewPrevSlide => 'Previous slide (←)';
+  String get previewPrevSlide => 'Diapositive précédente (←)';
 
   @override
-  String get previewNextSlide => 'Next slide (→)';
+  String get previewNextSlide => 'Diapositive suivante (→)';
 
   @override
-  String get previewFilmstrip => 'Filmstrip (T)';
+  String get previewFilmstrip => 'Pellicule (T)';
 
   @override
-  String get previewSpeakerNotesTooltip => 'Speaker notes (N)';
+  String get previewSpeakerNotesTooltip => 'Notes de l\'intervenant (N)';
 
   @override
-  String get previewSlides => 'Slides';
+  String get previewSlides => 'Diapositives';
 
   @override
-  String get previewAllPages => 'All Pages';
+  String get previewAllPages => 'Toutes les pages';
 
   @override
   String previewSpeakerNotesTitle(int number) {
-    return 'Speaker notes · Slide $number';
+    return 'Notes de l\'intervenant · Diapositive $number';
   }
 
   @override
-  String get previewCopyNotes => 'Copy notes';
+  String get previewCopyNotes => 'Copier les notes';
 
   @override
-  String get previewNotesCopied => 'Notes copied';
+  String get previewNotesCopied => 'Notes copiées';
 
   @override
-  String get previewNoSpeakerNotes => 'No speaker notes on this slide.';
+  String get previewNoSpeakerNotes =>
+      'Aucune note de l\'intervenant sur cette diapositive.';
 
   @override
   String previewSlideTitle(int number, String title) {
-    return 'Slide $number$title';
+    return 'Diapositive $number$title';
   }
 
   @override
-  String get previewCouldNotOpenSpreadsheet => 'Could not open spreadsheet';
+  String get previewCouldNotOpenSpreadsheet =>
+      'Impossible d\'ouvrir la feuille de calcul';
 
   @override
-  String get previewReturnToGrid => 'Return to interactive grid';
+  String get previewReturnToGrid => 'Revenir à la grille interactive';
 
   @override
-  String get previewFilterRows => 'Filter rows…';
+  String get previewFilterRows => 'Filtrer les lignes…';
 
   @override
-  String get previewCopyCell => 'Copy cell';
+  String get previewCopyCell => 'Copier la cellule';
 
   @override
-  String get previewNoMatchingRows => 'No matching rows';
+  String get previewNoMatchingRows => 'Aucune ligne correspondante';
 
   @override
-  String get previewEmptySheet => 'Empty sheet';
+  String get previewEmptySheet => 'Feuille vide';
 
   @override
   String previewLoadMoreRows(int loaded, int total) {
-    return 'Load more rows ($loaded of $total)';
+    return 'Charger plus de lignes ($loaded sur $total)';
   }
 
   @override
   String previewSheetStatus(int rows, int cols) {
-    return '$rows rows · $cols cols';
+    return '$rows lignes · $cols col.';
   }
 
   @override
-  String get previewGrid => 'Grid';
+  String get previewGrid => 'Grille';
 
   @override
-  String get previewPrintPdf => 'Print PDF';
+  String get previewPrintPdf => 'Imprimer en PDF';
 
   @override
-  String get previewSearchSheet => 'Search sheet (⌘F)';
+  String get previewSearchSheet => 'Rechercher dans la feuille (⌘F)';
 
   @override
   String get previewDiff => 'Diff';
 
   @override
-  String get previewRaw => 'Raw';
+  String get previewRaw => 'Brut';
 
   @override
-  String get previewTree => 'Tree';
+  String get previewTree => 'Arborescence';
 
   @override
-  String get previewFilterKeys => 'Filter keys…';
+  String get previewFilterKeys => 'Filtrer les clés…';
 
   @override
   String get previewNotebook => 'Notebook';
 
   @override
-  String get previewRawJson => 'Raw JSON';
+  String get previewRawJson => 'JSON brut';
 
   @override
-  String get previewCellCopied => 'Cell copied';
+  String get previewCellCopied => 'Cellule copiée';
 
   @override
   String previewBackTo(String name) {
-    return 'Back to $name';
+    return 'Retour à $name';
   }
 
   @override
-  String get previewFullScreen => 'Full screen (F)';
+  String get previewFullScreen => 'Plein écran (F)';
 
   @override
-  String get previewExitFullScreen => 'Exit full screen (Esc)';
+  String get previewExitFullScreen => 'Quitter le plein écran (Échap)';
 
   @override
   String approvalAccountLabel(String account) {
-    return 'Account: $account';
+    return 'Compte : $account';
   }
 
   @override
-  String get accountsSectionTitle => 'Accounts';
+  String get accountsSectionTitle => 'Comptes';
 
   @override
-  String get botsWithAccessTitle => 'Bots with access';
+  String get botsWithAccessTitle => 'Bots avec accès';
 
   @override
-  String get accountDefaultBadge => 'Default';
+  String get accountDefaultBadge => 'Par défaut';
 
   @override
-  String get accountRenameAction => 'Rename';
+  String get accountRenameAction => 'Renommer';
 
   @override
-  String get accountSetDefaultAction => 'Set as default';
+  String get accountSetDefaultAction => 'Définir par défaut';
 
   @override
-  String get accountRenameTitle => 'Rename account';
+  String get accountRenameTitle => 'Renommer le compte';
 
   @override
-  String get accountLabelField => 'Account label';
+  String get accountLabelField => 'Libellé du compte';
 
   @override
-  String get accountLabelOptionalField => 'Account label (optional)';
+  String get accountLabelOptionalField => 'Libellé du compte (facultatif)';
 
   @override
-  String get accountLabelHint => 'e.g. Work, Personal, Team';
+  String get accountLabelHint => 'ex. : Travail, Personnel, Équipe';
 
   @override
   String addAnotherAppAccount(String app) {
-    return 'Add another $app account';
+    return 'Ajouter un autre compte $app';
   }
 
   @override
   String disconnectAccountTitle(String name) {
-    return 'Disconnect $name?';
+    return 'Déconnecter $name ?';
   }
 
   @override
   String disconnectAccountBody(String sharedNote, String otherNote) {
-    return 'Bots will lose access to this account.$sharedNote$otherNote';
+    return 'Les bots perdront l\'accès à ce compte.$sharedNote$otherNote';
   }
 
   @override
   String disconnectAllAccountsTitle(int count, String app) {
-    return 'Disconnect all $count $app accounts?';
+    return 'Déconnecter les $count comptes $app ?';
   }
 
   @override
   String disconnectAllAccountsBody(String app) {
-    return 'Bots will lose access to every connected $app account.';
+    return 'Les bots perdront l\'accès à tous les comptes $app connectés.';
   }
 
   @override
   String disconnectAllAccountsButton(int count) {
-    return 'Disconnect all $count accounts';
+    return 'Déconnecter les $count comptes';
   }
 
   @override
-  String get noConnectedAccountsForApp => 'No connected accounts for this app.';
+  String get noConnectedAccountsForApp =>
+      'Aucun compte connecté pour cette app.';
 
   @override
   String accountsSharedWithNote(String apps) {
-    return 'Accounts here are shared with $apps.';
+    return 'Les comptes ici sont partagés avec $apps.';
   }
 
   @override
   String botAccountAccessHelp(String app, String bot) {
-    return 'Choose which $app accounts $bot can use.';
+    return 'Choisissez les comptes $app que $bot peut utiliser.';
   }
 
   @override
   String allAppAccountsToggle(String app) {
-    return 'All $app accounts';
+    return 'Tous les comptes $app';
   }
 
   @override
   String accountIdentityConnected(String identity) {
-    return '$identity connected';
+    return '$identity connecté';
   }
 
   @override
   String accountAlreadyConnectedMessage(String app) {
-    return '$app account is already connected.';
+    return 'Ce compte $app est déjà connecté.';
   }
 
   @override
-  String get tryDifferentAccount => 'Try a different account';
+  String get tryDifferentAccount => 'Essayer un autre compte';
 
   @override
   String connectedCountBadge(int count) {
-    return '$count connected';
+    return '$count connectés';
   }
 
   @override
   String moreAccountsCount(int count) {
-    return '+$count more';
+    return '+$count autres';
   }
 
   @override
@@ -31507,14 +31645,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fullAppNeeded =>
-      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+      'Nécessite l\'app Linux complète (AppImage ou tar.gz) sur casama.ai';
 
   @override
-  String get fullAppNeededShort => 'full app';
+  String get fullAppNeededShort => 'app complète';
 
   @override
   String get snapMicNotAllowed =>
-      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+      'Casama ne peut pas encore utiliser le micro. Autorisez-le dans App Center → Casama → Autorisations, ou exécutez : snap connect casama:audio-record';
 
   @override
   String get pinBot => 'Épingler';
@@ -31585,95 +31723,96 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez où tournent les ordinateurs ou utilisez votre propre clé API';
 
   @override
-  String get reachabilityOfflineTitle => 'Can\'t reach server';
+  String get reachabilityOfflineTitle => 'Impossible de joindre le serveur';
 
   @override
-  String get reachabilityDockerTitle => 'Docker isn\'t running';
+  String get reachabilityDockerTitle => 'Docker ne tourne pas';
 
   @override
-  String get reachabilityReconnecting => 'Reconnecting…';
+  String get reachabilityReconnecting => 'Reconnexion…';
 
   @override
-  String get reachabilityBackOnline => 'Back online';
+  String get reachabilityBackOnline => 'De nouveau en ligne';
 
   @override
-  String get reachabilityOfflineHint => 'Retrying automatically';
+  String get reachabilityOfflineHint => 'Nouvelle tentative automatique';
 
   @override
-  String get reachabilityDockerHint => 'Open Docker to start your server';
+  String get reachabilityDockerHint =>
+      'Ouvrez Docker pour démarrer votre serveur';
 
   @override
   String get reachabilityServerOfflineHint =>
-      'Check that the host computer is awake';
+      'Vérifiez que l\'ordinateur hôte est allumé';
 
   @override
-  String get reachabilityRetry => 'Retry';
+  String get reachabilityRetry => 'Réessayer';
 
   @override
-  String get liveTrayWaitingForYou => 'Waiting for you';
+  String get liveTrayWaitingForYou => 'En attente';
 
   @override
-  String get liveTrayThinking => 'Thinking…';
+  String get liveTrayThinking => 'Réflexion…';
 
   @override
   String liveTrayReplyHint(String name) {
-    return 'Reply to $name…';
+    return 'Répondre à $name…';
   }
 
   @override
-  String get liveTrayStop => 'Stop';
+  String get liveTrayStop => 'Arrêter';
 
   @override
-  String get liveTrayNoMessages => 'No messages yet';
+  String get liveTrayNoMessages => 'Aucun message pour l\'instant';
 
   @override
-  String get liveTrayExpand => 'Show recent messages';
+  String get liveTrayExpand => 'Afficher les messages récents';
 
   @override
-  String get liveTrayCollapse => 'Hide recent messages';
+  String get liveTrayCollapse => 'Masquer les messages récents';
 
   @override
   String liveTrayOpening(String target) {
-    return 'Opening $target';
+    return 'Ouverture de $target';
   }
 
   @override
   String liveTrayClicking(String target) {
-    return 'Clicking $target';
+    return 'Clic sur $target';
   }
 
   @override
-  String get liveTrayTyping => 'Typing…';
+  String get liveTrayTyping => 'Saisie…';
 
   @override
-  String get liveTrayReadingPage => 'Reading page';
+  String get liveTrayReadingPage => 'Lecture de la page';
 
   @override
   String liveTrayPressing(String key) {
-    return 'Pressing $key';
+    return 'Appui sur $key';
   }
 
   @override
-  String get liveTrayUsingDesktop => 'Using desktop';
+  String get liveTrayUsingDesktop => 'Utilisation du bureau';
 
   @override
-  String get appBrowserModeAuto => 'Smart (Recommended)';
+  String get appBrowserModeAuto => 'Intelligent (recommandé)';
 
   @override
   String get appBrowserModeAutoHelp =>
-      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+      'Utilise cet appareil quand vous êtes sur l\'ordinateur ou qu\'un site a besoin de vous ; utilise l\'ordinateur du bot pour les routines et les tâches en arrière-plan.';
 
   @override
-  String get sidePanelBrowser => 'Browser';
+  String get sidePanelBrowser => 'Navigateur';
 
   @override
-  String get liveStatusWorking => 'Working';
+  String get liveStatusWorking => 'Au travail';
 
   @override
-  String get liveStatusInControl => 'In control';
+  String get liveStatusInControl => 'Aux commandes';
 
   @override
-  String get liveStatusInteractive => 'Interactive';
+  String get liveStatusInteractive => 'Interactif';
 
   @override
   String get appBrowserRequestMobileSite => 'Demander le site mobile';
@@ -32046,5 +32185,5 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get openLinkInCasama => 'Open in Casama';
+  String get openLinkInCasama => 'Ouvrir dans Casama';
 }

@@ -243,6 +243,8 @@ class _AddKeyFormState extends ConsumerState<AddKeyForm> {
         ),
         TextField(
           controller: _label,
+          keyboardType: TextInputType.text,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.label,
@@ -294,6 +296,8 @@ class _AddKeyFormState extends ConsumerState<AddKeyForm> {
             textInputAction: TextInputAction.done,
             onSubmitted: _busy ? null : (_) => _add(),
             keyboardType: TextInputType.url,
+            autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: l10n.baseUrl,
               hintText: 'http://localhost:11434/v1',

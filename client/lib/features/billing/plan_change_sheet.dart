@@ -615,6 +615,7 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
                       textCapitalization: TextCapitalization.characters,
                       autocorrect: false,
                       enableSuggestions: false,
+                      textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         labelText: l10n.planChangeCodeLabel,
                         hintText: l10n.planChangeCodeHint,

@@ -3910,6 +3910,7 @@ class _RenameTopicSheetState extends State<_RenameTopicSheet> {
           autofocus: true,
           maxLength: 200,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.routineName, hintText: l10n.untitledChat),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),
@@ -3954,7 +3955,17 @@ class _EditSheetState extends State<_EditSheet> {
       submitLabel: l10n.send,
       submitKey: const Key('sendEdit'),
       onSubmit: _canSend ? () => Navigator.pop(context, _text.text) : null,
-      children: [TextField(key: const Key('editField'), controller: _text, autofocus: true, minLines: 2, maxLines: 10)],
+      children: [
+        TextField(
+          key: const Key('editField'),
+          controller: _text,
+          autofocus: true,
+          minLines: 2,
+          maxLines: 10,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+        ),
+      ],
     );
   }
 }

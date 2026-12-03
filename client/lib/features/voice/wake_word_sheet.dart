@@ -129,6 +129,8 @@ class _WakeWordSheetState extends ConsumerState<WakeWordSheet> {
         TextField(
           key: const Key('wakePhrase'),
           controller: _phrase,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
           onChanged: (_) => setState(() => _heard = false),
           decoration: InputDecoration(labelText: l10n.wakeWordPhrase, helperText: l10n.wakeWordPhraseHelp),
         ),

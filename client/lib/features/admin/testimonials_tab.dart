@@ -482,6 +482,9 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
           minLines: 2,
           maxLines: 5,
           maxLength: 280,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.adminTestimonialQuote,
             helperText: l10n.adminTestimonialQuoteHelp,
@@ -492,11 +495,16 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
           key: const Key('adminTestimonialName'),
           controller: _name,
           maxLength: 60,
+          keyboardType: TextInputType.name,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminTestimonialName),
         ),
         TextField(
           controller: _role,
           maxLength: 80,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminTestimonialRole),
         ),
         DropdownButtonFormField<TestimonialSource>(
@@ -514,6 +522,9 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
         TextField(
           controller: _url,
           keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminTestimonialSourceUrl,
           ),
@@ -523,6 +534,9 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
           controller: _consent,
           minLines: 2,
           maxLines: 6,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.adminTestimonialConsent,
             helperText: l10n.adminTestimonialConsentHelp,
@@ -532,6 +546,9 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
         TextField(
           controller: _email,
           keyboardType: TextInputType.emailAddress,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminTestimonialAccount,
             helperText: l10n.adminTestimonialAccountHelp,
@@ -554,6 +571,8 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
         TextField(
           controller: _incentive,
           maxLength: 80,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminTestimonialIncentive,
             helperText: l10n.adminTestimonialIncentiveHelp,
@@ -595,6 +614,9 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
           controller: _notes,
           minLines: 1,
           maxLines: 4,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(labelText: l10n.adminTestimonialNotes),
         ),
       ],

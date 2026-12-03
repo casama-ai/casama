@@ -209,6 +209,7 @@ class _PublishSiteSheetState extends ConsumerState<PublishSiteSheet> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.done,
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9-]')),
             TextInputFormatter.withFunction(

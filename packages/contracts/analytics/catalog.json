@@ -6024,6 +6024,73 @@
         }
       },
       "funnels": []
+    },
+    {
+      "name": "other_devices_card_shown",
+      "by": ["extension"],
+      "description": "The post-first-value other-devices banner was shown in the browser extension (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["panel_banner"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "other_devices_opened",
+      "by": ["client", "extension"],
+      "description": "The person opened the Get Casama on other devices sheet or dialog (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["settings", "more_tab", "panel_banner"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "other_devices_link_clicked",
+      "by": ["client", "extension"],
+      "description": "The person tapped a platform link inside Get Casama on other devices (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "properties": {
+        "target_platform": {
+          "type": "string",
+          "values": [
+            "ios",
+            "macos",
+            "watchos",
+            "android",
+            "wear_os",
+            "windows",
+            "linux",
+            "chrome",
+            "edge",
+            "firefox",
+            "opera",
+            "safari",
+            "web",
+            "download_page"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "values": ["settings", "more_tab", "panel_banner"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "other_devices_dismissed",
+      "by": ["extension"],
+      "description": "The person dismissed the post-first-value other-devices banner (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["panel_banner"]
+        }
+      },
+      "funnels": []
     }
   ]
 }

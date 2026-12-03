@@ -63,12 +63,16 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                 controller: idCtrl,
                 autofocus: true,
                 autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(labelText: 'Model ID'),
               ),
               const SizedBox(height: AppSpace.sm),
               TextField(
                 key: const Key('catalogFeaturedName'),
                 controller: nameCtrl,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.done,
                 decoration: const InputDecoration(labelText: 'Display name (optional)'),
               ),
               if (err != null) ...[
@@ -286,6 +290,8 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                   key: const Key('catalogRuleMatch'),
                   controller: matchCtrl,
                   autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.adminCatalogRuleIdOrPattern),
                 ),
                 SwitchListTile.adaptive(
@@ -302,6 +308,7 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                         key: const Key('catalogRuleInputPrice'),
                         controller: inCtrl,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
                           labelText: l10n.adminCatalogInputPrice,
                           prefixText: '\$ ',
@@ -314,6 +321,7 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                         key: const Key('catalogRuleOutputPrice'),
                         controller: outCtrl,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
                           labelText: l10n.adminCatalogOutputPrice,
                           prefixText: '\$ ',
@@ -481,6 +489,7 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                           enabled: widget.enabled,
                           autocorrect: false,
                           enableSuggestions: false,
+                          textInputAction: TextInputAction.next,
                           style: adminMonoStyle(context),
                           decoration: InputDecoration(
                             labelText: label,
@@ -508,6 +517,8 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                     controller: _newProvider,
                     enabled: widget.enabled,
                     autocorrect: false,
+                    enableSuggestions: false,
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       hintText: l10n.adminCatalogProviderIdHint,
                       errorText: _providerError,
@@ -669,6 +680,8 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                     controller: _newImgId,
                     enabled: widget.enabled,
                     autocorrect: false,
+                    enableSuggestions: false,
+                    textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       hintText: 'model/id',
                       isDense: true,
@@ -685,6 +698,7 @@ class _ModelCatalogFormState extends State<ModelCatalogForm> {
                     controller: _newImgPrice,
                     enabled: widget.enabled,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       prefixText: '\$ ',
                       hintText: '0.04',

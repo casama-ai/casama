@@ -119,6 +119,8 @@ class _CardsSettingsScreenState extends ConsumerState<CardsSettingsScreen> {
               TextField(
                 key: const Key('cardsHomeSearch'),
                 controller: _search,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.search,
                 onChanged: _onSearch,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(LucideIcons.search, size: 18),

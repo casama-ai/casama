@@ -215,6 +215,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 controller: _search,
                 autofocus: true,
                 autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(LucideIcons.search),
                   hintText: l10n.searchModels,

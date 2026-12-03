@@ -26,7 +26,7 @@ Verbinde Gmail, Google Kalender, Notion, Slack, Drive und viele mehr. Logins aus
 Open Source und unter deiner Kontrolle
 Casama ist Open Source: Die Apps, SDKs, CLI und die Sicherheitsregeln, die festlegen, was ein Bot tun darf, sind öffentlich – so siehst du genau, wann ein Bot dich vorher fragen muss. Bots laufen auf Casama Cloud, wo die KI-Modelle für dich ausgewählt werden und keine eigenen Schlüssel nötig sind, oder du verbindest deine eigenen Anbieter-Schlüssel.
 
-Dieselben Chats auf deinem Smartphone, deinem Mac und im Web. Casama Cloud bietet ein Kostenlos-Abo.
+Dieselben Chats auf Windows, Mac, Linux, Android, iPhone, Edge, Chrome, Firefox und im Web. Casama Cloud bietet ein Kostenlos-Abo.
 
 Nutzungsbedingungen: https://casama.ai/terms
 Datenschutzerklärung: https://casama.ai/privacy

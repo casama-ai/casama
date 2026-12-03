@@ -628,6 +628,10 @@ class _CloudModelsSetupScreenState
               child: TextField(
                 key: const Key('shCloudGiftCode'),
                 controller: _gift,
+                textCapitalization: TextCapitalization.characters,
+                textInputAction: TextInputAction.done,
+                autocorrect: false,
+                enableSuggestions: false,
                 decoration: InputDecoration(
                   labelText: l10n.shCloudGiftCodeLabel,
                   hintText: l10n.shCloudGiftCode,

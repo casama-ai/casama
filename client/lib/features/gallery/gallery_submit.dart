@@ -271,6 +271,8 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
           key: const Key('gallerySubmitName'),
           controller: _name,
           maxLength: 60,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.gallerySubmitName,
             errorText: _nameError,
@@ -279,6 +281,9 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
         TextField(
           key: const Key('gallerySubmitTags'),
           controller: _tags,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.gallerySubmitTags,
             helperText: l10n.gallerySubmitTagsHelp,

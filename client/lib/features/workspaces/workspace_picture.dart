@@ -733,6 +733,7 @@ class _WorkspaceDrawSheetState extends ConsumerState<_WorkspaceDrawSheet> {
                   maxLength: 400,
                   minLines: 1,
                   maxLines: 3,
+                  textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _make(),
                   decoration: InputDecoration(

@@ -48,6 +48,8 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
       initial: p.name,
       submitLabel: l10n.save,
       icon: LucideIcons.keyRound,
+      keyboardType: TextInputType.text,
+      textCapitalization: TextCapitalization.words,
     );
     if (name == null || name.trim().isEmpty || !mounted) return;
     await runGuarded(context, () => ref.read(backendProvider).renamePasskey(p.id, name.trim()));

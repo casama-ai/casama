@@ -275,6 +275,8 @@ class _RecordFormState extends ConsumerState<_RecordForm> {
         TextField(
           key: const Key('dnsRecordHost'),
           controller: _host,
+          keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.next,
           autocorrect: false,
           enableSuggestions: false,
           decoration: InputDecoration(
@@ -286,6 +288,8 @@ class _RecordFormState extends ConsumerState<_RecordForm> {
         TextField(
           key: const Key('dnsRecordAnswer'),
           controller: _answer,
+          keyboardType: _type == 'TXT' ? TextInputType.multiline : TextInputType.text,
+          textInputAction: _type == 'TXT' ? TextInputAction.newline : TextInputAction.next,
           autocorrect: false,
           enableSuggestions: false,
           minLines: 1,
@@ -299,6 +303,7 @@ class _RecordFormState extends ConsumerState<_RecordForm> {
                 key: const Key('dnsRecordTtl'),
                 controller: _ttl,
                 keyboardType: TextInputType.number,
+                textInputAction: _hasPriority ? TextInputAction.next : TextInputAction.done,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: InputDecoration(labelText: l10n.dnsRecordTtl),
               ),
@@ -310,6 +315,7 @@ class _RecordFormState extends ConsumerState<_RecordForm> {
                   key: const Key('dnsRecordPriority'),
                   controller: _priority,
                   keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: InputDecoration(
                     labelText: l10n.dnsRecordPriority,

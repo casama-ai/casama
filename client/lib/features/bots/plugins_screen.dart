@@ -350,6 +350,9 @@ class _AddPluginState extends ConsumerState<_AddPlugin> {
         TextField(
           key: const Key('pluginUrl'),
           controller: _url,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             if (ready && !_busy) _submit();
@@ -371,6 +374,8 @@ class _AddPluginState extends ConsumerState<_AddPlugin> {
             Revealable(builder: (context, hidden, toggle) => TextField(
               key: Key('pluginSecret-${s.name}'),
               controller: _secrets[s.name],
+              autocorrect: false,
+              enableSuggestions: false,
               textInputAction: s == p.secrets.last ? TextInputAction.done : TextInputAction.next,
               onSubmitted: s == p.secrets.last
                   ? (_) {
@@ -486,6 +491,8 @@ class _EditPluginSettingsState extends ConsumerState<_EditPluginSettings> {
           TextField(
             key: Key('pluginSettingField-${s.name}'),
             controller: _fields[s.name],
+            autocorrect: false,
+            enableSuggestions: false,
             textInputAction: s == settings.last ? TextInputAction.done : TextInputAction.next,
             decoration: InputDecoration(
               labelText: s.label.isEmpty ? s.name : s.label,
@@ -565,6 +572,8 @@ class _UpdatePluginState extends ConsumerState<_UpdatePlugin> {
           Revealable(builder: (context, hidden, toggle) => TextField(
             key: Key('pluginSecret-${e.key}'),
             controller: e.value,
+            autocorrect: false,
+            enableSuggestions: false,
             textInputAction: e.key == _secrets.keys.last ? TextInputAction.done : TextInputAction.next,
             onSubmitted: e.key == _secrets.keys.last ? (_) => submit?.call() : null,
             obscureText: hidden,

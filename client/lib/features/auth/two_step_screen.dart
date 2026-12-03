@@ -102,6 +102,8 @@ class _TwoStepSettingsScreenState extends ConsumerState<TwoStepSettingsScreen> {
       initial: f.name.split(' · ').first,
       submitLabel: l10n.save,
       icon: LucideIcons.smartphone,
+      keyboardType: TextInputType.text,
+      textCapitalization: TextCapitalization.words,
     );
     if (name == null || name.trim().isEmpty || !mounted) return;
     await runGuarded(

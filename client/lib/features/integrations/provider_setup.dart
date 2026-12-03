@@ -302,6 +302,7 @@ class _ProviderAppPickerState extends ConsumerState<_ProviderAppPicker> {
           TextField(
             key: const Key('providerAppSearch'),
             controller: _search,
+            textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               hintText: l10n.searchProviderApps(label),
               prefixIcon: const Icon(LucideIcons.search, size: 20),

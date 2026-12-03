@@ -631,6 +631,7 @@ class _SubtitleViewState extends State<SubtitleView> {
                 child: SizedBox(
                   height: 36,
                   child: TextField(
+                    textInputAction: TextInputAction.search,
                     style: context.textTheme.bodySmall,
                     decoration: InputDecoration(
                       isDense: true,
@@ -811,6 +812,8 @@ class _FontSpecimenViewState extends State<FontSpecimenView> {
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
         TextField(
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: context.l10n.previewTypeSampleText,
             border: const OutlineInputBorder(),

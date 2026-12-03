@@ -295,6 +295,9 @@ class _MoveServerScreenState extends State<MoveServerScreen> {
           controller: _address,
           autofocus: true,
           keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.wsMoveServerAddress,
             hintText: 'https://casama.example.com',
@@ -305,6 +308,9 @@ class _MoveServerScreenState extends State<MoveServerScreen> {
         TextField(
           key: const Key('moveServerCode'),
           controller: _code,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.wsMoveServerCode),
           onChanged: (_) => setState(() {}),
           onSubmitted: (_) => _check(),

@@ -205,6 +205,7 @@ class _NamePageState extends ConsumerState<_NamePage> {
                             controller: _name,
                             maxLength: 60,
                             textAlign: TextAlign.center,
+                            keyboardType: TextInputType.name,
                             textCapitalization: TextCapitalization.words,
                             textInputAction: TextInputAction.done,
                             autofillHints: const [AutofillHints.givenName],

@@ -897,6 +897,8 @@ class _PublishIdeaDialogState extends State<_PublishIdeaDialog> {
                 key: const Key('feedbackPublishTitle'),
                 controller: _title,
                 maxLength: 100,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(labelText: l10n.adminFeedbackPublishTitleLabel),
               ),
               TextField(
@@ -904,6 +906,9 @@ class _PublishIdeaDialogState extends State<_PublishIdeaDialog> {
                 controller: _text,
                 minLines: 3,
                 maxLines: 8,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.newline,
                 decoration: InputDecoration(labelText: l10n.adminFeedbackPublishTextLabel, alignLabelWithHint: true),
               ),
             ],

@@ -488,6 +488,7 @@ class _PlanEditorState extends State<_PlanEditor> {
         TextField(
           key: const Key('planName'),
           controller: _name,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminPlanName,
@@ -562,6 +563,9 @@ class _PlanEditorState extends State<_PlanEditor> {
               child: TextField(
                 key: const Key('planNewLimitKey'),
                 controller: _newKey,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _addLimit(),
                 decoration: InputDecoration(
                   labelText: l10n.adminLimitKey,
@@ -600,18 +604,25 @@ List<Widget> _productFields(
     TextField(
       key: Key('${prefix}AppStoreId'),
       controller: appStore,
+      autocorrect: false,
+      enableSuggestions: false,
       textInputAction: TextInputAction.next,
       decoration: InputDecoration(labelText: l10n.adminAppStoreId),
     ),
     TextField(
       key: Key('${prefix}GooglePlayId'),
       controller: googlePlay,
+      autocorrect: false,
+      enableSuggestions: false,
       textInputAction: TextInputAction.next,
       decoration: InputDecoration(labelText: l10n.adminGooglePlayId),
     ),
     TextField(
       key: Key('${prefix}DodoId'),
       controller: dodo,
+      autocorrect: false,
+      enableSuggestions: false,
+      textInputAction: TextInputAction.done,
       decoration: InputDecoration(labelText: l10n.adminDodoId),
     ),
   ];
@@ -710,6 +721,7 @@ class _PackEditorState extends State<_PackEditor> {
         TextField(
           key: const Key('packName'),
           controller: _name,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminPlanName,

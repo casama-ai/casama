@@ -26,7 +26,7 @@ Casama 為你帶來真正會動手做事的 AI 隊友，而不只是陪你聊天
 開源透明，完全由你掌握
 Casama 採開源架構：應用程式、SDK、CLI 與規範機器人權限的安全規則全部公開，讓你清楚看見機器人在哪些情況下必須先徵詢你的同意。機器人可執行於 Casama Cloud，由我們為你挑好 AI 模型、免自備金鑰；你也能隨時接上自己的模型供應商金鑰。
 
-在手機、Mac 與網頁版都能接續相同的聊天紀錄。Casama Cloud 提供免費版。
+在 Windows、Mac、Linux、Android、iPhone、Edge、Chrome、Firefox 與網頁版都能接續相同的聊天紀錄。Casama Cloud 提供免費版。
 
 使用條款：https://casama.ai/terms
 隱私權政策：https://casama.ai/privacy

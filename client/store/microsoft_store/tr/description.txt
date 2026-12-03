@@ -26,7 +26,7 @@ Gmail, Google Takvim, Notion, Slack, Drive ve daha fazlasını bağlayın. Parol
 Açık kaynaklı ve sizin
 Casama açık kaynaklıdır: uygulamalar, SDK'lar, CLI ve bir botun neler yapabileceğini belirleyen güvenlik kuralları herkesin incelemesine açıktır; böylece bir botun tam olarak ne zaman sizden onay istemesi gerektiğini görebilirsiniz. Botlar, yapay zeka modellerinin sizin için seçildiği ve anahtar gerektirmeyen Casama Cloud'da çalışır; dilerseniz kendi sağlayıcı anahtarlarınızı da bağlayabilirsiniz.
 
-Aynı sohbetler telefonunuzda, Mac'inizde ve web'de de elinizin altında. Casama Cloud'da Ücretsiz plan bulunur.
+Aynı sohbetler Windows, Mac, Linux, Android, iPhone, Edge, Chrome, Firefox ve web'de de elinizin altında. Casama Cloud'da Ücretsiz plan bulunur.
 
 Kullanım Koşulları: https://casama.ai/terms
 Gizlilik Politikası: https://casama.ai/privacy

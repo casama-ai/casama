@@ -213,9 +213,11 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               TextField(
                 key: const Key('aboutName'),
                 controller: _name,
+                keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 maxLength: 60,
                 textCapitalization: TextCapitalization.words,
+                autofillHints: const [AutofillHints.name],
                 decoration: InputDecoration(labelText: l10n.whatToCallYou, counterText: ''),
                 onChanged: (_) => setState(() {}),
               ),
@@ -230,6 +232,9 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               TextField(
                 key: const Key('aboutStyle'),
                 controller: _style,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.newline,
                 maxLength: 600,
                 minLines: 2,
                 maxLines: 5,
@@ -243,6 +248,9 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               TextField(
                 key: const Key('aboutMe'),
                 controller: _about,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.newline,
                 maxLength: 1500,
                 minLines: 3,
                 maxLines: 10,
@@ -511,7 +519,20 @@ class _FactFormState extends State<_FactForm> {
       submitLabel: l10n.save,
       submitKey: const Key('factSave'),
       onSubmit: _text.text.trim().isEmpty ? null : () => Navigator.pop(context, _text.text.trim()),
-      children: [TextField(key: const Key('factText'), controller: _text, autofocus: true, maxLength: 500, minLines: 2, maxLines: 6, onChanged: (_) => setState(() {}))],
+      children: [
+        TextField(
+          key: const Key('factText'),
+          controller: _text,
+          autofocus: true,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
+          maxLength: 500,
+          minLines: 2,
+          maxLines: 6,
+          onChanged: (_) => setState(() {}),
+        ),
+      ],
     );
   }
 }

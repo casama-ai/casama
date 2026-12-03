@@ -692,6 +692,7 @@ class _WatchDialogState extends State<_WatchDialog> {
             key: const Key('faresWatchTarget'),
             controller: _target,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               labelText: l.cardFaresWatchTarget,
               helperText: l.cardFaresWatchAnyDrop,

@@ -330,6 +330,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
                     child: SizedBox(
                       height: 36,
                       child: TextField(
+                        textInputAction: TextInputAction.search,
                         style: context.textTheme.bodySmall,
                         decoration: InputDecoration(
                           isDense: true,

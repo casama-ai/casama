@@ -254,6 +254,7 @@ class _CardsDemoScreenState extends ConsumerState<CardsDemoScreen> {
               children: [
                 TextField(
                   controller: _searchCtrl,
+                  textInputAction: TextInputAction.search,
                   onChanged: (v) => setState(() => _query = v.trim()),
                   decoration: InputDecoration(
                     hintText:

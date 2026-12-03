@@ -29,7 +29,7 @@ Connectez Gmail, Google Agenda, Notion, Slack, Drive et bien d'autres. Les ident
 Open source, et à vous
 Casama est open source : les apps, SDK, CLI et les règles de sécurité qui décident ce qu'un bot peut faire sont publics, afin que vous sachiez exactement quand il doit vous demander d'abord. Les bots tournent sur Casama Cloud, où les modèles d'IA sont choisis pour vous sans aucune clé, ou avec vos propres clés de fournisseur.
 
-Les mêmes discussions sur votre Mac et sur le web.
+Les mêmes discussions sur iPhone, iPad, Mac, Apple Watch, Safari et le web.
 
 Casama Cloud propose un forfait Gratuit. Les forfaits payants sont des abonnements à renouvellement automatique : le paiement est débité sur votre compte Apple et le forfait est renouvelé sauf résiliation au moins 24 heures avant la fin de la période. Gérez ou résiliez dans les réglages de votre compte App Store.
 

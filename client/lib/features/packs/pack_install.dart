@@ -366,7 +366,9 @@ class _PackInstallWizardState extends ConsumerState<PackInstallWizard> {
           key: Key('packSecret-${s.name}'),
           controller: _secrets[s.name],
           obscureText: hidden,
-          textInputAction: TextInputAction.next,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: s == _p.secrets.last && _p.settings.isEmpty ? TextInputAction.done : TextInputAction.next,
           decoration: InputDecoration(
             labelText: s.name,
             helperText: s.description.isEmpty ? null : s.description,
@@ -379,7 +381,9 @@ class _PackInstallWizardState extends ConsumerState<PackInstallWizard> {
       TextField(
         key: Key('packSetting-${s.name}'),
         controller: _settings[s.name],
-        textInputAction: TextInputAction.next,
+        autocorrect: false,
+        enableSuggestions: false,
+        textInputAction: s == _p.settings.last ? TextInputAction.done : TextInputAction.next,
         decoration: InputDecoration(
           labelText: s.label.isEmpty ? s.name : s.label,
           helperText: s.description.isEmpty ? null : s.description,
@@ -440,10 +444,14 @@ class _PackInstallWizardState extends ConsumerState<PackInstallWizard> {
           ),
         );
       default:
+        final isTimezone = input.type == api.GalleryInputTypeEnum.timezone;
         return TextField(
           key: key,
           controller: _inputControllers[input.key],
           decoration: decoration,
+          textCapitalization: isTimezone ? TextCapitalization.none : TextCapitalization.sentences,
+          autocorrect: !isTimezone,
+          enableSuggestions: !isTimezone,
           textInputAction: TextInputAction.next,
         );
     }

@@ -1325,6 +1325,7 @@ class _CallTranscriptSheetState extends State<CallTranscriptSheet> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: TextField(
             key: const Key('callTranscriptSearch'),
+            textInputAction: TextInputAction.search,
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
               isDense: true,

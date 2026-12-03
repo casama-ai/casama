@@ -29,7 +29,7 @@ Casama is open source: the apps, SDKs, CLI and the safety rules that decide what
 On your Wear OS watch
 Casama has a Wear OS app. Ask a bot by voice, answer approvals and follow work in progress from your wrist. Add Casama tiles to your watch: Needs you (approve or deny requests), Ask (one tap to talk to a bot), Up next (your next routine, with Run now) and a tile for any one bot. Add Casama complications to your watch face: how many requests need you, your credits used, and a mic button that opens Ask.
 
-The same chats on your phone, your computer, your watch and the web.
+The same chats on Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox and the web.
 
 Casama Cloud has a Free plan. Paid plans are auto-renewing subscriptions that renew unless cancelled at least 24 hours before the end of the period. Manage or cancel them in Google Play, under Payments & subscriptions.
 

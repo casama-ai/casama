@@ -114,6 +114,7 @@ class _ColorsPanelState extends ConsumerState<ColorsPanel> {
         TextField(
           key: const Key('themeSearch'),
           controller: _search,
+          textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: l10n.searchThemes,
             prefixIcon: const Icon(LucideIcons.search, size: 20),

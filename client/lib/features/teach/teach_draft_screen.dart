@@ -155,6 +155,8 @@ class _TeachDraftScreenState extends ConsumerState<TeachDraftScreen> {
           TextField(
             key: const Key('teachName'),
             controller: _name,
+            autocorrect: false,
+            enableSuggestions: false,
             textInputAction: TextInputAction.next,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(labelText: l10n.skillName),
@@ -163,6 +165,7 @@ class _TeachDraftScreenState extends ConsumerState<TeachDraftScreen> {
           TextField(
             key: const Key('teachDescription'),
             controller: _description,
+            textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.next,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(labelText: l10n.skillDescription),
@@ -171,6 +174,9 @@ class _TeachDraftScreenState extends ConsumerState<TeachDraftScreen> {
           TextField(
             key: const Key('teachBody'),
             controller: _body,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.newline,
             onChanged: (_) => setState(() {}),
             minLines: 8,
             maxLines: 30,

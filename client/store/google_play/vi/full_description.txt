@@ -29,7 +29,7 @@ Casama là mã nguồn mở: các ứng dụng, SDK, CLI và những quy tắc a
 Trên đồng hồ Wear OS
 Casama có ứng dụng dành cho Wear OS. Hỏi bot bằng giọng nói, phản hồi các yêu cầu phê duyệt và theo dõi tiến độ công việc ngay từ cổ tay. Thêm các thẻ Casama vào đồng hồ: Cần bạn (phê duyệt hoặc từ chối yêu cầu), Hỏi (một chạm để nói chuyện với bot), Tiếp theo (quy trình sắp tới cùng nút Chạy ngay) và thẻ riêng cho từng bot. Thêm các tiện ích nhỏ vào mặt đồng hồ: số yêu cầu đang cần bạn, số tín dụng đã dùng và nút mic mở nhanh mục Hỏi.
 
-Đồng bộ các cuộc trò chuyện trên điện thoại, máy tính, đồng hồ và trình duyệt web.
+Đồng bộ các cuộc trò chuyện trên Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox và trình duyệt web.
 
 Casama Cloud có gói Miễn phí. Các gói trả phí là gói đăng ký tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc chu kỳ. Quản lý hoặc hủy gói trên Google Play, trong mục Thanh toán và gói thuê bao.
 

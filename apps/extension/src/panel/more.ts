@@ -16,6 +16,7 @@ import {
 import { h } from "../lib/dom.ts";
 import { LiveView, popOutLiveView } from "../lib/live-view.ts";
 import { emptyState } from "../lib/look.ts";
+import { openOtherDevicesDialog } from "../lib/other-devices.ts";
 import { activeTab } from "../lib/page.ts";
 import { flag, remoteConfig } from "../lib/remote-config.ts";
 import { getSettings } from "../lib/settings.ts";
@@ -164,7 +165,7 @@ export class MoreView {
       h("div", { className: "section-title" }, "This browser"),
       h(
         "div",
-        { className: "row", style: "margin-top:0" },
+        { className: "row wrap", style: "margin-top:0" },
         h(
           "button",
           { "data-testid": "open-settings", onClick: () => void openSettings() },
@@ -176,6 +177,14 @@ export class MoreView {
             { "data-testid": "open-shortcuts", onClick: () => void openShortcuts() },
             "Keyboard shortcuts",
           ),
+        h(
+          "button",
+          {
+            "data-testid": "more-other-devices",
+            onClick: () => openOtherDevicesDialog(this.here.account, "more_tab"),
+          },
+          "Get Casama on other devices",
+        ),
       ),
     );
     await Promise.all([

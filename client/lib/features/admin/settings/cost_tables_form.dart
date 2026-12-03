@@ -262,6 +262,7 @@ class _CostTablesFormState extends State<CostTablesForm> {
                     controller: _ctrl('$section.$key', ''),
                     enabled: widget.enabled,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       labelText: label,
                       prefixText: '\$ ',
@@ -357,6 +358,7 @@ class _CostTablesFormState extends State<CostTablesForm> {
                               controller: _ctrl('computers.$id.cpu_hour', ''),
                               enabled: widget.enabled,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              textInputAction: TextInputAction.next,
                               decoration: InputDecoration(
                                 labelText: l10n.adminCostCpuHour,
                                 prefixText: '\$ ',
@@ -378,6 +380,7 @@ class _CostTablesFormState extends State<CostTablesForm> {
                               controller: _ctrl('computers.$id.gb_hour', ''),
                               enabled: widget.enabled,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              textInputAction: TextInputAction.next,
                               decoration: InputDecoration(
                                 labelText: l10n.adminCostGbHour,
                                 prefixText: '\$ ',
@@ -407,6 +410,8 @@ class _CostTablesFormState extends State<CostTablesForm> {
                       controller: _newProvider,
                       enabled: widget.enabled,
                       autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         hintText: l10n.adminCatalogProviderIdHint,
                         errorText: _newProviderError,

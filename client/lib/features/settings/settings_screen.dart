@@ -15,7 +15,7 @@ import '../../core/app_language.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../core/distribution.dart' show isSnapBuild;
+import '../../core/distribution.dart' show isSnapBuild, kDistribution;
 import '../desktop/full_app_row.dart';
 import '../../core/mac_bridge.dart';
 import '../island/island_settings.dart';
@@ -42,6 +42,7 @@ import '../../ui/app_card.dart';
 import '../../ui/shell_header.dart';
 import '../admin/admin_screen.dart';
 import '../link/link_screen.dart';
+import '../devices/other_devices_sheet.dart';
 import '../link/pair_device_sheet.dart';
 import '../notifications/email_tips.dart';
 import '../notifications/gallery_digest.dart';
@@ -569,6 +570,20 @@ List<Widget> _buildSecurityRows(
           onTurnOnLink: ref.read(remoteAccessAvailableProvider).value == true ? () => open('/settings/link') : null,
         ),
       ),
+    // Store-compliant cross-platform discovery (CROSS-PLATFORM-DISCOVERY-PLAN).
+    GroupedTile(
+      key: const Key('settingsOtherDevices'),
+      icon: LucideIcons.monitorSmartphone,
+      title: l10n.otherDevicesTitle,
+      subtitle: isAppleStoreBuild(
+            platform: defaultTargetPlatform,
+            isWeb: kIsWeb,
+            distribution: kDistribution,
+          )
+          ? l10n.otherDevicesRowApple
+          : l10n.otherDevicesRowAll,
+      onTap: () => showOtherDevices(context),
+    ),
     // Passkeys (D-183): when the server has them and this device can make them.
     if (ref.watch(authMethodsProvider).value?.passkeys == true)
       GroupedTile(
@@ -1046,6 +1061,7 @@ Map<String, String> _settingsSearchWords(AppLocalizations l10n, {String? orgName
   l10n.account: l10n.settingsWordsAccount,
   l10n.twoStepSignIn: l10n.settingsWordsTwoStepSignIn,
   l10n.pairDevice: l10n.settingsWordsPairDevice,
+  l10n.otherDevicesTitle: l10n.settingsWordsOtherDevices,
   l10n.passkeys: l10n.settingsWordsPasskeys,
   l10n.widgetsTitle: l10n.settingsWordsWidgetsTitle,
   l10n.cardsSettingsTitle: l10n.settingsWordsCardsSettingsTitle,
@@ -1184,6 +1200,10 @@ class _VoiceSettingsDialogState extends ConsumerState<VoiceSettingsDialog> {
         ),
         TextField(
           controller: _voice,
+          keyboardType: TextInputType.text,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.voiceId, helperText: l10n.voiceIdHelp, prefixIcon: const Icon(LucideIcons.audioLines, size: 20)),
         ),
       ],

@@ -29,7 +29,7 @@ Casama est open source : les apps, SDK, CLI et les règles de sécurité qui d�
 Sur votre montre Wear OS
 Casama propose une app Wear OS. Parlez à un bot à la voix, répondez aux approbations et suivez le travail en cours au poignet. Ajoutez des cartes Casama : Vous attend (approuver ou refuser), Demander (parler en un appui), À venir (prochaine routine, avec Exécuter) et une carte par bot. Ajoutez des complications au cadran : demandes en attente, crédits utilisés et bouton micro pour ouvrir Demander.
 
-Les mêmes discussions sur votre téléphone, votre ordinateur, votre montre et le web.
+Les mêmes discussions sur Android, Wear OS, Mac, Windows, Linux, Chrome, Edge, Firefox et le web.
 
 Casama Cloud propose un forfait Gratuit. Les forfaits payants se renouvellent automatiquement sauf résiliation au moins 24 heures avant la fin de la période. Gérez ou résiliez dans Google Play, sous Paiements et abonnements.
 

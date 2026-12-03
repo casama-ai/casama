@@ -854,7 +854,9 @@ class _SectionPickerState extends ConsumerState<_SectionPicker> {
               child: TextField(
                 key: const Key('adminSectionSearch'),
                 autofocus: true,
-                textInputAction: TextInputAction.go,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: context.l10n.adminGoToSection,
                   prefixIcon: const Icon(LucideIcons.search, size: 18),

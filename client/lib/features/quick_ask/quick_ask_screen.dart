@@ -244,6 +244,7 @@ class _QuickAskScreenState extends ConsumerState<QuickAskScreen> {
           autofocus: true,
           minLines: 5,
           maxLines: 12,
+          keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(hintText: bots.length == 1 ? l10n.quickAskHintBot(bots.single.name) : l10n.quickAskHint, alignLabelWithHint: true),
           onChanged: (_) => setState(() {}),

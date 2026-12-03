@@ -370,6 +370,8 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
       children: [
         TextField(
           controller: _name,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.skillName,
@@ -380,6 +382,7 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
         ),
         TextField(
           controller: _description,
+          textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.skillDescription,
@@ -390,6 +393,9 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
         ),
         TextField(
           controller: _body,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           style: AppText.mono.copyWith(fontSize: 14),
           decoration: InputDecoration(
             labelText: l10n.skillBody,

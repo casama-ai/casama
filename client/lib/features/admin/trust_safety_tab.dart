@@ -131,21 +131,25 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
           TextField(
             controller: customDomainCap,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
             decoration: const InputDecoration(labelText: 'Custom domain free cap'),
           ),
           TextField(
             controller: deviceCap,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
             decoration: const InputDecoration(labelText: 'Device free cap'),
           ),
           TextField(
             controller: ipCap,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
             decoration: const InputDecoration(labelText: 'IP 24h free cap'),
           ),
           TextField(
             controller: subnetCap,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
             decoration: const InputDecoration(labelText: 'Subnet 24h free cap'),
           ),
         ],
@@ -201,15 +205,21 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
             TextField(
               key: const Key('abuseOverrideValue'),
               controller: target,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'Target (domain, email, IP, or device)'),
             ),
             TextField(
               controller: cap,
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'Cap (optional)'),
             ),
             TextField(
               controller: note,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
               decoration: const InputDecoration(labelText: 'Note (optional)'),
             ),
           ],

@@ -517,6 +517,8 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                   controller: _code,
                   textCapitalization: TextCapitalization.characters,
                   autocorrect: false,
+                  enableSuggestions: false,
+                  textInputAction: TextInputAction.done,
                   decoration: InputDecoration(
                     hintText: partnersOn
                         ? l10n.referralCodeHintAny

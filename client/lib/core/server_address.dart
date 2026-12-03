@@ -189,7 +189,10 @@ class _ServerFormState extends State<_ServerForm> {
         controller: _c,
         autofocus: true,
         autocorrect: false,
+        enableSuggestions: false,
         keyboardType: TextInputType.url,
+        textInputAction: TextInputAction.done,
+        autofillHints: const [AutofillHints.url],
         decoration: InputDecoration(
           labelText: widget.label,
           hintText: 'https://casama.example.com',

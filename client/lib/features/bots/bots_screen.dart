@@ -1269,6 +1269,7 @@ class _CreateBotSheetState extends ConsumerState<CreateBotSheet> {
                       child: TextField(
                         controller: _name,
                         textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
                           labelText: l10n.botName,
                           hintText: l10n.defaultBotName,
@@ -1448,6 +1449,9 @@ class _InstructionsField extends StatelessWidget {
           controller: controller,
           minLines: 3,
           maxLines: 8,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           style: context.textTheme.bodyMedium?.copyWith(height: 1.45),
           decoration: InputDecoration(
             hintText: context.l10n.personaHint,

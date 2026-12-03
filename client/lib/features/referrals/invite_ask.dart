@@ -144,6 +144,7 @@ class _InviteNameSheetState extends State<InviteNameSheet> {
           controller: _name,
           autofocus: true,
           maxLength: 30,
+          keyboardType: TextInputType.name,
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.givenName],

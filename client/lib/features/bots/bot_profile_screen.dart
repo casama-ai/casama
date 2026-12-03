@@ -353,6 +353,8 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
             children: [
               TextField(
                 controller: _name,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.next,
                 decoration: InputDecoration(labelText: l10n.botName),
                 onChanged: (_) => setState(() {}),
               ),
@@ -377,6 +379,9 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
               ),
               TextField(
                 controller: _persona,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.newline,
                 decoration: InputDecoration(
                   labelText: l10n.persona,
                   hintText: l10n.personaHint,
@@ -1231,6 +1236,7 @@ class _FolderTile extends ConsumerWidget {
             title: l10n.newFolder,
             label: l10n.folderName,
             submitLabel: l10n.save,
+            textCapitalization: TextCapitalization.words,
             fieldKey: const Key('folderName'),
           ))?.trim();
           if (name == null || name.isEmpty || !context.mounted) return;

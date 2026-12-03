@@ -4352,7 +4352,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upgradeTitle => 'Nâng cấp gói';
 
   @override
-  String get upgrade => 'Upgrade';
+  String get upgrade => 'Nâng cấp';
 
   @override
   String get notNow => 'Để sau';
@@ -4558,24 +4558,24 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get redeemCodeAppsTitle => 'Get the Casama apps';
+  String get redeemCodeAppsTitle => 'Tải ứng dụng Casama';
 
   @override
   String redeemCodeAppsBody(String plan) {
-    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+    return 'Casama hoạt động tốt nhất trên ứng dụng gốc cho iPhone, Android, Mac, Windows và Linux. Đăng nhập bằng tài khoản này và gói $plan đã sẵn sàng.';
   }
 
   @override
-  String get redeemCodeDownloadApps => 'Download the apps';
+  String get redeemCodeDownloadApps => 'Tải ứng dụng';
 
   @override
-  String get redeemCodeStartWeb => 'Start on the web';
+  String get redeemCodeStartWeb => 'Bắt đầu trên web';
 
   @override
-  String get redeemCodeStartNow => 'Start chatting';
+  String get redeemCodeStartNow => 'Bắt đầu trò chuyện';
 
   @override
-  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+  String get redeemCodeOtherDevices => 'Cài Casama trên thiết bị khác';
 
   @override
   String get redeemCodeOpenBilling => 'Mở Thanh toán';
@@ -5405,6 +5405,7 @@ class AppLocalizationsVi extends AppLocalizations {
       locale: localeName,
       other:
           'Có $n bot trong cuộc trò chuyện này. Mỗi bot giữ trí nhớ và cài đặt riêng.',
+      one: 'Có 1 bot trong cuộc trò chuyện này. Mỗi bot giữ trí nhớ và cài đặt riêng.',
     );
     return '$_temp0';
   }
@@ -9149,19 +9150,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String groupFromMentionTitle(String names) {
-    return 'Start a group chat with $names?';
+    return 'Bắt đầu chat nhóm với $names?';
   }
 
   @override
   String groupFromMentionBody(String bot, String names) {
-    return 'This chat is just with $bot, so $names won\'t read it here. A group chat has you, $bot and $names, and this message goes there.';
+    return 'Cuộc trò chuyện này chỉ có bạn và $bot, nên $names sẽ không đọc được ở đây. Chat nhóm có bạn, $bot và $names, và tin nhắn này sẽ được gửi vào đó.';
   }
 
   @override
-  String get groupFromMentionStart => 'Start group chat';
+  String get groupFromMentionStart => 'Bắt đầu chat nhóm';
 
   @override
-  String get groupFromMentionSendHere => 'Send here';
+  String get groupFromMentionSendHere => 'Gửi ở đây';
 
   @override
   String get groupChats => 'Chat nhóm';
@@ -12746,16 +12747,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ví dụ: trả lời ngắn gọn, không dùng emoji, giải thích như cho người mới';
 
   @override
-  String get replyStylePresetShort => 'Short & direct';
+  String get replyStylePresetShort => 'Ngắn gọn & trực diện';
 
   @override
-  String get replyStylePresetWarm => 'Warm & casual';
+  String get replyStylePresetWarm => 'Ấm áp & tự nhiên';
 
   @override
-  String get replyStylePresetDetailed => 'Detailed';
+  String get replyStylePresetDetailed => 'Chi tiết';
 
   @override
-  String get replyStylePresetPlain => 'No bullet points';
+  String get replyStylePresetPlain => 'Không gạch đầu dòng';
 
   @override
   String get learnAboutMe => 'Học về tôi từ trò chuyện';
@@ -14758,6 +14759,133 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pairDeviceRow => 'Hiện mã để điện thoại quét';
+
+  @override
+  String get otherDevicesTitle => 'Get Casama on other devices';
+
+  @override
+  String get otherDevicesRowApple =>
+      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+
+  @override
+  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+
+  @override
+  String get otherDevicesIntro =>
+      'Your chats, bots, approvals and Library stay in sync across your devices.';
+
+  @override
+  String get otherDevicesScanQr =>
+      'Scan on your phone to open casama.ai/download';
+
+  @override
+  String get otherDevicesAllDownloads => 'All downloads';
+
+  @override
+  String get otherDevicesItemMacTitle => 'Mac';
+
+  @override
+  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+
+  @override
+  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+
+  @override
+  String get otherDevicesItemIosSubtitle =>
+      'Chat, voice calls and approvals on the go';
+
+  @override
+  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+
+  @override
+  String get otherDevicesItemIosAppStoreSubtitle =>
+      'Available on the App Store';
+
+  @override
+  String get otherDevicesItemIosDownloadSubtitle =>
+      'Available via casama.ai/download';
+
+  @override
+  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+
+  @override
+  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+
+  @override
+  String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
+
+  @override
+  String get otherDevicesItemAppleWatchSubtitle =>
+      'Voice asks, approvals and complications on your wrist';
+
+  @override
+  String get otherDevicesItemSafariTitle => 'Safari extension';
+
+  @override
+  String get otherDevicesItemSafariSubtitle =>
+      'Ask about any tab right in Safari';
+
+  @override
+  String get otherDevicesItemWebTitle => 'Web app';
+
+  @override
+  String get otherDevicesItemWebSubtitle =>
+      'Open your workspace at app.casama.ai';
+
+  @override
+  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+
+  @override
+  String get otherDevicesItemWearOsSubtitle =>
+      'Voice, tiles and approvals on your wrist';
+
+  @override
+  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+
+  @override
+  String get otherDevicesItemAndroidSubtitle =>
+      'Phone, tablet and watch on Google Play';
+
+  @override
+  String get otherDevicesItemWindowsTitle => 'Windows';
+
+  @override
+  String get otherDevicesItemWindowsSubtitle =>
+      'Get Casama from the Microsoft Store';
+
+  @override
+  String get otherDevicesItemLinuxTitle => 'Linux';
+
+  @override
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+
+  @override
+  String get otherDevicesItemChromeTitle => 'Chrome extension';
+
+  @override
+  String get otherDevicesItemChromeSubtitle =>
+      'Side panel for Chrome, Brave, Arc and Vivaldi';
+
+  @override
+  String get otherDevicesItemEdgeTitle => 'Edge extension';
+
+  @override
+  String get otherDevicesItemEdgeSubtitle =>
+      'Ask about any tab right from Edge';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxSubtitle =>
+      'Available on Edge Add-ons and Firefox Add-ons';
+
+  @override
+  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+
+  @override
+  String get otherDevicesItemFirefoxSubtitle =>
+      'Sidebar for Firefox on desktop and Android';
 
   @override
   String get pairDeviceHelp =>
@@ -23115,17 +23243,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String cardShowMore(int count) {
-    return 'Show $count more';
+    return 'Xem thêm $count';
   }
 
   @override
-  String get cardShowLess => 'Show less';
+  String get cardShowLess => 'Thu gọn';
 
   @override
-  String get cardViewFullTable => 'View full table';
+  String get cardViewFullTable => 'Xem toàn bộ bảng';
 
   @override
-  String get cardCopyTable => 'Copy table';
+  String get cardCopyTable => 'Sao chép bảng';
 
   @override
   String get cardStandings => 'Bảng xếp hạng';
@@ -28820,6 +28948,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'mã qr quét đăng nhập ghép nối điện thoại thiết bị khác qr code scan sign in pair phone another device';
 
   @override
+  String get settingsWordsOtherDevices =>
+      'download apps devices watch desktop extension web companion';
+
+  @override
   String get settingsWordsPasskeys =>
       'khóa truy cập passkey face id touch id vân tay sinh trắc học fingerprint biometric';
 
@@ -30364,41 +30496,41 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String adminProviderTitle(String name) {
-    return 'Máy tính $name';
+    return '$name computers';
   }
 
   @override
   String adminProviderPlan(String tier, int running) {
-    return 'Gói $tier · $running đang chạy';
+    return '$tier plan · $running running';
   }
 
   @override
   String adminProviderStartsHour(int used, int max) {
-    return 'Lượt khởi động giờ này: $used / $max';
+    return 'Starts this hour: $used of $max';
   }
 
   @override
   String adminProviderStartsDay(int used, int max) {
-    return 'Lượt khởi động hôm nay: $used / $max';
+    return 'Starts today: $used of $max';
   }
 
   @override
   String adminProviderMachines(int used, int max) {
-    return 'Máy: $used / $max';
+    return 'Machines: $used of $max';
   }
 
   @override
   String adminProviderCredit(String credit, String cost) {
-    return 'Tín dụng còn lại: $credit · đã chi $cost kỳ này';
+    return 'Credit left: $credit · spent $cost this period';
   }
 
   @override
   String get adminProviderExtraStarts =>
-      'Lượt khởi động thêm được tính phí, không bị từ chối';
+      'Extra starts are paid for, not refused';
 
   @override
   String adminProviderRefusals(int day, int week) {
-    return 'Lượt khởi động bị từ chối: hôm nay $day, tuần này $week';
+    return 'Refused starts: $day today, $week this week';
   }
 
   @override
@@ -30413,25 +30545,25 @@ class AppLocalizationsVi extends AppLocalizations {
     String slow,
     int count,
   ) {
-    return 'Khởi động trên $provider: thường $typical, chậm $slow ($count)';
+    return '$provider starts: $typical typical, $slow slow ($count)';
   }
 
   @override
   String adminProviderAlarm(String name, int level) {
-    return '$name đạt $level% giới hạn';
+    return '$name at $level% of its limits';
   }
 
   @override
   String adminProviderAlarmFull(String name) {
-    return '$name đang từ chối khởi động máy tính';
+    return '$name is refusing computer starts';
   }
 
   @override
   String get adminProviderNoData =>
-      'Chưa có dữ liệu. Mẫu đầu tiên đến trong 5 phút sau khi một máy tính khởi động ở đó.';
+      'No sample yet. The first comes within 5 minutes of a computer starting there.';
 
   @override
-  String get adminProviderSnoozeTwoHours => 'Tạm tắt 2 giờ';
+  String get adminProviderSnoozeTwoHours => 'Snooze 2 hours';
 
   @override
   String get watchTurnOn => 'Bật';
@@ -30530,16 +30662,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get costTabConsumables => 'Consumables';
+  String get costTabConsumables => 'Chi phí tiêu hao';
 
   @override
-  String get costTabFixed => 'Fixed costs';
+  String get costTabFixed => 'Chi phí cố định';
 
   @override
-  String get costSectionLabel => 'Cost type';
+  String get costSectionLabel => 'Loại chi phí';
 
   @override
-  String get costCurrencyLabel => 'Currency';
+  String get costCurrencyLabel => 'Tiền tệ';
 
   @override
   String get costCurrencyUsd => 'USD';
@@ -30549,96 +30681,96 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String costFxRateNote(String rate, String date) {
-    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+    return 'Quy đổi từ USD theo tỷ giá 1 USD = ₱$rate ($date).';
   }
 
   @override
   String costFxRateFallback(String rate) {
-    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+    return 'Quy đổi từ USD theo tỷ giá 1 USD = ₱$rate (tỷ giá ước tính).';
   }
 
   @override
-  String get costFixedMonthlyTotal => 'Monthly total';
+  String get costFixedMonthlyTotal => 'Tổng hằng tháng';
 
   @override
-  String get costFixedYearlyTotal => 'Yearly total';
+  String get costFixedYearlyTotal => 'Tổng hằng năm';
 
   @override
-  String get costFixedSubscriptions => 'Subscriptions';
+  String get costFixedSubscriptions => 'Gói đăng ký';
 
   @override
-  String get costFixedNextRenewal => 'Next renewal';
+  String get costFixedNextRenewal => 'Gia hạn tiếp theo';
 
   @override
-  String get costFixedSummary => 'Recurring subscriptions and renewals';
+  String get costFixedSummary => 'Gói đăng ký định kỳ và gia hạn';
 
   @override
-  String get costFixedCycleMonthly => 'Monthly';
+  String get costFixedCycleMonthly => 'Hằng tháng';
 
   @override
-  String get costFixedCycleQuarterly => 'Quarterly';
+  String get costFixedCycleQuarterly => 'Hằng quý';
 
   @override
-  String get costFixedCycleYearly => 'Yearly';
+  String get costFixedCycleYearly => 'Hằng năm';
 
   @override
   String costFixedCycleMonths(int months) {
-    return 'Every $months months';
+    return 'Mỗi $months tháng';
   }
 
   @override
   String costFixedPerMonth(String amount) {
-    return '$amount/mo';
+    return '$amount/tháng';
   }
 
   @override
   String costFixedPerYear(String amount) {
-    return '$amount/yr';
+    return '$amount/năm';
   }
 
   @override
   String costFixedPerPeriod(String amount, int months) {
-    return '$amount / $months mo';
+    return '$amount / $months tháng';
   }
 
   @override
   String costFixedRenewsOn(String date) {
-    return 'Renews $date';
+    return 'Gia hạn $date';
   }
 
   @override
-  String get costFixedNoPrice => 'Price not set';
+  String get costFixedNoPrice => 'Chưa đặt giá';
 
   @override
   String costFixedUnpricedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count without a price',
-      one: '1 without a price',
+      other: '$count mục chưa có giá',
+      one: '1 mục chưa có giá',
     );
     return '$_temp0';
   }
 
   @override
-  String get costFixedColService => 'Service';
+  String get costFixedColService => 'Dịch vụ';
 
   @override
-  String get costFixedColPeriod => 'Billing period';
+  String get costFixedColPeriod => 'Chu kỳ thanh toán';
 
   @override
-  String get costFixedColRenews => 'Next renewal';
+  String get costFixedColRenews => 'Gia hạn tiếp theo';
 
   @override
-  String get costFixedColAmount => 'Amount';
+  String get costFixedColAmount => 'Số tiền';
 
   @override
   String get costFixedEmpty =>
-      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+      'Chưa thiết lập gói đăng ký cố định nào. Thêm giá gia hạn trong mục Nhà cung cấp.';
 
   @override
   String get costFixedNote =>
-      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
+      'Gói đăng ký cố định được quản lý trong mục Nhà cung cấp và tách riêng khỏi chi phí tiêu hao hằng ngày.';
 
   @override
   String get vendorBillingFree => 'Gói miễn phí';
@@ -30667,94 +30799,94 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get upgradePromptBotsTitle => 'Need more bots?';
+  String get upgradePromptBotsTitle => 'Cần thêm bot?';
 
   @override
   String upgradePromptBotsBody(int count) {
-    return 'Your current plan includes up to $count bots. Upgrade to create more bots for your projects.';
+    return 'Gói hiện tại gồm tối đa $count bot. Nâng cấp để tạo thêm bot cho các dự án của bạn.';
   }
 
   @override
-  String get upgradePromptComputersTitle => 'Need another cloud computer?';
+  String get upgradePromptComputersTitle => 'Cần thêm máy tính đám mây?';
 
   @override
   String upgradePromptComputersBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cloud computers',
-      one: '1 cloud computer',
+      other: '$count máy tính đám mây',
+      one: '1 máy tính đám mây',
     );
-    return 'Your current plan includes $_temp0. Upgrade to run more computers in parallel.';
+    return 'Gói hiện tại gồm $_temp0. Nâng cấp để chạy song song nhiều máy tính hơn.';
   }
 
   @override
-  String get upgradePromptProactiveTitle => 'More proactive bots';
+  String get upgradePromptProactiveTitle => 'Thêm bot chủ động';
 
   @override
   String upgradePromptProactiveBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count proactive bots',
-      one: '1 proactive bot',
+      other: '$count bot chủ động',
+      one: '1 bot chủ động',
     );
-    return 'Your current plan allows $_temp0 checking in on its own. Upgrade to turn on check-ins for more bots.';
+    return 'Gói hiện tại cho phép $_temp0 tự gửi tin chủ động. Nâng cấp để bật tin chủ động cho nhiều bot hơn.';
   }
 
   @override
-  String get upgradePromptCheckinsTitle => 'Faster check-ins';
+  String get upgradePromptCheckinsTitle => 'Tin chủ động nhanh hơn';
 
   @override
   String upgradePromptCheckinsBody(int hours) {
-    return 'Your current plan checks in every $hours hours at most. Upgrade for more frequent scans.';
+    return 'Gói hiện tại kiểm tra tối đa mỗi $hours giờ. Nâng cấp để quét thường xuyên hơn.';
   }
 
   @override
-  String get upgradePromptDomainsTitle => 'Use a custom domain';
+  String get upgradePromptDomainsTitle => 'Dùng tên miền riêng';
 
   @override
   String get upgradePromptDomainsFreeBody =>
-      'Connect or buy a custom domain for your published sites.';
+      'Kết nối hoặc mua tên miền riêng cho trang web đã xuất bản.';
 
   @override
   String upgradePromptDomainsLimitBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count custom domains',
-      one: '1 custom domain',
+      other: '$count tên miền riêng',
+      one: '1 tên miền riêng',
     );
-    return 'Your current plan includes $_temp0. Upgrade to add more domains.';
+    return 'Gói hiện tại gồm $_temp0. Nâng cấp để thêm nhiều tên miền hơn.';
   }
 
   @override
-  String get upgradePromptEmailTitle => 'More bot email';
+  String get upgradePromptEmailTitle => 'Thêm email cho bot';
 
   @override
   String get upgradePromptEmailAddressBody =>
-      'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.';
+      'Bạn đã đạt giới hạn địa chỉ email cho bot của gói hiện tại. Nâng cấp để nhiều bot hơn có Hộp thư đến riêng.';
 
   @override
-  String get upgradePromptEmailOutboundTitle => 'Email new people';
+  String get upgradePromptEmailOutboundTitle => 'Gửi email cho người mới';
 
   @override
   String get upgradePromptEmailOutboundBody =>
-      'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.';
+      'Với gói Miễn phí, bot chỉ trả lời được email đến. Nâng cấp để bot có thể bắt đầu chuỗi email mới.';
 
   @override
-  String get botEmailOutboundTitle => 'Send new emails';
+  String get botEmailOutboundTitle => 'Gửi email mới';
 
   @override
   String get botEmailOutboundFreeSubtitle =>
-      'Replies only on Free — upgrade to email new people';
+      'Chỉ trả lời trên gói Miễn phí — nâng cấp để gửi email cho người mới';
 
   @override
-  String get creditsLowSeePlans => 'Low credits · See plans';
+  String get creditsLowSeePlans => 'Sắp hết tín dụng · Xem các gói';
 
   @override
   String get paywallRolloverReassurance =>
-      'Unused credits roll over every month. Cancel anytime.';
+      'Tín dụng chưa dùng được cộng dồn hằng tháng. Hủy bất cứ lúc nào.';
 
   @override
   String get payFeedbackTitle => 'Câu hỏi nhanh';
@@ -30886,149 +31018,149 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String previewCouldNotExtract(String name) {
-    return 'Could not extract $name';
+    return 'Không giải nén được $name';
   }
 
   @override
   String previewFilterFiles(int count) {
-    return 'Filter $count files…';
+    return 'Lọc $count tệp…';
   }
 
   @override
   String previewArchiveSummary(int count, String size) {
-    return '$count files · $size';
+    return '$count tệp · $size';
   }
 
   @override
-  String get previewNoFilesHere => 'No files here';
+  String get previewNoFilesHere => 'Không có tệp nào ở đây';
 
   @override
-  String get previewGoToPage => 'Go to page';
+  String get previewGoToPage => 'Đi tới trang';
 
   @override
-  String get previewCancel => 'Cancel';
+  String get previewCancel => 'Hủy';
 
   @override
-  String get previewGo => 'Go';
+  String get previewGo => 'Bắt đầu';
 
   @override
-  String get previewFindInDocument => 'Find in document…';
+  String get previewFindInDocument => 'Tìm trong tài liệu…';
 
   @override
-  String get previewPrevMatch => 'Previous match';
+  String get previewPrevMatch => 'Kết quả trước';
 
   @override
-  String get previewNextMatch => 'Next match';
+  String get previewNextMatch => 'Kết quả sau';
 
   @override
-  String get previewCloseSearch => 'Close search';
+  String get previewCloseSearch => 'Đóng tìm kiếm';
 
   @override
-  String get previewTocTooltip => 'Table of contents (T)';
+  String get previewTocTooltip => 'Mục lục (T)';
 
   @override
-  String get previewThumbnailsTooltip => 'Page thumbnails';
+  String get previewThumbnailsTooltip => 'Ảnh thu nhỏ trang';
 
   @override
-  String get previewSearchShortcutTooltip => 'Search (⌘F)';
+  String get previewSearchShortcutTooltip => 'Tìm kiếm (⌘F)';
 
   @override
-  String get previewZoomOut => 'Zoom out';
+  String get previewZoomOut => 'Thu nhỏ';
 
   @override
-  String get previewZoomIn => 'Zoom in';
+  String get previewZoomIn => 'Phóng to';
 
   @override
-  String get previewNightPaper => 'Night paper mode';
+  String get previewNightPaper => 'Chế độ giấy ban đêm';
 
   @override
-  String get previewContents => 'Contents';
+  String get previewContents => 'Mục lục';
 
   @override
-  String get previewRotate90 => 'Rotate 90°';
+  String get previewRotate90 => 'Xoay 90°';
 
   @override
-  String get previewRotate => 'Rotate';
+  String get previewRotate => 'Xoay';
 
   @override
-  String get previewRendered => 'Rendered';
+  String get previewRendered => 'Đã kết xuất';
 
   @override
-  String get previewSource => 'Source';
+  String get previewSource => 'Nguồn';
 
   @override
   String previewCodeLines(int count, String lang) {
-    return '$count lines$lang';
+    return '$count dòng$lang';
   }
 
   @override
-  String get previewSearchCode => 'Search code';
+  String get previewSearchCode => 'Tìm trong mã';
 
   @override
-  String get previewDisableWordWrap => 'Disable word wrap';
+  String get previewDisableWordWrap => 'Tắt xuống dòng tự động';
 
   @override
-  String get previewEnableWordWrap => 'Enable word wrap';
+  String get previewEnableWordWrap => 'Bật xuống dòng tự động';
 
   @override
-  String get previewCopyAll => 'Copy all';
+  String get previewCopyAll => 'Sao chép tất cả';
 
   @override
-  String get previewCopied => 'Copied';
+  String get previewCopied => 'Đã sao chép';
 
   @override
   String previewCopiedItem(String item) {
-    return 'Copied $item';
+    return 'Đã sao chép $item';
   }
 
   @override
-  String get previewFilterLines => 'Filter lines…';
+  String get previewFilterLines => 'Lọc dòng…';
 
   @override
-  String get previewRows => 'Rows';
+  String get previewRows => 'Hàng';
 
   @override
-  String get previewSchema => 'Schema';
+  String get previewSchema => 'Lược đồ';
 
   @override
   String previewCouldNotOpenAttachment(String name) {
-    return 'Could not open attachment $name';
+    return 'Không mở được tệp đính kèm $name';
   }
 
   @override
-  String get previewMailFrom => 'From';
+  String get previewMailFrom => 'Từ';
 
   @override
-  String get previewMailTo => 'To';
+  String get previewMailTo => 'Điểm đến';
 
   @override
   String get previewMailCc => 'Cc';
 
   @override
-  String get previewMailDate => 'Date';
+  String get previewMailDate => 'Ngày';
 
   @override
-  String get previewEmptyMessageBody => '(Empty message body)';
+  String get previewEmptyMessageBody => '(Nội dung trống)';
 
   @override
   String previewEventNumber(int number) {
-    return 'Event $number';
+    return 'Sự kiện $number';
   }
 
   @override
-  String get previewStarts => 'Starts';
+  String get previewStarts => 'Bắt đầu';
 
   @override
-  String get previewEnds => 'Ends';
+  String get previewEnds => 'Kết thúc';
 
   @override
-  String get previewLocation => 'Location';
+  String get previewLocation => 'Vị trí';
 
   @override
-  String get previewOrganizer => 'Organizer';
+  String get previewOrganizer => 'Người tổ chức';
 
   @override
-  String get previewPhone => 'Phone';
+  String get previewPhone => 'Số điện thoại';
 
   @override
   String get previewEmail => 'Email';
@@ -31038,23 +31170,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String previewSearchTranscript(int count) {
-    return 'Search transcript ($count cues)…';
+    return 'Tìm bản ghi lời thoại ($count đoạn)…';
   }
 
   @override
-  String get previewTranscriptCopied => 'Transcript copied';
+  String get previewTranscriptCopied => 'Đã sao chép bản ghi lời thoại';
 
   @override
-  String get previewLineCopied => 'Line copied';
+  String get previewLineCopied => 'Đã sao chép dòng';
 
   @override
-  String get previewPause => 'Pause';
+  String get previewPause => 'Tạm dừng';
 
   @override
-  String get previewPlay => 'Play';
+  String get previewPlay => 'Phát';
 
   @override
-  String get previewTypeSampleText => 'Type sample text';
+  String get previewTypeSampleText => 'Nhập văn bản mẫu';
 
   @override
   String previewPxSize(int size) {
@@ -31062,250 +31194,252 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get previewPreparingVideo => 'Preparing video preview…';
+  String get previewPreparingVideo => 'Đang chuẩn bị bản xem trước video…';
 
   @override
-  String get previewPreparingAudio => 'Preparing audio preview…';
+  String get previewPreparingAudio => 'Đang chuẩn bị bản xem trước âm thanh…';
 
   @override
   String get previewVideoTruncatedNotice =>
-      'Preview of first 5 min (720p) — Open or Save for full file';
+      'Xem trước 5 phút đầu (720p) — Mở hoặc Lưu để xem toàn bộ tệp';
 
   @override
   String previewMediaReady(String name, String size) {
-    return '$name · $size preview ready';
+    return '$name · $size bản xem trước đã sẵn sàng';
   }
 
   @override
-  String get previewPlayMp4 => 'Play MP4 preview';
+  String get previewPlayMp4 => 'Phát bản xem trước MP4';
 
   @override
-  String get previewPlayMp3 => 'Play MP3 preview';
+  String get previewPlayMp3 => 'Phát bản xem trước MP3';
 
   @override
-  String get previewTypeLabel => 'Type';
+  String get previewTypeLabel => 'Loại';
 
   @override
-  String get previewSizeLabel => 'Size';
+  String get previewSizeLabel => 'Kích thước';
 
   @override
-  String get previewCopy => 'Copy';
+  String get previewCopy => 'Sao chép';
 
   @override
   String previewLabelCopied(String label) {
-    return '$label copied';
+    return 'Đã sao chép $label';
   }
 
   @override
-  String get previewPreparingPresentation => 'Preparing presentation…';
+  String get previewPreparingPresentation => 'Đang chuẩn bị bản trình chiếu…';
 
   @override
-  String get previewPrevSlide => 'Previous slide (←)';
+  String get previewPrevSlide => 'Trang chiếu trước (←)';
 
   @override
-  String get previewNextSlide => 'Next slide (→)';
+  String get previewNextSlide => 'Trang chiếu tiếp theo (→)';
 
   @override
-  String get previewFilmstrip => 'Filmstrip (T)';
+  String get previewFilmstrip => 'Dải phim (T)';
 
   @override
-  String get previewSpeakerNotesTooltip => 'Speaker notes (N)';
+  String get previewSpeakerNotesTooltip => 'Ghi chú diễn giả (N)';
 
   @override
-  String get previewSlides => 'Slides';
+  String get previewSlides => 'Trang chiếu';
 
   @override
-  String get previewAllPages => 'All Pages';
+  String get previewAllPages => 'Tất cả trang';
 
   @override
   String previewSpeakerNotesTitle(int number) {
-    return 'Speaker notes · Slide $number';
+    return 'Ghi chú diễn giả · Trang chiếu $number';
   }
 
   @override
-  String get previewCopyNotes => 'Copy notes';
+  String get previewCopyNotes => 'Sao chép ghi chú';
 
   @override
-  String get previewNotesCopied => 'Notes copied';
+  String get previewNotesCopied => 'Đã sao chép ghi chú';
 
   @override
-  String get previewNoSpeakerNotes => 'No speaker notes on this slide.';
+  String get previewNoSpeakerNotes =>
+      'Không có ghi chú diễn giả trên trang chiếu này.';
 
   @override
   String previewSlideTitle(int number, String title) {
-    return 'Slide $number$title';
+    return 'Trang chiếu $number$title';
   }
 
   @override
-  String get previewCouldNotOpenSpreadsheet => 'Could not open spreadsheet';
+  String get previewCouldNotOpenSpreadsheet => 'Không mở được bảng tính';
 
   @override
-  String get previewReturnToGrid => 'Return to interactive grid';
+  String get previewReturnToGrid => 'Quay lại lưới tương tác';
 
   @override
-  String get previewFilterRows => 'Filter rows…';
+  String get previewFilterRows => 'Lọc hàng…';
 
   @override
-  String get previewCopyCell => 'Copy cell';
+  String get previewCopyCell => 'Sao chép ô';
 
   @override
-  String get previewNoMatchingRows => 'No matching rows';
+  String get previewNoMatchingRows => 'Không có hàng nào khớp';
 
   @override
-  String get previewEmptySheet => 'Empty sheet';
+  String get previewEmptySheet => 'Trang tính trống';
 
   @override
   String previewLoadMoreRows(int loaded, int total) {
-    return 'Load more rows ($loaded of $total)';
+    return 'Tải thêm hàng ($loaded/$total)';
   }
 
   @override
   String previewSheetStatus(int rows, int cols) {
-    return '$rows rows · $cols cols';
+    return '$rows hàng · $cols cột';
   }
 
   @override
-  String get previewGrid => 'Grid';
+  String get previewGrid => 'Lưới';
 
   @override
-  String get previewPrintPdf => 'Print PDF';
+  String get previewPrintPdf => 'In PDF';
 
   @override
-  String get previewSearchSheet => 'Search sheet (⌘F)';
+  String get previewSearchSheet => 'Tìm trong trang tính (⌘F)';
 
   @override
-  String get previewDiff => 'Diff';
+  String get previewDiff => 'So sánh';
 
   @override
-  String get previewRaw => 'Raw';
+  String get previewRaw => 'Thô';
 
   @override
-  String get previewTree => 'Tree';
+  String get previewTree => 'Cây';
 
   @override
-  String get previewFilterKeys => 'Filter keys…';
+  String get previewFilterKeys => 'Lọc khóa…';
 
   @override
-  String get previewNotebook => 'Notebook';
+  String get previewNotebook => 'Sổ tay';
 
   @override
-  String get previewRawJson => 'Raw JSON';
+  String get previewRawJson => 'JSON thô';
 
   @override
-  String get previewCellCopied => 'Cell copied';
+  String get previewCellCopied => 'Đã sao chép ô';
 
   @override
   String previewBackTo(String name) {
-    return 'Back to $name';
+    return 'Quay lại $name';
   }
 
   @override
-  String get previewFullScreen => 'Full screen (F)';
+  String get previewFullScreen => 'Toàn màn hình (F)';
 
   @override
-  String get previewExitFullScreen => 'Exit full screen (Esc)';
+  String get previewExitFullScreen => 'Thoát toàn màn hình (Esc)';
 
   @override
   String approvalAccountLabel(String account) {
-    return 'Account: $account';
+    return 'Tài khoản: $account';
   }
 
   @override
-  String get accountsSectionTitle => 'Accounts';
+  String get accountsSectionTitle => 'Tài khoản';
 
   @override
-  String get botsWithAccessTitle => 'Bots with access';
+  String get botsWithAccessTitle => 'Bot có quyền truy cập';
 
   @override
-  String get accountDefaultBadge => 'Default';
+  String get accountDefaultBadge => 'Mặc định';
 
   @override
-  String get accountRenameAction => 'Rename';
+  String get accountRenameAction => 'Đổi tên';
 
   @override
-  String get accountSetDefaultAction => 'Set as default';
+  String get accountSetDefaultAction => 'Đặt làm mặc định';
 
   @override
-  String get accountRenameTitle => 'Rename account';
+  String get accountRenameTitle => 'Đổi tên tài khoản';
 
   @override
-  String get accountLabelField => 'Account label';
+  String get accountLabelField => 'Nhãn tài khoản';
 
   @override
-  String get accountLabelOptionalField => 'Account label (optional)';
+  String get accountLabelOptionalField => 'Nhãn tài khoản (không bắt buộc)';
 
   @override
-  String get accountLabelHint => 'e.g. Work, Personal, Team';
+  String get accountLabelHint => 'VD: Công việc, Cá nhân, Nhóm';
 
   @override
   String addAnotherAppAccount(String app) {
-    return 'Add another $app account';
+    return 'Thêm tài khoản $app khác';
   }
 
   @override
   String disconnectAccountTitle(String name) {
-    return 'Disconnect $name?';
+    return 'Ngắt kết nối $name?';
   }
 
   @override
   String disconnectAccountBody(String sharedNote, String otherNote) {
-    return 'Bots will lose access to this account.$sharedNote$otherNote';
+    return 'Bot sẽ mất quyền truy cập vào tài khoản này.$sharedNote$otherNote';
   }
 
   @override
   String disconnectAllAccountsTitle(int count, String app) {
-    return 'Disconnect all $count $app accounts?';
+    return 'Ngắt kết nối tất cả $count tài khoản $app?';
   }
 
   @override
   String disconnectAllAccountsBody(String app) {
-    return 'Bots will lose access to every connected $app account.';
+    return 'Bot sẽ mất quyền truy cập vào mọi tài khoản $app đã kết nối.';
   }
 
   @override
   String disconnectAllAccountsButton(int count) {
-    return 'Disconnect all $count accounts';
+    return 'Ngắt kết nối tất cả $count tài khoản';
   }
 
   @override
-  String get noConnectedAccountsForApp => 'No connected accounts for this app.';
+  String get noConnectedAccountsForApp =>
+      'Chưa có tài khoản nào được kết nối cho ứng dụng này.';
 
   @override
   String accountsSharedWithNote(String apps) {
-    return 'Accounts here are shared with $apps.';
+    return 'Tài khoản ở đây được chia sẻ với $apps.';
   }
 
   @override
   String botAccountAccessHelp(String app, String bot) {
-    return 'Choose which $app accounts $bot can use.';
+    return 'Chọn tài khoản $app mà $bot có thể dùng.';
   }
 
   @override
   String allAppAccountsToggle(String app) {
-    return 'All $app accounts';
+    return 'Tất cả tài khoản $app';
   }
 
   @override
   String accountIdentityConnected(String identity) {
-    return '$identity connected';
+    return 'Đã kết nối $identity';
   }
 
   @override
   String accountAlreadyConnectedMessage(String app) {
-    return '$app account is already connected.';
+    return 'Tài khoản $app đã được kết nối rồi.';
   }
 
   @override
-  String get tryDifferentAccount => 'Try a different account';
+  String get tryDifferentAccount => 'Thử tài khoản khác';
 
   @override
   String connectedCountBadge(int count) {
-    return '$count connected';
+    return 'Đã kết nối $count';
   }
 
   @override
   String moreAccountsCount(int count) {
-    return '+$count more';
+    return '+$count nữa';
   }
 
   @override
@@ -31350,14 +31484,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fullAppNeeded =>
-      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+      'Cần ứng dụng Linux đầy đủ (AppImage hoặc tar.gz) từ casama.ai';
 
   @override
-  String get fullAppNeededShort => 'full app';
+  String get fullAppNeededShort => 'ứng dụng đầy đủ';
 
   @override
   String get snapMicNotAllowed =>
-      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+      'Casama chưa thể dùng micro. Hãy cấp quyền trong App Center → Casama → Permissions, hoặc chạy: snap connect casama:audio-record';
 
   @override
   String get pinBot => 'Ghim';
@@ -31427,95 +31561,95 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn nơi máy tính bot chạy hoặc dùng khóa API của riêng bạn';
 
   @override
-  String get reachabilityOfflineTitle => 'Can\'t reach server';
+  String get reachabilityOfflineTitle => 'Không kết nối được máy chủ';
 
   @override
-  String get reachabilityDockerTitle => 'Docker isn\'t running';
+  String get reachabilityDockerTitle => 'Docker chưa chạy';
 
   @override
-  String get reachabilityReconnecting => 'Reconnecting…';
+  String get reachabilityReconnecting => 'Đang kết nối lại…';
 
   @override
-  String get reachabilityBackOnline => 'Back online';
+  String get reachabilityBackOnline => 'Đã trực tuyến trở lại';
 
   @override
-  String get reachabilityOfflineHint => 'Retrying automatically';
+  String get reachabilityOfflineHint => 'Đang tự động thử lại';
 
   @override
-  String get reachabilityDockerHint => 'Open Docker to start your server';
+  String get reachabilityDockerHint => 'Mở Docker để khởi động máy chủ';
 
   @override
   String get reachabilityServerOfflineHint =>
-      'Check that the host computer is awake';
+      'Kiểm tra xem máy tính chủ có đang thức không';
 
   @override
-  String get reachabilityRetry => 'Retry';
+  String get reachabilityRetry => 'Thử lại';
 
   @override
-  String get liveTrayWaitingForYou => 'Waiting for you';
+  String get liveTrayWaitingForYou => 'Đang chờ bạn';
 
   @override
-  String get liveTrayThinking => 'Thinking…';
+  String get liveTrayThinking => 'Đang nghĩ…';
 
   @override
   String liveTrayReplyHint(String name) {
-    return 'Reply to $name…';
+    return 'Trả lời $name…';
   }
 
   @override
-  String get liveTrayStop => 'Stop';
+  String get liveTrayStop => 'Dừng';
 
   @override
-  String get liveTrayNoMessages => 'No messages yet';
+  String get liveTrayNoMessages => 'Chưa có tin nhắn';
 
   @override
-  String get liveTrayExpand => 'Show recent messages';
+  String get liveTrayExpand => 'Hiện tin nhắn gần đây';
 
   @override
-  String get liveTrayCollapse => 'Hide recent messages';
+  String get liveTrayCollapse => 'Ẩn tin nhắn gần đây';
 
   @override
   String liveTrayOpening(String target) {
-    return 'Opening $target';
+    return 'Đang mở $target';
   }
 
   @override
   String liveTrayClicking(String target) {
-    return 'Clicking $target';
+    return 'Đang nhấp $target';
   }
 
   @override
-  String get liveTrayTyping => 'Typing…';
+  String get liveTrayTyping => 'Đang nhập…';
 
   @override
-  String get liveTrayReadingPage => 'Reading page';
+  String get liveTrayReadingPage => 'Đang đọc trang';
 
   @override
   String liveTrayPressing(String key) {
-    return 'Pressing $key';
+    return 'Đang nhấn $key';
   }
 
   @override
-  String get liveTrayUsingDesktop => 'Using desktop';
+  String get liveTrayUsingDesktop => 'Đang dùng màn hình nền';
 
   @override
-  String get appBrowserModeAuto => 'Smart (Recommended)';
+  String get appBrowserModeAuto => 'Thông minh (Đề xuất)';
 
   @override
   String get appBrowserModeAutoHelp =>
-      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+      'Dùng thiết bị này khi bạn đang ở trên máy tính để bàn hoặc khi trang web cần bạn; dùng máy tính của bot cho quy trình và tác vụ nền.';
 
   @override
-  String get sidePanelBrowser => 'Browser';
+  String get sidePanelBrowser => 'Trình duyệt';
 
   @override
-  String get liveStatusWorking => 'Working';
+  String get liveStatusWorking => 'Đang làm';
 
   @override
-  String get liveStatusInControl => 'In control';
+  String get liveStatusInControl => 'Đang điều khiển';
 
   @override
-  String get liveStatusInteractive => 'Interactive';
+  String get liveStatusInteractive => 'Tương tác';
 
   @override
   String get appBrowserRequestMobileSite =>
@@ -31883,5 +32017,5 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get openLinkInCasama => 'Open in Casama';
+  String get openLinkInCasama => 'Mở trong Casama';
 }

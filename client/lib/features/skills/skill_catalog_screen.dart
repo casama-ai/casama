@@ -140,6 +140,7 @@ class _SkillCatalogScreenState extends ConsumerState<SkillCatalogScreen> {
         TextField(
           key: const Key('catalogSearch'),
           controller: _search,
+          textInputAction: TextInputAction.search,
           decoration: InputDecoration(
             hintText: l10n.searchSkills,
             prefixIcon: const Icon(LucideIcons.search, size: 20),

@@ -196,6 +196,7 @@ class _BrowserGuardFormState extends State<BrowserGuardForm> {
                             autocorrect: false,
                             enableSuggestions: false,
                             keyboardType: TextInputType.url,
+                            textInputAction: TextInputAction.done,
                             decoration: InputDecoration(
                               hintText: l10n.adminGuardAddHostHint,
                               errorText: _errors[kind],

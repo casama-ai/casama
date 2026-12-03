@@ -228,6 +228,8 @@ class _AddRuleState extends ConsumerState<_AddRule> {
           controller: _domains,
           textInputAction: TextInputAction.next,
           keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
           decoration: InputDecoration(labelText: l10n.ruleDomains, hintText: 'acme.com'),
           onChanged: (_) => setState(() {}),
         ),

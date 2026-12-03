@@ -649,6 +649,19 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "admin_quick_action_run": [
     "action",
     "surface"
+  ],
+  "other_devices_card_shown": [
+    "surface"
+  ],
+  "other_devices_opened": [
+    "source"
+  ],
+  "other_devices_link_clicked": [
+    "target_platform",
+    "source"
+  ],
+  "other_devices_dismissed": [
+    "surface"
   ]
 };
 

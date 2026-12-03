@@ -41,6 +41,9 @@ Review approvals, answer bot questions, and manage active runs right from the In
 PRIVATE BY DESIGN
 Casama reads a page only when you explicitly ask, never in the background. It never reads Casama's own pages or pages with password or payment fields, and you can add your own sites to a never-list.
 
+USE CASAMA EVERYWHERE
+Your chats, bots, approvals and Library stay in sync on the web (app.casama.ai), Android and Wear OS, Mac, Windows, Linux, and Opera, Chrome, Edge, Firefox and Safari. Get every app at https://casama.ai/download.
+
 Requires a Casama account (free to start at https://casama.ai).
 
 The Casama desktop apps for Mac (downloaded from casama.ai), Windows and Linux can also run Casama on your own computer. That's free for personal use; business use needs a license.

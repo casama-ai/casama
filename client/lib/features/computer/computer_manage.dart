@@ -562,6 +562,8 @@ class _ManageTabState extends ConsumerState<ManageTab> {
             initial: l10n.restorePointDefaultLabel,
             submitLabel: l10n.save,
             icon: LucideIcons.bookmarkPlus,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.sentences,
           );
           if (label == null || label.trim().isEmpty || !mounted) return;
           final cp = await _act(
@@ -1240,7 +1242,10 @@ class _ResetSheetState extends ConsumerState<_ResetSheet> {
             TextField(
               key: const Key('eraseConfirmField'),
               controller: _name,
+              keyboardType: TextInputType.text,
+              textInputAction: TextInputAction.done,
               autocorrect: false,
+              enableSuggestions: false,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
                 labelText: l10n.eraseTypeName(widget.computer.name),

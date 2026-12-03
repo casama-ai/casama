@@ -126,6 +126,8 @@ Future<String?> _ask(BuildContext context, String title, String label, {required
         key: Key(key),
         controller: c,
         autofocus: true,
+        textCapitalization: TextCapitalization.words,
+        textInputAction: TextInputAction.done,
         decoration: InputDecoration(labelText: label),
       ),
       actions: [
@@ -173,12 +175,16 @@ class _AcceptSheetState extends State<_AcceptSheet> {
           controller: _invite,
           minLines: 2,
           maxLines: 4,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.linksInviteText),
         ),
         TextField(
           key: const Key('acceptName'),
           controller: _name,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             if (ok) Navigator.pop(context, (_invite.text.trim(), _name.text.trim()));

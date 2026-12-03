@@ -180,6 +180,7 @@ class _ClaimFormState extends ConsumerState<_ClaimForm> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.botEmailNameLabel,
             hintText: l10n.botEmailNameHint,

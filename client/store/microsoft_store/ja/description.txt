@@ -26,7 +26,7 @@ Gmail、Googleカレンダー、Notion、Slack、Driveなど多くのサービ�
 オープンソースで、あなたのものに
 Casamaはオープンソースです。アプリ、SDK、CLI、そしてボットの行動範囲を決める安全ルールが公開されているため、どの操作で確認が入るかを正確に確認できます。AIモデルが自動選択されAPIキー不要で使えるCasama Cloudのほか、お持ちのプロバイダーキーを接続することもできます。
 
-スマートフォン、Mac、Webでも同じチャットをそのまま使えます。Casama Cloudには無料プランがあります。
+Windows、Mac、Linux、Android、iPhone、Edge、Chrome、Firefox、Webで同じチャットをそのまま使えます。Casama Cloudには無料プランがあります。
 
 利用規約：https://casama.ai/terms
 プライバシーポリシー：https://casama.ai/privacy

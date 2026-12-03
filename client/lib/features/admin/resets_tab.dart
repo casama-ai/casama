@@ -853,6 +853,7 @@ class _EditorState extends ConsumerState<_Editor> {
                     controller: _name,
                     enabled: !locked,
                     textCapitalization: TextCapitalization.sentences,
+                    textInputAction: TextInputAction.next,
                     decoration: InputDecoration(labelText: words.resetsName, errorText: _errors['name']),
                   ),
                   TextField(
@@ -862,6 +863,7 @@ class _EditorState extends ConsumerState<_Editor> {
                     maxLines: 3,
                     maxLength: 120,
                     textCapitalization: TextCapitalization.sentences,
+                    textInputAction: TextInputAction.next,
                     // One line on the server: a new line becomes a space.
                     inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'[\r\n]'), replacementString: ' ')],
                     decoration: InputDecoration(labelText: words.resetsMessage, errorText: _errors['message']),
@@ -898,6 +900,7 @@ class _EditorState extends ConsumerState<_Editor> {
                           controller: _days,
                           enabled: !locked,
                           keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
                           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                           decoration: InputDecoration(labelText: words.resetsLimitedDaysLabel, helperText: words.resetsOptional, errorText: _errors['days']),
                         ),
@@ -947,7 +950,7 @@ class _EditorState extends ConsumerState<_Editor> {
                     ],
                   ),
                   _MoneyField(fieldKey: const Key('resetsCap'), controller: _cap, label: words.resetsCapLabel, enabled: !locked, error: _errors['cap']),
-                  _MoneyField(fieldKey: const Key('resetsBudget'), controller: _budget, label: words.resetsBudgetLabel, error: _errors['budget']),
+                  _MoneyField(fieldKey: const Key('resetsBudget'), controller: _budget, label: words.resetsBudgetLabel, error: _errors['budget'], textInputAction: TextInputAction.done),
                 ],
               ),
               _EditorSection(
@@ -1326,12 +1329,13 @@ class _DateTimeField extends StatelessWidget {
 }
 
 class _MoneyField extends StatelessWidget {
-  const _MoneyField({required this.controller, required this.label, this.enabled = true, this.error, this.fieldKey});
+  const _MoneyField({required this.controller, required this.label, this.enabled = true, this.error, this.fieldKey, this.textInputAction = TextInputAction.next});
   final TextEditingController controller;
   final String label;
   final bool enabled;
   final String? error;
   final Key? fieldKey;
+  final TextInputAction textInputAction;
 
   @override
   Widget build(BuildContext context) {
@@ -1340,6 +1344,7 @@ class _MoneyField extends StatelessWidget {
       controller: controller,
       enabled: enabled,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      textInputAction: textInputAction,
       decoration: InputDecoration(labelText: label, prefixText: r'$ ', helperText: context.l10n.resetsOptional, errorText: error),
     );
   }

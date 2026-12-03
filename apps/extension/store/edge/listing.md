@@ -68,7 +68,7 @@ drop the Approver step.
 
 ### Description
 
-Paste the Chrome listing's description (`store/listing.md`, "Description") with three changes:
+Paste the Chrome listing's description (`store/listing.md`, "Description" — including the "USE CASAMA EVERYWHERE" section) with three changes:
 
 1. First line: "Casama for Edge connects your browser to your Casama bots."
 2. "ON YOUR COMPUTER": "With Edge's built-in AI, where your Edge has it, summarize, explain or

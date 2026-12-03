@@ -29,7 +29,7 @@ Connect Gmail, Google Calendar, Notion, Slack, Drive and many more. Logins from 
 Open source, and yours
 Casama is open source: the apps, SDKs, CLI and the safety rules that decide what a bot may do are public, so you can read exactly when a bot must ask you first. Bots run on Casama Cloud, where the AI models are picked for you and no keys are needed, or you can connect your own provider keys.
 
-The same chats on your Mac and on the web.
+The same chats on iPhone, iPad, Mac, Apple Watch, Safari and the web.
 
 Casama Cloud has a Free plan. Paid plans are auto-renewing subscriptions: payment is charged to your Apple Account, and a plan renews unless it is cancelled at least 24 hours before the end of the period. Manage or cancel it in your App Store account settings.
 

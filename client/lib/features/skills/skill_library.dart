@@ -112,6 +112,8 @@ class _GitHubImportState extends ConsumerState<_GitHubImport> {
           controller: _url,
           keyboardType: TextInputType.url,
           autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
           decoration: const InputDecoration(labelText: 'GitHub', hintText: 'https://github.com/owner/repo/tree/main/skills/name', prefixIcon: Icon(LucideIcons.link, size: 20)),
           onChanged: (_) => setState(() => _preview = null),
         ),

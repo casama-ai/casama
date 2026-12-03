@@ -226,6 +226,8 @@ class _AddFromLinkSheetState extends State<_AddFromLinkSheet> {
           controller: _url,
           autofocus: true,
           keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.go,
           onChanged: (_) => setState(() {}),
           onSubmitted: (_) {

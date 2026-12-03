@@ -444,6 +444,7 @@ class _ConnectServerSheetState extends ConsumerState<ConnectServerSheet> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.serverAddressLabel,
             hintText: 'https://',
@@ -539,6 +540,7 @@ class _ConnectServerSheetState extends ConsumerState<ConnectServerSheet> {
             key: const Key('serverKey'),
             controller: _key,
             obscureText: !_showKey,
+            textInputAction: TextInputAction.next,
             autocorrect: false,
             enableSuggestions: false,
             decoration: InputDecoration(
@@ -576,6 +578,8 @@ class _ConnectServerSheetState extends ConsumerState<ConnectServerSheet> {
           TextField(
             key: const Key('serverHeader'),
             controller: _header,
+            keyboardType: TextInputType.text,
+            textInputAction: TextInputAction.done,
             autocorrect: false,
             enableSuggestions: false,
             decoration: InputDecoration(

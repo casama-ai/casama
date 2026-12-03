@@ -4368,7 +4368,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get upgradeTitle => 'Planınızı yükseltin';
 
   @override
-  String get upgrade => 'Upgrade';
+  String get upgrade => 'Yükselt';
 
   @override
   String get notNow => 'Şimdi değil';
@@ -4575,24 +4575,24 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get redeemCodeAppsTitle => 'Get the Casama apps';
+  String get redeemCodeAppsTitle => 'Casama uygulamalarını edinin';
 
   @override
   String redeemCodeAppsBody(String plan) {
-    return 'Casama works best in the native apps for iPhone, Android, Mac, Windows and Linux. Sign in with this account and your $plan plan is already there.';
+    return 'Casama en iyi iPhone, Android, Mac, Windows ve Linux için yerel uygulamalarda çalışır. Bu hesapla giriş yapın, $plan planınız sizi orada bekliyor.';
   }
 
   @override
-  String get redeemCodeDownloadApps => 'Download the apps';
+  String get redeemCodeDownloadApps => 'Uygulamaları indir';
 
   @override
-  String get redeemCodeStartWeb => 'Start on the web';
+  String get redeemCodeStartWeb => 'Web\'de başla';
 
   @override
-  String get redeemCodeStartNow => 'Start chatting';
+  String get redeemCodeStartNow => 'Sohbete başla';
 
   @override
-  String get redeemCodeOtherDevices => 'Get Casama on other devices';
+  String get redeemCodeOtherDevices => 'Casama\'yı diğer cihazlara edinin';
 
   @override
   String get redeemCodeOpenBilling => 'Faturalandırmayı aç';
@@ -5422,8 +5422,7 @@ class AppLocalizationsTr extends AppLocalizations {
       locale: localeName,
       other:
           'Bu sohbette $n bot var. Her biri kendi hafızasını ve ayarlarını korur.',
-      one:
-          'Bu sohbette $n bot var. Her biri kendi hafızasını ve ayarlarını korur.',
+      one: 'Bu sohbette 1 bot var. Her biri kendi hafızasını ve ayarlarını korur.',
     );
     return '$_temp0';
   }
@@ -9175,19 +9174,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String groupFromMentionTitle(String names) {
-    return 'Start a group chat with $names?';
+    return '$names ile grup sohbeti başlatılsın mı?';
   }
 
   @override
   String groupFromMentionBody(String bot, String names) {
-    return 'This chat is just with $bot, so $names won\'t read it here. A group chat has you, $bot and $names, and this message goes there.';
+    return 'Bu sohbet yalnızca $bot ile, bu yüzden $names buradaki mesajları göremez. Grup sohbetinde siz, $bot ve $names yer alırsınız ve bu mesaj oraya gider.';
   }
 
   @override
-  String get groupFromMentionStart => 'Start group chat';
+  String get groupFromMentionStart => 'Grup sohbeti başlat';
 
   @override
-  String get groupFromMentionSendHere => 'Send here';
+  String get groupFromMentionSendHere => 'Buradan gönder';
 
   @override
   String get groupChats => 'Grup sohbetleri';
@@ -12780,16 +12779,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Örneğin: kısa yanıtlar, emoji yok, konuları yeni başlamışım gibi anlat';
 
   @override
-  String get replyStylePresetShort => 'Short & direct';
+  String get replyStylePresetShort => 'Kısa ve net';
 
   @override
-  String get replyStylePresetWarm => 'Warm & casual';
+  String get replyStylePresetWarm => 'Samimi ve rahat';
 
   @override
-  String get replyStylePresetDetailed => 'Detailed';
+  String get replyStylePresetDetailed => 'Ayrıntılı';
 
   @override
-  String get replyStylePresetPlain => 'No bullet points';
+  String get replyStylePresetPlain => 'Madde işaretsiz';
 
   @override
   String get learnAboutMe => 'Sohbetlerden beni tanı';
@@ -14793,6 +14792,133 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pairDeviceRow => 'Telefonunuzun tarayacağı bir kod göster';
+
+  @override
+  String get otherDevicesTitle => 'Get Casama on other devices';
+
+  @override
+  String get otherDevicesRowApple =>
+      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+
+  @override
+  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+
+  @override
+  String get otherDevicesIntro =>
+      'Your chats, bots, approvals and Library stay in sync across your devices.';
+
+  @override
+  String get otherDevicesScanQr =>
+      'Scan on your phone to open casama.ai/download';
+
+  @override
+  String get otherDevicesAllDownloads => 'All downloads';
+
+  @override
+  String get otherDevicesItemMacTitle => 'Mac';
+
+  @override
+  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+
+  @override
+  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+
+  @override
+  String get otherDevicesItemIosSubtitle =>
+      'Chat, voice calls and approvals on the go';
+
+  @override
+  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+
+  @override
+  String get otherDevicesItemIosAppStoreSubtitle =>
+      'Available on the App Store';
+
+  @override
+  String get otherDevicesItemIosDownloadSubtitle =>
+      'Available via casama.ai/download';
+
+  @override
+  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+
+  @override
+  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+
+  @override
+  String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
+
+  @override
+  String get otherDevicesItemAppleWatchSubtitle =>
+      'Voice asks, approvals and complications on your wrist';
+
+  @override
+  String get otherDevicesItemSafariTitle => 'Safari extension';
+
+  @override
+  String get otherDevicesItemSafariSubtitle =>
+      'Ask about any tab right in Safari';
+
+  @override
+  String get otherDevicesItemWebTitle => 'Web app';
+
+  @override
+  String get otherDevicesItemWebSubtitle =>
+      'Open your workspace at app.casama.ai';
+
+  @override
+  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+
+  @override
+  String get otherDevicesItemWearOsSubtitle =>
+      'Voice, tiles and approvals on your wrist';
+
+  @override
+  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+
+  @override
+  String get otherDevicesItemAndroidSubtitle =>
+      'Phone, tablet and watch on Google Play';
+
+  @override
+  String get otherDevicesItemWindowsTitle => 'Windows';
+
+  @override
+  String get otherDevicesItemWindowsSubtitle =>
+      'Get Casama from the Microsoft Store';
+
+  @override
+  String get otherDevicesItemLinuxTitle => 'Linux';
+
+  @override
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+
+  @override
+  String get otherDevicesItemChromeTitle => 'Chrome extension';
+
+  @override
+  String get otherDevicesItemChromeSubtitle =>
+      'Side panel for Chrome, Brave, Arc and Vivaldi';
+
+  @override
+  String get otherDevicesItemEdgeTitle => 'Edge extension';
+
+  @override
+  String get otherDevicesItemEdgeSubtitle =>
+      'Ask about any tab right from Edge';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxSubtitle =>
+      'Available on Edge Add-ons and Firefox Add-ons';
+
+  @override
+  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+
+  @override
+  String get otherDevicesItemFirefoxSubtitle =>
+      'Sidebar for Firefox on desktop and Android';
 
   @override
   String get pairDeviceHelp =>
@@ -23161,17 +23287,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cardShowMore(int count) {
-    return 'Show $count more';
+    return '$count tane daha göster';
   }
 
   @override
-  String get cardShowLess => 'Show less';
+  String get cardShowLess => 'Daha az göster';
 
   @override
-  String get cardViewFullTable => 'View full table';
+  String get cardViewFullTable => 'Tam tabloyu görüntüle';
 
   @override
-  String get cardCopyTable => 'Copy table';
+  String get cardCopyTable => 'Tabloyu kopyala';
 
   @override
   String get cardStandings => 'Puan durumu';
@@ -28861,6 +28987,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'qr kod tara oturum aç eşleştir telefon başka cihaz';
 
   @override
+  String get settingsWordsOtherDevices =>
+      'download apps devices watch desktop extension web companion';
+
+  @override
   String get settingsWordsPasskeys =>
       'geçiş anahtarı passkey face id touch id parmak izi biyometrik';
 
@@ -30412,41 +30542,41 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String adminProviderTitle(String name) {
-    return '$name bilgisayarları';
+    return '$name computers';
   }
 
   @override
   String adminProviderPlan(String tier, int running) {
-    return '$tier planı · $running çalışıyor';
+    return '$tier plan · $running running';
   }
 
   @override
   String adminProviderStartsHour(int used, int max) {
-    return 'Bu saatteki başlatmalar: $used / $max';
+    return 'Starts this hour: $used of $max';
   }
 
   @override
   String adminProviderStartsDay(int used, int max) {
-    return 'Bugünkü başlatmalar: $used / $max';
+    return 'Starts today: $used of $max';
   }
 
   @override
   String adminProviderMachines(int used, int max) {
-    return 'Makineler: $used / $max';
+    return 'Machines: $used of $max';
   }
 
   @override
   String adminProviderCredit(String credit, String cost) {
-    return 'Kalan kredi: $credit · bu dönem harcanan $cost';
+    return 'Credit left: $credit · spent $cost this period';
   }
 
   @override
   String get adminProviderExtraStarts =>
-      'Ek başlatmalar reddedilmez, ücretlendirilir';
+      'Extra starts are paid for, not refused';
 
   @override
   String adminProviderRefusals(int day, int week) {
-    return 'Reddedilen başlatmalar: bugün $day, bu hafta $week';
+    return 'Refused starts: $day today, $week this week';
   }
 
   @override
@@ -30461,25 +30591,25 @@ class AppLocalizationsTr extends AppLocalizations {
     String slow,
     int count,
   ) {
-    return '$provider başlatmaları: tipik $typical, yavaş $slow ($count)';
+    return '$provider starts: $typical typical, $slow slow ($count)';
   }
 
   @override
   String adminProviderAlarm(String name, int level) {
-    return '$name sınırlarının %$level seviyesinde';
+    return '$name at $level% of its limits';
   }
 
   @override
   String adminProviderAlarmFull(String name) {
-    return '$name bilgisayar başlatmalarını reddediyor';
+    return '$name is refusing computer starts';
   }
 
   @override
   String get adminProviderNoData =>
-      'Henüz ölçüm yok. İlki, orada bir bilgisayar başladıktan sonra 5 dakika içinde gelir.';
+      'No sample yet. The first comes within 5 minutes of a computer starting there.';
 
   @override
-  String get adminProviderSnoozeTwoHours => '2 saat ertele';
+  String get adminProviderSnoozeTwoHours => 'Snooze 2 hours';
 
   @override
   String get watchTurnOn => 'Aç';
@@ -30577,16 +30707,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get costTabConsumables => 'Consumables';
+  String get costTabConsumables => 'Tüketim';
 
   @override
-  String get costTabFixed => 'Fixed costs';
+  String get costTabFixed => 'Sabit maliyetler';
 
   @override
-  String get costSectionLabel => 'Cost type';
+  String get costSectionLabel => 'Maliyet türü';
 
   @override
-  String get costCurrencyLabel => 'Currency';
+  String get costCurrencyLabel => 'Para birimi';
 
   @override
   String get costCurrencyUsd => 'USD';
@@ -30596,96 +30726,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String costFxRateNote(String rate, String date) {
-    return 'Converted from USD at 1 USD = ₱$rate ($date).';
+    return '1 USD = ₱$rate kuruyla USD üzerinden çevrildi ($date).';
   }
 
   @override
   String costFxRateFallback(String rate) {
-    return 'Converted from USD at 1 USD = ₱$rate (estimated rate).';
+    return '1 USD = ₱$rate kuruyla USD üzerinden çevrildi (tahmini kur).';
   }
 
   @override
-  String get costFixedMonthlyTotal => 'Monthly total';
+  String get costFixedMonthlyTotal => 'Aylık toplam';
 
   @override
-  String get costFixedYearlyTotal => 'Yearly total';
+  String get costFixedYearlyTotal => 'Yıllık toplam';
 
   @override
-  String get costFixedSubscriptions => 'Subscriptions';
+  String get costFixedSubscriptions => 'Abonelikler';
 
   @override
-  String get costFixedNextRenewal => 'Next renewal';
+  String get costFixedNextRenewal => 'Sonraki yenileme';
 
   @override
-  String get costFixedSummary => 'Recurring subscriptions and renewals';
+  String get costFixedSummary => 'Yinelenen abonelikler ve yenilemeler';
 
   @override
-  String get costFixedCycleMonthly => 'Monthly';
+  String get costFixedCycleMonthly => 'Aylık';
 
   @override
-  String get costFixedCycleQuarterly => 'Quarterly';
+  String get costFixedCycleQuarterly => '3 ayda bir';
 
   @override
-  String get costFixedCycleYearly => 'Yearly';
+  String get costFixedCycleYearly => 'Yıllık';
 
   @override
   String costFixedCycleMonths(int months) {
-    return 'Every $months months';
+    return 'Her $months ayda bir';
   }
 
   @override
   String costFixedPerMonth(String amount) {
-    return '$amount/mo';
+    return '$amount/ay';
   }
 
   @override
   String costFixedPerYear(String amount) {
-    return '$amount/yr';
+    return '$amount/yıl';
   }
 
   @override
   String costFixedPerPeriod(String amount, int months) {
-    return '$amount / $months mo';
+    return '$amount / $months ay';
   }
 
   @override
   String costFixedRenewsOn(String date) {
-    return 'Renews $date';
+    return 'Yenileme: $date';
   }
 
   @override
-  String get costFixedNoPrice => 'Price not set';
+  String get costFixedNoPrice => 'Fiyat belirlenmedi';
 
   @override
   String costFixedUnpricedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count without a price',
-      one: '1 without a price',
+      other: '$count tanesinde fiyat yok',
+      one: '1 tanesinde fiyat yok',
     );
     return '$_temp0';
   }
 
   @override
-  String get costFixedColService => 'Service';
+  String get costFixedColService => 'Hizmet';
 
   @override
-  String get costFixedColPeriod => 'Billing period';
+  String get costFixedColPeriod => 'Faturalandırma dönemi';
 
   @override
-  String get costFixedColRenews => 'Next renewal';
+  String get costFixedColRenews => 'Sonraki yenileme';
 
   @override
-  String get costFixedColAmount => 'Amount';
+  String get costFixedColAmount => 'Tutar';
 
   @override
   String get costFixedEmpty =>
-      'No fixed subscriptions configured yet. Add renewal prices in Vendors.';
+      'Henüz sabit abonelik ayarlanmadı. Yenileme fiyatlarını Sağlayıcılar bölümünden ekleyin.';
 
   @override
   String get costFixedNote =>
-      'Fixed subscriptions are managed in Vendors and kept separate from daily consumable spend.';
+      'Sabit abonelikler Sağlayıcılar bölümünde yönetilir ve günlük tüketim harcamasından ayrı tutulur.';
 
   @override
   String get vendorBillingFree => 'Ücretsiz plan';
@@ -30714,94 +30844,96 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get upgradePromptBotsTitle => 'Need more bots?';
+  String get upgradePromptBotsTitle => 'Daha fazla bot mu gerekiyor?';
 
   @override
   String upgradePromptBotsBody(int count) {
-    return 'Your current plan includes up to $count bots. Upgrade to create more bots for your projects.';
+    return 'Mevcut planınız en fazla $count bot içerir. Projeleriniz için daha fazla bot oluşturmak üzere planınızı yükseltin.';
   }
 
   @override
-  String get upgradePromptComputersTitle => 'Need another cloud computer?';
+  String get upgradePromptComputersTitle =>
+      'Başka bir bulut bilgisayarı mı gerekiyor?';
 
   @override
   String upgradePromptComputersBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count cloud computers',
-      one: '1 cloud computer',
+      other: '$count bulut bilgisayarı',
+      one: '1 bulut bilgisayarı',
     );
-    return 'Your current plan includes $_temp0. Upgrade to run more computers in parallel.';
+    return 'Mevcut planınız $_temp0 içerir. Aynı anda daha fazla bilgisayar çalıştırmak için planınızı yükseltin.';
   }
 
   @override
-  String get upgradePromptProactiveTitle => 'More proactive bots';
+  String get upgradePromptProactiveTitle => 'Daha fazla proaktif bot';
 
   @override
   String upgradePromptProactiveBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count proactive bots',
-      one: '1 proactive bot',
+      other: '$count proaktif bot',
+      one: '1 proaktif bot',
     );
-    return 'Your current plan allows $_temp0 checking in on its own. Upgrade to turn on check-ins for more bots.';
+    return 'Mevcut planınız kendi kendine bilgilendirme yapan $_temp0 kullanımına izin verir. Daha fazla bot için bilgilendirmeleri açmak üzere planınızı yükseltin.';
   }
 
   @override
-  String get upgradePromptCheckinsTitle => 'Faster check-ins';
+  String get upgradePromptCheckinsTitle => 'Daha sık bilgilendirmeler';
 
   @override
   String upgradePromptCheckinsBody(int hours) {
-    return 'Your current plan checks in every $hours hours at most. Upgrade for more frequent scans.';
+    return 'Mevcut planınız en fazla $hours saatte bir kontrol eder. Daha sık tarama için planınızı yükseltin.';
   }
 
   @override
-  String get upgradePromptDomainsTitle => 'Use a custom domain';
+  String get upgradePromptDomainsTitle => 'Özel alan adı kullanın';
 
   @override
   String get upgradePromptDomainsFreeBody =>
-      'Connect or buy a custom domain for your published sites.';
+      'Yayınladığınız siteler için özel bir alan adı bağlayın veya satın alın.';
 
   @override
   String upgradePromptDomainsLimitBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count custom domains',
-      one: '1 custom domain',
+      other: '$count özel alan adı',
+      one: '1 özel alan adı',
     );
-    return 'Your current plan includes $_temp0. Upgrade to add more domains.';
+    return 'Mevcut planınız $_temp0 içerir. Daha fazla alan adı eklemek için planınızı yükseltin.';
   }
 
   @override
-  String get upgradePromptEmailTitle => 'More bot email';
+  String get upgradePromptEmailTitle => 'Daha fazla bot e-postası';
 
   @override
   String get upgradePromptEmailAddressBody =>
-      'You\'ve reached your plan\'s limit for bot email addresses. Upgrade to give more bots their own inbox.';
+      'Planınızdaki bot e-posta adresi sınırına ulaştınız. Daha fazla bota kendi gelen kutusunu vermek için planınızı yükseltin.';
 
   @override
-  String get upgradePromptEmailOutboundTitle => 'Email new people';
+  String get upgradePromptEmailOutboundTitle =>
+      'Yeni kişilere e-posta gönderin';
 
   @override
   String get upgradePromptEmailOutboundBody =>
-      'On Free, bots can reply to incoming emails. Upgrade to let bots start new email threads.';
+      'Ücretsiz planda botlar gelen e-postaları yanıtlayabilir. Botların yeni e-posta yazışmaları başlatması için planınızı yükseltin.';
 
   @override
-  String get botEmailOutboundTitle => 'Send new emails';
+  String get botEmailOutboundTitle => 'Yeni e-posta gönder';
 
   @override
   String get botEmailOutboundFreeSubtitle =>
-      'Replies only on Free — upgrade to email new people';
+      'Ücretsiz planda yalnızca yanıtlar – yeni kişilere e-posta göndermek için yükseltin';
 
   @override
-  String get creditsLowSeePlans => 'Low credits · See plans';
+  String get creditsLowSeePlans => 'Kredi az · Planları gör';
 
   @override
   String get paywallRolloverReassurance =>
-      'Unused credits roll over every month. Cancel anytime.';
+      'Kullanılmayan krediler her ay devreder. İstediğiniz zaman iptal edin.';
 
   @override
   String get payFeedbackTitle => 'Kısa bir soru';
@@ -30933,175 +31065,175 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String previewCouldNotExtract(String name) {
-    return 'Could not extract $name';
+    return '$name dosyası çıkarılamadı';
   }
 
   @override
   String previewFilterFiles(int count) {
-    return 'Filter $count files…';
+    return '$count dosyayı filtrele…';
   }
 
   @override
   String previewArchiveSummary(int count, String size) {
-    return '$count files · $size';
+    return '$count dosya · $size';
   }
 
   @override
-  String get previewNoFilesHere => 'No files here';
+  String get previewNoFilesHere => 'Burada dosya yok';
 
   @override
-  String get previewGoToPage => 'Go to page';
+  String get previewGoToPage => 'Sayfaya git';
 
   @override
-  String get previewCancel => 'Cancel';
+  String get previewCancel => 'İptal';
 
   @override
-  String get previewGo => 'Go';
+  String get previewGo => 'Başlat';
 
   @override
-  String get previewFindInDocument => 'Find in document…';
+  String get previewFindInDocument => 'Belgede bul…';
 
   @override
-  String get previewPrevMatch => 'Previous match';
+  String get previewPrevMatch => 'Önceki eşleşme';
 
   @override
-  String get previewNextMatch => 'Next match';
+  String get previewNextMatch => 'Sonraki eşleşme';
 
   @override
-  String get previewCloseSearch => 'Close search';
+  String get previewCloseSearch => 'Aramayı kapat';
 
   @override
-  String get previewTocTooltip => 'Table of contents (T)';
+  String get previewTocTooltip => 'İçindekiler (T)';
 
   @override
-  String get previewThumbnailsTooltip => 'Page thumbnails';
+  String get previewThumbnailsTooltip => 'Sayfa küçük resimleri';
 
   @override
-  String get previewSearchShortcutTooltip => 'Search (⌘F)';
+  String get previewSearchShortcutTooltip => 'Ara (⌘F)';
 
   @override
-  String get previewZoomOut => 'Zoom out';
+  String get previewZoomOut => 'Uzaklaştır';
 
   @override
-  String get previewZoomIn => 'Zoom in';
+  String get previewZoomIn => 'Yakınlaştır';
 
   @override
-  String get previewNightPaper => 'Night paper mode';
+  String get previewNightPaper => 'Gece kağıdı modu';
 
   @override
-  String get previewContents => 'Contents';
+  String get previewContents => 'İçindekiler';
 
   @override
-  String get previewRotate90 => 'Rotate 90°';
+  String get previewRotate90 => '90° döndür';
 
   @override
-  String get previewRotate => 'Rotate';
+  String get previewRotate => 'Döndür';
 
   @override
-  String get previewRendered => 'Rendered';
+  String get previewRendered => 'İşlenmiş';
 
   @override
-  String get previewSource => 'Source';
+  String get previewSource => 'Kaynak';
 
   @override
   String previewCodeLines(int count, String lang) {
-    return '$count lines$lang';
+    return '$count satır$lang';
   }
 
   @override
-  String get previewSearchCode => 'Search code';
+  String get previewSearchCode => 'Kodda ara';
 
   @override
-  String get previewDisableWordWrap => 'Disable word wrap';
+  String get previewDisableWordWrap => 'Sözcük kaydırmayı kapat';
 
   @override
-  String get previewEnableWordWrap => 'Enable word wrap';
+  String get previewEnableWordWrap => 'Sözcük kaydırmayı aç';
 
   @override
-  String get previewCopyAll => 'Copy all';
+  String get previewCopyAll => 'Tümünü kopyala';
 
   @override
-  String get previewCopied => 'Copied';
+  String get previewCopied => 'Kopyalandı';
 
   @override
   String previewCopiedItem(String item) {
-    return 'Copied $item';
+    return '$item kopyalandı';
   }
 
   @override
-  String get previewFilterLines => 'Filter lines…';
+  String get previewFilterLines => 'Satırları filtrele…';
 
   @override
-  String get previewRows => 'Rows';
+  String get previewRows => 'Satırlar';
 
   @override
-  String get previewSchema => 'Schema';
+  String get previewSchema => 'Şema';
 
   @override
   String previewCouldNotOpenAttachment(String name) {
-    return 'Could not open attachment $name';
+    return '$name eki açılamadı';
   }
 
   @override
-  String get previewMailFrom => 'From';
+  String get previewMailFrom => 'Kaynak';
 
   @override
-  String get previewMailTo => 'To';
+  String get previewMailTo => 'Nereye';
 
   @override
-  String get previewMailCc => 'Cc';
+  String get previewMailCc => 'Bilgi';
 
   @override
-  String get previewMailDate => 'Date';
+  String get previewMailDate => 'Tarih';
 
   @override
-  String get previewEmptyMessageBody => '(Empty message body)';
+  String get previewEmptyMessageBody => '(Boş mesaj gövdesi)';
 
   @override
   String previewEventNumber(int number) {
-    return 'Event $number';
+    return 'Etkinlik $number';
   }
 
   @override
-  String get previewStarts => 'Starts';
+  String get previewStarts => 'Başlangıç';
 
   @override
-  String get previewEnds => 'Ends';
+  String get previewEnds => 'Bitiş';
 
   @override
-  String get previewLocation => 'Location';
+  String get previewLocation => 'Konum';
 
   @override
-  String get previewOrganizer => 'Organizer';
+  String get previewOrganizer => 'Düzenleyen';
 
   @override
-  String get previewPhone => 'Phone';
+  String get previewPhone => 'Telefon';
 
   @override
-  String get previewEmail => 'Email';
+  String get previewEmail => 'E-posta';
 
   @override
   String get previewWeb => 'Web';
 
   @override
   String previewSearchTranscript(int count) {
-    return 'Search transcript ($count cues)…';
+    return 'Dökümde ara ($count bölüm)…';
   }
 
   @override
-  String get previewTranscriptCopied => 'Transcript copied';
+  String get previewTranscriptCopied => 'Döküm kopyalandı';
 
   @override
-  String get previewLineCopied => 'Line copied';
+  String get previewLineCopied => 'Satır kopyalandı';
 
   @override
-  String get previewPause => 'Pause';
+  String get previewPause => 'Duraklat';
 
   @override
-  String get previewPlay => 'Play';
+  String get previewPlay => 'Oynat';
 
   @override
-  String get previewTypeSampleText => 'Type sample text';
+  String get previewTypeSampleText => 'Örnek metin yaz';
 
   @override
   String previewPxSize(int size) {
@@ -31109,250 +31241,250 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get previewPreparingVideo => 'Preparing video preview…';
+  String get previewPreparingVideo => 'Video önizlemesi hazırlanıyor…';
 
   @override
-  String get previewPreparingAudio => 'Preparing audio preview…';
+  String get previewPreparingAudio => 'Ses önizlemesi hazırlanıyor…';
 
   @override
   String get previewVideoTruncatedNotice =>
-      'Preview of first 5 min (720p) — Open or Save for full file';
+      'İlk 5 dk önizleme (720p) – dosyanın tamamı için Aç veya Kaydet';
 
   @override
   String previewMediaReady(String name, String size) {
-    return '$name · $size preview ready';
+    return '$name · $size önizleme hazır';
   }
 
   @override
-  String get previewPlayMp4 => 'Play MP4 preview';
+  String get previewPlayMp4 => 'MP4 önizlemesini oynat';
 
   @override
-  String get previewPlayMp3 => 'Play MP3 preview';
+  String get previewPlayMp3 => 'MP3 önizlemesini oynat';
 
   @override
-  String get previewTypeLabel => 'Type';
+  String get previewTypeLabel => 'Tür';
 
   @override
-  String get previewSizeLabel => 'Size';
+  String get previewSizeLabel => 'Boyut';
 
   @override
-  String get previewCopy => 'Copy';
+  String get previewCopy => 'Kopyala';
 
   @override
   String previewLabelCopied(String label) {
-    return '$label copied';
+    return '$label kopyalandı';
   }
 
   @override
-  String get previewPreparingPresentation => 'Preparing presentation…';
+  String get previewPreparingPresentation => 'Sunum hazırlanıyor…';
 
   @override
-  String get previewPrevSlide => 'Previous slide (←)';
+  String get previewPrevSlide => 'Önceki slayt (←)';
 
   @override
-  String get previewNextSlide => 'Next slide (→)';
+  String get previewNextSlide => 'Sonraki slayt (→)';
 
   @override
-  String get previewFilmstrip => 'Filmstrip (T)';
+  String get previewFilmstrip => 'Film şeridi (T)';
 
   @override
-  String get previewSpeakerNotesTooltip => 'Speaker notes (N)';
+  String get previewSpeakerNotesTooltip => 'Konuşmacı notları (N)';
 
   @override
-  String get previewSlides => 'Slides';
+  String get previewSlides => 'Slaytlar';
 
   @override
-  String get previewAllPages => 'All Pages';
+  String get previewAllPages => 'Tüm sayfalar';
 
   @override
   String previewSpeakerNotesTitle(int number) {
-    return 'Speaker notes · Slide $number';
+    return 'Konuşmacı notları · Slayt $number';
   }
 
   @override
-  String get previewCopyNotes => 'Copy notes';
+  String get previewCopyNotes => 'Notları kopyala';
 
   @override
-  String get previewNotesCopied => 'Notes copied';
+  String get previewNotesCopied => 'Notlar kopyalandı';
 
   @override
-  String get previewNoSpeakerNotes => 'No speaker notes on this slide.';
+  String get previewNoSpeakerNotes => 'Bu slaytta konuşmacı notu yok.';
 
   @override
   String previewSlideTitle(int number, String title) {
-    return 'Slide $number$title';
+    return 'Slayt $number$title';
   }
 
   @override
-  String get previewCouldNotOpenSpreadsheet => 'Could not open spreadsheet';
+  String get previewCouldNotOpenSpreadsheet => 'E-tablo açılamadı';
 
   @override
-  String get previewReturnToGrid => 'Return to interactive grid';
+  String get previewReturnToGrid => 'Etkileşimli tabloya dön';
 
   @override
-  String get previewFilterRows => 'Filter rows…';
+  String get previewFilterRows => 'Satırları filtrele…';
 
   @override
-  String get previewCopyCell => 'Copy cell';
+  String get previewCopyCell => 'Hücreyi kopyala';
 
   @override
-  String get previewNoMatchingRows => 'No matching rows';
+  String get previewNoMatchingRows => 'Eşleşen satır yok';
 
   @override
-  String get previewEmptySheet => 'Empty sheet';
+  String get previewEmptySheet => 'Boş sayfa';
 
   @override
   String previewLoadMoreRows(int loaded, int total) {
-    return 'Load more rows ($loaded of $total)';
+    return 'Daha fazla satır yükle ($loaded / $total)';
   }
 
   @override
   String previewSheetStatus(int rows, int cols) {
-    return '$rows rows · $cols cols';
+    return '$rows satır · $cols sütun';
   }
 
   @override
-  String get previewGrid => 'Grid';
+  String get previewGrid => 'Tablo';
 
   @override
-  String get previewPrintPdf => 'Print PDF';
+  String get previewPrintPdf => 'PDF yazdır';
 
   @override
-  String get previewSearchSheet => 'Search sheet (⌘F)';
+  String get previewSearchSheet => 'Sayfada ara (⌘F)';
 
   @override
   String get previewDiff => 'Diff';
 
   @override
-  String get previewRaw => 'Raw';
+  String get previewRaw => 'Ham';
 
   @override
-  String get previewTree => 'Tree';
+  String get previewTree => 'Ağaç';
 
   @override
-  String get previewFilterKeys => 'Filter keys…';
+  String get previewFilterKeys => 'Anahtarları filtrele…';
 
   @override
   String get previewNotebook => 'Notebook';
 
   @override
-  String get previewRawJson => 'Raw JSON';
+  String get previewRawJson => 'Ham JSON';
 
   @override
-  String get previewCellCopied => 'Cell copied';
+  String get previewCellCopied => 'Hücre kopyalandı';
 
   @override
   String previewBackTo(String name) {
-    return 'Back to $name';
+    return 'Geri dön: $name';
   }
 
   @override
-  String get previewFullScreen => 'Full screen (F)';
+  String get previewFullScreen => 'Tam ekran (F)';
 
   @override
-  String get previewExitFullScreen => 'Exit full screen (Esc)';
+  String get previewExitFullScreen => 'Tam ekrandan çık (Esc)';
 
   @override
   String approvalAccountLabel(String account) {
-    return 'Account: $account';
+    return 'Hesap: $account';
   }
 
   @override
-  String get accountsSectionTitle => 'Accounts';
+  String get accountsSectionTitle => 'Hesaplar';
 
   @override
-  String get botsWithAccessTitle => 'Bots with access';
+  String get botsWithAccessTitle => 'Erişimi olan botlar';
 
   @override
-  String get accountDefaultBadge => 'Default';
+  String get accountDefaultBadge => 'Varsayılan';
 
   @override
-  String get accountRenameAction => 'Rename';
+  String get accountRenameAction => 'Yeniden adlandır';
 
   @override
-  String get accountSetDefaultAction => 'Set as default';
+  String get accountSetDefaultAction => 'Varsayılan yap';
 
   @override
-  String get accountRenameTitle => 'Rename account';
+  String get accountRenameTitle => 'Hesabı yeniden adlandır';
 
   @override
-  String get accountLabelField => 'Account label';
+  String get accountLabelField => 'Hesap etiketi';
 
   @override
-  String get accountLabelOptionalField => 'Account label (optional)';
+  String get accountLabelOptionalField => 'Hesap etiketi (isteğe bağlı)';
 
   @override
-  String get accountLabelHint => 'e.g. Work, Personal, Team';
+  String get accountLabelHint => 'örn. İş, Kişisel, Ekip';
 
   @override
   String addAnotherAppAccount(String app) {
-    return 'Add another $app account';
+    return 'Başka bir $app hesabı ekle';
   }
 
   @override
   String disconnectAccountTitle(String name) {
-    return 'Disconnect $name?';
+    return '$name bağlantısı kesilsin mi?';
   }
 
   @override
   String disconnectAccountBody(String sharedNote, String otherNote) {
-    return 'Bots will lose access to this account.$sharedNote$otherNote';
+    return 'Botlar bu hesaba erişimini kaybeder.$sharedNote$otherNote';
   }
 
   @override
   String disconnectAllAccountsTitle(int count, String app) {
-    return 'Disconnect all $count $app accounts?';
+    return '$count $app hesabının tümünün bağlantısı kesilsin mi?';
   }
 
   @override
   String disconnectAllAccountsBody(String app) {
-    return 'Bots will lose access to every connected $app account.';
+    return 'Botlar bağlı tüm $app hesaplarına erişimini kaybeder.';
   }
 
   @override
   String disconnectAllAccountsButton(int count) {
-    return 'Disconnect all $count accounts';
+    return '$count hesabın tümünün bağlantısını kes';
   }
 
   @override
-  String get noConnectedAccountsForApp => 'No connected accounts for this app.';
+  String get noConnectedAccountsForApp => 'Bu uygulama için bağlı hesap yok.';
 
   @override
   String accountsSharedWithNote(String apps) {
-    return 'Accounts here are shared with $apps.';
+    return 'Buradaki hesaplar şu uygulamalarla paylaşılır: $apps.';
   }
 
   @override
   String botAccountAccessHelp(String app, String bot) {
-    return 'Choose which $app accounts $bot can use.';
+    return '$bot botunun hangi $app hesaplarını kullanabileceğini seçin.';
   }
 
   @override
   String allAppAccountsToggle(String app) {
-    return 'All $app accounts';
+    return 'Tüm $app hesapları';
   }
 
   @override
   String accountIdentityConnected(String identity) {
-    return '$identity connected';
+    return '$identity bağlandı';
   }
 
   @override
   String accountAlreadyConnectedMessage(String app) {
-    return '$app account is already connected.';
+    return '$app hesabı zaten bağlı.';
   }
 
   @override
-  String get tryDifferentAccount => 'Try a different account';
+  String get tryDifferentAccount => 'Başka hesap dene';
 
   @override
   String connectedCountBadge(int count) {
-    return '$count connected';
+    return '$count bağlı';
   }
 
   @override
   String moreAccountsCount(int count) {
-    return '+$count more';
+    return '+$count tane daha';
   }
 
   @override
@@ -31397,14 +31529,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fullAppNeeded =>
-      'Needs the full Linux app (AppImage or tar.gz) from casama.ai';
+      'casama.ai adresinden tam Linux uygulaması (AppImage veya tar.gz) gerekir';
 
   @override
-  String get fullAppNeededShort => 'full app';
+  String get fullAppNeededShort => 'tam uygulama';
 
   @override
   String get snapMicNotAllowed =>
-      'Casama can\'t use the microphone yet. Allow it in App Center → Casama → Permissions, or run: snap connect casama:audio-record';
+      'Casama henüz mikrofonu kullanamıyor. App Center → Casama → İzinler bölümünden izin verin veya şunu çalıştırın: snap connect casama:audio-record';
 
   @override
   String get pinBot => 'Sabitle';
@@ -31476,95 +31608,96 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bot bilgisayarlarının nerede çalışacağını seçin veya kendi API anahtarınızı kullanın';
 
   @override
-  String get reachabilityOfflineTitle => 'Can\'t reach server';
+  String get reachabilityOfflineTitle => 'Sunucuya ulaşılamıyor';
 
   @override
-  String get reachabilityDockerTitle => 'Docker isn\'t running';
+  String get reachabilityDockerTitle => 'Docker çalışmıyor';
 
   @override
-  String get reachabilityReconnecting => 'Reconnecting…';
+  String get reachabilityReconnecting => 'Yeniden bağlanıyor…';
 
   @override
-  String get reachabilityBackOnline => 'Back online';
+  String get reachabilityBackOnline => 'Yeniden çevrimiçi';
 
   @override
-  String get reachabilityOfflineHint => 'Retrying automatically';
+  String get reachabilityOfflineHint => 'Otomatik olarak tekrar deneniyor';
 
   @override
-  String get reachabilityDockerHint => 'Open Docker to start your server';
+  String get reachabilityDockerHint =>
+      'Sunucunuzu başlatmak için Docker\'ı açın';
 
   @override
   String get reachabilityServerOfflineHint =>
-      'Check that the host computer is awake';
+      'Ana bilgisayarın açık olduğunu kontrol edin';
 
   @override
-  String get reachabilityRetry => 'Retry';
+  String get reachabilityRetry => 'Tekrar dene';
 
   @override
-  String get liveTrayWaitingForYou => 'Waiting for you';
+  String get liveTrayWaitingForYou => 'Sizi bekliyor';
 
   @override
-  String get liveTrayThinking => 'Thinking…';
+  String get liveTrayThinking => 'Düşünüyor…';
 
   @override
   String liveTrayReplyHint(String name) {
-    return 'Reply to $name…';
+    return '$name kişisine yanıtla…';
   }
 
   @override
-  String get liveTrayStop => 'Stop';
+  String get liveTrayStop => 'Durdur';
 
   @override
-  String get liveTrayNoMessages => 'No messages yet';
+  String get liveTrayNoMessages => 'Henüz mesaj yok';
 
   @override
-  String get liveTrayExpand => 'Show recent messages';
+  String get liveTrayExpand => 'Son mesajları göster';
 
   @override
-  String get liveTrayCollapse => 'Hide recent messages';
+  String get liveTrayCollapse => 'Son mesajları gizle';
 
   @override
   String liveTrayOpening(String target) {
-    return 'Opening $target';
+    return 'Açılıyor: $target';
   }
 
   @override
   String liveTrayClicking(String target) {
-    return 'Clicking $target';
+    return 'Tıklanıyor: $target';
   }
 
   @override
-  String get liveTrayTyping => 'Typing…';
+  String get liveTrayTyping => 'Yazıyor…';
 
   @override
-  String get liveTrayReadingPage => 'Reading page';
+  String get liveTrayReadingPage => 'Sayfayı okuyor';
 
   @override
   String liveTrayPressing(String key) {
-    return 'Pressing $key';
+    return 'Tuşa basılıyor: $key';
   }
 
   @override
-  String get liveTrayUsingDesktop => 'Using desktop';
+  String get liveTrayUsingDesktop => 'Masaüstünü kullanıyor';
 
   @override
-  String get appBrowserModeAuto => 'Smart (Recommended)';
+  String get appBrowserModeAuto => 'Akıllı (Önerilen)';
 
   @override
   String get appBrowserModeAutoHelp =>
-      'Uses this device when you\'re here on desktop, or when a site needs you; uses the bot\'s computer for routines and background tasks.';
+      'Masaüstünde başındayken veya bir site sizi gerektirdiğinde bu cihazı kullanır; rutinler ve arka plan görevleri için botun bilgisayarını kullanır.';
 
   @override
-  String get sidePanelBrowser => 'Browser';
+  String get sidePanelBrowser => 'Tarayıcı';
 
   @override
-  String get liveStatusWorking => 'Working';
+  String get liveStatusWorking => 'Çalışıyor';
 
   @override
-  String get liveStatusInControl => 'In control';
+  String get liveStatusInControl => 'Kontrolde';
 
   @override
-  String get liveStatusInteractive => 'Interactive';
+  String get liveStatusInteractive => 'Etkileşimli';
 
   @override
   String get appBrowserRequestMobileSite => 'Mobil Siteyi İste';
@@ -31931,5 +32064,5 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get openLinkInCasama => 'Open in Casama';
+  String get openLinkInCasama => 'Casama\'da aç';
 }

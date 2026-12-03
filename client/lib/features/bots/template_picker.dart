@@ -366,6 +366,7 @@ class _PersonaGalleryState extends ConsumerState<_PersonaGallery> {
                 TextField(
                   key: const Key('personaSearch'),
                   controller: _search,
+                  textInputAction: TextInputAction.search,
                   decoration: InputDecoration(hintText: l10n.searchPersonas, prefixIcon: const Icon(LucideIcons.search, size: 20)),
                   onChanged: (_) => setState(() {}),
                 ),

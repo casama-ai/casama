@@ -601,6 +601,7 @@ class _PlaceFieldState extends ConsumerState<_PlaceField> {
           controller: widget.controller,
           focusNode: _focus,
           onChanged: _typed,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           autocorrect: false,
           decoration: InputDecoration(

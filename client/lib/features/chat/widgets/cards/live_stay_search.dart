@@ -270,6 +270,7 @@ class _StaySearchFormState extends ConsumerState<StaySearchForm> {
           controller: _where,
           focusNode: _focus,
           onChanged: _typed,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.done,
           autocorrect: false,
           decoration: InputDecoration(
@@ -343,6 +344,7 @@ class _StaySearchFormState extends ConsumerState<StaySearchForm> {
           key: const Key('staySearchBudget'),
           controller: _budget,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
             LengthLimitingTextInputFormatter(9),

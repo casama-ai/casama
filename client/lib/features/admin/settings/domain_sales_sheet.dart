@@ -231,6 +231,7 @@ class _DomainSalesSheetState extends ConsumerState<_DomainSalesSheet> {
                 enabled: _loaded,
                 autocorrect: false,
                 enableSuggestions: false,
+                textInputAction: TextInputAction.done,
                 decoration: InputDecoration(
                   hintText: l10n.adminDomainAddTldHint,
                   errorText: _tldError,
@@ -263,6 +264,7 @@ class _DomainSalesSheetState extends ConsumerState<_DomainSalesSheet> {
                 controller: _firstMonth,
                 enabled: _loaded,
                 keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: InputDecoration(
                   labelText: l10n.adminDomainCapFirstMonth,
@@ -280,6 +282,7 @@ class _DomainSalesSheetState extends ConsumerState<_DomainSalesSheet> {
                 controller: _perMonth,
                 enabled: _loaded,
                 keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.done,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: InputDecoration(
                   labelText: l10n.adminDomainCapPerMonth,

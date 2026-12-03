@@ -26,7 +26,7 @@ Conecte Gmail, Google Agenda, Notion, Slack, Drive e muitos outros. Os logins do
 Código aberto e seu
 O Casama é open source: os apps, SDKs, CLI e as regras de segurança que definem o que um bot pode fazer são públicos, para você ver exatamente quando ele precisa perguntar primeiro. Os bots rodam no Casama Cloud, onde os modelos de IA são escolhidos para você sem precisar de chaves, ou você pode conectar suas próprias chaves de provedor.
 
-As mesmas conversas no seu celular, no seu Mac e na web. O Casama Cloud tem um plano Grátis.
+As mesmas conversas no Windows, Mac, Linux, Android, iPhone, Edge, Chrome, Firefox e na web. O Casama Cloud tem um plano Grátis.
 
 Termos de Uso: https://casama.ai/terms
 Política de Privacidade: https://casama.ai/privacy

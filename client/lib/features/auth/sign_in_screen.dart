@@ -789,6 +789,8 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                                 ),
                               ),
                               keyboardType: TextInputType.emailAddress,
+                              autocorrect: false,
+                              enableSuggestions: false,
                               textInputAction: _usePassword
                                   ? TextInputAction.next
                                   : TextInputAction.send,
@@ -819,6 +821,8 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                                         suffixIcon: toggle,
                                       ),
                                       obscureText: hidden,
+                                      autocorrect: false,
+                                      enableSuggestions: false,
                                       autofillHints: [
                                         _signUp
                                             ? AutofillHints.newPassword
@@ -1107,7 +1111,9 @@ class _SsoFormState extends State<_SsoForm> {
           controller: _c,
           autofocus: true,
           autocorrect: false,
+          enableSuggestions: false,
           keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.email],
           decoration: InputDecoration(
             labelText: l10n.workEmail,

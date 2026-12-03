@@ -202,6 +202,7 @@ class LiveBrowserToolbar extends StatelessWidget {
                 keyboardType: TextInputType.url,
                 textInputAction: TextInputAction.go,
                 autocorrect: false,
+                enableSuggestions: false,
                 style: context.textTheme.bodySmall,
                 decoration: InputDecoration(
                   hintText: addressHint ?? l10n.appBrowserAddress,

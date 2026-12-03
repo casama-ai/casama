@@ -314,6 +314,7 @@ class _AdminJsonEditorState extends State<AdminJsonEditor> {
           minLines: widget.minLines,
           maxLines: widget.maxLines,
           keyboardType: TextInputType.multiline,
+          textInputAction: TextInputAction.newline,
           autocorrect: false,
           enableSuggestions: false,
           smartQuotesType: SmartQuotesType.disabled,

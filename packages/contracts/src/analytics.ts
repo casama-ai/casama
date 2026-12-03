@@ -9,7 +9,7 @@ export interface CatalogProperty {
 
 export interface CatalogEvent {
   name: string;
-  by: Array<"client" | "server">;
+  by: Array<"client" | "server" | "extension">;
   description: string;
   properties: Record<string, CatalogProperty>;
   funnels: string[];
@@ -71,7 +71,7 @@ export function clientEventProperties(
 ): Record<string, string[]> {
   return Object.fromEntries(
     c.events
-      .filter((e) => e.by.includes("client"))
+      .filter((e) => e.by.includes("client") || e.by.includes("extension"))
       .map((e) => [e.name, Object.keys(e.properties ?? {}).filter((k) => !k.includes("*"))]),
   );
 }

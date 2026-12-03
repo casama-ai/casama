@@ -433,6 +433,8 @@ class _NewRequestSheetState extends ConsumerState<_NewRequestSheet> {
           controller: _title,
           maxLength: 80,
           autofocus: widget.title == null,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.galleryRequestTitleLabel,
             errorText: _error,
@@ -444,6 +446,9 @@ class _NewRequestSheetState extends ConsumerState<_NewRequestSheet> {
           maxLength: 500,
           minLines: 2,
           maxLines: 5,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(labelText: l10n.galleryRequestDetails),
         ),
       ],

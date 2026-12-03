@@ -314,6 +314,7 @@ class _PdfPagesState extends State<PdfPages> {
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.go,
           decoration: InputDecoration(hintText: '1 – $_pageCount'),
           onSubmitted: (v) => Navigator.of(ctx).pop(int.tryParse(v.trim())),
         ),
@@ -491,6 +492,7 @@ class _PdfPagesState extends State<PdfPages> {
                           child: TextField(
                             controller: _searchCtrl,
                             focusNode: _searchFocus,
+                            textInputAction: TextInputAction.search,
                             style: context.textTheme.bodySmall,
                             decoration: InputDecoration(
                               hintText: context.l10n.previewFindInDocument,

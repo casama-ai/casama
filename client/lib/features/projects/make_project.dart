@@ -98,6 +98,7 @@ class _MakeProjectState extends ConsumerState<_MakeProject> {
           controller: _name,
           autofocus: true,
           maxLength: 200,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.projectName,

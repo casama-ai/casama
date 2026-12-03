@@ -365,6 +365,8 @@ class _ConfirmMoveSheetState extends State<_ConfirmMoveSheet> {
           key: const Key('domainMoveOutName'),
           controller: _c,
           autofocus: true,
+          keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.done,
           autocorrect: false,
           enableSuggestions: false,
           decoration: InputDecoration(hintText: widget.name),

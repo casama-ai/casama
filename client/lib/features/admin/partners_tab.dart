@@ -304,6 +304,7 @@ class PartnerCommissionList extends ConsumerWidget {
         submitLabel: action == UpdateAdminPartnerCommissionRequestActionEnum.hold
             ? l10n.adminPartnersHold
             : l10n.adminPartnersVoid,
+        textCapitalization: TextCapitalization.sentences,
         fieldKey: const Key('adminPartnerCommissionNote'),
       );
       if (note == null || !context.mounted) return;
@@ -482,6 +483,8 @@ class _PartnerDetailState extends ConsumerState<PartnerDetail> {
       subtitle: l10n.adminPartnersLinkAccountHelp,
       submitLabel: l10n.adminPartnersLink,
       keyboardType: TextInputType.emailAddress,
+      autocorrect: false,
+      enableSuggestions: false,
       fieldKey: const Key('adminPartnerEmailField'),
     );
     if (email == null || email.trim().isEmpty || !mounted) return;
@@ -496,6 +499,7 @@ class _PartnerDetailState extends ConsumerState<PartnerDetail> {
       label: l10n.adminPartnersNotes,
       initial: p.notes ?? '',
       submitLabel: l10n.adminPartnersSave,
+      textCapitalization: TextCapitalization.sentences,
       fieldKey: const Key('adminPartnerNotesField'),
     );
     if (notes == null || !mounted) return;
@@ -764,16 +768,24 @@ class _AddPartnerSheetState extends ConsumerState<_AddPartnerSheet> {
           key: const Key('adminPartnerAddName'),
           controller: _name,
           autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersName),
         ),
         TextField(
           controller: _email,
           keyboardType: TextInputType.emailAddress,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersEmailOptional),
         ),
         TextField(
           controller: _channel,
           keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.adminPartnersChannelOptional),
         ),
       ],
@@ -849,26 +861,38 @@ class _AddCodeSheetState extends ConsumerState<_AddCodeSheet> {
           autofocus: true,
           textCapitalization: TextCapitalization.characters,
           autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersCode),
         ),
         TextField(
           controller: _dodo,
+          textCapitalization: TextCapitalization.characters,
           autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersDodoCode),
         ),
         TextField(
           controller: _apple,
+          textCapitalization: TextCapitalization.characters,
           autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersAppleCode),
         ),
         TextField(
           controller: _play,
+          textCapitalization: TextCapitalization.characters,
           autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(labelText: l10n.adminPartnersPlayCode),
         ),
         TextField(
           controller: _uses,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(labelText: l10n.adminPartnersWaitlistUses),
         ),
       ],

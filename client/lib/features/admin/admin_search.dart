@@ -472,6 +472,8 @@ class AdminConsoleSearchField extends StatelessWidget {
       key: const Key('adminConsoleSearch'),
       controller: controller,
       focusNode: focusNode,
+      autocorrect: false,
+      enableSuggestions: false,
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
         hintText: l10n.adminSearchHint,

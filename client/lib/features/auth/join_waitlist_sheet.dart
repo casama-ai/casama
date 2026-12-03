@@ -123,6 +123,7 @@ class _JoinWaitlistSheetState extends ConsumerState<JoinWaitlistSheet> {
           // Filled in already: the keyboard waits for the one optional line instead.
           autofocus: !_prefilled,
           autocorrect: false,
+          enableSuggestions: false,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
           textInputAction: TextInputAction.next,
@@ -149,6 +150,7 @@ class _JoinWaitlistSheetState extends ConsumerState<JoinWaitlistSheet> {
           controller: _note,
           maxLength: 280,
           buildCounter: _noCounter,
+          textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.waitlistNote,

@@ -777,7 +777,9 @@ class _JoinSpaceSheetState extends ConsumerState<JoinSpaceSheet> {
           key: const Key('inviteLinkField'),
           controller: _field,
           autofocus: !_quietClipboard,
+          keyboardType: TextInputType.url,
           autocorrect: false,
+          enableSuggestions: false,
           textInputAction: TextInputAction.go,
           onSubmitted: (v) => _open(v),
           decoration: InputDecoration(

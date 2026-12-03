@@ -381,6 +381,7 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
       TextField(
         key: const Key('appSearch'),
         controller: _search,
+        textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           hintText: l10n.searchApps,
           prefixIcon: const Icon(LucideIcons.search, size: 20),
@@ -1237,6 +1238,8 @@ class _AddIntegrationSheetState extends ConsumerState<AddIntegrationSheet> {
         TextField(
           key: const Key('integrationName'),
           controller: _name,
+          keyboardType: TextInputType.text,
+          textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.integrationName,
@@ -1255,6 +1258,7 @@ class _AddIntegrationSheetState extends ConsumerState<AddIntegrationSheet> {
           textInputAction: TextInputAction.next,
           keyboardType: needsUrl ? TextInputType.url : TextInputType.text,
           autocorrect: false,
+          enableSuggestions: false,
           decoration: InputDecoration(
             labelText: primaryLabel,
             hintText: needsUrl ? 'https://' : null,
@@ -1271,8 +1275,12 @@ class _AddIntegrationSheetState extends ConsumerState<AddIntegrationSheet> {
         if (secondaryLabel != null)
           TextField(
             controller: _secondary,
+            keyboardType: _kind == IntegrationKind.openapi
+                ? TextInputType.url
+                : TextInputType.text,
             textInputAction: TextInputAction.next,
             autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: secondaryLabel,
               prefixIcon: Icon(
@@ -1286,7 +1294,10 @@ class _AddIntegrationSheetState extends ConsumerState<AddIntegrationSheet> {
         if (_kind == IntegrationKind.pipedream)
           TextField(
             controller: _apps,
+            keyboardType: TextInputType.text,
             textInputAction: TextInputAction.next,
+            autocorrect: false,
+            enableSuggestions: false,
             decoration: InputDecoration(
               labelText: l10n.pipedreamApps,
               prefixIcon: const Icon(LucideIcons.layoutGrid, size: 20),

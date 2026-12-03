@@ -198,6 +198,8 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
             controller: ctrl,
             autofocus: true,
             autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               hintText: l10n.adminEmailLanguageTagHint,
               errorText: err,
@@ -369,6 +371,8 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
           controller: _subject,
           enabled: widget.enabled,
           maxLength: 120,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminEmailSubject,
             hintText: _locale == null && defaults['subject'] is String
@@ -385,6 +389,8 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
           controller: _preheader,
           enabled: widget.enabled,
           maxLength: 160,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminEmailPreheader,
             hintText: _locale == null && defaults['preheader'] is String
@@ -401,6 +407,8 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
           controller: _title,
           enabled: widget.enabled,
           maxLength: 120,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.adminEmailTitle,
             hintText: _locale == null && defaults['title'] is String
@@ -418,6 +426,9 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
           enabled: widget.enabled,
           minLines: 4,
           maxLines: 10,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(
             labelText: l10n.adminEmailIntro,
             helperText: l10n.adminEmailIntroHelp,
@@ -434,6 +445,8 @@ class _EmailCopyFormState extends State<EmailCopyForm> {
           controller: _button,
           enabled: widget.enabled,
           maxLength: 40,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: l10n.adminEmailButton,
             hintText: _locale == null && defaults['button'] is String

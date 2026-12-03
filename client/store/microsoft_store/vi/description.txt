@@ -26,7 +26,7 @@ Kết nối Gmail, Google Lịch, Notion, Slack, Drive cùng nhiều ứng dụn
 Mã nguồn mở và thuộc về bạn
 Casama là mã nguồn mở: các ứng dụng, SDK, CLI và những quy tắc an toàn quyết định bot được phép làm gì đều được công khai, giúp bạn biết chính xác khi nào bot phải hỏi ý kiến bạn trước. Bot chạy trên Casama Cloud — nơi mô hình AI được chọn sẵn cho bạn và không cần khóa API — hoặc bạn có thể kết nối khóa nhà cung cấp riêng.
 
-Đồng bộ các cuộc trò chuyện trên điện thoại, Mac và trình duyệt web. Casama Cloud có gói Miễn phí.
+Đồng bộ các cuộc trò chuyện trên Windows, Mac, Linux, Android, iPhone, Edge, Chrome, Firefox và trình duyệt web. Casama Cloud có gói Miễn phí.
 
 Điều khoản sử dụng: https://casama.ai/terms
 Chính sách quyền riêng tư: https://casama.ai/privacy

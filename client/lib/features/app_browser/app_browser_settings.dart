@@ -781,6 +781,9 @@ class _AppBrowserSettingsScreenState
             content: TextField(
               controller: ctrl,
               autofocus: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.done,
               decoration: const InputDecoration(hintText: 'Mozilla/5.0 …'), // l10n-ok: sample user-agent text
             ),
             actions: [

@@ -338,10 +338,12 @@ class _AddMemoryFormState extends State<_AddMemoryForm> {
           key: const Key('newMemoryText'),
           controller: _text,
           autofocus: true,
+          keyboardType: TextInputType.multiline,
           minLines: 3,
           maxLines: 8,
           maxLength: 2000,
           textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.newline,
           decoration: InputDecoration(hintText: _kind == 'fact' ? l10n.addMemoryFactHint : l10n.addMemoryPreferenceHint),
           onChanged: (_) => setState(() {}),
         ),
@@ -376,7 +378,7 @@ class _EditMemoryFormState extends State<_EditMemoryForm> {
       subtitle: l10n.editMemoryHelp,
       submitLabel: l10n.save,
       onSubmit: _text.text.trim().isEmpty ? null : () => Navigator.pop(context, _text.text.trim()),
-      children: [TextField(controller: _text, autofocus: true, minLines: 3, maxLines: 8, onChanged: (_) => setState(() {}))],
+      children: [TextField(controller: _text, autofocus: true, keyboardType: TextInputType.multiline, textCapitalization: TextCapitalization.sentences, textInputAction: TextInputAction.newline, minLines: 3, maxLines: 8, onChanged: (_) => setState(() {}))],
     );
   }
 }

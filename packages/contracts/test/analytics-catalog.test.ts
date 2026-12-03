@@ -33,6 +33,7 @@ function sources(dir: string, exts: string[]): string[] {
 }
 
 const clientSource = sources("client/lib", [".dart"]).join("\n");
+const extensionSource = sources("apps/extension/src", [".ts"]).join("\n");
 // The engine (apps/server, packages/agent) isn't in the public repo (ENGINE-SPLIT-PLAN §6.3);
 // there, the server half of these checks is skipped.
 const hasEngine = existsSync(join(root, "apps/server/src"));
@@ -138,6 +139,8 @@ describe("analytics catalog", () => {
       const quoted = new RegExp(`['"]${e.name}['"]`);
       if (e.by.includes("client"))
         expect(quoted.test(clientSource), `${e.name} (client)`).toBe(true);
+      if (e.by.includes("extension"))
+        expect(quoted.test(extensionSource), `${e.name} (extension)`).toBe(true);
       if (e.by.includes("server") && hasEngine)
         expect(quoted.test(serverSource), `${e.name} (server)`).toBe(true);
     }

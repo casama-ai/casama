@@ -140,6 +140,7 @@ class _CalculatorState extends State<_Calculator> {
                   child: TextField(
                     controller: x.controller,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textInputAction: x == fields.last ? TextInputAction.done : TextInputAction.next,
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
                     style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular),
                     decoration: InputDecoration(labelText: x.label, suffixText: x.suffix, isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),

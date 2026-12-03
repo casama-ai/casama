@@ -447,6 +447,7 @@ class _OwnerLiveScreenState extends ConsumerState<OwnerLiveScreen> {
               child: TextField(
                 key: const Key('liveSearch'),
                 controller: _search,
+                textInputAction: TextInputAction.search,
                 onChanged: (v) => setState(() => _query = v),
                 decoration: InputDecoration(
                   isDense: true,

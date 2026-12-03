@@ -20,6 +20,7 @@ import {
   type SentRecord,
   sentRecord,
 } from "../lib/context.ts";
+import { recordExtensionChatSent } from "../lib/devices-card.ts";
 import { bytesLabel, h, sizeLabel } from "../lib/dom.ts";
 import { pickElement } from "../lib/inject.ts";
 import type { Intent } from "../lib/intent.ts";
@@ -1724,6 +1725,7 @@ export class ChatView {
     const bot = this.bot;
     if (!bot) return;
     trackFeature(this.here.account, "extension_chat");
+    void recordExtensionChatSent();
     this.sendBtn.disabled = true;
     this.status.textContent = "";
     try {
