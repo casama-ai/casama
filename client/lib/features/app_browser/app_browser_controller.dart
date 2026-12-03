@@ -368,12 +368,13 @@ class AppBrowserController extends Notifier<AppBrowserSession>
           _channel.keyboard(allowed: allowed).then((_) {}, onError: (_) {}),
         );
       }
-      // On a Mac the page takes the keyboard natively once it's the person's: Flutter's focus
-      // goes too, so a Space or Enter meant for the page can't press the focused Hand Back
+      // On macOS and Linux the page takes the keyboard natively once it's the person's: Flutter's
+      // focus goes too, so a Space or Enter meant for the page can't press the focused Hand Back
       // (2026-12-02 e2e run: a hand-off "ended" by itself and the page took no typing).
       if (allowed == true &&
           !kIsWeb &&
-          defaultTargetPlatform == TargetPlatform.macOS) {
+          (defaultTargetPlatform == TargetPlatform.macOS ||
+              defaultTargetPlatform == TargetPlatform.linux)) {
         FocusManager.instance.primaryFocus?.unfocus();
       }
     }
@@ -1575,13 +1576,12 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         DateTime.now().difference(own) < const Duration(milliseconds: 800)) {
       return;
     }
-    // On a Mac the page now has the keyboard (the person clicked or typed in it), so the message
-    // box must not keep looking focused: the page takes Space (it scrolls) and Enter (it presses
-    // the focused link or button), and only the letters it doesn't use reach the box (D-549 G1/G2).
-    // On Windows likewise: Take Over turns into Hand Back in place and kept Flutter's focus, so a
-    // key that reached Flutter (after Alt+Tab) pressed it with Space or Enter.
+    // On desktop the page now has the keyboard (the person clicked or typed in it), so the message
+    // box or address bar must not keep looking focused: the page takes Space (it scrolls) and Enter
+    // (it presses the focused link or button), and only keys it doesn't use reach Flutter.
     if (!kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.macOS ||
+            defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows)) {
       FocusManager.instance.primaryFocus?.unfocus();
     }

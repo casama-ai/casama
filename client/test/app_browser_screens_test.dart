@@ -16,6 +16,7 @@ import 'package:casama/features/app_browser/app_browser_screen.dart';
 import 'package:casama/features/app_browser/app_browser_service.dart';
 import 'package:casama/features/app_browser/app_browser_sites.dart';
 import 'package:casama/features/app_browser/app_browser_socket.dart';
+import 'package:casama/features/app_browser/app_browser_view.dart';
 import 'package:casama/features/app_browser/app_browser_ws_io.dart' show windowsOsLabel;
 import 'package:casama/features/app_browser/app_browser_settings.dart';
 import 'package:casama/features/chat/chat_controller.dart'
@@ -1291,6 +1292,15 @@ void main() {
         containerOf(tester, AppBrowserScreen).read(appBrowserProvider).phase,
         isNot(AppBrowserPhase.tookOver),
       );
+      // Tapping the fallback page snapshot also takes over and opens the live page window.
+      channel.calls.clear();
+      await tester.tap(find.byType(AppBrowserWebArea));
+      await tester.pump();
+      expect(
+        containerOf(tester, AppBrowserScreen).read(appBrowserProvider).phase,
+        AppBrowserPhase.tookOver,
+      );
+      expect(channel.calls, contains(startsWith('pageWindow open')));
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpWidget(const SizedBox());
     },

@@ -384,6 +384,24 @@ class _LinuxAppBrowserWebAreaState
     super.dispose();
   }
 
+  void _onFallbackTap() {
+    if (_liveOverlay != false || !mounted) return;
+    final browser = ref.read(appBrowserProvider.notifier);
+    final s = ref.read(appBrowserProvider);
+    if (s.phase == AppBrowserPhase.working && s.botActive) {
+      browser.takeOver();
+    }
+    _pageWindowDismissed = false;
+    if (!_pageWindowOpen) {
+      _pageWindowOpen = true;
+      unawaited(
+        _channel
+            .pageWindow(open: true, title: s.title.isEmpty ? s.url : s.title)
+            .catchError((_) {}),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final hidden = !_shouldShow;
@@ -391,20 +409,28 @@ class _LinuxAppBrowserWebAreaState
     return LayoutBuilder(
       builder: (context, _) {
         _scheduleSync();
-        return SizedBox.expand(
-          key: _key,
-          child: hidden && _snapshot != null
-              ? Image.memory(
-                  _snapshot!,
-                  key: const Key('linuxOverlaySnapshot'),
-                  // Wayland shows the whole page (it may not be the area's size); elsewhere the
-                  // picture is the area's own size.
-                  fit: _liveOverlay == false ? BoxFit.contain : BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  gaplessPlayback: true,
-                )
-              : const SizedBox.expand(),
-        );
+        Widget content = hidden && _snapshot != null
+            ? Image.memory(
+                _snapshot!,
+                key: const Key('linuxOverlaySnapshot'),
+                // Fallback mode shows the whole page (it may not be the area's size); elsewhere
+                // the picture is the area's own size.
+                fit: _liveOverlay == false ? BoxFit.contain : BoxFit.cover,
+                alignment: Alignment.topCenter,
+                gaplessPlayback: true,
+              )
+            : const SizedBox.expand();
+        if (_liveOverlay == false) {
+          content = MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _onFallbackTap,
+              child: content,
+            ),
+          );
+        }
+        return SizedBox.expand(key: _key, child: content);
       },
     );
   }

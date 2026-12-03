@@ -44,6 +44,15 @@ const _second = '''
 <!doctype html><html><head><title>Second page</title></head><body><p>Arrived</p>
 <script>document.cookie = "visited=yes; max-age=3600";</script></body></html>''';
 
+const _fullClick = '''
+<!doctype html><html><head><title>Click page</title></head>
+<body style="margin:0;padding:0">
+<button id="hit" style="position:fixed;inset:0;width:100vw;height:100vh;font-size:32px"
+  onclick="window.__hits=(window.__hits||0)+1;this.textContent='Hits: '+window.__hits">
+  Hits: 0
+</button>
+</body></html>''';
+
 class _Events implements AppBrowserNativeEvents {
   final log = <String>[];
   final finished = StreamController<String>.broadcast();
@@ -134,6 +143,7 @@ void main() {
         '/form' => _form,
         '/frame' => _frame,
         '/second' => _second,
+        '/click' => _fullClick,
         '/blocked' => '<p>should never show</p>',
         '/redirect' => null,
         '/file' => 'file',
@@ -470,6 +480,9 @@ void main() {
     }
     // The web area reads the app's controller, which takes native's events: take them back.
     channel.setHandler(events);
+    // Keep 1:1 layout in the 400x300 test box so hardcoded X11 click coordinates match (b23c2244f).
+    await channel.setConfig({'fitZoom': false});
+    await tester.pump(const Duration(milliseconds: 200));
   }
 
   /// One screen pixel as #RRGGBB (X11 only).
@@ -548,6 +561,63 @@ void main() {
   }, skip: !x11);
 
   testWidgets(
+    'on Wayland real pointer clicks reach the inline page, stop while a dialog is up, and resume after',
+    (tester) async {
+      final input = Platform.environment['CASAMA_WL_INPUT'];
+      await loadAndWait('/click');
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(body: SizedBox.expand(child: AppBrowserWebArea())),
+          ),
+        ),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      channel.setHandler(events);
+      events.log.clear();
+
+      // Center of the 1440x900 headless screen lands inside the 1280x800 Casama window.
+      await Process.run('python3', [input!, 'click', '720', '450']);
+      await tester.pump(const Duration(milliseconds: 500));
+      final first = await channel.command({'id': 'w1', 'cmd': 'read', 'args': {}});
+      expect(first['text'], contains('Hits: 1'), reason: 'real Wayland click reached button: $first');
+      expect(events.log, contains('touched'));
+
+      // A dialog hides the subsurface and lets clicks go to Flutter instead of the page.
+      final ctx = tester.element(find.byType(AppBrowserWebArea));
+      unawaited(
+        showDialog<void>(
+          context: ctx,
+          builder: (_) => const AlertDialog(content: Text('Over the page')),
+        ),
+      );
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await Process.run('python3', [input, 'click', '720', '450']);
+      await tester.pump(const Duration(milliseconds: 500));
+      final during = await channel.command({'id': 'w2', 'cmd': 'read', 'args': {}});
+      expect(during['text'], contains('Hits: 1'), reason: 'hidden page must not take clicks: $during');
+
+      // Closing the dialog brings the live clickable subsurface back.
+      Navigator.of(ctx).pop();
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await Process.run('python3', [input, 'click', '720', '450']);
+      await tester.pump(const Duration(milliseconds: 500));
+      final after = await channel.command({'id': 'w3', 'cmd': 'read', 'args': {}});
+      expect(after['text'], contains('Hits: 2'), reason: 'live page takes clicks again after dialog: $after');
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(milliseconds: 300));
+    },
+    skip: x11 || Platform.environment['CASAMA_WL_INPUT'] == null,
+  );
+
+  testWidgets(
     'a dialog over the page hides the web area and it comes back after',
     (tester) async {
       await loadAndWait('/form');
@@ -613,19 +683,18 @@ void main() {
   Future<int> redPixels(String name) => pixelsOf(name, '#FF0000');
 
   testWidgets(
-    'the page is visible; on X11 the bot cursor shows above it, and clicks go through',
+    'the page is visible; the bot cursor shows above it, and clicks go through',
     (tester) async {
       final canShoot = x11 || Platform.environment['CASAMA_WL_SHOT'] != null;
       final live = (await channel.supported()).liveOverlay;
       expect(
         live,
-        x11,
-        reason: 'live overlay on X11 only, the picture on Wayland',
+        isTrue,
+        reason: 'live overlay works on both X11 and Wayland (via subsurface)',
       );
       await loadAndWait('/form');
       await pumpArea(tester);
-      // The page is drawn on screen: its white body fills most of the 400x300 area (the live
-      // page on X11, its picture on Wayland, where Flutter draws above the GTK overlay).
+      // The page is drawn on screen: its white body fills most of the 400x300 area.
       if (canShoot) {
         await tester.pump(const Duration(seconds: 2));
         expect(
@@ -634,36 +703,13 @@ void main() {
           reason: 'the page is visible',
         );
       }
-      if (!live) {
-        // The picture is the whole page, and `url` says the page's size so the Flutter cursor
-        // drawn over the picture can be fitted to it.
-        final dir =
-            Platform.environment['CASAMA_TEST_SHOTS'] ??
-            Directory.systemTemp.path;
-        final jpeg = File('$dir/picture.jpg')
-          ..writeAsBytesSync(base64Decode((await channel.screenshot())!));
-        final size = await Process.run('identify', [
-          '-format',
-          '%w %h',
-          jpeg.path,
-        ]);
-        final page = (await channel.url()).size;
-        final parts = (size.stdout as String)
-            .split(' ')
-            .map(int.parse)
-            .toList();
-        expect(page.isEmpty, isFalse);
-        expect(parts[0] / parts[1], closeTo(page.width / page.height, 0.02));
-        // No native cursor there: the screen's Flutter cursor is drawn over the picture.
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(milliseconds: 300));
-        return;
+      if (canShoot) {
+        expect(
+          await redPixels('cursor-before'),
+          0,
+          reason: 'nothing red before the cursor',
+        );
       }
-      expect(
-        await redPixels('cursor-before'),
-        0,
-        reason: 'nothing red before the cursor',
-      );
 
       if (x11) {
         // Control: the same click without the cursor reaches the button.
@@ -850,13 +896,13 @@ void main() {
   );
 
   testWidgets(
-    'on Wayland an input method types Chinese into the page in its own window',
+    'on Wayland an input method types Chinese into the inline live page',
     (tester) async {
       final input = Platform.environment['CASAMA_WL_INPUT'];
       await loadAndWait('/form');
       await pumpArea(tester);
-      await channel.pageWindow(open: true, title: 'Form page');
-      await tester.pump(const Duration(seconds: 2));
+      await channel.keyboard(allowed: true);
+      await tester.pump(const Duration(seconds: 1));
       // Focus the name field the way a click would, then type through GNOME Shell's ibus.
       final snap = await channel.command({
         'id': 'c60',
@@ -884,7 +930,6 @@ void main() {
               .firstMatch(after['text'] as String)
               ?.group(1) ??
           '';
-      await channel.pageWindow(open: false);
       expect(
         value,
         matches(RegExp(r'[一-鿿]')),

@@ -27,9 +27,19 @@ struct CursorTarget {
   bool reduce_motion = false;
 };
 
+// Optional callback used on Wayland when the cursor lives inside a pass-through subsurface bin
+// instead of being hidden/shown directly on the GtkOverlay.
+using CursorShowCallback = void (*)(bool visible, void* user_data);
+
 // Creates the layer as an overlay child of [overlay] (call after the web view is added, so it sits
 // above it). Returns the widget; it starts hidden.
 GtkWidget* CursorCreate(GtkOverlay* overlay);
+
+// Creates the layer inside [container] (e.g. a Wayland subsurface bin stacked above the web view)
+// and notifies [on_show] whenever the cursor should become visible or hidden.
+GtkWidget* CursorCreateInContainer(GtkContainer* container,
+                                   CursorShowCallback on_show,
+                                   void* user_data);
 
 // Puts the layer above the web view again (after the web view was re-added to the overlay).
 void CursorRaise(GtkOverlay* overlay);

@@ -22,6 +22,8 @@ constexpr gint64 kRestBeforeFloatUs = 1500 * 1000;
 
 struct Cursor {
   GtkWidget* area = nullptr;
+  CursorShowCallback on_show = nullptr;
+  void* on_show_data = nullptr;
   guint tick_id = 0;
   bool shown = false;  // The live web area is on screen.
 
@@ -288,6 +290,10 @@ void SyncShown() {
   if (!g_cursor || !g_cursor->area) return;
   const bool want = g_cursor->shown && (g_cursor->has_target || g_cursor->fade_to > 0 ||
                                         g_cursor->fade_from > 0);
+  if (g_cursor->on_show) {
+    g_cursor->on_show(want, g_cursor->on_show_data);
+    return;
+  }
   if (want) {
     gtk_widget_show(g_cursor->area);
     ClearInputShape(g_cursor->area);
@@ -301,27 +307,49 @@ void EnsureTicking() {
   g_cursor->tick_id = gtk_widget_add_tick_callback(g_cursor->area, OnTick, nullptr, nullptr);
 }
 
-}  // namespace
-
-GtkWidget* CursorCreate(GtkOverlay* overlay) {
-  if (!g_cursor) g_cursor = new Cursor();
-  if (g_cursor->area) return g_cursor->area;
+GtkWidget* CreateCursorArea() {
   GtkWidget* area = gtk_drawing_area_new();
   gtk_widget_set_app_paintable(area, TRUE);
   gtk_widget_set_can_focus(area, FALSE);
   gtk_widget_set_name(area, "casama-bot-cursor");
   g_signal_connect(area, "draw", G_CALLBACK(OnDraw), nullptr);
+  return area;
+}
+
+}  // namespace
+
+GtkWidget* CursorCreate(GtkOverlay* overlay) {
+  if (!g_cursor) g_cursor = new Cursor();
+  if (g_cursor->area) return g_cursor->area;
+  GtkWidget* area = CreateCursorArea();
   g_signal_connect(area, "realize", G_CALLBACK(OnRealizeOrMap), nullptr);
   g_signal_connect(area, "map", G_CALLBACK(OnRealizeOrMap), nullptr);
   gtk_overlay_add_overlay(overlay, area);
   // Clicks, scrolls and keys go straight through to the page under it.
   gtk_overlay_set_overlay_pass_through(overlay, area, TRUE);
   g_cursor->area = area;
+  g_cursor->on_show = nullptr;
+  g_cursor->on_show_data = nullptr;
+  return area;
+}
+
+GtkWidget* CursorCreateInContainer(GtkContainer* container,
+                                   CursorShowCallback on_show,
+                                   void* user_data) {
+  if (!g_cursor) g_cursor = new Cursor();
+  if (g_cursor->area) return g_cursor->area;
+  GtkWidget* area = CreateCursorArea();
+  gtk_container_add(container, area);
+  gtk_widget_show(area);
+  g_cursor->area = area;
+  g_cursor->on_show = on_show;
+  g_cursor->on_show_data = user_data;
+  SyncShown();
   return area;
 }
 
 void CursorRaise(GtkOverlay* overlay) {
-  if (!g_cursor || !g_cursor->area) return;
+  if (!g_cursor || !g_cursor->area || g_cursor->on_show) return;
   gtk_overlay_reorder_overlay(overlay, g_cursor->area, -1);
 }
 

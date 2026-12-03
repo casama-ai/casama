@@ -187,7 +187,6 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
       _lastBotId = s.doneRun!.botId;
     }
 
-    _syncAskOverlay(s.ask != null);
     ref.listen(appBrowserProvider.select((v) => v.url), (_, url) {
       if (url != null && url != 'about:blank' && !_addressFocus.hasFocus) {
         _address.text = url;
@@ -243,6 +242,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
               ? s.run!.botId
               : (done?.botId.isNotEmpty == true ? done!.botId : _lastBotId))
         : null;
+    _syncAskOverlay(s.ask != null || (trayBotId == null && done != null));
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final hideDockForKeyboard =
         keyboardOpen &&

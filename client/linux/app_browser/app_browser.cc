@@ -24,6 +24,199 @@
 #include <string>
 #include <vector>
 
+#ifdef GDK_WINDOWING_WAYLAND
+// Wayland subsurface container (docs/LINUX-BROWSER-PLAN.md §4.2):
+// Flutter 3.50 on Wayland draws through its own wl_subsurface (FlViewRendererSubsurface), which
+// sits above anything GTK draws onto the toplevel window's wl_surface (so ordinary GtkOverlay
+// children are covered by Flutter). Wrapping the WebKitWebView (and the native bot cursor) in a
+// GtkBin backed by a GDK_WINDOW_SUBSURFACE creates a sibling wl_subsurface stacked above Flutter's
+// while keeping the widget inside the main GtkWindow's widget tree and focus chain (so pointer
+// input, scrolling, keyboard focus and Wayland IME all work inline inside Casama).
+//
+// Hiding never calls gdk_window_hide() while the toplevel stays mapped: destroying and recreating
+// the wl_surface breaks WebKitGTK's backing, and detaching a NULL buffer stalls GTK's frame clock.
+// Instead, a hidden bin clears its RGBA subsurface to transparent and sets an empty input region,
+// so Flutter (and any dialog/menu/card over the page) stays visible and clickable while WebKitGTK
+// keeps rendering snapshots in place.
+struct CasamaSubsurfaceBin {
+  GtkBin parent;
+  GtkWidget* overlay;
+  GdkRectangle rect;
+  bool pass_through;
+  bool shown;
+};
+
+struct CasamaSubsurfaceBinClass {
+  GtkBinClass parent_class;
+};
+
+G_DEFINE_TYPE(CasamaSubsurfaceBin, casama_subsurface_bin, GTK_TYPE_BIN)
+
+static void SubsurfaceBinApplyInputRegion(CasamaSubsurfaceBin* self) {
+  GdkWindow* win = gtk_widget_get_window(GTK_WIDGET(self));
+  if (!win) return;
+  if (self->pass_through || !self->shown) {
+    cairo_region_t* empty = cairo_region_create();
+    gdk_window_input_shape_combine_region(win, empty, 0, 0);
+    gdk_window_set_pass_through(win, TRUE);
+    cairo_region_destroy(empty);
+  } else {
+    gdk_window_input_shape_combine_region(win, nullptr, 0, 0);
+    gdk_window_set_pass_through(win, FALSE);
+  }
+}
+
+static void SubsurfaceBinSync(CasamaSubsurfaceBin* self) {
+  GtkWidget* widget = GTK_WIDGET(self);
+  if (!gtk_widget_get_realized(widget) || !self->overlay) return;
+  GtkWidget* top = gtk_widget_get_toplevel(widget);
+  if (!top || !GTK_IS_WINDOW(top)) return;
+  GdkWindow* win = gtk_widget_get_window(widget);
+  if (!win) return;
+  int ox = 0, oy = 0;
+  gtk_widget_translate_coordinates(self->overlay, top, 0, 0, &ox, &oy);
+  const int w = std::max(1, self->rect.width);
+  const int h = std::max(1, self->rect.height);
+  gdk_window_move_resize(win, ox + self->rect.x, oy + self->rect.y, w, h);
+  SubsurfaceBinApplyInputRegion(self);
+  gdk_window_invalidate_rect(win, nullptr, TRUE);
+  gtk_widget_queue_draw(widget);
+  GtkWidget* child = gtk_bin_get_child(GTK_BIN(self));
+  if (child && self->shown) gtk_widget_queue_draw(child);
+  // Queue a draw on the toplevel so GTK commits the parent wl_surface (required by Wayland to
+  // apply wl_subsurface position and stacking updates).
+  gtk_widget_queue_draw(top);
+}
+
+static void SubsurfaceBinSetShown(CasamaSubsurfaceBin* self, bool shown) {
+  if (!self) return;
+  self->shown = shown;
+  SubsurfaceBinSync(self);
+}
+
+static void SubsurfaceBinSetRect(CasamaSubsurfaceBin* self, const GdkRectangle& r) {
+  if (!self) return;
+  self->rect = r;
+  SubsurfaceBinSync(self);
+}
+
+static void casama_subsurface_bin_realize(GtkWidget* widget) {
+  auto* self = reinterpret_cast<CasamaSubsurfaceBin*>(widget);
+  gtk_widget_set_realized(widget, TRUE);
+  GtkWidget* top = gtk_widget_get_toplevel(widget);
+  int ox = 0, oy = 0;
+  if (self->overlay && top && GTK_IS_WINDOW(top)) {
+    gtk_widget_translate_coordinates(self->overlay, top, 0, 0, &ox, &oy);
+  }
+
+  GdkWindowAttr attr = {};
+  attr.window_type = GDK_WINDOW_SUBSURFACE;
+  attr.wclass = GDK_INPUT_OUTPUT;
+  attr.x = ox + self->rect.x;
+  attr.y = oy + self->rect.y;
+  attr.width = std::max(1, self->rect.width);
+  attr.height = std::max(1, self->rect.height);
+  attr.visual = gdk_screen_get_rgba_visual(gtk_widget_get_screen(widget));
+  if (!attr.visual) attr.visual = gtk_widget_get_visual(widget);
+  attr.event_mask = gtk_widget_get_events(widget) | GDK_EXPOSURE_MASK |
+                    GDK_POINTER_MOTION_MASK | GDK_BUTTON_PRESS_MASK |
+                    GDK_BUTTON_RELEASE_MASK | GDK_SCROLL_MASK |
+                    GDK_SMOOTH_SCROLL_MASK | GDK_KEY_PRESS_MASK |
+                    GDK_KEY_RELEASE_MASK | GDK_ENTER_NOTIFY_MASK |
+                    GDK_LEAVE_NOTIFY_MASK | GDK_FOCUS_CHANGE_MASK |
+                    GDK_TOUCH_MASK;
+
+  GdkWindow* win = gdk_window_new(nullptr, &attr, GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL);
+  if (top && gtk_widget_get_window(top)) {
+    gdk_window_set_transient_for(win, gtk_widget_get_window(top));
+  }
+  gtk_widget_register_window(widget, win);
+  gtk_widget_set_window(widget, win);
+  SubsurfaceBinApplyInputRegion(self);
+}
+
+static void casama_subsurface_bin_map(GtkWidget* widget) {
+  auto* self = reinterpret_cast<CasamaSubsurfaceBin*>(widget);
+  GtkWidget* top = gtk_widget_get_toplevel(widget);
+  GdkWindow* win = gtk_widget_get_window(widget);
+  if (win && top && gtk_widget_get_mapped(top) && gtk_widget_get_window(top)) {
+    gdk_window_set_transient_for(win, gtk_widget_get_window(top));
+    gdk_window_show(win);
+  }
+  GTK_WIDGET_CLASS(casama_subsurface_bin_parent_class)->map(widget);
+  SubsurfaceBinSync(self);
+}
+
+static void casama_subsurface_bin_unmap(GtkWidget* widget) {
+  GTK_WIDGET_CLASS(casama_subsurface_bin_parent_class)->unmap(widget);
+  GdkWindow* win = gtk_widget_get_window(widget);
+  if (win) gdk_window_hide(win);
+}
+
+static gboolean casama_subsurface_bin_draw(GtkWidget* widget, cairo_t* cr) {
+  auto* self = reinterpret_cast<CasamaSubsurfaceBin*>(widget);
+  SubsurfaceBinApplyInputRegion(self);
+  if (!self->shown) {
+    cairo_save(cr);
+    cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+    cairo_set_source_rgba(cr, 0, 0, 0, 0);
+    cairo_paint(cr);
+    cairo_restore(cr);
+    return TRUE;
+  }
+  if (self->pass_through) {
+    cairo_save(cr);
+    cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+    cairo_set_source_rgba(cr, 0, 0, 0, 0);
+    cairo_paint(cr);
+    cairo_restore(cr);
+  }
+  return GTK_WIDGET_CLASS(casama_subsurface_bin_parent_class)->draw(widget, cr);
+}
+
+static void casama_subsurface_bin_size_allocate(GtkWidget* widget, GtkAllocation* a) {
+  auto* self = reinterpret_cast<CasamaSubsurfaceBin*>(widget);
+  gtk_widget_set_allocation(widget, a);
+  SubsurfaceBinSync(self);
+  GtkWidget* child = gtk_bin_get_child(GTK_BIN(widget));
+  if (child && gtk_widget_get_visible(child)) {
+    GtkAllocation ca = {0, 0, std::max(1, self->rect.width), std::max(1, self->rect.height)};
+    gtk_widget_size_allocate(child, &ca);
+  }
+}
+
+static void casama_subsurface_bin_class_init(CasamaSubsurfaceBinClass* klass) {
+  GtkWidgetClass* wc = GTK_WIDGET_CLASS(klass);
+  wc->realize = casama_subsurface_bin_realize;
+  wc->map = casama_subsurface_bin_map;
+  wc->unmap = casama_subsurface_bin_unmap;
+  wc->draw = casama_subsurface_bin_draw;
+  wc->size_allocate = casama_subsurface_bin_size_allocate;
+}
+
+static void casama_subsurface_bin_init(CasamaSubsurfaceBin* self) {
+  gtk_widget_set_has_window(GTK_WIDGET(self), TRUE);
+  gtk_widget_set_app_paintable(GTK_WIDGET(self), TRUE);
+  self->overlay = nullptr;
+  self->rect = {0, 0, 1024, 768};
+  self->pass_through = false;
+  self->shown = false;
+}
+
+static CasamaSubsurfaceBin* CreateSubsurfaceBin(GtkOverlay* overlay,
+                                                const GdkRectangle& rect,
+                                                bool pass_through,
+                                                bool shown) {
+  auto* bin = reinterpret_cast<CasamaSubsurfaceBin*>(
+      g_object_new(casama_subsurface_bin_get_type(), nullptr));
+  bin->overlay = GTK_WIDGET(overlay);
+  bin->rect = rect;
+  bin->pass_through = pass_through;
+  bin->shown = shown;
+  return bin;
+}
+#endif
+
 namespace {
 
 constexpr const char* kChannelName = "casama/app_browser";
@@ -66,15 +259,21 @@ struct AppBrowserState {
   GtkOverlay* overlay = nullptr;
   GtkWidget* offscreen = nullptr;  // X11 parking only (see ParkOffscreen)
   GtkWidget* cursor_area = nullptr;  // The bot's cursor, one layer above the web view
-  // Wayland only: the live page in its own window, for when the person types into it. Flutter
-  // draws through its own Wayland subsurface there, above anything in the GtkOverlay, so the live
-  // overlay can't be seen (LINUX-BROWSER-PLAN §4.2 fallback).
+#ifdef GDK_WINDOWING_WAYLAND
+  // Wayland subsurface bins stacked above FlViewRendererSubsurface so the live web view and the
+  // bot's cursor render and take input inline inside the main window.
+  CasamaSubsurfaceBin* web_bin = nullptr;
+  CasamaSubsurfaceBin* cursor_bin = nullptr;
+  gulong overlay_alloc_sig = 0;
+#endif
+  // Fallback standalone window if pageWindow is explicitly requested.
   GtkWidget* page_window = nullptr;
   int park_w = 0, park_h = 0;
   // Pictures being taken; cancelled before the web view moves (a picture in flight while it
   // moved to its own window left that window blank on Wayland).
   std::set<GCancellable*> snapshots;
   FlView* fl_view = nullptr;
+  gulong fl_view_btn_sig = 0;
   FlMethodChannel* channel = nullptr;
 
   WebKitWebsiteDataManager* data_manager = nullptr;
@@ -573,8 +772,20 @@ gboolean OnRunFileChooser(WebKitWebView*,
   return FALSE;
 }
 
-gboolean OnUserInput(GtkWidget*, GdkEvent*, gpointer) {
+gboolean OnUserInput(GtkWidget* widget, GdkEvent* event, gpointer) {
+  if (event &&
+      (event->type == GDK_BUTTON_PRESS || event->type == GDK_TOUCH_BEGIN) &&
+      !gtk_widget_has_focus(widget)) {
+    gtk_widget_grab_focus(widget);
+  }
   InvokeDart("userTouched");
+  return FALSE;
+}
+
+gboolean OnFlViewButtonPress(GtkWidget* widget, GdkEvent*, gpointer) {
+  if (!gtk_widget_has_focus(widget)) {
+    gtk_widget_grab_focus(widget);
+  }
   return FALSE;
 }
 
@@ -582,8 +793,8 @@ gboolean OnUserInput(GtkWidget*, GdkEvent*, gpointer) {
 
 // Where the web view waits while no Flutter screen shows it, still rendering (snapshots, page
 // timers) but never seen or clicked:
-// - Wayland: an overlay child far outside the window. A GtkOffscreenWindow can't be used there:
-//   WebKit inside one aborts the process ("GDK is not able to create a GL context").
+// - Wayland: stays in its CasamaSubsurfaceBin with shown=false (transparent RGBA frame + empty
+//   input region), so it never unmaps/reparents and snapshots always work.
 // - X11: a GtkOffscreenWindow. Off-window overlay children aren't painted on X11, so a snapshot
 //   of one never completes.
 constexpr GdkRectangle kParkedRect = {-32000, -32000, 1024, 768};
@@ -607,19 +818,76 @@ bool IsWayland() {
 #endif
 }
 
+void CancelSnapshots() {
+  if (!g_state) return;
+  for (GCancellable* c : g_state->snapshots) g_cancellable_cancel(c);
+}
+
+#ifdef GDK_WINDOWING_WAYLAND
+void OnWaylandCursorShown(bool visible, void* user_data) {
+  auto* bin = static_cast<CasamaSubsurfaceBin*>(user_data);
+  SubsurfaceBinSetShown(bin, visible);
+}
+
+void OnOverlayAllocated(GtkWidget*, GdkRectangle*, gpointer) {
+  if (!g_state) return;
+  if (g_state->web_bin) SubsurfaceBinSync(g_state->web_bin);
+  if (g_state->cursor_bin) SubsurfaceBinSync(g_state->cursor_bin);
+}
+
+void EnsureWaylandSubsurfaces() {
+  if (!g_state || !g_state->web_view || !g_state->overlay) return;
+  const GdkRectangle initial = g_state->overlay_visible
+                                   ? g_state->overlay_rect
+                                   : GdkRectangle{0, 0, ParkedRect().width, ParkedRect().height};
+  if (!g_state->web_bin) {
+    g_state->web_bin =
+        CreateSubsurfaceBin(g_state->overlay, initial, /*pass_through=*/false,
+                            g_state->overlay_visible);
+    GtkWidget* parent = gtk_widget_get_parent(g_state->web_view);
+    if (parent != GTK_WIDGET(g_state->web_bin)) {
+      CancelSnapshots();
+      g_object_ref(g_state->web_view);
+      if (parent) gtk_container_remove(GTK_CONTAINER(parent), g_state->web_view);
+      gtk_container_add(GTK_CONTAINER(g_state->web_bin), g_state->web_view);
+      g_object_unref(g_state->web_view);
+    }
+    gtk_overlay_add_overlay(g_state->overlay, GTK_WIDGET(g_state->web_bin));
+    gtk_widget_show_all(GTK_WIDGET(g_state->web_bin));
+  }
+  if (!g_state->cursor_bin) {
+    g_state->cursor_bin =
+        CreateSubsurfaceBin(g_state->overlay, initial, /*pass_through=*/true,
+                            /*shown=*/false);
+    g_state->cursor_area = CursorCreateInContainer(
+        GTK_CONTAINER(g_state->cursor_bin), OnWaylandCursorShown, g_state->cursor_bin);
+    gtk_overlay_add_overlay(g_state->overlay, GTK_WIDGET(g_state->cursor_bin));
+    gtk_overlay_set_overlay_pass_through(
+        g_state->overlay, GTK_WIDGET(g_state->cursor_bin), TRUE);
+    gtk_widget_show_all(GTK_WIDGET(g_state->cursor_bin));
+  }
+}
+#endif
+
 gboolean OnOverlayChildPosition(GtkOverlay*,
                                 GtkWidget* widget,
                                 GdkRectangle* allocation,
                                 gpointer user_data) {
   auto* s = static_cast<AppBrowserState*>(user_data);
-  if (!s || (widget != s->web_view && widget != s->cursor_area)) return FALSE;
+  if (!s) return FALSE;
+#ifdef GDK_WINDOWING_WAYLAND
+  if (s->web_bin && widget == GTK_WIDGET(s->web_bin)) {
+    *allocation = s->web_bin->rect;
+    return TRUE;
+  }
+  if (s->cursor_bin && widget == GTK_WIDGET(s->cursor_bin)) {
+    *allocation = s->cursor_bin->rect;
+    return TRUE;
+  }
+#endif
+  if (widget != s->web_view && widget != s->cursor_area) return FALSE;
   *allocation = s->overlay_visible ? s->overlay_rect : ParkedRect();
   return TRUE;
-}
-
-void CancelSnapshots() {
-  if (!g_state) return;
-  for (GCancellable* c : g_state->snapshots) g_cancellable_cancel(c);
 }
 
 void AddToOverlay() {
@@ -637,6 +905,32 @@ void HoldInPageWindow();
 void ParkOffscreen() {
   if (!g_state || !g_state->web_view || !g_state->overlay) return;
   CursorSetShown(false);
+#ifdef GDK_WINDOWING_WAYLAND
+  if (IsWayland()) {
+    EnsureWaylandSubsurfaces();
+    // If web_view was moved to page_window, return it to web_bin.
+    GtkWidget* parent = gtk_widget_get_parent(g_state->web_view);
+    if (parent != GTK_WIDGET(g_state->web_bin)) {
+      CancelSnapshots();
+      g_object_ref(g_state->web_view);
+      if (parent) gtk_container_remove(GTK_CONTAINER(parent), g_state->web_view);
+      gtk_container_add(GTK_CONTAINER(g_state->web_bin), g_state->web_view);
+      g_object_unref(g_state->web_view);
+      gtk_widget_show(g_state->web_view);
+    }
+    GdkRectangle parked = g_state->web_bin->rect;
+    if (g_state->park_w > 1 && g_state->park_h > 1) {
+      parked.width = g_state->park_w;
+      parked.height = g_state->park_h;
+    } else if (parked.width <= 1 || parked.height <= 1) {
+      parked = {0, 0, ParkedRect().width, ParkedRect().height};
+    }
+    g_state->web_bin->rect = parked;
+    SubsurfaceBinSetShown(g_state->web_bin, false);
+    gtk_widget_queue_resize(GTK_WIDGET(g_state->overlay));
+    return;
+  }
+#endif
   if (!IsWayland()) {
     if (!g_state->offscreen) {
       g_state->offscreen = gtk_offscreen_window_new();
@@ -656,9 +950,6 @@ void ParkOffscreen() {
     gtk_widget_show_all(g_state->offscreen);
     return;
   }
-  // Wayland: the page lives in its own window from the start, hidden but realized, sized like
-  // the area that shows its picture. It never moves between windows: moving a web view to a new
-  // toplevel there could leave it blank once it had moved a few times.
   HoldInPageWindow();
 }
 
@@ -666,6 +957,26 @@ void PlaceInOverlay(const GdkRectangle& rect) {
   if (!g_state || !g_state->web_view || !g_state->overlay) return;
   g_state->overlay_rect = rect;
   g_state->overlay_visible = true;
+#ifdef GDK_WINDOWING_WAYLAND
+  if (IsWayland()) {
+    EnsureWaylandSubsurfaces();
+    GtkWidget* parent = gtk_widget_get_parent(g_state->web_view);
+    if (parent != GTK_WIDGET(g_state->web_bin)) {
+      CancelSnapshots();
+      g_object_ref(g_state->web_view);
+      if (parent) gtk_container_remove(GTK_CONTAINER(parent), g_state->web_view);
+      gtk_container_add(GTK_CONTAINER(g_state->web_bin), g_state->web_view);
+      g_object_unref(g_state->web_view);
+      gtk_widget_show(g_state->web_view);
+    }
+    SubsurfaceBinSetRect(g_state->web_bin, rect);
+    SubsurfaceBinSetShown(g_state->web_bin, true);
+    if (g_state->cursor_bin) SubsurfaceBinSetRect(g_state->cursor_bin, rect);
+    CursorSetShown(true);
+    gtk_widget_queue_resize(GTK_WIDGET(g_state->overlay));
+    return;
+  }
+#endif
   AddToOverlay();
   CursorRaise(g_state->overlay);
   CursorSetShown(true);
@@ -751,6 +1062,12 @@ void OpenPageWindow(const char* title) {
 void ClosePageWindow() {
   if (!g_state || !g_state->page_window) return;
   gtk_widget_hide(g_state->page_window);
+#ifdef GDK_WINDOWING_WAYLAND
+  if (IsWayland()) {
+    ParkOffscreen();
+    return;
+  }
+#endif
   HoldInPageWindow();
 }
 
@@ -871,6 +1188,28 @@ void DestroyWebViewAndContext(bool wipe_data) {
     }
     g_state->web_view = nullptr;
   }
+#ifdef GDK_WINDOWING_WAYLAND
+  if (g_state->cursor_bin) {
+    CursorDestroy();
+    g_state->cursor_area = nullptr;
+    GtkWidget* parent = gtk_widget_get_parent(GTK_WIDGET(g_state->cursor_bin));
+    if (parent) {
+      gtk_container_remove(GTK_CONTAINER(parent), GTK_WIDGET(g_state->cursor_bin));
+    } else {
+      gtk_widget_destroy(GTK_WIDGET(g_state->cursor_bin));
+    }
+    g_state->cursor_bin = nullptr;
+  }
+  if (g_state->web_bin) {
+    GtkWidget* parent = gtk_widget_get_parent(GTK_WIDGET(g_state->web_bin));
+    if (parent) {
+      gtk_container_remove(GTK_CONTAINER(parent), GTK_WIDGET(g_state->web_bin));
+    } else {
+      gtk_widget_destroy(GTK_WIDGET(g_state->web_bin));
+    }
+    g_state->web_bin = nullptr;
+  }
+#endif
   if (g_state->offscreen) {
     gtk_widget_destroy(g_state->offscreen);
     g_state->offscreen = nullptr;
@@ -1109,14 +1448,32 @@ void OnMethodCall(FlMethodChannel*, FlMethodCall* call, gpointer) {
 
   if (std::strcmp(method, "supported") == 0) {
     const bool ok = IsWebKitVersionSupported();
+#ifdef GDK_WINDOWING_WAYLAND
+    const bool live_overlay = true;
+#else
+    const bool live_overlay = !IsWayland();
+#endif
     g_autoptr(FlValue) out = fl_value_new_map();
     fl_value_set_string_take(out, "supported", fl_value_new_bool(ok));
     fl_value_set_string_take(
         out, "reason",
         ok ? fl_value_new_null() : fl_value_new_string("needs_webkitgtk"));
     fl_value_set_string_take(out, "realTaps", fl_value_new_bool(FALSE));
-    fl_value_set_string_take(out, "liveOverlay", fl_value_new_bool(!IsWayland()));
+    fl_value_set_string_take(out, "liveOverlay", fl_value_new_bool(live_overlay));
     fl_method_call_respond_success(call, out, nullptr);
+    return;
+  }
+
+  if (std::strcmp(method, "keyboard") == 0) {
+    const bool allowed = GetBoolArg(args, "allowed", false);
+    if (g_state) {
+      if (allowed && g_state->web_view && g_state->overlay_visible) {
+        gtk_widget_grab_focus(g_state->web_view);
+      } else if (!allowed && g_state->fl_view) {
+        gtk_widget_grab_focus(GTK_WIDGET(g_state->fl_view));
+      }
+    }
+    RespondNull(call);
     return;
   }
 
@@ -1361,6 +1718,12 @@ gboolean OnWindowMapped(GtkWidget*, GdkEvent*, gpointer) {
     g_state->restore_on_map = false;
     PlaceInOverlay(g_state->overlay_rect);
   }
+#ifdef GDK_WINDOWING_WAYLAND
+  if (g_state && IsWayland()) {
+    if (g_state->web_bin) SubsurfaceBinSync(g_state->web_bin);
+    if (g_state->cursor_bin) SubsurfaceBinSync(g_state->cursor_bin);
+  }
+#endif
   // Pairs with windowHidden (sent on unmap): Dart keeps the browser's socket off until the window
   // is back, and the app's lifecycle may not change on the way (a window manager that unmaps and
   // maps the window while it starts, or reopening from the tray with no focus change).
@@ -1390,7 +1753,18 @@ gboolean casama_app_browser_attach(GtkWindow* window,
 
   g_state->overlay_pos_sig = g_signal_connect(
       overlay, "get-child-position", G_CALLBACK(OnOverlayChildPosition), g_state);
+#ifdef GDK_WINDOWING_WAYLAND
+  if (IsWayland()) {
+    g_state->overlay_alloc_sig = g_signal_connect(
+        overlay, "size-allocate", G_CALLBACK(OnOverlayAllocated), nullptr);
+  } else {
+    g_state->cursor_area = CursorCreate(overlay);
+  }
+#else
   g_state->cursor_area = CursorCreate(overlay);
+#endif
+  g_state->fl_view_btn_sig = g_signal_connect(
+      GTK_WIDGET(view), "button-press-event", G_CALLBACK(OnFlViewButtonPress), nullptr);
   gtk_widget_add_events(GTK_WIDGET(window), GDK_STRUCTURE_MASK);
   g_state->window_map_sig = g_signal_connect(
       window, "map-event", G_CALLBACK(OnWindowMapped), nullptr);
@@ -1415,6 +1789,16 @@ void casama_app_browser_detach(void) {
   if (g_state->overlay && g_state->overlay_pos_sig != 0) {
     g_signal_handler_disconnect(g_state->overlay, g_state->overlay_pos_sig);
     g_state->overlay_pos_sig = 0;
+  }
+#ifdef GDK_WINDOWING_WAYLAND
+  if (g_state->overlay && g_state->overlay_alloc_sig != 0) {
+    g_signal_handler_disconnect(g_state->overlay, g_state->overlay_alloc_sig);
+    g_state->overlay_alloc_sig = 0;
+  }
+#endif
+  if (g_state->fl_view && g_state->fl_view_btn_sig != 0) {
+    g_signal_handler_disconnect(g_state->fl_view, g_state->fl_view_btn_sig);
+    g_state->fl_view_btn_sig = 0;
   }
   if (g_state->window && g_state->window_map_sig != 0) {
     g_signal_handler_disconnect(g_state->window, g_state->window_map_sig);
