@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/analytics.dart';
+import '../../core/distribution.dart';
 import '../../core/providers.dart';
 import '../../core/sign_in_sheet.dart';
 import '../../core/widgets.dart';
@@ -298,7 +299,10 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
   @override
   Widget build(BuildContext context) {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    final providers = ((_data?['providers'] as List?) ?? const []).cast<Map<String, dynamic>>();
+    final providers = ((_data?['providers'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .where((p) => !(isMacAppStoreBuild && p['id'] == 'local-vm'))
+        .toList();
     final savedSecrets = (_data?['savedSecrets'] as Map?)?.cast<String, dynamic>() ?? const {};
     final oauthProviders = ((_data?['oauthProviders'] as List?) ?? const []).map((e) => e.toString()).toSet();
     final oauthMeta = (_data?['oauth'] as Map?)?.cast<String, dynamic>();
@@ -821,7 +825,10 @@ class _AdminSandboxProviderCardState extends ConsumerState<AdminSandboxProviderC
     if (_loading) {
       return const AppCard(child: LinearProgressIndicator());
     }
-    final providers = ((_data?['providers'] as List?) ?? const []).cast<Map<String, dynamic>>();
+    final providers = ((_data?['providers'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>()
+        .where((p) => !(isMacAppStoreBuild && p['id'] == 'local-vm'))
+        .toList();
     final savedSecrets = (_data?['savedSecrets'] as Map?)?.cast<String, dynamic>() ?? const {};
     final oauthProviders = ((_data?['oauthProviders'] as List?) ?? const []).map((e) => e.toString()).toSet();
     final oauthMeta = (_data?['oauth'] as Map?)?.cast<String, dynamic>();
