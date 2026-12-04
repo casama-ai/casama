@@ -305,7 +305,8 @@
             "manual_workspace",
             "manual_join_code",
             "manual_key",
-            "manual_bot"
+            "manual_bot",
+            "ai_consent"
           ]
         },
         "action": {
@@ -1783,6 +1784,34 @@
       "funnels": []
     },
     {
+      "name": "ai_consent_prompt",
+      "by": ["client"],
+      "description": "User responded to an in-app third-party AI data-sharing consent prompt (App Store 5.1.2(i)).",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": [
+            "main",
+            "voice_call",
+            "dictation",
+            "device_health",
+            "device_calendar",
+            "device_contacts",
+            "device_places",
+            "device_alarm",
+            "device_home",
+            "device_other",
+            "watch"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "values": ["agreed", "declined"]
+        }
+      },
+      "funnels": ["F2"]
+    },
+    {
       "name": "device_data_toggled",
       "by": ["client"],
       "description": "A device data kind was switched.",
@@ -1902,8 +1931,11 @@
     {
       "name": "paywall_view",
       "by": ["client"],
-      "description": "The paywall was opened: from a limit, from running out of credits, from a paid feature prompt, or from Billing.",
+      "description": "The paywall was opened: from a limit, from running out of credits, from a paid feature prompt, or from Billing. source blocked_action = it opened on its own because the server refused an action (402); limit_toast = Upgrade tapped on a 402 error toast. trial_days: free-trial days the opening plan gives this person, 0 for none (PLUS-TRIAL-PLAN).",
       "properties": {
+        "trial_days": {
+          "type": "integer"
+        },
         "source": {
           "type": "string",
           "values": [
@@ -1915,6 +1947,10 @@
             "free_credits_withheld",
             "own_provider_required",
             "credits_meter",
+            "computer_hours",
+            "blocked_action",
+            "limit_toast",
+            "limit_offer",
             "feature_bots",
             "feature_proactive",
             "feature_checkins",
@@ -1987,6 +2023,10 @@
             "free_credits_withheld",
             "own_provider_required",
             "credits_meter",
+            "computer_hours",
+            "blocked_action",
+            "limit_toast",
+            "limit_offer",
             "feature_bots",
             "feature_proactive",
             "feature_checkins",
@@ -2954,6 +2994,7 @@
             "suggestion",
             "mention",
             "reply",
+            "allowance_back",
             "other"
           ]
         }
@@ -4278,12 +4319,18 @@
     {
       "name": "limit_card_shown",
       "by": ["client"],
-      "description": "A clear limit explanation card was shown in chat or the browser extension instead of a raw failure (CONVERSION-FUNNEL-PLAN §5).",
+      "description": "A clear limit explanation card was shown in chat or the browser extension instead of a raw failure (CONVERSION-FUNNEL-PLAN §5). offer: the plan code the card offered (LIMIT-MOMENT-PLAN), or none. trial_days: free-trial days the offered plan gives this person where they'd buy it, 0 for none (PLUS-TRIAL-PLAN).",
       "properties": {
+        "trial_days": {
+          "type": "integer"
+        },
         "code": {
           "type": "string"
         },
         "surface": {
+          "type": "string"
+        },
+        "offer": {
           "type": "string"
         }
       },
@@ -4292,17 +4339,35 @@
     {
       "name": "limit_card_action",
       "by": ["client", "server"],
-      "description": "Person tapped an action on a limit card in chat, the browser extension, or a watch (CONVERSION-FUNNEL-PLAN §5).",
+      "description": "Person tapped an action on a limit card in chat, the browser extension, or a watch (CONVERSION-FUNNEL-PLAN §5). trial_days (get_plan only): the trial the button offered, 0 for none (PLUS-TRIAL-PLAN).",
       "properties": {
+        "trial_days": {
+          "type": "integer"
+        },
         "code": {
           "type": "string"
         },
         "action": {
           "type": "string",
-          "values": ["keep_going", "see_plans", "dismiss", "use_reset", "open_on_phone"]
+          "values": ["keep_going", "see_plans", "get_plan", "dismiss", "use_reset", "open_on_phone"]
         },
         "surface": {
           "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "allowance_back_sent",
+      "by": ["server"],
+      "description": "Someone who hit yesterday's daily free limit in chat and hadn't come back was told it reset (LIMIT-MOMENT-PLAN §2B). channel: push, or email when they have no push.",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "values": ["push", "email"]
         }
       },
       "funnels": ["F6"]
@@ -4877,6 +4942,16 @@
             "copy_selection",
             "use_as_bot_picture"
           ]
+        },
+        "surface": {
+          "type": "string",
+          "description": "Where the action was taken: the previewer, or the Save button on a chat audio/video player, the Library detail screen or the mini player.",
+          "values": ["preview", "chat_audio", "chat_video", "library", "now_playing"]
+        },
+        "result": {
+          "type": "string",
+          "description": "For save: whether the file was saved, the person cancelled the dialog, or it failed (download or write error).",
+          "values": ["saved", "cancelled", "failed"]
         }
       },
       "funnels": ["F3"]
@@ -5626,6 +5701,46 @@
         "action": {
           "type": "string",
           "values": ["upgrade", "add_own_key", "contact_support", "dismiss"]
+        }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "abuse_notice_queued",
+      "by": ["server"],
+      "description": "An email telling someone their free credits are held or their workspace is suspended was queued (D-659). Only when the admin chose to notify, once per action.",
+      "properties": {
+        "notice": {
+          "type": "string",
+          "values": ["credits_held", "workspace_suspended"]
+        },
+        "source": {
+          "type": "string",
+          "values": ["admin", "cluster", "moderation", "system", "admin_bot"]
+        }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "workspace_suspended_banner_shown",
+      "by": ["client"],
+      "description": "The suspended-workspace banner was shown (once per workspace per app session).",
+      "properties": {
+        "server": {
+          "type": "string",
+          "values": ["cloud", "selfhost"]
+        }
+      },
+      "funnels": ["F5"]
+    },
+    {
+      "name": "workspace_suspended_banner_action",
+      "by": ["client"],
+      "description": "The person acted on the suspended-workspace banner.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["contact_support"]
         }
       },
       "funnels": ["F5"]

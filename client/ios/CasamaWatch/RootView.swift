@@ -11,12 +11,16 @@ struct RootView: View {
     ZStack {
       switch model.phase {
       case .signedIn:
-        NavigationStack(path: $model.path) {
-          NowView()
-            .onAppear { model.screenViewed("now") }
-            .navigationDestination(for: Screen.self) { screen in
-              destination(screen).onAppear { model.screenViewed(screen.countName) }
-            }
+        if model.needsAiConsent {
+          WatchAiConsentView()
+        } else {
+          NavigationStack(path: $model.path) {
+            NowView()
+              .onAppear { model.screenViewed("now") }
+              .navigationDestination(for: Screen.self) { screen in
+                destination(screen).onAppear { model.screenViewed(screen.countName) }
+              }
+          }
         }
       case .signingIn(let waiting):
         SigningInView(waiting: waiting)
@@ -119,6 +123,37 @@ struct RootView: View {
     case .brief: BriefView()
     case .talk(let bot): TalkView(botId: bot)
     case .settings: SettingsView()
+    }
+  }
+}
+
+// MARK: - Third-party AI disclosure on Watch (App Store 5.1.2(i))
+
+struct WatchAiConsentView: View {
+  @EnvironmentObject private var model: AppModel
+
+  var body: some View {
+    ScrollView {
+      VStack(spacing: 8) {
+        MascotView(name: "winky", size: 46)
+        Text(WatchL10n.aiConsentTitle)
+          .font(.watchTitle)
+          .multilineTextAlignment(.center)
+        Text(WatchL10n.aiConsentBody)
+          .font(.watchCaption)
+          .foregroundStyle(WatchTheme.secondary)
+          .multilineTextAlignment(.center)
+        Button(WatchL10n.aiConsentAgree) {
+          model.allowAiConsent()
+        }
+        .buttonStyle(PillStyle(tone: .main))
+        Button(WatchL10n.aiConsentDecline) {
+          Task { await model.signOut() }
+        }
+        .buttonStyle(PillStyle(tone: .plain, small: true))
+      }
+      .frame(maxWidth: .infinity)
+      .padding(.horizontal, 6)
     }
   }
 }

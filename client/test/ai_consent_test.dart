@@ -3,8 +3,14 @@ import 'package:casama/features/app_browser/app_browser_flag.dart'
     show appBrowserBuildProvider;
 import 'package:casama/features/billing/billing_screen.dart'
     show platformProvider;
+import 'package:casama/features/devices/device_collector.dart';
+import 'package:casama/features/devices/device_connections_screen.dart';
+import 'package:casama/features/devices/device_sync.dart';
 import 'package:casama/features/privacy/ai_consent_step.dart';
 import 'package:casama/features/settings/name_step.dart';
+import 'package:casama/features/siri/siri_bridge.dart';
+import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,6 +41,11 @@ void main() {
       expect(find.byKey(const Key('aiConsentStep')), findsOneWidget);
       expect(find.byKey(const Key('nameStep')), findsNothing);
       expect(find.textContaining('OpenRouter'), findsOneWidget);
+      expect(find.textContaining('DeepSeek'), findsOneWidget);
+      expect(find.textContaining('TypeSafe'), findsOneWidget);
+      expect(find.textContaining('Perplexity'), findsOneWidget);
+      expect(find.textContaining('Google Gemini Live'), findsOneWidget);
+      expect(find.text('Decline and Sign Out'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('aiConsentAgree')));
       await tester.pumpAndSettle();
@@ -85,8 +96,11 @@ void main() {
     expect(find.byKey(const Key('aiConsentStep')), findsNothing);
   });
 
-  testWidgets('withdrawing brings the step back', (tester) async {
-    SharedPreferences.setMockInitialValues({'voice.aiConsent.v1': true});
+  testWidgets('withdrawing brings the step back and clears voice consents', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'voice.aiConsent.v1': true,
+      'voice.dictationConsent.v1': true,
+    });
     await setSize(tester, const Size(400, 800));
     final backend = FakeBackend();
     await tester.pumpWidget(
@@ -104,18 +118,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(backend.aiConsent, isNull);
     expect(find.byKey(const Key('aiConsentStep')), findsOneWidget);
-    // The call screen's own yes for voice goes too, so the next call asks again.
+    // The call and dictation screens' own yes for voice go too, so the next call/dictation asks again.
     final prefs = await tester.runAsync(SharedPreferences.getInstance);
     expect(prefs!.containsKey('voice.aiConsent.v1'), isFalse);
+    expect(prefs.containsKey('voice.dictationConsent.v1'), isFalse);
   });
 
   testWidgets(
-    'version 1 users see the updated consent once with the web-pages notice',
+    'earlier-version users see the updated consent once with the updated notice',
     (tester) async {
       await setSize(tester, const Size(400, 800));
       final backend = FakeBackend()
         ..aiConsent = DateTime.utc(2026, 1, 1)
-        ..aiConsentVer = 1;
+        ..aiConsentVer = 2;
       await tester.pumpWidget(
         harness(
           backend,
@@ -126,8 +141,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('aiConsentStep')), findsOneWidget);
       expect(find.byKey(const Key('aiConsentUpdatedNotice')), findsOneWidget);
-      expect(find.text('We added web pages to this list.'), findsOneWidget);
-      expect(find.textContaining('web pages your bots open'), findsOneWidget);
+      expect(find.text('We updated our AI providers and data disclosure.'), findsOneWidget);
+      expect(find.textContaining('web pages bots open'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('aiConsentAgree')));
       await tester.pumpAndSettle();
@@ -135,6 +150,86 @@ void main() {
       expect(find.byKey(const Key('aiConsentStep')), findsNothing);
     },
   );
+
+  testWidgets('Siri refuses ask, send, and run before AI consent on iOS', (tester) async {
+    final testBridgeProvider = Provider<SiriBridge>(
+      (ref) => SiriBridge(ref, const MethodChannel(siriChannelName)),
+    );
+    final backend = FakeBackend()..aiConsent = null;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        const _Steps(),
+        overrides: [platformProvider.overrideWithValue(TargetPlatform.iOS)],
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(_Steps)),
+    );
+    final bridge = container.read(testBridgeProvider);
+    for (final call in const [
+      MethodCall('ask', {'text': 'Hello bot'}),
+      MethodCall('send', {'bot_id': 'b1', 'text': 'Hello bot'}),
+      MethodCall('run', {'routine_id': 'r1:b1', 'name': 'Morning brief'}),
+    ]) {
+      final res = await bridge.handle(call) as Map<String, Object?>;
+      expect(res['status'], SiriStatus.openApp, reason: call.method);
+      expect(res['open'], '/', reason: call.method);
+    }
+    expect(backend.sent, isEmpty);
+  });
+
+  testWidgets('Decline and Sign Out signs the user out without granting AI consent', (tester) async {
+    await setSize(tester, const Size(400, 800));
+    final backend = FakeBackend()..aiConsent = null;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        const _Steps(),
+        overrides: [platformProvider.overrideWithValue(TargetPlatform.iOS)],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('aiConsentSignOut')));
+    await tester.pumpAndSettle();
+    expect(backend.aiConsent, isNull);
+    expect(backend.isSignedIn, isFalse);
+  });
+
+  testWidgets('DeviceConnectionsScreen asks AI consent before enabling a device kind on iOS', (tester) async {
+    await setSize(tester, const Size(400, 800));
+    final backend = FakeBackend();
+    final collector = _FakeDeviceCollector({DeviceKind.calendar});
+    await tester.pumpWidget(
+      harness(
+        backend,
+        const DeviceConnectionsScreen(),
+        overrides: [
+          platformProvider.overrideWithValue(TargetPlatform.iOS),
+          deviceCollectorProvider.overrideWithValue(collector),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('deviceSwitch-calendar')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('deviceAiConsentAgree-calendar')), findsOneWidget);
+    expect(find.textContaining('OpenRouter'), findsOneWidget);
+    expect(collector.requested, isEmpty);
+
+    // Declining does not request OS permission.
+    await tester.tap(find.text('Not Now'));
+    await tester.pumpAndSettle();
+    expect(collector.requested, isEmpty);
+
+    // Allowing proceeds to OS permission.
+    await tester.tap(find.byKey(const Key('deviceSwitch-calendar')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('deviceAiConsentAgree-calendar')));
+    await tester.pumpAndSettle();
+    expect(collector.requested, contains(DeviceKind.calendar));
+  });
 
   testWidgets('Android and Linux never ask, even with the in-app browser', (
     tester,
@@ -160,6 +255,30 @@ void main() {
       );
     }
   });
+}
+
+class _FakeDeviceCollector implements DeviceCollector {
+  _FakeDeviceCollector(this.supported);
+  @override
+  final Set<DeviceKind> supported;
+  final requested = <DeviceKind>[];
+
+  @override
+  Future<bool> requestPermission(DeviceKind kind, {DeviceKindSettings? settings}) async {
+    requested.add(kind);
+    return true;
+  }
+
+  @override
+  Future<List<DeviceReadingInput>> collect(
+    DeviceKind kind,
+    DateTime from,
+    DateTime to, {
+    DeviceKindSettings? settings,
+  }) async => const [];
+
+  @override
+  Future<Map<String, Object?>> write(String action, Map<String, Object?> params) async => const {};
 }
 
 class _Steps extends ConsumerWidget {

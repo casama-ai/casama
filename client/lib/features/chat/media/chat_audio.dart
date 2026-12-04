@@ -21,9 +21,12 @@ import 'preview_analytics.dart';
 /// A sound in a chat: a compact player with play/pause, a scrubber and the time. The audio
 /// loads on the first tap and never plays by itself.
 class ChatAudio extends ConsumerStatefulWidget {
-  const ChatAudio({super.key, required this.attachment, this.computerId});
+  const ChatAudio({super.key, required this.attachment, this.computerId, this.showSave = true});
   final AttachmentRef attachment;
   final String? computerId;
+
+  /// A Save button at the end of the player (off where the screen has its own).
+  final bool showSave;
 
   @override
   ConsumerState<ChatAudio> createState() => _ChatAudioState();
@@ -169,7 +172,7 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
       child: SizedBox(
         width: 280,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+          padding: EdgeInsets.fromLTRB(6, 6, widget.showSave ? 4 : 14, 6),
           child: Row(
             children: [
               IconButton.filled(
@@ -260,6 +263,18 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
                   ],
                 ),
               ),
+              if (widget.showSave)
+                SaveFileButton(
+                  name: _a.name,
+                  surface: 'chat_audio',
+                  viewerKind: 'audio',
+                  load: () => attachmentBytes(ref.read(backendProvider), _a, widget.computerId),
+                  color: scheme.onSurfaceVariant,
+                  style: IconButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
             ],
           ),
         ),

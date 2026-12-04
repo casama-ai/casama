@@ -2268,7 +2268,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get callVoiceConsentBody =>
-      'Trong cuộc gọi, Casama gửi giọng nói và nội dung bạn nói tới Google Gemini; Gemini nghe bạn nói và đọc to câu trả lời của bot. Lời thoại cuộc gọi cũng được gửi tới mô hình AI mà bot dùng qua OpenRouter. Không có gì được gửi đi cho đến khi bạn đồng ý. Bạn có thể dừng việc này bất cứ lúc nào trong Cài đặt › Quyền riêng tư.';
+      'Trong cuộc gọi trực tiếp, Casama gửi giọng nói và nội dung bạn nói thẳng tới Google Gemini Live; Gemini nghe và đọc to câu trả lời của bot. Trên Casama Cloud, lời thoại cuộc gọi còn đi qua OpenRouter tới DeepSeek (để tạo câu trả lời) và tới TypeSafe, Perplexity, OpenAI (để kiểm tra an toàn và hành động), với mức bảo vệ dữ liệu tương đương và không bao giờ dùng để huấn luyện AI. Không có gì được gửi đi cho đến khi bạn đồng ý. Bạn có thể dừng việc này bất cứ lúc nào trong Cài đặt › Quyền riêng tư.';
 
   @override
   String get callVoiceConsentAgree => 'Đồng ý và gọi';
@@ -7472,6 +7472,18 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get workspaceSuspendedBanner =>
       'Không gian làm việc này đang bị đình chỉ nên bot không thể chạy và máy tính không thể khởi động. Hãy liên hệ người vận hành máy chủ này.';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      'Không gian làm việc này bị đình chỉ vì vi phạm điều khoản sử dụng của Casama. Bot không thể chạy và máy tính không thể khởi động, nhưng không có gì bị xóa.';
+
+  @override
+  String get suspendNotifyOwners =>
+      'Gửi email cho chủ sở hữu không gian làm việc';
+
+  @override
+  String get suspendNotifyOwnersHelp =>
+      'Họ được báo là không gian làm việc bị đình chỉ và cách liên hệ hỗ trợ. Lý do chỉ dùng nội bộ.';
 
   @override
   String get abuseKind_mining_pool => 'Đã chặn đào tiền mã hóa';
@@ -13406,40 +13418,108 @@ class AppLocalizationsVi extends AppLocalizations {
   String get privacyPolicy => 'Chính sách quyền riêng tư';
 
   @override
-  String get aiConsentTitle =>
-      'Cuộc trò chuyện của bạn được gửi tới các công ty AI';
+  String get aiConsentTitle => 'Cho phép chia sẻ dữ liệu với nhà cung cấp AI?';
 
   @override
   String get aiConsentBody =>
-      'Để viết câu trả lời, Casama gửi những gì bạn chia sẻ với bot tới các nhà cung cấp AI bên ngoài. Không có gì được gửi đi cho đến khi bạn đồng ý.';
+      'Để trả lời bạn và thực hiện tác vụ, Casama gửi dữ liệu bên dưới đến các nhà cung cấp AI bên thứ ba. Không có dữ liệu nào được gửi cho đến khi bạn nhấn Cho phép và tiếp tục.';
 
   @override
   String get aiConsentUpdatedNotice =>
-      'Chúng tôi đã thêm các trang web vào danh sách này.';
+      'Chúng tôi đã cập nhật nhà cung cấp AI và thông tin về dữ liệu.';
 
   @override
-  String get aiConsentWhatTitle => 'Dữ liệu được gửi đi';
+  String get aiConsentWhatTitle => 'Dữ liệu được gửi';
 
   @override
   String get aiConsentWhat =>
-      'Tin nhắn, tệp và ảnh của bạn, giọng nói trong cuộc gọi, tin nhắn thoại và đọc chính tả, những gì bot nhớ về bạn, các trang web bot mở giúp bạn (trên máy tính của bot hoặc trong trình duyệt trên thiết bị này) và bất kỳ dữ liệu điện thoại nào bạn bật như lịch hay sức khỏe.';
+      'Tin nhắn trò chuyện, tệp và ảnh đính kèm, giọng nói trong cuộc gọi trực tiếp, đọc chính tả và tin nhắn thoại, trí nhớ của bot, các trang web bot mở giúp bạn (trên máy tính đám mây của bot hoặc trong trình duyệt của ứng dụng này), dữ liệu từ các ứng dụng bạn kết nối và mọi kết nối thiết bị bạn bật (Lịch, Danh bạ, tóm tắt Apple Sức khỏe, Địa điểm, Báo thức hoặc Nhà). Mật khẩu, khóa và số thẻ thanh toán không bao giờ được gửi.';
 
   @override
   String get aiConsentWhoTitle => 'Bên nhận dữ liệu';
 
   @override
   String get aiConsentWho =>
-      'OpenRouter, đơn vị chuyển tiếp dữ liệu tới công ty tạo ra mô hình bạn dùng như DeepSeek, Google hoặc OpenAI. Cuộc gọi dùng Google Gemini, còn OpenAI chuyển tin nhắn thoại và đọc chính tả thành văn bản. Tìm kiếm web đi qua Parallel, Serper hoặc DeepSeek. Nếu dùng khóa API của bạn, dữ liệu sẽ đi thẳng tới nhà cung cấp đó.';
+      'Trên Casama Cloud: OpenRouter chuyển yêu cầu đến DeepSeek (trò chuyện và tóm tắt), Google (hình ảnh, đọc to và video), OpenAI (đọc chính tả, tin nhắn thoại và tìm kiếm trí nhớ) cùng TypeSafe, Perplexity và OpenAI (kiểm tra an toàn và hành động). Cuộc gọi thoại trực tiếp đi thẳng đến Google Gemini Live. Truy vấn tìm kiếm web đi đến Parallel, Serper hoặc DeepSeek. Nếu bạn thêm khóa API riêng, dữ liệu sẽ đi thẳng đến nhà cung cấp đó.';
 
   @override
-  String get aiConsentWhyTitle => 'Họ dùng dữ liệu để làm gì';
+  String get aiConsentWhyTitle => 'Cách bảo vệ & quyền kiểm soát';
 
   @override
   String get aiConsentWhy =>
-      'Họ dùng dữ liệu để tạo câu trả lời. Bạn có thể dừng việc này bất cứ lúc nào trong Cài đặt › Quyền riêng tư; chi tiết xem trong chính sách quyền riêng tư.';
+      'Các nhà cung cấp chỉ dùng dữ liệu này để tạo câu trả lời cho bot của bạn, không bao giờ dùng để huấn luyện mô hình AI hay hiển thị quảng cáo, và cung cấp mức bảo vệ giống hoặc tương đương như nêu trong Chính sách quyền riêng tư của chúng tôi. Bạn có thể rút lại quyền bất cứ lúc nào tại Cài đặt › Quyền riêng tư › Nhà cung cấp AI.';
 
   @override
-  String get aiConsentAgree => 'Đồng ý và tiếp tục';
+  String get aiConsentAgree => 'Cho phép và tiếp tục';
+
+  @override
+  String get aiConsentDecline => 'Từ chối và đăng xuất';
+
+  @override
+  String get dictationConsentTitle => 'Gửi âm thanh đọc chính tả đến OpenAI?';
+
+  @override
+  String get dictationConsentBody =>
+      'Để chuyển giọng nói thành văn bản chính xác, Casama gửi bản ghi giọng nói của bạn đến OpenAI (qua OpenRouter) chỉ nhằm mục đích chuyển thành văn bản — không bao giờ dùng để huấn luyện AI, theo cùng mức bảo vệ dữ liệu trong Chính sách quyền riêng tư của chúng tôi. Không có gì được gửi cho đến khi bạn đồng ý. Bạn có thể rút lại bất cứ lúc nào trong Cài đặt › Quyền riêng tư.';
+
+  @override
+  String get dictationConsentAgree => 'Đồng ý và đọc chính tả';
+
+  @override
+  String get dictationConsentNotNow => 'Để sau';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return 'Chia sẻ $kind với bot AI?';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return 'Khi bạn cho phép bot đọc $kind ($summary), dữ liệu đó có thể được gửi đến các nhà cung cấp AI bên thứ ba của Casama Cloud — OpenRouter và DeepSeek (cùng TypeSafe, Perplexity và OpenAI để kiểm tra an toàn) — chỉ để trả lời yêu cầu của bạn, không bao giờ dùng cho huấn luyện AI hay quảng cáo, với mức bảo vệ dữ liệu tương đương. Bạn có thể giới hạn Chỉ mô hình riêng tư hoặc tắt bất cứ lúc nào.';
+  }
+
+  @override
+  String get deviceAiConsentAgree => 'Cho phép và tiếp tục';
+
+  @override
+  String get deviceAiConsentNotNow => 'Để sau';
+
+  @override
+  String get deviceSummaryCalendar => 'tóm tắt sự kiện hằng ngày';
+
+  @override
+  String get deviceSummaryContacts => 'tên, số điện thoại và địa chỉ email';
+
+  @override
+  String get deviceSummaryHealth =>
+      'tóm tắt hằng ngày về giấc ngủ, hoạt động, bài tập và nhịp tim từ Apple Sức khỏe — dữ liệu gốc ở lại trên thiết bị và Casama không bao giờ ghi vào Apple Sức khỏe';
+
+  @override
+  String get deviceSummaryPlaces =>
+      'thời gian đến và rời khỏi các địa điểm đã lưu';
+
+  @override
+  String get deviceSummaryAlarms => 'báo thức và hẹn giờ của bạn';
+
+  @override
+  String get deviceSummaryHome =>
+      'trạng thái nhà HomeKit và các hành động bạn phê duyệt';
+
+  @override
+  String get deviceSummaryGeneric => 'dữ liệu thiết bị bạn chọn';
+
+  @override
+  String get watchAiConsentTitle => 'Cho phép nhà cung cấp AI?';
+
+  @override
+  String get watchAiConsentBody =>
+      'Để trả lời, Casama gửi giọng nói và tin nhắn qua OpenRouter đến OpenAI (giọng nói thành văn bản), DeepSeek (trả lời) cùng TypeSafe, Perplexity và OpenAI (kiểm tra an toàn) với mức bảo vệ tương đương, không huấn luyện AI. Quản lý trong Cài đặt trên iPhone.';
+
+  @override
+  String get watchAiConsentAgree => 'Cho phép';
+
+  @override
+  String get watchAiConsentDecline => 'Từ chối';
 
   @override
   String get aiConsentTile => 'Nhà cung cấp AI';
@@ -14761,131 +14841,132 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pairDeviceRow => 'Hiện mã để điện thoại quét';
 
   @override
-  String get otherDevicesTitle => 'Get Casama on other devices';
+  String get otherDevicesTitle => 'Cài Casama trên thiết bị khác';
 
   @override
   String get otherDevicesRowApple =>
-      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+      'iPhone, iPad, Mac, Apple Watch, Safari và web';
 
   @override
-  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+  String get otherDevicesRowAll =>
+      'Điện thoại, đồng hồ, máy tính để bàn, trình duyệt và web';
 
   @override
   String get otherDevicesIntro =>
-      'Your chats, bots, approvals and Library stay in sync across your devices.';
+      'Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên mọi thiết bị của bạn.';
 
   @override
   String get otherDevicesScanQr =>
-      'Scan on your phone to open casama.ai/download';
+      'Quét bằng điện thoại để mở casama.ai/download';
 
   @override
-  String get otherDevicesAllDownloads => 'All downloads';
+  String get otherDevicesAllDownloads => 'Tất cả bản tải xuống';
 
   @override
   String get otherDevicesItemMacTitle => 'Mac';
 
   @override
-  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+  String get otherDevicesItemMacSubtitle =>
+      'Ứng dụng Mac gốc cho máy tính để bàn';
 
   @override
   String get otherDevicesItemIosTitle => 'iPhone & iPad';
 
   @override
   String get otherDevicesItemIosSubtitle =>
-      'Chat, voice calls and approvals on the go';
+      'Trò chuyện, cuộc gọi thoại và phê duyệt mọi lúc mọi nơi';
 
   @override
   String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
 
   @override
-  String get otherDevicesItemIosAppStoreSubtitle =>
-      'Available on the App Store';
+  String get otherDevicesItemIosAppStoreSubtitle => 'Có trên App Store';
 
   @override
-  String get otherDevicesItemIosDownloadSubtitle =>
-      'Available via casama.ai/download';
+  String get otherDevicesItemIosDownloadSubtitle => 'Có tại casama.ai/download';
 
   @override
   String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
 
   @override
-  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+  String get otherDevicesItemIosMacSubtitle =>
+      'Ứng dụng di động, đồng hồ và Mac';
 
   @override
   String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
 
   @override
   String get otherDevicesItemAppleWatchSubtitle =>
-      'Voice asks, approvals and complications on your wrist';
+      'Hỏi bằng giọng nói, phê duyệt và complication ngay trên cổ tay';
 
   @override
-  String get otherDevicesItemSafariTitle => 'Safari extension';
+  String get otherDevicesItemSafariTitle => 'Tiện ích mở rộng Safari';
 
   @override
   String get otherDevicesItemSafariSubtitle =>
-      'Ask about any tab right in Safari';
+      'Hỏi về bất kỳ thẻ nào ngay trong Safari';
 
   @override
-  String get otherDevicesItemWebTitle => 'Web app';
+  String get otherDevicesItemWebTitle => 'Ứng dụng web';
 
   @override
   String get otherDevicesItemWebSubtitle =>
-      'Open your workspace at app.casama.ai';
+      'Mở không gian làm việc của bạn tại app.casama.ai';
 
   @override
-  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+  String get otherDevicesItemWearOsTitle => 'Đồng hồ Wear OS';
 
   @override
   String get otherDevicesItemWearOsSubtitle =>
-      'Voice, tiles and approvals on your wrist';
+      'Giọng nói, tile và phê duyệt trên cổ tay';
 
   @override
   String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
 
   @override
   String get otherDevicesItemAndroidSubtitle =>
-      'Phone, tablet and watch on Google Play';
+      'Điện thoại, máy tính bảng và đồng hồ trên Google Play';
 
   @override
   String get otherDevicesItemWindowsTitle => 'Windows';
 
   @override
-  String get otherDevicesItemWindowsSubtitle =>
-      'Get Casama from the Microsoft Store';
+  String get otherDevicesItemWindowsSubtitle => 'Tải Casama từ Microsoft Store';
 
   @override
   String get otherDevicesItemLinuxTitle => 'Linux';
 
   @override
-  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball và Snap';
 
   @override
-  String get otherDevicesItemChromeTitle => 'Chrome extension';
+  String get otherDevicesItemChromeTitle => 'Tiện ích mở rộng Chrome';
 
   @override
   String get otherDevicesItemChromeSubtitle =>
-      'Side panel for Chrome, Brave, Arc and Vivaldi';
+      'Bảng bên cho Chrome, Brave, Arc và Vivaldi';
 
   @override
-  String get otherDevicesItemEdgeTitle => 'Edge extension';
+  String get otherDevicesItemEdgeTitle => 'Tiện ích mở rộng Edge';
 
   @override
   String get otherDevicesItemEdgeSubtitle =>
-      'Ask about any tab right from Edge';
+      'Hỏi về bất kỳ thẻ nào ngay từ Edge';
 
   @override
-  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+  String get otherDevicesItemEdgeFirefoxTitle =>
+      'Tiện ích mở rộng Edge và Firefox';
 
   @override
   String get otherDevicesItemEdgeFirefoxSubtitle =>
-      'Available on Edge Add-ons and Firefox Add-ons';
+      'Có trên Edge Add-ons và Firefox Add-ons';
 
   @override
-  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+  String get otherDevicesItemFirefoxTitle => 'Tiện ích bổ sung Firefox';
 
   @override
   String get otherDevicesItemFirefoxSubtitle =>
-      'Sidebar for Firefox on desktop and Android';
+      'Thanh bên cho Firefox trên máy tính và Android';
 
   @override
   String get pairDeviceHelp =>
@@ -25911,6 +25992,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Mở trong Quản trị';
 
   @override
+  String get liveJourneyFullProfile => 'Full profile & usage';
+
+  @override
   String get liveJourneyGone =>
       'Mục này đã quá 30 ngày nên chi tiết đã bị xóa.';
 
@@ -28955,7 +29039,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsWordsOtherDevices =>
-      'download apps devices watch desktop extension web companion';
+      'tải xuống tải về ứng dụng thiết bị đồng hồ máy tính để bàn tiện ích mở rộng web';
 
   @override
   String get settingsWordsPasskeys =>
@@ -32024,4 +32108,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get openLinkInCasama => 'Mở trong Casama';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan: $to mỗi ngày thay vì $from';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan: $to bước mỗi lần chạy thay vì $from';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / tháng';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return 'Nhận gói $plan';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    return 'Dùng thử $plan miễn phí $days ngày';
+  }
+
+  @override
+  String get limitOfferSeeAll => 'Xem tất cả gói';
 }

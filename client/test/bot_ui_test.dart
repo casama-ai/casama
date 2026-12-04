@@ -4,6 +4,7 @@ import 'package:casama_api/casama_api.dart' show Integration, IntegrationKind, I
 import 'package:casama/core/backend.dart';
 import 'package:casama/features/chat/chat_screen.dart';
 import 'package:casama/features/chat/widgets/bot_ui.dart';
+import 'package:casama/l10n/delegates.dart';
 
 import 'app_test.dart' show harness, setSize;
 import 'fake_backend.dart';
@@ -267,6 +268,69 @@ void main() {
     expect(find.descendant(of: find.byKey(const Key('botUi-radio')), matching: find.byKey(const Key('formBack'))), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a Tabs card renders its tab bar, switches tabs, and its text can be selected to copy', (tester) async {
+    await setSize(tester, const Size(500, 900));
+    const id = 'ui_tabs';
+    final backend = FakeBackend()
+      ..storedMessages = [
+        ChatMessageView(
+          id: 'msg-1',
+          role: 'assistant',
+          text: 'Two drafts:',
+          createdAt: DateTime(2026),
+          ui: [
+            UiPart(
+              surfaceId: id,
+              messages: [
+                {
+                  'version': '1.0',
+                  'createSurface': {'surfaceId': id, 'catalogId': 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json'},
+                },
+                {
+                  'version': '1.0',
+                  'updateComponents': {
+                    'surfaceId': id,
+                    'components': [
+                      {
+                        'id': 'root',
+                        'component': 'Tabs',
+                        'tabs': [
+                          {'child': 'fb', 'title': 'Facebook'},
+                          {'child': 'ig', 'title': 'Instagram'},
+                        ],
+                      },
+                      {'id': 'fb', 'component': 'Column', 'children': ['fb1', 'fb2']},
+                      {'id': 'fb1', 'component': 'Text', 'variant': 'body', 'text': 'Facebook post body'},
+                      {'id': 'fb2', 'component': 'Text', 'variant': 'caption', 'text': 'Facebook note'},
+                      {'id': 'ig', 'component': 'Column', 'children': ['ig1']},
+                      {'id': 'ig1', 'component': 'Text', 'variant': 'body', 'text': 'Instagram caption body'},
+                    ],
+                  },
+                },
+              ],
+            ),
+          ],
+        ),
+      ];
+    // The app's own delegates, not the tests' (they add Flutter's Material ones, which hid the
+    // SDK TabBar crashing in the app: no SDK MaterialLocalizations).
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId), localizationsDelegates: appLocalizationsDelegates));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Facebook'), findsOneWidget);
+    expect(find.text('Instagram'), findsOneWidget);
+    expect(find.text('Facebook post body'), findsOneWidget);
+    // The card's text sits in a selection area, so it can be selected and copied.
+    expect(find.ancestor(of: find.text('Facebook post body'), matching: find.byType(SelectionArea)), findsWidgets);
+
+    await tester.tap(find.text('Instagram'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Instagram caption body'), findsOneWidget);
+    expect(find.text('Facebook post body'), findsNothing);
+  }, variant: const TargetPlatformVariant({TargetPlatform.android, TargetPlatform.macOS}));
 
   test('the message for an action reads like the screen: picked labels, or the button tapped', () {
     const picks = BotUiAction(

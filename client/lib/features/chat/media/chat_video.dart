@@ -35,9 +35,13 @@ class ChatVideo extends ConsumerStatefulWidget {
     required this.attachment,
     this.computerId,
     this.maxWidth = 320,
+    this.showSave = true,
   });
 
   final AttachmentRef attachment;
+
+  /// A Save button in the card's top corner (off where the screen has its own).
+  final bool showSave;
 
   /// The bot's computer, for videos that live there.
   final String? computerId;
@@ -308,7 +312,9 @@ class _ChatVideoState extends ConsumerState<ChatVideo> {
           child: SizedBox(
             width: math.min(width, height * aspect),
             height: height,
-            child: c == null
+            child: Stack(
+              children: [
+                Positioned.fill(child: c == null
                 ? _Poster(
                     key: attachmentKey(_a.path),
                     attachment: _a,
@@ -323,7 +329,27 @@ class _ChatVideoState extends ConsumerState<ChatVideo> {
                 : VideoSurface(
                     controller: c,
                     onFullScreen: () => openFullScreenVideo(context, c),
+                  )),
+                if (widget.showSave)
+                  PositionedDirectional(
+                    top: 6,
+                    end: 6,
+                    child: SaveFileButton(
+                      name: _a.name,
+                      surface: 'chat_video',
+                      viewerKind: 'video',
+                      load: () => attachmentBytes(ref.read(backendProvider), _a, widget.computerId),
+                      iconSize: 16,
+                      color: Colors.white,
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black.withValues(alpha: 0.45),
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
                   ),
+              ],
+            ),
           ),
         );
       },

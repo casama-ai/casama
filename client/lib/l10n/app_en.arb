@@ -1226,7 +1226,7 @@
   "callSwitchBody": "You can be on one call at a time. The current call is saved to its chat first.",
   "callSwitchConfirm": "End and Call",
   "callVoiceConsentTitle": "Your voice goes to Google",
-  "callVoiceConsentBody": "In a call, Casama sends your voice and what you say to Google Gemini, which hears you and speaks your bot's replies. The call's words also go to the AI model your bot uses, through OpenRouter. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.",
+  "callVoiceConsentBody": "In a live call, Casama sends your voice and what you say directly to Google Gemini Live, which listens and speaks your bot's replies. On Casama Cloud, the call's words also go through OpenRouter to DeepSeek (for replies) and to TypeSafe, Perplexity, and OpenAI (for safety and action checks), under equal data protection and never for AI training. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.",
   "callVoiceConsentAgree": "Agree and Call",
   "callVoiceConsentNotNow": "Not Now",
   "callEndedLost": "The call ended because the connection was lost for too long.",
@@ -4560,6 +4560,18 @@
     }
   },
   "workspaceSuspendedBanner": "This workspace is suspended, so bots can't run and computers can't start. Contact whoever runs this server.",
+  "workspaceSuspendedBannerCloud": "This workspace is suspended because it broke Casama's terms of use. Bots can't run and computers can't start, but nothing is deleted.",
+  "@workspaceSuspendedBannerCloud": {
+    "description": "Banner above every screen of a suspended workspace on Casama Cloud. Followed by a Contact support button."
+  },
+  "suspendNotifyOwners": "Email the workspace's owners",
+  "@suspendNotifyOwners": {
+    "description": "Owner console: switch on the Suspend workspace sheet."
+  },
+  "suspendNotifyOwnersHelp": "They're told it's suspended and how to reach support. The reason stays internal.",
+  "@suspendNotifyOwnersHelp": {
+    "description": "Owner console: help under the 'Email the workspace's owners' switch."
+  },
   "abuseKind_mining_pool": "Crypto mining blocked",
   "abuseKind_blocked_port": "Mail port blocked",
   "abuseKind_egress_flood": "Traffic flood",
@@ -8148,16 +8160,53 @@
   },
   "termsOfUse": "Terms of Use",
   "privacyPolicy": "Privacy Policy",
-  "aiConsentTitle": "Your chats go to AI companies",
-  "aiConsentBody": "To write replies, Casama sends what you share with your bots to outside AI providers. Nothing is sent until you agree.",
-  "aiConsentUpdatedNotice": "We added web pages to this list.",
-  "aiConsentWhatTitle": "What is sent",
-  "aiConsentWhat": "Your messages, files and photos, your voice in calls, voice messages and dictation, what bots remember about you, the web pages your bots open for you (on their own computer or in the browser on this device), and any phone data you turn on, such as calendar or health.",
-  "aiConsentWhoTitle": "Who gets it",
-  "aiConsentWho": "OpenRouter, which passes it to the company that makes the model you use, such as DeepSeek, Google or OpenAI. Calls use Google Gemini, and OpenAI turns voice messages and dictation into text. Web searches go to Parallel, Serper or DeepSeek. With your own API key, it goes to that provider instead.",
-  "aiConsentWhyTitle": "What they do with it",
-  "aiConsentWhy": "They use it to write the reply. You can stop this any time in Settings › Privacy, and the privacy policy has the details.",
-  "aiConsentAgree": "Agree and Continue",
+  "aiConsentTitle": "Allow sharing data with AI providers?",
+  "aiConsentBody": "To answer you and run tasks, Casama sends the data below to third-party AI providers. Nothing is sent until you tap Allow and Continue.",
+  "aiConsentUpdatedNotice": "We updated our AI providers and data disclosure.",
+  "aiConsentWhatTitle": "What data is sent",
+  "aiConsentWhat": "Your chat messages, attached files and photos, voice in live calls, dictation and voice messages, bot memories, web pages bots open for you (on their cloud computer or in this app's browser), data from apps you connect, and any device connections you turn on (Calendar, Contacts, Apple Health summaries, Places, Alarms, or Home). Passwords, keys, and payment card numbers are never sent.",
+  "aiConsentWhoTitle": "Who receives it",
+  "aiConsentWho": "On Casama Cloud: OpenRouter routes requests to DeepSeek (chat and summaries), Google (images, read-aloud, and video), OpenAI (dictation, voice messages, and memory search), and TypeSafe, Perplexity, and OpenAI (safety and action checks). Live voice calls go directly to Google Gemini Live. Web search queries go to Parallel, Serper, or DeepSeek. If you add your own API key, data goes directly to that provider.",
+  "aiConsentWhyTitle": "How it is protected & your control",
+  "aiConsentWhy": "Providers use this data only to produce your bot's reply—never to train AI models or show ads—and provide the same or equal protection described in our Privacy Policy. You can withdraw permission at any time in Settings › Privacy › AI providers.",
+  "aiConsentAgree": "Allow and Continue",
+  "aiConsentDecline": "Decline and Sign Out",
+  "dictationConsentTitle": "Send dictation audio to OpenAI?",
+  "dictationConsentBody": "To transcribe speech accurately, Casama sends your voice recording to OpenAI (through OpenRouter) solely to turn it into text—never for AI training, under the same data protection described in our Privacy Policy. Nothing is sent until you agree. You can withdraw this any time in Settings › Privacy.",
+  "dictationConsentAgree": "Agree and Dictate",
+  "dictationConsentNotNow": "Not Now",
+  "deviceAiConsentTitle": "Share {kind} with AI bots?",
+  "@deviceAiConsentTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceAiConsentBody": "When you allow a bot to read {kind} ({summary}), that data may be sent to Casama Cloud's third-party AI providers—OpenRouter and DeepSeek (plus TypeSafe, Perplexity, and OpenAI for safety checks)—solely to answer your request, never for AI training or ads, under equal data protection. You can limit this to Private models only or turn it off any time.",
+  "@deviceAiConsentBody": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceAiConsentAgree": "Allow and Continue",
+  "deviceAiConsentNotNow": "Not Now",
+  "deviceSummaryCalendar": "daily event summaries",
+  "deviceSummaryContacts": "names, phone numbers, and email addresses",
+  "deviceSummaryHealth": "daily summaries of sleep, activity, workouts, and heart from Apple Health—raw samples stay on-device and Casama never writes to Apple Health",
+  "deviceSummaryPlaces": "named place arrival and departure times",
+  "deviceSummaryAlarms": "your alarms and timers",
+  "deviceSummaryHome": "your HomeKit home status and actions you approve",
+  "deviceSummaryGeneric": "the device data you choose",
+  "watchAiConsentTitle": "Allow AI providers?",
+  "watchAiConsentBody": "To reply, Casama sends your voice and messages to OpenRouter (OpenAI for voice-to-text, DeepSeek for replies, and TypeSafe, Perplexity, and OpenAI for safety checks) under equal data protection, never for AI training. Manage in Settings on iPhone.",
+  "watchAiConsentAgree": "Allow",
+  "watchAiConsentDecline": "Decline",
   "aiConsentTile": "AI providers",
   "aiConsentTileOn": "Allowed. What you share with bots goes to outside AI providers to write replies.",
   "aiConsentWithdrawQuestion": "Stop sharing with AI providers?",
@@ -16898,6 +16947,7 @@
   "liveJourneyCopyEmail": "Copy email",
   "liveJourneyCopied": "Email copied",
   "liveJourneyOpenAdmin": "Open in Admin",
+  "liveJourneyFullProfile": "Full profile & usage",
   "liveJourneyGone": "This one is older than 30 days, so its details are gone.",
   "adminGrowth": "Growth",
   "adminAboutGrowth": "Signups, who's active, first steps, coming back and money. Team accounts are left out.",
@@ -22481,5 +22531,79 @@
   "openLinkInCasama": "Open in Casama",
   "@openLinkInCasama": {
     "description": "Desktop right-click context menu item on a web link: opens the link in Casama's in-app browser."
+  },
+  "limitOfferDaily": "{plan}: {to} a day instead of {from}",
+  "@limitOfferDaily": {
+    "description": "On the chat card shown when a run stopped on today's free limit: what the next plan gives each day. {plan} is the plan's name (Plus, Pro, Max), never translated; {to} and {from} are dollar amounts.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Plus"
+      },
+      "to": {
+        "type": "String",
+        "example": "$5"
+      },
+      "from": {
+        "type": "String",
+        "example": "$0.25"
+      }
+    }
+  },
+  "limitOfferSteps": "{plan}: {to} steps per run instead of {from}",
+  "@limitOfferSteps": {
+    "description": "On the chat card shown when a run stopped at its step limit: how many steps a run gets on the next plan. {plan} is the plan's name, never translated.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Plus"
+      },
+      "to": {
+        "type": "int",
+        "example": "60"
+      },
+      "from": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "limitOfferPerMonth": "{price} / month",
+  "@limitOfferPerMonth": {
+    "description": "A plan's monthly price on the chat limit card. {price} is the store's own price with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "$14.99"
+      }
+    }
+  },
+  "limitOfferGet": "Get {plan}",
+  "@limitOfferGet": {
+    "description": "Button on the chat limit card that opens the plans on that plan. {plan} is the plan's name (Plus, Pro, Max), never translated.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Plus"
+      }
+    }
+  },
+  "limitOfferTry": "{days, plural, =1{Try {plan} free for 1 day} other{Try {plan} free for {days} days}}",
+  "@limitOfferTry": {
+    "description": "Main button on the chat limit card when this person can get a free trial of the offered plan (PLUS-TRIAL-PLAN). {plan} is the plan's name (Plus, Pro, Max), never translated; {days} is the trial length in days.",
+    "placeholders": {
+      "plan": {
+        "type": "String",
+        "example": "Plus"
+      },
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "limitOfferSeeAll": "See all plans",
+  "@limitOfferSeeAll": {
+    "description": "Text button on the chat limit card that opens every plan."
   }
 }

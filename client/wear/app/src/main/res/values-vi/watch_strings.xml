@@ -3,6 +3,10 @@
 <!-- The watch apps' words (D-410): change them in the arb and run the script. -->
 <resources>
     <string name="watch_haptics" formatted="false">Xúc giác</string>
+    <string name="watch_ai_consent_title" formatted="false">Cho phép nhà cung cấp AI\?</string>
+    <string name="watch_ai_consent_body" formatted="false">Để trả lời, Casama gửi giọng nói và tin nhắn qua OpenRouter đến OpenAI (giọng nói thành văn bản), DeepSeek (trả lời) cùng TypeSafe, Perplexity và OpenAI (kiểm tra an toàn) với mức bảo vệ tương đương, không huấn luyện AI. Quản lý trong Cài đặt trên iPhone.</string>
+    <string name="watch_ai_consent_agree" formatted="false">Cho phép</string>
+    <string name="watch_ai_consent_decline" formatted="false">Từ chối</string>
     <string name="watch_now" formatted="false">Hiện tại</string>
     <string name="watch_ask" formatted="false">Hỏi</string>
     <string name="watch_ask_bot">Hỏi %1$s</string>

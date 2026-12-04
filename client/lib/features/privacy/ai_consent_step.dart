@@ -17,8 +17,9 @@ import '../../core/distribution.dart';
 import '../billing/billing_screen.dart' show openUrlProvider, platformProvider;
 import '../billing/purchase_terms.dart' show casamaPrivacyUrl;
 
-/// Current version of the AI data sharing disclosure (2 adds web pages, D-508).
-const kAiConsentVersion = 2;
+/// Current version of the AI data sharing disclosure (2 adds web pages, D-508; 3 adds complete
+/// provider list, connected apps/device kinds, and equal-protection disclosure, App Store 5.1.1(i)/5.1.2(i)).
+const kAiConsentVersion = 3;
 
 /// When the person agreed to share what they give bots with outside AI providers (App Store
 /// 5.1.2(i), D-421), or null. Read from the account; [AiConsent.set] changes it.
@@ -31,10 +32,12 @@ class AiConsent extends Notifier<DateTime?> {
 
   Future<void> set(bool allowed) async {
     await ref.read(backendProvider).setAiConsent(allowed);
-    // Stopping also takes back the call screen's own yes for voice (it asks again).
+    // Stopping also takes back the call and dictation screens' own yes for voice (they ask again).
     if (!allowed) {
       try {
-        (await SharedPreferences.getInstance()).remove('voice.aiConsent.v1');
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.remove('voice.aiConsent.v1');
+        await prefs.remove('voice.dictationConsent.v1');
       } catch (_) {}
     }
     state = allowed ? DateTime.now() : null;
@@ -112,12 +115,24 @@ class _ConsentPageState extends ConsumerState<_ConsentPage> {
         'step': 'ai_consent',
         'action': 'agreed',
       });
+      Analytics.log('ai_consent_prompt', {
+        'surface': 'main',
+        'action': 'agreed',
+      });
     }
   }
 
   Future<void> _signOut() async {
     if (_busy) return;
     setState(() => _busy = true);
+    Analytics.log('onboarding_step_done', {
+      'step': 'ai_consent',
+      'action': 'declined',
+    });
+    Analytics.log('ai_consent_prompt', {
+      'surface': 'main',
+      'action': 'declined',
+    });
     await runGuarded(context, () => ref.read(backendProvider).signOut());
     if (mounted) setState(() => _busy = false);
   }
@@ -272,7 +287,7 @@ class _ConsentPageState extends ConsumerState<_ConsentPage> {
           key: const Key('aiConsentSignOut'),
           onPressed: _busy ? null : _signOut,
           child: Text(
-            l10n.signOut,
+            l10n.aiConsentDecline,
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
         ),

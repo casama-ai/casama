@@ -14,6 +14,7 @@ import '../../core/router.dart';
 import '../../core/shortcuts.dart' show askPath;
 import '../../l10n/generated/app_localizations.dart';
 import '../app_lock/app_lock.dart';
+import '../privacy/ai_consent_step.dart' show aiConsentNeededProvider;
 import '../inbox/for_you.dart' show forYouProvider, needsYouCountProvider;
 import '../skills/skill_proposals.dart' show skillProposalsProvider;
 import '../island/island_feed.dart';
@@ -240,6 +241,8 @@ class SiriBridge {
 
   bool get _signedIn => _ref.read(backendProvider).userId != null;
 
+  bool get _needsAiConsent => _ref.read(aiConsentNeededProvider);
+
   /// The app lock is on for this person, or a workspace asks for it (D-375): Siri doesn't act or
   /// read out in place; the app opens behind its lock screen, as widgets do (decision 4, §4.3).
   bool get _locked {
@@ -311,6 +314,7 @@ class SiriBridge {
     final botId = args['bot_id'] is String ? args['bot_id'] as String : null;
     final l10n = _l10n;
     if (!_signedIn) return _answer('ask', SiriStatus.signedOut, l10n.siriSignedOut, open: '/');
+    if (_needsAiConsent) return _answer('ask', SiriStatus.openApp, l10n.siriOpenToFinish, open: '/');
     await _botsLoaded();
     final bot = _botFor(botId);
     final fallback = askPath(botId: bot?.id, text: text);
@@ -382,6 +386,7 @@ class SiriBridge {
     final botId = args['bot_id'] is String ? args['bot_id'] as String : '';
     final l10n = _l10n;
     if (!_signedIn) return _answer('send', SiriStatus.signedOut, l10n.siriSignedOut, open: '/');
+    if (_needsAiConsent) return _answer('send', SiriStatus.openApp, l10n.siriOpenToFinish, open: '/');
     await _botsLoaded();
     final bot = botId.isEmpty ? null : _botFor(botId);
     final fallback = askPath(botId: bot?.id, text: text);
@@ -446,6 +451,7 @@ class SiriBridge {
     final parts = id.split(':');
     final open = '/run-routine/$id';
     if (!_signedIn) return _answer('run', SiriStatus.signedOut, l10n.siriSignedOut, open: '/');
+    if (_needsAiConsent) return _answer('run', SiriStatus.openApp, l10n.siriOpenToFinish, open: '/');
     if (parts.length != 2 || parts.any((p) => p.isEmpty) || _locked) {
       return _answer('run', SiriStatus.openApp, l10n.siriOpenToFinish, open: open);
     }

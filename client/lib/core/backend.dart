@@ -1991,8 +1991,8 @@ abstract class Backend {
   /// Kept in the account, so it follows them to every device.
   DateTime? get aiConsentAt;
 
-  /// Version of the consent text the person agreed to (0 = never, 1 = pre-web-pages, 2 = current).
-  int get aiConsentVersion => aiConsentAt != null ? 2 : 0;
+  /// Version of the consent text the person agreed to (0 = never, 1 = pre-web-pages, 2 = web pages, 3 = current).
+  int get aiConsentVersion => aiConsentAt != null ? 3 : 0;
   Future<void> setAiConsent(bool allowed);
   // Profile photo (D-202)
   /// Sets the person's photo from a JPEG, PNG or WebP of at most 1 MB.
@@ -3159,11 +3159,14 @@ abstract class Backend {
   Future<AdminUser> setUserTeam(String userId, bool team);
 
   /// Suspends a workspace: its computers stop and its bots stop running; data is kept (D-094).
-  Future<AdminOrg> suspendOrg(String orgId, String reason);
+  /// [notify] emails the workspace's owners and admins (D-659); the reason stays internal.
+  Future<AdminOrg> suspendOrg(String orgId, String reason, {bool notify = true});
   Future<AdminOrg> unsuspendOrg(String orgId);
   Future<List<AbuseEvent>> adminAbuseEvents();
   Future<List<AbuseCluster>> adminAbuseClusters();
-  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action);
+  Future<AbuseClusterAccountsResponse> adminAbuseClusterAccounts(String id);
+  /// [notify] emails the affected people about a hold or suspension (D-659); off is a quiet action.
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action, {bool notify = false});
   Future<AntiAbuseSettings> adminAbuseSettings();
   Future<AntiAbuseSettings> updateAdminAbuseSettings(UpdateAdminAbuseSettingsRequest settings);
   Future<List<AbuseOverride>> adminAbuseOverrides();

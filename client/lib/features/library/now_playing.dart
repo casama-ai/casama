@@ -12,6 +12,8 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/floating_tab_chrome.dart';
+import '../files/file_preview.dart' show SaveFileButton;
+import 'creation_detail.dart' show creationBytes, creationFileName;
 
 /// The sound engine behind the mini player, so tests can stand in for the platform player.
 abstract class MiniAudio {
@@ -289,6 +291,14 @@ class MiniPlayerBar extends ConsumerWidget {
                     ),
                   ),
                 ),
+                // The item's own page has its Save button beside Play.
+                if (!inline)
+                  SaveFileButton(
+                    name: creationFileName(s.creation),
+                    surface: 'now_playing',
+                    viewerKind: 'audio',
+                    load: () => creationBytes(ref.read(backendProvider), s.creation),
+                  ),
                 IconButton(
                   key: const Key('miniPlayerClose'),
                   tooltip: l10n.close,

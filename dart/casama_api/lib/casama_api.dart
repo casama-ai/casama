@@ -84,6 +84,8 @@ export 'package:casama_api/src/api/workspaces_api.dart';
 
 export 'package:casama_api/src/model/about_you.dart';
 export 'package:casama_api/src/model/abuse_cluster.dart';
+export 'package:casama_api/src/model/abuse_cluster_account.dart';
+export 'package:casama_api/src/model/abuse_cluster_accounts_response.dart';
 export 'package:casama_api/src/model/abuse_cluster_action_request.dart';
 export 'package:casama_api/src/model/abuse_cluster_list.dart';
 export 'package:casama_api/src/model/abuse_event.dart';

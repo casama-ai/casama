@@ -70,6 +70,8 @@ void main() {
       await tester.pumpWidget(harness(backend, const AdminScreen()));
       await tester.pumpAndSettle();
       await unlockAdmin(tester);
+      // Capacity and chat speed live in the Health section (Admin Console v2).
+      await openAdminSection(tester, 'health');
       await tester.ensureVisible(
         find.byKey(const Key('providerCard-instabox')),
       );
@@ -98,6 +100,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     await tester.ensureVisible(find.byKey(const Key('providerAlarm')));
     await tester.pumpAndSettle();
     expect(find.text('InstaBox at 90% of its limits'), findsOneWidget);

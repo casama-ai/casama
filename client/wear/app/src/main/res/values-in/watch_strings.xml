@@ -3,6 +3,10 @@
 <!-- The watch apps' words (D-410): change them in the arb and run the script. -->
 <resources>
     <string name="watch_haptics" formatted="false">Haptik</string>
+    <string name="watch_ai_consent_title" formatted="false">Izinkan penyedia AI\?</string>
+    <string name="watch_ai_consent_body" formatted="false">Untuk membalas, Casama mengirim suara dan pesan Anda ke OpenRouter (OpenAI untuk suara-ke-teks, DeepSeek untuk balasan, serta TypeSafe, Perplexity, dan OpenAI untuk pemeriksaan keamanan) dengan perlindungan data setara, tidak pernah untuk pelatihan AI. Kelola di Pengaturan iPhone.</string>
+    <string name="watch_ai_consent_agree" formatted="false">Izinkan</string>
+    <string name="watch_ai_consent_decline" formatted="false">Tolak</string>
     <string name="watch_now" formatted="false">Sekarang</string>
     <string name="watch_ask" formatted="false">Tanya</string>
     <string name="watch_ask_bot">Tanya %1$s</string>

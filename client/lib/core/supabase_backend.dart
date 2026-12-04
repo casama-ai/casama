@@ -2099,7 +2099,7 @@ class SupabaseBackend implements Backend {
       sb.UserAttributes(
         data: {
           'ai_consent_at': allowed ? DateTime.now().toUtc().toIso8601String() : null,
-          'ai_consent_version': allowed ? 2 : 0,
+          'ai_consent_version': allowed ? 3 : 0,
         },
       ),
     );
@@ -6183,10 +6183,10 @@ class SupabaseBackend implements Backend {
         setOrgLimitsRequest: SetOrgLimitsRequest(limits: limits),
       )).data!;
   @override
-  Future<AdminOrg> suspendOrg(String orgId, String reason) async =>
+  Future<AdminOrg> suspendOrg(String orgId, String reason, {bool notify = true}) async =>
       (await api.admin.suspendOrg(
         id: orgId,
-        suspendOrgRequest: SuspendOrgRequest(reason: reason),
+        suspendOrgRequest: SuspendOrgRequest(reason: reason, notify: notify),
       )).data!;
   @override
   Future<AdminOrg> unsuspendOrg(String orgId) async =>
@@ -6200,10 +6200,14 @@ class SupabaseBackend implements Backend {
       (await api.admin.adminAbuseClusters()).data!.items;
 
   @override
-  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action) async {
+  Future<AbuseClusterAccountsResponse> adminAbuseClusterAccounts(String id) async =>
+      (await api.admin.adminAbuseClusterAccounts(id: id)).data!;
+
+  @override
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action, {bool notify = false}) async {
     await api.admin.adminAbuseClusterAction(
       id: id,
-      abuseClusterActionRequest: AbuseClusterActionRequest(action: action),
+      abuseClusterActionRequest: AbuseClusterActionRequest(action: action, notify: notify),
     );
   }
 

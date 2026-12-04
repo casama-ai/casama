@@ -8,6 +8,7 @@ import '../../../core/billing.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
+import '../../billing/limit_offer.dart';
 import '../../billing/out_of_credits.dart';
 import '../../billing/paywall.dart';
 import '../chat_controller.dart';
@@ -69,12 +70,31 @@ class LimitCard extends ConsumerWidget {
     return null;
   }
 
+  /// "Try Plus free for 3 days" when this person gets a trial (PLUS-TRIAL-PLAN), else "Get Plus".
+  static String _getLabel(BuildContext context, LimitOffer o) => o.trialDays != null
+      ? context.l10n.limitOfferTry(o.planName, o.trialDays!)
+      : context.l10n.limitOfferGet(o.planName);
+
+  /// $5, $0.25: cents only when there are any.
+  static String _usd(BuildContext context, num v) => NumberFormat.simpleCurrency(
+    locale: context.l10n.localeName,
+    name: 'USD',
+    decimalDigits: v == v.roundToDouble() ? 0 : 2,
+  ).format(v);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final code = entry.errorCode ?? 'plan_limit';
+    // The next plan, named on the card (docs/LIMIT-MOMENT-PLAN.md §2A).
+    final offer = limitOfferFor(ref, code);
     final runKey = '${entry.refId ?? entry.text}|$code';
-    if (_shownLimitCards.add(runKey)) {
-      Analytics.log('limit_card_shown', {'code': code, 'surface': 'chat'});
+    if (!limitOfferPending(ref, code) && _shownLimitCards.add(runKey)) {
+      Analytics.log('limit_card_shown', {
+        'code': code,
+        'surface': 'chat',
+        'offer': offer?.planCode ?? 'none',
+        'trial_days': offer?.trialDays ?? 0,
+      });
     }
     final scheme = context.colorScheme;
     final billing = ref.watch(billingProvider).value;
@@ -89,6 +109,16 @@ class LimitCard extends ConsumerWidget {
       } else {
         openPaywall(context, reason: entry.text, source: 'limit');
       }
+    }
+
+    void getPlan(LimitOffer o) {
+      Analytics.log('limit_card_action', {
+        'code': code,
+        'action': 'get_plan',
+        'plan': o.planCode,
+        'trial_days': o.trialDays ?? 0,
+      });
+      openPaywall(context, reason: entry.text, source: 'limit_offer', tier: o.tier);
     }
 
     return ChatLook.constrain(
@@ -135,6 +165,19 @@ class LimitCard extends ConsumerWidget {
               ),
             ),
           ],
+          if (offer != null) ...[
+            const SizedBox(height: AppSpace.sm),
+            _OfferLine(
+              text: offer.daily
+                  ? context.l10n.limitOfferDaily(offer.planName, _usd(context, offer.to), _usd(context, offer.from))
+                  : context.l10n.limitOfferSteps(offer.planName, offer.to.toInt(), offer.from.toInt()),
+              price: offer.price == null
+                  ? null
+                  : offer.priceHasPeriod
+                  ? offer.price!
+                  : context.l10n.limitOfferPerMonth(offer.price!),
+            ),
+          ],
           const SizedBox(height: AppSpace.sm),
           Wrap(
             spacing: AppSpace.xs,
@@ -150,7 +193,28 @@ class LimitCard extends ConsumerWidget {
                   icon: const Icon(LucideIcons.play, size: 16),
                   label: Text(context.l10n.keepGoing),
                 ),
-              if (showKeepGoing)
+              if (offer != null) ...[
+                // The daily cap: getting the plan is the way on. The step limit: Keep going stays first.
+                if (showKeepGoing)
+                  FilledButton.tonalIcon(
+                    key: const Key('limitOfferGet'),
+                    onPressed: () => getPlan(offer),
+                    icon: const Icon(LucideIcons.sparkles, size: 16),
+                    label: Text(_getLabel(context, offer)),
+                  )
+                else
+                  FilledButton.icon(
+                    key: const Key('limitOfferGet'),
+                    onPressed: () => getPlan(offer),
+                    icon: const Icon(LucideIcons.sparkles, size: 16),
+                    label: Text(_getLabel(context, offer)),
+                  ),
+                TextButton(
+                  key: const Key('noticeFix'),
+                  onPressed: seePlans,
+                  child: Text(context.l10n.limitOfferSeeAll),
+                ),
+              ] else if (showKeepGoing)
                 OutlinedButton.icon(
                   key: const Key('noticeFix'),
                   onPressed: seePlans,
@@ -175,6 +239,43 @@ class LimitCard extends ConsumerWidget {
           ),
         ],
       ),
+      ),
+    );
+  }
+}
+
+/// What the next plan gives for this limit, and its monthly price.
+class _OfferLine extends StatelessWidget {
+  const _OfferLine({required this.text, this.price});
+
+  final String text;
+  final String? price;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return Container(
+      key: const Key('limitOffer'),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.xs),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            text,
+            style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.35),
+          ),
+          if (price != null)
+            Text(
+              price!,
+              key: const Key('limitOfferPrice'),
+              style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+        ],
       ),
     );
   }

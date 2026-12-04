@@ -95,6 +95,7 @@ class _AdminWorkspaceDetailViewState extends ConsumerState<AdminWorkspaceDetailV
       showSuccess(context, l10n.adminWsLiftedDone(o.name));
     } else {
       final reason = TextEditingController();
+      var notify = true;
       final ok = await showAdaptiveSheet<bool>(
         context: context,
         builder: (c) => FormSheet(
@@ -112,12 +113,22 @@ class _AdminWorkspaceDetailViewState extends ConsumerState<AdminWorkspaceDetailV
               textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: l10n.suspendReason),
             ),
+            StatefulBuilder(
+              builder: (context, setState) => SwitchListTile.adaptive(
+                key: const Key('wsDetailSuspendNotify'),
+                contentPadding: EdgeInsets.zero,
+                value: notify,
+                onChanged: (v) => setState(() => notify = v),
+                title: Text(l10n.suspendNotifyOwners),
+                subtitle: Text(l10n.suspendNotifyOwnersHelp),
+              ),
+            ),
           ],
         ),
       );
       if (ok != true || !mounted) return;
       final text = reason.text.trim().isEmpty ? l10n.suspendedByInstanceOwner : reason.text.trim();
-      final done = await runGuarded(context, () => backend.suspendOrg(o.id, text));
+      final done = await runGuarded(context, () => backend.suspendOrg(o.id, text, notify: notify));
       if (!mounted || done == null) return;
       unawaited(Analytics.capture('admin_quick_action_run', properties: {'action': 'suspend', 'surface': 'workspace_detail'}));
       showSuccess(context, l10n.adminWsSuspendedDone(o.name));

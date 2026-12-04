@@ -365,7 +365,7 @@ class _LiveJourneySheetState extends ConsumerState<LiveJourneySheet> {
               OutlinedButton.icon(
                 key: const Key('liveOpenAdmin'),
                 icon: const Icon(LucideIcons.shieldCheck, size: 16),
-                label: Text(person?.userId != null ? 'Full profile & usage' : l10n.liveJourneyOpenAdmin),
+                label: Text(person?.userId != null ? l10n.liveJourneyFullProfile : l10n.liveJourneyOpenAdmin),
                 onPressed: () {
                   Navigator.of(context).pop();
                   final uid = person?.userId;

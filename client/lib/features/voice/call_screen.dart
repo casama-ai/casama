@@ -39,6 +39,7 @@ import 'call_mascot.dart';
 import 'call_motion.dart';
 import '../../core/remote_content.dart';
 import '../privacy/ai_consent_step.dart' show aiConsentAskedHereProvider;
+import '../../core/analytics.dart';
 
 /// A live voice call with a bot (/bots/:id/call?c=conversation). The call itself belongs to the
 /// app (D-327, [ActiveCall]): this screen is one view of it, next to the bubble and the sidebar
@@ -136,6 +137,10 @@ class _CallScreenState extends ConsumerState<CallScreen>
       confirmKey: const Key('callVoiceConsentAgree'),
     );
     if (!mounted) return;
+    Analytics.log('ai_consent_prompt', {
+      'surface': 'voice_call',
+      'action': ok ? 'agreed' : 'declined',
+    });
     if (!ok) {
       _leave();
       return;

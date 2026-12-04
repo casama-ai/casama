@@ -206,7 +206,7 @@ struct AskView: View {
     .navigationTitle(WatchL10n.ask)
     .onAppear {
       if chosenBot == nil { chosenBot = botId ?? model.defaultAskBot }
-      if stage == .ready, dictation, !isLimited { listen() }
+      if stage == .ready, dictation, !isLimited, !model.needsAiConsent { listen() }
     }
     .onChange(of: model.defaultAskBot) { _, next in
       if chosenBot == nil { chosenBot = next }
@@ -305,7 +305,7 @@ struct AskView: View {
   }
 
   private func listen() {
-    guard dictation, !isLimited else { return }
+    guard dictation, !isLimited, !model.needsAiConsent else { return }
     Task {
       await recorder.start { url in
         if let url {
@@ -319,6 +319,10 @@ struct AskView: View {
   }
 
   private func send(text: String?, audio: URL?) {
+    guard !model.needsAiConsent else {
+      if let audio { try? FileManager.default.removeItem(at: audio) }
+      return
+    }
     guard let botId = activeBotId else {
       if let audio { try? FileManager.default.removeItem(at: audio) }
       Haptic.problem()

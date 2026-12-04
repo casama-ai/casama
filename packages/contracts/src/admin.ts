@@ -428,7 +428,13 @@ export const AdminOrg = z
   .openapi("AdminOrg");
 
 export const SuspendOrgRequest = z
-  .object({ reason: z.string().trim().min(1).max(500) })
+  .object({
+    reason: z.string().trim().min(1).max(500),
+    notify: z.boolean().optional().openapi({
+      description:
+        "Email the workspace's owners and admins that it is suspended (default true). The reason stays internal.",
+    }),
+  })
   .openapi("SuspendOrgRequest");
 
 export const AbuseEvent = z
@@ -458,10 +464,37 @@ export const AbuseCluster = z
   })
   .openapi("AbuseCluster");
 
+export const AbuseClusterAccount = z
+  .object({
+    user_id: Uuid,
+    email: z.string().nullable(),
+    display_name: z.string().nullable(),
+    provider: z.string().nullable(),
+    plan: z.string().nullable(),
+    suspended: z.boolean(),
+    free_spend_usd: z.number(),
+    granted_usd: z.number(),
+    withheld_count: z.number().int(),
+    created_at: z.string(),
+    last_seen_at: z.string(),
+  })
+  .openapi("AbuseClusterAccount");
+
+export const AbuseClusterAccountsResponse = z
+  .object({
+    cluster: AbuseCluster,
+    items: z.array(AbuseClusterAccount),
+  })
+  .openapi("AbuseClusterAccountsResponse");
+
 export const AbuseClusterActionRequest = z
   .object({
     action: z.enum(["allow", "hold_free", "suspend"]),
     note: z.string().trim().max(300).optional(),
+    notify: z.boolean().optional().openapi({
+      description:
+        "Email the affected people about a hold or suspension (default false: a quiet action).",
+    }),
   })
   .openapi("AbuseClusterActionRequest");
 

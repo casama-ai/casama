@@ -833,6 +833,8 @@ void main() {
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
       await tester.tap(find.byKey(const Key('paywallTier-pro')));
       await settle(tester);
+      // The selected card is taller now (divider, bolder facts), so its billed line sits below the fold.
+      await revealInPaywall(tester, find.text(r'7 days free, then $49.99/mo'));
       expect(find.text(r'7 days free, then $49.99/mo'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start free trial')), findsOneWidget);
       final disclosure = tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data!;
@@ -946,6 +948,7 @@ void main() {
             'paywall_kind': 'regular',
             'default_plan': 'pro',
             'default_period': 'month',
+            'trial_days': 0,
           },
         },
       ]);
@@ -959,8 +962,8 @@ void main() {
       await settle(tester);
 
       expect(recorded.where((e) => e['event'] == 'paywall_plan_select').toList(), [
-        {'event': 'paywall_plan_select', 'props': {'plan': 'pro_yearly', 'interval': 'year'}},
-        {'event': 'paywall_plan_select', 'props': {'plan': 'plus_yearly', 'interval': 'year'}},
+        {'event': 'paywall_plan_select', 'props': {'plan': 'pro_yearly', 'interval': 'year', 'source': 'limit'}},
+        {'event': 'paywall_plan_select', 'props': {'plan': 'plus_yearly', 'interval': 'year', 'source': 'limit'}},
       ]);
     });
   });

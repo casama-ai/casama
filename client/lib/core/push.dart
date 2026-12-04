@@ -329,7 +329,7 @@ class PushRegistrar {
   void _open(RemoteMessage message) {
     final link = message.data['link'];
     final kind = message.data['kind'];
-    Analytics.log('push_opened', {'kind': kind == 'suggestion' || kind == 'reply' ? kind : pushKind(link is String ? link : null)});
+    Analytics.log('push_opened', {'kind': kind == 'suggestion' || kind == 'reply' || kind == 'allowance_back' ? kind : pushKind(link is String ? link : null)});
     final id = message.data['notification_id'];
     if (id is String && id.isNotEmpty) onOpened?.call(id);
     final decision = approvalDecision(message.data, message.actionIdentifier);

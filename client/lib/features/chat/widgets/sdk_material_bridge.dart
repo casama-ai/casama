@@ -3,8 +3,14 @@
 // radio and checkbox lists, text fields, sliders and tabs crash with "Null check operator used on
 // a null value" in Material.of. This gives them an SDK Material and an SDK Theme with Casama's
 // colours and type.
+//
+// They also look up Flutter's own MaterialLocalizations, which the app no longer loads
+// (appLocalizationsDelegates has material_ui's, D-597): the tab bar threw "No MaterialLocalizations
+// found" and showed the error badge in place of a Tabs card's tabs. The bridge adds them here.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as sdk;
+// ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' as fl;
 import 'package:material_ui/material_ui.dart';
 
 class SdkMaterialBridge extends StatelessWidget {
@@ -36,8 +42,21 @@ class SdkMaterialBridge extends StatelessWidget {
           hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
         ),
       ),
-      child: sdk.Material(type: sdk.MaterialType.transparency, child: child),
+      child: _withSdkLocalizations(context, sdk.Material(type: sdk.MaterialType.transparency, child: child)),
     );
+  }
+
+  /// Flutter's own MaterialLocalizations around [child] when none is in scope: in the person's
+  /// language where Flutter has it, US English otherwise.
+  static Widget _withSdkLocalizations(BuildContext context, Widget child) {
+    if (Localizations.of<sdk.MaterialLocalizations>(context, sdk.MaterialLocalizations) != null) return child;
+    final locale = Localizations.maybeLocaleOf(context) ?? const Locale('en', 'US');
+    // ignore: deprecated_member_use
+    final LocalizationsDelegate<sdk.MaterialLocalizations> delegate = fl.GlobalMaterialLocalizations.delegate.isSupported(locale)
+        // ignore: deprecated_member_use
+        ? fl.GlobalMaterialLocalizations.delegate
+        : sdk.DefaultMaterialLocalizations.delegate;
+    return Localizations.override(context: context, locale: locale, delegates: [delegate], child: child);
   }
 
   static sdk.ColorScheme _scheme(ColorScheme s) => sdk.ColorScheme(

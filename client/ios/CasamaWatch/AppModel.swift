@@ -192,6 +192,17 @@ final class AppModel: ObservableObject {
   @Published var askBot: String? = WatchAccount.askBot {
     didSet { WatchAccount.askBot = askBot }
   }
+  @Published var aiConsentVersion: Int = WatchAccount.aiConsentVersion
+
+  /// App Store 5.1.2(i): shown on the watch once per install/sign-in before voice or chats go out.
+  var needsAiConsent: Bool {
+    aiConsentVersion < WatchAccount.currentAiConsentVersion
+  }
+
+  func allowAiConsent() {
+    WatchAccount.aiConsentVersion = WatchAccount.currentAiConsentVersion
+    aiConsentVersion = WatchAccount.currentAiConsentVersion
+  }
 
   private var signInRequest: String?
   /// When the phone was last asked to sign this watch in.
@@ -625,6 +636,7 @@ final class AppModel: ObservableObject {
     path = []
     confirmAsk = nil
     askBot = nil
+    aiConsentVersion = 0
     phase = .signedOut
   }
 

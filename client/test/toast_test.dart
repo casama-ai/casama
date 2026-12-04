@@ -89,8 +89,12 @@ void main() {
       });
 
       String? paywallReason;
+      String? paywallSource;
       var creditsOpened = 0;
-      onPaymentRequired = (_, msg) async => paywallReason = msg;
+      onPaymentRequired = (_, msg, source) async {
+        paywallReason = msg;
+        paywallSource = source;
+      };
       onOutOfCredits = (_) async => creditsOpened++;
 
       DioException httpError(int status, String code, String message) {
@@ -131,6 +135,7 @@ void main() {
       await tester.tap(find.text('Upgrade'));
       await tester.pumpAndSettle();
       expect(paywallReason, contains('computer hours'));
+      expect(paywallSource, 'limit_toast');
 
       // 2. out_of_credits (402) shows Upgrade and opens credits flow.
       await tester.pumpWidget(

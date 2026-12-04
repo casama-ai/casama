@@ -21,6 +21,8 @@ class SuspendOrgRequest {
   SuspendOrgRequest({
 
     required  this.reason,
+
+     this.notify,
   });
 
   @JsonKey(
@@ -35,15 +37,30 @@ class SuspendOrgRequest {
 
 
 
+      /// Email the workspace's owners and admins that it is suspended (default true). The reason stays internal.
+  @JsonKey(
+    
+    name: r'notify',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? notify;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is SuspendOrgRequest &&
-      other.reason == reason;
+      other.reason == reason &&
+      other.notify == notify;
 
     @override
     int get hashCode =>
-        reason.hashCode;
+        reason.hashCode +
+        notify.hashCode;
 
   factory SuspendOrgRequest.fromJson(Map<String, dynamic> json) => _$SuspendOrgRequestFromJson(json);
 

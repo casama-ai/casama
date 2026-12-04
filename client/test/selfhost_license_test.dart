@@ -294,7 +294,7 @@ void main() {
       expect(errorText(c, problem(402, 'license_expired', 'x')), allOf(contains('new bot runs are paused'), contains('data is safe')));
       expect(errorText(c, problem(402, 'plan_limit', 'Your plan allows 3 bots.')), 'Your plan allows 3 bots.');
       String? paywalled;
-      onPaymentRequired = (_, message) async => paywalled = message;
+      onPaymentRequired = (_, message, _) async => paywalled = message;
       addTearDown(() => onPaymentRequired = null);
       await runGuarded(c, () async => throw problem(402, 'license_seats', 'x'));
       await tester.pump(const Duration(seconds: 5));
@@ -469,7 +469,11 @@ void main() {
 
       await tester.enterText(search, '');
       await tester.pump(const Duration(milliseconds: 400));
-      await tester.tap(find.descendant(of: find.byKey(const Key('adminSelfhostEdition')), matching: find.text('Personal')).first);
+      // The self-host growth section above pushes the filters below the fold.
+      final personal = find.descendant(of: find.byKey(const Key('adminSelfhostEdition')), matching: find.text('Personal')).first;
+      await tester.ensureVisible(personal);
+      await tester.pumpAndSettle();
+      await tester.tap(personal);
       await tester.pumpAndSettle();
       expect(backend.selfhost.queries.last.edition, 'personal');
       expect(find.text('Acme'), findsNothing);

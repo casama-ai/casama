@@ -35,6 +35,7 @@ import '../notifications/email_tips.dart' show emailTipsProvider;
 import '../link/link_screen.dart' show remoteAccessAvailableProvider;
 import '../groups/group_chats.dart';
 import '../../core/analytics.dart';
+import '../../core/telemetry.dart';
 import '../../core/providers.dart';
 import '../../ui/motion.dart';
 import '../../ui/bot_activity.dart';
@@ -336,7 +337,8 @@ class HomeShell extends ConsumerWidget {
     _settleRest(context, ref, size);
     final badge = ref.watch(inboxBadgeProvider);
     // Always the same wrapper, so the page under it keeps its state when the banner comes or goes.
-    final inner = _SuspendedBanner(suspended: ref.watch(currentOrgProvider)?.suspended == true, child: this.child);
+    final org = ref.watch(currentOrgProvider);
+    final inner = _SuspendedBanner(suspendedOrgId: org?.suspended == true ? org?.id : null, child: this.child);
     final child = IncomingCallBanner(child: InAppAlertBanner(location: location, child: inner));
     // The wake word listens while the app is open (D-144).
     if (wakeWordSupported) ref.watch(wakeWordProvider);
@@ -2073,19 +2075,28 @@ class _ResizablePanelState extends ConsumerState<_ResizablePanel> {
   }
 }
 
-/// A suspended workspace (D-094) says so above every screen.
+/// A suspended workspace (D-094) says so above every screen. On Casama Cloud it says why in
+/// general terms and offers support (D-659); a self-hosted server points at whoever runs it.
 class _SuspendedBanner extends StatelessWidget {
-  const _SuspendedBanner({required this.suspended, required this.child});
-  final bool suspended;
+  const _SuspendedBanner({required this.suspendedOrgId, required this.child});
+  final String? suspendedOrgId;
   final Widget child;
+
+  /// Workspaces whose banner was counted this app session.
+  static final _counted = <String>{};
 
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final orgId = suspendedOrgId;
+    final cloud = Telemetry.isCloud;
+    if (orgId != null && _counted.add(orgId)) {
+      unawaited(Analytics.capture('workspace_suspended_banner_shown', properties: {'server': cloud ? 'cloud' : 'selfhost'}));
+    }
     return Column(
       children: [
         ShowHide(
-          child: !suspended
+          child: orgId == null
               ? null
               : Material(
           key: const Key('suspendedBanner'),
@@ -2101,7 +2112,20 @@ class _SuspendedBanner extends StatelessWidget {
                 children: [
                   Icon(LucideIcons.ban, size: 18, color: colors.negative),
                   const SizedBox(width: AppSpace.sm),
-                  Expanded(child: Text(context.l10n.workspaceSuspendedBanner)),
+                  Expanded(
+                    child: Text(cloud ? context.l10n.workspaceSuspendedBannerCloud : context.l10n.workspaceSuspendedBanner),
+                  ),
+                  if (cloud) ...[
+                    const SizedBox(width: AppSpace.sm),
+                    TextButton(
+                      key: const Key('suspendedBannerSupport'),
+                      onPressed: () {
+                        unawaited(Analytics.capture('workspace_suspended_banner_action', properties: {'action': 'contact_support'}));
+                        context.push('/settings/support');
+                      },
+                      child: Text(context.l10n.contactSupport),
+                    ),
+                  ],
                 ],
               ),
             ),

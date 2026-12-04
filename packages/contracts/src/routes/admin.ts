@@ -1,6 +1,7 @@
 import { createRoute, z } from "@hono/zod-openapi";
 import {
   AbuseCluster,
+  AbuseClusterAccountsResponse,
   AbuseClusterActionRequest,
   AbuseEvent,
   AbuseOverride,
@@ -485,6 +486,22 @@ export const adminAbuseClusters = get(
   "Detected multi-account abuse clusters (owner only)",
   z.object({ items: z.array(AbuseCluster) }).openapi("AbuseClusterList"),
 );
+
+export const adminAbuseClusterAccounts = createRoute({
+  operationId: "adminAbuseClusterAccounts",
+  method: "get",
+  path: "/v1/admin/abuse/clusters/{id}/accounts",
+  tags: ["admin"],
+  security,
+  summary: "List accounts belonging to a multi-account abuse cluster (owner only)",
+  request: { params: z.object({ id: Uuid }) },
+  responses: {
+    200: jsonResponse("Cluster and its member accounts", AbuseClusterAccountsResponse),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
 
 export const adminAbuseClusterAction = createRoute({
   operationId: "adminAbuseClusterAction",

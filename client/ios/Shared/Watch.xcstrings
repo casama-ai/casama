@@ -1,6 +1,338 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "watchAiConsentAgree" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin Ver"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許"
+          }
+        }
+      }
+    },
+    "watchAiConsentBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Antworten sendet Casama deine Stimme und Nachrichten über OpenRouter an OpenAI (Sprache-zu-Text), DeepSeek (Antworten) sowie TypeSafe, Perplexity und OpenAI (Sicherheitsprüfungen) – unter gleichwertigem Datenschutz, niemals für KI-Training. Verwaltung in den iPhone-Einstellungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To reply, Casama sends your voice and messages to OpenRouter (OpenAI for voice-to-text, DeepSeek for replies, and TypeSafe, Perplexity, and OpenAI for safety checks) under equal data protection, never for AI training. Manage in Settings on iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para responder, Casama envía tu voz y mensajes a OpenRouter (OpenAI para voz a texto, DeepSeek para respuestas, y TypeSafe, Perplexity y OpenAI para seguridad) con igual protección de datos, nunca para entrenar IA. Adminístralo en Ajustes del iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour répondre, Casama envoie votre voix et vos messages via OpenRouter à OpenAI (voix en texte), DeepSeek (réponses), et TypeSafe, Perplexity et OpenAI (sécurité), avec protection équivalente, jamais pour l’entraînement IA. Gérer dans Réglages sur iPhone."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk membalas, Casama mengirim suara dan pesan Anda ke OpenRouter (OpenAI untuk suara-ke-teks, DeepSeek untuk balasan, serta TypeSafe, Perplexity, dan OpenAI untuk pemeriksaan keamanan) dengan perlindungan data setara, tidak pernah untuk pelatihan AI. Kelola di Pengaturan iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per rispondere, Casama invia voce e messaggi tramite OpenRouter a OpenAI (voce in testo), DeepSeek (risposte) e TypeSafe, Perplexity e OpenAI (controlli di sicurezza), con pari protezione dei dati, mai per addestramento IA. Gestisci in Impostazioni su iPhone."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "応答のため、Casamaは音声とメッセージをOpenRouter経由でOpenAI（文字起こし）、DeepSeek（応答）、TypeSafe・Perplexity・OpenAI（安全確認）へ送信します。同等の保護が適用されAI学習には使いません。iPhoneの設定で管理できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "답변을 위해 Casama는 음성과 메시지를 OpenRouter(음성 변환 OpenAI, 응답 DeepSeek, 안전 확인 TypeSafe·Perplexity·OpenAI)로 전송합니다. 동등한 보호가 적용되며 AI 학습에 쓰이지 않습니다. iPhone 설정에서 관리할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para responder, o Casama envia sua voz e mensagens ao OpenRouter (OpenAI para voz em texto, DeepSeek para respostas e TypeSafe, Perplexity e OpenAI para segurança), sob proteção equivalente e nunca para treinamento de IA. Gerencie em Configurações no iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıtlamak için Casama sesinizi ve mesajlarınızı OpenRouter’a (sesten metne OpenAI, yanıtlar için DeepSeek, güvenlik için TypeSafe, Perplexity ve OpenAI) eşit veri korumasıyla gönderir; asla eğitim için kullanılmaz. iPhone Ayarlar’dan yönetin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để trả lời, Casama gửi giọng nói và tin nhắn qua OpenRouter đến OpenAI (giọng nói thành văn bản), DeepSeek (trả lời) cùng TypeSafe, Perplexity và OpenAI (kiểm tra an toàn) với mức bảo vệ tương đương, không huấn luyện AI. Quản lý trong Cài đặt trên iPhone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为回复您，Casama 会通过 OpenRouter 将语音和消息发送给 OpenAI（语音转文字）、DeepSeek（回复）及 TypeSafe、Perplexity、OpenAI（安全检查），提供同等保护且不用于 AI 训练。可在 iPhone 设置中管理。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為回覆您，Casama 會透過 OpenRouter 將語音與訊息傳送給 OpenAI（語音轉文字）、DeepSeek（回覆）以及 TypeSafe、Perplexity 與 OpenAI（安全檢查），提供同等保護且不用於 AI 訓練。可在 iPhone 設定中管理。"
+          }
+        }
+      }
+    },
+    "watchAiConsentDecline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablehnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decline"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechazar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolak"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifiuta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拒否"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "거부"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recusar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reddet"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ chối"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拒绝"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拒絕"
+          }
+        }
+      }
+    },
+    "watchAiConsentTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Anbieter erlauben?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow AI providers?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Permitir proveedores de IA?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les fournisseurs d’IA ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan penyedia AI?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consentire i fornitori IA?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIプロバイダーを許可しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 제공업체를 허용할까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir provedores de IA?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zeka sağlayıcılarına izin verilsin mi?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép nhà cung cấp AI?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许 AI 提供商？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許 AI 供應商？"
+          }
+        }
+      }
+    },
     "watchAllClear" : {
       "comment" : "Shown on the watch app (D-410). Nothing needs the person and nothing is working.",
       "extractionState" : "manual",

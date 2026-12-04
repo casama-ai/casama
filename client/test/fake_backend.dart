@@ -2310,7 +2310,7 @@ class FakeBackend implements Backend {
 
   /// Tests start agreed on the current consent version, so the consent step stays out of the way.
   DateTime? aiConsent = DateTime.utc(2026, 1, 1);
-  int aiConsentVer = 2;
+  int aiConsentVer = 3;
   @override
   DateTime? get aiConsentAt => aiConsent;
   @override
@@ -2318,7 +2318,7 @@ class FakeBackend implements Backend {
   @override
   Future<void> setAiConsent(bool allowed) async {
     aiConsent = allowed ? DateTime.now().toUtc() : null;
-    aiConsentVer = allowed ? 2 : 0;
+    aiConsentVer = allowed ? 3 : 0;
   }
 
   @override
@@ -7010,9 +7010,11 @@ class FakeBackend implements Backend {
     suspendedReason: suspendedReason,
   );
   String? suspendedReason;
+  bool? suspendNotify;
   @override
-  Future<AdminOrg> suspendOrg(String orgId, String reason) async {
+  Future<AdminOrg> suspendOrg(String orgId, String reason, {bool notify = true}) async {
     suspendedReason = reason;
+    suspendNotify = notify;
     return _org(setLimits ?? const {});
   }
 
@@ -7022,11 +7024,39 @@ class FakeBackend implements Backend {
     return _org(setLimits ?? const {});
   }
 
-  @override
-  Future<List<AbuseCluster>> adminAbuseClusters() async => [];
+  List<AbuseCluster> fakeAbuseClusters = [];
+  Map<String, List<AbuseClusterAccount>> fakeAbuseClusterAccounts = {};
 
   @override
-  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action) async {}
+  Future<List<AbuseCluster>> adminAbuseClusters() async => fakeAbuseClusters;
+
+  @override
+  Future<AbuseClusterAccountsResponse> adminAbuseClusterAccounts(String id) async {
+    final cluster = fakeAbuseClusters.firstWhere(
+      (c) => c.id == id,
+      orElse: () => AbuseCluster(
+        id: id,
+        signalKind: 'install_id',
+        label: null,
+        accountCount: 0,
+        freeSpendUsd: 0,
+        referralUsd: 0,
+        status: AbuseClusterStatusEnum.open,
+        createdAt: DateTime(2026, 12, 2).toIso8601String(),
+        updatedAt: DateTime(2026, 12, 2).toIso8601String(),
+      ),
+    );
+    return AbuseClusterAccountsResponse(
+      cluster: cluster,
+      items: fakeAbuseClusterAccounts[id] ?? const [],
+    );
+  }
+
+  final clusterActions = <({String id, AbuseClusterActionRequestActionEnum action, bool notify})>[];
+  @override
+  Future<void> adminActOnAbuseCluster(String id, AbuseClusterActionRequestActionEnum action, {bool notify = false}) async {
+    clusterActions.add((id: id, action: action, notify: notify));
+  }
 
   AntiAbuseSettings fakeAbuseSettings = AntiAbuseSettings(
     disposableSignup: AntiAbuseSettingsDisposableSignupEnum.values.first,

@@ -3,6 +3,10 @@
 <!-- The watch apps' words (D-410): change them in the arb and run the script. -->
 <resources>
     <string name="watch_haptics" formatted="false">Tátil</string>
+    <string name="watch_ai_consent_title" formatted="false">Permitir provedores de IA\?</string>
+    <string name="watch_ai_consent_body" formatted="false">Para responder, o Casama envia sua voz e mensagens ao OpenRouter (OpenAI para voz em texto, DeepSeek para respostas e TypeSafe, Perplexity e OpenAI para segurança), sob proteção equivalente e nunca para treinamento de IA. Gerencie em Configurações no iPhone.</string>
+    <string name="watch_ai_consent_agree" formatted="false">Permitir</string>
+    <string name="watch_ai_consent_decline" formatted="false">Recusar</string>
     <string name="watch_now" formatted="false">Agora</string>
     <string name="watch_ask" formatted="false">Perguntar</string>
     <string name="watch_ask_bot">Perguntar a %1$s</string>

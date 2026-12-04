@@ -14,6 +14,7 @@ import 'device_collector.dart';
 import 'device_events.dart';
 import '../desktop/desktop_context.dart';
 import '../desktop/desktop_watch.dart';
+import '../privacy/ai_consent_step.dart' show aiConsentNeededProvider;
 
 /// Keeps this device's shared data up to date and answers runs' requests (D-149).
 class DeviceSync {
@@ -273,8 +274,16 @@ final deviceSyncProvider = Provider<DeviceSync>((ref) {
     folders: folderWatchSupported ? FolderWatcher(backend) : null,
   );
   ref.onDispose(sync.dispose);
-  ref.listen(signedInProvider, (_, next) {
-    if (next.value == true && sync.supported.isNotEmpty) sync.start();
-  }, fireImmediately: true);
+  void reconcile() {
+    final signedIn = ref.read(signedInProvider).value == true;
+    final blocked = ref.read(aiConsentNeededProvider);
+    if (signedIn && !blocked && sync.supported.isNotEmpty) {
+      sync.start();
+    } else {
+      sync.dispose();
+    }
+  }
+  ref.listen(signedInProvider, (_, _) => reconcile(), fireImmediately: true);
+  ref.listen(aiConsentNeededProvider, (_, _) => reconcile());
   return sync;
 });

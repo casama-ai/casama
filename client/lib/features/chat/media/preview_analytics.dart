@@ -73,11 +73,15 @@ class PreviewAnalytics {
     required String viewerKind,
     required String fileName,
     required String action,
+    String? surface,
+    String? result,
   }) {
     Analytics.log('file_preview_action', {
       'viewer_kind': viewerKind,
       'file_ext': fileExtOf(fileName),
       'action': action,
+      'surface': ?surface,
+      'result': ?result,
     });
   }
 }

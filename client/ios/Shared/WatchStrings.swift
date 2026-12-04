@@ -4,6 +4,10 @@ import Foundation
 
 enum WatchL10n {
   static var haptics: String { localized("watchHaptics", "Haptics") }
+  static var aiConsentTitle: String { localized("watchAiConsentTitle", "Allow AI providers?") }
+  static var aiConsentBody: String { localized("watchAiConsentBody", "To reply, Casama sends your voice and messages to OpenRouter (OpenAI for voice-to-text, DeepSeek for replies, and TypeSafe, Perplexity, and OpenAI for safety checks) under equal data protection, never for AI training. Manage in Settings on iPhone.") }
+  static var aiConsentAgree: String { localized("watchAiConsentAgree", "Allow") }
+  static var aiConsentDecline: String { localized("watchAiConsentDecline", "Decline") }
   /// Shown on the watch app (D-410). Title of the watch app's first screen.
   static var now: String { localized("watchNow", "Now") }
   /// Shown on the watch app (D-410). The main button: ask a bot by voice.

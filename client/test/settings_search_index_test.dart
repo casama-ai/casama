@@ -14,6 +14,11 @@ final _patterns = [
   RegExp(r"\(\s*'[a-z_]+',\s*l10n\.([A-Za-z0-9]+),"),
 ];
 
+/// Titles the patterns catch that are not rows or sections: one-off dialogs a page opens.
+const _notSettingsTitles = {
+  'upgradePromptComputersTitle', // showUpgradePrompt when the plan's computer limit is reached
+};
+
 void main() {
   test('every title on an indexed settings page is in the search index', () {
     final arb = jsonDecode(
@@ -34,7 +39,7 @@ void main() {
         for (final p in _patterns) {
           for (final m in p.allMatches(source)) {
             final key = m.group(1)!;
-            if (key == rowKey) continue;
+            if (key == rowKey || _notSettingsTitles.contains(key)) continue;
             final text = arb[key];
             if (text is! String || text.contains('{')) continue;
             if (!indexed.contains(foldForSearch(text))) {

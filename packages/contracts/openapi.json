@@ -14350,6 +14350,24 @@
           "public_key"
         ]
       },
+      "AbuseClusterAccountsResponse": {
+        "type": "object",
+        "properties": {
+          "cluster": {
+            "$ref": "#/components/schemas/AbuseCluster"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbuseClusterAccount"
+            }
+          }
+        },
+        "required": [
+          "cluster",
+          "items"
+        ]
+      },
       "AbuseCluster": {
         "type": "object",
         "properties": {
@@ -14403,6 +14421,70 @@
           "updated_at"
         ]
       },
+      "AbuseClusterAccount": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "free_spend_usd": {
+            "type": "number"
+          },
+          "granted_usd": {
+            "type": "number"
+          },
+          "withheld_count": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "last_seen_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "email",
+          "display_name",
+          "provider",
+          "plan",
+          "suspended",
+          "free_spend_usd",
+          "granted_usd",
+          "withheld_count",
+          "created_at",
+          "last_seen_at"
+        ]
+      },
       "AbuseClusterActionRequest": {
         "type": "object",
         "properties": {
@@ -14417,6 +14499,10 @@
           "note": {
             "type": "string",
             "maxLength": 300
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Email the affected people about a hold or suspension (default false: a quiet action)."
           }
         },
         "required": [
@@ -19710,6 +19796,10 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 500
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Email the workspace's owners and admins that it is suspended (default true). The reason stays internal."
           }
         },
         "required": [
@@ -59745,6 +59835,73 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/abuse/clusters/{id}/accounts": {
+      "get": {
+        "operationId": "adminAbuseClusterAccounts",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List accounts belonging to a multi-account abuse cluster (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cluster and its member accounts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbuseClusterAccountsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
             "content": {
               "application/problem+json": {
                 "schema": {

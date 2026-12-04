@@ -176,6 +176,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "companion_paired": [
     "os"
   ],
+  "ai_consent_prompt": [
+    "surface",
+    "action"
+  ],
   "device_data_toggled": [
     "kind",
     "result"
@@ -192,6 +196,7 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "answer"
   ],
   "paywall_view": [
+    "trial_days",
     "source",
     "paywall_kind",
     "default_plan",
@@ -485,13 +490,17 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "action"
   ],
   "limit_card_shown": [
+    "trial_days",
     "code",
-    "surface"
+    "surface",
+    "offer"
   ],
   "limit_card_action": [
+    "trial_days",
     "code",
     "action",
-    "surface"
+    "surface",
+    "plan"
   ],
   "upgrade_prompt_shown": [
     "feature",
@@ -542,7 +551,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "file_preview_action": [
     "viewer_kind",
     "file_ext",
-    "action"
+    "action",
+    "surface",
+    "result"
   ],
   "admin_setting_opened": [
     "setting",
@@ -628,6 +639,12 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "free_tier_notice_action": [
     "surface",
+    "action"
+  ],
+  "workspace_suspended_banner_shown": [
+    "server"
+  ],
+  "workspace_suspended_banner_action": [
     "action"
   ],
   "admin_provider_card_viewed": [

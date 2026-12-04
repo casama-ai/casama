@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import 'admin_nav.dart';
 import 'admin_security_gate.dart';
@@ -20,6 +21,23 @@ final _adminAbuseProvider = FutureProvider.autoDispose<List<AbuseEvent>>(
 final _abuseClustersProvider = FutureProvider.autoDispose<List<AbuseCluster>>(
   (ref) => ref.watch(backendProvider).adminAbuseClusters(),
 );
+
+final _abuseClusterAccountsProvider =
+    FutureProvider.autoDispose.family<AbuseClusterAccountsResponse, String>(
+      (ref, clusterId) => ref.watch(backendProvider).adminAbuseClusterAccounts(clusterId),
+    );
+
+String _clusterTitle(AbuseCluster c) => c.label ?? c.signalKind.replaceAll('_', ' ');
+
+String _clusterSubtitle(AbuseCluster c) {
+  final parts = <String>[
+    '${c.accountCount} accounts',
+    if (c.freeSpendUsd > 0) '\$${c.freeSpendUsd.toStringAsFixed(2)} spent',
+    if (c.referralUsd > 0) '\$${c.referralUsd.toStringAsFixed(2)} ref',
+    c.status.name,
+  ];
+  return parts.join(' · ');
+}
 
 enum _AbuseFilter {
   all,
@@ -68,36 +86,82 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
     AbuseCluster cluster,
     AbuseClusterActionRequestActionEnum action,
   ) async {
-    if (action == AbuseClusterActionRequestActionEnum.suspend) {
-      final confirmed = await showDialog<bool>(
+    var notify = false;
+    if (action != AbuseClusterActionRequestActionEnum.allow) {
+      final suspend = action == AbuseClusterActionRequestActionEnum.suspend;
+      // Quiet by default: telling a ring it was caught mostly teaches it to switch devices (D-659).
+      final choice = await showDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Suspend free workspaces in this cluster?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(context.l10n.cancel),
+        builder: (context) => StatefulBuilder(
+          builder: (context, setState) => AlertDialog(
+            title: Text(suspend ? 'Suspend free workspaces in this cluster?' : 'Hold free credits for this cluster?'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  suspend
+                      ? 'Their bots stop and their computers stop. Files are kept.'
+                      : 'No more free monthly credits or referral payouts. Paid plans and own keys still work.',
+                ),
+                const SizedBox(height: AppSpace.sm),
+                SwitchListTile.adaptive(
+                  key: const Key('abuseClusterNotify'),
+                  contentPadding: EdgeInsets.zero,
+                  value: notify,
+                  onChanged: (v) => setState(() => notify = v),
+                  title: const Text('Email the affected people'),
+                  subtitle: Text(
+                    notify
+                        ? 'Each account gets one email with a Contact support button. Your note stays internal.'
+                        : 'Quiet: nobody is told.',
+                  ),
+                ),
+              ],
             ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Suspend'),
-            ),
-          ],
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(context.l10n.cancel),
+              ),
+              TextButton(
+                key: const Key('abuseClusterConfirm'),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(suspend ? 'Suspend' : 'Hold'),
+              ),
+            ],
+          ),
         ),
       );
-      if (confirmed != true ||
-          !mounted ||
-          !await showAdminConfirmation(context) ||
-          !mounted) {
-        return;
-      }
+      if (choice != true || !mounted) return;
+      if (suspend && (!await showAdminConfirmation(context) || !mounted)) return;
     }
     await runGuarded(context, () async {
       await ref
           .read(backendProvider)
-          .adminActOnAbuseCluster(cluster.id, action);
+          .adminActOnAbuseCluster(cluster.id, action, notify: notify);
       if (mounted) await _refresh();
     });
+  }
+
+  Future<void> _openCluster(AbuseCluster cluster) async {
+    final parentContext = context;
+    await showAdaptiveSheet<void>(
+      context: parentContext,
+      heightFactor: 0.78,
+      builder: (_) => _AbuseClusterAccountsSheet(
+        cluster: cluster,
+        onAct: (action) async {
+          await _act(cluster, action);
+          if (mounted) ref.invalidate(_abuseClusterAccountsProvider(cluster.id));
+        },
+        onOpenUser: (userId) {
+          if (parentContext.mounted) {
+            AdminNav.openUser(parentContext, userId, source: 'trust_safety');
+          }
+        },
+      ),
+    );
   }
 
   @override
@@ -113,45 +177,49 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
               key: const Key('adminAbuseClusters'),
               children: [
                 for (final cluster in clusters)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, AppSpace.xs, 10),
-                    child: Row(
-                      children: [
-                        Icon(LucideIcons.users, size: 18, color: adminToneColor(context, AdminTone.warning)),
-                        const SizedBox(width: AppSpace.sm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                cluster.label ?? cluster.signalKind.replaceAll('_', ' '),
-                                style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  InkWell(
+                    key: Key('abuseCluster_${cluster.id}'),
+                    onTap: () => _openCluster(cluster),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, AppSpace.xs, 10),
+                      child: Row(
+                        children: [
+                          Icon(LucideIcons.users, size: 18, color: adminToneColor(context, AdminTone.warning)),
+                          const SizedBox(width: AppSpace.sm),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _clusterTitle(cluster),
+                                  style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                                Text(
+                                  _clusterSubtitle(cluster),
+                                  style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                          ),
+                          PopupMenuButton<AbuseClusterActionRequestActionEnum>(
+                            onSelected: (action) => _act(cluster, action),
+                            itemBuilder: (context) => const [
+                              PopupMenuItem(
+                                value: AbuseClusterActionRequestActionEnum.allow,
+                                child: Text('Allow'),
                               ),
-                              Text(
-                                '${cluster.accountCount} accounts · ${cluster.status.name}',
-                                style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+                              PopupMenuItem(
+                                value: AbuseClusterActionRequestActionEnum.holdFree,
+                                child: Text('Hold free credits'),
+                              ),
+                              PopupMenuItem(
+                                value: AbuseClusterActionRequestActionEnum.suspend,
+                                child: Text('Suspend free workspaces'),
                               ),
                             ],
                           ),
-                        ),
-                        PopupMenuButton<AbuseClusterActionRequestActionEnum>(
-                          onSelected: (action) => _act(cluster, action),
-                          itemBuilder: (context) => const [
-                            PopupMenuItem(
-                              value: AbuseClusterActionRequestActionEnum.allow,
-                              child: Text('Allow'),
-                            ),
-                            PopupMenuItem(
-                              value: AbuseClusterActionRequestActionEnum.holdFree,
-                              child: Text('Hold free credits'),
-                            ),
-                            PopupMenuItem(
-                              value: AbuseClusterActionRequestActionEnum.suspend,
-                              child: Text('Suspend free workspaces'),
-                            ),
-                          ],
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
               ],
@@ -363,6 +431,187 @@ class _AbuseRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AbuseClusterAccountsSheet extends ConsumerWidget {
+  const _AbuseClusterAccountsSheet({
+    required this.cluster,
+    required this.onAct,
+    required this.onOpenUser,
+  });
+
+  final AbuseCluster cluster;
+  final Future<void> Function(AbuseClusterActionRequestActionEnum action) onAct;
+  final void Function(String userId) onOpenUser;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(_abuseClusterAccountsProvider(cluster.id));
+    final current = async.value?.cluster ?? cluster;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetTitle(
+          _clusterTitle(current),
+          subtitle: _clusterSubtitle(current),
+          trailing: PopupMenuButton<AbuseClusterActionRequestActionEnum>(
+            onSelected: (action) async {
+              await onAct(action);
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.allow,
+                child: Text('Allow'),
+              ),
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.holdFree,
+                child: Text('Hold free credits'),
+              ),
+              PopupMenuItem(
+                value: AbuseClusterActionRequestActionEnum.suspend,
+                child: Text('Suspend free workspaces'),
+              ),
+            ],
+          ),
+        ),
+        const Divider(height: 1),
+        Expanded(
+          child: AsyncView<AbuseClusterAccountsResponse>(
+            value: async,
+            onRetry: () => ref.invalidate(_abuseClusterAccountsProvider(cluster.id)),
+            loading: const Center(child: CircularProgressIndicator()),
+            data: (data) {
+              if (data.items.isEmpty) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(AppSpace.lg),
+                    child: Text('No active accounts in this cluster.'),
+                  ),
+                );
+              }
+              return ListView(
+                padding: const EdgeInsets.all(AppSpace.md),
+                children: [
+                  GroupedCard(
+                    key: const Key('abuseClusterAccountsList'),
+                    children: [
+                      for (final account in data.items)
+                        _ClusterAccountRow(
+                          account: account,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            onOpenUser(account.userId);
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ClusterAccountRow extends StatelessWidget {
+  const _ClusterAccountRow({required this.account, required this.onTap});
+
+  final AbuseClusterAccount account;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.textTheme.bodySmall?.copyWith(
+      color: context.colorScheme.onSurfaceVariant,
+    );
+    final createdAt = DateTime.tryParse(account.createdAt);
+    final meta = <String>[
+      if (account.provider != null && account.provider!.isNotEmpty) account.provider!,
+      if (account.plan != null && account.plan!.isNotEmpty) account.plan!,
+      if (account.grantedUsd > 0) '\$${account.grantedUsd.toStringAsFixed(2)} granted',
+      if (account.freeSpendUsd > 0) '\$${account.freeSpendUsd.toStringAsFixed(2)} spent',
+    ];
+    return InkWell(
+      key: Key('clusterAccount_${account.userId}'),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, AppSpace.sm, 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          account.email ?? account.userId,
+                          style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (createdAt != null) ...[
+                        const SizedBox(width: AppSpace.xs),
+                        TimeAgo(createdAt, style: muted),
+                      ],
+                    ],
+                  ),
+                  if (account.displayName != null && account.displayName!.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Text(account.displayName!, style: muted, overflow: TextOverflow.ellipsis),
+                    ),
+                  if (meta.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(meta.join(' · '), style: muted),
+                    ),
+                  if (account.suspended || account.withheldCount > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Wrap(
+                        spacing: AppSpace.xs,
+                        runSpacing: AppSpace.xs,
+                        children: [
+                          if (account.suspended)
+                            const AdminStatusPill(
+                              'Suspended',
+                              tone: AdminTone.negative,
+                              icon: LucideIcons.ban,
+                            ),
+                          if (account.withheldCount > 0)
+                            AdminStatusPill(
+                              account.withheldCount == 1
+                                  ? 'Credits withheld'
+                                  : 'Withheld ×${account.withheldCount}',
+                              tone: AdminTone.warning,
+                              icon: LucideIcons.shieldAlert,
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpace.xs),
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Icon(
+                LucideIcons.chevronRight,
+                size: 16,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

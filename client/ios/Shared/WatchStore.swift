@@ -40,7 +40,11 @@ enum WatchAccount {
     static let pushSent = "push_sent"
     static let welcomed = "welcomed"
     static let signIns = "sign_in_requests"
+    static let aiConsentVersion = "ai_consent_version"
   }
+
+  /// Current version of the watch's third-party AI disclosure (App Store 5.1.2(i)).
+  static let currentAiConsentVersion = 1
 
   private static var d: UserDefaults { WatchGroup.defaults }
 
@@ -133,6 +137,13 @@ enum WatchAccount {
     set { d.set(newValue, forKey: K.pushSent) }
   }
 
+  /// Whether this watch has accepted the current AI provider data-sharing disclosure.
+  static var aiConsentVersion: Int {
+    get { d.integer(forKey: K.aiConsentVersion) }
+    set { d.set(newValue, forKey: K.aiConsentVersion) }
+  }
+  static var hasAiConsent: Bool { aiConsentVersion >= currentAiConsentVersion }
+
   /// The sign-in requests this watch sent the phone, with the key they were for (WatchLogic).
   static var signIns: IssuedSignIns {
     get {
@@ -158,7 +169,7 @@ enum WatchAccount {
   /// Forgets everything about the account. The server's address stays, so signing in again
   /// through a code goes to the same place.
   static func wipe(removed wasRemoved: Bool) {
-    for key in [K.orgId, K.orgName, K.person, K.accepted, K.askBot, K.lastAskBot, K.pushSent, K.welcomed, K.signIns, K.serverAnalyticsOptOut, K.remoteCrashReporter] {
+    for key in [K.orgId, K.orgName, K.person, K.accepted, K.askBot, K.lastAskBot, K.pushSent, K.welcomed, K.signIns, K.serverAnalyticsOptOut, K.remoteCrashReporter, K.aiConsentVersion] {
       d.removeObject(forKey: key)
     }
     removed = wasRemoved

@@ -3302,6 +3302,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/abuse/clusters/{id}/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List accounts belonging to a multi-account abuse cluster (owner only) */
+        get: operations["adminAbuseClusterAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/abuse/clusters/{id}/action": {
         parameters: {
             query?: never;
@@ -14909,6 +14926,10 @@ export interface components {
             /** @enum {string} */
             scope?: "full" | "read";
         };
+        AbuseClusterAccountsResponse: {
+            cluster: components["schemas"]["AbuseCluster"];
+            items: components["schemas"]["AbuseClusterAccount"][];
+        };
         AbuseCluster: {
             /** Format: uuid */
             id: string;
@@ -14922,10 +14943,26 @@ export interface components {
             created_at: string;
             updated_at: string;
         };
+        AbuseClusterAccount: {
+            /** Format: uuid */
+            user_id: string;
+            email: string | null;
+            display_name: string | null;
+            provider: string | null;
+            plan: string | null;
+            suspended: boolean;
+            free_spend_usd: number;
+            granted_usd: number;
+            withheld_count: number;
+            created_at: string;
+            last_seen_at: string;
+        };
         AbuseClusterActionRequest: {
             /** @enum {string} */
             action: "allow" | "hold_free" | "suspend";
             note?: string;
+            /** @description Email the affected people about a hold or suspension (default false: a quiet action). */
+            notify?: boolean;
         };
         AbuseClusterList: {
             items: components["schemas"]["AbuseCluster"][];
@@ -16216,6 +16253,8 @@ export interface components {
         };
         SuspendOrgRequest: {
             reason: string;
+            /** @description Email the workspace's owners and admins that it is suspended (default true). The reason stays internal. */
+            notify?: boolean;
         };
         TakeDownRequest: {
             down: boolean;
@@ -33727,6 +33766,55 @@ export interface operations {
             };
             /** @description Rate limited */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAbuseClusterAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cluster and its member accounts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbuseClusterAccountsResponse"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

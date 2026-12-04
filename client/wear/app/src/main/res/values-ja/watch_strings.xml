@@ -3,6 +3,10 @@
 <!-- The watch apps' words (D-410): change them in the arb and run the script. -->
 <resources>
     <string name="watch_haptics" formatted="false">触覚</string>
+    <string name="watch_ai_consent_title" formatted="false">AIプロバイダーを許可しますか？</string>
+    <string name="watch_ai_consent_body" formatted="false">応答のため、Casamaは音声とメッセージをOpenRouter経由でOpenAI（文字起こし）、DeepSeek（応答）、TypeSafe・Perplexity・OpenAI（安全確認）へ送信します。同等の保護が適用されAI学習には使いません。iPhoneの設定で管理できます。</string>
+    <string name="watch_ai_consent_agree" formatted="false">許可</string>
+    <string name="watch_ai_consent_decline" formatted="false">拒否</string>
     <string name="watch_now" formatted="false">今</string>
     <string name="watch_ask" formatted="false">質問</string>
     <string name="watch_ask_bot">%1$sに質問</string>

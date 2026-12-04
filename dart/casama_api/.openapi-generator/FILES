@@ -84,6 +84,8 @@ lib/src/auth/oauth.dart
 lib/src/deserialize.dart
 lib/src/model/about_you.dart
 lib/src/model/abuse_cluster.dart
+lib/src/model/abuse_cluster_account.dart
+lib/src/model/abuse_cluster_accounts_response.dart
 lib/src/model/abuse_cluster_action_request.dart
 lib/src/model/abuse_cluster_list.dart
 lib/src/model/abuse_event.dart

@@ -23,6 +23,8 @@ class AbuseClusterActionRequest {
     required  this.action,
 
      this.note,
+
+     this.notify,
   });
 
   @JsonKey(
@@ -49,17 +51,32 @@ class AbuseClusterActionRequest {
 
 
 
+      /// Email the affected people about a hold or suspension (default false: a quiet action).
+  @JsonKey(
+    
+    name: r'notify',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? notify;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AbuseClusterActionRequest &&
       other.action == action &&
-      other.note == note;
+      other.note == note &&
+      other.notify == notify;
 
     @override
     int get hashCode =>
         action.hashCode +
-        note.hashCode;
+        note.hashCode +
+        notify.hashCode;
 
   factory AbuseClusterActionRequest.fromJson(Map<String, dynamic> json) => _$AbuseClusterActionRequestFromJson(json);
 

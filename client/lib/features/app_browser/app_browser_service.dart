@@ -12,6 +12,7 @@ import '../../core/backend.dart';
 import '../../core/chat_focus.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart' show appVersionProvider;
+import '../privacy/ai_consent_step.dart' show aiConsentNeededProvider;
 import 'app_browser_background.dart';
 import 'app_browser_channel.dart';
 import 'app_browser_controller.dart';
@@ -113,6 +114,9 @@ class AppBrowserService with WidgetsBindingObserver {
     );
     _ref.listen(appBrowserKeepGoingProvider, (_, _) {
       _ref.read(appBrowserProvider.notifier).syncBackgroundConfig();
+    });
+    _ref.listen(aiConsentNeededProvider, (_, _) {
+      unawaited(_sync(_ref.read(appBrowserStatusProvider).value));
     });
     // Ask the server again now and then while not connected: the owner may switch this system on,
     // or the workspace switch may change, while the app stays open. A desktop window never goes
@@ -416,6 +420,10 @@ class AppBrowserService with WidgetsBindingObserver {
 
   Future<void> _sync(AppBrowserState? status) async {
     if (_disposed) return;
+    if (_ref.read(aiConsentNeededProvider)) {
+      await _stop();
+      return;
+    }
     final device = status?.device;
     final controller = _ref.read(appBrowserProvider.notifier);
     controller.device = device;

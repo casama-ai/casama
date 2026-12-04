@@ -373,6 +373,17 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         'paywall_kind': 'regular',
         'default_plan': selected.code,
         'default_period': (selectedPeriod ?? period).name,
+        // The free trial the opening plan offers this person, 0 for none (PLUS-TRIAL-PLAN).
+        'trial_days':
+            offeredTrialDays(
+              billing: billing,
+              plan: selected,
+              storeChannel: storeChannel,
+              source: source,
+              products: products,
+              storeTrials: storeTrials,
+            ) ??
+            0,
       });
       unawaited(
         ref.read(backendProvider).recordFunnelEvent(
@@ -1875,4 +1886,26 @@ class _EmptyPlans extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Free-trial days this person would get on [plan] where they would buy it (D-249, PLUS-TRIAL-PLAN),
+/// or null. In a store, only what the store has confirmed for them, and only from Free: the store
+/// alone decides who gets its introductory offer (App Store 3.1.2). On web checkout, the plan's
+/// own trial while their one trial is still unused.
+int? offeredTrialDays({
+  required BillingSummary? billing,
+  required Plan plan,
+  required bool storeChannel,
+  required String? source,
+  required Map<String, StoreProduct> products,
+  required Map<String, int> storeTrials,
+}) {
+  if (storeChannel) {
+    if (billing != null && billing.planCode != 'free') return null;
+    final product = source == null ? null : products[plan.storeProductIds[source]];
+    return product == null ? null : storeTrials[product.id];
+  }
+  if (billing?.trialAvailable != true) return null;
+  final days = plan.limits['trial_days']?.toInt();
+  return days == null || days <= 0 ? null : days;
 }

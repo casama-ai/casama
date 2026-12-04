@@ -2193,7 +2193,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get callVoiceConsentBody =>
-      '在语音通话中，Casama 会将你的声音和所说的内容发送给 Google Gemini，由其听取你的话并朗读你机器人的回复。通话中的文字内容也会通过 OpenRouter 发送给你机器人所使用的 AI 模型。在你同意之前，不会发送任何内容。你可以随时在“设置 › 隐私”中停止此项共享。';
+      '通话时，Casama 会将你的语音和所说内容直接发送给 Google Gemini Live，由它听取并朗读机器人的回复。在 Casama Cloud 上，通话内容还会通过 OpenRouter 发送给 DeepSeek（生成回复）以及 TypeSafe、Perplexity 和 OpenAI（安全与操作检查）。这些服务均提供同等的数据保护，且绝不用于 AI 训练。在你同意之前，不会发送任何内容。你可以随时在“设置 › 隐私”中停止。';
 
   @override
   String get callVoiceConsentAgree => '同意并通话';
@@ -7247,6 +7247,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get workspaceSuspendedBanner =>
       '此工作区已停用，因此机器人无法运行，电脑也无法启动。请联系此服务器的管理员。';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      '此工作区因违反 Casama 使用条款已被停用。机器人无法运行，电脑也无法启动，但不会删除任何内容。';
+
+  @override
+  String get suspendNotifyOwners => '给工作区所有者发邮件';
+
+  @override
+  String get suspendNotifyOwnersHelp => '会告知他们工作区已被停用，以及如何联系支持团队。具体原因仅供内部查看。';
 
   @override
   String get abuseKind_mining_pool => '已拦截加密货币挖矿';
@@ -12930,37 +12940,105 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyPolicy => '隐私政策';
 
   @override
-  String get aiConsentTitle => '你的聊天内容会发送给 AI 公司';
+  String get aiConsentTitle => '是否允许与 AI 提供商共享数据？';
 
   @override
   String get aiConsentBody =>
-      '为了生成回复，Casama 会将你与机器人分享的内容发送给外部 AI 提供商。在你同意之前，不会发送任何内容。';
+      '为了回复你并执行任务，Casama 会将以下数据发送给第三方 AI 提供商。在你点按“允许并继续”之前，不会发送任何数据。';
 
   @override
-  String get aiConsentUpdatedNotice => '我们在此列表中添加了网页。';
+  String get aiConsentUpdatedNotice => '我们更新了 AI 提供商和数据披露说明。';
 
   @override
-  String get aiConsentWhatTitle => '发送哪些内容';
+  String get aiConsentWhatTitle => '发送哪些数据';
 
   @override
   String get aiConsentWhat =>
-      '你的消息、文件和照片，你在通话中的语音、语音消息和听写内容，机器人记住的关于你的信息，机器人为你打开的网页（在其自己的电脑上或本设备浏览器中），以及你开启的任何手机数据，例如日历或健康数据。';
+      '你的聊天消息、附件和照片、实时通话中的语音、听写和语音消息、机器人的记忆、机器人为你打开的网页（在其云电脑上或本应用的浏览器中）、你连接的应用中的数据，以及你开启的任何设备连接（日历、通讯录、Apple 健康摘要、地点、闹钟或家庭）。密码、密钥和支付卡号绝不会被发送。';
 
   @override
-  String get aiConsentWhoTitle => '发送给谁';
+  String get aiConsentWhoTitle => '接收方';
 
   @override
   String get aiConsentWho =>
-      'OpenRouter，随后由其转发至你所用模型的开发公司，例如 DeepSeek、Google 或 OpenAI。通话使用 Google Gemini，OpenAI 负责将语音消息与听写转为文字。网页搜索会发送至 Parallel、Serper 或 DeepSeek。如果你使用自有 API 密钥，内容则会改发至对应提供商。';
+      '在 Casama Cloud 上：OpenRouter 会将请求转发给 DeepSeek（聊天与摘要）、Google（图片、朗读与视频）、OpenAI（听写、语音消息与记忆搜索），以及 TypeSafe、Perplexity 和 OpenAI（安全与操作检查）。实时语音通话直接发送给 Google Gemini Live。网页搜索查询会发送给 Parallel、Serper 或 DeepSeek。如果你添加了自己的 API 密钥，数据会直接发送给该提供商。';
 
   @override
-  String get aiConsentWhyTitle => '如何使用这些内容';
+  String get aiConsentWhyTitle => '数据保护与您的控制权';
 
   @override
-  String get aiConsentWhy => '它们仅用于生成回复。你可以随时在“设置 › 隐私”中停止，详情请参阅隐私政策。';
+  String get aiConsentWhy =>
+      '提供商仅将这些数据用于生成你的机器人的回复，绝不用于训练 AI 模型或投放广告，并提供与我们《隐私政策》所述相同或同等的保护。你可以随时在“设置 › 隐私 › AI 提供商”中撤回授权。';
 
   @override
-  String get aiConsentAgree => '我同意并继续';
+  String get aiConsentAgree => '允许并继续';
+
+  @override
+  String get aiConsentDecline => '拒绝并退出登录';
+
+  @override
+  String get dictationConsentTitle => '将听写语音发送给 OpenAI？';
+
+  @override
+  String get dictationConsentBody =>
+      '为准确转写语音，Casama 会将您的语音录音通过 OpenRouter 发送给 OpenAI，仅用于将语音转为文字——绝不用于 AI 训练，并遵守《隐私政策》中同等的数据保护。在您同意前不会发送任何内容。您可随时在设置 › 隐私中撤回。';
+
+  @override
+  String get dictationConsentAgree => '同意并开始听写';
+
+  @override
+  String get dictationConsentNotNow => '暂不';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return '将$kind共享给 AI 机器人？';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return '当您允许机器人读取$kind（$summary）时，这些数据可能会仅用于回答您的请求而被发送给 Casama Cloud 的第三方 AI 提供商——OpenRouter 与 DeepSeek（以及用于安全检查的 TypeSafe、Perplexity 和 OpenAI）——绝不用于 AI 训练或广告，并提供同等的数据保护。您可以将其限制为“仅限私有模型”或随时关闭。';
+  }
+
+  @override
+  String get deviceAiConsentAgree => '允许并继续';
+
+  @override
+  String get deviceAiConsentNotNow => '暂不';
+
+  @override
+  String get deviceSummaryCalendar => '每日日程摘要';
+
+  @override
+  String get deviceSummaryContacts => '姓名、电话号码与电子邮箱';
+
+  @override
+  String get deviceSummaryHealth =>
+      '来自 Apple 健康的睡眠、活动、体能训练与心率每日摘要——原始样本保留在设备本地，Casama 绝不写入 Apple 健康';
+
+  @override
+  String get deviceSummaryPlaces => '命名地点的到达与离开时间';
+
+  @override
+  String get deviceSummaryAlarms => '您的闹钟与计时器';
+
+  @override
+  String get deviceSummaryHome => '您的 HomeKit 家庭状态与您批准的操作';
+
+  @override
+  String get deviceSummaryGeneric => '您选择的设备数据';
+
+  @override
+  String get watchAiConsentTitle => '允许 AI 提供商？';
+
+  @override
+  String get watchAiConsentBody =>
+      '为回复您，Casama 会通过 OpenRouter 将语音和消息发送给 OpenAI（语音转文字）、DeepSeek（回复）及 TypeSafe、Perplexity、OpenAI（安全检查），提供同等保护且不用于 AI 训练。可在 iPhone 设置中管理。';
+
+  @override
+  String get watchAiConsentAgree => '允许';
+
+  @override
+  String get watchAiConsentDecline => '拒绝';
 
   @override
   String get aiConsentTile => 'AI 提供商';
@@ -14234,131 +14312,118 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairDeviceRow => '显示供手机扫描的二维码';
 
   @override
-  String get otherDevicesTitle => 'Get Casama on other devices';
+  String get otherDevicesTitle => '在其他设备上获取 Casama';
 
   @override
-  String get otherDevicesRowApple =>
-      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+  String get otherDevicesRowApple => 'iPhone、iPad、Mac、Apple Watch、Safari 和网页';
 
   @override
-  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+  String get otherDevicesRowAll => '手机、手表、桌面端、浏览器和网页';
 
   @override
-  String get otherDevicesIntro =>
-      'Your chats, bots, approvals and Library stay in sync across your devices.';
+  String get otherDevicesIntro => '你的聊天、机器人、批准和资料库会在所有设备间保持同步。';
 
   @override
-  String get otherDevicesScanQr =>
-      'Scan on your phone to open casama.ai/download';
+  String get otherDevicesScanQr => '用手机扫描，打开 casama.ai/download';
 
   @override
-  String get otherDevicesAllDownloads => 'All downloads';
+  String get otherDevicesAllDownloads => '全部下载';
 
   @override
   String get otherDevicesItemMacTitle => 'Mac';
 
   @override
-  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+  String get otherDevicesItemMacSubtitle => '适用于桌面的原生 Mac 应用';
 
   @override
-  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+  String get otherDevicesItemIosTitle => 'iPhone 和 iPad';
 
   @override
-  String get otherDevicesItemIosSubtitle =>
-      'Chat, voice calls and approvals on the go';
+  String get otherDevicesItemIosSubtitle => '随时随地聊天、通话和批准';
 
   @override
-  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+  String get otherDevicesItemIosWatchTitle => 'iPhone、iPad 和 Apple Watch';
 
   @override
-  String get otherDevicesItemIosAppStoreSubtitle =>
-      'Available on the App Store';
+  String get otherDevicesItemIosAppStoreSubtitle => '可在 App Store 下载';
 
   @override
-  String get otherDevicesItemIosDownloadSubtitle =>
-      'Available via casama.ai/download';
+  String get otherDevicesItemIosDownloadSubtitle => '可通过 casama.ai/download 下载';
 
   @override
-  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+  String get otherDevicesItemIosMacTitle => 'iPhone、iPad 和 Mac';
 
   @override
-  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+  String get otherDevicesItemIosMacSubtitle => '手机、手表和 Mac 应用';
 
   @override
   String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
 
   @override
-  String get otherDevicesItemAppleWatchSubtitle =>
-      'Voice asks, approvals and complications on your wrist';
+  String get otherDevicesItemAppleWatchSubtitle => '在手腕上用语音提问、批准，并使用表盘复杂功能';
 
   @override
-  String get otherDevicesItemSafariTitle => 'Safari extension';
+  String get otherDevicesItemSafariTitle => 'Safari 扩展';
 
   @override
-  String get otherDevicesItemSafariSubtitle =>
-      'Ask about any tab right in Safari';
+  String get otherDevicesItemSafariSubtitle => '在 Safari 中直接就任意标签页提问';
 
   @override
-  String get otherDevicesItemWebTitle => 'Web app';
+  String get otherDevicesItemWebTitle => '网页应用';
 
   @override
-  String get otherDevicesItemWebSubtitle =>
-      'Open your workspace at app.casama.ai';
+  String get otherDevicesItemWebSubtitle => '在 app.casama.ai 打开你的工作区';
 
   @override
-  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+  String get otherDevicesItemWearOsTitle => 'Wear OS 手表';
 
   @override
-  String get otherDevicesItemWearOsSubtitle =>
-      'Voice, tiles and approvals on your wrist';
+  String get otherDevicesItemWearOsSubtitle => '在手腕上使用语音、卡片和批准';
 
   @override
-  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+  String get otherDevicesItemAndroidTitle => 'Android 和 Wear OS';
 
   @override
-  String get otherDevicesItemAndroidSubtitle =>
-      'Phone, tablet and watch on Google Play';
+  String get otherDevicesItemAndroidSubtitle => 'Google Play 上的手机、平板和手表应用';
 
   @override
   String get otherDevicesItemWindowsTitle => 'Windows';
 
   @override
-  String get otherDevicesItemWindowsSubtitle =>
-      'Get Casama from the Microsoft Store';
+  String get otherDevicesItemWindowsSubtitle => '从 Microsoft Store 获取 Casama';
 
   @override
   String get otherDevicesItemLinuxTitle => 'Linux';
 
   @override
-  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+  String get otherDevicesItemLinuxSubtitle => 'AppImage、tarball 和 Snap';
 
   @override
-  String get otherDevicesItemChromeTitle => 'Chrome extension';
+  String get otherDevicesItemChromeTitle => 'Chrome 扩展程序';
 
   @override
   String get otherDevicesItemChromeSubtitle =>
-      'Side panel for Chrome, Brave, Arc and Vivaldi';
+      '适用于 Chrome、Brave、Arc 和 Vivaldi 的侧边栏';
 
   @override
-  String get otherDevicesItemEdgeTitle => 'Edge extension';
+  String get otherDevicesItemEdgeTitle => 'Edge 扩展程序';
 
   @override
-  String get otherDevicesItemEdgeSubtitle =>
-      'Ask about any tab right from Edge';
+  String get otherDevicesItemEdgeSubtitle => '在 Edge 中直接就任意标签页提问';
 
   @override
-  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge 和 Firefox 扩展程序';
 
   @override
   String get otherDevicesItemEdgeFirefoxSubtitle =>
-      'Available on Edge Add-ons and Firefox Add-ons';
+      '可在 Edge Add-ons 和 Firefox Add-ons 获取';
 
   @override
-  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+  String get otherDevicesItemFirefoxTitle => 'Firefox 附加组件';
 
   @override
   String get otherDevicesItemFirefoxSubtitle =>
-      'Sidebar for Firefox on desktop and Android';
+      '适用于桌面版和 Android 版 Firefox 的侧边栏';
 
   @override
   String get pairDeviceHelp => '使用手机相机扫描此代码。或在手机端 Casama 中依次选择“登录”、“扫码登录”。';
@@ -24955,6 +25020,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liveJourneyOpenAdmin => '在管理后台打开';
 
   @override
+  String get liveJourneyFullProfile => 'Full profile & usage';
+
+  @override
   String get liveJourneyGone => '该记录已超过 30 天，详情已清除。';
 
   @override
@@ -27904,8 +27972,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'qr code 二维码 scan 扫描 sign in 登录 pair 配对 phone 手机 another device 其他设备';
 
   @override
-  String get settingsWordsOtherDevices =>
-      'download apps devices watch desktop extension web companion';
+  String get settingsWordsOtherDevices => '下载 应用 设备 手表 桌面 扩展 网页 配套';
 
   @override
   String get settingsWordsPasskeys =>
@@ -30848,6 +30915,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get openLinkInCasama => '在 Casama 中打开';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan：每天 $to（现为 $from）';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan：每次运行 $to 步（现为 $from 步）';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / 月';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return '升级到 $plan';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    return '免费试用 $plan $days 天';
+  }
+
+  @override
+  String get limitOfferSeeAll => '查看全部方案';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -33036,7 +33131,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get callVoiceConsentBody =>
-      '通話期間，Casama 會將你的聲音與說話內容傳送至 Google Gemini，由它聽取你的語音並說出機器人的回覆。通話的文字內容也會透過 OpenRouter 傳送給機器人使用的 AI 模型。在你同意前不會傳送任何資料，你也可隨時在「設定 › 隱私權」中停止。';
+      '通話時，Casama 會將你的語音和說話內容直接傳送給 Google Gemini Live，由它聆聽並朗讀機器人的回覆。在 Casama Cloud 上，通話內容還會透過 OpenRouter 傳送給 DeepSeek（產生回覆），以及 TypeSafe、Perplexity 與 OpenAI（安全與操作檢查）。這些服務皆提供同等的資料保護，且絕不用於 AI 訓練。在你同意之前，不會傳送任何資料。你可隨時在「設定 › 隱私權」中停止。';
 
   @override
   String get callVoiceConsentAgree => '同意並通話';
@@ -36514,6 +36609,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get workspaceSuspendedBanner =>
       '此工作區目前遭到停權，因此機器人無法運作、電腦也無法啟動。請聯絡此伺服器的管理者。';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      '此工作區因違反 Casama 使用條款而被停權。機器人無法執行，電腦也無法啟動，但不會刪除任何內容。';
+
+  @override
+  String get suspendNotifyOwners => '寄信給工作區擁有者';
+
+  @override
+  String get suspendNotifyOwnersHelp => '會告知他們工作區已被停權，以及如何聯絡支援團隊。原因僅供內部查看。';
 
   @override
   String get abuseKind_mining_pool => '已封鎖加密貨幣挖礦';
@@ -42186,37 +42291,105 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get privacyPolicy => '隱私權政策';
 
   @override
-  String get aiConsentTitle => '你的對話會傳送給 AI 公司';
+  String get aiConsentTitle => '允許與 AI 供應商分享資料？';
 
   @override
   String get aiConsentBody =>
-      '為了產生回覆，Casama 會將你與機器人分享的內容傳送給外部 AI 供應商。在你同意之前，不會傳送任何資料。';
+      '為了回覆你並執行任務，Casama 會將以下資料傳送給第三方 AI 供應商。在你點選「允許並繼續」之前，不會傳送任何資料。';
 
   @override
-  String get aiConsentUpdatedNotice => '我們在這份清單中新增了網頁內容。';
+  String get aiConsentUpdatedNotice => '我們更新了 AI 供應商與資料揭露說明。';
 
   @override
   String get aiConsentWhatTitle => '傳送哪些資料';
 
   @override
   String get aiConsentWhat =>
-      '你的訊息、檔案與相片、語音通話中的聲音、語音訊息與聽寫內容、機器人記住關於你的資訊、機器人為你開啟的網頁（在它自己的電腦或此裝置瀏覽器中），以及任何你開啟分享的手機資料（例如行事曆或健康資料）。';
+      '你的聊天訊息、附加檔案和相片、即時通話中的語音、聽寫和語音訊息、機器人的記憶、機器人為你開啟的網頁（在其雲端電腦上或本應用程式的瀏覽器中）、你連結的應用程式資料，以及你開啟的任何裝置連線（行事曆、聯絡人、Apple 健康摘要、地點、鬧鐘或家庭）。密碼、金鑰與付款卡號絕不會被傳送。';
 
   @override
-  String get aiConsentWhoTitle => '誰會收到這些資料';
+  String get aiConsentWhoTitle => '接收對象';
 
   @override
   String get aiConsentWho =>
-      '資料會透過 OpenRouter 傳送至你所選模型的開發公司，例如 DeepSeek、Google 或 OpenAI。語音通話使用 Google Gemini，語音訊息與聽寫轉文字使用 OpenAI。網頁搜尋則透過 Parallel、Serper 或 DeepSeek。若你使用自有 API 金鑰，資料會改為傳送給該供應商。';
+      '在 Casama Cloud 上：OpenRouter 會將請求轉送給 DeepSeek（聊天與摘要）、Google（圖片、朗讀與影片）、OpenAI（聽寫、語音訊息與記憶搜尋），以及 TypeSafe、Perplexity 與 OpenAI（安全與操作檢查）。即時語音通話會直接傳送給 Google Gemini Live。網頁搜尋查詢會傳送給 Parallel、Serper 或 DeepSeek。如果你加入自己的 API 金鑰，資料會直接傳送給該供應商。';
 
   @override
-  String get aiConsentWhyTitle => '對方如何使用這些資料';
+  String get aiConsentWhyTitle => '資料保護與您的控制權';
 
   @override
-  String get aiConsentWhy => '對方會用這些資料產生回覆。你隨時可以在「設定 › 隱私權」中停止，詳細說明請參閱隱私權政策。';
+  String get aiConsentWhy =>
+      '供應商僅將這些資料用於產生你的機器人的回覆，絕不用於訓練 AI 模型或投放廣告，並提供與我們《隱私權政策》所述相同或同等的保護。你可以隨時在「設定 › 隱私權 › AI 供應商」中撤回授權。';
 
   @override
-  String get aiConsentAgree => '同意並繼續';
+  String get aiConsentAgree => '允許並繼續';
+
+  @override
+  String get aiConsentDecline => '拒絕並登出';
+
+  @override
+  String get dictationConsentTitle => '將聽寫語音傳送給 OpenAI？';
+
+  @override
+  String get dictationConsentBody =>
+      '為了精準轉錄語音，Casama 會將您的語音錄音透過 OpenRouter 傳送給 OpenAI，僅用於轉為文字——絕不用於 AI 訓練，並遵循《隱私權政策》同等的資料保護。在您同意前不會傳送任何內容。您可隨時在設定 › 隱私權中撤回。';
+
+  @override
+  String get dictationConsentAgree => '同意並開始聽寫';
+
+  @override
+  String get dictationConsentNotNow => '稍後再說';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return '與 AI 機器人分享$kind？';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return '當您允許機器人讀取$kind（$summary）時，這些資料可能會僅為回應您的請求而傳送給 Casama Cloud 的第三方 AI 供應商——OpenRouter 與 DeepSeek（以及用於安全檢查的 TypeSafe、Perplexity 與 OpenAI）——絕不用於 AI 訓練或廣告，並提供同等資料保護。您可限制為「僅限私有模型」或隨時關閉。';
+  }
+
+  @override
+  String get deviceAiConsentAgree => '允許並繼續';
+
+  @override
+  String get deviceAiConsentNotNow => '稍後再說';
+
+  @override
+  String get deviceSummaryCalendar => '每日行程摘要';
+
+  @override
+  String get deviceSummaryContacts => '姓名、電話號碼與電子郵件地址';
+
+  @override
+  String get deviceSummaryHealth =>
+      '來自 Apple 健康的睡眠、活動、體能訓練與心率每日摘要——原始樣本留在裝置本機，Casama 絕不寫入 Apple 健康';
+
+  @override
+  String get deviceSummaryPlaces => '命名地點的到達與離開時間';
+
+  @override
+  String get deviceSummaryAlarms => '您的鬧鐘與計時器';
+
+  @override
+  String get deviceSummaryHome => '您的 HomeKit 家庭狀態與您核准的操作';
+
+  @override
+  String get deviceSummaryGeneric => '您選擇的裝置資料';
+
+  @override
+  String get watchAiConsentTitle => '允許 AI 供應商？';
+
+  @override
+  String get watchAiConsentBody =>
+      '為回覆您，Casama 會透過 OpenRouter 將語音與訊息傳送給 OpenAI（語音轉文字）、DeepSeek（回覆）以及 TypeSafe、Perplexity 與 OpenAI（安全檢查），提供同等保護且不用於 AI 訓練。可在 iPhone 設定中管理。';
+
+  @override
+  String get watchAiConsentAgree => '允許';
+
+  @override
+  String get watchAiConsentDecline => '拒絕';
 
   @override
   String get aiConsentTile => 'AI 供應商';
@@ -43270,6 +43443,120 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get pairDeviceRow => '顯示可供手機掃描的條碼';
+
+  @override
+  String get otherDevicesTitle => '在其他裝置上取得 Casama';
+
+  @override
+  String get otherDevicesRowApple => 'iPhone、iPad、Mac、Apple Watch、Safari 與網頁';
+
+  @override
+  String get otherDevicesRowAll => '手機、手錶、桌面版、瀏覽器與網頁';
+
+  @override
+  String get otherDevicesIntro => '你的聊天、機器人、核准和內容庫會在所有裝置間保持同步。';
+
+  @override
+  String get otherDevicesScanQr => '用手機掃描，開啟 casama.ai/download';
+
+  @override
+  String get otherDevicesAllDownloads => '全部下載';
+
+  @override
+  String get otherDevicesItemMacTitle => 'Mac';
+
+  @override
+  String get otherDevicesItemMacSubtitle => '適用於桌面的原生 Mac 應用程式';
+
+  @override
+  String get otherDevicesItemIosTitle => 'iPhone 與 iPad';
+
+  @override
+  String get otherDevicesItemIosSubtitle => '隨時隨地聊天、通話與核准';
+
+  @override
+  String get otherDevicesItemIosWatchTitle => 'iPhone、iPad 與 Apple Watch';
+
+  @override
+  String get otherDevicesItemIosAppStoreSubtitle => '可在 App Store 下載';
+
+  @override
+  String get otherDevicesItemIosDownloadSubtitle => '可透過 casama.ai/download 下載';
+
+  @override
+  String get otherDevicesItemIosMacTitle => 'iPhone、iPad 與 Mac';
+
+  @override
+  String get otherDevicesItemIosMacSubtitle => '手機、手錶與 Mac 應用程式';
+
+  @override
+  String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
+
+  @override
+  String get otherDevicesItemAppleWatchSubtitle => '在手腕上用語音提問、核准，並使用錶面複雜功能';
+
+  @override
+  String get otherDevicesItemSafariTitle => 'Safari 擴充功能';
+
+  @override
+  String get otherDevicesItemSafariSubtitle => '直接在 Safari 中針對任何分頁提問';
+
+  @override
+  String get otherDevicesItemWebTitle => '網頁版應用';
+
+  @override
+  String get otherDevicesItemWebSubtitle => '在 app.casama.ai 開啟你的工作區';
+
+  @override
+  String get otherDevicesItemWearOsTitle => 'Wear OS 手錶';
+
+  @override
+  String get otherDevicesItemWearOsSubtitle => '在手腕上使用語音、資訊方塊與核准';
+
+  @override
+  String get otherDevicesItemAndroidTitle => 'Android 與 Wear OS';
+
+  @override
+  String get otherDevicesItemAndroidSubtitle => 'Google Play 上的手機、平板與手錶應用程式';
+
+  @override
+  String get otherDevicesItemWindowsTitle => 'Windows';
+
+  @override
+  String get otherDevicesItemWindowsSubtitle => '從 Microsoft Store 取得 Casama';
+
+  @override
+  String get otherDevicesItemLinuxTitle => 'Linux';
+
+  @override
+  String get otherDevicesItemLinuxSubtitle => 'AppImage、tarball 與 Snap';
+
+  @override
+  String get otherDevicesItemChromeTitle => 'Chrome 擴充功能';
+
+  @override
+  String get otherDevicesItemChromeSubtitle =>
+      '適用於 Chrome、Brave、Arc 與 Vivaldi 的側邊面板';
+
+  @override
+  String get otherDevicesItemEdgeTitle => 'Edge 擴充功能';
+
+  @override
+  String get otherDevicesItemEdgeSubtitle => '直接在 Edge 中針對任何分頁提問';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge 與 Firefox 擴充功能';
+
+  @override
+  String get otherDevicesItemEdgeFirefoxSubtitle =>
+      '可在 Edge Add-ons 與 Firefox Add-ons 取得';
+
+  @override
+  String get otherDevicesItemFirefoxTitle => 'Firefox 附加元件';
+
+  @override
+  String get otherDevicesItemFirefoxSubtitle =>
+      '適用於桌面版與 Android 版 Firefox 的側邊欄';
 
   @override
   String get pairDeviceHelp => '用手機相機掃描這個條碼。或者在手機上的 Casama 點選「登入 → 掃描條碼」。';
@@ -54340,6 +54627,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'qr code scan sign in pair phone another device qr code 掃描 登入 配對 手機 其他裝置';
 
   @override
+  String get settingsWordsOtherDevices => '下載 應用程式 裝置 手錶 桌面 擴充功能 網頁 配套';
+
+  @override
   String get settingsWordsPasskeys =>
       'passkey face id touch id fingerprint biometric 通行密鑰 face id touch id 指紋 生物辨識';
 
@@ -57210,4 +57500,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get openLinkInCasama => '在 Casama 中開啟';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan：每天 $to（目前為 $from）';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan：每次執行 $to 步（目前為 $from 步）';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / 月';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return '升級至 $plan';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    return '免費試用 $plan $days 天';
+  }
+
+  @override
+  String get limitOfferSeeAll => '查看所有方案';
 }

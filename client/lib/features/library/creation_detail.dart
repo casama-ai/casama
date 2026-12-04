@@ -40,6 +40,18 @@ String creationFileName(Creation c) {
     'audio/mpeg' => 'mp3',
     'audio/wav' || 'audio/x-wav' => 'wav',
     'application/pdf' => 'pdf',
+    'text/markdown' => 'md',
+    'text/plain' => 'txt',
+    'text/html' => 'html',
+    'text/csv' => 'csv',
+    'application/json' => 'json',
+    'image/svg+xml' => 'svg',
+    'audio/mp4' => 'm4a',
+    'audio/ogg' => 'ogg',
+    'video/quicktime' => 'mov',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'pptx',
     _ => switch (c.kind) {
       CreationKind.image => 'png',
       CreationKind.video => 'mp4',
@@ -50,6 +62,11 @@ String creationFileName(Creation c) {
   };
   return ext.isEmpty ? title : '$title.$ext';
 }
+
+/// A creation's bytes, for Save: its chat media when it has some, else its stored content.
+Future<Uint8List> creationBytes(Backend backend, Creation c) => c.mediaId != null
+    ? fetchComputerFile(backend, '', 'media:${c.mediaId}')
+    : backend.creationContent(c.id);
 
 /// One creation on its own page (phones, narrow windows): `/library/:id`.
 class CreationDetailScreen extends ConsumerWidget {
@@ -370,7 +387,7 @@ class _Detail extends ConsumerWidget {
           );
     final Widget preview = switch (creation.kind) {
       CreationKind.video when media != null => Center(
-        child: ChatVideo(attachment: media, maxWidth: 520),
+        child: ChatVideo(attachment: media, maxWidth: 520, showSave: false),
       ),
       // This sound in the mini player: its controls right here too.
       CreationKind.audio
@@ -456,6 +473,15 @@ class _Detail extends ConsumerWidget {
                 onPressed: () => _changeIt(context),
                 icon: const Icon(LucideIcons.wandSparkles, size: 18),
                 label: Text(l10n.creationChangeIt),
+              ),
+            // Pages save as a PDF from the menu; everything else saves as its file.
+            if (creation.kind != CreationKind.page)
+              SaveFileButton(
+                name: creationFileName(creation),
+                surface: 'library',
+                viewerKind: creation.kind.value,
+                labelled: true,
+                load: () => creationBytes(ref.read(backendProvider), creation),
               ),
             MenuAnchor(
               menuChildren: [

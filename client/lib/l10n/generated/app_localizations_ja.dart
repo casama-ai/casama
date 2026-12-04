@@ -2213,7 +2213,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get callVoiceConsentBody =>
-      '通話中、Casamaはあなたの音声と話した内容をGoogle Geminiに送信し、Geminiがそれを聞き取ってボットの返答を音声にします。通話で話した内容は、ボットが使うAIモデルにもOpenRouter経由で送信されます。同意するまで何も送信されません。この共有は「設定 → プライバシー」でいつでも停止できます。';
+      '通話中、Casamaはあなたの音声と話した内容をGoogle Gemini Liveに直接送信します。Gemini Liveが内容を聞き取り、ボットの返答を音声で伝えます。Casama Cloudでは、通話の内容がOpenRouter経由でDeepSeek（返答の生成）とTypeSafe・Perplexity・OpenAI（安全性と操作の確認）にも送信されます。いずれも同等のデータ保護のもとで扱われ、AIの学習には使われません。同意するまで何も送信されません。「設定 → プライバシー」でいつでも停止できます。';
 
   @override
   String get callVoiceConsentAgree => '同意して通話';
@@ -7333,6 +7333,17 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get workspaceSuspendedBanner =>
       'このワークスペースは停止中のため、ボットを実行したりコンピューターを起動したりできません。このサーバーの管理者にお問い合わせください。';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      'このワークスペースはCasamaの利用規約に違反したため、停止されています。ボットは実行できず、コンピューターも起動できませんが、削除されるものはありません。';
+
+  @override
+  String get suspendNotifyOwners => 'ワークスペースのオーナーにメールで通知';
+
+  @override
+  String get suspendNotifyOwnersHelp =>
+      'ワークスペースが停止されたことと、サポートへの連絡方法が伝わります。理由は社内にとどまります。';
 
   @override
   String get abuseKind_mining_pool => '暗号資産マイニングをブロック';
@@ -13128,38 +13139,105 @@ class AppLocalizationsJa extends AppLocalizations {
   String get privacyPolicy => 'プライバシーポリシー';
 
   @override
-  String get aiConsentTitle => 'チャット内容はAI企業に送信されます';
+  String get aiConsentTitle => 'AIプロバイダーへのデータ共有を許可しますか？';
 
   @override
   String get aiConsentBody =>
-      '返信を作成するため、Casamaはあなたがボットと共有した内容を外部のAIプロバイダーに送信します。同意するまで何も送信されません。';
+      '返答やタスクの実行のため、Casamaは以下のデータをサードパーティのAIプロバイダーに送信します。「許可して続行」をタップするまで、何も送信されません。';
 
   @override
-  String get aiConsentUpdatedNotice => 'このリストにWebページを追加しました。';
+  String get aiConsentUpdatedNotice => 'AIプロバイダーとデータの開示内容を更新しました。';
 
   @override
-  String get aiConsentWhatTitle => '送信される内容';
+  String get aiConsentWhatTitle => '送信されるデータ';
 
   @override
   String get aiConsentWhat =>
-      'メッセージ、ファイル、写真、通話中の音声、音声メッセージと音声入力、ボットが記憶しているあなたに関する情報、ボットがあなたのために開くWebページ（ボットのコンピューター上またはこのデバイスのブラウザー内）、およびオンにしたスマートフォンのデータ（カレンダーやヘルスケアなど）。';
+      'チャットのメッセージ、添付ファイルや写真、通話中の音声、音声入力、音声メッセージ、ボットのメモリー、ボットが開くWebページ（クラウドコンピューター上、またはこのアプリ内ブラウザー）、接続したアプリのデータ、オンにしたデバイス接続のデータ（カレンダー、連絡先、Appleヘルスケアの要約、場所、アラーム、ホーム）。パスワード、キー、支払いカードの番号は送信されません。';
 
   @override
   String get aiConsentWhoTitle => '送信先';
 
   @override
   String get aiConsentWho =>
-      'OpenRouterに送られ、そこからDeepSeek、Google、OpenAIなど、使用するモデルの開発会社に渡されます。通話にはGoogle Geminiを使用し、音声メッセージと音声入力はOpenAIがテキストに変換します。Web検索はParallel、Serper、またはDeepSeekに送られます。自分のAPIキーを使う場合は、代わりにそのプロバイダーに送られます。';
+      'Casama Cloudの場合：OpenRouterが、DeepSeek（チャットと要約）、Google（画像、読み上げ、動画）、OpenAI（音声入力、音声メッセージ、メモリー検索）、TypeSafe・Perplexity・OpenAI（安全性と操作の確認）にリクエストを振り分けます。通話はGoogle Gemini Liveに直接送信されます。Web検索のクエリはParallel、Serper、DeepSeekに送信されます。自分のAPIキーを追加した場合は、そのプロバイダーに直接送信されます。';
 
   @override
-  String get aiConsentWhyTitle => '利用目的';
+  String get aiConsentWhyTitle => '保護方法と管理';
 
   @override
   String get aiConsentWhy =>
-      '返信の作成に使用されます。共有は「設定 → プライバシー」でいつでも停止できます。詳しくはプライバシーポリシーをご覧ください。';
+      'プロバイダーはこのデータをボットの返答の生成にのみ使用し、AIモデルの学習や広告には一切使用しません。プライバシーポリシーに記載のものと同等の保護を提供します。許可はいつでも「設定 → プライバシー → AIプロバイダー」で取り消せます。';
 
   @override
-  String get aiConsentAgree => '同意して続行';
+  String get aiConsentAgree => '許可して続行';
+
+  @override
+  String get aiConsentDecline => '拒否してサインアウト';
+
+  @override
+  String get dictationConsentTitle => '音声入力の音声をOpenAIへ送信しますか？';
+
+  @override
+  String get dictationConsentBody =>
+      '正確な文字起こしのため、Casamaはあなたの音声録音をOpenRouter経由でOpenAIへ送信します。テキスト変換のみに使用され、AI学習には使用されず、プライバシーポリシーと同等のデータ保護が適用されます。同意するまで送信されません。設定 › プライバシーからいつでも取り消せます。';
+
+  @override
+  String get dictationConsentAgree => '同意して音声入力';
+
+  @override
+  String get dictationConsentNotNow => '今はしない';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return '$kindをAIボットと共有しますか？';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return 'ボットに$kind（$summary）の読み取りを許可すると、依頼に応答するためだけにCasama CloudのサードパーティAIプロバイダー（OpenRouterおよびDeepSeek、ならびに安全確認のためのTypeSafe・Perplexity・OpenAI）へ送信される場合があります。AI学習や広告には一切使用されず、同等のデータ保護が適用されます。「プライベートモデルのみ」に制限したり、いつでもオフにできます。';
+  }
+
+  @override
+  String get deviceAiConsentAgree => '許可して続行';
+
+  @override
+  String get deviceAiConsentNotNow => '今はしない';
+
+  @override
+  String get deviceSummaryCalendar => '日別の予定サマリー';
+
+  @override
+  String get deviceSummaryContacts => '名前・電話番号・メールアドレス';
+
+  @override
+  String get deviceSummaryHealth =>
+      'Appleヘルスケアの睡眠・活動・ワークアウト・心拍の日次サマリー（生データは端末内に留まり、書き込みは一切行いません）';
+
+  @override
+  String get deviceSummaryPlaces => '登録した場所の到着・出発時刻';
+
+  @override
+  String get deviceSummaryAlarms => 'アラームとタイマー';
+
+  @override
+  String get deviceSummaryHome => 'HomeKitホームの状態と承認した操作';
+
+  @override
+  String get deviceSummaryGeneric => '選択したデバイスデータ';
+
+  @override
+  String get watchAiConsentTitle => 'AIプロバイダーを許可しますか？';
+
+  @override
+  String get watchAiConsentBody =>
+      '応答のため、Casamaは音声とメッセージをOpenRouter経由でOpenAI（文字起こし）、DeepSeek（応答）、TypeSafe・Perplexity・OpenAI（安全確認）へ送信します。同等の保護が適用されAI学習には使いません。iPhoneの設定で管理できます。';
+
+  @override
+  String get watchAiConsentAgree => '許可';
+
+  @override
+  String get watchAiConsentDecline => '拒否';
 
   @override
   String get aiConsentTile => 'AIプロバイダー';
@@ -14464,131 +14542,119 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pairDeviceRow => 'スマートフォンでスキャンするコードを表示';
 
   @override
-  String get otherDevicesTitle => 'Get Casama on other devices';
+  String get otherDevicesTitle => '他のデバイスでCasamaを入手';
 
   @override
-  String get otherDevicesRowApple =>
-      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+  String get otherDevicesRowApple => 'iPhone、iPad、Mac、Apple Watch、Safari、Web';
 
   @override
-  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+  String get otherDevicesRowAll => 'スマートフォン、ウォッチ、デスクトップ、ブラウザー、Web';
 
   @override
-  String get otherDevicesIntro =>
-      'Your chats, bots, approvals and Library stay in sync across your devices.';
+  String get otherDevicesIntro => 'チャット、ボット、承認、ライブラリは、すべてのデバイスで同期されます。';
 
   @override
-  String get otherDevicesScanQr =>
-      'Scan on your phone to open casama.ai/download';
+  String get otherDevicesScanQr => 'スマートフォンでスキャンして、casama.ai/downloadを開く';
 
   @override
-  String get otherDevicesAllDownloads => 'All downloads';
+  String get otherDevicesAllDownloads => 'すべてのダウンロード';
 
   @override
   String get otherDevicesItemMacTitle => 'Mac';
 
   @override
-  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+  String get otherDevicesItemMacSubtitle => 'デスクトップ向けのネイティブMacアプリ';
 
   @override
-  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+  String get otherDevicesItemIosTitle => 'iPhone・iPad';
 
   @override
-  String get otherDevicesItemIosSubtitle =>
-      'Chat, voice calls and approvals on the go';
+  String get otherDevicesItemIosSubtitle => '外出先でもチャット、通話、承認';
 
   @override
-  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+  String get otherDevicesItemIosWatchTitle => 'iPhone・iPad・Apple Watch';
 
   @override
-  String get otherDevicesItemIosAppStoreSubtitle =>
-      'Available on the App Store';
+  String get otherDevicesItemIosAppStoreSubtitle => 'App Storeで公開中';
 
   @override
-  String get otherDevicesItemIosDownloadSubtitle =>
-      'Available via casama.ai/download';
+  String get otherDevicesItemIosDownloadSubtitle => 'casama.ai/downloadで公開中';
 
   @override
-  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+  String get otherDevicesItemIosMacTitle => 'iPhone・iPad・Mac';
 
   @override
-  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+  String get otherDevicesItemIosMacSubtitle => 'モバイル、ウォッチ、Macのアプリ';
 
   @override
   String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
 
   @override
-  String get otherDevicesItemAppleWatchSubtitle =>
-      'Voice asks, approvals and complications on your wrist';
+  String get otherDevicesItemAppleWatchSubtitle => '音声での依頼、承認、コンプリケーションを手首で';
 
   @override
-  String get otherDevicesItemSafariTitle => 'Safari extension';
+  String get otherDevicesItemSafariTitle => 'Safari拡張機能';
 
   @override
-  String get otherDevicesItemSafariSubtitle =>
-      'Ask about any tab right in Safari';
+  String get otherDevicesItemSafariSubtitle => 'Safariの中で、どのタブについてもそのまま質問できます';
 
   @override
-  String get otherDevicesItemWebTitle => 'Web app';
+  String get otherDevicesItemWebTitle => 'Webアプリ';
 
   @override
-  String get otherDevicesItemWebSubtitle =>
-      'Open your workspace at app.casama.ai';
+  String get otherDevicesItemWebSubtitle => 'app.casama.aiでワークスペースを開く';
 
   @override
-  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+  String get otherDevicesItemWearOsTitle => 'Wear OSウォッチ';
 
   @override
-  String get otherDevicesItemWearOsSubtitle =>
-      'Voice, tiles and approvals on your wrist';
+  String get otherDevicesItemWearOsSubtitle => '音声、タイル、承認を手首で';
 
   @override
-  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+  String get otherDevicesItemAndroidTitle => 'Android・Wear OS';
 
   @override
   String get otherDevicesItemAndroidSubtitle =>
-      'Phone, tablet and watch on Google Play';
+      'Google Playで公開中。スマートフォン・タブレット・ウォッチ対応';
 
   @override
   String get otherDevicesItemWindowsTitle => 'Windows';
 
   @override
-  String get otherDevicesItemWindowsSubtitle =>
-      'Get Casama from the Microsoft Store';
+  String get otherDevicesItemWindowsSubtitle => 'Microsoft StoreからCasamaを入手';
 
   @override
   String get otherDevicesItemLinuxTitle => 'Linux';
 
   @override
-  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+  String get otherDevicesItemLinuxSubtitle => 'AppImage、tarball、Snap';
 
   @override
-  String get otherDevicesItemChromeTitle => 'Chrome extension';
+  String get otherDevicesItemChromeTitle => 'Chrome拡張機能';
 
   @override
   String get otherDevicesItemChromeSubtitle =>
-      'Side panel for Chrome, Brave, Arc and Vivaldi';
+      'Chrome、Brave、Arc、Vivaldi用のサイドパネル';
 
   @override
-  String get otherDevicesItemEdgeTitle => 'Edge extension';
+  String get otherDevicesItemEdgeTitle => 'Edge拡張機能';
 
   @override
-  String get otherDevicesItemEdgeSubtitle =>
-      'Ask about any tab right from Edge';
+  String get otherDevicesItemEdgeSubtitle => 'Edgeの中で、どのタブについてもそのまま質問できます';
 
   @override
-  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge・Firefox拡張機能';
 
   @override
   String get otherDevicesItemEdgeFirefoxSubtitle =>
-      'Available on Edge Add-ons and Firefox Add-ons';
+      'Edge Add-onsとFirefox Add-onsで公開中';
 
   @override
-  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+  String get otherDevicesItemFirefoxTitle => 'Firefoxアドオン';
 
   @override
   String get otherDevicesItemFirefoxSubtitle =>
-      'Sidebar for Firefox on desktop and Android';
+      'デスクトップ版とAndroid版Firefox用のサイドバー';
 
   @override
   String get pairDeviceHelp =>
@@ -25340,6 +25406,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get liveJourneyOpenAdmin => '管理画面で開く';
 
   @override
+  String get liveJourneyFullProfile => 'Full profile & usage';
+
+  @override
   String get liveJourneyGone => '30日より前のデータのため、詳細は削除されています。';
 
   @override
@@ -28330,7 +28399,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsWordsOtherDevices =>
-      'download apps devices watch desktop extension web companion';
+      'ダウンロード アプリ デバイス ウォッチ デスクトップ 拡張機能 ウェブ コンパニオン';
 
   @override
   String get settingsWordsPasskeys =>
@@ -31303,4 +31372,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get openLinkInCasama => 'Casamaで開く';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan：1日$to（現在は$from）';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan：1回の実行で$toステップ（現在は$fromステップ）';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / 月';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return '$planを購入';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    return '$planを$days日間無料で試す';
+  }
+
+  @override
+  String get limitOfferSeeAll => 'すべてのプランを見る';
 }

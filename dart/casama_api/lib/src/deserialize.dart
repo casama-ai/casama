@@ -1,5 +1,7 @@
 import 'package:casama_api/src/model/about_you.dart';
 import 'package:casama_api/src/model/abuse_cluster.dart';
+import 'package:casama_api/src/model/abuse_cluster_account.dart';
+import 'package:casama_api/src/model/abuse_cluster_accounts_response.dart';
 import 'package:casama_api/src/model/abuse_cluster_action_request.dart';
 import 'package:casama_api/src/model/abuse_cluster_list.dart';
 import 'package:casama_api/src/model/abuse_event.dart';
@@ -1327,6 +1329,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AboutYou.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseCluster':
           return AbuseCluster.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseClusterAccount':
+          return AbuseClusterAccount.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseClusterAccountsResponse':
+          return AbuseClusterAccountsResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseClusterActionRequest':
           return AbuseClusterActionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseClusterList':

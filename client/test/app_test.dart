@@ -41,6 +41,9 @@ Widget harness(
   LocalCache cache = const NoCache(),
   List<dynamic> overrides = const [],
   Unlockers? unlockers,
+  // The app's real delegates (appLocalizationsDelegates) leave out Flutter's own Material ones;
+  // pass them to catch SDK widgets that need those.
+  List<LocalizationsDelegate<dynamic>> localizationsDelegates = testLocalizationsDelegates,
 }) => ProviderScope(
   overrides: [
     backendProvider.overrideWithValue(backend),
@@ -50,7 +53,7 @@ Widget harness(
     ...overrides,
   ],
   child: MaterialApp(
-    localizationsDelegates: testLocalizationsDelegates,
+    localizationsDelegates: localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: child,
   ),

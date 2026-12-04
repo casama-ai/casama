@@ -115,6 +115,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
       if (done != null && mounted) showSuccess(context, l10n.adminWsLiftedDone(o.name));
     } else {
       final reason = TextEditingController();
+      var notify = true;
       final ok = await showAdaptiveSheet<bool>(
         context: context,
         builder: (c) => FormSheet(
@@ -133,13 +134,23 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
               textInputAction: TextInputAction.done,
               decoration: InputDecoration(labelText: l10n.suspendReason),
             ),
+            StatefulBuilder(
+              builder: (context, setState) => SwitchListTile.adaptive(
+                key: const Key('suspendNotify'),
+                contentPadding: EdgeInsets.zero,
+                value: notify,
+                onChanged: (v) => setState(() => notify = v),
+                title: Text(l10n.suspendNotifyOwners),
+                subtitle: Text(l10n.suspendNotifyOwnersHelp),
+              ),
+            ),
           ],
         ),
       );
       // Not disposed here: the sheet's field still uses it while the sheet animates away.
       final text = reason.text.trim().isEmpty ? l10n.suspendedByInstanceOwner : reason.text.trim();
       if (ok != true || !mounted) return;
-      done = await runGuarded(context, () => backend.suspendOrg(o.id, text));
+      done = await runGuarded(context, () => backend.suspendOrg(o.id, text, notify: notify));
       if (done != null && mounted) showSuccess(context, l10n.adminWsSuspendedDone(o.name));
     }
     if (!mounted) return;

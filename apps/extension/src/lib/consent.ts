@@ -7,7 +7,7 @@
  */
 import { getLocal, updateLocal } from "./store.ts";
 
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 
 export const PRIVACY_URL = "https://casama.ai/privacy";
 

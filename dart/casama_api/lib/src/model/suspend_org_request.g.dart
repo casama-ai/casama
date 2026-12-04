@@ -9,6 +9,8 @@ part of 'suspend_org_request.dart';
 abstract class _$SuspendOrgRequestCWProxy {
   SuspendOrgRequest reason(String reason);
 
+  SuspendOrgRequest notify(bool? notify);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SuspendOrgRequest(...).copyWith.fieldName(value)`.
@@ -17,7 +19,7 @@ abstract class _$SuspendOrgRequestCWProxy {
   /// ```dart
   /// SuspendOrgRequest(...).copyWith(id: 12, name: "My name")
   /// ```
-  SuspendOrgRequest call({String reason});
+  SuspendOrgRequest call({String reason, bool? notify});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -30,6 +32,9 @@ class _$SuspendOrgRequestCWProxyImpl implements _$SuspendOrgRequestCWProxy {
   @override
   SuspendOrgRequest reason(String reason) => call(reason: reason);
 
+  @override
+  SuspendOrgRequest notify(bool? notify) => call(notify: notify);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SuspendOrgRequest(...).copyWith.fieldName(value)`.
@@ -39,12 +44,19 @@ class _$SuspendOrgRequestCWProxyImpl implements _$SuspendOrgRequestCWProxy {
   /// SuspendOrgRequest(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  SuspendOrgRequest call({Object? reason = const $CopyWithPlaceholder()}) {
+  SuspendOrgRequest call({
+    Object? reason = const $CopyWithPlaceholder(),
+    Object? notify = const $CopyWithPlaceholder(),
+  }) {
     return SuspendOrgRequest(
       reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as String,
+      notify: notify == const $CopyWithPlaceholder()
+          ? _value.notify
+          // ignore: cast_nullable_to_non_nullable
+          : notify as bool?,
     );
   }
 }
@@ -66,9 +78,10 @@ SuspendOrgRequest _$SuspendOrgRequestFromJson(Map<String, dynamic> json) =>
       $checkKeys(json, requiredKeys: const ['reason']);
       final val = SuspendOrgRequest(
         reason: $checkedConvert('reason', (v) => v as String),
+        notify: $checkedConvert('notify', (v) => v as bool?),
       );
       return val;
     });
 
 Map<String, dynamic> _$SuspendOrgRequestToJson(SuspendOrgRequest instance) =>
-    <String, dynamic>{'reason': instance.reason};
+    <String, dynamic>{'reason': instance.reason, 'notify': ?instance.notify};

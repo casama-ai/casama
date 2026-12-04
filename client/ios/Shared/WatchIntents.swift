@@ -204,7 +204,7 @@ struct RunRoutineNowIntent: AppIntent {
   init(routine: WatchRoutineEntity) { self.routine = routine }
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    guard let api = WatchAPI.current() else { return .result(dialog: "\(WatchL10n.openToSignIn)") }
+    guard WatchAccount.hasAiConsent, let api = WatchAPI.current() else { return .result(dialog: "\(WatchL10n.openToSignIn)") }
     do {
       _ = try await api.runRoutine(routine.id, surface: WatchSurface.siri)
       await WatchSync.refreshGlance(api: api)
@@ -234,7 +234,7 @@ struct RunControlIntent: AppIntent {
 
   func perform() async throws -> some IntentResult & OpensIntent {
     guard let routine else { return .result(opensIntent: OpenWatchIntent(.upNext)) }
-    guard let api = WatchAPI.current() else { return .result(opensIntent: OpenWatchIntent(.now)) }
+    guard WatchAccount.hasAiConsent, let api = WatchAPI.current() else { return .result(opensIntent: OpenWatchIntent(.now)) }
     _ = try? await api.runRoutine(routine.id, surface: WatchSurface.control)
     await WatchSync.refreshGlance(api: api)
     WatchSync.reloadWidgets()

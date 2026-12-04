@@ -103,7 +103,8 @@ final manageSubscriptionsSheetProvider = Provider<Future<bool> Function()>(
 
 /// Shown when the server answers 402 (plan limit or out of credits): the full-screen paywall, over
 /// any sheet or dialog that was open (D-236).
-Future<void> showPaywall(BuildContext context, String message) => openPaywall(context, reason: message);
+Future<void> showPaywall(BuildContext context, String message, [String source = 'blocked_action']) =>
+    openPaywall(context, reason: message, source: source);
 
 class BillingScreen extends ConsumerStatefulWidget {
   const BillingScreen({super.key, this.highlight});

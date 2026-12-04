@@ -87,7 +87,11 @@ parts:
       mv usr/lib tools/lib
       rm -rf tools/lib/*/dri
       for tool in parecord pactl ffmpeg; do
-        mv "usr/bin/$tool" tools/
+        # Dereference symlinks (parecord -> pacat in pulseaudio-utils) so the target binary
+        # lands in tools/$tool with its own argv[0] name instead of becoming a dangling link.
+        cp -L "usr/bin/$tool" "tools/$tool"
+        chmod 755 "tools/$tool"
+        test -f "tools/$tool" -a -x "tools/$tool"
         printf '#!/bin/sh\nexport LD_LIBRARY_PATH="$SNAP/tools/lib/%s:$SNAP/tools/lib/%s/pulseaudio:$SNAP/tools/lib/%s/blas:$SNAP/tools/lib/%s/lapack${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"\nexec "$SNAP/tools/%s" "$@"\n' \
           "$triplet" "$triplet" "$triplet" "$triplet" "$tool" > "bin/$tool"
         chmod 755 "bin/$tool"

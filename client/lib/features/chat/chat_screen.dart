@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dio/dio.dart' show DioException, DioExceptionType;
 
@@ -81,6 +82,7 @@ import '../app_browser/app_browser_chat.dart';
 import '../app_browser/app_browser_flag.dart';
 import '../app_browser/app_browser_header_button.dart';
 import '../app_browser/app_browser_settings.dart' show appBrowserReadyProvider, openAppBrowserByHand;
+import '../privacy/ai_consent_step.dart' show aiConsentAskedHereProvider;
 import 'widgets/error_details.dart';
 import 'widgets/limit_card.dart';
 import 'widgets/reply_usage.dart';
@@ -1226,7 +1228,39 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     await _startRecording();
   }
 
+  /// Where this device remembers that the person agreed to send dictation audio to OpenAI.
+  static const _dictationConsentKey = 'voice.dictationConsent.v1';
+
+  /// App Store 5.1.2(i): asks once before sending voice recordings to OpenAI (via OpenRouter).
+  Future<bool> _confirmServerDictation() async {
+    if (!ref.read(aiConsentAskedHereProvider)) return true;
+    final prefs = await SharedPreferences.getInstance()
+        .then<SharedPreferences?>((p) => p)
+        .catchError((_) => null);
+    if (!mounted) return false;
+    if (prefs?.getBool(_dictationConsentKey) == true) return true;
+    final l10n = context.l10n;
+    final ok = await showConfirm(
+      context: context,
+      icon: LucideIcons.mic,
+      title: l10n.dictationConsentTitle,
+      message: l10n.dictationConsentBody,
+      confirmLabel: l10n.dictationConsentAgree,
+      cancelLabel: l10n.dictationConsentNotNow,
+      confirmKey: const Key('dictationConsentAgree'),
+    );
+    if (!mounted) return false;
+    Analytics.log('ai_consent_prompt', {
+      'surface': 'dictation',
+      'action': ok ? 'agreed' : 'declined',
+    });
+    if (!ok) return false;
+    await prefs?.setBool(_dictationConsentKey, true);
+    return mounted;
+  }
+
   Future<void> _startRecording() async {
+    if (!await _confirmServerDictation()) return;
     final dictation = ref.read(dictationProvider);
     try {
       if (await snapMicMissing('dictation')) {
@@ -1343,7 +1377,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final status = e is DioException ? e.response?.statusCode : null;
       final paywall = onPaymentRequired;
       if (status == 402 && paywall != null && !licenseErrorCodes.contains(problemOf(e)?.code)) {
-        await paywall(context, errorText(context, e));
+        await paywall(context, errorText(context, e), 'blocked_action');
         return;
       }
       final code = problemOf(e)?.code;

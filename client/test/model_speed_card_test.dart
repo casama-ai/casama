@@ -81,6 +81,8 @@ void main() {
       await tester.pumpWidget(harness(backend, const AdminScreen()));
       await tester.pumpAndSettle();
       await unlockAdmin(tester);
+      // Capacity and chat speed live in the Health section (Admin Console v2).
+      await openAdminSection(tester, 'health');
       await tester.ensureVisible(find.byKey(const Key('modelSpeedCard')));
       await tester.pumpAndSettle();
       expect(find.text('Chat speed'), findsOneWidget);
@@ -131,6 +133,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     await tester.ensureVisible(find.byKey(const Key('modelSpeedCard')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('modelSpeedNoCalls')), findsOneWidget);
@@ -147,6 +151,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     expect(find.byKey(const Key('capacityCard')), findsOneWidget);
     expect(find.byKey(const Key('modelSpeedCard')), findsNothing);
   });

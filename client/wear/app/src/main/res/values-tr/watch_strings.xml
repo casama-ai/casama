@@ -3,6 +3,10 @@
 <!-- The watch apps' words (D-410): change them in the arb and run the script. -->
 <resources>
     <string name="watch_haptics" formatted="false">Dokunsal</string>
+    <string name="watch_ai_consent_title" formatted="false">Yapay zeka sağlayıcılarına izin verilsin mi\?</string>
+    <string name="watch_ai_consent_body" formatted="false">Yanıtlamak için Casama sesinizi ve mesajlarınızı OpenRouter’a (sesten metne OpenAI, yanıtlar için DeepSeek, güvenlik için TypeSafe, Perplexity ve OpenAI) eşit veri korumasıyla gönderir; asla eğitim için kullanılmaz. iPhone Ayarlar’dan yönetin.</string>
+    <string name="watch_ai_consent_agree" formatted="false">İzin Ver</string>
+    <string name="watch_ai_consent_decline" formatted="false">Reddet</string>
     <string name="watch_now" formatted="false">Şimdi</string>
     <string name="watch_ask" formatted="false">Sor</string>
     <string name="watch_ask_bot">%1$s botuna sor</string>

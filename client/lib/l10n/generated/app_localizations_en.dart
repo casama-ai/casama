@@ -2264,7 +2264,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callVoiceConsentBody =>
-      'In a call, Casama sends your voice and what you say to Google Gemini, which hears you and speaks your bot\'s replies. The call\'s words also go to the AI model your bot uses, through OpenRouter. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.';
+      'In a live call, Casama sends your voice and what you say directly to Google Gemini Live, which listens and speaks your bot\'s replies. On Casama Cloud, the call\'s words also go through OpenRouter to DeepSeek (for replies) and to TypeSafe, Perplexity, and OpenAI (for safety and action checks), under equal data protection and never for AI training. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.';
 
   @override
   String get callVoiceConsentAgree => 'Agree and Call';
@@ -7462,6 +7462,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workspaceSuspendedBanner =>
       'This workspace is suspended, so bots can\'t run and computers can\'t start. Contact whoever runs this server.';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      'This workspace is suspended because it broke Casama\'s terms of use. Bots can\'t run and computers can\'t start, but nothing is deleted.';
+
+  @override
+  String get suspendNotifyOwners => 'Email the workspace\'s owners';
+
+  @override
+  String get suspendNotifyOwnersHelp =>
+      'They\'re told it\'s suspended and how to reach support. The reason stays internal.';
 
   @override
   String get abuseKind_mining_pool => 'Crypto mining blocked';
@@ -13374,38 +13385,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get aiConsentTitle => 'Your chats go to AI companies';
+  String get aiConsentTitle => 'Allow sharing data with AI providers?';
 
   @override
   String get aiConsentBody =>
-      'To write replies, Casama sends what you share with your bots to outside AI providers. Nothing is sent until you agree.';
+      'To answer you and run tasks, Casama sends the data below to third-party AI providers. Nothing is sent until you tap Allow and Continue.';
 
   @override
-  String get aiConsentUpdatedNotice => 'We added web pages to this list.';
+  String get aiConsentUpdatedNotice =>
+      'We updated our AI providers and data disclosure.';
 
   @override
-  String get aiConsentWhatTitle => 'What is sent';
+  String get aiConsentWhatTitle => 'What data is sent';
 
   @override
   String get aiConsentWhat =>
-      'Your messages, files and photos, your voice in calls, voice messages and dictation, what bots remember about you, the web pages your bots open for you (on their own computer or in the browser on this device), and any phone data you turn on, such as calendar or health.';
+      'Your chat messages, attached files and photos, voice in live calls, dictation and voice messages, bot memories, web pages bots open for you (on their cloud computer or in this app\'s browser), data from apps you connect, and any device connections you turn on (Calendar, Contacts, Apple Health summaries, Places, Alarms, or Home). Passwords, keys, and payment card numbers are never sent.';
 
   @override
-  String get aiConsentWhoTitle => 'Who gets it';
+  String get aiConsentWhoTitle => 'Who receives it';
 
   @override
   String get aiConsentWho =>
-      'OpenRouter, which passes it to the company that makes the model you use, such as DeepSeek, Google or OpenAI. Calls use Google Gemini, and OpenAI turns voice messages and dictation into text. Web searches go to Parallel, Serper or DeepSeek. With your own API key, it goes to that provider instead.';
+      'On Casama Cloud: OpenRouter routes requests to DeepSeek (chat and summaries), Google (images, read-aloud, and video), OpenAI (dictation, voice messages, and memory search), and TypeSafe, Perplexity, and OpenAI (safety and action checks). Live voice calls go directly to Google Gemini Live. Web search queries go to Parallel, Serper, or DeepSeek. If you add your own API key, data goes directly to that provider.';
 
   @override
-  String get aiConsentWhyTitle => 'What they do with it';
+  String get aiConsentWhyTitle => 'How it is protected & your control';
 
   @override
   String get aiConsentWhy =>
-      'They use it to write the reply. You can stop this any time in Settings › Privacy, and the privacy policy has the details.';
+      'Providers use this data only to produce your bot\'s reply—never to train AI models or show ads—and provide the same or equal protection described in our Privacy Policy. You can withdraw permission at any time in Settings › Privacy › AI providers.';
 
   @override
-  String get aiConsentAgree => 'Agree and Continue';
+  String get aiConsentAgree => 'Allow and Continue';
+
+  @override
+  String get aiConsentDecline => 'Decline and Sign Out';
+
+  @override
+  String get dictationConsentTitle => 'Send dictation audio to OpenAI?';
+
+  @override
+  String get dictationConsentBody =>
+      'To transcribe speech accurately, Casama sends your voice recording to OpenAI (through OpenRouter) solely to turn it into text—never for AI training, under the same data protection described in our Privacy Policy. Nothing is sent until you agree. You can withdraw this any time in Settings › Privacy.';
+
+  @override
+  String get dictationConsentAgree => 'Agree and Dictate';
+
+  @override
+  String get dictationConsentNotNow => 'Not Now';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return 'Share $kind with AI bots?';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return 'When you allow a bot to read $kind ($summary), that data may be sent to Casama Cloud\'s third-party AI providers—OpenRouter and DeepSeek (plus TypeSafe, Perplexity, and OpenAI for safety checks)—solely to answer your request, never for AI training or ads, under equal data protection. You can limit this to Private models only or turn it off any time.';
+  }
+
+  @override
+  String get deviceAiConsentAgree => 'Allow and Continue';
+
+  @override
+  String get deviceAiConsentNotNow => 'Not Now';
+
+  @override
+  String get deviceSummaryCalendar => 'daily event summaries';
+
+  @override
+  String get deviceSummaryContacts =>
+      'names, phone numbers, and email addresses';
+
+  @override
+  String get deviceSummaryHealth =>
+      'daily summaries of sleep, activity, workouts, and heart from Apple Health—raw samples stay on-device and Casama never writes to Apple Health';
+
+  @override
+  String get deviceSummaryPlaces => 'named place arrival and departure times';
+
+  @override
+  String get deviceSummaryAlarms => 'your alarms and timers';
+
+  @override
+  String get deviceSummaryHome =>
+      'your HomeKit home status and actions you approve';
+
+  @override
+  String get deviceSummaryGeneric => 'the device data you choose';
+
+  @override
+  String get watchAiConsentTitle => 'Allow AI providers?';
+
+  @override
+  String get watchAiConsentBody =>
+      'To reply, Casama sends your voice and messages to OpenRouter (OpenAI for voice-to-text, DeepSeek for replies, and TypeSafe, Perplexity, and OpenAI for safety checks) under equal data protection, never for AI training. Manage in Settings on iPhone.';
+
+  @override
+  String get watchAiConsentAgree => 'Allow';
+
+  @override
+  String get watchAiConsentDecline => 'Decline';
 
   @override
   String get aiConsentTile => 'AI providers';
@@ -25811,6 +25892,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Open in Admin';
 
   @override
+  String get liveJourneyFullProfile => 'Full profile & usage';
+
+  @override
   String get liveJourneyGone =>
       'This one is older than 30 days, so its details are gone.';
 
@@ -31899,4 +31983,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openLinkInCasama => 'Open in Casama';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan: $to a day instead of $from';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan: $to steps per run instead of $from';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return 'Get $plan';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Try $plan free for $days days',
+      one: 'Try $plan free for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get limitOfferSeeAll => 'See all plans';
 }

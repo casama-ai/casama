@@ -1,0 +1,35 @@
+Casama is a productivity app for AI assistants ("bots"). Bots run on Casama's servers and their own isolated cloud computers; nothing runs on this Mac. They complete real tasks (research, drafting, scheduling, files) and ask before risky actions.
+
+SIGN IN (DEMO ACCOUNT)
+1. Click "Continue with Email" > "Use a Password Instead".
+2. Enter the demo email and password, click "Sign in" (no code or two-step sign-in).
+3. Review the AI providers consent screen and click "Allow and Continue" (or "Decline and Sign Out").
+Sign-up is open (no invite code). Shows Free plan but has Pro limits & $50 credits; nothing needs buying.
+
+THIRD-PARTY AI CONSENT & PRIVACY (5.1.1(i) & 5.1.2(i))
+Nothing is sent to any third-party AI provider until the user gives explicit permission on this Mac:
+1. Full-screen consent after every fresh install/sign-in ("Allow sharing data with AI providers?"): lists the data sent (messages, files/photos, voice in calls/dictation/voice messages, memories, web pages, connected apps, enabled device connections; never passwords, keys or cards), names every Casama Cloud provider (OpenRouter: DeepSeek, Google, OpenAI, TypeSafe, Perplexity; Google Gemini Live for calls; Parallel/Serper/DeepSeek for search), states zero AI training and equal protection, links the Privacy Policy, and offers "Allow and Continue" or "Decline and Sign Out". Siri, the in-app browser and device sync stay off until accepted.
+2. Voice calls ask before the first call ("Your voice goes to Google") with "Agree and Call" / "Not Now".
+3. Dictation asks before the first recording ("Send dictation audio to OpenAI?") with "Agree and Dictate" / "Not Now".
+4. Device connections (Contacts on Mac) ask for AI sharing consent before macOS's permission prompt.
+5. The Safari extension shows its own AI provider consent before sending a page.
+6. Withdraw anytime in Settings > Privacy > AI providers (also resets call/dictation consent and stops device sync).
+7. Privacy Policy (https://casama.ai/privacy, Sections 4 & 6) lists the data, uses and providers, and confirms every third party gives the same or equal protection as our policy and the App Review Guidelines.
+
+WHAT TO TRY
+- Chat: open the bot "Casama", ask "Compare three Italian restaurants in Lisbon in a table."
+- Computer: monitor icon in the chat header > "Open Live View". "Take Control" asks for Touch ID or your Mac password and pauses the bot; "Hand Back" returns control.
+- Approvals: sending, booking, paying or deleting asks first (Allow / Not Now).
+- Calls & dictation: phone icon (voice call), mic icon (dictation); both need a microphone.
+- Routines: chat title > Bot profile > Routines.
+- Mac: select text > Services > Ask Casama; Share extension; right-click a file > Quick Actions; Control Center controls; computer files in Finder; Handoff; 13 languages.
+Apple Health and the Apple Watch app are iPhone-only; this Mac app doesn't use HealthKit.
+
+TRACKING
+App Privacy marks some data as used for tracking. That happens only in the iPhone/iPad app after Allow in Apple's tracking prompt. The Mac app has no Meta SDK, never tracks, and shows no prompt.
+
+EXTERNAL SERVICES
+OpenRouter, DeepSeek, Google (Gemini Live, Firebase), OpenAI, TypeSafe, Perplexity, Parallel, Serper, RevenueCat, Sign in with Apple, Google Sign-In, Composio, Pipedream, PostHog, Sentry, Cloudflare, Dodo Payments, ZeptoMail, Resend.
+
+PURCHASES, REGIONS & SAFETY
+Plus/Pro/Max auto-renewing subscriptions + credit packs (Settings > Billing); prices intended (same as casama.ai/pricing). US storefront only: web checkout next to IAP. Elsewhere: IAP only. Not in China mainland. Server flags only hide features. Delete account: Settings > Privacy > Delete My Account (please don't delete the demo account). Report/block: right-click a reply > "Report reply"; abuse@casama.ai. Recording attached. Contact: support@casama.ai

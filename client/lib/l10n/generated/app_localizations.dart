@@ -3577,7 +3577,7 @@ abstract class AppLocalizations {
   /// No description provided for @callVoiceConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'In a call, Casama sends your voice and what you say to Google Gemini, which hears you and speaks your bot\'s replies. The call\'s words also go to the AI model your bot uses, through OpenRouter. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.'**
+  /// **'In a live call, Casama sends your voice and what you say directly to Google Gemini Live, which listens and speaks your bot\'s replies. On Casama Cloud, the call\'s words also go through OpenRouter to DeepSeek (for replies) and to TypeSafe, Perplexity, and OpenAI (for safety and action checks), under equal data protection and never for AI training. Nothing is sent until you agree. You can stop this any time in Settings › Privacy.'**
   String get callVoiceConsentBody;
 
   /// No description provided for @callVoiceConsentAgree.
@@ -11799,6 +11799,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This workspace is suspended, so bots can\'t run and computers can\'t start. Contact whoever runs this server.'**
   String get workspaceSuspendedBanner;
+
+  /// Banner above every screen of a suspended workspace on Casama Cloud. Followed by a Contact support button.
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is suspended because it broke Casama\'s terms of use. Bots can\'t run and computers can\'t start, but nothing is deleted.'**
+  String get workspaceSuspendedBannerCloud;
+
+  /// Owner console: switch on the Suspend workspace sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Email the workspace\'s owners'**
+  String get suspendNotifyOwners;
+
+  /// Owner console: help under the 'Email the workspace's owners' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re told it\'s suspended and how to reach support. The reason stays internal.'**
+  String get suspendNotifyOwnersHelp;
 
   /// No description provided for @abuseKind_mining_pool.
   ///
@@ -20929,62 +20947,182 @@ abstract class AppLocalizations {
   /// No description provided for @aiConsentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your chats go to AI companies'**
+  /// **'Allow sharing data with AI providers?'**
   String get aiConsentTitle;
 
   /// No description provided for @aiConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'To write replies, Casama sends what you share with your bots to outside AI providers. Nothing is sent until you agree.'**
+  /// **'To answer you and run tasks, Casama sends the data below to third-party AI providers. Nothing is sent until you tap Allow and Continue.'**
   String get aiConsentBody;
 
   /// No description provided for @aiConsentUpdatedNotice.
   ///
   /// In en, this message translates to:
-  /// **'We added web pages to this list.'**
+  /// **'We updated our AI providers and data disclosure.'**
   String get aiConsentUpdatedNotice;
 
   /// No description provided for @aiConsentWhatTitle.
   ///
   /// In en, this message translates to:
-  /// **'What is sent'**
+  /// **'What data is sent'**
   String get aiConsentWhatTitle;
 
   /// No description provided for @aiConsentWhat.
   ///
   /// In en, this message translates to:
-  /// **'Your messages, files and photos, your voice in calls, voice messages and dictation, what bots remember about you, the web pages your bots open for you (on their own computer or in the browser on this device), and any phone data you turn on, such as calendar or health.'**
+  /// **'Your chat messages, attached files and photos, voice in live calls, dictation and voice messages, bot memories, web pages bots open for you (on their cloud computer or in this app\'s browser), data from apps you connect, and any device connections you turn on (Calendar, Contacts, Apple Health summaries, Places, Alarms, or Home). Passwords, keys, and payment card numbers are never sent.'**
   String get aiConsentWhat;
 
   /// No description provided for @aiConsentWhoTitle.
   ///
   /// In en, this message translates to:
-  /// **'Who gets it'**
+  /// **'Who receives it'**
   String get aiConsentWhoTitle;
 
   /// No description provided for @aiConsentWho.
   ///
   /// In en, this message translates to:
-  /// **'OpenRouter, which passes it to the company that makes the model you use, such as DeepSeek, Google or OpenAI. Calls use Google Gemini, and OpenAI turns voice messages and dictation into text. Web searches go to Parallel, Serper or DeepSeek. With your own API key, it goes to that provider instead.'**
+  /// **'On Casama Cloud: OpenRouter routes requests to DeepSeek (chat and summaries), Google (images, read-aloud, and video), OpenAI (dictation, voice messages, and memory search), and TypeSafe, Perplexity, and OpenAI (safety and action checks). Live voice calls go directly to Google Gemini Live. Web search queries go to Parallel, Serper, or DeepSeek. If you add your own API key, data goes directly to that provider.'**
   String get aiConsentWho;
 
   /// No description provided for @aiConsentWhyTitle.
   ///
   /// In en, this message translates to:
-  /// **'What they do with it'**
+  /// **'How it is protected & your control'**
   String get aiConsentWhyTitle;
 
   /// No description provided for @aiConsentWhy.
   ///
   /// In en, this message translates to:
-  /// **'They use it to write the reply. You can stop this any time in Settings › Privacy, and the privacy policy has the details.'**
+  /// **'Providers use this data only to produce your bot\'s reply—never to train AI models or show ads—and provide the same or equal protection described in our Privacy Policy. You can withdraw permission at any time in Settings › Privacy › AI providers.'**
   String get aiConsentWhy;
 
   /// No description provided for @aiConsentAgree.
   ///
   /// In en, this message translates to:
-  /// **'Agree and Continue'**
+  /// **'Allow and Continue'**
   String get aiConsentAgree;
+
+  /// No description provided for @aiConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline and Sign Out'**
+  String get aiConsentDecline;
+
+  /// No description provided for @dictationConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send dictation audio to OpenAI?'**
+  String get dictationConsentTitle;
+
+  /// No description provided for @dictationConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To transcribe speech accurately, Casama sends your voice recording to OpenAI (through OpenRouter) solely to turn it into text—never for AI training, under the same data protection described in our Privacy Policy. Nothing is sent until you agree. You can withdraw this any time in Settings › Privacy.'**
+  String get dictationConsentBody;
+
+  /// No description provided for @dictationConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and Dictate'**
+  String get dictationConsentAgree;
+
+  /// No description provided for @dictationConsentNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Now'**
+  String get dictationConsentNotNow;
+
+  /// No description provided for @deviceAiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share {kind} with AI bots?'**
+  String deviceAiConsentTitle(String kind);
+
+  /// No description provided for @deviceAiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you allow a bot to read {kind} ({summary}), that data may be sent to Casama Cloud\'s third-party AI providers—OpenRouter and DeepSeek (plus TypeSafe, Perplexity, and OpenAI for safety checks)—solely to answer your request, never for AI training or ads, under equal data protection. You can limit this to Private models only or turn it off any time.'**
+  String deviceAiConsentBody(String kind, String summary);
+
+  /// No description provided for @deviceAiConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow and Continue'**
+  String get deviceAiConsentAgree;
+
+  /// No description provided for @deviceAiConsentNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Now'**
+  String get deviceAiConsentNotNow;
+
+  /// No description provided for @deviceSummaryCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'daily event summaries'**
+  String get deviceSummaryCalendar;
+
+  /// No description provided for @deviceSummaryContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'names, phone numbers, and email addresses'**
+  String get deviceSummaryContacts;
+
+  /// No description provided for @deviceSummaryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'daily summaries of sleep, activity, workouts, and heart from Apple Health—raw samples stay on-device and Casama never writes to Apple Health'**
+  String get deviceSummaryHealth;
+
+  /// No description provided for @deviceSummaryPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'named place arrival and departure times'**
+  String get deviceSummaryPlaces;
+
+  /// No description provided for @deviceSummaryAlarms.
+  ///
+  /// In en, this message translates to:
+  /// **'your alarms and timers'**
+  String get deviceSummaryAlarms;
+
+  /// No description provided for @deviceSummaryHome.
+  ///
+  /// In en, this message translates to:
+  /// **'your HomeKit home status and actions you approve'**
+  String get deviceSummaryHome;
+
+  /// No description provided for @deviceSummaryGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'the device data you choose'**
+  String get deviceSummaryGeneric;
+
+  /// No description provided for @watchAiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow AI providers?'**
+  String get watchAiConsentTitle;
+
+  /// No description provided for @watchAiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To reply, Casama sends your voice and messages to OpenRouter (OpenAI for voice-to-text, DeepSeek for replies, and TypeSafe, Perplexity, and OpenAI for safety checks) under equal data protection, never for AI training. Manage in Settings on iPhone.'**
+  String get watchAiConsentBody;
+
+  /// No description provided for @watchAiConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get watchAiConsentAgree;
+
+  /// No description provided for @watchAiConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get watchAiConsentDecline;
 
   /// No description provided for @aiConsentTile.
   ///
@@ -41313,6 +41451,12 @@ abstract class AppLocalizations {
   /// **'Open in Admin'**
   String get liveJourneyOpenAdmin;
 
+  /// No description provided for @liveJourneyFullProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Full profile & usage'**
+  String get liveJourneyFullProfile;
+
   /// No description provided for @liveJourneyGone.
   ///
   /// In en, this message translates to:
@@ -50753,6 +50897,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in Casama'**
   String get openLinkInCasama;
+
+  /// On the chat card shown when a run stopped on today's free limit: what the next plan gives each day. {plan} is the plan's name (Plus, Pro, Max), never translated; {to} and {from} are dollar amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}: {to} a day instead of {from}'**
+  String limitOfferDaily(String plan, String to, String from);
+
+  /// On the chat card shown when a run stopped at its step limit: how many steps a run gets on the next plan. {plan} is the plan's name, never translated.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}: {to} steps per run instead of {from}'**
+  String limitOfferSteps(String plan, int to, int from);
+
+  /// A plan's monthly price on the chat limit card. {price} is the store's own price with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String limitOfferPerMonth(String price);
+
+  /// Button on the chat limit card that opens the plans on that plan. {plan} is the plan's name (Plus, Pro, Max), never translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {plan}'**
+  String limitOfferGet(String plan);
+
+  /// Main button on the chat limit card when this person can get a free trial of the offered plan (PLUS-TRIAL-PLAN). {plan} is the plan's name (Plus, Pro, Max), never translated; {days} is the trial length in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Try {plan} free for 1 day} other{Try {plan} free for {days} days}}'**
+  String limitOfferTry(String plan, int days);
+
+  /// Text button on the chat limit card that opens every plan.
+  ///
+  /// In en, this message translates to:
+  /// **'See all plans'**
+  String get limitOfferSeeAll;
 }
 
 class _AppLocalizationsDelegate

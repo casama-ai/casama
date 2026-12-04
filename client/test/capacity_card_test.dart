@@ -43,6 +43,8 @@ void main() {
       await tester.pumpWidget(harness(backend, const AdminScreen()));
       await tester.pumpAndSettle();
       await unlockAdmin(tester);
+      // Capacity and chat speed live in the Health section (Admin Console v2).
+      await openAdminSection(tester, 'health');
       await tester.ensureVisible(find.byKey(const Key('capacityCard')));
       await tester.pumpAndSettle();
       expect(find.text('Server capacity'), findsOneWidget);
@@ -89,6 +91,8 @@ void main() {
       await tester.pumpWidget(harness(backend, const AdminScreen()));
       await tester.pumpAndSettle();
       await unlockAdmin(tester);
+      // Capacity and chat speed live in the Health section (Admin Console v2).
+      await openAdminSection(tester, 'health');
       await tester.ensureVisible(find.byKey(const Key('capacityAlarm')));
       await tester.pumpAndSettle();
       expect(find.text('Alarm: 90% full. Upgrade today'), findsOneWidget);
@@ -128,6 +132,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     await tester.ensureVisible(find.byKey(const Key('capacityCard')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('capacityAlarm')), findsNothing);
@@ -139,6 +145,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     await tester.ensureVisible(find.byKey(const Key('capacityCard')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('capacityNoData')), findsOneWidget);
@@ -202,6 +210,8 @@ void main() {
     await tester.pumpWidget(harness(backend, const AdminScreen()));
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
+    // Capacity and chat speed live in the Health section (Admin Console v2).
+    await openAdminSection(tester, 'health');
     await tester.ensureVisible(find.byKey(const Key('capacityComputerMetrics')));
     await tester.pumpAndSettle();
     expect(find.text('Computers & file jobs (7 days)'), findsOneWidget);

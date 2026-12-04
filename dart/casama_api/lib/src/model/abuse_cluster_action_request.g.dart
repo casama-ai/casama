@@ -11,6 +11,8 @@ abstract class _$AbuseClusterActionRequestCWProxy {
 
   AbuseClusterActionRequest note(String? note);
 
+  AbuseClusterActionRequest notify(bool? notify);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AbuseClusterActionRequest(...).copyWith.fieldName(value)`.
@@ -22,6 +24,7 @@ abstract class _$AbuseClusterActionRequestCWProxy {
   AbuseClusterActionRequest call({
     AbuseClusterActionRequestActionEnum action,
     String? note,
+    bool? notify,
   });
 }
 
@@ -41,6 +44,9 @@ class _$AbuseClusterActionRequestCWProxyImpl
   @override
   AbuseClusterActionRequest note(String? note) => call(note: note);
 
+  @override
+  AbuseClusterActionRequest notify(bool? notify) => call(notify: notify);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AbuseClusterActionRequest(...).copyWith.fieldName(value)`.
@@ -53,6 +59,7 @@ class _$AbuseClusterActionRequestCWProxyImpl
   AbuseClusterActionRequest call({
     Object? action = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
+    Object? notify = const $CopyWithPlaceholder(),
   }) {
     return AbuseClusterActionRequest(
       action: action == const $CopyWithPlaceholder() || action == null
@@ -63,6 +70,10 @@ class _$AbuseClusterActionRequestCWProxyImpl
           ? _value.note
           // ignore: cast_nullable_to_non_nullable
           : note as String?,
+      notify: notify == const $CopyWithPlaceholder()
+          ? _value.notify
+          // ignore: cast_nullable_to_non_nullable
+          : notify as bool?,
     );
   }
 }
@@ -89,6 +100,7 @@ AbuseClusterActionRequest _$AbuseClusterActionRequestFromJson(
       (v) => $enumDecode(_$AbuseClusterActionRequestActionEnumEnumMap, v),
     ),
     note: $checkedConvert('note', (v) => v as String?),
+    notify: $checkedConvert('notify', (v) => v as bool?),
   );
   return val;
 });
@@ -98,6 +110,7 @@ Map<String, dynamic> _$AbuseClusterActionRequestToJson(
 ) => <String, dynamic>{
   'action': _$AbuseClusterActionRequestActionEnumEnumMap[instance.action]!,
   'note': ?instance.note,
+  'notify': ?instance.notify,
 };
 
 const _$AbuseClusterActionRequestActionEnumEnumMap = {

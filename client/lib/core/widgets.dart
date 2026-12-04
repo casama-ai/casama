@@ -153,7 +153,7 @@ void showError(BuildContext context, Object error, [StackTrace? stackTrace]) {
           if (code == 'out_of_credits' && outOfCredits != null) {
             unawaited(outOfCredits(navContext));
           } else if (paywall != null) {
-            unawaited(paywall(navContext, message));
+            unawaited(paywall(navContext, message, 'limit_toast'));
           }
         },
       );
@@ -678,8 +678,10 @@ class _BotWithBadge extends StatelessWidget {
 
 /// Runs an async action with a progress state and error snackbar.
 /// Called instead of the error snackbar when the server answers 402 Payment Required (plan limit or
-/// out of credits, Casama Cloud only). The app sets it to the paywall at startup.
-Future<void> Function(BuildContext context, String message)? onPaymentRequired;
+/// out of credits, Casama Cloud only). The app sets it to the paywall at startup. [source] is the
+/// paywall's `source` analytics property: `blocked_action` when it opens on its own because an action
+/// was refused, `limit_toast` when the person tapped Upgrade on the error toast.
+Future<void> Function(BuildContext context, String message, String source)? onPaymentRequired;
 
 /// Called instead of [onPaymentRequired] when the 402 is `out_of_credits`: a paying workspace is
 /// offered credit packs rather than other plans (D-248). Set by the app at startup.
@@ -700,7 +702,7 @@ Future<T?> runGuarded<T>(
     if (outOfCredits != null && paymentRequired && code == 'out_of_credits') {
       await outOfCredits(context);
     } else if (paywall != null && paymentRequired) {
-      await paywall(context, errorText(context, e));
+      await paywall(context, errorText(context, e), 'blocked_action');
     } else {
       showError(context, e, st);
     }

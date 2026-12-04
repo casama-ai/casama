@@ -154,6 +154,8 @@ void main() {
     await tester.tap(find.byKey(const Key('suspend-d')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('confirmSuspend')), findsOneWidget);
+    // Owners are emailed by default; the switch makes it quiet.
+    expect(tester.widget<SwitchListTile>(find.byKey(const Key('suspendNotify'))).value, isTrue);
     await tester.tap(find.text('Cancel').last);
     await tester.pumpAndSettle();
     expect(backend.suspendedReason, isNull);
@@ -224,6 +226,107 @@ void main() {
     await tester.tap(find.byKey(const Key('adminFilter-_AbuseFilter.floods')));
     await tester.pumpAndSettle();
     expect(find.text('Nothing of this kind.'), findsOneWidget);
+  });
+
+  testWidgets('tapping a multi-account cluster shows its accounts', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = _Backend()
+      ..fakeAbuseClusters = [
+        AbuseCluster(
+          id: 'c1',
+          signalKind: 'install_id',
+          label: null,
+          accountCount: 2,
+          freeSpendUsd: 0.31,
+          referralUsd: 0,
+          status: AbuseClusterStatusEnum.open,
+          createdAt: '2026-12-02T08:44:00Z',
+          updatedAt: '2026-12-04T00:00:00Z',
+        ),
+      ]
+      ..fakeAbuseClusterAccounts = {
+        'c1': [
+          AbuseClusterAccount(
+            userId: 'u1',
+            email: 'alt1@gmail.com',
+            displayName: 'Alt One',
+            provider: 'google',
+            plan: 'free',
+            suspended: false,
+            freeSpendUsd: 0.31,
+            grantedUsd: 1.0,
+            withheldCount: 0,
+            createdAt: '2026-12-02T08:44:00Z',
+            lastSeenAt: '2026-12-02T09:00:00Z',
+          ),
+          AbuseClusterAccount(
+            userId: 'u2',
+            email: 'alt2@gmail.com',
+            displayName: null,
+            provider: 'google',
+            plan: 'free',
+            suspended: false,
+            freeSpendUsd: 0,
+            grantedUsd: 0,
+            withheldCount: 1,
+            createdAt: '2026-12-02T09:10:00Z',
+            lastSeenAt: '2026-12-02T09:12:00Z',
+          ),
+        ],
+      };
+    await tester.pumpWidget(harness(backend, const Scaffold(body: AbuseTab())));
+    await tester.pumpAndSettle();
+
+    expect(find.text('install id'), findsOneWidget);
+    expect(find.text(r'2 accounts · $0.31 spent · open'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('abuseCluster_c1')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('abuseClusterAccountsList')), findsOneWidget);
+    expect(find.text('alt1@gmail.com'), findsOneWidget);
+    expect(find.text('Alt One'), findsOneWidget);
+    expect(find.text('alt2@gmail.com'), findsOneWidget);
+    expect(find.text('Credits withheld'), findsOneWidget);
+  });
+
+  testWidgets('holding a cluster is quiet unless the owner switches on the email', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = _Backend()
+      ..fakeAbuseClusters = [
+        AbuseCluster(
+          id: 'c1',
+          signalKind: 'install_id',
+          label: null,
+          accountCount: 2,
+          freeSpendUsd: 0,
+          referralUsd: 0,
+          status: AbuseClusterStatusEnum.open,
+          createdAt: '2026-12-02T08:44:00Z',
+          updatedAt: '2026-12-04T00:00:00Z',
+        ),
+      ];
+    await tester.pumpWidget(harness(backend, const Scaffold(body: AbuseTab())));
+    await tester.pumpAndSettle();
+
+    Future<void> hold({required bool email}) async {
+      await tester.tap(find.byType(PopupMenuButton<AbuseClusterActionRequestActionEnum>).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hold free credits').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Quiet: nobody is told.'), findsOneWidget);
+      if (email) {
+        await tester.tap(find.byKey(const Key('abuseClusterNotify')));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.byKey(const Key('abuseClusterConfirm')));
+      await tester.pumpAndSettle();
+    }
+
+    await hold(email: false);
+    await hold(email: true);
+    expect(backend.clusterActions.map((a) => a.notify), [false, true]);
+    expect(backend.clusterActions.every((a) => a.action == AbuseClusterActionRequestActionEnum.holdFree), isTrue);
   });
 
   for (final size in const [Size(360, 800), Size(1300, 900)]) {

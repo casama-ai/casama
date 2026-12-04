@@ -207,7 +207,9 @@ class BotUiCard extends ConsumerWidget {
             connectedIds: connectedIds,
             child: DefaultTextStyle.merge(
               style: context.textTheme.bodyMedium?.copyWith(height: 1.45, color: scheme.onSurface),
-              child: A2uiSurface(key: ObjectKey(surface), surface: surface),
+              // The card's text can be selected and copied, like a chat message (a post a bot drafted
+              // in a Tabs card is meant to be copied out).
+              child: SelectionArea(child: A2uiSurface(key: ObjectKey(surface), surface: surface)),
             ),
           );
     final selfFramed = surface != null && host.hasSelfFramedCards(surfaceId);

@@ -11,6 +11,7 @@ import '../../core/haptics.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/adaptive_modal.dart';
 import '../../ui/advanced_section.dart';
 import '../../ui/app_card.dart';
 import '../../ui/bot_avatar.dart';
@@ -23,6 +24,7 @@ import 'device_sync.dart';
 import '../../core/analytics.dart';
 import '../app_browser/app_browser_flag.dart';
 import '../app_browser/app_browser_settings.dart';
+import '../privacy/ai_consent_step.dart' show aiConsentAskedHereProvider;
 
 class _DeviceState {
   const _DeviceState({required this.key, required this.sources, required this.grants});
@@ -70,9 +72,47 @@ class _DeviceConnectionsScreenState extends ConsumerState<DeviceConnectionsScree
     }
   }
 
+  String _deviceSummary(AppLocalizations l10n, DeviceKind kind) => switch (kind) {
+    DeviceKind.calendar => l10n.deviceSummaryCalendar,
+    DeviceKind.contacts => l10n.deviceSummaryContacts,
+    DeviceKind.health => l10n.deviceSummaryHealth,
+    DeviceKind.places => l10n.deviceSummaryPlaces,
+    DeviceKind.alarm => l10n.deviceSummaryAlarms,
+    DeviceKind.home => l10n.deviceSummaryHome,
+    _ => l10n.deviceSummaryGeneric,
+  };
+
+  String _deviceSurface(DeviceKind kind) => switch (kind) {
+    DeviceKind.health => 'device_health',
+    DeviceKind.calendar => 'device_calendar',
+    DeviceKind.contacts => 'device_contacts',
+    DeviceKind.places => 'device_places',
+    DeviceKind.alarm => 'device_alarm',
+    DeviceKind.home => 'device_home',
+    _ => 'device_other',
+  };
+
   Future<void> _toggle(DeviceKind kind, bool on) async {
-    setState(() => _busy.add(kind));
     final l10n = context.l10n;
+    if (on && ref.read(aiConsentAskedHereProvider)) {
+      final kindTitle = _kindTitle(l10n, kind);
+      final allowed = await showConfirm(
+        context: context,
+        icon: deviceKindIcon(kind),
+        title: l10n.deviceAiConsentTitle(kindTitle),
+        message: l10n.deviceAiConsentBody(kindTitle, _deviceSummary(l10n, kind)),
+        confirmLabel: l10n.deviceAiConsentAgree,
+        cancelLabel: l10n.deviceAiConsentNotNow,
+        confirmKey: Key('deviceAiConsentAgree-${kind.value}'),
+      );
+      if (!mounted) return;
+      Analytics.log('ai_consent_prompt', {
+        'surface': _deviceSurface(kind),
+        'action': allowed ? 'agreed' : 'declined',
+      });
+      if (!allowed) return;
+    }
+    setState(() => _busy.add(kind));
     final ok = await _guarded(() => ref.read(deviceSyncProvider).setKind(kind, on));
     if (!mounted) return;
     setState(() => _busy.remove(kind));

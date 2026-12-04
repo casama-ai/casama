@@ -89,6 +89,7 @@ Class | Method | HTTP request | Description
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**endActionRuleBundle**](doc/ActionRulesApi.md#endactionrulebundle) | **POST** /v1/action-rules/bundles/{id}/end | End an active overnight permission bundle early
 [*ActionRulesApi*](doc/ActionRulesApi.md) | [**listActionRules**](doc/ActionRulesApi.md#listactionrules) | **GET** /v1/action-rules | A bot&#39;s rules plus the workspace&#39;s (or only the workspace&#39;s without bot_id)
 [*AdminApi*](doc/AdminApi.md) | [**addAdminDeviceKey**](doc/AdminApi.md#addadmindevicekey) | **POST** /v1/admin/devices | Add this device&#39;s key (owner only; a fresh passkey, Face ID or sign-in, not the PIN)
+[*AdminApi*](doc/AdminApi.md) | [**adminAbuseClusterAccounts**](doc/AdminApi.md#adminabuseclusteraccounts) | **GET** /v1/admin/abuse/clusters/{id}/accounts | List accounts belonging to a multi-account abuse cluster (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAbuseClusterAction**](doc/AdminApi.md#adminabuseclusteraction) | **POST** /v1/admin/abuse/clusters/{id}/action | Allow, hold free credits, or suspend all free workspaces in a cluster (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAbuseClusters**](doc/AdminApi.md#adminabuseclusters) | **GET** /v1/admin/abuse/clusters | Detected multi-account abuse clusters (owner only)
 [*AdminApi*](doc/AdminApi.md) | [**adminAbuseEvents**](doc/AdminApi.md#adminabuseevents) | **GET** /v1/admin/abuse | Recent abuse signals and actions (owner only)
@@ -844,6 +845,8 @@ Class | Method | HTTP request | Description
 
  - [AboutYou](doc/AboutYou.md)
  - [AbuseCluster](doc/AbuseCluster.md)
+ - [AbuseClusterAccount](doc/AbuseClusterAccount.md)
+ - [AbuseClusterAccountsResponse](doc/AbuseClusterAccountsResponse.md)
  - [AbuseClusterActionRequest](doc/AbuseClusterActionRequest.md)
  - [AbuseClusterList](doc/AbuseClusterList.md)
  - [AbuseEvent](doc/AbuseEvent.md)

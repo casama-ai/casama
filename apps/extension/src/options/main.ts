@@ -165,7 +165,7 @@ function consentScreen() {
         h(
           "li",
           {},
-          "What you send goes to the Casama server you sign in to (Casama Cloud, or your own server), and nowhere else.",
+          "What you choose to send (messages, selected text, page text, screenshots, or voice in calls) goes to the Casama server you sign in to. On Casama Cloud, to write replies and run tasks, Casama sends that data to third-party AI and search providers: OpenRouter (routing to DeepSeek, Google, OpenAI, TypeSafe, and Perplexity), Google Gemini Live (voice calls), and Parallel, Serper, or DeepSeek (web search). Each provider is bound to provide the same or equal data protection described in our Privacy Policy and never trains AI models on your content. With your own API key, data goes directly to that provider.",
         ),
         h(
           "li",

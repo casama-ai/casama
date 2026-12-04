@@ -2278,7 +2278,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get callVoiceConsentBody =>
-      'Bir sesli aramada Casama, sesinizi ve söylediklerinizi Google Gemini\'ye gönderir; Gemini sizi duyar ve botunuzun yanıtlarını seslendirir. Aramadaki sözleriniz ayrıca OpenRouter üzerinden botunuzun kullandığı yapay zeka modeline gider. Siz kabul edene kadar hiçbir şey gönderilmez. Bunu istediğiniz zaman Ayarlar › Gizlilik bölümünden durdurabilirsiniz.';
+      'Canlı bir aramada Casama, sesinizi ve söylediklerinizi doğrudan Google Gemini Live\'a gönderir; Gemini sizi dinler ve botunuzun yanıtlarını seslendirir. Casama Cloud\'da aramadaki sözleriniz ayrıca OpenRouter üzerinden DeepSeek\'e (yanıtlar için) ve TypeSafe, Perplexity ile OpenAI hizmetlerine (güvenlik ve işlem kontrolleri için) gider; eşdeğer veri koruması sağlanır ve hiçbir zaman yapay zeka eğitimi için kullanılmaz. Siz kabul edene kadar hiçbir şey gönderilmez. Bunu istediğiniz zaman Ayarlar › Gizlilik bölümünden durdurabilirsiniz.';
 
   @override
   String get callVoiceConsentAgree => 'Kabul et ve ara';
@@ -7494,6 +7494,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get workspaceSuspendedBanner =>
       'Bu çalışma alanı askıya alındı, bu yüzden botlar çalışamaz ve bilgisayarlar başlatılamaz. Bu sunucuyu yöneten kişiyle iletişime geçin.';
+
+  @override
+  String get workspaceSuspendedBannerCloud =>
+      'Bu çalışma alanı, Casama\'nın kullanım koşullarını ihlal ettiği için askıya alındı. Botlar çalışamaz ve bilgisayarlar başlatılamaz, ancak hiçbir şey silinmedi.';
+
+  @override
+  String get suspendNotifyOwners => 'Çalışma alanı sahiplerine e-posta gönder';
+
+  @override
+  String get suspendNotifyOwnersHelp =>
+      'Çalışma alanının askıya alındığı ve desteğe nasıl ulaşacakları kendilerine bildirilir. Neden dahili kalır.';
 
   @override
   String get abuseKind_mining_pool => 'Kripto madenciliği engellendi';
@@ -13435,38 +13446,111 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyPolicy => 'Gizlilik Politikası';
 
   @override
-  String get aiConsentTitle => 'Sohbetleriniz yapay zeka şirketlerine gider';
+  String get aiConsentTitle =>
+      'Yapay zeka sağlayıcılarıyla veri paylaşımına izin verilsin mi?';
 
   @override
   String get aiConsentBody =>
-      'Yanıtları yazmak için Casama, botlarınızla paylaştıklarınızı dış yapay zeka sağlayıcılarına gönderir. Siz kabul edene kadar hiçbir şey gönderilmez.';
+      'Size yanıt vermek ve görevleri yürütmek için Casama, aşağıdaki verileri üçüncü taraf yapay zeka sağlayıcılarına gönderir. İzin Ver ve Devam Et\'e dokunana kadar hiçbir şey gönderilmez.';
 
   @override
-  String get aiConsentUpdatedNotice => 'Bu listeye web sayfalarını ekledik.';
+  String get aiConsentUpdatedNotice =>
+      'Yapay zeka sağlayıcılarımızı ve veri bilgilendirmemizi güncelledik.';
 
   @override
-  String get aiConsentWhatTitle => 'Neler gönderilir';
+  String get aiConsentWhatTitle => 'Hangi veriler gönderilir';
 
   @override
   String get aiConsentWhat =>
-      'Mesajlarınız, dosyalarınız ve fotoğraflarınız; sesli aramalardaki, sesli mesajlardaki ve diktedeki sesiniz; botların sizin hakkınızda hatırladıkları; botlarınızın sizin için açtığı web sayfaları (kendi bilgisayarlarında veya bu cihazdaki tarayıcıda) ve takvim ya da sağlık gibi açtığınız telefon verileri.';
+      'Sohbet mesajlarınız, eklediğiniz dosyalar ve fotoğraflar, canlı aramalardaki, diktedeki ve sesli mesajlardaki sesiniz, bot anıları, botların sizin için açtığı web sayfaları (bulut bilgisayarlarında veya bu uygulamanın tarayıcısında), bağladığınız uygulamalardan gelen veriler ve açtığınız cihaz bağlantıları (Takvim, Kişiler, Apple Sağlık özetleri, Yerler, Alarmlar veya Ev). Parolalar, anahtarlar ve ödeme kartı numaraları asla gönderilmez.';
 
   @override
   String get aiConsentWhoTitle => 'Kimler alır';
 
   @override
   String get aiConsentWho =>
-      'OpenRouter; bunu kullandığınız modeli geliştiren şirkete (DeepSeek, Google veya OpenAI gibi) iletir. Sesli aramalarda Google Gemini kullanılır; sesli mesajları ve dikteyi metne OpenAI dönüştürür. Web aramaları Parallel, Serper veya DeepSeek\'e gider. Kendi API anahtarınızı kullanırsanız veriler bunun yerine o sağlayıcıya gider.';
+      'Casama Cloud\'da: OpenRouter istekleri DeepSeek\'e (sohbet ve özetler), Google\'a (görseller, sesli okuma ve video), OpenAI hizmetine (dikte, sesli mesajlar ve hafıza araması) ve TypeSafe, Perplexity ile OpenAI hizmetlerine (güvenlik ve işlem kontrolleri) yönlendirir. Canlı sesli aramalar doğrudan Google Gemini Live\'a gider. Web arama sorguları Parallel, Serper veya DeepSeek\'e gider. Kendi API anahtarınızı eklerseniz veriler doğrudan o sağlayıcıya gider.';
 
   @override
-  String get aiConsentWhyTitle => 'Bununla ne yaparlar';
+  String get aiConsentWhyTitle => 'Veriler nasıl korunur ve kontrolünüz';
 
   @override
   String get aiConsentWhy =>
-      'Yanıtı yazmak için kullanırlar. Bunu istediğiniz zaman Ayarlar › Gizlilik bölümünden durdurabilirsiniz; ayrıntılar gizlilik politikasındadır.';
+      'Sağlayıcılar bu verileri yalnızca botunuzun yanıtını oluşturmak için kullanır; yapay zeka modellerini eğitmek veya reklam göstermek için asla kullanmaz ve Gizlilik Politikamızda açıklanan korumanın aynısını veya eşdeğerini sağlar. İzni istediğiniz zaman Ayarlar › Gizlilik › Yapay zeka sağlayıcıları bölümünden geri çekebilirsiniz.';
 
   @override
-  String get aiConsentAgree => 'Kabul et ve devam et';
+  String get aiConsentAgree => 'İzin Ver ve Devam Et';
+
+  @override
+  String get aiConsentDecline => 'Reddet ve Çıkış Yap';
+
+  @override
+  String get dictationConsentTitle => 'Dikte sesi OpenAI’ye gönderilsin mi?';
+
+  @override
+  String get dictationConsentBody =>
+      'Konuşmayı doğru biçimde yazıya dökmek için Casama ses kaydınızı yalnızca metne çevirmek amacıyla OpenAI’ye (OpenRouter üzerinden) gönderir; asla yapay zeka eğitimi için kullanılmaz ve Gizlilik Politikamızdaki aynı veri korumasına tabidir. Onaylamadan hiçbir şey gönderilmez. Ayarlar › Gizlilik’ten istediğiniz zaman geri çekebilirsiniz.';
+
+  @override
+  String get dictationConsentAgree => 'Onayla ve Dikte Et';
+
+  @override
+  String get dictationConsentNotNow => 'Şimdi Değil';
+
+  @override
+  String deviceAiConsentTitle(String kind) {
+    return '$kind verileri yapay zeka botlarıyla paylaşılsın mı?';
+  }
+
+  @override
+  String deviceAiConsentBody(String kind, String summary) {
+    return 'Bir botun $kind ($summary) verilerini okumasına izin verdiğinizde, bu veriler yalnızca isteğinizi yanıtlamak amacıyla Casama Cloud’un üçüncü taraf yapay zeka sağlayıcılarına — OpenRouter ve DeepSeek (ayrıca güvenlik kontrolleri için TypeSafe, Perplexity ve OpenAI) — eşit veri koruması altında gönderilebilir; asla yapay zeka eğitimi veya reklam için kullanılmaz. Bunu Yalnızca özel modeller ile sınırlayabilir veya istediğiniz zaman kapatabilirsiniz.';
+  }
+
+  @override
+  String get deviceAiConsentAgree => 'İzin Ver ve Devam Et';
+
+  @override
+  String get deviceAiConsentNotNow => 'Şimdi Değil';
+
+  @override
+  String get deviceSummaryCalendar => 'günlük etkinlik özetleri';
+
+  @override
+  String get deviceSummaryContacts =>
+      'adlar, telefon numaraları ve e-posta adresleri';
+
+  @override
+  String get deviceSummaryHealth =>
+      'Apple Sağlık’tan uyku, aktivite, antrenman ve kalp günlük özetleri — ham veriler cihazda kalır ve Casama Apple Sağlık’a asla yazmaz';
+
+  @override
+  String get deviceSummaryPlaces =>
+      'adlandırılmış yerlere varış ve ayrılış zamanları';
+
+  @override
+  String get deviceSummaryAlarms => 'alarmlarınız ve zamanlayıcılarınız';
+
+  @override
+  String get deviceSummaryHome =>
+      'HomeKit ev durumunuz ve onayladığınız işlemler';
+
+  @override
+  String get deviceSummaryGeneric => 'seçtiğiniz cihaz verileri';
+
+  @override
+  String get watchAiConsentTitle =>
+      'Yapay zeka sağlayıcılarına izin verilsin mi?';
+
+  @override
+  String get watchAiConsentBody =>
+      'Yanıtlamak için Casama sesinizi ve mesajlarınızı OpenRouter’a (sesten metne OpenAI, yanıtlar için DeepSeek, güvenlik için TypeSafe, Perplexity ve OpenAI) eşit veri korumasıyla gönderir; asla eğitim için kullanılmaz. iPhone Ayarlar’dan yönetin.';
+
+  @override
+  String get watchAiConsentAgree => 'İzin Ver';
+
+  @override
+  String get watchAiConsentDecline => 'Reddet';
 
   @override
   String get aiConsentTile => 'Yapay zeka sağlayıcıları';
@@ -14794,131 +14878,132 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pairDeviceRow => 'Telefonunuzun tarayacağı bir kod göster';
 
   @override
-  String get otherDevicesTitle => 'Get Casama on other devices';
+  String get otherDevicesTitle => 'Casama\'yı diğer cihazlara edinin';
 
   @override
   String get otherDevicesRowApple =>
-      'iPhone, iPad, Mac, Apple Watch, Safari and web';
+      'iPhone, iPad, Mac, Apple Watch, Safari ve web';
 
   @override
-  String get otherDevicesRowAll => 'Phone, watch, desktop, browser and web';
+  String get otherDevicesRowAll => 'Telefon, saat, masaüstü, tarayıcı ve web';
 
   @override
   String get otherDevicesIntro =>
-      'Your chats, bots, approvals and Library stay in sync across your devices.';
+      'Sohbetleriniz, botlarınız, onaylarınız ve Kitaplık tüm cihazlarınızda senkronize kalır.';
 
   @override
   String get otherDevicesScanQr =>
-      'Scan on your phone to open casama.ai/download';
+      'casama.ai/download adresini açmak için telefonunuzla tarayın';
 
   @override
-  String get otherDevicesAllDownloads => 'All downloads';
+  String get otherDevicesAllDownloads => 'Tüm indirmeler';
 
   @override
   String get otherDevicesItemMacTitle => 'Mac';
 
   @override
-  String get otherDevicesItemMacSubtitle => 'Native Mac app for your desktop';
+  String get otherDevicesItemMacSubtitle =>
+      'Masaüstünüz için yerel Mac uygulaması';
 
   @override
-  String get otherDevicesItemIosTitle => 'iPhone & iPad';
+  String get otherDevicesItemIosTitle => 'iPhone ve iPad';
 
   @override
   String get otherDevicesItemIosSubtitle =>
-      'Chat, voice calls and approvals on the go';
+      'Sohbet, sesli aramalar ve onaylar her yerde';
 
   @override
-  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad & Apple Watch';
+  String get otherDevicesItemIosWatchTitle => 'iPhone, iPad ve Apple Watch';
 
   @override
-  String get otherDevicesItemIosAppStoreSubtitle =>
-      'Available on the App Store';
+  String get otherDevicesItemIosAppStoreSubtitle => 'App Store\'da mevcut';
 
   @override
   String get otherDevicesItemIosDownloadSubtitle =>
-      'Available via casama.ai/download';
+      'casama.ai/download üzerinden edinilebilir';
 
   @override
-  String get otherDevicesItemIosMacTitle => 'iPhone, iPad & Mac';
+  String get otherDevicesItemIosMacTitle => 'iPhone, iPad ve Mac';
 
   @override
-  String get otherDevicesItemIosMacSubtitle => 'Mobile, watch and Mac apps';
+  String get otherDevicesItemIosMacSubtitle =>
+      'Mobil, saat ve Mac uygulamaları';
 
   @override
   String get otherDevicesItemAppleWatchTitle => 'Apple Watch';
 
   @override
   String get otherDevicesItemAppleWatchSubtitle =>
-      'Voice asks, approvals and complications on your wrist';
+      'Bileğinizde sesli istekler, onaylar ve komplikasyonlar';
 
   @override
-  String get otherDevicesItemSafariTitle => 'Safari extension';
+  String get otherDevicesItemSafariTitle => 'Safari uzantısı';
 
   @override
   String get otherDevicesItemSafariSubtitle =>
-      'Ask about any tab right in Safari';
+      'Safari\'de herhangi bir sekme hakkında doğrudan sorun';
 
   @override
-  String get otherDevicesItemWebTitle => 'Web app';
+  String get otherDevicesItemWebTitle => 'Web uygulaması';
 
   @override
   String get otherDevicesItemWebSubtitle =>
-      'Open your workspace at app.casama.ai';
+      'Çalışma alanınızı app.casama.ai adresinde açın';
 
   @override
-  String get otherDevicesItemWearOsTitle => 'Wear OS watch';
+  String get otherDevicesItemWearOsTitle => 'Wear OS saat';
 
   @override
   String get otherDevicesItemWearOsSubtitle =>
-      'Voice, tiles and approvals on your wrist';
+      'Bileğinizde ses, kutucuklar ve onaylar';
 
   @override
-  String get otherDevicesItemAndroidTitle => 'Android & Wear OS';
+  String get otherDevicesItemAndroidTitle => 'Android ve Wear OS';
 
   @override
   String get otherDevicesItemAndroidSubtitle =>
-      'Phone, tablet and watch on Google Play';
+      'Google Play\'de telefon, tablet ve saat';
 
   @override
   String get otherDevicesItemWindowsTitle => 'Windows';
 
   @override
   String get otherDevicesItemWindowsSubtitle =>
-      'Get Casama from the Microsoft Store';
+      'Casama\'yı Microsoft Store\'dan edinin';
 
   @override
   String get otherDevicesItemLinuxTitle => 'Linux';
 
   @override
-  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball and Snap';
+  String get otherDevicesItemLinuxSubtitle => 'AppImage, tarball ve Snap';
 
   @override
-  String get otherDevicesItemChromeTitle => 'Chrome extension';
+  String get otherDevicesItemChromeTitle => 'Chrome uzantısı';
 
   @override
   String get otherDevicesItemChromeSubtitle =>
-      'Side panel for Chrome, Brave, Arc and Vivaldi';
+      'Chrome, Brave, Arc ve Vivaldi için yan panel';
 
   @override
-  String get otherDevicesItemEdgeTitle => 'Edge extension';
+  String get otherDevicesItemEdgeTitle => 'Edge uzantısı';
 
   @override
   String get otherDevicesItemEdgeSubtitle =>
-      'Ask about any tab right from Edge';
+      'Edge\'de herhangi bir sekme hakkında doğrudan sorun';
 
   @override
-  String get otherDevicesItemEdgeFirefoxTitle => 'Edge & Firefox extensions';
+  String get otherDevicesItemEdgeFirefoxTitle => 'Edge ve Firefox uzantıları';
 
   @override
   String get otherDevicesItemEdgeFirefoxSubtitle =>
-      'Available on Edge Add-ons and Firefox Add-ons';
+      'Edge Add-ons ve Firefox Add-ons\'ta mevcut';
 
   @override
-  String get otherDevicesItemFirefoxTitle => 'Firefox add-on';
+  String get otherDevicesItemFirefoxTitle => 'Firefox eklentisi';
 
   @override
   String get otherDevicesItemFirefoxSubtitle =>
-      'Sidebar for Firefox on desktop and Android';
+      'Masaüstü ve Android\'de Firefox için kenar çubuğu';
 
   @override
   String get pairDeviceHelp =>
@@ -25954,6 +26039,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Yönetici panelinde aç';
 
   @override
+  String get liveJourneyFullProfile => 'Full profile & usage';
+
+  @override
   String get liveJourneyGone =>
       'Bu kayıt 30 günden eski olduğu için ayrıntıları silindi.';
 
@@ -28994,7 +29082,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsWordsOtherDevices =>
-      'download apps devices watch desktop extension web companion';
+      'indir uygulamalar cihazlar saat masaüstü uzantı web yardımcı';
 
   @override
   String get settingsWordsPasskeys =>
@@ -32071,4 +32159,32 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get openLinkInCasama => 'Casama\'da aç';
+
+  @override
+  String limitOfferDaily(String plan, String to, String from) {
+    return '$plan: $from yerine günde $to';
+  }
+
+  @override
+  String limitOfferSteps(String plan, int to, int from) {
+    return '$plan: çalıştırma başına $from yerine $to adım';
+  }
+
+  @override
+  String limitOfferPerMonth(String price) {
+    return '$price / ay';
+  }
+
+  @override
+  String limitOfferGet(String plan) {
+    return '$plan planına geç';
+  }
+
+  @override
+  String limitOfferTry(String plan, int days) {
+    return '$plan planını $days gün ücretsiz dene';
+  }
+
+  @override
+  String get limitOfferSeeAll => 'Tüm planları gör';
 }

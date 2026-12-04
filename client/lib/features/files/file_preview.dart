@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show File, Platform;
 
 import 'package:file_picker/file_picker.dart';
@@ -10,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/backend.dart';
 import '../../core/number_format.dart';
 import '../../core/media_cache.dart';
 import '../../core/providers.dart';
@@ -251,17 +253,29 @@ String formatBytes(int n, String locale) {
 /// A file's bytes by (computer id, files API path) from a bot's computer, or a chat media file
 /// by its `media:<id>` path (the computer id is ignored then).
 final computerFileProvider = FutureProvider.autoDispose.family<Uint8List, (String, String)>(
-  (ref, key) {
-    final backend = ref.watch(backendProvider);
-    Future<Uint8List> fetch() => key.$2.startsWith('media:')
-        ? backend.chatMedia(key.$2.substring('media:'.length))
-        : backend.downloadFile(key.$1, key.$2);
-    // Chat media and files sent into a chat never change, so they are kept on the device.
-    return MediaCache.cacheable(key.$2)
-        ? MediaCache.getOrFetch(MediaCache.keyFor(key.$1, key.$2), fetch)
-        : fetch();
-  },
+  (ref, key) => fetchComputerFile(ref.watch(backendProvider), key.$1, key.$2),
 );
+
+/// The fetch behind [computerFileProvider], for callers that need the bytes once (Save).
+Future<Uint8List> fetchComputerFile(Backend backend, String computerId, String path) {
+  Future<Uint8List> fetch() => path.startsWith('media:')
+      ? backend.chatMedia(path.substring('media:'.length))
+      : backend.downloadFile(computerId, path);
+  // Chat media and files sent into a chat never change, so they are kept on the device.
+  return MediaCache.cacheable(path)
+      ? MediaCache.getOrFetch(MediaCache.keyFor(computerId, path), fetch)
+      : fetch();
+}
+
+/// A chat attachment's bytes: chat media, a file on the bot's computer, or (a sound with only a
+/// Library item) the creation's content.
+Future<Uint8List> attachmentBytes(Backend backend, AttachmentRef a, String? computerId) {
+  if (a.isChatMedia) return fetchComputerFile(backend, '', a.path);
+  if ((computerId == null || computerId.isEmpty) && a.creationId != null) {
+    return backend.creationContent(a.creationId!);
+  }
+  return fetchComputerFile(backend, computerId ?? '', computerPathFromLink(a.path) ?? a.path);
+}
 
 /// Opens a file a chat shows: chat media (`media:<id>`) right here, anything else on the bot's
 /// computer through [FileLinkScope].
@@ -289,6 +303,113 @@ Future<void> openFileBytes(BuildContext context, String name, Uint8List bytes, {
     names: [name],
     origin: origin ?? shareOrigin(context),
   );
+}
+
+/// Saves a file through the system's save dialog (Files or the folder picker on phones, a save
+/// dialog on desktops, a download on the web) and records whether it was saved, cancelled or
+/// failed. [load] fetches the bytes first, so a player or Library row can offer Save before it has
+/// them. [surface] says where the button was (`preview`, `chat_audio`, `chat_video`, `library`,
+/// `now_playing`).
+Future<void> saveFileBytes(
+  BuildContext context,
+  String name,
+  FutureOr<Uint8List> Function() load, {
+  required String surface,
+  String? viewerKind,
+}) async {
+  // The save dialogs (the web one especially) refuse a name without an extension.
+  if (fileExtOf(name).isEmpty) name = '$name.bin';
+  var result = 'failed';
+  try {
+    final bytes = await load();
+    final saved = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: mimeFor(name));
+    result = saved == null ? 'cancelled' : 'saved';
+    if (saved != null && context.mounted) showSuccess(context, context.l10n.savedFile(name));
+  } finally {
+    PreviewAnalytics.action(
+      viewerKind: viewerKind ?? fileExtOf(name),
+      fileName: name,
+      action: 'save',
+      surface: surface,
+      result: result,
+    );
+  }
+}
+
+/// A Save button for a file whose bytes aren't loaded yet (a chat player, a Library item, the mini
+/// player): fetches them, opens the save dialog through [saveFileBytes], and spins while it works.
+/// An icon button, or an outlined button with the "Save" label when [labelled].
+class SaveFileButton extends StatefulWidget {
+  const SaveFileButton({
+    super.key,
+    required this.name,
+    required this.load,
+    required this.surface,
+    this.viewerKind,
+    this.labelled = false,
+    this.iconSize = 18,
+    this.color,
+    this.style,
+  });
+  final String name;
+  final FutureOr<Uint8List> Function() load;
+  final String surface;
+  final String? viewerKind;
+  final bool labelled;
+  final double iconSize;
+  final Color? color;
+  final ButtonStyle? style;
+
+  @override
+  State<SaveFileButton> createState() => _SaveFileButtonState();
+}
+
+class _SaveFileButtonState extends State<SaveFileButton> {
+  var _busy = false;
+
+  Future<void> _save() async {
+    setState(() => _busy = true);
+    try {
+      await runGuarded(
+        context,
+        () => saveFileBytes(
+          context,
+          widget.name,
+          widget.load,
+          surface: widget.surface,
+          viewerKind: widget.viewerKind,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = _busy
+        ? SizedBox.square(
+            dimension: widget.iconSize - 2,
+            child: CircularProgressIndicator(strokeWidth: 2, color: widget.color),
+          )
+        : Icon(LucideIcons.download, size: widget.iconSize, color: widget.color);
+    if (widget.labelled) {
+      return OutlinedButton.icon(
+        key: Key('saveFile-${widget.surface}'),
+        onPressed: _busy ? null : _save,
+        style: widget.style,
+        icon: icon,
+        label: Text(context.l10n.saveFile),
+      );
+    }
+    return IconButton(
+      key: Key('saveFile-${widget.surface}'),
+      tooltip: context.l10n.saveFile,
+      style: widget.style,
+      onPressed: _busy ? null : _save,
+      icon: icon,
+    );
+  }
 }
 
 /// Whether "open" means the default app (desktops) rather than the share sheet.
@@ -474,16 +595,8 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
     return openFileBytes(context, _activeName, bytes, origin: origin);
   }
 
-  Future<void> _save(BuildContext context, Uint8List bytes) async {
-    final name = _activeName;
-    PreviewAnalytics.action(
-      viewerKind: fileExtOf(name),
-      fileName: name,
-      action: 'save',
-    );
-    final saved = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: mimeFor(name));
-    if (saved != null && context.mounted) showSuccess(context, context.l10n.savedFile(name));
-  }
+  Future<void> _save(BuildContext context, Uint8List bytes) =>
+      saveFileBytes(context, _activeName, () => bytes, surface: 'preview');
 
   Future<void> _share(BuildContext context, Uint8List bytes, {Rect? origin}) async {
     final name = _activeName;
