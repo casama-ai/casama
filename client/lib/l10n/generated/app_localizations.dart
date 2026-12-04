@@ -41181,6 +41181,18 @@ abstract class AppLocalizations {
   /// **'Testimonial to review'**
   String get liveKindTestimonialSubmitted;
 
+  /// Owner Live Activity: the kind of event when several sign-ups share a device or sign-in (a possible multi-account abuse cluster).
+  ///
+  /// In en, this message translates to:
+  /// **'Several accounts on one device'**
+  String get liveKindMultiAccountCluster;
+
+  /// Owner Live Activity: the kind of event when Casama automatically held the free credits of the extra accounts in such a cluster, sparing the first account.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra accounts held'**
+  String get liveKindAbuseAutoAction;
+
   /// No description provided for @liveDailyDigest.
   ///
   /// In en, this message translates to:

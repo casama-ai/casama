@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "Convite convertido",
   "liveKindNewsletterConfirmed": "Inscrição na newsletter",
   "liveKindTestimonialSubmitted": "Depoimento para revisar",
+  "liveKindMultiAccountCluster": "Várias contas em um dispositivo",
+  "liveKindAbuseAutoAction": "Contas extras retidas",
   "liveDailyDigest": "Resumo da manhã",
   "liveDailyDigestHelp": "Funil e downloads de ontem, às 9h no seu fuso horário",
   "liveFunnelClicks": "Cliques",

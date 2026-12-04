@@ -25843,6 +25843,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get liveKindTestimonialSubmitted => 'Lời nhận xét chờ duyệt';
 
   @override
+  String get liveKindMultiAccountCluster => 'Nhiều tài khoản trên một thiết bị';
+
+  @override
+  String get liveKindAbuseAutoAction => 'Đã tạm giữ tài khoản phụ';
+
+  @override
   String get liveDailyDigest => 'Tóm tắt buổi sáng';
 
   @override

@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "초대 보상 달성",
   "liveKindNewsletterConfirmed": "뉴스레터 구독",
   "liveKindTestimonialSubmitted": "검토할 후기",
+  "liveKindMultiAccountCluster": "한 기기에 여러 계정",
+  "liveKindAbuseAutoAction": "추가 계정 보류됨",
   "liveDailyDigest": "아침 요약",
   "liveDailyDigestHelp": "내 시간대 오전 9시에 보내는 어제의 퍼널과 다운로드 현황",
   "liveFunnelClicks": "클릭",

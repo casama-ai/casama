@@ -14940,6 +14940,7 @@ export interface components {
             referral_usd: number;
             /** @enum {string} */
             status: "open" | "allowed" | "held" | "suspended";
+            auto_held?: boolean;
             created_at: string;
             updated_at: string;
         };
@@ -15020,8 +15021,8 @@ export interface components {
             /** @enum {string} */
             referral_guard_mode: "off" | "shadow" | "enforce";
             /** @enum {string} */
-            cluster_auto_hold_mode: "off" | "shadow" | "enforce";
-            cluster_auto_hold_min_accounts: number;
+            cluster_auto_hold_mode?: "off" | "shadow" | "enforce";
+            cluster_auto_hold_min_accounts?: number;
         };
         AdminAgentRequest: {
             /** Format: uuid */

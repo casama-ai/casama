@@ -107,9 +107,11 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
     final deviceCap = TextEditingController(text: '${current.deviceFreeCap}');
     final ipCap = TextEditingController(text: '${current.ip24hFreeCap}');
     final subnetCap = TextEditingController(text: '${current.subnet24hFreeCap}');
-    final autoHoldMin = TextEditingController(text: '${current.clusterAutoHoldMinAccounts}');
+    // A server from before D-661 has no cluster auto-hold: leave those controls out.
+    final hasAutoHold = current.clusterAutoHoldMode != null;
+    final autoHoldMin = TextEditingController(text: '${current.clusterAutoHoldMinAccounts ?? 3}');
     var autoHoldMode = UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.values.firstWhere(
-      (e) => e.value == current.clusterAutoHoldMode.value,
+      (e) => e.value == current.clusterAutoHoldMode?.value,
       orElse: () => UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.enforce,
     );
 
@@ -130,31 +132,35 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
                 deviceFreeCap: int.tryParse(deviceCap.text.trim()) ?? current.deviceFreeCap,
                 ip24hFreeCap: int.tryParse(ipCap.text.trim()) ?? current.ip24hFreeCap,
                 subnet24hFreeCap: int.tryParse(subnetCap.text.trim()) ?? current.subnet24hFreeCap,
-                clusterAutoHoldMode: autoHoldMode,
-                clusterAutoHoldMinAccounts: int.tryParse(autoHoldMin.text.trim()) ?? current.clusterAutoHoldMinAccounts,
+                clusterAutoHoldMode: hasAutoHold ? autoHoldMode : null,
+                clusterAutoHoldMinAccounts: hasAutoHold
+                    ? int.tryParse(autoHoldMin.text.trim()) ?? current.clusterAutoHoldMinAccounts
+                    : null,
               ),
             );
           },
           children: [
-            DropdownButtonFormField<UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum>(
-              key: const Key('clusterAutoHoldModeField'),
-              initialValue: autoHoldMode,
-              decoration: const InputDecoration(labelText: 'Cluster auto-hold mode'),
-              items: [
-                for (final m in UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.values)
-                  DropdownMenuItem(value: m, child: Text(m.value)),
-              ],
-              onChanged: (v) {
-                if (v != null) setModal(() => autoHoldMode = v);
-              },
-            ),
-            TextField(
-              key: const Key('clusterAutoHoldMinField'),
-              controller: autoHoldMin,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'Auto-hold min accounts (2-20)'),
-            ),
+            if (hasAutoHold) ...[
+              DropdownButtonFormField<UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum>(
+                key: const Key('clusterAutoHoldModeField'),
+                initialValue: autoHoldMode,
+                decoration: const InputDecoration(labelText: 'Cluster auto-hold mode'),
+                items: [
+                  for (final m in UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.values)
+                    DropdownMenuItem(value: m, child: Text(m.value)),
+                ],
+                onChanged: (v) {
+                  if (v != null) setModal(() => autoHoldMode = v);
+                },
+              ),
+              TextField(
+                key: const Key('clusterAutoHoldMinField'),
+                controller: autoHoldMin,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(labelText: 'Auto-hold min accounts (2-20)'),
+              ),
+            ],
             TextField(
               controller: customDomainCap,
               keyboardType: TextInputType.number,
@@ -302,13 +308,14 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
                 subtitle: 'Domain ${s.customDomainFreeCap} · Device ${s.deviceFreeCap} · IP 24h ${s.ip24hFreeCap} · Subnet ${s.subnet24hFreeCap}',
                 onTap: () => _editSettings(s),
               ),
-              GroupedTile(
-                key: const Key('adminAbuseAutoHoldTile'),
-                icon: LucideIcons.shieldCheck,
-                title: 'Auto-hold clusters',
-                subtitle: '${s.clusterAutoHoldMode.value} · ${s.clusterAutoHoldMinAccounts}+ accounts on same device (#1 spared)',
-                onTap: () => _editSettings(s),
-              ),
+              if (s.clusterAutoHoldMode != null)
+                GroupedTile(
+                  key: const Key('adminAbuseAutoHoldTile'),
+                  icon: LucideIcons.shieldCheck,
+                  title: 'Auto-hold clusters',
+                  subtitle: '${s.clusterAutoHoldMode!.value} · ${s.clusterAutoHoldMinAccounts ?? 3}+ accounts on same device (#1 spared)',
+                  onTap: () => _editSettings(s),
+                ),
             ],
           ),
         ),

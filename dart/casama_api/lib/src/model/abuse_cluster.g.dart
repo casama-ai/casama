@@ -21,6 +21,8 @@ abstract class _$AbuseClusterCWProxy {
 
   AbuseCluster status(AbuseClusterStatusEnum status);
 
+  AbuseCluster autoHeld(bool? autoHeld);
+
   AbuseCluster createdAt(String createdAt);
 
   AbuseCluster updatedAt(String updatedAt);
@@ -41,6 +43,7 @@ abstract class _$AbuseClusterCWProxy {
     num freeSpendUsd,
     num referralUsd,
     AbuseClusterStatusEnum status,
+    bool? autoHeld,
     String createdAt,
     String updatedAt,
   });
@@ -77,6 +80,9 @@ class _$AbuseClusterCWProxyImpl implements _$AbuseClusterCWProxy {
   AbuseCluster status(AbuseClusterStatusEnum status) => call(status: status);
 
   @override
+  AbuseCluster autoHeld(bool? autoHeld) => call(autoHeld: autoHeld);
+
+  @override
   AbuseCluster createdAt(String createdAt) => call(createdAt: createdAt);
 
   @override
@@ -99,6 +105,7 @@ class _$AbuseClusterCWProxyImpl implements _$AbuseClusterCWProxy {
     Object? freeSpendUsd = const $CopyWithPlaceholder(),
     Object? referralUsd = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
+    Object? autoHeld = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? updatedAt = const $CopyWithPlaceholder(),
   }) {
@@ -135,6 +142,10 @@ class _$AbuseClusterCWProxyImpl implements _$AbuseClusterCWProxy {
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as AbuseClusterStatusEnum,
+      autoHeld: autoHeld == const $CopyWithPlaceholder()
+          ? _value.autoHeld
+          // ignore: cast_nullable_to_non_nullable
+          : autoHeld as bool?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -191,6 +202,7 @@ AbuseCluster _$AbuseClusterFromJson(Map<String, dynamic> json) =>
             'status',
             (v) => $enumDecode(_$AbuseClusterStatusEnumEnumMap, v),
           ),
+          autoHeld: $checkedConvert('auto_held', (v) => v as bool?),
           createdAt: $checkedConvert('created_at', (v) => v as String),
           updatedAt: $checkedConvert('updated_at', (v) => v as String),
         );
@@ -201,6 +213,7 @@ AbuseCluster _$AbuseClusterFromJson(Map<String, dynamic> json) =>
         'accountCount': 'account_count',
         'freeSpendUsd': 'free_spend_usd',
         'referralUsd': 'referral_usd',
+        'autoHeld': 'auto_held',
         'createdAt': 'created_at',
         'updatedAt': 'updated_at',
       },
@@ -215,6 +228,7 @@ Map<String, dynamic> _$AbuseClusterToJson(AbuseCluster instance) =>
       'free_spend_usd': instance.freeSpendUsd,
       'referral_usd': instance.referralUsd,
       'status': _$AbuseClusterStatusEnumEnumMap[instance.status]!,
+      'auto_held': ?instance.autoHeld,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };

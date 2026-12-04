@@ -25907,6 +25907,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get liveKindTestimonialSubmitted => 'Testimonianza da esaminare';
 
   @override
+  String get liveKindMultiAccountCluster => 'Più account su un dispositivo';
+
+  @override
+  String get liveKindAbuseAutoAction => 'Account extra trattenuti';
+
+  @override
   String get liveDailyDigest => 'Riepilogo mattutino';
 
   @override

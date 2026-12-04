@@ -7093,7 +7093,7 @@ class FakeBackend implements Backend {
           ? fakeAbuseSettings.clusterAutoHoldMode
           : AntiAbuseSettingsClusterAutoHoldModeEnum.values.firstWhere(
               (e) => e.value == settings.clusterAutoHoldMode!.value,
-              orElse: () => fakeAbuseSettings.clusterAutoHoldMode,
+              orElse: () => fakeAbuseSettings.clusterAutoHoldMode!,
             ),
       clusterAutoHoldMinAccounts: settings.clusterAutoHoldMinAccounts ?? fakeAbuseSettings.clusterAutoHoldMinAccounts,
     );

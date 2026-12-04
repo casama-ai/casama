@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "Undangan membuahkan hasil",
   "liveKindNewsletterConfirmed": "Pendaftaran buletin",
   "liveKindTestimonialSubmitted": "Testimoni untuk ditinjau",
+  "liveKindMultiAccountCluster": "Beberapa akun di satu perangkat",
+  "liveKindAbuseAutoAction": "Akun tambahan ditahan",
   "liveDailyDigest": "Ringkasan pagi",
   "liveDailyDigestHelp": "Corong dan unduhan kemarin, pukul 9 sesuai zona waktumu",
   "liveFunnelClicks": "Klik",

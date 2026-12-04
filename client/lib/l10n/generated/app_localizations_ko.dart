@@ -25301,6 +25301,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get liveKindTestimonialSubmitted => '검토할 후기';
 
   @override
+  String get liveKindMultiAccountCluster => '한 기기에 여러 계정';
+
+  @override
+  String get liveKindAbuseAutoAction => '추가 계정 보류됨';
+
+  @override
   String get liveDailyDigest => '아침 요약';
 
   @override

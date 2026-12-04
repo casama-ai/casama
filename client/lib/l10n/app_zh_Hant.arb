@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "邀請獎勵已生效",
   "liveKindNewsletterConfirmed": "已訂閱電子報",
   "liveKindTestimonialSubmitted": "待審核推薦心得",
+  "liveKindMultiAccountCluster": "同一裝置上有多個帳號",
+  "liveKindAbuseAutoAction": "已暫扣多餘帳號",
   "liveDailyDigest": "早晨摘要",
   "liveDailyDigestHelp": "你所在時區早上 9 點推播昨日漏斗與下載數據",
   "liveFunnelClicks": "點擊次數",

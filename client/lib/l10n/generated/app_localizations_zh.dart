@@ -24873,6 +24873,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liveKindTestimonialSubmitted => '收到待审核评价';
 
   @override
+  String get liveKindMultiAccountCluster => '一台设备上有多个账号';
+
+  @override
+  String get liveKindAbuseAutoAction => '已暂扣多余账号';
+
+  @override
   String get liveDailyDigest => '晨间摘要';
 
   @override
@@ -52812,6 +52818,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get liveKindTestimonialSubmitted => '待審核推薦心得';
+
+  @override
+  String get liveKindMultiAccountCluster => '同一裝置上有多個帳號';
+
+  @override
+  String get liveKindAbuseAutoAction => '已暫扣多餘帳號';
 
   @override
   String get liveDailyDigest => '早晨摘要';

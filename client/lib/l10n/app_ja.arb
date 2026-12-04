@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "招待が成立",
   "liveKindNewsletterConfirmed": "ニュースレター登録",
   "liveKindTestimonialSubmitted": "レビュー待ちの声",
+  "liveKindMultiAccountCluster": "1台のデバイスに複数のアカウント",
+  "liveKindAbuseAutoAction": "追加アカウントを保留",
   "liveDailyDigest": "朝のサマリー",
   "liveDailyDigestHelp": "昨日のファネルとダウンロード（あなたのタイムゾーンで9時）",
   "liveFunnelClicks": "クリック",

@@ -25890,6 +25890,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get liveKindTestimonialSubmitted => 'İncelenecek kullanıcı görüşü';
 
   @override
+  String get liveKindMultiAccountCluster => 'Tek cihazda birden fazla hesap';
+
+  @override
+  String get liveKindAbuseAutoAction => 'Fazla hesaplar bekletildi';
+
+  @override
   String get liveDailyDigest => 'Sabah özeti';
 
   @override

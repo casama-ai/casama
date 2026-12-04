@@ -34,6 +34,8 @@ class AbuseCluster {
 
     required  this.status,
 
+     this.autoHeld,
+
     required  this.createdAt,
 
     required  this.updatedAt,
@@ -125,6 +127,18 @@ class AbuseCluster {
 
   @JsonKey(
     
+    name: r'auto_held',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? autoHeld;
+
+
+
+  @JsonKey(
+    
     name: r'created_at',
     required: true,
     includeIfNull: false,
@@ -158,6 +172,7 @@ class AbuseCluster {
       other.freeSpendUsd == freeSpendUsd &&
       other.referralUsd == referralUsd &&
       other.status == status &&
+      other.autoHeld == autoHeld &&
       other.createdAt == createdAt &&
       other.updatedAt == updatedAt;
 
@@ -170,6 +185,7 @@ class AbuseCluster {
         freeSpendUsd.hashCode +
         referralUsd.hashCode +
         status.hashCode +
+        autoHeld.hashCode +
         createdAt.hashCode +
         updatedAt.hashCode;
 

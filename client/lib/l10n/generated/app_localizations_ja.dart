@@ -25258,6 +25258,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get liveKindTestimonialSubmitted => 'レビュー待ちの声';
 
   @override
+  String get liveKindMultiAccountCluster => '1台のデバイスに複数のアカウント';
+
+  @override
+  String get liveKindAbuseAutoAction => '追加アカウントを保留';
+
+  @override
   String get liveDailyDigest => '朝のサマリー';
 
   @override

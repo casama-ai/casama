@@ -459,6 +459,8 @@ export const AbuseCluster = z
     free_spend_usd: z.number(),
     referral_usd: z.number(),
     status: z.enum(["open", "allowed", "held", "suspended"]),
+    /** Held by the hourly detector, not by an admin (D-661). Older servers leave it out. */
+    auto_held: z.boolean().optional(),
     created_at: z.string(),
     updated_at: z.string(),
   })
@@ -534,8 +536,9 @@ export const AntiAbuseSettings = z
     ip_24h_free_cap: z.number().int().min(1).max(100),
     subnet_24h_free_cap: z.number().int().min(1).max(200),
     referral_guard_mode: AbuseRuleMode,
-    cluster_auto_hold_mode: AbuseRuleMode,
-    cluster_auto_hold_min_accounts: z.number().int().min(2).max(20),
+    /** D-661; optional so the app still reads a server from before it. */
+    cluster_auto_hold_mode: AbuseRuleMode.optional(),
+    cluster_auto_hold_min_accounts: z.number().int().min(2).max(20).optional(),
   })
   .openapi("AntiAbuseSettings");
 

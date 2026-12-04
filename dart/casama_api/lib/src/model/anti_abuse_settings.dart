@@ -44,9 +44,9 @@ class AntiAbuseSettings {
 
     required  this.referralGuardMode,
 
-    required  this.clusterAutoHoldMode,
+     this.clusterAutoHoldMode,
 
-    required  this.clusterAutoHoldMinAccounts,
+     this.clusterAutoHoldMinAccounts,
   });
 
   @JsonKey(
@@ -204,12 +204,12 @@ class AntiAbuseSettings {
   @JsonKey(
     
     name: r'cluster_auto_hold_mode',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode;
+  final AntiAbuseSettingsClusterAutoHoldModeEnum? clusterAutoHoldMode;
 
 
 
@@ -218,12 +218,12 @@ class AntiAbuseSettings {
   @JsonKey(
     
     name: r'cluster_auto_hold_min_accounts',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final int clusterAutoHoldMinAccounts;
+  final int? clusterAutoHoldMinAccounts;
 
 
 

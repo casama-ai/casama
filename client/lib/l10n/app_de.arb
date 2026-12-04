@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "Einladung hat sich gelohnt",
   "liveKindNewsletterConfirmed": "Newsletter-Anmeldung",
   "liveKindTestimonialSubmitted": "Kundenstimme zur Prüfung",
+  "liveKindMultiAccountCluster": "Mehrere Konten auf einem Gerät",
+  "liveKindAbuseAutoAction": "Zusatzkonten zurückgehalten",
   "liveDailyDigest": "Morgen-Zusammenfassung",
   "liveDailyDigestHelp": "Gestriger Funnel und Downloads, um 9 Uhr deiner Zeitzone",
   "liveFunnelClicks": "Klicks",

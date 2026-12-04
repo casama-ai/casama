@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "邀请达成奖励",
   "liveKindNewsletterConfirmed": "订阅了每月通讯",
   "liveKindTestimonialSubmitted": "收到待审核评价",
+  "liveKindMultiAccountCluster": "一台设备上有多个账号",
+  "liveKindAbuseAutoAction": "已暂扣多余账号",
   "liveDailyDigest": "晨间摘要",
   "liveDailyDigestHelp": "于你所在时区的每天上午 9 点汇总昨日转化漏斗与下载数据",
   "liveFunnelClicks": "点击数",

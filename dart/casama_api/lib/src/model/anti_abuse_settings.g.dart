@@ -46,10 +46,10 @@ abstract class _$AntiAbuseSettingsCWProxy {
   );
 
   AntiAbuseSettings clusterAutoHoldMode(
-    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
+    AntiAbuseSettingsClusterAutoHoldModeEnum? clusterAutoHoldMode,
   );
 
-  AntiAbuseSettings clusterAutoHoldMinAccounts(int clusterAutoHoldMinAccounts);
+  AntiAbuseSettings clusterAutoHoldMinAccounts(int? clusterAutoHoldMinAccounts);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -72,8 +72,8 @@ abstract class _$AntiAbuseSettingsCWProxy {
     int ip24hFreeCap,
     int subnet24hFreeCap,
     AntiAbuseSettingsReferralGuardModeEnum referralGuardMode,
-    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
-    int clusterAutoHoldMinAccounts,
+    AntiAbuseSettingsClusterAutoHoldModeEnum? clusterAutoHoldMode,
+    int? clusterAutoHoldMinAccounts,
   });
 }
 
@@ -141,12 +141,12 @@ class _$AntiAbuseSettingsCWProxyImpl implements _$AntiAbuseSettingsCWProxy {
 
   @override
   AntiAbuseSettings clusterAutoHoldMode(
-    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
+    AntiAbuseSettingsClusterAutoHoldModeEnum? clusterAutoHoldMode,
   ) => call(clusterAutoHoldMode: clusterAutoHoldMode);
 
   @override
   AntiAbuseSettings clusterAutoHoldMinAccounts(
-    int clusterAutoHoldMinAccounts,
+    int? clusterAutoHoldMinAccounts,
   ) => call(clusterAutoHoldMinAccounts: clusterAutoHoldMinAccounts);
 
   /// Creates a new instance with the provided field values.
@@ -244,18 +244,15 @@ class _$AntiAbuseSettingsCWProxyImpl implements _$AntiAbuseSettingsCWProxy {
           ? _value.referralGuardMode
           // ignore: cast_nullable_to_non_nullable
           : referralGuardMode as AntiAbuseSettingsReferralGuardModeEnum,
-      clusterAutoHoldMode:
-          clusterAutoHoldMode == const $CopyWithPlaceholder() ||
-              clusterAutoHoldMode == null
+      clusterAutoHoldMode: clusterAutoHoldMode == const $CopyWithPlaceholder()
           ? _value.clusterAutoHoldMode
           // ignore: cast_nullable_to_non_nullable
-          : clusterAutoHoldMode as AntiAbuseSettingsClusterAutoHoldModeEnum,
+          : clusterAutoHoldMode as AntiAbuseSettingsClusterAutoHoldModeEnum?,
       clusterAutoHoldMinAccounts:
-          clusterAutoHoldMinAccounts == const $CopyWithPlaceholder() ||
-              clusterAutoHoldMinAccounts == null
+          clusterAutoHoldMinAccounts == const $CopyWithPlaceholder()
           ? _value.clusterAutoHoldMinAccounts
           // ignore: cast_nullable_to_non_nullable
-          : clusterAutoHoldMinAccounts as int,
+          : clusterAutoHoldMinAccounts as int?,
     );
   }
 }
@@ -292,8 +289,6 @@ AntiAbuseSettings _$AntiAbuseSettingsFromJson(Map<String, dynamic> json) =>
             'ip_24h_free_cap',
             'subnet_24h_free_cap',
             'referral_guard_mode',
-            'cluster_auto_hold_mode',
-            'cluster_auto_hold_min_accounts',
           ],
         );
         final val = AntiAbuseSettings(
@@ -352,14 +347,14 @@ AntiAbuseSettings _$AntiAbuseSettingsFromJson(Map<String, dynamic> json) =>
           ),
           clusterAutoHoldMode: $checkedConvert(
             'cluster_auto_hold_mode',
-            (v) => $enumDecode(
+            (v) => $enumDecodeNullable(
               _$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap,
               v,
             ),
           ),
           clusterAutoHoldMinAccounts: $checkedConvert(
             'cluster_auto_hold_min_accounts',
-            (v) => (v as num).toInt(),
+            (v) => (v as num?)?.toInt(),
           ),
         );
         return val;
@@ -410,9 +405,9 @@ Map<String, dynamic> _$AntiAbuseSettingsToJson(
       _$AntiAbuseSettingsReferralGuardModeEnumEnumMap[instance
           .referralGuardMode]!,
   'cluster_auto_hold_mode':
-      _$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap[instance
-          .clusterAutoHoldMode]!,
-  'cluster_auto_hold_min_accounts': instance.clusterAutoHoldMinAccounts,
+      ?_$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap[instance
+          .clusterAutoHoldMode],
+  'cluster_auto_hold_min_accounts': ?instance.clusterAutoHoldMinAccounts,
 };
 
 const _$AntiAbuseSettingsDisposableSignupEnumEnumMap = {

@@ -109,8 +109,8 @@ String liveKindLabel(BuildContext context, String kind) {
     'referral_rewarded' => l10n.liveKindReferralRewarded,
     'newsletter_confirmed' => l10n.liveKindNewsletterConfirmed,
     'testimonial_submitted' => l10n.liveKindTestimonialSubmitted,
-    'multi_account_cluster' => 'Multi-account cluster',
-    'abuse_auto_action' => 'Auto-held abuse cluster',
+    'multi_account_cluster' => l10n.liveKindMultiAccountCluster,
+    'abuse_auto_action' => l10n.liveKindAbuseAutoAction,
     'daily_digest' => l10n.liveDailyDigest,
     _ => kind.replaceAll('_', ' '),
   };

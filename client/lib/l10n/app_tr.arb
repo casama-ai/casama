@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "Davet karşılık verdi",
   "liveKindNewsletterConfirmed": "Bülten kaydı",
   "liveKindTestimonialSubmitted": "İncelenecek kullanıcı görüşü",
+  "liveKindMultiAccountCluster": "Tek cihazda birden fazla hesap",
+  "liveKindAbuseAutoAction": "Fazla hesaplar bekletildi",
   "liveDailyDigest": "Sabah özeti",
   "liveDailyDigestHelp": "Saat diliminizde saat 9'da dünkü dönüşüm hunisi ve indirmeler",
   "liveFunnelClicks": "Tıklamalar",

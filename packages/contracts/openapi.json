@@ -14402,6 +14402,9 @@
               "suspended"
             ]
           },
+          "auto_held": {
+            "type": "boolean"
+          },
           "created_at": {
             "type": "string"
           },
@@ -14759,9 +14762,7 @@
           "ip_velocity_mode",
           "ip_24h_free_cap",
           "subnet_24h_free_cap",
-          "referral_guard_mode",
-          "cluster_auto_hold_mode",
-          "cluster_auto_hold_min_accounts"
+          "referral_guard_mode"
         ]
       },
       "AdminAgentRequest": {

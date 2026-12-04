@@ -6016,6 +6016,8 @@
   "liveKindReferralRewarded": "Lời mời đã phát huy hiệu quả",
   "liveKindNewsletterConfirmed": "Đăng ký nhận bản tin",
   "liveKindTestimonialSubmitted": "Lời nhận xét chờ duyệt",
+  "liveKindMultiAccountCluster": "Nhiều tài khoản trên một thiết bị",
+  "liveKindAbuseAutoAction": "Đã tạm giữ tài khoản phụ",
   "liveDailyDigest": "Tóm tắt buổi sáng",
   "liveDailyDigestHelp": "Phễu chuyển đổi và lượt tải hôm qua, gửi lúc 9 giờ theo múi giờ của bạn",
   "liveFunnelClicks": "Lượt nhấp",

@@ -34,7 +34,8 @@ String _clusterSubtitle(AbuseCluster c) {
     '${c.accountCount} accounts',
     if (c.freeSpendUsd > 0) '\$${c.freeSpendUsd.toStringAsFixed(2)} spent',
     if (c.referralUsd > 0) '\$${c.referralUsd.toStringAsFixed(2)} ref',
-    c.status.name,
+    // An automatic hold (D-661) reads differently from one an admin chose.
+    c.autoHeld == true ? 'auto-held' : c.status.name,
   ];
   return parts.join(' · ');
 }

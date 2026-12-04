@@ -25871,6 +25871,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get liveKindTestimonialSubmitted => 'Testimoni untuk ditinjau';
 
   @override
+  String get liveKindMultiAccountCluster => 'Beberapa akun di satu perangkat';
+
+  @override
+  String get liveKindAbuseAutoAction => 'Akun tambahan ditahan';
+
+  @override
   String get liveDailyDigest => 'Ringkasan pagi';
 
   @override
