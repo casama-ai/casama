@@ -43653,6 +43653,30 @@ abstract class AppLocalizations {
   /// **'Not now'**
   String get starAskNotNow;
 
+  /// Headline of the one-time sheet asking for a star on GitHub. Under a small label that says "Casama on GitHub".
+  ///
+  /// In en, this message translates to:
+  /// **'Casama is open source'**
+  String get starAskHeadline;
+
+  /// The sentence under the headline on the GitHub star ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Every line of the apps is on GitHub for anyone to read. If Casama is useful to you, a star there helps other people find it.'**
+  String get starAskBody;
+
+  /// Second line of the repository card on the GitHub star ask, under the repository's name: what the public repository holds.
+  ///
+  /// In en, this message translates to:
+  /// **'The apps, SDKs, CLI and MCP server'**
+  String get starAskRepoLine;
+
+  /// Small line under the buttons of the GitHub star ask: where Star on GitHub goes and what it needs.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens GitHub. Starring needs a free GitHub account.'**
+  String get starAskFootnote;
+
   /// No description provided for @cloudSignInTitle.
   ///
   /// In en, this message translates to:

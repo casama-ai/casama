@@ -26039,7 +26039,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Yönetici panelinde aç';
 
   @override
-  String get liveJourneyFullProfile => 'Full profile & usage';
+  String get liveJourneyFullProfile => 'Tam profil ve kullanım';
 
   @override
   String get liveJourneyGone =>
@@ -27437,6 +27437,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get starAskNotNow => 'Şimdi değil';
+
+  @override
+  String get starAskHeadline => 'Casama açık kaynaklıdır';
+
+  @override
+  String get starAskBody =>
+      'Uygulamaların her satırı GitHub\'da, herkesin okuyabileceği şekilde duruyor. Casama işinize yarıyorsa orada vereceğiniz bir yıldız başkalarının da onu bulmasına yardımcı olur.';
+
+  @override
+  String get starAskRepoLine => 'Uygulamalar, SDK\'lar, CLI ve MCP sunucusu';
+
+  @override
+  String get starAskFootnote =>
+      'GitHub\'ı açar. Yıldız vermek için ücretsiz bir GitHub hesabı gerekir.';
 
   @override
   String get cloudSignInTitle => 'Casama hesabınızla oturum açın';

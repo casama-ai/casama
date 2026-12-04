@@ -5773,6 +5773,40 @@
       "funnels": []
     },
     {
+      "name": "abuse_cluster_auto_action",
+      "by": ["server"],
+      "description": "Hourly detector automatically held (or shadow-flagged) extra free accounts in a strong-signal multi-account cluster while sparing account #1.",
+      "properties": {
+        "signal_kind": {
+          "type": "string",
+          "values": [
+            "install_id",
+            "device_claim_id",
+            "push_device",
+            "oauth_identity",
+            "external_account"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "values": ["hold_free", "shadow"]
+        },
+        "account_count": {
+          "type": "number"
+        },
+        "affected_count": {
+          "type": "number"
+        },
+        "clawed_back_usd": {
+          "type": "number"
+        },
+        "shadow": {
+          "type": "boolean"
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "abuse_override_applied",
       "by": ["server"],
       "description": "An instance owner applied an anti-abuse override or cluster action.",

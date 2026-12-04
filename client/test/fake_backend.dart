@@ -7071,6 +7071,8 @@ class FakeBackend implements Backend {
     ip24hFreeCap: 3,
     subnet24hFreeCap: 10,
     referralGuardMode: AntiAbuseSettingsReferralGuardModeEnum.values.first,
+    clusterAutoHoldMode: AntiAbuseSettingsClusterAutoHoldModeEnum.enforce,
+    clusterAutoHoldMinAccounts: 3,
   );
   List<AbuseOverride> fakeAbuseOverrides = [];
   int grantedFreeCreditsCount = 0;
@@ -7087,6 +7089,13 @@ class FakeBackend implements Backend {
       deviceFreeCap: settings.deviceFreeCap ?? fakeAbuseSettings.deviceFreeCap,
       ip24hFreeCap: settings.ip24hFreeCap ?? fakeAbuseSettings.ip24hFreeCap,
       subnet24hFreeCap: settings.subnet24hFreeCap ?? fakeAbuseSettings.subnet24hFreeCap,
+      clusterAutoHoldMode: settings.clusterAutoHoldMode == null
+          ? fakeAbuseSettings.clusterAutoHoldMode
+          : AntiAbuseSettingsClusterAutoHoldModeEnum.values.firstWhere(
+              (e) => e.value == settings.clusterAutoHoldMode!.value,
+              orElse: () => fakeAbuseSettings.clusterAutoHoldMode,
+            ),
+      clusterAutoHoldMinAccounts: settings.clusterAutoHoldMinAccounts ?? fakeAbuseSettings.clusterAutoHoldMinAccounts,
     );
     return fakeAbuseSettings;
   }

@@ -25020,7 +25020,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get liveJourneyOpenAdmin => '在管理后台打开';
 
   @override
-  String get liveJourneyFullProfile => 'Full profile & usage';
+  String get liveJourneyFullProfile => '完整资料与用量';
 
   @override
   String get liveJourneyGone => '该记录已超过 30 天，详情已清除。';
@@ -26399,6 +26399,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get starAskNotNow => '暂不';
+
+  @override
+  String get starAskHeadline => 'Casama 是开源的';
+
+  @override
+  String get starAskBody =>
+      'App 的每一行代码都公开在 GitHub 上，任何人都能阅读。如果 Casama 对你有帮助，在那里点一颗星能帮助更多人发现它。';
+
+  @override
+  String get starAskRepoLine => 'App、SDK、CLI 和 MCP 服务器';
+
+  @override
+  String get starAskFootnote => '将打开 GitHub。加星标需要一个免费的 GitHub 账号。';
 
   @override
   String get cloudSignInTitle => '使用你的 Casama 账号登录';
@@ -52948,6 +52961,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get liveJourneyOpenAdmin => '在管理後台開啟';
 
   @override
+  String get liveJourneyFullProfile => '完整個人檔案與用量';
+
+  @override
   String get liveJourneyGone => '這筆紀錄已超過 30 天，因此詳細資訊已移除。';
 
   @override
@@ -53229,6 +53245,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get starAskNotNow => '稍後再說';
+
+  @override
+  String get starAskHeadline => 'Casama 是開放原始碼軟體';
+
+  @override
+  String get starAskBody =>
+      'App 的每一行程式碼都公開在 GitHub 上，任何人都能閱讀。如果 Casama 對你有幫助，在那裡給顆星能讓更多人發現它。';
+
+  @override
+  String get starAskRepoLine => 'App、SDK、CLI 和 MCP 伺服器';
+
+  @override
+  String get starAskFootnote => '將開啟 GitHub。加星標需要免費的 GitHub 帳號。';
 
   @override
   String get cloudSignInTitle => '使用你的 Casama 帳號登入';

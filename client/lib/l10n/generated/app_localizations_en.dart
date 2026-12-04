@@ -27288,6 +27288,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get starAskNotNow => 'Not now';
 
   @override
+  String get starAskHeadline => 'Casama is open source';
+
+  @override
+  String get starAskBody =>
+      'Every line of the apps is on GitHub for anyone to read. If Casama is useful to you, a star there helps other people find it.';
+
+  @override
+  String get starAskRepoLine => 'The apps, SDKs, CLI and MCP server';
+
+  @override
+  String get starAskFootnote =>
+      'Opens GitHub. Starring needs a free GitHub account.';
+
+  @override
   String get cloudSignInTitle => 'Sign in with your Casama account';
 
   @override

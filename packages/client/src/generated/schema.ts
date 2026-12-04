@@ -15019,6 +15019,9 @@ export interface components {
             subnet_24h_free_cap: number;
             /** @enum {string} */
             referral_guard_mode: "off" | "shadow" | "enforce";
+            /** @enum {string} */
+            cluster_auto_hold_mode: "off" | "shadow" | "enforce";
+            cluster_auto_hold_min_accounts: number;
         };
         AdminAgentRequest: {
             /** Format: uuid */
@@ -34110,6 +34113,9 @@ export interface operations {
                     subnet_24h_free_cap?: number;
                     /** @enum {string} */
                     referral_guard_mode?: "off" | "shadow" | "enforce";
+                    /** @enum {string} */
+                    cluster_auto_hold_mode?: "off" | "shadow" | "enforce";
+                    cluster_auto_hold_min_accounts?: number;
                 };
             };
         };

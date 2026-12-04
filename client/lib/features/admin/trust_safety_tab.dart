@@ -107,52 +107,80 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
     final deviceCap = TextEditingController(text: '${current.deviceFreeCap}');
     final ipCap = TextEditingController(text: '${current.ip24hFreeCap}');
     final subnetCap = TextEditingController(text: '${current.subnet24hFreeCap}');
+    final autoHoldMin = TextEditingController(text: '${current.clusterAutoHoldMinAccounts}');
+    var autoHoldMode = UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.values.firstWhere(
+      (e) => e.value == current.clusterAutoHoldMode.value,
+      orElse: () => UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.enforce,
+    );
 
     final saved = await showAdaptiveSheet<UpdateAdminAbuseSettingsRequest>(
       context: context,
-      builder: (c) => FormSheet(
-        icon: LucideIcons.shieldAlert,
-        title: 'Anti-abuse caps',
-        subtitle: 'Controls free credit caps per custom domain, device, IP, and /24 subnet.',
-        submitLabel: c.l10n.save,
-        submitKey: const Key('saveAbuseSettings'),
-        onSubmit: () {
-          Navigator.pop(
-            c,
-            UpdateAdminAbuseSettingsRequest(
-              customDomainFreeCap: int.tryParse(customDomainCap.text.trim()) ?? current.customDomainFreeCap,
-              deviceFreeCap: int.tryParse(deviceCap.text.trim()) ?? current.deviceFreeCap,
-              ip24hFreeCap: int.tryParse(ipCap.text.trim()) ?? current.ip24hFreeCap,
-              subnet24hFreeCap: int.tryParse(subnetCap.text.trim()) ?? current.subnet24hFreeCap,
+      builder: (c) => StatefulBuilder(
+        builder: (c, setModal) => FormSheet(
+          icon: LucideIcons.shieldAlert,
+          title: 'Anti-abuse rules',
+          subtitle: 'Free credit caps and safe auto-hold for multi-account device clusters (#1 spared, IP-only never auto-held).',
+          submitLabel: c.l10n.save,
+          submitKey: const Key('saveAbuseSettings'),
+          onSubmit: () {
+            Navigator.pop(
+              c,
+              UpdateAdminAbuseSettingsRequest(
+                customDomainFreeCap: int.tryParse(customDomainCap.text.trim()) ?? current.customDomainFreeCap,
+                deviceFreeCap: int.tryParse(deviceCap.text.trim()) ?? current.deviceFreeCap,
+                ip24hFreeCap: int.tryParse(ipCap.text.trim()) ?? current.ip24hFreeCap,
+                subnet24hFreeCap: int.tryParse(subnetCap.text.trim()) ?? current.subnet24hFreeCap,
+                clusterAutoHoldMode: autoHoldMode,
+                clusterAutoHoldMinAccounts: int.tryParse(autoHoldMin.text.trim()) ?? current.clusterAutoHoldMinAccounts,
+              ),
+            );
+          },
+          children: [
+            DropdownButtonFormField<UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum>(
+              key: const Key('clusterAutoHoldModeField'),
+              initialValue: autoHoldMode,
+              decoration: const InputDecoration(labelText: 'Cluster auto-hold mode'),
+              items: [
+                for (final m in UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.values)
+                  DropdownMenuItem(value: m, child: Text(m.value)),
+              ],
+              onChanged: (v) {
+                if (v != null) setModal(() => autoHoldMode = v);
+              },
             ),
-          );
-        },
-        children: [
-          TextField(
-            controller: customDomainCap,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'Custom domain free cap'),
-          ),
-          TextField(
-            controller: deviceCap,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'Device free cap'),
-          ),
-          TextField(
-            controller: ipCap,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(labelText: 'IP 24h free cap'),
-          ),
-          TextField(
-            controller: subnetCap,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.done,
-            decoration: const InputDecoration(labelText: 'Subnet 24h free cap'),
-          ),
-        ],
+            TextField(
+              key: const Key('clusterAutoHoldMinField'),
+              controller: autoHoldMin,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Auto-hold min accounts (2-20)'),
+            ),
+            TextField(
+              controller: customDomainCap,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Custom domain free cap'),
+            ),
+            TextField(
+              controller: deviceCap,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Device free cap'),
+            ),
+            TextField(
+              controller: ipCap,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'IP 24h free cap'),
+            ),
+            TextField(
+              controller: subnetCap,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              decoration: const InputDecoration(labelText: 'Subnet 24h free cap'),
+            ),
+          ],
+        ),
       ),
     );
     if (saved == null || !mounted) return;
@@ -272,6 +300,13 @@ class _AbuseRulesSubTabState extends ConsumerState<_AbuseRulesSubTab> {
                 icon: LucideIcons.smartphone,
                 title: 'Free credit caps',
                 subtitle: 'Domain ${s.customDomainFreeCap} · Device ${s.deviceFreeCap} · IP 24h ${s.ip24hFreeCap} · Subnet ${s.subnet24hFreeCap}',
+                onTap: () => _editSettings(s),
+              ),
+              GroupedTile(
+                key: const Key('adminAbuseAutoHoldTile'),
+                icon: LucideIcons.shieldCheck,
+                title: 'Auto-hold clusters',
+                subtitle: '${s.clusterAutoHoldMode.value} · ${s.clusterAutoHoldMinAccounts}+ accounts on same device (#1 spared)',
                 onTap: () => _editSettings(s),
               ),
             ],

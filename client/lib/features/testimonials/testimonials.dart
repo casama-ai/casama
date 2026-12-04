@@ -16,7 +16,8 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
-import '../../ui/form_sheet.dart';
+import '../../ui/ask_sheet.dart';
+import '../../ui/mascot.dart';
 
 /// Testimonials (D-545, docs/TESTIMONIALS-PLAN.md): short quotes from real people, chosen by the
 /// server's owner. The app reads the same public list as casama.ai and shows one quote at a time on
@@ -321,7 +322,7 @@ final testimonialAskProvider = Provider<TestimonialAskPrompt>(
 Future<void> showTestimonialAskSheet(BuildContext context, {String? name}) =>
     showAdaptiveSheet<void>(
       context: context,
-      dialogMaxWidth: 460,
+      dialogMaxWidth: 440,
       builder: (_) => TestimonialAskSheet(name: name),
     );
 
@@ -382,37 +383,50 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final name = widget.name;
-    return FormSheet(
-      icon: LucideIcons.messageCircleHeart,
+    return AskSheet(
+      key: const Key('testimonialAskSheet'),
+      colors: const [Color(0xFFFF6FAE), Color(0xFFFFB443)],
+      hero: const MascotHero([Mascot.giggly, Mascot.lovey, Mascot.shy], size: 98),
       title: l10n.testimonialAskTitle,
-      subtitle: l10n.testimonialAskSubtitle,
-      submitLabel: l10n.testimonialAskSend,
-      submitKey: const Key('testimonialAskSend'),
-      cancelLabel: l10n.testimonialAskNotNow,
+      body: l10n.testimonialAskSubtitle,
+      primaryLabel: l10n.testimonialAskSend,
+      primaryIcon: LucideIcons.send,
+      primaryKey: const Key('testimonialAskSend'),
+      secondaryLabel: l10n.testimonialAskNotNow,
       busy: _busy,
-      onSubmit: _text.text.trim().length < 3 ? null : _send,
+      onPrimary: _text.text.trim().length < 3 ? null : _send,
       children: [
         TextField(
           key: const Key('testimonialAskText'),
           controller: _text,
           autofocus: true,
-          minLines: 2,
+          minLines: 3,
           maxLines: 5,
           maxLength: 280,
           keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.newline,
-          decoration: InputDecoration(hintText: l10n.testimonialAskHint),
+          style: context.textTheme.bodyLarge?.copyWith(height: 1.4),
+          decoration: InputDecoration(
+            hintText: l10n.testimonialAskHint,
+            prefixIcon: const Padding(
+              padding: EdgeInsets.only(left: 12, right: 6, bottom: 40),
+              child: Icon(LucideIcons.quote, size: 18),
+            ),
+            prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+          ),
         ),
         CheckboxListTile(
           key: const Key('testimonialAskConsent'),
           value: _consent,
+          dense: true,
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
+          visualDensity: VisualDensity.compact,
           onChanged: (v) => setState(() => _consent = v ?? false),
           title: Text(
             name == null ? l10n.testimonialAskConsentAnonymous : l10n.testimonialAskConsent(name),
-            style: context.textTheme.bodyMedium,
+            style: context.textTheme.bodyMedium?.copyWith(color: context.colorScheme.onSurfaceVariant),
           ),
         ),
       ],

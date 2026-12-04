@@ -534,6 +534,8 @@ export const AntiAbuseSettings = z
     ip_24h_free_cap: z.number().int().min(1).max(100),
     subnet_24h_free_cap: z.number().int().min(1).max(200),
     referral_guard_mode: AbuseRuleMode,
+    cluster_auto_hold_mode: AbuseRuleMode,
+    cluster_auto_hold_min_accounts: z.number().int().min(2).max(20),
   })
   .openapi("AntiAbuseSettings");
 

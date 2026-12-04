@@ -47,6 +47,14 @@ abstract class _$UpdateAdminAbuseSettingsRequestCWProxy {
     UpdateAdminAbuseSettingsRequestReferralGuardModeEnum? referralGuardMode,
   );
 
+  UpdateAdminAbuseSettingsRequest clusterAutoHoldMode(
+    UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum? clusterAutoHoldMode,
+  );
+
+  UpdateAdminAbuseSettingsRequest clusterAutoHoldMinAccounts(
+    int? clusterAutoHoldMinAccounts,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateAdminAbuseSettingsRequest(...).copyWith.fieldName(value)`.
@@ -68,6 +76,8 @@ abstract class _$UpdateAdminAbuseSettingsRequestCWProxy {
     int? ip24hFreeCap,
     int? subnet24hFreeCap,
     UpdateAdminAbuseSettingsRequestReferralGuardModeEnum? referralGuardMode,
+    UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum? clusterAutoHoldMode,
+    int? clusterAutoHoldMinAccounts,
   });
 }
 
@@ -136,6 +146,16 @@ class _$UpdateAdminAbuseSettingsRequestCWProxyImpl
     UpdateAdminAbuseSettingsRequestReferralGuardModeEnum? referralGuardMode,
   ) => call(referralGuardMode: referralGuardMode);
 
+  @override
+  UpdateAdminAbuseSettingsRequest clusterAutoHoldMode(
+    UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum? clusterAutoHoldMode,
+  ) => call(clusterAutoHoldMode: clusterAutoHoldMode);
+
+  @override
+  UpdateAdminAbuseSettingsRequest clusterAutoHoldMinAccounts(
+    int? clusterAutoHoldMinAccounts,
+  ) => call(clusterAutoHoldMinAccounts: clusterAutoHoldMinAccounts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateAdminAbuseSettingsRequest(...).copyWith.fieldName(value)`.
@@ -158,6 +178,8 @@ class _$UpdateAdminAbuseSettingsRequestCWProxyImpl
     Object? ip24hFreeCap = const $CopyWithPlaceholder(),
     Object? subnet24hFreeCap = const $CopyWithPlaceholder(),
     Object? referralGuardMode = const $CopyWithPlaceholder(),
+    Object? clusterAutoHoldMode = const $CopyWithPlaceholder(),
+    Object? clusterAutoHoldMinAccounts = const $CopyWithPlaceholder(),
   }) {
     return UpdateAdminAbuseSettingsRequest(
       disposableSignup: disposableSignup == const $CopyWithPlaceholder()
@@ -215,6 +237,16 @@ class _$UpdateAdminAbuseSettingsRequestCWProxyImpl
           // ignore: cast_nullable_to_non_nullable
           : referralGuardMode
                 as UpdateAdminAbuseSettingsRequestReferralGuardModeEnum?,
+      clusterAutoHoldMode: clusterAutoHoldMode == const $CopyWithPlaceholder()
+          ? _value.clusterAutoHoldMode
+          // ignore: cast_nullable_to_non_nullable
+          : clusterAutoHoldMode
+                as UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum?,
+      clusterAutoHoldMinAccounts:
+          clusterAutoHoldMinAccounts == const $CopyWithPlaceholder()
+          ? _value.clusterAutoHoldMinAccounts
+          // ignore: cast_nullable_to_non_nullable
+          : clusterAutoHoldMinAccounts as int?,
     );
   }
 }
@@ -311,6 +343,17 @@ UpdateAdminAbuseSettingsRequest _$UpdateAdminAbuseSettingsRequestFromJson(
           v,
         ),
       ),
+      clusterAutoHoldMode: $checkedConvert(
+        'cluster_auto_hold_mode',
+        (v) => $enumDecodeNullable(
+          _$UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnumEnumMap,
+          v,
+        ),
+      ),
+      clusterAutoHoldMinAccounts: $checkedConvert(
+        'cluster_auto_hold_min_accounts',
+        (v) => (v as num?)?.toInt(),
+      ),
     );
     return val;
   },
@@ -327,6 +370,8 @@ UpdateAdminAbuseSettingsRequest _$UpdateAdminAbuseSettingsRequestFromJson(
     'ip24hFreeCap': 'ip_24h_free_cap',
     'subnet24hFreeCap': 'subnet_24h_free_cap',
     'referralGuardMode': 'referral_guard_mode',
+    'clusterAutoHoldMode': 'cluster_auto_hold_mode',
+    'clusterAutoHoldMinAccounts': 'cluster_auto_hold_min_accounts',
   },
 );
 
@@ -361,6 +406,10 @@ Map<String, dynamic> _$UpdateAdminAbuseSettingsRequestToJson(
   'referral_guard_mode':
       ?_$UpdateAdminAbuseSettingsRequestReferralGuardModeEnumEnumMap[instance
           .referralGuardMode],
+  'cluster_auto_hold_mode':
+      ?_$UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnumEnumMap[instance
+          .clusterAutoHoldMode],
+  'cluster_auto_hold_min_accounts': ?instance.clusterAutoHoldMinAccounts,
 };
 
 const _$UpdateAdminAbuseSettingsRequestDisposableSignupEnumEnumMap = {
@@ -408,4 +457,10 @@ const _$UpdateAdminAbuseSettingsRequestReferralGuardModeEnumEnumMap = {
   UpdateAdminAbuseSettingsRequestReferralGuardModeEnum.off: 'off',
   UpdateAdminAbuseSettingsRequestReferralGuardModeEnum.shadow: 'shadow',
   UpdateAdminAbuseSettingsRequestReferralGuardModeEnum.enforce: 'enforce',
+};
+
+const _$UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnumEnumMap = {
+  UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.off: 'off',
+  UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.shadow: 'shadow',
+  UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum.enforce: 'enforce',
 };

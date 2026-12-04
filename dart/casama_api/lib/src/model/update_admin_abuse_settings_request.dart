@@ -43,6 +43,10 @@ class UpdateAdminAbuseSettingsRequest {
      this.subnet24hFreeCap,
 
      this.referralGuardMode,
+
+     this.clusterAutoHoldMode,
+
+     this.clusterAutoHoldMinAccounts,
   });
 
   @JsonKey(
@@ -197,6 +201,32 @@ class UpdateAdminAbuseSettingsRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'cluster_auto_hold_mode',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum? clusterAutoHoldMode;
+
+
+
+          // minimum: 2
+          // maximum: 20
+  @JsonKey(
+    
+    name: r'cluster_auto_hold_min_accounts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? clusterAutoHoldMinAccounts;
+
+
+
 
 
     @override
@@ -212,7 +242,9 @@ class UpdateAdminAbuseSettingsRequest {
       other.ipVelocityMode == ipVelocityMode &&
       other.ip24hFreeCap == ip24hFreeCap &&
       other.subnet24hFreeCap == subnet24hFreeCap &&
-      other.referralGuardMode == referralGuardMode;
+      other.referralGuardMode == referralGuardMode &&
+      other.clusterAutoHoldMode == clusterAutoHoldMode &&
+      other.clusterAutoHoldMinAccounts == clusterAutoHoldMinAccounts;
 
     @override
     int get hashCode =>
@@ -227,7 +259,9 @@ class UpdateAdminAbuseSettingsRequest {
         ipVelocityMode.hashCode +
         ip24hFreeCap.hashCode +
         subnet24hFreeCap.hashCode +
-        referralGuardMode.hashCode;
+        referralGuardMode.hashCode +
+        clusterAutoHoldMode.hashCode +
+        clusterAutoHoldMinAccounts.hashCode;
 
   factory UpdateAdminAbuseSettingsRequest.fromJson(Map<String, dynamic> json) => _$UpdateAdminAbuseSettingsRequestFromJson(json);
 
@@ -374,6 +408,24 @@ shadow(r'shadow'),
 enforce(r'enforce');
 
 const UpdateAdminAbuseSettingsRequestReferralGuardModeEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
+
+
+enum UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum {
+@JsonValue(r'off')
+off(r'off'),
+@JsonValue(r'shadow')
+shadow(r'shadow'),
+@JsonValue(r'enforce')
+enforce(r'enforce');
+
+const UpdateAdminAbuseSettingsRequestClusterAutoHoldModeEnum(this.value);
 
 final String value;
 

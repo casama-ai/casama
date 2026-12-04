@@ -15,9 +15,6 @@ import 'package:casama/l10n/delegates.dart';
 /// Casama's open-source community in the app (D-577, docs/GITHUB-STARS-PLAN.md §5.3): the Cloud
 /// ask's timing, its once-ever rule, and its seven days from the other asks, both ways.
 
-const _sentence =
-    "Casama is open source. If it's useful to you, a star on GitHub helps other people find it.";
-
 List<String> _days(int n) => [
   for (var i = 0; i < n; i++)
     DateTime(
@@ -295,35 +292,61 @@ void main() {
       expect(s.shown, isEmpty);
     });
 
-    testWidgets('the sheet: the sentence, Star on GitHub and Not now', (
+    testWidgets(
+      'the sheet: the headline, the repo, Star on GitHub and Not now',
+      (tester) async {
+        GitHubStarCount.debugStars = Future.value(null);
+        addTearDown(() => GitHubStarCount.debugStars = null);
+        bool? result = true;
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: testLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => result = await showStarAskSheet(context),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        expect(find.text('CASAMA ON GITHUB'), findsOneWidget);
+        expect(find.text('Casama is open source'), findsOneWidget);
+        expect(
+          find.textContaining('a star there helps other people find it'),
+          findsOneWidget,
+        );
+        expect(find.text('casama-ai/casama'), findsOneWidget);
+        // No count below 100 stars, or while it loads, or on an error.
+        expect(find.byKey(const Key('githubStarCount')), findsNothing);
+        await tester.tap(find.text('Not now'));
+        await tester.pumpAndSettle();
+        expect(result, isFalse);
+
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('starAskStar')));
+        await tester.pumpAndSettle();
+        expect(result, isTrue);
+      },
+    );
+
+    testWidgets('the star count shows from 100 stars on, shortened', (
       tester,
     ) async {
-      bool? result = true;
+      GitHubStarCount.debugStars = Future.value(1234);
+      addTearDown(() => GitHubStarCount.debugStars = null);
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: testLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => result = await showStarAskSheet(context),
-              child: const Text('open'),
-            ),
-          ),
+          home: const Scaffold(body: Center(child: GitHubStarCount())),
         ),
       );
-      await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
-      expect(find.text('Casama on GitHub'), findsOneWidget);
-      expect(find.text(_sentence), findsOneWidget);
-      await tester.tap(find.text('Not now'));
-      await tester.pumpAndSettle();
-      expect(result, isFalse);
-
-      await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('starAskStar')));
-      await tester.pumpAndSettle();
-      expect(result, isTrue);
+      expect(find.text('1.23K'), findsOneWidget);
     });
   });
 }

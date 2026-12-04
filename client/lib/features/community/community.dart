@@ -1,7 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,8 +22,10 @@ import '../../core/router.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../ui/adaptive_modal.dart';
+import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
-import '../../ui/form_sheet.dart';
+import '../../ui/ask_sheet.dart';
+import '../../ui/mascot.dart';
 
 /// Casama's open-source community in the app (D-577, docs/GITHUB-STARS-PLAN.md §5.3):
 /// - Settings → Help & support → **Community**: Star on GitHub, Discord, Ideas board, Status. Always
@@ -35,6 +41,12 @@ const kGitHubUrl = 'https://casama.ai/github';
 const kDiscordUrl = 'https://discord.gg/e86XbXFHwz';
 const kIdeasUrl = 'https://ideas.casama.ai';
 const kStatusUrl = 'https://status.casama.ai';
+
+/// The public repo's name as GitHub shows it, for the repo card.
+const kGitHubRepoName = 'casama-ai/casama';
+
+/// The repo's star count, cached by casama.ai's Worker (`{"stars": n}`, null below 100).
+const kGitHubStarsUrl = 'https://casama.ai/github/stars';
 
 /// Where a Star on GitHub tap came from, sent with `github_star_tap`.
 enum StarPlace { settings, ask }
@@ -102,7 +114,11 @@ class CommunityGroup extends ConsumerWidget {
               icon: LucideIcons.star,
               title: l10n.communityStarOnGitHub,
               subtitle: l10n.communitySentence,
-              trailing: external,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpace.xs,
+                children: [const GitHubStarCount(), external],
+              ),
               onTap: () => openGitHubStar(open, StarPlace.settings),
             ),
             GroupedTile(
@@ -294,9 +310,16 @@ final starAskProvider = Provider<StarAskPrompt>((ref) => StarAskPrompt(ref));
 /// The ask itself: true when Star on GitHub was tapped; false or null for Not now or closing it.
 Future<bool?> showStarAskSheet(BuildContext context) => showAdaptiveSheet<bool>(
   context: context,
-  dialogMaxWidth: 460,
+  dialogMaxWidth: 440,
   builder: (_) => const StarAskSheet(),
 );
+
+/// GitHub's own ink for its button: near-black on light, near-white on dark.
+const _githubInk = Color(0xFF1F2328);
+const _githubInkDark = Color(0xFFF0F6FC);
+
+/// The star's gold, from the Starry bot.
+const _starGold = [Color(0xFFFFC94D), Color(0xFFFF9F43)];
 
 class StarAskSheet extends StatelessWidget {
   const StarAskSheet({super.key});
@@ -304,16 +327,136 @@ class StarAskSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FormSheet(
-      icon: LucideIcons.star,
-      title: l10n.starAskTitle,
-      subtitle: l10n.communitySentence,
-      submitLabel: l10n.communityStarOnGitHub,
-      submitKey: const Key('starAskStar'),
-      cancelLabel: l10n.starAskNotNow,
-      onSubmit: () => Navigator.of(context).pop(true),
-      onCancel: () => Navigator.of(context).pop(false),
-      children: const [],
+    return AskSheet(
+      key: const Key('starAskSheet'),
+      colors: const [Color(0xFFFFB443), Color(0xFFFF8FB8)],
+      hero: const _StarHero(),
+      eyebrow: l10n.starAskTitle,
+      title: l10n.starAskHeadline,
+      body: l10n.starAskBody,
+      detail: const _RepoCard(),
+      primaryLabel: l10n.communityStarOnGitHub,
+      primaryIcon: LucideIcons.star,
+      primaryKey: const Key('starAskStar'),
+      primaryColor: context.isDark ? _githubInkDark : _githubInk,
+      onPrimary: () => Navigator.of(context).pop(true),
+      secondaryLabel: l10n.starAskNotNow,
+      onSecondary: () => Navigator.of(context).pop(false),
+      footnote: l10n.starAskFootnote,
+    );
+  }
+}
+
+/// Three cloud bots in front of a big gold star, Starry in the middle.
+class _StarHero extends StatelessWidget {
+  const _StarHero();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(
+    width: 250,
+    height: 150,
+    child: Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        Align(alignment: Alignment.topCenter, child: AskStarBurst(size: 118, colors: _starGold)),
+        MascotHero([Mascot.winky, Mascot.starry, Mascot.lovey], size: 98),
+      ],
+    ),
+  );
+}
+
+/// The repo: GitHub's mark, its name, what's in it, and its stars once there are 100.
+class _RepoCard extends StatelessWidget {
+  const _RepoCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return AskDetailCard(
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(color: scheme.surface, borderRadius: BorderRadius.circular(11), border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.7))),
+        alignment: Alignment.center,
+        child: SvgPicture.asset(
+          'assets/apps/github.svg',
+          width: 22,
+          height: 22,
+          colorFilter: ColorFilter.mode(scheme.onSurface, BlendMode.srcIn),
+          excludeFromSemantics: true,
+        ),
+      ),
+      title: kGitHubRepoName,
+      subtitle: context.l10n.starAskRepoLine,
+      trailing: const GitHubStarCount(),
+    );
+  }
+}
+
+/// The repo's star count as a small pill ("★ 1.2k"), once casama.ai says there are 100 or more
+/// (D-577 #3, the same endpoint and rule as the site's GitHub button). Nothing while it loads, below
+/// 100, or on any error.
+class GitHubStarCount extends StatefulWidget {
+  const GitHubStarCount({super.key});
+
+  /// One fetch per app run, shared by every count on screen.
+  static Future<int?>? _stars;
+
+  /// Replaces the fetch in tests.
+  @visibleForTesting
+  static set debugStars(Future<int?>? value) => _stars = value;
+
+  static Future<int?> _fetch() async {
+    try {
+      final res = await http.get(remoteUri('github_stars', kGitHubStarsUrl));
+      if (res.statusCode != 200) return null;
+      final n = (jsonDecode(res.body) as Map)['stars'];
+      return n is int && n >= 100 ? n : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  State<GitHubStarCount> createState() => _GitHubStarCountState();
+}
+
+class _GitHubStarCountState extends State<GitHubStarCount> {
+  final _stars = GitHubStarCount._stars ??= GitHubStarCount._fetch();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return FutureBuilder<int?>(
+      future: _stars,
+      builder: (context, snap) {
+        final n = snap.data;
+        return AnimatedSwitcher(
+          duration: AppMotion.of(context, AppMotion.duration),
+          child: n == null
+              ? const SizedBox.shrink()
+              : Container(
+                  key: const Key('githubStarCount'),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: _starGold.last.withValues(alpha: context.isDark ? 0.18 : 0.12),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    border: Border.all(color: _starGold.last.withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(LucideIcons.star, size: 14, color: Color(0xFFE08A1E)),
+                      const SizedBox(width: 4),
+                      Text(
+                        NumberFormat.compact(locale: Localizations.localeOf(context).toLanguageTag()).format(n),
+                        style: context.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface, fontFeatures: AppText.tabular),
+                      ),
+                    ],
+                  ),
+                ),
+        );
+      },
     );
   }
 }

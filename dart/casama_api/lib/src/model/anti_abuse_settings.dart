@@ -43,6 +43,10 @@ class AntiAbuseSettings {
     required  this.subnet24hFreeCap,
 
     required  this.referralGuardMode,
+
+    required  this.clusterAutoHoldMode,
+
+    required  this.clusterAutoHoldMinAccounts,
   });
 
   @JsonKey(
@@ -197,6 +201,32 @@ class AntiAbuseSettings {
 
 
 
+  @JsonKey(
+    
+    name: r'cluster_auto_hold_mode',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode;
+
+
+
+          // minimum: 2
+          // maximum: 20
+  @JsonKey(
+    
+    name: r'cluster_auto_hold_min_accounts',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final int clusterAutoHoldMinAccounts;
+
+
+
 
 
     @override
@@ -212,7 +242,9 @@ class AntiAbuseSettings {
       other.ipVelocityMode == ipVelocityMode &&
       other.ip24hFreeCap == ip24hFreeCap &&
       other.subnet24hFreeCap == subnet24hFreeCap &&
-      other.referralGuardMode == referralGuardMode;
+      other.referralGuardMode == referralGuardMode &&
+      other.clusterAutoHoldMode == clusterAutoHoldMode &&
+      other.clusterAutoHoldMinAccounts == clusterAutoHoldMinAccounts;
 
     @override
     int get hashCode =>
@@ -227,7 +259,9 @@ class AntiAbuseSettings {
         ipVelocityMode.hashCode +
         ip24hFreeCap.hashCode +
         subnet24hFreeCap.hashCode +
-        referralGuardMode.hashCode;
+        referralGuardMode.hashCode +
+        clusterAutoHoldMode.hashCode +
+        clusterAutoHoldMinAccounts.hashCode;
 
   factory AntiAbuseSettings.fromJson(Map<String, dynamic> json) => _$AntiAbuseSettingsFromJson(json);
 
@@ -374,6 +408,24 @@ shadow(r'shadow'),
 enforce(r'enforce');
 
 const AntiAbuseSettingsReferralGuardModeEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
+
+
+enum AntiAbuseSettingsClusterAutoHoldModeEnum {
+@JsonValue(r'off')
+off(r'off'),
+@JsonValue(r'shadow')
+shadow(r'shadow'),
+@JsonValue(r'enforce')
+enforce(r'enforce');
+
+const AntiAbuseSettingsClusterAutoHoldModeEnum(this.value);
 
 final String value;
 

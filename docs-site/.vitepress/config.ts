@@ -123,7 +123,7 @@ const searchTitles: Record<string, string> = {
   "guide/skills.md": "Skills: a repeatable way of working for a bot",
   "guide/routines.md": "Routines: scheduled and triggered bot work",
   "guide/computers.md": "Computers: a Linux machine for every Casama bot",
-  "guide/file-tools.md": "File tools: PDFs, images, video, spreadsheets and SQL without a computer",
+  "guide/file-tools.md": "File tools: PDFs, images, video and SQL, no computer",
   "guide/in-app-browser.md": "In-app browser: bots browse on your device",
   "guide/limits.md": "Limits: every default cap, timeout and budget",
   "guide/pages.md": "Pages: reports and dashboards a bot publishes",

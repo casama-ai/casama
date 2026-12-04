@@ -325,11 +325,21 @@ void main() {
         expect(find.text('Who Else Would Use This?'), findsOneWidget);
         expect(
           find.text(
-            'You have 2 invites to Casama. Each one lets a friend in right away. '
-            'You each get \$2 of free usage after their first chat.',
+            'You have 2 invites to Casama. Each one lets a friend in right away.',
           ),
           findsOneWidget,
         );
+        // The credit sits on its own card under the sentence, the count on the picture.
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('inviteAskReward')),
+            matching: find.text(
+              'You each get \$2 of free usage after their first chat.',
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('×2'), findsOneWidget);
         await tester.tap(find.text('Not Now'));
         await tester.pumpAndSettle();
         expect(result, isFalse);

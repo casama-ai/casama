@@ -25992,7 +25992,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Mở trong Quản trị';
 
   @override
-  String get liveJourneyFullProfile => 'Full profile & usage';
+  String get liveJourneyFullProfile => 'Hồ sơ đầy đủ & mức sử dụng';
 
   @override
   String get liveJourneyGone =>
@@ -27389,6 +27389,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get starAskNotNow => 'Để sau';
+
+  @override
+  String get starAskHeadline => 'Casama là mã nguồn mở';
+
+  @override
+  String get starAskBody =>
+      'Từng dòng mã của các ứng dụng đều có trên GitHub cho bất kỳ ai đọc. Nếu thấy Casama hữu ích, một ngôi sao ở đó sẽ giúp nhiều người hơn biết tới.';
+
+  @override
+  String get starAskRepoLine => 'Các ứng dụng, SDK, CLI và máy chủ MCP';
+
+  @override
+  String get starAskFootnote =>
+      'Mở GitHub. Cần có tài khoản GitHub miễn phí để gắn sao.';
 
   @override
   String get cloudSignInTitle => 'Đăng nhập bằng tài khoản Casama';

@@ -45,6 +45,12 @@ abstract class _$AntiAbuseSettingsCWProxy {
     AntiAbuseSettingsReferralGuardModeEnum referralGuardMode,
   );
 
+  AntiAbuseSettings clusterAutoHoldMode(
+    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
+  );
+
+  AntiAbuseSettings clusterAutoHoldMinAccounts(int clusterAutoHoldMinAccounts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AntiAbuseSettings(...).copyWith.fieldName(value)`.
@@ -66,6 +72,8 @@ abstract class _$AntiAbuseSettingsCWProxy {
     int ip24hFreeCap,
     int subnet24hFreeCap,
     AntiAbuseSettingsReferralGuardModeEnum referralGuardMode,
+    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
+    int clusterAutoHoldMinAccounts,
   });
 }
 
@@ -131,6 +139,16 @@ class _$AntiAbuseSettingsCWProxyImpl implements _$AntiAbuseSettingsCWProxy {
     AntiAbuseSettingsReferralGuardModeEnum referralGuardMode,
   ) => call(referralGuardMode: referralGuardMode);
 
+  @override
+  AntiAbuseSettings clusterAutoHoldMode(
+    AntiAbuseSettingsClusterAutoHoldModeEnum clusterAutoHoldMode,
+  ) => call(clusterAutoHoldMode: clusterAutoHoldMode);
+
+  @override
+  AntiAbuseSettings clusterAutoHoldMinAccounts(
+    int clusterAutoHoldMinAccounts,
+  ) => call(clusterAutoHoldMinAccounts: clusterAutoHoldMinAccounts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AntiAbuseSettings(...).copyWith.fieldName(value)`.
@@ -153,6 +171,8 @@ class _$AntiAbuseSettingsCWProxyImpl implements _$AntiAbuseSettingsCWProxy {
     Object? ip24hFreeCap = const $CopyWithPlaceholder(),
     Object? subnet24hFreeCap = const $CopyWithPlaceholder(),
     Object? referralGuardMode = const $CopyWithPlaceholder(),
+    Object? clusterAutoHoldMode = const $CopyWithPlaceholder(),
+    Object? clusterAutoHoldMinAccounts = const $CopyWithPlaceholder(),
   }) {
     return AntiAbuseSettings(
       disposableSignup:
@@ -224,6 +244,18 @@ class _$AntiAbuseSettingsCWProxyImpl implements _$AntiAbuseSettingsCWProxy {
           ? _value.referralGuardMode
           // ignore: cast_nullable_to_non_nullable
           : referralGuardMode as AntiAbuseSettingsReferralGuardModeEnum,
+      clusterAutoHoldMode:
+          clusterAutoHoldMode == const $CopyWithPlaceholder() ||
+              clusterAutoHoldMode == null
+          ? _value.clusterAutoHoldMode
+          // ignore: cast_nullable_to_non_nullable
+          : clusterAutoHoldMode as AntiAbuseSettingsClusterAutoHoldModeEnum,
+      clusterAutoHoldMinAccounts:
+          clusterAutoHoldMinAccounts == const $CopyWithPlaceholder() ||
+              clusterAutoHoldMinAccounts == null
+          ? _value.clusterAutoHoldMinAccounts
+          // ignore: cast_nullable_to_non_nullable
+          : clusterAutoHoldMinAccounts as int,
     );
   }
 }
@@ -260,6 +292,8 @@ AntiAbuseSettings _$AntiAbuseSettingsFromJson(Map<String, dynamic> json) =>
             'ip_24h_free_cap',
             'subnet_24h_free_cap',
             'referral_guard_mode',
+            'cluster_auto_hold_mode',
+            'cluster_auto_hold_min_accounts',
           ],
         );
         final val = AntiAbuseSettings(
@@ -316,6 +350,17 @@ AntiAbuseSettings _$AntiAbuseSettingsFromJson(Map<String, dynamic> json) =>
             (v) =>
                 $enumDecode(_$AntiAbuseSettingsReferralGuardModeEnumEnumMap, v),
           ),
+          clusterAutoHoldMode: $checkedConvert(
+            'cluster_auto_hold_mode',
+            (v) => $enumDecode(
+              _$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap,
+              v,
+            ),
+          ),
+          clusterAutoHoldMinAccounts: $checkedConvert(
+            'cluster_auto_hold_min_accounts',
+            (v) => (v as num).toInt(),
+          ),
         );
         return val;
       },
@@ -332,6 +377,8 @@ AntiAbuseSettings _$AntiAbuseSettingsFromJson(Map<String, dynamic> json) =>
         'ip24hFreeCap': 'ip_24h_free_cap',
         'subnet24hFreeCap': 'subnet_24h_free_cap',
         'referralGuardMode': 'referral_guard_mode',
+        'clusterAutoHoldMode': 'cluster_auto_hold_mode',
+        'clusterAutoHoldMinAccounts': 'cluster_auto_hold_min_accounts',
       },
     );
 
@@ -362,6 +409,10 @@ Map<String, dynamic> _$AntiAbuseSettingsToJson(
   'referral_guard_mode':
       _$AntiAbuseSettingsReferralGuardModeEnumEnumMap[instance
           .referralGuardMode]!,
+  'cluster_auto_hold_mode':
+      _$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap[instance
+          .clusterAutoHoldMode]!,
+  'cluster_auto_hold_min_accounts': instance.clusterAutoHoldMinAccounts,
 };
 
 const _$AntiAbuseSettingsDisposableSignupEnumEnumMap = {
@@ -409,4 +460,10 @@ const _$AntiAbuseSettingsReferralGuardModeEnumEnumMap = {
   AntiAbuseSettingsReferralGuardModeEnum.off: 'off',
   AntiAbuseSettingsReferralGuardModeEnum.shadow: 'shadow',
   AntiAbuseSettingsReferralGuardModeEnum.enforce: 'enforce',
+};
+
+const _$AntiAbuseSettingsClusterAutoHoldModeEnumEnumMap = {
+  AntiAbuseSettingsClusterAutoHoldModeEnum.off: 'off',
+  AntiAbuseSettingsClusterAutoHoldModeEnum.shadow: 'shadow',
+  AntiAbuseSettingsClusterAutoHoldModeEnum.enforce: 'enforce',
 };

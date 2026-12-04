@@ -15,8 +15,12 @@ import '../../core/review_prompt.dart';
 import '../../core/router.dart';
 import '../../core/share.dart';
 import '../../core/widgets.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
+import '../../ui/ask_sheet.dart';
 import '../../ui/form_sheet.dart';
+import '../../ui/painted_cover.dart';
 import '../../ui/shell_header.dart';
 import '../community/community.dart' show casamaCloudProvider;
 import 'invite_friends.dart' show creditLabel, referralProvider;
@@ -290,7 +294,7 @@ final inviteAskProvider = Provider<InviteAskPrompt>(
 Future<bool?> showInviteAskSheet(BuildContext context, Referral r) =>
     showAdaptiveSheet<bool>(
       context: context,
-      dialogMaxWidth: 460,
+      dialogMaxWidth: 440,
       builder: (_) => InviteAskSheet(referral: r),
     );
 
@@ -309,17 +313,80 @@ class InviteAskSheet extends StatelessWidget {
         : r.rewardUsd > 0
         ? l10n.inviteAskReward(creditLabel(context, r.rewardUsd))
         : null;
-    return FormSheet(
-      icon: LucideIcons.ticket,
+    return AskSheet(
+      key: const Key('inviteAskSheet'),
+      colors: const [Color(0xFF8B5CF6), Color(0xFFFF6FAE)],
+      hero: _InviteHero(left: left),
       title: l10n.inviteAskTitle,
-      subtitle: [l10n.inviteAskBody(left), ?reward].join(' '),
-      submitLabel: l10n.inviteAskSend,
-      submitIcon: LucideIcons.send,
-      submitKey: const Key('inviteAskSend'),
-      cancelLabel: l10n.inviteAskNotNow,
-      onSubmit: () => Navigator.of(context).pop(true),
-      onCancel: () => Navigator.of(context).pop(false),
-      children: const [],
+      body: l10n.inviteAskBody(left),
+      detail: reward == null
+          ? null
+          : AskDetailCard(
+              key: const Key('inviteAskReward'),
+              tint: const Color(0xFF22C55E),
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF22C55E).withValues(alpha: context.isDark ? 0.25 : 0.16),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                alignment: Alignment.center,
+                child: Icon(LucideIcons.gift, size: 20, color: context.isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D)),
+              ),
+              title: reward,
+            ),
+      primaryLabel: l10n.inviteAskSend,
+      primaryIcon: LucideIcons.send,
+      primaryKey: const Key('inviteAskSend'),
+      onPrimary: () => Navigator.of(context).pop(true),
+      secondaryLabel: l10n.inviteAskNotNow,
+      onSecondary: () => Navigator.of(context).pop(false),
+    );
+  }
+}
+
+/// The painted invitation, with how many are left on a ticket stub at its corner.
+class _InviteHero extends StatelessWidget {
+  const _InviteHero({required this.left});
+
+  final int left;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    return SizedBox(
+      width: 168,
+      height: 140,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          const PaintedHero(name: 'invite', size: 120, icon: LucideIcons.ticket, float: true),
+          if (left > 0)
+            Positioned(
+              right: 0,
+              top: 2,
+              child: Container(
+                key: const Key('inviteAskLeft'),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: scheme.surface,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 10, offset: const Offset(0, 3))],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(LucideIcons.ticket, size: 14, color: Color(0xFF8B5CF6)),
+                    const SizedBox(width: 4),
+                    Text('×$left', style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppText.tabular)),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

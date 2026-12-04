@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,7 +25,16 @@ import 'owner_live_models.dart';
 enum LiveGroup {
   all({}),
   waitlist({'waitlist_joined', 'waitlist_admitted', 'signup_refused'}),
-  accounts({'signup', 'first_chat', 'milestone', 'day2_return', 'week1_return', 'account_deleted'}),
+  accounts({
+    'signup',
+    'first_chat',
+    'milestone',
+    'day2_return',
+    'week1_return',
+    'account_deleted',
+    'multi_account_cluster',
+    'abuse_auto_action',
+  }),
   money({'subscription', 'trial_started', 'renewal', 'subscription_ended', 'refund', 'dispute_opened', 'plan_cancel_failed', 'purchase'}),
   app({'app_first_open', 'app_reinstall', 'signin_started', 'device_gone', 'store_review', 'store_crashes'}),
   website({'download_click', 'qr_open', 'start_click', 'invite_open'}),
@@ -99,6 +109,8 @@ String liveKindLabel(BuildContext context, String kind) {
     'referral_rewarded' => l10n.liveKindReferralRewarded,
     'newsletter_confirmed' => l10n.liveKindNewsletterConfirmed,
     'testimonial_submitted' => l10n.liveKindTestimonialSubmitted,
+    'multi_account_cluster' => 'Multi-account cluster',
+    'abuse_auto_action' => 'Auto-held abuse cluster',
     'daily_digest' => l10n.liveDailyDigest,
     _ => kind.replaceAll('_', ' '),
   };
@@ -141,6 +153,8 @@ IconData liveKindIcon(String kind) => switch (kind) {
   'referral_rewarded' => LucideIcons.heartHandshake,
   'newsletter_confirmed' => LucideIcons.mail,
   'testimonial_submitted' => LucideIcons.quote,
+  'multi_account_cluster' => LucideIcons.users,
+  'abuse_auto_action' => LucideIcons.shieldAlert,
   'daily_digest' => LucideIcons.sunrise,
   _ => LucideIcons.activity,
 };
@@ -498,7 +512,14 @@ class _OwnerLiveScreenState extends ConsumerState<OwnerLiveScreen> {
                 steps: r.steps,
                 fresh: _fresh.contains(r.event.id),
                 now: _now,
-                onTap: () => showLiveJourney(context, event: r.event),
+                onTap: () {
+                  if (r.event.kind == 'abuse_auto_action' ||
+                      r.event.kind == 'multi_account_cluster') {
+                    context.push('/settings/admin?tab=abuse');
+                    return;
+                  }
+                  showLiveJourney(context, event: r.event);
+                },
               ),
           ],
         ),

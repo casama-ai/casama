@@ -14732,6 +14732,19 @@
               "shadow",
               "enforce"
             ]
+          },
+          "cluster_auto_hold_mode": {
+            "type": "string",
+            "enum": [
+              "off",
+              "shadow",
+              "enforce"
+            ]
+          },
+          "cluster_auto_hold_min_accounts": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 20
           }
         },
         "required": [
@@ -14746,7 +14759,9 @@
           "ip_velocity_mode",
           "ip_24h_free_cap",
           "subnet_24h_free_cap",
-          "referral_guard_mode"
+          "referral_guard_mode",
+          "cluster_auto_hold_mode",
+          "cluster_auto_hold_min_accounts"
         ]
       },
       "AdminAgentRequest": {
@@ -60337,6 +60352,19 @@
                       "shadow",
                       "enforce"
                     ]
+                  },
+                  "cluster_auto_hold_mode": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "shadow",
+                      "enforce"
+                    ]
+                  },
+                  "cluster_auto_hold_min_accounts": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 20
                   }
                 }
               }

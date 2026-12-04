@@ -26056,7 +26056,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get liveJourneyOpenAdmin => 'Apri in Admin';
 
   @override
-  String get liveJourneyFullProfile => 'Full profile & usage';
+  String get liveJourneyFullProfile => 'Profilo completo e utilizzo';
 
   @override
   String get liveJourneyGone =>
@@ -27452,6 +27452,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get starAskNotNow => 'Non ora';
+
+  @override
+  String get starAskHeadline => 'Casama è open source';
+
+  @override
+  String get starAskBody =>
+      'Ogni riga delle app è su GitHub, leggibile da chiunque. Se Casama ti è utile, una stella lì aiuta altre persone a scoprirlo.';
+
+  @override
+  String get starAskRepoLine => 'Le app, gli SDK, la CLI e il server MCP';
+
+  @override
+  String get starAskFootnote =>
+      'Apre GitHub. Per mettere una stella serve un account GitHub gratuito.';
 
   @override
   String get cloudSignInTitle => 'Accedi con il tuo account Casama';
