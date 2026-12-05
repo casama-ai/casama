@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / 月",
   "limitOfferGet": "{plan}を購入",
   "limitOfferTry": "{plan}を{days}日間無料で試す",
-  "limitOfferSeeAll": "すべてのプランを見る"
+  "limitOfferSeeAll": "すべてのプランを見る",
+  "appBrowserOtherBotUsing": "{bot}がこのブラウザを使用中です",
+  "appBrowserOtherBotNeedsYou": "{bot}がこのブラウザであなたを待っています",
+  "appBrowserOtherBotWantsSite": "{site}を開こうとしています",
+  "appBrowserLastUsedBy": "最後に使ったのは{bot}です",
+  "appBrowserLastUsedByOn": "最後に{site}で{bot}が使いました",
+  "appBrowserOpenBotChat": "{bot}を開く",
+  "appBrowserShowPage": "ページを表示",
+  "screenHeldYouInControl": "あなたが操作中です",
+  "screenHeldHandsBackIn": "{minutes, plural, other{あと{minutes}分で自動的に戻ります}}",
+  "screenHeldHandsBackSoon": "1分以内に自動的に戻ります",
+  "computerInUseOtherChat": "{name}が別のチャットでこのコンピューターを使用中です",
+  "computerErrorSnapshotMissing": "コンピューターは前回のスナップショットを復元できませんでした。再試行すると新しく起動します。",
+  "computerErrorFileMissing": "このコンピューターに必要なファイルが見つかりませんでした。再試行すると新しく起動します。",
+  "updatesManagedByMicrosoftStore": "アップデートは Microsoft Store で管理されています。",
+  "linuxCloseConfirmTitle": "Casamaを閉じますか？",
+  "linuxCloseConfirmBody": "このデスクトップではシステムトレイが利用できないため、このウィンドウを閉じるとCasamaが終了します。サーバー上のボットは動作を続けますが、Casamaを再度開くまでライブ更新や確認プロンプトは表示されません。",
+  "linuxCloseConfirmCancel": "開いたままにする"
 }

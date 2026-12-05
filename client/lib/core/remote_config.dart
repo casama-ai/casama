@@ -353,7 +353,7 @@ class _AnnouncementBanner extends StatelessWidget {
             elevation: 3,
             borderRadius: BorderRadius.circular(AppRadius.card),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpace.md,
                 AppSpace.sm,
                 AppSpace.xs,

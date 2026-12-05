@@ -226,8 +226,8 @@ class _StarterCover extends StatelessWidget {
           child: Ink(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
                 colors: [top, bottom],
               ),
             ),
@@ -297,9 +297,9 @@ class _StarterCover extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 top: AppSpace.xs,
-                right: AppSpace.xs,
+                end: AppSpace.xs,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.82),

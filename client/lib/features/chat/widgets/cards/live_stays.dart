@@ -277,7 +277,7 @@ class _StaysState extends State<_Stays> {
           ),
           const SizedBox(height: 8),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: SegmentedButton<bool>(
               key: const Key('staysView'),
               showSelectedIcon: false,
@@ -318,7 +318,7 @@ class _StaysState extends State<_Stays> {
             ],
             if (list.length > 3)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const Key('staysMore'),
                   onPressed: () => setState(() => _all = !_all),
@@ -434,7 +434,7 @@ class _StayRow extends StatelessWidget {
         key: Key('staysRow-$id'),
         onTap: onOpen,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 4, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -504,7 +504,7 @@ class _StayRow extends StatelessWidget {
                 runSpacing: 6,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsetsDirectional.only(end: 6),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
@@ -552,7 +552,7 @@ class _StayRow extends StatelessWidget {
                   ),
                   if (url != null)
                     Padding(
-                      padding: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsetsDirectional.only(end: 6),
                       child: FilledButton.tonalIcon(
                         key: Key('staysDeal-$id'),
                         onPressed: () => openCardLink(url),

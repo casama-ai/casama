@@ -149,7 +149,7 @@ class _CalculatorState extends State<_Calculator> {
                 ),
               if (kind == 'unit') ...[
                 _UnitPicker(value: _from, onChanged: (v) => setState(() => _from = v)),
-                const Icon(LucideIcons.arrowRight, size: 18),
+                const Icon(LucideIcons.arrowRightDir, size: 18),
                 _UnitPicker(value: _to, family: unitFamily(_from), onChanged: (v) => setState(() => _to = v)),
               ],
               if (kind == 'vat') FilterChip(label: Text(l.cardCalcTaxIncluded), selected: _included, onSelected: (v) => setState(() => _included = v)),
@@ -162,7 +162,7 @@ class _CalculatorState extends State<_Calculator> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(mainLabel, style: context.textTheme.labelLarge?.copyWith(color: Colors.white70)),
-                FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(main, style: context.textTheme.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700, fontFeatures: AppText.tabular))),
+                FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(main, style: context.textTheme.displaySmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700, fontFeatures: AppText.tabular))),
                 for (final (k, v) in rows)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -170,7 +170,7 @@ class _CalculatorState extends State<_Calculator> {
                       children: [
                         Expanded(child: Text(k, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.textTheme.labelMedium?.copyWith(color: Colors.white70))),
                         const SizedBox(width: 8),
-                        Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(v, style: context.textTheme.labelLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w700, fontFeatures: AppText.tabular)))),
+                        Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: Text(v, style: context.textTheme.labelLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w700, fontFeatures: AppText.tabular)))),
                       ],
                     ),
                   ),

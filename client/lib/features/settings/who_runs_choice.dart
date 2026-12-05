@@ -201,7 +201,7 @@ class _ChoiceCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: art,
                         ),
                       ),
@@ -279,11 +279,11 @@ class _LogoStack extends StatelessWidget {
         height: 44,
         width: size + step * (shown.length - 1) + 4,
         child: Stack(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           children: [
             for (var i = 0; i < shown.length; i++)
-              Positioned(
-                left: step * i,
+              PositionedDirectional(
+                start: step * i,
                 child: DecoratedBox(
                   // A ring in the card's color separates the overlapping tiles.
                   decoration: BoxDecoration(

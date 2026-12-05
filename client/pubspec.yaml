@@ -196,7 +196,7 @@ dependency_overrides:
 # not the Microsoft Store.
 msix_config:
   # gen-native-strings: languages
-  languages: en-us, de, es, fr, id, it, ja, ko, pt-br, tr, vi, zh-hans, zh-hant
+  languages: en-us, ar, de, es, fr, id, it, ja, ko, pt-br, tr, vi, zh-hans, zh-hant
   display_name: Casama
   publisher_display_name: Casama
   identity_name: ai.casama.app

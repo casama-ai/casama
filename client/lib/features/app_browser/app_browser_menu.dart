@@ -137,7 +137,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                           unawaited(browser.back());
                         }
                       : null,
-                  icon: const Icon(LucideIcons.arrowLeft, size: 18),
+                  icon: const Icon(LucideIcons.arrowLeftDir, size: 18),
                 ),
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuForward'),
@@ -148,7 +148,7 @@ class _AppBrowserQuickMenuSheet extends ConsumerWidget {
                           unawaited(browser.forward());
                         }
                       : null,
-                  icon: const Icon(LucideIcons.arrowRight, size: 18),
+                  icon: const Icon(LucideIcons.arrowRightDir, size: 18),
                 ),
                 IconButton.filledTonal(
                   key: const Key('appBrowserMenuReload'),

@@ -472,4 +472,123 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  // Build 134 (Windows U6, Mac U2, Linux U7): another chat's Browser tab showed Shop's page and
+  // "Your turn" as if it were this chat's. It now names the bot and its chat, and once that run is
+  // over it doesn't show its page unless asked.
+  testWidgets(
+    'a run from another chat is named in the panel, and its finished page stays hidden until asked',
+    (tester) async {
+      await setSize(tester, const Size(1400, 900));
+      await tester.pumpWidget(
+        harness(
+          backend,
+          const Scaffold(
+            body: SizedBox(
+              width: 440,
+              child: AppBrowserPanel(botId: 'bot2', conversationId: 'conv2'),
+            ),
+          ),
+          overrides: appBrowserOverrides(
+            channel: channel,
+            focus: () => 'conv1',
+            tokens: MemoryAppBrowserTokenStore(),
+            timings: const AppBrowserTimings(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final browser = ProviderScope.containerOf(
+        tester.element(find.byType(AppBrowserPanel)),
+      ).read(appBrowserProvider.notifier);
+      await tester.runAsync(
+        () => browser.handle(
+          browserCall(
+            'open',
+            args: {'url': 'https://shop.example/'},
+            bot: 'Shop',
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserOtherBotBanner')), findsOneWidget);
+      expect(find.text('Shop is using this browser'), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserOpenOwnerChat')), findsOneWidget);
+
+      browser.runOver('conv1');
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserOtherBotBanner')), findsNothing);
+      expect(find.byKey(const Key('appBrowserPanelEmpty')), findsOneWidget);
+      expect(find.text('Last used by Shop on shop.example'), findsOneWidget);
+      expect(find.byKey(const Key('fakeWebArea')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('appBrowserShowOtherPage')));
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserPanelEmpty')), findsNothing);
+      expect(find.byKey(const Key('fakeWebArea')), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'the stage follows a run into Browser once, not on every page it opens (Windows U6)',
+    (tester) async {
+      await setSize(tester, const Size(1400, 900));
+      await backend.pairAppBrowser(orgId, name: 'Mac', clientId: 'dev-mac', system: 'macos');
+      await tester.pumpWidget(
+        harness(
+          backend,
+          const Scaffold(
+            body: Row(
+              children: [
+                Expanded(
+                  child: AppBrowserChatOverlay(
+                    conversationId: 'conv1',
+                    layout: LayoutSize.desktop,
+                    running: true,
+                  ),
+                ),
+                SizedBox(
+                  width: 440,
+                  child: SidePanelTabs(botId: 'bot1', computer: computer),
+                ),
+              ],
+            ),
+          ),
+          overrides: appBrowserOverrides(
+            channel: channel,
+            focus: () => 'conv1',
+            tokens: MemoryAppBrowserTokenStore(),
+            timings: const AppBrowserTimings(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final browser = await openChat(tester);
+      await tester.runAsync(
+        () => browser.handle(
+          browserCall('open', args: {'url': 'https://shop.example/'}),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserPanel')), findsOneWidget);
+
+      // The person moves to Computer; the same run opening another page leaves them there.
+      await tester.tap(find.byKey(const Key('sidePanelComputer')));
+      await tester.pump();
+      await tester.runAsync(
+        () => browser.handle(
+          browserCall('open', args: {'url': 'https://shop.example/cart'}),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.byKey(const Key('computer')), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserPanel')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

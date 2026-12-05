@@ -274,7 +274,7 @@ class _PlaceRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(LucideIcons.chevronRight, size: 16, color: muted),
+            Icon(LucideIcons.chevronRightDir, size: 16, color: muted),
           ],
         ),
       ),

@@ -273,6 +273,7 @@
 		5712BA9A32DDAA5435A1CB26 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = InfoPlist.xcstrings; path = Runner/InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
 		5712717E80147C04FDFC1F6D /* ServicesMenu.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = ServicesMenu.xcstrings; path = Runner/ServicesMenu.xcstrings; sourceTree = SOURCE_ROOT; };
 		A10C573A1C93E628C70AFEC6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "../ios/Siri/en.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
+		A10C57DB2895E3AD2967426A /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = "../ios/Siri/ar.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
 		A10C57948AF94EA771AEE472 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "../ios/Siri/de.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
 		A10C57F57AF3D410C6D99032 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "../ios/Siri/es.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
 		A10C570E6AC40A6431F01EFD /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "../ios/Siri/fr.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
@@ -285,6 +286,7 @@
 		A10C5739775BE59199280A3A /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = "../ios/Siri/vi.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
 		A10C57592A12AA190BA3E0DD /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../ios/Siri/zh-Hans.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
 		A10C571F53E58E1EA672E577 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "../ios/Siri/zh-Hant.lproj/AppShortcuts.strings"; sourceTree = SOURCE_ROOT; };
+		A10C57AB5B62081B1D305E78 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = "ar.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		A10C57959A45D44E6FCF5836 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		A10C57C0BC1E08F9743B2D50 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/MainMenu.strings"; sourceTree = "<group>"; };
 		A10C5767AD8F41A7BB0A18C4 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = "fr.lproj/MainMenu.strings"; sourceTree = "<group>"; };
@@ -784,6 +786,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ar,
 				de,
 				es,
 				fr,
@@ -1154,6 +1157,7 @@
 		33CC10F42044A3C60003C045 /* MainMenu.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
+				A10C57AB5B62081B1D305E78 /* ar */,
 				A10C57959A45D44E6FCF5836 /* de */,
 				A10C57C0BC1E08F9743B2D50 /* es */,
 				A10C5767AD8F41A7BB0A18C4 /* fr */,
@@ -1172,7 +1176,7 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
-		A10C57A173CBA5FE03FE9111 /* AppShortcuts.strings */ = {isa = PBXVariantGroup; children = (A10C573A1C93E628C70AFEC6 /* en */, A10C57948AF94EA771AEE472 /* de */, A10C57F57AF3D410C6D99032 /* es */, A10C570E6AC40A6431F01EFD /* fr */, A10C5766671104816F2E3A86 /* id */, A10C573BFF000497F6AEA68D /* it */, A10C5723D42B68064D9F7CBF /* ja */, A10C57C4C07DB391DE55DACE /* ko */, A10C5797130BF3B9756C65C5 /* pt-BR */, A10C57578EB21D45A654A5B6 /* tr */, A10C5739775BE59199280A3A /* vi */, A10C57592A12AA190BA3E0DD /* zh-Hans */, A10C571F53E58E1EA672E577 /* zh-Hant */); name = AppShortcuts.strings; sourceTree = "<group>"; };
+		A10C57A173CBA5FE03FE9111 /* AppShortcuts.strings */ = {isa = PBXVariantGroup; children = (A10C573A1C93E628C70AFEC6 /* en */, A10C57DB2895E3AD2967426A /* ar */, A10C57948AF94EA771AEE472 /* de */, A10C57F57AF3D410C6D99032 /* es */, A10C570E6AC40A6431F01EFD /* fr */, A10C5766671104816F2E3A86 /* id */, A10C573BFF000497F6AEA68D /* it */, A10C5723D42B68064D9F7CBF /* ja */, A10C57C4C07DB391DE55DACE /* ko */, A10C5797130BF3B9756C65C5 /* pt-BR */, A10C57578EB21D45A654A5B6 /* tr */, A10C5739775BE59199280A3A /* vi */, A10C57592A12AA190BA3E0DD /* zh-Hans */, A10C571F53E58E1EA672E577 /* zh-Hant */); name = AppShortcuts.strings; sourceTree = "<group>"; };
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */

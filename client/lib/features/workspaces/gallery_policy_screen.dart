@@ -234,8 +234,8 @@ class _GalleryPolicyScreenState extends ConsumerState<GalleryPolicyScreen> {
                 : null,
           ),
           Padding(
-            padding: const EdgeInsets.only(
-              left: AppSpace.xxs,
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpace.xxs,
               bottom: AppSpace.xs,
             ),
             child: Text(

@@ -541,7 +541,7 @@ class _IntroVideoTileState extends ConsumerState<IntroVideoTile> {
         key: const Key('introVideo'),
         onTap: _open,
         radius: AppRadius.tile,
-        padding: const EdgeInsets.fromLTRB(AppSpace.md, 10, 4, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, 4, 10),
         child: Row(
           children: [
             Container(

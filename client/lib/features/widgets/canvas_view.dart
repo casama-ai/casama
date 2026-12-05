@@ -194,8 +194,8 @@ class _Background extends ConsumerWidget {
       CanvasBackgroundKindEnum.gradient => DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors: [canvasColor(bg!.from) ?? auto, canvasColor(bg.to) ?? canvasColor(bg.from) ?? auto],
           ),
         ),
@@ -343,7 +343,7 @@ class _EntryBody extends StatelessWidget {
   }
 
   Widget _textBody() => Align(
-    alignment: center ? Alignment.center : Alignment.centerLeft,
+    alignment: center ? Alignment.center : AlignmentDirectional.centerStart,
     child: Text(
       entry.text ?? '',
       maxLines: medium ? 4 : 5,
@@ -376,7 +376,7 @@ class _EntryBody extends StatelessWidget {
     );
     if (of == null || of <= 0) {
       return Align(
-        alignment: center ? Alignment.center : Alignment.centerLeft,
+        alignment: center ? Alignment.center : AlignmentDirectional.centerStart,
         child: FittedBox(fit: BoxFit.scaleDown, child: figure),
       );
     }
@@ -456,7 +456,7 @@ class _EntryBody extends StatelessWidget {
   Widget _pictureBody() {
     final caption = entry.text?.trim() ?? '';
     return Align(
-      alignment: center ? Alignment.bottomCenter : Alignment.bottomLeft,
+      alignment: center ? Alignment.bottomCenter : AlignmentDirectional.bottomStart,
       child: caption.isEmpty
           ? const SizedBox.shrink()
           : Text(

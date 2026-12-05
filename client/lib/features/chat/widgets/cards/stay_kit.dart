@@ -290,7 +290,7 @@ class CardSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -331,7 +331,7 @@ class CardSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: child,
             ),
           ),
@@ -651,7 +651,7 @@ class _CompareCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(0, 8, 10, 8),
+    padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 10, 8),
     child: Text(
       text.isEmpty ? '—' : text,
       maxLines: maxLines,

@@ -23,6 +23,8 @@ import 'live_view_screen.dart';
 
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/analytics.dart';
+import '../../core/background_tickers.dart' show desktopWindowShown;
 import '../../core/providers.dart';
 import '../../core/share.dart';
 import '../../core/user_activity.dart';
@@ -34,6 +36,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/edge_fade.dart';
 import '../../ui/app_card.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../ui/app_menu.dart';
 import '../../ui/bot_cursor.dart';
 import '../../ui/page.dart';
@@ -60,6 +63,18 @@ String computerStateLabel(BuildContext context, ComputerState s) {
 /// app doesn't offer what it can't do: live view, terminal, checkpoints, sleep, or switching
 /// between desktop and headless (D-218).
 bool isPersonalComputer(Computer c) => c.kind == ComputerKindEnum.local;
+
+/// Puts a raw server or file-system error (a missing snapshot's ENOENT path) in plain words for the
+/// Computer header (Mac build 134, Section 5).
+String friendlyComputerError(AppLocalizations l10n, String raw) {
+  final trimmed = raw.trim();
+  final lower = trimmed.toLowerCase();
+  if (lower.contains('enoent') && lower.contains('snapshot')) return l10n.computerErrorSnapshotMissing;
+  if (lower.contains('enoent') || lower.contains('no such file or directory')) {
+    return l10n.computerErrorFileMissing;
+  }
+  return trimmed;
+}
 
 /// The state a person sees. A personal computer is connected or offline, never awake or asleep.
 String computerStatusLabel(BuildContext context, Computer c) {
@@ -463,7 +478,8 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
 
   void _refresh() {
     final life = WidgetsBinding.instance.lifecycleState;
-    if (life == AppLifecycleState.paused ||
+    if (!desktopWindowShown.value ||
+        life == AppLifecycleState.paused ||
         life == AppLifecycleState.hidden ||
         life == AppLifecycleState.detached) {
       return;
@@ -611,8 +627,19 @@ class _ComputerPanelState extends ConsumerState<ComputerPanel> {
               // The month's computer hours are used (D-447): why it won't start, before Start is tapped.
               if (!personal && !running) const ComputerHoursCard(),
               // A team computer shows the same screen in every chat: whose work it is (D-617). The
-              // person's own computer too, when a bot it was lent to drives its screen.
-              if (computer.inUseBy != null) ComputerInUseLine(name: computer.inUseBy!.botName),
+              // person's own computer too, when a bot it was lent to drives its screen. A bot from
+              // another chat is named as such, with a way to its chat (Windows C16/U7, Linux C15).
+              if (computer.inUseBy case final inUse?)
+                ComputerInUseLine(
+                  name: inUse.botName,
+                  sharedOtherBot: widget.botId != null && inUse.botId.isNotEmpty && inUse.botId != widget.botId,
+                  onOpenBot: widget.botId != null && inUse.botId.isNotEmpty && inUse.botId != widget.botId
+                      ? () {
+                          Analytics.log('stage_owner_chat_opened', {'surface': 'computer'});
+                          GoRouter.maybeOf(context)?.go('/bots/${inUse.botId}/chat');
+                        }
+                      : null,
+                ),
               _ComputerTabs(tabIds: tabIds),
               const SizedBox(height: AppSpace.xs),
               Expanded(
@@ -753,7 +780,8 @@ class _ComputerHeader extends StatelessWidget {
     // When it was last used matters more than its specs, so it leads (the specs may truncate).
     final details = [?activity, if (system.isNotEmpty) system].join(' · ');
     // A personal computer that can't be reached is offline, which the screen below explains.
-    final error = failed && !personal ? computer.error : null;
+    final rawError = failed && !personal ? computer.error : null;
+    final error = rawError == null ? null : friendlyComputerError(context.l10n, rawError);
     // With large text on a narrow screen the button goes under the name, so the state line
     // never gets squeezed.
     final stacked =
@@ -1275,20 +1303,31 @@ class _InlineLiveState extends ConsumerState<_InlineLive> {
 
 /// A note above a personal computer's screen: it shows screenshots, not a live view (D-218).
 /// "Shopper is using this computer" above the panel's tabs, while a bot's run drives its screen
-/// (D-617).
+/// (D-617). When another chat's bot is driving a shared computer, notes that clearly and offers
+/// a one-click jump to that bot's chat (Windows C16/U7, Linux C15).
 class ComputerInUseLine extends StatelessWidget {
-  const ComputerInUseLine({super.key, required this.name});
+  const ComputerInUseLine({
+    super.key,
+    required this.name,
+    this.sharedOtherBot = false,
+    this.onOpenBot,
+  });
   final String name;
+  final bool sharedOtherBot;
+  final VoidCallback? onOpenBot;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+    final accent = sharedOtherBot ? colors.waiting : scheme.primary;
+    final label = sharedOtherBot ? context.l10n.computerInUseOtherChat(name) : context.l10n.computerInUseBy(name);
     return Padding(
       key: const Key('computerInUseBy'),
       padding: const EdgeInsets.fromLTRB(AppSpace.md, 0, AppSpace.md, AppSpace.xs),
       child: Row(
         children: [
-          Icon(LucideIcons.mousePointer2, size: 14, color: scheme.primary),
+          Icon(LucideIcons.mousePointer2, size: 14, color: accent),
           const SizedBox(width: 6),
           Expanded(
             child: Shimmer(
@@ -1296,13 +1335,28 @@ class ComputerInUseLine extends StatelessWidget {
               band: 0.35,
               duration: const Duration(milliseconds: 1100),
               child: Text(
-                context.l10n.computerInUseBy(name),
+                label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: sharedOtherBot ? accent : scheme.onSurfaceVariant,
+                  fontWeight: sharedOtherBot ? FontWeight.w600 : null,
+                ),
               ),
             ),
           ),
+          if (onOpenBot != null)
+            TextButton(
+              key: const Key('computerInUseOpenBot'),
+              onPressed: onOpenBot,
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(context.l10n.inAppAlertOpen),
+            ),
         ],
       ),
     );
@@ -1434,7 +1488,7 @@ class _ProfileBar extends StatelessWidget {
     final scheme = context.colorScheme;
     final muted = scheme.onSurfaceVariant;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xxs, AppSpace.sm, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.xxs, AppSpace.sm, 0),
       child: Row(
         children: [
           Icon(icon, size: 16, color: muted),
@@ -1501,7 +1555,8 @@ class _ScreenTabState extends ConsumerState<_ScreenTab> {
   Future<void> _load() async {
     if (_loading) return;
     final life = WidgetsBinding.instance.lifecycleState;
-    if (life == AppLifecycleState.paused ||
+    if (!desktopWindowShown.value ||
+        life == AppLifecycleState.paused ||
         life == AppLifecycleState.hidden ||
         life == AppLifecycleState.detached) {
       return;
@@ -1794,7 +1849,7 @@ class _TerminalStatusBar extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(border: Border(top: BorderSide(color: colors.hairline))),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 8, 6),
         child: Row(
           children: [
             Container(
@@ -2007,7 +2062,7 @@ class _FilesTabState extends ConsumerState<FilesTab> {
                                 ),
                                 for (var i = 0; i < crumbs.length; i++) ...[
                                   Icon(
-                                    LucideIcons.chevronRight,
+                                    LucideIcons.chevronRightDir,
                                     size: 18,
                                     color: scheme.onSurfaceVariant,
                                   ),

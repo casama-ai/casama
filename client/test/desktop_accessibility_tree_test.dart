@@ -30,6 +30,31 @@ void main() {
     expect(enable, greaterThan(setChild));
   });
 
+  test('the Windows runner bridges UiaRootObjectId to UI Automation', () {
+    final runner = _read('windows/runner/flutter_window.cpp');
+    final cmake = _read('windows/runner/CMakeLists.txt');
+
+    expect(runner, contains('UiaRootObjectId'));
+    expect(runner, contains('SetWindowSubclass'));
+    expect(runner, contains('RemoveWindowSubclass'));
+    expect(runner, contains('ObjectFromLresult'));
+    expect(runner, contains('IRawElementProviderSimple'));
+    expect(runner, contains('UiaReturnRawElementProvider'));
+
+    final setChild = runner.indexOf('SetChildContent(flutter_controller_');
+    final install = runner.indexOf('InstallUiaBridge(flutter_controller_');
+    final enable = runner.indexOf(
+      'EnableAccessibilityTree(flutter_controller_',
+    );
+    expect(install, greaterThan(setChild));
+    expect(enable, greaterThan(install));
+    expect(runner, contains('RemoveUiaBridge(flutter_controller_'));
+
+    expect(cmake, contains('comctl32.lib'));
+    expect(cmake, contains('oleacc.lib'));
+    expect(cmake, contains('uiautomationcore.lib'));
+  });
+
   test('the Mac runner turns semantics on after the engine starts', () {
     final window = _read('macos/Runner/MainFlutterWindow.swift');
     expect(window, contains('CasamaFlutterViewController()'));

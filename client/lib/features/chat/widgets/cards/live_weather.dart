@@ -9,6 +9,7 @@ import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../theme/app_tokens.dart';
+import '../../../../ui/motion.dart';
 import 'live_kit.dart';
 
 // Weather and sky cards (docs/RICH-CARDS-PLAN.md §6.1, §7.1–7.5).
@@ -189,7 +190,7 @@ class _WeatherState extends State<_Weather> {
         children: [
           Positioned.fill(child: _SkyLayer(code: code, day: isDay)),
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
@@ -201,7 +202,7 @@ class _WeatherState extends State<_Weather> {
                   subtitle: [_placeLine(place), dateLabel].where((s) => s.isNotEmpty).join(' · '),
                 ),
                 const SizedBox(height: 10),
-                Padding(padding: const EdgeInsets.only(right: 4), child: hero),
+                Padding(padding: const EdgeInsetsDirectional.only(end: 4), child: hero),
                 if (alerts.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   for (final a in alerts.take(2)) _AlertStrip(event: a.s('event') ?? '', severity: a.s('severity')),
@@ -259,26 +260,22 @@ class _ConditionArt extends StatelessWidget {
   }
 }
 
-class _Bob extends StatefulWidget {
+class _Bob extends StatelessWidget {
   const _Bob({required this.child});
   final Widget child;
-  @override
-  State<_Bob> createState() => _BobState();
-}
-
-class _BobState extends State<_Bob> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat(reverse: true);
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _c,
-    builder: (context, child) => Transform.translate(offset: Offset(0, -3 + 6 * Curves.easeInOut.transform(_c.value)), child: child),
-    child: widget.child,
+  Widget build(BuildContext context) => LowRatePhase(
+    period: const Duration(seconds: 8),
+    fps: 12,
+    child: child,
+    builder: (context, t, child) {
+      final half = t < 0.5 ? t * 2 : (1 - t) * 2;
+      return Transform.translate(
+        offset: Offset(0, -3 + 6 * Curves.easeInOut.transform(half)),
+        child: child,
+      );
+    },
   );
 }
 
@@ -437,7 +434,7 @@ class _ForecastRows extends StatelessWidget {
                     style: context.textTheme.labelSmall?.copyWith(color: onDark ? const Color(0xFFBFE0FF) : const Color(0xFF2F7BD3), fontWeight: FontWeight.w700),
                   ),
                 ),
-                SizedBox(width: 34, child: Text(units.degText(d.n('low') ?? 0), textAlign: TextAlign.right, style: context.textTheme.labelLarge?.copyWith(color: sub, fontFeatures: AppText.tabular))),
+                SizedBox(width: 34, child: Text(units.degText(d.n('low') ?? 0), textAlign: TextAlign.end, style: context.textTheme.labelLarge?.copyWith(color: sub, fontFeatures: AppText.tabular))),
                 const SizedBox(width: 8),
                 Expanded(
                   child: RangeBar(
@@ -521,7 +518,7 @@ class _AlertTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.tile), border: Border(left: BorderSide(color: c, width: 4))),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.tile), border: BorderDirectional(start: BorderSide(color: c, width: 4))),
       child: Material(
         color: c.withValues(alpha: 0.08),
         child: Theme(

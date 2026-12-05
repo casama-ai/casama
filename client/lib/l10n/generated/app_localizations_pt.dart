@@ -32231,4 +32231,82 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Ver todos os planos';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot está usando este navegador';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot precisa de você neste navegador';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Quer abrir $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Usado por último por $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Usado por último por $bot em $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Abrir $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Mostrar página';
+
+  @override
+  String get screenHeldYouInControl => 'Você está no controle';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Devolvido sozinho em $minutes minutos',
+      one: 'Devolvido sozinho em 1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Devolvido sozinho em menos de um minuto';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name está usando este computador para outro chat';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'O computador não conseguiu restaurar o último snapshot. Tentar de novo o inicia do zero.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Um arquivo de que este computador precisa não foi encontrado. Tentar de novo o inicia do zero.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'As atualizações são gerenciadas pela Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Fechar o Casama?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Não há bandeja do sistema disponível nesta área de trabalho, portanto fechar esta janela encerrará o Casama. Os bots em execução no seu servidor continuarão trabalhando, mas você não verá atualizações ao vivo nem solicitações até abrir o Casama novamente.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Manter aberto';
 }

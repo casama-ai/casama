@@ -300,7 +300,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
                       ),
                     ),
                     for (var i = 0; i < crumbs.length; i++) ...[
-                      Icon(LucideIcons.chevronRight, size: 14, color: scheme.onSurfaceVariant),
+                      Icon(LucideIcons.chevronRightDir, size: 14, color: scheme.onSurfaceVariant),
                       InkWell(
                         borderRadius: BorderRadius.circular(6),
                         onTap: () => setState(
@@ -377,7 +377,7 @@ class _ArchiveViewState extends ConsumerState<ArchiveView> {
                         leading: Icon(LucideIcons.folder, size: 18, color: scheme.primary),
                         title: Text(item.folderName!, style: context.textTheme.bodyMedium),
                         trailing: Icon(
-                          LucideIcons.chevronRight,
+                          LucideIcons.chevronRightDir,
                           size: 16,
                           color: scheme.onSurfaceVariant,
                         ),

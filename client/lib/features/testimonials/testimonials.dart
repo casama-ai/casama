@@ -390,7 +390,7 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
       title: l10n.testimonialAskTitle,
       body: l10n.testimonialAskSubtitle,
       primaryLabel: l10n.testimonialAskSend,
-      primaryIcon: LucideIcons.send,
+      primaryIcon: LucideIcons.sendDir,
       primaryKey: const Key('testimonialAskSend'),
       secondaryLabel: l10n.testimonialAskNotNow,
       busy: _busy,
@@ -410,7 +410,7 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
           decoration: InputDecoration(
             hintText: l10n.testimonialAskHint,
             prefixIcon: const Padding(
-              padding: EdgeInsets.only(left: 12, right: 6, bottom: 40),
+              padding: EdgeInsetsDirectional.only(start: 12, end: 6, bottom: 40),
               child: Icon(LucideIcons.quote, size: 18),
             ),
             prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),

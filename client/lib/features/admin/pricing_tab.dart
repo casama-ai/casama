@@ -337,7 +337,7 @@ class _PriceRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpace.xxs),
-              Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+              Icon(LucideIcons.chevronRightDir, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
             ],
           ),
         ),

@@ -1219,7 +1219,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
         const SizedBox(height: AppSpace.sm),
         _bigButton(
           key: const Key('adminUnlockPassword'),
-          icon: LucideIcons.arrowRight,
+          icon: LucideIcons.arrowRightDir,
           label: l10n.adminVerifyPassword,
           onPressed: _email == null ? null : _verifyPassword,
         ),
@@ -1244,7 +1244,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
           const SizedBox(height: AppSpace.md),
           _bigButton(
             key: const Key('adminSendCode'),
-            icon: LucideIcons.send,
+            icon: LucideIcons.sendDir,
             label: l10n.adminSendCodeTo(masked),
             onPressed: _email == null ? null : _sendCode,
           ),
@@ -1275,7 +1275,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
         const SizedBox(height: AppSpace.sm),
         _bigButton(
           key: const Key('adminUnlockCode'),
-          icon: LucideIcons.arrowRight,
+          icon: LucideIcons.arrowRightDir,
           label: l10n.adminVerifyCode,
           onPressed: _verifyCode,
         ),
@@ -1402,7 +1402,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
           padding: const EdgeInsets.only(top: AppSpace.md),
           child: Container(
             key: const Key('adminTipCard'),
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpace.sm,
               AppSpace.sm,
               AppSpace.xxs,
@@ -1532,7 +1532,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
         const SizedBox(height: AppSpace.sm),
         _bigButton(
           key: const Key('adminVerifyTwoStep'),
-          icon: LucideIcons.arrowRight,
+          icon: LucideIcons.arrowRightDir,
           label: l10n.twoStepVerify,
           onPressed: _passTwoStep,
         ),
@@ -1547,7 +1547,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
           children: [
             Icon(LucideIcons.circleCheck, size: 14, color: context.appColors.positive),
             Text(first, style: small?.copyWith(color: scheme.onSurfaceVariant)),
-            Icon(LucideIcons.arrowRight, size: 12, color: scheme.onSurfaceVariant),
+            Icon(LucideIcons.arrowRightDir, size: 12, color: scheme.onSurfaceVariant),
             Text(
               l10n.adminStepAuthenticator,
               style: small?.copyWith(fontWeight: FontWeight.w700),

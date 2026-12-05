@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / mes",
   "limitOfferGet": "Obtener {plan}",
   "limitOfferTry": "{days, plural, =1{Prueba {plan} gratis 1 día} other{Prueba {plan} gratis {days} días}}",
-  "limitOfferSeeAll": "Ver todos los planes"
+  "limitOfferSeeAll": "Ver todos los planes",
+  "appBrowserOtherBotUsing": "{bot} está usando este navegador",
+  "appBrowserOtherBotNeedsYou": "{bot} te necesita en este navegador",
+  "appBrowserOtherBotWantsSite": "Quiere abrir {site}",
+  "appBrowserLastUsedBy": "Usado por última vez por {bot}",
+  "appBrowserLastUsedByOn": "Usado por última vez por {bot} en {site}",
+  "appBrowserOpenBotChat": "Abrir {bot}",
+  "appBrowserShowPage": "Mostrar página",
+  "screenHeldYouInControl": "Tienes el control",
+  "screenHeldHandsBackIn": "{minutes, plural, =1{Se devuelve solo en 1 minuto} other{Se devuelve solo en {minutes} minutos}}",
+  "screenHeldHandsBackSoon": "Se devuelve solo en menos de un minuto",
+  "computerInUseOtherChat": "{name} está usando este ordenador para otro chat",
+  "computerErrorSnapshotMissing": "El ordenador no pudo restaurar su última instantánea. Reintentar lo inicia desde cero.",
+  "computerErrorFileMissing": "No se encontró un archivo que este ordenador necesita. Reintentar lo inicia desde cero.",
+  "updatesManagedByMicrosoftStore": "Las actualizaciones se gestionan desde Microsoft Store.",
+  "linuxCloseConfirmTitle": "¿Cerrar Casama?",
+  "linuxCloseConfirmBody": "No hay bandeja del sistema disponible en este escritorio, así que cerrar esta ventana saldrá de Casama. Los bots que se ejecutan en tu servidor seguirán trabajando, pero no verás actualizaciones en vivo ni avisos hasta que vuelvas a abrir Casama.",
+  "linuxCloseConfirmCancel": "Mantener abierta"
 }

@@ -32280,4 +32280,82 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Alle Abos ansehen';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot nutzt diesen Browser';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot braucht dich in diesem Browser';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Möchte $site öffnen';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Zuletzt genutzt von $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Zuletzt genutzt von $bot auf $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '$bot öffnen';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Seite zeigen';
+
+  @override
+  String get screenHeldYouInControl => 'Du hast die Steuerung';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Wird in $minutes Minuten automatisch zurückgegeben',
+      one: 'Wird in 1 Minute automatisch zurückgegeben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Wird in weniger als einer Minute automatisch zurückgegeben';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name nutzt diesen Computer für einen anderen Chat';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'Der Computer konnte seinen letzten Snapshot nicht wiederherstellen. Erneut versuchen startet ihn frisch.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Eine Datei, die dieser Computer braucht, wurde nicht gefunden. Erneut versuchen startet ihn frisch.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Updates werden über den Microsoft Store verwaltet.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Casama schließen?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Auf diesem Desktop ist kein System-Tray verfügbar, daher beendet das Schließen dieses Fensters Casama. Bots auf deinem Server arbeiten weiter, aber du siehst erst wieder Live-Updates oder Rückfragen, wenn du Casama erneut öffnest.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Offen lassen';
 }

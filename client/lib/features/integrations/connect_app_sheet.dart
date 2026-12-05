@@ -619,10 +619,10 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
                 ButtonSegment(
                   value: m,
                   icon: Icon(switch (m) {
-                    CatalogAppAuthEnum.oauth => LucideIcons.logIn,
+                    CatalogAppAuthEnum.oauth => LucideIcons.logInDir,
                     CatalogAppAuthEnum.apiKey => LucideIcons.keyRound,
                     CatalogAppAuthEnum.none => LucideIcons.zap,
-                    CatalogAppAuthEnum.managed => LucideIcons.logIn,
+                    CatalogAppAuthEnum.managed => LucideIcons.logInDir,
                   }, size: 16),
                   label: Text(switch (m) {
                     CatalogAppAuthEnum.oauth => l10n.signInTab,
@@ -869,8 +869,8 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
               clipBehavior: Clip.none,
               children: [
                 AppLogo(appId: app.id, name: app.name, color: app.color, size: 72, glow: true),
-                Positioned(
-                  right: -6,
+                PositionedDirectional(
+                  end: -6,
                   bottom: -6,
                   child: Container(
                     padding: const EdgeInsets.all(4),

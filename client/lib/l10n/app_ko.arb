@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / 월",
   "limitOfferGet": "{plan} 시작하기",
   "limitOfferTry": "{plan} {days}일 무료 체험",
-  "limitOfferSeeAll": "모든 플랜 보기"
+  "limitOfferSeeAll": "모든 플랜 보기",
+  "appBrowserOtherBotUsing": "{bot}이(가) 이 브라우저를 사용 중이에요",
+  "appBrowserOtherBotNeedsYou": "{bot}이(가) 이 브라우저에서 기다리고 있어요",
+  "appBrowserOtherBotWantsSite": "{site} 열기를 원해요",
+  "appBrowserLastUsedBy": "마지막 사용: {bot}",
+  "appBrowserLastUsedByOn": "마지막 사용: {site}의 {bot}",
+  "appBrowserOpenBotChat": "{bot} 열기",
+  "appBrowserShowPage": "페이지 보기",
+  "screenHeldYouInControl": "지금 내가 제어 중이에요",
+  "screenHeldHandsBackIn": "{minutes, plural, other{{minutes}분 후 자동으로 돌려줘요}}",
+  "screenHeldHandsBackSoon": "1분 안에 자동으로 돌려줘요",
+  "computerInUseOtherChat": "{name}이(가) 다른 채팅에서 이 컴퓨터를 사용 중이에요",
+  "computerErrorSnapshotMissing": "컴퓨터가 마지막 스냅샷을 복원하지 못했어요. 다시 시도하면 새로 시작해요.",
+  "computerErrorFileMissing": "이 컴퓨터에 필요한 파일을 찾지 못했어요. 다시 시도하면 새로 시작해요.",
+  "updatesManagedByMicrosoftStore": "업데이트는 Microsoft Store에서 관리됩니다.",
+  "linuxCloseConfirmTitle": "Casama를 닫으시겠습니까?",
+  "linuxCloseConfirmBody": "이 데스크톱에서는 시스템 트레이를 사용할 수 없어 이 창을 닫으면 Casama가 종료됩니다. 서버에서 실행 중인 봇은 계속 작동하지만, Casama를 다시 열 때까지 실시간 업데이트나 요청을 볼 수 없습니다.",
+  "linuxCloseConfirmCancel": "열어 두기"
 }

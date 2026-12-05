@@ -85,7 +85,7 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
           if (custom)
             HeaderTextAction(
               child: Padding(
-                padding: const EdgeInsets.only(right: AppSpace.xxs),
+                padding: const EdgeInsetsDirectional.only(end: AppSpace.xxs),
                 child: TextButton.icon(
                   key: const Key('saveTheme'),
                   onPressed: () => saveCurrentLook(context, ref),
@@ -122,7 +122,7 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
                 SizedBox(
                   width: side,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
                       0,
                       AppSpace.xs,
                       AppSpace.gutter,
@@ -189,10 +189,10 @@ class _CustomizeScreenState extends ConsumerState<CustomizeScreen> {
             height: height,
           ),
         ),
-        // Top left: the chat's bubbles sit at the bottom and to the right, so this corner is free.
-        Positioned(
+        // Top start (left): the chat's bubbles sit at the bottom and at the end, so this corner is free.
+        PositionedDirectional(
           top: AppSpace.xs,
-          left: AppSpace.xs,
+          start: AppSpace.xs,
           child: _PeekButton(
             dark: dark,
             onPressed: () => setState(() => _flipped = !_flipped),

@@ -359,6 +359,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "percent",
     "played"
   ],
+  "linux_window_close": [
+    "outcome",
+    "tray_host"
+  ],
   "intro_video_youtube": [],
   "intro_video_dismissed": [],
   "feature_used": [
@@ -680,6 +684,19 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "other_devices_dismissed": [
     "surface"
+  ],
+  "stage_owner_chat_opened": [
+    "surface"
+  ],
+  "app_browser_ask_put_off": [
+    "kind",
+    "how"
+  ],
+  "screen_hold_auto_released": [
+    "reason"
+  ],
+  "made_here_chat_file_opened": [
+    "kind"
   ]
 };
 

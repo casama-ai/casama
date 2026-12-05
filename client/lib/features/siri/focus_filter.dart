@@ -191,7 +191,7 @@ class FocusFilterChip extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: ActionChip(
           key: const Key('focusFilterChip'),
           avatar: Icon(

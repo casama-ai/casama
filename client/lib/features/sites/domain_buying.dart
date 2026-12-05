@@ -474,7 +474,7 @@ class _DomainContactScreenState extends ConsumerState<DomainContactScreen> {
                 const SizedBox(height: AppSpace.md),
               ],
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: GlowButton(
                   key: const Key('domainContactSave'),
                   onPressed: _busy ? null : _save,
@@ -555,7 +555,7 @@ class _FreshSignInSheetState extends ConsumerState<_FreshSignInSheet> {
     final email = ref.watch(backendProvider).userEmail;
     if (email == null) {
       return FormSheet(
-        icon: LucideIcons.logIn,
+        icon: LucideIcons.logInDir,
         title: l10n.domainReauthTitle,
         subtitle: '${widget.message} ${l10n.domainReauthSignOut}',
         submitLabel: l10n.close,
@@ -565,7 +565,7 @@ class _FreshSignInSheetState extends ConsumerState<_FreshSignInSheet> {
       );
     }
     return FormSheet(
-      icon: LucideIcons.logIn,
+      icon: LucideIcons.logInDir,
       title: l10n.domainReauthTitle,
       subtitle: widget.message,
       submitLabel: _sent ? l10n.domainReauthSignIn : l10n.domainReauthSendCode,

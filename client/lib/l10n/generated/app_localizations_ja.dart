@@ -31419,4 +31419,80 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'すべてのプランを見る';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$botがこのブラウザを使用中です';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$botがこのブラウザであなたを待っています';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return '$siteを開こうとしています';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return '最後に使ったのは$botです';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return '最後に$siteで$botが使いました';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '$botを開く';
+  }
+
+  @override
+  String get appBrowserShowPage => 'ページを表示';
+
+  @override
+  String get screenHeldYouInControl => 'あなたが操作中です';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'あと$minutes分で自動的に戻ります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon => '1分以内に自動的に戻ります';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$nameが別のチャットでこのコンピューターを使用中です';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'コンピューターは前回のスナップショットを復元できませんでした。再試行すると新しく起動します。';
+
+  @override
+  String get computerErrorFileMissing =>
+      'このコンピューターに必要なファイルが見つかりませんでした。再試行すると新しく起動します。';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'アップデートは Microsoft Store で管理されています。';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Casamaを閉じますか？';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'このデスクトップではシステムトレイが利用できないため、このウィンドウを閉じるとCasamaが終了します。サーバー上のボットは動作を続けますが、Casamaを再度開くまでライブ更新や確認プロンプトは表示されません。';
+
+  @override
+  String get linuxCloseConfirmCancel => '開いたままにする';
 }

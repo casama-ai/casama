@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_tokens.dart';
+import '../../../../ui/motion.dart';
 import '../bot_ui_map.dart';
 import 'live_kit.dart';
 
@@ -149,7 +150,7 @@ final stormComponent = liveCard('Storm', const ['near', 'storms'], (context, p, 
                 decoration: BoxDecoration(
                   color: _alertColor(s.s('alert')).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(AppRadius.tile),
-                  border: Border(left: BorderSide(color: _alertColor(s.s('alert')), width: 4)),
+                  border: BorderDirectional(start: BorderSide(color: _alertColor(s.s('alert')), width: 4)),
                 ),
                 child: Row(
                   children: [
@@ -272,25 +273,22 @@ class _GameTile extends StatelessWidget {
   }
 }
 
-class _LiveDot extends StatefulWidget {
+class _LiveDot extends StatelessWidget {
   const _LiveDot();
-  @override
-  State<_LiveDot> createState() => _LiveDotState();
-}
-
-class _LiveDotState extends State<_LiveDot> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))..repeat(reverse: true);
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final dot = Container(width: 8, height: 8, decoration: BoxDecoration(color: context.appColors.negative, shape: BoxShape.circle));
     if (MediaQuery.disableAnimationsOf(context)) return dot;
-    return FadeTransition(opacity: Tween(begin: 0.35, end: 1.0).animate(_c), child: dot);
+    return LowRatePhase(
+      period: const Duration(milliseconds: 2200),
+      fps: 12,
+      child: dot,
+      builder: (context, t, child) {
+        final half = t < 0.5 ? t * 2 : (1 - t) * 2;
+        return Opacity(opacity: 0.35 + 0.65 * half, child: child);
+      },
+    );
   }
 }
 
@@ -348,9 +346,9 @@ class _StandRow extends StatelessWidget {
           return Row(
             children: [
               SizedBox(width: 24, child: Text(cells[0], style: style)),
-              if (!narrow) header ? const SizedBox(width: 26) : Padding(padding: const EdgeInsets.only(right: 6), child: Monogram(text: cells[1], url: logo, size: 20)),
+              if (!narrow) header ? const SizedBox(width: 26) : Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Monogram(text: cells[1], url: logo, size: 20)),
               Expanded(child: header ? Text(cells[1], maxLines: 1, overflow: TextOverflow.ellipsis, style: style) : WholeWords(cells[1], align: TextAlign.start, maxLines: 2, minScale: 0.8, style: style)),
-              for (final c in cells.skip(2)) SizedBox(width: narrow ? 26 : 30, child: Text(c, textAlign: TextAlign.right, style: style)),
+              for (final c in cells.skip(2)) SizedBox(width: narrow ? 26 : 30, child: Text(c, textAlign: TextAlign.end, style: style)),
             ],
           );
         },
@@ -454,7 +452,7 @@ class _DashedLine extends StatelessWidget {
     builder: (context, box) => Row(
       children: [
         for (var i = 0; i < (box.maxWidth / 8).floor(); i++)
-          Container(width: 4, height: 1.5, margin: const EdgeInsets.only(right: 4), color: context.appColors.hairline),
+          Container(width: 4, height: 1.5, margin: const EdgeInsetsDirectional.only(end: 4), color: context.appColors.hairline),
       ],
     ),
   );
@@ -478,7 +476,7 @@ final parcelComponent = liveCard('Parcel', const ['tracking', 'carrier', 'status
   final linkButtons = [
     for (final (i, (n, u)) in links.take(3).indexed)
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(key: Key('parcelLink$i'), onPressed: () => openCardLink(u), icon: const Icon(LucideIcons.externalLink, size: 14), label: Text(l.cardParcelTrackOn(n))),
       ),
   ];
@@ -518,7 +516,7 @@ final parcelComponent = liveCard('Parcel', const ['tracking', 'carrier', 'status
                 ],
               ),
               const SizedBox(height: 6),
-              Row(children: [for (final (i, t) in labels.indexed) Expanded(child: Text(t, textAlign: i == 0 ? TextAlign.left : (i == 3 ? TextAlign.right : TextAlign.center), style: context.textTheme.labelSmall?.copyWith(fontWeight: i == at ? FontWeight.w800 : FontWeight.w500)))]),
+              Row(children: [for (final (i, t) in labels.indexed) Expanded(child: Text(t, textAlign: i == 0 ? TextAlign.start : (i == 3 ? TextAlign.end : TextAlign.center), style: context.textTheme.labelSmall?.copyWith(fontWeight: i == at ? FontWeight.w800 : FontWeight.w500)))]),
               if (eta != null && status != 'delivered') Padding(padding: const EdgeInsets.only(top: 10), child: Text(l.cardExpected(DateFormat.MMMEd(l.localeName).format(eta)), style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
             ],
           ),
@@ -526,7 +524,7 @@ final parcelComponent = liveCard('Parcel', const ['tracking', 'carrier', 'status
         const SizedBox(height: 8),
         for (final (i, e) in events.take(5).indexed)
           Padding(
-            padding: const EdgeInsets.only(left: 6, bottom: 8),
+            padding: const EdgeInsetsDirectional.only(start: 6, bottom: 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

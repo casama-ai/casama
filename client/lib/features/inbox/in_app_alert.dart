@@ -135,11 +135,20 @@ class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final bots = ref.watch(botsProvider).value;
+    final ownerBotName = n?.botId == null || bots == null
+        ? null
+        : bots.where((b) => b.id == n!.botId).map((b) => b.name).firstOrNull;
+    final media = MediaQuery.of(context);
+    final wide = media.size.width >= 600;
     return Stack(
       children: [
         widget.child,
         Positioned(
-          top: MediaQuery.paddingOf(context).top + AppSpace.md,
+          // Desktop and tablet: bottom right, clear of the chat header and its buttons (Mac U1,
+          // Windows U2, Linux U9). A phone keeps it at the top, clear of the message box.
+          top: wide ? null : media.padding.top + AppSpace.md,
+          bottom: wide ? media.padding.bottom + AppSpace.md : null,
           left: AppSpace.md,
           right: AppSpace.md,
           child: AnimatedSwitcher(
@@ -148,10 +157,13 @@ class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
                 : const Duration(milliseconds: 220),
             child: n == null
                 ? const SizedBox.shrink()
-                : Center(
+                : Align(
                     key: ValueKey(n.id),
+                    alignment: wide
+                        ? AlignmentDirectional.bottomEnd
+                        : Alignment.topCenter,
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
+                      constraints: BoxConstraints(maxWidth: wide ? 420 : 520),
                       child: Semantics(
                         liveRegion: true,
                         child: Material(
@@ -163,7 +175,7 @@ class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
                             borderRadius: BorderRadius.circular(20),
                             onTap: () => _open(n),
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                 AppSpace.md,
                                 AppSpace.sm,
                                 AppSpace.xs,
@@ -191,6 +203,18 @@ class _InAppAlertBannerState extends ConsumerState<InAppAlertBanner> {
                                           CrossAxisAlignment.start,
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
+                                        if (ownerBotName != null &&
+                                            ownerBotName.isNotEmpty)
+                                          Text(
+                                            ownerBotName,
+                                            key: const Key('inAppAlertChatLabel'),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: text.labelSmall?.copyWith(
+                                              color: scheme.primary,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
                                         Text(
                                           n.title,
                                           maxLines: 1,

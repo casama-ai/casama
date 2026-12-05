@@ -1,5 +1,6 @@
 // Windows and Linux take the Mac menu bar's File and Go shortcuts with Ctrl (the customer's build
 // 108 round, L11): he tried Ctrl+N and Ctrl+1…5 on Windows and nothing happened.
+import 'package:casama/core/mac_bridge.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/core/router.dart' show routerProvider;
 import 'package:casama/features/app_lock/app_lock.dart';
@@ -91,4 +92,14 @@ void main() {
       expect(find.text('screen'), findsOneWidget);
     },
   );
+
+  testWidgets('Ctrl+Q quits on Linux', (tester) async {
+    var quitCalls = 0;
+    debugQuitDesktopApp = () async => quitCalls++;
+    addTearDown(() => debugQuitDesktopApp = null);
+
+    await open(tester, TargetPlatform.linux);
+    await ctrl(tester, LogicalKeyboardKey.keyQ);
+    expect(quitCalls, 1);
+  });
 }

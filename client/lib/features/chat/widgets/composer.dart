@@ -10,6 +10,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/calm_surface.dart';
 import '../../../ui/glass.dart';
+import '../../../ui/labeled_icon_button.dart';
 import '../../../ui/motion.dart';
 
 /// Hardware keyboards send with Enter and break lines with Shift+Enter.
@@ -142,42 +143,44 @@ class ChatComposer extends StatelessWidget {
                     canRequestFocus: false,
                     skipTraversal: true,
                     onKeyEvent: _onKey,
-                    child: Semantics(
-                      container: true,
-                      child: TextField(
-                        key: const Key('messageInput'),
-                        controller: controller,
-                        focusNode: focusNode,
-                        minLines: 1,
-                        maxLines: 8,
-                        textAlignVertical: TextAlignVertical.center,
-                        textCapitalization: TextCapitalization.sentences,
-                        keyboardType: TextInputType.multiline,
-                        textInputAction: TextInputAction.newline,
-                        style: textStyle,
-                        decoration: InputDecoration(
-                          hintText: recording ? l10n.listening : hint,
-                          hintMaxLines: 1,
-                          hintStyle: textStyle.copyWith(color: recording ? context.appColors.negative : scheme.onSurfaceVariant),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          filled: false,
-                          isCollapsed: true,
-                          visualDensity: VisualDensity.standard,
-                          contentPadding: EdgeInsets.fromLTRB(AppSpace.lg, vertical, AppSpace.xs, vertical),
+                    child: RepaintBoundary(
+                      child: Semantics(
+                        container: true,
+                        child: TextField(
+                          key: const Key('messageInput'),
+                          controller: controller,
+                          focusNode: focusNode,
+                          minLines: 1,
+                          maxLines: 8,
+                          textAlignVertical: TextAlignVertical.center,
+                          textCapitalization: TextCapitalization.sentences,
+                          keyboardType: TextInputType.multiline,
+                          textInputAction: TextInputAction.newline,
+                          style: textStyle,
+                          decoration: InputDecoration(
+                            hintText: recording ? l10n.listening : hint,
+                            hintMaxLines: 1,
+                            hintStyle: textStyle.copyWith(color: recording ? context.appColors.negative : scheme.onSurfaceVariant),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            filled: false,
+                            isCollapsed: true,
+                            visualDensity: VisualDensity.standard,
+                            contentPadding: EdgeInsetsDirectional.fromSTEB(AppSpace.lg, vertical, AppSpace.xs, vertical),
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(0, 7, (showStop || canSend) ? 2 : 7, 7),
+                  padding: EdgeInsetsDirectional.fromSTEB(0, 7, (showStop || canSend) ? 2 : 7, 7),
                   child: _DictateButton(recording: recording, transcribing: transcribing, onDevice: onDevice, onPressed: onDictate),
                 ),
                 if (showStop || canSend)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 7, 7, 7),
+                    padding: const EdgeInsetsDirectional.fromSTEB(0, 7, 7, 7),
                     child: AnimatedSwitcher(
                       duration: AppMotion.of(context, AppMotion.fast),
                       transitionBuilder: (child, a) => ScaleTransition(
@@ -219,7 +222,7 @@ class ChatComposer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: AppSpace.xs, bottom: 7),
+              padding: const EdgeInsetsDirectional.only(end: AppSpace.xs, bottom: 7),
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: overWallpaper ? scheme.surfaceContainerHigh.withValues(alpha: 0.85) : scheme.surfaceContainerHigh,
@@ -248,19 +251,29 @@ class _DictateButton extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final red = context.appColors.negative;
+    final tooltip = recording
+        ? (onDevice ? l10n.stopListening : l10n.stopDictation)
+        : (onDevice ? l10n.dictateOnDevice : l10n.dictate);
+    final label = desktopSemanticLabel(context, tooltip);
     Widget icon = transcribing
-        ? SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round, color: scheme.primary),
+        ? Semantics(
+            label: label,
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round, color: scheme.primary),
+            ),
           )
-        : Icon(recording ? LucideIcons.circleStop : LucideIcons.mic, size: 22, color: recording ? red : scheme.onSurfaceVariant);
+        : Icon(
+            recording ? LucideIcons.circleStop : LucideIcons.mic,
+            size: 22,
+            color: recording ? red : scheme.onSurfaceVariant,
+            semanticLabel: label,
+          );
     if (recording) icon = Pulse(from: 0.9, to: 1.1, duration: const Duration(milliseconds: 600), child: icon);
     return IconButton(
       key: const Key('dictateButton'),
-      tooltip: recording
-          ? (onDevice ? l10n.stopListening : l10n.stopDictation)
-          : (onDevice ? l10n.dictateOnDevice : l10n.dictate),
+      tooltip: tooltip,
       onPressed: transcribing ? null : onPressed,
       icon: icon,
       style: IconButton.styleFrom(
@@ -288,10 +301,13 @@ class _StopButton extends StatelessWidget {
         Haptic.press();
         onPressed();
       },
-      icon: Container(
-        width: 14,
-        height: 14,
-        decoration: BoxDecoration(color: scheme.onSurface, borderRadius: BorderRadius.circular(3.5)),
+      icon: Semantics(
+        label: desktopSemanticLabel(context, tooltip),
+        child: Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(color: scheme.onSurface, borderRadius: BorderRadius.circular(3.5)),
+        ),
       ),
       style: IconButton.styleFrom(
         fixedSize: const Size.square(40),
@@ -322,7 +338,7 @@ class _RoundButton extends StatelessWidget {
               Haptic.tap();
               onPressed!();
             },
-      icon: Icon(icon, size: 22),
+      icon: Icon(icon, size: 22, semanticLabel: desktopSemanticLabel(context, tooltip)),
       style: IconButton.styleFrom(
         fixedSize: const Size.square(40),
         minimumSize: const Size.square(40),

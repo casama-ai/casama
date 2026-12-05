@@ -27,11 +27,11 @@ class AppearancePreview extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 12, vertical: compact ? 5 : 9),
       decoration: BoxDecoration(
         color: dark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(compact ? 3 : 6),
-          topRight: Radius.circular(compact ? 10 : 18),
-          bottomLeft: Radius.circular(compact ? 10 : 18),
-          bottomRight: Radius.circular(compact ? 10 : 18),
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(compact ? 3 : 6),
+          topEnd: Radius.circular(compact ? 10 : 18),
+          bottomStart: Radius.circular(compact ? 10 : 18),
+          bottomEnd: Radius.circular(compact ? 10 : 18),
         ),
       ),
       child: Text(text, style: bubble),
@@ -40,11 +40,11 @@ class AppearancePreview extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 12, vertical: compact ? 5 : 9),
       decoration: BoxDecoration(
         color: Color.alphaBlend(scheme.primary.withValues(alpha: dark ? 0.32 : 0.18), dark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(compact ? 10 : 18),
-          topRight: Radius.circular(compact ? 10 : 18),
-          bottomLeft: Radius.circular(compact ? 10 : 18),
-          bottomRight: Radius.circular(compact ? 3 : 6),
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(compact ? 10 : 18),
+          topEnd: Radius.circular(compact ? 10 : 18),
+          bottomStart: Radius.circular(compact ? 10 : 18),
+          bottomEnd: Radius.circular(compact ? 3 : 6),
         ),
       ),
       child: Text(text, style: bubble),
@@ -68,7 +68,7 @@ class AppearancePreview extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Align(alignment: Alignment.centerRight, child: me(compact ? l10n.previewHi : l10n.previewAsk)),
+                Align(alignment: AlignmentDirectional.centerEnd, child: me(compact ? l10n.previewHi : l10n.previewAsk)),
                 SizedBox(height: compact ? 5 : 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -85,7 +85,7 @@ class AppearancePreview extends StatelessWidget {
                         child: Container(
                           height: 40,
                           padding: const EdgeInsets.symmetric(horizontal: 14),
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           decoration: BoxDecoration(
                             color: dark ? scheme.surfaceContainer : scheme.surfaceContainerLowest,
                             borderRadius: BorderRadius.circular(20),

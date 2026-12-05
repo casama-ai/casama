@@ -705,7 +705,7 @@ class _AppBrowserSettingsScreenState
         children: [
           GroupedTile(
             key: const Key('appBrowserSignIn'),
-            icon: LucideIcons.logIn,
+            icon: LucideIcons.logInDir,
             title: l10n.appBrowserSignIn,
             subtitle: l10n.appBrowserSignInHelp,
             onTap: on ? () => openAppBrowser(context, person: true) : null,
@@ -780,6 +780,8 @@ class _AppBrowserSettingsScreenState
             title: Text(context.l10n.appBrowserCustomUserAgent),
             content: TextField(
               controller: ctrl,
+              // A user-agent string is code: it reads left to right in every language.
+              textDirection: TextDirection.ltr,
               autofocus: true,
               autocorrect: false,
               enableSuggestions: false,

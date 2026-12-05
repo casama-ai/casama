@@ -3092,6 +3092,21 @@
       "funnels": []
     },
     {
+      "name": "linux_window_close",
+      "by": ["client"],
+      "description": "The Linux window's close button (or Alt+F4) was used. outcome: hid_to_tray (a tray host was there, Casama kept running), quit (no tray host and nothing running, Casama quit), warned (no tray host while a bot run or call was live: the quit warning showed), kept_open (the warning was answered Keep open), quit_confirmed (the warning was answered Quit). tray_host says whether a StatusNotifier host was found on the desktop.",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "values": ["hid_to_tray", "quit", "warned", "kept_open", "quit_confirmed"]
+        },
+        "tray_host": {
+          "type": "boolean"
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "intro_video_youtube",
       "by": ["client"],
       "description": "Watch on YouTube was tapped in the intro film player (D-459), at the end or after it couldn't play.",
@@ -6240,6 +6255,58 @@
         "surface": {
           "type": "string",
           "values": ["panel_banner"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "stage_owner_chat_opened",
+      "by": ["client"],
+      "description": "From the desktop right stage, the person opened the chat of the bot from another chat that is using (or last used) the shared browser or computer.",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["browser", "computer"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_browser_ask_put_off",
+      "by": ["client"],
+      "description": "The person dismissed a browser site or step ask without answering (Escape or the close button). It counts as unanswered, never as a no.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["site", "step"]
+        },
+        "how": {
+          "type": "string",
+          "values": ["escape", "close"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "screen_hold_auto_released",
+      "by": ["client"],
+      "description": "The app handed back the person's hold on a computer's screen after it ran out, so the bot isn't left paused.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["expired"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "made_here_chat_file_opened",
+      "by": ["client"],
+      "description": "The person opened a file a bot attached in this chat (such as a .zip) from Made Here, where it is listed beside the Library's creations.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["archive", "file"]
         }
       },
       "funnels": []

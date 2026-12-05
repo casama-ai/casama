@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/bot_cursor.dart';
+import '../../ui/live_frames.dart';
 import 'app_browser_channel.dart';
 import 'app_browser_controller.dart';
 import 'app_browser_linux.dart';
@@ -109,6 +110,7 @@ class _LinuxAppBrowserWebAreaState
   static Size? _parkedSize;
   bool _lastVisible = false;
   Uint8List? _snapshot;
+  final _frames = LiveFrames();
   var _capturing = false;
   late final BotCursorController _cursor;
 
@@ -352,6 +354,7 @@ class _LinuxAppBrowserWebAreaState
   @override
   void dispose() {
     _pictures?.cancel();
+    _frames.dispose();
     _session?.close();
     AppBrowserLinuxLive.pageWindowClosed.removeListener(_onPageWindowClosed);
     if (_pageWindowOpen && _live.length == 1) {
@@ -410,8 +413,8 @@ class _LinuxAppBrowserWebAreaState
       builder: (context, _) {
         _scheduleSync();
         Widget content = hidden && _snapshot != null
-            ? Image.memory(
-                _snapshot!,
+            ? Image(
+                image: _frames.track(MemoryImage(_snapshot!)),
                 key: const Key('linuxOverlaySnapshot'),
                 // Fallback mode shows the whole page (it may not be the area's size); elsewhere
                 // the picture is the area's own size.

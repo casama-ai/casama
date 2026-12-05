@@ -190,8 +190,8 @@ class _ResetCard extends StatelessWidget {
             borderRadius: AppRadius.cardAll,
             border: Border.all(color: scheme.primary.withValues(alpha: context.isDark ? 0.35 : 0.25)),
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
               colors: [
                 scheme.primary.withValues(alpha: context.isDark ? 0.16 : 0.08),
                 scheme.primary.withValues(alpha: context.isDark ? 0.06 : 0.03),

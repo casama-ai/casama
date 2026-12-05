@@ -90,8 +90,8 @@ class _PlaceTile extends StatelessWidget {
             child: Icon(_placeIcon(place), size: 18, color: scheme.primary),
           ),
           if (mine)
-            Positioned(
-              right: -2,
+            PositionedDirectional(
+              end: -2,
               bottom: -2,
               child: Container(
                 width: 11,

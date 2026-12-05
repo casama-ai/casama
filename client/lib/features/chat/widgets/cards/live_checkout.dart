@@ -119,7 +119,7 @@ class _CheckoutState extends State<_Checkout> {
           ],
           if (p.s('url') case final u? when u.startsWith('https://'))
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const Key('checkoutOpen'),
                 onPressed: () => openCardLink(u),
@@ -130,7 +130,7 @@ class _CheckoutState extends State<_Checkout> {
           const SizedBox(height: 8),
           if (_answer case final a?)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: LivePill(
                 key: const Key('checkoutAnswer'),
                 text: switch (a) {
@@ -299,9 +299,9 @@ final stayBookingComponent = liveCard(
                       p.s('checkInTime'),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 16, 8, 0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(4, 16, 8, 0),
                       child: Icon(
-                        LucideIcons.arrowRight,
+                        LucideIcons.arrowRightDir,
                         size: 14,
                         color: muted,
                       ),

@@ -179,7 +179,7 @@ class _LocalUpdateSheetState extends ConsumerState<LocalUpdateSheet> {
               FormNote(
                 p.rolledBack ? l10n.localUpdateRolledBack : l10n.localUpdateFailed(p.detail ?? ''),
                 key: Key(p.rolledBack ? 'localUpdateRolledBack' : 'localUpdateFailed'),
-                icon: p.rolledBack ? LucideIcons.undo2 : LucideIcons.triangleAlert,
+                icon: p.rolledBack ? LucideIcons.undo2Dir : LucideIcons.triangleAlert,
                 color: p.rolledBack ? context.appColors.warning : scheme.error,
               ),
               if (p.rolledBack && p.detail != null) Text(p.detail!, style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),

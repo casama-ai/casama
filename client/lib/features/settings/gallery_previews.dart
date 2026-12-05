@@ -260,11 +260,11 @@ class GalleryChatPreview extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(mine ? 16 : 5),
-          topRight: Radius.circular(mine ? 16 : 16),
-          bottomLeft: const Radius.circular(16),
-          bottomRight: Radius.circular(mine ? 5 : 16),
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: Radius.circular(mine ? 16 : 5),
+          topEnd: Radius.circular(mine ? 16 : 16),
+          bottomStart: const Radius.circular(16),
+          bottomEnd: Radius.circular(mine ? 5 : 16),
         ),
       ),
       child: Text(text, style: body),
@@ -274,9 +274,9 @@ class GalleryChatPreview extends StatelessWidget {
     // the bubbles taller than the screen, the top is cut off under the clip instead of overflowing.
     final header = // On a translucent bar like the app's header, so the name reads on any background.
     Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 12, 4),
         decoration: BoxDecoration(
           color: scheme.surface.withValues(alpha: 0.78),
           borderRadius: BorderRadius.circular(16),
@@ -314,12 +314,12 @@ class GalleryChatPreview extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: bubble(l10n.previewAsk, meFill, mine: true),
                   ),
                   const SizedBox(height: 8),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: bubble(l10n.previewDone, botFill, mine: false),
                   ),
                   const SizedBox(height: 12),
@@ -329,7 +329,7 @@ class GalleryChatPreview extends StatelessWidget {
                         child: Container(
                           height: 34,
                           padding: const EdgeInsets.symmetric(horizontal: 13),
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           decoration: BoxDecoration(
                             color: dark
                                 ? scheme.surfaceContainer
@@ -369,7 +369,7 @@ class GalleryChatPreview extends StatelessWidget {
               ),
             ),
           ),
-          Align(alignment: Alignment.topLeft, child: header),
+          Align(alignment: AlignmentDirectional.topStart, child: header),
         ],
       ),
     );
@@ -454,9 +454,9 @@ class GallerySchemeSwatch extends StatelessWidget {
     Widget block(Color fill, Color ink, {double size = 13}) => ColoredBox(
       color: fill,
       child: Align(
-        alignment: Alignment.bottomLeft,
+        alignment: AlignmentDirectional.bottomStart,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 0, 8, 7),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 0, 8, 7),
           child: Text(
             'Aa',
             style: fontStyle(

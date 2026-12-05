@@ -310,7 +310,7 @@ class _StaySearchFormState extends ConsumerState<StaySearchForm> {
           ),
         const SizedBox(height: 10),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             key: const Key('staySearchDates'),
             onPressed: _pickDates,

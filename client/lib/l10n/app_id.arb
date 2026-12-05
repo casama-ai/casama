@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / bulan",
   "limitOfferGet": "Dapatkan {plan}",
   "limitOfferTry": "Coba {plan} gratis {days} hari",
-  "limitOfferSeeAll": "Lihat semua paket"
+  "limitOfferSeeAll": "Lihat semua paket",
+  "appBrowserOtherBotUsing": "{bot} sedang memakai browser ini",
+  "appBrowserOtherBotNeedsYou": "{bot} membutuhkanmu di browser ini",
+  "appBrowserOtherBotWantsSite": "Ingin membuka {site}",
+  "appBrowserLastUsedBy": "Terakhir dipakai oleh {bot}",
+  "appBrowserLastUsedByOn": "Terakhir dipakai oleh {bot} di {site}",
+  "appBrowserOpenBotChat": "Buka {bot}",
+  "appBrowserShowPage": "Tampilkan halaman",
+  "screenHeldYouInControl": "Kamu yang mengendalikan",
+  "screenHeldHandsBackIn": "{minutes, plural, other{Dikembalikan otomatis dalam {minutes} menit}}",
+  "screenHeldHandsBackSoon": "Dikembalikan otomatis dalam kurang dari semenit",
+  "computerInUseOtherChat": "{name} sedang memakai komputer ini untuk chat lain",
+  "computerErrorSnapshotMissing": "Komputer tidak bisa memulihkan snapshot terakhirnya. Coba Lagi memulainya dari awal.",
+  "computerErrorFileMissing": "File yang dibutuhkan komputer ini tidak ditemukan. Coba Lagi memulainya dari awal.",
+  "updatesManagedByMicrosoftStore": "Pembaruan dikelola oleh Microsoft Store.",
+  "linuxCloseConfirmTitle": "Tutup Casama?",
+  "linuxCloseConfirmBody": "Tidak ada baki sistem yang tersedia di desktop ini, jadi menutup jendela ini akan keluar dari Casama. Bot yang berjalan di server Anda akan tetap bekerja, tetapi Anda tidak akan melihat pembaruan langsung atau permintaan sampai Anda membuka kembali Casama.",
+  "linuxCloseConfirmCancel": "Tetap buka"
 }

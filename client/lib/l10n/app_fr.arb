@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / mois",
   "limitOfferGet": "Obtenir {plan}",
   "limitOfferTry": "{days, plural, =1{Essayer {plan} gratuitement 1 jour} other{Essayer {plan} gratuitement {days} jours}}",
-  "limitOfferSeeAll": "Voir tous les forfaits"
+  "limitOfferSeeAll": "Voir tous les forfaits",
+  "appBrowserOtherBotUsing": "{bot} utilise ce navigateur",
+  "appBrowserOtherBotNeedsYou": "{bot} a besoin de vous dans ce navigateur",
+  "appBrowserOtherBotWantsSite": "Veut ouvrir {site}",
+  "appBrowserLastUsedBy": "Utilisé en dernier par {bot}",
+  "appBrowserLastUsedByOn": "Utilisé en dernier par {bot} sur {site}",
+  "appBrowserOpenBotChat": "Ouvrir {bot}",
+  "appBrowserShowPage": "Afficher la page",
+  "screenHeldYouInControl": "Vous avez le contrôle",
+  "screenHeldHandsBackIn": "{minutes, plural, =1{Rendu automatiquement dans 1 minute} other{Rendu automatiquement dans {minutes} minutes}}",
+  "screenHeldHandsBackSoon": "Rendu automatiquement dans moins d’une minute",
+  "computerInUseOtherChat": "{name} utilise cet ordinateur pour une autre discussion",
+  "computerErrorSnapshotMissing": "L’ordinateur n’a pas pu restaurer son dernier instantané. Réessayer le démarre à neuf.",
+  "computerErrorFileMissing": "Un fichier dont cet ordinateur a besoin est introuvable. Réessayer le démarre à neuf.",
+  "updatesManagedByMicrosoftStore": "Les mises à jour sont gérées par le Microsoft Store.",
+  "linuxCloseConfirmTitle": "Fermer Casama ?",
+  "linuxCloseConfirmBody": "Aucune zone de notification n'est disponible sur ce bureau : fermer cette fenêtre quittera Casama. Les bots sur votre serveur continueront de travailler, mais vous ne verrez ni les mises à jour en direct ni les demandes tant que vous n'aurez pas rouvert Casama.",
+  "linuxCloseConfirmCancel": "Garder ouverte"
 }

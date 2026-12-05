@@ -60,8 +60,8 @@ class EmptyGroupThread extends StatelessWidget {
                     child: Stack(
                       children: [
                         for (var i = 0; i < members.length && i < _shown; i++)
-                          Positioned(
-                            left: 38.0 * i,
+                          PositionedDirectional(
+                            start: 38.0 * i,
                             child: _Ring(
                               child: BotAvatar(
                                 name: members[i].name,
@@ -71,8 +71,8 @@ class EmptyGroupThread extends StatelessWidget {
                             ),
                           ),
                         if (extra > 0)
-                          Positioned(
-                            left: 38.0 * _shown,
+                          PositionedDirectional(
+                            start: 38.0 * _shown,
                             child: _Ring(
                               child: CircleAvatar(
                                 radius: 26,

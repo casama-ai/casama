@@ -84,8 +84,12 @@ Future<void> _startUpdater() async {
   }
 }
 
+/// Override for [checkForUpdatesNow] in tests.
+@visibleForTesting
+Future<void> Function()? debugCheckForUpdatesNow;
+
 /// "Check for updates": the updater's own window (found, downloading, up to date).
-Future<void> checkForUpdatesNow() => autoUpdater.checkForUpdates();
+Future<void> checkForUpdatesNow() => (debugCheckForUpdatesNow ?? autoUpdater.checkForUpdates)();
 
 /// Whether this platform's update feed lists any release. Sparkle and WinSparkle call a feed with
 /// none "up to date", which nothing backs (the Windows feed had no releases yet). Null when the
@@ -138,22 +142,33 @@ Future<({int status, String body})> Function() readUpdateFeed = () async {
   return (status: res.statusCode, body: res.body);
 };
 
-/// Compares the feed with [currentBuild], so "Check for updates" always has an answer of its own
-/// on Windows. WinSparkle's own window showed nothing the customer could see in build 128 (the
-/// feed had no release, and the app's note about that is a toast that's easy to miss), and
-/// WinSparkle reports nothing back to the app for a manual check.
-Future<UpdateCheckResult> checkUpdateFeed(int currentBuild) async {
+/// Compares the feed with [currentBuild], returning both the result and the newest build number
+/// offered by the feed (if any). Used on both Windows and macOS so "Check for updates" always has
+/// visible in-app feedback even when Sparkle or WinSparkle suppresses or defers its own window.
+Future<({UpdateCheckResult result, int? latestBuild})> checkUpdateFeedDetails(int currentBuild) async {
   try {
     final feed = await readUpdateFeed();
-    if (feed.status == 404) return UpdateCheckResult.noReleases;
-    if (feed.status != 200) return UpdateCheckResult.failed;
+    if (feed.status == 404) return (result: UpdateCheckResult.noReleases, latestBuild: null);
+    if (feed.status != 200) return (result: UpdateCheckResult.failed, latestBuild: null);
     final newest = newestAppcastBuild(feed.body);
-    if (newest == null) return appcastHasReleases(feed.body) ? UpdateCheckResult.failed : UpdateCheckResult.noReleases;
-    return newest > currentBuild ? UpdateCheckResult.available : UpdateCheckResult.upToDate;
+    if (newest == null) {
+      return (
+        result: appcastHasReleases(feed.body) ? UpdateCheckResult.failed : UpdateCheckResult.noReleases,
+        latestBuild: null,
+      );
+    }
+    return (
+      result: newest > currentBuild ? UpdateCheckResult.available : UpdateCheckResult.upToDate,
+      latestBuild: newest,
+    );
   } catch (_) {
-    return UpdateCheckResult.failed;
+    return (result: UpdateCheckResult.failed, latestBuild: null);
   }
 }
+
+/// Compares the feed with [currentBuild], so "Check for updates" always has an answer of its own.
+Future<UpdateCheckResult> checkUpdateFeed(int currentBuild) async =>
+    (await checkUpdateFeedDetails(currentBuild)).result;
 
 /// Whether the app checks (and installs) updates on its own. On by default.
 Future<bool> autoUpdateChecks() async {
@@ -193,33 +208,125 @@ final appVersionLabelProvider = FutureProvider<String?>((ref) async {
   }
 });
 
-/// A newer release than this one (Linux only), as its version and page.
+/// Fetches the GitHub releases list for Linux update notices. Overridable in tests.
+@visibleForTesting
+Future<List<dynamic>?> Function() readReleasesList = () async {
+  final res = await http
+      .get(Uri.parse('https://api.github.com/repos/$kReleasesRepo/releases?per_page=30'), headers: {'accept': 'application/vnd.github+json'})
+      .timeout(const Duration(seconds: 10));
+  if (res.statusCode != 200) return null;
+  final decoded = jsonDecode(res.body);
+  return decoded is List<dynamic> ? decoded : null;
+};
+
+/// A newer Linux release than this one (Linux only), as its version label and direct artifact URL
+/// (falling back to the release page when no direct download URL is listed).
 final newerReleaseProvider = FutureProvider<({String version, Uri page})?>((ref) async {
   if (!updateNoticeOnly) return null;
   try {
-    final current = await ref.watch(appVersionProvider.future);
-    // The newest desktop release (tags v1.2.3); CLI releases (cli-v1.2.3) share the repo.
-    final res = await http
-        .get(Uri.parse('https://api.github.com/repos/$kReleasesRepo/releases?per_page=30'), headers: {'accept': 'application/vnd.github+json'})
-        .timeout(const Duration(seconds: 10));
-    if (res.statusCode != 200) return null;
-    final j = latestDesktopRelease(jsonDecode(res.body) as List<dynamic>);
+    final info = await PackageInfo.fromPlatform();
+    final currentVersion = info.version;
+    final currentBuild = int.tryParse(info.buildNumber);
+    final releases = await readReleasesList();
+    if (releases == null) return null;
+    final j = latestDesktopRelease(releases, assetMatch: isLinuxReleaseAsset);
     if (j == null) return null;
-    final latest = '${j['tag_name']}'.substring(1);
-    if (!isNewerVersion(latest, current)) return null;
-    return (version: latest, page: Uri.parse('${j['html_url']}'));
+    final rawTag = '${j['tag_name'] ?? ''}';
+    if (rawTag.length < 2) return null;
+    final latest = rawTag.substring(1);
+    final candidateBuild = releaseBuildNumber(j);
+    if (!isNewerBuild(latest, currentVersion, candidateBuild: candidateBuild, currentBuild: currentBuild)) {
+      return null;
+    }
+    final url = pickLinuxReleaseAssetUrl(
+      j,
+      arch: linuxReleaseArch(),
+      isAppImage: linuxIsAppImage(),
+    );
+    if (url == null) return null;
+    final displayVersion = candidateBuild != null && !latest.contains('+')
+        ? '$latest ($candidateBuild)'
+        : latest;
+    return (version: displayVersion, page: url);
   } catch (_) {
     return null;
   }
 });
 
+/// Whether a GitHub release asset [name] is a Linux desktop artifact (tarball or AppImage).
+bool isLinuxReleaseAsset(String name) {
+  final lower = name.toLowerCase();
+  return (lower.contains('linux') && lower.endsWith('.tar.gz')) || lower.endsWith('.appimage');
+}
+
 /// The first published desktop release (tag `v` + version) in GitHub's newest-first list, if any.
-Map<String, dynamic>? latestDesktopRelease(List<dynamic> releases) {
+/// When [assetMatch] is provided, only releases carrying at least one matching asset qualify
+/// (so a Windows-only release like `v0.1.134` is never offered on Linux).
+Map<String, dynamic>? latestDesktopRelease(
+  List<dynamic> releases, {
+  bool Function(String assetName)? assetMatch,
+}) {
   for (final r in releases.whereType<Map<String, dynamic>>()) {
     if (r['draft'] == true || r['prerelease'] == true) continue;
-    if (RegExp(r'^v\d+\.\d+').hasMatch('${r['tag_name'] ?? ''}')) return r;
+    if (!RegExp(r'^v\d+\.\d+').hasMatch('${r['tag_name'] ?? ''}')) continue;
+    if (assetMatch != null) {
+      final assets = (r['assets'] as List?)?.whereType<Map<String, dynamic>>() ?? const [];
+      final hasMatch = assets.any((a) => assetMatch('${a['name'] ?? ''}'));
+      if (!hasMatch) continue;
+    }
+    return r;
   }
   return null;
+}
+
+/// Picks the best Linux download URL from [release]'s assets for [arch] (`x64` or `arm64`) and
+/// package format ([isAppImage]), falling back to any Linux asset or the release's `html_url`.
+Uri? pickLinuxReleaseAssetUrl(
+  Map<String, dynamic> release, {
+  String arch = 'x64',
+  bool isAppImage = false,
+}) {
+  final assets = (release['assets'] as List?)?.whereType<Map<String, dynamic>>() ?? const [];
+  final linuxAssets = <({String name, String url})>[];
+  for (final a in assets) {
+    final name = '${a['name'] ?? ''}';
+    final url = '${a['browser_download_url'] ?? ''}';
+    if (isLinuxReleaseAsset(name) && url.isNotEmpty) {
+      linuxAssets.add((name: name, url: url));
+    }
+  }
+  if (linuxAssets.isNotEmpty) {
+    bool matchesArch(String name) {
+      final lower = name.toLowerCase();
+      return arch == 'arm64'
+          ? lower.contains('arm64') || lower.contains('aarch64')
+          : lower.contains('x64') || lower.contains('x86_64') || lower.contains('amd64');
+    }
+
+    bool matchesFormat(String name) =>
+        isAppImage ? name.toLowerCase().endsWith('.appimage') : name.toLowerCase().endsWith('.tar.gz');
+
+    final exact = linuxAssets.where((a) => matchesArch(a.name) && matchesFormat(a.name)).firstOrNull;
+    if (exact != null) return Uri.tryParse(exact.url);
+    final sameArch = linuxAssets.where((a) => matchesArch(a.name)).firstOrNull;
+    if (sameArch != null) return Uri.tryParse(sameArch.url);
+    return Uri.tryParse(linuxAssets.first.url);
+  }
+  final htmlUrl = '${release['html_url'] ?? ''}';
+  return htmlUrl.isEmpty ? null : Uri.tryParse(htmlUrl);
+}
+
+/// Extracts a numeric build number from a GitHub release's tag (`v0.1.0+139`) or title
+/// (`Casama 0.1.0 (build 139)` / `Casama 0.1.0 (139)`), if present.
+int? releaseBuildNumber(Map<String, dynamic> release) {
+  final tag = '${release['tag_name'] ?? ''}';
+  if (tag.contains('+')) {
+    final fromTag = int.tryParse(tag.split('+').last);
+    if (fromTag != null) return fromTag;
+  }
+  final name = '${release['name'] ?? ''}';
+  final m = RegExp(r'\((?:build\s+)?(\d+)\)', caseSensitive: false).firstMatch(name);
+  return m == null ? null : int.tryParse(m.group(1)!);
 }
 
 /// Whether [candidate] ("0.9.0") is a newer release than [current] ("0.1.0").
@@ -230,5 +337,25 @@ bool isNewerVersion(String candidate, String current) {
     final x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
     if (x != y) return x > y;
   }
+  return false;
+}
+
+/// Compares [candidateVersion] (and optional [candidateBuild]) against [currentVersion] (and
+/// optional [currentBuild]). Higher major.minor.patch wins; equal versions compare build numbers.
+bool isNewerBuild(
+  String candidateVersion,
+  String currentVersion, {
+  int? candidateBuild,
+  int? currentBuild,
+}) {
+  List<int> parts(String v) => [for (final p in v.split('+').first.split('.')) int.tryParse(p) ?? 0];
+  final a = parts(candidateVersion), b = parts(currentVersion);
+  for (var i = 0; i < 3; i++) {
+    final x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+    if (x != y) return x > y;
+  }
+  final cb = candidateBuild ?? (candidateVersion.contains('+') ? int.tryParse(candidateVersion.split('+').last) : null);
+  final cur = currentBuild ?? (currentVersion.contains('+') ? int.tryParse(currentVersion.split('+').last) : null);
+  if (cb != null && cur != null) return cb > cur;
   return false;
 }

@@ -135,8 +135,8 @@ class _CallMascotState extends State<CallMascot>
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(BotAvatar.radiusFor(ring)),
                 gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
                   colors: [for (final c in colors) c.withValues(alpha: 0.18 + 0.32 * voice)],
                 ),
               ),

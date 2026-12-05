@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / 月",
   "limitOfferGet": "升級至 {plan}",
   "limitOfferTry": "免費試用 {plan} {days} 天",
-  "limitOfferSeeAll": "查看所有方案"
+  "limitOfferSeeAll": "查看所有方案",
+  "appBrowserOtherBotUsing": "{bot} 正在使用此瀏覽器",
+  "appBrowserOtherBotNeedsYou": "{bot} 需要你在此瀏覽器中操作",
+  "appBrowserOtherBotWantsSite": "想要開啟 {site}",
+  "appBrowserLastUsedBy": "上次由 {bot} 使用",
+  "appBrowserLastUsedByOn": "上次由 {bot} 在 {site} 上使用",
+  "appBrowserOpenBotChat": "開啟 {bot}",
+  "appBrowserShowPage": "顯示頁面",
+  "screenHeldYouInControl": "你正在控制",
+  "screenHeldHandsBackIn": "{minutes, plural, other{{minutes} 分鐘後自動交還}}",
+  "screenHeldHandsBackSoon": "不到一分鐘後自動交還",
+  "computerInUseOtherChat": "{name} 正在為另一個聊天使用這台電腦",
+  "computerErrorSnapshotMissing": "電腦無法還原上次的快照。點「重試」會重新啟動它。",
+  "computerErrorFileMissing": "找不到這台電腦需要的檔案。點「重試」會重新啟動它。",
+  "updatesManagedByMicrosoftStore": "更新由 Microsoft Store 管理。",
+  "linuxCloseConfirmTitle": "關閉 Casama？",
+  "linuxCloseConfirmBody": "此桌面沒有可用的系統匣，因此關閉此視窗將會結束 Casama。伺服器上執行的機器人會繼續工作，但在重新開啟 Casama 之前，你將看不到即時更新或確認提示。",
+  "linuxCloseConfirmCancel": "保持開啟"
 }

@@ -87,6 +87,10 @@ class AppBrowserAsk {
 /// The person's answer to a site ask.
 enum AppBrowserSiteAnswer { once, always, never }
 
+/// Outcome of asking the person about a site: distinguishes an explicit "Never" from an unanswered,
+/// timed-out, or Escape-dismissed prompt (Mac U4, Linux U2).
+enum _SiteAskOutcome { once, always, never, unanswered }
+
 /// What the phone browser shows: who is using it, where it is, what is asked.
 @immutable
 class AppBrowserSession {
@@ -665,7 +669,8 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         );
         return _ok(switch (answer) {
           'allow' => 'allow',
-          'timeout' => 'timeout',
+          // No answer in time, or dismissed with Escape or the close button: not a no (Mac U4).
+          'timeout' || 'later' => 'timeout',
           _ => 'deny',
         });
       case 'handoff':
@@ -802,6 +807,9 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         'asked_denied',
         'The person said no to ${outcome.denied} on their device. Don\'t try it another way.',
       );
+    }
+    if (outcome.unanswered != null) {
+      return _unansweredSiteResult(outcome.unanswered!);
     }
     if (outcome.error != null) return _fail('error', outcome.error!);
     final p = await _refreshPage();
@@ -1023,6 +1031,9 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         'The person said no to ${outcome.denied} on their phone. Don\'t try it another way.',
       );
     }
+    if (outcome.unanswered != null) {
+      return _unansweredSiteResult(outcome.unanswered!);
+    }
     if (outcome.error != null) return _fail('error', outcome.error!);
     final p = await _refreshPage();
     final where = p.title.isEmpty ? p.url : p.title;
@@ -1089,17 +1100,25 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       case AppSiteRefused():
         return _refusedResult(decision);
       case AppSiteAsk(:final host, :final siteKind):
-        final answer = await _askSite(host, siteKind, call.run, call);
-        if (answer == AppBrowserSiteAnswer.once ||
-            answer == AppBrowserSiteAnswer.always) {
-          return null;
-        }
-        return _fail(
-          'asked_denied',
-          'The person said no to $host on their device. Don\'t try it another way.',
-        );
+        final outcome = await _askSite(host, siteKind, call.run, call);
+        return switch (outcome) {
+          _SiteAskOutcome.once || _SiteAskOutcome.always => null,
+          _SiteAskOutcome.never => _fail(
+            'asked_denied',
+            'The person said no to $host on their device. Don\'t try it another way.',
+          ),
+          _SiteAskOutcome.unanswered => _unansweredSiteResult(host),
+        };
     }
   }
+
+  /// The person didn't answer the site ask (it timed out or they put it off): not a no, so nothing
+  /// is saved and the bot may ask again later (Mac U4, Linux U2).
+  Map<String, Object?> _unansweredSiteResult(String host) => _fail(
+    'away',
+    'The person hasn\'t answered whether to open $host yet. That isn\'t a no: ask them in the chat '
+        'when they are back, then try again.',
+  );
 
   Map<String, Object?> _refusedResult(
     AppSiteRefused r,
@@ -1121,7 +1140,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
 
   // --- asks ------------------------------------------------------------------------------------
 
-  Future<AppBrowserSiteAnswer?> _askSite(
+  Future<_SiteAskOutcome> _askSite(
     String host,
     String? siteKind,
     AppBrowserRun run, [
@@ -1142,19 +1161,21 @@ class AppBrowserController extends Notifier<AppBrowserSession>
     switch (a) {
       case AppBrowserSiteAnswer.once:
         _once.add(host);
+        return _SiteAskOutcome.once;
       case AppBrowserSiteAnswer.always:
         _once.add(host);
         _addedAllowed.add(host);
         _policy = _policy.plus(allowed: [host]);
         unawaited(_saveSite(host, always: true));
+        return _SiteAskOutcome.always;
       case AppBrowserSiteAnswer.never:
         _addedBlocked.add(host);
         _policy = _policy.plus(blocked: [host]);
         unawaited(_saveSite(host, always: false));
+        return _SiteAskOutcome.never;
       case null:
-        break;
+        return _SiteAskOutcome.unanswered;
     }
-    return a;
   }
 
   /// Shows [ask] and waits for the person, up to the ask timeout ("timeout"), a cancelled call or
@@ -1195,6 +1216,16 @@ class AppBrowserController extends Notifier<AppBrowserSession>
   /// The person's answer to the step ask on screen.
   void answerStep(bool allow) => _answer(allow ? 'allow' : 'deny');
 
+  /// Puts the ask on screen off without an answer (Escape or its close button): unanswered, never a
+  /// no, so nothing is saved and the bot may ask again (Mac U4, Linux U2). [how] is `escape` or
+  /// `close`.
+  void dismissAskLater({String how = 'close'}) {
+    final ask = state.ask;
+    if (ask == null || _askAnswer == null) return;
+    Analytics.log('app_browser_ask_put_off', {'kind': ask.kind.name, 'how': how});
+    _answer('later');
+  }
+
   void _answer(String value) {
     final a = _askAnswer;
     if (a != null && !a.isCompleted) a.complete(value);
@@ -1218,6 +1249,7 @@ class AppBrowserController extends Notifier<AppBrowserSession>
       device = await ref
           .read(backendProvider)
           .updateAppBrowser(d.id, allowedSites: allowed, blockedSites: blocked);
+      if (ref.mounted) ref.invalidate(appBrowserStatusProvider);
       return true;
     } catch (e) {
       debugPrint('phone browser: saving $host failed: $e');
@@ -1525,11 +1557,17 @@ class AppBrowserController extends Notifier<AppBrowserSession>
         return false;
       case AppSiteAsk(:final host, :final siteKind):
         final run = state.run!;
-        final answer = await _askSite(host, siteKind, run);
+        final outcome = await _askSite(host, siteKind, run);
         final ok =
-            answer == AppBrowserSiteAnswer.once ||
-            answer == AppBrowserSiteAnswer.always;
-        if (!ok) _completeNav(_Nav.denied(host));
+            outcome == _SiteAskOutcome.once ||
+            outcome == _SiteAskOutcome.always;
+        if (!ok) {
+          _completeNav(
+            outcome == _SiteAskOutcome.never
+                ? _Nav.denied(host)
+                : _Nav.unanswered(host),
+          );
+        }
         return ok;
     }
   }
@@ -1827,27 +1865,48 @@ class AppBrowserController extends Notifier<AppBrowserSession>
 
 /// How a navigation the bot started ended.
 class _Nav {
-  const _Nav.settled() : refused = null, denied = null, error = null, capped = false;
-  const _Nav.capped() : refused = null, denied = null, error = null, capped = true;
+  const _Nav.settled()
+    : refused = null,
+      denied = null,
+      unanswered = null,
+      error = null,
+      capped = false;
+  const _Nav.capped()
+    : refused = null,
+      denied = null,
+      unanswered = null,
+      error = null,
+      capped = true;
   const _Nav.refused(AppSiteRefused this.refused)
     : denied = null,
+      unanswered = null,
       error = null,
       capped = false;
   const _Nav.denied(String this.denied)
     : refused = null,
+      unanswered = null,
+      error = null,
+      capped = false;
+  const _Nav.unanswered(String this.unanswered)
+    : refused = null,
+      denied = null,
       error = null,
       capped = false;
   const _Nav.error(String this.error)
     : refused = null,
       denied = null,
+      unanswered = null,
       capped = false;
   final AppSiteRefused? refused;
 
   /// The page was still loading when the wait for it ran out.
   final bool capped;
 
-  /// The site the person said no to on the way.
+  /// The site the person explicitly said no to on the way.
   final String? denied;
+
+  /// The site whose prompt timed out or was dismissed ("ask later").
+  final String? unanswered;
   final String? error;
 }
 

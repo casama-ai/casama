@@ -166,7 +166,7 @@ class GroupedTile extends StatelessWidget {
               ),
             ),
             if (trailing != null) ...[const SizedBox(width: AppSpace.xs), trailing!],
-            if (chevron) Icon(LucideIcons.chevronRight, color: selected ? scheme.primary : scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+            if (chevron) Icon(LucideIcons.chevronRightDir, color: selected ? scheme.primary : scheme.onSurfaceVariant.withValues(alpha: 0.7)),
           ],
         ),
       ),

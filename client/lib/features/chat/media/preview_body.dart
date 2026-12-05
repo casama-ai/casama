@@ -387,9 +387,9 @@ class _ZoomableImageViewState extends State<_ZoomableImageView> {
             ),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           bottom: 14,
-          right: 14,
+          end: 14,
           child: IconButton.filledTonal(
             tooltip: context.l10n.previewRotate90,
             onPressed: () => setState(() => _quarterTurns = (_quarterTurns + 1) % 4),

@@ -372,7 +372,7 @@ class _CallCardState extends ConsumerState<CallCard> {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 6, 12),
               child: AnimatedSize(
                 duration: AppMotion.of(
                   context,
@@ -398,7 +398,7 @@ class _CallCardState extends ConsumerState<CallCard> {
                       menu: live ? null : _menu(context),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -978,7 +978,7 @@ class _ActionRow extends StatelessWidget {
             ),
             if (onOpen != null)
               Icon(
-                LucideIcons.chevronRight,
+                LucideIcons.chevronRightDir,
                 size: 16,
                 color: scheme.onSurfaceVariant,
               ),
@@ -1042,7 +1042,7 @@ class _TaskRow extends StatelessWidget {
               ),
             ),
             Icon(
-              LucideIcons.chevronRight,
+              LucideIcons.chevronRightDir,
               size: 16,
               color: scheme.onSurfaceVariant,
             ),
@@ -1094,7 +1094,7 @@ class _TranscriptToggle extends StatelessWidget {
               turns: open ? 0.25 : 0,
               duration: AppMotion.of(context, AppMotion.fast),
               child: Icon(
-                LucideIcons.chevronRight,
+                LucideIcons.chevronRightDir,
                 size: 16,
                 color: scheme.onSurfaceVariant,
               ),
@@ -1121,7 +1121,7 @@ class _TranscriptInline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(left: 22, bottom: 4),
+    padding: const EdgeInsetsDirectional.only(start: 22, bottom: 4),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1289,7 +1289,7 @@ class _CallTranscriptSheetState extends State<CallTranscriptSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 12, 8),
           child: Row(
             children: [
               Expanded(

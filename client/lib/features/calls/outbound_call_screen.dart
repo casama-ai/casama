@@ -112,7 +112,7 @@ class _OutboundCallScreenState extends ConsumerState<OutboundCallScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpace.sm),
                     child: Align(
-                      alignment: t.role == OutboundCallTranscriptInnerRoleEnum.bot ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: t.role == OutboundCallTranscriptInnerRoleEnum.bot ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
                       child: Container(
                         constraints: const BoxConstraints(maxWidth: 520),
                         padding: const EdgeInsets.all(AppSpace.sm),

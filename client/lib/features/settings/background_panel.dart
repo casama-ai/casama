@@ -270,7 +270,7 @@ class _Swatch extends StatelessWidget {
                       child,
                       if (selected)
                         Align(
-                          alignment: Alignment.bottomRight,
+                          alignment: AlignmentDirectional.bottomEnd,
                           child: Container(
                             margin: const EdgeInsets.all(5),
                             width: 20,
@@ -385,9 +385,9 @@ class _PhotoSection extends ConsumerWidget {
         ] else ...[
           if (spec.photoCredit.isUsable)
             Padding(
-              padding: const EdgeInsets.only(
+              padding: const EdgeInsetsDirectional.only(
                 top: AppSpace.xs,
-                left: AppSpace.xxs,
+                start: AppSpace.xxs,
               ),
               child: InkWell(
                 onTap: spec.photoCreditUrl == null
@@ -404,7 +404,7 @@ class _PhotoSection extends ConsumerWidget {
             ),
           const SizedBox(height: AppSpace.sm),
           AppCard(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpace.md,
               AppSpace.xxs,
               AppSpace.sm,

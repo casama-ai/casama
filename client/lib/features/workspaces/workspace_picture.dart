@@ -907,8 +907,8 @@ class _EditableWorkspaceAvatarState extends ConsumerState<EditableWorkspaceAvata
                       ),
                     ),
                   ),
-                Positioned(
-                  right: -3,
+                PositionedDirectional(
+                  end: -3,
                   bottom: -3,
                   child: Container(
                     width: badge,

@@ -184,7 +184,7 @@ class _ActingCardState extends ConsumerState<_ActingCard> {
                       ),
                       if (long)
                         Padding(
-                          padding: top.copyWith(left: 4),
+                          padding: EdgeInsetsDirectional.only(top: _expanded ? 6 : 0, start: 4),
                           child: Icon(_expanded ? LucideIcons.chevronUp : LucideIcons.chevronDown, size: 18, color: fg),
                         ),
                       const SizedBox(width: 6),

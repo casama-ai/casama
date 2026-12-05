@@ -34,7 +34,7 @@ final summaryComponent = liveCard('Summary', const ['title', 'subtitle', 'imageU
         Stack(
           children: [
             CardImage(url: img, height: 170, width: double.infinity, radius: AppRadius.tile),
-            Positioned(right: 4, top: 4, child: Container(decoration: BoxDecoration(color: Colors.black38, borderRadius: BorderRadius.circular(16)), child: Theme(data: ThemeData.dark(), child: const LiveMenu()))),
+            PositionedDirectional(end: 4, top: 4, child: Container(decoration: BoxDecoration(color: Colors.black38, borderRadius: BorderRadius.circular(16)), child: Theme(data: ThemeData.dark(), child: const LiveMenu()))),
           ],
         ),
         const SizedBox(height: 12),
@@ -71,7 +71,7 @@ final summaryComponent = liveCard('Summary', const ['title', 'subtitle', 'imageU
       ],
       if (p.s('url') case final u?)
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(onPressed: () => openCardLink(u), icon: const Icon(LucideIcons.bookOpen, size: 16), label: Text(context.l10n.cardReadMore)),
         ),
       composedFooter(context, p),
@@ -352,7 +352,7 @@ class _RecipeState extends State<_Recipe> {
                         Icon(_have.contains(i) ? LucideIcons.circleCheck : LucideIcons.circle, size: 18, color: _have.contains(i) ? context.appColors.positive : context.colorScheme.outline),
                         const SizedBox(width: 10),
                         if (x.n('qty') case final q?)
-                          Padding(padding: const EdgeInsets.only(right: 6), child: Text('${_qty(q, x.s('unit'))}${x.s('unit') == null ? '' : ' ${x.s('unit')}'}', style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppText.tabular))),
+                          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text('${_qty(q, x.s('unit'))}${x.s('unit') == null ? '' : ' ${x.s('unit')}'}', style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppText.tabular))),
                         Expanded(child: Text(x.s('text') ?? '', style: context.cardBody?.copyWith(decoration: _have.contains(i) ? TextDecoration.lineThrough : null, color: _have.contains(i) ? context.colorScheme.onSurfaceVariant : null))),
                       ],
                     ),
@@ -373,7 +373,7 @@ class _RecipeState extends State<_Recipe> {
           if (_showSteps)
             for (final (i, s) in steps.indexed) _NumberedRow(n: i + 1, text: s, color: const Color(0xFFE67E22)),
         ],
-        if (p.s('url') != null) Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: () => openCardLink(p.s('url')), icon: const Icon(LucideIcons.externalLink, size: 14), label: Text(l.cardFullRecipe))),
+        if (p.s('url') != null) Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(onPressed: () => openCardLink(p.s('url')), icon: const Icon(LucideIcons.externalLink, size: 14), label: Text(l.cardFullRecipe))),
         composedFooter(context, p),
       ],
     );
@@ -466,7 +466,7 @@ final comparisonComponent = liveCard('Comparison', const ['title', 'items', 'row
               for (final r in rows)
                 TableRow(
                   children: [
-                    Padding(padding: const EdgeInsets.fromLTRB(8, 10, 4, 10), child: WholeWords(r.s('label') ?? '', align: TextAlign.start, style: context.cardLabel?.copyWith(fontWeight: FontWeight.w600))),
+                    Padding(padding: const EdgeInsetsDirectional.fromSTEB(8, 10, 4, 10), child: WholeWords(r.s('label') ?? '', align: TextAlign.start, style: context.cardLabel?.copyWith(fontWeight: FontWeight.w600))),
                     for (var i = 0; i < items.length; i++)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
@@ -554,7 +554,7 @@ final timelineComponent = liveCard('Timeline', const ['title', 'events'], (conte
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(width: 78, child: Padding(padding: const EdgeInsets.only(top: 1), child: Text(e.s('when') ?? '', textAlign: TextAlign.right, style: context.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, color: c)))),
+                SizedBox(width: 78, child: Padding(padding: const EdgeInsets.only(top: 1), child: Text(e.s('when') ?? '', textAlign: TextAlign.end, style: context.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, color: c)))),
                 const SizedBox(width: 10),
                 Column(
                   children: [
@@ -818,7 +818,7 @@ final statusComponent = liveCard('Status', const ['title', 'kind', 'state', 'ref
             ),
           ),
         ],
-        if (p.s('url') != null) Align(alignment: Alignment.centerLeft, child: TextButton.icon(onPressed: () => openCardLink(p.s('url')), icon: Icon(icon, size: 14), label: Text(context.l10n.cardOpen))),
+        if (p.s('url') != null) Align(alignment: AlignmentDirectional.centerStart, child: TextButton.icon(onPressed: () => openCardLink(p.s('url')), icon: Icon(icon, size: 14), label: Text(context.l10n.cardOpen))),
       ],
     ),
     footer: composedFooter(context, p),
@@ -1073,15 +1073,17 @@ class _DataTableBodyState extends State<_DataTableBody> {
                 child: table,
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 0,
               bottom: 0,
-              right: 0,
+              end: 0,
               width: 18,
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
+                      begin: AlignmentDirectional.centerStart,
+                      end: AlignmentDirectional.centerEnd,
                       colors: [
                         scheme.surfaceContainerLow.withValues(alpha: 0),
                         scheme.surfaceContainerLow.withValues(alpha: 0.9),

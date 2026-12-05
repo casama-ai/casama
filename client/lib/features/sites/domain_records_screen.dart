@@ -140,7 +140,7 @@ class DomainRecordsScreen extends ConsumerWidget {
                 ),
               const SizedBox(height: AppSpace.lg),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: GlowButton.icon(
                   key: const Key('dnsRecordAdd'),
                   onPressed: add,

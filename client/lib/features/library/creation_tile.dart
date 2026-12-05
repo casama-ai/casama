@@ -13,17 +13,30 @@ import '../../theme/app_tokens.dart';
 import '../../ui/decode_size.dart';
 
 /// The glyph for a kind of creation.
-IconData creationIcon(CreationKind kind, {String? label}) => switch (kind) {
-  CreationKind.page =>
-    (label ?? '').toLowerCase() == 'game'
-        ? LucideIcons.gamepad2
-        : LucideIcons.globe,
-  CreationKind.image => LucideIcons.image,
-  CreationKind.video => LucideIcons.film,
-  CreationKind.audio => LucideIcons.audioLines,
-  CreationKind.document => LucideIcons.fileText,
-  CreationKind.file => LucideIcons.file,
-};
+IconData creationIcon(CreationKind kind, {String? label, String? mime, String? title}) {
+  final lowerMime = (mime ?? '').toLowerCase();
+  final lowerTitle = (title ?? '').toLowerCase();
+  if (lowerMime == 'application/zip' ||
+      lowerMime == 'application/x-zip-compressed' ||
+      lowerMime == 'application/gzip' ||
+      lowerMime == 'application/x-tar' ||
+      lowerTitle.endsWith('.zip') ||
+      lowerTitle.endsWith('.tar.gz') ||
+      lowerTitle.endsWith('.tgz')) {
+    return LucideIcons.fileArchive;
+  }
+  return switch (kind) {
+    CreationKind.page =>
+      (label ?? '').toLowerCase() == 'game'
+          ? LucideIcons.gamepad2
+          : LucideIcons.globe,
+    CreationKind.image => LucideIcons.image,
+    CreationKind.video => LucideIcons.film,
+    CreationKind.audio => LucideIcons.audioLines,
+    CreationKind.document => LucideIcons.fileText,
+    CreationKind.file => LucideIcons.file,
+  };
+}
 
 /// The word on a tile's pill: the bot's own label (Site, Game, Report…) or the kind.
 String creationKindLabel(AppLocalizations l10n, Creation c) {
@@ -104,7 +117,12 @@ class DrawnCover extends StatelessWidget {
       decoration: BoxDecoration(color: scheme.surfaceContainerHigh),
       child: Center(
         child: Icon(
-          creationIcon(creation.kind, label: creation.label),
+          creationIcon(
+            creation.kind,
+            label: creation.label,
+            mime: creation.mime,
+            title: creation.title,
+          ),
           size: big ? 48 : 36,
           color: scheme.onSurfaceVariant,
         ),
@@ -192,25 +210,30 @@ class _CreationTileState extends State<CreationTile> {
                   fit: StackFit.expand,
                   children: [
                     CreationCover(creation: c),
-                    Positioned(
-                      left: 8,
+                    PositionedDirectional(
+                      start: 8,
                       top: 8,
                       child: _Pill(
-                        icon: creationIcon(c.kind, label: c.label),
+                        icon: creationIcon(
+                          c.kind,
+                          label: c.label,
+                          mime: c.mime,
+                          title: c.title,
+                        ),
                         text: duration == null
                             ? creationKindLabel(l10n, c)
                             : '${creationKindLabel(l10n, c)} · ${clock(duration)}',
                       ),
                     ),
                     if (c.pinned && !showCheck)
-                      const Positioned(
-                        right: 8,
+                      const PositionedDirectional(
+                        end: 8,
                         top: 8,
                         child: _Pill(icon: LucideIcons.pin),
                       ),
                     if (showCheck)
-                      Positioned(
-                        right: 4,
+                      PositionedDirectional(
+                        end: 4,
                         top: 4,
                         child: Material(
                           color: Colors.black.withValues(alpha: 0.35),
@@ -237,12 +260,15 @@ class _CreationTileState extends State<CreationTile> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      c.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    Tooltip(
+                      message: c.title,
+                      child: Text(
+                        c.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 2),

@@ -63,7 +63,7 @@ class _OneTimeSecretCardState extends State<OneTimeSecretCard> {
               borderRadius: BorderRadius.circular(AppRadius.row),
               onTap: _copy,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.sm, AppSpace.xs, AppSpace.sm),
+                padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.sm, AppSpace.sm, AppSpace.xs, AppSpace.sm),
                 child: Row(
                   children: [
                     Expanded(child: SelectableText(widget.value, style: AppText.mono.copyWith(fontSize: 13))),

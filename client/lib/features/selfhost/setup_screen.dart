@@ -216,7 +216,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
       ),
     );
     final header = Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpace.xl, AppSpace.sm, AppSpace.xs, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.xl, AppSpace.sm, AppSpace.xs, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
@@ -288,7 +288,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                 Expanded(
                   flex: 9,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, 0, AppSpace.md),
+                    padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, 0, AppSpace.md),
                     child: SetupArtPane(stage: stage),
                   ),
                 ),
@@ -404,7 +404,7 @@ class _Heading extends StatelessWidget {
     children: [
       if (icon != null)
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Icon(icon, size: 32, color: context.colorScheme.primary),
         ),
       Text(
@@ -565,7 +565,7 @@ class _DockerStepState extends State<DockerStep> {
             children: [
               for (final (i, text) in [windows ? l10n.setupDockerStep1Windows : l10n.setupDockerStep1, l10n.setupDockerStep2, l10n.setupDockerStep3].indexed)
                 GroupedTile(
-                  icon: [LucideIcons.folderDown, LucideIcons.squareCheckBig, LucideIcons.undo2][i],
+                  icon: [LucideIcons.folderDown, LucideIcons.squareCheckBig, LucideIcons.undo2Dir][i],
                   title: text,
                 ),
             ],
@@ -1519,7 +1519,7 @@ class FinishSetupCard extends ConsumerWidget {
         return ShowHide(child: CalmSheet(
           key: const Key('finishSetupCard'),
           margin: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xs, AppSpace.md, AppSpace.xs),
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xs, AppSpace.xxs, AppSpace.sm),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.xs, AppSpace.xxs, AppSpace.sm),
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpace.xs,
@@ -1539,7 +1539,7 @@ class FinishSetupCard extends ConsumerWidget {
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: AppSpace.sm),
+                  padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: AppSpace.xs,

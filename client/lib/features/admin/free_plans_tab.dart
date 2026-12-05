@@ -369,12 +369,12 @@ class _CodeCard extends StatelessWidget {
     final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
     return AppCard(
       key: Key('freeCode-${c.id}'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, AppSpace.xs, AppSpace.xs),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, AppSpace.xs, AppSpace.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(right: AppSpace.sm),
+            padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -405,7 +405,7 @@ class _CodeCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpace.sm),
           Padding(
-            padding: const EdgeInsets.only(right: AppSpace.sm),
+            padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
             child: AdminMeter(
               fraction: c.maxRedemptions > 0 ? c.redeemedCount / c.maxRedemptions : null,
               tone: c.disabled ? AdminTone.neutral : null,
@@ -414,7 +414,7 @@ class _CodeCard extends StatelessWidget {
             ),
           ),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               key: Key('freeCodeToggle-${c.id}'),
               onPressed: onToggle,

@@ -280,7 +280,7 @@ class _Bar extends StatelessWidget {
       child: Container(
         height: height,
         color: context.appColors.hairline,
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TweenAnimationBuilder<double>(
           tween: Tween(end: fraction),
           duration: AppMotion.of(context, const Duration(milliseconds: 500)),
@@ -692,8 +692,8 @@ class _FixIt extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.card),
         gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
           colors: [
             scheme.primary.withValues(alpha: dark ? 0.16 : 0.10),
             colors.info.withValues(alpha: dark ? 0.07 : 0.05),
@@ -983,7 +983,7 @@ class _ResetResult extends StatelessWidget {
     final erase = op.kind == ComputerOperationKindEnum.erase;
     return AppCard(
       key: const Key('resetResult'),
-      padding: const EdgeInsets.fromLTRB(14, 12, 6, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 6, 10),
       color: tone.withValues(alpha: context.isDark ? 0.10 : 0.07),
       borderColor: tone.withValues(alpha: 0.28),
       child: Row(
@@ -1023,7 +1023,7 @@ class _ResetResult extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpace.xs),
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: FilledButton.tonalIcon(
                         key: Key(failed ? 'resetRetry' : 'resetUndo'),
                         onPressed: busy ? null : (failed ? onRetry : onUndo),
@@ -1038,7 +1038,7 @@ class _ResetResult extends StatelessWidget {
                             : Icon(
                                 failed
                                     ? LucideIcons.rotateCw
-                                    : LucideIcons.undo2,
+                                    : LucideIcons.undo2Dir,
                                 size: 16,
                               ),
                         label: Text(failed ? l10n.retry : l10n.undo),
@@ -1961,7 +1961,7 @@ class _ProcessesSection extends StatelessWidget {
                   for (final p in mine.take(8))
                     Padding(
                       key: Key('process-${p.pid}'),
-                      padding: const EdgeInsets.fromLTRB(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
                         AppSpace.md,
                         10,
                         AppSpace.xs,
@@ -2390,7 +2390,7 @@ class _History extends ConsumerWidget {
                           ),
                         if (!showAll && list.length > shown.length)
                           Align(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             child: TextButton(
                               key: const Key('historyAll'),
                               onPressed: onShowAll,

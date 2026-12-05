@@ -162,7 +162,7 @@ class _ToolCard extends StatelessWidget {
     final card = AnimatedContainer(
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
-      padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 14, 10),
       decoration: BoxDecoration(
         color: Color.alphaBlend(
           tint.withValues(alpha: context.isDark ? 0.14 : 0.07),
@@ -242,7 +242,7 @@ class _ToolCard extends StatelessWidget {
                 run.state == ToolRunState.needsApproval &&
                     run.approvalId != null
                 ? Padding(
-                    padding: const EdgeInsets.only(top: 8, left: 48),
+                    padding: const EdgeInsetsDirectional.only(top: 8, start: 48),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -444,7 +444,7 @@ class _Elapsed extends StatelessWidget {
         final s = DateTime.now().difference(run.started).inSeconds;
         if (s < 3) return const SizedBox.shrink();
         return Padding(
-          padding: const EdgeInsets.only(left: 8),
+          padding: const EdgeInsetsDirectional.only(start: 8),
           child: Text(
             context.l10n.callToolSeconds(s),
             style: context.textTheme.labelSmall?.copyWith(

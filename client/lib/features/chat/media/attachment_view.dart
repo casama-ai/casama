@@ -171,7 +171,7 @@ class FileCard extends StatelessWidget {
         onTap: onTap,
         customBorder: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -282,7 +282,7 @@ class PageCard extends ConsumerWidget {
                 child: CreationCover(creation: item),
               ),
             Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

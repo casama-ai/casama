@@ -85,6 +85,7 @@ const analyticsClientEvents = <String>{
   'starter_tapped',
   'intro_video_opened',
   'intro_video_closed',
+  'linux_window_close',
   'intro_video_youtube',
   'intro_video_dismissed',
   'feature_used',
@@ -174,6 +175,10 @@ const analyticsClientEvents = <String>{
   'admin_quick_action_run',
   'other_devices_opened',
   'other_devices_link_clicked',
+  'stage_owner_chat_opened',
+  'app_browser_ask_put_off',
+  'screen_hold_auto_released',
+  'made_here_chat_file_opened',
 };
 
 /// The closed list of `feature_used` features.

@@ -307,7 +307,7 @@ class _CloudBuySheetState extends ConsumerState<CloudBuySheet> {
               store.source != null &&
               _channels.any((c) => c != PurchaseChannel.web))
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 key: const Key('shCloudRestore'),
                 onPressed: _busy

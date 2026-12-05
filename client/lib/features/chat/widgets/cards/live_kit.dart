@@ -640,7 +640,7 @@ class _FooterButton extends StatelessWidget {
 class LivePanel extends StatelessWidget {
   const LivePanel({super.key, required this.child, this.padding = const EdgeInsets.all(14), this.color, this.gradient});
   final Widget child;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final Color? color;
   final Gradient? gradient;
   @override
@@ -896,23 +896,23 @@ class RangeBar extends StatelessWidget {
       return SizedBox(
         height: math.max(height, 12),
         child: Stack(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           children: [
             Container(height: height, decoration: BoxDecoration(color: context.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(height))),
-            Positioned(
-              left: a,
+            PositionedDirectional(
+              start: a,
               width: math.max(height, b - a),
               child: Container(
                 height: height,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: colors ?? [context.colorScheme.primary, context.colorScheme.tertiary]),
+                  gradient: LinearGradient(begin: AlignmentDirectional.centerStart, end: AlignmentDirectional.centerEnd, colors: colors ?? [context.colorScheme.primary, context.colorScheme.tertiary]),
                   borderRadius: BorderRadius.circular(height),
                 ),
               ),
             ),
             if (marker != null)
-              Positioned(
-                left: (((marker! - min) / span).clamp(0.0, 1.0) * box.maxWidth - 5).clamp(0.0, math.max(0.0, box.maxWidth - 10)),
+              PositionedDirectional(
+                start: (((marker! - min) / span).clamp(0.0, 1.0) * box.maxWidth - 5).clamp(0.0, math.max(0.0, box.maxWidth - 10)),
                 child: Container(width: 10, height: 10, decoration: BoxDecoration(color: context.colorScheme.surface, shape: BoxShape.circle, border: Border.all(color: context.colorScheme.onSurface, width: 2))),
               ),
           ],
@@ -1031,7 +1031,7 @@ class ViewChips extends StatelessWidget {
         children: [
           for (final (value, label) in options)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsetsDirectional.only(end: 6),
               child: Material(
                 color: value == selected ? (onDark ? Colors.white : scheme.onSurface) : (onDark ? Colors.white.withValues(alpha: 0.14) : scheme.surfaceContainerHighest.withValues(alpha: 0.7)),
                 shape: const StadiumBorder(),

@@ -95,7 +95,7 @@ final fareCalendarComponent = liveCard(
             onMonth: id == null ? null : openMonth,
           ),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const Key('fareCalEdit'),
               onPressed: () => showFlightSearchSheet(
@@ -172,7 +172,7 @@ class FareCalendarView extends StatelessWidget {
             children: [
               _MonthArrow(
                 key: const Key('fareCalPrev'),
-                icon: LucideIcons.chevronLeft,
+                icon: LucideIcons.chevronLeftDir,
                 month: months.s('prev'),
                 onTap: busy ? null : onMonth,
               ),
@@ -187,7 +187,7 @@ class FareCalendarView extends StatelessWidget {
               ),
               _MonthArrow(
                 key: const Key('fareCalNext'),
-                icon: LucideIcons.chevronRight,
+                icon: LucideIcons.chevronRightDir,
                 month: months.s('next'),
                 onTap: busy ? null : onMonth,
               ),

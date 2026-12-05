@@ -334,7 +334,7 @@ class _BuySheetState extends ConsumerState<_BuySheet> {
           onChanged: (v) => setState(() => _terms = v ?? false),
           title: Text(l10n.domainBuyTerms),
           subtitle: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const Key('domainBuyReadTerms'),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
@@ -358,7 +358,7 @@ class _BuySheetState extends ConsumerState<_BuySheet> {
             leading: const Icon(LucideIcons.layoutTemplate),
             title: Text(l10n.domainBuySite),
             subtitle: Text(siteTitle),
-            trailing: const Icon(LucideIcons.chevronRight),
+            trailing: const Icon(LucideIcons.chevronRightDir),
             onTap: _pickSite,
           ),
       ],
@@ -459,7 +459,7 @@ class _DomainOrderScreenState extends ConsumerState<DomainOrderScreen> {
       'registered' => (null, null, l10n.domainOrderSettingUp(o.name), true),
       'refunding' => (null, null, l10n.domainOrderRefunding(o.name), true),
       'refunded' => (
-        LucideIcons.undo2,
+        LucideIcons.undo2Dir,
         colors.warning,
         l10n.domainOrderRefunded(o.name),
         false,

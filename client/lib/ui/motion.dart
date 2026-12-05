@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
+import '../core/background_tickers.dart';
+
 /// Small motion toolkit on plain animation controllers (and one timer-paced phase for indicators
 /// that stay on screen for hours, [LowRatePhase]), so nothing is left running when a widget goes
 /// away, and every effect respects the system's reduce-motion setting.
@@ -147,9 +149,46 @@ class LowRatePhase extends StatefulWidget {
   State<LowRatePhase> createState() => _LowRatePhaseState();
 }
 
-class _LowRatePhaseState extends State<LowRatePhase> with WidgetsBindingObserver {
-  final _clock = Stopwatch();
+/// One shared timer per [fps] bucket so N working-bot indicators in the sidebar tick on the same
+/// frame instead of firing N staggered timers at up to 60+ frames/sec (build 138 Linux Check 8 /
+/// Windows Check 9).
+class _SharedLowRateClock {
+  _SharedLowRateClock(this.fps);
+  final int fps;
+  final _listeners = <VoidCallback>{};
+  final _stopwatch = Stopwatch();
   Timer? _timer;
+
+  static final _clocks = <int, _SharedLowRateClock>{};
+
+  static _SharedLowRateClock of(int fps) => _clocks.putIfAbsent(fps.clamp(1, 60), () => _SharedLowRateClock(fps.clamp(1, 60)));
+
+  int get elapsedMicroseconds => _stopwatch.elapsedMicroseconds;
+
+  void add(VoidCallback fn) {
+    _listeners.add(fn);
+    if (_timer == null) {
+      _stopwatch.start();
+      _timer = Timer.periodic(Duration(microseconds: 1000000 ~/ fps), (_) {
+        for (final cb in List<VoidCallback>.of(_listeners)) {
+          cb();
+        }
+      });
+    }
+  }
+
+  void remove(VoidCallback fn) {
+    _listeners.remove(fn);
+    if (_listeners.isEmpty) {
+      _timer?.cancel();
+      _timer = null;
+      _stopwatch.stop();
+    }
+  }
+}
+
+class _LowRatePhaseState extends State<LowRatePhase> with WidgetsBindingObserver {
+  _SharedLowRateClock? _clock;
   var _allowed = false;
   var _t = 0.0;
 
@@ -157,6 +196,7 @@ class _LowRatePhaseState extends State<LowRatePhase> with WidgetsBindingObserver
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    desktopWindowShown.addListener(_sync);
   }
 
   @override
@@ -167,37 +207,47 @@ class _LowRatePhaseState extends State<LowRatePhase> with WidgetsBindingObserver
   }
 
   @override
+  void didUpdateWidget(covariant LowRatePhase oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.fps != widget.fps && _clock != null) {
+      _clock!.remove(_tick);
+      _clock = null;
+      _sync();
+    }
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) => _sync();
 
   void _sync() {
     final front = (WidgetsBinding.instance.lifecycleState ?? AppLifecycleState.resumed) == AppLifecycleState.resumed;
-    final run = _allowed && front;
-    if (run && _timer == null) {
-      _clock.start();
-      _timer = Timer.periodic(Duration(microseconds: 1000000 ~/ widget.fps.clamp(1, 60)), (_) => _tick());
-    } else if (!run && _timer != null) {
-      _timer!.cancel();
-      _timer = null;
-      _clock.stop();
+    final run = _allowed && front && desktopWindowShown.value;
+    if (run && _clock == null) {
+      _clock = _SharedLowRateClock.of(widget.fps)..add(_tick);
+    } else if (!run && _clock != null) {
+      _clock!.remove(_tick);
+      _clock = null;
     }
   }
 
   void _tick() {
-    if (!mounted) return;
+    if (!mounted || _clock == null) return;
     final period = widget.period.inMicroseconds;
     if (period <= 0) return;
-    setState(() => _t = (_clock.elapsedMicroseconds % period) / period);
+    setState(() => _t = (_clock!.elapsedMicroseconds % period) / period);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _timer?.cancel();
+    desktopWindowShown.removeListener(_sync);
+    _clock?.remove(_tick);
+    _clock = null;
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(context, _t, widget.child);
+  Widget build(BuildContext context) => RepaintBoundary(child: widget.builder(context, _t, widget.child));
 }
 
 /// Repeats a gentle scale (and optional fade) back and forth: status dots, recording. With [fps],

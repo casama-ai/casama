@@ -302,7 +302,7 @@ class _ContactSupportSheetState extends ConsumerState<ContactSupportSheet> {
           ? l10n.contactSupportHelp
           : l10n.contactSupportHelpMail,
       submitLabel: viaServer ? l10n.supportSend : l10n.supportWriteEmail,
-      submitIcon: LucideIcons.send,
+      submitIcon: LucideIcons.sendDir,
       submitKey: const Key('supportSend'),
       busy: _busy,
       onSubmit: viaServer && !supportMessageReady(_message.text) ? null : _send,
@@ -468,7 +468,7 @@ class _FeedbackSheetState extends ConsumerState<FeedbackSheet> {
       title: l10n.sendFeedback,
       subtitle: l10n.feedbackHelp,
       submitLabel: l10n.supportSend,
-      submitIcon: LucideIcons.send,
+      submitIcon: LucideIcons.sendDir,
       submitKey: const Key('feedbackSend'),
       busy: _busy,
       onSubmit: _ready ? _send : null,
@@ -795,7 +795,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   AppSpace.gutter,
                   AppSpace.xs,
                   AppSpace.xs,
@@ -847,9 +847,9 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
                           ],
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(
+                          padding: const EdgeInsetsDirectional.only(
                             top: AppSpace.xxs,
-                            right: AppSpace.sm,
+                            end: AppSpace.sm,
                           ),
                           child: Text(
                             l10n.supportAiNote,
@@ -953,11 +953,11 @@ class _HelpBubble extends ConsumerWidget {
     final colors = context.appColors;
     if (line.fromMe) {
       return Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: Container(
-          margin: const EdgeInsets.only(
+          margin: const EdgeInsetsDirectional.only(
             bottom: AppSpace.sm,
-            left: AppSpace.xxl,
+            start: AppSpace.xxl,
           ),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpace.md,
@@ -1000,7 +1000,7 @@ class _HelpBubble extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpace.xs),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton.icon(
                   onPressed: onContact,
                   icon: const Icon(LucideIcons.mail, size: 16),
@@ -1019,7 +1019,7 @@ class _HelpBubble extends ConsumerWidget {
         if (seenPlaces.add(p.id)) p,
     ].take(2).toList();
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpace.md, right: AppSpace.lg),
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpace.md, end: AppSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1051,7 +1051,7 @@ class _HelpBubble extends ConsumerWidget {
                 for (final p in places)
                   ActionChip(
                     key: Key('supportPlace-${p.id}'),
-                    avatar: const Icon(LucideIcons.arrowRight, size: 14),
+                    avatar: const Icon(LucideIcons.arrowRightDir, size: 14),
                     label: Text(
                       'Go to ${p.label}',
                       overflow: TextOverflow.ellipsis,
@@ -1127,7 +1127,7 @@ class _HelpBubble extends ConsumerWidget {
                   FilledButton.icon(
                     key: const Key('supportHandoffSend'),
                     onPressed: onContact,
-                    icon: const Icon(LucideIcons.send, size: 16),
+                    icon: const Icon(LucideIcons.sendDir, size: 16),
                     label: Text(l10n.supportHandoffButton),
                   ),
                 ],
@@ -1287,7 +1287,7 @@ class _SupportScreenState extends ConsumerState<SupportScreen> {
                     suffixIcon: IconButton(
                       key: const Key('supportQuestionGo'),
                       tooltip: l10n.send,
-                      icon: const Icon(LucideIcons.arrowRight, size: 18),
+                      icon: const Icon(LucideIcons.arrowRightDir, size: 18),
                       onPressed: () => _openChat(_question.text),
                     ),
                   ),

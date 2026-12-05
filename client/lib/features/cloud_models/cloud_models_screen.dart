@@ -128,7 +128,7 @@ class _CloudModelsRowState extends ConsumerState<CloudModelsRow> {
             else if (s.connected)
               ExcludeSemantics(
                 child: Icon(
-                  LucideIcons.chevronRight,
+                  LucideIcons.chevronRightDir,
                   color: scheme.onSurfaceVariant,
                 ),
               ),
@@ -1065,7 +1065,7 @@ class CloudBanner extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpace.md,
             AppSpace.xxs,
             AppSpace.xs,

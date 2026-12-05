@@ -821,7 +821,12 @@ class _RenderWallpaper extends RenderBox {
     final key = (drawings, px);
     final cached = _masks[key];
     if (cached != null) return cached;
-    if (_masks.length >= 4) _masks.clear();
+    if (_masks.length >= 4) {
+      for (final img in _masks.values) {
+        img.dispose();
+      }
+      _masks.clear();
+    }
     final recorder = ui.PictureRecorder();
     Canvas(recorder)
       ..scale(px / _tile)
@@ -837,7 +842,12 @@ class _RenderWallpaper extends RenderBox {
     final key = (drawings, ink.toARGB32());
     final cached = _tiles[key];
     if (cached != null) return cached;
-    if (_tiles.length > 24) _tiles.clear();
+    if (_tiles.length > 24) {
+      for (final pic in _tiles.values) {
+        pic.dispose();
+      }
+      _tiles.clear();
+    }
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     final rnd = math.Random(drawings.seed);

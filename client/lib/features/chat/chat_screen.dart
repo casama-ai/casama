@@ -1667,7 +1667,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         showBack: layout == LayoutSize.phone ? true : null,
         leading: layout == LayoutSize.phone
             ? HeaderIconButton(
-                icon: LucideIcons.arrowLeft,
+                icon: LucideIcons.arrowLeftDir,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => context.canPop() ? context.pop() : context.go('/bots'),
               )
@@ -1727,7 +1727,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               live: computerLive,
               child: HeaderIconButton(
                 key: const Key('computerPanelToggle'),
-                icon: LucideIcons.panelRight,
+                icon: LucideIcons.panelRightDir,
                 tooltip: ref.watch(computerPanelProvider) ? l10n.hideComputer : l10n.showComputer,
                 selected: ref.watch(computerPanelProvider),
                 onPressed: ref.read(computerPanelProvider.notifier).toggle,
@@ -2803,7 +2803,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 leading: BotAvatar(name: b.name, avatar: b.avatarUrl, size: 36),
                 title: Text(b.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: i == 0 ? Text(l10n.groupLead) : null,
-                trailing: const Icon(LucideIcons.chevronRight, size: 18),
+                trailing: const Icon(LucideIcons.chevronRightDir, size: 18),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   context.pushOnce('/bots/${b.id}/settings');
@@ -2969,8 +2969,8 @@ class _PendingChip extends StatelessWidget {
         // Uploading shows as a small ring in the corner, not a veil: the photo can still be
         // edited and the message sent meanwhile.
         if (uploading)
-          const Positioned(
-            left: 6,
+          const PositionedDirectional(
+            start: 6,
             top: 6,
             child: SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round)),
           ),
@@ -2991,8 +2991,8 @@ class _PendingChip extends StatelessWidget {
             ),
           )
         else if (onEdit != null)
-          Positioned(
-            right: 4,
+          PositionedDirectional(
+            end: 4,
             bottom: 4,
             child: Material(
               color: Colors.black.withValues(alpha: 0.55),
@@ -3011,9 +3011,9 @@ class _PendingChip extends StatelessWidget {
               ),
             ),
           ),
-        Positioned(
+        PositionedDirectional(
           top: -6,
-          right: -6,
+          end: -6,
           child: Material(
             color: scheme.onSurface,
             shape: const CircleBorder(),
@@ -3061,7 +3061,7 @@ class _AttachButton extends StatelessWidget {
       key: key,
       leadingIcon: Icon(icon, size: 20),
       onPressed: onPressed,
-      child: Padding(padding: const EdgeInsets.only(right: 16), child: Text(label)),
+      child: Padding(padding: const EdgeInsetsDirectional.only(end: 16), child: Text(label)),
     );
     return MenuAnchor(
       alignmentOffset: const Offset(0, -8),
@@ -3297,7 +3297,7 @@ class _EmptyThread extends ConsumerWidget {
                                       onAsk(suggestions[i].$2);
                                     },
                               radius: AppRadius.tile,
-                              padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.sm, 14),
+                              padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.sm, 14),
                               child: Row(
                                 children: [
                                   ExcludeSemantics(
@@ -3343,8 +3343,8 @@ class _HeroMark extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           BotAvatar(name: name.isEmpty ? '?' : name, avatar: avatar, size: size),
-          Positioned(
-            right: 0,
+          PositionedDirectional(
+            end: 0,
             bottom: 0,
             child: Container(
               width: 34,
@@ -3399,7 +3399,7 @@ class _MoreMenu extends ConsumerWidget {
       key: key,
       leadingIcon: Icon(icon, size: 20),
       onPressed: onPressed,
-      child: Padding(padding: const EdgeInsets.only(right: 24), child: Text(label)),
+      child: Padding(padding: const EdgeInsetsDirectional.only(end: 24), child: Text(label)),
     );
     // A fixed width lets the menu's right edge line up with the button: 42 wide with its padding,
     // 36 inside the phone header's capsule.
@@ -3428,7 +3428,7 @@ class _MoreMenu extends ConsumerWidget {
                 Analytics.log('chat_header_action', {'action': 'made_here', 'placement': 'menu'});
                 showMadeHereSheet(context, botId: botId, conversationId: conv.isEmpty ? null : conv);
               },
-              child: Padding(padding: const EdgeInsets.only(right: 12), child: Text(l10n.madeHere)),
+              child: Padding(padding: const EdgeInsetsDirectional.only(end: 12), child: Text(l10n.madeHere)),
             ),
         if (onFind != null) item(LucideIcons.textSearch, l10n.findInChat, onFind!, key: const Key('findInChat')),
         if (projectId != null)
@@ -3453,7 +3453,7 @@ class _MoreMenu extends ConsumerWidget {
             leadingIcon: Icon(LucideIcons.trash2, size: 20, color: context.colorScheme.error),
             onPressed: onDelete,
             child: Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: const EdgeInsetsDirectional.only(end: 24),
               child: Text(l10n.deleteChat, style: TextStyle(color: context.colorScheme.error)),
             ),
           ),
@@ -3483,9 +3483,9 @@ class _LiveDot extends StatelessWidget {
       children: [
         child,
         if (live)
-          Positioned(
+          PositionedDirectional(
             top: 2,
-            right: 5,
+            end: 5,
             child: IgnorePointer(
               child: Pulse(
                 key: const Key('chatComputerLive'),

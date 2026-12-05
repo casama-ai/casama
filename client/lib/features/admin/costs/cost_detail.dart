@@ -370,7 +370,7 @@ class _CostDetailState extends ConsumerState<CostDetail> {
             child: FilledButton.tonalIcon(
               key: const Key('costShowInTable'),
               onPressed: () => widget.onDrill(_split),
-              icon: const Icon(LucideIcons.cornerDownRight, size: 18),
+              icon: const Icon(LucideIcons.cornerDownRightDir, size: 18),
               label: Text(l10n.costShowInTable),
             ),
           ),

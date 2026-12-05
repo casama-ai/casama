@@ -5,6 +5,12 @@
       "comment" : "System permission prompt on the Mac: why Casama asks. Reading other apps' window titles. Quick ask is the app's small ask box.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقرأ ميزة «سؤال سريع» عنوان النافذة الأمامية وعلامة التبويب الحالية في متصفحك، فقط عند الضغط على الاختصار."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -89,6 +95,12 @@
       "comment" : "System permission prompt on the Mac: why Casama asks. Contacts.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك البحث عن الأشخاص الذين تعرفهم، فقط عند تفعيل «جهات الاتصال» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +185,12 @@
       "comment" : "System permission prompt on the Mac: why Casama asks. Microphone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Casama الميكروفون للإملاء والمكالمات المباشرة مع بوتاتك. ولا يُرسل صوتك إلى مزودي الذكاء الاصطناعي للرد عليك إلا بعد موافقتك: Google Gemini للمكالمات، وOpenAI لتحويل الإملاء إلى نص."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
       "comment" : "System permission prompt on the Mac: why Casama asks. Speech recognition.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما يتعذر الوصول إلى خدمة الإملاء في Casama، تحول ميزة التعرف على الكلام في جهازك ما تقوله إلى نص."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

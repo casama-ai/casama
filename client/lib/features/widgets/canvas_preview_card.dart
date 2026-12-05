@@ -206,7 +206,7 @@ class _CanvasPreviewCardState extends ConsumerState<CanvasPreviewCard> {
             ),
           const SizedBox(height: 14),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: CanvasView(canvas: _canvas, size: CanvasSize.medium, now: widget.now),
@@ -216,7 +216,7 @@ class _CanvasPreviewCardState extends ConsumerState<CanvasPreviewCard> {
           Text(l10n.canvasLockScreen, style: context.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
           const SizedBox(height: 4),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: CanvasLockLine(canvas: _canvas),
           ),
           if (footer != null) ...[const SizedBox(height: 14), footer],

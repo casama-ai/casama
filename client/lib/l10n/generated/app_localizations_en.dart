@@ -32037,4 +32037,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'See all plans';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot is using this browser';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot needs you in this browser';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Wants to open $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Last used by $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Last used by $bot on $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Open $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Show page';
+
+  @override
+  String get screenHeldYouInControl => 'You\'re in control';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Hands back by itself in $minutes minutes',
+      one: 'Hands back by itself in 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Hands back by itself in under a minute';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name is using this computer for another chat';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'The computer couldn\'t restore its last snapshot. Try Again starts it fresh.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'A file this computer needs wasn\'t found. Try Again starts it fresh.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Updates are managed by the Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Close Casama?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'No system tray is available on this desktop, so closing this window will quit Casama. Bots running on your server will keep working, but you won\'t see live updates or prompts until you reopen Casama.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Keep open';
 }

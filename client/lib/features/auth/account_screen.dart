@@ -337,7 +337,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           children: [
             GroupedTile(
               key: const Key('signOutEverywhere'),
-              icon: LucideIcons.logOut,
+              icon: LucideIcons.logOutDir,
               title: l10n.signOutEverywhere,
               subtitle: l10n.signOutEverywhereHelp,
               destructive: true,

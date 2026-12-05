@@ -194,7 +194,7 @@ String? toolWordsId(String tool) {
   'bots_update' ||
   'bots_list' ||
   'bots_archive' => (LucideIcons.bot, ToolTone.people),
-  'channel_send' => (LucideIcons.send, ToolTone.people),
+  'channel_send' => (LucideIcons.sendDir, ToolTone.people),
   'links_ask' => (LucideIcons.handshake, ToolTone.people),
   'logins_list' => (LucideIcons.keyRound, ToolTone.data),
   'secrets_request' => (LucideIcons.lockKeyhole, ToolTone.data),

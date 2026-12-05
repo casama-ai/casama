@@ -497,8 +497,8 @@ class _PinnedBotTile extends ConsumerWidget {
                   ),
                 ),
                 if (unread)
-                  Positioned(
-                    right: -2,
+                  PositionedDirectional(
+                    end: -2,
                     top: -2,
                     child: Container(
                       width: 10,
@@ -549,7 +549,7 @@ class _NeedsYouPill extends ConsumerWidget {
           : Padding(
               padding: const EdgeInsets.only(bottom: AppSpace.sm),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Material(
                   key: const Key('chatsNeedsYou'),
                   color: scheme.surfaceContainerHigh,

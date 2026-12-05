@@ -1126,7 +1126,7 @@ class _NotificationRow extends ConsumerWidget {
                   if (n.kind == 'mail_unknown_sender' && n.botId != null && n.sender != null && n.channelId != null) ...[
                     const SizedBox(height: 6),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: FilledButton.tonalIcon(
                         key: Key('allowMailSender-${n.id}'),
                         icon: const Icon(LucideIcons.check, size: 16),

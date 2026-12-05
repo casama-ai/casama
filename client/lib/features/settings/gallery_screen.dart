@@ -647,7 +647,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
             ),
             GroupedTile(
               key: const Key('gallerySubmissionsLink'),
-              icon: LucideIcons.send,
+              icon: LucideIcons.sendDir,
               title: l10n.gallerySubmitStart,
               subtitle: l10n.gallerySubmissionsLinkHelp,
               showChevron: true,
@@ -886,7 +886,7 @@ class _InUseBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(7, 4, 9, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(7, 4, 9, 4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1011,9 +1011,9 @@ class _LookCard extends ConsumerWidget {
                     : GalleryChatPreview(look: look, brightness: brightness),
               ),
               if (inUse)
-                const Positioned(top: 7, right: 7, child: _InUseBadge()),
+                const PositionedDirectional(top: 7, end: 7, child: _InUseBadge()),
               if (showNew && galleryIsNew(item, DateTime.now()))
-                const Positioned(top: 7, left: 7, child: GalleryNewBadge()),
+                const PositionedDirectional(top: 7, start: 7, child: GalleryNewBadge()),
             ],
           ),
           _CardCaption(
@@ -1087,11 +1087,11 @@ class _WallpaperCard extends ConsumerWidget {
                     brightness: brightness,
                   ),
                   if (inUse)
-                    const Positioned(top: 7, right: 7, child: _InUseBadge()),
+                    const PositionedDirectional(top: 7, end: 7, child: _InUseBadge()),
                   if (showNew && galleryIsNew(item, DateTime.now()))
-                    const Positioned(
+                    const PositionedDirectional(
                       top: 7,
-                      left: 7,
+                      start: 7,
                       child: GalleryNewBadge(),
                     ),
                 ],
@@ -1147,7 +1147,7 @@ class _FeaturedCard extends ConsumerWidget {
                 ),
               ),
               if (inUse)
-                const Positioned(top: 8, right: 8, child: _InUseBadge()),
+                const PositionedDirectional(top: 8, end: 8, child: _InUseBadge()),
             ],
           ),
           _CardCaption(
@@ -1161,7 +1161,7 @@ class _FeaturedCard extends ConsumerWidget {
               ),
             ),
             trailing: Icon(
-              LucideIcons.chevronRight,
+              LucideIcons.chevronRightDir,
               size: 18,
               color: context.colorScheme.onSurfaceVariant,
             ),

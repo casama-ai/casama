@@ -53,7 +53,7 @@ class GalleryAuthorScreen extends ConsumerWidget {
           if (url != null) ...[
             const SizedBox(height: AppSpace.xs),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const Key('galleryAuthorUrl'),
                 onPressed: () => openWebLink(Uri.parse(url)),

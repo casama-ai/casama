@@ -954,11 +954,7 @@ class ChatController extends Notifier<ChatState> {
       // the server sent, a Not sent message moved below replies that came after it.
       entries: placeLocalByTime(
         _placeDeviceCards([..._entriesOf(id, messages), ..._keptFailure(id, messages)]),
-        [
-          // A message on its way that this load already brought shows once, as the saved one.
-          for (final e in _notDelivered(id))
-            if (!(e is MessageEntry && messages.any((m) => m.id == _sending[e.id]))) e,
-        ],
+        _pendingLocalFor(id, messages),
       ),
       answeredUi: {for (final m in messages) ?m.uiActionSurface},
       reactions: state.conversationId == id ? state.reactions : const {},
@@ -1036,8 +1032,47 @@ class ChatController extends Notifier<ChatState> {
   /// (the send's idempotency key). A reload that already brings the message replaces the bubble.
   final _sending = <String, String>{};
 
-  List<ChatEntry> _notDelivered(String id) =>
-      state.conversationId == id ? [for (final e in state.entries) if (_local(e)) e] : (_parked[id] ?? const []);
+  List<ChatEntry> _notDelivered(String id) {
+    if (state.conversationId != id) return _parked[id] ?? const [];
+    final current = [for (final e in state.entries) if (_local(e)) e];
+    final parked = _parked.remove(id);
+    if (parked == null || parked.isEmpty) return current;
+    final seen = {for (final e in current) if (e is MessageEntry) e.id};
+    return [
+      ...current,
+      for (final e in parked)
+        if (e is! MessageEntry || !seen.contains(e.id)) e,
+    ];
+  }
+
+  /// Local entries for [id] that are not already present in [messages] from the server.
+  /// Any restored unsent entry whose idempotency key already landed on the server is cleared from
+  /// the outbox so it never shows as a duplicate "Not sent".
+  List<ChatEntry> _pendingLocalFor(String id, List<ChatMessageView> messages) {
+    final kept = <ChatEntry>[];
+    var pruned = false;
+    for (final e in _notDelivered(id)) {
+      if (e is MessageEntry) {
+        final key = _sending[e.id] ?? _unsent[e.id]?.key;
+        if (key != null && messages.any((m) => m.id == key)) {
+          if (_unsent.remove(e.id) != null) pruned = true;
+          continue;
+        }
+      }
+      kept.add(e);
+    }
+    if (pruned) {
+      final remaining = [
+        for (final e in kept)
+          if (e is MessageEntry && (e.failed || _sending.containsKey(e.id)) && e.attachments.isEmpty) e,
+      ];
+      unawaited(_writeUnsentEntries(id, remaining));
+    }
+    return kept;
+  }
+
+  bool _hasSendingIn(String conversationId) =>
+      _notDelivered(conversationId).any((e) => e is MessageEntry && _sending.containsKey(e.id));
 
   /// Changes a message this device is still sending ([change] returning null removes it), in the
   /// chat on screen or, once the person has moved to another chat, among the ones kept for when
@@ -1385,6 +1420,8 @@ class ChatController extends Notifier<ChatState> {
           (switched ? null : state.conversationId) ?? await cacheRead(cache, 'lastconv:$botId');
       if (stale()) return false;
       if (saved is String && !showingCached) {
+        await _restoreUnsent(cache, saved);
+        if (stale()) return false;
         await loadCached(saved);
         if (stale()) return false;
       }
@@ -1575,8 +1612,18 @@ class ChatController extends Notifier<ChatState> {
   }
 
   /// Messages go out in the order they were sent: each waits until the one before it has started
-  /// sending (which may mean waiting for that one's files).
+  /// Serializes initial conversation creation on a blank chat so two rapid sends don't create two
+  /// conversations.
   Future<void> _sendQueue = Future.value();
+
+  /// Per-conversation send queue: only one HTTP send is in flight at a time per conversation, so
+  /// rapid bursts arrive in order and never collide on the server's per-chat advisory lock.
+  final _chatSendQueues = <String, Future<void>>{};
+
+  /// Serializes disk writes to `unsent:<conversationId>` so async cache writes never reorder.
+  Future<void> _unsentSaveQueue = Future.value();
+
+  int _localSeq = 0;
 
   /// Sends a message. [uploads], when given, completes once the [attachments] are on the
   /// computer (true) or one of them failed (false): the message shows right away and is delivered
@@ -1594,9 +1641,10 @@ class ChatController extends Notifier<ChatState> {
     // chats and card answers wait for the run to end.
     if (state.running && (group || uiAction != null)) return;
     final key = idempotencyKey ?? newIdempotencyKey();
-    final turn = Completer<void>();
-    final before = _sendQueue;
-    _sendQueue = turn.future;
+    final createTurn = Completer<void>();
+    final beforeCreate = _sendQueue;
+    _sendQueue = createTurn.future;
+    Completer<void>? chatTurn;
     final SendMessageResponse sent;
     MessageEntry? optimistic;
     // The chat this message belongs to. The person may open another one before the send comes
@@ -1614,7 +1662,7 @@ class ChatController extends Notifier<ChatState> {
       var createdNewConversation = false;
       if (conversationId == null) {
         final gen = _openGen;
-        await before;
+        await beforeCreate;
         final existing = state.conversationId;
         if (existing == null) {
           conversationId = (await _outlastLimit(() => _backend.createConversation(botId))).id;
@@ -1645,9 +1693,13 @@ class ChatController extends Notifier<ChatState> {
         }());
       }
       to = conversationId;
+      final beforeChat = _chatSendQueues[to] ?? Future<void>.value();
+      chatTurn = Completer<void>();
+      _chatSendQueues[to] = chatTurn.future;
+      if (!createTurn.isCompleted) createTurn.complete();
       final now = Haptic.debugClock();
       _sentAt = now;
-      final local = MessageEntry(id: 'local-${DateTime.now().microsecondsSinceEpoch}', role: 'user', text: trimmed, attachments: attachments, apps: apps, uploading: uploads != null, at: DateTime.now());
+      final local = MessageEntry(id: 'local-${DateTime.now().microsecondsSinceEpoch}-${_localSeq++}', role: 'user', text: trimmed, attachments: attachments, apps: apps, uploading: uploads != null, at: DateTime.now());
       optimistic = local;
       _sending[local.id] = key;
       if (state.conversationId == to) {
@@ -1659,7 +1711,8 @@ class ChatController extends Notifier<ChatState> {
           answeredUi: uiAction == null || keepOpenUiEvents.contains(uiAction['name']) ? null : {...state.answeredUi, '${uiAction['surface_id']}'},
         );
       }
-      await before;
+      if (attachments.isEmpty) unawaited(_saveUnsent(to));
+      await beforeChat;
       if (uploads != null) {
         final ready = await uploads;
         if (!ready) {
@@ -1674,10 +1727,6 @@ class ChatController extends Notifier<ChatState> {
       final appRefs = [for (final a in apps) a.toRef()];
       sent = await _deliver(
         () => _backend.send(target, trimmed, attachments: attachments, uiAction: uiAction, skills: skills, apps: appRefs, idempotencyKey: key),
-        // The request is on its way; the next message may go.
-        onWay: () {
-          if (!turn.isCompleted) turn.complete();
-        },
       );
     } catch (e) {
       // It didn't reach the server: the bubble stays, marked, with what Try Again needs. In a chat
@@ -1689,18 +1738,25 @@ class ChatController extends Notifier<ChatState> {
         if (_updateLocal(chat, o.id, (m) => m.copyWith(failed: true, uploading: false))) {
           // The first failure counts for the resend window, however often it was tried since.
           final since = _firstFailure[key] ??= DateTime.now();
-          _unsent[o.id] = (skills: skills, apps: apps, uiAction: uiAction, key: key, connection: isConnectionFailure(e), failedAt: since);
+          _unsent[o.id] = (skills: skills, apps: apps, uiAction: uiAction, key: key, connection: isConnectionFailure(e) || isBusyFailure(e), failedAt: since);
           unawaited(_saveUnsent(chat));
         }
       }
-      if (chat == null || state.conversationId == chat) state = state.copyWith(sending: false);
+      if (chat == null || state.conversationId == chat) {
+        state = state.copyWith(sending: chat != null && _hasSendingIn(chat));
+      }
       rethrow;
     } finally {
-      if (!turn.isCompleted) turn.complete();
+      if (!createTurn.isCompleted) createTurn.complete();
+      if (chatTurn != null && !chatTurn.isCompleted) chatTurn.complete();
+      if (to != null && _chatSendQueues[to] == chatTurn?.future) {
+        _chatSendQueues.remove(to);
+      }
     }
     final shown = optimistic;
     _sending.remove(shown.id);
     _firstFailure.remove(key);
+    if (attachments.isEmpty) unawaited(_saveUnsent(to));
     if (state.conversationId != to) {
       // Another chat is on screen now. The message is sent; its run belongs to the chat it was
       // sent in, so it isn't followed here (it used to stream into whatever chat was open, with
@@ -1719,7 +1775,7 @@ class ChatController extends Notifier<ChatState> {
         entries: known ? ([...state.entries]..removeAt(at)) : ([...state.entries]..[at] = (state.entries[at] as MessageEntry).copyWith(id: sent.messageId, text: sent.text)),
       );
     }
-    state = state.copyWith(sending: false);
+    state = state.copyWith(sending: _hasSendingIn(to));
     // The run already on screen (the message joined it, or a reload attached it first): keep
     // following it. Attaching again replayed its steps onto the ones already shown.
     if (state.activeRunId == sent.runId) {
@@ -1777,25 +1833,22 @@ class ChatController extends Notifier<ChatState> {
   }
 
   /// Runs [attempt] until it reaches the server: a connection failure tries again after each of
-  /// [sendRetryDelays]; any other error, or the last failure, is thrown. [onWay] runs once the
-  /// first request is out.
+  /// [sendRetryDelays]; any other error, or the last failure, is thrown.
   ///
-  /// Too many requests (D-610) is never a reason for "Not sent": the message waits as long as the
-  /// server asks and goes again, for up to [sendRateLimitPatience], with the bubble still sending.
-  Future<SendMessageResponse> _deliver(Future<SendMessageResponse> Function() attempt, {required void Function() onWay}) async {
+  /// Too many requests (D-610) and transient chat-lock busy responses (409 `busy`) wait and retry
+  /// with the same idempotency key while the bubble stays sending, never marking "Not sent".
+  Future<SendMessageResponse> _deliver(Future<SendMessageResponse> Function() attempt) async {
     final started = DateTime.now();
     var tries = 0;
-    var first = true;
+    var busyTries = 0;
     while (true) {
-      final sending = attempt();
-      if (first) onWay();
-      first = false;
       try {
-        return await sending;
+        return await attempt();
       } catch (e) {
         if (!ref.mounted) rethrow;
-        final wait = rateLimitWait(e, since: started);
+        final wait = rateLimitWait(e, since: started) ?? busyRetryWait(e, since: started, attempt: busyTries);
         if (wait != null) {
+          if (isBusyFailure(e)) busyTries++;
           await Future<void>.delayed(wait);
           if (!ref.mounted) rethrow;
           continue;
@@ -1844,27 +1897,38 @@ class ChatController extends Notifier<ChatState> {
     if (state.conversationId case final c?) unawaited(_saveUnsent(c));
   }
 
-  /// Not sent messages are kept on this device too, so they keep their place after the app is
-  /// closed and opened again (the customer's Windows check 58: they were only in memory, and a
-  /// restart lost them). Words only: a message with files stays in memory as before.
-  Future<void> _saveUnsent(String conversationId) async {
-    final failed = [
+  /// Pending and Not sent messages are kept on this device too, so they keep their place after
+  /// the app is closed and opened again (Windows check 58, Linux NF18). Words only: a message
+  /// with files stays in memory as before.
+  Future<void> _saveUnsent(String conversationId) {
+    final outbox = [
       for (final e in _notDelivered(conversationId))
-        if (e is MessageEntry && e.failed && e.attachments.isEmpty) e,
+        if (e is MessageEntry && (e.failed || _sending.containsKey(e.id)) && e.attachments.isEmpty) e,
     ];
-    final cache = ref.read(localCacheProvider);
-    await cacheWrite(cache, 'unsent:$conversationId', [
-      for (final m in failed)
+    return _writeUnsentEntries(conversationId, outbox);
+  }
+
+  Future<void> _writeUnsentEntries(String conversationId, List<MessageEntry> outbox) {
+    final snapshot = [
+      for (final m in outbox)
         {
           'id': m.id,
           'text': m.text,
           'at': m.at?.toUtc().toIso8601String(),
-          'key': ?_unsent[m.id]?.key,
+          'key': ?(_unsent[m.id]?.key ?? _sending[m.id]),
+          if ((_unsent[m.id]?.skills ?? const <String>[]).isNotEmpty) 'skills': _unsent[m.id]!.skills,
+          if (_unsent[m.id]?.connection == true || _sending.containsKey(m.id)) 'retryable': true,
+          'failedAt': ?_unsent[m.id]?.failedAt.toUtc().toIso8601String(),
         },
-    ]);
+    ];
+    final cache = ref.read(localCacheProvider);
+    final next = _unsentSaveQueue.then((_) => cacheWrite(cache, 'unsent:$conversationId', snapshot));
+    _unsentSaveQueue = next.catchError((_) {});
+    return next;
   }
 
-  /// Brings back this chat's Not sent messages saved by [_saveUnsent], unless they're already here.
+  /// Brings back this chat's Not sent / pending outbox messages saved by [_saveUnsent], unless
+  /// they're already here.
   Future<void> _restoreUnsent(LocalCache cache, String conversationId) async {
     if (_parked.containsKey(conversationId)) return;
     if (state.conversationId == conversationId && state.entries.any(_local)) return;
@@ -1874,12 +1938,28 @@ class ChatController extends Notifier<ChatState> {
     for (final j in saved) {
       if (j is! Map || j['id'] is! String || j['text'] is! String) continue;
       final id = j['id'] as String;
+      final skills = [
+        if (j['skills'] is List)
+          for (final s in j['skills'] as List)
+            if (s is String) s,
+      ];
+      final retryable = j['retryable'] == true;
+      final failedAt = DateTime.tryParse('${j['failedAt']}')?.toLocal() ?? DateTime.now();
       back.add(MessageEntry(id: id, role: 'user', text: j['text'] as String, failed: true, at: DateTime.tryParse('${j['at']}')?.toLocal()));
       if (j['key'] case final String k) {
-        _unsent[id] = (skills: const [], apps: const [], uiAction: null, key: k, connection: false, failedAt: DateTime.now());
+        _unsent[id] = (skills: skills, apps: const [], uiAction: null, key: k, connection: retryable, failedAt: failedAt);
       }
     }
-    if (back.isNotEmpty) _parked[conversationId] = back;
+    if (back.isEmpty) return;
+    if (state.conversationId == conversationId) {
+      final existing = {for (final e in state.entries) if (e is MessageEntry) e.id};
+      final missing = [for (final e in back) if (e is MessageEntry && !existing.contains(e.id)) e];
+      if (missing.isNotEmpty) {
+        state = state.copyWith(entries: placeLocalByTime(state.entries, missing));
+      }
+    } else {
+      _parked[conversationId] = back;
+    }
   }
 
   /// Sends the last message again after its run failed: the words, the files, the skills picked
@@ -2576,6 +2656,30 @@ List<Duration> sendRetryDelays = const [
 /// How long a message keeps waiting out "too many requests" before it shows Not sent (D-610).
 @visibleForTesting
 Duration sendRateLimitPatience = const Duration(minutes: 10);
+
+/// How long a message keeps waiting out a server lock/busy response (409 `busy`) before Not sent.
+@visibleForTesting
+Duration sendBusyPatience = const Duration(seconds: 60);
+
+/// Whether [e] is a transient server-busy response (409 `busy` from a chat lock timeout).
+bool isBusyFailure(Object e) {
+  if (e is! DioException) return false;
+  if (e.response?.statusCode != 409) return false;
+  final data = e.response?.data;
+  if (data is Map) return data['code'] == 'busy';
+  return false;
+}
+
+/// How long to wait before sending again when [e] is a 409 `busy` (lock timeout), or null when it
+/// isn't one or [since] is past [patience].
+Duration? busyRetryWait(Object e, {required DateTime since, int attempt = 0, Duration? patience}) {
+  if (e is! DioException || !isBusyFailure(e)) return null;
+  if (DateTime.now().difference(since) >= (patience ?? sendBusyPatience)) return null;
+  final raw = int.tryParse(e.response?.headers.value('retry-after')?.trim() ?? '');
+  final baseMs = (raw != null && raw >= 1) ? raw * 1000 : 500 * (1 << (attempt > 4 ? 4 : attempt));
+  final clampedMs = baseMs > 10000 ? 10000 : baseMs;
+  return Duration(milliseconds: clampedMs);
+}
 
 /// How long opening a chat keeps waiting out "too many requests" before it says it didn't load.
 @visibleForTesting

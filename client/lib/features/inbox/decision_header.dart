@@ -40,8 +40,8 @@ class DecisionHeader extends StatelessWidget {
               avatar: avatarUrl,
               size: 36,
             ),
-            Positioned(
-              right: -4,
+            PositionedDirectional(
+              end: -4,
               bottom: -4,
               child: Container(
                 padding: const EdgeInsets.all(3),

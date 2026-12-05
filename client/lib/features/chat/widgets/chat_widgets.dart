@@ -120,7 +120,7 @@ class UserBubble extends StatelessWidget {
                 iconSize: 16,
                 tooltip: context.l10n.previousVersion,
                 onPressed: siblingIndex > 1 ? () => onBranch!(-1) : null,
-                icon: const Icon(LucideIcons.chevronLeft),
+                icon: const Icon(LucideIcons.chevronLeftDir),
               ),
               Text(
                 '$siblingIndex/$siblingCount',
@@ -136,7 +136,7 @@ class UserBubble extends StatelessWidget {
                 onPressed: siblingIndex < siblingCount
                     ? () => onBranch!(1)
                     : null,
-                icon: const Icon(LucideIcons.chevronRight),
+                icon: const Icon(LucideIcons.chevronRightDir),
               ),
             ],
           )
@@ -175,7 +175,7 @@ class UserBubble extends StatelessWidget {
         : uploading
         ? Padding(
             key: const Key('uploadingNote'),
-            padding: const EdgeInsets.only(top: 4, right: 4),
+            padding: const EdgeInsetsDirectional.only(top: 4, end: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -197,7 +197,7 @@ class UserBubble extends StatelessWidget {
         ? null
         : Padding(
             key: const Key('movedAuthor'),
-            padding: const EdgeInsets.only(bottom: 2, right: 4),
+            padding: const EdgeInsetsDirectional.only(bottom: 2, end: 4),
             child: Text(
               context.l10n.chatMovedAuthorInvited(invitedAuthor!),
               style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
@@ -690,7 +690,7 @@ class _TypingDotsState extends State<_TypingDots>
                 final t = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
                 final v = Curves.easeInOut.transform(t);
                 return Padding(
-                  padding: const EdgeInsets.only(right: 4),
+                  padding: const EdgeInsetsDirectional.only(end: 4),
                   child: Transform.scale(
                     scale: 0.7 + 0.3 * v,
                     child: Container(
@@ -950,7 +950,7 @@ class WorkingIndicator extends StatelessWidget {
                 switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
                 switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
                 layoutBuilder: (current, previous) => Stack(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   children: [...previous, ?current],
                 ),
                 child: text,
@@ -1060,7 +1060,7 @@ class _ToolGroupCardState extends State<ToolGroupCard> {
                 InkWell(
                   onTap: () => setState(() => _showAll = true),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+                    padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
                     child: Row(
                       children: [
                         Icon(
@@ -1265,7 +1265,7 @@ class _ToolDetails extends StatelessWidget {
     final filePath = _toolFile(entry);
     final files = FileLinkScope.maybeOf(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(50, 0, 12, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(50, 0, 12, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1391,7 +1391,7 @@ class _TechnicalDetailsState extends State<_TechnicalDetails> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             key: const Key('approvalDetails'),
             // No side padding, so the chevron lines up with the text above it.
@@ -1643,7 +1643,7 @@ class NoticeLine extends StatelessWidget {
             failed ? AppRadius.row : AppRadius.pill,
           ),
           child: Container(
-            padding: EdgeInsets.fromLTRB(
+            padding: EdgeInsetsDirectional.fromSTEB(
               12,
               restorable || broken || offline ? 2 : 6,
               restorable || details || broken || offline ? 4 : memory ? 8 : 12,
@@ -1707,7 +1707,7 @@ class NoticeLine extends StatelessWidget {
                   ),
                 if (memory) ...[
                   const SizedBox(width: 2),
-                  Icon(LucideIcons.chevronRight, size: 16, color: color),
+                  Icon(LucideIcons.chevronRightDir, size: 16, color: color),
                 ],
                 if (details) ...[
                   const SizedBox(width: 6),
@@ -1718,7 +1718,7 @@ class NoticeLine extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Icon(LucideIcons.chevronRight, size: 16, color: color),
+                  Icon(LucideIcons.chevronRightDir, size: 16, color: color),
                 ],
               ],
             ),
@@ -2833,7 +2833,7 @@ class _McpSignInPromptState extends ConsumerState<McpSignInPrompt> {
       key: const Key('chatMcpSignIn'),
       label: l10n.cardMcpSignIn,
       accent: colors.warning,
-      icon: LucideIcons.logIn,
+      icon: LucideIcons.logInDir,
       title: l10n.mcpSignInTitle(e.label),
       subtitle: here
           ? l10n.mcpSignInHereHelp
@@ -2847,7 +2847,7 @@ class _McpSignInPromptState extends ConsumerState<McpSignInPrompt> {
                 GlowButton.icon(
                   key: const Key('mcpSignIn'),
                   onPressed: _busy ? null : _signIn,
-                  icon: const Icon(LucideIcons.logIn, size: 18),
+                  icon: const Icon(LucideIcons.logInDir, size: 18),
                   label: Text(l10n.localMcpSignIn),
                 ),
               ],
@@ -3047,7 +3047,7 @@ class _McpQuestionPromptState extends ConsumerState<McpQuestionPrompt> {
           GlowButton.icon(
             key: const Key('mcpQuestionSend'),
             onPressed: _busy || !_complete ? null : () => _answer('accept'),
-            icon: const Icon(LucideIcons.send, size: 18),
+            icon: const Icon(LucideIcons.sendDir, size: 18),
             label: Text(l10n.mcpQuestionSend),
           ),
         ],
@@ -3165,7 +3165,7 @@ class _BrowserChoicePromptState extends ConsumerState<BrowserChoicePrompt> {
                   ],
                 ),
               ),
-              Icon(LucideIcons.chevronRight, size: 16, color: scheme.onSurfaceVariant),
+              Icon(LucideIcons.chevronRightDir, size: 16, color: scheme.onSurfaceVariant),
             ],
           ),
         ),
@@ -3758,7 +3758,7 @@ class _SuggestionListPromptState extends ConsumerState<SuggestionListPrompt> {
                 status: status?.text,
               ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
           child: Row(
             children: [
               Expanded(
@@ -3827,7 +3827,7 @@ class _SuggestionListPromptState extends ConsumerState<SuggestionListPrompt> {
               else if (topic != null)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpace.xs),
-                  child: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+                  child: Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
                 ),
             ],
           ),

@@ -14,7 +14,7 @@ class SearchSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(AppSpace.md + AppSpace.xs, AppSpace.md, action == null ? AppSpace.md : AppSpace.xs, AppSpace.xxs),
+    padding: EdgeInsetsDirectional.fromSTEB(AppSpace.md + AppSpace.xs, AppSpace.md, action == null ? AppSpace.md : AppSpace.xs, AppSpace.xxs),
     child: SizedBox(
       height: 28,
       child: Row(

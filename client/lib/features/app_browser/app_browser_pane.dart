@@ -13,6 +13,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/bot_cursor.dart';
 import '../../ui/glow_button.dart';
+import '../../ui/live_frames.dart';
 import '../../ui/motion.dart';
 import '../live/live_surface_chrome.dart';
 import 'app_browser_ask.dart';
@@ -111,9 +112,27 @@ class AppBrowserSiteTitle extends StatelessWidget {
 
 /// Compact capsule status badge for the In-App Browser header, matching [LiveViewScreen]'s pill.
 class AppBrowserStatusBadge extends StatelessWidget {
-  const AppBrowserStatusBadge({super.key, required this.session});
+  const AppBrowserStatusBadge({
+    super.key,
+    required this.session,
+    this.ownerLabel,
+    this.hideDone = false,
+  });
 
   final AppBrowserSession session;
+
+  /// When another bot owns the shared browser, prefix the status pill with its name so the user
+  /// never mistakes it for the open chat's bot.
+  final String? ownerLabel;
+
+  /// Hide a finished run's "Done" badge when the finished run belonged to a different chat.
+  final bool hideDone;
+
+  String _withOwner(String label) {
+    final owner = ownerLabel?.trim();
+    if (owner == null || owner.isEmpty) return label;
+    return '$owner · $label';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +145,7 @@ class AppBrowserStatusBadge extends StatelessWidget {
       AppBrowserPhase.working => LiveStatusBadge(
         key: const Key('appBrowserStatus'),
         color: colors.working,
-        label: l10n.liveStatusWorking,
+        label: _withOwner(l10n.liveStatusWorking),
         glow: true,
         shimmer: true,
         tooltip: l10n.appBrowserWorking(session.run?.botName ?? ''),
@@ -134,24 +153,24 @@ class AppBrowserStatusBadge extends StatelessWidget {
       AppBrowserPhase.asking || AppBrowserPhase.yourTurn => LiveStatusBadge(
         key: const Key('appBrowserStatus'),
         color: colors.waiting,
-        label: l10n.appBrowserYourTurn,
+        label: _withOwner(l10n.appBrowserYourTurn),
         tooltip: session.handoffReason,
       ),
       AppBrowserPhase.tookOver => LiveStatusBadge(
         key: const Key('appBrowserStatus'),
         color: colors.positive,
-        label: l10n.liveStatusInControl,
+        label: _withOwner(l10n.liveStatusInControl),
         tooltip: l10n.appBrowserPaused(session.run?.botName ?? ''),
       ),
       AppBrowserPhase.away when session.run != null => LiveStatusBadge(
         key: const Key('appBrowserStatus'),
         color: scheme.outline,
-        label: l10n.paused,
+        label: _withOwner(l10n.paused),
       ),
-      AppBrowserPhase.idle when session.doneRun != null => LiveStatusBadge(
+      AppBrowserPhase.idle when session.doneRun != null && !hideDone => LiveStatusBadge(
         key: const Key('appBrowserStatus'),
         color: colors.positive,
-        label: l10n.taskDone,
+        label: _withOwner(l10n.taskDone),
       ),
       _ => const SizedBox.shrink(),
     };
@@ -246,7 +265,7 @@ class AppBrowserControlDock extends ConsumerWidget {
           ? GlowButton.icon(
               key: const Key('appBrowserHandBack'),
               onPressed: handBack,
-              icon: const Icon(LucideIcons.undo2, size: 17),
+              icon: const Icon(LucideIcons.undo2Dir, size: 17),
               label: Text(
                 l10n.handBack,
                 maxLines: 1,
@@ -265,7 +284,7 @@ class AppBrowserControlDock extends ConsumerWidget {
                       visualDensity: VisualDensity.compact,
                     )
                   : null,
-              icon: const Icon(LucideIcons.undo2, size: 17),
+              icon: const Icon(LucideIcons.undo2Dir, size: 17),
               label: Text(
                 l10n.handBack,
                 maxLines: 1,
@@ -433,15 +452,27 @@ class AppBrowserControlDock extends ConsumerWidget {
         ),
         if (s.host != null && !hostAllowed && onAllowSite != null) ...[
           const SizedBox(width: AppSpace.xs),
-          FilledButton.tonalIcon(
-            key: const Key('appBrowserAllowSite'),
-            onPressed: onAllowSite,
-            style: FilledButton.styleFrom(
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          Flexible(
+            child: Tooltip(
+              message: '${l10n.appBrowserAllowSite} (${s.host!})',
+              child: FilledButton.tonalIcon(
+                key: const Key('appBrowserAllowSite'),
+                onPressed: onAllowSite,
+                style: FilledButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                ),
+                icon: const Icon(LucideIcons.check, size: 15),
+                label: Text(
+                  l10n.appBrowserAllowSite,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ),
-            icon: const Icon(LucideIcons.check, size: 15),
-            label: Text(l10n.allow),
           ),
         ] else if (onToggleAddress != null) ...[
           const SizedBox(width: AppSpace.xs),
@@ -500,21 +531,38 @@ class AppBrowserPageArea extends ConsumerWidget {
       controller.handBack();
     }
 
+    final handoffMessage = (s.handoffReason ?? '').trim().isNotEmpty
+        ? s.handoffReason!.trim()
+        : (s.host != null
+              ? l10n.browserHandBackWaitingSite(s.host!)
+              : l10n.browserHandBackWaiting);
+    final yourTurnBanner = s.phase == AppBrowserPhase.yourTurn
+        ? AppBrowserBanner(
+            key: const Key('appBrowserYourTurn'),
+            color: colors.waiting,
+            icon: LucideIcons.hand,
+            title: bot.isNotEmpty
+                ? '${l10n.appBrowserYourTurn} · $bot'
+                : l10n.appBrowserYourTurn,
+            message: handoffMessage,
+            action: showBannerAction
+                ? FilledButton.tonalIcon(
+                    key: const Key('appBrowserHandBackBanner'),
+                    onPressed: handBack,
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                    ),
+                    icon: const Icon(LucideIcons.undo2Dir, size: 15),
+                    label: Text(l10n.appBrowserHandBack),
+                  )
+                : null,
+          )
+        : null;
     final banner = switch (s.phase) {
-      AppBrowserPhase.yourTurn => AppBrowserBanner(
-        key: const Key('appBrowserYourTurn'),
-        color: colors.waiting,
-        icon: LucideIcons.hand,
-        title: l10n.appBrowserYourTurn,
-        message: s.handoffReason,
-        action: showBannerAction
-            ? TextButton(
-                key: const Key('appBrowserHandBackBanner'),
-                onPressed: handBack,
-                child: Text(l10n.appBrowserHandBack),
-              )
-            : null,
-      ),
       AppBrowserPhase.tookOver => AppBrowserBanner(
         key: const Key('appBrowserPausedBanner'),
         color: colors.working,
@@ -536,71 +584,84 @@ class AppBrowserPageArea extends ConsumerWidget {
       _ => null,
     };
     final ask = showAsk ? s.ask : null;
-    // Keep the web area's bounds fixed across working/tookOver/yourTurn so clicking the page to
-    // take control never shifts the target under the pointer: banners float inside the Stack.
-    return AppBrowserDriveGlow(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (frozen)
-            const _PagePicture(key: Key('appBrowserFrozen'))
-          else
-            ref.watch(appBrowserWebAreaProvider)(context),
-          // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
-          // no touches, so the page still gets every one. On Linux the live page is a GTK
-          // layer above Flutter, so native draws it there instead; this one only shows over
-          // the page's picture.
-          ValueListenableBuilder<bool>(
-            valueListenable: AppBrowserLinuxLive.showing,
-            builder: (context, nativeCursor, _) =>
-                ValueListenableBuilder<Size?>(
-                  valueListenable: AppBrowserLinuxLive.pictureOf,
-                  builder: (context, pictureOf, _) => BotCursor(
-                    controller: controller.cursor,
-                    // Over a Wayland picture of the whole page, fitted like the picture.
-                    fit: pictureOf == null
-                        ? BotCursorFits.points
-                        : (at, of, box) => BotCursorFits.contain(
-                            Alignment.topCenter,
-                          )(at, pictureOf, box),
-                    size: cursorSize,
-                    label: s.run?.botName,
-                    reportsArea: true,
-                    drift: ref.watch(appBrowserGlowMotionProvider),
-                    visible: !((defaultTargetPlatform == TargetPlatform.linux ||
-                            defaultTargetPlatform == TargetPlatform.windows) &&
-                        nativeCursor),
-                  ),
-                ),
-          ),
-          if (banner != null)
-            Positioned(
-              top: AppSpace.sm,
-              left: AppSpace.sm,
-              right: AppSpace.sm,
-              child: IgnorePointer(
-                ignoring: !showBannerAction,
-                child: Material(
-                  color: context.colorScheme.surface.withValues(alpha: 0.94),
-                  elevation: 2,
-                  borderRadius: BorderRadius.circular(12),
-                  clipBehavior: Clip.antiAlias,
-                  child: banner,
+    // Keep "Your turn" hand-off instructions above the native web area in the Column so macOS,
+    // Linux, and Windows native WebViews never cover the banner (Mac build 134 U3).
+    final pageStack = Stack(
+      fit: StackFit.expand,
+      children: [
+        if (frozen)
+          const _PagePicture(key: Key('appBrowserFrozen'))
+        else
+          ref.watch(appBrowserWebAreaProvider)(context),
+        // The bot's cursor, drawn by the app above the page (BOT-CURSOR-PLAN §5). It takes
+        // no touches, so the page still gets every one. On Linux the live page is a GTK
+        // layer above Flutter, so native draws it there instead; this one only shows over
+        // the page's picture.
+        ValueListenableBuilder<bool>(
+          valueListenable: AppBrowserLinuxLive.showing,
+          builder: (context, nativeCursor, _) =>
+              ValueListenableBuilder<Size?>(
+                valueListenable: AppBrowserLinuxLive.pictureOf,
+                builder: (context, pictureOf, _) => BotCursor(
+                  controller: controller.cursor,
+                  // Over a Wayland picture of the whole page, fitted like the picture.
+                  fit: pictureOf == null
+                      ? BotCursorFits.points
+                      : (at, of, box) => BotCursorFits.contain(
+                          Alignment.topCenter,
+                        )(at, pictureOf, box),
+                  size: cursorSize,
+                  label: s.run?.botName,
+                  reportsArea: true,
+                  drift: ref.watch(appBrowserGlowMotionProvider),
+                  visible: !((defaultTargetPlatform == TargetPlatform.linux ||
+                          defaultTargetPlatform == TargetPlatform.windows) &&
+                      nativeCursor),
                 ),
               ),
-            ),
-          if (ask != null)
-            Positioned(
-              left: AppSpace.sm,
-              right: AppSpace.sm,
-              bottom: AppSpace.sm,
+        ),
+        if (banner != null)
+          Positioned(
+            top: AppSpace.sm,
+            left: AppSpace.sm,
+            right: AppSpace.sm,
+            child: IgnorePointer(
+              ignoring: !showBannerAction,
               child: Material(
-                type: MaterialType.transparency,
-                child: AppBrowserAskCard(ask: ask),
+                color: context.colorScheme.surface.withValues(alpha: 0.94),
+                elevation: 2,
+                borderRadius: BorderRadius.circular(12),
+                clipBehavior: Clip.antiAlias,
+                child: banner,
               ),
             ),
-        ],
-      ),
+          ),
+        if (ask != null)
+          Positioned(
+            left: AppSpace.sm,
+            right: AppSpace.sm,
+            bottom: AppSpace.sm,
+            child: Material(
+              type: MaterialType.transparency,
+              child: AppBrowserAskCard(ask: ask),
+            ),
+          ),
+      ],
+    );
+    return AppBrowserDriveGlow(
+      child: yourTurnBanner == null
+          ? pageStack
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Material(
+                  color: context.colorScheme.surface,
+                  child: yourTurnBanner,
+                ),
+                Divider(height: 1, thickness: 1, color: colors.hairline),
+                Expanded(child: pageStack),
+              ],
+            ),
     );
   }
 }
@@ -615,6 +676,7 @@ class _PagePicture extends ConsumerStatefulWidget {
 
 class _PagePictureState extends ConsumerState<_PagePicture> {
   Uint8List? _bytes;
+  final _frames = LiveFrames();
 
   @override
   void initState() {
@@ -625,11 +687,17 @@ class _PagePictureState extends ConsumerState<_PagePicture> {
   }
 
   @override
+  void dispose() {
+    _frames.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final b = _bytes;
     if (b == null) return const SizedBox.expand();
-    return Image.memory(
-      b,
+    return Image(
+      image: _frames.track(MemoryImage(b)),
       fit: BoxFit.cover,
       alignment: Alignment.topLeft,
       gaplessPlayback: true,
@@ -655,7 +723,7 @@ class AppBrowserBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.fromLTRB(
+    padding: const EdgeInsetsDirectional.fromSTEB(
       AppSpace.md,
       AppSpace.xs,
       AppSpace.xs,

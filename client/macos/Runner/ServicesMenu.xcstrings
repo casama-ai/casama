@@ -5,6 +5,12 @@
       "comment" : "Name in the Share menu, Finder Quick Actions and the Services menu on the Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

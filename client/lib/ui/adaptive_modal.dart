@@ -154,7 +154,7 @@ class SheetTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpace.lg, 0, AppSpace.md, AppSpace.sm),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.lg, 0, AppSpace.md, AppSpace.sm),
       child: Row(
         children: [
           Expanded(

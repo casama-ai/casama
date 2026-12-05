@@ -784,7 +784,7 @@ class AdminSectionLinks extends ConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               AdminBadgeDot(badges[s]!),
-                              Icon(LucideIcons.chevronRight, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                              Icon(LucideIcons.chevronRightDir, color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)),
                             ],
                           ),
                     onTap: () => onSelect(s),

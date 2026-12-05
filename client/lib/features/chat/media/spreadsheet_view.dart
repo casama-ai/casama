@@ -580,8 +580,8 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                                           height: 36,
                                           padding: const EdgeInsets.symmetric(horizontal: 10),
                                           decoration: BoxDecoration(
-                                            border: Border(
-                                              right: BorderSide(color: context.appColors.hairline),
+                                            border: BorderDirectional(
+                                              end: BorderSide(color: context.appColors.hairline),
                                             ),
                                           ),
                                           child: Row(
@@ -693,9 +693,9 @@ class _SpreadsheetViewState extends ConsumerState<SpreadsheetView> {
                                         itemBuilder: (context, rowIdx) {
                                           if (rowIdx == displayRows.length) {
                                             return Align(
-                                              alignment: Alignment.centerLeft,
+                                              alignment: AlignmentDirectional.centerStart,
                                               child: Padding(
-                                                padding: const EdgeInsets.only(left: 12),
+                                                padding: const EdgeInsetsDirectional.only(start: 12),
                                                 child: _loadingMore
                                                     ? const SizedBox(
                                                         width: 16,
@@ -942,15 +942,15 @@ class _GridCell extends StatelessWidget {
         width: width,
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        alignment: numeric ? Alignment.centerRight : Alignment.centerLeft,
+        alignment: numeric ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
         decoration: BoxDecoration(
           color: selected
               ? scheme.primary.withValues(alpha: 0.14)
               : highlight
               ? Colors.amber.withValues(alpha: 0.25)
               : null,
-          border: Border(
-            right: BorderSide(color: context.appColors.hairline.withValues(alpha: 0.55)),
+          border: BorderDirectional(
+            end: BorderSide(color: context.appColors.hairline.withValues(alpha: 0.55)),
           ),
         ),
         child: Text(

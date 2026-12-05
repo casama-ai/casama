@@ -61,7 +61,16 @@ String errorText(BuildContext context, Object error) {
   final wait = retryAfterOf(error);
   if (wait != null) return context.l10n.tooManyRequestsWait(wait.inSeconds < 1 ? 1 : wait.inSeconds);
   final problem = problemOf(error);
-  if (problem != null) return licenseErrorMessage(context, problem.code) ?? problem.detail ?? problem.title;
+  if (problem != null) {
+    if (problem.code == 'busy' || problem.code == 'db_busy' || problem.code == 'server_busy') {
+      return context.l10n.serverNotResponding;
+    }
+    final text = licenseErrorMessage(context, problem.code) ?? problem.detail ?? problem.title;
+    if (text.contains('lock timeout') || text.contains('Database pool busy')) {
+      return context.l10n.serverNotResponding;
+    }
+    return text;
+  }
   if (error is DioException) {
     // No answer at all (offline, server restarting, blocked): the library's text is for developers
     // (a browser even reports it as a CORS problem), so say it plainly.
@@ -365,7 +374,7 @@ class AsyncView<T> extends StatelessWidget {
   Widget _plainError(BuildContext context, Object e) {
     final isUnauthorized = e is DioException && e.response?.statusCode == 401;
     return EmptyState(
-      icon: isUnauthorized ? LucideIcons.logIn : LucideIcons.cloudOff,
+      icon: isUnauthorized ? LucideIcons.logInDir : LucideIcons.cloudOff,
       title: isUnauthorized ? context.l10n.signIn : context.l10n.somethingWentWrong,
       message: isUnauthorized ? context.l10n.sessionExpiredMessage : errorText(context, e),
       isError: true,
@@ -377,7 +386,7 @@ class AsyncView<T> extends StatelessWidget {
                     await ref.read(backendProvider).signOut();
                   } catch (_) {}
                 },
-                icon: const Icon(LucideIcons.logIn, size: 18),
+                icon: const Icon(LucideIcons.logInDir, size: 18),
                 label: Text(context.l10n.signIn),
               ),
             )

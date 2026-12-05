@@ -1060,7 +1060,7 @@ class _ProviderOAuthCard extends StatelessWidget {
                     ? LucideIcons.triangleAlert
                     : connected
                         ? LucideIcons.circleCheck
-                        : LucideIcons.logIn,
+                        : LucideIcons.logInDir,
                 size: 18,
                 color: needsReauth
                     ? cs.error
@@ -1114,7 +1114,7 @@ class _ProviderOAuthCard extends StatelessWidget {
               children: [
                 FilledButton.icon(
                   onPressed: busy ? null : onSignIn,
-                  icon: const Icon(LucideIcons.logIn, size: 16),
+                  icon: const Icon(LucideIcons.logInDir, size: 16),
                   label: Text(connected ? context.l10n.sandboxReconnectWith(providerName) : context.l10n.sandboxSignInWith(providerName)),
                 ),
                 if (connected && onVerify != null)

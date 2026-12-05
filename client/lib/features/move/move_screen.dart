@@ -317,7 +317,7 @@ class _MoveServerScreenState extends State<MoveServerScreen> {
         ),
         const SizedBox(height: AppSpace.lg),
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: FilledButton(
             key: const Key('moveServerCheck'),
             onPressed: _ready ? _check : null,

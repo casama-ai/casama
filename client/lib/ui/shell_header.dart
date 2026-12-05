@@ -143,7 +143,7 @@ class ShellHeader extends StatelessWidget implements PreferredSizeWidget {
         : leading ??
               (canPop
                   ? HeaderIconButton(
-                      icon: LucideIcons.arrowLeft,
+                      icon: LucideIcons.arrowLeftDir,
                       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                       onPressed: () {
                         final navigator = Navigator.of(context);
@@ -164,7 +164,7 @@ class ShellHeader extends StatelessWidget implements PreferredSizeWidget {
       leading: slot != null || lead == null
           ? null
           : Padding(
-              padding: const EdgeInsets.only(left: 12),
+              padding: const EdgeInsetsDirectional.only(start: 12),
               child: Center(child: lead),
             ),
       titleSpacing: slot == null && lead != null ? 4 : AppSpace.gutter,
@@ -201,7 +201,7 @@ class ListPaneToggle extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return HeaderIconButton(
       key: const Key('listPaneToggle'),
-      icon: hidden ? LucideIcons.panelLeftOpen : LucideIcons.panelLeftClose,
+      icon: hidden ? LucideIcons.panelLeftOpenDir : LucideIcons.panelLeftCloseDir,
       tooltip: hidden ? l10n.showList : l10n.hideList,
       onPressed: ref.read(splitExpandedProvider.notifier).toggle,
     );
@@ -268,9 +268,9 @@ class HeaderIconButton extends StatelessWidget {
             ),
           ),
           if (badge)
-            Positioned(
+            PositionedDirectional(
               top: 4,
-              right: 4,
+              end: 4,
               child: IgnorePointer(
                 child: Container(
                   width: 9,

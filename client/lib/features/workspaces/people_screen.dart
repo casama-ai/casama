@@ -633,7 +633,7 @@ class _EmailInviteCardState extends ConsumerState<_EmailInviteCard> {
           child: FilledButton.icon(
             key: const Key('sendInvites'),
             onPressed: count == 0 || _busy ? null : _send,
-            icon: const Icon(LucideIcons.send, size: 18),
+            icon: const Icon(LucideIcons.sendDir, size: 18),
             label: Text(
               count > 1 ? l10n.sendInvitesCount(count) : l10n.sendInvite,
             ),

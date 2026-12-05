@@ -462,7 +462,7 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
                             style: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                           trailing: Icon(
-                            LucideIcons.chevronRight,
+                            LucideIcons.chevronRightDir,
                             size: 18,
                             color: scheme.onSurfaceVariant,
                           ),
@@ -666,7 +666,7 @@ class _AccountRow extends StatelessWidget {
         children: [
           if ((account.hasError || account.reconnectRecommended) && onReconnect != null)
             Padding(
-              padding: const EdgeInsets.only(right: 4),
+              padding: const EdgeInsetsDirectional.only(end: 4),
               child: FilledButton.tonal(
                 onPressed: onReconnect,
                 style: FilledButton.styleFrom(

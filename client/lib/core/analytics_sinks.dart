@@ -368,6 +368,9 @@ class Ga4Sink implements AnalyticsSink {
     if (platform is String) {
       await a.setUserProperty(name: 'signup_platform', value: platform);
     }
+    for (final name in const ['app_locale', 'device_locale']) {
+      if (set?[name] case final String value) await a.setUserProperty(name: name, value: value);
+    }
     await _syncDefaultParams(a);
   }
 

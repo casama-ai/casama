@@ -36,7 +36,7 @@ List<Widget> cloudAccountRows(BuildContext context, WidgetRef ref) {
     ),
     GroupedTile(
       key: const Key('cloudAccountSignOut'),
-      icon: LucideIcons.logOut,
+      icon: LucideIcons.logOutDir,
       title: l10n.cloudAccountSignOut,
       showChevron: false,
       onTap: () async {

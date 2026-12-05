@@ -373,7 +373,7 @@ class _BotAppsSheet extends ConsumerWidget {
                         subtitle: Text(
                           '${g.accounts.where((a) => a.botIds.contains(botId)).length}/${g.accountCount}',
                         ),
-                        trailing: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+                        trailing: Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
                         onTap: () => openMulti(g),
                       ),
                   for (final i in ungrouped)
@@ -399,7 +399,7 @@ class _BotAppsSheet extends ConsumerWidget {
                 l10n.connectAppsTitle,
                 style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.primary),
               ),
-              trailing: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+              trailing: Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
               onTap: () => Navigator.pop(context, true),
             ),
           ],

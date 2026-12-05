@@ -172,7 +172,7 @@ class _ChatAudioState extends ConsumerState<ChatAudio> {
       child: SizedBox(
         width: 280,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(6, 6, widget.showSave ? 4 : 14, 6),
+          padding: EdgeInsetsDirectional.fromSTEB(6, 6, widget.showSave ? 4 : 14, 6),
           child: Row(
             children: [
               IconButton.filled(

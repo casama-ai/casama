@@ -155,7 +155,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                   onTap: _busy ? null : _export,
                   trailing: _busy
                       ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                      : Icon(LucideIcons.chevronRightDir, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
                 ),
               ),
             ),

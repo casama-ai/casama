@@ -176,12 +176,12 @@ class _CallLiveTileState extends ConsumerState<CallLiveTile>
                       size: widget.large ? 40 : 22,
                     ),
                   ),
-                Positioned(
-                  left: 6,
+                PositionedDirectional(
+                  start: 6,
                   bottom: 6,
-                  right: 30,
+                  end: 30,
                   child: Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: widget.needsYou
@@ -210,9 +210,9 @@ class _CallLiveTileState extends ConsumerState<CallLiveTile>
                     ),
                   ),
                 ),
-                Positioned(
+                PositionedDirectional(
                   top: 2,
-                  right: 2,
+                  end: 2,
                   child: IconButton(
                     key: const Key('callLiveTileClose'),
                     tooltip: l10n.callTileHide,
@@ -256,7 +256,8 @@ class CallTileCorner extends StatefulWidget {
 }
 
 class _CallTileCornerState extends State<CallTileCorner> {
-  var _corner = Alignment.topRight;
+  // Starts at the top end corner (top right in LTR, top left in RTL); drags stay physical.
+  Alignment? _corner;
   Offset? _drag;
 
   @override
@@ -276,7 +277,7 @@ class _CallTileCornerState extends State<CallTileCorner> {
         );
         Offset at(Alignment a) =>
             Offset(a.x < 0 ? i.left : maxX, a.y < 0 ? i.top : maxY);
-        final pos = _drag ?? at(_corner);
+        final pos = _drag ?? at(_corner ?? AlignmentDirectional.topEnd.resolve(Directionality.of(context)));
         return Stack(
           children: [
             AnimatedPositioned(

@@ -97,7 +97,7 @@ class AppMenuButton extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 260),
         child: Padding(
-          padding: const EdgeInsets.only(left: 4, right: AppSpace.sm),
+          padding: const EdgeInsetsDirectional.only(start: 4, end: AppSpace.sm),
           child: e.subtitle == null
               ? Text(e.label)
               : Column(

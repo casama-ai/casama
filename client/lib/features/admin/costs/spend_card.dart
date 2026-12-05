@@ -92,7 +92,7 @@ class CostSpendCard extends ConsumerWidget {
                     ),
                   ),
                   Icon(
-                    LucideIcons.chevronRight,
+                    LucideIcons.chevronRightDir,
                     size: 16,
                     color: context.colorScheme.primary,
                   ),

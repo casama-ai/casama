@@ -20,7 +20,7 @@ class WatchersScreen extends ConsumerWidget {
 
   IconData _icon(WatcherKindEnum k) => switch (k) {
         WatcherKindEnum.pageChange => LucideIcons.globe,
-        WatcherKindEnum.reply => LucideIcons.messageSquareReply,
+        WatcherKindEnum.reply => LucideIcons.messageSquareReplyDir,
         WatcherKindEnum.query => LucideIcons.database,
         _ => LucideIcons.alarmClock,
       };

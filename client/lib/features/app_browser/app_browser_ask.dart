@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,44 +80,68 @@ class AppBrowserAskCard extends ConsumerWidget {
         ),
     ];
     return ChatLook.constrain(
-      Container(
-        key: const Key('appBrowserAsk'),
-        padding: ChatLook.cardPadding,
-        decoration: ChatLook.card(context),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color: ChatLook.fieldFill(context),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    site ? LucideIcons.globe : LucideIcons.mousePointerClick,
-                    size: 15,
-                    color: context.appColors.working,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w600,
+      Focus(
+        canRequestFocus: false,
+        onKeyEvent: (_, e) {
+          // Only handle Escape when a control inside this card actually has focus (never steal
+          // keys while typing elsewhere, Linux U1), and treat Escape as "ask later", never decline
+          // (Mac U4).
+          if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.escape) {
+            controller.dismissAskLater(how: 'escape');
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: Container(
+          key: const Key('appBrowserAsk'),
+          padding: ChatLook.cardPadding,
+          decoration: ChatLook.card(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      color: ChatLook.fieldFill(context),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      site ? LucideIcons.globe : LucideIcons.mousePointerClick,
+                      size: 15,
+                      color: context.appColors.working,
                     ),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const Key('appBrowserAskLater'),
+                    tooltip: l10n.dismiss,
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    icon: const Icon(LucideIcons.x, size: 15),
+                    onPressed: controller.dismissAskLater,
+                  ),
+                ],
+              ),
             const SizedBox(height: 10),
             Text(
               title,
@@ -178,7 +203,8 @@ class AppBrowserAskCard extends ConsumerWidget {
                   ),
                 ],
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

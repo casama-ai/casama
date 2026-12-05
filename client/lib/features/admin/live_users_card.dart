@@ -129,7 +129,7 @@ class _LiveUsersCardState extends ConsumerState<LiveUsersCard>
           children: [
             // Header strip: pulsing emerald dot, Live title, refresh cadence + instant refresh.
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpace.md,
                 AppSpace.sm,
                 AppSpace.xs,
@@ -881,8 +881,8 @@ class _WhosOnlineSection extends StatelessWidget {
                 child: Stack(
                   children: [
                     for (var i = 0; i < preview.length; i++)
-                      Positioned(
-                        left: i * 16.0,
+                      PositionedDirectional(
+                        start: i * 16.0,
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(AppRadius.icon),
@@ -956,7 +956,7 @@ class _WhosOnlineSection extends StatelessWidget {
                 children: [
                   Expanded(child: toggleHeader),
                   Padding(
-                    padding: const EdgeInsets.only(right: AppSpace.sm),
+                    padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
                     child: teamToggle,
                   ),
                 ],
@@ -1043,8 +1043,8 @@ class _OnlinePersonRow extends StatelessWidget {
                     ? AdminTone.neutral
                     : (person.inChat ? AdminTone.positive : AdminTone.info),
               ),
-              Positioned(
-                right: -1,
+              PositionedDirectional(
+                end: -1,
                 bottom: -1,
                 child: Container(
                   width: 10,
@@ -1111,7 +1111,7 @@ class _OnlinePersonRow extends StatelessWidget {
           final chevron = onTap == null
               ? null
               : Icon(
-                  LucideIcons.chevronRight,
+                  LucideIcons.chevronRightDir,
                   size: 16,
                   color: scheme.onSurfaceVariant,
                 );
@@ -1148,7 +1148,7 @@ class _OnlinePersonRow extends StatelessWidget {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.only(left: 44, top: 6),
+                padding: const EdgeInsetsDirectional.only(start: 44, top: 6),
                 child: Wrap(
                   spacing: 6,
                   runSpacing: 4,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show AppExitType;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,7 @@ import '../features/companion/desktop_shell.dart';
 import '../features/groups/group_chats.dart' show groupChatsProvider;
 import '../features/home/home_shell.dart' show groupBotsByFolder;
 import '../features/search/search_view.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../ui/adaptive_modal.dart';
 import 'backend.dart' show BotFolder;
 import 'providers.dart';
@@ -20,6 +22,7 @@ import 'router.dart';
 import 'updater.dart';
 import 'analytics.dart';
 import 'remote_content.dart';
+import 'widgets.dart';
 
 /// Where Help in the menu bar goes (overridable per build until the docs site has its address).
 const kHelpUrl = String.fromEnvironment('CASAMA_HELP_URL', defaultValue: 'https://docs.casama.ai');
@@ -97,13 +100,46 @@ Future<void> desktopAction(T Function<T>(ProviderListenable<T>) read, String act
     case 'feedback':
       router.go('/settings/support');
     case 'checkUpdates':
-      await checkForUpdatesNow();
+      final info = await read(appVersionLabelProvider.future);
+      final version = await read(appVersionProvider.future).catchError((_) => '');
+      final build = int.tryParse(RegExp(r'\((\d+)\)').firstMatch(info ?? '')?.group(1) ?? '');
+      final check = build == null
+          ? (result: UpdateCheckResult.available, latestBuild: null)
+          : await checkUpdateFeedDetails(build);
+      if (check.result == UpdateCheckResult.available) {
+        try {
+          await checkForUpdatesNow();
+        } catch (_) {}
+      }
+      Analytics.log('update_check', {'result': check.result.value});
+      if (context != null && context.mounted) {
+        final l10n = AppLocalizations.of(context);
+        final msg = switch (check.result) {
+          UpdateCheckResult.available => check.latestBuild != null && version.isNotEmpty
+              ? l10n.updateReady('$version (${check.latestBuild})')
+              : l10n.updateReady(check.latestBuild?.toString() ?? ''),
+          UpdateCheckResult.upToDate => l10n.updateCheckUpToDate(info ?? version),
+          UpdateCheckResult.noReleases => l10n.noReleasesToCheck,
+          UpdateCheckResult.failed => l10n.updateCheckFailed,
+        };
+        showMessage(context, msg);
+      }
+    case 'quit':
+      await quitDesktopApp();
     case 'help':
       await launchUrl(remoteUri('docs', kHelpUrl), mode: LaunchMode.externalApplication);
     default:
       if (action.startsWith('go:/')) router.go(action.substring(3));
   }
 }
+
+/// Override for [quitDesktopApp] in tests.
+@visibleForTesting
+Future<void> Function()? debugQuitDesktopApp;
+
+/// Quits the desktop app cleanly through Flutter's exit lifecycle (so the tray icon is freed).
+Future<void> quitDesktopApp() =>
+    (debugQuitDesktopApp ?? () => ServicesBinding.instance.exitApplication(AppExitType.cancelable))();
 
 /// Ctrl+key on Windows and Linux for the actions the Mac menu bar gives Cmd+key (L11): New Chat
 /// and the Go menu's five places, in the same order as `MainFlutterWindow.swift`.

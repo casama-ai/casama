@@ -223,8 +223,8 @@ class BotAvatar extends StatelessWidget {
               ),
             ),
           if (statusDot != null)
-            Positioned(
-              right: -size * 0.06,
+            PositionedDirectional(
+              end: -size * 0.06,
               bottom: -size * 0.06,
               child: statusDot,
             ),

@@ -305,7 +305,7 @@ class _ListMarker extends StatelessWidget {
     final color = context.colorScheme.onSurfaceVariant;
     if (isOrdered) {
       return Padding(
-        padding: const EdgeInsets.only(right: 6, top: 2),
+        padding: const EdgeInsetsDirectional.only(end: 6, top: 2),
         child: Text(
           '${index + 1}.',
           style: context.textTheme.bodyLarge?.copyWith(color: color, fontWeight: FontWeight.w600, fontFeatures: AppText.tabular),
@@ -313,7 +313,7 @@ class _ListMarker extends StatelessWidget {
       );
     }
     return Padding(
-      padding: const EdgeInsets.only(right: 8, top: 10),
+      padding: const EdgeInsetsDirectional.only(end: 8, top: 10),
       child: Container(
         width: 5,
         height: 5,
@@ -351,9 +351,9 @@ class _CodeBlockState extends State<_CodeBlock> {
     return Stack(
       children: [
         widget.child,
-        Positioned(
+        PositionedDirectional(
           top: 8,
-          right: 6,
+          end: 6,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -846,7 +846,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                                 ),
                               if (!_signUp)
                                 Align(
-                                  alignment: Alignment.centerRight,
+                                  alignment: AlignmentDirectional.centerEnd,
                                   child: TextButton(
                                     key: const Key('forgotPassword'),
                                     onPressed: _busy ? null : _forgotPassword,

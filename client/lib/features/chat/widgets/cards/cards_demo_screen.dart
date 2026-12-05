@@ -319,8 +319,8 @@ class _CardsDemoScreenState extends ConsumerState<CardsDemoScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(
-                                  left: 4,
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 4,
                                   bottom: 6,
                                 ),
                                 child: Text(

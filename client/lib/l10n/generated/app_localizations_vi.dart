@@ -32156,4 +32156,80 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Xem tất cả gói';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot đang dùng trình duyệt này';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot cần bạn trong trình duyệt này';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Muốn mở $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Lần cuối được dùng bởi $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Lần cuối được $bot dùng trên $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Mở $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Hiện trang';
+
+  @override
+  String get screenHeldYouInControl => 'Bạn đang điều khiển';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Tự trả lại sau $minutes phút',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon => 'Tự trả lại trong chưa đầy một phút';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name đang dùng máy tính này cho một cuộc trò chuyện khác';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'Máy tính không khôi phục được bản chụp gần nhất. Thử lại sẽ khởi động mới.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Không tìm thấy một tệp mà máy tính này cần. Thử lại sẽ khởi động mới.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Bản cập nhật được quản lý bởi Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Đóng Casama?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Máy tính này không có khay hệ thống, nên đóng cửa sổ này sẽ thoát Casama. Các bot đang chạy trên máy chủ vẫn sẽ tiếp tục làm việc, nhưng bạn sẽ không thấy cập nhật trực tiếp hay yêu cầu xác nhận cho đến khi mở lại Casama.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Giữ mở';
 }

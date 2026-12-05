@@ -4,6 +4,12 @@
     "watchAiConsentAgree" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +93,12 @@
     "watchAiConsentBody" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للرد، يرسل Casama صوتك ورسائلك إلى OpenRouter (OpenAI لتحويل الصوت إلى نص، وDeepSeek للردود، وTypeSafe وPerplexity وOpenAI لفحوص الأمان) بحماية مكافئة للبيانات، وليس أبدًا لتدريب الذكاء الاصطناعي. يمكنك إدارة ذلك من الإعدادات على iPhone."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -170,6 +182,12 @@
     "watchAiConsentDecline" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -253,6 +271,12 @@
     "watchAiConsentTitle" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح لمزودي الذكاء الاصطناعي؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -337,6 +361,12 @@
       "comment" : "Shown on the watch app (D-410). Nothing needs the person and nothing is working.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء معلّق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -421,6 +451,12 @@
       "comment" : "Shown on the watch app (D-410). Allow a request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -505,6 +541,12 @@
       "comment" : "Shown on the watch app (D-410). Shown with a tick after allowing.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم السماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -589,6 +631,12 @@
       "comment" : "Shown on the watch app (D-410). Someone answered the request already.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت الإجابة مسبقًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -673,6 +721,12 @@
       "comment" : "Shown on the watch app (D-410). How old what is shown is.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حتى {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -757,6 +811,12 @@
       "comment" : "Shown on the watch app (D-410). The main button: ask a bot by voice.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +901,12 @@
       "comment" : "Shown on the watch app (D-410). Title of the Ask screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسأل {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -925,6 +991,12 @@
       "comment" : "Shown on the watch app (D-410). A kept ask the server refused, or kept failing on, was given up on.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر إرسال ما طلبته في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1009,6 +1081,12 @@
       "comment" : "Apple Watch settings: label of the picker that chooses which bot answers when the person uses the Ask button. The value beside it is a bot's name. 'Ask' is the button's name (watchAsk); use the same word. Short: it fits on a watch.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت «سؤال»"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1093,6 +1171,12 @@
       "comment" : "Shown on the watch app (D-410). The list of bots.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوتات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1177,6 +1261,12 @@
       "comment" : "Shown on the watch app (D-410). This morning's brief.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1261,6 +1351,12 @@
       "comment" : "Shown on the watch app (D-410). When today's brief comes.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1345,6 +1441,12 @@
       "comment" : "Shown on the watch app (D-410). When tomorrow's brief comes.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص غدًا في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1429,6 +1531,12 @@
       "comment" : "Shown on the watch app (D-410). Notification channel name (Wear OS): everything else.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أخرى"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1513,6 +1621,12 @@
       "comment" : "Shown on the watch app (D-410). Notification channel name (Wear OS): replies, briefs, routine results.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الردود"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1597,6 +1711,12 @@
       "comment" : "Shown on the watch app (D-410). Notification channel name (Wear OS): requests and suggestions.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلبات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1681,6 +1801,12 @@
       "comment" : "Shown on the watch app (D-410). Notification channel name (Wear OS): a bot working right now.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوتات العاملة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1765,6 +1891,12 @@
       "comment" : "Shown on the watch app (D-410). A bot's latest chat.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحادثة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1849,6 +1981,12 @@
       "comment" : "Shown on the watch app (D-410). Picker title for which bot Ask, a tile or a complication uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1933,6 +2071,12 @@
       "comment" : "Shown on the watch app (D-410). Screen reader label for the sign-in code.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز تسجيل الدخول {code}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2017,6 +2161,12 @@
       "comment" : "Shown on the watch app (D-410). Under the sign-in code.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتبه في Casama على هاتفك أو الكمبيوتر: «الإعدادات ← الساعة»"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2101,6 +2251,12 @@
       "comment" : "Shown on the watch app (D-410). Under the sign-in code while the watch waits for it to be typed.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظار الرمز…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2185,6 +2341,12 @@
       "comment" : "Shown on the watch app (D-410). Complication's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2269,6 +2431,12 @@
       "comment" : "Shown on the watch app (D-410). Complication's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2353,6 +2521,12 @@
       "comment" : "Shown on the watch app (D-410). Inline complication's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2437,6 +2611,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسأل بوتًا بصوتك بضغطة واحدة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2521,6 +2701,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالة بوت وما يفعله"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2605,6 +2791,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملخص هذا الصباح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2689,6 +2881,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد المستخدم في هذه الفترة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2773,6 +2971,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدد الطلبات المنتظرة، وأولها"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2857,6 +3061,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الروتين التالي وموعد تشغيله"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2941,6 +3151,12 @@
       "comment" : "Shown on the watch app (D-410). Complication description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من يعمل وماذا يفعل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3025,6 +3241,12 @@
       "comment" : "Shown on the watch app (D-410). Complication's name in the face editor.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3109,6 +3331,12 @@
       "comment" : "Shown on the watch app (D-410). Complication's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3193,6 +3421,12 @@
       "comment" : "Shown on the watch app (D-410). A reply too long for the watch (Apple Watch).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التتمة على iPhone"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3277,6 +3511,12 @@
       "comment" : "Shown on the watch app (D-410). A reply too long for the watch (Wear OS).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التتمة على الهاتف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3361,6 +3601,12 @@
       "comment" : "Shown on the watch app (D-410). Control name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3445,6 +3691,12 @@
       "comment" : "Shown on the watch app (D-410). Control name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل روتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3529,6 +3781,12 @@
       "comment" : "Shown on the watch app (D-410). Control name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحدث إلى بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3613,6 +3871,12 @@
       "comment" : "Shown on the watch app (D-410). A run failed (notification title).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر الإكمال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3697,6 +3961,12 @@
       "comment" : "Shown on the watch app (D-410). A request failed.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر الوصول إلى Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3781,6 +4051,12 @@
       "comment" : "Shown on the watch app (D-410). The credits complication.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3865,6 +4141,12 @@
       "comment" : "Shown on the watch app (D-410). Today's daily usage limit is used up; open the phone for plans or a reset.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم بلوغ الحد اليومي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3949,6 +4231,12 @@
       "comment" : "Shown on the watch app (D-410). Shown after denying.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الرفض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4033,6 +4321,12 @@
       "comment" : "Shown on the watch app (D-410). Deny a request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4117,6 +4411,12 @@
       "comment" : "Shown on the watch app (D-410). Nothing was heard.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُسمع ذلك جيدًا. أعد المحاولة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4201,6 +4501,12 @@
       "comment" : "Shown on the watch app (D-410). Throw a kept ask away.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاهل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4285,6 +4591,12 @@
       "comment" : "Shown on the watch app (D-410). Accept a suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنفيذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4369,6 +4681,12 @@
       "comment" : "Shown on the watch app (D-410). Shown with a tick after Do It.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4453,6 +4771,12 @@
       "comment" : "Shown on the watch app (D-410). A run finished.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4537,6 +4861,12 @@
       "comment" : "Watch button (tiny screen, max 10 chars). Acknowledge an informational suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4620,6 +4950,12 @@
     "watchHaptics" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاهتزاز اللمسي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4704,6 +5040,12 @@
       "comment" : "Shown on the watch app (D-410). What the server heard, shown for a moment.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما سُمع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4788,6 +5130,12 @@
       "comment" : "Shown on the watch app (D-410). Switch.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إخفاء التفاصيل عند خفض معصمي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4872,6 +5220,12 @@
       "comment" : "Shown on the watch app (D-410). Marks a high-risk request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطورة عالية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4956,6 +5310,12 @@
       "comment" : "Shown on the watch app (D-410). VoiceOver/TalkBack hint replacing the hold.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بهذا؟ اضغط مرتين للسماح."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5040,6 +5400,12 @@
       "comment" : "Shown on the watch app (D-410). A medium-risk request: hold the button to allow.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا للسماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5124,6 +5490,12 @@
       "comment" : "Shown on the watch app (D-410). A bot is not working.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خامل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5208,6 +5580,12 @@
       "comment" : "Shown on the watch app (D-410). A routine runs soon.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد {minutes} د"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5292,6 +5670,12 @@
       "comment" : "Shown on the watch app (D-410). A bot is working.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5376,6 +5760,12 @@
       "comment" : "Shown on the watch app (D-410). An ask kept while offline.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الحفظ. يُرسل عند عودة الاتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5460,6 +5850,12 @@
       "comment" : "Shown on the watch app (D-410). A kept ask older than ten minutes.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال ما طلبته في {time}؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5544,6 +5940,12 @@
       "comment" : "Watch button (tiny screen, max 10 chars). Snooze a suggestion until later.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاحقًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5628,6 +6030,12 @@
       "comment" : "Shown on the watch app (D-410). The microphone is on.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الاستماع…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5712,6 +6120,12 @@
       "comment" : "Shown on the watch app (D-410). A watch without a passcode cannot allow.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عيّن رمز دخول لهذه الساعة للسماح منها"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5796,6 +6210,12 @@
       "comment" : "Shown on the watch app (D-410). Marks a low-risk request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطورة منخفضة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5880,6 +6300,12 @@
       "comment" : "Shown on the watch app (D-410). Marks a medium-risk request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطورة متوسطة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5964,6 +6390,12 @@
       "comment" : "Shown on the watch app (D-410). Microphone permission is off.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بالميكروفون في الإعدادات للسؤال بالصوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6048,6 +6480,12 @@
       "comment" : "Shown on the watch app (D-410). Under the Needs you list when more things wait than the watch can show (a skill idea, a question).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزيد على هاتفك: {count}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6132,6 +6570,12 @@
       "comment" : "Shown on the watch app (D-410). Curved text beside the count on a corner complication.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6216,6 +6660,12 @@
       "comment" : "Shown on the watch app (D-410). The phone signed the watch in to a self-hosted server on plain http that isn't on the local network; the watch can't call it.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لهذه الساعة الوصول إلى خادمك إلا عبر https أو على شبكتك المنزلية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6300,6 +6750,12 @@
       "comment" : "Shown on the watch app (D-410). A bot is waiting for an answer.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظار موافقتك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6384,6 +6840,12 @@
       "comment" : "Shown on the watch app (D-410). A request from a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج {bot} إلى موافقتك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6468,6 +6930,12 @@
       "comment" : "Shown on the watch app (D-410). Section title: requests waiting on the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6552,6 +7020,12 @@
       "comment" : "Shown on the watch app (D-410). Several requests wait.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك: {count}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6636,6 +7110,12 @@
       "comment" : "Shown on the watch app (D-410). One request waits.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب واحد بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6720,6 +7200,12 @@
       "comment" : "Shown on the watch app (D-410). Get another code.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز جديد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6804,6 +7290,12 @@
       "comment" : "Shown on the watch app (D-410). No bots.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بوتات بعد. أنشئ بوتًا على هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6888,6 +7380,12 @@
       "comment" : "Shown on the watch app (D-410). No morning brief.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد ملخص مُعد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6972,6 +7470,12 @@
       "comment" : "Shown on the watch app (D-410). The server cannot transcribe.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد خدمة صوت على هذا الخادم. استخدم الكتابة بدلًا من ذلك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7056,6 +7560,12 @@
       "comment" : "Shown on the watch app (D-410). Empty Up next.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد إجراءات روتينية بعد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7140,6 +7650,12 @@
       "comment" : "Shown on the watch app (D-410). Dismiss a suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7224,6 +7740,12 @@
       "comment" : "Shown on the watch app (D-410). The server says a request or suggestion isn't in this watch's workspace (or isn't its to answer); it may still be waiting, so never \"Already answered\".",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لهذه الساعة الرد على هذا الطلب. افتحه على هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7308,6 +7830,12 @@
       "comment" : "Shown on the watch app (D-410). Empty Needs you list.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7392,6 +7920,12 @@
       "comment" : "Shown on the watch app (D-410). Title of the watch app's first screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7476,6 +8010,12 @@
       "comment" : "Shown on the watch app (D-410). A bot is turned off.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7560,6 +8100,12 @@
       "comment" : "Shown on the watch app (D-410). No connection.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير متصل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7644,6 +8190,12 @@
       "comment" : "Watch button (tiny screen, max 10 chars). Open a suggested link on phone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7728,6 +8280,12 @@
       "comment" : "Shown on the watch app (D-410). Carry on on the iPhone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح على iPhone"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7812,6 +8370,12 @@
       "comment" : "Shown on the watch app (D-410). Carry on on the phone (Wear OS).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح على الهاتف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7896,6 +8460,12 @@
       "comment" : "Shown on the watch app (D-410). Waiting for the phone app (Wear OS).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama على هاتفك للإنهاء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7980,6 +8550,12 @@
       "comment" : "Shown on the watch app (D-410). Waiting for the phone app.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama على iPhone للإنهاء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8064,6 +8640,12 @@
       "comment" : "Shown on the watch app (D-410). Complications and tiles when signed out.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama لتسجيل الدخول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8148,6 +8730,12 @@
       "comment" : "Shown on the watch app (D-410). A notification about the person's other workspace (the push says which workspace it is from, and it isn't the one this watch is signed in to): only the phone can answer it.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا في مساحة عمل أخرى. أجب عنه من هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8232,6 +8820,12 @@
       "comment" : "Shown on the watch app (D-410). Asking is off; answers still work.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد الرصيد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8316,6 +8910,12 @@
       "comment" : "Shown on the watch app (D-410). A plan limit stopped the action; open the phone to see plans.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم بلوغ حد الخطة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8400,6 +9000,12 @@
       "comment" : "Shown on the watch app (D-410). A run failed.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف بسبب مشكلة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8484,6 +9090,12 @@
       "comment" : "Shown on the watch app (D-410). Default quick reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8568,6 +9180,12 @@
       "comment" : "Shown on the watch app (D-410). Default quick reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8652,6 +9270,12 @@
       "comment" : "Shown on the watch app (D-410). Default quick reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أخبرني المزيد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8736,6 +9360,12 @@
       "comment" : "Shown on the watch app (D-410). Default quick reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8820,6 +9450,12 @@
       "comment" : "Shown on the watch app (D-410). Hear the reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة بصوت عالٍ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8904,6 +9540,12 @@
       "comment" : "Shown on the watch app (D-410). Switch.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة الردود بصوت عالٍ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8988,6 +9630,12 @@
       "comment" : "Watch button (tiny screen, max 10 chars). Set a suggested reminder.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تذكير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9072,6 +9720,12 @@
       "comment" : "Shown on the watch app (D-410). When a bot last replied.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9156,6 +9810,12 @@
       "comment" : "Shown on the watch app (D-410). Answer in the chat by voice.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9240,6 +9900,12 @@
       "comment" : "Shown on the watch app (D-410). A reply from a notification that the server didn't take; the chat opens so it can be said again.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر إرسال ردك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9324,6 +9990,12 @@
       "comment" : "Shown on the watch app (D-410). A reply arrived (notification).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرد جاهز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9408,6 +10080,12 @@
       "comment" : "Shown on the watch app (D-410). The tick after a reply typed or dictated from a notification went to the bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإرسال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9492,6 +10170,12 @@
       "comment" : "Shown on the watch app (D-410). Open a request to look at it.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9576,6 +10260,12 @@
       "comment" : "Shown on the watch app (D-410). A request the watch will not allow (Apple Watch).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المراجعة على iPhone"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9660,6 +10350,12 @@
       "comment" : "Shown on the watch app (D-410). A request the watch will not allow (Wear OS).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المراجعة على الهاتف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9744,6 +10440,12 @@
       "comment" : "Shown on the watch app (D-410). Start a routine now.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9828,6 +10530,12 @@
       "comment" : "Shown on the watch app (D-410). Send a kept ask.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9912,6 +10620,12 @@
       "comment" : "Shown on the watch app (D-410). An ask is being sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الإرسال…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9996,6 +10710,12 @@
       "comment" : "Shown on the watch app (D-410). After Open on iPhone/phone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإرسال إلى هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10080,6 +10800,12 @@
       "comment" : "Shown on the watch app (D-410). The server is too old.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدّث خادم Casama لاستخدام الساعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10164,6 +10890,12 @@
       "comment" : "Shown on the watch app (D-410). The watch app's settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10248,6 +10980,12 @@
       "comment" : "Shown on the watch app Settings screen (D-539). Toggle to send scrubbed crash reports.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة تقارير الأعطال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10332,6 +11070,12 @@
       "comment" : "Shown on the watch app (D-410). Button on a signed-out watch: asks the phone to sign it in again.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10416,6 +11160,12 @@
       "comment" : "Shown on the watch app (D-410). Sign out.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الخروج من هذه الساعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10500,6 +11250,12 @@
       "comment" : "Shown on the watch app (D-410). After signing in.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تسجيل الدخول باسم {name}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10584,6 +11340,12 @@
       "comment" : "Shown on the watch app (D-410). Label above the person in settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تسجيل الدخول باسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10668,6 +11430,12 @@
       "comment" : "Shown on the watch app (D-410), above its Sign in button: the person signed out here, or the watch was removed or signed out from the phone. It stays signed out until they tap Sign in.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تسجيل خروج هذه الساعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10752,6 +11520,12 @@
       "comment" : "Shown on the watch app (D-410). The phone is signing the watch in.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تسجيل دخولك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10836,6 +11610,12 @@
       "comment" : "Shown on the watch app (D-410). Siri says what needs the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك: {count}. الأول: {text}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10920,6 +11700,12 @@
       "comment" : "Shown on the watch app (D-410). A routine was started.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدأ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11004,6 +11790,12 @@
       "comment" : "Shown on the watch app (D-410). How many steps a run has taken.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوة {count}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11088,6 +11880,12 @@
       "comment" : "Shown on the watch app (D-410). Stop a run.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11172,6 +11970,12 @@
       "comment" : "Shown on the watch app (D-410). Stop reading aloud.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف القراءة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11256,6 +12060,12 @@
       "comment" : "Shown on the watch app (D-410). A run the person stopped.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11340,6 +12150,12 @@
       "comment" : "Shown on the watch app (D-410). A suggestion from a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقترح {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11424,6 +12240,12 @@
       "comment" : "Shown on the watch app (D-410). A bot asks the person to take over its computer.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يطلب منك تولي التحكم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11508,6 +12330,12 @@
       "comment" : "Shown on the watch app (D-410). Start a voice call with a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11592,6 +12420,12 @@
       "comment" : "Shown on the watch app (D-410). Talk starts the call on the phone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ بدء المكالمة على هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11676,6 +12510,12 @@
       "comment" : "Shown on the watch app (D-410). Under the microphone while listening.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط للإيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11760,6 +12600,12 @@
       "comment" : "Shown on the watch app (D-410). Retry.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11844,6 +12690,12 @@
       "comment" : "Watch button (tiny screen, max 12 chars). Turn on a suggested routine.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11928,6 +12780,12 @@
       "comment" : "Shown on the watch app (D-410). Open the system keyboard, Scribble and dictation.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكتابة بدلًا من ذلك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12012,6 +12870,12 @@
       "comment" : "Shown on the watch app (D-410). Take back an ask just sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تراجع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12096,6 +12960,12 @@
       "comment" : "Shown on the watch app (D-410). Routines in the order they will run.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12180,6 +13050,12 @@
       "comment" : "Shown on the watch app (D-410). Show a code instead.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول برمز"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12264,6 +13140,12 @@
       "comment" : "Shown on the watch app (D-410). A bot waits on the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12348,6 +13230,12 @@
       "comment" : "Shown on the watch app (D-410). Why a request is phone-only.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عالي الخطورة: أجب من هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12432,6 +13320,12 @@
       "comment" : "Shown on the watch app (D-410). Why a request is phone-only.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن السماح بهذا إلا لمن بدأ هذه المحادثة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12516,6 +13410,12 @@
       "comment" : "Shown on the watch app (D-410). Why a request is phone-only.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرد على المدفوعات من هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12600,6 +13500,12 @@
       "comment" : "Shown on the watch app (D-410). Why a request is phone-only.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُبقي إعداداتك هذا على هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12684,6 +13590,12 @@
       "comment" : "Shown on the watch app (D-410). Why a request is phone-only.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُبقي مساحة عملك هذا على هاتفك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12768,6 +13680,12 @@
       "comment" : "Shown on the watch app (D-410). A bot is working.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12852,6 +13770,12 @@
       "comment" : "Shown on the watch app (D-410). The workspace the watch shows.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساحة العمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12936,6 +13860,12 @@
       "comment" : "Shown on the watch app (D-410). Marks the person's own message.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

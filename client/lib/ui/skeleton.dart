@@ -212,7 +212,7 @@ class SkeletonMessages extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget bubble(double widthFactor, double height, {required bool end}) =>
         Align(
-          alignment: end ? Alignment.centerRight : Alignment.centerLeft,
+          alignment: end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
           child: FractionallySizedBox(
             widthFactor: widthFactor,
             child: SkeletonBone(height: height, radius: AppRadius.card),

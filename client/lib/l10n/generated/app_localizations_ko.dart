@@ -31470,4 +31470,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => '모든 플랜 보기';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot이(가) 이 브라우저를 사용 중이에요';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot이(가) 이 브라우저에서 기다리고 있어요';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return '$site 열기를 원해요';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return '마지막 사용: $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return '마지막 사용: $site의 $bot';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '$bot 열기';
+  }
+
+  @override
+  String get appBrowserShowPage => '페이지 보기';
+
+  @override
+  String get screenHeldYouInControl => '지금 내가 제어 중이에요';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes분 후 자동으로 돌려줘요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon => '1분 안에 자동으로 돌려줘요';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name이(가) 다른 채팅에서 이 컴퓨터를 사용 중이에요';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      '컴퓨터가 마지막 스냅샷을 복원하지 못했어요. 다시 시도하면 새로 시작해요.';
+
+  @override
+  String get computerErrorFileMissing =>
+      '이 컴퓨터에 필요한 파일을 찾지 못했어요. 다시 시도하면 새로 시작해요.';
+
+  @override
+  String get updatesManagedByMicrosoftStore => '업데이트는 Microsoft Store에서 관리됩니다.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Casama를 닫으시겠습니까?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      '이 데스크톱에서는 시스템 트레이를 사용할 수 없어 이 창을 닫으면 Casama가 종료됩니다. 서버에서 실행 중인 봇은 계속 작동하지만, Casama를 다시 열 때까지 실시간 업데이트나 요청을 볼 수 없습니다.';
+
+  @override
+  String get linuxCloseConfirmCancel => '열어 두기';
 }

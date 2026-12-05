@@ -125,7 +125,7 @@ class _WatchTile extends StatelessWidget {
         : DateFormat.MMMd(l.localeName).format(ends.toLocal());
     final muted = context.colorScheme.onSurfaceVariant;
     return LivePanel(
-      padding: const EdgeInsets.fromLTRB(12, 10, 4, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 4, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -171,7 +171,7 @@ class _WatchTile extends StatelessWidget {
               ),
               if (points.length > 1)
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: SizedBox(
                     width: 84,
                     height: 28,

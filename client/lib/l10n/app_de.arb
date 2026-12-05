@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / Monat",
   "limitOfferGet": "{plan} holen",
   "limitOfferTry": "{days, plural, =1{{plan} 1 Tag gratis testen} other{{plan} {days} Tage gratis testen}}",
-  "limitOfferSeeAll": "Alle Abos ansehen"
+  "limitOfferSeeAll": "Alle Abos ansehen",
+  "appBrowserOtherBotUsing": "{bot} nutzt diesen Browser",
+  "appBrowserOtherBotNeedsYou": "{bot} braucht dich in diesem Browser",
+  "appBrowserOtherBotWantsSite": "Möchte {site} öffnen",
+  "appBrowserLastUsedBy": "Zuletzt genutzt von {bot}",
+  "appBrowserLastUsedByOn": "Zuletzt genutzt von {bot} auf {site}",
+  "appBrowserOpenBotChat": "{bot} öffnen",
+  "appBrowserShowPage": "Seite zeigen",
+  "screenHeldYouInControl": "Du hast die Steuerung",
+  "screenHeldHandsBackIn": "{minutes, plural, =1{Wird in 1 Minute automatisch zurückgegeben} other{Wird in {minutes} Minuten automatisch zurückgegeben}}",
+  "screenHeldHandsBackSoon": "Wird in weniger als einer Minute automatisch zurückgegeben",
+  "computerInUseOtherChat": "{name} nutzt diesen Computer für einen anderen Chat",
+  "computerErrorSnapshotMissing": "Der Computer konnte seinen letzten Snapshot nicht wiederherstellen. Erneut versuchen startet ihn frisch.",
+  "computerErrorFileMissing": "Eine Datei, die dieser Computer braucht, wurde nicht gefunden. Erneut versuchen startet ihn frisch.",
+  "updatesManagedByMicrosoftStore": "Updates werden über den Microsoft Store verwaltet.",
+  "linuxCloseConfirmTitle": "Casama schließen?",
+  "linuxCloseConfirmBody": "Auf diesem Desktop ist kein System-Tray verfügbar, daher beendet das Schließen dieses Fensters Casama. Bots auf deinem Server arbeiten weiter, aber du siehst erst wieder Live-Updates oder Rückfragen, wenn du Casama erneut öffnest.",
+  "linuxCloseConfirmCancel": "Offen lassen"
 }

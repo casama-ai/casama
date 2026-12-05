@@ -407,7 +407,7 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
               children: [
                 for (final c in [null, ...categories])
                   Padding(
-                    padding: const EdgeInsets.only(right: AppSpace.xs),
+                    padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
                     child: RevealWhenSelected(
                       selected: _category == c,
                       child: ChoiceChip(
@@ -603,7 +603,7 @@ class _AppTile extends StatelessWidget {
                 ),
               ),
               Icon(
-                LucideIcons.chevronRight,
+                LucideIcons.chevronRightDir,
                 size: 18,
                 color: scheme.onSurfaceVariant,
               ),
@@ -833,7 +833,7 @@ class _AppGroupCard extends ConsumerWidget {
                     ),
                   ),
                   Icon(
-                    LucideIcons.chevronRight,
+                    LucideIcons.chevronRightDir,
                     size: 18,
                     color: scheme.onSurfaceVariant,
                   ),
@@ -879,7 +879,7 @@ class _AppGroupCard extends ConsumerWidget {
                 ),
               if (extra > 0)
                 Padding(
-                  padding: const EdgeInsets.only(top: 3, left: 15),
+                  padding: const EdgeInsetsDirectional.only(top: 3, start: 15),
                   child: Text(
                     l10n.moreAccountsCount(extra),
                     style: context.textTheme.labelSmall?.copyWith(
@@ -1040,7 +1040,7 @@ class _ConnectionTile extends StatelessWidget {
               ],
               const SizedBox(width: AppSpace.xs),
               Icon(
-                LucideIcons.chevronRight,
+                LucideIcons.chevronRightDir,
                 size: 18,
                 color: scheme.onSurfaceVariant,
               ),
@@ -1067,8 +1067,8 @@ class _AvatarStack extends StatelessWidget {
       child: Stack(
         children: [
           for (final (i, b) in shown.indexed)
-            Positioned(
-              left: i * 16.0,
+            PositionedDirectional(
+              start: i * 16.0,
               child: BotAvatar(
                 name: b.name,
                 avatar: b.avatarUrl,

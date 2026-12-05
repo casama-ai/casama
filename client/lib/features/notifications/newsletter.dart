@@ -177,7 +177,7 @@ class _NewsletterCardState extends ConsumerState<NewsletterCard> {
         ),
         child: CalmSheet(
           key: const Key('newsletterCard'),
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpace.md,
             AppSpace.xs,
             AppSpace.xxs,
@@ -216,7 +216,7 @@ class _NewsletterCardState extends ConsumerState<NewsletterCard> {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.only(right: AppSpace.sm),
+                padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
                 child: Text(
                   l10n.newsletterCardBody,
                   style: context.textTheme.bodyMedium?.copyWith(
@@ -225,8 +225,8 @@ class _NewsletterCardState extends ConsumerState<NewsletterCard> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(
-                  right: AppSpace.xs,
+                padding: const EdgeInsetsDirectional.only(
+                  end: AppSpace.xs,
                   top: AppSpace.xs,
                 ),
                 // Side by side when they fit; stacked (Yes on top) in a narrow card or with

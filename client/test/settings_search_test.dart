@@ -50,10 +50,12 @@ void main() {
   testWidgets('a setting one page down finds the row that opens its page', (
     tester,
   ) async {
-    // NF12: the browser choice lives on Device connections → Browser on This Mac / PC.
+    // NF12: the browser choice lives on Device connections → Browser on This Mac / PC, and
+    // searching for it surfaces a direct shortcut alongside Device connections.
     await _open(tester);
     await _type(tester, 'Always this device');
     expect(find.byKey(const Key('settingsDevices')), findsOneWidget);
+    expect(find.byKey(const Key('settingsPhoneBrowser')), findsOneWidget);
     expect(find.byKey(const Key('settingsAppearance')), findsNothing);
 
     await _type(tester, 'block screenshots');

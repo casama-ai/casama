@@ -93,7 +93,7 @@ class FareDetailsBody extends StatelessWidget {
         if (link != null) ...[
           const SizedBox(height: 10),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               key: const Key('fareDetailsBook'),
               onPressed: () => openCardLink(link),
@@ -104,7 +104,7 @@ class FareDetailsBody extends StatelessWidget {
         ],
         if (compare != null && compare.startsWith('https://'))
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => openCardLink(compare),
               icon: const Icon(LucideIcons.externalLink, size: 14),

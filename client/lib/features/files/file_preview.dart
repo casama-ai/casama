@@ -721,6 +721,8 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
       );
     }
 
+    // The arrow keys follow the reading direction: in right-to-left text the next file is on the left.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () {
@@ -730,13 +732,13 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
             Navigator.of(context).maybePop();
           }
         },
-        if (_hasPrev)
+        if (rtl ? _hasNext : _hasPrev)
           const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
-            if (!isEditingText) _goPrev();
+            if (!isEditingText) rtl ? _goNext() : _goPrev();
           },
-        if (_hasNext)
+        if (rtl ? _hasPrev : _hasNext)
           const SingleActivator(LogicalKeyboardKey.arrowRight): () {
-            if (!isEditingText) _goNext();
+            if (!isEditingText) rtl ? _goPrev() : _goNext();
           },
         if (bytes != null)
           const SingleActivator(LogicalKeyboardKey.keyF): () {
@@ -777,14 +779,14 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
                     ),
                   Padding(
                     padding: isWide
-                        ? const EdgeInsets.fromLTRB(16, 10, 12, 10)
+                        ? const EdgeInsetsDirectional.fromSTEB(16, 10, 12, 10)
                         : const EdgeInsets.fromLTRB(12, 0, 12, 10),
                     child: Row(
                       children: [
                         if (isNested) ...[
                           _HeaderCircleButton(
                             tooltip: l10n.previewBackTo(parentName),
-                            icon: LucideIcons.arrowLeft,
+                            icon: LucideIcons.arrowLeftDir,
                             onPressed: _popInnerFile,
                           ),
                           const SizedBox(width: 8),
@@ -1005,28 +1007,28 @@ class _FilePreviewState extends ConsumerState<FilePreview> {
                   ),
                   if (_hasGallery) ...[
                     if (_hasPrev)
-                      Positioned(
-                        left: 12,
+                      PositionedDirectional(
+                        start: 12,
                         top: 0,
                         bottom: 0,
                         child: Center(
                           child: _GalleryNavButton(
                             key: const Key('filePreviewPrev'),
-                            icon: LucideIcons.chevronLeft,
+                            icon: LucideIcons.chevronLeftDir,
                             tooltip: MaterialLocalizations.of(context).previousPageTooltip,
                             onPressed: _goPrev,
                           ),
                         ),
                       ),
                     if (_hasNext)
-                      Positioned(
-                        right: 12,
+                      PositionedDirectional(
+                        end: 12,
                         top: 0,
                         bottom: 0,
                         child: Center(
                           child: _GalleryNavButton(
                             key: const Key('filePreviewNext'),
-                            icon: LucideIcons.chevronRight,
+                            icon: LucideIcons.chevronRightDir,
                             tooltip: MaterialLocalizations.of(context).nextPageTooltip,
                             onPressed: _goNext,
                           ),
@@ -1133,7 +1135,7 @@ class _GalleryCounterPill extends StatelessWidget {
               iconSize: 16,
               tooltip: MaterialLocalizations.of(context).previousPageTooltip,
               onPressed: onPrev,
-              icon: const Icon(LucideIcons.chevronLeft),
+              icon: const Icon(LucideIcons.chevronLeftDir),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1152,7 +1154,7 @@ class _GalleryCounterPill extends StatelessWidget {
               iconSize: 16,
               tooltip: MaterialLocalizations.of(context).nextPageTooltip,
               onPressed: onNext,
-              icon: const Icon(LucideIcons.chevronRight),
+              icon: const Icon(LucideIcons.chevronRightDir),
             ),
           ],
         ),

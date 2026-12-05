@@ -171,7 +171,9 @@ class _OtpCodeFieldState extends State<OtpCodeField>
               alignment: Alignment.center,
               children: [
                 ExcludeSemantics(
+                  // A code reads left to right in every language, Arabic included.
                   child: Row(
+                    textDirection: TextDirection.ltr,
                     children: [
                       for (var i = 0; i < OtpCodeField.length; i++) ...[
                         if (i == 3)
@@ -228,6 +230,7 @@ class _OtpCodeFieldState extends State<OtpCodeField>
         child: TextField(
           controller: widget.controller,
           focusNode: _focus,
+          textDirection: TextDirection.ltr,
           autofocus: widget.autofocus,
           enabled: widget.enabled,
           showCursor: false,

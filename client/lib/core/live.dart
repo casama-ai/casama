@@ -370,6 +370,8 @@ class _WebRtcConnection implements LiveConnection {
     await _channel.sink.close();
     await _data?.close();
     await _pc?.close();
+    await _pc?.dispose();
+    _pc = null;
     _renderer.srcObject = null;
     await _renderer.dispose();
   }

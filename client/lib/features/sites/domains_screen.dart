@@ -134,7 +134,7 @@ class DomainsScreen extends ConsumerWidget {
                       children: [for (final d in items) _DomainRow(domain: d)],
                     ),
                     const SizedBox(height: AppSpace.lg),
-                    Align(alignment: Alignment.centerLeft, child: buttons),
+                    Align(alignment: AlignmentDirectional.centerStart, child: buttons),
                   ],
                 ),
               ),
@@ -168,7 +168,7 @@ class _DomainRow extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Icon(
-            LucideIcons.chevronRight,
+            LucideIcons.chevronRightDir,
             color: context.colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
           ),
         ],

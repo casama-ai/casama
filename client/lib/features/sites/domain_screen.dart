@@ -288,7 +288,7 @@ class _DomainScreenState extends ConsumerState<DomainScreen> {
       ],
       const SizedBox(height: AppSpace.xs),
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: OutlinedButton.icon(
           key: const Key('domainCheckAgain'),
           onPressed: _checking ? null : _check,

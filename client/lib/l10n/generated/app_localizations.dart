@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart' deferred as app_localizations_ar;
 import 'app_localizations_de.dart' deferred as app_localizations_de;
 import 'app_localizations_en.dart' deferred as app_localizations_en;
 import 'app_localizations_es.dart' deferred as app_localizations_es;
@@ -103,6 +104,7 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
     Locale('de'),
     Locale('en'),
     Locale('es'),
@@ -50969,6 +50971,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all plans'**
   String get limitOfferSeeAll;
+
+  /// Banner over the desktop Browser tab when a bot from another chat drives the shared browser.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} is using this browser'**
+  String appBrowserOtherBotUsing(String bot);
+
+  /// Banner over the desktop Browser tab when a bot from another chat waits for the person in the shared browser.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} needs you in this browser'**
+  String appBrowserOtherBotNeedsYou(String bot);
+
+  /// Second line of the other-chat browser banner: the site the bot asks to open.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to open {site}'**
+  String appBrowserOtherBotWantsSite(String site);
+
+  /// Empty desktop Browser tab in a chat whose bot didn't use the browser: which bot used it last.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used by {bot}'**
+  String appBrowserLastUsedBy(String bot);
+
+  /// Empty desktop Browser tab: which bot used the shared browser last, and on which site.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used by {bot} on {site}'**
+  String appBrowserLastUsedByOn(String bot, String site);
+
+  /// Button that opens the chat of the bot that used the shared browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {bot}'**
+  String appBrowserOpenBotChat(String bot);
+
+  /// Button on the empty desktop Browser tab that shows the page another chat's bot left open.
+  ///
+  /// In en, this message translates to:
+  /// **'Show page'**
+  String get appBrowserShowPage;
+
+  /// Under a chat's computer card while the person holds the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in control'**
+  String get screenHeldYouInControl;
+
+  /// Under a chat's computer card: when the person's hold on the screen ends on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{Hands back by itself in 1 minute} other{Hands back by itself in {minutes} minutes}}'**
+  String screenHeldHandsBackIn(int minutes);
+
+  /// Under a chat's computer card: the person's hold on the screen ends within a minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands back by itself in under a minute'**
+  String get screenHeldHandsBackSoon;
+
+  /// Above a shared computer's screen when a bot from a different chat drives it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is using this computer for another chat'**
+  String computerInUseOtherChat(String name);
+
+  /// Computer header error when its saved snapshot file is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer couldn\'t restore its last snapshot. Try Again starts it fresh.'**
+  String get computerErrorSnapshotMissing;
+
+  /// Computer header error when a file it needs is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'A file this computer needs wasn\'t found. Try Again starts it fresh.'**
+  String get computerErrorFileMissing;
+
+  /// No description provided for @updatesManagedByMicrosoftStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates are managed by the Microsoft Store.'**
+  String get updatesManagedByMicrosoftStore;
+
+  /// Linux: confirmation dialog title when closing the window with active bots and no system tray host available.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Casama?'**
+  String get linuxCloseConfirmTitle;
+
+  /// Linux: confirmation dialog body explaining that closing the window quits the app when no system tray is available.
+  ///
+  /// In en, this message translates to:
+  /// **'No system tray is available on this desktop, so closing this window will quit Casama. Bots running on your server will keep working, but you won\'t see live updates or prompts until you reopen Casama.'**
+  String get linuxCloseConfirmBody;
+
+  /// Linux: cancel button on the close confirmation dialog that keeps the Casama window open.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep open'**
+  String get linuxCloseConfirmCancel;
 }
 
 class _AppLocalizationsDelegate
@@ -50982,6 +51086,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
+    'ar',
     'de',
     'en',
     'es',
@@ -51017,6 +51122,10 @@ Future<AppLocalizations> lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return app_localizations_ar.loadLibrary().then(
+        (dynamic _) => app_localizations_ar.AppLocalizationsAr(),
+      );
     case 'de':
       return app_localizations_de.loadLibrary().then(
         (dynamic _) => app_localizations_de.AppLocalizationsDe(),

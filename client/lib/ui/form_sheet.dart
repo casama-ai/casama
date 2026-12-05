@@ -265,7 +265,7 @@ class FormSwitch extends StatelessWidget {
         value: value,
         onChanged: hapticOnChanged(onChanged),
         shape: shape,
-        contentPadding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 4, 12, 4),
         secondary: icon == null ? null : Icon(icon, color: scheme.onSurfaceVariant),
         title: Text(title, style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
         subtitle: subtitle == null ? null : Text(subtitle!, style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.35)),

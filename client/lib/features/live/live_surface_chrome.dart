@@ -5,6 +5,7 @@ import '../../core/haptics.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/labeled_icon_button.dart';
 import '../../ui/motion.dart';
 import '../../ui/page.dart';
 
@@ -160,36 +161,37 @@ class LiveBrowserToolbar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          IconButton(
+          LabeledIconButton(
             key: backKey,
-            tooltip: l10n.appBrowserBack,
+            label: l10n.appBrowserBack,
             visualDensity: VisualDensity.compact,
-            icon: const Icon(LucideIcons.arrowLeft, size: 18),
+            icon: LucideIcons.arrowLeftDir,
+            iconSize: 18,
             onPressed: onBack,
           ),
-          IconButton(
+          LabeledIconButton(
             key: forwardKey,
-            tooltip: l10n.appBrowserForward,
+            label: l10n.appBrowserForward,
             visualDensity: VisualDensity.compact,
-            icon: const Icon(LucideIcons.arrowRight, size: 18),
+            icon: LucideIcons.arrowRightDir,
+            iconSize: 18,
             onPressed: onForward,
           ),
-          IconButton(
+          LabeledIconButton(
             key: loading && stopKey != null ? stopKey : reloadKey,
-            tooltip: loading ? l10n.stop : l10n.appBrowserReload,
+            label: loading ? l10n.stop : l10n.appBrowserReload,
             visualDensity: VisualDensity.compact,
-            icon: Icon(
-              loading ? LucideIcons.x : LucideIcons.rotateCw,
-              size: 17,
-            ),
+            icon: loading ? LucideIcons.x : LucideIcons.rotateCw,
+            iconSize: 17,
             onPressed: loading ? (onStopLoading ?? onReload) : onReload,
           ),
           if (!hasInlineField && onStopLoading != null && !loading)
-            IconButton(
+            LabeledIconButton(
               key: stopKey,
-              tooltip: l10n.stop,
+              label: l10n.stop,
               visualDensity: VisualDensity.compact,
-              icon: const Icon(LucideIcons.x, size: 17),
+              icon: LucideIcons.x,
+              iconSize: 17,
               onPressed: onStopLoading,
             ),
           if (hasInlineField) ...[
@@ -200,6 +202,7 @@ class LiveBrowserToolbar extends StatelessWidget {
                 controller: addressController,
                 focusNode: addressFocus,
                 keyboardType: TextInputType.url,
+                textDirection: TextDirection.ltr,
                 textInputAction: TextInputAction.go,
                 autocorrect: false,
                 enableSuggestions: false,
@@ -278,7 +281,7 @@ class LiveControlDock extends StatelessWidget {
       return ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 8, 8),
           decoration: BoxDecoration(
             color: scheme.surfaceContainer.withValues(alpha: 0.92),
             borderRadius: BorderRadius.circular(22),
@@ -383,7 +386,11 @@ class LiveDockToolButton extends StatelessWidget {
               : null,
           disabledForegroundColor: onDark ? Colors.white38 : null,
         ),
-        icon: Icon(icon, size: compact ? 18 : 20),
+        icon: Icon(
+          icon,
+          size: compact ? 18 : 20,
+          semanticLabel: desktopSemanticLabel(context, tooltip),
+        ),
       ),
     );
   }

@@ -195,7 +195,7 @@ class _MemoryCardSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = context.textTheme;
     return SkeletonCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xxs, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.xxs, 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -245,7 +245,7 @@ class _MemoryCard extends StatelessWidget {
     return AppCard(
       key: Key('memory-${m.id}'),
       onTap: onEdit,
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xxs, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.xxs, 12),
       borderColor: m.pinned ? scheme.primary.withValues(alpha: 0.45) : null,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

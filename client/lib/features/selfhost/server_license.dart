@@ -568,7 +568,7 @@ class _Banner extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
           child: Row(
             children: [
               Icon(icon, size: 18, color: onColor),

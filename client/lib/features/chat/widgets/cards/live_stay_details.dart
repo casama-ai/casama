@@ -276,7 +276,7 @@ class _StayDetailsViewState extends State<StayDetailsView> {
         ],
         if (stay.s('url') case final u? when u.startsWith('https://'))
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const Key('staySite'),
               onPressed: () => openCardLink(u),
@@ -290,7 +290,7 @@ class _StayDetailsViewState extends State<StayDetailsView> {
         if (act != null && best != null) ...[
           const SizedBox(height: 8),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FilledButton.icon(
               key: const Key('stayBook'),
               onPressed: _sent
@@ -337,7 +337,7 @@ class _DealRow extends StatelessWidget {
     ];
     final url = deal.s('url');
     return LivePanel(
-      padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 8, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

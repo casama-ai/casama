@@ -295,7 +295,8 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
         ),
         child: child,
       );
-      final end = widget.alignEnd;
+      // The overlay is placed in physical coordinates: the end side is the left in right-to-left.
+      final onRight = widget.alignEnd != (Directionality.of(context) == TextDirection.rtl);
       return MouseRegion(
         onEnter: (_) => _pointer(message: true),
         onExit: (_) => _pointer(message: false),
@@ -316,8 +317,8 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
                 children: [
                   Positioned(
                     top: rect.bottom - 6,
-                    left: end ? null : rect.left + 6,
-                    right: end ? info.overlaySize.width - rect.right + 6 : null,
+                    left: onRight ? null : rect.left + 6,
+                    right: onRight ? info.overlaySize.width - rect.right + 6 : null,
                     child: Semantics(
                       container: true,
                       explicitChildNodes: true,

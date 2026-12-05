@@ -663,8 +663,8 @@ class _CrewMember extends StatelessWidget {
                     ),
                   ),
                 ),
-              Positioned(
-                right: -4,
+              PositionedDirectional(
+                end: -4,
                 bottom: -2,
                 child: Semantics(
                   button: true,
@@ -1878,8 +1878,8 @@ class GroupAvatar extends StatelessWidget {
       dimension: size,
       child: Stack(
         children: [
-          Positioned(
-            left: 0,
+          PositionedDirectional(
+            start: 0,
             top: 0,
             child: BotAvatar(
               name: bots[0].name,
@@ -1887,8 +1887,8 @@ class GroupAvatar extends StatelessWidget {
               size: small,
             ),
           ),
-          Positioned(
-            right: 0,
+          PositionedDirectional(
+            end: 0,
             bottom: 0,
             child: DecoratedBox(
               // A ring in the background color separates the two faces.

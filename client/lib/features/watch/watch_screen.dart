@@ -343,7 +343,7 @@ class _WatchScreenState extends ConsumerState<WatchScreen> {
           SectionHeader(title: l10n.watchPhoneQuickReplies),
           FormNote(
             l10n.watchPhoneQuickRepliesBody,
-            icon: LucideIcons.messageSquareReply,
+            icon: LucideIcons.messageSquareReplyDir,
           ),
           const SizedBox(height: AppSpace.xs),
           _QuickReplies(
@@ -431,7 +431,7 @@ class _QuickReplies extends StatelessWidget {
               for (var i = 0; i < replies.length; i++)
                 GroupedTile(
                   key: Key('quickReply-$i'),
-                  icon: LucideIcons.messageSquareReply,
+                  icon: LucideIcons.messageSquareReplyDir,
                   title: replies[i],
                   onTap: () => onEdit(i),
                   trailing: Row(
@@ -524,7 +524,7 @@ class _QuickReplySheetState extends State<_QuickReplySheet> {
     return ValueListenableBuilder(
       valueListenable: _controller,
       builder: (context, _, _) => FormSheet(
-        icon: LucideIcons.messageSquareReply,
+        icon: LucideIcons.messageSquareReplyDir,
         title: widget.initial.isEmpty
             ? l10n.watchPhoneQuickAdd
             : l10n.watchPhoneQuickReplies,

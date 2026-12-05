@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / ay",
   "limitOfferGet": "{plan} planına geç",
   "limitOfferTry": "{plan} planını {days} gün ücretsiz dene",
-  "limitOfferSeeAll": "Tüm planları gör"
+  "limitOfferSeeAll": "Tüm planları gör",
+  "appBrowserOtherBotUsing": "{bot} bu tarayıcıyı kullanıyor",
+  "appBrowserOtherBotNeedsYou": "{bot} bu tarayıcıda sana ihtiyaç duyuyor",
+  "appBrowserOtherBotWantsSite": "{site} sitesini açmak istiyor",
+  "appBrowserLastUsedBy": "En son {bot} kullandı",
+  "appBrowserLastUsedByOn": "En son {bot}, {site} sitesinde kullandı",
+  "appBrowserOpenBotChat": "{bot} sohbetini aç",
+  "appBrowserShowPage": "Sayfayı göster",
+  "screenHeldYouInControl": "Kontrol sende",
+  "screenHeldHandsBackIn": "{minutes, plural, one{1 dakika içinde kendiliğinden geri verilir} other{{minutes} dakika içinde kendiliğinden geri verilir}}",
+  "screenHeldHandsBackSoon": "Bir dakikadan kısa sürede kendiliğinden geri verilir",
+  "computerInUseOtherChat": "{name} bu bilgisayarı başka bir sohbet için kullanıyor",
+  "computerErrorSnapshotMissing": "Bilgisayar son anlık görüntüsünü geri yükleyemedi. Tekrar Dene onu sıfırdan başlatır.",
+  "computerErrorFileMissing": "Bu bilgisayarın ihtiyaç duyduğu bir dosya bulunamadı. Tekrar Dene onu sıfırdan başlatır.",
+  "updatesManagedByMicrosoftStore": "Güncellemeler Microsoft Store tarafından yönetilir.",
+  "linuxCloseConfirmTitle": "Casama kapatılsın mı?",
+  "linuxCloseConfirmBody": "Bu masaüstünde sistem tepsisi kullanılamıyor, bu nedenle bu pencereyi kapatmak Casama'dan çıkacaktır. Sunucunuzda çalışan botlar çalışmaya devam eder, ancak Casama'yı yeniden açana kadar canlı güncellemeleri veya istekleri göremezsiniz.",
+  "linuxCloseConfirmCancel": "Açık tut"
 }

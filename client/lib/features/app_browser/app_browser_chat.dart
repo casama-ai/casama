@@ -18,6 +18,7 @@ import 'app_browser_flag.dart';
 import 'app_browser_panel.dart' show appBrowserInPanelProvider;
 import 'app_browser_settings.dart' show openAppBrowser, openAppBrowserByHand;
 import '../../ui/decode_size.dart';
+import '../../ui/live_frames.dart';
 
 /// The phone browser over a phone chat (plan §4, SCREEN-CARD-PLAN): while a bot works on this
 /// phone from this chat, the floating card shows the page (a picture a second; a tap opens it full
@@ -217,6 +218,7 @@ class _LivePicture extends ConsumerStatefulWidget {
 
 class _LivePictureState extends ConsumerState<_LivePicture> {
   Uint8List? _bytes;
+  final _frames = LiveFrames();
   Timer? _tick;
   var _busy = false;
 
@@ -247,6 +249,7 @@ class _LivePictureState extends ConsumerState<_LivePicture> {
   @override
   void dispose() {
     _tick?.cancel();
+    _frames.dispose();
     super.dispose();
   }
 
@@ -256,7 +259,7 @@ class _LivePictureState extends ConsumerState<_LivePicture> {
     if (b == null) return const SizedBox.shrink();
     return LayoutBuilder(
       builder: (context, box) => Image(
-        image: widthDecode(context, MemoryImage(b), width: box.maxWidth),
+        image: _frames.track(widthDecode(context, MemoryImage(b), width: box.maxWidth)),
         key: const Key('appBrowserPicture'),
         // The page's full width, top first: on a Mac a page waits laid out at the window's size, so
         // a wide picture filling the narrow card would lose both sides.

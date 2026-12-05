@@ -727,8 +727,8 @@ class _ConnectServerSheetState extends ConsumerState<ConnectServerSheet> {
             clipBehavior: Clip.none,
             children: [
               _logo(glow: true),
-              Positioned(
-                right: -6,
+              PositionedDirectional(
+                end: -6,
                 bottom: -6,
                 child: Container(
                   padding: const EdgeInsets.all(4),

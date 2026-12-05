@@ -606,7 +606,7 @@ class _ClusterAccountRow extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Icon(
-                LucideIcons.chevronRight,
+                LucideIcons.chevronRightDir,
                 size: 16,
                 color: context.colorScheme.onSurfaceVariant,
               ),

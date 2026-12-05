@@ -69,7 +69,7 @@ final messageListComponent = casamaCard(
                                 Container(
                                   width: 7,
                                   height: 7,
-                                  margin: const EdgeInsets.only(right: 6),
+                                  margin: const EdgeInsetsDirectional.only(end: 6),
                                   decoration: BoxDecoration(
                                     color: scheme.primary,
                                     shape: BoxShape.circle,
@@ -124,7 +124,7 @@ final messageListComponent = casamaCard(
                         tooltip: l10n.botCardReply,
                         visualDensity: VisualDensity.compact,
                         icon: Icon(
-                          LucideIcons.reply,
+                          LucideIcons.replyDir,
                           size: 18,
                           color: scheme.onSurfaceVariant,
                         ),
@@ -396,7 +396,7 @@ final resultsComponent = casamaCard(
                 icon: LucideIcons.layoutGrid,
                 trailing: menu,
               )
-            : Align(alignment: Alignment.centerRight, child: menu),
+            : Align(alignment: AlignmentDirectional.centerEnd, child: menu),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -632,8 +632,8 @@ class _ResultTile extends StatelessWidget {
               children: [
                 _ResultImage(url: item.image, width: 196, height: 116),
                 if (item.badge != null)
-                  Positioned(
-                    left: 8,
+                  PositionedDirectional(
+                    start: 8,
                     top: 8,
                     child: CardPill(text: item.badge!),
                   ),

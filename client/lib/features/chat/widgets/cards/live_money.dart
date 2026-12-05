@@ -72,7 +72,7 @@ final quoteComponent = liveCard('Quote', const [
             Flexible(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: HeroNumber(value: price, format: (v) => fmtMoney(context, v, cur), style: context.textTheme.displaySmall?.copyWith(fontSize: 38, letterSpacing: -1)),
               ),
             ),
@@ -82,7 +82,7 @@ final quoteComponent = liveCard('Quote', const [
                 padding: const EdgeInsets.only(bottom: 6),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: ChangePill(pct: pct, big: true, label: '${chg >= 0 ? '+' : '−'}${fmtMoney(context, chg.abs(), cur)} (${fmtPct(context, pct)})'),
                 ),
               ),
@@ -246,7 +246,7 @@ class _WatchRow extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 120), child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(fmtMoney(context, q.n('price') ?? 0, q.s('currency')), style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular)))),
+              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 120), child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: Text(fmtMoney(context, q.n('price') ?? 0, q.s('currency')), style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular)))),
               const SizedBox(height: 2),
               ChangePill(pct: pct),
             ],
@@ -308,7 +308,7 @@ class _CurrencyState extends State<_Currency> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           LivePanel(
-            padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
             child: Row(
               children: [
                 Text('${currencyFlag(from)} $from', style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
@@ -319,7 +319,7 @@ class _CurrencyState extends State<_Currency> {
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     textInputAction: TextInputAction.done,
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.end,
                     style: context.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular),
                     decoration: const InputDecoration(border: InputBorder.none, isDense: true),
                     onChanged: (v) => setState(() => _amount = double.tryParse(v.replaceAll(',', '')) ?? 0),
@@ -357,7 +357,7 @@ class _CurrencyState extends State<_Currency> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(fmtMoney(context, _amount * rateOf(r), r.s('to')), style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular))),
+                                FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: Text(fmtMoney(context, _amount * rateOf(r), r.s('to')), style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular))),
                                 Text('1 $base = ${fmtNum(context, rateOf(r), digits: 4)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.cardLabel),
                               ],
                             ),
@@ -408,7 +408,7 @@ class _Converted extends StatelessWidget {
         Text('${currencyFlag(to)} $to', style: context.textTheme.labelLarge?.copyWith(color: Colors.white70, fontWeight: FontWeight.w700)),
         FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: HeroNumber(value: value, format: (v) => fmtMoney(context, v, to), color: Colors.white, style: context.textTheme.displaySmall?.copyWith(fontSize: 36)),
         ),
         Text('1 $from = ${fmtNum(context, rate, digits: 4)} $to  ·  1 $to = ${fmtNum(context, 1 / rate, digits: 4)} $from', style: context.textTheme.labelMedium?.copyWith(color: Colors.white70, fontFeatures: AppText.tabular)),

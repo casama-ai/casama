@@ -655,12 +655,12 @@ class _SearchViewState extends ConsumerState<SearchView> {
           );
         case _Box():
           return Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpace.md + AppSpace.xs, AppSpace.md, AppSpace.md, AppSpace.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md + AppSpace.xs, AppSpace.md, AppSpace.md, AppSpace.xs),
             child: e.child,
           );
         case _Note():
           return Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpace.md + AppSpace.xs, AppSpace.md, AppSpace.md, AppSpace.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md + AppSpace.xs, AppSpace.md, AppSpace.md, AppSpace.xs),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

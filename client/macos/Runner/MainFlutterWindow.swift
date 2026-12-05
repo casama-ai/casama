@@ -741,16 +741,29 @@ final class WindowVisibilityBridge {
         self.report(Self.isShown(window))
       })
     }
+    for appName in [NSApplication.didHideNotification, NSApplication.didUnhideNotification] {
+      observers.append(NotificationCenter.default.addObserver(forName: appName, object: NSApp, queue: .main) { [weak self] _ in
+        guard let self, let window = self.window else { return }
+        self.report(Self.isShown(window))
+      })
+    }
   }
 
   static func isShown(_ w: NSWindow) -> Bool {
-    w.isVisible && !w.isMiniaturized && w.occlusionState.contains(.visible)
+    !NSApp.isHidden && w.isVisible && !w.isMiniaturized && w.occlusionState.contains(.visible)
   }
 
   func report(_ shown: Bool) {
     if shown == last { return }
     last = shown
     channel?.invokeMethod("visibility", arguments: shown)
+    #if CASAMA_APP_BROWSER
+    if !shown {
+      AppBrowser.shared.windowHidden()
+    } else {
+      AppBrowser.shared.windowShown()
+    }
+    #endif
   }
 }
 
@@ -825,7 +838,17 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
 
   func windowHidden() {
     endNapPrevention()
+    if let w = web, !w.isHidden {
+      w.isHidden = true
+    }
     channel?.invokeMethod("windowHidden", arguments: nil)
+  }
+
+  func windowShown() {
+    if let w = web, !w.parked, w.isHidden {
+      w.isHidden = false
+    }
+    channel?.invokeMethod("windowShown", arguments: nil)
   }
 
   private var unsupported: String? {
@@ -883,12 +906,17 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
         return result(FlutterError(code: "no_page", message: "No page is open", details: nil))
       }
       if w.window == nil { park(w) }
-      // A resting page draws nothing: wake it (and let it rest again two minutes after).
-      beginNapPrevention()
+      // A resting page draws nothing: wake it just for the snapshot instead of holding a 2-minute
+      // latency-critical nap prevention (Mac build 134 Check 6).
+      let wasHidden = w.isHidden
+      if wasHidden { w.isHidden = false }
       let quality = CGFloat(min(95, max(30, args["quality"] as? Int ?? 70))) / 100
       let config = WKSnapshotConfiguration()
       config.snapshotWidth = NSNumber(value: Double(max(1, w.bounds.width / 2)))
-      w.takeSnapshot(with: config) { image, error in
+      w.takeSnapshot(with: config) { [weak self, weak w] image, error in
+        if wasHidden, let self, let w, self.napToken == nil, w.parked {
+          w.isHidden = true
+        }
         guard let image,
               let tiff = image.tiffRepresentation,
               let rep = NSBitmapImageRep(data: tiff),

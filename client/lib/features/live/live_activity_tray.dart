@@ -14,6 +14,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/bot_avatar.dart';
+import '../../ui/tool_words.dart';
 import '../chat/chat_controller.dart';
 
 /// Compact display URL (e.g. `stripe.com/login`) from a raw http(s) URL string.
@@ -76,6 +77,15 @@ String describeLiveToolStep(AppLocalizations l10n, ToolEntry entry) {
   }
   if (tool.startsWith('desktop.')) {
     return l10n.liveTrayUsingDesktop;
+  }
+  if (tool.startsWith('computer.request_takeover')) {
+    return l10n.activityWaitingForScreen;
+  }
+  // Built-in tools (computer.*, shell.*, files.*, web.*, memory.*, etc.) use everyday words
+  // rather than raw dotted tool names like "computer.request_takeover" (Linux build 138 U10).
+  final friendly = toolWords(l10n, tool, entry.args).doing.trim();
+  if (friendly.isNotEmpty && !friendly.contains('.')) {
+    return friendly;
   }
   return toolLabel(tool);
 }
@@ -427,7 +437,7 @@ class _LiveActivityTrayState extends ConsumerState<LiveActivityTray> {
               key: const Key('liveTrayToggle'),
               onTap: _toggle,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: const EdgeInsetsDirectional.fromSTEB(
                   AppSpace.sm,
                   8,
                   AppSpace.xs,
@@ -444,8 +454,8 @@ class _LiveActivityTrayState extends ConsumerState<LiveActivityTray> {
                           size: 28,
                           animate: false,
                         ),
-                        Positioned(
-                          right: -1,
+                        PositionedDirectional(
+                          end: -1,
                           bottom: -1,
                           child: Container(
                             width: 9,
@@ -597,8 +607,8 @@ class _LiveActivityTrayState extends ConsumerState<LiveActivityTray> {
                           ),
                         ),
                         if (_hasUnread && !_expanded)
-                          Positioned(
-                            right: 4,
+                          PositionedDirectional(
+                            end: 4,
                             top: 4,
                             child: Container(
                               width: 7,
@@ -673,7 +683,7 @@ class _LiveActivityTrayState extends ConsumerState<LiveActivityTray> {
                                   ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                               AppSpace.sm,
                               4,
                               AppSpace.xs,
@@ -762,7 +772,7 @@ class _InlineApprovalStrip extends StatelessWidget {
       key: const Key('liveTrayApprovalBanner'),
       width: double.infinity,
       color: accent.withValues(alpha: 0.14),
-      padding: const EdgeInsets.fromLTRB(AppSpace.sm, 6, AppSpace.xs, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.sm, 6, AppSpace.xs, 6),
       child: Row(
         children: [
           Icon(LucideIcons.shieldAlert, size: 15, color: accent),
@@ -824,7 +834,7 @@ class _InlineTakeoverStrip extends StatelessWidget {
       key: const Key('liveTrayTakeoverBanner'),
       width: double.infinity,
       color: accent.withValues(alpha: 0.14),
-      padding: const EdgeInsets.fromLTRB(AppSpace.sm, 6, AppSpace.xs, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.sm, 6, AppSpace.xs, 6),
       child: Row(
         children: [
           Icon(LucideIcons.hand, size: 15, color: accent),
@@ -869,7 +879,7 @@ class _CompactMessageBubble extends StatelessWidget {
     final isUser = entry.role == 'user';
 
     return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isUser ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.78,
@@ -910,7 +920,7 @@ class _LiveStepChip extends StatelessWidget {
     final appColors = context.appColors;
 
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: appColors.working.withValues(alpha: 0.12),

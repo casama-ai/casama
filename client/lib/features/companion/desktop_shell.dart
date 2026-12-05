@@ -3,27 +3,41 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../../core/analytics.dart';
+import '../../core/background_tickers.dart';
 import '../../core/linux_desktop_entry.dart';
+import '../../core/mac_bridge.dart';
+import '../../core/nav.dart';
 import '../../core/router.dart';
 import '../../core/telemetry.dart';
+import '../desktop/desktop_context.dart';
 import '../island/island_bridge.dart';
 import '../island/island_feed.dart';
 import '../island/island_tray.dart';
-import '../desktop/desktop_context.dart';
-import '../../core/analytics.dart';
-import '../../core/nav.dart';
 import '../voice/active_call.dart';
 import '../voice/call_glance.dart';
 import '../voice/call_system.dart';
 
 bool get isDesktop =>
     !kIsWeb && const {TargetPlatform.macOS, TargetPlatform.windows, TargetPlatform.linux}.contains(defaultTargetPlatform);
+
+/// Whether any bot run or live call is actively underway and would lose live visibility if the
+/// desktop window quits without a system tray.
+@visibleForTesting
+bool hasActiveWorkForClose(List<IslandItem> feed, CallGlance? call) =>
+    call != null ||
+    feed.any(
+      (i) =>
+          i.phase == IslandPhase.working ||
+          i.phase == IslandPhase.needsOk ||
+          i.phase == IslandPhase.takeOver,
+    );
 
 /// Desktop extras (Phase 6): a tray icon on Windows and Linux whose menu carries the island feed
 /// (D-324, Phase 6: each run with Stop, Allow and Deny, Open; island_tray.dart), and a global
@@ -37,6 +51,10 @@ class DesktopShell {
   TrayIcon? _tray;
   String? _lastMenu;
   AppLifecycleListener? _exitListener;
+  bool _confirmingClose = false;
+
+  /// Native Linux runner bridge for tray host detection and hide-to-tray / close-window handling.
+  static const linuxWindowChannel = MethodChannel('casama/linux_window');
 
   static final quickAskHotKey = HotKey(
     key: PhysicalKeyboardKey.keyK,
@@ -60,6 +78,9 @@ class DesktopShell {
           return AppExitResponse.exit;
         },
       );
+    }
+    if (defaultTargetPlatform == TargetPlatform.linux) {
+      linuxWindowChannel.setMethodCallHandler(_onLinuxWindowCall);
     }
     // Linux: the portal that grants the shortcut looks the app up by its desktop entry.
     await ensureLinuxDesktopEntry();
@@ -161,6 +182,8 @@ class DesktopShell {
       menu.addSeparator();
       item(l10n.islandOpenCasama, onClick: showWindow);
       item(l10n.islandQuickAsk, onClick: openQuickAsk);
+      menu.addSeparator();
+      item(l10n.islandQuit, onClick: () => unawaited(quitDesktopApp()));
       tray.setContextMenu(menu);
       tray.setTooltip(callItems?.status ?? trayTooltip(feed, l10n));
       // During a call the title is the call's (its timer, every second).
@@ -179,8 +202,105 @@ class DesktopShell {
     unawaited(bridge.handle(MethodCall('action', action)));
   }
 
+  Future<Object?> _onLinuxWindowCall(MethodCall call) async {
+    if (call.method == 'closeRequested') {
+      final hasTrayHost = call.arguments is Map && (call.arguments as Map)['hasTrayHost'] == true;
+      unawaited(handleLinuxCloseRequest(hasTrayHost: hasTrayHost));
+      return true;
+    }
+    return null;
+  }
+
+  /// Handles a Linux window close button / Alt+F4 request:
+  /// - When a StatusNotifier/tray host is confirmed present and the tray icon is active, hides the
+  ///   window to the system tray so Casama stays running (matching macOS).
+  /// - When no tray host is available and bots or a live call are active, warns the user that
+  ///   closing will quit Casama before exiting.
+  /// - When no tray host is available and everything is idle, quits cleanly right away.
+  @visibleForTesting
+  Future<void> handleLinuxCloseRequest({
+    required bool hasTrayHost,
+    bool? trayReady,
+    BuildContext? dialogContext,
+  }) async {
+    void log(String outcome) =>
+        Analytics.log('linux_window_close', {'outcome': outcome, 'tray_host': hasTrayHost});
+    final canHideToTray = hasTrayHost && (trayReady ?? _tray != null);
+    if (canHideToTray) {
+      log('hid_to_tray');
+      desktopWindowShown.value = false;
+      try {
+        await linuxWindowChannel.invokeMethod<void>('hideWindow');
+      } catch (e) {
+        debugPrint('linux hideWindow failed: $e');
+      }
+      return;
+    }
+
+    final activeWork = hasActiveWorkForClose(ref.read(islandFeedProvider), _call);
+    if (!activeWork) {
+      log('quit');
+      await _quitFromClose();
+      return;
+    }
+
+    if (_confirmingClose) return;
+    final context = dialogContext ?? ref.read(routerProvider).routerDelegate.navigatorKey.currentContext;
+    if (context == null || !context.mounted) {
+      log('quit');
+      await _quitFromClose();
+      return;
+    }
+
+    _confirmingClose = true;
+    log('warned');
+    try {
+      final l10n = ref.read(islandL10nProvider);
+      final shouldQuit = await showDialog<bool>(
+        context: context,
+        builder: (d) => AlertDialog(
+          title: Text(l10n.linuxCloseConfirmTitle),
+          content: Text(l10n.linuxCloseConfirmBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(d).pop(false),
+              child: Text(l10n.linuxCloseConfirmCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(d).pop(true),
+              child: Text(l10n.islandQuit),
+            ),
+          ],
+        ),
+      );
+      if (shouldQuit == true) {
+        log('quit_confirmed');
+        await _quitFromClose();
+      } else {
+        log('kept_open');
+      }
+    } finally {
+      _confirmingClose = false;
+    }
+  }
+
+  Future<void> _quitFromClose() async {
+    await quitDesktopApp();
+  }
+
   /// Brings Casama's window forward.
   void showWindow() {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux) {
+      desktopWindowShown.value = true;
+      unawaited(
+        linuxWindowChannel.invokeMethod<void>('showWindow').catchError((_) {
+          final w = WindowManager.instance.getCurrent();
+          w?.show();
+          w?.focus();
+        }),
+      );
+      return;
+    }
     final w = WindowManager.instance.getCurrent();
     w?.show();
     w?.focus();
@@ -214,6 +334,9 @@ class DesktopShell {
     _callTimer = null;
     _exitListener?.dispose();
     _exitListener = null;
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux) {
+      linuxWindowChannel.setMethodCallHandler(null);
+    }
     _freeTray();
     try {
       await hotKeyManager.unregisterAll();

@@ -30962,6 +30962,79 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => '查看全部方案';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot 正在使用此浏览器';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot 需要你在此浏览器中操作';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return '想要打开 $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return '上次由 $bot 使用';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return '上次由 $bot 在 $site 上使用';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '打开 $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => '显示页面';
+
+  @override
+  String get screenHeldYouInControl => '你正在控制';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes 分钟后自动交还',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon => '不到一分钟后自动交还';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name 正在为另一个聊天使用这台电脑';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing => '电脑无法恢复上次的快照。点“重试”会重新启动它。';
+
+  @override
+  String get computerErrorFileMissing => '找不到这台电脑需要的文件。点“重试”会重新启动它。';
+
+  @override
+  String get updatesManagedByMicrosoftStore => '更新由 Microsoft Store 管理。';
+
+  @override
+  String get linuxCloseConfirmTitle => '关闭 Casama？';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      '此桌面没有可用的系统托盘，因此关闭此窗口将退出 Casama。服务器上运行的机器人会继续工作，但在重新打开 Casama 之前，你将看不到实时更新或确认提示。';
+
+  @override
+  String get linuxCloseConfirmCancel => '保持打开';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -57569,4 +57642,77 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get limitOfferSeeAll => '查看所有方案';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot 正在使用此瀏覽器';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot 需要你在此瀏覽器中操作';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return '想要開啟 $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return '上次由 $bot 使用';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return '上次由 $bot 在 $site 上使用';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '開啟 $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => '顯示頁面';
+
+  @override
+  String get screenHeldYouInControl => '你正在控制';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes 分鐘後自動交還',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon => '不到一分鐘後自動交還';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name 正在為另一個聊天使用這台電腦';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing => '電腦無法還原上次的快照。點「重試」會重新啟動它。';
+
+  @override
+  String get computerErrorFileMissing => '找不到這台電腦需要的檔案。點「重試」會重新啟動它。';
+
+  @override
+  String get updatesManagedByMicrosoftStore => '更新由 Microsoft Store 管理。';
+
+  @override
+  String get linuxCloseConfirmTitle => '關閉 Casama？';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      '此桌面沒有可用的系統匣，因此關閉此視窗將會結束 Casama。伺服器上執行的機器人會繼續工作，但在重新開啟 Casama 之前，你將看不到即時更新或確認提示。';
+
+  @override
+  String get linuxCloseConfirmCancel => '保持開啟';
 }

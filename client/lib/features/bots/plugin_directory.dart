@@ -70,7 +70,7 @@ class PluginDirectoryList extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
             ),
             isThreeLine: true,
-            trailing: const Icon(LucideIcons.chevronRight, size: 18),
+            trailing: const Icon(LucideIcons.chevronRightDir, size: 18),
             onTap: () => onPick(p),
           ),
         const SizedBox(height: AppSpace.xs),

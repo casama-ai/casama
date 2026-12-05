@@ -238,9 +238,9 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
       return Stack(
         children: [
           PdfPages(bytes: pdf, name: '${widget.name}.pdf'),
-          Positioned(
+          PositionedDirectional(
             top: 10,
-            right: 12,
+            end: 12,
             child: PreviewSegmentedControl<bool>(
               selected: true,
               onChanged: _setAllPagesMode,
@@ -361,7 +361,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                             onPressed: safeIndex > 0
                                                 ? () => _goToSlide(safeIndex - 1, count)
                                                 : null,
-                                            icon: const Icon(LucideIcons.chevronLeft),
+                                            icon: const Icon(LucideIcons.chevronLeftDir),
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -380,7 +380,7 @@ class _SlideDeckViewState extends ConsumerState<SlideDeckView> {
                                             onPressed: safeIndex < count - 1
                                                 ? () => _goToSlide(safeIndex + 1, count)
                                                 : null,
-                                            icon: const Icon(LucideIcons.chevronRight),
+                                            icon: const Icon(LucideIcons.chevronRightDir),
                                           ),
                                           Container(
                                             width: 1,
@@ -497,13 +497,15 @@ class SlideDeckKeys extends StatelessWidget {
   Widget build(BuildContext context) {
     void next() => _go(current + 1);
     void prev() => _go(current - 1);
+    // The slides page the reading way, so the side arrows swap in right-to-left.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.arrowRight): next,
+        const SingleActivator(LogicalKeyboardKey.arrowRight): rtl ? prev : next,
         const SingleActivator(LogicalKeyboardKey.arrowDown): next,
         const SingleActivator(LogicalKeyboardKey.pageDown): next,
         const SingleActivator(LogicalKeyboardKey.space): next,
-        const SingleActivator(LogicalKeyboardKey.arrowLeft): prev,
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): rtl ? next : prev,
         const SingleActivator(LogicalKeyboardKey.arrowUp): prev,
         const SingleActivator(LogicalKeyboardKey.pageUp): prev,
         const SingleActivator(LogicalKeyboardKey.home): () => _go(0),
@@ -680,7 +682,7 @@ class _SlideFilmstripState extends State<_SlideFilmstrip> {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
         border: widget.axis == Axis.vertical
-            ? Border(right: BorderSide(color: context.appColors.hairline))
+            ? BorderDirectional(end: BorderSide(color: context.appColors.hairline))
             : Border(top: BorderSide(color: context.appColors.hairline)),
       ),
       child: ListView.separated(
@@ -782,7 +784,7 @@ class _SpeakerNotesDrawer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 6, 6, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 6, 4),
             child: Row(
               children: [
                 Text(

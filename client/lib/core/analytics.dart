@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb, visibleForTesting;
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'analytics_events.g.dart';
+import 'app_language.dart' show AppLanguage;
 import 'analytics_sinks.dart';
 import 'crashlytics.dart';
 import 'telemetry.dart';
@@ -150,6 +152,10 @@ class Analytics {
         'is_team': cachedInternal,
       },
       'is_emulator': isTest,
+      // The language the app shows and the device's own, for funnels by language
+      // (docs/LOCALIZATION-PLAN.md §6).
+      'app_locale': AppLanguage.current().toLanguageTag(),
+      'device_locale': PlatformDispatcher.instance.locale.toLanguageTag(),
     };
     await _each(
       sinks,

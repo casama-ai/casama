@@ -280,7 +280,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
         if (dirty)
           HeaderTextAction(
             child: Padding(
-              padding: const EdgeInsets.only(right: 4),
+              padding: const EdgeInsetsDirectional.only(end: 4),
               child: GlowButton(
                 key: const Key('botProfileSave'),
                 onPressed: _busy ? null : () => _save(bot),
@@ -373,6 +373,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
                     pictureLabel: l10n.botPicture,
                     picture: BotPictureRef.parse(bot.avatarUrl) != null ? bot.avatarUrl : null,
                     picturePreview: botPicturePreviewOf(ref, bot),
+                    animateSelected: false,
                     onPicture: () => openBotPictureSheet(context, ref, bot, onAvatar: _pictureChanged, onMascot: _showMascots),
                   ),
                 ],
@@ -530,7 +531,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
                 AppCard(
                   key: Key('autonomy-$value'),
                   onTap: () => setState(() => _autonomy = value),
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
                     AppSpace.md,
                     14,
                     AppSpace.sm,
@@ -949,7 +950,7 @@ class _BotHero extends StatelessWidget {
     );
     Widget chip({Key? key, required Widget lead, required String text}) =>
         Container(
-          padding: const EdgeInsets.fromLTRB(10, 5, 12, 5),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 5, 12, 5),
           decoration: BoxDecoration(
             color: scheme.surfaceContainerHigh.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(AppRadius.pill),

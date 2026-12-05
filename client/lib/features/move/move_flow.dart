@@ -396,7 +396,7 @@ class _MoveProgressScreenState extends ConsumerState<MoveProgressScreen> {
           const SizedBox(height: AppSpace.lg),
           if (widget.target != null)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: FilledButton(
                 key: const Key('moveTryAgain'),
                 onPressed: _retrying ? null : _retry,
@@ -510,7 +510,7 @@ class MoveAfterView extends ConsumerWidget {
         const SizedBox(height: AppSpace.lg),
         if (url.isNotEmpty)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: FilledButton.icon(
               key: const Key('moveOpenThere'),
               icon: const Icon(LucideIcons.externalLink),
@@ -559,7 +559,7 @@ class SubscriptionReminder extends StatelessWidget {
           Text(fromCloud ? l10n.wsMoveSubFromCloud : l10n.wsMoveSubToCloud),
           if (fromCloud)
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 key: const Key('moveManagePlan'),
                 onPressed: () => context.push('/settings/billing'),
@@ -601,7 +601,7 @@ class _Bullet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Padding(
-          padding: EdgeInsets.only(top: 7, right: AppSpace.sm),
+          padding: EdgeInsetsDirectional.only(top: 7, end: AppSpace.sm),
           child: Icon(Icons.circle, size: 6),
         ),
         Expanded(child: Text(text)),
@@ -621,7 +621,7 @@ class _Check extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(right: AppSpace.sm),
+          padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
           child: Icon(
             LucideIcons.square,
             size: 18,

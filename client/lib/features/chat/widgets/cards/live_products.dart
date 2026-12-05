@@ -384,7 +384,7 @@ class _ProductsState extends State<_Products> {
             ),
           if (list.length > 6)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 key: const Key('productsMore'),
                 onPressed: () => setState(() => _all = !_all),
@@ -465,12 +465,12 @@ class _Tile extends StatelessWidget {
                     ),
                   ),
                   if (product.s('badge') case final badge?)
-                    Positioned(
-                      left: 4,
+                    PositionedDirectional(
+                      start: 4,
                       top: 4,
-                      right: 40,
+                      end: 40,
                       child: Align(
-                        alignment: Alignment.topLeft,
+                        alignment: AlignmentDirectional.topStart,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 6,
@@ -492,8 +492,8 @@ class _Tile extends StatelessWidget {
                         ),
                       ),
                     ),
-                  Positioned(
-                    right: 0,
+                  PositionedDirectional(
+                    end: 0,
                     top: 0,
                     child: Container(
                       decoration: BoxDecoration(

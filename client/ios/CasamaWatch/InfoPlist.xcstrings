@@ -5,6 +5,12 @@
       "comment" : "System permission prompt on Apple Watch: why Casama records the microphone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسجل Casama صوتك عندما تسأل بوتًا عن شيء ويرسله إلى خادم Casama الخاص بك، حيث يحوله مزود ذكاء اصطناعي (OpenAI على Casama Cloud) إلى نص لبوتك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

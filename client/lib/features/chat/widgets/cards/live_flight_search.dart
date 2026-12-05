@@ -286,7 +286,7 @@ class _FormState extends ConsumerState<FlightSearchForm> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: SegmentedButton<String>(
             key: const Key('flightSearchTrip'),
             showSelectedIcon: false,
@@ -343,7 +343,7 @@ class _FormState extends ConsumerState<FlightSearchForm> {
           ],
         ),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Padding(
             padding: const EdgeInsets.only(top: 4),
             child: ActionChip(
@@ -399,7 +399,7 @@ class _FormState extends ConsumerState<FlightSearchForm> {
               children: [
                 for (final m in months)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsetsDirectional.only(end: 6),
                     child: ChoiceChip(
                       key: Key('flightSearchMonth-${_iso(m).substring(0, 7)}'),
                       label: Text(DateFormat.yMMM(l.localeName).format(m)),

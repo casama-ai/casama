@@ -611,7 +611,7 @@ class _CloudModelsSetupScreenState
         ),
       if (storeWay && !_waitingOnWeb)
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             key: const Key('shCloudRestore'),
             onPressed: _busy ? null : _restore,

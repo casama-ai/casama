@@ -7,6 +7,7 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app_browser/app_browser_flag.dart' show appBrowserTitleFor, kAppBrowserCode;
 import '../voice/call_tools_sheet.dart';
 import '../chat/chat_detail.dart';
 import '../../core/fold/fold.dart';
@@ -15,7 +16,7 @@ import '../../core/app_language.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../core/distribution.dart' show isSnapBuild, kDistribution;
+import '../../core/distribution.dart' show isMicrosoftStoreBuild, isSnapBuild, kDistribution;
 import '../desktop/full_app_row.dart';
 import '../../core/mac_bridge.dart';
 import '../island/island_settings.dart';
@@ -168,7 +169,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final notificationsRows = _buildNotificationsRows(context, ref);
     final securityRows = _buildSecurityRows(context, ref, open: open, sel: sel);
     final advancedInfraRows = _buildAdvancedInfraRows(context, ref, open: open, sel: sel);
-    final advancedDeviceRows = _buildAdvancedDeviceRows(context, ref, open: open, sel: sel);
+    final advancedDeviceRows = _buildAdvancedDeviceRows(
+      context,
+      ref,
+      open: open,
+      sel: sel,
+      includeSearchShortcuts: searching,
+    );
     final advancedChatRows = _buildAdvancedChatRows(context, ref);
 
     return Scaffold(
@@ -214,7 +221,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ],
                       ),
                     ),
-                    Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                    Icon(LucideIcons.chevronRightDir, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
                   ],
                 ),
               );
@@ -423,7 +430,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ]),
               ...section(null, gapAbove: AppSpace.sm, [
                 GroupedTile(
-                  icon: LucideIcons.logOut,
+                  icon: LucideIcons.logOutDir,
                   title: l10n.signOut,
                   destructive: true,
                   showChevron: false,
@@ -714,6 +721,7 @@ List<Widget> _buildAdvancedDeviceRows(
   WidgetRef ref, {
   required ValueChanged<String> open,
   required bool Function(String) sel,
+  bool includeSearchShortcuts = false,
 }) {
   final l10n = context.l10n;
   return [
@@ -726,6 +734,17 @@ List<Widget> _buildAdvancedDeviceRows(
       onTap: () => open('/settings/devices'),
       selected: sel('/settings/devices'),
     ),
+    // Direct search result for the in-app browser's "Always this device" setting (NF12).
+    if (includeSearchShortcuts && kAppBrowserCode)
+      GroupedTile(
+        key: const Key('settingsPhoneBrowser'),
+        icon: LucideIcons.globe,
+        title: appBrowserTitleFor(l10n),
+        subtitle: '${l10n.appBrowserModeHeader} · ${l10n.appBrowserModeAlways}',
+        showChevron: true,
+        onTap: () => open('/settings/phone-browser'),
+        selected: sel('/settings/phone-browser'),
+      ),
     // System permissions on this device (D-376): what bots can use here.
     GroupedTile(
       key: const Key('settingsPermissions'),
@@ -880,8 +899,8 @@ List<Widget> _buildAdvancedChatRows(BuildContext context, WidgetRef ref) {
           onChanged: hapticOnChanged(ref.read(linkBrowserInAppProvider.notifier).set),
         ),
       ),
-    // Desktop downloads update themselves (the stores update theirs); Linux is told.
-    if (selfUpdating || updateNoticeOnly)
+    // Desktop downloads update themselves; Microsoft Store updates its build; Linux is told.
+    if (selfUpdating || updateNoticeOnly || isMicrosoftStoreBuild)
       _Find(title: l10n.checkForUpdates, subtitle: l10n.autoUpdates, child: const _UpdatesRows()),
     // Mac: start with the system, ready for the quick-ask shortcut and the menu bar icon.
     if (ref.watch(launchAtLoginProvider).value case final on?)
@@ -1226,8 +1245,10 @@ class _UpdatesRowsState extends ConsumerState<_UpdatesRows> {
   /// The last manual check's answer, kept under the row (a toast alone was missed, build 128).
   String? _answer;
 
-  /// "Check for updates" always answers on the row: checking, then the result. On Windows the app
-  /// reads the feed itself and opens WinSparkle's window only when there is a newer build.
+  /// "Check for updates" always answers on the row: checking, then the result. On both macOS and
+  /// Windows the app reads the platform's appcast feed first so the person always gets visible
+  /// feedback (even when Sparkle already staged a background update or WinSparkle suppresses its
+  /// window), and opens the native updater when a newer build is available.
   Future<void> _check() async {
     if (_checking) return;
     final l10n = context.l10n;
@@ -1235,25 +1256,26 @@ class _UpdatesRowsState extends ConsumerState<_UpdatesRows> {
       _checking = true;
       _answer = null;
     });
-    String? answer;
+    String answer;
     UpdateCheckResult result;
     try {
-      if (defaultTargetPlatform == TargetPlatform.windows) {
-        final info = await ref.read(appVersionLabelProvider.future);
-        final build = int.tryParse(RegExp(r'\((\d+)\)').firstMatch(info ?? '')?.group(1) ?? '');
-        result = build == null ? UpdateCheckResult.available : await checkUpdateFeed(build);
-      } else {
-        result = switch (await updateFeedHasReleases()) {
-          false => UpdateCheckResult.noReleases,
-          // Sparkle answers "up to date" or shows its own error.
-          _ => UpdateCheckResult.available,
-        };
-      }
+      final info = await ref.read(appVersionLabelProvider.future);
+      final version = await ref.read(appVersionProvider.future).catchError((_) => '');
+      final build = int.tryParse(RegExp(r'\((\d+)\)').firstMatch(info ?? '')?.group(1) ?? '');
+      final check = build == null
+          ? (result: UpdateCheckResult.available, latestBuild: null)
+          : await checkUpdateFeedDetails(build);
+      result = check.result;
       switch (result) {
         case UpdateCheckResult.available:
-          await checkForUpdatesNow();
+          try {
+            await checkForUpdatesNow();
+          } catch (_) {}
+          answer = check.latestBuild != null && version.isNotEmpty
+              ? l10n.updateReady('$version (${check.latestBuild})')
+              : l10n.updateReady(check.latestBuild?.toString() ?? '');
         case UpdateCheckResult.upToDate:
-          answer = l10n.updateCheckUpToDate(ref.read(appVersionLabelProvider).value ?? '');
+          answer = l10n.updateCheckUpToDate(info ?? version);
         case UpdateCheckResult.noReleases:
           answer = l10n.noReleasesToCheck;
         case UpdateCheckResult.failed:
@@ -1269,20 +1291,36 @@ class _UpdatesRowsState extends ConsumerState<_UpdatesRows> {
       _checking = false;
       _answer = answer;
     });
-    if (answer != null) showMessage(context, answer);
+    showMessage(context, answer);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final version = ref.watch(appVersionProvider).value ?? '';
+    final versionLabel = ref.watch(appVersionLabelProvider).value ?? version;
+    if (isMicrosoftStoreBuild) {
+      return GroupedTile(
+        key: const Key('settingsUpdates'),
+        icon: LucideIcons.download,
+        title: l10n.checkForUpdates,
+        subtitle: versionLabel.isEmpty
+            ? l10n.updatesManagedByMicrosoftStore
+            : '${l10n.updatesManagedByMicrosoftStore} · ${l10n.appVersion(versionLabel)}',
+        showChevron: true,
+        onTap: () => launchUrl(
+          Uri.parse('ms-windows-store://downloadsandupdates'),
+          mode: LaunchMode.externalApplication,
+        ),
+      );
+    }
     if (updateNoticeOnly) {
       final newer = ref.watch(newerReleaseProvider).value;
       return GroupedTile(
         key: const Key('settingsUpdates'),
         icon: LucideIcons.download,
         title: newer == null ? l10n.upToDate : l10n.updateReady(newer.version),
-        subtitle: l10n.appVersion(version),
+        subtitle: l10n.appVersion(versionLabel),
         showChevron: newer != null,
         onTap: newer == null ? null : () => launchUrl(newer.page, mode: LaunchMode.externalApplication),
       );

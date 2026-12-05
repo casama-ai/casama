@@ -266,7 +266,7 @@ class _PublishedPageCardState extends ConsumerState<PublishedPageCard> {
         onTap: _busy ? null : () => _openByLookup(page),
         customBorder: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

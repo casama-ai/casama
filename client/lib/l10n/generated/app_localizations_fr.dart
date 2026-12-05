@@ -32334,4 +32334,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Voir tous les forfaits';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot utilise ce navigateur';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot a besoin de vous dans ce navigateur';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Veut ouvrir $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Utilisé en dernier par $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Utilisé en dernier par $bot sur $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Ouvrir $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Afficher la page';
+
+  @override
+  String get screenHeldYouInControl => 'Vous avez le contrôle';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Rendu automatiquement dans $minutes minutes',
+      one: 'Rendu automatiquement dans 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Rendu automatiquement dans moins d’une minute';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name utilise cet ordinateur pour une autre discussion';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'L’ordinateur n’a pas pu restaurer son dernier instantané. Réessayer le démarre à neuf.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Un fichier dont cet ordinateur a besoin est introuvable. Réessayer le démarre à neuf.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Les mises à jour sont gérées par le Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Fermer Casama ?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Aucune zone de notification n\'est disponible sur ce bureau : fermer cette fenêtre quittera Casama. Les bots sur votre serveur continueront de travailler, mais vous ne verrez ni les mises à jour en direct ni les demandes tant que vous n\'aurez pas rouvert Casama.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Garder ouverte';
 }

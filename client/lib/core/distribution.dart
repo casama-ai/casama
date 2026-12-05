@@ -41,8 +41,13 @@ bool get isSandboxedDesktopBuild => isMacAppStoreBuild || isSnapBuild;
 /// The distribution as reported in analytics and support: [kDistribution], or `snap` for the snap.
 String get effectiveDistribution => isSnapBuild ? 'snap' : kDistribution;
 
+/// Lets tests force the Microsoft Store build on or off; null (the app) reads [kDistribution].
+@visibleForTesting
+bool? debugMicrosoftStoreBuild;
+
 /// The Microsoft Store build: the Store installs and updates it, so it never starts WinSparkle.
-bool get isMicrosoftStoreBuild => !kIsWeb && defaultTargetPlatform == TargetPlatform.windows && kDistribution == 'msstore';
+bool get isMicrosoftStoreBuild =>
+    debugMicrosoftStoreBuild ?? (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows && kDistribution == 'msstore');
 
 /// Normalizes [distribution] for Android: unset (`direct`) and `play` both mean Google Play so
 /// local `flutter test` / `flutter run` keep Play behavior without extra flags.

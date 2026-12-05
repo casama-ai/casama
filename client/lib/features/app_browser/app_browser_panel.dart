@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +11,7 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/bot_cursor.dart';
+import '../../ui/labeled_icon_button.dart';
 import '../../ui/shell_layout.dart' show sidePanelDraggingProvider;
 import '../chat/chat_controller.dart';
 import '../live/live_surface_chrome.dart';
@@ -143,7 +145,7 @@ class AppBrowserSidePane extends ConsumerWidget {
                 0,
               ),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   key: const Key('appBrowserPanelBack'),
                   onPressed: ref
@@ -167,10 +169,12 @@ class AppBrowserPanel extends ConsumerStatefulWidget {
   const AppBrowserPanel({
     super.key,
     this.botId,
+    this.conversationId,
     this.showComputerSwitch = false,
   });
 
   final String? botId;
+  final String? conversationId;
 
   /// True in the 2-pane split layout where there is no top `Browser | Computer | Made Here` bar.
   final bool showComputerSwitch;
@@ -183,6 +187,15 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
   late final AppBrowserInPanel _shown;
   final _address = TextEditingController();
   final _addressFocus = FocusNode();
+  var _showOtherBotPage = false;
+
+  @override
+  void didUpdateWidget(AppBrowserPanel old) {
+    super.didUpdateWidget(old);
+    if (old.botId != widget.botId || old.conversationId != widget.conversationId) {
+      _showOtherBotPage = false;
+    }
+  }
 
   @override
   void initState() {
@@ -273,10 +286,37 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
       );
     }
 
+    final sessionRun = s.run ?? s.doneRun;
+    final sessionBotId = sessionRun?.botId;
+    final sessionBotName = sessionRun?.botName.trim() ?? '';
+    final sessionConvId = sessionRun?.conversationId;
+    final isOtherBot =
+        sessionRun != null &&
+        ((widget.conversationId != null &&
+                sessionConvId != null &&
+                sessionConvId != widget.conversationId) ||
+            (widget.botId != null &&
+                sessionBotId != null &&
+                sessionBotId.isNotEmpty &&
+                sessionBotId != widget.botId));
+    final hideOtherBotDone = isOtherBot && !s.botActive && !_showOtherBotPage;
+    final dockSession = hideOtherBotDone ? s.copyWith(clearDone: true) : s;
+
+    void openOwningChat() {
+      if (sessionBotId == null || sessionBotId.isEmpty) return;
+      final router = GoRouter.maybeOf(context);
+      if (router == null) return;
+      Analytics.log('stage_owner_chat_opened', {'surface': 'browser'});
+      final path = sessionConvId != null && sessionConvId.isNotEmpty
+          ? '/bots/$sessionBotId/chat?c=$sessionConvId'
+          : '/bots/$sessionBotId/chat';
+      router.go(path);
+    }
+
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             AppSpace.md,
             AppSpace.xs,
             AppSpace.xs,
@@ -284,20 +324,35 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
           ),
           child: Row(
             children: [
-              Expanded(child: AppBrowserSiteTitle(session: s, compact: true)),
+              Expanded(
+                child: AppBrowserSiteTitle(
+                  session: hideOtherBotDone
+                      ? const AppBrowserSession()
+                      : s,
+                  compact: true,
+                ),
+              ),
               const SizedBox(width: AppSpace.xs),
-              AppBrowserStatusBadge(session: s),
-              IconButton(
+              AppBrowserStatusBadge(
+                session: s,
+                ownerLabel: isOtherBot && s.botActive && sessionBotName.isNotEmpty
+                    ? sessionBotName
+                    : null,
+                hideDone: hideOtherBotDone,
+              ),
+              LabeledIconButton(
                 key: const Key('appBrowserPanelMore'),
-                tooltip: l10n.appBrowserOptions,
-                icon: const Icon(LucideIcons.ellipsis, size: 18),
+                label: l10n.appBrowserOptions,
+                icon: LucideIcons.ellipsis,
+                iconSize: 18,
                 onPressed: () =>
                     showAppBrowserQuickMenu(context, ref, s, controller),
               ),
-              IconButton(
+              LabeledIconButton(
                 key: const Key('appBrowserPanelFull'),
-                tooltip: l10n.liveExpand,
-                icon: const Icon(LucideIcons.maximize2, size: 18),
+                label: l10n.liveExpand,
+                icon: LucideIcons.maximize2,
+                iconSize: 18,
                 onPressed: () {
                   Analytics.log('live_focus_toggled', {
                     'surface': 'app_browser',
@@ -312,10 +367,11 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
                 },
               ),
               if (widget.showComputerSwitch)
-                IconButton(
+                LabeledIconButton(
                   key: const Key('appBrowserPanelComputer'),
-                  tooltip: l10n.showComputer,
-                  icon: const Icon(LucideIcons.monitor, size: 18),
+                  label: l10n.showComputer,
+                  icon: LucideIcons.monitor,
+                  iconSize: 18,
                   onPressed: s.run == null
                       ? null
                       : () => ref
@@ -325,6 +381,22 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
             ],
           ),
         ),
+        if (isOtherBot && s.botActive && sessionBotName.isNotEmpty)
+          _OtherBotBrowserBanner(
+            key: const Key('appBrowserOtherBotBanner'),
+            botName: sessionBotName,
+            needsYou: s.phase == AppBrowserPhase.asking ||
+                s.phase == AppBrowserPhase.yourTurn,
+            reason: s.ask != null
+                ? (s.ask!.kind == AppBrowserAskKind.site &&
+                          (s.ask!.host ?? '').isNotEmpty
+                      ? l10n.appBrowserOtherBotWantsSite(s.ask!.host!)
+                      : s.ask!.reason)
+                : s.handoffReason,
+            onOpenChat: sessionBotId != null && sessionBotId.isNotEmpty
+                ? openOwningChat
+                : null,
+          ),
         SizedBox(
           height: 2,
           child: s.loading ? const LinearProgressIndicator(minHeight: 2) : null,
@@ -348,7 +420,8 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
         // A strip beside the page for the panel's resize handle: on a Mac the page's native view
         // takes every click over it, so a handle drawn over the page can't be grabbed.
         Expanded(
-          child: !s.botActive && (s.url == null || s.url == 'about:blank')
+          child: hideOtherBotDone ||
+                  (!s.botActive && (s.url == null || s.url == 'about:blank'))
               ? Center(
                   key: const Key('appBrowserPanelEmpty'),
                   child: Padding(
@@ -371,18 +444,51 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
                         ),
                         const SizedBox(height: AppSpace.xxs),
                         Text(
-                          l10n.appBrowserAddress,
+                          hideOtherBotDone && sessionBotName.isNotEmpty
+                              ? (s.host != null
+                                    ? l10n.appBrowserLastUsedByOn(
+                                        sessionBotName,
+                                        s.host!,
+                                      )
+                                    : l10n.appBrowserLastUsedBy(sessionBotName))
+                              : l10n.appBrowserAddress,
                           style: context.textTheme.bodySmall?.copyWith(
                             color: context.colorScheme.onSurfaceVariant,
                           ),
                           textAlign: TextAlign.center,
                         ),
+                        if (hideOtherBotDone && sessionBotName.isNotEmpty) ...[
+                          const SizedBox(height: AppSpace.sm),
+                          Wrap(
+                            spacing: AppSpace.xs,
+                            runSpacing: AppSpace.xs,
+                            alignment: WrapAlignment.center,
+                            children: [
+                              if (sessionBotId != null &&
+                                  sessionBotId.isNotEmpty)
+                                FilledButton.tonal(
+                                  key: const Key('appBrowserOpenOwnerChat'),
+                                  onPressed: openOwningChat,
+                                  child: Text(
+                                    l10n.appBrowserOpenBotChat(sessionBotName),
+                                  ),
+                                ),
+                              if (s.url != null && s.url != 'about:blank')
+                                OutlinedButton(
+                                  key: const Key('appBrowserShowOtherPage'),
+                                  onPressed: () =>
+                                      setState(() => _showOtherBotPage = true),
+                                  child: Text(l10n.appBrowserShowPage),
+                                ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
                 )
               : Padding(
-                  padding: const EdgeInsets.only(left: 12),
+                  padding: const EdgeInsetsDirectional.only(start: 12),
                   child: AppBrowserPageArea(
                     showAsk: false,
                     cursorSize: BotCursorSize.large,
@@ -391,7 +497,7 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
                 ),
         ),
         AppBrowserControlDock(
-          session: s,
+          session: dockSession,
           controller: controller,
           compact: true,
           embedded: true,
@@ -407,6 +513,93 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
           },
         ),
       ],
+    );
+  }
+}
+
+/// Banner shown when the shared in-app browser is currently being driven by a bot from another
+/// chat, so the user always knows whose work they are looking at (Windows U6, Mac U2, Linux U7).
+class _OtherBotBrowserBanner extends StatelessWidget {
+  const _OtherBotBrowserBanner({
+    super.key,
+    required this.botName,
+    required this.needsYou,
+    this.reason,
+    this.onOpenChat,
+  });
+
+  final String botName;
+  final bool needsYou;
+  final String? reason;
+  final VoidCallback? onOpenChat;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final accent = needsYou ? colors.waiting : colors.working;
+    final subtitle = (reason ?? '').trim();
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpace.md,
+        AppSpace.xs,
+        AppSpace.xs,
+        AppSpace.xs,
+      ),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.12),
+        border: Border(
+          top: BorderSide(color: colors.hairline),
+          bottom: BorderSide(color: accent.withValues(alpha: 0.3)),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            needsYou ? LucideIcons.hand : LucideIcons.globe,
+            size: 15,
+            color: accent,
+          ),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  needsYou
+                      ? context.l10n.appBrowserOtherBotNeedsYou(botName)
+                      : context.l10n.appBrowserOtherBotUsing(botName),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (subtitle.isNotEmpty)
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.bodySmall?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (onOpenChat != null)
+            TextButton(
+              key: const Key('appBrowserOpenOwnerChat'),
+              onPressed: onOpenChat,
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              child: Text(context.l10n.inAppAlertOpen),
+            ),
+        ],
+      ),
     );
   }
 }

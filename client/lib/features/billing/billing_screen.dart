@@ -403,7 +403,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               iconColor: scheme.primary,
               title: l10n.billingChangePlan,
               subtitle: l10n.billingChangePlanBody,
-              trailing: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+              trailing: Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
               onTap: () => openPaywall(context, source: 'settings'),
             ),
           ),
@@ -492,8 +492,8 @@ class _UpgradeBanner extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [scheme.primary, Color.lerp(scheme.primary, scheme.tertiary, 0.6)!],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
             ),
           ),
           child: InkWell(
@@ -509,9 +509,9 @@ class _UpgradeBanner extends StatelessWidget {
                     child: Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        const Positioned(left: 0, top: 10, child: MascotImage(Mascot.giggly, size: 40, animate: false)),
-                        const Positioned(left: 50, top: 10, child: MascotImage(Mascot.lovey, size: 40, animate: false)),
-                        const Positioned(left: 20, top: -2, child: MascotImage(Mascot.starry, size: 54)),
+                        const PositionedDirectional(start: 0, top: 10, child: MascotImage(Mascot.giggly, size: 40, animate: false)),
+                        const PositionedDirectional(start: 50, top: 10, child: MascotImage(Mascot.lovey, size: 40, animate: false)),
+                        const PositionedDirectional(start: 20, top: -2, child: MascotImage(Mascot.starry, size: 54)),
                       ],
                     ),
                   ),
@@ -525,7 +525,7 @@ class _UpgradeBanner extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(LucideIcons.chevronRight, color: scheme.onPrimary),
+                  Icon(LucideIcons.chevronRightDir, color: scheme.onPrimary),
                 ],
               ),
             ),
@@ -663,8 +663,8 @@ class _CurrentPlan extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [scheme.primary, Color.lerp(scheme.primary, scheme.tertiary, 0.5)!],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
                   ),
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -883,7 +883,7 @@ class _CreditHistory extends ConsumerWidget {
 
     IconData icon(CreditEntry e) => switch (e.reason) {
       'purchase' => LucideIcons.shoppingBag,
-      'refund' => LucideIcons.undo2,
+      'refund' => LucideIcons.undo2Dir,
       'expire' => LucideIcons.hourglass,
       _ when e.delta < 0 => LucideIcons.circleMinus,
       _ => LucideIcons.gift,

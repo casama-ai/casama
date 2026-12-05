@@ -55,7 +55,7 @@ class RoutineIdeasStrip extends ConsumerWidget {
               children: [
                 for (final idea in ideas)
                   Padding(
-                    padding: const EdgeInsets.only(right: AppSpace.xs),
+                    padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
                     child: Tooltip(
                       message: idea.description,
                       child: ActionChip(

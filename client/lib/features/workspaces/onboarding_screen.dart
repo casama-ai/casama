@@ -172,7 +172,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.sm, AppSpace.xs, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.lg, AppSpace.sm, AppSpace.xs, 0),
               child: Row(
                 children: [
                   const CasamaMark(size: 30),
@@ -204,7 +204,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       transitionBuilder: (child, a) => FadeTransition(
                         opacity: a,
                         child: SlideTransition(
-                          position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(a),
+                          position: Tween(begin: Offset(Directionality.of(context) == TextDirection.rtl ? -0.06 : 0.06, 0), end: Offset.zero).animate(a),
                           child: child,
                         ),
                       ),
@@ -268,7 +268,7 @@ class _Progress extends StatelessWidget {
             if (constraints.maxWidth < 480) {
               return Row(
                 children: [
-                  for (var i = 0; i < step; i++) Padding(padding: const EdgeInsets.only(right: 4), child: marker(i)),
+                  for (var i = 0; i < step; i++) Padding(padding: const EdgeInsetsDirectional.only(end: 4), child: marker(i)),
                   if (step > 0) const SizedBox(width: 4),
                   Text(
                     context.l10n.stepOf(step + 1, titles.length),

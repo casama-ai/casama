@@ -138,7 +138,7 @@ class _ColorsPanelState extends ConsumerState<ColorsPanel> {
             children: [
               for (final (f, label) in filters)
                 Padding(
-                  padding: const EdgeInsets.only(right: AppSpace.xs),
+                  padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
                   child: RevealWhenSelected(selected: _filter == f, child: ChoiceChip(
                     key: Key('family-${switch (f) {
                       null => 'all',
@@ -255,8 +255,8 @@ class _SchemeTile extends StatelessWidget {
                     child: Stack(
                       children: [
                         // A tiny chat: the bot's line in secondary, yours in primary.
-                        Positioned(
-                          left: 0,
+                        PositionedDirectional(
+                          start: 0,
                           top: 2,
                           child: Container(
                             width: 44,
@@ -267,8 +267,8 @@ class _SchemeTile extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Positioned(
-                          right: 0,
+                        PositionedDirectional(
+                          end: 0,
                           top: 20,
                           child: Container(
                             width: 36,
@@ -279,8 +279,8 @@ class _SchemeTile extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Positioned(
-                          left: 0,
+                        PositionedDirectional(
+                          start: 0,
                           bottom: 0,
                           child: Row(
                             children: [
@@ -292,7 +292,7 @@ class _SchemeTile extends StatelessWidget {
                                 Container(
                                   width: 18,
                                   height: 18,
-                                  margin: const EdgeInsets.only(right: 4),
+                                  margin: const EdgeInsetsDirectional.only(end: 4),
                                   decoration: BoxDecoration(
                                     color: dot,
                                     shape: BoxShape.circle,
@@ -303,8 +303,8 @@ class _SchemeTile extends StatelessWidget {
                           ),
                         ),
                         if (selected)
-                          Positioned(
-                            right: 0,
+                          PositionedDirectional(
+                            end: 0,
                             bottom: 0,
                             child: Container(
                               width: 22,
@@ -364,8 +364,8 @@ class SchemeDots extends StatelessWidget {
             colors.secondary,
             colors.primary,
           ].indexed)
-            Positioned(
-              left: (2 - i) * size * 0.6,
+            PositionedDirectional(
+              start: (2 - i) * size * 0.6,
               child: Container(
                 width: size,
                 height: size,

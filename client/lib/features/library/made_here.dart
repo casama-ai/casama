@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/backend.dart' show AttachmentRef;
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
@@ -25,6 +26,7 @@ import '../chat/chat_controller.dart'
         ToolEntry,
         ToolStatus,
         chatControllerProvider;
+import '../files/file_preview.dart' show showComputerFile;
 import 'creation_detail.dart';
 import 'creation_tile.dart';
 
@@ -73,6 +75,46 @@ final madeHereProvider = FutureProvider.autoDispose
       );
     });
 
+/// Assistant file attachments (such as `.zip` outputs) sent in the current chat that aren't
+/// already indexed in [creations], so Made Here lists every output type (Mac Section 5, Windows U10).
+List<AttachmentRef> _extraChatAttachments(
+  ChatState chat,
+  String? conversationId,
+  List<Creation> creations,
+) {
+  if (conversationId != null &&
+      chat.conversationId != null &&
+      chat.conversationId != conversationId) {
+    return const [];
+  }
+  final knownIds = {for (final c in creations) c.id};
+  final knownMediaIds = {
+    for (final c in creations)
+      if (c.mediaId != null) c.mediaId!,
+  };
+  final knownNames = {
+    for (final c in creations) c.title.trim().toLowerCase(),
+  };
+  final seen = <String>{};
+  final out = <AttachmentRef>[];
+  for (final e in chat.entries.reversed) {
+    if (e is! MessageEntry || e.role != 'assistant') continue;
+    for (final a in e.attachments) {
+      if (a.creationId != null && knownIds.contains(a.creationId)) continue;
+      if (a.mediaId != null && knownMediaIds.contains(a.mediaId)) continue;
+      final baseName = a.name.replaceFirst(RegExp(r'\.[^.]+$'), '').trim().toLowerCase();
+      if (knownNames.contains(a.name.trim().toLowerCase()) ||
+          (baseName.isNotEmpty && knownNames.contains(baseName))) {
+        continue;
+      }
+      final dedupeKey = a.path.isNotEmpty ? a.path : a.name;
+      if (!seen.add(dedupeKey)) continue;
+      out.add(a);
+    }
+  }
+  return out;
+}
+
 /// Made here as a list: this chat's things, then the bot's others, as tiles. [onOpen] opens one.
 class MadeHereList extends ConsumerWidget {
   const MadeHereList({
@@ -95,7 +137,11 @@ class MadeHereList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final key = (botId: botId, conversationId: conversationId);
-    final botName = ref.watch(botProvider(botId))?.name ?? l10n.theBot;
+    final bot = ref.watch(botProvider(botId));
+    final botName = bot?.name ?? l10n.theBot;
+    final chat = ref.watch(chatControllerProvider(botId));
+    final computers = ref.watch(computersProvider).value ?? const <Computer>[];
+    final computerId = bot?.defaultComputerId ?? computers.firstOrNull?.id;
     return AsyncView(
       value: ref.watch(madeHereProvider(key)),
       onRetry: () => ref.invalidate(madeHereProvider(key)),
@@ -104,7 +150,8 @@ class MadeHereList extends ConsumerWidget {
         child: Center(child: CircularProgressIndicator()),
       ),
       data: (made) {
-        if (made.count == 0) {
+        final extraFiles = _extraChatAttachments(chat, conversationId, made.here);
+        if (made.count == 0 && extraFiles.isEmpty) {
           return Padding(
             padding: const EdgeInsets.all(AppSpace.lg),
             child: EmptyState(
@@ -117,30 +164,58 @@ class MadeHereList extends ConsumerWidget {
         return LayoutBuilder(
           builder: (context, box) {
             final cols = math.max(2, (box.maxWidth / 200).floor());
-            Widget grid(List<Creation> items) => GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: cols,
-                mainAxisSpacing: AppSpace.xs,
-                crossAxisSpacing: AppSpace.xs,
-                mainAxisExtent:
-                    ((box.maxWidth -
-                                AppSpace.gutter * 2 -
-                                AppSpace.xs * (cols - 1)) /
-                            cols) *
-                        3 /
-                        4 +
-                    58 * MediaQuery.textScalerOf(context).scale(1),
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, i) => CreationTile(
-                creation: items[i],
-                selected: items[i].id == selectedId,
-                onTap: () => onOpen(items[i]),
-              ),
-            );
+            final tileExtent =
+                ((box.maxWidth -
+                            AppSpace.gutter * 2 -
+                            AppSpace.xs * (cols - 1)) /
+                        cols) *
+                    3 /
+                    4 +
+                58 * MediaQuery.textScalerOf(context).scale(1);
+            Widget grid(List<Creation> items, {List<AttachmentRef> attachments = const []}) {
+              final total = items.length + attachments.length;
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: cols,
+                  mainAxisSpacing: AppSpace.xs,
+                  crossAxisSpacing: AppSpace.xs,
+                  mainAxisExtent: tileExtent,
+                ),
+                itemCount: total,
+                itemBuilder: (context, i) {
+                  if (i < items.length) {
+                    return CreationTile(
+                      creation: items[i],
+                      selected: items[i].id == selectedId,
+                      onTap: () => onOpen(items[i]),
+                    );
+                  }
+                  final file = attachments[i - items.length];
+                  return _ChatAttachmentTile(
+                    file: file,
+                    onTap: () {
+                      Analytics.log('made_here_chat_file_opened', {
+                        'kind': creationIcon(CreationKind.file, mime: file.mimeType, title: file.name) ==
+                                LucideIcons.fileArchive
+                            ? 'archive'
+                            : 'file',
+                      });
+                      final cid = file.isChatMedia ? '' : (computerId ?? '');
+                      showComputerFile(
+                        context,
+                        computerId: cid,
+                        path: file.path,
+                        name: file.name,
+                        surface: 'made_here',
+                      );
+                    },
+                  );
+                },
+              );
+            }
             Widget heading(String text, String id) => Padding(
               padding: const EdgeInsets.only(
                 top: AppSpace.md,
@@ -165,13 +240,13 @@ class MadeHereList extends ConsumerWidget {
                 AppSpace.xl,
               ),
               children: [
-                if (made.here.isNotEmpty) ...[
+                if (made.here.isNotEmpty || extraFiles.isNotEmpty) ...[
                   heading(l10n.madeHereThisChat, 'here'),
-                  grid(made.here),
+                  grid(made.here, attachments: extraFiles),
                 ],
                 if (made.others.isNotEmpty) ...[
                   heading(
-                    made.here.isEmpty
+                    made.here.isEmpty && extraFiles.isEmpty
                         ? l10n.madeHereByBot(botName)
                         : l10n.madeHereElsewhere(botName),
                     'others',
@@ -192,6 +267,90 @@ class MadeHereList extends ConsumerWidget {
           },
         );
       },
+    );
+  }
+}
+
+/// A file attached directly to a chat message (e.g. a `.zip` bundle) shown alongside Library
+/// creations in Made Here so every output type is discoverable.
+class _ChatAttachmentTile extends StatelessWidget {
+  const _ChatAttachmentTile({required this.file, required this.onTap});
+  final AttachmentRef file;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final icon = creationIcon(
+      CreationKind.file,
+      mime: file.mimeType,
+      title: file.name,
+    );
+    final ext = file.name.contains('.')
+        ? file.name.split('.').last.toUpperCase()
+        : context.l10n.creationKindFile;
+    return Semantics(
+      button: true,
+      label: '$ext, ${file.name}',
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.cardAll,
+          side: BorderSide(color: context.appColors.hairline),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: Key('madeHereFile-${file.name}'),
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AspectRatio(
+                aspectRatio: 4 / 3,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: scheme.surfaceContainerHigh),
+                  child: Center(
+                    child: Icon(icon, size: 36, color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpace.sm,
+                  AppSpace.xs,
+                  AppSpace.sm,
+                  AppSpace.sm,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Tooltip(
+                      message: file.name,
+                      child: Text(
+                        file.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      ext,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -387,6 +546,15 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
         browserSession.run?.conversationId == conversationId &&
         (browserSession.botActive ||
             browserSession.phase == AppBrowserPhase.away);
+    final browserUsedByOther =
+        browserSession != null &&
+        !browserRunHere &&
+        ((browserSession.run != null &&
+                browserSession.run!.botId.isNotEmpty &&
+                browserSession.run!.botId != botId) ||
+            (browserSession.doneRun != null &&
+                browserSession.doneRun!.botId.isNotEmpty &&
+                browserSession.doneRun!.botId != botId));
     final showBrowserTab =
         browserReady || browserRunHere || (browserSession?.person ?? false);
 
@@ -425,10 +593,16 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
         : null;
     final computerRunHere = computerFollowKey != null;
 
-    // Auto-switch to Browser when a bot starts or navigates a new step in this chat (and stay
-    // sticky on Browser after the run finishes instead of snapping back to a sleeping VM).
+    final browserNeedsYou =
+        activeBrowserRunHere &&
+        (browserSession.phase == AppBrowserPhase.asking ||
+            browserSession.phase == AppBrowserPhase.yourTurn);
+
+    // Auto-switch to Browser only when a browser run starts in THIS chat or it starts needing the
+    // person (an ask or a hand-over), never on each page it opens: the person who moved to
+    // another tab stays there while the run browses (Windows U6, Mac U2, Linux U7).
     if (activeBrowserRunHere) {
-      final runKey = '${browserSession.run?.id}:${browserSession.url}:${browserSession.phase == AppBrowserPhase.asking || browserSession.phase == AppBrowserPhase.yourTurn}';
+      final runKey = '${browserSession.run?.id}:$browserNeedsYou';
       if (_autoFollowedRunKey != runKey) {
         _autoFollowedRunKey = runKey;
         final current = ref.read(sidePanelTabProvider)[botId];
@@ -468,18 +642,17 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
       final legacyMadeHere = ref.watch(sidePanelMadeHereProvider)[botId] ?? false;
       selected = legacyMadeHere
           ? SidePanelTab.madeHere
-          : (computerRunHere
-                ? SidePanelTab.computer
-                : (showBrowserTab ? SidePanelTab.browser : SidePanelTab.computer));
+          : (activeBrowserRunHere
+                ? SidePanelTab.browser
+                : (computerRunHere
+                      ? SidePanelTab.computer
+                      : (showBrowserTab && !browserUsedByOther
+                            ? SidePanelTab.browser
+                            : SidePanelTab.computer)));
     }
     if (!showBrowserTab && selected == SidePanelTab.browser) {
       selected = SidePanelTab.computer;
     }
-
-    final browserNeedsYou =
-        activeBrowserRunHere &&
-        (browserSession.phase == AppBrowserPhase.asking ||
-            browserSession.phase == AppBrowserPhase.yourTurn);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -585,6 +758,7 @@ class _SidePanelTabsState extends ConsumerState<SidePanelTabs> {
             SidePanelTab.browser => AppBrowserPanel(
               key: const Key('appBrowserPanel'),
               botId: botId,
+              conversationId: conversationId,
             ),
             SidePanelTab.computer => widget.computer,
             SidePanelTab.madeHere => _open != null

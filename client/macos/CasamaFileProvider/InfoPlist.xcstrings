@@ -5,6 +5,12 @@
       "comment" : "Name of the bots' computers in the Files app and Finder. Casama is the brand.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزة كمبيوتر Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

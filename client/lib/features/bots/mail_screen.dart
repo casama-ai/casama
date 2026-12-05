@@ -436,7 +436,7 @@ class _MailRow extends ConsumerWidget {
         icon: selecting
             ? (picked ? LucideIcons.circleCheck : LucideIcons.circle)
             : mail.direction == MailMessageDirectionEnum.out_
-                ? LucideIcons.send
+                ? LucideIcons.sendDir
                 : LucideIcons.mailOpen,
         selected: picked,
         title: threadCount > 1 ? '$who ($threadCount)' : who,

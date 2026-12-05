@@ -179,7 +179,7 @@ class _ProductDetailsState extends State<_ProductDetails> {
             ),
             if (offers.length > 5)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const Key('productOffersMore'),
                   onPressed: () => setState(() => _allOffers = !_allOffers),
@@ -215,7 +215,7 @@ class _ProductDetailsState extends State<_ProductDetails> {
               ),
             if (features.length > 5)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   key: const Key('productFeaturesMore'),
                   onPressed: () => setState(() => _allFeatures = !_allFeatures),

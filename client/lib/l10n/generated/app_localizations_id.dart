@@ -32182,4 +32182,81 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Lihat semua paket';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot sedang memakai browser ini';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot membutuhkanmu di browser ini';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Ingin membuka $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Terakhir dipakai oleh $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Terakhir dipakai oleh $bot di $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Buka $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Tampilkan halaman';
+
+  @override
+  String get screenHeldYouInControl => 'Kamu yang mengendalikan';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Dikembalikan otomatis dalam $minutes menit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Dikembalikan otomatis dalam kurang dari semenit';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name sedang memakai komputer ini untuk chat lain';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'Komputer tidak bisa memulihkan snapshot terakhirnya. Coba Lagi memulainya dari awal.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'File yang dibutuhkan komputer ini tidak ditemukan. Coba Lagi memulainya dari awal.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Pembaruan dikelola oleh Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Tutup Casama?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Tidak ada baki sistem yang tersedia di desktop ini, jadi menutup jendela ini akan keluar dari Casama. Bot yang berjalan di server Anda akan tetap bekerja, tetapi Anda tidak akan melihat pembaruan langsung atau permintaan sampai Anda membuka kembali Casama.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Tetap buka';
 }

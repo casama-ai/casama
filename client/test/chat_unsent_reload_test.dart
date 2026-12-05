@@ -119,4 +119,67 @@ void main() {
     await second.read(chatControllerProvider(botId).notifier).open(convId);
     expect(messages(second).where((m) => m.failed), isEmpty);
   });
+
+  test('Not sent messages survive restart when reopening via open(null) with cached lastconv (Linux NF18)', () async {
+    final cache = MemoryCache();
+    ProviderContainer start(FakeBackend backend) {
+      final c = ProviderContainer(overrides: [backendProvider.overrideWithValue(backend), localCacheProvider.overrideWithValue(cache)]);
+      addTearDown(c.dispose);
+      c.listen(chatControllerProvider(botId), (_, _) {});
+      return c;
+    }
+
+    final backend = FakeBackend()
+      ..storedMessages = [ChatMessageView(id: 'm-1', role: 'assistant', text: 'Hello', createdAt: DateTime(2026))];
+    final first = start(backend);
+    final c1 = first.read(chatControllerProvider(botId).notifier);
+    // Open via open(null) like clicking a bot in the sidebar, so lastconv:$botId and msgs:$convId are cached.
+    await c1.open(null);
+    backend.failNextSend = Exception('connection refused');
+    await expectLater(c1.send('W2-04'), throwsException);
+    backend.failNextSend = Exception('connection refused');
+    await expectLater(c1.send('W2-06'), throwsException);
+    await Future<void>.delayed(Duration.zero);
+    first.dispose();
+
+    // App restarts and opens the bot via open(null) (loads cached lastconv + msgs before network).
+    final again = FakeBackend()..storedMessages = backend.storedMessages;
+    final second = start(again);
+    final c2 = second.read(chatControllerProvider(botId).notifier);
+    await c2.open(null);
+    final unsent = messages(second).where((m) => m.failed).toList();
+    expect(unsent.map((m) => m.text), ['W2-04', 'W2-06']);
+
+    // Resending both sends them and clears the outbox cache.
+    for (final m in unsent) {
+      await c2.resend(m.id);
+    }
+    expect(again.sent, ['W2-04', 'W2-06']);
+    await Future<void>.delayed(Duration.zero);
+    expect(await cache.read('unsent:$convId'), isEmpty);
+  });
+
+  test('a persisted outbox message already delivered to the server is deduplicated on restart', () async {
+    final cache = MemoryCache();
+    const key = '11111111-2222-4333-8444-555555555555';
+    await cache.write('lastconv:$botId', convId);
+    await cache.write('unsent:$convId', [
+      {'id': 'local-1', 'text': 'Already landed', 'at': DateTime(2026, 1, 1, 0, 1).toUtc().toIso8601String(), 'key': key},
+    ]);
+    final backend = FakeBackend()
+      ..storedMessages = [
+        ChatMessageView(id: 'm-1', role: 'assistant', text: 'Hello', createdAt: DateTime(2026)),
+        ChatMessageView(id: key, role: 'user', text: 'Already landed', createdAt: DateTime(2026, 1, 1, 0, 1)),
+      ];
+    final container = ProviderContainer(overrides: [backendProvider.overrideWithValue(backend), localCacheProvider.overrideWithValue(cache)]);
+    addTearDown(container.dispose);
+    container.listen(chatControllerProvider(botId), (_, _) {});
+    await container.read(chatControllerProvider(botId).notifier).open(null);
+    await Future<void>.delayed(Duration.zero);
+
+    final msgs = messages(container);
+    expect(msgs.where((m) => m.text == 'Already landed'), hasLength(1));
+    expect(msgs.where((m) => m.failed), isEmpty);
+    expect(await cache.read('unsent:$convId'), isEmpty);
+  });
 }

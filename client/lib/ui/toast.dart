@@ -42,7 +42,7 @@ SnackBar toastSnackBar(
     margin: sides == EdgeInsets.zero ? null : EdgeInsets.fromLTRB(sides.left + spare, 5, sides.right + spare, 10),
     backgroundColor: style.background,
     elevation: 0,
-    padding: EdgeInsets.fromLTRB(14, 10, copyText == null ? 14 : 4, 10),
+    padding: EdgeInsetsDirectional.fromSTEB(14, 10, copyText == null ? 14 : 4, 10),
     shape: RoundedRectangleBorder(
       borderRadius: AppRadius.tileAll,
       side: BorderSide(color: style.border),

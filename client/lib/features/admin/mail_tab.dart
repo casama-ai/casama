@@ -299,7 +299,7 @@ class _SendingCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.send, size: 16, color: context.colorScheme.onSurfaceVariant),
+              Icon(LucideIcons.sendDir, size: 16, color: context.colorScheme.onSurfaceVariant),
               const SizedBox(width: AppSpace.xs),
               Expanded(child: Text(l10n.adminMailSendingTitle, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
               if (max == null) AdminStatusPill(l10n.adminMailNoCeiling),
@@ -333,7 +333,7 @@ class _ReservedCard extends StatelessWidget {
     return AppCard(
       key: const Key('mailReserved'),
       onTap: onEdit,
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.xs, AppSpace.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.sm, AppSpace.xs, AppSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -346,7 +346,7 @@ class _ReservedCard extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(right: AppSpace.sm),
+            padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
             child: names.isEmpty
                 ? Text(l10n.adminMailReservedNone, style: muted)
                 : Wrap(

@@ -815,7 +815,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                 const SizedBox(height: AppSpace.lg),
                                 narrow(
                                   Padding(
-                                    padding: const EdgeInsets.only(left: AppSpace.xs, bottom: AppSpace.xs),
+                                    padding: const EdgeInsetsDirectional.only(start: AppSpace.xs, bottom: AppSpace.xs),
                                     child: Text(
                                       l10n.paywallWhatYouGet(tier!.name),
                                       style: context.textTheme.titleSmall?.copyWith(
@@ -1216,7 +1216,7 @@ class _PerkRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpace.sm,
         AppSpace.sm,
         AppSpace.md,

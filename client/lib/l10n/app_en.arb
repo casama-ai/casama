@@ -16879,9 +16879,13 @@
   "liveKindNewsletterConfirmed": "Newsletter sign-up",
   "liveKindTestimonialSubmitted": "Testimonial to review",
   "liveKindMultiAccountCluster": "Several accounts on one device",
-  "@liveKindMultiAccountCluster": {"description": "Owner Live Activity: the kind of event when several sign-ups share a device or sign-in (a possible multi-account abuse cluster)."},
+  "@liveKindMultiAccountCluster": {
+    "description": "Owner Live Activity: the kind of event when several sign-ups share a device or sign-in (a possible multi-account abuse cluster)."
+  },
   "liveKindAbuseAutoAction": "Extra accounts held",
-  "@liveKindAbuseAutoAction": {"description": "Owner Live Activity: the kind of event when Casama automatically held the free credits of the extra accounts in such a cluster, sparing the first account."},
+  "@liveKindAbuseAutoAction": {
+    "description": "Owner Live Activity: the kind of event when Casama automatically held the free credits of the extra accounts in such a cluster, sparing the first account."
+  },
   "liveDailyDigest": "Morning summary",
   "liveDailyDigestHelp": "Yesterday's funnel and downloads, at 9 in your time zone",
   "liveFunnelClicks": "Clicks",
@@ -22625,5 +22629,122 @@
   "limitOfferSeeAll": "See all plans",
   "@limitOfferSeeAll": {
     "description": "Text button on the chat limit card that opens every plan."
+  },
+  "appBrowserOtherBotUsing": "{bot} is using this browser",
+  "@appBrowserOtherBotUsing": {
+    "description": "Banner over the desktop Browser tab when a bot from another chat drives the shared browser.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Shop"
+      }
+    }
+  },
+  "appBrowserOtherBotNeedsYou": "{bot} needs you in this browser",
+  "@appBrowserOtherBotNeedsYou": {
+    "description": "Banner over the desktop Browser tab when a bot from another chat waits for the person in the shared browser.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Shop"
+      }
+    }
+  },
+  "appBrowserOtherBotWantsSite": "Wants to open {site}",
+  "@appBrowserOtherBotWantsSite": {
+    "description": "Second line of the other-chat browser banner: the site the bot asks to open.",
+    "placeholders": {
+      "site": {
+        "type": "String",
+        "example": "amazon.com"
+      }
+    }
+  },
+  "appBrowserLastUsedBy": "Last used by {bot}",
+  "@appBrowserLastUsedBy": {
+    "description": "Empty desktop Browser tab in a chat whose bot didn't use the browser: which bot used it last.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Shop"
+      }
+    }
+  },
+  "appBrowserLastUsedByOn": "Last used by {bot} on {site}",
+  "@appBrowserLastUsedByOn": {
+    "description": "Empty desktop Browser tab: which bot used the shared browser last, and on which site.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Shop"
+      },
+      "site": {
+        "type": "String",
+        "example": "amazon.com"
+      }
+    }
+  },
+  "appBrowserOpenBotChat": "Open {bot}",
+  "@appBrowserOpenBotChat": {
+    "description": "Button that opens the chat of the bot that used the shared browser.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Shop"
+      }
+    }
+  },
+  "appBrowserShowPage": "Show page",
+  "@appBrowserShowPage": {
+    "description": "Button on the empty desktop Browser tab that shows the page another chat's bot left open."
+  },
+  "screenHeldYouInControl": "You're in control",
+  "@screenHeldYouInControl": {
+    "description": "Under a chat's computer card while the person holds the screen."
+  },
+  "screenHeldHandsBackIn": "{minutes, plural, =1{Hands back by itself in 1 minute} other{Hands back by itself in {minutes} minutes}}",
+  "@screenHeldHandsBackIn": {
+    "description": "Under a chat's computer card: when the person's hold on the screen ends on its own.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "screenHeldHandsBackSoon": "Hands back by itself in under a minute",
+  "@screenHeldHandsBackSoon": {
+    "description": "Under a chat's computer card: the person's hold on the screen ends within a minute."
+  },
+  "computerInUseOtherChat": "{name} is using this computer for another chat",
+  "@computerInUseOtherChat": {
+    "description": "Above a shared computer's screen when a bot from a different chat drives it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Shop"
+      }
+    }
+  },
+  "computerErrorSnapshotMissing": "The computer couldn't restore its last snapshot. Try Again starts it fresh.",
+  "@computerErrorSnapshotMissing": {
+    "description": "Computer header error when its saved snapshot file is missing."
+  },
+  "computerErrorFileMissing": "A file this computer needs wasn't found. Try Again starts it fresh.",
+  "@computerErrorFileMissing": {
+    "description": "Computer header error when a file it needs is missing."
+  },
+  "updatesManagedByMicrosoftStore": "Updates are managed by the Microsoft Store.",
+  "linuxCloseConfirmTitle": "Close Casama?",
+  "@linuxCloseConfirmTitle": {
+    "description": "Linux: confirmation dialog title when closing the window with active bots and no system tray host available."
+  },
+  "linuxCloseConfirmBody": "No system tray is available on this desktop, so closing this window will quit Casama. Bots running on your server will keep working, but you won't see live updates or prompts until you reopen Casama.",
+  "@linuxCloseConfirmBody": {
+    "description": "Linux: confirmation dialog body explaining that closing the window quits the app when no system tray is available."
+  },
+  "linuxCloseConfirmCancel": "Keep open",
+  "@linuxCloseConfirmCancel": {
+    "description": "Linux: cancel button on the close confirmation dialog that keeps the Casama window open."
   }
 }

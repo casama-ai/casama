@@ -404,7 +404,7 @@ class _DiscountCard extends StatelessWidget {
 
     return AppCard(
       key: Key('discountCard-${d.id}'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.xs),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

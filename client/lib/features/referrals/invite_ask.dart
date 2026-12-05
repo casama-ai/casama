@@ -337,7 +337,7 @@ class InviteAskSheet extends StatelessWidget {
               title: reward,
             ),
       primaryLabel: l10n.inviteAskSend,
-      primaryIcon: LucideIcons.send,
+      primaryIcon: LucideIcons.sendDir,
       primaryKey: const Key('inviteAskSend'),
       onPrimary: () => Navigator.of(context).pop(true),
       secondaryLabel: l10n.inviteAskNotNow,
@@ -364,8 +364,8 @@ class _InviteHero extends StatelessWidget {
         children: [
           const PaintedHero(name: 'invite', size: 120, icon: LucideIcons.ticket, float: true),
           if (left > 0)
-            Positioned(
-              right: 0,
+            PositionedDirectional(
+              end: 0,
               top: 2,
               child: Container(
                 key: const Key('inviteAskLeft'),

@@ -129,7 +129,7 @@ class TemplatePicker extends ConsumerWidget {
               key: const Key('personaPicker'),
               onTap: browse,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
+                padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -172,7 +172,7 @@ class TemplatePicker extends ConsumerWidget {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 10),
-                      child: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+                      child: Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
                     ),
                   ],
                 ),
@@ -200,7 +200,7 @@ class TemplatePicker extends ConsumerWidget {
                 style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: AppSpace.xs)),
                 onPressed: browse,
                 iconAlignment: IconAlignment.end,
-                icon: const Icon(LucideIcons.chevronRight, size: 16),
+                icon: const Icon(LucideIcons.chevronRightDir, size: 16),
                 label: Text(l10n.browseAllPersonas),
               ),
           ],
@@ -275,8 +275,8 @@ class _PersonaIcon extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           BotAvatar(name: t!.name, avatar: 'mascot:${t.mascot}', size: size, animate: false),
-          Positioned(
-            right: -3,
+          PositionedDirectional(
+            end: -3,
             bottom: -3,
             child: Container(
               padding: const EdgeInsets.all(3),
@@ -382,7 +382,7 @@ class _PersonaGalleryState extends ConsumerState<_PersonaGallery> {
               children: [
                 for (final c in [null, ...categories])
                   Padding(
-                    padding: const EdgeInsets.only(right: AppSpace.xs),
+                    padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
                     child: RevealWhenSelected(
                       selected: _category == c,
                       child: _CategoryCard(
@@ -468,7 +468,7 @@ class _GalleryTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.xs, AppSpace.sm),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.sm, AppSpace.xs, AppSpace.sm),
           child: Row(
             children: [
               _PersonaIcon(template: t, size: 48),
@@ -530,10 +530,10 @@ class _Preview extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.xs, AppSpace.xs, AppSpace.lg, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.xs, AppSpace.xs, AppSpace.lg, 0),
           child: Row(
             children: [
-              IconButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: const Icon(LucideIcons.arrowLeft), onPressed: onBack),
+              IconButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: const Icon(LucideIcons.arrowLeftDir), onPressed: onBack),
               const SizedBox(width: AppSpace.xs),
               Expanded(child: Text(t.name, style: context.textTheme.headlineSmall)),
             ],

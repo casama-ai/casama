@@ -469,10 +469,10 @@ class _PdfPagesState extends State<PdfPages> {
             ),
             // Floating search bar
             if (_showSearch)
-              Positioned(
+              PositionedDirectional(
                 top: 10,
-                right: 12,
-                left: isWide ? null : 12,
+                end: 12,
+                start: isWide ? null : 12,
                 child: Material(
                   elevation: 4,
                   color: scheme.surface,
@@ -693,12 +693,12 @@ class _PdfOutlinePanel extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
-        border: Border(right: BorderSide(color: context.appColors.hairline)),
+        border: BorderDirectional(end: BorderSide(color: context.appColors.hairline)),
       ),
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
             child: Row(
               children: [
                 Expanded(
@@ -725,7 +725,7 @@ class _PdfOutlinePanel extends StatelessWidget {
                 return InkWell(
                   onTap: () => onSelect(node.dest),
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(12.0 + depth * 12.0, 8, 12, 8),
+                    padding: EdgeInsetsDirectional.fromSTEB(12.0 + depth * 12.0, 8, 12, 8),
                     child: Text(
                       node.title,
                       maxLines: 2,

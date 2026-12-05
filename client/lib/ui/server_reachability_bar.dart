@@ -475,7 +475,7 @@ class _FloatingReachabilityPill extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
+              padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.xxs, AppSpace.xs, AppSpace.xxs),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -660,7 +660,7 @@ class _ServerReachabilityHeaderSlotState extends State<ServerReachabilityHeaderS
         ),
         if (!isRecovered) ...[
           const SizedBox(width: 2),
-          Icon(LucideIcons.chevronRight, size: 12, color: accent.withValues(alpha: 0.8)),
+          Icon(LucideIcons.chevronRightDir, size: 12, color: accent.withValues(alpha: 0.8)),
         ],
       ],
     );
@@ -792,7 +792,7 @@ class _SidebarStatusCardBody extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

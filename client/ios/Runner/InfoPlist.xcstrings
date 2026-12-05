@@ -5,6 +5,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Alarms and timers.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك ضبط منبهات ومؤقتات ترن حتى في الوضع الصامت، فقط عند منح إذن «المنبهات» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -89,6 +95,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Calendar.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك الإجابة عن أسئلة حول جدولك وإضافة أحداث، فقط عند تفعيل «التقويم» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +185,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Calendar.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك الإجابة عن أسئلة حول جدولك وإضافة أحداث، فقط عند تفعيل «التقويم» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Camera.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Casama الكاميرا عندما تلتقط صورة لإرسالها إلى بوت أو لملفك الشخصي."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -341,6 +365,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Contacts. Device connections is a settings screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك البحث عن الأشخاص الذين تعرفهم، فقط عند تفعيل «جهات الاتصال» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -425,6 +455,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Face ID.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Casama ميزة Face ID لفتح التطبيق عند تفعيل قفل التطبيق، ولتأكيد الإجراءات الخطرة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -509,6 +545,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Reading Apple Health data.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك الاطلاع على ملخصات يومية لنومك ونشاطك وتمارينك وقلبك من Apple Health، فقط عند تفعيل Apple Health في «ربط الجهاز». لا يكتب Casama في Apple Health أبدًا ولا يستخدمها للإعلانات أبدًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -593,6 +635,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Writing Apple Health data.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ Casama بيانات Apple Health فقط، ولا يكتب فيها أبدًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,6 +725,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Apple Home (HomeKit).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن لبوتاتك التحقق من منزلك في HomeKit والتحكم فيه عند منح إذن «ملحقات المنزل» في «ربط الجهاز»، وتطلب أي تغييرات موافقتك أولًا دائمًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -761,6 +815,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Location, also in the background.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتيح إعلام بوتاتك عند وصولك إلى أماكنك المسماة أو مغادرتها، حتى عندما يكون Casama مغلقًا. لا يُشارك سوى اسم المكان والوقت، ولا يُشارك مسارك أبدًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +905,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks for location while the app is in use. Two uses: saving the current spot as a named place, and working out travel time so a bot can say it's time to leave for a calendar event. 'Places' is a switch on the Device connections settings screen. Write it the way Apple writes permission prompts.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتيح حفظ الأماكن التي تسميها، مثل المنزل أو العمل، ويسمح لبوتاتك بتذكيرك بوقت الانطلاق إلى موعدك التالي. لا يُستخدم إلا إذا فعلت «الأماكن» في «ربط الجهاز»."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -929,6 +995,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Microphone. Gemini and OpenAI are company products.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Casama الميكروفون للإملاء والمكالمات المباشرة مع بوتاتك. ولا يُرسل صوتك إلى مزودي الذكاء الاصطناعي للرد عليك إلا بعد موافقتك: Google Gemini للمكالمات، وOpenAI لتحويل الإملاء إلى نص."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1013,6 +1085,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Photo library.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح Casama مكتبة الصور عندما تختار صورة لإرسالها إلى بوت أو لملفك الشخصي."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1097,6 +1175,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Speech recognition.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما يتعذر الوصول إلى خدمة الإملاء في Casama، تحول ميزة التعرف على الكلام في جهازك ما تقوله إلى نص."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1265,12 @@
       "comment" : "System permission prompt on iPhone and iPad: why Casama asks. Tracking (ad measurement with Meta).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا سمحت بذلك، يخبر Casama شركة Meta عندما تثبت التطبيق أو تنشئ حسابًا أو تشترك بعد مشاهدة إعلان عن Casama على Facebook أو Instagram، لنعرف الإعلانات الفعالة. لا يعرض Casama إعلانات أبدًا، ولا يشارك دردشاتك أو ملفاتك أبدًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

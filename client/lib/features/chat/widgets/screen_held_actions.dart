@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/analytics.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
@@ -61,6 +62,7 @@ class ScreenHeldActions extends ConsumerStatefulWidget {
 class _ScreenHeldActionsState extends ConsumerState<ScreenHeldActions> {
   Lease? _lease;
   var _busy = false;
+  var _autoReleased = false;
   Timer? _poll;
 
   @override
@@ -80,8 +82,32 @@ class _ScreenHeldActionsState extends ConsumerState<ScreenHeldActions> {
   Future<void> _refresh() async {
     try {
       final l = await ref.read(backendProvider).lease(widget.computerId);
-      if (mounted) setState(() => _lease = l);
+      if (!mounted) return;
+      // A hold of the person's that has run out (Windows build 134 U4): hand it back so the bot
+      // isn't left "Paused: a person is in control". A live hold stays until they hand it back.
+      final expiresAt = l.expiresAt;
+      final expired = expiresAt != null && expiresAt.isBefore(DateTime.now());
+      if (_mine(l) && expired && !_autoReleased) {
+        _autoReleased = true;
+        Analytics.log('screen_hold_auto_released', {'reason': 'expired'});
+        try {
+          final after = await ref
+              .read(backendProvider)
+              .releaseLease(widget.computerId);
+          if (mounted) setState(() => _lease = after);
+          return;
+        } catch (_) {}
+      }
+      setState(() => _lease = l);
     } catch (_) {}
+  }
+
+  /// When the hold on the screen ends by itself, so a stray hold never looks permanent (Windows U4).
+  String? _expiryNote(DateTime? expiresAt) {
+    if (expiresAt == null) return null;
+    final left = expiresAt.difference(DateTime.now());
+    if (left.inSeconds < 60) return context.l10n.screenHeldHandsBackSoon;
+    return context.l10n.screenHeldHandsBackIn(left.inMinutes);
   }
 
   Future<void> _handBack() async {
@@ -120,14 +146,36 @@ class _ScreenHeldActionsState extends ConsumerState<ScreenHeldActions> {
   Widget build(BuildContext context) {
     final lease = _lease;
     if (lease == null) return const SizedBox.shrink();
+    final expiresAt = lease.expiresAt;
+    if (expiresAt != null && expiresAt.isBefore(DateTime.now())) {
+      return const SizedBox.shrink();
+    }
     final l10n = context.l10n;
+    final expiry = _expiryNote(expiresAt);
+    final expiryText = expiry == null
+        ? null
+        : Text(
+            expiry,
+            key: const Key('screenHeldExpiry'),
+            style: context.textTheme.labelSmall?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          );
     final List<Widget> actions;
     if (_mine(lease)) {
       actions = [
+        Text(
+          l10n.screenHeldYouInControl,
+          key: const Key('screenHeldOwner'),
+          style: context.textTheme.labelMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        ?expiryText,
         FilledButton.tonalIcon(
           key: const Key('chatHandBack'),
           onPressed: _busy ? null : _handBack,
-          icon: const Icon(LucideIcons.undo2, size: 16),
+          icon: const Icon(LucideIcons.undo2Dir, size: 16),
           label: Text(l10n.handBack),
         ),
         if (lease.allowShell != true)
@@ -141,10 +189,12 @@ class _ScreenHeldActionsState extends ConsumerState<ScreenHeldActions> {
       actions = [
         Text(
           l10n.someoneElseInControl,
+          key: const Key('screenHeldOwner'),
           style: context.textTheme.labelMedium?.copyWith(
             color: context.colorScheme.onSurfaceVariant,
           ),
         ),
+        ?expiryText,
         TextButton(
           key: const Key('chatOpenLive'),
           onPressed: widget.onOpenLive,

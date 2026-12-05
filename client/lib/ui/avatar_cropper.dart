@@ -1243,7 +1243,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpace.xs,
         AppSpace.sm,
         AppSpace.md,
@@ -1512,7 +1512,7 @@ class _BackgroundRow extends StatelessWidget {
           onTap: () => onChanged(b),
           child: AnimatedContainer(
             duration: AppMotion.of(context, AppMotion.fast),
-            padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 6),
             decoration: BoxDecoration(
               color: on
                   ? _Ink.text.withValues(alpha: 0.14)

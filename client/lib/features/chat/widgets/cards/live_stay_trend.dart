@@ -220,7 +220,7 @@ class _MonthBar extends StatelessWidget {
                   return SizedBox(
                     height: 14,
                     child: Stack(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       children: [
                         Container(
                           width: bar,
@@ -231,8 +231,8 @@ class _MonthBar extends StatelessWidget {
                           ),
                         ),
                         if (low != null && high != null)
-                          Positioned(
-                            left: a,
+                          PositionedDirectional(
+                            start: a,
                             width: (b - a).clamp(1.0, box.maxWidth),
                             child: Container(
                               height: 2,

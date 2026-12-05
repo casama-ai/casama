@@ -159,7 +159,7 @@ class _RoutineCardSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = context.textTheme;
     return SkeletonCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xs, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.xs, 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -236,7 +236,7 @@ class _RoutineCard extends ConsumerWidget {
         onTap: () => _edit(context, ref),
         borderRadius: BorderRadius.circular(AppRadius.tile),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.xs, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 12, AppSpace.xs, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1348,7 +1348,7 @@ class _ValueText extends StatelessWidget {
       children: [
         Text(text, style: context.textTheme.bodyLarge?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600)),
         const SizedBox(width: 4),
-        Icon(LucideIcons.chevronRight, size: 16, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+        Icon(LucideIcons.chevronRightDir, size: 16, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
       ],
     );
   }

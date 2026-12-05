@@ -355,7 +355,7 @@ class _AddressView extends ConsumerWidget {
                     when b.enabled && !b.unlimited && (b.limits['mail_new_day'] ?? 1) <= 0)
                   GroupedTile(
                     key: const Key('mailOutboundUpgrade'),
-                    icon: LucideIcons.send,
+                    icon: LucideIcons.sendDir,
                     title: l10n.botEmailOutboundTitle,
                     subtitle: l10n.botEmailOutboundFreeSubtitle,
                     onTap: () => showUpgradePrompt(
@@ -376,7 +376,7 @@ class _AddressView extends ConsumerWidget {
           ),
           _TryCard(
             key: const Key('mailTryForward'),
-            icon: LucideIcons.forward,
+            icon: LucideIcons.forwardDir,
             title: l10n.botEmailTryForward,
             help: l10n.botEmailTryForwardHelp,
             onTap: () async {
@@ -525,7 +525,7 @@ class _TryCard extends StatelessWidget {
         child: AppCard(
           onTap: () => onTap(),
           radius: AppRadius.tile,
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.sm, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 12, AppSpace.sm, 12),
           child: Row(
             children: [
               Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
@@ -602,7 +602,7 @@ class _EmailOfferTileState extends ConsumerState<EmailOfferTile> {
         key: const Key('emailOffer'),
         onTap: () => showBotEmailSheet(context, widget.botId),
         radius: AppRadius.tile,
-        padding: const EdgeInsets.fromLTRB(AppSpace.md, 10, 4, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, 4, 10),
         child: Row(
           children: [
             Icon(LucideIcons.mail, size: 20, color: Theme.of(context).colorScheme.primary),

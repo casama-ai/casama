@@ -135,7 +135,7 @@ class _Preview extends StatelessWidget {
             Container(width: 3, color: accent),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
+                padding: const EdgeInsetsDirectional.fromSTEB(
                   AppSpace.sm,
                   AppSpace.sm,
                   AppSpace.md,
@@ -264,7 +264,7 @@ class _Choice extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpace.xs),
                   Icon(
-                    LucideIcons.chevronRight,
+                    LucideIcons.chevronRightDir,
                     size: 18,
                     color: scheme.onSurfaceVariant,
                   ),

@@ -213,7 +213,7 @@ class PermissionRow extends StatelessWidget {
           ),
           if (note != null)
             Padding(
-              padding: const EdgeInsets.only(left: 28, top: 4),
+              padding: const EdgeInsetsDirectional.only(start: 28, top: 4),
               child: Text(
                 note!,
                 key: Key('permNote-$id'),

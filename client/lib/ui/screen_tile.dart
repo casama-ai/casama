@@ -126,7 +126,7 @@ class ScreenTile extends StatelessWidget {
                     duration: duration,
                     child: picture ?? Center(child: Icon(LucideIcons.monitor, color: scheme.onSurfaceVariant, size: 22)),
                   ),
-                  if (state == ScreenTileState.watching) const Positioned(top: 7, left: 7, child: _LiveDot()),
+                  if (state == ScreenTileState.watching) const PositionedDirectional(top: 7, start: 7, child: _LiveDot()),
                   if (state == ScreenTileState.stale)
                     const Center(
                       child: SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)),
@@ -143,9 +143,9 @@ class ScreenTile extends StatelessWidget {
                         ],
                       ),
                     ),
-                  Positioned(
+                  PositionedDirectional(
                     top: 2,
-                    right: 2,
+                    end: 2,
                     child: IconButton(
                       key: const Key('screenTileClose'),
                       tooltip: l10n.callTileHide,

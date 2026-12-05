@@ -5,6 +5,12 @@
       "comment" : "Name of the Safari extension. Casama and Safari are brands.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama لمتصفح Safari"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

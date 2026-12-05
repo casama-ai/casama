@@ -32229,4 +32229,82 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Vedi tutti i piani';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot sta usando questo browser';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot ha bisogno di te in questo browser';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return 'Vuole aprire $site';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'Usato l’ultima volta da $bot';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'Usato l’ultima volta da $bot su $site';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return 'Apri $bot';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Mostra pagina';
+
+  @override
+  String get screenHeldYouInControl => 'Hai il controllo';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Restituito da solo tra $minutes minuti',
+      one: 'Restituito da solo tra 1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Restituito da solo tra meno di un minuto';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name sta usando questo computer per un’altra chat';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'Il computer non è riuscito a ripristinare l’ultimo snapshot. Riprova lo avvia da zero.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Non è stato trovato un file che serve a questo computer. Riprova lo avvia da zero.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Gli aggiornamenti sono gestiti dal Microsoft Store.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Chiudere Casama?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Su questo desktop non è disponibile alcuna area di notifica, quindi chiudendo questa finestra uscirai da Casama. I bot in esecuzione sul tuo server continueranno a lavorare, ma non vedrai aggiornamenti in diretta o richieste finché non riaprirai Casama.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Tieni aperta';
 }

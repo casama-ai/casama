@@ -5,6 +5,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Shortcuts editor summary; {bot} and {question} are blanks the person fills.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسأل ${bot} ${question}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -89,6 +95,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Shortcuts editor summary.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل ${routine}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +185,12 @@
       "comment" : "The Canvas widget with nothing on it.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلب من بوت أن يضع شيئًا هنا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
       "comment" : "Widget countdown: time until the target (in 12 days).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -341,6 +365,12 @@
       "comment" : "Widget list: how many items are not done yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتبقي: {n}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -425,6 +455,12 @@
       "comment" : "Small word under the number of items left on a round Lock Screen widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متبقٍ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -509,6 +545,12 @@
       "comment" : "Widget countdown at its target.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -593,6 +635,12 @@
       "comment" : "Widget countdown counting up: time since the moment (3 days since).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منذ {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,6 +725,12 @@
       "comment" : "Example under the empty Canvas widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب: ضع اقتباسًا يوميًا على شاشة القفل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -761,6 +815,12 @@
       "comment" : "Mac menu bar item. The task board. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لوحة المهام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +905,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوتات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -929,6 +995,12 @@
       "comment" : "Item in the Mac app's Help menu that opens the online help pages, like 'Safari Help' in other apps. Not the name of the support assistant (casamaHelp). Use the wording macOS itself uses for an app's help item.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساعدة Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1013,6 +1085,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحقق من وجود تحديثات…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1097,6 +1175,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق النافذة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1265,12 @@
       "comment" : "Mac menu bar item. The bots' computer. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكمبيوتر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1265,6 +1355,12 @@
       "comment" : "Mac menu bar item. Menu title. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1349,6 +1445,12 @@
       "comment" : "Mac menu bar item. Menu title: places to go. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتقال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1433,6 +1535,12 @@
       "comment" : "Mac menu bar item. Menu title. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مساعدة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1517,6 +1625,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صندوق الوارد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +1715,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت جديد…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1685,6 +1805,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دردشة جديدة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1769,6 +1895,12 @@
       "comment" : "Mac menu bar item. Pages bots made. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفحات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1853,6 +1985,12 @@
       "comment" : "Mac menu bar item. The app's small ask box. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال سريع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1937,6 +2075,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بحث…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2021,6 +2165,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال ملاحظات…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2255,12 @@
       "comment" : "Mac menu bar item. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2189,6 +2345,12 @@
       "comment" : "Mac menu bar item. Menu title. Use the wording macOS itself uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2273,6 +2435,12 @@
       "comment" : "Fallback name of a bot's computer in Files and Finder.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كمبيوتر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2357,6 +2525,12 @@
       "comment" : "Name of the bots' computers in the Files app and Finder. Casama is the brand.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزة كمبيوتر Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2441,6 +2615,12 @@
       "comment" : "Safari extension on iPhone, shown when it can't sign in by itself. Keep the arrows; use the app's own names for Settings and Sign In on Another Device.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama على هذا الجهاز <- «الإعدادات» <- «تسجيل الدخول على جهاز آخر»، أو الصق رابط تسجيل الدخول أدناه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2525,6 +2705,12 @@
       "comment" : "Safari extension on the Mac, shown when it can't sign in by itself. Keep the arrows; use the app's own names for Settings and Sign In on Another Device.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama على جهاز Mac هذا <- «الإعدادات» <- «تسجيل الدخول على جهاز آخر»، أو الصق رابط تسجيل الدخول أدناه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2609,6 +2795,12 @@
       "comment" : "Button that stops a ringing alarm (iPhone).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2693,6 +2885,12 @@
       "comment" : "Title of an alarm a bot set, when it has no name of its own (iPhone).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منبه Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2777,6 +2975,12 @@
       "comment" : "Notification button (phone and desktop). Allow what a bot asks to do (iPhone).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2861,6 +3065,12 @@
       "comment" : "Notification button (phone and desktop). Allow what a bot asks to do (Mac and Android).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موافقة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2945,6 +3155,12 @@
       "comment" : "Android notification shown during a voice call. Button: hang up.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء المكالمة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3029,6 +3245,12 @@
       "comment" : "Android notification shown during a voice call. Button: turn the microphone off.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3113,6 +3335,12 @@
       "comment" : "Android notification shown during a voice call. Button: turn the microphone on.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء الكتم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3197,6 +3425,12 @@
       "comment" : "Notification button (phone and desktop). Refuse what a bot asks to do.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +3515,12 @@
       "comment" : "Notification button (phone and desktop). Accept what a bot suggests.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنفيذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3365,6 +3605,12 @@
       "comment" : "Notification button (phone and desktop). Acknowledge an informational suggestion. Max 12 chars.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3449,6 +3695,12 @@
       "comment" : "Notification button (phone and desktop). Dismiss a bot's suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3533,6 +3785,12 @@
       "comment" : "Notification button (phone and desktop). Open a suggested link. Max 12 chars.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3617,6 +3875,12 @@
       "comment" : "Notification button (phone and desktop). Set a suggested reminder. Max 16 chars.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تذكير"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3701,6 +3965,12 @@
       "comment" : "Notification button (phone and desktop). Type a reply to a bot's message.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3785,6 +4055,12 @@
       "comment" : "Notification button (phone and desktop). Placeholder in the reply text field.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ردك…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3869,6 +4145,12 @@
       "comment" : "Notification button (phone and desktop). Sends the typed reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3953,6 +4235,12 @@
       "comment" : "Notification button (phone and desktop). Turn on a suggested routine. Max 16 chars.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4037,6 +4325,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Used inside a sentence when the bot's name is unknown.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4121,6 +4415,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنفيذ ما يقترحه بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4205,6 +4505,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجراء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4289,6 +4595,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter or action name: allow a request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4373,6 +4685,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرد على طلب بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4457,6 +4775,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Short title of the watch's Ask shortcut.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4541,6 +4865,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Visual Intelligence action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال Casama عن هذا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4625,6 +4955,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4709,6 +5045,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل سؤالًا إلى أحد بوتات الذكاء الاصطناعي لديك في Casama في دردشة جديدة ويقرأ الرد. إذا لم تحدد بوتًا، يجيب آخر بوت تحدثت معه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4793,6 +5135,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوت الذي تريد سؤاله. اتركه فارغًا لسؤال آخر بوت تحدثت معه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4877,6 +5225,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Watch action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4961,6 +5315,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Visual Intelligence result type.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5045,6 +5405,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت والحصول على الرد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5129,6 +5495,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description. Shortcuts is Apple's app.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل سؤالًا إلى بوت في Casama ويعيد نص رده لاستخدامه في سلسلة إجراءات في الاختصارات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5213,6 +5585,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Visual Intelligence choice.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5297,6 +5675,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Watch action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت عن شيء بالصوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5381,6 +5765,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Option: let Casama choose.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقائي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5465,6 +5855,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. What Automatic shows.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر ما عينه بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5549,6 +5945,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Type and parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5633,6 +6035,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Subtitle of a bot; {app} is the app's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت في %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5717,6 +6125,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search result description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5801,6 +6215,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Watch complication setting description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالة البوت وما يفعله"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5885,6 +6305,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Subtitle of a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت في Casama، زميل بالذكاء الاصطناعي تتحدث معه"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5969,6 +6395,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title: a button pressed during a call.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إجراء المكالمة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6053,6 +6485,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الاتصال بالبوت %@."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6137,6 +6575,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Type and parameter name: something a bot put on a widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لوحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6221,6 +6665,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action category.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساعدون"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6305,6 +6755,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action category.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأتمتة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6389,6 +6845,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action category.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوتات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6473,6 +6935,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action category.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التواصل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6557,6 +7025,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Type and parameter name: a conversation.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دردشة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6641,6 +7115,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Subtitle of a chat; {bot} is a name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دردشة مع %@ في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6725,6 +7205,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search result description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدردشة مع {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6809,6 +7295,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6893,6 +7385,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار البوت الذي تعرضه هذه الأداة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6977,6 +7475,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار لوحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7061,6 +7565,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض آخر ما عينه بوت، أو لوحة واحدة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7145,6 +7655,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار الإجراءات الروتينية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7229,6 +7745,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض عمليات التشغيل التالية، أو ما يصل إلى أربعة إجراءات روتينية تختارها."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7313,6 +7835,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم الكمبيوتر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7397,6 +7925,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم أتمكن من العثور على هذا البوت في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7481,6 +8015,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل Casama إلى بوت واحد في كل مرة. أي بوت؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7565,6 +8105,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن إرسال النصوص فقط إلى البوت عبر Siri. أضف الملفات والصور والأماكن في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7649,6 +8195,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. A message or chat attribute.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفضل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7733,6 +8285,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل البوتات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7817,6 +8375,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل البوتات ظاهرة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7901,6 +8465,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح برسائل المتابعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7985,6 +8555,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوتات المعروضة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8069,6 +8645,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter description. Focus is Apple's feature name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض البوتات المختارة فقط، مع خيار تعليق رسائل المتابعة الاستباقية أثناء تفعيل وضع التركيز هذا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8153,6 +8735,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name: pause messages bots start themselves.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعليق رسائل المتابعة الاستباقية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8237,6 +8825,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعليق رسائل المتابعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8321,6 +8915,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary with two or more bots.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض %lld من البوتات"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8405,6 +9005,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter summary with one bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض بوت واحد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8489,6 +9095,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Focus filter setting title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط عامل تصفية التركيز في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8573,6 +9185,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من أداة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8657,6 +9275,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحصول على آخر رد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8741,6 +9365,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعيد نص آخر رد من دردشة بوت في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8825,6 +9455,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search word, lower case.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8909,6 +9545,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search word, lower case.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دردشة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8993,6 +9635,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search word, lower case.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9077,6 +9725,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. The person themselves, as a message's sender.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9161,6 +9815,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. A message type.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسالة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9245,6 +9905,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Property name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9329,6 +9995,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Watch action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الروتين التالي وموعد تشغيله"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9413,6 +10085,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. No effect or reaction.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9497,6 +10175,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9581,6 +10265,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح دردشتك مع أحد بوتاتك في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9665,6 +10355,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح دردشة بوت في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9749,6 +10445,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9833,6 +10535,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح دردشة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9917,6 +10625,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح إحدى دردشاتك مع بوت في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10001,6 +10715,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح بوت الروتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10085,6 +10805,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح البوت الذي يشغل أحد إجراءاتك الروتينية في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10169,6 +10895,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama لمعرفة ما ينتظرك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10253,6 +10985,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama لتشغيل الكمبيوتر الخاص بك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10337,6 +11075,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this as the app comes forward.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فتح Casama لإكمال المهمة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10421,6 +11165,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السؤال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10505,6 +11255,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما تريد سؤال البوت عنه، بكلماتك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10589,6 +11345,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10673,6 +11435,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spoken after the first part of a long reply.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البقية على الشاشة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10757,6 +11525,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spoken after a long reply cut mid-sentence.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "… البقية على الشاشة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10841,6 +11615,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Type and parameter name: a task a bot repeats.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10925,6 +11705,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Spotlight search result description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتين · {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11009,6 +11795,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الروتين الذي تريد تشغيله الآن."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11093,6 +11885,12 @@
       "comment" : "Siri: a routine was started; {routine} is its name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم بدء {routine}."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11177,6 +11975,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Subtitle of a routine; {bot} is a name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتين يشغله %@ في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11261,6 +12065,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter and category name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجراءات الروتينية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11345,6 +12155,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name: one run of a bot's work.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عملية التشغيل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11429,6 +12245,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل روتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11513,6 +12335,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشغل الروتين الذي تختاره، دون فتح Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11597,6 +12425,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشغل الآن أحد الإجراءات الروتينية لبوتاتك في Casama. تصل النتيجة إلى التطبيق وكإشعار، كما يحدث عندما يعمل الروتين من تلقاء نفسه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11681,6 +12515,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل روتين الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11765,6 +12605,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri asks to confirm.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل %1$@ مع %2$@؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11849,6 +12695,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. A sent message.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإرسال إلى %@"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11933,6 +12785,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Short title of the watch's requests shortcut.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12017,6 +12875,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل كمبيوتر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12101,6 +12965,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشغل كمبيوتر Casama بعد التأكيد."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12185,6 +13055,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri asks to confirm.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل %@؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12269,6 +13145,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف البوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12353,6 +13235,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri says this.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم إيقاف {bot}."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12437,6 +13325,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاقتراح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12521,6 +13415,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description. Action button is the iPhone's hardware button.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح الوضع الصوتي مع أحد بوتاتك في Casama. متاح على زر الإجراءات."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12605,6 +13505,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title: voice call.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحدث مع بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12689,6 +13595,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبدأ مكالمة صوتية مع البوت الذي تختاره."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12773,6 +13685,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Property name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12857,6 +13775,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال بوت في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12941,6 +13865,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطرح سؤالًا على أحد بوتات الشخص في Casama وأعد رده."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13025,6 +13955,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت Casama الذي سيُسأل."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13109,6 +14045,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال ببوت في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13193,6 +14135,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوت المراد الاتصال به."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13277,6 +14225,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama وابدأ مكالمة صوتية مباشرة مع البوت المختار."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13361,6 +14315,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما ينتظرني في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13445,6 +14405,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من عدد الموافقات أو طلبات تولي التحكم أو الاقتراحات التي تنتظر في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13529,6 +14495,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما سيُسأل عنه البوت."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13613,6 +14585,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الروتين المراد تشغيله."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13697,6 +14675,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل روتين في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13781,6 +14765,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغل روتينًا محفوظًا في Casama بعد التأكيد مع الشخص."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13865,6 +14855,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف بوت في Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13949,6 +14945,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوت المراد إيقافه."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14033,6 +15035,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri AI tool description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أوقف بوتًا ينفذ مهمة حاليًا في Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14117,6 +15125,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action title.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما ينتظرني"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14201,6 +15215,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخبرك بعدد الأمور التي تنتظرك في Casama: طلب بوت لموافقتك، أو تولي التحكم، أو اقتراح. أجب عنها في التطبيق."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14285,6 +15305,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri asks for the question.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا أسأل؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14369,6 +15395,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Siri asks for the message.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا أرسل؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14453,6 +15485,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Watch action description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما ينتظر موافقتك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14537,6 +15575,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Parameter name: which screen to open.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوجهة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14621,6 +15665,12 @@
       "comment" : "Siri, Shortcuts and App Intents on Apple devices. Used inside \"Start {computer}?\" when no name was given.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كمبيوتر Casama الخاص بك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14705,6 +15755,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Nothing waits on the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء معلّق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14789,6 +15845,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: allow a low-risk request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سماح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14873,6 +15935,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: open quick ask.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14957,6 +16025,12 @@
       "comment" : "Control Center control, Android Quick Settings tile and Ask widget: opens quick ask.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سؤال Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15041,6 +16115,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Task board column.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متعثرة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15125,6 +16205,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). The morning brief.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15209,6 +16295,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). When today's brief arrives.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15293,6 +16385,12 @@
       "comment" : "iPhone control description. Quick ask is the app's small ask box.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح «سؤال سريع» مع ظهور لوحة المفاتيح."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15377,6 +16475,12 @@
       "comment" : "iPhone control description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل الروتين الذي تختاره، دون فتح Casama."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15461,6 +16565,12 @@
       "comment" : "iPhone control description.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدء مكالمة صوتية مع البوت الذي تختاره."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15545,6 +16655,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Title of the credits widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15629,6 +16745,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Credits left this period.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتبقي: {amount}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15713,6 +16835,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: deny a request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15797,6 +16925,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: accept a bot's suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنفيذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15881,6 +17015,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. How old the data is.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدث في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15965,6 +17105,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. The ask field; {bot} is the bot's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسأل {bot} أي شيء"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16049,6 +17195,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. The morning brief.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملخص الصباح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16133,6 +17285,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. Unit after the number 1 in a countdown (\"1 day\").",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16217,6 +17375,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. Unit after a number in a countdown (\"12 days\").",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16301,6 +17465,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. What a bot finished last.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنهى {bot}: {title}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16385,6 +17555,12 @@
       "comment" : "Home screen widget text, used until the app has sent its own words. No routine or brief is coming up.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء قادم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16469,6 +17645,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). A bot is not doing anything.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خامل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16553,6 +17735,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Task board column.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التنفيذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16637,6 +17825,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Task board column.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد المراجعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16721,6 +17915,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Ask, iPhone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسأل بوتًا أو ابدأ مكالمة بضغطة واحدة، مع أفكار للتجربة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16805,6 +18005,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Bot, iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تابع ما يفعله أحد بوتاتك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16889,6 +18095,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Brief, iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقرأ ما أخبرك به بوتك هذا الصباح."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16973,6 +18185,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Canvas, iPhone and Mac. A verse is a line of scripture or poetry.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض ما تضعه بوتاتك هنا: آية، أو عدًا تنازليًا، أو سلسلة إنجازات، أو قائمة، أو صورة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17057,6 +18275,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Credits, iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من مقدار ما استخدمته من رصيدك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17141,6 +18365,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. The one-line Lock Screen widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على أهم شيء، فوق الساعة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17225,6 +18455,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Library, iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح أحدث ما أنشأته بوتاتك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17309,6 +18545,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Needs you, iPhone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على البوتات التي تنتظرك، وأجب عن الطلبات البسيطة."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17393,6 +18635,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Routines, iPhone.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على ما سيعمل تاليًا، وشغل روتينًا الآن."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17477,6 +18725,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Tasks (task board), iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على حالة لوحة المهام، مع ما ينتظرك أولًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17561,6 +18815,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Today, iPhone and Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجمع يومك في مكان واحد: ما ينتظرك، وما سيعمل تاليًا، ورصيدك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17645,6 +18905,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Title of the Library widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكتبة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17729,6 +18995,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Marks a low-risk request that can be allowed from the widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منخفض الخطورة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17813,6 +19085,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Needs you, Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على البوتات التي تنتظرك."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17897,6 +19175,12 @@
       "comment" : "Widget gallery: what the widget does, shown when adding it; starts with a verb. Routines, Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلع على ما سيعمل تاليًا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17981,6 +19265,12 @@
       "comment" : "Name of the widget that follows one bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18065,6 +19355,12 @@
       "comment" : "Name of the widget bots put things on (bot widgets).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللوحة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18149,6 +19445,12 @@
       "comment" : "Name of the routines widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجراءات الروتينية"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18233,6 +19535,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). An approval request from a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج {bot} إلى موافقتك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18317,6 +19625,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Title of the list of requests waiting on the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18401,6 +19715,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). When the next brief is due.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص التالي {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18485,6 +19805,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). No bots yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعرّف على أول بوت لك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18569,6 +19895,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). No morning brief has arrived.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد ملخص بعد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18653,6 +19985,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). The Library widget when empty.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُصنع شيء بعد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18737,6 +20075,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). The Routines widget when there are none.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد إجراءات روتينية بعد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18821,6 +20165,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: open a takeover request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18905,6 +20255,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). When the bot last replied, e.g. \"Replied 9:20\".",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رد في {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18989,6 +20345,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). When the daily cap resets.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُعاد التعيين {time}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19073,6 +20435,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: open a request to look at it in the app.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19157,6 +20525,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: start a routine by hand.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل الآن"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19241,6 +20615,12 @@
       "comment" : "iPhone control: runs a routine (a task a bot repeats).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل روتين"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19325,6 +20705,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A bot's last message. Acme is a made-up company.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثلاث رسائل بريد إلكتروني تحتاج إلى رد، وفاتورة Acme متأخرة يومين."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19409,6 +20795,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A morning brief. Acme is a made-up company, Dana a person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثلاث رسائل بريد إلكتروني تحتاج إلى رد، وفاتورة Acme متأخرة يومين. أمطار من الساعة 3 م، لذا اخرج مبكرًا لموعد الاصطحاب في 4:30. اجتماعك الأول الساعة 10:00 مع دانا."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19493,6 +20885,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Name a bot gave a widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آية اليوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19577,6 +20975,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. How often a routine runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل يوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19661,6 +21065,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. When a routine runs; use the local time format.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل جمعة الساعة 4:00 م"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19745,6 +21155,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A task on the board.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة مسودة منشور الإطلاق"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19829,6 +21245,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Title of pictures a bot made.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أفكار للشعار"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19913,6 +21335,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A bot's suggestion.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقل موعد طبيب الأسنان إلى الجمعة؟"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19997,6 +21425,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A request waiting for approval.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن رحلات طيران إلى لشبونة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20081,6 +21515,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Title of a page a bot made.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صفحة أسعار الربع الرابع"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20165,6 +21605,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Name of a routine.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملخص الصباح"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20249,6 +21695,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Name of a routine that tidies the email inbox.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترتيب صندوق الوارد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20333,6 +21785,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Name of a routine.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التقرير الأسبوعي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20417,6 +21875,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. An example request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطط ليوم الجمعة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20501,6 +21965,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. An example request.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لخص صندوق الوارد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20585,6 +22055,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. What a bot is doing right now.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ صندوق الوارد"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20669,6 +22145,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Title of a document a bot made.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطة الرحلة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20753,6 +22235,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. A Bible verse (Psalm 46:10): use the usual wording of a common translation.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كفوا واعلموا أني أنا الله."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20837,6 +22325,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Short reference to the verse: Psalm 46:10.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مز 46:10"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20921,6 +22415,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. Verse and reference on one line.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كفوا واعلموا أني أنا الله. · مز 46:10"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21005,6 +22505,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. The verse cut short for a tiny widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كفوا واعلموا…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21089,6 +22595,12 @@
       "comment" : "Sample content in the widget gallery's preview, not real data. How often a routine runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيام العمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21173,6 +22685,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Signed out.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Casama لتسجيل الدخول"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21257,6 +22775,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Spent today.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم: {amount}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21341,6 +22865,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Shown after Run now was pressed.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدأ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21424,6 +22954,12 @@
     "widgetStatusOff" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21507,6 +23043,12 @@
     "widgetStatusWorking" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ العمل…"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21591,6 +23133,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: stop a running bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21675,6 +23223,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). A suggestion from a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقترح {bot}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21759,6 +23313,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). A takeover request from a bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج {bot} إلى توليك التحكم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21843,6 +23403,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Button: start a voice call with the bot.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21927,6 +23493,12 @@
       "comment" : "iPhone control: starts a voice call.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحدث مع بوت"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22011,6 +23583,12 @@
       "comment" : "iPhone control with a bot picked. {name} is the bot's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحدث مع {name}"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22095,6 +23673,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Title of the Tasks widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهام"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22179,6 +23763,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). This month's spend in the Credits widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الشهر"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22263,6 +23853,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Title of the large Today widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22347,6 +23943,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Task board column.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للتنفيذ"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22431,6 +24033,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Label above starter requests the person can tap.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22515,6 +24123,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Routines in the order they will run.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22599,6 +24213,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). The server is too old for this widget.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدّث خادم Casama لاستخدام هذه الأداة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22683,6 +24303,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). Share of this period's credits used.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المستخدم: {n}%"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22767,6 +24393,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). A bot is blocked on the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظارك"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22851,6 +24483,12 @@
       "comment" : "Shown in a home screen or Lock Screen widget (D-405). A bot is working on something.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

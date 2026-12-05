@@ -436,7 +436,7 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
       SectionHeader(title: l10n.inviteFriendsHow),
       GroupedCard(
         children: [
-          GroupedTile(icon: LucideIcons.send, title: l10n.inviteFriendsStep1),
+          GroupedTile(icon: LucideIcons.sendDir, title: l10n.inviteFriendsStep1),
           GroupedTile(
             icon: LucideIcons.userPlus,
             title: l10n.inviteFriendsStep2,

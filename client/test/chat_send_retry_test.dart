@@ -1,10 +1,16 @@
 // A message that finds no server (a deploy restarting it) tries again by itself, with one
 // idempotency key for every try, so the server posts it once.
+import 'dart:async';
+
 import 'package:casama/core/backend.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/core/server_reachability.dart';
+import 'package:casama/core/widgets.dart';
 import 'package:casama/features/chat/chat_controller.dart';
+import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:casama_sdk/casama_sdk.dart';
 import 'package:dio/dio.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +43,63 @@ DioException _limited(int seconds) {
       }),
     ),
   );
+}
+
+DioException _busyLock({int? retryAfter}) {
+  final options = RequestOptions(path: '/v1/conversations/c/messages');
+  return DioException(
+    requestOptions: options,
+    type: DioExceptionType.badResponse,
+    response: Response(
+      requestOptions: options,
+      statusCode: 409,
+      headers: retryAfter == null
+          ? Headers()
+          : Headers.fromMap({
+              'retry-after': ['$retryAfter'],
+            }),
+      data: {
+        'code': 'busy',
+        'detail': 'Resource is busy (lock timeout after 5000ms on chat:12345678-1234-1234-1234-1234567890ab); retry shortly',
+      },
+    ),
+  );
+}
+
+class _TrackingSendBackend extends FakeBackend {
+  int inFlight = 0;
+  int maxInFlight = 0;
+  final List<Completer<void>> gates = [];
+
+  @override
+  Future<SendMessageResponse> send(
+    String conversationId,
+    String text, {
+    List<AttachmentRef> attachments = const [],
+    Map<String, Object?>? uiAction,
+    List<String> skills = const [],
+    List<AppMentionRef> apps = const [],
+    String? idempotencyKey,
+  }) async {
+    inFlight++;
+    if (inFlight > maxInFlight) maxInFlight = inFlight;
+    final gate = Completer<void>();
+    gates.add(gate);
+    try {
+      await gate.future;
+      return await super.send(
+        conversationId,
+        text,
+        attachments: attachments,
+        uiAction: uiAction,
+        skills: skills,
+        apps: apps,
+        idempotencyKey: idempotencyKey,
+      );
+    } finally {
+      inFlight--;
+    }
+  }
 }
 
 void main() {
@@ -255,5 +318,66 @@ void main() {
       await pumpEventQueue();
       expect(backend.sent, isEmpty);
     });
+  });
+
+  test('10 rapid sends to the same chat are serialized one at a time in order', () async {
+    final backend = _TrackingSendBackend()
+      ..storedMessages = [
+        ChatMessageView(id: 'm-1', role: 'assistant', text: 'Hello', createdAt: DateTime(2026)),
+      ];
+    final container = ProviderContainer(
+      overrides: [backendProvider.overrideWithValue(backend)],
+    );
+    addTearDown(container.dispose);
+    container.listen(chatControllerProvider(botId), (_, _) {});
+    final c = container.read(chatControllerProvider(botId).notifier);
+    await c.open(convId);
+
+    final futures = [
+      for (var i = 1; i <= 10; i++) c.send('W2-${i.toString().padLeft(2, '0')}'),
+    ];
+    for (var i = 0; i < 10; i++) {
+      await Future<void>.delayed(Duration.zero);
+      expect(backend.inFlight, 1);
+      expect(backend.gates, hasLength(i + 1));
+      backend.gates[i].complete();
+      await Future<void>.delayed(Duration.zero);
+    }
+    await Future.wait(futures);
+    expect(backend.maxInFlight, 1);
+    expect(backend.sent, [for (var i = 1; i <= 10; i++) 'W2-${i.toString().padLeft(2, '0')}']);
+    expect(messages(container).where((m) => m.failed), isEmpty);
+  });
+
+  test('409 busy (lock timeout) retries with the same key and never marks Not sent', () async {
+    final (container, backend, c) = setUpChat();
+    await c.open(convId);
+    backend.failSends.add(_busyLock());
+    await c.send('Quick burst');
+    expect(backend.sent, ['Quick burst']);
+    expect(backend.sendKeys, hasLength(2));
+    expect(backend.sendKeys.toSet(), hasLength(1));
+    expect(messages(container).last.failed, isFalse);
+  });
+
+  testWidgets('errorText hides raw lock timeout and lock IDs for 409 busy', (tester) async {
+    String? text;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            text = errorText(context, _busyLock());
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(text, isNotNull);
+    expect(text, isNot(contains('lock timeout')));
+    expect(text, isNot(contains('chat:')));
+    expect(text, isNot(contains('5000ms')));
   });
 }

@@ -484,7 +484,7 @@ class _GalleryDraftCardState extends ConsumerState<GalleryDraftCard> {
       title: l10n.galleryChatSubmitTitle(p.name),
       message: l10n.galleryChatSubmitBody,
       confirmLabel: l10n.galleryChatSubmit,
-      icon: LucideIcons.send,
+      icon: LucideIcons.sendDir,
       confirmKey: const Key('galleryDraftSubmitConfirm'),
     );
     if (!yes || !mounted) return;
@@ -547,7 +547,7 @@ class _GalleryDraftCardState extends ConsumerState<GalleryDraftCard> {
             key: const Key('galleryDraftSubmit'),
             onPressed: _busy || submitted ? null : _submit,
             icon: Icon(
-              submitted ? LucideIcons.check : LucideIcons.send,
+              submitted ? LucideIcons.check : LucideIcons.sendDir,
               size: 16,
             ),
             label: Text(

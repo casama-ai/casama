@@ -423,8 +423,8 @@ class _BubbleState extends ConsumerState<_Bubble>
                             ),
                           ),
                           if (c.muted)
-                            Positioned(
-                              right: -2,
+                            PositionedDirectional(
+                              end: -2,
                               bottom: -2,
                               child: _Badge(
                                 color: scheme.error,
@@ -433,8 +433,8 @@ class _BubbleState extends ConsumerState<_Bubble>
                               ),
                             ),
                           if (c.needsPerson)
-                            Positioned(
-                              right: 0,
+                            PositionedDirectional(
+                              end: 0,
                               top: 0,
                               child: Container(
                                 key: const Key('callBubbleNeedsYou'),
@@ -546,7 +546,7 @@ class _CallSidebarCardState extends ConsumerState<CallSidebarCard> {
             child: InkWell(
               onTap: () => context.pushOnce(callScreenPath(c)),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 6, 8),
                 child: Row(
                   children: [
                     Stack(
@@ -559,8 +559,8 @@ class _CallSidebarCardState extends ConsumerState<CallSidebarCard> {
                           animate: false,
                         ),
                         if (c.needsPerson)
-                          Positioned(
-                            right: -2,
+                          PositionedDirectional(
+                            end: -2,
                             top: -2,
                             child: Container(
                               width: 10,

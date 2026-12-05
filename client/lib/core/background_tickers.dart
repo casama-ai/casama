@@ -69,7 +69,9 @@ class _BackgroundTickersState extends State<BackgroundTickers> {
     _front = now == null || now == AppLifecycleState.resumed;
     _life = AppLifecycleListener(onStateChange: _changed);
     desktopWindowShown.addListener(_windowChanged);
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.macOS) {
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.macOS ||
+            defaultTargetPlatform == TargetPlatform.linux)) {
       _listensToWindow = true;
       BackgroundTickers.windowChannel.setMethodCallHandler(_onWindowCall);
       BackgroundTickers.windowChannel.invokeMethod<bool>('visible').then((v) {

@@ -577,17 +577,43 @@ void main() {
       expect(backend.appBrowserDevice!.blockedSites, ['news.example']);
     });
 
-    test("no answer in time is no", () async {
-      expect(
-        (await controller().handle(
-          browserCall(
-            'open',
-            args: {'url': 'https://news.example/'},
-            policy: empty,
-          ),
-        ))['code'],
-        'asked_denied',
+    test("no answer in time isn't a no: nothing is saved and the bot hears it's unanswered", () async {
+      final r = await controller().handle(
+        browserCall(
+          'open',
+          args: {'url': 'https://news.example/'},
+          policy: empty,
+        ),
       );
+      expect(r['code'], 'away');
+      expect(r['message'], contains("isn't a no"));
+      await Future<void>.delayed(Duration.zero);
+      expect(backend.appBrowserDevice?.blockedSites ?? const [], isEmpty);
+    });
+
+    test('Escape or the close button puts the site ask off, never on the never list', () async {
+      final pending = controller().handle(
+        browserCall(
+          'open',
+          args: {'url': 'https://news.example/'},
+          policy: empty,
+        ),
+      );
+      await asked();
+      controller().dismissAskLater();
+      final r = await pending;
+      expect(r['code'], 'away');
+      expect(channel.calls.where((c) => c.startsWith('load')), isEmpty);
+      await Future<void>.delayed(Duration.zero);
+      expect(backend.appBrowserDevice?.blockedSites ?? const [], isEmpty);
+      expect(session().ask, isNull);
+    });
+
+    test('a step ask put off with Escape answers timeout, not deny', () async {
+      final pending = controller().handle(browserCall('ask'));
+      await asked();
+      controller().dismissAskLater();
+      expect((await pending)['text'], 'timeout');
     });
 
     test("Casama's own pages, blocked sites and off kinds are refused without asking", () async {

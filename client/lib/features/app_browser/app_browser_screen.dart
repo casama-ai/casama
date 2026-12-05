@@ -257,7 +257,7 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
         toolbarHeight: 56,
         leadingWidth: 56,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 12),
+          padding: const EdgeInsetsDirectional.only(start: 12),
           child: Center(
             child: HeaderIconButton(
               key: const Key('appBrowserClose'),
@@ -531,6 +531,12 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                 focused.findAncestorWidgetOfExactType<EditableText>() !=
                     null)) {
           return KeyEventResult.ignored;
+        }
+        // Escape over an open site/step prompt dismisses it as "ask later", never as a decline
+        // (Mac build 134 U4).
+        if (ref.read(appBrowserProvider).ask != null) {
+          _controller.dismissAskLater(how: 'escape');
+          return KeyEventResult.handled;
         }
         Analytics.log('live_focus_toggled', {
           'surface': 'app_browser',

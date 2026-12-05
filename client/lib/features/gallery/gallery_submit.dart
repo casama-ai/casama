@@ -259,7 +259,7 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
         : ref.watch(galleryCatalogProvider).value?.find(remix.type, remix.id)?.name;
     return FormSheet(
       key: const Key('gallerySubmitSheet'),
-      icon: LucideIcons.send,
+      icon: LucideIcons.sendDir,
       title: l10n.gallerySubmitKindTitle(draft.type),
       subtitle: l10n.gallerySubmitHelp,
       submitLabel: l10n.gallerySubmitSend,
@@ -492,14 +492,14 @@ class GallerySubmissionsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpace.sm),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: FilledButton.icon(
             key: const Key('gallerySubmitStart'),
             onPressed: () async {
               await galleryStartSubmission(context);
               ref.invalidate(gallerySubmissionsProvider);
             },
-            icon: const Icon(LucideIcons.send, size: 18),
+            icon: const Icon(LucideIcons.sendDir, size: 18),
             label: Text(l10n.gallerySubmitStart),
           ),
         ),
@@ -542,7 +542,7 @@ class GallerySubmissionsScreen extends ConsumerWidget {
           )
         else if (list.isEmpty)
           EmptyState(
-            icon: LucideIcons.send,
+            icon: LucideIcons.sendDir,
             message: l10n.gallerySubmissionsEmpty,
           )
         else

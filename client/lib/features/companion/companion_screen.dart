@@ -107,7 +107,7 @@ class CompanionScreen extends ConsumerWidget {
                     return PageColumn(
                       children: [
                         AppCard(
-                          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
+                          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
                           child: Row(
                             children: [
                               Container(
@@ -248,7 +248,7 @@ class _CompanionSkeleton extends StatelessWidget {
     return SkeletonPage(
       children: [
         SkeletonCard(
-          padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
+          padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, AppSpace.md, AppSpace.sm, AppSpace.md),
           child: Row(
             children: [
               const SkeletonBone(width: 48, height: 48, radius: 14),
@@ -482,7 +482,7 @@ class _LocalMcpSectionState extends ConsumerState<_LocalMcpSection> {
                           tooltip: l10n.localMcpSignIn,
                           icon: _signingIn == s.key
                               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                              : Icon(LucideIcons.logIn, color: s.needsSignIn ? context.appColors.warning : null),
+                              : Icon(LucideIcons.logInDir, color: s.needsSignIn ? context.appColors.warning : null),
                           onPressed: _signingIn == null ? () => _signIn(s) : null,
                         ),
                       IconButton(
@@ -709,7 +709,7 @@ class _LocalMcpFormState extends State<_LocalMcpForm> {
               decoration: InputDecoration(labelText: l10n.localMcpHeaderValue),
             ),
           ],
-          if (_auth == 'oauth') FormNote(l10n.localMcpOAuthHelp, icon: LucideIcons.logIn),
+          if (_auth == 'oauth') FormNote(l10n.localMcpOAuthHelp, icon: LucideIcons.logInDir),
         ] else ...[
           TextField(
             key: const Key('localMcpCommand'),

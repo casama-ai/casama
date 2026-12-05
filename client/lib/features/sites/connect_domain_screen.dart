@@ -244,7 +244,7 @@ class _ConnectDomainScreenState extends ConsumerState<ConnectDomainScreen> {
         ],
         const SizedBox(height: AppSpace.lg),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: GlowButton.icon(
             key: const Key('connectDomainSubmit'),
             onPressed: orgId == null || !_valid || _busy

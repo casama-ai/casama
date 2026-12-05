@@ -199,7 +199,7 @@ final countdownComponent = liveCard('Countdown', const ['title', 'target', 'star
   final start = p.t('start');
   return Container(
     decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors), borderRadius: BorderRadius.circular(AppRadius.tile + 4)),
-    padding: const EdgeInsets.fromLTRB(16, 12, 10, 16),
+    padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 10, 16),
     child: Ticker(
       period: const Duration(seconds: 1),
       builder: (context) {

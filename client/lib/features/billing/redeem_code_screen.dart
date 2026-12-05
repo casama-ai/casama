@@ -308,7 +308,7 @@ class _RedeemCodeScreenState extends ConsumerState<RedeemCodeScreen> {
               child: OutlinedButton.icon(
                 key: const Key('redeemCodeStartNow'),
                 onPressed: () => _startNow(done),
-                icon: const Icon(LucideIcons.arrowRight, size: 18),
+                icon: const Icon(LucideIcons.arrowRightDir, size: 18),
                 label: Text(l10n.redeemCodeStartWeb),
               ),
             ),

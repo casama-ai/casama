@@ -139,7 +139,7 @@ class AirlineTiles extends StatelessWidget {
     children: [
       for (final c in codes.take(3))
         Padding(
-          padding: const EdgeInsets.only(right: 4),
+          padding: const EdgeInsetsDirectional.only(end: 4),
           child: AirlineTile(code: c),
         ),
     ],
@@ -401,7 +401,7 @@ class _Segment extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: 5, right: 10),
+          padding: const EdgeInsetsDirectional.only(top: 5, end: 10),
           child: Container(
             width: 9,
             height: 9,
@@ -443,7 +443,7 @@ class _Segment extends StatelessWidget {
           children: [
             const SizedBox(width: 74),
             Padding(
-              padding: const EdgeInsets.only(left: 3.5, right: 13.5),
+              padding: const EdgeInsetsDirectional.only(start: 3.5, end: 13.5),
               child: Container(width: 2, height: 34, color: line),
             ),
             if (code != null) ...[
@@ -534,7 +534,7 @@ class FareSheetHeader extends StatelessWidget {
         IconButton(
           key: const Key('fareSheetBack'),
           onPressed: onBack,
-          icon: const Icon(LucideIcons.chevronLeft, size: 20),
+          icon: const Icon(LucideIcons.chevronLeftDir, size: 20),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         ),
       Expanded(
@@ -578,7 +578,7 @@ class FareSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SafeArea(
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -587,7 +587,7 @@ class FareSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Flexible(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: child,
             ),
           ),

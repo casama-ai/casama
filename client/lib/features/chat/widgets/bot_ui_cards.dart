@@ -288,7 +288,7 @@ class BotAgendaCard extends StatelessWidget {
               Container(
                 width: 3,
                 height: sub.isEmpty ? 18 : 36,
-                margin: const EdgeInsets.only(right: 10),
+                margin: const EdgeInsetsDirectional.only(end: 10),
                 decoration: BoxDecoration(
                   color: scheme.primary,
                   borderRadius: BorderRadius.circular(2),
@@ -468,7 +468,7 @@ final detailsComponent = casamaCard(
                 icon: LucideIcons.receiptText,
                 trailing: menu,
               )
-            : Align(alignment: Alignment.centerRight, child: menu),
+            : Align(alignment: AlignmentDirectional.centerEnd, child: menu),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -568,7 +568,7 @@ final statsComponent = casamaCard(
                 icon: LucideIcons.chartLine,
                 trailing: menu,
               )
-            : Align(alignment: Alignment.centerRight, child: menu),
+            : Align(alignment: AlignmentDirectional.centerEnd, child: menu),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -892,7 +892,7 @@ class _Chart extends StatelessWidget {
         SizedBox(height: 160, child: chart),
         if (named.length > 1 || spec.unit != null)
           Padding(
-            padding: const EdgeInsets.only(left: 8, top: 6),
+            padding: const EdgeInsetsDirectional.only(start: 8, top: 6),
             child: Wrap(
               spacing: AppSpace.sm,
               runSpacing: 4,

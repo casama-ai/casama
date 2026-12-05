@@ -7299,5 +7299,22 @@
   "limitOfferPerMonth": "{price} / tháng",
   "limitOfferGet": "Nhận gói {plan}",
   "limitOfferTry": "Dùng thử {plan} miễn phí {days} ngày",
-  "limitOfferSeeAll": "Xem tất cả gói"
+  "limitOfferSeeAll": "Xem tất cả gói",
+  "appBrowserOtherBotUsing": "{bot} đang dùng trình duyệt này",
+  "appBrowserOtherBotNeedsYou": "{bot} cần bạn trong trình duyệt này",
+  "appBrowserOtherBotWantsSite": "Muốn mở {site}",
+  "appBrowserLastUsedBy": "Lần cuối được dùng bởi {bot}",
+  "appBrowserLastUsedByOn": "Lần cuối được {bot} dùng trên {site}",
+  "appBrowserOpenBotChat": "Mở {bot}",
+  "appBrowserShowPage": "Hiện trang",
+  "screenHeldYouInControl": "Bạn đang điều khiển",
+  "screenHeldHandsBackIn": "{minutes, plural, other{Tự trả lại sau {minutes} phút}}",
+  "screenHeldHandsBackSoon": "Tự trả lại trong chưa đầy một phút",
+  "computerInUseOtherChat": "{name} đang dùng máy tính này cho một cuộc trò chuyện khác",
+  "computerErrorSnapshotMissing": "Máy tính không khôi phục được bản chụp gần nhất. Thử lại sẽ khởi động mới.",
+  "computerErrorFileMissing": "Không tìm thấy một tệp mà máy tính này cần. Thử lại sẽ khởi động mới.",
+  "updatesManagedByMicrosoftStore": "Bản cập nhật được quản lý bởi Microsoft Store.",
+  "linuxCloseConfirmTitle": "Đóng Casama?",
+  "linuxCloseConfirmBody": "Máy tính này không có khay hệ thống, nên đóng cửa sổ này sẽ thoát Casama. Các bot đang chạy trên máy chủ vẫn sẽ tiếp tục làm việc, nhưng bạn sẽ không thấy cập nhật trực tiếp hay yêu cầu xác nhận cho đến khi mở lại Casama.",
+  "linuxCloseConfirmCancel": "Giữ mở"
 }

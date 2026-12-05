@@ -459,12 +459,12 @@ class _StepsState extends State<_Steps> {
     final back = page == 0
         ? null
         : Padding(
-            padding: const EdgeInsets.only(right: AppSpace.xs),
+            padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
             child: IconButton.filledTonal(
               key: const Key('formBack'),
               tooltip: context.l10n.formBack,
               onPressed: () => go(page - 1),
-              icon: const Icon(LucideIcons.arrowLeft, size: 18),
+              icon: const Icon(LucideIcons.arrowLeftDir, size: 18),
             ),
           );
     return Column(

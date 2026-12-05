@@ -139,7 +139,7 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 IconButton(
                   key: const Key('adminUserDetailBack'),
                   tooltip: l10n.back,
-                  icon: const Icon(LucideIcons.arrowLeft, size: 18),
+                  icon: const Icon(LucideIcons.arrowLeftDir, size: 18),
                   onPressed: widget.onClose,
                 ),
               const SizedBox(width: AppSpace.xs),
@@ -206,8 +206,8 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 children: [
                   AdminAvatar(email, size: 44, tone: d.online?.active == true ? AdminTone.positive : null),
                   if (d.online?.active == true)
-                    Positioned(
-                      right: -2,
+                    PositionedDirectional(
+                      end: -2,
                       bottom: -2,
                       child: Container(
                         width: 12,
@@ -434,7 +434,7 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                             ),
                             IconButton(
                               tooltip: 'Open workspace',
-                              icon: const Icon(LucideIcons.chevronRight, size: 18),
+                              icon: const Icon(LucideIcons.chevronRightDir, size: 18),
                               onPressed: () => AdminNav.openWorkspace(context, ws.id, source: 'user_detail'),
                             ),
                           ],

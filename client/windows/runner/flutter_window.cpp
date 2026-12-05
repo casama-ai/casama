@@ -1,5 +1,10 @@
 #include "flutter_window.h"
 
+#include <commctrl.h>
+#include <oleacc.h>
+#include <uiautomation.h>
+#include <wrl/client.h>
+
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -9,6 +14,8 @@
 #endif
 
 namespace {
+
+constexpr UINT_PTR kUiaBridgeSubclassId = 1;
 
 // Turns Flutter's accessibility tree on for the life of the app, so UI Automation clients that
 // aren't screen readers (Inspect, test tools, voice control) see the app's buttons and text
@@ -23,6 +30,76 @@ namespace {
 void EnableAccessibilityTree(HWND view) {
   if (view != nullptr) {
     ::SendMessage(view, WM_GETOBJECT, 0, static_cast<LPARAM>(OBJID_CLIENT));
+  }
+}
+
+// Bridges native UI Automation requests (WM_GETOBJECT with UiaRootObjectId) on the FLUTTERVIEW
+// child window to the engine's existing AXFragmentRootPlatformNodeWin provider.
+//
+// Stock Flutter Windows engine builds compile out the UiaRootObjectId branch in
+// FlutterWindow::OnGetObject behind #ifdef FLUTTER_ENGINE_USE_UIA and return 0, even though
+// AXFragmentRootPlatformNodeWin and AXPlatformNodeWin already implement IRawElementProviderSimple
+// and IRawElementProviderFragmentRoot. Managed .NET System.Windows.Automation clients (e.g.
+// PowerShell scripts) query UiaRootObjectId and do not traverse the MSAA fallback, so they saw
+// only a bare FLUTTERVIEW pane with 0 buttons and no names.
+LRESULT CALLBACK UiaBridgeSubclassProc(HWND hwnd,
+                                       UINT message,
+                                       WPARAM wparam,
+                                       LPARAM lparam,
+                                       UINT_PTR subclass_id,
+                                       DWORD_PTR /*ref_data*/) {
+  if (message == WM_NCDESTROY) {
+    ::RemoveWindowSubclass(hwnd, UiaBridgeSubclassProc, subclass_id);
+    return ::DefSubclassProc(hwnd, message, wparam, lparam);
+  }
+
+  if (message == WM_GETOBJECT) {
+    // Only the lower 32 bits of lparam are valid when checking the object id
+    // (matches FlutterWindow::OnGetObject in the Windows embedder).
+    const DWORD obj_id = static_cast<DWORD>(static_cast<DWORD_PTR>(lparam));
+    if (obj_id == static_cast<DWORD>(UiaRootObjectId)) {
+      // Let Flutter handle it first: if a future engine enables FLUTTER_ENGINE_USE_UIA natively,
+      // it returns a non-zero provider handle and we pass it straight through.
+      const LRESULT native_result =
+          ::DefSubclassProc(hwnd, message, wparam, lparam);
+      if (native_result != 0) {
+        return native_result;
+      }
+
+      // Ask the engine's own WndProc for OBJID_CLIENT to obtain the AXFragmentRootPlatformNodeWin
+      // COM object via LresultFromObject, unpack IRawElementProviderSimple, and hand it to UIA.
+      const LRESULT msaa_result = ::DefSubclassProc(
+          hwnd, WM_GETOBJECT, 0, static_cast<LPARAM>(OBJID_CLIENT));
+      if (msaa_result > 0) {
+        // The engine marshals the root with LresultFromObject(IID_IAccessible, ...), so unmarshal
+        // that same interface, then QueryInterface for the UIA provider the node also implements.
+        Microsoft::WRL::ComPtr<IAccessible> accessible;
+        Microsoft::WRL::ComPtr<IRawElementProviderSimple> root;
+        const HRESULT hr = ::ObjectFromLresult(
+            msaa_result, IID_IAccessible, 0,
+            reinterpret_cast<void**>(accessible.GetAddressOf()));
+        if (SUCCEEDED(hr) && accessible &&
+            SUCCEEDED(accessible.As(&root)) && root) {
+          return ::UiaReturnRawElementProvider(hwnd, wparam, lparam,
+                                               root.Get());
+        }
+      }
+      return 0;
+    }
+  }
+
+  return ::DefSubclassProc(hwnd, message, wparam, lparam);
+}
+
+void InstallUiaBridge(HWND view) {
+  if (view != nullptr) {
+    ::SetWindowSubclass(view, UiaBridgeSubclassProc, kUiaBridgeSubclassId, 0);
+  }
+}
+
+void RemoveUiaBridge(HWND view) {
+  if (view != nullptr) {
+    ::RemoveWindowSubclass(view, UiaBridgeSubclassProc, kUiaBridgeSubclassId);
   }
 }
 
@@ -50,6 +127,7 @@ bool FlutterWindow::OnCreate() {
   }
   RegisterPlugins(flutter_controller_->engine());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
+  InstallUiaBridge(flutter_controller_->view()->GetNativeWindow());
   EnableAccessibilityTree(flutter_controller_->view()->GetNativeWindow());
 #ifdef CASAMA_APP_BROWSER
   // The in-app browser (docs/WINDOWS-BROWSER-PLAN.md): a WebView2 child window over the view.
@@ -74,6 +152,9 @@ void FlutterWindow::OnDestroy() {
   CasamaAppBrowserDetach();
 #endif
   if (flutter_controller_) {
+    if (flutter_controller_->view()) {
+      RemoveUiaBridge(flutter_controller_->view()->GetNativeWindow());
+    }
     flutter_controller_ = nullptr;
   }
 

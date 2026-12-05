@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:lottie/lottie.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import 'ambient_motion.dart';
@@ -254,6 +255,21 @@ class _MascotLoop extends StatefulWidget {
   State<_MascotLoop> createState() => _MascotLoopState();
 }
 
+/// Frame rate for a mascot Lottie loop. Desktop platforms cap to 24–30 fps instead of display
+/// refresh (up to 120 fps), because the 20-layer vector compositions drove Windows CPU to
+/// 83–101% when opening a Bot profile (build 134 Check 6).
+FrameRate mascotFrameRate({required bool fullRate}) {
+  if (!kIsWeb) {
+    if (defaultTargetPlatform == TargetPlatform.windows || defaultTargetPlatform == TargetPlatform.linux) {
+      return const FrameRate(24);
+    }
+    if (defaultTargetPlatform == TargetPlatform.macOS) {
+      return const FrameRate(30);
+    }
+  }
+  return fullRate ? FrameRate.max : FrameRate.composition;
+}
+
 class _MascotLoopState extends State<_MascotLoop> with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(vsync: this)..addStatusListener(_status);
   var _played = 0;
@@ -290,7 +306,7 @@ class _MascotLoopState extends State<_MascotLoop> with SingleTickerProviderState
       onLoaded: _loaded,
       width: widget.drawn,
       height: widget.drawn,
-      frameRate: widget.fullRate ? FrameRate.max : FrameRate.composition,
+      frameRate: mascotFrameRate(fullRate: widget.fullRate),
       filterQuality: FilterQuality.medium,
       frameBuilder: (context, child, composition) => composition == null ? widget.still : child,
       errorBuilder: (context, error, stack) => widget.still,
@@ -314,10 +330,12 @@ class MascotPicker extends StatelessWidget {
     this.picturePreview,
     this.pictureSelected,
     this.name = '',
+    this.animateSelected = true,
   });
 
   final String? value;
   final ValueChanged<String?> onChanged;
+  final bool animateSelected;
 
   /// Opens the picture choices (take, choose, draw, re-crop, remove). Unset: no Picture tile.
   final VoidCallback? onPicture;
@@ -403,7 +421,7 @@ class MascotPicker extends StatelessWidget {
             label: m.label,
             selected: m == selected,
             onTap: () => onChanged(m.avatarValue),
-            child: MascotImage(m, size: 44, animate: m == selected),
+            child: MascotImage(m, size: 44, animate: animateSelected && m == selected),
           ),
     ];
     if (!scrollable) {

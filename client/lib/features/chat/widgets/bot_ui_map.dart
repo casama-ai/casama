@@ -153,9 +153,9 @@ class BotMapCard extends StatelessWidget {
                 onMarkerTap: onMarkerTap,
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: AppSpace.xs,
-              right: AppSpace.xs,
+              end: AppSpace.xs,
               child: IconButton.filledTonal(
                 key: const Key('mapExpand'),
                 tooltip: l10n.mapFullScreen,

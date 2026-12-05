@@ -91,7 +91,7 @@ class _RunCard extends StatelessWidget {
     };
     return AppCard(
       onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.sm, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 12, AppSpace.sm, 12),
       child: Row(
         children: [
           Container(
@@ -132,7 +132,7 @@ class _RunCard extends StatelessWidget {
             formatUsd(run.costUsd, context.l10n.localeName),
             style: context.textTheme.labelLarge?.copyWith(fontFeatures: AppText.tabular, color: scheme.onSurfaceVariant),
           ),
-          Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant),
+          Icon(LucideIcons.chevronRightDir, color: scheme.onSurfaceVariant),
         ],
       ),
     );
@@ -148,7 +148,7 @@ class _RunCardSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = context.textTheme;
     return SkeletonCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 12, AppSpace.sm, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 12, AppSpace.sm, 12),
       child: Row(
         children: [
           const SkeletonBone(width: 40, height: 40, radius: AppRadius.icon + 2),

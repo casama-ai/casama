@@ -111,6 +111,40 @@ export function signInIntentCovers(name: string): boolean {
   return n.length > 0 && n.length <= 60 && SIGN_IN_WORDS.test(n) && !BEYOND_SIGN_IN.test(n);
 }
 
+/**
+ * Plainly a read-only search submission button (e.g. "Submit search keywords" on retail sites)
+ * and nothing else: anchored to a closed search vocabulary so checkout, order, payment, feedback,
+ * support-query ("Submit query"), send, delete, share, or generic "Submit" buttons still ask or
+ * hand off.
+ */
+const SEARCH_SUBMIT_NAME =
+  /^(?:submit\s+(?:(?:a|the|your|site|product|store|catalog(?:ue)?|keyword|web)\s+)?search(?:\s+(?:keywords?|quer(?:y|ies)|terms?|box|bar|input|text))?|search\s+submit)$/i;
+
+/** Whether a button's accessible name is plainly a search submission and nothing more. */
+export function isSearchSubmitName(name: string): boolean {
+  const n = name.trim().replace(/\s+/g, " ");
+  return n.length > 0 && n.length <= 60 && SEARCH_SUBMIT_NAME.test(n);
+}
+
+/** Plainly a search input label (e.g. "Search", "Search products") and nothing else. */
+const SEARCH_FIELD_NAME =
+  /^(?:(?:site|product|store|catalog(?:ue)?|keyword|web)\s+)?search(?:\s+(?:for(?:\s+(?:products?|items?|anything))?|products?|items?|catalog(?:ue)?|store|site|keywords?|terms?|box|bar|input|here))?$/i;
+
+/** Whether an editable field's accessible name is plainly a search box and nothing more. */
+export function isSearchFieldName(name: string): boolean {
+  const n = name.trim().replace(/\s+/g, " ");
+  return n.length > 0 && n.length <= 60 && SEARCH_FIELD_NAME.test(n);
+}
+
+function isSearchField(field: { inputType?: string; role?: string; name?: string }): boolean {
+  if ((field.inputType ?? "").toLowerCase() === "search") return true;
+  const role = (field.role ?? "").toLowerCase();
+  if (role === "searchbox") return true;
+  if ((!role || role === "textbox" || role === "combobox") && isSearchFieldName(field.name ?? ""))
+    return true;
+  return false;
+}
+
 export interface ClickTarget {
   role: string;
   name: string;
@@ -142,6 +176,7 @@ export function clickVerdict(t: ClickTarget): Verdict {
   for (const [re, what, category] of ASK) {
     if (!re.test(name)) continue;
     if (t.signInShared && re === SIGN_IN_ASK) continue;
+    if (category === "sends" && !t.passwordForm && isSearchSubmitName(name)) continue;
     return { kind: "ask", reason: `"${short(name)}" ${what}`, category };
   }
   // A form's submit button with no telling name still sends the form.
@@ -201,21 +236,28 @@ export function keyVerdict(
     editable?: boolean;
     inputType?: string;
     role?: string;
+    name?: string;
     signInShared?: boolean;
   },
 ): Verdict {
   const last = key.split("+").pop() ?? key;
   if (!/^(Enter|NumpadEnter)$/i.test(last) || !field) return OK;
-  if (field.inForm)
-    return clickVerdict({
+  if (field.inForm) {
+    const v = clickVerdict({
       role: "button",
       name: field.submitName ?? "",
       submits: true,
       passwordForm: field.passwordForm,
       signInShared: field.signInShared,
     });
+    // Pressing Enter in a search field inside a non-password form with an unnamed (icon-only)
+    // submit button is a read-only search, never a form submission that sends/buys/signs in.
+    if (v.kind === "ask" && v.category === "form" && !field.passwordForm && isSearchField(field))
+      return OK;
+    return v;
+  }
   if (!field.editable) return OK;
-  if (field.inputType === "search" || /^(searchbox|combobox)$/.test(field.role ?? "")) return OK;
+  if (isSearchField(field) || (field.role ?? "").toLowerCase() === "combobox") return OK;
   return { kind: "ask", reason: "Pressing Enter here may send what's typed", category: "enter" };
 }
 

@@ -495,7 +495,7 @@ class WidgetPreview extends StatelessWidget {
               child: Container(
                 height: 18,
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(20)),
                 child: Text(l10n.widgetAsk, style: small),
               ),

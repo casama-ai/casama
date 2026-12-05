@@ -593,7 +593,7 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
             const SizedBox(height: AppSpace.sm),
             if (!_showCodeField && _appliedCode == null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   key: const Key('planChangeHaveCode'),
                   onPressed: _confirming

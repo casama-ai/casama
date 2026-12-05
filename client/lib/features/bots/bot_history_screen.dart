@@ -152,7 +152,7 @@ class _RevisionCard extends StatelessWidget {
         ? l10n.changedByPerson
         : l10n.changedBySystem;
     return AppCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.sm, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.sm, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpace.sm,
@@ -296,7 +296,7 @@ class _RevisionsSkeleton extends StatelessWidget {
         children: [
           for (final (title, detail) in const [(0.4, 0.7), (0.56, 0.52), (0.32, 0.8), (0.48, 0.6)])
             SkeletonCard(
-              padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.sm, 14),
+              padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.sm, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpace.sm,

@@ -22,7 +22,7 @@ class Glass extends StatelessWidget {
 
   /// How opaque the tint is; defaults suit text on top.
   final double? opacity;
-  final Border? border;
+  final BoxBorder? border;
   final Color? tint;
 
   @override
@@ -46,12 +46,28 @@ class Glass extends StatelessWidget {
   }
 }
 
-/// Whether [Glass] blurs live. Not on Windows: there Impeller draws through OpenGL ES (ANGLE), and
-/// each blur copies and re-blurs the whole window on every frame. Profiled 2026-11-26 while
-/// resizing the window: the sidebar, computer panel and composer blurs took about 35 ms of a
-/// 42 ms raster frame, and a resize step took 95 ms. The frosted tint alone looks nearly the same
-/// over the wallpaper, whose photo is already blurred.
-bool get liveBlur => kIsWeb || defaultTargetPlatform != TargetPlatform.windows;
+/// A [BorderDirectional] as the [Border] it draws in [direction]. Callers say start/end so the
+/// edge follows the reading direction, but a [BorderDirectional] with one side set can't be painted
+/// with rounded corners (Flutter asserts its colors are uniform), while the same [Border] can.
+BoxBorder? _physical(BoxBorder? border, TextDirection direction) => switch (border) {
+  final BorderDirectional b => Border(
+    top: b.top,
+    bottom: b.bottom,
+    left: direction == TextDirection.rtl ? b.end : b.start,
+    right: direction == TextDirection.rtl ? b.start : b.end,
+  ),
+  _ => border,
+};
+
+/// Whether [Glass] blurs live. Not on Windows or Linux: on Windows Impeller draws through OpenGL
+/// ES (ANGLE), and on Linux software/Mesa OpenGL (e.g. llvmpipe) each blur copies and re-blurs
+/// the whole window on every frame (Windows build 117: 35 ms of a 42 ms frame; Linux build 138
+/// Check 5: 48–76% idle repaint floor and 300–330% on Library/Settings while bots work). The
+/// frosted tint alone looks nearly the same over the wallpaper, whose photo is already blurred.
+bool get liveBlur =>
+    kIsWeb ||
+    (defaultTargetPlatform != TargetPlatform.windows &&
+        defaultTargetPlatform != TargetPlatform.linux);
 
 /// The frosted surface without a live blur: a translucent surface tint, lighter at the top, with
 /// an optional border. Over the wallpaper (whose photo is already blurred once and cached) it reads
@@ -63,7 +79,7 @@ BoxDecoration frostedDecoration(
   BorderRadius? borderRadius,
   double? opacity,
   Color? tint,
-  Border? border,
+  BoxBorder? border,
 }) {
   final scheme = context.colorScheme;
   final dark = context.isDark;
@@ -71,7 +87,7 @@ BoxDecoration frostedDecoration(
   final a = opacity ?? frostedOpacity(context);
   return BoxDecoration(
     borderRadius: borderRadius,
-    border: border,
+    border: _physical(border, Directionality.maybeOf(context) ?? TextDirection.ltr),
     gradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,

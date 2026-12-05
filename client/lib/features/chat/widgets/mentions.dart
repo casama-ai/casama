@@ -395,7 +395,7 @@ class MentionChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Padding(
-        padding: EdgeInsets.fromLTRB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           isRemovedApp ? 5 : 2,
           1,
           fontSize * 0.45,

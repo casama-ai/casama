@@ -429,7 +429,7 @@ class _CurrentLook extends StatelessWidget {
         children: [
           const AppearancePreview(height: 184),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpace.xs,
               AppSpace.sm,
               0,
@@ -577,9 +577,9 @@ class ThemeCard extends StatelessWidget {
                       ),
                     ),
                     if (selected)
-                      Positioned(
+                      PositionedDirectional(
                         top: 7,
-                        right: 7,
+                        end: 7,
                         child: Container(
                           width: 24,
                           height: 24,
@@ -598,7 +598,7 @@ class ThemeCard extends StatelessWidget {
                   ],
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(5, 8, menu.isEmpty ? 5 : 0, 0),
+                  padding: EdgeInsetsDirectional.fromSTEB(5, 8, menu.isEmpty ? 5 : 0, 0),
                   child: Row(
                     children: [
                       Expanded(
@@ -698,7 +698,7 @@ class _CardSkeleton extends StatelessWidget {
               child: SkeletonBone(radius: AppRadius.tile - 2),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(5, 8, 0, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(5, 8, 0, 0),
               child: Row(
                 children: [
                   Expanded(

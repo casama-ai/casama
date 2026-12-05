@@ -11,6 +11,7 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart' show XFile;
 
+import '../../core/background_tickers.dart' show desktopWindowShown;
 import '../../core/fold/fold.dart';
 import '../../core/live.dart';
 import '../../core/providers.dart';
@@ -218,11 +219,13 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   var _reconnecting = false;
   var _gaveUp = false;
   Timer? _redialTimer;
+  Timer? _connectFallbackTimer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    desktopWindowShown.addListener(_onDesktopWindowChanged);
     // Instant handoff from floating ScreenCard: show the last preview frame until live video renders.
     _shot = LivePreviewCache.get(widget.computerId);
     _presence = PresenceBeat(() => _conn?.presence());
@@ -233,6 +236,10 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   }
 
   void _startLive() {
+    if (_shot == null) {
+      unawaited(_fetchInitialFrame());
+    }
+    _armConnectFallback();
     _connect();
     _refreshLease().then((_) {
       if (widget.autoTake && mounted && !_disposed && _lease?.you != true && _lease?.holderType != LeaseHolderTypeEnum.user) {
@@ -241,6 +248,32 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     });
     _leaseTimer?.cancel();
     _leaseTimer = Timer.periodic(const Duration(seconds: 5), (_) => _tickLease());
+  }
+
+  /// Fetches one screenshot immediately so the canvas never sits blank on "Connecting…" while
+  /// WebRTC negotiates (Linux build 138 U6).
+  Future<void> _fetchInitialFrame() async {
+    if (_disposed || !mounted || widget.asleep) return;
+    try {
+      final png = await ref.read(backendProvider).screenshot(widget.computerId);
+      if (!_disposed && mounted && png != null && png.isNotEmpty) {
+        LivePreviewCache.put(widget.computerId, png);
+        if (_shot == null) setState(() => _shot = png);
+      }
+    } catch (_) {}
+  }
+
+  /// If WebRTC stays in connecting for > 12 s without going live, start screenshot fallback so
+  /// the user sees live-updating frames instead of getting stuck on "Connecting…" (Linux U6).
+  void _armConnectFallback() {
+    _connectFallbackTimer?.cancel();
+    _connectFallbackTimer = Timer(const Duration(seconds: 12), () {
+      if (_disposed || !mounted || widget.asleep || _powerPaused) return;
+      final state = _conn?.state.value;
+      if (state != LiveState.live && state != LiveState.closed) {
+        _startFallback();
+      }
+    });
   }
 
   @override
@@ -281,6 +314,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _disposed = true;
     _frames.dispose();
     WidgetsBinding.instance.removeObserver(this);
+    desktopWindowShown.removeListener(_onDesktopWindowChanged);
     _leaseTimer?.cancel();
     _shotTimer?.cancel();
     _pingTimer?.cancel();
@@ -289,6 +323,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _padPointer.dispose();
     _privacyTimer?.cancel();
     _redialTimer?.cancel();
+    _connectFallbackTimer?.cancel();
     _touchDownTimer?.cancel();
     _presence.dispose();
     _idle.dispose();
@@ -313,6 +348,16 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     _typingFocus.dispose();
     _recorder?.dispose();
     super.dispose();
+  }
+
+  void _onDesktopWindowChanged() {
+    if (_disposed || !mounted) return;
+    if (!desktopWindowShown.value) {
+      LiveConnectionPool.evict(widget.computerId);
+      _closeStream();
+    } else if (!widget.asleep && _conn == null && !_powerPaused) {
+      unawaited(_reconnectIfAwake());
+    }
   }
 
   @override
@@ -375,6 +420,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
   /// Closes the stream and stops everything that would keep the computer awake for it.
   void _closeStream() {
     _redialTimer?.cancel();
+    _connectFallbackTimer?.cancel();
     _reconnecting = false;
     unawaited(_conn?.close());
     _conn = null;
@@ -561,6 +607,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     if (conn?.state.value == LiveState.live) {
       // Back: the video replaces the screenshots, and control comes back with the lease.
       _redialTimer?.cancel();
+      _connectFallbackTimer?.cancel();
       _redials = 0;
       _reconnecting = false;
       _gaveUp = false;
@@ -606,6 +653,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
       try {
         final png = await ref.read(backendProvider).screenshot(widget.computerId);
         if (mounted && png != null) {
+          if (png.isNotEmpty) LivePreviewCache.put(widget.computerId, png);
           setState(() => _shot = png.isEmpty ? null : png);
           ok = true;
         }
@@ -1298,11 +1346,11 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.xs, AppSpace.xs),
+                  padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.sm, AppSpace.xs, AppSpace.xs, AppSpace.xs),
                   child: Row(
                     children: [
                       HeaderIconButton(
-                        icon: LucideIcons.arrowLeft,
+                        icon: LucideIcons.arrowLeftDir,
                         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
@@ -1340,6 +1388,8 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     final screen = conn?.screenSize.value ?? const Size(1280, 800);
     final rail = (media.size.width - media.size.height * screen.width / screen.height) / 2;
     if (immersive && rail >= 72) {
+      // The rails follow the reading direction; their SafeArea sides are physical, so they swap too.
+      final rtl = Directionality.of(context) == TextDirection.rtl;
       return Scaffold(
         backgroundColor: Colors.black,
         // The phone keyboard covers the screen rather than pushing it up (see _keyboardBar).
@@ -1348,18 +1398,19 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
           fit: StackFit.expand,
           children: [
             canvas,
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 0,
               bottom: 0,
               width: rail,
               child: SafeArea(
-                right: false,
+                left: !rtl,
+                right: rtl,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
                   child: Column(
                     children: [
-                      _GlassButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: LucideIcons.arrowLeft, onPressed: () => Navigator.of(context).maybePop()),
+                      _GlassButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: LucideIcons.arrowLeftDir, onPressed: () => Navigator.of(context).maybePop()),
                       const SizedBox(height: AppSpace.xs),
                       more,
                       const Spacer(),
@@ -1369,13 +1420,14 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                 ),
               ),
             ),
-            Positioned(
-              right: 0,
+            PositionedDirectional(
+              end: 0,
               top: 0,
               bottom: 0,
               width: rail,
               child: SafeArea(
-                left: false,
+                left: rtl,
+                right: !rtl,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
                   child: _RailColumn(children: _railChildren(context)),
@@ -1427,7 +1479,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                   children: [
                     Row(
                       children: [
-                        _GlassButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: LucideIcons.arrowLeft, onPressed: () => Navigator.of(context).maybePop()),
+                        _GlassButton(tooltip: MaterialLocalizations.of(context).backButtonTooltip, icon: LucideIcons.arrowLeftDir, onPressed: () => Navigator.of(context).maybePop()),
                         const SizedBox(width: AppSpace.xs),
                         status,
                         const Spacer(),
@@ -1465,7 +1517,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
       children: [
         if (widget.embedded)
           Padding(
-            padding: EdgeInsets.fromLTRB(gutter, AppSpace.xs, AppSpace.xxs, AppSpace.xs),
+            padding: EdgeInsetsDirectional.fromSTEB(gutter, AppSpace.xs, AppSpace.xxs, AppSpace.xs),
             child: Row(
               children: [
                 Expanded(
@@ -1733,7 +1785,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               visualDensity: VisualDensity.compact,
             ),
-      icon: const Icon(LucideIcons.undo2, size: 17),
+      icon: const Icon(LucideIcons.undo2Dir, size: 17),
       label: Text(l10n.handBack, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
     return [
@@ -1805,7 +1857,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
         onPressed: _busy ? null : _toggleShell,
       ),
       const Spacer(),
-      _RailAction(key: const Key('handBack'), icon: LucideIcons.undo2, label: l10n.handBack, onPressed: _handBack),
+      _RailAction(key: const Key('handBack'), icon: LucideIcons.undo2Dir, label: l10n.handBack, onPressed: _handBack),
     ];
   }
 
@@ -1824,7 +1876,42 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
     final hasLiveVideo = state == LiveState.live && renderer != null && (renderer.videoWidth > 0 || conn?.screenSize.value != null);
     final preview = _shot == null
         ? Center(child: Text(state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive, style: TextStyle(color: mutedText)))
-        : Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain);
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              Image(image: _frames.track(MemoryImage(_shot!)), gaplessPlayback: true, fit: BoxFit.contain),
+              if (state == LiveState.connecting || state == LiveState.reconnecting)
+                Positioned(
+                  top: AppSpace.sm,
+                  right: AppSpace.sm,
+                  child: IgnorePointer(
+                    child: Container(
+                      key: const Key('liveViewConnectingPill'),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.65),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(
+                            width: 10,
+                            height: 10,
+                            child: CircularProgressIndicator(strokeWidth: 1.5, color: Colors.white70),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            state == LiveState.reconnecting ? l10n.liveReconnecting : l10n.connectingLive,
+                            style: context.textTheme.labelSmall?.copyWith(color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
     final video = state == LiveState.fallback || state == LiveState.reconnecting || renderer == null
         ? preview
         : Stack(
@@ -1971,7 +2058,7 @@ class _LiveViewScreenState extends ConsumerState<LiveViewScreen> with WidgetsBin
                           ? Container(
                               key: const Key('livePrivacy'),
                               constraints: const BoxConstraints(maxWidth: 440),
-                              padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
+                              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 14, 8),
                               decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.72), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.white24)),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -2378,7 +2465,7 @@ class _TakeoverBanner extends StatelessWidget {
     final waiting = context.appColors.waiting;
     return Container(
       key: const Key('takeoverBanner'),
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
       decoration: BoxDecoration(
         color: Color.alphaBlend(waiting.withValues(alpha: context.isDark ? 0.18 : 0.1), context.colorScheme.surface),
         borderRadius: BorderRadius.circular(AppRadius.row),
@@ -2485,7 +2572,7 @@ class _HandBackDialogState extends State<_HandBackDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return FormSheet(
-      icon: LucideIcons.undo2,
+      icon: LucideIcons.undo2Dir,
       title: l10n.handBack,
       subtitle: l10n.handBackHelp,
       submitLabel: l10n.handBack,
@@ -2523,7 +2610,7 @@ class _RecordingBanner extends StatelessWidget {
     return Container(
       key: const Key('teachRecording'),
       margin: const EdgeInsets.fromLTRB(AppSpace.gutter, 0, AppSpace.gutter, AppSpace.sm),
-      padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 6, 8),
       decoration: BoxDecoration(color: red.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppRadius.row), border: Border.all(color: red)),
       child: Row(
         children: [

@@ -1,6 +1,7 @@
 // Guards for the performance work: cached Markdown blocks render exactly what a whole parse would,
 // themes are reused instead of rebuilt, thumbnails decode small, settled entrances add no layer,
 // and a streamed word rebuilds only its own chat row.
+import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,9 @@ import 'package:casama/theme/app_theme.dart';
 import 'package:casama/theme/appearance.dart';
 import 'package:casama/theme/wallpaper.dart';
 import 'package:casama/ui/cover_image.dart';
+import 'package:casama/core/background_tickers.dart';
+import 'package:casama/ui/glass.dart';
+import 'package:casama/ui/mascot.dart';
 import 'package:casama/ui/motion.dart';
 import 'package:casama/ui/shell_header.dart';
 import 'package:markdown_widget/markdown_widget.dart';
@@ -414,4 +418,55 @@ void main() {
       expect(find.textContaining('History line 20'), findsOneWidget);
     },
   );
+
+  test('Glass liveBlur is off on Windows and Linux', () {
+    for (final p in [TargetPlatform.windows, TargetPlatform.linux]) {
+      debugDefaultTargetPlatformOverride = p;
+      expect(liveBlur, isFalse, reason: 'liveBlur should be disabled on $p');
+    }
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    expect(liveBlur, isTrue);
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  test('mascotFrameRate caps desktop platforms instead of using FrameRate.max', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    expect(mascotFrameRate(fullRate: true).framesPerSecond, 24);
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    expect(mascotFrameRate(fullRate: true).framesPerSecond, 24);
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    expect(mascotFrameRate(fullRate: true).framesPerSecond, 30);
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('LowRatePhase wraps in RepaintBoundary and pauses when desktopWindowShown is false', (tester) async {
+    desktopWindowShown.value = true;
+    addTearDown(() => desktopWindowShown.value = true);
+    var ticks = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LowRatePhase(
+          period: const Duration(seconds: 1),
+          fps: 10,
+          builder: (_, t, _) {
+            ticks++;
+            return Text('$t');
+          },
+        ),
+      ),
+    );
+    expect(
+      find.descendant(of: find.byType(LowRatePhase), matching: find.byType(RepaintBoundary)),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(milliseconds: 250));
+    final beforeHide = ticks;
+    expect(beforeHide, greaterThan(1));
+
+    desktopWindowShown.value = false;
+    await tester.pump();
+    final afterHide = ticks;
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(ticks, afterHide);
+  });
 }

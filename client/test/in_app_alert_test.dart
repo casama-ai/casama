@@ -107,6 +107,40 @@ void main() {
     expect(find.text('chat b1 c1'), findsOneWidget);
   });
 
+  // Build 134 (Mac U1, Windows U2, Linux U9): the banner covered the chat header and its buttons,
+  // and didn't say whose it was. On a desktop it sits bottom right and names the bot.
+  testWidgets('on a desktop the banner sits bottom right, clear of the header, and names its bot', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1200, 800));
+    final backend = FakeBackend();
+    await tester.pumpWidget(_app(backend));
+    await tester.pumpAndSettle();
+    backend.notificationsController.add(
+      _n('n7', 'approval_request', link: '/approvals/appr1', botId: botId, conversationId: 'c1'),
+    );
+    await tester.pumpAndSettle();
+    final box = tester.getRect(find.byKey(const Key('inAppAlert')));
+    expect(box.bottom, greaterThan(700), reason: 'docked to the bottom');
+    expect(box.top, greaterThan(400), reason: 'nowhere near the chat header');
+    expect(box.right, greaterThan(1100), reason: 'on the right');
+    expect(find.byKey(const Key('inAppAlertChatLabel')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('inAppAlertChatLabel'))).data,
+      'Ada',
+    );
+  });
+
+  testWidgets('on a phone the banner stays at the top, clear of the message box', (tester) async {
+    await setSize(tester, const Size(390, 844));
+    final backend = FakeBackend();
+    await tester.pumpWidget(_app(backend));
+    await tester.pumpAndSettle();
+    backend.notificationsController.add(_n('n6', 'approval_request', link: '/approvals/a6'));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(const Key('inAppAlert'))).top, lessThan(200));
+  });
+
   // The customer's build 117 round (Windows): "needs your approval" popped up after Allow.
   testWidgets('an approval already decided when its notice arrives shows no banner', (tester) async {
     await setSize(tester, const Size(1000, 800));

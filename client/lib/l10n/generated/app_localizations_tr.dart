@@ -32207,4 +32207,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get limitOfferSeeAll => 'Tüm planları gör';
+
+  @override
+  String appBrowserOtherBotUsing(String bot) {
+    return '$bot bu tarayıcıyı kullanıyor';
+  }
+
+  @override
+  String appBrowserOtherBotNeedsYou(String bot) {
+    return '$bot bu tarayıcıda sana ihtiyaç duyuyor';
+  }
+
+  @override
+  String appBrowserOtherBotWantsSite(String site) {
+    return '$site sitesini açmak istiyor';
+  }
+
+  @override
+  String appBrowserLastUsedBy(String bot) {
+    return 'En son $bot kullandı';
+  }
+
+  @override
+  String appBrowserLastUsedByOn(String bot, String site) {
+    return 'En son $bot, $site sitesinde kullandı';
+  }
+
+  @override
+  String appBrowserOpenBotChat(String bot) {
+    return '$bot sohbetini aç';
+  }
+
+  @override
+  String get appBrowserShowPage => 'Sayfayı göster';
+
+  @override
+  String get screenHeldYouInControl => 'Kontrol sende';
+
+  @override
+  String screenHeldHandsBackIn(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes dakika içinde kendiliğinden geri verilir',
+      one: '1 dakika içinde kendiliğinden geri verilir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get screenHeldHandsBackSoon =>
+      'Bir dakikadan kısa sürede kendiliğinden geri verilir';
+
+  @override
+  String computerInUseOtherChat(String name) {
+    return '$name bu bilgisayarı başka bir sohbet için kullanıyor';
+  }
+
+  @override
+  String get computerErrorSnapshotMissing =>
+      'Bilgisayar son anlık görüntüsünü geri yükleyemedi. Tekrar Dene onu sıfırdan başlatır.';
+
+  @override
+  String get computerErrorFileMissing =>
+      'Bu bilgisayarın ihtiyaç duyduğu bir dosya bulunamadı. Tekrar Dene onu sıfırdan başlatır.';
+
+  @override
+  String get updatesManagedByMicrosoftStore =>
+      'Güncellemeler Microsoft Store tarafından yönetilir.';
+
+  @override
+  String get linuxCloseConfirmTitle => 'Casama kapatılsın mı?';
+
+  @override
+  String get linuxCloseConfirmBody =>
+      'Bu masaüstünde sistem tepsisi kullanılamıyor, bu nedenle bu pencereyi kapatmak Casama\'dan çıkacaktır. Sunucunuzda çalışan botlar çalışmaya devam eder, ancak Casama\'yı yeniden açana kadar canlı güncellemeleri veya istekleri göremezsiniz.';
+
+  @override
+  String get linuxCloseConfirmCancel => 'Açık tut';
 }

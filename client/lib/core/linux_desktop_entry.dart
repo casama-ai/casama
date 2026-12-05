@@ -17,6 +17,22 @@ bool linuxStorePackage({Map<String, String>? environment, String? executable}) {
   return snap.isNotEmpty && (executable ?? Platform.resolvedExecutable).startsWith('$snap/');
 }
 
+/// Whether this process is running inside an AppImage bundle.
+bool linuxIsAppImage({Map<String, String>? environment, String? executable}) {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.linux) return false;
+  final env = environment ?? Platform.environment;
+  final appImage = env['APPIMAGE'] ?? '';
+  final appDir = env['APPDIR'] ?? '';
+  if (appImage.isEmpty || appDir.isEmpty) return false;
+  return (executable ?? Platform.resolvedExecutable).startsWith('$appDir/');
+}
+
+/// CPU architecture tag used by Casama's Linux release artifacts (`x64` or `arm64`).
+String linuxReleaseArch({String? dartVersion}) {
+  final v = (dartVersion ?? Platform.version).toLowerCase();
+  return v.contains('arm64') || v.contains('aarch64') ? 'arm64' : 'x64';
+}
+
 /// Linux: the desktop portal (the global shortcut) and casama:// links find the app by a desktop
 /// entry named after its application id. A snap, a flatpak or a system package (AUR, .deb) brings
 /// its own; the tar.gz bundle, the AppImage and development builds don't, so the app writes one

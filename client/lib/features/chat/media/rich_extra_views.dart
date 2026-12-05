@@ -1152,9 +1152,9 @@ class _ServerImageConvertViewState extends ConsumerState<ServerImageConvertView>
             ),
           ),
         ),
-        Positioned(
+        PositionedDirectional(
           bottom: 14,
-          right: 14,
+          end: 14,
           child: FilledButton.tonalIcon(
             onPressed: () => setState(() => _quarterTurns = (_quarterTurns + 1) % 4),
             icon: const Icon(LucideIcons.rotateCw, size: 16),

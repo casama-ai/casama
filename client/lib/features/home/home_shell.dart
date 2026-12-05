@@ -390,6 +390,9 @@ class HomeShell extends ConsumerWidget {
             SingleActivator(key, control: true): () => unawaited(desktopAction(ref.read, action)),
           const SingleActivator(LogicalKeyboardKey.keyN, control: true, shift: true): () =>
               unawaited(desktopAction(ref.read, 'newBot')),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux)
+            const SingleActivator(LogicalKeyboardKey.keyQ, control: true): () =>
+                unawaited(desktopAction(ref.read, 'quit')),
         },
       },
       child: Focus(
@@ -547,7 +550,9 @@ class HomeShell extends ConsumerWidget {
             Expanded(
               child: MediaQuery.removePadding(
                 context: context,
-                removeLeft: true,
+                // The rail's side: the left, or the right in a right-to-left language.
+                removeLeft: Directionality.of(context) == TextDirection.ltr,
+                removeRight: Directionality.of(context) == TextDirection.rtl,
                 child: scope(child, nav: NavKind.rail),
               ),
             ),
@@ -619,7 +624,9 @@ class HomeShell extends ConsumerWidget {
           Expanded(
             child: MediaQuery.removePadding(
               context: context,
-              removeLeft: true,
+              // The sidebar's side: the left, or the right in a right-to-left language.
+              removeLeft: Directionality.of(context) == TextDirection.ltr,
+              removeRight: Directionality.of(context) == TextDirection.rtl,
               // The sidebar lists the chats, so the Chats tab has no page of its own here.
               child: scope(content, nav: NavKind.sidebar, pane: _index == 0 ? PaneRole.detail : PaneRole.single),
             ),
@@ -630,14 +637,15 @@ class HomeShell extends ConsumerWidget {
                   ? Duration.zero
                   : AppMotion.of(context, const Duration(milliseconds: 260)),
               curve: AppMotion.curve,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: panelOpen
                   // Frosted, so the computer reads as its own pane over the chat's wallpaper.
                   ? _ResizablePanel(
                       // Below the status bar: on an iPad on its side the clock and battery sat
                       // on top of the computer's card.
                       child: SafeArea(
-                        left: false,
+                        left: Directionality.of(context) == TextDirection.rtl,
+                        right: Directionality.of(context) == TextDirection.ltr,
                         child: SidePanelTabs(
                           botId: _botId,
                           computer: ComputerScreen(botId: _botId, embedded: true),
@@ -722,8 +730,9 @@ class _SplitShell extends ConsumerWidget {
     final stripRight = strip && fold.strip == StripSide.right ? fold.stripWidth : 0.0;
     // The band to keep empty, while a fold running top to bottom divides the window.
     final gap = fold.foldVertical ? fold.gap : null;
-    // While the fold divides the window, a page that wasn't made for it keeps to the right half
-    // and the chats take the left one.
+    // While the fold divides the window, a page that wasn't made for it keeps to the trailing half
+    // and the chats take the leading one (left and right in left-to-right languages).
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final twoPane = shell._twoPane || (gap != null && !shell._foldAware);
     final hidden = twoPane && !shell._listRoot && gap == null && ref.watch(splitExpandedProvider);
     final onTab = !shell._isDetail;
@@ -731,10 +740,13 @@ class _SplitShell extends ConsumerWidget {
     final tabsHeight = StripTabs.heightFor(tabs.length, action: action);
 
     ({bool fits, double leftEnd, double rightStart, double meet}) geometry(double contentLeft, double contentRight) {
-      final meet = fold.splitX ?? (strip ? width / 2 : contentLeft + _listPaneWidth);
+      final meet = fold.splitX ?? (strip ? width / 2 : (rtl ? contentRight - _listPaneWidth : contentLeft + _listPaneWidth));
       final leftEnd = gap?.left ?? meet;
       final rightStart = gap?.right ?? meet;
-      final fits = twoPane && leftEnd - contentLeft >= 280 && contentRight - rightStart >= 300;
+      // The list takes the reading-start side: the left, or the right in a right-to-left language.
+      final listRoom = rtl ? contentRight - rightStart : leftEnd - contentLeft;
+      final pageRoom = rtl ? leftEnd - contentLeft : contentRight - rightStart;
+      final fits = twoPane && listRoom >= 280 && pageRoom >= 300;
       return (fits: fits, leftEnd: leftEnd, rightStart: rightStart, meet: meet);
     }
 
@@ -743,12 +755,14 @@ class _SplitShell extends ConsumerWidget {
       final showList = g.fits && !hidden;
       // With two panes' worth of room the tabs stay in the strip on every page, as a rail would.
       final slot = strip ? stripSlot(media, fold, tabsHeight) : null;
-      final left = Rect.fromLTRB(contentLeft, 0, g.leftEnd, height);
-      final right = Rect.fromLTRB(showList ? g.rightStart : contentLeft, 0, contentRight, height);
+      final leftSide = Rect.fromLTRB(contentLeft, 0, g.leftEnd, height);
+      final rightSide = Rect.fromLTRB(g.rightStart, 0, contentRight, height);
+      final list = rtl ? rightSide : leftSide;
+      final page = !showList ? Rect.fromLTRB(contentLeft, 0, contentRight, height) : (rtl ? leftSide : rightSide);
       // The floating bar (no strip, no room for a rail) sits under the list, or under the page's
       // leading half while a fold divides it.
       final bar = nav == NavKind.tabBar && (showList || onTab);
-      final barWidth = showList ? left.width : (gap != null ? gap.left - contentLeft : right.width);
+      final barWidth = showList ? list.width : (gap != null ? (rtl ? contentRight - gap.right : gap.left - contentLeft) : page.width);
 
       Widget pane(Rect at, Widget content, {required PaneRole role, Rect? slot, bool underBar = false, Key? key}) {
         var data = paneMedia(media, at);
@@ -780,7 +794,7 @@ class _SplitShell extends ConsumerWidget {
       return Stack(
         children: [
           if (showList)
-            pane(left, _PaneReveal(child: _ListPane(shell: shell)), role: PaneRole.list, underBar: bar, key: const ValueKey('listPane')),
+            pane(list, _PaneReveal(child: _ListPane(shell: shell)), role: PaneRole.list, underBar: bar, key: const ValueKey('listPane')),
           if (showList && gap == null)
             Positioned(
               left: g.meet - contentLeft,
@@ -789,7 +803,7 @@ class _SplitShell extends ConsumerWidget {
               child: VerticalDivider(width: 1, thickness: 1, color: context.appColors.hairline),
             ),
           pane(
-            right,
+            page,
             // A touch here makes a chat the shell opened by itself the person's own (see SplitRest).
             Listener(
               behavior: HitTestBehavior.translucent,
@@ -802,8 +816,8 @@ class _SplitShell extends ConsumerWidget {
             key: const ValueKey('detailPane'),
           ),
           if (bar)
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               width: barWidth,
               bottom: 0,
               child: FloatingTabChrome(
@@ -832,7 +846,7 @@ class _SplitShell extends ConsumerWidget {
             ),
           ),
           // The rail's own width decides where the panes start.
-          Expanded(child: LayoutBuilder(builder: (context, box) => panes(width - box.maxWidth, width))),
+          Expanded(child: LayoutBuilder(builder: (context, box) => rtl ? panes(0, box.maxWidth) : panes(width - box.maxWidth, width))),
         ],
       );
     } else {
@@ -943,8 +957,10 @@ class _ListPaneState extends ConsumerState<_ListPane> {
     }
     // The bot's computer in place of the list, with its chat still beside it.
     if (shell._inChat && ref.watch(splitComputerProvider) && !ref.watch(isTeenModeProvider)) {
+      // The list's side is the reading start: the left, or the right in a right-to-left language.
       return SafeArea(
-        right: false,
+        left: Directionality.of(context) == TextDirection.ltr,
+        right: Directionality.of(context) == TextDirection.rtl,
         child: AppBrowserSidePane(
           botId: shell._botId,
           computer: ComputerScreen(key: ValueKey('computerPane-${shell._botId}'), botId: shell._botId, embedded: true),
@@ -1052,7 +1068,7 @@ class _NavSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Glass(
     opacity: context.isDark ? 0.72 : 0.78,
-    border: Border(right: BorderSide(color: context.appColors.hairline)),
+    border: BorderDirectional(end: BorderSide(color: context.appColors.hairline)),
     child: child,
   );
 }
@@ -1431,15 +1447,17 @@ class _SidebarBody extends ConsumerWidget {
     final routeUri = routerStateOf(context)?.uri;
     final location = routeUri?.path ?? '';
     final scheme = context.colorScheme;
+    // The sidebar is at the reading start: the left, or the right in a right-to-left language.
     return SafeArea(
-      right: false,
+      left: Directionality.of(context) == TextDirection.ltr,
+      right: Directionality.of(context) == TextDirection.rtl,
       child: SizedBox(
         width: width,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 16, 18),
               child: Row(
                 children: [
                   // Still: the sidebar is always on screen, and a looping bot here asked for a
@@ -1453,7 +1471,7 @@ class _SidebarBody extends ConsumerWidget {
             ),
             // Chats first: the bot list fills the sidebar; places and settings sit at the bottom.
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 4, 12, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 4, 12, 6),
               child: Row(
                 children: [
                   Expanded(
@@ -1524,7 +1542,7 @@ class _SidebarBody extends ConsumerWidget {
                     if (folder != null)
                       Padding(
                         key: Key('sidebar-folder-${folder.id}'),
-                        padding: const EdgeInsets.fromLTRB(24, 10, 12, 2),
+                        padding: const EdgeInsetsDirectional.fromSTEB(24, 10, 12, 2),
                         child: Row(
                           children: [
                             Icon(
@@ -1820,7 +1838,7 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 14, 12, 2),
+    padding: const EdgeInsetsDirectional.fromSTEB(24, 14, 12, 2),
     child: Row(
       children: [
         Expanded(
@@ -1992,7 +2010,9 @@ class _ResizablePanelState extends ConsumerState<_ResizablePanel> {
     if (!_dragging) return;
     if ((e.position.dx - _startX).abs() > 3) _moved = true;
     final prev = ref.read(computerPanelWidthProvider);
-    final next = (_startWidth - (e.position.dx - _startX)).clamp(
+    // The panel sits at the trailing edge, so dragging its edge toward the reading start widens it.
+    final toStart = Directionality.of(context) == TextDirection.rtl ? e.position.dx - _startX : _startX - e.position.dx;
+    final next = (_startWidth + toStart).clamp(
       ComputerPanelWidth.min,
       max,
     );
@@ -2022,8 +2042,8 @@ class _ResizablePanelState extends ConsumerState<_ResizablePanel> {
         .clamp(ComputerPanelWidth.min, max);
     final active = _hover || _dragging;
     return Glass(
-      border: Border(
-        left: BorderSide(
+      border: BorderDirectional(
+        start: BorderSide(
           color: active
               ? scheme.primary.withValues(alpha: 0.6)
               : context.appColors.hairline,
@@ -2035,8 +2055,8 @@ class _ResizablePanelState extends ConsumerState<_ResizablePanel> {
         child: Stack(
           children: [
             Positioned.fill(child: widget.child),
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 0,
               bottom: 0,
               width: 14,

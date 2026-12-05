@@ -309,8 +309,8 @@ class _Player extends ConsumerWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
+                begin: AlignmentDirectional.centerStart,
+                end: AlignmentDirectional.centerEnd,
                 colors: [
                   accent.withValues(alpha: context.isDark ? 0.16 : 0.09),
                   accent.withValues(alpha: 0),
@@ -321,7 +321,7 @@ class _Player extends ConsumerWidget {
             child: Stack(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpace.xs, 6, 4, 9),
+                  padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.xs, 6, 4, 9),
                   child: Row(
                     children: [
                       _SpeakingAvatar(
@@ -713,7 +713,12 @@ class _Scrubber extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (context, constraints) {
-        void at(Offset local) => onSeek?.call(local.dx / constraints.maxWidth);
+        // The filled part grows from the start side, so in right-to-left the scrub reads from the right.
+        final rtl = Directionality.of(context) == TextDirection.rtl;
+        void at(Offset local) {
+          final f = local.dx / constraints.maxWidth;
+          onSeek?.call(rtl ? 1 - f : f);
+        }
         return GestureDetector(
           key: const Key('readAloudScrubber'),
           behavior: HitTestBehavior.translucent,

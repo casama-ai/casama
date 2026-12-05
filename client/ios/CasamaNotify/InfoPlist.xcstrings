@@ -5,6 +5,12 @@
       "comment" : "Name of the notification extension on iPhone. Casama is the brand.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إشعارات Casama"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",

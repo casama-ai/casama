@@ -358,7 +358,7 @@ class _FaresState extends ConsumerState<FaresView> {
           ],
         if (options.length > 3)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const Key('faresMore'),
               onPressed: () => setState(() => _all = !_all),
@@ -373,7 +373,7 @@ class _FaresState extends ConsumerState<FaresView> {
           Text(l.cardFaresOutboundOnly, style: context.cardLabel),
           if (p.s('searchUrl') case final u?)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => openCardLink(u),
                 icon: const Icon(LucideIcons.externalLink, size: 14),
@@ -384,7 +384,7 @@ class _FaresState extends ConsumerState<FaresView> {
           Text(l.cardFaresCheck, style: context.cardLabel),
         if (p.map('compare').s('url') case final u? when u.startsWith('https://'))
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const Key('faresCompare'),
               onPressed: () => openCardLink(u),
@@ -404,7 +404,7 @@ class _FaresState extends ConsumerState<FaresView> {
         if (widget.act != null) ...[
           const SizedBox(height: 4),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: _embedded
                 ? FilledButton.tonalIcon(
                     key: const Key('faresOpenInChat'),
@@ -462,7 +462,7 @@ class _DayStrip extends StatelessWidget {
             for (final d in days)
               if (d.s('date') case final date?)
                 Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: Builder(
                     builder: (context) {
                       final on = date == selected;
@@ -599,7 +599,7 @@ class _WatchRowState extends ConsumerState<_WatchRow> {
     final w = watches.where((x) => x['card_id'] == widget.cardId).firstOrNull;
     if (w == null) {
       return Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: OutlinedButton.icon(
           key: const Key('faresWatch'),
           onPressed: _busy ? null : _start,
@@ -846,7 +846,7 @@ class _FareRow extends StatelessWidget {
                   l.cardFaresDetails,
                   style: context.textTheme.labelSmall?.copyWith(color: planeBlue, fontWeight: FontWeight.w600),
                 ),
-                const Icon(LucideIcons.chevronRight, size: 14, color: planeBlue),
+                const Icon(LucideIcons.chevronRightDir, size: 14, color: planeBlue),
               ],
             ),
           ],

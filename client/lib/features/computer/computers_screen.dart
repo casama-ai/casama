@@ -187,7 +187,7 @@ class _ComputerCardSkeleton extends StatelessWidget {
       ],
     );
     return SkeletonCard(
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xxs, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.xxs, 14),
       child: Row(
         children: [
           const SkeletonBone(width: 44, height: 44, radius: AppRadius.icon + 2),
@@ -335,7 +335,7 @@ class _ComputerCard extends ConsumerWidget {
 
     return AppCard(
       key: Key('computer-${c.id}'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.md, 14, AppSpace.xxs, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.xxs, 14),
       child: Row(
         children: [
           Stack(
@@ -349,8 +349,8 @@ class _ComputerCard extends ConsumerWidget {
                 child: Icon(desktop ? LucideIcons.monitor : LucideIcons.squareTerminal, color: stateColor, size: 22),
               ),
               if (ownerBot != null)
-                Positioned(
-                  right: -6,
+                PositionedDirectional(
+                  end: -6,
                   bottom: -6,
                   child: BotAvatar(name: ownerBot.name, avatar: ownerBot.avatarUrl, size: 22, ringColor: scheme.surfaceContainerLow),
                 ),

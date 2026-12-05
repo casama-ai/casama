@@ -156,7 +156,7 @@ class _AdminWorkspaceDetailViewState extends ConsumerState<AdminWorkspaceDetailV
                 IconButton(
                   key: const Key('adminOrgDetailBack'),
                   tooltip: l10n.back,
-                  icon: const Icon(LucideIcons.arrowLeft, size: 18),
+                  icon: const Icon(LucideIcons.arrowLeftDir, size: 18),
                   onPressed: widget.onClose,
                 ),
               const SizedBox(width: AppSpace.xs),

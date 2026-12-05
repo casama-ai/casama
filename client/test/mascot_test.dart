@@ -208,4 +208,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CreateBotSheet), findsNothing);
   });
+
+  testWidgets('MascotPicker with animateSelected: false keeps all picker icons still', (tester) async {
+    await tester.pumpWidget(
+      app(
+        MascotPicker(
+          value: Mascot.giggly.avatarValue,
+          initials: 'C',
+          animateSelected: false,
+          onChanged: (_) {},
+        ),
+      ),
+    );
+    expect(find.byType(LottieBuilder), findsNothing);
+  });
 }

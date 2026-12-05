@@ -558,7 +558,7 @@ class _RunRow extends StatelessWidget {
               ),
             ),
             Icon(
-              LucideIcons.chevronRight,
+              LucideIcons.chevronRightDir,
               size: 16,
               color: scheme.onSurfaceVariant,
             ),

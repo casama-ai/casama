@@ -531,7 +531,7 @@ class _ProjectFilter extends ConsumerWidget {
           leadingIcon: const Icon(LucideIcons.target, size: 18),
           onPressed: () => context.pushOnce('/projects'),
           child: Padding(
-            padding: const EdgeInsets.only(right: AppSpace.md),
+            padding: const EdgeInsetsDirectional.only(end: AppSpace.md),
             child: Text(l10n.manageProjects),
           ),
         ),
@@ -586,7 +586,7 @@ class _PriorityFilter extends StatelessWidget {
             ),
             onPressed: () => pick(p),
             child: Padding(
-              padding: const EdgeInsets.only(right: AppSpace.md),
+              padding: const EdgeInsetsDirectional.only(end: AppSpace.md),
               child: Text(priorityLabel(context, p)),
             ),
           ),
@@ -652,7 +652,7 @@ class _FilterPill extends StatelessWidget {
         minimumSize: const Size(0, 36),
         maximumSize: Size(maxWidth, 36),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: EdgeInsets.only(left: icon == null ? 14 : 12, right: 10),
+        padding: EdgeInsetsDirectional.only(start: icon == null ? 14 : 12, end: 10),
         shape: const StadiumBorder(),
         backgroundColor: active ? scheme.primary.withValues(alpha: 0.14) : fill,
         foregroundColor: active ? scheme.primary : scheme.onSurface,
@@ -1043,7 +1043,7 @@ class _Card extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 3, right: AppSpace.xs),
+                    padding: const EdgeInsetsDirectional.only(top: 3, end: AppSpace.xs),
                     child: Icon(
                       done ? LucideIcons.circleCheck : LucideIcons.circleDot,
                       size: 16,
@@ -1066,7 +1066,7 @@ class _Card extends ConsumerWidget {
               ),
               if (task.detailsMd.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(left: 24, top: 2),
+                  padding: const EdgeInsetsDirectional.only(start: 24, top: 2),
                   child: Text(
                     task.detailsMd,
                     maxLines: 2,
@@ -1078,7 +1078,7 @@ class _Card extends ConsumerWidget {
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.only(left: 24, top: AppSpace.xs),
+                padding: const EdgeInsetsDirectional.only(start: 24, top: AppSpace.xs),
                 child: Row(
                   children: [
                     Expanded(
@@ -1114,7 +1114,7 @@ class _Card extends ConsumerWidget {
                     ),
                     if (task.reviewRequired)
                       Padding(
-                        padding: const EdgeInsets.only(left: AppSpace.xs),
+                        padding: const EdgeInsetsDirectional.only(start: AppSpace.xs),
                         child: Tooltip(
                           message: l10n.reviewRequired,
                           child: Icon(LucideIcons.eye, size: 15, color: colors.waiting),
@@ -1624,7 +1624,7 @@ class _TicketSheetState extends ConsumerState<TicketSheet> {
               hintText: l10n.addComment,
               filled: true,
               fillColor: scheme.surfaceContainerHigh,
-              contentPadding: const EdgeInsets.fromLTRB(20, 14, 8, 14),
+              contentPadding: const EdgeInsetsDirectional.fromSTEB(20, 14, 8, 14),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(28),
                 borderSide: BorderSide.none,
@@ -1742,11 +1742,11 @@ class _CommentBubble extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerHigh,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(6),
-                  topRight: Radius.circular(18),
-                  bottomLeft: Radius.circular(18),
-                  bottomRight: Radius.circular(18),
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(6),
+                  topEnd: Radius.circular(18),
+                  bottomStart: Radius.circular(18),
+                  bottomEnd: Radius.circular(18),
                 ),
               ),
               child: Padding(
@@ -1857,7 +1857,7 @@ class _BoardStarters extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: AppSpace.xs),
-              Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
+              Icon(LucideIcons.chevronRightDir, size: 18, color: scheme.onSurfaceVariant),
             ],
           ),
         );

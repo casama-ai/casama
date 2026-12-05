@@ -1077,11 +1077,11 @@ class _MessagePreview extends StatelessWidget {
               padding: const EdgeInsets.all(AppSpace.sm),
               decoration: BoxDecoration(
                 color: scheme.primary.withValues(alpha: context.isDark ? 0.16 : 0.08),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(AppRadius.tile),
-                  topRight: Radius.circular(AppRadius.tile),
-                  bottomRight: Radius.circular(AppRadius.tile),
-                  bottomLeft: Radius.circular(4),
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(AppRadius.tile),
+                  topEnd: Radius.circular(AppRadius.tile),
+                  bottomEnd: Radius.circular(AppRadius.tile),
+                  bottomStart: Radius.circular(4),
                 ),
               ),
               child: Row(
@@ -1504,7 +1504,7 @@ class _EventRow extends StatelessWidget {
     final (label, icon, tone) = switch (event.action) {
       'given' => (words.resetsEventGiven, LucideIcons.gift, AdminTone.positive),
       'used' => (words.resetsEventUsed, LucideIcons.zap, AdminTone.info),
-      'revoked' => (words.resetsEventRevoked, LucideIcons.undo2, AdminTone.negative),
+      'revoked' => (words.resetsEventRevoked, LucideIcons.undo2Dir, AdminTone.negative),
       'undone' => (words.resetsEventUndone, LucideIcons.rotateCcw, AdminTone.warning),
       'expired' => (words.resetsEventExpired, LucideIcons.hourglass, AdminTone.neutral),
       'created' => (words.resetsEventCreated, LucideIcons.plus, AdminTone.primary),
