@@ -42,6 +42,10 @@ class Referral {
 
     required  this.earnedUsd,
 
+     this.pendingUsd,
+
+     this.rewardsLeft,
+
     required  this.invitedBy,
 
     required  this.redeemUntil,
@@ -171,6 +175,30 @@ class Referral {
 
   @JsonKey(
     
+    name: r'pending_usd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? pendingUsd;
+
+
+
+  @JsonKey(
+    
+    name: r'rewards_left',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? rewardsLeft;
+
+
+
+  @JsonKey(
+    
     name: r'invited_by',
     required: true,
     includeIfNull: true,
@@ -219,6 +247,8 @@ class Referral {
       other.rewarded == rewarded &&
       other.pending == pending &&
       other.earnedUsd == earnedUsd &&
+      other.pendingUsd == pendingUsd &&
+      other.rewardsLeft == rewardsLeft &&
       other.invitedBy == invitedBy &&
       other.redeemUntil == redeemUntil &&
       other.invites == invites;
@@ -235,6 +265,8 @@ class Referral {
         rewarded.hashCode +
         pending.hashCode +
         earnedUsd.hashCode +
+        pendingUsd.hashCode +
+        rewardsLeft.hashCode +
         (invitedBy == null ? 0 : invitedBy.hashCode) +
         (redeemUntil == null ? 0 : redeemUntil.hashCode) +
         invites.hashCode;

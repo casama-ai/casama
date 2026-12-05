@@ -394,6 +394,29 @@ void main() {
       expect(s.backend.activeRunsCalls.last, [botId, helperBot]);
     });
 
+    test('hears from the server once at launch even with no bot working', () async {
+      // A Live Activity or live notification left from before the app was closed ends only once
+      // the tracker has synced; with nothing going it used to never ask, so it said "working".
+      final s = setUpTracker(status: BotStatusEnum.idle);
+      s.backend.activeRunsValue = [];
+      await settle(s.c);
+      await Future<void>.delayed(Duration.zero);
+      expect(s.backend.activeRunsCalls, isNotEmpty);
+      expect(s.c.read(islandSyncedProvider), isTrue);
+      expect(s.tracker.polling, isFalse, reason: 'one look, no timer');
+    });
+
+    test('says it has synced only once the runs it found are in the feed', () async {
+      final s = setUpTracker();
+      s.backend.activeRunsValue = [row('r')];
+      final seen = <(bool, int)>[];
+      s.c.listen(islandSyncedProvider, (_, synced) => seen.add((synced, s.c.read(runTrackerProvider).length)));
+      await settle(s.c);
+      await s.tracker.check();
+      expect(seen, isNotEmpty);
+      expect(seen.first, (true, 1));
+    });
+
     test('counts steps, and says once it has heard from the server', () async {
       final s = setUpTracker();
       s.backend.activeRunsValue = [row('r')];
@@ -691,14 +714,16 @@ void main() {
       () async {
         final s = setUpTracker(status: BotStatusEnum.idle);
         await settle(s.c);
+        await Future<void>.delayed(Duration.zero);
         expect(s.tracker.polling, isFalse);
-        expect(s.backend.activeRunsCalls, isEmpty);
+        // One look at launch (so leftovers from before can end), then quiet.
+        expect(s.backend.activeRunsCalls, hasLength(1));
 
         s.backend.activeRunsValue = [row('r')];
         s.bots.set([s.backend.bot(status: BotStatusEnum.working)]);
         await Future<void>.delayed(Duration.zero);
         expect(s.tracker.polling, isTrue);
-        expect(s.backend.activeRunsCalls, hasLength(1));
+        expect(s.backend.activeRunsCalls, hasLength(2));
         expect(s.c.read(runTrackerProvider).single.runId, 'r');
 
         // The bot is done and the run is gone: the tracker says how it ended, then goes quiet.
@@ -1025,9 +1050,11 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       final s = setUpBridge();
-      s.backend.activeRunsValue = [row(runId)];
       final bridge = s.c.read(islandBridgeProvider)!;
       await s.c.read(botsProvider.future);
+      // The tracker's one look at launch has nothing to find; the run asked for comes after.
+      await Future<void>.delayed(Duration.zero);
+      s.backend.activeRunsValue = [row(runId)];
       expect(
         await bridge.handle(const MethodCall('action', {'kind': 'ask', 'bot_id': botId, 'text': '  Find a fern shop  '})),
         isTrue,

@@ -9,6 +9,7 @@ import 'package:casama/features/chat/chat_controller.dart';
 import 'package:casama/features/chat/chat_detail.dart';
 import 'package:casama/features/chat/widgets/screen_card.dart';
 import 'package:casama/features/computer/bot_cursors.dart';
+import 'package:casama/features/share/run_reel_recorder.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:casama/l10n/generated/app_localizations_en.dart';
 import 'package:casama/theme/app_theme.dart';
@@ -222,6 +223,27 @@ void main() {
     );
     await _settle(tester);
     expect(_visible(tester), isFalse);
+  });
+
+  testWidgets('each new picture is kept for a replay, and a good reply makes it offerable (SHARE-GROWTH-PLAN #4)', (tester) async {
+    var n = 0;
+    // A new screen every picture.
+    _fake.onScreenPicture = (_, _) => ScreenPicture(ScreenPictureStatus.fresh, bytes: Uint8List.fromList([..._png, n++]), etag: '"s-$n"');
+    await _pumpCard(tester);
+    _set(_running([_step('a'), _step('b')]));
+    await _settle(tester);
+    for (var i = 0; i < 9; i++) {
+      await tester.pump(const Duration(seconds: 1));
+      await _settle(tester);
+    }
+    final recorder = _container.read(runReelRecorderProvider);
+    expect(recorder.take(_bot, 'u1')!.length, greaterThanOrEqualTo(RunReelRecorder.minFrames));
+    expect(recorder.offerFor(_bot), isNull, reason: 'still working');
+    _set(_ended([_step('a'), _step('b')]));
+    await _settle(tester);
+    expect(recorder.offerFor(_bot)?.botName, 'Ava');
+    recorder.clear();
+    await tester.pump(const Duration(seconds: 30));
   });
 
   testWidgets('screen readers get one node the size of the card, with Hide as an action', (tester) async {

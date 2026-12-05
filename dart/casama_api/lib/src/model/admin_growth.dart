@@ -4,7 +4,9 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/admin_growth_platform.dart';
+import 'package:casama_api/src/model/admin_growth_unserved_language.dart';
 import 'package:casama_api/src/model/admin_growth_money.dart';
+import 'package:casama_api/src/model/admin_growth_language.dart';
 import 'package:casama_api/src/model/admin_growth_first_steps.dart';
 import 'package:casama_api/src/model/admin_growth_day.dart';
 import 'package:casama_api/src/model/admin_growth_failure.dart';
@@ -61,6 +63,10 @@ class AdminGrowth {
      this.byPlatform,
 
      this.bySource,
+
+     this.byLanguage,
+
+     this.unservedLanguages,
 
      this.conversion,
   });
@@ -271,6 +277,30 @@ class AdminGrowth {
 
   @JsonKey(
     
+    name: r'by_language',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminGrowthLanguage>? byLanguage;
+
+
+
+  @JsonKey(
+    
+    name: r'unserved_languages',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminGrowthUnservedLanguage>? unservedLanguages;
+
+
+
+  @JsonKey(
+    
     name: r'conversion',
     required: false,
     includeIfNull: false,
@@ -302,6 +332,8 @@ class AdminGrowth {
       other.failures == failures &&
       other.byPlatform == byPlatform &&
       other.bySource == bySource &&
+      other.byLanguage == byLanguage &&
+      other.unservedLanguages == unservedLanguages &&
       other.conversion == conversion;
 
     @override
@@ -323,6 +355,8 @@ class AdminGrowth {
         failures.hashCode +
         byPlatform.hashCode +
         bySource.hashCode +
+        byLanguage.hashCode +
+        unservedLanguages.hashCode +
         conversion.hashCode;
 
   factory AdminGrowth.fromJson(Map<String, dynamic> json) => _$AdminGrowthFromJson(json);

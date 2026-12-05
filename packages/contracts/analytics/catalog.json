@@ -478,15 +478,26 @@
     {
       "name": "referral_shared",
       "by": ["client"],
-      "description": "Someone copied or shared their personal invite link or code (D-211). place: settings (Invite Friends) or ask (the one-time ask after a reply, D-588). named: a friend's first name went on the link (?to=).",
+      "description": "Someone copied or shared their personal invite link or code (D-211). place: settings (Invite Friends), ask (the one-time ask after a reply, D-588), chats (the Chats ticket), moment (a share prompt after a big moment) or run_end (with a run replay). method: copy, share (the system sheet), copy_code, a quick-send app (whatsapp, telegram, sms, email), story (a 9:16 picture), qr (the QR code shown) or contacts (a friend picked from Contacts). named: a friend's first name went on the link (?to=). SHARE-GROWTH-PLAN.",
       "properties": {
         "method": {
           "type": "string",
-          "values": ["copy", "share", "copy_code"]
+          "values": [
+            "copy",
+            "share",
+            "copy_code",
+            "whatsapp",
+            "telegram",
+            "sms",
+            "email",
+            "story",
+            "qr",
+            "contacts"
+          ]
         },
         "place": {
           "type": "string",
-          "values": ["settings", "ask"]
+          "values": ["settings", "ask", "chats", "moment", "run_end"]
         },
         "named": {
           "type": "boolean"
@@ -500,6 +511,270 @@
           "content_type": "referral"
         }
       }
+    },
+    {
+      "name": "share_result",
+      "by": ["client"],
+      "description": "What a system share sheet the app opened came back with (SHARE-GROWTH-PLAN). status: success (sent), dismissed, unavailable (the platform can't say) or failed. target: the app it went to, bucketed from the platform's answer (unknown where the platform doesn't tell). kind: what was shared.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": [
+            "invite_link",
+            "invite_story",
+            "invite_qr",
+            "run_reel",
+            "card_image",
+            "chat",
+            "file",
+            "partner",
+            "film",
+            "other"
+          ]
+        },
+        "place": {
+          "type": "string",
+          "values": [
+            "settings",
+            "ask",
+            "chats",
+            "moment",
+            "run_end",
+            "card",
+            "chat",
+            "files",
+            "partners",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "values": ["success", "dismissed", "unavailable", "failed"]
+        },
+        "target": {
+          "type": "string",
+          "values": [
+            "whatsapp",
+            "messages",
+            "telegram",
+            "instagram",
+            "messenger",
+            "facebook",
+            "x",
+            "threads",
+            "linkedin",
+            "mail",
+            "slack",
+            "discord",
+            "signal",
+            "line",
+            "wechat",
+            "kakao",
+            "viber",
+            "tiktok",
+            "snapchat",
+            "copy",
+            "save",
+            "airdrop",
+            "nearby",
+            "other",
+            "unknown"
+          ]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "invite_sheet_opened",
+      "by": ["client"],
+      "description": "The invite sheet (preview, quick-send apps, story, QR, contacts) opened (SHARE-GROWTH-PLAN).",
+      "properties": {
+        "place": {
+          "type": "string",
+          "values": [
+            "settings",
+            "ask",
+            "chats",
+            "moment",
+            "run_end",
+            "card",
+            "chat",
+            "files",
+            "partners",
+            "other"
+          ]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "invite_sheet_closed",
+      "by": ["client"],
+      "description": "The invite sheet closed. outcome: sent (something was shared or copied from it) or closed (nothing sent).",
+      "properties": {
+        "place": {
+          "type": "string",
+          "values": [
+            "settings",
+            "ask",
+            "chats",
+            "moment",
+            "run_end",
+            "card",
+            "chat",
+            "files",
+            "partners",
+            "other"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["sent", "closed"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "invite_contacts_result",
+      "by": ["client"],
+      "description": "Invite from Contacts: what happened. Contact details never leave the device; only the first name the person keeps goes on the link.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "values": ["granted", "denied", "picked", "cancelled", "no_number", "unsupported"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "run_reel_offered",
+      "by": ["client"],
+      "description": "A run replay could be made: the app kept enough distinct screen frames while a bot worked, and offered Share a Replay. source: where the frames came from.",
+      "properties": {
+        "frames": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "values": ["screen_card", "app_browser"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "run_reel_requested",
+      "by": ["client"],
+      "description": "The person asked for a run replay video.",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "values": ["wide", "tall"]
+        },
+        "frames": {
+          "type": "number"
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "run_reel_ready",
+      "by": ["client"],
+      "description": "A run replay video came back and its preview showed. seconds: how long the render took.",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "values": ["wide", "tall"]
+        },
+        "seconds": {
+          "type": "number"
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "run_reel_failed",
+      "by": ["client"],
+      "description": "A run replay couldn't be made or was given up. reason says why.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": [
+            "too_few_frames",
+            "offline",
+            "upload_failed",
+            "render_failed",
+            "unavailable",
+            "limit",
+            "cancelled",
+            "too_large"
+          ]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "run_reel_rendered",
+      "by": ["server"],
+      "description": "The server made (or refused) a run replay video. outcome: ok, failed, limit (daily cap) or unavailable (no job box here).",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "values": ["wide", "tall"]
+        },
+        "frames": {
+          "type": "number"
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["ok", "failed", "limit", "unavailable"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "share_moment_shown",
+      "by": ["client"],
+      "description": "A share prompt showed after a big moment (SHARE-GROWTH-PLAN). moment: what happened.",
+      "properties": {
+        "moment": {
+          "type": "string",
+          "values": ["site_published", "long_run", "reel_ready", "file_made"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "share_moment_acted",
+      "by": ["client"],
+      "description": "What the person did with a share prompt after a big moment. action: share, dismiss (Not Now or closed) or later.",
+      "properties": {
+        "moment": {
+          "type": "string",
+          "values": ["site_published", "long_run", "reel_ready", "file_made"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["share", "dismiss", "later"]
+        }
+      },
+      "funnels": ["F7"]
+    },
+    {
+      "name": "invite_card_served",
+      "by": ["server"],
+      "description": "The personal link preview picture for an invite was drawn (a chat app unfurled an invite link). Personless. named: it greets a friend by first name. localized: in a language other than English.",
+      "properties": {
+        "named": {
+          "type": "boolean"
+        },
+        "localized": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F7"]
     },
     {
       "name": "partner_claimed",
@@ -3068,7 +3343,7 @@
       "properties": {
         "surface": {
           "type": "string",
-          "values": ["empty_chat", "help"]
+          "values": ["empty_chat", "help", "settings", "invite"]
         },
         "player": {
           "type": "string",

@@ -60,6 +60,7 @@ import * as search from "./search.ts";
 import * as secretStore from "./secret-store.ts";
 import * as selfhost from "./selfhost.ts";
 import * as selfhostCloudModels from "./selfhost-cloud-models.ts";
+import * as share from "./share.ts";
 import * as sites from "./sites.ts";
 import * as skillLearning from "./skill-learning.ts";
 import * as skills from "./skills.ts";
@@ -129,6 +130,7 @@ export const routes = {
   ...pages,
   ...passwordManagers,
   ...replays,
+  ...share,
   ...skillLearning,
   ...packs,
   ...places,
@@ -210,6 +212,7 @@ export {
   secretStore,
   selfhost,
   selfhostCloudModels,
+  share,
   sites,
   skillLearning,
   skills,

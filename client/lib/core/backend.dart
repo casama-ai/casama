@@ -1512,6 +1512,41 @@ class ScreenPicture {
   final String? etag;
 }
 
+/// The shape of a run replay video (SHARE-GROWTH-PLAN #4): 16:9 or 9:16.
+enum ReelOrientation { wide, tall }
+
+/// Why [Backend.makeRunReel] made no video. [code]: `too_few_frames`, `too_large`, `bad_frame`,
+/// `reel_limit` (the daily cap), `reels_unavailable` (no job box on this server), `offline`,
+/// `cancelled` or `failed`.
+class RunReelException implements Exception {
+  const RunReelException(this.code);
+  final String code;
+
+  @override
+  String toString() => 'RunReelException($code)';
+}
+
+/// Lets a replay upload be called off: [cancel] stops it, and [Backend.makeRunReel] throws
+/// [RunReelException] `cancelled`.
+class RunReelCancel {
+  var _cancelled = false;
+  void Function()? _onCancel;
+
+  bool get cancelled => _cancelled;
+
+  void cancel() {
+    if (_cancelled) return;
+    _cancelled = true;
+    _onCancel?.call();
+  }
+
+  /// The backend's hook: called once when [cancel] is (or was already) called.
+  void onCancel(void Function() f) {
+    _onCancel = f;
+    if (_cancelled) f();
+  }
+}
+
 abstract class Backend {
   // Auth
   Stream<bool> get signedInChanges;
@@ -3879,6 +3914,16 @@ abstract class Backend {
   /// computer or count as using it, unless [wake] (the call's tile, which the bot asked for). Pass
   /// the last [etag] to get [ScreenPictureStatus.unchanged] instead of the same picture again.
   Future<ScreenPicture> screenPicture(String computerId, {int width = 480, String? etag, bool wake = false});
+
+  /// A run replay (SHARE-GROWTH-PLAN #4): sends the screen [frames] the app kept while a bot worked
+  /// (JPEG or PNG, in order) to `POST /v1/share/reels` and returns the MP4 the server made.
+  /// [onProgress] gets how much of the upload went (0 to 1). Throws [RunReelException].
+  Future<Uint8List> makeRunReel(
+    List<Uint8List> frames,
+    ReelOrientation orientation, {
+    void Function(double sent)? onProgress,
+    RunReelCancel? cancel,
+  });
   Future<(Uri, Map<String, String>)> terminal(
     String computerId, {
     int cols,

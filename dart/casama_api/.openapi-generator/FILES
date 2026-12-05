@@ -60,6 +60,7 @@ lib/src/api/runs_api.dart
 lib/src/api/search_api.dart
 lib/src/api/secrets_api.dart
 lib/src/api/selfhost_api.dart
+lib/src/api/share_api.dart
 lib/src/api/sites_api.dart
 lib/src/api/skills_api.dart
 lib/src/api/support_api.dart
@@ -154,6 +155,7 @@ lib/src/model/admin_growth_conversion.dart
 lib/src/model/admin_growth_day.dart
 lib/src/model/admin_growth_failure.dart
 lib/src/model/admin_growth_first_steps.dart
+lib/src/model/admin_growth_language.dart
 lib/src/model/admin_growth_money.dart
 lib/src/model/admin_growth_paywall_source.dart
 lib/src/model/admin_growth_plan.dart
@@ -162,6 +164,7 @@ lib/src/model/admin_growth_revenue.dart
 lib/src/model/admin_growth_revenue_day.dart
 lib/src/model/admin_growth_revenue_source.dart
 lib/src/model/admin_growth_source.dart
+lib/src/model/admin_growth_unserved_language.dart
 lib/src/model/admin_inactivity.dart
 lib/src/model/admin_inactivity_effective.dart
 lib/src/model/admin_link_server.dart

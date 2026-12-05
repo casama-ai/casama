@@ -262,6 +262,34 @@ export const AdminGrowth = z
         z.object({ source: z.string(), signups: z.number().int() }).openapi("AdminGrowthSource"),
       )
       .optional(),
+    /**
+     * People by the language Casama speaks to them in: the one they picked, else their device's,
+     * else English (LOCALIZATION-PLAN §6). Team accounts excluded.
+     */
+    by_language: z
+      .array(
+        z
+          .object({
+            language: z.string(),
+            name: z.string(),
+            people: z.number().int(),
+            picked: z.number().int(),
+            new_people: z.number().int(),
+            returned_day2: z.number().int(),
+            active_7d: z.number().int(),
+            paying: z.number().int(),
+          })
+          .openapi("AdminGrowthLanguage"),
+      )
+      .optional(),
+    /** Device languages Casama doesn't speak yet (those people get English), most people first. */
+    unserved_languages: z
+      .array(
+        z
+          .object({ language: z.string(), name: z.string(), people: z.number().int() })
+          .openapi("AdminGrowthUnservedLanguage"),
+      )
+      .optional(),
     /** First-party conversion funnel in the range, team accounts excluded (CONVERSION-FUNNEL-PLAN §2.1). */
     conversion: z
       .object({

@@ -17114,6 +17114,23 @@
   "adminGrowthWhereFromHelp": "First-touch platform and acquisition source recorded once when someone signs in.",
   "adminGrowthByPlatform": "By platform",
   "adminGrowthBySource": "By source",
+  "adminGrowthLanguages": "People by language",
+  "adminGrowthLanguagesHelp": "The language Casama speaks to each person: the one they picked in Settings, else their device's, else English. New and back on day 2 count people who signed up in this range.",
+  "adminGrowthLangPeople": "People",
+  "adminGrowthLangNew": "New",
+  "adminGrowthLangBack": "Back day 2",
+  "adminGrowthLangActive": "Active 7d",
+  "adminGrowthLangPaying": "Paying",
+  "adminGrowthLangPicked": "{count} picked it",
+  "@adminGrowthLangPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminGrowthUnserved": "Device languages we don't speak yet",
+  "adminGrowthUnservedHelp": "These people get English. The biggest ones are where a new language would help most.",
   "adminGrowthChartSemantics": "Chart of {series} over {days} days",
   "@adminGrowthChartSemantics": {
     "placeholders": {
@@ -22746,5 +22763,435 @@
   "linuxCloseConfirmCancel": "Keep open",
   "@linuxCloseConfirmCancel": {
     "description": "Linux: cancel button on the close confirmation dialog that keeps the Casama window open."
+  },
+  "inviteSheetTitle": "Send Your Invite",
+  "@inviteSheetTitle": {
+    "description": "Invite sheet (SHARE-GROWTH-PLAN): title of the sheet that offers ways to send a personal Casama invite link."
+  },
+  "inviteSheetSubtitle": "Pick how to send it.",
+  "@inviteSheetSubtitle": {
+    "description": "Invite sheet: subtitle under the title when no friend's name was given."
+  },
+  "inviteSheetSubtitleNamed": "For {name}. Pick how to send it.",
+  "@inviteSheetSubtitleNamed": {
+    "description": "Invite sheet: subtitle when the person typed the friend's first name. {name} is that first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "inviteCardHeadline": "You're invited to Casama",
+  "@inviteCardHeadline": {
+    "description": "Invite sheet: headline on the preview of the link card (the picture chat apps show for the invite link) when no name was given."
+  },
+  "inviteCardHeadlineNamed": "{name}, you're invited to Casama",
+  "@inviteCardHeadlineNamed": {
+    "description": "Invite sheet: headline on the link card preview. {name} is the friend's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "inviteCardPerkBonus": "Plus {amount} of free usage after the first chat",
+  "@inviteCardPerkBonus": {
+    "description": "Invite sheet: the perk line on the link card preview when new people get free usage. {amount} is a money amount such as $2.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$2"
+      }
+    }
+  },
+  "inviteCardPerkScarce": "Skip the waitlist and get in right away",
+  "@inviteCardPerkScarce": {
+    "description": "Invite sheet: the perk line on the link card preview while Casama Cloud is invite-only."
+  },
+  "inviteCardPerk": "AI teammates that get things done for you",
+  "@inviteCardPerk": {
+    "description": "Invite sheet: the perk line on the link card preview when there's no bonus and sign-up is open."
+  },
+  "inviteSendWhatsApp": "WhatsApp",
+  "@inviteSendWhatsApp": {
+    "description": "Invite sheet: quick-send button that opens WhatsApp with the invite message. Brand name: keep as is."
+  },
+  "inviteSendTelegram": "Telegram",
+  "@inviteSendTelegram": {
+    "description": "Invite sheet: quick-send button that opens Telegram with the invite. Brand name: keep as is."
+  },
+  "inviteSendMessages": "Messages",
+  "@inviteSendMessages": {
+    "description": "Invite sheet: quick-send button that opens the phone's text messages app with the invite."
+  },
+  "inviteSendEmail": "Email",
+  "@inviteSendEmail": {
+    "description": "Invite sheet: quick-send button that opens a new email with the invite."
+  },
+  "inviteSendMore": "More",
+  "@inviteSendMore": {
+    "description": "Invite sheet: button that opens the system share sheet with every other app."
+  },
+  "inviteSendFailed": "Couldn't open that app. Pick it from More instead.",
+  "@inviteSendFailed": {
+    "description": "Invite sheet: message when a quick-send app couldn't be opened."
+  },
+  "inviteEmailSubject": "Your invite to Casama",
+  "@inviteEmailSubject": {
+    "description": "Invite sheet: subject line of the email the Email button starts."
+  },
+  "inviteStory": "Share to Story",
+  "@inviteStory": {
+    "description": "Invite sheet: row that makes a tall picture with a QR code for Instagram Stories or WhatsApp Status."
+  },
+  "inviteStoryHelp": "A picture with your QR code, for Stories and Status",
+  "@inviteStoryHelp": {
+    "description": "Invite sheet: help line under Share to Story."
+  },
+  "inviteQr": "Show QR Code",
+  "@inviteQr": {
+    "description": "Invite sheet: row that shows the invite link as a big QR code on screen, for a friend nearby."
+  },
+  "inviteQrHelp": "For a friend who's right next to you",
+  "@inviteQrHelp": {
+    "description": "Invite sheet: help line under Show QR Code."
+  },
+  "inviteContacts": "From Contacts",
+  "@inviteContacts": {
+    "description": "Invite sheet: row that lets the person pick a friend from their contacts."
+  },
+  "inviteContactsHelp": "Pick a friend. Their details stay on this device.",
+  "@inviteContactsHelp": {
+    "description": "Invite sheet: help line under From Contacts. Reassures that contact details aren't uploaded."
+  },
+  "inviteCopyLinkHelp": "Paste it anywhere",
+  "@inviteCopyLinkHelp": {
+    "description": "Invite sheet: help line under Copy Link."
+  },
+  "inviteWatchFilm": "Watch the Casama Film",
+  "@inviteWatchFilm": {
+    "description": "Invite sheet: small link that plays Casama's intro film."
+  },
+  "inviteStoryHeadline": "I saved you a Casama invite",
+  "@inviteStoryHeadline": {
+    "description": "Share to Story: headline drawn on the story picture when no friend's name was given."
+  },
+  "inviteStoryHeadlineNamed": "{name}, I saved you a Casama invite",
+  "@inviteStoryHeadlineNamed": {
+    "description": "Share to Story: headline drawn on the story picture. {name} is the friend's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "inviteStoryScan": "Scan to join",
+  "@inviteStoryScan": {
+    "description": "Share to Story: small line on the QR card in the picture."
+  },
+  "inviteStoryShare": "Share Picture",
+  "@inviteStoryShare": {
+    "description": "Share to Story: button that shares the finished picture."
+  },
+  "inviteStoryPick": "Swipe to pick a picture",
+  "@inviteStoryPick": {
+    "description": "Share to Story: hint under the preview; the person can swipe between three backgrounds."
+  },
+  "inviteStoryFailed": "Couldn't make the picture. Try again.",
+  "@inviteStoryFailed": {
+    "description": "Share to Story: message when the picture couldn't be made."
+  },
+  "inviteQrTitle": "Scan to Join Casama",
+  "@inviteQrTitle": {
+    "description": "Show QR Code: title above the big QR code."
+  },
+  "inviteQrBody": "Let your friend scan this with their phone's camera.",
+  "@inviteQrBody": {
+    "description": "Show QR Code: line under the title."
+  },
+  "inviteQrCode": "Code {code}",
+  "@inviteQrCode": {
+    "description": "Show QR Code: the invite code under the QR code. {code} is six letters and digits.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "K7M2QX"
+      }
+    }
+  },
+  "inviteQrShare": "Share QR Code",
+  "@inviteQrShare": {
+    "description": "Show QR Code: button that shares the QR code as a picture."
+  },
+  "inviteQrClose": "Close",
+  "@inviteQrClose": {
+    "description": "Show QR Code: button that closes the full-screen QR code."
+  },
+  "inviteContactsTitle": "Send to {name}",
+  "@inviteContactsTitle": {
+    "description": "From Contacts: title of the sheet after a contact was picked. {name} is the contact's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "inviteContactsTitlePlain": "Send Your Invite",
+  "@inviteContactsTitlePlain": {
+    "description": "From Contacts: title after a contact was picked that has no usable first name."
+  },
+  "inviteContactsBody": "Their name goes on the invite page. Nothing else leaves this device.",
+  "@inviteContactsBody": {
+    "description": "From Contacts: line under the title."
+  },
+  "inviteContactsNone": "This contact has no phone number or email. Pick another way to send it.",
+  "@inviteContactsNone": {
+    "description": "From Contacts: message when the picked contact has neither."
+  },
+  "inviteContactsDenied": "Casama can't see your contacts. You can allow it in Settings.",
+  "@inviteContactsDenied": {
+    "description": "From Contacts: message when contacts access was refused."
+  },
+  "inviteContactsOpenSettings": "Open Settings",
+  "@inviteContactsOpenSettings": {
+    "description": "From Contacts: button that opens the system settings to allow contacts access."
+  },
+  "inviteStatJoined": "Joined",
+  "@inviteStatJoined": {
+    "description": "Invite Friends progress block: label under the number of friends who signed up with the invite."
+  },
+  "inviteStatQualified": "Qualified",
+  "@inviteStatQualified": {
+    "description": "Invite Friends progress block: label under the number of friends who finished their first chat (and earned the reward)."
+  },
+  "inviteStatEarned": "Earned",
+  "@inviteStatEarned": {
+    "description": "Invite Friends progress block: label under the free usage earned from invites."
+  },
+  "inviteStatLeft": "Invites Left",
+  "@inviteStatLeft": {
+    "description": "Invite Friends progress block: label under how many invites the person can still give."
+  },
+  "settingsFilm": "Watch the Casama Film",
+  "@settingsFilm": {
+    "description": "Settings: row that plays Casama's intro film."
+  },
+  "settingsWordsFilm": "intro video movie tour demo trailer about what is casama",
+  "@settingsWordsFilm": {
+    "description": "Settings search: extra words that find the Watch the Casama Film row. Space-separated search keywords in the app language."
+  },
+  "madeWithCasama": "Made with Casama",
+  "@madeWithCasama": {
+    "description": "Footer drawn on a card picture when it's shared from chat (next to the Casama mark and a link)."
+  },
+  "runReelOffer": "Share a Replay",
+  "@runReelOffer": {
+    "description": "SHARE-GROWTH-PLAN #4. Chip under a finished reply: makes a short sped-up video of what the bot did on its computer screen."
+  },
+  "runReelOfferHint": "Make a short video of what {bot} did on its screen",
+  "@runReelOfferHint": {
+    "description": "Tooltip and screen-reader hint on the Share a Replay chip.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "runReelSubtitle": "A short, sped-up video of {bot} at work.",
+  "@runReelSubtitle": {
+    "description": "Under the title of the Share a Replay sheet.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "runReelPrivacy": "This shows what was on {bot}'s screen. Check it before you share.",
+  "@runReelPrivacy": {
+    "description": "Privacy reminder on the replay sheet: the video shows the bot's computer screen, which may show personal things.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "runReelMoments": "{count, plural, =1{1 moment} other{{count} moments}}",
+  "@runReelMoments": {
+    "description": "Small label on the replay preview: how many distinct screen pictures it is made of.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runReelWide": "Wide",
+  "@runReelWide": {
+    "description": "Replay shape toggle: 16:9, for computers and most apps."
+  },
+  "runReelTall": "Tall",
+  "@runReelTall": {
+    "description": "Replay shape toggle: 9:16, for stories and phones."
+  },
+  "runReelMake": "Make Video",
+  "@runReelMake": {
+    "description": "Button on the replay sheet: sends the screen pictures to make the video."
+  },
+  "runReelSending": "Sending pictures…",
+  "@runReelSending": {
+    "description": "Replay sheet while the screen pictures upload."
+  },
+  "runReelRendering": "Making the video…",
+  "@runReelRendering": {
+    "description": "Replay sheet after the upload, while the server makes the video."
+  },
+  "runReelReady": "Your replay is ready",
+  "@runReelReady": {
+    "description": "Replay sheet title once the video came back."
+  },
+  "runReelShare": "Share",
+  "@runReelShare": {
+    "description": "Button: shares the replay video."
+  },
+  "runReelSave": "Save",
+  "@runReelSave": {
+    "description": "Button: saves the replay video to a file."
+  },
+  "runReelShareText": "Watch {bot} do it in Casama. Get your own: {link}",
+  "@runReelShareText": {
+    "description": "Text sent with a shared replay video; {link} is the person's invite link.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      },
+      "link": {
+        "type": "String",
+        "example": "https://casama.ai/i/ABC123"
+      }
+    }
+  },
+  "runReelShareTextNoLink": "Watch {bot} do it in Casama.",
+  "@runReelShareTextNoLink": {
+    "description": "Text sent with a shared replay video when there is no invite link.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "runReelLimit": "That's all the replays for today. You can make more tomorrow.",
+  "@runReelLimit": {
+    "description": "Replay sheet: the daily limit of replay videos was reached."
+  },
+  "runReelFailed": "The video couldn't be made. Try again in a moment.",
+  "@runReelFailed": {
+    "description": "Replay sheet: making the video failed."
+  },
+  "runReelBusy": "Replays are busy right now. Try again in a minute.",
+  "@runReelBusy": {
+    "description": "Run replay sheet: the server is busy making other replays; the person can try again shortly."
+  },
+  "runReelOffline": "You're offline. Connect and try again.",
+  "@runReelOffline": {
+    "description": "Replay sheet: no connection while sending the pictures."
+  },
+  "runReelUnavailable": "Videos can't be made here, so you can share the last picture instead.",
+  "@runReelUnavailable": {
+    "description": "Replay sheet when this server or device can't make or play videos: offers the bot's last screen picture instead."
+  },
+  "runReelSharePicture": "Share Picture",
+  "@runReelSharePicture": {
+    "description": "Button: shares the bot's last screen picture instead of a video."
+  },
+  "runReelTryAgain": "Try Again",
+  "@runReelTryAgain": {
+    "description": "Button on the replay sheet after a failure."
+  },
+  "shareMomentTitle": "Show someone what {bot} made?",
+  "@shareMomentTitle": {
+    "description": "SHARE-GROWTH-PLAN #5. A gentle prompt under a reply after a big moment (a site published, a file made, a long run).",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "shareMomentSiteBody": "Your site is live for anyone to open.",
+  "@shareMomentSiteBody": {
+    "description": "Share prompt detail after the bot published a site."
+  },
+  "shareMomentFileBody": "{name} is ready.",
+  "@shareMomentFileBody": {
+    "description": "Share prompt detail after the bot made a file; {name} is the file name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "report.pdf"
+      }
+    }
+  },
+  "shareMomentRunBody": "{bot} worked on its screen for {minutes} minutes. Share a replay of it.",
+  "@shareMomentRunBody": {
+    "description": "Share prompt detail after a long run with a replay available.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareMomentShare": "Share",
+  "@shareMomentShare": {
+    "description": "Share prompt button."
+  },
+  "shareMomentNotNow": "Not Now",
+  "@shareMomentNotNow": {
+    "description": "Share prompt button that dismisses it."
+  },
+  "shareMomentSiteText": "{bot} made this for me in Casama: {url}",
+  "@shareMomentSiteText": {
+    "description": "Text sent when sharing a published site; {url} is the site's address.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      },
+      "url": {
+        "type": "String",
+        "example": "https://maya.casama.site"
+      }
+    }
+  },
+  "shareMomentFileText": "{bot} made this for me in Casama.",
+  "@shareMomentFileText": {
+    "description": "Text sent with a shared file the bot made.",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Ava"
+      }
+    }
+  },
+  "shareMadeWithCasama": "Made with Casama: {link}",
+  "@shareMadeWithCasama": {
+    "description": "Line added under shared things; {link} is the person's invite link.",
+    "placeholders": {
+      "link": {
+        "type": "String",
+        "example": "https://casama.ai/i/ABC123"
+      }
+    }
   }
 }

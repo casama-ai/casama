@@ -41903,6 +41903,66 @@ abstract class AppLocalizations {
   /// **'By source'**
   String get adminGrowthBySource;
 
+  /// No description provided for @adminGrowthLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'People by language'**
+  String get adminGrowthLanguages;
+
+  /// No description provided for @adminGrowthLanguagesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The language Casama speaks to each person: the one they picked in Settings, else their device\'s, else English. New and back on day 2 count people who signed up in this range.'**
+  String get adminGrowthLanguagesHelp;
+
+  /// No description provided for @adminGrowthLangPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get adminGrowthLangPeople;
+
+  /// No description provided for @adminGrowthLangNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get adminGrowthLangNew;
+
+  /// No description provided for @adminGrowthLangBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back day 2'**
+  String get adminGrowthLangBack;
+
+  /// No description provided for @adminGrowthLangActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active 7d'**
+  String get adminGrowthLangActive;
+
+  /// No description provided for @adminGrowthLangPaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying'**
+  String get adminGrowthLangPaying;
+
+  /// No description provided for @adminGrowthLangPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} picked it'**
+  String adminGrowthLangPicked(int count);
+
+  /// No description provided for @adminGrowthUnserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Device languages we don\'t speak yet'**
+  String get adminGrowthUnserved;
+
+  /// No description provided for @adminGrowthUnservedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'These people get English. The biggest ones are where a new language would help most.'**
+  String get adminGrowthUnservedHelp;
+
   /// No description provided for @adminGrowthChartSemantics.
   ///
   /// In en, this message translates to:
@@ -51073,6 +51133,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep open'**
   String get linuxCloseConfirmCancel;
+
+  /// Invite sheet (SHARE-GROWTH-PLAN): title of the sheet that offers ways to send a personal Casama invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Your Invite'**
+  String get inviteSheetTitle;
+
+  /// Invite sheet: subtitle under the title when no friend's name was given.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how to send it.'**
+  String get inviteSheetSubtitle;
+
+  /// Invite sheet: subtitle when the person typed the friend's first name. {name} is that first name.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}. Pick how to send it.'**
+  String inviteSheetSubtitleNamed(String name);
+
+  /// Invite sheet: headline on the preview of the link card (the picture chat apps show for the invite link) when no name was given.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re invited to Casama'**
+  String get inviteCardHeadline;
+
+  /// Invite sheet: headline on the link card preview. {name} is the friend's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, you\'re invited to Casama'**
+  String inviteCardHeadlineNamed(String name);
+
+  /// Invite sheet: the perk line on the link card preview when new people get free usage. {amount} is a money amount such as $2.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus {amount} of free usage after the first chat'**
+  String inviteCardPerkBonus(String amount);
+
+  /// Invite sheet: the perk line on the link card preview while Casama Cloud is invite-only.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the waitlist and get in right away'**
+  String get inviteCardPerkScarce;
+
+  /// Invite sheet: the perk line on the link card preview when there's no bonus and sign-up is open.
+  ///
+  /// In en, this message translates to:
+  /// **'AI teammates that get things done for you'**
+  String get inviteCardPerk;
+
+  /// Invite sheet: quick-send button that opens WhatsApp with the invite message. Brand name: keep as is.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get inviteSendWhatsApp;
+
+  /// Invite sheet: quick-send button that opens Telegram with the invite. Brand name: keep as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get inviteSendTelegram;
+
+  /// Invite sheet: quick-send button that opens the phone's text messages app with the invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get inviteSendMessages;
+
+  /// Invite sheet: quick-send button that opens a new email with the invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get inviteSendEmail;
+
+  /// Invite sheet: button that opens the system share sheet with every other app.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get inviteSendMore;
+
+  /// Invite sheet: message when a quick-send app couldn't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that app. Pick it from More instead.'**
+  String get inviteSendFailed;
+
+  /// Invite sheet: subject line of the email the Email button starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite to Casama'**
+  String get inviteEmailSubject;
+
+  /// Invite sheet: row that makes a tall picture with a QR code for Instagram Stories or WhatsApp Status.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to Story'**
+  String get inviteStory;
+
+  /// Invite sheet: help line under Share to Story.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture with your QR code, for Stories and Status'**
+  String get inviteStoryHelp;
+
+  /// Invite sheet: row that shows the invite link as a big QR code on screen, for a friend nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR Code'**
+  String get inviteQr;
+
+  /// Invite sheet: help line under Show QR Code.
+  ///
+  /// In en, this message translates to:
+  /// **'For a friend who\'s right next to you'**
+  String get inviteQrHelp;
+
+  /// Invite sheet: row that lets the person pick a friend from their contacts.
+  ///
+  /// In en, this message translates to:
+  /// **'From Contacts'**
+  String get inviteContacts;
+
+  /// Invite sheet: help line under From Contacts. Reassures that contact details aren't uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a friend. Their details stay on this device.'**
+  String get inviteContactsHelp;
+
+  /// Invite sheet: help line under Copy Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste it anywhere'**
+  String get inviteCopyLinkHelp;
+
+  /// Invite sheet: small link that plays Casama's intro film.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the Casama Film'**
+  String get inviteWatchFilm;
+
+  /// Share to Story: headline drawn on the story picture when no friend's name was given.
+  ///
+  /// In en, this message translates to:
+  /// **'I saved you a Casama invite'**
+  String get inviteStoryHeadline;
+
+  /// Share to Story: headline drawn on the story picture. {name} is the friend's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, I saved you a Casama invite'**
+  String inviteStoryHeadlineNamed(String name);
+
+  /// Share to Story: small line on the QR card in the picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to join'**
+  String get inviteStoryScan;
+
+  /// Share to Story: button that shares the finished picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Picture'**
+  String get inviteStoryShare;
+
+  /// Share to Story: hint under the preview; the person can swipe between three backgrounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to pick a picture'**
+  String get inviteStoryPick;
+
+  /// Share to Story: message when the picture couldn't be made.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t make the picture. Try again.'**
+  String get inviteStoryFailed;
+
+  /// Show QR Code: title above the big QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to Join Casama'**
+  String get inviteQrTitle;
+
+  /// Show QR Code: line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your friend scan this with their phone\'s camera.'**
+  String get inviteQrBody;
+
+  /// Show QR Code: the invite code under the QR code. {code} is six letters and digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String inviteQrCode(String code);
+
+  /// Show QR Code: button that shares the QR code as a picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QR Code'**
+  String get inviteQrShare;
+
+  /// Show QR Code: button that closes the full-screen QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get inviteQrClose;
+
+  /// From Contacts: title of the sheet after a contact was picked. {name} is the contact's first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {name}'**
+  String inviteContactsTitle(String name);
+
+  /// From Contacts: title after a contact was picked that has no usable first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Your Invite'**
+  String get inviteContactsTitlePlain;
+
+  /// From Contacts: line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name goes on the invite page. Nothing else leaves this device.'**
+  String get inviteContactsBody;
+
+  /// From Contacts: message when the picked contact has neither.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact has no phone number or email. Pick another way to send it.'**
+  String get inviteContactsNone;
+
+  /// From Contacts: message when contacts access was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama can\'t see your contacts. You can allow it in Settings.'**
+  String get inviteContactsDenied;
+
+  /// From Contacts: button that opens the system settings to allow contacts access.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get inviteContactsOpenSettings;
+
+  /// Invite Friends progress block: label under the number of friends who signed up with the invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get inviteStatJoined;
+
+  /// Invite Friends progress block: label under the number of friends who finished their first chat (and earned the reward).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualified'**
+  String get inviteStatQualified;
+
+  /// Invite Friends progress block: label under the free usage earned from invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get inviteStatEarned;
+
+  /// Invite Friends progress block: label under how many invites the person can still give.
+  ///
+  /// In en, this message translates to:
+  /// **'Invites Left'**
+  String get inviteStatLeft;
+
+  /// Settings: row that plays Casama's intro film.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the Casama Film'**
+  String get settingsFilm;
+
+  /// Settings search: extra words that find the Watch the Casama Film row. Space-separated search keywords in the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'intro video movie tour demo trailer about what is casama'**
+  String get settingsWordsFilm;
+
+  /// Footer drawn on a card picture when it's shared from chat (next to the Casama mark and a link).
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Casama'**
+  String get madeWithCasama;
+
+  /// SHARE-GROWTH-PLAN #4. Chip under a finished reply: makes a short sped-up video of what the bot did on its computer screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a Replay'**
+  String get runReelOffer;
+
+  /// Tooltip and screen-reader hint on the Share a Replay chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a short video of what {bot} did on its screen'**
+  String runReelOfferHint(String bot);
+
+  /// Under the title of the Share a Replay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, sped-up video of {bot} at work.'**
+  String runReelSubtitle(String bot);
+
+  /// Privacy reminder on the replay sheet: the video shows the bot's computer screen, which may show personal things.
+  ///
+  /// In en, this message translates to:
+  /// **'This shows what was on {bot}\'s screen. Check it before you share.'**
+  String runReelPrivacy(String bot);
+
+  /// Small label on the replay preview: how many distinct screen pictures it is made of.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 moment} other{{count} moments}}'**
+  String runReelMoments(int count);
+
+  /// Replay shape toggle: 16:9, for computers and most apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide'**
+  String get runReelWide;
+
+  /// Replay shape toggle: 9:16, for stories and phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall'**
+  String get runReelTall;
+
+  /// Button on the replay sheet: sends the screen pictures to make the video.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Video'**
+  String get runReelMake;
+
+  /// Replay sheet while the screen pictures upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending pictures…'**
+  String get runReelSending;
+
+  /// Replay sheet after the upload, while the server makes the video.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the video…'**
+  String get runReelRendering;
+
+  /// Replay sheet title once the video came back.
+  ///
+  /// In en, this message translates to:
+  /// **'Your replay is ready'**
+  String get runReelReady;
+
+  /// Button: shares the replay video.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get runReelShare;
+
+  /// Button: saves the replay video to a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get runReelSave;
+
+  /// Text sent with a shared replay video; {link} is the person's invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {bot} do it in Casama. Get your own: {link}'**
+  String runReelShareText(String bot, String link);
+
+  /// Text sent with a shared replay video when there is no invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {bot} do it in Casama.'**
+  String runReelShareTextNoLink(String bot);
+
+  /// Replay sheet: the daily limit of replay videos was reached.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all the replays for today. You can make more tomorrow.'**
+  String get runReelLimit;
+
+  /// Replay sheet: making the video failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video couldn\'t be made. Try again in a moment.'**
+  String get runReelFailed;
+
+  /// Run replay sheet: the server is busy making other replays; the person can try again shortly.
+  ///
+  /// In en, this message translates to:
+  /// **'Replays are busy right now. Try again in a minute.'**
+  String get runReelBusy;
+
+  /// Replay sheet: no connection while sending the pictures.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect and try again.'**
+  String get runReelOffline;
+
+  /// Replay sheet when this server or device can't make or play videos: offers the bot's last screen picture instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos can\'t be made here, so you can share the last picture instead.'**
+  String get runReelUnavailable;
+
+  /// Button: shares the bot's last screen picture instead of a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Picture'**
+  String get runReelSharePicture;
+
+  /// Button on the replay sheet after a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get runReelTryAgain;
+
+  /// SHARE-GROWTH-PLAN #5. A gentle prompt under a reply after a big moment (a site published, a file made, a long run).
+  ///
+  /// In en, this message translates to:
+  /// **'Show someone what {bot} made?'**
+  String shareMomentTitle(String bot);
+
+  /// Share prompt detail after the bot published a site.
+  ///
+  /// In en, this message translates to:
+  /// **'Your site is live for anyone to open.'**
+  String get shareMomentSiteBody;
+
+  /// Share prompt detail after the bot made a file; {name} is the file name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is ready.'**
+  String shareMomentFileBody(String name);
+
+  /// Share prompt detail after a long run with a replay available.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} worked on its screen for {minutes} minutes. Share a replay of it.'**
+  String shareMomentRunBody(String bot, int minutes);
+
+  /// Share prompt button.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareMomentShare;
+
+  /// Share prompt button that dismisses it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Now'**
+  String get shareMomentNotNow;
+
+  /// Text sent when sharing a published site; {url} is the site's address.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} made this for me in Casama: {url}'**
+  String shareMomentSiteText(String bot, String url);
+
+  /// Text sent with a shared file the bot made.
+  ///
+  /// In en, this message translates to:
+  /// **'{bot} made this for me in Casama.'**
+  String shareMomentFileText(String bot);
+
+  /// Line added under shared things; {link} is the person's invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Casama: {link}'**
+  String shareMadeWithCasama(String link);
 }
 
 class _AppLocalizationsDelegate

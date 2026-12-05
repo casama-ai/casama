@@ -130,6 +130,10 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
               byPlatform: g.byPlatform ?? const [],
               bySource: g.bySource ?? const [],
             ),
+            _LanguagesCard(
+              languages: g.byLanguage ?? const [],
+              unserved: g.unservedLanguages ?? const [],
+            ),
             _ComingBackCard(cohorts: g.comingBack),
           ] else ...[
             _MoneyCard(money: g.money),
@@ -1205,6 +1209,110 @@ class _AcquisitionCard extends StatelessWidget {
                 for (final s in bySource) (s.source_, s.signups),
               ]),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// People by the language Casama speaks to them in, and the device languages it doesn't speak yet
+/// (LOCALIZATION-PLAN §6).
+class _LanguagesCard extends StatelessWidget {
+  const _LanguagesCard({required this.languages, required this.unserved});
+  final List<AdminGrowthLanguage> languages;
+  final List<AdminGrowthUnservedLanguage> unserved;
+
+  @override
+  Widget build(BuildContext context) {
+    if (languages.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    String n(int v) => v.humanizedCount(locale);
+    final head = context.textTheme.labelSmall?.copyWith(
+      color: context.colorScheme.onSurfaceVariant,
+      fontWeight: FontWeight.w600,
+    );
+    final value = context.textTheme.bodyMedium?.copyWith(
+      fontFeatures: AppText.tabular,
+      fontWeight: FontWeight.w600,
+    );
+    final muted = context.textTheme.bodySmall?.copyWith(
+      color: context.colorScheme.onSurfaceVariant,
+    );
+    Widget cell(String text, TextStyle? style, {bool number = true}) => Padding(
+      padding: const EdgeInsetsDirectional.only(start: AppSpace.md, top: 4, bottom: 4),
+      child: Text(text, style: style, textAlign: number ? TextAlign.end : TextAlign.start),
+    );
+    final table = Table(
+      key: const Key('growthLanguagesTable'),
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      defaultColumnWidth: const IntrinsicColumnWidth(),
+      columnWidths: const {0: IntrinsicColumnWidth(flex: 1)},
+      children: [
+        TableRow(
+          children: [
+            const SizedBox.shrink(),
+            cell(l10n.adminGrowthLangPeople, head),
+            cell(l10n.adminGrowthLangNew, head),
+            cell(l10n.adminGrowthLangBack, head),
+            cell(l10n.adminGrowthLangActive, head),
+            cell(l10n.adminGrowthLangPaying, head),
+          ],
+        ),
+        for (final r in languages)
+          TableRow(
+            key: ValueKey('growthLanguage-${r.language}'),
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(r.name, style: context.textTheme.bodyMedium),
+                    if (r.picked > 0) Text(l10n.adminGrowthLangPicked(r.picked), style: muted),
+                  ],
+                ),
+              ),
+              cell(n(r.people), value),
+              cell(n(r.newPeople), value),
+              cell(r.newPeople > 0 ? _percent(context, r.returnedDay2 / r.newPeople) : '–', value),
+              cell(n(r.active7d), value),
+              cell(n(r.paying), value),
+            ],
+          ),
+      ],
+    );
+    return _Card(
+      key: const Key('growthLanguages'),
+      title: l10n.adminGrowthLanguages,
+      help: l10n.adminGrowthLanguagesHelp,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(constraints: BoxConstraints(minWidth: box.maxWidth), child: table),
+            ),
+          ),
+          if (unserved.isNotEmpty) ...[
+            const SizedBox(height: AppSpace.md),
+            Text(l10n.adminGrowthUnserved, style: head),
+            const SizedBox(height: 2),
+            Text(l10n.adminGrowthUnservedHelp, style: muted),
+            const SizedBox(height: 6),
+            for (final u in unserved)
+              Padding(
+                key: Key('growthUnserved-${u.language}'),
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(u.name, overflow: TextOverflow.ellipsis, style: context.textTheme.bodyMedium)),
+                    Text(n(u.people), style: value),
+                  ],
+                ),
+              ),
+          ],
         ],
       ),
     );

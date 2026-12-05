@@ -24,6 +24,17 @@ export const Referral = z
     /** Credits you've earned from invites, in US dollars. */
     earned_usd: z.number(),
     /**
+     * Credits on the way, in US dollars: what the friends still `pending` will earn you once they
+     * finish their first chat (within the reward cap). 0 when there's no reward. Optional for older
+     * servers.
+     */
+    pending_usd: z.number().optional(),
+    /**
+     * How many more friends can still earn you a reward (`reward_cap` minus `rewarded`, never
+     * below 0). Optional for older servers.
+     */
+    rewards_left: z.number().int().optional(),
+    /**
      * Who invited you, when you entered someone's code, and your welcome bonus: what you got
      * (`welcome_earned_usd`), or null while it waits for your first chat.
      */

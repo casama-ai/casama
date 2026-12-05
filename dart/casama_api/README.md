@@ -697,6 +697,8 @@ Class | Method | HTTP request | Description
 [*SelfhostApi*](doc/SelfhostApi.md) | [**setSelfhostLicense**](doc/SelfhostApi.md#setselfhostlicense) | **PUT** /v1/selfhost/license | Set this server&#39;s license key
 [*SelfhostApi*](doc/SelfhostApi.md) | [**turnOffSelfhostCloudModels**](doc/SelfhostApi.md#turnoffselfhostcloudmodels) | **POST** /v1/selfhost/cloud-models/off | Turn Casama Cloud models off; each bot goes back to its previous key (server admin)
 [*SelfhostApi*](doc/SelfhostApi.md) | [**updateSelfhostCloudModels**](doc/SelfhostApi.md#updateselfhostcloudmodels) | **PATCH** /v1/selfhost/cloud-models | Change who may use Casama Cloud, the daily limit per person and the fallbacks (server admin)
+[*ShareApi*](doc/ShareApi.md) | [**createReel**](doc/ShareApi.md#createreel) | **POST** /v1/share/reels | Make a short replay video (MP4) from a run&#39;s screen frames; nothing is kept
+[*ShareApi*](doc/ShareApi.md) | [**getInviteCard**](doc/ShareApi.md#getinvitecard) | **GET** /v1/share/invite-card | The 1200×630 preview picture of an invite link (no sign-in, cached for a day)
 [*SitesApi*](doc/SitesApi.md) | [**checkSiteAddress**](doc/SitesApi.md#checksiteaddress) | **GET** /v1/sites/address | Whether an address name is free, and why not when it isn&#39;t
 [*SitesApi*](doc/SitesApi.md) | [**createSiteReport**](doc/SitesApi.md#createsitereport) | **POST** /v1/site-reports | Report a site by its address (no sign-in; from the sites zone&#39;s own page)
 [*SitesApi*](doc/SitesApi.md) | [**listSites**](doc/SitesApi.md#listsites) | **GET** /v1/orgs/{id}/sites | The workspace&#39;s published sites with their hosts and states
@@ -915,6 +917,7 @@ Class | Method | HTTP request | Description
  - [AdminGrowthDay](doc/AdminGrowthDay.md)
  - [AdminGrowthFailure](doc/AdminGrowthFailure.md)
  - [AdminGrowthFirstSteps](doc/AdminGrowthFirstSteps.md)
+ - [AdminGrowthLanguage](doc/AdminGrowthLanguage.md)
  - [AdminGrowthMoney](doc/AdminGrowthMoney.md)
  - [AdminGrowthPaywallSource](doc/AdminGrowthPaywallSource.md)
  - [AdminGrowthPlan](doc/AdminGrowthPlan.md)
@@ -923,6 +926,7 @@ Class | Method | HTTP request | Description
  - [AdminGrowthRevenueDay](doc/AdminGrowthRevenueDay.md)
  - [AdminGrowthRevenueSource](doc/AdminGrowthRevenueSource.md)
  - [AdminGrowthSource](doc/AdminGrowthSource.md)
+ - [AdminGrowthUnservedLanguage](doc/AdminGrowthUnservedLanguage.md)
  - [AdminInactivity](doc/AdminInactivity.md)
  - [AdminInactivityEffective](doc/AdminInactivityEffective.md)
  - [AdminLinkServer](doc/AdminLinkServer.md)

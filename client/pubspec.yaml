@@ -150,6 +150,8 @@ flutter:
     - assets/scene/
     - assets/fonts/
     - assets/maps/
+    # Share to Story backgrounds, 1080×1920 (docs/SHARE-GROWTH-PLAN.md).
+    - assets/share/
     # The phone browser's site lists and page script (docs/PHONE-BROWSER-PLAN.md); used only in
     # builds with --dart-define=CASAMA_APP_BROWSER=true.
     - assets/app_browser/

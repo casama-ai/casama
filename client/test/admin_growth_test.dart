@@ -37,6 +37,13 @@ void main() {
           find.text('90%'),
           findsOneWidget,
         ); // 18 of 20 in their first week
+        // People by language (LOCALIZATION-PLAN §6), and the device languages we don't speak yet.
+        expect(find.byKey(const Key('growthLanguages')), findsOneWidget);
+        expect(find.text('Arabic'), findsOneWidget);
+        expect(find.text('3 picked it'), findsOneWidget);
+        expect(find.text('75%'), findsOneWidget); // 3 of 4 new Arabic speakers came back on day 2
+        expect(find.byKey(const Key('growthUnserved-sw')), findsOneWidget);
+        expect(find.text('Swahili'), findsOneWidget);
 
         // Revenue sub-tab
         await tester.tap(find.text('Revenue'));

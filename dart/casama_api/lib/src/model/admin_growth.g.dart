@@ -41,6 +41,12 @@ abstract class _$AdminGrowthCWProxy {
 
   AdminGrowth bySource(List<AdminGrowthSource>? bySource);
 
+  AdminGrowth byLanguage(List<AdminGrowthLanguage>? byLanguage);
+
+  AdminGrowth unservedLanguages(
+    List<AdminGrowthUnservedLanguage>? unservedLanguages,
+  );
+
   AdminGrowth conversion(AdminGrowthConversion? conversion);
 
   /// Creates a new instance with the provided field values.
@@ -69,6 +75,8 @@ abstract class _$AdminGrowthCWProxy {
     List<AdminGrowthFailure> failures,
     List<AdminGrowthPlatform>? byPlatform,
     List<AdminGrowthSource>? bySource,
+    List<AdminGrowthLanguage>? byLanguage,
+    List<AdminGrowthUnservedLanguage>? unservedLanguages,
     AdminGrowthConversion? conversion,
   });
 }
@@ -137,6 +145,15 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
       call(bySource: bySource);
 
   @override
+  AdminGrowth byLanguage(List<AdminGrowthLanguage>? byLanguage) =>
+      call(byLanguage: byLanguage);
+
+  @override
+  AdminGrowth unservedLanguages(
+    List<AdminGrowthUnservedLanguage>? unservedLanguages,
+  ) => call(unservedLanguages: unservedLanguages);
+
+  @override
   AdminGrowth conversion(AdminGrowthConversion? conversion) =>
       call(conversion: conversion);
 
@@ -167,6 +184,8 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
     Object? failures = const $CopyWithPlaceholder(),
     Object? byPlatform = const $CopyWithPlaceholder(),
     Object? bySource = const $CopyWithPlaceholder(),
+    Object? byLanguage = const $CopyWithPlaceholder(),
+    Object? unservedLanguages = const $CopyWithPlaceholder(),
     Object? conversion = const $CopyWithPlaceholder(),
   }) {
     return AdminGrowth(
@@ -241,6 +260,14 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
           ? _value.bySource
           // ignore: cast_nullable_to_non_nullable
           : bySource as List<AdminGrowthSource>?,
+      byLanguage: byLanguage == const $CopyWithPlaceholder()
+          ? _value.byLanguage
+          // ignore: cast_nullable_to_non_nullable
+          : byLanguage as List<AdminGrowthLanguage>?,
+      unservedLanguages: unservedLanguages == const $CopyWithPlaceholder()
+          ? _value.unservedLanguages
+          // ignore: cast_nullable_to_non_nullable
+          : unservedLanguages as List<AdminGrowthUnservedLanguage>?,
       conversion: conversion == const $CopyWithPlaceholder()
           ? _value.conversion
           // ignore: cast_nullable_to_non_nullable
@@ -335,6 +362,24 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
             ?.map((e) => AdminGrowthSource.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      byLanguage: $checkedConvert(
+        'by_language',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => AdminGrowthLanguage.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      ),
+      unservedLanguages: $checkedConvert(
+        'unserved_languages',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => AdminGrowthUnservedLanguage.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
       conversion: $checkedConvert(
         'conversion',
         (v) => v == null
@@ -355,6 +400,8 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
     'comingBack': 'coming_back',
     'byPlatform': 'by_platform',
     'bySource': 'by_source',
+    'byLanguage': 'by_language',
+    'unservedLanguages': 'unserved_languages',
   },
 );
 
@@ -377,5 +424,9 @@ Map<String, dynamic> _$AdminGrowthToJson(AdminGrowth instance) =>
       'failures': instance.failures.map((e) => e.toJson()).toList(),
       'by_platform': ?instance.byPlatform?.map((e) => e.toJson()).toList(),
       'by_source': ?instance.bySource?.map((e) => e.toJson()).toList(),
+      'by_language': ?instance.byLanguage?.map((e) => e.toJson()).toList(),
+      'unserved_languages': ?instance.unservedLanguages
+          ?.map((e) => e.toJson())
+          .toList(),
       'conversion': ?instance.conversion?.toJson(),
     };

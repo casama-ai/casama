@@ -217,6 +217,9 @@ class IoCompanion implements Companion {
   // Commands started through the tunnel, by request id: a cancel kills the command, not just the stream.
   final _execIds = <String, String>{};
   final _activeRuns = <String, int>{};
+  // What each run with a request in flight did last, newest last: when the run shown ends, the
+  // overlay and the island fall back to another one still going, or to nothing.
+  final _runActivity = <String, CompanionActivity>{};
 
   @override
   ValueListenable<CompanionStatus> get status => _status;
@@ -330,13 +333,17 @@ class IoCompanion implements Companion {
     final runId = a?['run_id'] as String?;
     if (a != null && runId != null) {
       _activeRuns[runId] = (_activeRuns[runId] ?? 0) + 1;
-      _activity.value = CompanionActivity(
+      final activity = CompanionActivity(
         runId: runId,
         bot: '${a['bot'] ?? ''}',
         botId: a['bot_id'] as String?,
         tool: '${a['tool'] ?? ''}',
         summary: '${a['summary'] ?? ''}',
       );
+      _runActivity
+        ..remove(runId)
+        ..[runId] = activity;
+      _activity.value = activity;
     }
     try {
       final port = _computerd!.port;
@@ -367,14 +374,23 @@ class IoCompanion implements Companion {
         if (left <= 0) {
           _activeRuns.remove(runId);
           // Keep the overlay up briefly so short actions are still visible.
-          Timer(const Duration(seconds: 2), () {
-            if (_activeRuns.isEmpty && _activity.value?.runId == runId) _activity.value = null;
-          });
+          Timer(const Duration(seconds: 2), _settleActivity);
         } else {
           _activeRuns[runId] = left;
         }
       }
     }
+  }
+
+  /// Once a run has no request in flight here, it stops showing as working on this computer: the
+  /// newest run still going takes its place, else nothing does. Checking only whether the run that
+  /// ended is the one shown left a bot "working" forever when two runs overlapped and the one shown
+  /// finished first.
+  void _settleActivity() {
+    _runActivity.removeWhere((runId, _) => !_activeRuns.containsKey(runId));
+    final shown = _activity.value;
+    if (shown != null && _activeRuns.containsKey(shown.runId)) return;
+    _activity.value = _runActivity.values.lastOrNull;
   }
 
   /// Stops a command computerd is running; hanging up its stream alone leaves it working.
@@ -406,6 +422,7 @@ class IoCompanion implements Companion {
     _computerd = null;
     _activity.value = null;
     _activeRuns.clear();
+    _runActivity.clear();
     _status.value = CompanionStatus.off;
   }
 }

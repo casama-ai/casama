@@ -39,6 +39,7 @@ import 'appearance_screen.dart';
 import 'me_avatar.dart';
 import 'settings_search_index.dart';
 import 'version_indicator.dart';
+import '../chat/widgets/intro_video.dart' show showIntroFilm;
 import '../../ui/app_card.dart';
 import '../../ui/shell_header.dart';
 import '../admin/admin_screen.dart';
@@ -426,6 +427,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   subtitle: l10n.helpAndSupportRow,
                   onTap: () => open('/settings/support'),
                   selected: sel('/settings/support'),
+                ),
+                // The film (SHARE-GROWTH-PLAN §2.8), beside Help and the version under it.
+                GroupedTile(
+                  key: const Key('settingsFilm'),
+                  icon: LucideIcons.circlePlay,
+                  iconColor: const Color(0xFF8B5CF6),
+                  title: l10n.settingsFilm,
+                  subtitle: l10n.supportIntroVideoHelp,
+                  showChevron: false,
+                  onTap: () => showIntroFilm(context, 'settings'),
                 ),
               ]),
               ...section(null, gapAbove: AppSpace.sm, [
@@ -1054,6 +1065,7 @@ Map<String, String> _settingsSearchWords(AppLocalizations l10n, {String? orgName
   l10n.usage: l10n.settingsWordsUsage,
   l10n.billing: l10n.settingsWordsBilling,
   l10n.inviteFriends: l10n.settingsWordsInviteFriends,
+  l10n.settingsFilm: l10n.settingsWordsFilm,
   l10n.adminConsole: l10n.settingsWordsAdminConsole,
   l10n.appearance: l10n.settingsWordsAppearance,
   l10n.quietHours: l10n.settingsWordsQuietHours,

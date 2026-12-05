@@ -116,6 +116,7 @@ class PartnerCodeCard extends StatelessWidget {
       return;
     }
     Haptic.tap();
+    logDirectShare(kind: ShareKind.partner, place: SharePlace.partners, target: 'copy');
     if (context.mounted) showMessage(context, context.l10n.inviteFriendsCopied);
   }
 
@@ -181,8 +182,12 @@ class PartnerCodeCard extends StatelessWidget {
               ),
               OutlinedButton.icon(
                 key: const Key('partnerShare'),
-                onPressed: () =>
-                    shareText(l10n.partnerShareText(partner.link, partner.code), origin: shareOrigin(context)),
+                onPressed: () => shareTracked(
+                  kind: ShareKind.partner,
+                  place: SharePlace.partners,
+                  text: l10n.partnerShareText(partner.link, partner.code),
+                  origin: shareOrigin(context),
+                ),
                 icon: const Icon(LucideIcons.share2, size: 16),
                 label: Text(l10n.inviteFriendsShare),
               ),

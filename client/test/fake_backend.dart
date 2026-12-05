@@ -6789,6 +6789,11 @@ class FakeBackend implements Backend {
           ),
       ],
       firstSteps: AdminGrowthFirstSteps(signedUp: 12, madeBot: 10, sentMessage: 9, firstValue: 6, cameBack: 8),
+      byLanguage: [
+        AdminGrowthLanguage(language: 'en', name: 'English', people: 40, picked: 0, newPeople: 8, returnedDay2: 4, active7d: 15, paying: 2),
+        AdminGrowthLanguage(language: 'ar', name: 'Arabic', people: 5, picked: 3, newPeople: 4, returnedDay2: 3, active7d: 2, paying: 0),
+      ],
+      unservedLanguages: [AdminGrowthUnservedLanguage(language: 'sw', name: 'Swahili', people: 7)],
       comingBack: [
         AdminGrowthCohort(week: '2026-11-16', size: 20, weeks: [
           AdminGrowthCohortWeek(eligible: 20, active: 18),
@@ -9922,6 +9927,22 @@ class FakeBackend implements Backend {
   Uint8List? screen;
   @override
   Future<Uint8List?> screenshot(String computerId) async => screen;
+
+  /// What [makeRunReel] answers (run replays); null makes a tiny fake MP4. Every call's frame
+  /// count and orientation is kept.
+  Future<Uint8List> Function(List<Uint8List> frames, ReelOrientation orientation, RunReelCancel? cancel)? onMakeRunReel;
+  final runReelCalls = <(int, ReelOrientation)>[];
+  @override
+  Future<Uint8List> makeRunReel(
+    List<Uint8List> frames,
+    ReelOrientation orientation, {
+    void Function(double sent)? onProgress,
+    RunReelCancel? cancel,
+  }) async {
+    runReelCalls.add((frames.length, orientation));
+    onProgress?.call(1);
+    return onMakeRunReel?.call(frames, orientation, cancel) ?? Uint8List.fromList(const [0, 0, 0, 24, 102, 116, 121, 112]);
+  }
 
   /// What [screenPicture] answers (the screen card), and every call it got.
   ScreenPicture Function(String computerId, String? etag)? onScreenPicture;

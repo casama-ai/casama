@@ -17,6 +17,7 @@ import '../../../ui/bot_cursor.dart';
 import '../../../ui/shell_layout.dart';
 import '../../../ui/screen_tile.dart';
 import '../../computer/bot_cursors.dart';
+import '../../share/run_reel_recorder.dart';
 import '../chat_controller.dart';
 import '../chat_detail.dart';
 import '../../../ui/decode_size.dart';
@@ -319,6 +320,10 @@ class _ScreenCardState extends ConsumerState<ScreenCard> with WidgetsBindingObse
         _update();
       });
     }
+    // The reply ended well: its kept frames can be offered as a replay (SHARE-GROWTH-PLAN #4).
+    if ((prev?.running ?? false) && !next.running && !next.failed && next.reply == prev?.reply) {
+      ref.read(runReelRecorderProvider).finish(widget.botId, next.reply);
+    }
     // The reply ended: "Done" for a moment when it went well, at once when it didn't.
     if ((prev?.running ?? false) && !next.running && _shown && !next.failed) {
       _done = true;
@@ -458,7 +463,10 @@ class _ScreenCardState extends ConsumerState<ScreenCard> with WidgetsBindingObse
     switch (pic.status) {
       case ScreenPictureStatus.fresh:
         _picture = pic.bytes;
-        if (pic.bytes != null) LivePreviewCache.put(id, pic.bytes!);
+        if (pic.bytes != null) {
+          LivePreviewCache.put(id, pic.bytes!);
+          _record(id, pic.bytes!);
+        }
         _etag = pic.etag;
         _freshPicture();
       case ScreenPictureStatus.unchanged:
@@ -472,6 +480,13 @@ class _ScreenCardState extends ConsumerState<ScreenCard> with WidgetsBindingObse
     _update();
     _next?.cancel();
     if (_polling) _next = Timer(ScreenCardTimes.between, () => unawaited(_fetch()));
+  }
+
+  /// Keeps a new picture for a run replay while the bot works (not while a person holds the screen).
+  void _record(String computer, Uint8List bytes) {
+    final w = _work;
+    if (w == null || !w.running || w.held || w.reply.isEmpty) return;
+    ref.read(runReelRecorderProvider).add(chat: widget.botId, reply: w.reply, computer: computer, botName: _botName, bytes: bytes);
   }
 
   /// The picture on screen is current: undim it and restart the stale clocks.

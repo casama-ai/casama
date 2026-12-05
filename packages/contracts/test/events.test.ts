@@ -139,6 +139,8 @@ describe("openapi", () => {
             "/v1/selfhost/licenses/trial",
             // Letting an address past the waitlist comes before its first sign-in (the personal license).
             "/v1/selfhost/licenses/admit",
+            // An invite link's preview picture is fetched by chat apps unfurling the link (SHARE-GROWTH-PLAN, D-663).
+            "/v1/share/invite-card",
           ].includes(path)
         )
           expect(Object.keys(op.responses)).toContain("401");

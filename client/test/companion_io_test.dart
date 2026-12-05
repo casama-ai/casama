@@ -31,7 +31,7 @@ void main() {
     );
     final ws = await connected.future;
 
-    Future<(int, String)> call(String id, String method, String path, {Object? json}) async {
+    Future<(int, String)> call(String id, String method, String path, {Object? json, String run = 'r1', String bot = 'Ada'}) async {
       final done = Completer<(int, String)>();
       var status = 0;
       final body = StringBuffer();
@@ -51,7 +51,7 @@ void main() {
         'path': path,
         'headers': {if (json != null) 'content-type': 'application/json'},
         if (json != null) 'body': base64Encode(utf8.encode(jsonEncode(json))),
-        'activity': {'run_id': 'r1', 'bot': 'Ada', 'tool': 'shell.exec', 'summary': 'cat hello.txt'},
+        'activity': {'run_id': run, 'bot': bot, 'tool': 'shell.exec', 'summary': 'cat hello.txt'},
       }));
       return done.future.timeout(const Duration(seconds: 20));
     }
@@ -64,6 +64,17 @@ void main() {
 
     final outside = await call('2', 'GET', '/files?path=%2Fetc%2Fhosts');
     expect(outside.$1, 403);
+
+    // Two runs overlap and the one shown finishes first: the other shows until it ends too, and
+    // then nothing says a bot is working here (it used to stay on the one that ended first).
+    final slow = call('3', 'POST', '/exec', json: {'cmd': 'sleep 4; echo done'});
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await call('4', 'POST', '/exec', json: {'cmd': 'cat hello.txt'}, run: 'r2', bot: 'Bea');
+    await Future<void>.delayed(const Duration(milliseconds: 2200));
+    expect(c.activity.value?.runId, 'r1', reason: 'r2 ended; r1 is still going');
+    await slow;
+    await Future<void>.delayed(const Duration(milliseconds: 2200));
+    expect(c.activity.value, isNull);
 
     await c.stop();
     await server.close(force: true);

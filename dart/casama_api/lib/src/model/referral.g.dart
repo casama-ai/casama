@@ -27,6 +27,10 @@ abstract class _$ReferralCWProxy {
 
   Referral earnedUsd(num earnedUsd);
 
+  Referral pendingUsd(num? pendingUsd);
+
+  Referral rewardsLeft(int? rewardsLeft);
+
   Referral invitedBy(ReferralInvitedBy? invitedBy);
 
   Referral redeemUntil(DateTime? redeemUntil);
@@ -52,6 +56,8 @@ abstract class _$ReferralCWProxy {
     int rewarded,
     int pending,
     num earnedUsd,
+    num? pendingUsd,
+    int? rewardsLeft,
     ReferralInvitedBy? invitedBy,
     DateTime? redeemUntil,
     ReferralInvites? invites,
@@ -96,6 +102,12 @@ class _$ReferralCWProxyImpl implements _$ReferralCWProxy {
   Referral earnedUsd(num earnedUsd) => call(earnedUsd: earnedUsd);
 
   @override
+  Referral pendingUsd(num? pendingUsd) => call(pendingUsd: pendingUsd);
+
+  @override
+  Referral rewardsLeft(int? rewardsLeft) => call(rewardsLeft: rewardsLeft);
+
+  @override
   Referral invitedBy(ReferralInvitedBy? invitedBy) =>
       call(invitedBy: invitedBy);
 
@@ -125,6 +137,8 @@ class _$ReferralCWProxyImpl implements _$ReferralCWProxy {
     Object? rewarded = const $CopyWithPlaceholder(),
     Object? pending = const $CopyWithPlaceholder(),
     Object? earnedUsd = const $CopyWithPlaceholder(),
+    Object? pendingUsd = const $CopyWithPlaceholder(),
+    Object? rewardsLeft = const $CopyWithPlaceholder(),
     Object? invitedBy = const $CopyWithPlaceholder(),
     Object? redeemUntil = const $CopyWithPlaceholder(),
     Object? invites = const $CopyWithPlaceholder(),
@@ -171,6 +185,14 @@ class _$ReferralCWProxyImpl implements _$ReferralCWProxy {
           ? _value.earnedUsd
           // ignore: cast_nullable_to_non_nullable
           : earnedUsd as num,
+      pendingUsd: pendingUsd == const $CopyWithPlaceholder()
+          ? _value.pendingUsd
+          // ignore: cast_nullable_to_non_nullable
+          : pendingUsd as num?,
+      rewardsLeft: rewardsLeft == const $CopyWithPlaceholder()
+          ? _value.rewardsLeft
+          // ignore: cast_nullable_to_non_nullable
+          : rewardsLeft as int?,
       invitedBy: invitedBy == const $CopyWithPlaceholder()
           ? _value.invitedBy
           // ignore: cast_nullable_to_non_nullable
@@ -230,6 +252,8 @@ Referral _$ReferralFromJson(Map<String, dynamic> json) => $checkedCreate(
       rewarded: $checkedConvert('rewarded', (v) => (v as num).toInt()),
       pending: $checkedConvert('pending', (v) => (v as num).toInt()),
       earnedUsd: $checkedConvert('earned_usd', (v) => v as num),
+      pendingUsd: $checkedConvert('pending_usd', (v) => v as num?),
+      rewardsLeft: $checkedConvert('rewards_left', (v) => (v as num?)?.toInt()),
       invitedBy: $checkedConvert(
         'invited_by',
         (v) => v == null
@@ -254,6 +278,8 @@ Referral _$ReferralFromJson(Map<String, dynamic> json) => $checkedCreate(
     'welcomeUsd': 'welcome_usd',
     'rewardCap': 'reward_cap',
     'earnedUsd': 'earned_usd',
+    'pendingUsd': 'pending_usd',
+    'rewardsLeft': 'rewards_left',
     'invitedBy': 'invited_by',
     'redeemUntil': 'redeem_until',
   },
@@ -270,6 +296,8 @@ Map<String, dynamic> _$ReferralToJson(Referral instance) => <String, dynamic>{
   'rewarded': instance.rewarded,
   'pending': instance.pending,
   'earned_usd': instance.earnedUsd,
+  'pending_usd': ?instance.pendingUsd,
+  'rewards_left': ?instance.rewardsLeft,
   'invited_by': instance.invitedBy?.toJson(),
   'redeem_until': instance.redeemUntil?.toIso8601String(),
   'invites': ?instance.invites?.toJson(),

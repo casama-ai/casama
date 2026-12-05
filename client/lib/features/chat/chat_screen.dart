@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dio/dio.dart' show DioException, DioExceptionType;
 
+import '../share/share_moments.dart' show ChatShareRow;
 import '../../core/backend.dart';
 import '../../core/billing.dart';
 import '../../core/license_errors.dart';
@@ -2690,6 +2691,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             }),
           );
       }
+    }
+
+    // Under the newest finished reply: a share moment or Share a Replay (SHARE-GROWTH-PLAN #4, #5).
+    // The row follows its own state, so it is built once and keeps no gap while empty.
+    if (!chat.running && entries.isNotEmpty) {
+      rows.add(_Row(const ValueKey('share-row'), 0, () => ChatShareRow(chatId: widget.botId), inputs: widget.botId));
     }
 
     // Thinking between steps, or before the first word of the reply.

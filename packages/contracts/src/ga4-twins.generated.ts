@@ -70,6 +70,44 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "place",
     "named"
   ],
+  "share_result": [
+    "kind",
+    "place",
+    "status",
+    "target"
+  ],
+  "invite_sheet_opened": [
+    "place"
+  ],
+  "invite_sheet_closed": [
+    "place",
+    "outcome"
+  ],
+  "invite_contacts_result": [
+    "status"
+  ],
+  "run_reel_offered": [
+    "frames",
+    "source"
+  ],
+  "run_reel_requested": [
+    "orientation",
+    "frames"
+  ],
+  "run_reel_ready": [
+    "orientation",
+    "seconds"
+  ],
+  "run_reel_failed": [
+    "reason"
+  ],
+  "share_moment_shown": [
+    "moment"
+  ],
+  "share_moment_acted": [
+    "moment",
+    "action"
+  ],
   "comp_redeem_next_step": [
     "action",
     "surface",

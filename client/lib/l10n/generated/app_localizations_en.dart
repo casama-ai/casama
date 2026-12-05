@@ -26210,6 +26210,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminGrowthBySource => 'By source';
 
   @override
+  String get adminGrowthLanguages => 'People by language';
+
+  @override
+  String get adminGrowthLanguagesHelp =>
+      'The language Casama speaks to each person: the one they picked in Settings, else their device\'s, else English. New and back on day 2 count people who signed up in this range.';
+
+  @override
+  String get adminGrowthLangPeople => 'People';
+
+  @override
+  String get adminGrowthLangNew => 'New';
+
+  @override
+  String get adminGrowthLangBack => 'Back day 2';
+
+  @override
+  String get adminGrowthLangActive => 'Active 7d';
+
+  @override
+  String get adminGrowthLangPaying => 'Paying';
+
+  @override
+  String adminGrowthLangPicked(int count) {
+    return '$count picked it';
+  }
+
+  @override
+  String get adminGrowthUnserved => 'Device languages we don\'t speak yet';
+
+  @override
+  String get adminGrowthUnservedHelp =>
+      'These people get English. The biggest ones are where a new language would help most.';
+
+  @override
   String adminGrowthChartSemantics(int days, String series) {
     return 'Chart of $series over $days days';
   }
@@ -32115,4 +32149,292 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxCloseConfirmCancel => 'Keep open';
+
+  @override
+  String get inviteSheetTitle => 'Send Your Invite';
+
+  @override
+  String get inviteSheetSubtitle => 'Pick how to send it.';
+
+  @override
+  String inviteSheetSubtitleNamed(String name) {
+    return 'For $name. Pick how to send it.';
+  }
+
+  @override
+  String get inviteCardHeadline => 'You\'re invited to Casama';
+
+  @override
+  String inviteCardHeadlineNamed(String name) {
+    return '$name, you\'re invited to Casama';
+  }
+
+  @override
+  String inviteCardPerkBonus(String amount) {
+    return 'Plus $amount of free usage after the first chat';
+  }
+
+  @override
+  String get inviteCardPerkScarce => 'Skip the waitlist and get in right away';
+
+  @override
+  String get inviteCardPerk => 'AI teammates that get things done for you';
+
+  @override
+  String get inviteSendWhatsApp => 'WhatsApp';
+
+  @override
+  String get inviteSendTelegram => 'Telegram';
+
+  @override
+  String get inviteSendMessages => 'Messages';
+
+  @override
+  String get inviteSendEmail => 'Email';
+
+  @override
+  String get inviteSendMore => 'More';
+
+  @override
+  String get inviteSendFailed =>
+      'Couldn\'t open that app. Pick it from More instead.';
+
+  @override
+  String get inviteEmailSubject => 'Your invite to Casama';
+
+  @override
+  String get inviteStory => 'Share to Story';
+
+  @override
+  String get inviteStoryHelp =>
+      'A picture with your QR code, for Stories and Status';
+
+  @override
+  String get inviteQr => 'Show QR Code';
+
+  @override
+  String get inviteQrHelp => 'For a friend who\'s right next to you';
+
+  @override
+  String get inviteContacts => 'From Contacts';
+
+  @override
+  String get inviteContactsHelp =>
+      'Pick a friend. Their details stay on this device.';
+
+  @override
+  String get inviteCopyLinkHelp => 'Paste it anywhere';
+
+  @override
+  String get inviteWatchFilm => 'Watch the Casama Film';
+
+  @override
+  String get inviteStoryHeadline => 'I saved you a Casama invite';
+
+  @override
+  String inviteStoryHeadlineNamed(String name) {
+    return '$name, I saved you a Casama invite';
+  }
+
+  @override
+  String get inviteStoryScan => 'Scan to join';
+
+  @override
+  String get inviteStoryShare => 'Share Picture';
+
+  @override
+  String get inviteStoryPick => 'Swipe to pick a picture';
+
+  @override
+  String get inviteStoryFailed => 'Couldn\'t make the picture. Try again.';
+
+  @override
+  String get inviteQrTitle => 'Scan to Join Casama';
+
+  @override
+  String get inviteQrBody =>
+      'Let your friend scan this with their phone\'s camera.';
+
+  @override
+  String inviteQrCode(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get inviteQrShare => 'Share QR Code';
+
+  @override
+  String get inviteQrClose => 'Close';
+
+  @override
+  String inviteContactsTitle(String name) {
+    return 'Send to $name';
+  }
+
+  @override
+  String get inviteContactsTitlePlain => 'Send Your Invite';
+
+  @override
+  String get inviteContactsBody =>
+      'Their name goes on the invite page. Nothing else leaves this device.';
+
+  @override
+  String get inviteContactsNone =>
+      'This contact has no phone number or email. Pick another way to send it.';
+
+  @override
+  String get inviteContactsDenied =>
+      'Casama can\'t see your contacts. You can allow it in Settings.';
+
+  @override
+  String get inviteContactsOpenSettings => 'Open Settings';
+
+  @override
+  String get inviteStatJoined => 'Joined';
+
+  @override
+  String get inviteStatQualified => 'Qualified';
+
+  @override
+  String get inviteStatEarned => 'Earned';
+
+  @override
+  String get inviteStatLeft => 'Invites Left';
+
+  @override
+  String get settingsFilm => 'Watch the Casama Film';
+
+  @override
+  String get settingsWordsFilm =>
+      'intro video movie tour demo trailer about what is casama';
+
+  @override
+  String get madeWithCasama => 'Made with Casama';
+
+  @override
+  String get runReelOffer => 'Share a Replay';
+
+  @override
+  String runReelOfferHint(String bot) {
+    return 'Make a short video of what $bot did on its screen';
+  }
+
+  @override
+  String runReelSubtitle(String bot) {
+    return 'A short, sped-up video of $bot at work.';
+  }
+
+  @override
+  String runReelPrivacy(String bot) {
+    return 'This shows what was on $bot\'s screen. Check it before you share.';
+  }
+
+  @override
+  String runReelMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moments',
+      one: '1 moment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runReelWide => 'Wide';
+
+  @override
+  String get runReelTall => 'Tall';
+
+  @override
+  String get runReelMake => 'Make Video';
+
+  @override
+  String get runReelSending => 'Sending pictures…';
+
+  @override
+  String get runReelRendering => 'Making the video…';
+
+  @override
+  String get runReelReady => 'Your replay is ready';
+
+  @override
+  String get runReelShare => 'Share';
+
+  @override
+  String get runReelSave => 'Save';
+
+  @override
+  String runReelShareText(String bot, String link) {
+    return 'Watch $bot do it in Casama. Get your own: $link';
+  }
+
+  @override
+  String runReelShareTextNoLink(String bot) {
+    return 'Watch $bot do it in Casama.';
+  }
+
+  @override
+  String get runReelLimit =>
+      'That\'s all the replays for today. You can make more tomorrow.';
+
+  @override
+  String get runReelFailed =>
+      'The video couldn\'t be made. Try again in a moment.';
+
+  @override
+  String get runReelBusy =>
+      'Replays are busy right now. Try again in a minute.';
+
+  @override
+  String get runReelOffline => 'You\'re offline. Connect and try again.';
+
+  @override
+  String get runReelUnavailable =>
+      'Videos can\'t be made here, so you can share the last picture instead.';
+
+  @override
+  String get runReelSharePicture => 'Share Picture';
+
+  @override
+  String get runReelTryAgain => 'Try Again';
+
+  @override
+  String shareMomentTitle(String bot) {
+    return 'Show someone what $bot made?';
+  }
+
+  @override
+  String get shareMomentSiteBody => 'Your site is live for anyone to open.';
+
+  @override
+  String shareMomentFileBody(String name) {
+    return '$name is ready.';
+  }
+
+  @override
+  String shareMomentRunBody(String bot, int minutes) {
+    return '$bot worked on its screen for $minutes minutes. Share a replay of it.';
+  }
+
+  @override
+  String get shareMomentShare => 'Share';
+
+  @override
+  String get shareMomentNotNow => 'Not Now';
+
+  @override
+  String shareMomentSiteText(String bot, String url) {
+    return '$bot made this for me in Casama: $url';
+  }
+
+  @override
+  String shareMomentFileText(String bot) {
+    return '$bot made this for me in Casama.';
+  }
+
+  @override
+  String shareMadeWithCasama(String link) {
+    return 'Made with Casama: $link';
+  }
 }

@@ -429,6 +429,10 @@ class RunTracker extends Notifier<List<TrackedRun>> {
     if (!_somethingRuns) {
       _timer?.cancel();
       _timer = null;
+      // One look after launch even with nothing going: until the tracker has heard from the
+      // server, a Live Activity or Android live notification left from before (the app was
+      // closed while a run went) never ends, and keeps saying a bot is working.
+      if (!ref.read(islandSyncedProvider) && ref.read(botsProvider).hasValue) unawaited(check());
       return;
     }
     _timer ??= Timer(pace, () => unawaited(check()));
@@ -465,7 +469,6 @@ class RunTracker extends Notifier<List<TrackedRun>> {
         return;
       }
       if (_stale(orgId)) return;
-      if (!ref.read(islandSyncedProvider)) ref.read(islandSyncedProvider.notifier).set(true);
       final me = backend.userId;
       final automation = ref.read(islandFollowsAutomationProvider);
       final subRuns = _foldSubRuns(rows);
@@ -531,6 +534,13 @@ class RunTracker extends Notifier<List<TrackedRun>> {
           );
         }
         _put(next);
+      }
+      // Caught up with the server: native code may now end what the feed doesn't list. Only after
+      // the listed runs are in the feed (marking it before the step reads above let a phone end a
+      // run's Live Activity that was still going), and only with the bots known (an empty list
+      // would have listed nothing).
+      if (!ref.read(islandSyncedProvider) && ref.read(botsProvider).hasValue) {
+        ref.read(islandSyncedProvider.notifier).set(true);
       }
 
       // Runs the server no longer lists have ended: one read of each says how.

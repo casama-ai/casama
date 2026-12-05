@@ -22,7 +22,7 @@ import '../../ui/painted_cover.dart';
 import '../../ui/shell_header.dart';
 import '../auth/invite_gate.dart' show openHaveInvite;
 import '../workspaces/join_flow.dart' show JoinCard, JoinCardSkeleton;
-import 'invite_ask.dart' show InvitePlace, sendInvite;
+import 'invite_ask.dart' show InvitePlace, invitedLinkFor, sendInvite;
 import 'partners.dart';
 
 /// Invite friends (D-211): your invite code and link, what it has earned you, and who invited you.
@@ -36,20 +36,28 @@ final referralProvider = FutureProvider<Referral?>((ref) async {
   }
 });
 
-/// A friend's code from an invite link (casama.ai/i/<code>), kept on disk until the person is
-/// signed in and has said yes or no to it, so it survives installing the app and signing up.
+/// A friend's code from an invite link (casama.ai/i/<code>) or Google Play's install referrer
+/// (`invite=<code>`, from the invite page's Play button), kept on disk until the person is signed
+/// in and has said yes or no to it, so it survives installing the app and signing up.
 class PendingReferral extends Notifier<String?> {
-  static const _key = 'casama.pending_referral';
+  static const _key = PendingInviteCode.key;
 
   @override
   String? build() {
+    _load();
+    // A code that arrives later (Google Play's install referrer, read at the first open).
+    PendingInviteCode.changes.addListener(_load);
+    ref.onDispose(() => PendingInviteCode.changes.removeListener(_load));
+    return null;
+  }
+
+  void _load() {
     SharedPreferences.getInstance()
         .then((p) {
           final saved = p.getString(_key);
           if (saved != null && state == null) state = saved;
         })
         .catchError((_) {});
-    return null;
   }
 
   void set(String? code) {
@@ -124,7 +132,8 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
       return;
     }
     Haptic.tap();
-    Analytics.log('referral_shared', {'method': method});
+    Analytics.log('referral_shared', {'method': method, 'place': 'settings'});
+    logDirectShare(kind: ShareKind.inviteLink, place: SharePlace.settings, target: 'copy');
     if (mounted) showMessage(context, context.l10n.inviteFriendsCopied);
   }
 
@@ -239,14 +248,12 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
         sentBy == null &&
         (r.redeemUntil != null || partner?.canClaim == true);
     final scheme = context.colorScheme;
-    final colors = context.appColors;
     final hasReward = r.rewardUsd > 0;
     final reward = creditLabel(context, r.rewardUsd);
     final welcome = creditLabel(context, r.welcomeUsd);
     // Both sides get something: "you each get $2" when the amounts match.
     final both = hasReward && r.welcomeUsd > 0;
     final same = both && r.rewardUsd == r.welcomeUsd;
-    final left = (r.rewardCap - r.rewarded).clamp(0, r.rewardCap);
     return [
       AppCard(
         key: const Key('inviteFriendsHero'),
@@ -340,7 +347,7 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     key: const Key('inviteFriendsCopyLink'),
-                    onPressed: () => _copy(r.link!, 'copy'),
+                    onPressed: () => _copy(invitedLinkFor(context, r.link!, null), 'copy'),
                     icon: const Icon(LucideIcons.link, size: 18),
                     label: Text(l10n.inviteFriendsCopyLink),
                   ),
@@ -384,11 +391,13 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
         ),
       ],
       SectionHeader(title: l10n.inviteFriendsProgress),
-      GroupedCard(
-        children: [
-          // While Casama Cloud is invite-only (D-427): how many of this member's invites are left.
-          // Never "invite friends to get in" (App Store 3.2.2): these let others in, not this person.
-          if (r.invites case final invites?)
+      InviteProgressCard(referral: r),
+      // While Casama Cloud is invite-only (D-427): how many of this member's invites are left.
+      // Never "invite friends to get in" (App Store 3.2.2): these let others in, not this person.
+      if (r.invites case final invites?) ...[
+        const SizedBox(height: AppSpace.sm),
+        GroupedCard(
+          children: [
             GroupedTile(
               key: const Key('inviteFriendsInvites'),
               icon: LucideIcons.ticket,
@@ -397,42 +406,9 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                   ? l10n.inviteFriendsInvitesUsed(invites.used, invites.total)
                   : l10n.inviteFriendsInvitesLocked,
             ),
-          GroupedTile(
-            key: const Key('inviteFriendsJoined'),
-            icon: LucideIcons.users,
-            title: l10n.inviteFriendsJoined,
-            trailing: Text(
-              '${r.invited}',
-              style: context.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                fontFeatures: AppText.tabular,
-              ),
-            ),
-            subtitle: r.pending > 0
-                ? l10n.inviteFriendsPending(r.pending)
-                : null,
-          ),
-          if (hasReward || r.earnedUsd > 0)
-            GroupedTile(
-              key: const Key('inviteFriendsEarned'),
-              icon: LucideIcons.banknote,
-              iconColor: colors.positive,
-              title: l10n.inviteFriendsEarned,
-              trailing: Text(
-                creditLabel(context, r.earnedUsd),
-                style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: AppText.tabular,
-                ),
-              ),
-              subtitle: hasReward
-                  ? (left > 0
-                        ? l10n.inviteFriendsLeft(left)
-                        : l10n.inviteFriendsCapReached)
-                  : null,
-            ),
-        ],
-      ),
+          ],
+        ),
+      ],
       SectionHeader(title: l10n.inviteFriendsHow),
       GroupedCard(
         children: [
@@ -540,6 +516,142 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
       ],
       const SizedBox(height: AppSpace.xl),
     ];
+  }
+}
+
+/// Invite Friends' progress (docs/SHARE-GROWTH-PLAN.md §2.7): friends who joined, friends who
+/// qualified (finished a first chat, which is when rewards are paid), free usage earned and invites
+/// left, with how far along the reward cap is.
+class InviteProgressCard extends StatelessWidget {
+  const InviteProgressCard({super.key, required this.referral});
+
+  final Referral referral;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    final colors = context.appColors;
+    final r = referral;
+    final hasReward = r.rewardUsd > 0;
+    final invites = r.invites;
+    final stats = <Widget>[
+      _Stat(key: const Key('inviteStatJoined'), icon: LucideIcons.users, color: scheme.primary, value: r.invited, label: l10n.inviteStatJoined),
+      _Stat(key: const Key('inviteStatQualified'), icon: LucideIcons.badgeCheck, color: const Color(0xFF8B5CF6), value: r.rewarded, label: l10n.inviteStatQualified),
+      if (hasReward || r.earnedUsd > 0)
+        _Stat(
+          key: const Key('inviteStatEarned'),
+          icon: LucideIcons.banknote,
+          color: colors.positive,
+          value: r.earnedUsd,
+          label: l10n.inviteStatEarned,
+          format: (v) => creditLabel(context, v),
+        ),
+      if (invites != null)
+        _Stat(key: const Key('inviteStatLeft'), icon: LucideIcons.ticket, color: const Color(0xFFFF6FAE), value: invites.left, label: l10n.inviteStatLeft),
+    ];
+    final cap = r.rewardCap;
+    final done = r.rewarded.clamp(0, cap > 0 ? cap : r.rewarded);
+    return AppCard(
+      key: const Key('inviteProgress'),
+      padding: const EdgeInsets.all(AppSpace.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < stats.length; i++) ...[
+                  if (i > 0) VerticalDivider(width: AppSpace.sm, thickness: 1, color: colors.hairline),
+                  Expanded(child: stats[i]),
+                ],
+              ],
+            ),
+          ),
+          if (hasReward && cap > 0) ...[
+            const SizedBox(height: AppSpace.md),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: done / cap),
+              duration: AppMotion.of(context, const Duration(milliseconds: 700)),
+              curve: AppMotion.curve,
+              builder: (_, t, _) => ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                child: LinearProgressIndicator(
+                  key: const Key('inviteRewardBar'),
+                  value: t,
+                  minHeight: 8,
+                  backgroundColor: scheme.primary.withValues(alpha: 0.12),
+                  color: scheme.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpace.xs),
+            Text(
+              done < cap ? l10n.inviteFriendsLeft(cap - done) : l10n.inviteFriendsCapReached,
+              key: const Key('inviteRewardLeft'),
+              style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular),
+            ),
+          ],
+          if (r.pending > 0) ...[
+            const SizedBox(height: AppSpace.xxs),
+            Text(
+              l10n.inviteFriendsPending(r.pending),
+              key: const Key('inviteProgressPending'),
+              style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One number in [InviteProgressCard], counting up as it appears.
+class _Stat extends StatelessWidget {
+  const _Stat({super.key, required this.icon, required this.color, required this.value, required this.label, this.format});
+
+  final IconData icon;
+  final Color color;
+  final num value;
+  final String label;
+  final String Function(num value)? format;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final shown = format ?? (v) => '${v.round()}';
+    return Semantics(
+      label: '$label: ${shown(value)}',
+      excludeSemantics: true,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(height: AppSpace.xxs),
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: value.toDouble()),
+            duration: AppMotion.of(context, const Duration(milliseconds: 700)),
+            curve: AppMotion.curve,
+            builder: (_, v, _) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                // Whole steps while counting; the exact amount once it lands.
+                v == value ? shown(value) : shown(format == null ? v.round() : v),
+                maxLines: 1,
+                style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppText.tabular),
+              ),
+            ),
+          ),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
   }
 }
 

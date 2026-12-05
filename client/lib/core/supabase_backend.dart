@@ -8297,6 +8297,69 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<Uint8List> makeRunReel(
+    List<Uint8List> frames,
+    ReelOrientation orientation, {
+    void Function(double sent)? onProgress,
+    RunReelCancel? cancel,
+  }) async {
+    final token = CancelToken();
+    cancel?.onCancel(token.cancel);
+    final form = FormData();
+    form.fields.add(MapEntry('orientation', orientation.name));
+    for (var i = 0; i < frames.length; i++) {
+      final f = frames[i];
+      // PNG starts with 0x89 'P'; everything else the screen card gets is JPEG.
+      final png = f.length > 3 && f[0] == 0x89 && f[1] == 0x50;
+      form.files.add(
+        MapEntry(
+          'frames',
+          MultipartFile.fromBytes(f, filename: 'frame-${i.toString().padLeft(3, '0')}.${png ? 'png' : 'jpg'}', contentType: DioMediaType('image', png ? 'png' : 'jpeg')),
+        ),
+      );
+    }
+    try {
+      final res = await api.api.dio.post<List<int>>(
+        '/v1/share/reels',
+        data: form,
+        cancelToken: token,
+        onSendProgress: onProgress == null ? null : (sent, total) => onProgress(total > 0 ? (sent / total).clamp(0.0, 1.0) : 0),
+        options: Options(
+          headers: authHeaders,
+          responseType: ResponseType.bytes,
+          sendTimeout: const Duration(seconds: 180),
+          // The job box renders after the upload: allow it time.
+          receiveTimeout: const Duration(seconds: 180),
+        ),
+      );
+      final bytes = res.data;
+      if (bytes == null || bytes.isEmpty) throw const RunReelException('failed');
+      return Uint8List.fromList(bytes);
+    } on DioException catch (e) {
+      if (CancelToken.isCancel(e) || (cancel?.cancelled ?? false)) throw const RunReelException('cancelled');
+      final r = e.response;
+      if (r == null) {
+        throw RunReelException(
+          e.type == DioExceptionType.connectionError || e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.sendTimeout ? 'offline' : 'failed',
+        );
+      }
+      final data = r.data;
+      final text = data is List<int> ? utf8.decode(data, allowMalformed: true) : '$data';
+      const known = ['too_few_frames', 'too_large', 'bad_frame', 'reel_limit', 'reels_unavailable', 'reels_busy', 'reel_failed'];
+      final code = known.where(text.contains).firstOrNull;
+      throw RunReelException(
+        code ??
+            switch (r.statusCode) {
+              429 => 'reel_limit',
+              503 => 'reels_unavailable',
+              413 => 'too_large',
+              _ => 'failed',
+            },
+      );
+    }
+  }
+
+  @override
   Future<ScreenPicture> screenPicture(String computerId, {int width = 480, String? etag, bool wake = false}) async {
     try {
       final res = await api.computers.computerScreenshot(

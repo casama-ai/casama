@@ -87,6 +87,9 @@ class InstallTracker {
       // A creator's code carried through Google Play (casama.ai/c/<code>, D-543): kept on this
       // device and claimed once the person signs in. It goes nowhere else.
       await PartnerCodeStore.save(partnerCodeFromReferrer(play), via: 'play_referrer', replace: false, prefs: p);
+      // A friend's invite code from the invite page's Play button (`invite=<code>`): kept as the
+      // pending friend code, the same as opening their casama.ai/i/ link.
+      await PendingInviteCode.saveFromReferrer(play, prefs: p);
       final fromPlay = play == null
           ? const <String, String>{}
           : Uri.splitQueryString(play);

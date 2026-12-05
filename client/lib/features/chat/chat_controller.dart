@@ -21,6 +21,7 @@ import '../island/run_tracker.dart';
 import '../permissions/permissions_request.dart';
 import '../community/community.dart';
 import '../referrals/invite_ask.dart' show inviteAskProvider;
+import '../share/share_moments.dart' show shareMomentsProvider;
 import '../testimonials/testimonials.dart';
 import '../billing/upgrade_prompt.dart' show PayFeedbackTracker, payFeedbackAskProvider;
 import '../welcome/first_value_gate.dart' show firstValueReachedProvider;
@@ -2599,7 +2600,14 @@ class ChatController extends Notifier<ChatState> {
           // While Cloud is invite-only: "Who else would use this?", once (D-588).
           shown = await invite.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
           // Active Free users (typed on 2+ days): one-time "What would you pay for?" (CONVERSION-FUNNEL-PLAN §6).
-          await payFeedback.moment(stillIdle: stillIdle, anotherShown: shown);
+          shown = await payFeedback.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
+          // Last, and only on a reply no ask showed for: "Show someone what Ava made?" under a big
+          // moment (SHARE-GROWTH-PLAN #5).
+          if (!ref.mounted) return;
+          final name = _replyBotName();
+          if (name != null) {
+            await ref.read(shareMomentsProvider.notifier).afterReply(chatId: botId, botName: name, entries: state.entries, anotherShown: shown, stillIdle: stillIdle);
+          }
         }());
         entries.removeWhere((x) => x is MessageEntry && x.streaming);
         _dropSupersededFailures(entries, e.runId);
@@ -2626,6 +2634,19 @@ class ChatController extends Notifier<ChatState> {
         return;
     }
     state = state.copyWith(entries: entries);
+  }
+
+  /// The name of the bot that wrote the newest reply (group chats: its own bot), if known.
+  String? _replyBotName() {
+    String? id;
+    for (var i = state.entries.length - 1; i >= 0 && id == null; i--) {
+      final e = state.entries[i];
+      if (e is MessageEntry && e.role == 'user') break;
+      if (e is MessageEntry && e.role == 'assistant') id = e.botId;
+    }
+    final bots = ref.read(botsProvider).value ?? const [];
+    final name = (bots.where((b) => b.id == (id ?? botId)).firstOrNull ?? bots.where((b) => b.id == botId).firstOrNull)?.name.trim();
+    return name == null || name.isEmpty ? null : name;
   }
 
   void _finishStreaming(List<ChatEntry> entries) {

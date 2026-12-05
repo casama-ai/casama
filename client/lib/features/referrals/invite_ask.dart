@@ -24,6 +24,8 @@ import '../../ui/painted_cover.dart';
 import '../../ui/shell_header.dart';
 import '../community/community.dart' show casamaCloudProvider;
 import 'invite_friends.dart' show creditLabel, referralProvider;
+import 'invite_links.dart';
+import 'invite_share_sheet.dart';
 
 /// Invites that spread (D-588, docs/INVITE-GROWTH-PLAN.md §4.5), while Casama Cloud is invite-only:
 /// - the share text: "I saved you one of my 3 Casama invites";
@@ -33,8 +35,22 @@ import 'invite_friends.dart' show creditLabel, referralProvider;
 ///
 /// Every line is about letting someone else in, never about getting in yourself (App Store 3.2.2).
 
-/// Where an invite was sent from, sent with `referral_shared`.
-enum InvitePlace { settings, ask }
+/// Where an invite was sent from, sent with `referral_shared` and the invite sheet's events.
+enum InvitePlace {
+  settings('settings', SharePlace.settings),
+  ask('ask', SharePlace.ask),
+  chats('chats', SharePlace.chats),
+  moment('moment', SharePlace.moment),
+  runEnd('run_end', SharePlace.runEnd);
+
+  const InvitePlace(this.value, this.share);
+
+  /// The catalog value (`referral_shared.place`, `invite_sheet_*.place`).
+  final String value;
+
+  /// The same place for `share_result`.
+  final SharePlace share;
+}
 
 /// The invites this person can give right now while Casama Cloud is invite-only (D-427): null when
 /// the gate is open, the server has no invites, they're still locked, or none are left.
@@ -55,21 +71,26 @@ String? invitedName(String? value) {
   return s;
 }
 
-/// The invite link, with the friend's first name for the page's greeting (`?to=`) when there is one.
-String invitedLink(String link, String? name) {
+/// The invite link, with the friend's first name for the page's greeting (`?to=`) when there is
+/// one, and the website language (`?l=`, see [inviteLanguage]) when it isn't English.
+String invitedLink(String link, String? name, {String? lang}) {
   final to = invitedName(name);
-  if (to == null) return link;
+  if (to == null && lang == null) return link;
   final uri = Uri.parse(link);
   return uri
-      .replace(queryParameters: {...uri.queryParameters, 'to': to})
+      .replace(queryParameters: {...uri.queryParameters, 'to': ?to, 'l': ?lang})
       .toString();
 }
+
+/// [invitedLink] in the app's language.
+String invitedLinkFor(BuildContext context, String link, String? name) =>
+    invitedLink(link, name, lang: inviteLanguage(Localizations.localeOf(context)));
 
 /// What gets shared: while invites are scarce, "I saved you one of my 3 Casama invites"; otherwise
 /// D-211's text. A first name goes in front ("Maya, I saved you…") and on the link.
 String inviteShareText(BuildContext context, Referral r, {String? name}) {
   final l10n = context.l10n;
-  final link = invitedLink(r.link!, name);
+  final link = invitedLinkFor(context, r.link!, name);
   final invites = r.invites;
   final bonus = r.welcomeUsd > 0 ? creditLabel(context, r.welcomeUsd) : null;
   final text = invites != null
@@ -83,8 +104,9 @@ String inviteShareText(BuildContext context, Referral r, {String? name}) {
   return to == null ? text : l10n.inviteShareNamed(to, text);
 }
 
-/// Send an Invite: while invites are scarce, asks who it's for first; otherwise shares straight away.
-/// [origin] places the share sheet on iPad and macOS.
+/// Send an Invite: while invites are scarce, asks who it's for first; then the invite sheet
+/// (preview, quick-send apps, story, QR, contacts: [InviteShareSheet]). [origin] places the system
+/// share sheet on iPad and macOS.
 Future<void> sendInvite(
   BuildContext context,
   Referral r,
@@ -101,15 +123,7 @@ Future<void> sendInvite(
     // Closing the sheet sends nothing.
     if (name == null || !context.mounted) return;
   }
-  Analytics.log('referral_shared', {
-    'method': 'share',
-    'place': place.name,
-    'named': invitedName(name) != null,
-  });
-  await shareText(
-    inviteShareText(context, r, name: name),
-    origin: origin ?? shareOrigin(context),
-  );
+  await showInviteShareSheet(context, r, place, name: invitedName(name), origin: origin);
 }
 
 /// "Who's it for?": an optional first name. Pops with the name ('' for none), or null when closed.

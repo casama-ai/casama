@@ -55,6 +55,61 @@ String? partnerCodeFromReferrer(String? referrer) {
   }
 }
 
+/// A friend's invite code (D-211) as invite links carry it: 4 to 16 letters and digits, upper case.
+/// Takes a bare code or a casama.ai/i/ link. Null when it can't be one.
+String? normalizeInviteCode(String? raw) {
+  if (raw == null) return null;
+  final last = raw.trim().replaceFirst(RegExp(r'[?#].*$'), '').replaceFirst(RegExp(r'/+$'), '').split('/').last;
+  final s = last.toUpperCase().replaceAll(RegExp('[^0-9A-Z]'), '');
+  if (s.length < 4 || s.length > 16) return null;
+  return s;
+}
+
+/// The friend's invite code in Google Play's install referrer (`utm_source=invite&invite=K7M2QX`,
+/// from the invite page's Play button, SHARE-GROWTH-PLAN), or null.
+String? inviteCodeFromReferrer(String? referrer) {
+  if (referrer == null || referrer.isEmpty) return null;
+  try {
+    var params = Uri.splitQueryString(referrer);
+    if (!params.containsKey('invite') && referrer.contains('%3D')) {
+      params = Uri.splitQueryString(Uri.decodeComponent(referrer));
+    }
+    final raw = params['invite']?.trim() ?? '';
+    // Letters and digits only: anything else in it wasn't put there by the invite page.
+    if (!RegExp(r'^[A-Za-z0-9]{4,16}$').hasMatch(raw)) return null;
+    return normalizeInviteCode(raw);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Where a friend's invite code waits on the device until the person is signed in (the app's
+/// `pendingReferralProvider` reads it): the same place a casama.ai/i/<code> link keeps it.
+class PendingInviteCode {
+  PendingInviteCode._();
+
+  static const key = 'casama.pending_referral';
+
+  /// Bumped when a code is saved from outside the provider, so it reads the store again.
+  static final changes = ValueNotifier<int>(0);
+
+  /// Keeps the invite code from Google Play's install [referrer], unless a code already waits (a
+  /// link the person opened wins). Returns whether it was kept.
+  static Future<bool> saveFromReferrer(String? referrer, {SharedPreferences? prefs}) async {
+    final code = inviteCodeFromReferrer(referrer);
+    if (code == null) return false;
+    try {
+      final p = prefs ?? await SharedPreferences.getInstance();
+      if (p.getString(key) != null) return false;
+      await p.setString(key, code);
+      changes.value++;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+
 /// Where a pending creator code lives on the device until it is claimed after sign-in. Kept on disk
 /// so it survives installing the app, signing up and a web sign-in that reloads the page.
 class PartnerCodeStore {

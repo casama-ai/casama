@@ -63,6 +63,7 @@ import 'package:casama_api/src/api/runs_api.dart';
 import 'package:casama_api/src/api/search_api.dart';
 import 'package:casama_api/src/api/secrets_api.dart';
 import 'package:casama_api/src/api/selfhost_api.dart';
+import 'package:casama_api/src/api/share_api.dart';
 import 'package:casama_api/src/api/sites_api.dart';
 import 'package:casama_api/src/api/skills_api.dart';
 import 'package:casama_api/src/api/support_api.dart';
@@ -465,6 +466,12 @@ class CasamaApi {
   /// by doing that all interceptors will not be executed
   SelfhostApi getSelfhostApi() {
     return SelfhostApi(dio);
+  }
+
+  /// Get ShareApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ShareApi getShareApi() {
+    return ShareApi(dio);
   }
 
   /// Get SitesApi instance, base route and serializer can be overridden by a given but be careful,

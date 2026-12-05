@@ -12,6 +12,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
+import '../referrals/invite_friends.dart' show pendingReferralProvider;
 import 'have_invite_sheet.dart';
 import 'join_waitlist_sheet.dart';
 
@@ -209,7 +210,18 @@ class InviteGateBlock extends ConsumerWidget {
             ),
             TextButton(
               key: const Key('haveInvite'),
-              onPressed: () => open(openHaveInvite),
+              // A friend's code that came with the install (an invite link or Google Play's install
+              // referrer) fills it in; once it got them in, it isn't asked about again.
+              onPressed: () {
+                final container = ProviderScope.containerOf(context);
+                final code = container.read(pendingReferralProvider);
+                open((c) async {
+                  await openHaveInvite(c, code: code);
+                  if (code != null && container.read(signedInProvider).value == true) {
+                    container.read(pendingReferralProvider.notifier).set(null);
+                  }
+                });
+              },
               child: Text(l10n.iHaveAnInvite),
             ),
           ],

@@ -7731,6 +7731,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/share/reels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make a short replay video (MP4) from a run's screen frames; nothing is kept
+         * @description Frames play at about 4 a second (at most 25 seconds; more frames are thinned evenly), letterboxed on a dark background with a small Casama mark, then a 2.5-second end card with your invite link. The video comes back in the response and isn't stored. 10 a day per person. Errors: 400 too_few_frames, 400 too_large, 400 bad_frame (not a JPEG or PNG, or unreadable), 400 bad_orientation, 429 reel_limit, 503 reels_unavailable (this server makes no videos: offer a picture instead), 503 reels_busy (try again shortly), 502 reel_failed.
+         */
+        post: operations["createReel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/share/invite-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The 1200×630 preview picture of an invite link (no sign-in, cached for a day)
+         * @description Drawn for the friend the link was made for: `to` is their first name (first word only, letters, `-` and `'`, at most 24; anything else draws the card without a name), `l` the link's language. The inviter is never named. The site worker serves it at casama.ai/i/<code>/card.jpg. Errors: 429 rate_limited.
+         */
+        get: operations["getInviteCard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/skill-proposals/{id}/accept": {
         parameters: {
             query?: never;
@@ -15476,6 +15516,8 @@ export interface components {
             failures: components["schemas"]["AdminGrowthFailure"][];
             by_platform?: components["schemas"]["AdminGrowthPlatform"][];
             by_source?: components["schemas"]["AdminGrowthSource"][];
+            by_language?: components["schemas"]["AdminGrowthLanguage"][];
+            unserved_languages?: components["schemas"]["AdminGrowthUnservedLanguage"][];
             conversion?: components["schemas"]["AdminGrowthConversion"];
         };
         AdminGrowthDay: {
@@ -15564,6 +15606,21 @@ export interface components {
         AdminGrowthSource: {
             source: string;
             signups: number;
+        };
+        AdminGrowthLanguage: {
+            language: string;
+            name: string;
+            people: number;
+            picked: number;
+            new_people: number;
+            returned_day2: number;
+            active_7d: number;
+            paying: number;
+        };
+        AdminGrowthUnservedLanguage: {
+            language: string;
+            name: string;
+            people: number;
         };
         AdminGrowthConversion: {
             hit_limit: number;
@@ -20556,6 +20613,8 @@ export interface components {
             rewarded: number;
             pending: number;
             earned_usd: number;
+            pending_usd?: number;
+            rewards_left?: number;
             invited_by: {
                 name: string | null;
                 welcome_earned_usd: number | null;
@@ -49898,6 +49957,115 @@ export interface operations {
             };
             /** @description Not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createReel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** @description The replay's frames in order: 6 to 150 JPEG or PNG pictures, each at most 1.5 MB, 60 MB in all. Send each as its own `frames` part (`frames[]` works too). */
+                    frames: string[];
+                    /**
+                     * @description wide: 1920×1080. tall: 1080×1920 (stories).
+                     * @enum {string}
+                     */
+                    orientation: "wide" | "tall";
+                };
+            };
+        };
+        responses: {
+            /** @description MP4 (H.264) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "video/mp4": string;
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The video couldn't be made */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No videos on this server, or busy */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getInviteCard: {
+        parameters: {
+            query?: {
+                to?: string;
+                l?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description JPEG, 1200×630 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": string;
+                };
+            };
+            /** @description Rate limited */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

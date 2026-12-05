@@ -68,6 +68,7 @@ import 'package:casama_api/src/model/admin_growth_conversion.dart';
 import 'package:casama_api/src/model/admin_growth_day.dart';
 import 'package:casama_api/src/model/admin_growth_failure.dart';
 import 'package:casama_api/src/model/admin_growth_first_steps.dart';
+import 'package:casama_api/src/model/admin_growth_language.dart';
 import 'package:casama_api/src/model/admin_growth_money.dart';
 import 'package:casama_api/src/model/admin_growth_paywall_source.dart';
 import 'package:casama_api/src/model/admin_growth_plan.dart';
@@ -76,6 +77,7 @@ import 'package:casama_api/src/model/admin_growth_revenue.dart';
 import 'package:casama_api/src/model/admin_growth_revenue_day.dart';
 import 'package:casama_api/src/model/admin_growth_revenue_source.dart';
 import 'package:casama_api/src/model/admin_growth_source.dart';
+import 'package:casama_api/src/model/admin_growth_unserved_language.dart';
 import 'package:casama_api/src/model/admin_inactivity.dart';
 import 'package:casama_api/src/model/admin_inactivity_effective.dart';
 import 'package:casama_api/src/model/admin_link_server.dart';
@@ -1471,6 +1473,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminGrowthFailure.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthFirstSteps':
           return AdminGrowthFirstSteps.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminGrowthLanguage':
+          return AdminGrowthLanguage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthMoney':
           return AdminGrowthMoney.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthPaywallSource':
@@ -1487,6 +1491,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminGrowthRevenueSource.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthSource':
           return AdminGrowthSource.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminGrowthUnservedLanguage':
+          return AdminGrowthUnservedLanguage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminInactivity':
           return AdminInactivity.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminInactivityEffective':

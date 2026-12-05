@@ -18,10 +18,12 @@ import '../../../../core/background_tickers.dart';
 import '../../../../core/haptics.dart';
 import '../../../../core/link_browser.dart';
 import '../../../../core/providers.dart';
+import '../../../../core/share.dart';
 import '../../../../core/widgets.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_tokens.dart';
 import '../../../../ui/decode_size.dart';
+import '../../../referrals/made_with_casama.dart';
 
 // Live data cards (docs/RICH-CARDS-PLAN.md §5): the parts every card shares. A card is built from
 // its props (filled by the server for data cards, by the bot for composed ones); data cards carry
@@ -398,14 +400,22 @@ class LiveCardHostState extends ConsumerState<LiveCardHost> with WidgetsBindingO
     try {
       final b = boundary.currentContext?.findRenderObject();
       if (b is! RenderRepaintBoundary) return;
+      // Made with Casama (SHARE-GROWTH-PLAN §2.6): a slim strip with the person's invite link.
+      final words = madeWithCasamaWords(context);
+      final origin = shareOrigin(context);
       final image = await b.toImage(pixelRatio: 3);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (data == null) return;
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile.fromData(data.buffer.asUint8List(), mimeType: 'image/png', name: 'casama-${widget.name.toLowerCase()}.png')],
-          text: props.s('summary'),
-        ),
+      final Uint8List png;
+      try {
+        png = await withMadeWithCasama(image, label: words.label, link: words.link);
+      } finally {
+        image.dispose();
+      }
+      await shareTracked(
+        kind: ShareKind.cardImage,
+        place: SharePlace.card,
+        files: [XFile.fromData(png, mimeType: 'image/png', name: 'casama-${widget.name.toLowerCase()}.png')],
+        text: props.s('summary'),
+        origin: origin,
       );
       Analytics.log('card_shared', {'card': widget.name, 'as': 'image'});
     } catch (_) {

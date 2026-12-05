@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:a2ui_flutter/a2ui_flutter.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -11,11 +9,13 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/analytics.dart';
 import '../../../core/link_browser.dart';
+import '../../../core/share.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/decode_size.dart';
 import '../../integrations/app_logo.dart';
+import '../../referrals/made_with_casama.dart';
 
 /// What a card's own button does: an event with its values, and the label the chat shows for it.
 typedef CardAction = void Function(
@@ -279,23 +279,28 @@ class _DisplayCardShellState extends State<DisplayCardShell> {
         await _copy();
         return;
       }
+      // Made with Casama (SHARE-GROWTH-PLAN §2.6): a slim strip with the person's invite link.
+      final words = madeWithCasamaWords(context);
+      final origin = shareOrigin(context);
       final image = await b.toImage(pixelRatio: 3);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (data == null) {
-        await _copy();
-        return;
+      final Uint8List png;
+      try {
+        png = await withMadeWithCasama(image, label: words.label, link: words.link);
+      } finally {
+        image.dispose();
       }
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [
-            XFile.fromData(
-              data.buffer.asUint8List(),
-              mimeType: 'image/png',
-              name: 'casama-${widget.cardName.toLowerCase()}.png',
-            ),
-          ],
-          text: widget.copyText,
-        ),
+      await shareTracked(
+        kind: ShareKind.cardImage,
+        place: SharePlace.card,
+        files: [
+          XFile.fromData(
+            png,
+            mimeType: 'image/png',
+            name: 'casama-${widget.cardName.toLowerCase()}.png',
+          ),
+        ],
+        text: widget.copyText,
+        origin: origin,
       );
       Analytics.log('card_interacted', {
         'card': widget.cardName,
