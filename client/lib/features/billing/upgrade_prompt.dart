@@ -1,4 +1,5 @@
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
+import 'billing_screen.dart';
 import 'paywall.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
 import 'setapp_membership.dart' show showSetappLimitNotice;
@@ -71,17 +73,47 @@ Future<void> showUpgradePrompt(
               style: ctx.textTheme.labelLarge?.copyWith(color: scheme.primary),
             ),
             const SizedBox(height: AppSpace.lg),
-            FilledButton.icon(
-              key: Key('upgradePromptSeePlans-$feature'),
-              onPressed: () {
-                Analytics.log('upgrade_prompt_action', {
-                  'feature': feature,
-                  'action': 'see_plans',
-                });
-                Navigator.of(ctx).pop(true);
+            Consumer(
+              builder: (context, ref, _) {
+                final billing = ref.watch(billingProvider).value;
+                final catalog = ref.watch(planCatalogProvider).value;
+                final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
+                final targetCode = tier ?? defaultPaywallTier(tiers, billing?.planCode);
+                final targetPlan = tiers
+                    .where((t) => t.code == targetCode)
+                    .firstOrNull
+                    ?.planFor(PaywallPeriod.month);
+                final channels = purchaseChannels(
+                  platform: ref.watch(platformProvider),
+                  isWeb: kIsWeb,
+                  storefront: ref.watch(storefrontProvider).value,
+                );
+                final trialDays = targetPlan == null
+                    ? null
+                    : offeredTrialDays(
+                        billing: billing,
+                        plan: targetPlan,
+                        storeChannel: channels.any((c) => c != PurchaseChannel.web),
+                        source: ref.watch(storeProvider).source,
+                        products: ref.watch(storeProductsProvider).value ?? const <String, StoreProduct>{},
+                        storeTrials: ref.watch(storeTrialsProvider).value ?? const <String, int>{},
+                      );
+                final ctaLabel = trialDays != null && trialDays > 0
+                    ? ctx.l10n.upgradePromptTryTier(planName, trialDays)
+                    : ctx.l10n.seePlans;
+                return FilledButton.icon(
+                  key: Key('upgradePromptSeePlans-$feature'),
+                  onPressed: () {
+                    Analytics.log('upgrade_prompt_action', {
+                      'feature': feature,
+                      'action': 'see_plans',
+                    });
+                    Navigator.of(ctx).pop(true);
+                  },
+                  icon: const Icon(LucideIcons.gem, size: 18),
+                  label: Text(ctaLabel),
+                );
               },
-              icon: const Icon(LucideIcons.gem, size: 18),
-              label: Text(ctx.l10n.seePlans),
             ),
             const SizedBox(height: AppSpace.xs),
             TextButton(

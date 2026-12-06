@@ -23215,5 +23215,226 @@
   },
   "setappAddKey": "Add a model key",
   "setappOwnSandbox": "Use your own sandbox",
-  "setappOwnServer": "Run your own server"
+  "setappOwnServer": "Run your own server",
+  "upgradeBannerTryPlus": "Try Casama Plus free for {days} days",
+  "@upgradeBannerTryPlus": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradeBannerTryPlusBody": "20x daily capacity, 10 bots and 30 hrs of cloud computer time.",
+  "upgradeBannerPlus": "Upgrade to Casama Plus",
+  "upgradeBannerPlusBody": "More daily capacity, up to 10 bots and cloud computer time.",
+  "paywallHeroLimitTitle": "Keep going with more daily room",
+  "paywallHeroLimitSubtitleTrial": "{plan} lifts your daily limit and includes {days} days free to try it.",
+  "@paywallHeroLimitSubtitleTrial": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallHeroLimitSubtitle": "{plan} lifts your daily limit so your bots can finish longer tasks.",
+  "@paywallHeroLimitSubtitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallHeroOnboardingTitle": "Unlock your full AI crew",
+  "paywallHeroOnboardingSubtitle": "Give your bots their own cloud computer, daily routines and 20x more room to work.",
+  "paywallHeroFeatureTitle": "Unlock with {plan}",
+  "@paywallHeroFeatureTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallHeroDefaultTitle": "More room for your bots to work",
+  "paywallHeroDefaultSubtitle": "Higher daily limits, dedicated cloud computers and proactive routines that run while you are away.",
+  "paywallFactDailyLimit": "{amount}/day daily limit",
+  "@paywallFactDailyLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallFactDailyLimitMultiple": "{mult}x daily limit ({amount}/day)",
+  "@paywallFactDailyLimitMultiple": {
+    "placeholders": {
+      "mult": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallFactTasks": "~{count} tasks / month",
+  "@paywallFactTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFactProactive": "{count} proactive",
+  "@paywallFactProactive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallDiffHeaderFeature": "Included",
+  "paywallDiffHeaderFree": "Free",
+  "paywallDiffDailyLimit": "Daily cloud limit",
+  "paywallDiffBots": "Bots",
+  "paywallDiffComputer": "Cloud computer",
+  "paywallDiffCheckins": "Proactive check-ins",
+  "paywallEveryHours": "Every {hours}h",
+  "@paywallEveryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTimelineTitle": "How your free trial works",
+  "paywallTimelineTodayTitle": "Today — $0 due",
+  "paywallTimelineTodayBody": "Instant access to {plan}: higher daily limits, more bots and cloud computer time.",
+  "@paywallTimelineTodayBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTimelineMidTitle": "Day {day} — No pressure",
+  "@paywallTimelineMidTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTimelineMidBodyWeb": "Cancel anytime in 1 tap before your trial ends and pay nothing.",
+  "paywallTimelineMidBodyStore": "Cancel anytime in your store settings before renewal.",
+  "paywallTimelineEndTitle": "Day {days} — Plan starts",
+  "@paywallTimelineEndTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTimelineEndBody": "{price} unless you cancel beforehand.",
+  "@paywallTimelineEndBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTimelineTrialCapNote": "Trial includes a {trialCap}/day cloud cap; {paidCap}/day once subscribed.",
+  "@paywallTimelineTrialCapNote": {
+    "placeholders": {
+      "trialCap": {
+        "type": "String"
+      },
+      "paidCap": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTrustTrial": "$0 due today · Cancel anytime · Keep your bots & history",
+  "paywallTrustPaid": "Cancel anytime · Unused credits roll over · Keep your history",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Choose my first goal",
+  "onboardingIntroSlide1Title": "A bot with its own computer",
+  "onboardingIntroSlide1Body": "Casama does not just reply. Your bots open real websites, run code and build pages on their own cloud computer.",
+  "onboardingIntroChipBrowser": "Live browser",
+  "onboardingIntroChipComputer": "Cloud computer",
+  "onboardingIntroChipDocs": "Docs & pages",
+  "onboardingIntroSlide2Title": "Connected to your real tools",
+  "onboardingIntroSlide2Body": "Connect Gmail, Calendar, GitHub, Slack or Drive in one tap so your bots can read, draft and organize real work.",
+  "onboardingIntroSlide3Title": "Works while you are away",
+  "onboardingIntroSlide3Body": "Set a morning brief, price watch or inbox check once. Your crew runs it on a schedule and pings you when it matters.",
+  "onboardingIntroChipBrief": "Morning brief",
+  "onboardingIntroChipPrice": "Price watch",
+  "onboardingIntroChipInbox": "Inbox check",
+  "onboardingGoalTitle": "What should your first bot help with?",
+  "onboardingGoalSubtitle": "Pick one so we can set up starter tasks for you. You can do all of these anytime.",
+  "onboardingGoalMorningTitle": "Manage my day & inbox",
+  "onboardingGoalMorningBody": "Morning briefs, calendar prep and email summaries",
+  "onboardingGoalResearchTitle": "Browse & research for me",
+  "onboardingGoalResearchBody": "Compare options, check live sites and track prices",
+  "onboardingGoalBuildTitle": "Build pages, docs & code",
+  "onboardingGoalBuildBody": "Create slides, websites, scripts and PDFs",
+  "onboardingGoalOrganizeTitle": "Keep my life organized",
+  "onboardingGoalOrganizeBody": "Reminders, travel, packages and daily to-dos",
+  "postValueOfferTitle": "Liked that? Give your bot 20x more room.",
+  "postValueOfferSubtitle": "Free includes $0.25/day. Try Plus free for {days} days to unlock the full crew.",
+  "@postValueOfferSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "postValueOfferSubtitleNoTrial": "Free includes $0.25/day. Upgrade to Plus to unlock the full crew.",
+  "postValueOfferBullet1": "20x higher daily capacity ($5/day, $1/day during trial)",
+  "postValueOfferBullet1NoTrial": "20x higher daily capacity ($5/day vs $0.25/day on Free)",
+  "postValueOfferBullet2": "30 hours of cloud computer & live browser every month",
+  "postValueOfferBullet3": "Up to 10 bots and proactive routines every 3 hours",
+  "postValueOfferPrimaryTrial": "Start {days}-day free trial",
+  "@postValueOfferPrimaryTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "postValueOfferPrimary": "See Plus plans",
+  "postValueOfferSecondary": "Continue with Free",
+  "usagePillTryPlus": "Try Plus",
+  "usagePillUpgrade": "Upgrade",
+  "usagePillNearCap": "{pct}% today · Try Plus",
+  "@usagePillNearCap": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "usagePillNearCapNoTrial": "{pct}% today · Upgrade",
+  "@usagePillNearCapNoTrial": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "firstReplyConnectNudge": "Connect Gmail or Calendar so your bot can work with your real schedule",
+  "firstReplyConnectAction": "Connect app",
+  "upgradePromptTryTier": "Try {tier} free for {days} days",
+  "@upgradePromptTryTier": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

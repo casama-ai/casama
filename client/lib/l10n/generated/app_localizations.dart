@@ -51701,6 +51701,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run your own server'**
   String get setappOwnServer;
+
+  /// No description provided for @upgradeBannerTryPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Casama Plus free for {days} days'**
+  String upgradeBannerTryPlus(int days);
+
+  /// No description provided for @upgradeBannerTryPlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'20x daily capacity, 10 bots and 30 hrs of cloud computer time.'**
+  String get upgradeBannerTryPlusBody;
+
+  /// No description provided for @upgradeBannerPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Casama Plus'**
+  String get upgradeBannerPlus;
+
+  /// No description provided for @upgradeBannerPlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'More daily capacity, up to 10 bots and cloud computer time.'**
+  String get upgradeBannerPlusBody;
+
+  /// No description provided for @paywallHeroLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going with more daily room'**
+  String get paywallHeroLimitTitle;
+
+  /// No description provided for @paywallHeroLimitSubtitleTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} lifts your daily limit and includes {days} days free to try it.'**
+  String paywallHeroLimitSubtitleTrial(String plan, int days);
+
+  /// No description provided for @paywallHeroLimitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} lifts your daily limit so your bots can finish longer tasks.'**
+  String paywallHeroLimitSubtitle(String plan);
+
+  /// No description provided for @paywallHeroOnboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your full AI crew'**
+  String get paywallHeroOnboardingTitle;
+
+  /// No description provided for @paywallHeroOnboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your bots their own cloud computer, daily routines and 20x more room to work.'**
+  String get paywallHeroOnboardingSubtitle;
+
+  /// No description provided for @paywallHeroFeatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with {plan}'**
+  String paywallHeroFeatureTitle(String plan);
+
+  /// No description provided for @paywallHeroDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More room for your bots to work'**
+  String get paywallHeroDefaultTitle;
+
+  /// No description provided for @paywallHeroDefaultSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher daily limits, dedicated cloud computers and proactive routines that run while you are away.'**
+  String get paywallHeroDefaultSubtitle;
+
+  /// No description provided for @paywallFactDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}/day daily limit'**
+  String paywallFactDailyLimit(String amount);
+
+  /// No description provided for @paywallFactDailyLimitMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'{mult}x daily limit ({amount}/day)'**
+  String paywallFactDailyLimitMultiple(int mult, String amount);
+
+  /// No description provided for @paywallFactTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'~{count} tasks / month'**
+  String paywallFactTasks(int count);
+
+  /// No description provided for @paywallFactProactive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} proactive'**
+  String paywallFactProactive(int count);
+
+  /// No description provided for @paywallDiffHeaderFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get paywallDiffHeaderFeature;
+
+  /// No description provided for @paywallDiffHeaderFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get paywallDiffHeaderFree;
+
+  /// No description provided for @paywallDiffDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cloud limit'**
+  String get paywallDiffDailyLimit;
+
+  /// No description provided for @paywallDiffBots.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots'**
+  String get paywallDiffBots;
+
+  /// No description provided for @paywallDiffComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud computer'**
+  String get paywallDiffComputer;
+
+  /// No description provided for @paywallDiffCheckins.
+  ///
+  /// In en, this message translates to:
+  /// **'Proactive check-ins'**
+  String get paywallDiffCheckins;
+
+  /// No description provided for @paywallEveryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {hours}h'**
+  String paywallEveryHours(int hours);
+
+  /// No description provided for @paywallTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your free trial works'**
+  String get paywallTimelineTitle;
+
+  /// No description provided for @paywallTimelineTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today — \$0 due'**
+  String get paywallTimelineTodayTitle;
+
+  /// No description provided for @paywallTimelineTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant access to {plan}: higher daily limits, more bots and cloud computer time.'**
+  String paywallTimelineTodayBody(String plan);
+
+  /// No description provided for @paywallTimelineMidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} — No pressure'**
+  String paywallTimelineMidTitle(int day);
+
+  /// No description provided for @paywallTimelineMidBodyWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime in 1 tap before your trial ends and pay nothing.'**
+  String get paywallTimelineMidBodyWeb;
+
+  /// No description provided for @paywallTimelineMidBodyStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime in your store settings before renewal.'**
+  String get paywallTimelineMidBodyStore;
+
+  /// No description provided for @paywallTimelineEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {days} — Plan starts'**
+  String paywallTimelineEndTitle(int days);
+
+  /// No description provided for @paywallTimelineEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} unless you cancel beforehand.'**
+  String paywallTimelineEndBody(String price);
+
+  /// No description provided for @paywallTimelineTrialCapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial includes a {trialCap}/day cloud cap; {paidCap}/day once subscribed.'**
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap);
+
+  /// No description provided for @paywallTrustTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'\$0 due today · Cancel anytime · Keep your bots & history'**
+  String get paywallTrustTrial;
+
+  /// No description provided for @paywallTrustPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime · Unused credits roll over · Keep your history'**
+  String get paywallTrustPaid;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my first goal'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingIntroSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'A bot with its own computer'**
+  String get onboardingIntroSlide1Title;
+
+  /// No description provided for @onboardingIntroSlide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama does not just reply. Your bots open real websites, run code and build pages on their own cloud computer.'**
+  String get onboardingIntroSlide1Body;
+
+  /// No description provided for @onboardingIntroChipBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Live browser'**
+  String get onboardingIntroChipBrowser;
+
+  /// No description provided for @onboardingIntroChipComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud computer'**
+  String get onboardingIntroChipComputer;
+
+  /// No description provided for @onboardingIntroChipDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs & pages'**
+  String get onboardingIntroChipDocs;
+
+  /// No description provided for @onboardingIntroSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to your real tools'**
+  String get onboardingIntroSlide2Title;
+
+  /// No description provided for @onboardingIntroSlide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Gmail, Calendar, GitHub, Slack or Drive in one tap so your bots can read, draft and organize real work.'**
+  String get onboardingIntroSlide2Body;
+
+  /// No description provided for @onboardingIntroSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Works while you are away'**
+  String get onboardingIntroSlide3Title;
+
+  /// No description provided for @onboardingIntroSlide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a morning brief, price watch or inbox check once. Your crew runs it on a schedule and pings you when it matters.'**
+  String get onboardingIntroSlide3Body;
+
+  /// No description provided for @onboardingIntroChipBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning brief'**
+  String get onboardingIntroChipBrief;
+
+  /// No description provided for @onboardingIntroChipPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price watch'**
+  String get onboardingIntroChipPrice;
+
+  /// No description provided for @onboardingIntroChipInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox check'**
+  String get onboardingIntroChipInbox;
+
+  /// No description provided for @onboardingGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should your first bot help with?'**
+  String get onboardingGoalTitle;
+
+  /// No description provided for @onboardingGoalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one so we can set up starter tasks for you. You can do all of these anytime.'**
+  String get onboardingGoalSubtitle;
+
+  /// No description provided for @onboardingGoalMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage my day & inbox'**
+  String get onboardingGoalMorningTitle;
+
+  /// No description provided for @onboardingGoalMorningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning briefs, calendar prep and email summaries'**
+  String get onboardingGoalMorningBody;
+
+  /// No description provided for @onboardingGoalResearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse & research for me'**
+  String get onboardingGoalResearchTitle;
+
+  /// No description provided for @onboardingGoalResearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare options, check live sites and track prices'**
+  String get onboardingGoalResearchBody;
+
+  /// No description provided for @onboardingGoalBuildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build pages, docs & code'**
+  String get onboardingGoalBuildTitle;
+
+  /// No description provided for @onboardingGoalBuildBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create slides, websites, scripts and PDFs'**
+  String get onboardingGoalBuildBody;
+
+  /// No description provided for @onboardingGoalOrganizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my life organized'**
+  String get onboardingGoalOrganizeTitle;
+
+  /// No description provided for @onboardingGoalOrganizeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, travel, packages and daily to-dos'**
+  String get onboardingGoalOrganizeBody;
+
+  /// No description provided for @postValueOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Liked that? Give your bot 20x more room.'**
+  String get postValueOfferTitle;
+
+  /// No description provided for @postValueOfferSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free includes \$0.25/day. Try Plus free for {days} days to unlock the full crew.'**
+  String postValueOfferSubtitle(int days);
+
+  /// No description provided for @postValueOfferSubtitleNoTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free includes \$0.25/day. Upgrade to Plus to unlock the full crew.'**
+  String get postValueOfferSubtitleNoTrial;
+
+  /// No description provided for @postValueOfferBullet1.
+  ///
+  /// In en, this message translates to:
+  /// **'20x higher daily capacity (\$5/day, \$1/day during trial)'**
+  String get postValueOfferBullet1;
+
+  /// No description provided for @postValueOfferBullet1NoTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'20x higher daily capacity (\$5/day vs \$0.25/day on Free)'**
+  String get postValueOfferBullet1NoTrial;
+
+  /// No description provided for @postValueOfferBullet2.
+  ///
+  /// In en, this message translates to:
+  /// **'30 hours of cloud computer & live browser every month'**
+  String get postValueOfferBullet2;
+
+  /// No description provided for @postValueOfferBullet3.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 bots and proactive routines every 3 hours'**
+  String get postValueOfferBullet3;
+
+  /// No description provided for @postValueOfferPrimaryTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {days}-day free trial'**
+  String postValueOfferPrimaryTrial(int days);
+
+  /// No description provided for @postValueOfferPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'See Plus plans'**
+  String get postValueOfferPrimary;
+
+  /// No description provided for @postValueOfferSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Free'**
+  String get postValueOfferSecondary;
+
+  /// No description provided for @usagePillTryPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Plus'**
+  String get usagePillTryPlus;
+
+  /// No description provided for @usagePillUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get usagePillUpgrade;
+
+  /// No description provided for @usagePillNearCap.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% today · Try Plus'**
+  String usagePillNearCap(int pct);
+
+  /// No description provided for @usagePillNearCapNoTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% today · Upgrade'**
+  String usagePillNearCapNoTrial(int pct);
+
+  /// No description provided for @firstReplyConnectNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Gmail or Calendar so your bot can work with your real schedule'**
+  String get firstReplyConnectNudge;
+
+  /// No description provided for @firstReplyConnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect app'**
+  String get firstReplyConnectAction;
+
+  /// No description provided for @upgradePromptTryTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Try {tier} free for {days} days'**
+  String upgradePromptTryTier(String tier, int days);
 }
 
 class _AppLocalizationsDelegate

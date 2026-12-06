@@ -38,7 +38,10 @@ import 'features/settings/name_step.dart';
 import 'features/privacy/ai_consent_step.dart';
 import 'features/welcome/first_value_gate.dart';
 import 'features/welcome/gallery_picks_step.dart';
+import 'features/welcome/goal_picker_step.dart';
 import 'features/welcome/heard_from_step.dart';
+import 'features/welcome/post_value_trial_sheet.dart';
+import 'features/welcome/value_intro_step.dart';
 import 'features/companion/companion_controller.dart';
 import 'features/companion/companion_overlay.dart';
 import 'features/companion/desktop_shell.dart';
@@ -288,18 +291,23 @@ class _FirstRunSteps extends ConsumerWidget {
     final nameNeeded = ref.watch(nameStepNeededProvider);
     final nameKnown = nameNeeded != null;
     final name = nameNeeded ?? false;
+    // New-account value-first intro & 1-tap goal picker (MONETIZATION-AND-ONBOARDING-PLAN §3.1).
+    final valueIntro = ref.watch(valueIntroNeededProvider);
+    final goalPicker = !valueIntro && ref.watch(goalPickerNeededProvider);
+    // Dismissible first-run Plus trial offer (after first reply by default, or before chat via flag).
+    final postValueOffer = !valueIntro && !goalPicker && ref.watch(postValueOfferNeededProvider);
     // Collapse secondary first-run overlays until the person gets their first reply
     // (docs/CONVERSION-FUNNEL-PLAN.md §3.3), so they reach the chat composer immediately.
     final deferSecondary = ref.watch(deferSecondaryOnboardingProvider);
     // "How did you hear about us?" (ADS-ATTRIBUTION-PLAN §6.3): once, after first value on first run.
-    final heardFrom = !deferSecondary && ref.watch(heardFromNeededProvider);
+    final heardFrom = !deferSecondary && !postValueOffer && ref.watch(heardFromNeededProvider);
     // "Picks for you" (D-315) follows after first value on first run, when the gallery has sets.
-    final picks = !deferSecondary && ref.watch(galleryPicksNeededProvider);
+    final picks = !deferSecondary && !postValueOffer && ref.watch(galleryPicksNeededProvider);
     // The guided setup (D-309) asks for the name itself and is a page of its own: these wait.
     return ListenableBuilder(
       listenable: Listenable.merge([push.needsAsk, GuidedSetup.active]),
       builder: (context, _) {
-        final ask = !deferSecondary && push.needsAsk.value;
+        final ask = !deferSecondary && !postValueOffer && push.needsAsk.value;
         // Apple's tracking prompt (D-589) waits until none of these pages is up, nor sign-in.
         final clear =
             signInDone &&
@@ -307,6 +315,9 @@ class _FirstRunSteps extends ConsumerWidget {
             !GuidedSetup.active.value &&
             nameKnown &&
             !name &&
+            !valueIntro &&
+            !goalPicker &&
+            !postValueOffer &&
             !heardFrom &&
             !picks &&
             !ask;
@@ -323,12 +334,18 @@ class _FirstRunSteps extends ConsumerWidget {
           return Stack(children: [ExcludeSemantics(child: child), _cover(context, const AiConsentStep())]);
         }
         if (GuidedSetup.active.value) return child;
-        final covered = name || heardFrom || picks || (ask && signInDone);
+        final covered = name || valueIntro || goalPicker || postValueOffer || heardFrom || picks || (ask && signInDone);
         return Stack(
         children: [
           ExcludeSemantics(excluding: covered, child: child),
           if (name)
             _cover(context, const NameStep())
+          else if (valueIntro)
+            _cover(context, const ValueIntroStep())
+          else if (goalPicker)
+            _cover(context, const GoalPickerStep())
+          else if (postValueOffer)
+            _cover(context, const PostValueTrialSheet())
           else if (heardFrom)
             _cover(context, const HeardFromStep())
           else if (picks)

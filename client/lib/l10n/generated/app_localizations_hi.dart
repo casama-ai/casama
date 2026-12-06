@@ -32768,4 +32768,295 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'अपना सर्वर चलाएँ';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return '$days दिनों के लिए Casama Plus मुफ़्त आज़माएँ';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      '20 गुना दैनिक क्षमता, 10 बॉट और 30 घंटे का क्लाउड कंप्यूटर समय।';
+
+  @override
+  String get upgradeBannerPlus => 'Casama Plus पर अपग्रेड करें';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'अधिक दैनिक क्षमता, 10 तक बॉट और क्लाउड कंप्यूटर समय।';
+
+  @override
+  String get paywallHeroLimitTitle => 'अधिक दैनिक सीमा के साथ आगे बढ़ें';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan आपकी दैनिक सीमा बढ़ाता है और इसे आज़माने के लिए $days दिन मुफ़्त शामिल हैं।';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan आपकी दैनिक सीमा बढ़ाता है ताकि आपके बॉट लंबे कार्य पूरे कर सकें।';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'अपनी पूरी AI टीम अनलॉक करें';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'अपने बॉट्स को उनका अपना क्लाउड कंप्यूटर, दैनिक रूटीन और काम करने के लिए 20 गुना अधिक क्षमता दें।';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return '$plan के साथ अनलॉक करें';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'आपके बॉट्स के काम करने के लिए अधिक क्षमता';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'उच्च दैनिक सीमाएँ, समर्पित क्लाउड कंप्यूटर और आपकी अनुपस्थिति में चलने वाले प्रोएक्टिव रूटीन।';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return '$amount/दिन दैनिक सीमा';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return '${mult}x दैनिक सीमा ($amount/दिन)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count कार्य / माह';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count प्रोएक्टिव';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'शामिल';
+
+  @override
+  String get paywallDiffHeaderFree => 'निःशुल्क';
+
+  @override
+  String get paywallDiffDailyLimit => 'दैनिक क्लाउड सीमा';
+
+  @override
+  String get paywallDiffBots => 'बॉट्स';
+
+  @override
+  String get paywallDiffComputer => 'क्लाउड कंप्यूटर';
+
+  @override
+  String get paywallDiffCheckins => 'प्रोएक्टिव अपडेट';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'हर $hours घंटे';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'आपका मुफ़्त ट्रायल कैसे काम करता है';
+
+  @override
+  String get paywallTimelineTodayTitle => 'आज — \$0 देय';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return '$plan तक तुरंत पहुँच: उच्च दैनिक सीमाएँ, अधिक बॉट और क्लाउड कंप्यूटर समय।';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'दिन $day — कोई दबाव नहीं';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'ट्रायल समाप्त होने से पहले 1 टैप में कभी भी रद्द करें और कुछ भी भुगतान न करें।';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'नवीनीकरण से पहले अपनी स्टोर सेटिंग में कभी भी रद्द करें।';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'दिन $days — प्लान शुरू होता है';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return 'पहले रद्द न करने पर $price।';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'ट्रायल में $trialCap/दिन की क्लाउड सीमा शामिल है; सदस्यता लेने पर $paidCap/दिन।';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      'आज \$0 देय · कभी भी रद्द करें · अपने बॉट और इतिहास सुरक्षित रखें';
+
+  @override
+  String get paywallTrustPaid =>
+      'कभी भी रद्द करें · बचे हुए क्रेडिट आगे जुड़ते हैं · अपना इतिहास सुरक्षित रखें';
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingNext => 'आगे';
+
+  @override
+  String get onboardingGetStarted => 'अपना पहला लक्ष्य चुनें';
+
+  @override
+  String get onboardingIntroSlide1Title => 'अपने खुद के कंप्यूटर वाला बॉट';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama केवल जवाब नहीं देता। आपके बॉट अपने खुद के क्लाउड कंप्यूटर पर असली वेबसाइट खोलते हैं, कोड चलाते हैं और पेज बनाते हैं।';
+
+  @override
+  String get onboardingIntroChipBrowser => 'लाइव ब्राउज़र';
+
+  @override
+  String get onboardingIntroChipComputer => 'क्लाउड कंप्यूटर';
+
+  @override
+  String get onboardingIntroChipDocs => 'दस्तावेज़ और पेज';
+
+  @override
+  String get onboardingIntroSlide2Title => 'आपके असली टूल से जुड़ा हुआ';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'एक टैप में Gmail, Calendar, GitHub, Slack या Drive कनेक्ट करें ताकि आपके बॉट असली काम पढ़ सकें, ड्राफ़्ट कर सकें और व्यवस्थित कर सकें।';
+
+  @override
+  String get onboardingIntroSlide3Title => 'आपकी अनुपस्थिति में भी काम करता है';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'मॉर्निंग ब्रीफ़, प्राइस वॉच या इनबॉक्स जाँच एक बार सेट करें। आपकी टीम इसे शेड्यूल पर चलाती है और ज़रूरी होने पर आपको सूचित करती है।';
+
+  @override
+  String get onboardingIntroChipBrief => 'मॉर्निंग ब्रीफ़';
+
+  @override
+  String get onboardingIntroChipPrice => 'प्राइस वॉच';
+
+  @override
+  String get onboardingIntroChipInbox => 'इनबॉक्स जाँच';
+
+  @override
+  String get onboardingGoalTitle =>
+      'आपके पहले बॉट को किस काम में मदद करनी चाहिए?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'एक चुनें ताकि हम आपके लिए शुरुआती कार्य सेट कर सकें। आप ये सभी कभी भी कर सकते हैं।';
+
+  @override
+  String get onboardingGoalMorningTitle => 'मेरा दिन और इनबॉक्स संभालें';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'सुबह का सारांश, कैलेंडर तैयारी और ईमेल सारांश';
+
+  @override
+  String get onboardingGoalResearchTitle => 'मेरे लिए ब्राउज़ और शोध करें';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'विकल्पों की तुलना करें, लाइव साइट जाँचें और कीमतें ट्रैक करें';
+
+  @override
+  String get onboardingGoalBuildTitle => 'पेज, दस्तावेज़ और कोड बनाएँ';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'स्लाइड, वेबसाइट, स्क्रिप्ट और PDF बनाएँ';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'मेरे जीवन को व्यवस्थित रखें';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'रिमाइंडर, यात्रा, पैकेज और दैनिक कार्य';
+
+  @override
+  String get postValueOfferTitle =>
+      'पसंद आया? अपने बॉट को 20 गुना अधिक क्षमता दें।';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'निःशुल्क में \$0.25/दिन शामिल है। पूरी टीम अनलॉक करने के लिए $days दिनों के लिए Plus मुफ़्त आज़माएँ।';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'निःशुल्क में \$0.25/दिन शामिल है। पूरी टीम अनलॉक करने के लिए Plus पर अपग्रेड करें।';
+
+  @override
+  String get postValueOfferBullet1 =>
+      '20 गुना अधिक दैनिक क्षमता (\$5/दिन, ट्रायल के दौरान \$1/दिन)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      '20 गुना अधिक दैनिक क्षमता (\$5/दिन बनाम निःशुल्क पर \$0.25/दिन)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      'हर महीने 30 घंटे का क्लाउड कंप्यूटर और लाइव ब्राउज़र';
+
+  @override
+  String get postValueOfferBullet3 =>
+      '10 तक बॉट और हर 3 घंटे में प्रोएक्टिव रूटीन';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return '$days-दिन का मुफ़्त ट्रायल शुरू करें';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Plus प्लान देखें';
+
+  @override
+  String get postValueOfferSecondary => 'निःशुल्क के साथ जारी रखें';
+
+  @override
+  String get usagePillTryPlus => 'Plus आज़माएँ';
+
+  @override
+  String get usagePillUpgrade => 'अपग्रेड करें';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return 'आज $pct% · Plus आज़माएँ';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return 'आज $pct% · अपग्रेड करें';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Gmail या Calendar कनेक्ट करें ताकि आपका बॉट आपके असली शेड्यूल के साथ काम कर सके';
+
+  @override
+  String get firstReplyConnectAction => 'ऐप कनेक्ट करें';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return '$days दिनों के लिए $tier मुफ़्त आज़माएँ';
+  }
 }

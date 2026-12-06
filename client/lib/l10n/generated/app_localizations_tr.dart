@@ -32661,4 +32661,295 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Casama Plus\'ı $days gün ücretsiz dene';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      '20 kat günlük kapasite, 10 bot ve 30 saat bulut bilgisayar süresi.';
+
+  @override
+  String get upgradeBannerPlus => 'Casama Plus\'a geç';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'Daha fazla günlük kapasite, 10\'a kadar bot ve bulut bilgisayar süresi.';
+
+  @override
+  String get paywallHeroLimitTitle => 'Daha fazla günlük alanla devam edin';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan günlük limitinizi yükseltir ve denemeniz için $days gün ücretsiz sunar.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan günlük limitinizi yükseltir, böylece botlarınız daha uzun görevleri tamamlayabilir.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle =>
+      'Tüm yapay zeka ekibinizin kilidini açın';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'Botlarınıza kendi bulut bilgisayarını, günlük rutinleri ve çalışmak için 20 kat daha fazla alanı verin.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return '$plan ile kilidi açın';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'Botlarınızın çalışması için daha fazla alan';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'Daha yüksek günlük limitler, özel bulut bilgisayarlar ve siz yokken çalışan proaktif rutinler.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'Günlük $amount limit';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return '${mult}x günlük limit ($amount/gün)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count görev / ay';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count proaktif';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'Dahil';
+
+  @override
+  String get paywallDiffHeaderFree => 'Ücretsiz';
+
+  @override
+  String get paywallDiffDailyLimit => 'Günlük bulut limiti';
+
+  @override
+  String get paywallDiffBots => 'Botlar';
+
+  @override
+  String get paywallDiffComputer => 'Bulut bilgisayar';
+
+  @override
+  String get paywallDiffCheckins => 'Proaktif bilgilendirmeler';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return '$hours saatte bir';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'Ücretsiz denemeniz nasıl işler';
+
+  @override
+  String get paywallTimelineTodayTitle => 'Bugün — \$0 ödenecek';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return '$plan planına anında erişim: daha yüksek günlük limitler, daha fazla bot ve bulut bilgisayar süresi.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return '$day. Gün — Baskı yok';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'Denemeniz bitmeden önce tek dokunuşla istediğiniz zaman iptal edin ve hiçbir şey ödemeyin.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'Yenilemeden önce mağaza ayarlarınızdan istediğiniz zaman iptal edin.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return '$days. Gün — Plan başlar';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return 'Önceden iptal etmezseniz $price.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'Deneme $trialCap/gün bulut sınırı içerir; abone olduktan sonra $paidCap/gün olur.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      'Bugün \$0 · İstediğiniz zaman iptal edin · Botlarınızı ve geçmişinizi koruyun';
+
+  @override
+  String get paywallTrustPaid =>
+      'İstediğiniz zaman iptal edin · Kullanılmayan krediler devreder · Geçmişinizi koruyun';
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingGetStarted => 'İlk hedefimi seç';
+
+  @override
+  String get onboardingIntroSlide1Title => 'Kendi bilgisayarına sahip bir bot';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama yalnızca yanıt vermez. Botlarınız kendi bulut bilgisayarlarında gerçek web sitelerini açar, kod çalıştırır ve sayfalar oluşturur.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'Canlı tarayıcı';
+
+  @override
+  String get onboardingIntroChipComputer => 'Bulut bilgisayar';
+
+  @override
+  String get onboardingIntroChipDocs => 'Belgeler ve sayfalar';
+
+  @override
+  String get onboardingIntroSlide2Title => 'Gerçek araçlarınıza bağlı';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'Botlarınızın gerçek işleri okuyabilmesi, taslak hazırlayabilmesi ve düzenleyebilmesi için Gmail, Takvim, GitHub, Slack veya Drive\'ı tek dokunuşla bağlayın.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'Siz yokken bile çalışır';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'Sabah özetini, fiyat takibini veya gelen kutusu kontrolünü bir kez ayarlayın. Ekibiniz programa göre çalıştırır ve önemli olduğunda size haber verir.';
+
+  @override
+  String get onboardingIntroChipBrief => 'Sabah özeti';
+
+  @override
+  String get onboardingIntroChipPrice => 'Fiyat takibi';
+
+  @override
+  String get onboardingIntroChipInbox => 'Gelen kutusu kontrolü';
+
+  @override
+  String get onboardingGoalTitle => 'İlk botunuz neye yardımcı olsun?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'Sizin için başlangıç görevleri hazırlayabilmemiz için birini seçin. Bunların hepsini istediğiniz zaman yapabilirsiniz.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'Günümü ve gelen kutumu yönet';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'Sabah özetleri, takvim hazırlığı ve e-posta özetleri';
+
+  @override
+  String get onboardingGoalResearchTitle => 'Benim için gezin ve araştır';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'Seçenekleri karşılaştır, canlı siteleri kontrol et ve fiyatları takip et';
+
+  @override
+  String get onboardingGoalBuildTitle => 'Sayfalar, belgeler ve kod oluştur';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'Slaytlar, web siteleri, betikler ve PDF\'ler oluştur';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'Hayatımı düzenli tut';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'Hatırlatıcılar, seyahat, kargolar ve günlük yapılacaklar';
+
+  @override
+  String get postValueOfferTitle =>
+      'Beğendiniz mi? Botunuza 20 kat daha fazla alan verin.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'Ücretsiz planda günlük \$0,25 dahildir. Tüm ekibin kilidini açmak için Plus\'ı $days gün ücretsiz deneyin.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'Ücretsiz planda günlük \$0,25 dahildir. Tüm ekibin kilidini açmak için Plus\'a yükseltin.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      '20 kat daha yüksek günlük kapasite (günde \$5, deneme süresince günde \$1)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      '20 kat daha yüksek günlük kapasite (günde \$5, Ücretsiz planda \$0,25)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      'Her ay 30 saat bulut bilgisayar ve canlı tarayıcı';
+
+  @override
+  String get postValueOfferBullet3 =>
+      '10\'a kadar bot ve 3 saatte bir proaktif rutinler';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return '$days günlük ücretsiz denemeyi başlat';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Plus planlarını gör';
+
+  @override
+  String get postValueOfferSecondary => 'Ücretsiz ile devam et';
+
+  @override
+  String get usagePillTryPlus => 'Plus\'ı Dene';
+
+  @override
+  String get usagePillUpgrade => 'Yükselt';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return 'Bugün %$pct · Plus\'ı Dene';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return 'Bugün %$pct · Yükselt';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Botunuzun gerçek programınızla çalışabilmesi için Gmail veya Takvim\'i bağlayın';
+
+  @override
+  String get firstReplyConnectAction => 'Uygulama bağla';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return '$tier planını $days gün ücretsiz dene';
+  }
 }

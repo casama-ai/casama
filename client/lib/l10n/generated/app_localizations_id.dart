@@ -32635,4 +32635,295 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Coba Casama Plus gratis selama $days hari';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'Kapasitas harian 20x, 10 bot, dan 30 jam waktu komputer cloud.';
+
+  @override
+  String get upgradeBannerPlus => 'Upgrade ke Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'Kapasitas harian lebih besar, hingga 10 bot, dan waktu komputer cloud.';
+
+  @override
+  String get paywallHeroLimitTitle =>
+      'Lanjutkan dengan ruang harian lebih besar';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan menaikkan batas harianmu dan menyertakan $days hari gratis untuk mencobanya.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan menaikkan batas harianmu agar botmu bisa menyelesaikan tugas yang lebih panjang.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'Buka seluruh tim AI milikmu';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'Beri botmu komputer cloud sendiri, rutinitas harian, dan 20x lebih banyak ruang untuk bekerja.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'Buka dengan $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'Lebih banyak ruang untuk botmu bekerja';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'Batas harian lebih tinggi, komputer cloud khusus, dan rutinitas proaktif yang berjalan saat kamu pergi.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'Batas harian $amount/hari';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'Batas harian ${mult}x ($amount/hari)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count tugas / bulan';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count proaktif';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'Termasuk';
+
+  @override
+  String get paywallDiffHeaderFree => 'Gratis';
+
+  @override
+  String get paywallDiffDailyLimit => 'Batas cloud harian';
+
+  @override
+  String get paywallDiffBots => 'Bot';
+
+  @override
+  String get paywallDiffComputer => 'Komputer cloud';
+
+  @override
+  String get paywallDiffCheckins => 'Sapaan proaktif';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'Setiap $hours jam';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'Cara kerja uji coba gratismu';
+
+  @override
+  String get paywallTimelineTodayTitle => 'Hari ini — \$0 jatuh tempo';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'Akses instan ke $plan: batas harian lebih tinggi, lebih banyak bot, dan waktu komputer cloud.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'Hari ke-$day — Tanpa tekanan';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'Batalkan kapan saja dalam 1 ketukan sebelum uji coba berakhir dan tidak perlu membayar.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'Batalkan kapan saja di pengaturan toko sebelum perpanjangan.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'Hari ke-$days — Paket dimulai';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price kecuali kamu membatalkannya sebelumnya.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'Uji coba mencakup batas cloud $trialCap/hari; $paidCap/hari setelah berlangganan.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      '\$0 jatuh tempo hari ini · Batalkan kapan saja · Simpan bot & riwayatmu';
+
+  @override
+  String get paywallTrustPaid =>
+      'Batalkan kapan saja · Kredit yang tersisa berlanjut · Simpan riwayatmu';
+
+  @override
+  String get onboardingSkip => 'Lewati';
+
+  @override
+  String get onboardingNext => 'Berikutnya';
+
+  @override
+  String get onboardingGetStarted => 'Pilih tujuan pertamaku';
+
+  @override
+  String get onboardingIntroSlide1Title => 'Bot dengan komputernya sendiri';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama bukan sekadar membalas. Botmu membuka situs web asli, menjalankan kode, dan membuat halaman di komputer cloud miliknya sendiri.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'Browser langsung';
+
+  @override
+  String get onboardingIntroChipComputer => 'Komputer cloud';
+
+  @override
+  String get onboardingIntroChipDocs => 'Dokumen & halaman';
+
+  @override
+  String get onboardingIntroSlide2Title =>
+      'Terhubung ke alat kerjamu yang asli';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'Hubungkan Gmail, Calendar, GitHub, Slack, atau Drive dalam satu ketukan agar botmu bisa membaca, menyusun draf, dan menata pekerjaan nyata.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'Bekerja saat kamu tidak di tempat';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'Atur ringkasan pagi, pemantau harga, atau cek kotak masuk sekali saja. Timmu menjalankannya sesuai jadwal dan menghubungimu saat penting.';
+
+  @override
+  String get onboardingIntroChipBrief => 'Ringkasan pagi';
+
+  @override
+  String get onboardingIntroChipPrice => 'Pemantau harga';
+
+  @override
+  String get onboardingIntroChipInbox => 'Cek kotak masuk';
+
+  @override
+  String get onboardingGoalTitle => 'Apa yang sebaiknya dibantu bot pertamamu?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'Pilih satu agar kami bisa menyiapkan tugas awal untukmu. Kamu bisa melakukan semuanya kapan saja.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'Kelola hari & kotak masukku';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'Ringkasan pagi, persiapan kalender, dan rangkuman email';
+
+  @override
+  String get onboardingGoalResearchTitle => 'Jelajahi & riset untukku';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'Bandingkan opsi, cek situs langsung, dan pantau harga';
+
+  @override
+  String get onboardingGoalBuildTitle => 'Buat halaman, dokumen & kode';
+
+  @override
+  String get onboardingGoalBuildBody => 'Buat slide, situs web, skrip, dan PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'Jaga hidupku tetap teratur';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'Pengingat, perjalanan, paket, dan daftar tugas harian';
+
+  @override
+  String get postValueOfferTitle =>
+      'Suka hasilnya? Beri botmu ruang 20x lebih besar.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'Gratis mencakup \$0.25/hari. Coba Plus gratis selama $days hari untuk membuka seluruh tim.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'Gratis mencakup \$0.25/hari. Upgrade ke Plus untuk membuka seluruh tim.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'Kapasitas harian 20x lebih tinggi (\$5/hari, \$1/hari selama uji coba)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'Kapasitas harian 20x lebih tinggi (\$5/hari vs \$0.25/hari di Gratis)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      '30 jam komputer cloud & browser langsung setiap bulan';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'Hingga 10 bot dan rutinitas proaktif setiap 3 jam';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'Mulai uji coba gratis $days hari';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Lihat paket Plus';
+
+  @override
+  String get postValueOfferSecondary => 'Lanjutkan dengan Gratis';
+
+  @override
+  String get usagePillTryPlus => 'Coba Plus';
+
+  @override
+  String get usagePillUpgrade => 'Upgrade';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '$pct% hari ini · Coba Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '$pct% hari ini · Upgrade';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Hubungkan Gmail atau Calendar agar botmu bisa bekerja dengan jadwal aslimu';
+
+  @override
+  String get firstReplyConnectAction => 'Hubungkan aplikasi';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'Coba $tier gratis selama $days hari';
+  }
 }

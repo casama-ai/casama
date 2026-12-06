@@ -246,7 +246,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "source"
   ],
   "paywall_dismiss": [
-    "source"
+    "source",
+    "interacted",
+    "trial_days"
   ],
   "purchase_started": [
     "store",
@@ -533,7 +535,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "platform"
   ],
   "starter_card_tapped": [
-    "card_id"
+    "card_id",
+    "goal_id"
   ],
   "brief_action_tapped": [
     "action"
@@ -755,6 +758,32 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "setapp_membership_action": [
     "action"
+  ],
+  "onboarding_intro_viewed": [
+    "platform"
+  ],
+  "onboarding_intro_completed": [
+    "skipped",
+    "slides_seen"
+  ],
+  "onboarding_goal_selected": [
+    "goal_id"
+  ],
+  "post_value_trial_offer_shown": [
+    "timing",
+    "trial_days",
+    "platform"
+  ],
+  "post_value_trial_offer_action": [
+    "action",
+    "trial_days"
+  ],
+  "usage_pill_tapped": [
+    "daily_pct",
+    "trial_days"
+  ],
+  "first_reply_connect_nudge_tapped": [
+    "goal_id"
   ]
 };
 

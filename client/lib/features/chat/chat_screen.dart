@@ -49,6 +49,9 @@ import '../library/library_links.dart' show PublishedPageCard;
 import '../island/run_tracker.dart';
 import '../billing/out_of_credits.dart';
 import '../billing/paywall.dart';
+import '../billing/usage_trial_pill.dart';
+import '../welcome/goal_picker_step.dart';
+import '../welcome/heard_from_step.dart';
 import '../bots/bot_email.dart';
 import '../../ui/edge_fade.dart';
 import '../../ui/form_sheet.dart';
@@ -1687,6 +1690,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             : () => _showConversations(context, chat.conversationId, fromHeader: true),
         titleTooltip: widget.group ? null : l10n.topicsSheetTitle,
         actions: [
+          UsageTrialPill(
+            hasMessages: !chat.empty,
+            compact: phone,
+          ),
           // Two panes (D-411): the bot's computer takes the list's place beside this chat, and back.
           if (besideList && !widget.group && !teen && computerLive)
             _LiveDot(
@@ -3180,13 +3187,26 @@ class _EmptyThread extends ConsumerWidget {
     final scheme = context.colorScheme;
     // Written for this person by the server (D-338); the app's own while it first loads (hidden, so
     // nothing jumps) or when the server can't give them.
+    final goalId = ref.watch(onboardingGoalProvider);
+    final goalStarters = starterTasksForGoal(goalId);
     final personal = ref.watch(botStartersProvider(botId));
     final served = personal.value;
-    final waiting = served == null && personal.isLoading;
-    final suggestions = served != null && served.items.isNotEmpty
+    // Apply goal-picked starters on first run or when the server didn't return custom bot starters
+    // so specialized Gallery bots keep their own tailored prompts.
+    final useGoalStarters =
+        goalStarters.isNotEmpty &&
+        (ref.watch(heardFromFirstRunProvider) || served == null || served.items.isEmpty);
+    final waiting = !useGoalStarters && served == null && personal.isLoading;
+    final suggestions = useGoalStarters
+        ? goalStarters
+        : served != null && served.items.isNotEmpty
         ? [for (final s in served.items) (s.emoji, s.text)]
         : _suggestions(context);
-    final source = served == null || served.items.isEmpty ? 'app' : served.source_.value;
+    final source = useGoalStarters
+        ? 'goal_${goalId!}'
+        : served == null || served.items.isEmpty
+        ? 'app'
+        : served.source_.value;
     final billing = ref.watch(billingProvider).value;
     final keys = ref.watch(credentialsProvider).value ?? const <Credential>[];
     final runsChat = ref.watch(backendProvider).keyProviders.runsChat;
@@ -3277,6 +3297,29 @@ class _EmptyThread extends ConsumerWidget {
                     ).appCardEntrance(delay: const Duration(milliseconds: 100)),
                     // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
                     ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
+                    if ((goalId == 'morning_inbox' || goalId == 'build_automate') &&
+                        (ref.watch(botIntegrationIdsProvider(botId)).value ?? const {}).isEmpty) ...[
+                      const SizedBox(height: AppSpace.sm),
+                      ActionChip(
+                        key: const Key('firstReplyConnectNudge'),
+                        avatar: Icon(LucideIcons.plug, size: 15, color: scheme.primary),
+                        label: Text(l10n.firstReplyConnectNudge),
+                        onPressed: () {
+                          Analytics.log('first_reply_connect_nudge_tapped', {
+                            'goal_id': goalId!,
+                          });
+                          unawaited(
+                            openBotApps(
+                              context,
+                              ref,
+                              botId: botId,
+                              botName: name,
+                              source: 'empty_chat',
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ],
                 ),
                 const Spacer(),
@@ -3303,7 +3346,10 @@ class _EmptyThread extends ConsumerWidget {
                                   ? null
                                   : () {
                                       Analytics.log('starter_tapped', {'source': source, 'position': i});
-                                      Analytics.log('starter_card_tapped', {'card_id': '$source:$i'});
+                                      Analytics.log('starter_card_tapped', {
+                                        'card_id': '$source:$i',
+                                        if (goalId != null && goalId.isNotEmpty) 'goal_id': goalId,
+                                      });
                                       onAsk(suggestions[i].$2);
                                     },
                               radius: AppRadius.tile,

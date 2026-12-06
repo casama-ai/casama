@@ -33095,4 +33095,295 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Запустить свой сервер';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Попробуйте Casama Plus бесплатно $days дней';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'В 20 раз больше дневной лимит, 10 ботов и 30 часов работы облачного компьютера.';
+
+  @override
+  String get upgradeBannerPlus => 'Улучшить до Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'Больше дневной лимит, до 10 ботов и время работы облачного компьютера.';
+
+  @override
+  String get paywallHeroLimitTitle => 'Продолжайте с большим дневным запасом';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan увеличивает ваш дневной лимит и включает $days бесплатных дней для знакомства.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan увеличивает ваш дневной лимит, чтобы боты могли завершать более длинные задачи.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'Откройте всю свою команду ИИ';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'Дайте своим ботам собственный облачный компьютер, ежедневные сценарии и в 20 раз больше места для работы.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'Открыть с $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'Больше пространства для работы ваших ботов';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'Более высокие дневные лимиты, выделенные облачные компьютеры и проактивные сценарии, работающие пока вас нет.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'Дневной лимит $amount/день';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'Дневной лимит ${mult}x ($amount/день)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count задач / месяц';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count проактивных';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'Включено';
+
+  @override
+  String get paywallDiffHeaderFree => 'Бесплатный';
+
+  @override
+  String get paywallDiffDailyLimit => 'Дневной облачный лимит';
+
+  @override
+  String get paywallDiffBots => 'Боты';
+
+  @override
+  String get paywallDiffComputer => 'Облачный компьютер';
+
+  @override
+  String get paywallDiffCheckins => 'Проактивные проверки';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'Каждые $hours ч';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'Как работает бесплатный пробный период';
+
+  @override
+  String get paywallTimelineTodayTitle => 'Сегодня — к оплате \$0';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'Мгновенный доступ к $plan: выше дневные лимиты, больше ботов и время облачного компьютера.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'День $day — Без обязательств';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'Отмените в любой момент в 1 нажатие до конца пробного периода и ничего не платите.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'Отмените в любой момент в настройках магазина до продления.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'День $days — Начало тарифа';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price, если не отмените заранее.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'Пробный период включает облачный лимит $trialCap/день; после подписки — $paidCap/день.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      '\$0 к оплате сегодня · Отмена в любой момент · Боты и история сохраняются';
+
+  @override
+  String get paywallTrustPaid =>
+      'Отмена в любой момент · Неиспользованные кредиты переносятся · История сохраняется';
+
+  @override
+  String get onboardingSkip => 'Пропустить';
+
+  @override
+  String get onboardingNext => 'Далее';
+
+  @override
+  String get onboardingGetStarted => 'Выбрать первую цель';
+
+  @override
+  String get onboardingIntroSlide1Title => 'Бот со своим компьютером';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama не просто отвечает. Ваши боты открывают настоящие сайты, запускают код и создают страницы на собственном облачном компьютере.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'Живой браузер';
+
+  @override
+  String get onboardingIntroChipComputer => 'Облачный компьютер';
+
+  @override
+  String get onboardingIntroChipDocs => 'Документы и страницы';
+
+  @override
+  String get onboardingIntroSlide2Title =>
+      'Подключён к вашим реальным инструментам';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'Подключите Gmail, Calendar, GitHub, Slack или Drive в одно касание, чтобы боты могли читать, готовить черновики и организовывать реальную работу.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'Работает, пока вас нет';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'Настройте утреннюю сводку, отслеживание цен или проверку почты один раз. Команда запустит всё по расписанию и напишет, когда это важно.';
+
+  @override
+  String get onboardingIntroChipBrief => 'Утренняя сводка';
+
+  @override
+  String get onboardingIntroChipPrice => 'Отслеживание цен';
+
+  @override
+  String get onboardingIntroChipInbox => 'Проверка почты';
+
+  @override
+  String get onboardingGoalTitle => 'С чем должен помочь ваш первый бот?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'Выберите один вариант, чтобы мы настроили стартовые задачи. Всё остальное доступно в любой момент.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'Управлять днём и почтой';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'Утренние сводки, подготовка календаря и дайджесты писем';
+
+  @override
+  String get onboardingGoalResearchTitle => 'Искать и исследовать за меня';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'Сравнение вариантов, проверка живых сайтов и отслеживание цен';
+
+  @override
+  String get onboardingGoalBuildTitle => 'Создавать страницы, документы и код';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'Создание презентаций, сайтов, скриптов и PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'Держать дела в порядке';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'Напоминания, поездки, посылки и ежедневные задачи';
+
+  @override
+  String get postValueOfferTitle =>
+      'Понравилось? Дайте боту в 20 раз больше возможностей.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'Бесплатный тариф включает \$0,25/день. Попробуйте Plus бесплатно $days дней, чтобы открыть всю команду.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'Бесплатный тариф включает \$0,25/день. Улучшите до Plus, чтобы открыть всю команду.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'В 20 раз выше дневная ёмкость (\$5/день, \$1/день во время пробного периода)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'В 20 раз выше дневная ёмкость (\$5/день против \$0,25/день на бесплатном)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      '30 часов облачного компьютера и живого браузера каждый месяц';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'До 10 ботов и проактивные сценарии каждые 3 часа';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'Начать $days-дневный пробный период';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Смотреть тарифы Plus';
+
+  @override
+  String get postValueOfferSecondary => 'Продолжить на бесплатном';
+
+  @override
+  String get usagePillTryPlus => 'Попробовать Plus';
+
+  @override
+  String get usagePillUpgrade => 'Улучшить';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '$pct% сегодня · Попробовать Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '$pct% сегодня · Улучшить';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Подключите Gmail или Calendar, чтобы бот работал с вашим реальным расписанием';
+
+  @override
+  String get firstReplyConnectAction => 'Подключить';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'Попробуйте $tier бесплатно $days дней';
+  }
 }

@@ -32608,4 +32608,294 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Dùng thử Casama Plus miễn phí trong $days ngày';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'Dung lượng hằng ngày gấp 20 lần, 10 bot và 30 giờ dùng máy tính đám mây.';
+
+  @override
+  String get upgradeBannerPlus => 'Nâng cấp lên Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'Nhiều dung lượng hằng ngày hơn, tối đa 10 bot và thời gian máy tính đám mây.';
+
+  @override
+  String get paywallHeroLimitTitle => 'Tiếp tục với nhiều hạn mức mỗi ngày hơn';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan nâng giới hạn hằng ngày của bạn và tặng $days ngày dùng thử miễn phí.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan nâng giới hạn hằng ngày để bot của bạn hoàn thành các tác vụ dài hơn.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'Mở khóa toàn bộ đội ngũ AI của bạn';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'Trang bị cho bot máy tính đám mây riêng, quy trình hằng ngày và không gian làm việc gấp 20 lần.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'Mở khóa với $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'Thêm không gian để bot của bạn làm việc';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'Giới hạn hằng ngày cao hơn, máy tính đám mây riêng và các quy trình chủ động chạy khi bạn vắng mặt.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'Giới hạn $amount/ngày';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'Giới hạn gấp ${mult}x ($amount/ngày)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count tác vụ / tháng';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count chủ động';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'Bao gồm';
+
+  @override
+  String get paywallDiffHeaderFree => 'Miễn phí';
+
+  @override
+  String get paywallDiffDailyLimit => 'Giới hạn đám mây hằng ngày';
+
+  @override
+  String get paywallDiffBots => 'Bot';
+
+  @override
+  String get paywallDiffComputer => 'Máy tính đám mây';
+
+  @override
+  String get paywallDiffCheckins => 'Tin chủ động';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'Mỗi $hours giờ';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'Cách hoạt động của bản dùng thử miễn phí';
+
+  @override
+  String get paywallTimelineTodayTitle => 'Hôm nay — \$0 phải trả';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'Truy cập ngay $plan: giới hạn hằng ngày cao hơn, nhiều bot hơn và thời gian máy tính đám mây.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'Ngày $day — Không áp lực';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'Hủy bất kỳ lúc nào chỉ với 1 chạm trước khi hết hạn dùng thử và không mất phí.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'Hủy bất kỳ lúc nào trong phần cài đặt cửa hàng trước khi gia hạn.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'Ngày $days — Gói bắt đầu';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price trừ khi bạn hủy trước đó.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'Bản dùng thử gồm mức trần đám mây $trialCap/ngày; $paidCap/ngày sau khi đăng ký.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      '\$0 hôm nay · Hủy bất kỳ lúc nào · Giữ nguyên bot và lịch sử';
+
+  @override
+  String get paywallTrustPaid =>
+      'Hủy bất kỳ lúc nào · Tín dụng chưa dùng được cộng dồn · Giữ nguyên lịch sử';
+
+  @override
+  String get onboardingSkip => 'Bỏ qua';
+
+  @override
+  String get onboardingNext => 'Tiếp theo';
+
+  @override
+  String get onboardingGetStarted => 'Chọn mục tiêu đầu tiên';
+
+  @override
+  String get onboardingIntroSlide1Title => 'Một bot có máy tính riêng';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama không chỉ trả lời. Bot của bạn mở trang web thật, chạy mã và dựng trang ngay trên máy tính đám mây riêng.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'Trình duyệt trực tiếp';
+
+  @override
+  String get onboardingIntroChipComputer => 'Máy tính đám mây';
+
+  @override
+  String get onboardingIntroChipDocs => 'Tài liệu & trang';
+
+  @override
+  String get onboardingIntroSlide2Title => 'Kết nối với công cụ thật của bạn';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'Kết nối Gmail, Calendar, GitHub, Slack hoặc Drive chỉ với một chạm để bot đọc, soạn thảo và sắp xếp công việc thật.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'Làm việc ngay cả khi bạn vắng mặt';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'Thiết lập một lần bản tin sáng, theo dõi giá hoặc kiểm tra hộp thư đến. Đội ngũ của bạn chạy theo lịch và báo cho bạn khi cần.';
+
+  @override
+  String get onboardingIntroChipBrief => 'Bản tin sáng';
+
+  @override
+  String get onboardingIntroChipPrice => 'Theo dõi giá';
+
+  @override
+  String get onboardingIntroChipInbox => 'Kiểm tra hộp thư';
+
+  @override
+  String get onboardingGoalTitle => 'Bot đầu tiên nên giúp bạn việc gì?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'Chọn một mục để chúng tôi thiết lập tác vụ khởi đầu cho bạn. Bạn có thể làm tất cả bất cứ lúc nào.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'Quản lý ngày & hộp thư đến';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'Bản tin sáng, chuẩn bị lịch và tóm tắt email';
+
+  @override
+  String get onboardingGoalResearchTitle => 'Duyệt web & nghiên cứu cho tôi';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'So sánh lựa chọn, kiểm tra trang trực tiếp và theo dõi giá';
+
+  @override
+  String get onboardingGoalBuildTitle => 'Tạo trang, tài liệu & mã nguồn';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'Tạo slide, trang web, tập lệnh và tệp PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'Giữ cuộc sống ngăn nắp';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'Lời nhắc, chuyến đi, bưu kiện và việc cần làm hằng ngày';
+
+  @override
+  String get postValueOfferTitle =>
+      'Thích chứ? Hãy cho bot của bạn không gian gấp 20 lần.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'Gói Miễn phí gồm \$0.25/ngày. Dùng thử Plus miễn phí $days ngày để mở khóa toàn bộ đội ngũ.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'Gói Miễn phí gồm \$0.25/ngày. Nâng cấp lên Plus để mở khóa toàn bộ đội ngũ.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'Dung lượng hằng ngày cao hơn 20 lần (\$5/ngày, \$1/ngày khi dùng thử)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'Dung lượng hằng ngày cao hơn 20 lần (\$5/ngày so với \$0.25/ngày ở gói Miễn phí)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      '30 giờ máy tính đám mây & trình duyệt trực tiếp mỗi tháng';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'Tối đa 10 bot và quy trình chủ động mỗi 3 giờ';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'Bắt đầu $days ngày dùng thử miễn phí';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Xem các gói Plus';
+
+  @override
+  String get postValueOfferSecondary => 'Tiếp tục với gói Miễn phí';
+
+  @override
+  String get usagePillTryPlus => 'Dùng thử Plus';
+
+  @override
+  String get usagePillUpgrade => 'Nâng cấp';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return 'Hôm nay $pct% · Dùng thử Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return 'Hôm nay $pct% · Nâng cấp';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Kết nối Gmail hoặc Calendar để bot làm việc với lịch trình thật của bạn';
+
+  @override
+  String get firstReplyConnectAction => 'Kết nối ứng dụng';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'Dùng thử $tier miễn phí $days ngày';
+  }
 }

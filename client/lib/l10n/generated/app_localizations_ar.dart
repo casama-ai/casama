@@ -33201,4 +33201,293 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'جرّب Casama Plus مجانًا لمدة $days أيام';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'سعة يومية أكبر بـ 20 ضعفًا، و10 بوتات، و30 ساعة من وقت الكمبيوتر السحابي.';
+
+  @override
+  String get upgradeBannerPlus => 'الترقية إلى Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'سعة يومية أكبر، وما يصل إلى 10 بوتات، ووقت للكمبيوتر السحابي.';
+
+  @override
+  String get paywallHeroLimitTitle => 'واصل العمل مع مساحة يومية أكبر';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return 'يرفع $plan حدّك اليومي ويشمل $days أيام مجانية لتجربته.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return 'يرفع $plan حدّك اليومي حتى تتمكن بوتاتك من إتمام المهام الأطول.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'افتح فريق الذكاء الاصطناعي الكامل';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'امنح بوتاتك كمبيوترها السحابي الخاص، وإجراءات روتينية يومية، ومساحة أكبر بـ 20 ضعفًا للعمل.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'افتح مع $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle => 'مساحة أكبر لبوتاتك للعمل';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'حدود يومية أعلى، وأجهزة كمبيوتر سحابية مخصصة، وإجراءات روتينية استباقية تعمل أثناء غيابك.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'حد يومي $amount/يوم';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'حد يومي ${mult}x ($amount/يوم)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count مهمة / شهر';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count استباقي';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'مضمّن';
+
+  @override
+  String get paywallDiffHeaderFree => 'مجاني';
+
+  @override
+  String get paywallDiffDailyLimit => 'الحد السحابي اليومي';
+
+  @override
+  String get paywallDiffBots => 'البوتات';
+
+  @override
+  String get paywallDiffComputer => 'كمبيوتر سحابي';
+
+  @override
+  String get paywallDiffCheckins => 'رسائل متابعة استباقية';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'كل $hours ساعات';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'كيف تعمل تجربتك المجانية';
+
+  @override
+  String get paywallTimelineTodayTitle => 'اليوم — 0\$ مستحقة';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'وصول فوري إلى $plan: حدود يومية أعلى، وبوتات أكثر، ووقت للكمبيوتر السحابي.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'اليوم $day — بلا ضغط';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'ألغِ في أي وقت بنقرة واحدة قبل انتهاء التجربة ولا تدفع شيئًا.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'ألغِ في أي وقت من إعدادات المتجر قبل التجديد.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'اليوم $days — تبدأ الخطة';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price ما لم تُلغِ قبل ذلك.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'تشمل التجربة حدًا سحابيًا قدره $trialCap/يوم؛ و$paidCap/يوم بعد الاشتراك.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      '0\$ مستحقة اليوم · إلغاء في أي وقت · احتفظ ببوتاتك وسجلك';
+
+  @override
+  String get paywallTrustPaid =>
+      'إلغاء في أي وقت · الرصيد غير المستخدم يرحّل · احتفظ بسجلك';
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingGetStarted => 'اختر هدفي الأول';
+
+  @override
+  String get onboardingIntroSlide1Title => 'بوت بكمبيوتره الخاص';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'لا يكتفي Casama بالرد. تفتح بوتاتك مواقع حقيقية وتشغّل الأكواد وتبني الصفحات على كمبيوترها السحابي الخاص.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'متصفح مباشر';
+
+  @override
+  String get onboardingIntroChipComputer => 'كمبيوتر سحابي';
+
+  @override
+  String get onboardingIntroChipDocs => 'مستندات وصفحات';
+
+  @override
+  String get onboardingIntroSlide2Title => 'متصل بأدواتك الحقيقية';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'اربط Gmail أو Calendar أو GitHub أو Slack أو Drive بنقرة واحدة لتتمكن بوتاتك من قراءة العمل الحقيقي وصياغته وتنظيمه.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'يعمل أثناء غيابك';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'اضبط ملخصًا صباحيًا أو مراقبة أسعار أو فحصًا للبريد الوارد مرة واحدة. يشغّله فريقك وفق جدول وينبهك عندما يهم الأمر.';
+
+  @override
+  String get onboardingIntroChipBrief => 'ملخص صباحي';
+
+  @override
+  String get onboardingIntroChipPrice => 'مراقبة الأسعار';
+
+  @override
+  String get onboardingIntroChipInbox => 'فحص البريد الوارد';
+
+  @override
+  String get onboardingGoalTitle => 'بماذا يجب أن يساعدك بوتك الأول؟';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'اختر واحدًا لنُعد لك مهام البداية. يمكنك تنفيذ كل ذلك في أي وقت.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'إدارة يومي وبريدي الوارد';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'ملخصات صباحية، وتجهيز التقويم، وملخصات البريد الإلكتروني';
+
+  @override
+  String get onboardingGoalResearchTitle => 'التصفح والبحث نيابةً عني';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'مقارنة الخيارات، وفحص المواقع المباشرة، وتتبع الأسعار';
+
+  @override
+  String get onboardingGoalBuildTitle => 'بناء الصفحات والمستندات والأكواد';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'إنشاء شرائح العرض والمواقع والنصوص البرمجية وملفات PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'تنظيم حياتي اليومية';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'التذكيرات، والسفر، والطرود، والمهام اليومية';
+
+  @override
+  String get postValueOfferTitle =>
+      'أعجبك ذلك؟ امنح بوتك مساحة أكبر بـ 20 ضعفًا.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'تشمل الخطة المجانية 0.25\$/يوم. جرّب Plus مجانًا لمدة $days أيام لفتح الفريق الكامل.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'تشمل الخطة المجانية 0.25\$/يوم. قم بالترقية إلى Plus لفتح الفريق الكامل.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'سعة يومية أعلى بـ 20 ضعفًا (5\$/يوم، و1\$/يوم أثناء التجربة)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'سعة يومية أعلى بـ 20 ضعفًا (5\$/يوم مقابل 0.25\$/يوم في الخطة المجانية)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      '30 ساعة من الكمبيوتر السحابي والمتصفح المباشر كل شهر';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'ما يصل إلى 10 بوتات وإجراءات روتينية استباقية كل 3 ساعات';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'ابدأ تجربة مجانية لمدة $days أيام';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'عرض خطط Plus';
+
+  @override
+  String get postValueOfferSecondary => 'المتابعة بالخطة المجانية';
+
+  @override
+  String get usagePillTryPlus => 'جرّب Plus';
+
+  @override
+  String get usagePillUpgrade => 'ترقية';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '$pct% اليوم · جرّب Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '$pct% اليوم · ترقية';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'اربط Gmail أو Calendar ليتمكن بوتك من العمل مع جدولك الحقيقي';
+
+  @override
+  String get firstReplyConnectAction => 'ربط تطبيق';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'جرّب $tier مجانًا لمدة $days أيام';
+  }
 }

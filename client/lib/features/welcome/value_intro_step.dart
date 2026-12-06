@@ -1,0 +1,574 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/analytics.dart';
+import '../../core/haptics.dart';
+import '../../core/providers.dart';
+import '../../core/widgets.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_tokens.dart';
+import '../../ui/glow_button.dart';
+import '../../ui/splash_scene.dart';
+import '../settings/name_step.dart';
+import 'heard_from_step.dart';
+import 'onboarding_stages.dart';
+
+String _introPrefKey(String? scopeId) =>
+    'onboarding_intro_done_v1_${scopeId ?? 'default'}';
+
+class _ValueIntroDone extends Notifier<bool?> {
+  @override
+  bool? build() {
+    if (ref.watch(signedInProvider).value != true) return true;
+    final scopeId = ref.watch(currentOrgProvider)?.id;
+    if (scopeId == null) return null;
+    unawaited(_load(scopeId));
+    return null;
+  }
+
+  Future<void> _load(String scopeId) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!ref.mounted) return;
+    state = prefs.getBool(_introPrefKey(scopeId)) ?? false;
+  }
+
+  Future<void> markDone() async {
+    state = true;
+    final scopeId = ref.read(currentOrgProvider)?.id;
+    if (scopeId == null) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_introPrefKey(scopeId), true);
+  }
+}
+
+final _valueIntroDoneProvider = NotifierProvider<_ValueIntroDone, bool?>(
+  _ValueIntroDone.new,
+);
+
+/// True while the brand-new user should see the 3-card value-first intro before chat
+/// (MONETIZATION-AND-ONBOARDING-PLAN §3.1). Returning users never see it.
+final valueIntroNeededProvider = Provider<bool>((ref) {
+  if (!ref.watch(signInFinishedProvider)) return false;
+  if (!ref.watch(heardFromFirstRunProvider)) return false;
+  if (ref.watch(nameStepNeededProvider) != false) return false;
+  if (ref.watch(currentOrgProvider) == null) return false;
+  return ref.watch(_valueIntroDoneProvider) == false;
+});
+
+/// 3-card interactive visual product intro (< 15 seconds, always skippable) explaining what
+/// makes Casama different from a plain chatbot before the user lands in chat.
+///
+/// Adapts across every screen size: scroll-safe full-bleed pager with live scroll-driven stage
+/// parallax on phones, and an editorial two-pane frosted showcase on tablet/desktop (>= 820px).
+class ValueIntroStep extends ConsumerStatefulWidget {
+  const ValueIntroStep({super.key});
+
+  @override
+  ConsumerState<ValueIntroStep> createState() => _ValueIntroStepState();
+}
+
+class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
+  final _pages = PageController();
+  var _page = 0;
+  var _maxSeen = 1;
+  var _logged = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_logged || !mounted) return;
+      _logged = true;
+      Analytics.log('onboarding_intro_viewed', {
+        'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _finish({required bool skipped}) {
+    Haptic.select();
+    Analytics.log('onboarding_intro_completed', {
+      'skipped': skipped,
+      'slides_seen': _maxSeen,
+    });
+    unawaited(ref.read(_valueIntroDoneProvider.notifier).markDone());
+  }
+
+  void _goTo(int index) {
+    if (index < 0 || index > 2 || index == _page) return;
+    Haptic.select();
+    setState(() {
+      _page = index;
+      if (index + 1 > _maxSeen) _maxSeen = index + 1;
+    });
+    if (_pages.hasClients) {
+      unawaited(
+        _pages.animateToPage(
+          index,
+          duration: AppMotion.of(context, AppMotion.duration),
+          curve: AppMotion.curve,
+        ),
+      );
+    }
+  }
+
+  void _next() {
+    Haptic.select();
+    if (_page >= 2) {
+      _finish(skipped: false);
+      return;
+    }
+    _goTo(_page + 1);
+  }
+
+  Widget _stageFor(int index, List<String> chips, double pageDelta) =>
+      switch (index) {
+        0 => OnboardingComputerStage(chips: chips, pageDelta: pageDelta),
+        1 => OnboardingToolsStage(pageDelta: pageDelta),
+        _ => OnboardingAutopilotStage(chips: chips, pageDelta: pageDelta),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = context.colorScheme;
+    final slides = [
+      (
+        LucideIcons.monitor,
+        l10n.onboardingIntroSlide1Title,
+        l10n.onboardingIntroSlide1Body,
+        [
+          l10n.onboardingIntroChipBrowser,
+          l10n.onboardingIntroChipComputer,
+          l10n.onboardingIntroChipDocs,
+        ],
+      ),
+      (
+        LucideIcons.plug,
+        l10n.onboardingIntroSlide2Title,
+        l10n.onboardingIntroSlide2Body,
+        const ['Gmail', 'Calendar', 'GitHub', 'Slack', 'Drive'],
+      ),
+      (
+        LucideIcons.clock,
+        l10n.onboardingIntroSlide3Title,
+        l10n.onboardingIntroSlide3Body,
+        [
+          l10n.onboardingIntroChipBrief,
+          l10n.onboardingIntroChipPrice,
+          l10n.onboardingIntroChipInbox,
+        ],
+      ),
+    ];
+
+    Widget chipRow(IconData icon, List<String> chips, WrapAlignment align) =>
+        Wrap(
+          alignment: align,
+          spacing: AppSpace.xs,
+          runSpacing: AppSpace.xs,
+          children: [
+            for (final chip in chips)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color:
+                      (context.isDark
+                              ? scheme.surfaceContainerHigh
+                              : scheme.surfaceContainerLowest)
+                          .withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                  border: Border.all(color: context.appColors.hairline),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 13, color: scheme.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        chip,
+                        softWrap: true,
+                        style: context.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+
+    Widget dotRow({MainAxisAlignment align = MainAxisAlignment.center}) => Row(
+      mainAxisAlignment: align,
+      children: [
+        for (var i = 0; i < slides.length; i++)
+          GestureDetector(
+            key: Key('valueIntroDot-$i'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _goTo(i),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: AnimatedContainer(
+                duration: AppMotion.of(context, AppMotion.fast),
+                curve: AppMotion.curve,
+                width: _page == i ? 26 : 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: _page == i
+                      ? scheme.primary
+                      : scheme.onSurfaceVariant.withValues(alpha: 0.28),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+
+    final ctaLabel = _page >= 2
+        ? l10n.onboardingGetStarted
+        : l10n.onboardingNext;
+
+    return Scaffold(
+      key: const Key('valueIntroStep'),
+      backgroundColor: scheme.surface,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          SplashScene(
+            brightness: theme.brightness,
+            background: theme.scaffoldBackgroundColor,
+          ),
+          IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: scheme.surface.withValues(
+                  alpha: context.isDark ? 0.72 : 0.78,
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, viewport) {
+                final wide =
+                    viewport.maxWidth >= 820 && viewport.maxHeight >= 520;
+                if (wide) {
+                  final (icon, title, body, chips) = slides[_page];
+                  final cardSurface = context.isDark
+                      ? scheme.surfaceContainer
+                      : scheme.surfaceContainerLowest;
+                  return Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(AppSpace.xl),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1000),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: cardSurface.withValues(
+                              alpha: context.isDark ? 0.86 : 0.92,
+                            ),
+                            borderRadius: BorderRadius.circular(28),
+                            border: Border.all(
+                              color: context.appColors.hairline,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(
+                                  alpha: context.isDark ? 0.32 : 0.08,
+                                ),
+                                blurRadius: 36,
+                                offset: const Offset(0, 14),
+                              ),
+                            ],
+                          ),
+                          padding: const EdgeInsets.all(AppSpace.xxl),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: SizedBox(
+                                  height: 360,
+                                  child: AnimatedSwitcher(
+                                    duration: AppMotion.of(
+                                      context,
+                                      AppMotion.duration,
+                                    ),
+                                    switchInCurve: AppMotion.curve,
+                                    switchOutCurve: Curves.easeIn,
+                                    transitionBuilder: (child, anim) =>
+                                        FadeTransition(
+                                          opacity: anim,
+                                          child: ScaleTransition(
+                                            scale: Tween<double>(
+                                              begin: 0.96,
+                                              end: 1.0,
+                                            ).animate(anim),
+                                            child: child,
+                                          ),
+                                        ),
+                                    child: KeyedSubtree(
+                                      key: ValueKey('wideStage-$_page'),
+                                      child: _stageFor(_page, chips, 0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpace.xxl),
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        dotRow(align: MainAxisAlignment.start),
+                                        const Spacer(),
+                                        TextButton(
+                                          key: const Key('valueIntroSkip'),
+                                          onPressed: () =>
+                                              _finish(skipped: true),
+                                          child: Text(l10n.onboardingSkip),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: AppSpace.lg),
+                                    AnimatedSwitcher(
+                                      duration: AppMotion.of(
+                                        context,
+                                        AppMotion.fast,
+                                      ),
+                                      child: Column(
+                                        key: ValueKey('wideCopy-$_page'),
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            title,
+                                            style: context
+                                                .textTheme
+                                                .headlineMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w900,
+                                                  letterSpacing: -0.6,
+                                                  height: 1.12,
+                                                ),
+                                          ),
+                                          const SizedBox(height: AppSpace.sm),
+                                          Text(
+                                            body,
+                                            style: context.textTheme.bodyLarge
+                                                ?.copyWith(
+                                                  color:
+                                                      scheme.onSurfaceVariant,
+                                                  height: 1.48,
+                                                ),
+                                          ),
+                                          const SizedBox(height: AppSpace.lg),
+                                          chipRow(
+                                            icon,
+                                            chips,
+                                            WrapAlignment.start,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpace.xl),
+                                    Row(
+                                      children: [
+                                        if (_page > 0) ...[
+                                          OutlinedButton(
+                                            key: const Key('valueIntroBack'),
+                                            style: OutlinedButton.styleFrom(
+                                              minimumSize: const Size(48, 52),
+                                            ),
+                                            onPressed: () => _goTo(_page - 1),
+                                            child: const Icon(
+                                              LucideIcons.arrowLeft,
+                                              size: 18,
+                                            ),
+                                          ),
+                                          const SizedBox(width: AppSpace.sm),
+                                        ],
+                                        Expanded(
+                                          child: GlowButton(
+                                            key: const Key('valueIntroNext'),
+                                            style: FilledButton.styleFrom(
+                                              minimumSize:
+                                                  const Size.fromHeight(52),
+                                              textStyle: context
+                                                  .textTheme
+                                                  .titleSmall
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w800,
+                                                  ),
+                                            ),
+                                            onPressed: _next,
+                                            child: Text(ctaLabel),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
+                // Compact / Phone layout: scroll-safe pager with live scroll parallax.
+                final stageHeight = (viewport.maxHeight * 0.34).clamp(
+                  190.0,
+                  275.0,
+                );
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpace.lg,
+                        AppSpace.xs,
+                        AppSpace.lg,
+                        AppSpace.lg,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              TextButton(
+                                key: const Key('valueIntroSkip'),
+                                onPressed: () => _finish(skipped: true),
+                                child: Text(l10n.onboardingSkip),
+                              ),
+                            ],
+                          ),
+                          Expanded(
+                            child: PageView.builder(
+                              controller: _pages,
+                              itemCount: slides.length,
+                              onPageChanged: (i) {
+                                setState(() {
+                                  _page = i;
+                                  if (i + 1 > _maxSeen) _maxSeen = i + 1;
+                                });
+                              },
+                              itemBuilder: (context, i) {
+                                final (icon, title, body, chips) = slides[i];
+                                return SingleChildScrollView(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpace.xxs,
+                                  ),
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minHeight: (viewport.maxHeight - 180)
+                                          .clamp(0.0, double.infinity),
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        SizedBox(
+                                          height: stageHeight,
+                                          child: AnimatedBuilder(
+                                            animation: _pages,
+                                            builder: (context, _) {
+                                              final currentPage =
+                                                  _pages.hasClients &&
+                                                      _pages
+                                                          .position
+                                                          .haveDimensions
+                                                  ? (_pages.page ??
+                                                        _page.toDouble())
+                                                  : _page.toDouble();
+                                              final delta = (i - currentPage)
+                                                  .clamp(-1.0, 1.0);
+                                              return _stageFor(i, chips, delta);
+                                            },
+                                          ),
+                                        ),
+                                        const SizedBox(height: AppSpace.md),
+                                        Text(
+                                          title,
+                                          textAlign: TextAlign.center,
+                                          style: context.textTheme.headlineSmall
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w900,
+                                                letterSpacing: -0.5,
+                                                height: 1.15,
+                                              ),
+                                        ),
+                                        const SizedBox(height: AppSpace.xs),
+                                        Text(
+                                          body,
+                                          textAlign: TextAlign.center,
+                                          style: context.textTheme.bodyMedium
+                                              ?.copyWith(
+                                                color: scheme.onSurfaceVariant,
+                                                height: 1.45,
+                                              ),
+                                        ),
+                                        const SizedBox(height: AppSpace.md),
+                                        chipRow(
+                                          icon,
+                                          chips,
+                                          WrapAlignment.center,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(height: AppSpace.xs),
+                          dotRow(),
+                          const SizedBox(height: AppSpace.md),
+                          GlowButton(
+                            key: const Key('valueIntroNext'),
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(52),
+                              textStyle: context.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            onPressed: _next,
+                            child: Text(ctaLabel),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

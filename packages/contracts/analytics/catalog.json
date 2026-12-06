@@ -2231,7 +2231,10 @@
             "feature_checkins",
             "feature_computers",
             "feature_domains",
-            "feature_email"
+            "feature_email",
+            "onboarding_offer",
+            "post_value_offer",
+            "usage_pill"
           ]
         },
         "paywall_kind": {
@@ -2307,8 +2310,17 @@
             "feature_checkins",
             "feature_computers",
             "feature_domains",
-            "feature_email"
+            "feature_email",
+            "onboarding_offer",
+            "post_value_offer",
+            "usage_pill"
           ]
+        },
+        "interacted": {
+          "type": "boolean"
+        },
+        "trial_days": {
+          "type": "integer"
         }
       },
       "funnels": ["F6"]
@@ -4618,6 +4630,9 @@
       "properties": {
         "card_id": {
           "type": "string"
+        },
+        "goal_id": {
+          "type": "string"
         }
       },
       "funnels": ["F2"]
@@ -6649,6 +6664,83 @@
         "action": { "type": "string", "values": ["add_key", "own_sandbox", "own_server"] }
       },
       "funnels": []
+    },
+    {
+      "name": "onboarding_intro_viewed",
+      "by": ["client"],
+      "description": "New user saw the 3-card value-first onboarding intro before chat (MONETIZATION-AND-ONBOARDING-PLAN §3.1).",
+      "properties": {
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_intro_completed",
+      "by": ["client"],
+      "description": "New user finished or skipped the 3-card value-first onboarding intro.",
+      "properties": {
+        "skipped": { "type": "boolean" },
+        "slides_seen": { "type": "integer" }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_goal_selected",
+      "by": ["client"],
+      "description": "New user picked a first-run goal (or skipped) to personalize starter tasks.",
+      "properties": {
+        "goal_id": {
+          "type": "string",
+          "values": [
+            "morning_inbox",
+            "web_research",
+            "build_automate",
+            "personal_assistant",
+            "skip"
+          ]
+        }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "post_value_trial_offer_shown",
+      "by": ["client"],
+      "description": "Dismissible first-run Plus trial offer was shown (after first reply or end of onboarding).",
+      "properties": {
+        "timing": { "type": "string", "values": ["after_first_value", "before_chat"] },
+        "trial_days": { "type": "integer" },
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "post_value_trial_offer_action",
+      "by": ["client"],
+      "description": "Person acted on the first-run Plus trial offer.",
+      "properties": {
+        "action": { "type": "string", "values": ["start_trial", "see_plans", "dismiss"] },
+        "trial_days": { "type": "integer" }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "usage_pill_tapped",
+      "by": ["client"],
+      "description": "Free user tapped the calm Try Plus / daily-cap usage pill in the app header.",
+      "properties": {
+        "daily_pct": { "type": "integer" },
+        "trial_days": { "type": "integer" }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "first_reply_connect_nudge_tapped",
+      "by": ["client"],
+      "description": "New user tapped the inline app-connection suggestion chip after their first reply.",
+      "properties": {
+        "goal_id": { "type": "string" }
+      },
+      "funnels": ["F2"]
     }
   ]
 }

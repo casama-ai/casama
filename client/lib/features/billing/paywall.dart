@@ -54,9 +54,6 @@ Future<bool> openPaywall(
       builder: (_) => OutsideShell(child: PaywallScreen(reason: reason, source: source, tier: tier)),
     ),
   );
-  if (upgraded != true) {
-    unawaited(Analytics.capture('paywall_dismiss', properties: {'source': source}));
-  }
   return upgraded == true;
 }
 
@@ -191,6 +188,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   var _busy = false;
   var _viewLogged = false;
   var _unavailableLogged = false;
+  var _interacted = false;
+  var _upgraded = false;
+  int _lastTrialDays = 0;
   String? _startPlan;
 
   @override
@@ -214,6 +214,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
 
   @override
   void dispose() {
+    if (!_upgraded && _viewLogged) {
+      unawaited(
+        Analytics.capture(
+          'paywall_dismiss',
+          properties: {
+            'source': widget.source,
+            'interacted': _interacted,
+            'trial_days': _lastTrialDays,
+          },
+        ),
+      );
+    }
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -311,6 +323,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       }
       if (code == _startPlan || code == 'free') return;
       _startPlan = code;
+      _upgraded = true;
       showCelebration(context, l10n.paywallWelcomePlan(next.value!.planName), mascot: Mascot.starry);
       Navigator.of(context).pop(true);
     });
@@ -468,12 +481,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
 
     final bestSave = tiers.fold(0, (best, t) => math.max(best, savePercentOf(t)));
     final hasBothPeriods = periods.length > 1;
-    // The free trial comes with web checkout only. In a store the store alone decides who gets its
-    // introductory offer, so the paywall never promises one there (App Store 3.1.2, Play's
-    // subscription policy); the store's own payment sheet states the offer to whoever gets it.
-    final trialOpen = billing?.trialAvailable == true && !storeChannel;
-    // Weekly plans carry no trial (D-432), so a trial shows only on the periods that have one.
-    int? trialDaysOf(PaywallTier t) => trialOpen ? t.planFor(period)?.limits['trial_days']?.toInt() : null;
+    // Confirmed trial days for a tier on the currently picked period: works for BOTH web
+    // (trialAvailable) and store channels (storeTrials confirmed by Play/App Store, App Store 3.1.2)
+    // (MONETIZATION-AND-ONBOARDING-PLAN §1.2).
+    int? trialDaysOf(PaywallTier t) {
+      final plan = t.planFor(period);
+      if (plan == null) return null;
+      return offeredTrialDays(
+        billing: billing,
+        plan: plan,
+        storeChannel: storeChannel,
+        source: source,
+        products: products,
+        storeTrials: storeTrials,
+      );
+    }
 
     // What a monthly or yearly plan works out to per week, beside a tier that sells weekly, so the
     // weekly price reads as the expensive way to pay (D-432).
@@ -616,6 +638,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         channels.contains(PurchaseChannel.web) &&
         selected.web;
 
+    final activeTrialDays = termsStore == null ? selectedTrial : storeTrial;
+    _lastTrialDays = activeTrialDays ?? 0;
+
+    final (heroTitle, heroSubtitle) = _heroCopy(
+      l10n,
+      source: widget.source,
+      planName: tier?.name ?? 'Plus',
+      trialDays: activeTrialDays,
+    );
+
     return Scaffold(
       backgroundColor: scheme.surface,
       body: AbsorbPointer(
@@ -636,6 +668,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                     onBuy: isCurrent ? null : (isAdmin ? buy : _close),
                     busy: _busy,
                     inline: inlineBuy,
+                    hasTrial: activeTrialDays != null && activeTrialDays > 0,
                     onWeb: webToo ? () => _web(selected, existingSub: webSub) : null,
                     terms: PurchaseTerms(
                       price: selected == null || isCurrent ? null : priceFor(selected),
@@ -643,7 +676,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                       weekly: weekly,
                       store: termsStore,
                       priceHasPeriod: termsStore == null,
-                      trialDays: termsStore == null ? selectedTrial : storeTrial,
+                      trialDays: activeTrialDays,
                     ),
                   );
                   return Column(
@@ -677,7 +710,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                       'max' => l10n.paywallTaglineMax,
                                       _ => null,
                                     },
-                                    facts: _facts(l10n, price.plan.limits, email: remoteFlag(ref, 'bot_email')),
+                                    facts: _facts(
+                                      l10n,
+                                      price.plan.limits,
+                                      freeLimits: free?.limits,
+                                      email: remoteFlag(ref, 'bot_email'),
+                                    ),
                                     price: price,
                                     selected: t.code == tier?.code,
                                     current: currentTier == t.code && (paidVia != null || comp != null),
@@ -686,6 +724,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                     vertical: wide,
                                     onTap: () {
                                       HapticsHelper.selection();
+                                      _interacted = true;
                                       setState(() => _tier = t.code);
                                       final picked = t.planFor(period);
                                       if (picked != null) {
@@ -718,7 +757,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                               ],
                               narrow(
                                 Text(
-                                  l10n.paywallTitleFor(tier?.name ?? 'Pro'),
+                                  heroTitle,
+                                  key: const Key('paywallHeroTitle'),
                                   textAlign: TextAlign.center,
                                   style: context.textTheme.headlineSmall?.copyWith(
                                     fontWeight: FontWeight.w900,
@@ -730,7 +770,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                               const SizedBox(height: AppSpace.xs),
                               narrow(
                                 Text(
-                                  l10n.paywallSubtitle,
+                                  heroSubtitle,
+                                  key: const Key('paywallHeroSubtitle'),
                                   textAlign: TextAlign.center,
                                   style: context.textTheme.bodyMedium?.copyWith(
                                     color: scheme.onSurfaceVariant,
@@ -758,6 +799,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                     saveBadge: bestSave >= 1 ? l10n.paywallSaveUpTo(bestSave) : null,
                                     onChanged: (v) {
                                       HapticsHelper.selection();
+                                      _interacted = true;
                                       setState(() => _pickedPeriod = v);
                                       final picked = tier?.planFor(v);
                                       if (picked != null) {
@@ -815,8 +857,32 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                     ),
                                   ),
                                 ),
-                              // A quote from a real person, under the plans (D-545); nothing until
-                              // the server has at least two live ones for the paywall.
+                              // Visual trial timeline: horizontal 3-column strip on wide desktop
+                              // aligned with the tier cards; vertical 3-step timeline on phones.
+                              if (empty == null &&
+                                  !isCurrent &&
+                                  selected != null &&
+                                  activeTrialDays != null &&
+                                  activeTrialDays > 0) ...[
+                                const SizedBox(height: AppSpace.md),
+                                Center(
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(maxWidth: wide ? 980 : 520),
+                                    child: _TrialTimeline(
+                                      planName: tier?.name ?? selected.name,
+                                      trialDays: activeTrialDays,
+                                      priceLabel: termsStore != null
+                                          ? '${priceFor(selected) ?? ''}${yearly ? l10n.paywallPerYearShort : l10n.paywallPerMonthShort}'
+                                          : (priceFor(selected) ?? ''),
+                                      isStore: termsStore != null,
+                                      horizontal: wide,
+                                      trialDailyCap: selected.limits['trial_cloud_daily_usd'],
+                                      paidDailyCap: selected.limits['cloud_daily_usd'],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                              // A quote from a real person, under the plans (D-545).
                               if (empty == null)
                                 narrow(
                                   const TestimonialQuote(
@@ -824,23 +890,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                     padding: EdgeInsets.only(top: AppSpace.lg),
                                   ),
                                 ),
-                              // Side-by-side cards already list every number, so only phones get the
-                              // what-changes list.
+                              // Compact Free vs Plan diff table on phones so people see the exact
+                              // jump at a glance (MONETIZATION-AND-ONBOARDING-PLAN §2.3).
                               if (selected != null && !wide && empty == null) ...[
                                 const SizedBox(height: AppSpace.lg),
                                 narrow(
-                                  Padding(
-                                    padding: const EdgeInsetsDirectional.only(start: AppSpace.xs, bottom: AppSpace.xs),
-                                    child: Text(
-                                      l10n.paywallWhatYouGet(tier!.name),
-                                      style: context.textTheme.titleSmall?.copyWith(
-                                        fontWeight: FontWeight.w800,
-                                        color: scheme.onSurfaceVariant,
-                                      ),
-                                    ),
+                                  _FreeVsPlanDiff(
+                                    currentPlanName: billing?.planName ?? l10n.paywallDiffHeaderFree,
+                                    planName: tier!.name,
+                                    pro: selected.limits,
+                                    current: current,
                                   ),
                                 ),
-                                narrow(_Perks(pro: selected.limits, current: current)),
                               ],
                               if (!isAdmin) ...[
                                 const SizedBox(height: AppSpace.md),
@@ -1131,76 +1192,371 @@ class _ReasonPill extends StatelessWidget {
   }
 }
 
-/// What Pro brings, one bot per perk, with the Pro amount next to what you have now.
-class _Perks extends StatelessWidget {
-  const _Perks({required this.pro, required this.current});
+/// Tailors the paywall headline and subtitle to why the person opened it
+/// (MONETIZATION-AND-ONBOARDING-PLAN §2.1).
+(String, String) _heroCopy(
+  AppLocalizations l10n, {
+  required String source,
+  required String planName,
+  required int? trialDays,
+}) {
+  if (source == 'limit' || source == 'limit_offer' || source == 'credits_depleted' || source == 'credits_meter') {
+    return (
+      l10n.paywallHeroLimitTitle,
+      trialDays != null && trialDays > 0
+          ? l10n.paywallHeroLimitSubtitleTrial(planName, trialDays)
+          : l10n.paywallHeroLimitSubtitle(planName),
+    );
+  }
+  if (source == 'onboarding_offer' || source == 'post_value_offer') {
+    return (l10n.paywallHeroOnboardingTitle, l10n.paywallHeroOnboardingSubtitle);
+  }
+  if (source.startsWith('feature_')) {
+    return (l10n.paywallHeroFeatureTitle(planName), l10n.paywallHeroDefaultSubtitle);
+  }
+  return (l10n.paywallHeroDefaultTitle, l10n.paywallHeroDefaultSubtitle);
+}
+
+/// Visual 3-step trial timeline ("How your free trial works"), shown only when a trial is
+/// genuinely offered for the selected plan (web trialAvailable or store-confirmed storeTrials).
+class _TrialTimeline extends StatelessWidget {
+  const _TrialTimeline({
+    required this.planName,
+    required this.trialDays,
+    required this.priceLabel,
+    required this.isStore,
+    this.horizontal = false,
+    this.trialDailyCap,
+    this.paidDailyCap,
+  });
+
+  final String planName;
+  final int trialDays;
+  final String priceLabel;
+  final bool isStore;
+  final bool horizontal;
+  final num? trialDailyCap;
+  final num? paidDailyCap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    final positive = context.appColors.positive;
+    final midDay = math.max(2, trialDays - 1);
+    String fmtUsd(num v) => v.humanizedCurrency(
+      l10n.localeName,
+      'USD',
+      decimalDigits: v == v.roundToDouble() ? 0 : 2,
+    );
+    final steps = [
+      (
+        LucideIcons.sparkles,
+        positive,
+        l10n.paywallTimelineTodayTitle,
+        l10n.paywallTimelineTodayBody(planName),
+      ),
+      (
+        LucideIcons.bellRing,
+        scheme.primary,
+        l10n.paywallTimelineMidTitle(midDay),
+        isStore ? l10n.paywallTimelineMidBodyStore : l10n.paywallTimelineMidBodyWeb,
+      ),
+      (
+        LucideIcons.calendarCheck,
+        scheme.onSurfaceVariant,
+        l10n.paywallTimelineEndTitle(trialDays),
+        l10n.paywallTimelineEndBody(priceLabel),
+      ),
+    ];
+    final showCapNote =
+        trialDailyCap != null &&
+        paidDailyCap != null &&
+        trialDailyCap! > 0 &&
+        paidDailyCap! > trialDailyCap!;
+
+    return Container(
+      key: const Key('paywallTrialTimeline'),
+      padding: const EdgeInsets.all(AppSpace.md),
+      decoration: BoxDecoration(
+        color: (context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest)
+            .withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(AppRadius.card + 4),
+        border: Border.all(color: positive.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.paywallTimelineTitle,
+            style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          if (horizontal)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, (icon, color, title, body)) in steps.indexed) ...[
+                  if (i > 0) const SizedBox(width: AppSpace.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 26,
+                              height: 26,
+                              decoration: BoxDecoration(
+                                color: color.withValues(alpha: 0.14),
+                                shape: BoxShape.circle,
+                              ),
+                              alignment: Alignment.center,
+                              child: Icon(icon, size: 14, color: color),
+                            ),
+                            if (i < steps.length - 1) ...[
+                              const SizedBox(width: AppSpace.xs),
+                              Expanded(
+                                child: Container(
+                                  height: 2,
+                                  color: context.appColors.hairline,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: AppSpace.xs),
+                        Text(
+                          title,
+                          style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          body,
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            )
+          else
+            for (final (i, (icon, color, title, body)) in steps.indexed)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 28,
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 26,
+                            height: 26,
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: 0.14),
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(icon, size: 14, color: color),
+                          ),
+                          if (i < steps.length - 1)
+                            Expanded(
+                              child: Container(
+                                width: 2,
+                                margin: const EdgeInsets.symmetric(vertical: 3),
+                                color: context.appColors.hairline,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpace.sm),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: i < steps.length - 1 ? AppSpace.sm : 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(height: 1),
+                            Text(
+                              body,
+                              style: context.textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          if (showCapNote) ...[
+            const SizedBox(height: AppSpace.sm),
+            Text(
+              l10n.paywallTimelineTrialCapNote(fmtUsd(trialDailyCap!), fmtUsd(paidDailyCap!)),
+              style: context.textTheme.labelSmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+                height: 1.35,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Compact Current vs Selected Plan comparison table on mobile (MONETIZATION-AND-ONBOARDING-PLAN §2.3).
+class _FreeVsPlanDiff extends StatelessWidget {
+  const _FreeVsPlanDiff({
+    required this.currentPlanName,
+    required this.planName,
+    required this.pro,
+    required this.current,
+  });
+
+  final String currentPlanName;
+  final String planName;
   final Map<String, num> pro;
   final Map<String, num> current;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final scheme = context.colorScheme;
     final locale = l10n.localeName;
-    String money(num v) => v.humanizedCurrency(locale, 'USD', decimalDigits: 0);
+    String money(num v) => v.humanizedCurrency(
+      locale,
+      'USD',
+      decimalDigits: v == v.roundToDouble() ? 0 : 2,
+    );
     String count(num v) => v.humanizedCount(locale, decimalDigits: 0);
-    final rows = [
-      // No bot limit on a plan means unlimited (D-249).
+
+    final rows = <(String, String, String)>[
+      if (pro['cloud_daily_usd'] case final v?)
+        (
+          l10n.paywallDiffDailyLimit,
+          current['cloud_daily_usd'] != null ? '${money(current['cloud_daily_usd']!)}/day' : '—',
+          '${money(v)}/day',
+        ),
       (
-        Mascot.thinker,
-        l10n.paywallPerkBots,
-        l10n.paywallPerkBotsBody,
+        l10n.paywallDiffBots,
+        current.isEmpty ? '—' : (current['max_bots']?.let(count) ?? l10n.unlimitedValue),
         pro['max_bots']?.let(count) ?? l10n.unlimitedValue,
-        current.isEmpty ? null : (current['max_bots']?.let(count) ?? l10n.unlimitedValue),
       ),
       if (pro['computer_hours'] case final v?)
         (
-          Mascot.focused,
-          l10n.paywallPerkComputers,
-          l10n.paywallPerkComputersBody,
+          l10n.paywallDiffComputer,
+          current['computer_hours']?.let((c) => l10n.paywallHours(count(c))) ?? '—',
           l10n.paywallHours(count(v)),
-          current['computer_hours']?.let((c) => l10n.paywallHours(count(c))),
         ),
-      if (pro['monthly_credits_usd'] case final v?)
+      if (pro['min_scan_hours'] case final v?)
         (
-          Mascot.wow,
-          l10n.paywallPerkCredits,
-          l10n.paywallPerkCreditsBody,
-          money(v),
-          current['monthly_credits_usd']?.let(money),
-        ),
-      if (pro['seats'] case final v?)
-        (
-          Mascot.lovey,
-          l10n.paywallPerkSeats,
-          l10n.paywallPerkSeatsBody,
-          count(v),
-          current['seats']?.let(count),
+          l10n.paywallDiffCheckins,
+          current['min_scan_hours'] != null ? l10n.paywallEveryHours(current['min_scan_hours']!.toInt()) : '—',
+          l10n.paywallEveryHours(v.toInt()),
         ),
     ];
-    final scheme = context.colorScheme;
+
     return Container(
+      key: const Key('paywallFreeVsPlanDiff'),
       decoration: BoxDecoration(
-        color:
-            (context.isDark
-                    ? scheme.surfaceContainer
-                    : scheme.surfaceContainerLowest)
-                .withValues(alpha: 0.85),
+        color: (context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest)
+            .withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(AppRadius.card + 4),
         border: Border.all(color: context.appColors.hairline),
       ),
-      padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
       child: Column(
         children: [
-          for (final (i, (mascot, title, body, value, was))
-              in rows.indexed) ...[
-            if (i > 0)
-              Divider(height: 1, indent: 76, color: context.appColors.hairline),
-            _PerkRow(
-              mascot: mascot,
-              title: title,
-              body: body,
-              value: value,
-              was: was == value ? null : was,
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpace.xs),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Text(
+                    l10n.paywallDiffHeaderFeature,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    currentPlanName,
+                    textAlign: TextAlign.end,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    planName,
+                    textAlign: TextAlign.end,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: scheme.primary,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final (i, (label, freeVal, planVal)) in rows.indexed) ...[
+            Divider(height: 1, color: context.appColors.hairline),
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: i == rows.length - 1 ? 8 : 9),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Text(
+                      label,
+                      style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      freeVal,
+                      textAlign: TextAlign.end,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontFeatures: AppText.tabular,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      planVal,
+                      textAlign: TextAlign.end,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: AppText.tabular,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ],
@@ -1211,96 +1567,6 @@ class _Perks extends StatelessWidget {
 
 extension<T extends Object> on T {
   R let<R>(R Function(T) f) => f(this);
-}
-
-class _PerkRow extends StatelessWidget {
-  const _PerkRow({
-    required this.mascot,
-    required this.title,
-    required this.body,
-    required this.value,
-    this.was,
-  });
-  final Mascot mascot;
-  final String title;
-  final String body;
-  final String value;
-  final String? was;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpace.sm,
-        AppSpace.sm,
-        AppSpace.md,
-        AppSpace.sm,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: Color.alphaBlend(
-                scheme.primary.withValues(alpha: 0.10),
-                scheme.surfaceContainerHigh,
-              ),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            alignment: Alignment.center,
-            child: MascotImage(mascot, size: 42, animate: false),
-          ),
-          const SizedBox(width: AppSpace.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  body,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    height: 1.35,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpace.sm),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                value,
-                style: context.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w900,
-                  color: scheme.primary,
-                  fontFeatures: AppText.tabular,
-                ),
-              ),
-              if (was != null)
-                Text(
-                  was!,
-                  style: context.textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    decoration: TextDecoration.lineThrough,
-                    fontFeatures: AppText.tabular,
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// One tier's price as its card shows it.
@@ -1335,27 +1601,58 @@ class _CardPrice {
   final String? perWeek;
 }
 
-/// The plan's headline numbers on one line each: bots, computer time, credits, people, and bot
-/// email where this server has it ([email], BOT-EMAIL-NEXT-PLAN §5).
+/// Outcome-first headline facts for a plan (MONETIZATION-AND-ONBOARDING-PLAN §2.2):
+/// lead with daily capacity, monthly task volume, cloud computer hours, and bots/proactive count
+/// rather than raw API credit dollar pass-through.
 @visibleForTesting
-List<String> paywallFacts(AppLocalizations l10n, Map<String, num> limits, {bool email = false}) =>
-    _facts(l10n, limits, email: email);
+List<String> paywallFacts(
+  AppLocalizations l10n,
+  Map<String, num> limits, {
+  Map<String, num>? freeLimits,
+  bool email = false,
+}) => _facts(l10n, limits, freeLimits: freeLimits, email: email);
 
-List<String> _facts(AppLocalizations l10n, Map<String, num> limits, {bool email = false}) => [
-  // No bot limit on a plan means unlimited (D-249).
-  if (limits['max_bots'] case final v?) l10n.limitBots(v.toInt()) else l10n.limitBotsUnlimited,
-  if (limits['computer_hours'] case final v?) l10n.paywallFactHours(v.toInt()),
-  if (limits['monthly_credits_usd'] case final v? when v > 0)
-    l10n.paywallFactRuns(
-      ((v / 0.009) / 50).round() * 50,
-      l10n.limitCredits(v.humanizedCurrency(l10n.localeName, 'USD', decimalDigits: 0)),
-    ),
-  if (limits['seats'] case final v?) l10n.paywallPeople(v.toInt()),
-  if (email && (limits['max_mail_addresses'] ?? 0) > 0) ...[
-    l10n.botEmailPerkAddresses(limits['max_mail_addresses']!.toInt()),
-    if ((limits['mail_new_day'] ?? 0) > 0) l10n.botEmailPerkWritesNew else l10n.botEmailPerkRepliesOnly,
-  ],
-];
+List<String> _facts(
+  AppLocalizations l10n,
+  Map<String, num> limits, {
+  Map<String, num>? freeLimits,
+  bool email = false,
+}) {
+  String fmtUsd(num v) => v.humanizedCurrency(
+    l10n.localeName,
+    'USD',
+    decimalDigits: v == v.roundToDouble() ? 0 : 2,
+  );
+  final daily = limits['cloud_daily_usd'];
+  final freeDaily = freeLimits?['cloud_daily_usd'];
+  final mult = (daily != null && freeDaily != null && freeDaily > 0)
+      ? (daily / freeDaily).round()
+      : null;
+  final botsLabel = limits['max_bots'] != null
+      ? l10n.limitBots(limits['max_bots']!.toInt())
+      : l10n.limitBotsUnlimited;
+  final proactive = limits['max_proactive_bots']?.toInt();
+
+  return [
+    if (daily != null && daily > 0)
+      if (mult != null && mult >= 2)
+        l10n.paywallFactDailyLimitMultiple(mult, fmtUsd(daily))
+      else
+        l10n.paywallFactDailyLimit(fmtUsd(daily)),
+    if (limits['monthly_credits_usd'] case final v? when v > 0)
+      l10n.paywallFactTasks(((v / 0.009) / 50).round() * 50),
+    if (limits['computer_hours'] case final v?) l10n.paywallFactHours(v.toInt()),
+    if (proactive != null && proactive > 1)
+      '$botsLabel · ${l10n.paywallFactProactive(proactive)}'
+    else
+      botsLabel,
+    if (limits['seats'] case final v? when v > 1) l10n.paywallPeople(v.toInt()),
+    if (email && (limits['max_mail_addresses'] ?? 0) > 0) ...[
+      l10n.botEmailPerkAddresses(limits['max_mail_addresses']!.toInt()),
+      if ((limits['mail_new_day'] ?? 0) > 0) l10n.botEmailPerkWritesNew else l10n.botEmailPerkRepliesOnly,
+    ],
+  ];
+}
 
 /// Weekly | Monthly | Yearly as one pill, with what yearly saves riding on its segment.
 class _PeriodToggle extends StatelessWidget {
@@ -1742,6 +2039,7 @@ class _BuyBar extends StatelessWidget {
     required this.terms,
     this.onWeb,
     this.inline = false,
+    this.hasTrial = false,
   });
   final String label;
   final VoidCallback? onBuy;
@@ -1751,6 +2049,7 @@ class _BuyBar extends StatelessWidget {
   final Widget terms;
   final VoidCallback? onWeb;
   final bool inline;
+  final bool hasTrial;
 
   @override
   Widget build(BuildContext context) {
@@ -1775,7 +2074,7 @@ class _BuyBar extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpace.xs),
                 child: Text(
-                  context.l10n.paywallRolloverReassurance,
+                  hasTrial ? context.l10n.paywallTrustTrial : context.l10n.paywallTrustPaid,
                   key: const Key('paywallReassurance'),
                   textAlign: TextAlign.center,
                   style: context.textTheme.labelSmall?.copyWith(

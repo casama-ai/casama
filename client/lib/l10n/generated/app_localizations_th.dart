@@ -32328,4 +32328,292 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'รันเซิร์ฟเวอร์ของคุณเอง';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'ทดลองใช้ Casama Plus ฟรี $days วัน';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'ความจุรายวันเพิ่มขึ้น 20 เท่า บอต 10 ตัว และเวลาคอมพิวเตอร์บนคลาวด์ 30 ชม.';
+
+  @override
+  String get upgradeBannerPlus => 'อัปเกรดเป็น Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'ความจุรายวันมากขึ้น บอตสูงสุด 10 ตัว และเวลาคอมพิวเตอร์บนคลาวด์';
+
+  @override
+  String get paywallHeroLimitTitle => 'ไปต่อได้ด้วยพื้นที่รายวันที่มากขึ้น';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan ช่วยเพิ่มขีดจำกัดรายวันของคุณ พร้อมทดลองใช้ฟรี $days วัน';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan ช่วยเพิ่มขีดจำกัดรายวัน เพื่อให้บอตของคุณทำงานที่ใช้เวลานานขึ้นจนเสร็จ';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'ปลดล็อกทีม AI เต็มรูปแบบของคุณ';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'ให้บอตของคุณมีคอมพิวเตอร์บนคลาวด์ของตัวเอง กิจวัตรประจำวัน และพื้นที่ทำงานมากขึ้น 20 เท่า';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'ปลดล็อกด้วย $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle => 'พื้นที่มากขึ้นให้บอตของคุณทำงาน';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'ขีดจำกัดรายวันที่สูงขึ้น คอมพิวเตอร์บนคลาวด์เฉพาะตัว และกิจวัตรเชิงรุกที่ทำงานขณะคุณไม่อยู่';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'ขีดจำกัดรายวัน $amount/วัน';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'ขีดจำกัดรายวัน $mult เท่า ($amount/วัน)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count งาน / เดือน';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return 'เชิงรุก $count ตัว';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'สิ่งที่รวมอยู่';
+
+  @override
+  String get paywallDiffHeaderFree => 'ฟรี';
+
+  @override
+  String get paywallDiffDailyLimit => 'ขีดจำกัดคลาวด์รายวัน';
+
+  @override
+  String get paywallDiffBots => 'บอต';
+
+  @override
+  String get paywallDiffComputer => 'คอมพิวเตอร์บนคลาวด์';
+
+  @override
+  String get paywallDiffCheckins => 'การทักทายเชิงรุก';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'ทุก $hours ชม.';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'การทดลองใช้ฟรีทำงานอย่างไร';
+
+  @override
+  String get paywallTimelineTodayTitle => 'วันนี้ — ชำระ \$0';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'เข้าถึง $plan ได้ทันที: ขีดจำกัดรายวันที่สูงขึ้น บอตมากขึ้น และเวลาคอมพิวเตอร์บนคลาวด์';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'วันที่ $day — ไร้ความกดดัน';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'ยกเลิกได้ทุกเมื่อใน 1 แตะก่อนหมดช่วงทดลองใช้ โดยไม่ต้องจ่ายอะไรเลย';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'ยกเลิกได้ทุกเมื่อในการตั้งค่าร้านค้าก่อนต่ออายุ';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'วันที่ $days — แพ็กเกจเริ่มใช้งาน';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price เว้นแต่คุณจะยกเลิกก่อนหน้านี้';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'ช่วงทดลองใช้มีเพดานคลาวด์ $trialCap/วัน และ $paidCap/วัน เมื่อสมัครสมาชิกแล้ว';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      'วันนี้ชำระ \$0 · ยกเลิกได้ทุกเมื่อ · เก็บบอตและประวัติของคุณไว้';
+
+  @override
+  String get paywallTrustPaid =>
+      'ยกเลิกได้ทุกเมื่อ · เครดิตที่เหลือทบยอดได้ · เก็บประวัติของคุณไว้';
+
+  @override
+  String get onboardingSkip => 'ข้าม';
+
+  @override
+  String get onboardingNext => 'ถัดไป';
+
+  @override
+  String get onboardingGetStarted => 'เลือกเป้าหมายแรกของฉัน';
+
+  @override
+  String get onboardingIntroSlide1Title => 'บอตที่มีคอมพิวเตอร์ของตัวเอง';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama ไม่ได้แค่ตอบข้อความ บอตของคุณเปิดเว็บไซต์จริง รันโค้ด และสร้างหน้าเว็บได้บนคอมพิวเตอร์คลาวด์ของตัวเอง';
+
+  @override
+  String get onboardingIntroChipBrowser => 'เบราว์เซอร์สด';
+
+  @override
+  String get onboardingIntroChipComputer => 'คอมพิวเตอร์บนคลาวด์';
+
+  @override
+  String get onboardingIntroChipDocs => 'เอกสารและหน้าเว็บ';
+
+  @override
+  String get onboardingIntroSlide2Title => 'เชื่อมต่อกับเครื่องมือจริงของคุณ';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'เชื่อมต่อ Gmail, Calendar, GitHub, Slack หรือ Drive ได้ในแตะเดียว เพื่อให้บอตอ่าน ร่าง และจัดระเบียบงานจริงได้';
+
+  @override
+  String get onboardingIntroSlide3Title => 'ทำงานให้คุณแม้ตอนคุณไม่อยู่';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'ตั้งค่าสรุปยามเช้า การติดตามราคา หรือการตรวจกล่องข้อความเพียงครั้งเดียว ทีมของคุณจะรันตามตารางและแจ้งเตือนเมื่อมีเรื่องสำคัญ';
+
+  @override
+  String get onboardingIntroChipBrief => 'สรุปยามเช้า';
+
+  @override
+  String get onboardingIntroChipPrice => 'ติดตามราคา';
+
+  @override
+  String get onboardingIntroChipInbox => 'ตรวจกล่องข้อความ';
+
+  @override
+  String get onboardingGoalTitle => 'อยากให้บอตตัวแรกช่วยเรื่องอะไร?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'เลือกหนึ่งข้อเพื่อให้เราตั้งค่างานเริ่มต้นให้คุณ คุณทำทั้งหมดนี้ได้ทุกเมื่อ';
+
+  @override
+  String get onboardingGoalMorningTitle => 'จัดการวันและกล่องข้อความของฉัน';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'สรุปตอนเช้า เตรียมปฏิทิน และสรุปอีเมล';
+
+  @override
+  String get onboardingGoalResearchTitle => 'ท่องเว็บและค้นคว้าให้ฉัน';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'เปรียบเทียบตัวเลือก เช็กเว็บจริง และติดตามราคา';
+
+  @override
+  String get onboardingGoalBuildTitle => 'สร้างหน้าเว็บ เอกสาร และโค้ด';
+
+  @override
+  String get onboardingGoalBuildBody => 'สร้างสไลด์ เว็บไซต์ สคริปต์ และ PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'จัดระเบียบชีวิตของฉัน';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'การเตือนความจำ การเดินทาง พัสดุ และสิ่งที่ต้องทำประจำวัน';
+
+  @override
+  String get postValueOfferTitle =>
+      'ชอบไหม? ให้บอตของคุณมีพื้นที่เพิ่มขึ้น 20 เท่า';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'แพ็กเกจฟรีรวม \$0.25/วัน ทดลองใช้ Plus ฟรี $days วันเพื่อปลดล็อกทีมเต็มรูปแบบ';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'แพ็กเกจฟรีรวม \$0.25/วัน อัปเกรดเป็น Plus เพื่อปลดล็อกทีมเต็มรูปแบบ';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'ความจุรายวันสูงขึ้น 20 เท่า (\$5/วัน, \$1/วัน ระหว่างทดลองใช้)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'ความจุรายวันสูงขึ้น 20 เท่า (\$5/วัน เทียบกับ \$0.25/วัน ในแพ็กเกจฟรี)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      'คอมพิวเตอร์บนคลาวด์และเบราว์เซอร์สด 30 ชั่วโมงทุกเดือน';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'บอตสูงสุด 10 ตัวและกิจวัตรเชิงรุกทุก 3 ชั่วโมง';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'เริ่มทดลองใช้ฟรี $days วัน';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'ดูแพ็กเกจ Plus';
+
+  @override
+  String get postValueOfferSecondary => 'ใช้งานฟรีต่อไป';
+
+  @override
+  String get usagePillTryPlus => 'ลอง Plus';
+
+  @override
+  String get usagePillUpgrade => 'อัปเกรด';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return 'วันนี้ $pct% · ลอง Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return 'วันนี้ $pct% · อัปเกรด';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'เชื่อมต่อ Gmail หรือ Calendar เพื่อให้บอตทำงานร่วมกับตารางเวลาจริงของคุณ';
+
+  @override
+  String get firstReplyConnectAction => 'เชื่อมต่อแอป';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'ทดลองใช้ $tier ฟรี $days วัน';
+  }
 }

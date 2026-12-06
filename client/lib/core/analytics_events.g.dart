@@ -195,6 +195,13 @@ const analyticsClientEvents = <String>{
   'setapp_limit_notice_action',
   'setapp_membership_opened',
   'setapp_membership_action',
+  'onboarding_intro_viewed',
+  'onboarding_intro_completed',
+  'onboarding_goal_selected',
+  'post_value_trial_offer_shown',
+  'post_value_trial_offer_action',
+  'usage_pill_tapped',
+  'first_reply_connect_nudge_tapped',
 };
 
 /// The closed list of `feature_used` features.

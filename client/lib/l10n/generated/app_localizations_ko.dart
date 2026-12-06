@@ -31921,4 +31921,280 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Casama Plus $days일 무료 체험하기';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody => '일일 용량 20배, 봇 10개, 클라우드 컴퓨터 30시간 제공.';
+
+  @override
+  String get upgradeBannerPlus => 'Casama Plus로 업그레이드';
+
+  @override
+  String get upgradeBannerPlusBody => '더 넉넉한 일일 용량, 최대 10개 봇, 클라우드 컴퓨터 시간.';
+
+  @override
+  String get paywallHeroLimitTitle => '더 넉넉한 일일 한도로 계속해 보세요';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan은 일일 한도를 높여 주고 $days일 무료 체험을 포함해요.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan은 일일 한도를 높여 봇이 더 긴 작업도 끝까지 처리할 수 있게 해 줘요.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'AI 크루 전체 잠금 해제';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      '봇에게 전용 클라우드 컴퓨터, 매일 실행되는 루틴, 20배 더 넓은 작업 공간을 제공하세요.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return '$plan으로 잠금 해제';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle => '봇이 일할 수 있는 더 넓은 공간';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      '더 높은 일일 한도, 전용 클라우드 컴퓨터, 자리를 비운 사이에도 실행되는 선제적 루틴.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return '일일 한도 $amount/일';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return '일일 한도 $mult배 ($amount/일)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '월 약 $count개 작업';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '먼저 말 걸기 $count개';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => '포함 항목';
+
+  @override
+  String get paywallDiffHeaderFree => '무료';
+
+  @override
+  String get paywallDiffDailyLimit => '일일 클라우드 한도';
+
+  @override
+  String get paywallDiffBots => '봇';
+
+  @override
+  String get paywallDiffComputer => '클라우드 컴퓨터';
+
+  @override
+  String get paywallDiffCheckins => '먼저 말 걸기';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return '$hours시간마다';
+  }
+
+  @override
+  String get paywallTimelineTitle => '무료 체험 진행 방식';
+
+  @override
+  String get paywallTimelineTodayTitle => '오늘 — \$0 결제';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return '$plan 즉시 이용: 더 높은 일일 한도, 더 많은 봇, 클라우드 컴퓨터 시간.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return '$day일 차 — 부담 없이';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      '체험 종료 전 탭 한 번으로 언제든 해지하면 요금이 청구되지 않아요.';
+
+  @override
+  String get paywallTimelineMidBodyStore => '갱신 전 스토어 설정에서 언제든 해지할 수 있어요.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return '$days일 차 — 플랜 시작';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '미리 해지하지 않으면 $price가 청구돼요.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return '체험 기간에는 일일 클라우드 한도 $trialCap, 구독 후에는 $paidCap가 적용돼요.';
+  }
+
+  @override
+  String get paywallTrustTrial => '오늘 결제 \$0 · 언제든 해지 · 봇과 기록 유지';
+
+  @override
+  String get paywallTrustPaid => '언제든 해지 · 미사용 크레딧 이월 · 기록 유지';
+
+  @override
+  String get onboardingSkip => '건너뛰기';
+
+  @override
+  String get onboardingNext => '다음';
+
+  @override
+  String get onboardingGetStarted => '첫 목표 선택하기';
+
+  @override
+  String get onboardingIntroSlide1Title => '자기 컴퓨터를 가진 봇';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama는 단순히 답장만 하지 않아요. 봇이 전용 클라우드 컴퓨터에서 실제 웹사이트를 열고 코드를 실행하며 페이지를 만들어요.';
+
+  @override
+  String get onboardingIntroChipBrowser => '라이브 브라우저';
+
+  @override
+  String get onboardingIntroChipComputer => '클라우드 컴퓨터';
+
+  @override
+  String get onboardingIntroChipDocs => '문서 및 페이지';
+
+  @override
+  String get onboardingIntroSlide2Title => '실제 도구와 연결';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      '한 번의 탭으로 Gmail, Calendar, GitHub, Slack 또는 Drive를 연결해 봇이 실제 업무를 읽고 초안을 쓰고 정리하게 하세요.';
+
+  @override
+  String get onboardingIntroSlide3Title => '자리를 비운 사이에도 작동';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      '아침 브리핑, 가격 알림, 받은편지함 확인을 한 번만 설정해 두세요. 크루가 일정에 맞춰 실행하고 중요할 때 알려줘요.';
+
+  @override
+  String get onboardingIntroChipBrief => '아침 브리핑';
+
+  @override
+  String get onboardingIntroChipPrice => '가격 알림';
+
+  @override
+  String get onboardingIntroChipInbox => '받은편지함 확인';
+
+  @override
+  String get onboardingGoalTitle => '첫 번째 봇이 무엇을 도와줄까요?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      '하나를 고르면 시작 작업을 준비해 드려요. 이 모든 기능은 언제든 사용할 수 있어요.';
+
+  @override
+  String get onboardingGoalMorningTitle => '하루 일정과 받은편지함 관리';
+
+  @override
+  String get onboardingGoalMorningBody => '아침 브리핑, 캘린더 준비, 이메일 요약';
+
+  @override
+  String get onboardingGoalResearchTitle => '대신 웹 탐색 및 리서치';
+
+  @override
+  String get onboardingGoalResearchBody => '선택지 비교, 실시간 사이트 확인, 가격 추적';
+
+  @override
+  String get onboardingGoalBuildTitle => '페이지, 문서 및 코드 제작';
+
+  @override
+  String get onboardingGoalBuildBody => '슬라이드, 웹사이트, 스크립트, PDF 만들기';
+
+  @override
+  String get onboardingGoalOrganizeTitle => '일상 깔끔하게 정리';
+
+  @override
+  String get onboardingGoalOrganizeBody => '알림, 여행, 배송, 매일의 할 일';
+
+  @override
+  String get postValueOfferTitle => '마음에 드셨나요? 봇에게 20배 더 넓은 여유를 주세요.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return '무료 플랜은 하루 \$0.25를 포함해요. Plus를 $days일 무료 체험해 전체 크루를 잠금 해제하세요.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      '무료 플랜은 하루 \$0.25를 포함해요. Plus로 업그레이드해 전체 크루를 잠금 해제하세요.';
+
+  @override
+  String get postValueOfferBullet1 => '20배 더 높은 일일 용량 (\$5/일, 체험 중 \$1/일)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      '20배 더 높은 일일 용량 (\$5/일, 무료 플랜 \$0.25/일 대비)';
+
+  @override
+  String get postValueOfferBullet2 => '매월 30시간 클라우드 컴퓨터 및 라이브 브라우저';
+
+  @override
+  String get postValueOfferBullet3 => '최대 10개 봇 및 3시간마다 실행되는 선제적 루틴';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return '$days일 무료 체험 시작하기';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Plus 플랜 보기';
+
+  @override
+  String get postValueOfferSecondary => '무료 플랜으로 계속하기';
+
+  @override
+  String get usagePillTryPlus => 'Plus 체험';
+
+  @override
+  String get usagePillUpgrade => '업그레이드';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '오늘 $pct% · Plus 체험';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '오늘 $pct% · 업그레이드';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      '봇이 실제 일정에 맞춰 일할 수 있도록 Gmail 또는 Calendar를 연결하세요';
+
+  @override
+  String get firstReplyConnectAction => '앱 연결';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return '$tier $days일 무료 체험하기';
+  }
 }

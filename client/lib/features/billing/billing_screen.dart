@@ -477,13 +477,45 @@ String _limitsText(BuildContext context, Map<String, num> limits) {
 }
 
 /// On the free plan, the way to the paywall: the bots asking to come along.
-class _UpgradeBanner extends StatelessWidget {
+/// Opens on the server's default tier (Plus, $15/mo) rather than hardcoding Pro ($49/mo)
+/// (MONETIZATION-AND-ONBOARDING-PLAN §1.1).
+class _UpgradeBanner extends ConsumerWidget {
   const _UpgradeBanner();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
+    final billing = ref.watch(billingProvider).value;
+    final catalog = ref.watch(planCatalogProvider).value;
+    final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
+    final defaultTierCode = defaultPaywallTier(tiers, billing?.planCode);
+    final defaultPlan = tiers
+        .where((t) => t.code == defaultTierCode)
+        .firstOrNull
+        ?.planFor(defaultPaywallPeriod(tiers));
+    final channels = purchaseChannels(
+      platform: ref.watch(platformProvider),
+      isWeb: kIsWeb,
+      storefront: ref.watch(storefrontProvider).value,
+    );
+    final trialDays = defaultPlan == null
+        ? null
+        : offeredTrialDays(
+            billing: billing,
+            plan: defaultPlan,
+            storeChannel: channels.any((c) => c != PurchaseChannel.web),
+            source: ref.watch(storeProvider).source,
+            products: ref.watch(storeProductsProvider).value ?? const <String, StoreProduct>{},
+            storeTrials: ref.watch(storeTrialsProvider).value ?? const <String, int>{},
+          );
+    final title = trialDays != null && trialDays > 0
+        ? l10n.upgradeBannerTryPlus(trialDays)
+        : l10n.upgradeBannerPlus;
+    final subtitle = trialDays != null && trialDays > 0
+        ? l10n.upgradeBannerTryPlusBody
+        : l10n.upgradeBannerPlusBody;
+
     return Padding(
       padding: const EdgeInsets.only(top: AppSpace.sm),
       child: Material(
@@ -499,8 +531,7 @@ class _UpgradeBanner extends StatelessWidget {
             ),
           ),
           child: InkWell(
-            // The banner says "Upgrade to Pro", so the paywall opens on Pro, not the default tier.
-            onTap: () => openPaywall(context, source: 'settings', tier: 'pro'),
+            onTap: () => openPaywall(context, source: 'settings'),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.md, AppSpace.sm),
               child: Row(
@@ -522,8 +553,8 @@ class _UpgradeBanner extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.upgradeToPro, style: context.textTheme.titleMedium?.copyWith(color: scheme.onPrimary, fontWeight: FontWeight.w900)),
-                        Text(l10n.upgradeToProBody, style: context.textTheme.bodySmall?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85))),
+                        Text(title, style: context.textTheme.titleMedium?.copyWith(color: scheme.onPrimary, fontWeight: FontWeight.w900)),
+                        Text(subtitle, style: context.textTheme.bodySmall?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85))),
                       ],
                     ),
                   ),

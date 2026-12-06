@@ -32788,4 +32788,296 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return 'Essayez Casama Plus gratuitement pendant $days jours';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody =>
+      'Capacité quotidienne 20x supérieure, 10 bots et 30 h d\'ordinateur cloud.';
+
+  @override
+  String get upgradeBannerPlus => 'Passer à Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody =>
+      'Plus de capacité quotidienne, jusqu\'à 10 bots et du temps d\'ordinateur cloud.';
+
+  @override
+  String get paywallHeroLimitTitle =>
+      'Continuez avec plus de marge quotidienne';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan augmente votre limite quotidienne et inclut $days jours gratuits pour l\'essayer.';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan augmente votre limite quotidienne pour que vos bots terminent des tâches plus longues.';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => 'Débloquez toute votre équipe IA';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      'Offrez à vos bots leur propre ordinateur cloud, des routines quotidiennes et 20x plus d\'espace pour travailler.';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return 'Débloquer avec $plan';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle =>
+      'Plus d\'espace pour faire travailler vos bots';
+
+  @override
+  String get paywallHeroDefaultSubtitle =>
+      'Limites quotidiennes plus élevées, ordinateurs cloud dédiés et routines proactives qui tournent pendant votre absence.';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return 'Limite quotidienne de $amount/jour';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return 'Limite quotidienne ${mult}x ($amount/jour)';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '~$count tâches / mois';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count proactifs';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => 'Inclus';
+
+  @override
+  String get paywallDiffHeaderFree => 'Gratuit';
+
+  @override
+  String get paywallDiffDailyLimit => 'Limite cloud quotidienne';
+
+  @override
+  String get paywallDiffBots => 'Bots';
+
+  @override
+  String get paywallDiffComputer => 'Ordinateur cloud';
+
+  @override
+  String get paywallDiffCheckins => 'Points proactifs';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return 'Toutes les $hours h';
+  }
+
+  @override
+  String get paywallTimelineTitle => 'Fonctionnement de votre essai gratuit';
+
+  @override
+  String get paywallTimelineTodayTitle => 'Aujourd\'hui — 0 \$ dus';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return 'Accès instantané à $plan : limites quotidiennes plus élevées, plus de bots et temps d\'ordinateur cloud.';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return 'Jour $day — Sans pression';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb =>
+      'Annulez à tout moment en 1 clic avant la fin de l\'essai sans rien payer.';
+
+  @override
+  String get paywallTimelineMidBodyStore =>
+      'Annulez à tout moment dans les réglages de votre boutique avant le renouvellement.';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return 'Jour $days — Début du forfait';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '$price sauf annulation préalable.';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return 'L\'essai inclut un plafond cloud de $trialCap/jour ; $paidCap/jour une fois abonné.';
+  }
+
+  @override
+  String get paywallTrustTrial =>
+      '0 \$ dus aujourd\'hui · Annulable à tout moment · Conservez vos bots et votre historique';
+
+  @override
+  String get paywallTrustPaid =>
+      'Annulable à tout moment · Crédits inutilisés reportés · Conservez votre historique';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingGetStarted => 'Choisir mon premier objectif';
+
+  @override
+  String get onboardingIntroSlide1Title => 'Un bot avec son propre ordinateur';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama ne se contente pas de répondre. Vos bots ouvrent de vrais sites web, exécutent du code et créent des pages sur leur propre ordinateur cloud.';
+
+  @override
+  String get onboardingIntroChipBrowser => 'Navigateur en direct';
+
+  @override
+  String get onboardingIntroChipComputer => 'Ordinateur cloud';
+
+  @override
+  String get onboardingIntroChipDocs => 'Docs & pages';
+
+  @override
+  String get onboardingIntroSlide2Title => 'Connecté à vos vrais outils';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      'Connectez Gmail, Calendrier, GitHub, Slack ou Drive en un geste pour que vos bots lisent, rédigent et organisent votre vrai travail.';
+
+  @override
+  String get onboardingIntroSlide3Title => 'Travaille pendant votre absence';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      'Configurez une fois un briefing matinal, un suivi de prix ou une vérification de boîte mail. Votre équipe l\'exécute selon un calendrier et vous alerte quand c\'est utile.';
+
+  @override
+  String get onboardingIntroChipBrief => 'Briefing matinal';
+
+  @override
+  String get onboardingIntroChipPrice => 'Suivi de prix';
+
+  @override
+  String get onboardingIntroChipInbox => 'Vérification boîte mail';
+
+  @override
+  String get onboardingGoalTitle =>
+      'Sur quoi votre premier bot devrait-il vous aider ?';
+
+  @override
+  String get onboardingGoalSubtitle =>
+      'Choisissez-en un pour que nous préparions des tâches de départ. Vous pourrez tout faire à tout moment.';
+
+  @override
+  String get onboardingGoalMorningTitle => 'Gérer ma journée et ma boîte mail';
+
+  @override
+  String get onboardingGoalMorningBody =>
+      'Briefings matinaux, préparation d\'agenda et résumés d\'e-mails';
+
+  @override
+  String get onboardingGoalResearchTitle => 'Naviguer et rechercher pour moi';
+
+  @override
+  String get onboardingGoalResearchBody =>
+      'Comparer les options, consulter des sites en direct et suivre les prix';
+
+  @override
+  String get onboardingGoalBuildTitle => 'Créer des pages, docs et code';
+
+  @override
+  String get onboardingGoalBuildBody =>
+      'Créer des présentations, sites web, scripts et PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => 'Garder ma vie organisée';
+
+  @override
+  String get onboardingGoalOrganizeBody =>
+      'Rappels, voyages, colis et tâches quotidiennes';
+
+  @override
+  String get postValueOfferTitle =>
+      'Cela vous a plu ? Offrez 20x plus d\'espace à votre bot.';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return 'Gratuit inclut 0,25 \$/jour. Essayez Plus gratuitement pendant $days jours pour débloquer toute l\'équipe.';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      'Gratuit inclut 0,25 \$/jour. Passez à Plus pour débloquer toute l\'équipe.';
+
+  @override
+  String get postValueOfferBullet1 =>
+      'Capacité quotidienne 20x supérieure (5 \$/jour, 1 \$/jour pendant l\'essai)';
+
+  @override
+  String get postValueOfferBullet1NoTrial =>
+      'Capacité quotidienne 20x supérieure (5 \$/jour contre 0,25 \$/jour avec Gratuit)';
+
+  @override
+  String get postValueOfferBullet2 =>
+      '30 heures d\'ordinateur cloud et navigateur en direct chaque mois';
+
+  @override
+  String get postValueOfferBullet3 =>
+      'Jusqu\'à 10 bots et routines proactives toutes les 3 heures';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return 'Démarrer l\'essai gratuit de $days jours';
+  }
+
+  @override
+  String get postValueOfferPrimary => 'Voir les forfaits Plus';
+
+  @override
+  String get postValueOfferSecondary => 'Continuer avec Gratuit';
+
+  @override
+  String get usagePillTryPlus => 'Essayer Plus';
+
+  @override
+  String get usagePillUpgrade => 'Changer de forfait';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '$pct% aujourd\'hui · Essayer Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '$pct% aujourd\'hui · Améliorer';
+  }
+
+  @override
+  String get firstReplyConnectNudge =>
+      'Connectez Gmail ou Calendrier pour que votre bot travaille avec votre vrai emploi du temps';
+
+  @override
+  String get firstReplyConnectAction => 'Connecter une app';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return 'Essayer $tier gratuitement pendant $days jours';
+  }
 }

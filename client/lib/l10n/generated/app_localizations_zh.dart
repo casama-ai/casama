@@ -31411,6 +31411,276 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get setappOwnServer => 'Run your own server';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return '免费试用 Casama Plus $days 天';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody => '20 倍每日容量、10 个机器人和 30 小时云电脑时间。';
+
+  @override
+  String get upgradeBannerPlus => '升级到 Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody => '更多每日容量、最多 10 个机器人以及云电脑时间。';
+
+  @override
+  String get paywallHeroLimitTitle => '获得更多每日额度，继续推进任务';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan 可提升你的每日上限，并包含 $days 天免费试用。';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan 可提升你的每日上限，让机器人完成更耗时的任务。';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => '解锁你的完整 AI 团队';
+
+  @override
+  String get paywallHeroOnboardingSubtitle => '为机器人配备专属云电脑、每日例行任务以及 20 倍的工作空间。';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return '使用 $plan 解锁';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle => '为你的机器人提供更广阔的工作空间';
+
+  @override
+  String get paywallHeroDefaultSubtitle => '更高的每日上限、专属云电脑，以及在你离开时自动运行的主动例行任务。';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return '每日上限 $amount/天';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return '$mult 倍每日上限（$amount/天）';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '每月约 $count 项任务';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count 个主动机器人';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => '包含内容';
+
+  @override
+  String get paywallDiffHeaderFree => '免费版';
+
+  @override
+  String get paywallDiffDailyLimit => '每日云端上限';
+
+  @override
+  String get paywallDiffBots => '机器人';
+
+  @override
+  String get paywallDiffComputer => '云电脑';
+
+  @override
+  String get paywallDiffCheckins => '主动跟进';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return '每 $hours 小时';
+  }
+
+  @override
+  String get paywallTimelineTitle => '免费试用说明';
+
+  @override
+  String get paywallTimelineTodayTitle => '今天 — 应付 \$0';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return '立即使用 $plan：更高每日上限、更多机器人和云电脑时间。';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return '第 $day 天 — 毫无压力';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb => '在试用结束前随时轻点一下即可取消，无需支付任何费用。';
+
+  @override
+  String get paywallTimelineMidBodyStore => '在续订前可随时在商店设置中取消。';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return '第 $days 天 — 方案开始';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '除非提前取消，否则费用为 $price。';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return '试用期间每日云端上限为 $trialCap/天；正式订阅后为 $paidCap/天。';
+  }
+
+  @override
+  String get paywallTrustTrial => '今日应付 \$0 · 随时取消 · 保留你的机器人和历史记录';
+
+  @override
+  String get paywallTrustPaid => '随时取消 · 未使用额度可结转 · 保留历史记录';
+
+  @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingGetStarted => '选择我的第一个目标';
+
+  @override
+  String get onboardingIntroSlide1Title => '拥有专属电脑的机器人';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama 不只是回复消息。你的机器人会在自己的云电脑上打开真实网站、运行代码并构建页面。';
+
+  @override
+  String get onboardingIntroChipBrowser => '实时浏览器';
+
+  @override
+  String get onboardingIntroChipComputer => '云电脑';
+
+  @override
+  String get onboardingIntroChipDocs => '文档与网页';
+
+  @override
+  String get onboardingIntroSlide2Title => '连接你的真实工具';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      '一键连接 Gmail、Calendar、GitHub、Slack 或 Drive，让机器人读取、起草并整理真实工作。';
+
+  @override
+  String get onboardingIntroSlide3Title => '在你离开时持续工作';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      '只需设置一次晨间简报、价格监控或收件箱检查。你的团队会按计划运行，并在重要时提醒你。';
+
+  @override
+  String get onboardingIntroChipBrief => '晨间简报';
+
+  @override
+  String get onboardingIntroChipPrice => '价格监控';
+
+  @override
+  String get onboardingIntroChipInbox => '收件箱检查';
+
+  @override
+  String get onboardingGoalTitle => '你希望第一个机器人帮你做什么？';
+
+  @override
+  String get onboardingGoalSubtitle => '先选一项，方便我们为你配置初始任务。这些功能随时都能使用。';
+
+  @override
+  String get onboardingGoalMorningTitle => '管理日程与收件箱';
+
+  @override
+  String get onboardingGoalMorningBody => '晨间简报、日程准备与邮件摘要';
+
+  @override
+  String get onboardingGoalResearchTitle => '代我浏览与调研';
+
+  @override
+  String get onboardingGoalResearchBody => '对比选项、查看实时网页并追踪价格';
+
+  @override
+  String get onboardingGoalBuildTitle => '制作网页、文档与代码';
+
+  @override
+  String get onboardingGoalBuildBody => '创建幻灯片、网站、脚本和 PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => '让生活井井有条';
+
+  @override
+  String get onboardingGoalOrganizeBody => '提醒事项、行程安排、快递与每日待办';
+
+  @override
+  String get postValueOfferTitle => '喜欢吗？给你的机器人 20 倍空间。';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return '免费版包含 \$0.25/天。免费试用 Plus $days 天即可解锁完整团队。';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      '免费版包含 \$0.25/天。升级到 Plus 即可解锁完整团队。';
+
+  @override
+  String get postValueOfferBullet1 => '20 倍更高每日容量（\$5/天，试用期间 \$1/天）';
+
+  @override
+  String get postValueOfferBullet1NoTrial => '20 倍更高每日容量（\$5/天，对比免费版 \$0.25/天）';
+
+  @override
+  String get postValueOfferBullet2 => '每月 30 小时云电脑与实时浏览器';
+
+  @override
+  String get postValueOfferBullet3 => '最多 10 个机器人，以及每 3 小时运行的主动例行任务';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return '开始 $days 天免费试用';
+  }
+
+  @override
+  String get postValueOfferPrimary => '查看 Plus 方案';
+
+  @override
+  String get postValueOfferSecondary => '继续使用免费版';
+
+  @override
+  String get usagePillTryPlus => '试用 Plus';
+
+  @override
+  String get usagePillUpgrade => '升级';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '今日已用 $pct% · 试用 Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '今日已用 $pct% · 升级';
+  }
+
+  @override
+  String get firstReplyConnectNudge => '连接 Gmail 或 Calendar，让机器人配合你的真实日程工作';
+
+  @override
+  String get firstReplyConnectAction => '连接应用';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return '免费试用 $tier $days 天';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -58091,4 +58361,275 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linuxCloseConfirmCancel => '保持開啟';
+
+  @override
+  String upgradeBannerTryPlus(int days) {
+    return '免費試用 Casama Plus $days 天';
+  }
+
+  @override
+  String get upgradeBannerTryPlusBody => '20 倍每日容量、10 個機器人與 30 小時雲端電腦時間。';
+
+  @override
+  String get upgradeBannerPlus => '升級至 Casama Plus';
+
+  @override
+  String get upgradeBannerPlusBody => '更多每日容量、最多 10 個機器人與雲端電腦時間。';
+
+  @override
+  String get paywallHeroLimitTitle => '擁有更多每日空間，繼續向前';
+
+  @override
+  String paywallHeroLimitSubtitleTrial(String plan, int days) {
+    return '$plan 可提升你的每日上限，並提供 $days 天免費試用。';
+  }
+
+  @override
+  String paywallHeroLimitSubtitle(String plan) {
+    return '$plan 可提升你的每日上限，讓機器人完成更耗時的任務。';
+  }
+
+  @override
+  String get paywallHeroOnboardingTitle => '解鎖你的完整 AI 團隊';
+
+  @override
+  String get paywallHeroOnboardingSubtitle =>
+      '讓你的機器人擁有專屬雲端電腦、每日例行任務與 20 倍的工作空間。';
+
+  @override
+  String paywallHeroFeatureTitle(String plan) {
+    return '使用 $plan 解鎖';
+  }
+
+  @override
+  String get paywallHeroDefaultTitle => '讓機器人盡情工作的更大空間';
+
+  @override
+  String get paywallHeroDefaultSubtitle => '更高的每日上限、專屬雲端電腦，以及在你離開時自動執行的主動例行任務。';
+
+  @override
+  String paywallFactDailyLimit(String amount) {
+    return '每日上限 $amount/天';
+  }
+
+  @override
+  String paywallFactDailyLimitMultiple(int mult, String amount) {
+    return '$mult 倍每日上限（$amount/天）';
+  }
+
+  @override
+  String paywallFactTasks(int count) {
+    return '每月約 $count 項任務';
+  }
+
+  @override
+  String paywallFactProactive(int count) {
+    return '$count 個主動機器人';
+  }
+
+  @override
+  String get paywallDiffHeaderFeature => '內含項目';
+
+  @override
+  String get paywallDiffHeaderFree => '免費版';
+
+  @override
+  String get paywallDiffDailyLimit => '每日雲端上限';
+
+  @override
+  String get paywallDiffBots => '機器人';
+
+  @override
+  String get paywallDiffComputer => '雲端電腦';
+
+  @override
+  String get paywallDiffCheckins => '主動回報';
+
+  @override
+  String paywallEveryHours(int hours) {
+    return '每 $hours 小時';
+  }
+
+  @override
+  String get paywallTimelineTitle => '免費試用運作方式';
+
+  @override
+  String get paywallTimelineTodayTitle => '今天 — 應付 \$0';
+
+  @override
+  String paywallTimelineTodayBody(String plan) {
+    return '立即使用 $plan：更高的每日上限、更多機器人與雲端電腦時間。';
+  }
+
+  @override
+  String paywallTimelineMidTitle(int day) {
+    return '第 $day 天 — 毫無壓力';
+  }
+
+  @override
+  String get paywallTimelineMidBodyWeb => '在試用結束前隨時輕點一下即可取消，無需支付任何費用。';
+
+  @override
+  String get paywallTimelineMidBodyStore => '在續訂前可隨時於商店設定中取消。';
+
+  @override
+  String paywallTimelineEndTitle(int days) {
+    return '第 $days 天 — 方案開始';
+  }
+
+  @override
+  String paywallTimelineEndBody(String price) {
+    return '除非事前取消，否則費用為 $price。';
+  }
+
+  @override
+  String paywallTimelineTrialCapNote(String trialCap, String paidCap) {
+    return '試用期間包含每日 $trialCap/天 的雲端上限；訂閱後為 $paidCap/天。';
+  }
+
+  @override
+  String get paywallTrustTrial => '今日應付 \$0 · 隨時取消 · 保留你的機器人與紀錄';
+
+  @override
+  String get paywallTrustPaid => '隨時取消 · 未使用額度可遞延 · 保留你的紀錄';
+
+  @override
+  String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingGetStarted => '選擇我的第一個目標';
+
+  @override
+  String get onboardingIntroSlide1Title => '擁有專屬電腦的機器人';
+
+  @override
+  String get onboardingIntroSlide1Body =>
+      'Casama 不只會回覆訊息。你的機器人能在專屬雲端電腦上開啟真實網站、執行程式碼並打造頁面。';
+
+  @override
+  String get onboardingIntroChipBrowser => '即時瀏覽器';
+
+  @override
+  String get onboardingIntroChipComputer => '雲端電腦';
+
+  @override
+  String get onboardingIntroChipDocs => '文件與頁面';
+
+  @override
+  String get onboardingIntroSlide2Title => '連結你的真實工具';
+
+  @override
+  String get onboardingIntroSlide2Body =>
+      '輕點一下即可連結 Gmail、Calendar、GitHub、Slack 或 Drive，讓機器人讀取、草擬並整理真實工作。';
+
+  @override
+  String get onboardingIntroSlide3Title => '在你離開時持續運作';
+
+  @override
+  String get onboardingIntroSlide3Body =>
+      '只需設定一次晨間簡報、價格追蹤或收件匣檢查。你的團隊會依排程執行，並在重要時通知你。';
+
+  @override
+  String get onboardingIntroChipBrief => '晨間簡報';
+
+  @override
+  String get onboardingIntroChipPrice => '價格追蹤';
+
+  @override
+  String get onboardingIntroChipInbox => '收件匣檢查';
+
+  @override
+  String get onboardingGoalTitle => '你希望第一個機器人幫你做什麼？';
+
+  @override
+  String get onboardingGoalSubtitle => '先選一項，方便我們為你設定入門任務。你隨時都能使用所有功能。';
+
+  @override
+  String get onboardingGoalMorningTitle => '管理我的日程與收件匣';
+
+  @override
+  String get onboardingGoalMorningBody => '晨間簡報、行事曆準備與電子郵件摘要';
+
+  @override
+  String get onboardingGoalResearchTitle => '替我瀏覽與研究';
+
+  @override
+  String get onboardingGoalResearchBody => '比較選項、查看即時網站並追蹤價格';
+
+  @override
+  String get onboardingGoalBuildTitle => '打造頁面、文件與程式碼';
+
+  @override
+  String get onboardingGoalBuildBody => '建立簡報、網站、指令碼與 PDF';
+
+  @override
+  String get onboardingGoalOrganizeTitle => '讓生活保持井然有序';
+
+  @override
+  String get onboardingGoalOrganizeBody => '提醒事項、旅遊、包裹與每日待辦事項';
+
+  @override
+  String get postValueOfferTitle => '喜歡嗎？給你的機器人 20 倍空間。';
+
+  @override
+  String postValueOfferSubtitle(int days) {
+    return '免費版包含 \$0.25/天。免費試用 Plus $days 天即可解鎖完整團隊。';
+  }
+
+  @override
+  String get postValueOfferSubtitleNoTrial =>
+      '免費版包含 \$0.25/天。升級至 Plus 即可解鎖完整團隊。';
+
+  @override
+  String get postValueOfferBullet1 => '20 倍更高每日容量（\$5/天，試用期間 \$1/天）';
+
+  @override
+  String get postValueOfferBullet1NoTrial => '20 倍更高每日容量（\$5/天，對比免費版 \$0.25/天）';
+
+  @override
+  String get postValueOfferBullet2 => '每月 30 小時雲端電腦與即時瀏覽器';
+
+  @override
+  String get postValueOfferBullet3 => '最多 10 個機器人，以及每 3 小時執行的主動例行任務';
+
+  @override
+  String postValueOfferPrimaryTrial(int days) {
+    return '開始 $days 天免費試用';
+  }
+
+  @override
+  String get postValueOfferPrimary => '查看 Plus 方案';
+
+  @override
+  String get postValueOfferSecondary => '繼續使用免費版';
+
+  @override
+  String get usagePillTryPlus => '試用 Plus';
+
+  @override
+  String get usagePillUpgrade => '升級';
+
+  @override
+  String usagePillNearCap(int pct) {
+    return '今日 $pct% · 試用 Plus';
+  }
+
+  @override
+  String usagePillNearCapNoTrial(int pct) {
+    return '今日 $pct% · 升級';
+  }
+
+  @override
+  String get firstReplyConnectNudge => '連結 Gmail 或 Calendar，讓機器人配合你的真實行程工作';
+
+  @override
+  String get firstReplyConnectAction => '連結應用程式';
+
+  @override
+  String upgradePromptTryTier(String tier, int days) {
+    return '免費試用 $tier $days 天';
+  }
 }

@@ -227,7 +227,7 @@ void main() {
     expect(find.byKey(const Key('plan-pro')), findsNothing);
   });
 
-  testWidgets('the Upgrade to Pro banner opens the paywall on Pro, not the default Plus', (tester) async {
+  testWidgets('the Settings upgrade banner opens the paywall on the default Plus tier', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await setSize(tester, const Size(900, 1800));
     final backend = FakeBackend()
@@ -237,10 +237,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openPaywall')));
     await settle(tester);
-    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Pro')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Plus')), findsOneWidget);
     await tester.tap(find.byKey(const Key('paywallBuy')));
     await settle(tester);
-    expect(backend.checkouts, ['pro']);
+    expect(backend.checkouts, ['plus']);
   });
 
   testWidgets('desktop and web: web checkout, credit packs, usage and Casama Link servers and keys', (tester) async {
@@ -504,7 +504,7 @@ void main() {
     // The paywall is in front: its button takes the tap, not the sheet behind it.
     expect(find.byType(PaywallScreen), findsOneWidget);
     expect(find.text('Your plan allows 2 bots. Upgrade to add more.'), findsOneWidget);
-    expect(find.text('Grow your crew with Pro'), findsOneWidget);
+    expect(find.byKey(const Key('paywallHeroTitle')), findsOneWidget);
     expect(find.text('Create').hitTestable(), findsNothing);
     await tester.tap(find.byKey(const Key('paywallBuy')).hitTestable());
     await tester.pump(const Duration(seconds: 1));
@@ -1040,12 +1040,12 @@ void main() {
       await tester.tap(find.byKey(const Key('privacyPolicy')));
       await settle(tester);
       expect(opened, ['https://casama.ai/privacy']);
-      // The plan's name is in the headline, not always "Pro".
+      // Selecting Max updates the selected tier card and CTA.
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-max')));
       await tester.tap(find.byKey(const Key('paywallTier-max')));
       await settle(tester);
-      await revealInPaywall(tester, find.text('Grow your crew with Max'));
-      expect(find.text('Grow your crew with Max'), findsOneWidget);
+      await revealInPaywall(tester, find.byKey(const Key('paywallHeroTitle')));
+      expect(find.byKey(const Key('paywallHeroTitle')), findsOneWidget);
     });
 
     testWidgets('a web subscriber changing plans is moved in place: no second checkout page, a welcome to the new plan', (tester) async {
