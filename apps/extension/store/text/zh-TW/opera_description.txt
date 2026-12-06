@@ -16,7 +16,7 @@ Casama 會將你的瀏覽器連接到你的 Casama AI 機器人。
 只有在你明確要求時，Casama 才會讀取頁面，絕不會在背景讀取。它絕不會讀取 Casama 自己的頁面，或含有密碼或付款欄位的頁面；你也可以把自己的網站加入永不讀取清單。
 
 隨處使用 Casama
-你的對話、機器人、核准和內容庫會在網頁版（app.casama.ai）、Android 和 Wear OS、Mac、Windows、Linux，以及 Opera、Chrome、Edge、Firefox 和 Safari 之間保持同步。前往 https://casama.ai/download 下載所有應用程式。
+你的對話、機器人、核准和內容庫會在網頁版（app.casama.ai）、行動裝置、電腦及其他瀏覽器之間保持同步。前往 https://casama.ai/download 下載所有應用程式。
 
 需要 Casama 帳號（可在 https://casama.ai 免費開始使用）。
 

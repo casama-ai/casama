@@ -16,7 +16,7 @@ Casamaサイドパネルを開いて、表示中のタブについて好きな�
 Casamaがページを読み取るのはあなたが明示的に依頼したときだけで、バックグラウンドで読み取ることはありません。Casama自身のページや、パスワード・支払い情報の入力欄があるページは読み取らず、除外リストに任意のサイトを追加できます。
 
 どこでもCasamaを使えます
-チャット、ボット、承認、ライブラリは、Web（app.casama.ai）、AndroidとWear OS、Mac、Windows、Linux、そしてOpera、Chrome、Edge、Firefox、Safariの間で常に同期されます。すべてのアプリは https://casama.ai/download から入手できます。
+チャット、ボット、承認、ライブラリは、Web（app.casama.ai）、モバイル、デスクトップ、その他のブラウザー間で常に同期されます。すべてのアプリは https://casama.ai/download から入手できます。
 
 Casamaアカウント（https://casama.ai で無料開始）が必要です。
 

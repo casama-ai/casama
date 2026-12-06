@@ -16,7 +16,7 @@ RIÊNG TƯ NGAY TỪ THIẾT KẾ
 Casama chỉ đọc trang khi bạn yêu cầu rõ ràng, không bao giờ đọc ngầm. Casama không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thanh toán, và bạn có thể thêm trang web của riêng mình vào danh sách chặn.
 
 DÙNG CASAMA Ở MỌI NƠI
-Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Opera, Chrome, Edge, Firefox và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), điện thoại, máy tính và các trình duyệt khác của bạn. Tải mọi ứng dụng tại https://casama.ai/download.
 
 Cần có tài khoản Casama (bắt đầu miễn phí tại https://casama.ai).
 

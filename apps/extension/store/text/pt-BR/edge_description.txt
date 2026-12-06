@@ -27,7 +27,7 @@ PRIVADO DESDE A ORIGEM
 A extensão lê uma página só quando você pede (ao começar uma mensagem, ativar um chip, usar o menu ou um atalho, ou salvar), nunca em segundo plano. Ela nunca lê as páginas do próprio Casama nem páginas com campo de senha ou de cartão, e sites de bancos, saúde, gerenciadores de senhas e identidade do governo ficam desativados por padrão. Adicione seus próprios sites à lista de bloqueio. Seu login fica neste navegador e não é sincronizado.
 
 USE O CASAMA EM TODO LUGAR
-Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no Android e Wear OS, no Mac, Windows e Linux, e no Chrome, Edge, Firefox, Opera e Safari. Baixe todos os apps em https://casama.ai/download.
+Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no celular, no computador e nos seus outros navegadores. Baixe todos os apps em https://casama.ai/download.
 
 Funciona com o Casama Cloud. Você precisa de uma conta do Casama (grátis para começar) em https://casama.ai.
 

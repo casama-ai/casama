@@ -21,7 +21,7 @@ Casama for Firefox 會將你的瀏覽器連接到你的 Casama 機器人。
 只有在你要求時，它才會讀取頁面，絕不會在背景讀取。它絕不會讀取 Casama 自己的頁面，或含有密碼或信用卡欄位的頁面；你也可以把自己的網站加入永不讀取清單。你的登入狀態會保留在這個瀏覽器中。
 
 隨處使用 Casama
-你的對話、機器人、核准和內容庫會在網頁版（app.casama.ai）、Android 和 Wear OS、Mac、Windows、Linux，以及 Firefox、Chrome、Edge、Opera 和 Safari 之間保持同步。前往 https://casama.ai/download 下載所有應用程式。
+你的對話、機器人、核准和內容庫會在網頁版（app.casama.ai）、行動裝置、電腦及其他瀏覽器之間保持同步。前往 https://casama.ai/download 下載所有應用程式。
 
 適用於 Casama Cloud。你需要在 https://casama.ai 建立 Casama 帳號（可免費開始使用）。若要讓機器人在你自己的分頁中作業，需要使用 Chrome 或 Edge。
 

@@ -16,7 +16,7 @@ CONFIDENTIEL DÈS LA CONCEPTION
 Casama ne lit une page que lorsque vous le demandez explicitement, jamais en arrière-plan. Il ne lit jamais les pages de Casama ni les pages contenant des champs de mot de passe ou de paiement, et vous pouvez ajouter vos propres sites à une liste d'exclusion.
 
 UTILISEZ CASAMA PARTOUT
-Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur le web (app.casama.ai), Android et Wear OS, Mac, Windows, Linux, ainsi que Opera, Chrome, Edge, Firefox et Safari. Téléchargez toutes les apps sur https://casama.ai/download.
+Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur le web (app.casama.ai), mobile, ordinateur et vos autres navigateurs. Téléchargez toutes les apps sur https://casama.ai/download.
 
 Nécessite un compte Casama (gratuit pour commencer sur https://casama.ai).
 

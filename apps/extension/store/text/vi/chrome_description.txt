@@ -27,7 +27,7 @@ RIÊNG TƯ NGAY TỪ THIẾT KẾ
 Tiện ích chỉ đọc trang khi bạn yêu cầu (bắt đầu tin nhắn, bật một thẻ, dùng menu hoặc phím tắt, hoặc lưu), không bao giờ đọc ngầm. Tiện ích không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thẻ, và trang ngân hàng, y tế, trình quản lý mật khẩu và định danh chính phủ bị tắt theo mặc định. Thêm trang web của riêng bạn vào danh sách chặn. Phiên đăng nhập chỉ nằm trong trình duyệt này và không được đồng bộ.
 
 DÙNG CASAMA Ở MỌI NƠI
-Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Chrome, Edge, Firefox, Opera và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), điện thoại, máy tính và các trình duyệt khác của bạn. Tải mọi ứng dụng tại https://casama.ai/download.
 
 Hoạt động với Casama Cloud. Bạn cần tài khoản Casama (bắt đầu miễn phí) tại https://casama.ai.
 

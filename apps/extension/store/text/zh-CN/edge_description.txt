@@ -27,7 +27,7 @@ Casama Edge 扩展程序把你的浏览器和你的 Casama 机器人连接起来
 只有在你要求时（开始写消息、开启内容标签、使用菜单或快捷键，或保存），它才会读取页面，绝不在后台读取。它从不读取 Casama 自己的页面，或含有密码、银行卡输入框的页面；银行、医疗健康、密码管理器和政府证件网站默认关闭。你还可以把自己的网站加入禁止列表。你的登录信息只保存在此浏览器中，不会同步。
 
 随处使用 Casama
-你的聊天、机器人、批准和资料库会在网页版（app.casama.ai）、Android 和 Wear OS、Mac、Windows、Linux，以及 Chrome、Edge、Firefox、Opera 和 Safari 之间保持同步。前往 https://casama.ai/download 获取所有应用。
+你的聊天、机器人、批准和资料库会在网页版（app.casama.ai）、移动端、桌面端和其他浏览器之间保持同步。前往 https://casama.ai/download 获取所有应用。
 
 适用于 Casama Cloud。你需要一个 Casama 账号（可免费开始使用），请前往 https://casama.ai 注册。
 

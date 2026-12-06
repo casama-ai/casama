@@ -16,7 +16,7 @@ PRIVAT SECARA DESAIN
 Casama membaca halaman hanya saat kamu memintanya secara eksplisit, tidak pernah di latar belakang. Casama tidak pernah membaca halaman Casama sendiri atau halaman dengan kolom kata sandi maupun pembayaran, dan kamu bisa menambahkan situsmu sendiri ke daftar blokir.
 
 PAKAI CASAMA DI MANA SAJA
-Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), Android dan Wear OS, Mac, Windows, Linux, serta Opera, Chrome, Edge, Firefox, dan Safari. Dapatkan setiap aplikasi di https://casama.ai/download.
+Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), ponsel, desktop, dan browser lainnya. Dapatkan setiap aplikasi di https://casama.ai/download.
 
 Memerlukan akun Casama (gratis untuk mulai di https://casama.ai).
 

@@ -27,7 +27,7 @@ PRIVAT SECARA DESAIN
 Ekstensi ini membaca halaman hanya saat kamu meminta (memulai pesan, mengaktifkan chip, memakai menu atau pintasan, atau menyimpan), tidak pernah di latar belakang. Ekstensi tidak pernah membaca halaman Casama sendiri atau halaman dengan kolom kata sandi maupun kartu, sedangkan situs perbankan, kesehatan, pengelola kata sandi, dan identitas pemerintah nonaktif secara default. Tambahkan situsmu sendiri ke daftar blokir. Sesi masukmu tetap di browser ini dan tidak disinkronkan.
 
 PAKAI CASAMA DI MANA SAJA
-Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), Android dan Wear OS, Mac, Windows, Linux, serta Chrome, Edge, Firefox, Opera, dan Safari. Dapatkan setiap aplikasi di https://casama.ai/download.
+Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), ponsel, desktop, dan browser lainnya. Dapatkan setiap aplikasi di https://casama.ai/download.
 
 Bekerja dengan Casama Cloud. Kamu memerlukan akun Casama (gratis untuk mulai) di https://casama.ai.
 

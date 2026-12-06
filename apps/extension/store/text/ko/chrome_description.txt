@@ -27,7 +27,7 @@ Chrome의 내장 AI로 아무것도 보내지 않고 선택한 내용을 요약,
 요청할 때만(메시지 작성, 칩 켜기, 메뉴나 단축키 사용, 저장) 페이지를 읽고, 백그라운드에서는 절대 읽지 않아요. Casama 자체 페이지나 비밀번호 또는 카드 입력란이 있는 페이지는 절대 읽지 않으며, 금융, 건강, 비밀번호 관리자, 정부 신분증 사이트는 기본적으로 꺼져 있어요. 원하는 사이트를 차단 목록에 직접 추가할 수도 있어요. 로그인 정보는 이 브라우저에만 남고 동기화되지 않아요.
 
 어디서든 Casama
-채팅, 봇, 승인, 라이브러리가 웹(app.casama.ai), Android와 Wear OS, Mac, Windows, Linux, 그리고 Chrome, Edge, Firefox, Opera, Safari에서 동기화돼요. 모든 앱은 https://casama.ai/download에서 받으세요.
+채팅, 봇, 승인, 라이브러리가 웹(app.casama.ai), 모바일, 데스크톱 및 다른 브라우저에서 동기화돼요. 모든 앱은 https://casama.ai/download에서 받으세요.
 
 Casama Cloud와 함께 작동해요. https://casama.ai에서 만드는 Casama 계정(무료로 시작)이 필요해요.
 

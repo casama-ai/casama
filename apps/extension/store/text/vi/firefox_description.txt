@@ -21,7 +21,7 @@ RIÊNG TƯ NGAY TỪ THIẾT KẾ
 Tiện ích chỉ đọc trang khi bạn yêu cầu, không bao giờ đọc ngầm. Tiện ích không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thẻ, và bạn có thể thêm trang web của riêng mình vào danh sách chặn. Phiên đăng nhập chỉ nằm trong trình duyệt này.
 
 DÙNG CASAMA Ở MỌI NƠI
-Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Firefox, Chrome, Edge, Opera và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), điện thoại, máy tính và các trình duyệt khác của bạn. Tải mọi ứng dụng tại https://casama.ai/download.
 
 Hoạt động với Casama Cloud. Bạn cần tài khoản Casama (bắt đầu miễn phí) tại https://casama.ai. Để bot làm việc trong chính các tab của bạn, bạn cần Chrome hoặc Edge.
 

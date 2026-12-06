@@ -16,7 +16,7 @@ PRIVAT VON GRUND AUF
 Casama liest eine Seite nur, wenn du ausdrücklich fragst, nie im Hintergrund. Es liest nie die eigenen Seiten von Casama oder Seiten mit Passwort- oder Zahlungsfeldern, und du kannst eigene Websites auf eine Sperrliste setzen.
 
 CASAMA ÜBERALL NUTZEN
-Deine Chats, Bots, Freigaben und deine Bibliothek bleiben synchron: im Web (app.casama.ai), auf Android und Wear OS, Mac, Windows, Linux sowie in Opera, Chrome, Edge, Firefox und Safari. Alle Apps gibt es unter https://casama.ai/download.
+Deine Chats, Bots, Freigaben und deine Bibliothek bleiben im Web (app.casama.ai), auf Mobilgeräten, am Desktop und in deinen anderen Browsern synchron. Alle Apps gibt es unter https://casama.ai/download.
 
 Erfordert ein Casama-Konto (kostenlos starten unter https://casama.ai).
 

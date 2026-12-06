@@ -27,7 +27,7 @@ PRIVAT VON GRUND AUF
 Die Erweiterung liest eine Seite nur, wenn du fragst (eine Nachricht beginnst, einen Chip einschaltest, das Menü oder eine Tastenkombination nutzt oder speicherst), nie im Hintergrund. Sie liest nie die eigenen Seiten von Casama oder Seiten mit einem Passwort- oder Kartenfeld, und Websites für Banking, Gesundheit, Passwortmanager sowie Behörden und Ausweise sind standardmäßig aus. Füge eigene Websites zur Sperrliste hinzu. Deine Anmeldung bleibt in diesem Browser und wird nicht synchronisiert.
 
 CASAMA ÜBERALL NUTZEN
-Deine Chats, Bots, Freigaben und deine Bibliothek bleiben synchron: im Web (app.casama.ai), auf Android und Wear OS, Mac, Windows, Linux sowie in Chrome, Edge, Firefox, Opera und Safari. Alle Apps gibt es unter https://casama.ai/download.
+Deine Chats, Bots, Freigaben und deine Bibliothek bleiben im Web (app.casama.ai), auf Mobilgeräten, am Desktop und in deinen anderen Browsern synchron. Alle Apps gibt es unter https://casama.ai/download.
 
 Funktioniert mit Casama Cloud. Du brauchst ein Casama-Konto (kostenlos starten) unter https://casama.ai.
 

@@ -16,7 +16,7 @@ PRIVACY VANAF HET BEGIN
 Casama leest een pagina alleen wanneer je het expliciet vraagt, nooit op de achtergrond. Casama's eigen pagina's en pagina's met wachtwoord- of betaalvelden worden nooit gelezen, en je kunt zelf sites toevoegen aan een nooit-lijst.
 
 GEBRUIK CASAMA OVERAL
-Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), Android en Wear OS, Mac, Windows, Linux, en Opera, Chrome, Edge, Firefox en Safari. Haal elke app op via https://casama.ai/download.
+Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), mobiel, desktop en je andere browsers. Haal elke app op via https://casama.ai/download.
 
 Vereist een Casama-account (gratis om te starten op https://casama.ai).
 

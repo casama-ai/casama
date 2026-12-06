@@ -16,7 +16,7 @@ PRIVACY FIN DALLA PROGETTAZIONE
 Casama legge una pagina solo quando lo chiedi esplicitamente, mai in background. Non legge mai le pagine di Casama né le pagine con campi per password o pagamenti, e puoi aggiungere i tuoi siti a un elenco di esclusione.
 
 USA CASAMA OVUNQUE
-Chat, bot, approvazioni e Libreria restano sincronizzati sul web (app.casama.ai), Android e Wear OS, Mac, Windows, Linux, e su Opera, Chrome, Edge, Firefox e Safari. Scarica tutte le app su https://casama.ai/download.
+Chat, bot, approvazioni e Libreria restano sincronizzati su web (app.casama.ai), dispositivi mobili, desktop e altri browser. Scarica tutte le app su https://casama.ai/download.
 
 Richiede un account Casama (gratuito per iniziare su https://casama.ai).
 

@@ -16,7 +16,7 @@ Casama 사이드 패널을 열고 지금 보고 있는 탭에 대해 어떤 봇�
 Casama는 명확히 요청할 때만 페이지를 읽고, 백그라운드에서는 절대 읽지 않아요. Casama 자체 페이지나 비밀번호 또는 결제 입력란이 있는 페이지는 절대 읽지 않으며, 원하는 사이트를 차단 목록에 직접 추가할 수도 있어요.
 
 어디서든 Casama
-채팅, 봇, 승인, 라이브러리가 웹(app.casama.ai), Android와 Wear OS, Mac, Windows, Linux, 그리고 Opera, Chrome, Edge, Firefox, Safari에서 동기화돼요. 모든 앱은 https://casama.ai/download에서 받으세요.
+채팅, 봇, 승인, 라이브러리가 웹(app.casama.ai), 모바일, 데스크톱 및 다른 브라우저에서 동기화돼요. 모든 앱은 https://casama.ai/download에서 받으세요.
 
 Casama 계정이 필요해요(https://casama.ai에서 무료로 시작).
 

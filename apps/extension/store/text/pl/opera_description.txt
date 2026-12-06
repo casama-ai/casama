@@ -16,7 +16,7 @@ PRYWATNOŚĆ OD PODSTAW
 Casama czyta stronę tylko wtedy, gdy wyraźnie o to poprosisz, nigdy w tle. Nigdy nie czyta własnych stron Casama ani stron z polami hasła lub płatności, a własne witryny możesz dodać do listy wykluczeń.
 
 KORZYSTAJ Z CASAMA WSZĘDZIE
-Twoje czaty, boty, zatwierdzenia i Biblioteka pozostają zsynchronizowane w przeglądarce (app.casama.ai), na Android i Wear OS, Mac, Windows, Linux oraz w Opera, Chrome, Edge, Firefox i Safari. Wszystkie aplikacje pobierzesz na https://casama.ai/download.
+Twoje czaty, boty, zatwierdzenia i Biblioteka pozostają zsynchronizowane w sieci (app.casama.ai), na telefonie, komputerze i w innych przeglądarkach. Wszystkie aplikacje pobierzesz na https://casama.ai/download.
 
 Wymaga konta Casama (darmowego na start na https://casama.ai).
 

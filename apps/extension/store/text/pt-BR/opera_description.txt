@@ -16,7 +16,7 @@ PRIVADO DESDE A ORIGEM
 O Casama lê uma página só quando você pede explicitamente, nunca em segundo plano. Ele nunca lê as páginas do próprio Casama nem páginas com campos de senha ou de pagamento, e você pode adicionar seus próprios sites a uma lista de bloqueio.
 
 USE O CASAMA EM TODO LUGAR
-Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no Android e Wear OS, no Mac, Windows e Linux, e no Opera, Chrome, Edge, Firefox e Safari. Baixe todos os apps em https://casama.ai/download.
+Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no celular, no computador e nos seus outros navegadores. Baixe todos os apps em https://casama.ai/download.
 
 Requer uma conta do Casama (grátis para começar em https://casama.ai).
 

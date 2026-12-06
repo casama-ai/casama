@@ -27,7 +27,7 @@ PRIVACY VANAF HET BEGIN
 De extensie leest een pagina alleen wanneer jij het vraagt (een bericht start, een chip aanzet, het menu of een sneltoets gebruikt, of iets opslaat), nooit op de achtergrond. Casama's eigen pagina's en pagina's met een wachtwoord- of kaartveld worden nooit gelezen, en bank-, gezondheids-, wachtwoordmanager- en overheids-ID-sites staan standaard uit. Voeg zelf sites toe aan de nooit-lijst. Je login blijft in deze browser en wordt niet gesynchroniseerd.
 
 GEBRUIK CASAMA OVERAL
-Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), Android en Wear OS, Mac, Windows, Linux, en Chrome, Edge, Firefox, Opera en Safari. Haal elke app op via https://casama.ai/download.
+Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), mobiel, desktop en je andere browsers. Haal elke app op via https://casama.ai/download.
 
 Werkt met Casama Cloud. Je hebt een Casama-account nodig (gratis om te starten) op https://casama.ai.
 

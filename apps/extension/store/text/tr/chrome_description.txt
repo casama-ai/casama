@@ -27,7 +27,7 @@ GİZLİLİK ODAKLI TASARIM
 Bir sayfayı yalnızca siz istediğinizde okur (bir mesaj başlattığınızda, bir çipi açtığınızda, menüyü veya bir kısayolu kullandığınızda ya da kaydettiğinizde), asla arka planda okumaz. Casama'nın kendi sayfalarını veya parola ya da kart alanı olan sayfaları asla okumaz; bankacılık, sağlık, parola yöneticisi ve resmî kimlik siteleri varsayılan olarak kapalıdır. Kendi sitelerinizi engel listesine ekleyin. Oturumunuz bu tarayıcıda kalır ve eşitlenmez.
 
 CASAMA'YI HER YERDE KULLANIN
-Sohbetleriniz, botlarınız, onaylarınız ve Kitaplığınız web'de (app.casama.ai), Android ve Wear OS'ta, Mac, Windows ve Linux'ta, ayrıca Chrome, Edge, Firefox, Opera ve Safari'de eşitlenir. Tüm uygulamaları https://casama.ai/download adresinden edinin.
+Sohbetleriniz, botlarınız, onaylarınız ve Kitaplığınız web'de (app.casama.ai), mobilde, masaüstünde ve diğer tarayıcılarınızda eşitlenir. Tüm uygulamaları https://casama.ai/download adresinden edinin.
 
 Casama Cloud ile çalışır. https://casama.ai adresinden açacağınız bir Casama hesabı gerekir (başlangıç ücretsizdir).
 
