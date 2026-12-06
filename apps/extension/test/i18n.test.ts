@@ -58,6 +58,12 @@ describe("extension messages", () => {
   it.each(langs)("%s matches English's keys and placeholders", (lang) => {
     const tr = read(lang);
     expect(Object.keys(tr).filter((k) => !(k in en))).toEqual([]);
+    // Apple App Store Connect error 90862 rejects Safari extensions when extName > 40 or extDescription > 112 chars.
+    expect(tr.extName?.message.length ?? 0, `${lang} extName`).toBeGreaterThan(0);
+    expect(tr.extName?.message.length ?? 0, `${lang} extName`).toBeLessThanOrEqual(40);
+    expect(tr.extDescription?.message.length ?? 0, `${lang} extDescription`).toBeLessThanOrEqual(
+      112,
+    );
     for (const [key, e] of Object.entries(tr)) {
       expect(tokens(e.message), `${lang} ${key}`).toEqual(tokens(en[key]!.message));
       // Direction marks break search and copy-paste; the page's dir handles Arabic.
