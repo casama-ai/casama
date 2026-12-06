@@ -3,10 +3,14 @@
 // The markdown copies are written by scripts/sync.ts next to each page (/develop/plugins.md).
 import { useData } from "vitepress";
 import { computed, ref } from "vue";
+import { splitLocale } from "../i18n/locales";
+import { useWords } from "./i18n";
 import { countDocsEvent } from "./index";
 
 const { page } = useData();
-const mdPath = computed(() => `/${page.value.relativePath}`);
+// The markdown copies are English; a language's page offers the English copy.
+const mdPath = computed(() => `/${splitLocale(page.value.relativePath).path}`);
+const t = useWords();
 const mdUrl = computed(() => `https://docs.casama.ai${mdPath.value}`);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const prompt = computed(
@@ -35,9 +39,9 @@ async function copy() {
 </script>
 
 <template>
-  <div class="page-actions" aria-label="Use this page with AI">
+  <div class="page-actions" :aria-label="t('pageActions')">
     <button type="button" @click="copy">
-      {{ copied === "done" ? "Copied" : copied === "failed" ? "Couldn't copy" : "Copy page" }}
+      {{ copied === "done" ? t("copied") : copied === "failed" ? t("copyFailed") : t("copyPage") }}
     </button>
     <a :href="mdPath" target="_blank" rel="noopener">Markdown</a>
     <a
@@ -45,14 +49,14 @@ async function copy() {
       target="_blank"
       rel="noopener"
       @click="track('open_claude')"
-      >Open in Claude</a
+      >{{ t("openInClaude") }}</a
     >
     <a
       :href="`https://chatgpt.com/?hints=search&q=${encodeURIComponent(prompt)}`"
       target="_blank"
       rel="noopener"
       @click="track('open_chatgpt')"
-      >Open in ChatGPT</a
+      >{{ t("openInChatGpt") }}</a
     >
   </div>
 </template>

@@ -1,0 +1,37 @@
+Casama geeft je AI-collega's die het werk echt doen en er niet alleen over praten. Elke bot heeft een eigen computer, onthoudt hoe je het graag hebt, werkt door terwijl je weg bent en vraagt het je eerst voordat de bot iets betaalt, verstuurt of verwijdert.
+
+Vraag het in gewone taal: boek de reis, ruim de Inbox op, onderzoek de markt, bouw de site. Het werk komt kant-en-klaar terug.
+
+Een eigen computer
+Elke bot werkt op een eigen, afgeschermde computer met een browser, bestanden en apps, los van je eigen apparaten. Kijk live mee tijdens het werk, of neem op elk moment de besturing over.
+
+Een browser direct in de app
+Bots kunnen ook een kleine browser in Casama op je iPhone gebruiken terwijl je meekijkt. Kies of een site hier opent of op de computer van de bot, keur risicovolle stappen goed, typ zelf je wachtwoorden in en neem op elk moment over.
+
+Jij houdt de regie
+Versturen, boeken, betalen en verwijderen wachten op je akkoord. De bot maakt eerst een herstelpunt aan, zodat Weigeren het werk ongedaan maakt. Stel per bot een budget in en zie precies wat elk antwoord heeft gekost.
+
+Werkt door als je weg bent
+Bots gaan vanzelf aan de slag: volgens een schema, zodra er een e-mail binnenkomt, vóór een vergadering of als een webpagina verandert. Word wakker met een ochtendbriefing over wat op jou wacht.
+
+Het onthoudt
+Feiten, voorkeuren en eerder werk gaan mee naar elke chat. Doe een taak één keer voor en de bot bewaart die als een skill. Alles wat de bot maakt – van documenten tot sites en games – blijft bewaard in je Bibliotheek.
+
+Een heel team, niet één chatbot
+Geef elke bot een rol, tools en een budget. Zet ze samen met familie of collega's in een groepschat, vraag @everyone en de hoofdbot verdeelt het werk. Begin meteen met ruim 40 kant-en-klare bots, van een persoonlijke assistent tot een onderzoeker, programmeur en reisplanner.
+
+Praten, typen of bellen
+Spreek een bericht in, laat antwoorden voorlezen of bel live met een bot. Bots kunnen je ook antwoorden via WhatsApp, Telegram, Slack, Discord en e-mail.
+
+Werkt met je apps
+Koppel Gmail, Google Agenda, Notion, Slack, Drive en nog veel meer. Inloggegevens uit je wachtwoordmanager worden voor de bot ingevuld en worden nooit aan de AI getoond. Met je akkoord kan een bot gegevens uit Apple Gezondheid lezen, zoals stappen en slaap, om je te helpen met je routines.
+
+Open source, en van jou
+Casama is open source: de apps, SDK's, CLI en de veiligheidsregels die bepalen wat een bot mag doen, zijn openbaar, zodat je precies kunt nalezen wanneer een bot het je eerst moet vragen. Bots draaien op Casama Cloud, waar de AI-modellen voor je worden gekozen en je geen sleutels nodig hebt, of je koppelt je eigen providersleutels.
+
+Dezelfde chats op iPhone, iPad, Mac, Apple Watch, Safari en het web.
+
+Casama Cloud heeft een Gratis-abonnement. Betaalde abonnementen worden automatisch verlengd: de betaling wordt via je Apple Account in rekening gebracht en een abonnement wordt verlengd, tenzij het minimaal 24 uur voor het einde van de periode wordt opgezegd. Beheer of annuleer het in de accountinstellingen van de App Store.
+
+Gebruiksvoorwaarden: https://casama.ai/terms
+Privacybeleid: https://casama.ai/privacy

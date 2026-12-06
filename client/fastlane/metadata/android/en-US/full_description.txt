@@ -1,0 +1,42 @@
+Casama gives you AI teammates that do the work, not just talk about it. Each bot has its own computer, remembers how you like things done, keeps going while you are away, and asks before it pays, sends or deletes anything.
+
+Ask in plain words: book the trip, sort the inbox, research the market, build the site. The work comes back finished.
+
+<b>A computer of its own</b>
+• Every bot works on a private computer with a browser, files and apps, kept apart from your own devices.
+• Watch it work live, or take over the controls whenever you want.
+
+<b>You stay in charge</b>
+• Sending, booking, paying and deleting wait for your OK.
+• The bot saves a checkpoint first, so Deny undoes the work.
+• Set a budget for each bot and see what every reply cost.
+
+<b>It works while you are away</b>
+• Bots start on their own: on a schedule, when an email arrives, before a meeting, or when a web page changes.
+• Wake up to a morning brief of what needs you.
+
+<b>It remembers</b>
+• Facts, preferences and past work carry across every chat.
+• Show a bot a task once and it keeps it as a skill.
+• Everything it makes, from documents to sites and games, is kept in your Library.
+
+<b>A team, not one chatbot</b>
+• Give each bot a role, tools and a budget.
+• Put them in a group chat with family or coworkers, ask @everyone, and the lead bot splits the work.
+• Start with more than 40 ready-made bots, from a personal assistant to a researcher, a coder and a travel planner.
+
+<b>Talk, text or call</b>
+• Dictate a message, have replies read aloud, or call a bot live.
+• Bots can also answer you in WhatsApp, Telegram, Slack, Discord and email.
+
+<b>Works with your apps</b>
+• Connect Gmail, Google Calendar, Notion, Slack, Drive and many more.
+• Logins from your password manager are filled in for the bot and never shown to the AI.
+
+<b>Open source &amp; FOSS build</b>
+• The Casama apps, computerd, SDKs, CLI, MCP server, safety rules, computer image and network guard are open source (AGPL-3.0 / Apache-2.0); the Casama Engine is not.
+• Connect to Casama Cloud or your own self-hosted Casama server.
+• This FOSS build contains no proprietary Google Play Services, Firebase, Meta, or Play Billing libraries.
+
+Terms of Service: https://casama.ai/terms
+Privacy Policy: https://casama.ai/privacy

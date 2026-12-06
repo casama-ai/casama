@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama: Agen AI & Asisten Browser"
+  },
+  "extDescription": {
+    "message": "Agen AI di browsermu: tanya soal halaman apa pun, simpan yang penting, dan jawab botmu tanpa pindah tab."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Buka Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Tanya tentang bagian yang dipilih"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Kirim tangkapan layar ke bot"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Simpan halaman ke Pustaka"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Tanya Casama tentang “%s”"
+  },
+  "menuExplain": {
+    "message": "Jelaskan"
+  },
+  "menuSummarize": {
+    "message": "Ringkas"
+  },
+  "menuTranslate": {
+    "message": "Terjemahkan"
+  },
+  "menuRewrite": {
+    "message": "Tulis ulang"
+  },
+  "menuRememberThis": {
+    "message": "Ingat ini"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Simpan sebagai catatan di Pustaka"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Tanya Casama tentang tautan ini"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Simpan tautan ini ke Pustaka"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Kirim file tautan ini ke komputer bot"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Tanya Casama tentang gambar ini"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Simpan gambar ini ke Pustaka"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Tanya Casama tentang halaman ini"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Simpan halaman ini ke Pustaka"
+  },
+  "menuAddThisPageBots": {
+    "message": "Tambahkan halaman ini ke pengetahuan bot"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Buat tugas dari halaman ini"
+  },
+  "menuReadItForMe": {
+    "message": "Bacakan untukku (di ringkasan berikutnya)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Pantau perubahan bagian halaman ini"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Apa isi tautan ini?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Apa isi gambar ini?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Halaman ini tidak bisa memasukkan akun ke $PRODUCT$.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Halaman ini tidak bisa masuk ke server itu."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ sedang dinonaktifkan untuk sementara.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Perbarui $PRODUCT$ ke $MINVERSION$ atau lebih baru terlebih dahulu.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Tanya Casama: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Masuk ke Casama terlebih dahulu."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Sorotan nonaktif."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Pasangkan browser ini dulu (Izinkan bot memakai browser ini)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Masuk ke akun yang dipasangkan dengan browser ini."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Rekaman sudah berjalan."
+  },
+  "askAllowThisOnce": {
+    "message": "Izinkan kali ini saja"
+  },
+  "askAlwaysAllow": {
+    "message": "Selalu izinkan"
+  },
+  "askAllow": {
+    "message": "Izinkan"
+  },
+  "askDeny": {
+    "message": "Tolak"
+  },
+  "actYouTookOver": {
+    "message": "Kamu mengambil alih"
+  },
+  "actYouHandedBack": {
+    "message": "Kamu mengembalikan kendali"
+  },
+  "actYouStoppedIt": {
+    "message": "Kamu menghentikannya"
+  },
+  "actStopped": {
+    "message": "Dihentikan ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Dihentikan dengan tombol Batal di Chrome"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Dihentikan: grup tab ditutup"
+  },
+  "actStoppedUnpaired": {
+    "message": "Dihentikan: browser ini tidak lagi dipasangkan"
+  },
+  "actStoppedSignedOut": {
+    "message": "Dihentikan: kamu sudah keluar"
+  },
+  "actYouTookTabBack": {
+    "message": "Kamu mengambil kembali tab"
+  },
+  "actLetWorkOn": {
+    "message": "Izinkan $BOTNAME$ bekerja di $HOST$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Kamu mengaktifkan lagi jenis situs ini, jadi Casama akan bertanya setiap kali.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ ingin membuka dan memakai $HOST$ di grup tab-nya, masuk sebagai kamu.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Diizinkan di $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Diserahkan kepadamu: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ membutuhkanmu",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Selesaikan langkah ini sendiri di grup tab “$BOTNAME$”.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Izinkan $BOTNAME$ $WHAT$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "Bot mengetik teks yang dibaca dari $FROM$ ke $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Selesai"
+  },
+  "actOpenedInNewTab": {
+    "message": "$HOST$ dibuka di tab baru",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ dibuka",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ dilihat",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ dibaca",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Tabel disalin dari halaman"
+  },
+  "actClicked": {
+    "message": "“$NAME$” diklik",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "“$NAME$” diisi",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Sudah diketik"
+  },
+  "actPressed": {
+    "message": "$KEY$ ditekan",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Tangkapan layar diambil"
+  },
+  "actDismissedDialog": {
+    "message": "Dialog ditutup"
+  },
+  "actAcceptedDialog": {
+    "message": "Dialog diterima"
+  },
+  "actPutInUploadField": {
+    "message": "$NAME$ dimasukkan ke kolom unggah",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ diunduh",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Proses latar belakang Casama tidak merespons."
+  },
+  "setBankingPayments": {
+    "message": "Perbankan dan pembayaran"
+  },
+  "setHealthPortals": {
+    "message": "Portal kesehatan"
+  },
+  "setPasswordManagers": {
+    "message": "Pengelola kata sandi"
+  },
+  "setGovernmentIdSites": {
+    "message": "Situs identitas pemerintah"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Browsermu: tempat bot boleh bekerja"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Administratormu menonaktifkan bot di browser ini."
+  },
+  "setBotsCanUseThis": {
+    "message": "Bot bisa memakai browser ini setelah kamu memasangkannya: buka panel Casama, lalu Lainnya, lalu “Izinkan bot memakai browser ini”."
+  },
+  "setSaved": {
+    "message": "Tersimpan."
+  },
+  "setAdd": {
+    "message": "Tambahkan"
+  },
+  "setRemove": {
+    "message": "Hapus"
+  },
+  "setNoneYet": {
+    "message": "Belum ada."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Untuk situs lain, Casama bertanya saat pertama kali bot ingin memakainya: kali ini saja, selalu, atau jangan pernah. Halaman Casama sendiri selalu nonaktif."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Boleh dipakai bot tanpa bertanya"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Tidak boleh dipakai bot"
+  },
+  "setOffByDefault": {
+    "message": "Nonaktif secara default"
+  },
+  "setLetBotsAskUse": {
+    "message": "Izinkan bot meminta izin memakai $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "Di halaman"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Fitur ini perlu akses situs di atas (di semua situs, atau di situs yang kamu pilih). Jika memilih “Saat kamu mengklik”, fitur ini tetap nonaktif."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Hanya di situs yang bisa diakses Casama. Tidak ada yang dibaca sampai kamu mengetuknya."
+  },
+  "setBarBesideTextYou": {
+    "message": "Bilah di samping teks yang kamu pilih"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Tanya, jelaskan, ringkas, terjemahkan, sorot, dan perintah halamanmu."
+  },
+  "setWriteButtonInText": {
+    "message": "Tombol tulis di kotak teks"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Buat draf, tulis ulang, persingkat, atau balas dengan gayamu; teks dimasukkan agar siap kamu kirim."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Tampilkan lagi sorotanku"
+  },
+  "setSiteHelpers": {
+    "message": "Bantuan situs"
+  },
+  "setLongPages": {
+    "message": "Halaman panjang"
+  },
+  "setSendLessLongPages": {
+    "message": "Kirim lebih sedikit isi halaman panjang"
+  },
+  "setCutsLongPageDown": {
+    "message": "Memotong halaman panjang menjadi bagian yang sesuai pertanyaanmu, di komputer ini, sebelum dikirim. Menghemat kredit."
+  },
+  "setNameEGTldr": {
+    "message": "Nama, mis. tldr"
+  },
+  "setCommandName": {
+    "message": "Nama perintah"
+  },
+  "setWhatAskEG": {
+    "message": "Apa yang ditanyakan, mis. Ringkas halaman ini untuk timku dalam tiga poin."
+  },
+  "setCommandPrompt": {
+    "message": "Prompt perintah"
+  },
+  "setPageCommands": {
+    "message": "Perintah halaman"
+  },
+  "setTypeInPanelUse": {
+    "message": "Ketik / di panel untuk memakainya. Perintah disimpan di akunmu, jadi tersedia di setiap browser."
+  },
+  "optVersion": {
+    "message": "Versi $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Privasi"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Periksa alamat dan koneksimu. Jika ini server host mandiri, $BROWSER$ mungkin perlu izinmu untuk menjangkaunya. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Izinkan akses"
+  },
+  "optWelcome": {
+    "message": "Selamat datang di $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "Ekstensi ini menghubungkan browser ini ke bot Casama-mu. Sebelum kamu masuk, ini yang dilakukannya dengan datamu."
+  },
+  "optItReadsPageOnly": {
+    "message": "Ekstensi ini membaca halaman hanya saat kamu bertanya ke bot tentangnya atau mengirimnya ke Casama, tidak pernah di latar belakang."
+  },
+  "optWhatYouChooseSend": {
+    "message": "Data yang kamu pilih untuk dikirim (pesan, teks yang kamu pilih, teks halaman, tangkapan layar, atau suara dalam panggilan) dikirim ke server Casama yang kamu pakai untuk masuk. Di Casama Cloud, untuk menulis balasan dan menjalankan tugas, Casama mengirim data tersebut ke penyedia AI dan pencarian pihak ketiga: OpenRouter (meneruskan ke DeepSeek, Google, OpenAI, TypeSafe, dan Perplexity), Google Gemini Live (panggilan suara), serta Parallel, Serper, atau DeepSeek (pencarian web). Setiap penyedia terikat untuk memberikan perlindungan data yang sama atau setara sebagaimana dijelaskan dalam Kebijakan Privasi kami dan tidak pernah melatih model AI dengan kontenmu. Dengan kunci API-mu sendiri, data dikirim langsung ke penyedia tersebut."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Setiap pesan menampilkan konteks yang ikut terkirim, dan kamu bisa mengecualikan bagian mana pun sebelum mengirim."
+  },
+  "optYourSignInStays": {
+    "message": "Sesi masukmu tetap di browser ini. Sesi ini tidak pernah disinkronkan ke komputermu yang lain, dan halaman web tidak bisa membacanya."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Statistik penggunaan hanya mencatat fitur yang kamu pakai, tidak pernah alamat atau konten halaman, dan kamu bisa mematikannya di akunmu."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Penggunaan informasi oleh Casama mengikuti Kebijakan Data Pengguna Chrome Web Store, termasuk ketentuan Penggunaan Terbatas. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Baca kebijakan privasi"
+  },
+  "optAgreeContinue": {
+    "message": "Setuju dan lanjutkan"
+  },
+  "optNewCasama": {
+    "message": "Baru di Casama? "
+  },
+  "optCreateAccount": {
+    "message": "Buat akun"
+  },
+  "optThenComeBackThrough": {
+    "message": ", lalu kembali lewat Hubungkan Chrome di aplikasi web."
+  },
+  "optThenSignInHere": {
+    "message": ", lalu masuk di sini dengan tautan dari Masuk di Perangkat Lain."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ sedang nonaktif untuk sementara. Aplikasi Casama tetap berjalan seperti biasa.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Versi ini ($VERSION$) terlalu lama untuk $SERVER$. Perbarui ke $MINVERSION$ atau lebih baru. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Perbarui"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ memperbarui ekstensi secara otomatis dalam beberapa jam.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama sedang dalam pemeliharaan"
+  },
+  "optNotAvailable": {
+    "message": "Tidak tersedia"
+  },
+  "optSignOut": {
+    "message": "Keluar"
+  },
+  "optServer": {
+    "message": "Server: "
+  },
+  "optChange": {
+    "message": "Ubah"
+  },
+  "optServerAddress": {
+    "message": "Alamat server"
+  },
+  "optForSelfHostedServer": {
+    "message": "Untuk server host mandiri atau alamat Casama Link. Kosongkan untuk Casama Cloud."
+  },
+  "optUseThisServer": {
+    "message": "Gunakan server ini"
+  },
+  "optCancel": {
+    "message": "Batal"
+  },
+  "optContinueWith": {
+    "message": "Lanjutkan dengan $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Pakai aplikasi web"
+  },
+  "optInCasamaWebApp": {
+    "message": "Di aplikasi web Casama, buka Pengaturan, lalu Masuk di Perangkat Lain, dan tekan Hubungkan Chrome. Halaman ini akan masuk otomatis."
+  },
+  "optOpenWebApp": {
+    "message": "Buka aplikasi web"
+  },
+  "optPasteSignInLink": {
+    "message": "Tempel tautan masuk"
+  },
+  "optInAnyCasamaApp": {
+    "message": "Di aplikasi Casama mana pun tempat kamu sudah masuk, buka Pengaturan, lalu Masuk di Perangkat Lain, dan salin tautannya. Tautan berlaku satu kali selama beberapa menit."
+  },
+  "optSignInLinkOr": {
+    "message": "Tautan atau kode masuk"
+  },
+  "optSignIn": {
+    "message": "Masuk"
+  },
+  "optEmailMeCode": {
+    "message": "Kirim kode lewat email"
+  },
+  "optWellEmailOneTime": {
+    "message": "Kami akan mengirim kode sekali pakai lewat email ke akunmu di $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "Email"
+  },
+  "optSendCode": {
+    "message": "Kirim kode"
+  },
+  "optEnterCode": {
+    "message": "Masukkan kode"
+  },
+  "optWeSentCode": {
+    "message": "Kami mengirim kode ke $EMAIL$.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Kode"
+  },
+  "optUseAnotherEmail": {
+    "message": "Gunakan email lain"
+  },
+  "optUseCasamaApp": {
+    "message": "Pakai aplikasi Casama"
+  },
+  "optSignInFromCasama": {
+    "message": "Masuk dari aplikasi Casama"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Sudah masuk ke Casama di perangkat ini? Ambil tautan masuk sekali pakai langsung dari aplikasi."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Cara lain untuk masuk"
+  },
+  "optAddAccount": {
+    "message": "Tambah akun"
+  },
+  "optSignInCasama": {
+    "message": "Masuk ke Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Kamu tidak perlu mengetik kata sandi di ekstensi ini."
+  },
+  "optBack": {
+    "message": "Kembali"
+  },
+  "optAddAccountOrServer": {
+    "message": "Tambah akun atau server…"
+  },
+  "optLoadingBots": {
+    "message": "Memuat bot…"
+  },
+  "optYoureSignedIn": {
+    "message": "Kamu sudah masuk"
+  },
+  "optAccount": {
+    "message": "Akun"
+  },
+  "optWorkspace": {
+    "message": "Ruang kerja"
+  },
+  "optWorkspace2": {
+    "message": "Ruang kerja: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Kamu belum tergabung di ruang kerja mana pun. Buat satu di aplikasi Casama."
+  },
+  "optBots": {
+    "message": "Bot"
+  },
+  "optNoBotsInThis": {
+    "message": "Belum ada bot di ruang kerja ini. Buat satu di aplikasi Casama."
+  },
+  "optOneMoreThing": {
+    "message": "Satu hal lagi"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "Di semua situs (disarankan)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama bisa membaca tab yang sedang kamu buka saat kamu bertanya, dan panel mengikutimu dari tab ke tab. Tetap tidak ada yang dibaca sampai kamu bertanya."
+  },
+  "setOnSitesYouPick": {
+    "message": "Di situs yang kamu pilih"
+  },
+  "setLikeAboveButOnly": {
+    "message": "Seperti di atas, tetapi hanya di situs yang kamu daftarkan. Di tempat lain, klik tombol Casama terlebih dahulu."
+  },
+  "setWhenYouClick": {
+    "message": "Saat kamu mengklik"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama hanya bisa membaca tab setelah kamu mengklik tombolnya atau memakai menu maupun pintasannya di sana."
+  },
+  "setSites": {
+    "message": "Situs"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Di mana Casama boleh membaca halaman?"
+  },
+  "setSiteAccess": {
+    "message": "Akses situs"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Halaman hanya dibaca saat kamu bertanya ke bot tentangnya atau menyimpannya. Kamu bisa mengubahnya kapan saja."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ saat ini membatasi akses situs Casama lebih ketat daripada pilihanmu yang tersimpan. Pilih opsi di bawah lalu klik Simpan untuk mengubahnya.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Situs, satu per baris (untuk “Di situs yang kamu pilih”)"
+  },
+  "setContinue": {
+    "message": "Lanjutkan"
+  },
+  "setSave": {
+    "message": "Simpan"
+  },
+  "setListAtLeastOne": {
+    "message": "Daftarkan minimal satu situs."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ tidak memberikan izinnya. Pilih opsi lain, atau coba lagi.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "Alamat dan judul halaman"
+  },
+  "setTextYouveSelected": {
+    "message": "Teks yang kamu pilih"
+  },
+  "setPagesText": {
+    "message": "Teks halaman"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Dikirim bersama pesan, kecuali kamu mematikannya"
+  },
+  "setSystem": {
+    "message": "Sistem"
+  },
+  "setLight": {
+    "message": "Terang"
+  },
+  "setDark": {
+    "message": "Gelap"
+  },
+  "setTheme": {
+    "message": "Tema"
+  },
+  "setAppearance": {
+    "message": "Tampilan"
+  },
+  "setNeverList": {
+    "message": "Daftar blokir"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Jangan pernah baca situs ini"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Selalu nonaktif: halaman Casama sendiri, dan halaman dengan kolom kata sandi atau kartu. Nonaktif secara default: perbankan dan pembayaran, situs kesehatan, pengelola kata sandi, dan situs identitas pemerintah. Tambahkan milikmu di bawah, satu per baris."
+  },
+  "setYoureSignedOut": {
+    "message": "Kamu sudah keluar."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Gagal menyimpan preferensi itu ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Belum ada perangkat yang menerima notifikasi."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Tidak bisa memuat perangkat."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Notifikasi dan privasi"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Tampilkan notifikasi saat bot membutuhkanmu atau selesai"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Bagikan fitur mana yang saya pakai (tidak pernah konten atau alamat halaman)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Bagikan laporan crash (tidak pernah konten atau alamat halaman)"
+  },
+  "setSignedInDevices": {
+    "message": "Perangkat yang sudah masuk"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Keluar dari Casama di setiap perangkat, termasuk browser ini?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Sudah keluar di semua perangkat."
+  },
+  "setSignOutEverywhere": {
+    "message": "Keluar di semua perangkat"
+  },
+  "setSettings": {
+    "message": "Pengaturan"
+  },
+  "setMore": {
+    "message": "Lainnya"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Pintasan keyboard"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Dapatkan Casama di perangkat lain"
+  },
+  "setWhatsNew": {
+    "message": "Yang baru"
+  },
+  "setHelp": {
+    "message": "Bantuan"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ akan meminta izin memakai mikrofonmu.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ tidak mengizinkannya. Periksa pengaturan mikrofon untuk Casama di pengaturan situs $BROWSER2$.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Izinkan mikrofon"
+  },
+  "setDoneCloseThisTab": {
+    "message": "Selesai. Tutup tab ini dan gunakan tombol Mik di panel."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Mikrofon diizinkan"
+  },
+  "setDictation": {
+    "message": "Dikte"
+  },
+  "setShareTabInFront": {
+    "message": "Bagikan tab aktif saat bot yang kamu izinkan memintanya"
+  },
+  "setForWhatAmI": {
+    "message": "Untuk “apa yang sedang saya lihat?” dari ponselmu atau aplikasi chat: alamat, judul, pilihanmu, dan teks halaman (dengan akses situs). Hanya dibaca saat diminta; tidak pernah disimpan."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Izinkan bot yang kamu pilih mencari riwayat dan bookmark-mu"
+  },
+  "setForArticleIRead": {
+    "message": "Untuk “artikel yang saya baca minggu lalu”. Yang dikirim hanya halaman yang cocok dengan pencarian; tidak pernah disimpan."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Mulai rutinitasmu dari browser ini"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Saat kamu membuka situs yang disebut dalam rutinitas, unduhan selesai, atau kamu menambah bookmark. Hanya peristiwa itu yang dikirim, dan hanya jika ada rutinitasmu yang dipicu olehnya. Situs perbankan, kesehatan, pengelola kata sandi, dan identitas pemerintah tidak pernah memulai rutinitas."
+  },
+  "setActivityRecap": {
+    "message": "Rekap aktivitas"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Menit per situs, per jam (hanya nama situs, tidak pernah halaman atau judul), untuk rekap akhir hari. Disimpan 30 hari."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Browser ini sebagai perangkat"
+  },
+  "setSaving": {
+    "message": "Menyimpan…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ tidak memberikan izin, jadi fitur ini tetap nonaktif.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Hanya model privat"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Apa yang dibagikan browser ini, dan konten halaman yang kamu kirim dari panel, hanya dikirim ke bot yang semua modelnya berjalan secara privat. Jika tidak, model bawaan browser menjawab di komputer ini jika memungkinkan, atau tidak ada yang dikirim."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Pilih bot mana yang boleh bertanya di Casama, di Pengaturan, Koneksi perangkat. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Buka Koneksi perangkat"
+  },
+  "setListeningForBotsRequests": {
+    "message": "Menunggu permintaan dari bot."
+  },
+  "setConnecting": {
+    "message": "Menghubungkan…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Impor bookmark-mu"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Bookmark dan daftar bacaanmu dikirim ke pengetahuan bot sebagai satu daftar judul dan alamat, satu kali. Tidak ada yang disinkronkan setelah itu. Halaman yang diblokir pelindung situs tidak disertakan."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Tidak bisa memuat botmu. Buka ulang Pengaturan untuk mencoba lagi."
+  },
+  "setBot": {
+    "message": "Bot"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ tidak memberikan izin.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Mengimpor…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Kamu membatasi konten browser ini hanya untuk model privat, sedangkan bot ini memakai model terhosting."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "Tidak ada bookmark untuk diimpor."
+  },
+  "setBookmarksFrom": {
+    "message": "Bookmark dari $BROWSER$",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Impor bookmark"
+  },
+  "setIncludeReadingList": {
+    "message": "Sertakan daftar bacaan"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ tidak memberi akses ke Google Meet, jadi fitur ini tetap nonaktif.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Catatan rapat dari teks langsung"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Di panggilan Google Meet, mulai dari panel Casama: spanduk akan memberi tahu semua orang di tampilanmu bahwa catatan sedang dibuat, dan teks langsung dikirim ke bot sebagai transkrip saat kamu berhenti. Nyalakan teks di Meet terlebih dahulu."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Hanya halaman web yang bisa dipantau."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Klik harga untuk dipantau"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Klik bagian halaman untuk dipantau"
+  },
+  "toolsThatPartHasNo": {
+    "message": "Bagian itu tidak punya teks untuk dipantau. Coba bagian yang lebih besar."
+  },
+  "toolsPriceGoesDown": {
+    "message": "harga turun"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Hanya halaman web yang bisa dibaca nanti."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Hanya file di web publik yang bisa dikirim dengan cara ini."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ belum punya komputer sendiri.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "File tidak bisa diunduh ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Tautan itu mengarah ke tempat yang tidak diizinkan Casama untuk mengirim."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Tautan itu membuka halaman web, bukan file (mungkin kamu perlu masuk dulu)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "File yang dikirim ke komputer dibatasi hingga 100 MB."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "Komputer tidak menerima file tersebut ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "Tidak ada teks di halaman ini untuk dibaca."
+  },
+  "panelWelcomeCasama": {
+    "message": "Selamat datang di Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Selesaikan penyiapan di Pengaturan dulu: di sana dijelaskan apa yang dikirim dan kamu bisa masuk."
+  },
+  "panelOpenSettings": {
+    "message": "Buka Pengaturan"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ nonaktif",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "Sementara dinonaktifkan. Casama akan memberi tahu saat kembali aktif."
+  },
+  "panelUpdateNeeded": {
+    "message": "Perlu pembaruan"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Perbarui ke $MINVERSION$ atau lebih baru untuk terus memakai $PRODUCT$.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Sedang dalam pemeliharaan"
+  },
+  "panelSignInOnceIn": {
+    "message": "Masuk satu kali di Pengaturan, lewat aplikasi web, tautan masuk, atau kode email."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Belum ada ruang kerja"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Buat ruang kerja di aplikasi Casama, lalu kembali ke sini."
+  },
+  "panelSwitchAccount": {
+    "message": "Ganti akun"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Buka di jendela terpisah"
+  },
+  "panelChat": {
+    "message": "Chat"
+  },
+  "panelInbox": {
+    "message": "Kotak masuk"
+  },
+  "panelLibrary": {
+    "message": "Pustaka"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Lanjutkan di ponselmu"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Setujui langkah bot, chat, dan terima panggilan suara dari mana saja."
+  },
+  "panelGetApp": {
+    "message": "Dapatkan aplikasinya"
+  },
+  "panelNotNow": {
+    "message": "Nanti"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Latar belakang Casama tidak merespons. Coba lagi."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Browser ini sudah dipasangkan."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Ruang kerjamu tidak mengizinkan bot memakai browser anggota."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Izinkan bot memakai browser ini"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Botmu lalu bisa membuka halaman di browser ini saat kamu memintanya. Langkah berisiko akan meminta izinmu dulu."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Ditambahkan. Botmu akan merangkumnya di ringkasan berikutnya."
+  },
+  "panelPickBotFirst": {
+    "message": "Pilih bot dulu."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Sedang dipantau. $NAME$ akan memberi tahu saat berubah.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Mengirim file…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ ada di komputer $NAME2$, di folder Unduhan.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Memuat…"
+  },
+  "inboxAll": {
+    "message": "Semua"
+  },
+  "inboxNeedsYou": {
+    "message": "Perlu kamu"
+  },
+  "inboxBriefs": {
+    "message": "Ringkasan"
+  },
+  "inboxUpdates": {
+    "message": "Pembaruan"
+  },
+  "inboxApprovals": {
+    "message": "Persetujuan"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Perlu kamu di layar"
+  },
+  "inboxAskedFor": {
+    "message": "Meminta"
+  },
+  "inboxSkillProposals": {
+    "message": "Usulan keahlian"
+  },
+  "inboxSuggestions": {
+    "message": "Saran"
+  },
+  "inboxWorkingNow": {
+    "message": "Sedang bekerja"
+  },
+  "inboxMarkAllRead": {
+    "message": "Tandai semua sudah dibaca"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Tidak ada yang perlu kamu tangani saat ini."
+  },
+  "inboxTodaysBrief": {
+    "message": "Ringkasan hari ini"
+  },
+  "inboxReadItAllIn": {
+    "message": "Baca semuanya di Casama"
+  },
+  "inboxOpenInCasama": {
+    "message": "Buka di Casama"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Disetujui"
+  },
+  "inboxDenied": {
+    "message": "Ditolak"
+  },
+  "inboxApprove": {
+    "message": "Setujui"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Pratinjau instruksi"
+  },
+  "inboxSavedSkill": {
+    "message": "Keahlian “$NAME$” disimpan.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Diabaikan."
+  },
+  "inboxDismiss": {
+    "message": "Tutup"
+  },
+  "inboxSetupKey": {
+    "message": "Kunci penyiapan"
+  },
+  "inboxValue": {
+    "message": "Nilai"
+  },
+  "inboxSendServer": {
+    "message": "Kirim ke server"
+  },
+  "inboxDecline": {
+    "message": "Tolak"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ meminta $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Ditolak"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Terkirim. Bot bisa memakainya sekarang."
+  },
+  "inboxOnIt": {
+    "message": "Siap"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Tidak akan disarankan lagi"
+  },
+  "inboxDismissed2": {
+    "message": "Diabaikan"
+  },
+  "inboxDoIt": {
+    "message": "Lakukan"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Jangan sarankan lagi"
+  },
+  "inboxOpen": {
+    "message": "Buka"
+  },
+  "inboxMarkRead": {
+    "message": "Tandai sudah dibaca"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ sedang bekerja",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Dihentikan"
+  },
+  "inboxStop": {
+    "message": "Hentikan"
+  },
+  "inboxWatch": {
+    "message": "Lihat"
+  },
+  "chatComputerPlace": {
+    "message": "Tempat komputer"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Rekam tab ini beserta suaranya hingga dua menit"
+  },
+  "chatRecordThisTab": {
+    "message": "Rekam tab ini"
+  },
+  "chatRecord": {
+    "message": "Rekam"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Tanya tentang halaman ini…"
+  },
+  "chatMessage": {
+    "message": "Pesan"
+  },
+  "chatSend": {
+    "message": "Kirim"
+  },
+  "chatConversation": {
+    "message": "Percakapan"
+  },
+  "chatAttachFile": {
+    "message": "Lampirkan file"
+  },
+  "chatAttach": {
+    "message": "Lampirkan"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Seret kotak di atas halaman"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Tangkap layar sebagian halaman"
+  },
+  "chatRegion": {
+    "message": "Area"
+  },
+  "chatPointAtPartPage": {
+    "message": "Tunjuk bagian halaman"
+  },
+  "chatPoint": {
+    "message": "Tunjuk"
+  },
+  "chatNewConversation": {
+    "message": "Percakapan baru"
+  },
+  "chatNew": {
+    "message": "Baru"
+  },
+  "chatTalkWithBot": {
+    "message": "Bicara dengan bot"
+  },
+  "chatStartLiveCall": {
+    "message": "Mulai panggilan langsung"
+  },
+  "chatCall": {
+    "message": "Telepon"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Reset batas harian diterapkan."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "Ruang kerjamu kehabisan kredit."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "Batas Casama Cloud hari ini sudah terpakai habis."
+  },
+  "chatGroupChats": {
+    "message": "Chat grup"
+  },
+  "chatGeneral": {
+    "message": "Umum"
+  },
+  "chatLoadEarlier": {
+    "message": "Muat lebih awal"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Memantau penurunan harga."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Berhenti memantau harga."
+  },
+  "chatPreviousVersion": {
+    "message": "Versi sebelumnya"
+  },
+  "chatNextVersion": {
+    "message": "Versi berikutnya"
+  },
+  "chatSaveResend": {
+    "message": "Simpan & kirim ulang"
+  },
+  "chatEdit": {
+    "message": "Edit"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Laporkan balasan ini? Alasan ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Dilaporkan. Terima kasih."
+  },
+  "chatReactions": {
+    "message": "Reaksi"
+  },
+  "chatReactWith": {
+    "message": "Beri reaksi $E$",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Beri reaksi"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Tidak bisa mengunduh file itu."
+  },
+  "chatReadAloud": {
+    "message": "Bacakan lantang"
+  },
+  "chatRegenerate": {
+    "message": "Buat ulang"
+  },
+  "chatCopied": {
+    "message": "Disalin"
+  },
+  "chatCopy": {
+    "message": "Salin"
+  },
+  "chatReport": {
+    "message": "Laporkan"
+  },
+  "chatWhatWasSent": {
+    "message": "Yang dikirim"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Hanya pesanmu"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Buka linimasa eksekusi"
+  },
+  "chatPage": {
+    "message": "Halaman: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Alamat halaman"
+  },
+  "chatSelection": {
+    "message": "Pilihan · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Transkrip"
+  },
+  "chatPageText": {
+    "message": "Teks halaman"
+  },
+  "chatScreenshot": {
+    "message": "Tangkapan layar"
+  },
+  "chatRemoveAppMention": {
+    "message": "Hapus sebutan aplikasi"
+  },
+  "chatTenFilesAtMost": {
+    "message": "Maksimal sepuluh file."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Ukuran file dibatasi hingga 50 MB."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "Gambar tidak bisa dimuat ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Tidak ada tab terbuka."
+  },
+  "chatStop": {
+    "message": "Hentikan $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Tidak ada yang terekam."
+  },
+  "chatPartPagePng": {
+    "message": "Bagian halaman.png"
+  },
+  "chatDictate": {
+    "message": "Dikte"
+  },
+  "chatDictateMessage": {
+    "message": "Diktekan pesan"
+  },
+  "chatMic": {
+    "message": "Mik"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Izinkan mikrofon di tab yang terbuka, lalu coba lagi."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Menulis apa yang kamu katakan…"
+  },
+  "chatScreenshotPng": {
+    "message": "Tangkapan layar.png"
+  },
+  "chatSending": {
+    "message": "Mengirim $LABEL$…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Tab: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Bagian halaman: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Teks halaman, dipangkas dari $SIZE$ di komputer ini",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Terhubung $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Memeriksa hasilnya…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Baca dulu: teks ini masuk ke kotak teks halaman, dan halaman bisa melihatnya."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Halaman itu sudah berubah; salin balasannya saja."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Dimasukkan ke kotak teks. Periksa, lalu kirim sendiri."
+  },
+  "chatTextBoxIsGone": {
+    "message": "Kotak teksnya sudah hilang; salin balasannya saja."
+  },
+  "chatPutItInText": {
+    "message": "Masukkan ke kotak teks"
+  },
+  "chatWorking": {
+    "message": "Bekerja: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Bekerja: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Alat gagal"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "Bot membutuhkan bantuanmu di layar."
+  },
+  "chatServer": {
+    "message": "Server"
+  },
+  "chatLocalServer": {
+    "message": "Server lokal"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ memintamu masuk lagi di aplikasi desktop Casama.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Disimpan ke Tentang kamu."
+  },
+  "chatSavedMemory": {
+    "message": "Disimpan ke memori."
+  },
+  "chatUndo": {
+    "message": "Urung"
+  },
+  "chatUndone": {
+    "message": "Diurungkan"
+  },
+  "chatUsingSkill": {
+    "message": "Memakai keahlian: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Beralih ke model cadangan."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Titik simpan tersimpan: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Menyalakan komputer bot…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Widget diperbarui"
+  },
+  "chatWidget": {
+    "message": "Widget: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "Eksekusi gagal."
+  },
+  "chatStopped": {
+    "message": "Dihentikan."
+  },
+  "chatClickPartPageYou": {
+    "message": "Klik bagian halaman yang kamu maksud"
+  },
+  "chatSkill": {
+    "message": "Keahlian · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Pakai keahlian $NAME$ milikmu: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Belum ada perintah halaman"
+  },
+  "chatAddThemInSettings": {
+    "message": "Tambahkan di Pengaturan"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Tanya semua bot di grup ini"
+  },
+  "chatBotInThisGroup": {
+    "message": "Bot di grup ini"
+  },
+  "chatApps": {
+    "message": "Aplikasi"
+  },
+  "chatTabs": {
+    "message": "Tab"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Izinkan Casama melihat daftar tab terbuka"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Diperlukan untuk memilih tab lain dengan @"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama perlu melihat judul tabmu untuk menambahkannya."
+  },
+  "chatThisPageBefore": {
+    "message": "Halaman ini sebelumnya: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Tampilkan"
+  },
+  "chatNothingOnServerFor": {
+    "message": "Belum ada apa pun di server untuk halaman ini."
+  },
+  "chatOnThisComputer": {
+    "message": "Di komputer ini:"
+  },
+  "chatThisComputer": {
+    "message": "Komputer ini"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Dijawab di komputer ini. Tidak ada yang dikirim."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Menjawab di komputer ini…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Dijawab di komputer ini: kamu membatasi konten halaman hanya untuk model privat. Tidak ada yang dikirim."
+  },
+  "chatOnCall": {
+    "message": "Dalam panggilan"
+  },
+  "chatCallEnded": {
+    "message": "Panggilan berakhir"
+  },
+  "chatCallCouldntStart": {
+    "message": "Panggilan tidak bisa dimulai"
+  },
+  "chatUnmute": {
+    "message": "Bunyikan"
+  },
+  "chatMute": {
+    "message": "Bisukan"
+  },
+  "chatHangUp": {
+    "message": "Tutup"
+  },
+  "chatClose": {
+    "message": "Tutup"
+  },
+  "chatApproveThisStep": {
+    "message": "Setujui langkah ini?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Risiko rendah"
+  },
+  "riskMedium": {
+    "message": "Risiko sedang"
+  },
+  "riskHigh": {
+    "message": "Risiko tinggi"
+  },
+  "riskOnPlace": {
+    "message": " · di $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "Bot memasukkan $FILE$ ke halaman di $HOST$",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Terjemahkan halaman"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "Halaman ini sudah dalam bahasamu."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Diterjemahkan di komputer ini."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Terjemahkan halaman ini ke bahasa saya."
+  },
+  "moreReadPageAloud": {
+    "message": "Bacakan halaman dengan lantang"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Membacakan dengan lantang. Ketuk lagi untuk berhenti."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Pantau bagian halaman ini"
+  },
+  "moreReadItForMe": {
+    "message": "Bacakan untukku nanti"
+  },
+  "moreSendTheseTabs": {
+    "message": "Kirim tab ini"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama perlu melihat tabmu untuk mengirimnya."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Tidak ada tab ini yang bisa dikirim."
+  },
+  "moreSearchCasama": {
+    "message": "Cari di Casama"
+  },
+  "moreThisPage": {
+    "message": "Halaman ini"
+  },
+  "moreRoutines": {
+    "message": "Rutinitas"
+  },
+  "moreLiveView": {
+    "message": "Tampilan langsung"
+  },
+  "moreUsageThisMonth": {
+    "message": "Penggunaan bulan ini"
+  },
+  "moreYourBrowser": {
+    "message": "Browsermu"
+  },
+  "moreThisBrowser": {
+    "message": "Browser ini"
+  },
+  "moreSearching": {
+    "message": "Mencari…"
+  },
+  "moreNothingFound": {
+    "message": "Tidak ditemukan."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ sedang berjalan.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Jalankan sekarang"
+  },
+  "morePause": {
+    "message": "Jeda"
+  },
+  "moreResume": {
+    "message": "Lanjutkan"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Belum ada rutinitas."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama tidak bisa menjangkau Google Meet. Aktifkan lagi catatan rapat di Pengaturan."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama sedang mencatat dari teks langsung"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Nyalakan teks di Meet (tombol CC): catatan diambil dari situ."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Buat catatan dari teks langsung"
+  },
+  "moreMeetingNotes": {
+    "message": "Catatan rapat"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Ini mengumpulkan apa yang tampil di teks langsung Meet, ucapan semua orang, sampai kamu berhenti. Spanduk tampil di layarmu selama berjalan. Merekam ucapan orang lain mungkin memerlukan persetujuan mereka di tempatmu: beri tahu mereka dulu."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Disalin. Tempel di chat Meet."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Salin catatan untuk chat"
+  },
+  "moreIveToldOthersOn": {
+    "message": "Saya sudah memberi tahu orang lain di panggilan"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Mencatat dari teks langsung"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Tidak ada teks langsung yang terkumpul."
+  },
+  "moreStopWriteNotes": {
+    "message": "Hentikan dan tulis catatan"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Dihentikan. Tidak ada yang dikirim."
+  },
+  "moreStopWithoutSending": {
+    "message": "Hentikan tanpa mengirim"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Tidak ada komputer yang aktif saat ini."
+  },
+  "morePopOut": {
+    "message": "Buka di jendela baru"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Ambil alih di Casama"
+  },
+  "moreStopWatching": {
+    "message": "Berhenti memantau"
+  },
+  "moreUnlimited": {
+    "message": "Tanpa batas"
+  },
+  "moreUseResetSaved": {
+    "message": "Gunakan Reset ($AVAILRESETS$ tersimpan)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Lihat paket"
+  },
+  "moreOwnKeys": {
+    "message": "Kunci sendiri"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Gunakan reset harian ($AVAILABLERESETS$ tersisa)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Periksa koneksimu.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama tetap tidak bisa membaca situs ini."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Diizinkan. Coba lagi."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Izinkan di situs ini"
+  },
+  "commonTryAgain": {
+    "message": "Coba lagi"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ mnt lalu",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ j lalu",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Sedang bekerja…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Bot memintamu mengambil alih"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Diminta masuk untuk $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Komputer"
+  },
+  "chatCardTakeControl": {
+    "message": "Ambil kendali"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Nama pengguna atau email"
+  },
+  "chatCardPassword": {
+    "message": "Kata sandi"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Kirim ke Brankas & masuk"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Dikirim langsung ke Brankasmu untuk $HOST$. Tidak pernah disimpan di browser ini.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Ingat untuk lain kali"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Info masuk dibagikan untuk $HOST$. Bot sedang masuk.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Bagikan info masuk"
+  },
+  "chatCardExpired": {
+    "message": "Kedaluwarsa."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Bot meminta $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Kirim ke Brankas"
+  },
+  "chatCardDeclined": {
+    "message": "Ditolak."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Dikirim ke Brankas. Bot bisa memakainya sekarang."
+  },
+  "chatCardSentVault": {
+    "message": "Dikirim ke Brankas."
+  },
+  "chatCardSubmit": {
+    "message": "Kirim"
+  },
+  "chatCardAnswered": {
+    "message": "Dijawab."
+  },
+  "chatCardCancelled": {
+    "message": "Dibatalkan."
+  },
+  "chatCardMcpServer": {
+    "message": "Server MCP"
+  },
+  "chatCardCheckingServer": {
+    "message": "Memeriksa server…"
+  },
+  "chatCardConnect": {
+    "message": "Hubungkan $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ berjalan di komputermu sendiri. Tambahkan di aplikasi desktop Casama di bagian Server MCP lokal.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Buka Integrasi di Casama"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Selesaikan proses masuk di tab yang terbuka…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$ terhubung.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Waktu menunggu masuk habis."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "Kunci API atau token"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Masukkan kunci API dulu."
+  },
+  "chatCardSignIn": {
+    "message": "Masuk ke $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ mengakhiri panggilan",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Koneksi terputus"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Berakhir setelah hening"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Batas panggilan tercapai"
+  },
+  "chatCardNoAnswer": {
+    "message": "Tidak ada jawaban"
+  },
+  "chatCardVoiceCall": {
+    "message": "Panggilan suara"
+  },
+  "chatCardPhoneCall": {
+    "message": "Panggilan telepon"
+  },
+  "chatCardCallBack": {
+    "message": "Hubungi balik"
+  },
+  "chatCardWritingSummary": {
+    "message": "Menulis ringkasan…"
+  },
+  "chatCardTranscript": {
+    "message": "Transkrip ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Kamu: "
+  },
+  "chatCardGalleryItem": {
+    "message": "Item galeri"
+  },
+  "chatCardViewInGallery": {
+    "message": "Lihat di Galeri"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ token",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Tempat otomatis"
+  },
+  "screenBotsScreen": {
+    "message": "Layar bot"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Pratinjau layar bot"
+  },
+  "screenLive": {
+    "message": "Langsung"
+  },
+  "screenHideScreenPreview": {
+    "message": "Sembunyikan pratinjau layar"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Kamu sedang offline. Disimpan di sini dan dikirim saat kamu kembali online."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Tangkapan layar disimpan ke Pustaka."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Disimpan ke Pustaka sebagai PDF."
+  },
+  "librarySavedLibrary": {
+    "message": "Disimpan ke Pustaka."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Catatan disimpan ke Pustaka."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Gambar disimpan ke Pustaka."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "Situs sedang ditambahkan sebagai pengetahuan."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "Halaman sedang ditambahkan sebagai pengetahuan."
+  },
+  "libraryTaskMade": {
+    "message": "Tugas dibuat."
+  },
+  "libraryProject": {
+    "message": "Proyek"
+  },
+  "libraryNoProject": {
+    "message": "Tanpa proyek"
+  },
+  "libraryWholeWorkspace": {
+    "message": "Seluruh ruang kerja"
+  },
+  "libraryFilterLibrary": {
+    "message": "Saring Pustaka…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Saring Pustaka"
+  },
+  "libraryImages": {
+    "message": "Gambar"
+  },
+  "libraryDocs": {
+    "message": "Dokumen"
+  },
+  "libraryNotes": {
+    "message": "Catatan"
+  },
+  "libraryFiles": {
+    "message": "File"
+  },
+  "librarySaveThisPage": {
+    "message": "Simpan halaman ini"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "Ke dalam proyek"
+  },
+  "librarySendItCasama": {
+    "message": "Kirim ke Casama"
+  },
+  "libraryFor": {
+    "message": "Untuk"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Tambahkan halaman ke pengetahuan"
+  },
+  "libraryAddWholeSite": {
+    "message": "Tambahkan seluruh situs"
+  },
+  "libraryMakeTask": {
+    "message": "Buat tugas"
+  },
+  "libraryOpenTasks": {
+    "message": "Tugas terbuka"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Tidak ada tugas terbuka."
+  },
+  "libraryMarkDone": {
+    "message": "Tandai “$TITLE$” selesai",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Tugas ditandai selesai."
+  },
+  "libraryTaskReopened": {
+    "message": "Tugas dibuka kembali."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$ menunggu dikirim saat kamu kembali online.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Dihapus dari Pustaka."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Tidak ada yang cocok dengan filter itu."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "Belum ada apa pun di Pustaka."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Semua bot, termasuk bot baru"
+  },
+  "browserPickAtLeastOne": {
+    "message": "Pilih minimal satu bot."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "Bot yang kamu izinkan bisa membuka halaman dan bertindak di browser ini, tempat kamu sudah masuk. Masing-masing bekerja di grup tabnya sendiri dan tidak pernah melihat tabmu yang lain. Langkah yang mengirim, membeli, menghapus, menerbitkan, membagikan, atau masuk akan bertanya kepadamu dulu. Saat bot bekerja, Chrome menampilkan bilah bertuliskan Casama sedang men-debug browser ini; tombol Batal-nya menghentikan bot."
+  },
+  "browserConnected": {
+    "message": "Terhubung"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Browser ini dipasangkan · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Bot yang boleh menggunakannya"
+  },
+  "browserTeachSkillHere": {
+    "message": "Ajari keahlian di sini"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Pasangan dilepas. Bot tidak bisa memakai browser ini sekarang."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Putus pasangan browser ini"
+  },
+  "browserNever": {
+    "message": "Jangan pernah"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Bekerja di browser ini"
+  },
+  "browserWaitingForYou": {
+    "message": "Menunggumu"
+  },
+  "browserHandBack": {
+    "message": "Kembalikan"
+  },
+  "browserStopRecording": {
+    "message": "Hentikan rekaman"
+  },
+  "browserBotTeach": {
+    "message": "Bot yang diajari"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Lakukan tugas sekali di tab yang sedang dibuka, dan Casama mengubahnya menjadi keahlian yang bisa diulang bot di sini."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Buka halaman tempat memulai terlebih dahulu."
+  },
+  "browserTeachInThisTab": {
+    "message": "Ajari di tab ini"
+  },
+  "browserWritingSkill": {
+    "message": "Menulis keahlian…"
+  },
+  "browserSavedSkill": {
+    "message": "Keahlian “$NAME$” disimpan.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Simpan keahlian"
+  },
+  "browserEditInCasama": {
+    "message": "Edit di Casama"
+  },
+  "browserDiscard": {
+    "message": "Buang"
+  },
+  "browserStartOver": {
+    "message": "Mulai ulang"
+  },
+  "helperSummarizeVideo": {
+    "message": "Ringkas video"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Ringkas video ini dalam lima poin, lengkap dengan penanda waktu."
+  },
+  "helperChapters": {
+    "message": "Bab"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Buat daftar bab video ini beserta penanda waktunya."
+  },
+  "helperSummarizeThread": {
+    "message": "Ringkas utas"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Ringkas utas email ini: siapa meminta apa, dan apa yang masih perlu dijawab."
+  },
+  "helperDraftReply": {
+    "message": "Buat draf balasan"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Buat draf balasan untuk utas email ini dengan gayaku. Balas hanya dengan teks emailnya."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Ringkas pull request"
+  },
+  "helperSummarizeIssue": {
+    "message": "Ringkas isu"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Ringkas ini: tentang apa, sejauh mana perkembangannya, dan apa yang diminta."
+  },
+  "helperReviewNotes": {
+    "message": "Catatan tinjauan"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Tulis catatan tinjauan untuk pull request ini: risiko, pertanyaan, dan saran."
+  },
+  "helperAnswerThis": {
+    "message": "Jawab ini"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Jawab pencarianku dari hasil ini, lengkap dengan tautan yang kamu pakai: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Ringkas utas ini: poin utamanya, hal yang disepakati, dan hal yang diperdebatkan."
+  },
+  "helperCompare": {
+    "message": "Bandingkan"
+  },
+  "helperCompareThisProductWith": {
+    "message": "Bandingkan produk ini dengan dua atau tiga alternatif: harga, kelebihan, dan kekurangannya."
+  },
+  "helperWatchPrice": {
+    "message": "Pantau harga"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: ringkasan dan bab"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: ringkasan utas dan draf balasan"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: ringkasan pull request dan isu, catatan tinjauan"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Hasil pencarian: jawaban di sampingnya"
+  },
+  "helperLongThreadsOnX": {
+    "message": "Utas panjang di X, LinkedIn, dan Reddit"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Halaman belanja: bandingkan, pantau harga"
+  },
+  "pagebarAsk": {
+    "message": "Tanya"
+  },
+  "pagebarExplainThis": {
+    "message": "Jelaskan ini."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Ringkas ini."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Terjemahkan ini ke bahasa Indonesia (atau ke bahasa Inggris jika sudah berbahasa Indonesia)."
+  },
+  "pagebarHighlight": {
+    "message": "Sorot"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Tidak bisa menyimpan sorotan."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Disorot. Botmu bisa menemukannya."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Tulis dengan Casama"
+  },
+  "pagebarDraftIt": {
+    "message": "Buat draf"
+  },
+  "pagebarDraftNewOne": {
+    "message": "Buat draf baru"
+  },
+  "pagebarShorten": {
+    "message": "Persingkat"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Balas dengan gayaku"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Sembunyikan"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "Ini sudah dijawab."
+  },
+  "askYouCanChangeSites": {
+    "message": "Kamu bisa mengubah situs nanti di opsi Casama, di bagian Browsermu."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "Jika tidak ada yang menjawab dalam 5 menit, permintaan bot otomatis ditolak."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Masuk ke Casama untuk menonton."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: tampilan langsung",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Video langsung"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · memakai tangkapan layar",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Tangkapan layar ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Tangkapan layar"
+  },
+  "cardStale": {
+    "message": " · Usang ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Dipantau"
+  },
+  "cardWatchPrice": {
+    "message": "Pantau harga"
+  },
+  "cardRefresh": {
+    "message": "Segarkan"
+  },
+  "cardStays": {
+    "message": "Penginapan"
+  },
+  "cardProducts": {
+    "message": "Produk"
+  },
+  "cardOpenMap": {
+    "message": "Buka peta ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · zoom $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Subjek"
+  },
+  "cardDraftPost": {
+    "message": "Draf postingan"
+  },
+  "cardMessageDraft": {
+    "message": "Draf pesan"
+  },
+  "cardTo": {
+    "message": "Kepada: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Bersama: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Tambahkan ke kalender"
+  },
+  "cardSkip": {
+    "message": "Lewati"
+  },
+  "cardReply": {
+    "message": "Balas ke $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Balas"
+  },
+  "cardChoose": {
+    "message": "Pilih $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Pilih"
+  },
+  "cardNoneThese": {
+    "message": "Bukan salah satu ini"
+  },
+  "cardNone": {
+    "message": "Tidak ada"
+  },
+  "cardCancelIt": {
+    "message": "Batalkan"
+  },
+  "cardHL": {
+    "message": " T:$VALUE$° R:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Terasa $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Kelembapan $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Angin $VALUE$ km/jam",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "Prakiraan $FILTER$",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Hari: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "mulai $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Langsung"
+  },
+  "cardHM": {
+    "message": "$VALUE$j $VALUE2$mnt",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Pesan penerbangan ↗"
+  },
+  "cardPros": {
+    "message": "Kelebihan"
+  },
+  "cardCons": {
+    "message": "Kekurangan"
+  },
+  "cardVerdict": {
+    "message": "Kesimpulan: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Benar! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Jawaban: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Total"
+  },
+  "cardConfirm": {
+    "message": "Konfirmasi"
+  },
+  "cardTrackPackage": {
+    "message": "Lacak paket"
+  },
+  "cardTrack": {
+    "message": "Lacak"
+  },
+  "cardViewOrder": {
+    "message": "Lihat pesanan ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Buka di Casama ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Kamu sudah keluar. Masuk lagi di Pengaturan."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "Server menolaknya ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Info saja: saya sedang mencatat panggilan ini dari teks langsung dengan Casama. Beri tahu saya jika kamu lebih suka saya tidak melakukannya."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Halaman Casama sendiri tidak bisa dibaca atau dikirim ke bot."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Situs perbankan dan pembayaran nonaktif secara default."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Situs kesehatan nonaktif secara default."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Pengelola kata sandi nonaktif secara default."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Situs identitas pemerintah nonaktif secara default."
+  },
+  "guardYouPutThisSite": {
+    "message": "Kamu memasukkan situs ini ke daftar blokirmu."
+  },
+  "recordAlreadyRecording": {
+    "message": "Sudah merekam."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ tidak bisa merekam tab.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Izin mikrofon ditolak."
+  },
+  "contextPageAddressTitle": {
+    "message": "Alamat dan judul halaman"
+  },
+  "contextSelectedText": {
+    "message": "Teks terpilih"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Terlalu banyak tangkapan yang menunggu dikirim. Hubungkan ke internet dulu."
+  },
+  "browserCasamaFor": {
+    "message": "Casama untuk $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Masukkan alamat server."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Itu bukan alamat web."
+  },
+  "serversAddressMustStartWith": {
+    "message": "Alamat harus diawali dengan https://."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Gunakan https:// untuk server di internet."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Jangan sertakan nama pengguna di alamat."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Tempel seluruh tautan masuk, atau kode yang diawali dengan ksc_."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Tautan itu bukan tautan masuk Casama. Tampilkan yang baru di aplikasi."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama memerlukan izinmu untuk membaca tab ini."
+  },
+  "pageThisPageHasPassword": {
+    "message": "Halaman ini memiliki kolom kata sandi atau kartu, jadi tidak dikirim."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ tidak mengizinkan ekstensi membaca halaman ini.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "PDF tidak bisa dimuat ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "PDF ini terlalu besar untuk dibaca di sini."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Kamu membatasi konten halaman hanya untuk model privat (Pengaturan, Browser ini sebagai perangkat), dan bot ini memakai model terhosting. Matikan chip halaman, atau tanya bot yang memakai model privat."
+  },
+  "sessionCantReach": {
+    "message": "Tidak dapat menjangkau $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ bukan server Casama.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ tidak bisa membuat kode masuk. Gunakan kode email saja.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Masukkan server tujuan kode ini."
+  },
+  "sessionThisSignInIs": {
+    "message": "Proses masuk ini untuk $SERVER$, yang tidak bisa masuk dengan cara ini.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Kode itu tidak berlaku lagi. Tampilkan yang baru di aplikasi."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Masukkan alamat emailmu."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Masukkan kode dari email."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Proses masuk tidak kembali ke sini. Jika jendela berakhir di halaman lain, $SERVER$ belum mengizinkan proses masuk dari browser ini: gunakan kode email saja.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Proses masuk tidak selesai. Coba lagi."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Belum ada apa pun di layarnya saat ini."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "Komputer tidak merespons ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Menghubungkan kembali…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Periksa ini dulu."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Kartu ini dibuka di aplikasi Casama."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Tautan undangan disalin."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Beralih ke tema $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Tampilan dibuka di Casama."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Memulai video langsung…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "Tidak ada desktop di komputer ini"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Video langsung tidak tersedia"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Video langsung terputus"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Koneksi video langsung gagal"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Video langsung berakhir"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Waktu video langsung habis"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Grup tab ($G$ tab)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Gunakan Casama di perangkat lainmu"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Chat, bot, persetujuan, dan Pustaka tetap sinkron di semua perangkatmu."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone & iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Chat, panggilan suara, dan persetujuan di mana saja."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Aplikasi desktop asli dengan pintasan keyboard dan widget."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Perintah suara, persetujuan, dan komplikasi tampilan jam."
+  },
+  "otherDevicesWebApp": {
+    "message": "Aplikasi web"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Buka ruang kerjamu di browser mana saja di app.casama.ai."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Chat, bot, persetujuan, dan Pustaka tetap sinkron di mana pun kamu masuk."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android & Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Ponsel, tablet, dan jam tangan Wear OS di Google Play."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad & Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Aplikasi ponsel & jam tangan lewat casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows & Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Aplikasi desktop asli dengan dukungan komputer lokal."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Ruang kerja lengkap di browser mana saja di app.casama.ai."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Semua unduhan"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Model bawaan komputer ini tidak tersedia."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Dijeda pada batas langkah eksekusi ini"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Batas gratis hari ini tercapai"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Kredit habis untuk saat ini"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Jam komputer bulan ini sudah habis"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Batas paketmu tercapai"
+  },
+  "billingResetsAtInYour": {
+    "message": "Direset pukul $LOCAL$ di zona waktumu. Progresmu tersimpan.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Tambahkan kredit atau ganti paket untuk langsung melanjutkan."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "Direset tengah malam UTC, atau upgrade untuk batas harian lebih tinggi."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "Ruang kerja kehabisan kredit, jadi dikte nonaktif. Tambahkan kredit atau ganti paket di Tagihan."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Kode itu salah atau sudah kedaluwarsa. Minta yang baru."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "Tidak ada akun Casama dengan email itu di server ini. Buat dulu di aplikasi."
+  },
+  "authTooManyTriesWait": {
+    "message": "Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi."
+  },
+  "authYouWereSignedOut": {
+    "message": "Kamu telah dikeluarkan dari akun. Masuk lagi."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Fitur masuk sedang tidak tersedia. Coba lagi sebentar lagi."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Tulis ulang agar lebih jelas dan singkat. Pertahankan maknanya."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Gagal menjawab permintaan persetujuan"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Bot membutuhkan persetujuanmu"
+  },
+  "alertsBotAsksFor": {
+    "message": "Bot meminta $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Hanya halaman web yang bisa dipakai."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Chrome Web Store tidak bisa dipakai oleh bot."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Halaman Casama sendiri tidak bisa dipakai oleh bot."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Situs ini diblokir untuk bot."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Aktifkan di opsi Casama agar bot bisa meminta izin.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Bot ingin bekerja di situs ini."
+  },
+  "setHiddenOnceToday": {
+    "message": "Disembunyikan sekali hari ini karena situs berubah."
+  },
+  "setHiddenTimesToday": {
+    "message": "Disembunyikan $COUNT$ kali hari ini karena situs berubah.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · terakhir terlihat $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "1 bookmark diimpor."
+  },
+  "setBroughtInBookmarks": {
+    "message": "$COUNT$ bookmark diimpor.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Harga di $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Harga di sebuah halaman"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Sebuah halaman"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Esc untuk batal)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Tabel"
+  },
+  "pickerHeading": {
+    "message": "Judul"
+  },
+  "pickerButton": {
+    "message": "Tombol"
+  },
+  "pickerPicture": {
+    "message": "Gambar"
+  },
+  "pickerPart": {
+    "message": "Bagian"
+  },
+  "pageDragOverPart": {
+    "message": "Seret di atas bagian yang ingin ditanyakan. Esc untuk batal."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Tanya $NAME$ tentang halaman ini, atau apa saja.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Tanya bot tentang halaman ini, atau apa saja."
+  },
+  "chatPageTitle": {
+    "message": "Halaman: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "Layar $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "1 tab ditambahkan ke pesanmu berikutnya."
+  },
+  "moreTabsAdded": {
+    "message": "$COUNT$ tab ditambahkan ke pesanmu berikutnya.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "berikutnya $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "aktif"
+  },
+  "moreRoutinePaused": {
+    "message": "dijeda"
+  },
+  "moreOneCaptionLine": {
+    "message": "1 baris teks sejauh ini."
+  },
+  "moreCaptionLines": {
+    "message": "$COUNT$ baris teks sejauh ini.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Teks langsung nonaktif di Meet."
+  },
+  "moreTranscriptOf": {
+    "message": "Transkrip: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Panggilan Meet"
+  },
+  "moreCreditsLeft": {
+    "message": "Sisa kredit $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Batas harian"
+  },
+  "moreResets": {
+    "message": "direset $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "Sisa $LEFT$ j dari $LIMIT$ j",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 eksekusi bulan ini"
+  },
+  "moreRunsThisMonth": {
+    "message": "$COUNT$ eksekusi bulan ini",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "1 kunci penyedia sendiri terhubung"
+  },
+  "chatCardOnPlace": {
+    "message": " di $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Bekerja: $TOOL$ (1 langkah)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Bekerja: $TOOL$ ($COUNT$ langkah)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "Memakai 1 langkah ($FAILED$ gagal)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "Memakai $COUNT$ langkah ($FAILED$ gagal)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "Memakai 1 langkah"
+  },
+  "chatCardUsedSteps": {
+    "message": "Memakai $COUNT$ langkah",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "tenggat $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "kedaluwarsa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Merekam · 1 langkah. Lakukan tugas di tab; kata sandi tidak pernah direkam."
+  },
+  "browserRecordingSteps": {
+    "message": "Merekam · $COUNT$ langkah. Lakukan tugas di tab; kata sandi tidak pernah direkam.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Seharian"
+  },
+  "cardAudio": {
+    "message": "Audio"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ karakter",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$ rb karakter",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 reaksi"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ reaksi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", termasuk milikmu"
+  },
+  "askWindowTitle": {
+    "message": "Casama membutuhkanmu"
+  },
+  "liveWindowTitle": {
+    "message": "Tampilan langsung"
+  }
+}

@@ -23,6 +23,9 @@ Everything `addons.opera.com` asks for, ready to paste (`docs/SAFARI-AND-OPERA-E
 
 ### Description
 
+Translated listings: `../text/<language>/opera_summary.txt` and `opera_description.txt`.
+`en-US` is the source.
+
 ```text
 Casama connects your browser to your Casama AI bots.
 

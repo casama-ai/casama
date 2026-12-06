@@ -1,0 +1,23 @@
+Casama conecta tu navegador con tus bots de IA de Casama.
+
+PREGUNTA SOBRE CUALQUIER PÁGINA
+Abre el panel lateral de Casama y pregúntale a cualquiera de tus bots sobre la pestaña que estás viendo. La dirección de la página y el texto seleccionado se incluyen solo cuando envías un mensaje; activa el texto completo de la página, el texto de un PDF, los subtítulos de YouTube o una captura de pantalla cuando los necesites. Cada mensaje muestra exactamente qué contexto se envió.
+
+GUARDA LO IMPORTANTE
+Guarda cualquier página en tu Biblioteca de Casama como Markdown, PDF o captura de pantalla, agrégala al conocimiento de un bot o crea una tarea a partir de ella. Lo que guardes sin conexión se sincroniza automáticamente cuando vuelvas a conectarte.
+
+PERMITE QUE LOS BOTS TRABAJEN EN TU NAVEGADOR
+Las acciones opcionales del navegador permiten que un bot al que le des permiso abra páginas y realice pasos en su propio grupo de pestañas contraído, con permisos claros por sitio y controles para detenerlo al instante.
+
+MANTENTE AL DÍA
+Revisa aprobaciones, responde preguntas de los bots y gestiona ejecuciones activas directamente desde la pestaña Buzón y el indicador de la barra de herramientas.
+
+PRIVADO POR DISEÑO
+Casama lee una página solo cuando se lo pides explícitamente, nunca en segundo plano. Nunca lee las páginas propias de Casama ni páginas con campos de contraseña o pago, y puedes agregar tus propios sitios a una lista de exclusión.
+
+USA CASAMA EN TODAS PARTES
+Tus chats, bots, aprobaciones y tu Biblioteca se mantienen sincronizados en la web (app.casama.ai), Android y Wear OS, Mac, Windows, Linux, además de Opera, Chrome, Edge, Firefox y Safari. Consigue todas las apps en https://casama.ai/download.
+
+Requiere una cuenta de Casama (puedes empezar gratis en https://casama.ai).
+
+Las apps de escritorio de Casama para Mac (descargadas desde casama.ai), Windows y Linux también pueden ejecutar Casama en tu propia computadora. Eso es gratis para uso personal; el uso comercial requiere una licencia.

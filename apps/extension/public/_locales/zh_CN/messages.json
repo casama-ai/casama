@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama：AI 智能体与浏览器助手"
+  },
+  "extDescription": {
+    "message": "浏览器里的 AI 智能体：就任意页面提问、保存重要内容，不离开标签页就能回复你的机器人。"
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "打开 Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "就所选内容提问"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "将截图发送给机器人"
+  },
+  "cmdSavePageLibrary": {
+    "message": "将页面保存到资料库"
+  },
+  "menuAskCasamaAbout": {
+    "message": "就“%s”问问 Casama"
+  },
+  "menuExplain": {
+    "message": "解释"
+  },
+  "menuSummarize": {
+    "message": "总结"
+  },
+  "menuTranslate": {
+    "message": "翻译"
+  },
+  "menuRewrite": {
+    "message": "改写"
+  },
+  "menuRememberThis": {
+    "message": "记住这个"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "作为笔记存入资料库"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "就这个链接问问 Casama"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "将此链接保存到资料库"
+  },
+  "menuSendThisLinksFile": {
+    "message": "将此链接的文件发送到机器人的电脑"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "就这张图片问问 Casama"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "将此图片保存到资料库"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "就这个页面问问 Casama"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "将此页面保存到资料库"
+  },
+  "menuAddThisPageBots": {
+    "message": "将此页面添加到机器人的知识库"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "根据此页面创建任务"
+  },
+  "menuReadItForMe": {
+    "message": "帮我读（放进我的下一份简报）"
+  },
+  "menuWatchPartThisPage": {
+    "message": "关注此页面某部分的变化"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "这个链接里有什么？"
+  },
+  "menuWhatsInThisImage": {
+    "message": "这张图片里有什么？"
+  },
+  "handoverThisPageCantSign": {
+    "message": "此页面无法为 $PRODUCT$ 登录。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "此页面无法登录到该服务器。"
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ 暂时已关闭。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "请先将 $PRODUCT$ 更新到 $MINVERSION$ 或更高版本。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "问问 Casama：%s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "请先登录 Casama。"
+  },
+  "kitHighlightsAreOff": {
+    "message": "高亮已关闭。"
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "请先配对此浏览器（“让机器人使用此浏览器”）。"
+  },
+  "teachSignInAccountThis": {
+    "message": "请登录与此浏览器配对的账号。"
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "已有录制正在进行。"
+  },
+  "askAllowThisOnce": {
+    "message": "仅允许这一次"
+  },
+  "askAlwaysAllow": {
+    "message": "始终允许"
+  },
+  "askAllow": {
+    "message": "允许"
+  },
+  "askDeny": {
+    "message": "拒绝"
+  },
+  "actYouTookOver": {
+    "message": "你已接管"
+  },
+  "actYouHandedBack": {
+    "message": "你已交还"
+  },
+  "actYouStoppedIt": {
+    "message": "你已停止"
+  },
+  "actStopped": {
+    "message": "已停止（$BY$）",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "已通过 Chrome 的“取消”按钮停止"
+  },
+  "actStoppedGroupClosed": {
+    "message": "已停止：标签页组已关闭"
+  },
+  "actStoppedUnpaired": {
+    "message": "已停止：此浏览器已解除配对"
+  },
+  "actStoppedSignedOut": {
+    "message": "已停止：已退出登录"
+  },
+  "actYouTookTabBack": {
+    "message": "你收回了一个标签页"
+  },
+  "actLetWorkOn": {
+    "message": "让 $BOTNAME$ 在 $HOST$ 上工作？",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ 这类网站是你重新开启的，所以 Casama 每次都会先问你。",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ 想在它的标签页组中打开 $HOST$，并以你的登录身份使用它。",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "已在 $HOST$ 上允许",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "已交给你：$REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ 需要你处理",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$。请在“$BOTNAME$”标签页组中自己完成这一步。",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "让 $BOTNAME$ $WHAT$？",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "它会把在 $FROM$ 上读到的文字输入到 $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "已完成"
+  },
+  "actOpenedInNewTab": {
+    "message": "已在新标签页中打开 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "已打开 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "已查看 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "已读取 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "已从页面复制表格"
+  },
+  "actClicked": {
+    "message": "已点击“$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "已填写“$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "已输入"
+  },
+  "actPressed": {
+    "message": "已按下 $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "已截图"
+  },
+  "actDismissedDialog": {
+    "message": "已关闭一个对话框"
+  },
+  "actAcceptedDialog": {
+    "message": "已确认一个对话框"
+  },
+  "actPutInUploadField": {
+    "message": "已将 $NAME$ 放入上传框",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "已下载 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casama 的后台没有响应。"
+  },
+  "setBankingPayments": {
+    "message": "银行与支付"
+  },
+  "setHealthPortals": {
+    "message": "医疗健康网站"
+  },
+  "setPasswordManagers": {
+    "message": "密码管理器"
+  },
+  "setGovernmentIdSites": {
+    "message": "政府证件网站"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "你的浏览器：机器人可以在哪里工作"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "你的管理员已在此浏览器中关闭机器人功能。"
+  },
+  "setBotsCanUseThis": {
+    "message": "配对此浏览器后，机器人就能使用它：打开 Casama 面板，点“更多”，再点“让机器人使用此浏览器”。"
+  },
+  "setSaved": {
+    "message": "已保存。"
+  },
+  "setAdd": {
+    "message": "添加"
+  },
+  "setRemove": {
+    "message": "移除"
+  },
+  "setNoneYet": {
+    "message": "还没有。"
+  },
+  "setOtherSitesAskFirst": {
+    "message": "其他网站会在机器人第一次想使用时询问你：仅这一次、始终或从不。Casama 自己的页面始终关闭。"
+  },
+  "setBotsMayUseWithout": {
+    "message": "机器人无需询问即可使用"
+  },
+  "setBotsMayNeverUse": {
+    "message": "机器人一律不可使用"
+  },
+  "setOffByDefault": {
+    "message": "默认关闭"
+  },
+  "setLetBotsAskUse": {
+    "message": "允许机器人请求使用“$LABEL$”",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "在页面上"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "这些功能需要上方的网站访问权限（所有网站或你选择的网站）。如果选择“点击时”，它们会保持关闭。"
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "仅在 Casama 有访问权限的网站上。在你点击之前，它们不会读取任何内容。"
+  },
+  "setBarBesideTextYou": {
+    "message": "选中文字旁的工具栏"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "提问、解释、总结、翻译、高亮，以及你的页面命令。"
+  },
+  "setWriteButtonInText": {
+    "message": "文本框里的写作按钮"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "用你的语气起草、改写、缩短或回复；文字会帮你填好，由你来发送。"
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "重新显示我的高亮"
+  },
+  "setSiteHelpers": {
+    "message": "网站助手"
+  },
+  "setLongPages": {
+    "message": "长页面"
+  },
+  "setSendLessLongPages": {
+    "message": "长页面只发送部分内容"
+  },
+  "setCutsLongPageDown": {
+    "message": "在这台电脑上先把长页面精简为与你的问题相关的部分，再发送出去。节省额度。"
+  },
+  "setNameEGTldr": {
+    "message": "名称，例如 tldr"
+  },
+  "setCommandName": {
+    "message": "命令名称"
+  },
+  "setWhatAskEG": {
+    "message": "要问什么，例如：用三条要点为我的团队总结这个页面。"
+  },
+  "setCommandPrompt": {
+    "message": "命令提示词"
+  },
+  "setPageCommands": {
+    "message": "页面命令"
+  },
+  "setTypeInPanelUse": {
+    "message": "在面板中输入 / 即可使用。它们保存在你的账号里，所以每个浏览器都能用。"
+  },
+  "optVersion": {
+    "message": "版本 $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "隐私"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ 请检查地址和网络连接。如果是自托管服务器，$BROWSER$ 可能需要你允许它访问。 ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "允许访问"
+  },
+  "optWelcome": {
+    "message": "欢迎使用 $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "它会把此浏览器连接到你的 Casama 机器人。登录之前，先看看它如何处理你的数据。"
+  },
+  "optItReadsPageOnly": {
+    "message": "只有当你向机器人询问某个页面或把页面发送给 Casama 时，它才会读取该页面，绝不会在后台读取。"
+  },
+  "optWhatYouChooseSend": {
+    "message": "你选择发送的内容（消息、所选文字、页面文字、截图或通话中的语音）会发送到你登录的 Casama 服务器。在 Casama Cloud 上，为了撰写回复和执行任务，Casama 会把这些数据发送给第三方 AI 和搜索服务商：OpenRouter（转发至 DeepSeek、Google、OpenAI、TypeSafe 和 Perplexity）、Google Gemini Live（语音通话），以及 Parallel、Serper 或 DeepSeek（网页搜索）。每家服务商都有义务提供与我们隐私政策所述相同或同等的数据保护，并且绝不会用你的内容训练 AI 模型。如果使用你自己的 API 密钥，数据会直接发送给该服务商。"
+  },
+  "optEachMessageShowsContext": {
+    "message": "每条消息都会显示随附的上下文，发送前你可以去掉任何部分。"
+  },
+  "optYourSignInStays": {
+    "message": "你的登录信息只保存在此浏览器中，绝不会同步到你的其他电脑，网页也无法读取。"
+  },
+  "optUsageCountsAreOnly": {
+    "message": "使用统计只记录你用了哪些功能，绝不包括页面地址或内容，你可以在账号中关闭它。"
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama 对信息的使用遵守 Chrome 网上应用店用户数据政策，包括“有限使用”要求。 "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "阅读隐私政策"
+  },
+  "optAgreeContinue": {
+    "message": "同意并继续"
+  },
+  "optNewCasama": {
+    "message": "第一次使用 Casama？ "
+  },
+  "optCreateAccount": {
+    "message": "创建账号"
+  },
+  "optThenComeBackThrough": {
+    "message": "，然后在网页应用中通过“连接 Chrome”回到这里。"
+  },
+  "optThenSignInHere": {
+    "message": "，然后用“在其他设备上登录”中的链接在这里登录。"
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ 暂时已关闭。Casama 各应用仍可照常使用。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "此版本（$VERSION$）对 $SERVER$ 来说太旧了。请更新到 $MINVERSION$ 或更高版本。 ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "更新"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ 会在几小时内自动更新扩展程序。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama 正在维护中"
+  },
+  "optNotAvailable": {
+    "message": "不可用"
+  },
+  "optSignOut": {
+    "message": "退出登录"
+  },
+  "optServer": {
+    "message": "服务器： "
+  },
+  "optChange": {
+    "message": "更改"
+  },
+  "optServerAddress": {
+    "message": "服务器地址"
+  },
+  "optForSelfHostedServer": {
+    "message": "用于自托管服务器或 Casama Link 地址。使用 Casama Cloud 则留空。"
+  },
+  "optUseThisServer": {
+    "message": "使用此服务器"
+  },
+  "optCancel": {
+    "message": "取消"
+  },
+  "optContinueWith": {
+    "message": "使用 $NAME$ 继续",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "使用网页应用"
+  },
+  "optInCasamaWebApp": {
+    "message": "在 Casama 网页应用中打开“设置”，再打开“在其他设备上登录”，然后点“连接 Chrome”。此页面会自动登录。"
+  },
+  "optOpenWebApp": {
+    "message": "打开网页应用"
+  },
+  "optPasteSignInLink": {
+    "message": "粘贴登录链接"
+  },
+  "optInAnyCasamaApp": {
+    "message": "在任意已登录的 Casama 应用中打开“设置”，再打开“在其他设备上登录”，然后复制链接。每个链接只能用一次，几分钟内有效。"
+  },
+  "optSignInLinkOr": {
+    "message": "登录链接或验证码"
+  },
+  "optSignIn": {
+    "message": "登录"
+  },
+  "optEmailMeCode": {
+    "message": "通过邮件发送验证码"
+  },
+  "optWellEmailOneTime": {
+    "message": "我们会向你在 $SERVER$ 上的账号发送一封含一次性验证码的邮件。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "电子邮件"
+  },
+  "optSendCode": {
+    "message": "发送验证码"
+  },
+  "optEnterCode": {
+    "message": "输入验证码"
+  },
+  "optWeSentCode": {
+    "message": "我们已将验证码发送至 $EMAIL$。",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "验证码"
+  },
+  "optUseAnotherEmail": {
+    "message": "使用其他邮箱"
+  },
+  "optUseCasamaApp": {
+    "message": "使用 Casama 应用"
+  },
+  "optSignInFromCasama": {
+    "message": "从 Casama 应用登录"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "已在此设备上登录 Casama？直接从应用获取一次性登录链接。"
+  },
+  "optOtherWaysSignIn": {
+    "message": "其他登录方式"
+  },
+  "optAddAccount": {
+    "message": "添加账号"
+  },
+  "optSignInCasama": {
+    "message": "登录 Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "你无需在扩展程序中输入密码。"
+  },
+  "optBack": {
+    "message": "返回"
+  },
+  "optAddAccountOrServer": {
+    "message": "添加账号或服务器…"
+  },
+  "optLoadingBots": {
+    "message": "正在加载机器人…"
+  },
+  "optYoureSignedIn": {
+    "message": "你已登录"
+  },
+  "optAccount": {
+    "message": "账号"
+  },
+  "optWorkspace": {
+    "message": "工作区"
+  },
+  "optWorkspace2": {
+    "message": "工作区：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "你还没有加入工作区。请在 Casama 应用中创建一个。"
+  },
+  "optBots": {
+    "message": "机器人"
+  },
+  "optNoBotsInThis": {
+    "message": "此工作区还没有机器人。请在 Casama 应用中创建一个。"
+  },
+  "optOneMoreThing": {
+    "message": "还有一件事"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "所有网站（推荐）"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "你提问时，Casama 可以读取你当前所在的标签页，面板也会随你切换标签页。在你提问之前，它仍不会读取任何内容。"
+  },
+  "setOnSitesYouPick": {
+    "message": "你选择的网站"
+  },
+  "setLikeAboveButOnly": {
+    "message": "同上，但只限你列出的网站。在其他网站上，需先点击 Casama 按钮。"
+  },
+  "setWhenYouClick": {
+    "message": "点击时"
+  },
+  "setCasamaCanReadTab": {
+    "message": "只有在你点击 Casama 按钮，或在该标签页中使用它的菜单或快捷键后，Casama 才能读取该标签页。"
+  },
+  "setSites": {
+    "message": "网站"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casama 可以在哪里读取页面？"
+  },
+  "setSiteAccess": {
+    "message": "网站访问权限"
+  },
+  "setPagesAreReadOnly": {
+    "message": "只有在你向机器人询问页面或保存页面时，页面才会被读取。你可以随时更改。"
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ 目前对 Casama 网站访问权限的限制比你保存的选择更严格。请在下方选择一个选项，然后点击“保存”进行更改。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "网站，每行一个（用于“你选择的网站”）"
+  },
+  "setContinue": {
+    "message": "继续"
+  },
+  "setSave": {
+    "message": "保存"
+  },
+  "setListAtLeastOne": {
+    "message": "请至少列出一个网站。"
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ 没有授予权限。请选择其他选项，或重试。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "页面的地址和标题"
+  },
+  "setTextYouveSelected": {
+    "message": "你选中的文字"
+  },
+  "setPagesText": {
+    "message": "页面的文字"
+  },
+  "setSentWithMessageUnless": {
+    "message": "随消息一起发送，除非你关闭"
+  },
+  "setSystem": {
+    "message": "跟随系统"
+  },
+  "setLight": {
+    "message": "浅色"
+  },
+  "setDark": {
+    "message": "深色"
+  },
+  "setTheme": {
+    "message": "主题"
+  },
+  "setAppearance": {
+    "message": "外观"
+  },
+  "setNeverList": {
+    "message": "禁止列表"
+  },
+  "setNeverReadTheseSites": {
+    "message": "永不读取这些网站"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "始终关闭：Casama 自己的页面，以及含有密码或银行卡输入框的页面。默认关闭：银行与支付、医疗健康网站、密码管理器和政府证件网站。可在下方添加你自己的网站，每行一个。"
+  },
+  "setYoureSignedOut": {
+    "message": "你已退出登录。"
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "无法保存该偏好设置（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "还没有可接收通知的设备。"
+  },
+  "setCouldntLoadDevices": {
+    "message": "无法加载设备。"
+  },
+  "setNotificationsPrivacy": {
+    "message": "通知与隐私"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "机器人需要你处理或完成工作时显示通知"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "分享我使用了哪些功能（绝不包括页面内容或地址）"
+  },
+  "setShareCrashReportsNever": {
+    "message": "分享崩溃报告（绝不包括页面内容或地址）"
+  },
+  "setSignedInDevices": {
+    "message": "已登录的设备"
+  },
+  "setSignOutCasamaOn": {
+    "message": "要在所有设备（包括此浏览器）上退出 Casama 吗？"
+  },
+  "setSignedOutEverywhere": {
+    "message": "已在所有设备上退出登录。"
+  },
+  "setSignOutEverywhere": {
+    "message": "在所有设备上退出登录"
+  },
+  "setSettings": {
+    "message": "设置"
+  },
+  "setMore": {
+    "message": "更多"
+  },
+  "setKeyboardShortcuts": {
+    "message": "键盘快捷键"
+  },
+  "setGetCasamaOnOther": {
+    "message": "在其他设备上获取 Casama"
+  },
+  "setWhatsNew": {
+    "message": "新功能"
+  },
+  "setHelp": {
+    "message": "帮助"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ 会请求使用你的麦克风。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ 未允许。请在 $BROWSER2$ 的网站设置中检查 Casama 的麦克风设置。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "允许使用麦克风"
+  },
+  "setDoneCloseThisTab": {
+    "message": "完成。关闭此标签页，然后使用面板中的麦克风按钮。"
+  },
+  "setMicrophoneAllowed": {
+    "message": "已允许麦克风"
+  },
+  "setDictation": {
+    "message": "听写"
+  },
+  "setShareTabInFront": {
+    "message": "你允许的机器人请求时，分享当前标签页"
+  },
+  "setForWhatAmI": {
+    "message": "用于从手机或聊天应用问“我在看什么？”：地址、标题、你选中的内容和页面文字（需网站访问权限）。仅在被询问时读取，绝不保存。"
+  },
+  "setLetBotsYouAllow": {
+    "message": "允许你授权的机器人搜索你的历史记录和书签"
+  },
+  "setForArticleIRead": {
+    "message": "用于“我上周读的那篇文章”。只发送与搜索匹配的页面，绝不保存。"
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "从此浏览器启动你的例行任务"
+  },
+  "setWhenYouOpenSite": {
+    "message": "当你打开例行任务指定的网站、下载完成或添加书签时。只会发送这些事件，而且只在你的某个例行任务由它们触发时才发送。银行、医疗健康、密码管理器和政府证件网站绝不会触发例行任务。"
+  },
+  "setActivityRecap": {
+    "message": "活动回顾"
+  },
+  "setMinutesPerSitePer": {
+    "message": "每个网站每小时的使用分钟数（只记录网站名称，绝不记录页面或标题），用于一天结束时的回顾。保留 30 天。"
+  },
+  "setThisBrowserAsDevice": {
+    "message": "将此浏览器作为设备"
+  },
+  "setSaving": {
+    "message": "正在保存…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ 没有授予权限，所以它仍保持关闭。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "仅限私有模型"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "此浏览器分享的内容，以及你从面板发送的页面内容，只会发给所有模型都以私有方式运行的机器人。否则，浏览器内置模型会尽可能在这台电脑上回答，或者不发送任何内容。"
+  },
+  "setPickWhichBotsMay": {
+    "message": "在 Casama 的“设置 › 设备连接”中选择哪些机器人可以请求。 "
+  },
+  "setOpenDeviceConnections": {
+    "message": "打开“设备连接”"
+  },
+  "setListeningForBotsRequests": {
+    "message": "正在等待机器人的请求。"
+  },
+  "setConnecting": {
+    "message": "正在连接…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "导入你的书签"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "你的书签和阅读清单会作为一份标题和地址列表，一次性导入机器人的知识库。之后不会再同步。被防护规则排除的页面不会导入。"
+  },
+  "setCouldntLoadYourBots": {
+    "message": "无法加载你的机器人。请重新打开“设置”再试一次。"
+  },
+  "setBot": {
+    "message": "机器人"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ 没有授予权限。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "正在导入…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "你设置了只把此浏览器的内容交给私有模型，而这个机器人使用的是托管模型。"
+  },
+  "setThereAreNoBookmarks": {
+    "message": "没有可导入的书签。"
+  },
+  "setBookmarksFrom": {
+    "message": "来自 $BROWSER$ 的书签",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "导入书签"
+  },
+  "setIncludeReadingList": {
+    "message": "包括阅读清单"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ 没有授予 Google Meet 的访问权限，所以它仍保持关闭。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "根据字幕生成会议记录"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "在 Google Meet 通话中，从 Casama 面板开启：横幅会告知你画面中的所有人正在记录会议，你停止后，字幕会作为文字记录发给机器人。请先在 Meet 中打开字幕。"
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "只能关注网页。"
+  },
+  "toolsClickPriceWatch": {
+    "message": "点击要关注的价格"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "点击页面上要关注的部分"
+  },
+  "toolsThatPartHasNo": {
+    "message": "那部分没有可关注的文字。试试选大一点的范围。"
+  },
+  "toolsPriceGoesDown": {
+    "message": "价格下降"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "只有网页可以稍后阅读。"
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "只有公开网络上的文件才能这样发送。"
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ 还没有自己的电脑。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "无法下载该文件（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Casama 不会从该链接指向的位置发送文件。"
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "该链接打开的是网页，不是文件（可能需要你登录）。"
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "发送到电脑的文件上限为 100 MB。"
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "电脑没有接收该文件（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "此页面上没有可读取的文字。"
+  },
+  "panelWelcomeCasama": {
+    "message": "欢迎来到 Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "请先在“设置”中完成设置：那里会说明发送哪些内容，并让你登录。"
+  },
+  "panelOpenSettings": {
+    "message": "打开设置"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ 已关闭",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "它暂时已关闭。恢复后 Casama 会告诉你。"
+  },
+  "panelUpdateNeeded": {
+    "message": "需要更新"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "请更新到 $MINVERSION$ 或更高版本，才能继续使用 $PRODUCT$。",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "维护中"
+  },
+  "panelSignInOnceIn": {
+    "message": "在“设置”中登录一次即可，可以用网页应用、登录链接或邮件验证码。"
+  },
+  "panelNoWorkspaceYet": {
+    "message": "还没有工作区"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "请在 Casama 应用中创建工作区，然后再回来。"
+  },
+  "panelSwitchAccount": {
+    "message": "切换账号"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "在单独的窗口中打开"
+  },
+  "panelChat": {
+    "message": "聊天"
+  },
+  "panelInbox": {
+    "message": "收件箱"
+  },
+  "panelLibrary": {
+    "message": "资料库"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "在手机上继续"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "随时随地批准机器人的步骤、聊天和接听语音通话。"
+  },
+  "panelGetApp": {
+    "message": "获取应用"
+  },
+  "panelNotNow": {
+    "message": "暂不"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casama 的后台没有响应。请重试。"
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "此浏览器已配对。"
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "你的工作区不允许机器人使用成员的浏览器。"
+  },
+  "panelLetBotsUseThis": {
+    "message": "让机器人使用此浏览器"
+  },
+  "panelYourBotsCanThen": {
+    "message": "之后，你的机器人就能按你的要求在此浏览器中打开页面。有风险的步骤会先问你。"
+  },
+  "panelAddedYourBotWill": {
+    "message": "已添加。你的机器人会在下一份简报里帮你概括。"
+  },
+  "panelPickBotFirst": {
+    "message": "请先选择一个机器人。"
+  },
+  "panelWatchingItWillTell": {
+    "message": "正在关注。有变化时 $NAME$ 会告诉你。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "正在发送文件…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ 已在 $NAME2$ 的电脑上，位于“下载”文件夹中。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "正在加载…"
+  },
+  "inboxAll": {
+    "message": "全部"
+  },
+  "inboxNeedsYou": {
+    "message": "待你处理"
+  },
+  "inboxBriefs": {
+    "message": "简报"
+  },
+  "inboxUpdates": {
+    "message": "动态"
+  },
+  "inboxApprovals": {
+    "message": "批准"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "待你在屏幕上处理"
+  },
+  "inboxAskedFor": {
+    "message": "请求事项"
+  },
+  "inboxSkillProposals": {
+    "message": "技能建议"
+  },
+  "inboxSuggestions": {
+    "message": "建议"
+  },
+  "inboxWorkingNow": {
+    "message": "正在工作"
+  },
+  "inboxMarkAllRead": {
+    "message": "全部标为已读"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "目前没有需要你处理的事项。"
+  },
+  "inboxTodaysBrief": {
+    "message": "今日简报"
+  },
+  "inboxReadItAllIn": {
+    "message": "在 Casama 中阅读全文"
+  },
+  "inboxOpenInCasama": {
+    "message": "在 Casama 中打开"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "已批准"
+  },
+  "inboxDenied": {
+    "message": "已拒绝"
+  },
+  "inboxApprove": {
+    "message": "批准"
+  },
+  "inboxPreviewInstructions": {
+    "message": "预览指令"
+  },
+  "inboxSavedSkill": {
+    "message": "已保存技能“$NAME$”。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "已忽略。"
+  },
+  "inboxDismiss": {
+    "message": "忽略"
+  },
+  "inboxSetupKey": {
+    "message": "设置密钥"
+  },
+  "inboxValue": {
+    "message": "数值"
+  },
+  "inboxSendServer": {
+    "message": "发送到服务器"
+  },
+  "inboxDecline": {
+    "message": "拒绝"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ 请求 $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "未采纳"
+  },
+  "inboxSentBotCanUse": {
+    "message": "已发送。机器人现在可以使用了。"
+  },
+  "inboxOnIt": {
+    "message": "这就去办"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "不会再建议"
+  },
+  "inboxDismissed2": {
+    "message": "已忽略"
+  },
+  "inboxDoIt": {
+    "message": "执行"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "不再建议"
+  },
+  "inboxOpen": {
+    "message": "打开"
+  },
+  "inboxMarkRead": {
+    "message": "标为已读"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ 正在工作",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "已停止"
+  },
+  "inboxStop": {
+    "message": "停止"
+  },
+  "inboxWatch": {
+    "message": "查看"
+  },
+  "chatComputerPlace": {
+    "message": "电脑位置"
+  },
+  "chatRecordThisTabWith": {
+    "message": "录制此标签页（含声音），最长两分钟"
+  },
+  "chatRecordThisTab": {
+    "message": "录制此标签页"
+  },
+  "chatRecord": {
+    "message": "录制"
+  },
+  "chatAskAboutThisPage": {
+    "message": "就这个页面提问…"
+  },
+  "chatMessage": {
+    "message": "信息"
+  },
+  "chatSend": {
+    "message": "发送"
+  },
+  "chatConversation": {
+    "message": "对话"
+  },
+  "chatAttachFile": {
+    "message": "附加文件"
+  },
+  "chatAttach": {
+    "message": "添加附件"
+  },
+  "chatDragBoxOverPage": {
+    "message": "在页面上拖出一个框"
+  },
+  "chatScreenshotPartPage": {
+    "message": "截取页面的一部分"
+  },
+  "chatRegion": {
+    "message": "区域"
+  },
+  "chatPointAtPartPage": {
+    "message": "指向页面的某个部分"
+  },
+  "chatPoint": {
+    "message": "指向"
+  },
+  "chatNewConversation": {
+    "message": "新建对话"
+  },
+  "chatNew": {
+    "message": "新增"
+  },
+  "chatTalkWithBot": {
+    "message": "与机器人交谈"
+  },
+  "chatStartLiveCall": {
+    "message": "开始实时通话"
+  },
+  "chatCall": {
+    "message": "拨打电话"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "已重置每日限额。"
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "你的工作区额度已用完。"
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "今日的 Casama Cloud 限额已用完。"
+  },
+  "chatGroupChats": {
+    "message": "群聊"
+  },
+  "chatGeneral": {
+    "message": "综合"
+  },
+  "chatLoadEarlier": {
+    "message": "加载更早的消息"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "正在关注降价。"
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "已停止关注价格。"
+  },
+  "chatPreviousVersion": {
+    "message": "上一版本"
+  },
+  "chatNextVersion": {
+    "message": "下一版本"
+  },
+  "chatSaveResend": {
+    "message": "保存并重新发送"
+  },
+  "chatEdit": {
+    "message": "编辑"
+  },
+  "chatReportThisReplyReason": {
+    "message": "要举报这条回复吗？原因（$REASONS$）：",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "已举报。谢谢你。"
+  },
+  "chatReactions": {
+    "message": "表情回应"
+  },
+  "chatReactWith": {
+    "message": "用 $E$ 回应",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "回应"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "无法下载该文件。"
+  },
+  "chatReadAloud": {
+    "message": "朗读"
+  },
+  "chatRegenerate": {
+    "message": "重新生成"
+  },
+  "chatCopied": {
+    "message": "已拷贝"
+  },
+  "chatCopy": {
+    "message": "拷贝"
+  },
+  "chatReport": {
+    "message": "举报"
+  },
+  "chatWhatWasSent": {
+    "message": "发送了哪些内容"
+  },
+  "chatOnlyYourMessage": {
+    "message": "仅你的消息"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "打开这次执行的时间线"
+  },
+  "chatPage": {
+    "message": "页面：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "页面地址"
+  },
+  "chatSelection": {
+    "message": "所选内容 · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "文字记录"
+  },
+  "chatPageText": {
+    "message": "页面文字"
+  },
+  "chatScreenshot": {
+    "message": "截图"
+  },
+  "chatRemoveAppMention": {
+    "message": "移除应用提及"
+  },
+  "chatTenFilesAtMost": {
+    "message": "最多 10 个文件。"
+  },
+  "chatFilesAreLimited50": {
+    "message": "文件大小上限为 50 MB。"
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "无法加载该图片（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "没有打开的标签页。"
+  },
+  "chatStop": {
+    "message": "停止 $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "没有录到任何内容。"
+  },
+  "chatPartPagePng": {
+    "message": "页面局部.png"
+  },
+  "chatDictate": {
+    "message": "听写"
+  },
+  "chatDictateMessage": {
+    "message": "听写消息"
+  },
+  "chatMic": {
+    "message": "麦克风"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "请在打开的标签页中允许使用麦克风，然后重试。"
+  },
+  "chatWritingDownWhatYou": {
+    "message": "正在记下你说的话…"
+  },
+  "chatScreenshotPng": {
+    "message": "截图.png"
+  },
+  "chatSending": {
+    "message": "正在发送 $LABEL$…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "标签页：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "页面局部：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "页面文字，已在这台电脑上从 $SIZE$ 精简",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "已连接 $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "正在检查结果…"
+  },
+  "chatReadItFirstIt": {
+    "message": "请先看一下：它会填入页面的文本框，页面能看到它。"
+  },
+  "chatThatPageHasChanged": {
+    "message": "该页面已变化，请改为复制回复。"
+  },
+  "chatPutIntoTextBox": {
+    "message": "已填入文本框。请检查后自己发送。"
+  },
+  "chatTextBoxIsGone": {
+    "message": "文本框已不在了，请改为复制回复。"
+  },
+  "chatPutItInText": {
+    "message": "填入文本框"
+  },
+  "chatWorking": {
+    "message": "工作中：$TOOL$（$PLACE$）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "工作中：$TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "工具执行失败"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "机器人需要你在屏幕上帮忙。"
+  },
+  "chatServer": {
+    "message": "服务器"
+  },
+  "chatLocalServer": {
+    "message": "本地服务器"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ 需要你在 Casama 桌面应用中重新登录。",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "已保存到“关于你”。"
+  },
+  "chatSavedMemory": {
+    "message": "已保存到记忆。"
+  },
+  "chatUndo": {
+    "message": "撤销"
+  },
+  "chatUndone": {
+    "message": "已撤销"
+  },
+  "chatUsingSkill": {
+    "message": "正在使用技能：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "已切换到备用模型。"
+  },
+  "chatSavedCheckpoint": {
+    "message": "已保存检查点：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "正在启动机器人的电脑…"
+  },
+  "chatWidgetUpdated": {
+    "message": "小组件已更新"
+  },
+  "chatWidget": {
+    "message": "小组件：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "这次执行失败了。"
+  },
+  "chatStopped": {
+    "message": "已停止。"
+  },
+  "chatClickPartPageYou": {
+    "message": "点击你指的页面部分"
+  },
+  "chatSkill": {
+    "message": "技能 · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "使用你的 $NAME$ 技能： ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "还没有页面命令"
+  },
+  "chatAddThemInSettings": {
+    "message": "在“设置”中添加"
+  },
+  "chatAskAllBotsIn": {
+    "message": "询问此群组中的所有机器人"
+  },
+  "chatBotInThisGroup": {
+    "message": "此群组中的机器人"
+  },
+  "chatApps": {
+    "message": "应用"
+  },
+  "chatTabs": {
+    "message": "标签页"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "允许 Casama 列出打开的标签页"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "用 @ 选择其他标签页时需要"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama 需要看到标签页的标题才能添加。"
+  },
+  "chatThisPageBefore": {
+    "message": "之前在此页面：$BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "显示"
+  },
+  "chatNothingOnServerFor": {
+    "message": "服务器上没有关于此页面的内容。"
+  },
+  "chatOnThisComputer": {
+    "message": "在这台电脑上："
+  },
+  "chatThisComputer": {
+    "message": "这台电脑"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "已在这台电脑上回答。没有发送任何内容。"
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "正在这台电脑上回答…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "已在这台电脑上回答：你设置了只把页面内容交给私有模型。没有发送任何内容。"
+  },
+  "chatOnCall": {
+    "message": "语音通话中"
+  },
+  "chatCallEnded": {
+    "message": "通话已结束"
+  },
+  "chatCallCouldntStart": {
+    "message": "无法开始通话"
+  },
+  "chatUnmute": {
+    "message": "取消静音"
+  },
+  "chatMute": {
+    "message": "静音"
+  },
+  "chatHangUp": {
+    "message": "挂断"
+  },
+  "chatClose": {
+    "message": "关闭"
+  },
+  "chatApproveThisStep": {
+    "message": "批准这一步吗？"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "低风险"
+  },
+  "riskMedium": {
+    "message": "中等风险"
+  },
+  "riskHigh": {
+    "message": "高风险"
+  },
+  "riskOnPlace": {
+    "message": " · 在 $PLACE$ 上",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "它会把 $FILE$ 放入 $HOST$ 上的页面",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "翻译页面"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "页面已经是你的语言了。"
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "已在这台电脑上翻译。"
+  },
+  "moreTranslateThisPageInto": {
+    "message": "将此页面翻译成我的语言。"
+  },
+  "moreReadPageAloud": {
+    "message": "朗读页面"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "正在朗读。再点一次即可停止。"
+  },
+  "moreWatchPartThisPage": {
+    "message": "关注此页面的某部分"
+  },
+  "moreReadItForMe": {
+    "message": "稍后帮我读"
+  },
+  "moreSendTheseTabs": {
+    "message": "发送这些标签页"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama 需要看到你的标签页才能发送。"
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "这些标签页都无法发送。"
+  },
+  "moreSearchCasama": {
+    "message": "搜索 Casama"
+  },
+  "moreThisPage": {
+    "message": "此页面"
+  },
+  "moreRoutines": {
+    "message": "例行任务"
+  },
+  "moreLiveView": {
+    "message": "实时视图"
+  },
+  "moreUsageThisMonth": {
+    "message": "本月用量"
+  },
+  "moreYourBrowser": {
+    "message": "你的浏览器"
+  },
+  "moreThisBrowser": {
+    "message": "此浏览器"
+  },
+  "moreSearching": {
+    "message": "正在搜索…"
+  },
+  "moreNothingFound": {
+    "message": "没有找到结果。"
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ 正在运行。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "立即运行"
+  },
+  "morePause": {
+    "message": "暂停"
+  },
+  "moreResume": {
+    "message": "恢复"
+  },
+  "moreNoRoutinesYet": {
+    "message": "还没有例行任务。"
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama 无法连接 Google Meet。请在“设置”中重新打开会议记录。"
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama 正在根据字幕记录会议"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "请在 Meet 中打开字幕（CC 按钮）：会议记录来自字幕。"
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "根据字幕记录会议"
+  },
+  "moreMeetingNotes": {
+    "message": "会议记录"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "这会收集 Meet 字幕显示的内容，也就是每个人说的话，直到你停止。运行期间，你的屏幕上会显示一条横幅。在你所在的地方，记录他人的话可能需要征得对方同意：请先告诉他们。"
+  },
+  "moreCopiedPasteItIn": {
+    "message": "已复制。请粘贴到 Meet 聊天中。"
+  },
+  "moreCopyNoteForChat": {
+    "message": "复制一段说明发到聊天"
+  },
+  "moreIveToldOthersOn": {
+    "message": "我已告知通话中的其他人"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "正在根据字幕记录会议"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "没有收集到字幕。"
+  },
+  "moreStopWriteNotes": {
+    "message": "停止并生成会议记录"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "已停止。没有发送任何内容。"
+  },
+  "moreStopWithoutSending": {
+    "message": "停止且不发送"
+  },
+  "moreNoComputerIsOn": {
+    "message": "目前没有开着的电脑。"
+  },
+  "morePopOut": {
+    "message": "弹出窗口"
+  },
+  "moreTakeOverInCasama": {
+    "message": "在 Casama 中接管"
+  },
+  "moreStopWatching": {
+    "message": "停止关注"
+  },
+  "moreUnlimited": {
+    "message": "不限"
+  },
+  "moreUseResetSaved": {
+    "message": "使用重置（已存 $AVAILRESETS$ 次）",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "查看方案"
+  },
+  "moreOwnKeys": {
+    "message": "自有密钥"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "使用每日重置（剩余 $AVAILABLERESETS$ 次）",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ 请检查网络连接。",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama 仍无法读取此网站。"
+  },
+  "commonAllowedTryAgain": {
+    "message": "已允许。请重试。"
+  },
+  "commonAllowOnThisSite": {
+    "message": "在此网站上允许"
+  },
+  "commonTryAgain": {
+    "message": "重试"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ 分钟前",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ 小时前",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "处理中…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "有机器人需要你接管"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "请求登录 $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "电脑"
+  },
+  "chatCardTakeControl": {
+    "message": "接管控制"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "用户名或电子邮件"
+  },
+  "chatCardPassword": {
+    "message": "密码"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "发送到保险库并登录"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "已直接发送到你的保险库，用于 $HOST$。绝不会保存在此浏览器中。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "记住以备下次使用"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "已共享 $HOST$ 的登录信息。机器人正在登录。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "共享登录信息"
+  },
+  "chatCardExpired": {
+    "message": "已过期。"
+  },
+  "chatCardBotAsksFor": {
+    "message": "机器人请求 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "发送到保险库"
+  },
+  "chatCardDeclined": {
+    "message": "已拒绝。"
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "已发送到保险库。机器人现在可以使用了。"
+  },
+  "chatCardSentVault": {
+    "message": "已发送到保险库。"
+  },
+  "chatCardSubmit": {
+    "message": "提交"
+  },
+  "chatCardAnswered": {
+    "message": "已回复。"
+  },
+  "chatCardCancelled": {
+    "message": "已取消。"
+  },
+  "chatCardMcpServer": {
+    "message": "MCP 服务器"
+  },
+  "chatCardCheckingServer": {
+    "message": "正在检查服务器…"
+  },
+  "chatCardConnect": {
+    "message": "连接 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ 在你自己的电脑上运行。请在 Casama 桌面应用的“本地 MCP 服务器”中添加它。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "在 Casama 中打开“集成”"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "请在打开的标签页中完成登录…"
+  },
+  "chatCardConnected": {
+    "message": "已连接 $NAME$。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "等待登录超时。"
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API 密钥或 Token"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "请先输入 API 密钥。"
+  },
+  "chatCardSignIn": {
+    "message": "登录 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ 结束了通话",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "连接已中断"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "长时间无声，已结束"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "已达到通话上限"
+  },
+  "chatCardNoAnswer": {
+    "message": "无回复"
+  },
+  "chatCardVoiceCall": {
+    "message": "语音通话"
+  },
+  "chatCardPhoneCall": {
+    "message": "电话通话"
+  },
+  "chatCardCallBack": {
+    "message": "回拨"
+  },
+  "chatCardWritingSummary": {
+    "message": "正在撰写摘要…"
+  },
+  "chatCardTranscript": {
+    "message": "文字记录（$TRANSCRIPT$）",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "你： "
+  },
+  "chatCardGalleryItem": {
+    "message": "精选库项目"
+  },
+  "chatCardViewInGallery": {
+    "message": "在精选库中查看"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ 个 Token",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "自动选择位置"
+  },
+  "screenBotsScreen": {
+    "message": "机器人的屏幕"
+  },
+  "screenBotsScreenPreview": {
+    "message": "机器人屏幕预览"
+  },
+  "screenLive": {
+    "message": "实时"
+  },
+  "screenHideScreenPreview": {
+    "message": "隐藏屏幕预览"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "你已离线。内容会先保存在这里，恢复联网后再发送。"
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "截图已保存到资料库。"
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "已以 PDF 格式保存到资料库。"
+  },
+  "librarySavedLibrary": {
+    "message": "已保存到资料库。"
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "笔记已保存到资料库。"
+  },
+  "libraryImageSavedLibrary": {
+    "message": "图片已保存到资料库。"
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "正在将该网站添加到知识库。"
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "正在将该页面添加到知识库。"
+  },
+  "libraryTaskMade": {
+    "message": "任务已创建。"
+  },
+  "libraryProject": {
+    "message": "项目"
+  },
+  "libraryNoProject": {
+    "message": "无项目"
+  },
+  "libraryWholeWorkspace": {
+    "message": "整个工作区"
+  },
+  "libraryFilterLibrary": {
+    "message": "筛选资料库…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "筛选资料库"
+  },
+  "libraryImages": {
+    "message": "图片"
+  },
+  "libraryDocs": {
+    "message": "文档"
+  },
+  "libraryNotes": {
+    "message": "笔记"
+  },
+  "libraryFiles": {
+    "message": "文件"
+  },
+  "librarySaveThisPage": {
+    "message": "保存此页面"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "存入项目"
+  },
+  "librarySendItCasama": {
+    "message": "发送给 Casama"
+  },
+  "libraryFor": {
+    "message": "适用对象"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "将页面添加到知识库"
+  },
+  "libraryAddWholeSite": {
+    "message": "添加整个网站"
+  },
+  "libraryMakeTask": {
+    "message": "创建任务"
+  },
+  "libraryOpenTasks": {
+    "message": "待办任务"
+  },
+  "libraryNoOpenTasks": {
+    "message": "没有待办任务。"
+  },
+  "libraryMarkDone": {
+    "message": "将“$TITLE$”标为完成",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "任务已标为完成。"
+  },
+  "libraryTaskReopened": {
+    "message": "任务已重新打开。"
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "有 $Q$ 项内容将在你恢复联网后发送。",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "已从资料库移除。"
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "没有符合该筛选条件的内容。"
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "资料库里还没有内容。"
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " 所有机器人，包括新的机器人"
+  },
+  "browserPickAtLeastOne": {
+    "message": "请至少选择一个机器人。"
+  },
+  "browserBotsYouAllowCan": {
+    "message": "你允许的机器人可以在此浏览器中打开页面并执行操作，而你在这里已经登录。每个机器人都在自己的标签页组中工作，绝不会看到你的其他标签页。发送、购买、删除、发布、分享或登录的步骤都会先问你。机器人工作时，Chrome 会显示一条提示栏，说明 Casama 正在调试此浏览器；点其中的“取消”即可让机器人停止。"
+  },
+  "browserConnected": {
+    "message": "已连接"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "此浏览器已配对 · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "可使用它的机器人"
+  },
+  "browserTeachSkillHere": {
+    "message": "在这里教技能"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "已取消配对。机器人现在无法使用此浏览器。"
+  },
+  "browserUnpairThisBrowser": {
+    "message": "取消配对此浏览器"
+  },
+  "browserNever": {
+    "message": "从不"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "正在此浏览器中工作"
+  },
+  "browserWaitingForYou": {
+    "message": "等待你确认"
+  },
+  "browserHandBack": {
+    "message": "交还"
+  },
+  "browserStopRecording": {
+    "message": "停止录制"
+  },
+  "browserBotTeach": {
+    "message": "要教的机器人"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "在当前标签页中做一次任务，Casama 就会把它变成机器人能在这里重复的技能。"
+  },
+  "browserOpenPageStartOn": {
+    "message": "请先打开要开始的页面。"
+  },
+  "browserTeachInThisTab": {
+    "message": "在此标签页中教学"
+  },
+  "browserWritingSkill": {
+    "message": "正在编写技能…"
+  },
+  "browserSavedSkill": {
+    "message": "已保存技能“$NAME$”。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "保存技能"
+  },
+  "browserEditInCasama": {
+    "message": "在 Casama 中编辑"
+  },
+  "browserDiscard": {
+    "message": "放弃"
+  },
+  "browserStartOver": {
+    "message": "重新开始"
+  },
+  "helperSummarizeVideo": {
+    "message": "总结视频"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "用五个要点总结这个视频，并附上时间戳。"
+  },
+  "helperChapters": {
+    "message": "章节"
+  },
+  "helperListThisVideosChapters": {
+    "message": "列出这个视频的章节及其时间戳。"
+  },
+  "helperSummarizeThread": {
+    "message": "总结会话"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "总结这个邮件会话：谁想要什么，还有哪些需要回复。"
+  },
+  "helperDraftReply": {
+    "message": "起草回复"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "用我的语气为这个邮件会话起草一封回复。只回复邮件正文。"
+  },
+  "helperSummarizePullRequest": {
+    "message": "总结拉取请求"
+  },
+  "helperSummarizeIssue": {
+    "message": "总结议题"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "总结一下：讲的是什么、目前进展如何、在请求什么。"
+  },
+  "helperReviewNotes": {
+    "message": "评审意见"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "为这个拉取请求写评审意见：风险、问题和建议。"
+  },
+  "helperAnswerThis": {
+    "message": "回答这个"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "根据这些结果回答我的搜索，并附上你用到的链接：$GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "总结这个讨论串：要点，以及大家的共识与分歧。"
+  },
+  "helperCompare": {
+    "message": "对比"
+  },
+  "helperCompareThisProductWith": {
+    "message": "把这件商品和两三个替代品比较一下：价格、哪里更好、哪里更差。"
+  },
+  "helperWatchPrice": {
+    "message": "关注价格"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube：视频总结和章节"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail：会话总结和回复草稿"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub：拉取请求和议题总结、评审意见"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "搜索结果：在旁边给出答案"
+  },
+  "helperLongThreadsOnX": {
+    "message": "X、LinkedIn 和 Reddit 上的长讨论串"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "购物页面：比较、关注价格"
+  },
+  "pagebarAsk": {
+    "message": "提问"
+  },
+  "pagebarExplainThis": {
+    "message": "解释一下。"
+  },
+  "pagebarSummarizeThis": {
+    "message": "总结一下。"
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "把这段翻译成简体中文（如果已经是中文，就翻译成英文）。"
+  },
+  "pagebarHighlight": {
+    "message": "高亮"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "无法保存高亮。"
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "已高亮。你的机器人可以找到它。"
+  },
+  "pagebarWriteWithCasama": {
+    "message": "用 Casama 写作"
+  },
+  "pagebarDraftIt": {
+    "message": "起草"
+  },
+  "pagebarDraftNewOne": {
+    "message": "重新起草一份"
+  },
+  "pagebarShorten": {
+    "message": "缩短"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "用我的语气回复"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "隐藏"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "这个请求已经回复过了。"
+  },
+  "askYouCanChangeSites": {
+    "message": "你之后可以在 Casama 选项的“你的浏览器”中更改网站。"
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "如果 5 分钟内没人回应，机器人会收到“不允许”的答复。"
+  },
+  "liveSignInCasamaWatch": {
+    "message": "登录 Casama 即可观看。"
+  },
+  "liveLiveView": {
+    "message": "$NAME$：实时视图",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "实时视频"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · 使用截图",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "截图（$NOTE$）",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "截图模式"
+  },
+  "cardStale": {
+    "message": " · 已过时（$STALEERR$）",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "关注中"
+  },
+  "cardWatchPrice": {
+    "message": "关注价格"
+  },
+  "cardRefresh": {
+    "message": "刷新"
+  },
+  "cardStays": {
+    "message": "住宿"
+  },
+  "cardProducts": {
+    "message": "商品"
+  },
+  "cardOpenMap": {
+    "message": "打开地图 ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · 缩放 $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "主题"
+  },
+  "cardDraftPost": {
+    "message": "帖子草稿"
+  },
+  "cardMessageDraft": {
+    "message": "消息草稿"
+  },
+  "cardTo": {
+    "message": "收件人：$TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "参与者：$ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "添加到日历"
+  },
+  "cardSkip": {
+    "message": "跳过"
+  },
+  "cardReply": {
+    "message": "回复 $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "回复"
+  },
+  "cardChoose": {
+    "message": "选择 $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "选择"
+  },
+  "cardNoneThese": {
+    "message": "都不是"
+  },
+  "cardNone": {
+    "message": "无"
+  },
+  "cardCancelIt": {
+    "message": "取消它"
+  },
+  "cardHL": {
+    "message": " 最高 $VALUE$° 最低 $VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "体感 $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "湿度 $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "风速 $VALUE$ km/h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$ 预报",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "每天：$AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "$AMOUNT$ 起",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "直飞"
+  },
+  "cardHM": {
+    "message": "$VALUE$ 小时 $VALUE2$ 分钟",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "预订航班 ↗"
+  },
+  "cardPros": {
+    "message": "优点"
+  },
+  "cardCons": {
+    "message": "缺点"
+  },
+  "cardVerdict": {
+    "message": "结论：$VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ 回答正确！$EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ 答案：$CORRECT$。$EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "总计"
+  },
+  "cardConfirm": {
+    "message": "确认"
+  },
+  "cardTrackPackage": {
+    "message": "追踪包裹"
+  },
+  "cardTrack": {
+    "message": "物流跟踪"
+  },
+  "cardViewOrder": {
+    "message": "查看订单 ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "在 Casama 中打开 ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "你已退出登录。请在“设置”中重新登录。"
+  },
+  "workspaceServerRefusedIt": {
+    "message": "服务器拒绝了请求（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "提醒一下：我正在用 Casama 根据字幕记录这次通话。如果你们不希望我这样做，请告诉我。"
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama 自己的页面无法被读取，也不能发送给机器人。"
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "银行和支付网站默认关闭。"
+  },
+  "guardHealthSitesAreOff": {
+    "message": "医疗健康网站默认关闭。"
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "密码管理器默认关闭。"
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "政府证件网站默认关闭。"
+  },
+  "guardYouPutThisSite": {
+    "message": "你已将此网站加入禁止列表。"
+  },
+  "recordAlreadyRecording": {
+    "message": "已在录制中。"
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ 无法录制标签页。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "麦克风权限被拒绝。"
+  },
+  "contextPageAddressTitle": {
+    "message": "页面地址和标题"
+  },
+  "contextSelectedText": {
+    "message": "所选文字"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "等待发送的截取内容太多了。请先连接网络。"
+  },
+  "browserCasamaFor": {
+    "message": "Casama（$NAME$ 版）",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "请输入服务器地址。"
+  },
+  "serversThatIsntWebAddress": {
+    "message": "这不是有效的网址。"
+  },
+  "serversAddressMustStartWith": {
+    "message": "地址必须以 https:// 开头。"
+  },
+  "serversUseHttpsForServer": {
+    "message": "互联网上的服务器请使用 https://。"
+  },
+  "serversLeaveUserNameOut": {
+    "message": "请不要在地址中包含用户名。"
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "请粘贴完整的登录链接，或以 ksc_ 开头的验证码。"
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "这不是 Casama 登录链接。请在应用中生成一个新链接。"
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama 需要你的许可才能读取此标签页。"
+  },
+  "pageThisPageHasPassword": {
+    "message": "此页面含有密码或银行卡输入框，因此不会发送。"
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ 不允许扩展程序读取此页面。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "无法加载该 PDF（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "此 PDF 太大，无法在这里读取。"
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "你设置了只把页面内容交给私有模型（“设置 › 将此浏览器作为设备”），而这个机器人使用的是托管模型。请关闭附带的页面内容，或询问使用私有模型的机器人。"
+  },
+  "sessionCantReach": {
+    "message": "无法连接 $SERVER$。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ 不是 Casama 服务器。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ 无法生成登录码。请改用邮件验证码。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "请输入此验证码对应的服务器。"
+  },
+  "sessionThisSignInIs": {
+    "message": "此登录用于 $SERVER$，但该服务器不支持这种登录方式。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "该验证码已失效。请在应用中生成一个新的。"
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "请输入你的电子邮件地址。"
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "请输入邮件中的验证码。"
+  },
+  "sessionSignInDidntCome": {
+    "message": "登录没有返回结果。如果窗口最后停在了其他页面，说明 $SERVER$ 还不允许此浏览器这样登录：请改用邮件验证码。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "登录没有完成。请重试。"
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "它的屏幕上目前没有内容。"
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "电脑没有响应（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "正在重新连接…"
+  },
+  "cardCheckThisFirst": {
+    "message": "请先检查一下。"
+  },
+  "cardThisCardOpensIn": {
+    "message": "此卡片会在 Casama 应用中打开。"
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "已复制邀请链接。"
+  },
+  "localActionsSwitchedTheme": {
+    "message": "已切换主题：$MODE$。",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "已在 Casama 中打开“外观”。"
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "正在启动实时视频…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "这台电脑上没有桌面"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "实时视频不可用"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "实时视频已断开"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "实时视频连接失败"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "实时视频已结束"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "实时视频超时"
+  },
+  "tabsTabGroupTabs": {
+    "message": "标签页组（$G$ 个标签页）",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "在你的其他设备上使用 Casama"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "你的聊天、机器人、批准和资料库会在各设备间保持同步。"
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone 和 iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "随时随地聊天、语音通话和批准。"
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "原生桌面应用，支持键盘快捷键和小组件。"
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "语音提问、批准和表盘复杂功能。"
+  },
+  "otherDevicesWebApp": {
+    "message": "网页应用"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "在任意浏览器中打开 app.casama.ai，进入你的工作区。"
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "你的聊天、机器人、批准和资料库会在你登录的所有地方保持同步。"
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android 和 Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Google Play 上的手机、平板和 Wear OS 手表应用。"
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone、iPad 和 Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "通过 casama.ai/download 获取手机和手表应用。"
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac、Windows 与 Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "原生桌面应用，支持使用本地电脑。"
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "在任意浏览器中访问 app.casama.ai，使用完整的工作区。"
+  },
+  "otherDevicesAllDownloads": {
+    "message": "全部下载"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "这台电脑的内置模型不可用。"
+  },
+  "billingPausedAtThisRuns": {
+    "message": "已暂停：达到本次执行的步骤上限"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "已达到今日免费限额"
+  },
+  "billingOutCreditsForNow": {
+    "message": "额度暂时用完了"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "已用完本月的电脑时长"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "已达到你的方案上限"
+  },
+  "billingResetsAtInYour": {
+    "message": "将于你所在时区的 $LOCAL$ 重置。你的进度已保存。",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "添加额度或更换方案，即可立即继续。"
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "将于 UTC 午夜重置，也可以升级以获得更高的每日限额。"
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "工作区额度已用完，因此听写已关闭。请在“账单”中添加额度或更换方案。"
+  },
+  "authThatCodeIsWrong": {
+    "message": "该验证码有误或已过期。请重新获取一个。"
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "此服务器上没有使用该邮箱的 Casama 账号。请先在应用中创建账号。"
+  },
+  "authTooManyTriesWait": {
+    "message": "尝试次数过多。请稍等一分钟再重试。"
+  },
+  "authYouWereSignedOut": {
+    "message": "你已被退出登录。请重新登录。"
+  },
+  "authSignInIsntAvailable": {
+    "message": "目前无法登录。请稍后重试。"
+  },
+  "intentRewriteThisSoIts": {
+    "message": "改写这段内容，让它更清楚、更简短，并保持原意。"
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "无法回复批准请求"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "有机器人需要你批准"
+  },
+  "alertsBotAsksFor": {
+    "message": "有机器人请求 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "只能使用网页。"
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "机器人无法使用 Chrome 网上应用店。"
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "机器人无法使用 Casama 自己的页面。"
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "此网站已禁止机器人使用。"
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ 在 Casama 选项中开启后，机器人才能请求使用。",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "有机器人想在此网站上工作。"
+  },
+  "setHiddenOnceToday": {
+    "message": "因网站有变化，今天已隐藏 1 次。"
+  },
+  "setHiddenTimesToday": {
+    "message": "因网站有变化，今天已隐藏 $COUNT$ 次。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · 上次在线 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "已导入 1 个书签。"
+  },
+  "setBroughtInBookmarks": {
+    "message": "已导入 $COUNT$ 个书签。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "$TITLE$ 上的价格",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "页面上的价格"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$：$PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "某个页面"
+  },
+  "pickerHint": {
+    "message": "$HINT$（按 Esc 取消）",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "表格"
+  },
+  "pickerHeading": {
+    "message": "标题"
+  },
+  "pickerButton": {
+    "message": "按钮"
+  },
+  "pickerPicture": {
+    "message": "头像"
+  },
+  "pickerPart": {
+    "message": "部分"
+  },
+  "pageDragOverPart": {
+    "message": "拖动框选要询问的部分。按 Esc 取消。"
+  },
+  "chatAskBotAboutPage": {
+    "message": "向 $NAME$ 询问这个页面，或任何其他问题。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "向机器人询问这个页面，或任何其他问题。"
+  },
+  "chatPageTitle": {
+    "message": "页面：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$ 的屏幕",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "已将 1 个标签页添加到你的下一条消息。"
+  },
+  "moreTabsAdded": {
+    "message": "已将 $COUNT$ 个标签页添加到你的下一条消息。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "下次：$WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "已开启"
+  },
+  "moreRoutinePaused": {
+    "message": "已暂停"
+  },
+  "moreOneCaptionLine": {
+    "message": "目前已有 1 行字幕。"
+  },
+  "moreCaptionLines": {
+    "message": "目前已有 $COUNT$ 行字幕。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Meet 中的字幕已关闭。"
+  },
+  "moreTranscriptOf": {
+    "message": "文字记录：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet 通话"
+  },
+  "moreCreditsLeft": {
+    "message": "剩余额度 $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "每日限额"
+  },
+  "moreResets": {
+    "message": "$WHEN$ 重置",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "剩余 $LEFT$ 小时（共 $LIMIT$ 小时）",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "本月 1 次执行"
+  },
+  "moreRunsThisMonth": {
+    "message": "本月 $COUNT$ 次执行",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "已连接 1 个自有服务商密钥"
+  },
+  "chatCardOnPlace": {
+    "message": " 在 $PLACE$ 上",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "工作中：$TOOL$（1 步）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "工作中：$TOOL$（$COUNT$ 步）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "用了 1 步（$FAILED$ 步失败）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "用了 $COUNT$ 步（$FAILED$ 步失败）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "用了 1 步"
+  },
+  "chatCardUsedSteps": {
+    "message": "用了 $COUNT$ 步",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "$DATE$ 到期",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "$DATE$ 过期",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "录制中 · 1 步。请在标签页中完成任务；密码绝不会被录制。"
+  },
+  "browserRecordingSteps": {
+    "message": "录制中 · $COUNT$ 步。请在标签页中完成任务；密码绝不会被录制。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "全天"
+  },
+  "cardAudio": {
+    "message": "音频"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ 个字符",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$k 个字符",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 个回应"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ 个回应",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": "，包括你的"
+  },
+  "askWindowTitle": {
+    "message": "Casama 需要你处理"
+  },
+  "liveWindowTitle": {
+    "message": "实时视图"
+  }
+}

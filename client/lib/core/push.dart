@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/voice/phone_calls.dart' show casamaBackgroundMessage;
@@ -16,6 +17,7 @@ import 'router.dart';
 import 'timezone_sync.dart';
 import 'web_notification_prompt_web.dart' if (dart.library.io) 'web_notification_prompt_stub.dart';
 import 'analytics.dart';
+import 'distribution.dart' show googleServicesExpected;
 
 /// Firebase settings come from --dart-define (official builds: `--dart-define-from-file=config/firebase.json`,
 /// the public client identifiers of the `kasama-ai` project). Self-hosters building their own apps
@@ -130,12 +132,51 @@ class PushRegistrar {
   final webBlocked = ValueNotifier(false);
 
   static const _askedKey = 'push.asked';
+
+  /// This install, for the asked flag: Android's Auto Backup (and an iPhone restored from a
+  /// backup) brings the app's settings back after a reinstall, while the system's notification
+  /// permission starts over. A restored `true` kept "Turn on notifications" away for good, so the
+  /// phone never asked, never registered and got no pushes (2026-12-06). Null where the platform
+  /// doesn't say when the app was installed.
+  static Future<String?> _installMark() async {
+    try {
+      final t = (await PackageInfo.fromPlatform()).installTime;
+      return t == null ? null : '${t.millisecondsSinceEpoch}';
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Whether this install already asked, from what [_askedKey] holds: the install mark it asked
+  /// on, or `true` from an app before the mark (trusted only where there is no mark).
+  @visibleForTesting
+  static bool askedOnThisInstall(Object? stored, String? installMark) {
+    if (stored is String) return stored == installMark;
+    return stored == true && installMark == null;
+  }
   static const _snoozedKey = 'push.snoozedUntil';
+
+  static bool _unavailableLogged = false;
+
+  /// Whether this build can use Firebase Cloud Messaging: not on Fire OS, which has no Google
+  /// Play services. Tests pass the platform and distribution.
+  @visibleForTesting
+  static bool pushSupportedOnBuild({TargetPlatform? platform, bool? isWeb, String? distribution}) =>
+      googleServicesExpected(platform: platform, isWeb: isWeb, distribution: distribution);
 
   Future<void> start() async {
     if (_started) return;
     _listenForAppleInlineReplies();
     if (!PushConfig.enabled) return;
+    // Fire OS (the Amazon Appstore build) has no Google Play services, so FCM can't work: skip it
+    // quietly and rely on the in-app inbox (docs/AMAZON-APPSTORE-PLAN.md §4). Said once per launch.
+    if (!pushSupportedOnBuild()) {
+      if (!_unavailableLogged) {
+        _unavailableLogged = true;
+        Analytics.log('push_unavailable', {'reason': 'no_fcm_build'});
+      }
+      return;
+    }
     if (!kIsWeb && defaultTargetPlatform != TargetPlatform.iOS && defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.macOS) {
       return;
     }
@@ -166,11 +207,12 @@ class PushRegistrar {
         needsAsk.value = true;
         return;
       }
-      final unanswered = kIsWeb ? status == AuthorizationStatus.notDetermined : prefs.getBool(_askedKey) != true;
+      final unanswered = kIsWeb ? status == AuthorizationStatus.notDetermined : !askedOnThisInstall(prefs.get(_askedKey), await _installMark());
       if (unanswered && snoozeOver) needsAsk.value = true;
     } catch (e) {
       // Push is best effort; the in-app inbox still has every notification.
       debugPrint('push registration failed: $e');
+      Analytics.log('push_unavailable', {'reason': 'init_failed'});
     }
   }
 
@@ -194,7 +236,7 @@ class PushRegistrar {
   /// Activity's server updates need it beside the activity's own token, even with alerts off.
   /// Null when push isn't set up or the phone has no token yet.
   Future<String?> silentToken() async {
-    if (kIsWeb || !PushConfig.enabled) return null;
+    if (kIsWeb || !PushConfig.enabled || !pushSupportedOnBuild()) return null;
     try {
       if (Firebase.apps.isEmpty) await Firebase.initializeApp(options: PushConfig.options);
       // ignore: deprecated_member_use
@@ -233,7 +275,9 @@ class PushRegistrar {
     }
     needsAsk.value = false;
     try {
-      (await SharedPreferences.getInstance()).setBool(_askedKey, true).ignore();
+      final mark = await _installMark();
+      final prefs = await SharedPreferences.getInstance();
+      (mark == null ? prefs.setBool(_askedKey, true) : prefs.setString(_askedKey, mark)).ignore();
       final messaging = FirebaseMessaging.instance;
       final settings = await messaging.requestPermission();
       final denied = settings.authorizationStatus == AuthorizationStatus.denied;

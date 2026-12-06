@@ -1,16 +1,18 @@
 /** Messages between the page kit (content script) and the service worker (Phase 2). */
+
+import { i18n } from "../lib/i18n.ts";
 import type { IndexedHighlight } from "../lib/page-index.ts";
 
 export const HELPERS = ["youtube", "gmail", "github", "search", "threads", "shopping"] as const;
 export type HelperName = (typeof HELPERS)[number];
 
 export const HELPER_LABELS: Record<HelperName, string> = {
-  youtube: "YouTube: summary and chapters",
-  gmail: "Gmail: thread summary and a draft reply",
-  github: "GitHub: pull request and issue summaries, review notes",
-  search: "Search results: an answer beside them",
-  threads: "Long threads on X, LinkedIn and Reddit",
-  shopping: "Shopping pages: compare, watch the price",
+  youtube: i18n("helperYoutubeSummaryChapters"),
+  gmail: i18n("helperGmailThreadSummaryDraft"),
+  github: i18n("helperGithubPullRequestIssue"),
+  search: i18n("helperSearchResultsAnswerBeside"),
+  threads: i18n("helperLongThreadsOnX"),
+  shopping: i18n("helperShoppingPagesCompareWatch"),
 };
 
 export type WriteMode = "draft" | "rewrite" | "shorten" | "reply";

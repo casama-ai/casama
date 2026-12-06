@@ -5,8 +5,8 @@
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "node scripts/sync.ts && vitepress build",
+    "dev": "node scripts/locales.ts && vitepress dev",
+    "build": "node scripts/sync.ts && node scripts/locales.ts && vitepress build",
     "preview": "vitepress preview"
   },
   "devDependencies": {

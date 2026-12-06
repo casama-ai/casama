@@ -27,9 +27,9 @@ const kUpdateFeedBase = String.fromEnvironment(
 );
 
 /// The direct-download desktop apps update themselves (Sparkle on macOS, WinSparkle on Windows).
-/// The stores update theirs, so the Mac App Store and Microsoft Store builds never start the updater.
+/// The stores update theirs, so the Mac App Store, Setapp and Microsoft Store builds never start the updater.
 bool get selfUpdating =>
-    !kIsWeb && !isMacAppStoreBuild && !isMicrosoftStoreBuild && (defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.windows);
+    !kIsWeb && !isMacAppStoreBuild && !isSetappBuild && !isMicrosoftStoreBuild && (defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.windows);
 
 /// Linux installs come from packages; the app only says when a newer one is out. Not in a snap or
 /// flatpak: the store updates those, and its newest version can be behind the newest release.

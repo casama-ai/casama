@@ -1,0 +1,1 @@
+Kết nối trình duyệt Opera với bot AI Casama để hỏi về mọi trang, lưu vào Thư viện và xử lý yêu cầu phê duyệt mà không rời tab.

@@ -1,0 +1,34 @@
+Casama dla Chrome łączy twoją przeglądarkę z botami Casama.
+
+PYTAJ O DOWOLNĄ STRONĘ
+Otwórz panel boczny i zapytaj wybranego bota o otwartą kartę. Z wiadomością wysyłany jest adres strony i zaznaczony tekst; włącz tekst strony, tekst pliku PDF, napisy z wideo na YouTube albo zrzut ekranu, kiedy zechcesz. Każdy element pokazuje swój rozmiar, a „Co zostało wysłane” pod każdą wiadomością dokładnie pokazuje, co trafiło do bota.
+
+Odpowiedzi napływają na żywo wraz z kartami i przyciskami bota. Możesz zatrzymać odpowiedź, skopiować ją albo odsłuchać. Dołączaj pliki, wklejaj obrazy, zaznaczaj ramką fragment strony lub dyktuj.
+
+ZAPISUJ TO, CO WAŻNE
+Zapisz stronę w Bibliotece Casama jako Markdown, PDF albo zrzut ekranu, a jeśli chcesz – także w konkretnym projekcie. Zapamiętaj zaznaczenie, dodaj stronę do wiedzy bota albo utwórz z niej zadanie. Zapisy wykonane offline zostaną wysłane po odzyskaniu połączenia.
+
+NA KAŻDEJ STRONIE, KIEDY CHCESZ
+Włącz pasek obok zaznaczonego tekstu, przycisk pisania w polach tekstowych (szkic, przeredagowanie, skrócenie, odpowiedź w twoim stylu) oraz pomocników dla YouTube, Gmail, GitHub, wyników wyszukiwania, długich wątków i stron zakupowych. Wpisz /, żeby użyć zapisanych poleceń stron, @, żeby dodać inne karty, albo wskaż fragment strony, o który ci chodzi. Wyróżniaj tekst, żeby go zachować – pojawi się ponownie przy kolejnej wizycie, a twoje boty będą mogły go znaleźć. Obserwuj fragment strony, na przykład cenę, i dostawaj powiadomienia o zmianach. Kolejkuj strony do porannego podsumowania. Porozmawiaj z botem w rozmowie głosowej na żywo, przeglądając stronę.
+
+NA TWOIM KOMPUTERZE
+Dzięki wbudowanemu AI przeglądarki Chrome streszczaj, wyjaśniaj albo tłumacz zaznaczenie bez wysyłania czegokolwiek. Długie strony są przycinane przed wysłaniem tylko do tego, co istotne, żeby oszczędzać kredyty.
+
+MENU KONTEKSTOWE, SKRÓTY I PASEK ADRESU
+Pytaj o zaznaczenie, link albo obraz z menu kontekstowego. Skróty klawiszowe otwierają panel, pytają o zaznaczenie, robią zrzut fragmentu strony albo ją zapisują. Wpisz „ca” w pasku adresu, żeby zapytać od razu.
+
+BĄDŹ NA BIEŻĄCO
+Zatwierdzaj lub odrzucaj kroki bota, odpowiadaj na jego prośby, akceptuj sugestie i zatrzymuj uruchomienia z panelu albo prosto z powiadomienia Chrome. Plakietka na pasku narzędzi pokazuje, co czeka.
+
+BOTY W TWOJEJ WŁASNEJ PRZEGLĄDARCE
+Pozwól wybranym botom działać w tej przeglądarce, w której masz już zalogowane konta, dzięki czemu nigdy nie potrzebują twoich haseł. Każdy pracuje we własnej nazwanej grupie kart i nie widzi twoich innych kart. Na każdej używanej karcie widać baner z przyciskiem Zatrzymaj; kliknij kartę, żeby przejąć kontrolę, i oddaj kontrolę, gdy skończysz. Kroki wysyłania, usuwania, publikowania, udostępniania lub logowania pytają najpierw ciebie; zakupy i hasła zawsze należą wyłącznie do ciebie. Naucz bota zadania, wykonując je raz.
+
+PRYWATNOŚĆ OD PODSTAW
+Rozszerzenie czyta stronę tylko wtedy, gdy o to poprosisz (zaczniesz wiadomość, włączysz element, użyjesz menu lub skrótu albo zapiszesz), nigdy w tle. Nigdy nie czyta własnych stron Casama ani stron z polem hasła lub karty, a witryny bankowe, zdrowotne, menedżery haseł i witryny urzędowe są domyślnie wyłączone. Dodaj własne witryny do listy wykluczeń. Twoje logowanie zostaje w tej przeglądarce i nie jest synchronizowane.
+
+KORZYSTAJ Z CASAMA WSZĘDZIE
+Twoje czaty, boty, zatwierdzenia i Biblioteka pozostają zsynchronizowane w przeglądarce (app.casama.ai), na Android i Wear OS, Mac, Windows, Linux oraz w Chrome, Edge, Firefox, Opera i Safari. Wszystkie aplikacje pobierzesz na https://casama.ai/download.
+
+Działa z Casama Cloud. Wymaga konta Casama (darmowego na start) na https://casama.ai.
+
+Aplikacje desktopowe Casama dla Mac (pobrane z casama.ai), Windows i Linux mogą też uruchamiać Casama na twoim własnym komputerze. Do użytku osobistego są bezpłatne; użytek firmowy wymaga licencji.

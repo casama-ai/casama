@@ -115,6 +115,15 @@ void main() {
       ),
       isTrue,
     );
+    // Amazon Appstore builds unlock nothing by code, like Play and the App Store.
+    expect(
+      giftCodesAllowed(
+        platform: TargetPlatform.android,
+        isWeb: false,
+        distribution: 'amazon',
+      ),
+      isFalse,
+    );
   });
 
   testWidgets('a test purchase says it has tester limits (docs/SANDBOX-LIMITS-PLAN.md)', (tester) async {

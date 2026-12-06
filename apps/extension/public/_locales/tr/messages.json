@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama: Yapay zeka ajanı ve tarayıcı asistanı"
+  },
+  "extDescription": {
+    "message": "Tarayıcıda yapay zeka: her sayfa hakkında sorun, önemli olanı kaydedin, sekmede kalarak botlarınızı yanıtlayın."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Casama'yı aç"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Seçili metin hakkında sor"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Bir bota ekran görüntüsü gönder"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Sayfayı Kitaplık'a kaydet"
+  },
+  "menuAskCasamaAbout": {
+    "message": "“%s” hakkında Casama'ya sor"
+  },
+  "menuExplain": {
+    "message": "Açıkla"
+  },
+  "menuSummarize": {
+    "message": "Özetle"
+  },
+  "menuTranslate": {
+    "message": "Çevir"
+  },
+  "menuRewrite": {
+    "message": "Yeniden yaz"
+  },
+  "menuRememberThis": {
+    "message": "Bunu hatırla"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Kitaplık'a not olarak kaydet"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Bu bağlantı hakkında Casama'ya sor"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Bu bağlantıyı Kitaplık'a kaydet"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Bu bağlantıdaki dosyayı botun bilgisayarına gönder"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Bu görsel hakkında Casama'ya sor"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Bu görseli Kitaplık'a kaydet"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Bu sayfa hakkında Casama'ya sor"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Bu sayfayı Kitaplık'a kaydet"
+  },
+  "menuAddThisPageBots": {
+    "message": "Bu sayfayı bir botun bilgisine ekle"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Bu sayfadan görev oluştur"
+  },
+  "menuReadItForMe": {
+    "message": "Benim için oku (sonraki özetimde)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Bu sayfanın bir bölümündeki değişiklikleri takip et"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Bu bağlantıda ne var?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Bu görselde ne var?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Bu sayfa $PRODUCT$ için oturum açamaz.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Bu sayfa o sunucuda oturum açamaz."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ şimdilik kapalı.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Önce $PRODUCT$ için $MINVERSION$ veya daha yeni bir sürüme güncelleyin.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Casama'ya sor: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Önce Casama'da oturum açın."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Vurgular kapalı."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Önce bu tarayıcıyı eşleştirin (Botların bu tarayıcıyı kullanmasına izin ver)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Bu tarayıcının eşleştirildiği hesapla oturum açın."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Zaten bir kayıt sürüyor."
+  },
+  "askAllowThisOnce": {
+    "message": "Bu seferlik izin ver"
+  },
+  "askAlwaysAllow": {
+    "message": "Her zaman izin ver"
+  },
+  "askAllow": {
+    "message": "İzin ver"
+  },
+  "askDeny": {
+    "message": "Reddet"
+  },
+  "actYouTookOver": {
+    "message": "Devraldınız"
+  },
+  "actYouHandedBack": {
+    "message": "Geri verdiniz"
+  },
+  "actYouStoppedIt": {
+    "message": "Durdurdunuz"
+  },
+  "actStopped": {
+    "message": "Durduruldu ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Chrome'un İptal düğmesiyle durduruldu"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Durduruldu: sekme grubu kapatıldı"
+  },
+  "actStoppedUnpaired": {
+    "message": "Durduruldu: bu tarayıcının eşlemesi kaldırıldı"
+  },
+  "actStoppedSignedOut": {
+    "message": "Durduruldu: oturum kapatıldı"
+  },
+  "actYouTookTabBack": {
+    "message": "Bir sekmeyi geri aldınız"
+  },
+  "actLetWorkOn": {
+    "message": "$BOTNAME$, $HOST$ üzerinde çalışsın mı?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Bu türü yeniden açtığınız için Casama her seferinde soracak.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$, $HOST$ sitesini kendi sekme grubunda, sizin hesabınızla oturum açmış olarak açıp kullanmak istiyor.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "$HOST$ için izin verildi",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Size devredildi: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ sizden yanıt bekliyor",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Bu adımı \"$BOTNAME$\" sekme grubunda kendiniz tamamlayın.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "$BOTNAME$ şunu yapsın mı: $WHAT$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "$FROM$ sitesinde okuduğu metni $H$ sitesine yazar",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Bitti"
+  },
+  "actOpenedInNewTab": {
+    "message": "$HOST$ yeni sekmede açıldı",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ açıldı",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ incelendi",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ okundu",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Sayfadaki tablolar kopyalandı"
+  },
+  "actClicked": {
+    "message": "\"$NAME$\" öğesine tıklandı",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "\"$NAME$\" alanı dolduruldu",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Metin yazıldı"
+  },
+  "actPressed": {
+    "message": "$KEY$ tuşuna basıldı",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Ekran görüntüsü alındı"
+  },
+  "actDismissedDialog": {
+    "message": "Bir iletişim kutusu kapatıldı"
+  },
+  "actAcceptedDialog": {
+    "message": "Bir iletişim kutusu onaylandı"
+  },
+  "actPutInUploadField": {
+    "message": "$NAME$ bir yükleme alanına eklendi",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ indirildi",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casama'nın arka plan hizmeti yanıt vermedi."
+  },
+  "setBankingPayments": {
+    "message": "Bankacılık ve ödemeler"
+  },
+  "setHealthPortals": {
+    "message": "Sağlık portalları"
+  },
+  "setPasswordManagers": {
+    "message": "Parola yöneticileri"
+  },
+  "setGovernmentIdSites": {
+    "message": "Resmî kimlik siteleri"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Tarayıcınız: botların çalışabileceği yerler"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Yöneticiniz bu tarayıcıda botları kapattı."
+  },
+  "setBotsCanUseThis": {
+    "message": "Bu tarayıcıyı eşleştirdiğinizde botlar onu kullanabilir: Casama panelini açın, ardından Diğer → \"Botların bu tarayıcıyı kullanmasına izin ver\" seçeneğine gidin."
+  },
+  "setSaved": {
+    "message": "Kaydedildi."
+  },
+  "setAdd": {
+    "message": "Ekle"
+  },
+  "setRemove": {
+    "message": "Kaldır"
+  },
+  "setNoneYet": {
+    "message": "Henüz yok."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Bir bot başka bir siteyi ilk kez kullanmak istediğinde size sorulur: bu seferlik, her zaman veya asla. Casama'nın kendi sayfaları her zaman kapalıdır."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Botlar sormadan kullanabilir"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Botlar asla kullanamaz"
+  },
+  "setOffByDefault": {
+    "message": "Varsayılan olarak kapalı"
+  },
+  "setLetBotsAskUse": {
+    "message": "Botlar şunu kullanmak için izin isteyebilsin: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "Sayfalarda"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Bunlar için yukarıda site erişimi gerekir (tüm sitelerde veya seçtiğiniz sitelerde). \"Tıkladığınızda\" seçiliyken kapalı kalırlar."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Yalnızca Casama'nın erişebildiği sitelerde. Siz dokunana kadar hiçbir şey okumazlar."
+  },
+  "setBarBesideTextYou": {
+    "message": "Seçtiğiniz metnin yanında bir çubuk"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Sorma, açıklama, özetleme, çeviri, vurgulama ve sayfa komutlarınız."
+  },
+  "setWriteButtonInText": {
+    "message": "Metin kutularında bir yazma düğmesi"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Kendi üslubunuzla taslak yazın, yeniden yazın, kısaltın veya yanıtlayın; metin, göndermeniz için alana eklenir."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Vurgularımı yeniden göster"
+  },
+  "setSiteHelpers": {
+    "message": "Site yardımcıları"
+  },
+  "setLongPages": {
+    "message": "Uzun sayfalar"
+  },
+  "setSendLessLongPages": {
+    "message": "Uzun sayfalardan daha az gönder"
+  },
+  "setCutsLongPageDown": {
+    "message": "Uzun bir sayfayı göndermeden önce, bu bilgisayarda sorunuzla eşleşen bölümlere indirir. Kredi tasarrufu sağlar."
+  },
+  "setNameEGTldr": {
+    "message": "Ad, ör. tldr"
+  },
+  "setCommandName": {
+    "message": "Komut adı"
+  },
+  "setWhatAskEG": {
+    "message": "Ne sorulacak, ör. Bu sayfayı ekibim için üç maddede özetle."
+  },
+  "setCommandPrompt": {
+    "message": "Komut metni"
+  },
+  "setPageCommands": {
+    "message": "Sayfa komutları"
+  },
+  "setTypeInPanelUse": {
+    "message": "Birini kullanmak için panelde / yazın. Hesabınızda saklanırlar, böylece her tarayıcınızda hazırdırlar."
+  },
+  "optVersion": {
+    "message": "Sürüm $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Gizlilik"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Adresi ve bağlantınızı kontrol edin. Kendi barındırdığınız bir sunucuysa $BROWSER$ ona erişmek için izninizi isteyebilir. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Erişime izin ver"
+  },
+  "optWelcome": {
+    "message": "$PRODUCT$ uzantısına hoş geldiniz",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "Bu uzantı, bu tarayıcıyı Casama botlarınıza bağlar. Oturum açmadan önce verilerinizle ne yaptığını görün."
+  },
+  "optItReadsPageOnly": {
+    "message": "Bir sayfayı yalnızca bir bota o sayfa hakkında soru sorduğunuzda veya sayfayı Casama'ya gönderdiğinizde okur, asla arka planda okumaz."
+  },
+  "optWhatYouChooseSend": {
+    "message": "Göndermeyi seçtiğiniz içerik (mesajlar, seçili metin, sayfa metni, ekran görüntüleri veya aramalardaki sesiniz), oturum açtığınız Casama sunucusuna gider. Casama Cloud'da, yanıt yazmak ve görevleri yürütmek için Casama bu verileri üçüncü taraf yapay zeka ve arama sağlayıcılarına gönderir: OpenRouter (DeepSeek, Google, OpenAI, TypeSafe ve Perplexity'ye yönlendirir), Google Gemini Live (sesli aramalar) ve Parallel, Serper veya DeepSeek (web araması). Her sağlayıcı, Gizlilik Politikamızda açıklanan veri korumasıyla aynı veya eşdeğer korumayı sağlamakla yükümlüdür ve yapay zeka modellerini asla içeriğinizle eğitmez. Kendi API anahtarınızı kullandığınızda veriler doğrudan o sağlayıcıya gider."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Her mesaj, onunla birlikte giden bağlamı gösterir; göndermeden önce herhangi bir kısmını çıkarabilirsiniz."
+  },
+  "optYourSignInStays": {
+    "message": "Oturumunuz bu tarayıcıda kalır. Diğer bilgisayarlarınızla asla eşitlenmez ve sayfalar onu okuyamaz."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Kullanım sayımları yalnızca hangi özellikleri kullandığınızı gösterir, asla sayfa adreslerini veya içeriğini içermez; bunları hesabınızdan kapatabilirsiniz."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama'nın bilgileri kullanımı, Sınırlı Kullanım gereksinimleri de dahil olmak üzere Chrome Web Mağazası Kullanıcı Verileri Politikası'na uyar. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Gizlilik politikasını okuyun"
+  },
+  "optAgreeContinue": {
+    "message": "Kabul et ve devam et"
+  },
+  "optNewCasama": {
+    "message": "Casama'da yeni misiniz? "
+  },
+  "optCreateAccount": {
+    "message": "Bir hesap oluşturun"
+  },
+  "optThenComeBackThrough": {
+    "message": ", ardından web uygulamasındaki Chrome'u bağla üzerinden geri dönün."
+  },
+  "optThenSignInHere": {
+    "message": ", ardından Başka bir cihazda giriş yap bölümündeki bağlantıyla burada oturum açın."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ şimdilik kapalı. Casama uygulamaları her zamanki gibi çalışıyor.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Bu sürüm ($VERSION$), $SERVER$ için çok eski. $MINVERSION$ veya daha yeni bir sürüme güncelleyin. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Güncelle"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$, uzantıları birkaç saat içinde kendiliğinden günceller.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama bakım nedeniyle kapalı"
+  },
+  "optNotAvailable": {
+    "message": "Kullanılamıyor"
+  },
+  "optSignOut": {
+    "message": "Çıkış yap"
+  },
+  "optServer": {
+    "message": "Sunucu: "
+  },
+  "optChange": {
+    "message": "Değiştir"
+  },
+  "optServerAddress": {
+    "message": "Sunucu adresi"
+  },
+  "optForSelfHostedServer": {
+    "message": "Kendi sunucunuz veya bir Casama Link adresi için. Casama Cloud için boş bırakın."
+  },
+  "optUseThisServer": {
+    "message": "Bu sunucuyu kullan"
+  },
+  "optCancel": {
+    "message": "İptal"
+  },
+  "optContinueWith": {
+    "message": "$NAME$ ile devam et",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Web uygulamasını kullan"
+  },
+  "optInCasamaWebApp": {
+    "message": "Casama web uygulamasında Ayarlar'ı, ardından Başka bir cihazda giriş yap'ı açın ve Chrome'u bağla'ya basın. Bu sayfa kendiliğinden oturum açar."
+  },
+  "optOpenWebApp": {
+    "message": "Web uygulamasını aç"
+  },
+  "optPasteSignInLink": {
+    "message": "Oturum açma bağlantısı yapıştır"
+  },
+  "optInAnyCasamaApp": {
+    "message": "Oturum açtığınız herhangi bir Casama uygulamasında Ayarlar'ı, ardından Başka bir cihazda giriş yap'ı açın ve bağlantıyı kopyalayın. Her bağlantı yalnızca bir kez ve birkaç dakika boyunca çalışır."
+  },
+  "optSignInLinkOr": {
+    "message": "Oturum açma bağlantısı veya kodu"
+  },
+  "optSignIn": {
+    "message": "Oturum aç"
+  },
+  "optEmailMeCode": {
+    "message": "Bana e-postayla kod gönder"
+  },
+  "optWellEmailOneTime": {
+    "message": "$SERVER$ üzerindeki hesabınıza e-postayla tek kullanımlık bir kod göndereceğiz.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "E-posta"
+  },
+  "optSendCode": {
+    "message": "Kod gönder"
+  },
+  "optEnterCode": {
+    "message": "Kodu girin"
+  },
+  "optWeSentCode": {
+    "message": "$EMAIL$ adresine bir kod gönderdik.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Kod"
+  },
+  "optUseAnotherEmail": {
+    "message": "Başka bir e-posta kullan"
+  },
+  "optUseCasamaApp": {
+    "message": "Casama uygulamasını kullan"
+  },
+  "optSignInFromCasama": {
+    "message": "Casama uygulamasından oturum aç"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Bu cihazda Casama'da zaten oturum açtınız mı? Tek kullanımlık bir oturum açma bağlantısını doğrudan uygulamadan alın."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Diğer oturum açma yolları"
+  },
+  "optAddAccount": {
+    "message": "Hesap ekle"
+  },
+  "optSignInCasama": {
+    "message": "Casama'ya giriş yapın"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Uzantıya asla parola yazmazsınız."
+  },
+  "optBack": {
+    "message": "Geri"
+  },
+  "optAddAccountOrServer": {
+    "message": "Hesap veya sunucu ekle…"
+  },
+  "optLoadingBots": {
+    "message": "Botlar yükleniyor…"
+  },
+  "optYoureSignedIn": {
+    "message": "Oturum açtınız"
+  },
+  "optAccount": {
+    "message": "Hesap"
+  },
+  "optWorkspace": {
+    "message": "Çalışma alanı"
+  },
+  "optWorkspace2": {
+    "message": "Çalışma alanı: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Henüz bir çalışma alanında değilsiniz. Casama uygulamasında bir tane oluşturun."
+  },
+  "optBots": {
+    "message": "Botlar"
+  },
+  "optNoBotsInThis": {
+    "message": "Bu çalışma alanında henüz bot yok. Casama uygulamasında bir tane oluşturun."
+  },
+  "optOneMoreThing": {
+    "message": "Bir şey daha"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "Tüm sitelerde (önerilir)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama, istediğinizde hangi sekmedeyseniz onu okuyabilir ve panel sizi sekmeden sekmeye takip eder. Siz istemedikçe yine hiçbir şey okumaz."
+  },
+  "setOnSitesYouPick": {
+    "message": "Seçtiğiniz sitelerde"
+  },
+  "setLikeAboveButOnly": {
+    "message": "Yukarıdakiyle aynı, ancak yalnızca listelediğiniz sitelerde. Diğer sitelerde önce Casama düğmesine tıklayın."
+  },
+  "setWhenYouClick": {
+    "message": "Tıkladığınızda"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama bir sekmeyi ancak siz o sekmede Casama düğmesine tıkladıktan veya menüsünü ya da kısayolunu kullandıktan sonra okuyabilir."
+  },
+  "setSites": {
+    "message": "Siteler"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casama sayfaları nerede okuyabilir?"
+  },
+  "setSiteAccess": {
+    "message": "Site erişimi"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Sayfalar yalnızca bir bota onlar hakkında soru sorduğunuzda veya onları kaydettiğinizde okunur. Bunu istediğiniz zaman değiştirebilirsiniz."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ şu anda Casama'nın site erişimini kayıtlı seçiminizden daha fazla kısıtlıyor. Değiştirmek için aşağıdan bir seçenek belirleyip Kaydet'e tıklayın.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Siteler, her satıra bir tane (“Seçtiğiniz sitelerde” için)"
+  },
+  "setContinue": {
+    "message": "Devam et"
+  },
+  "setSave": {
+    "message": "Kaydet"
+  },
+  "setListAtLeastOne": {
+    "message": "En az bir site girin."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ izni vermedi. Başka bir seçenek belirleyin veya tekrar deneyin.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "Sayfanın adresi ve başlığı"
+  },
+  "setTextYouveSelected": {
+    "message": "Seçtiğiniz metin"
+  },
+  "setPagesText": {
+    "message": "Sayfanın metni"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Siz kapatmadıkça mesajla birlikte gönderilir"
+  },
+  "setSystem": {
+    "message": "Sistem"
+  },
+  "setLight": {
+    "message": "Açık"
+  },
+  "setDark": {
+    "message": "Koyu"
+  },
+  "setTheme": {
+    "message": "Tema"
+  },
+  "setAppearance": {
+    "message": "Görünüm"
+  },
+  "setNeverList": {
+    "message": "Engel listesi"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Bu siteleri asla okuma"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Her zaman kapalı: Casama'nın kendi sayfaları ve parola ya da kart alanı olan sayfalar. Varsayılan olarak kapalı: bankacılık ve ödemeler, sağlık siteleri, parola yöneticileri ve resmî kimlik siteleri. Kendi sitelerinizi aşağıya, her satıra bir tane olacak şekilde ekleyin."
+  },
+  "setYoureSignedOut": {
+    "message": "Oturumunuz kapalı."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Bu tercih kaydedilemedi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Henüz bildirim alan cihaz yok."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Cihazlar yüklenemedi."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Bildirimler ve gizlilik"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Bir bot sizden yanıt beklediğinde veya işini bitirdiğinde bildirim göster"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Hangi özellikleri kullandığımı paylaş (sayfa içeriği veya adresleri asla paylaşılmaz)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Kilitlenme raporlarını paylaş (sayfa içeriği veya adresleri asla paylaşılmaz)"
+  },
+  "setSignedInDevices": {
+    "message": "Oturum açık cihazlar"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Bu tarayıcı dahil her cihazda Casama oturumu kapatılsın mı?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Her yerde oturum kapatıldı."
+  },
+  "setSignOutEverywhere": {
+    "message": "Tüm cihazlardan çıkış yap"
+  },
+  "setSettings": {
+    "message": "Ayarlar"
+  },
+  "setMore": {
+    "message": "Diğer"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Casama'yı diğer cihazlarınıza yükleyin"
+  },
+  "setWhatsNew": {
+    "message": "Yenilikler"
+  },
+  "setHelp": {
+    "message": "Yardım"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$, mikrofonunuzu kullanmak için izin isteyecek.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ izin vermedi. $BROWSER2$ site ayarlarında Casama'nın mikrofon ayarını kontrol edin.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Mikrofona izin ver"
+  },
+  "setDoneCloseThisTab": {
+    "message": "Tamamlandı. Bu sekmeyi kapatın ve paneldeki Mikrofon düğmesini kullanın."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Mikrofona izin verildi"
+  },
+  "setDictation": {
+    "message": "Dikte"
+  },
+  "setShareTabInFront": {
+    "message": "İzin verdiğiniz bir bot istediğinde öndeki sekmeyi paylaş"
+  },
+  "setForWhatAmI": {
+    "message": "Telefonunuzdan veya bir sohbet uygulamasından gelen \"neye bakıyorum?\" soruları için: adres, başlık, seçiminiz ve sayfanın metni (site erişimiyle). Yalnızca istendiğinde okunur; asla saklanmaz."
+  },
+  "setLetBotsYouAllow": {
+    "message": "İzin verdiğiniz botlar geçmişinizde ve yer işaretlerinizde arama yapabilsin"
+  },
+  "setForArticleIRead": {
+    "message": "\"Geçen hafta okuduğum makale\" gibi istekler için. Yalnızca aramayla eşleşen sayfalar gönderilir; asla saklanmaz."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Rutinleri bu tarayıcıdan başlat"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Bir rutinde adı geçen bir siteyi açtığınızda, bir indirme bittiğinde veya bir yer işareti eklediğinizde. Yalnızca bu olaylar gönderilir ve yalnızca rutinlerinizden biri bunlarla başlıyorsa. Bankacılık, sağlık, parola yöneticisi ve resmî kimlik siteleri asla rutin başlatmaz."
+  },
+  "setActivityRecap": {
+    "message": "Etkinlik özeti"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Gün sonu özetleri için site başına, saat başına dakika (yalnızca site adları, asla sayfalar veya başlıklar). 30 gün saklanır."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Cihaz olarak bu tarayıcı"
+  },
+  "setSaving": {
+    "message": "Kaydediliyor…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ izni vermedi, bu yüzden kapalı kalıyor.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Yalnızca özel modeller"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Bu tarayıcının paylaştıkları ve panelden gönderdiğiniz sayfa içeriği yalnızca tüm modelleri özel olarak çalışan botlara gider. Aksi halde, mümkünse tarayıcının yerleşik modeli bu bilgisayarda yanıt verir; değilse hiçbir şey gönderilmez."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Hangi botların izin isteyebileceğini Casama'da Ayarlar → Cihaz bağlantıları bölümünden seçin. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Cihaz bağlantılarını aç"
+  },
+  "setListeningForBotsRequests": {
+    "message": "Botların istekleri dinleniyor."
+  },
+  "setConnecting": {
+    "message": "Bağlanıyor…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Yer işaretlerinizi içe aktarın"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Yer işaretleriniz ve okuma listeniz, başlık ve adreslerden oluşan tek bir liste olarak bir kez bir botun bilgisine eklenir. Sonrasında hiçbir şey eşitlenmez. Korumanın dışarıda tuttuğu sayfalar eklenmez."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Botlarınız yüklenemedi. Tekrar denemek için Ayarlar'ı yeniden açın."
+  },
+  "setBot": {
+    "message": "Bot"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ izni vermedi.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "İçe aktarılıyor…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Bu tarayıcının içeriğini özel modellerle sınırlıyorsunuz, bu bot ise barındırılan bir model kullanıyor."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "İçe aktarılacak yer işareti yok."
+  },
+  "setBookmarksFrom": {
+    "message": "$BROWSER$ yer işaretleri",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Yer işaretlerini içe aktar"
+  },
+  "setIncludeReadingList": {
+    "message": "Okuma listesini de ekle"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$, Google Meet'e erişim vermedi, bu yüzden kapalı kalıyor.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Altyazılardan toplantı notları"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Bir Google Meet görüşmesinde bunu Casama panelinden başlatın: bir bilgi şeridi, ekranınızda görünen herkese not alındığını bildirir ve siz durdurduğunuzda altyazılar bir bota döküm olarak gider. Önce Meet'te altyazıları açın."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Yalnızca web sayfaları takip edilebilir."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Takip edilecek fiyata tıklayın"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Sayfada takip edilecek bölüme tıklayın"
+  },
+  "toolsThatPartHasNo": {
+    "message": "O bölümde takip edilecek metin yok. Daha büyük bir bölüm deneyin."
+  },
+  "toolsPriceGoesDown": {
+    "message": "fiyat düştüğünde"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Yalnızca web sayfaları sonra okunabilir."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Bu yolla yalnızca herkese açık web'deki dosyalar gönderilebilir."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ botunun henüz kendi bilgisayarı yok.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "Dosya indirilemedi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Bu bağlantı, Casama'nın gönderim yapmadığı bir yere çıkıyor."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Bu bağlantı bir dosya değil, bir web sayfası açıyor (oturum açmanız gerekebilir)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "Bir bilgisayara gönderilen dosyalar 100 MB ile sınırlıdır."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "Bilgisayar dosyayı almadı ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "Bu sayfada okunacak metin yok."
+  },
+  "panelWelcomeCasama": {
+    "message": "Casama'ya hoş geldiniz"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Önce Ayarlar'da kurulumu tamamlayın: neyin gönderildiği orada açıklanır ve oturum açabilirsiniz."
+  },
+  "panelOpenSettings": {
+    "message": "Ayarları aç"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ kapalı",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "Şimdilik kapalı. Geri geldiğinde Casama haber verecek."
+  },
+  "panelUpdateNeeded": {
+    "message": "Güncelleme gerekli"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "$PRODUCT$ uzantısını kullanmaya devam etmek için $MINVERSION$ veya daha yeni bir sürüme güncelleyin.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Bakımda"
+  },
+  "panelSignInOnceIn": {
+    "message": "Ayarlar'da bir kez oturum açın: web uygulamasıyla, bir oturum açma bağlantısıyla veya e-postayla gelen bir kodla."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Henüz çalışma alanı yok"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Casama uygulamasında bir çalışma alanı oluşturun, sonra geri gelin."
+  },
+  "panelSwitchAccount": {
+    "message": "Hesap değiştir"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Ayrı bir pencerede aç"
+  },
+  "panelChat": {
+    "message": "Sohbet"
+  },
+  "panelInbox": {
+    "message": "Gelen Kutusu"
+  },
+  "panelLibrary": {
+    "message": "Kitaplık"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Telefonunuzda devam edin"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Bot adımlarını onaylayın, sohbet edin ve sesli aramaları her yerden yanıtlayın."
+  },
+  "panelGetApp": {
+    "message": "Uygulamayı edin"
+  },
+  "panelNotNow": {
+    "message": "Şimdi değil"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casama'nın arka plan hizmeti yanıt vermedi. Tekrar deneyin."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Bu tarayıcı eşleştirildi."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Çalışma alanınız, botların üyelerin tarayıcılarını kullanmasına izin vermiyor."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Botların bu tarayıcıyı kullanmasına izin ver"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Böylece botlarınız, siz istediğinizde bu tarayıcıda sayfa açabilir. Riskli adımlarda önce size sorarlar."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Eklendi. Botunuz bunu sonraki özetinizde kısaca anlatacak."
+  },
+  "panelPickBotFirst": {
+    "message": "Önce bir bot seçin."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Takip ediliyor. Değiştiğinde $NAME$ size haber verecek.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Dosya gönderiliyor…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$, $NAME2$ botunun bilgisayarında, İndirilenler klasöründe.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Yükleniyor…"
+  },
+  "inboxAll": {
+    "message": "Tümü"
+  },
+  "inboxNeedsYou": {
+    "message": "Sizden yanıt bekliyor"
+  },
+  "inboxBriefs": {
+    "message": "Özetler"
+  },
+  "inboxUpdates": {
+    "message": "Güncellemeler"
+  },
+  "inboxApprovals": {
+    "message": "Onaylar"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Ekranda sizi bekliyor"
+  },
+  "inboxAskedFor": {
+    "message": "İstenen"
+  },
+  "inboxSkillProposals": {
+    "message": "Beceri önerileri"
+  },
+  "inboxSuggestions": {
+    "message": "Öneriler"
+  },
+  "inboxWorkingNow": {
+    "message": "Şu an çalışıyor"
+  },
+  "inboxMarkAllRead": {
+    "message": "Tümünü okundu işaretle"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Şu anda sizden yanıt bekleyen bir şey yok."
+  },
+  "inboxTodaysBrief": {
+    "message": "Bugünün özeti"
+  },
+  "inboxReadItAllIn": {
+    "message": "Tamamını Casama'da okuyun"
+  },
+  "inboxOpenInCasama": {
+    "message": "Casama'da aç"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Onaylandı"
+  },
+  "inboxDenied": {
+    "message": "Reddedildi"
+  },
+  "inboxApprove": {
+    "message": "Onayla"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Talimatları önizle"
+  },
+  "inboxSavedSkill": {
+    "message": "\"$NAME$\" becerisi kaydedildi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Kapatıldı."
+  },
+  "inboxDismiss": {
+    "message": "Kapat"
+  },
+  "inboxSetupKey": {
+    "message": "Kurulum anahtarı"
+  },
+  "inboxValue": {
+    "message": "Değer"
+  },
+  "inboxSendServer": {
+    "message": "Sunucuya gönder"
+  },
+  "inboxDecline": {
+    "message": "Reddet"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ şunu istiyor: $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Reddedildi"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Gönderildi. Bot artık bunu kullanabilir."
+  },
+  "inboxOnIt": {
+    "message": "Bot işe koyuldu"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Bir daha önerilmeyecek"
+  },
+  "inboxDismissed2": {
+    "message": "Kapatıldı"
+  },
+  "inboxDoIt": {
+    "message": "Yap"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Bir daha önerme"
+  },
+  "inboxOpen": {
+    "message": "Aç"
+  },
+  "inboxMarkRead": {
+    "message": "Okundu işaretle"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ çalışıyor",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Durduruldu"
+  },
+  "inboxStop": {
+    "message": "Durdur"
+  },
+  "inboxWatch": {
+    "message": "İzle"
+  },
+  "chatComputerPlace": {
+    "message": "Bilgisayar seçimi"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Bu sekmeyi sesiyle birlikte en fazla iki dakika kaydet"
+  },
+  "chatRecordThisTab": {
+    "message": "Bu sekmeyi kaydet"
+  },
+  "chatRecord": {
+    "message": "Kayıt"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Bu sayfa hakkında sorun…"
+  },
+  "chatMessage": {
+    "message": "Mesaj"
+  },
+  "chatSend": {
+    "message": "Gönder"
+  },
+  "chatConversation": {
+    "message": "Konuşma"
+  },
+  "chatAttachFile": {
+    "message": "Dosya ekle"
+  },
+  "chatAttach": {
+    "message": "Ekle"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Sayfa üzerinde bir kutu çizin"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Sayfanın bir bölümünün ekran görüntüsünü al"
+  },
+  "chatRegion": {
+    "message": "Bölge"
+  },
+  "chatPointAtPartPage": {
+    "message": "Sayfanın bir bölümünü işaret et"
+  },
+  "chatPoint": {
+    "message": "İşaret et"
+  },
+  "chatNewConversation": {
+    "message": "Yeni konuşma"
+  },
+  "chatNew": {
+    "message": "Yeni"
+  },
+  "chatTalkWithBot": {
+    "message": "Botla konuş"
+  },
+  "chatStartLiveCall": {
+    "message": "Canlı arama başlat"
+  },
+  "chatCall": {
+    "message": "Ara"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Günlük limit sıfırlaması uygulandı."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "Çalışma alanınızın kredisi bitti."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "Bugünkü Casama Cloud limiti doldu."
+  },
+  "chatGroupChats": {
+    "message": "Grup sohbetleri"
+  },
+  "chatGeneral": {
+    "message": "Genel"
+  },
+  "chatLoadEarlier": {
+    "message": "Öncekileri yükle"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Fiyat düşüşleri takip ediliyor."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Fiyat takibi durduruldu."
+  },
+  "chatPreviousVersion": {
+    "message": "Önceki sürüm"
+  },
+  "chatNextVersion": {
+    "message": "Sonraki sürüm"
+  },
+  "chatSaveResend": {
+    "message": "Kaydet ve yeniden gönder"
+  },
+  "chatEdit": {
+    "message": "Düzen"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Bu yanıt bildirilsin mi? Neden ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Bildirildi. Teşekkürler."
+  },
+  "chatReactions": {
+    "message": "Tepkiler"
+  },
+  "chatReactWith": {
+    "message": "$E$ ile tepki ver",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Tepki ver"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Bu dosya indirilemedi."
+  },
+  "chatReadAloud": {
+    "message": "Sesli okuma"
+  },
+  "chatRegenerate": {
+    "message": "Yeniden oluştur"
+  },
+  "chatCopied": {
+    "message": "Kopyalandı"
+  },
+  "chatCopy": {
+    "message": "Kopyala"
+  },
+  "chatReport": {
+    "message": "Bildir"
+  },
+  "chatWhatWasSent": {
+    "message": "Gönderilenler"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Yalnızca mesajınız"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Çalıştırma zaman çizelgesini aç"
+  },
+  "chatPage": {
+    "message": "Sayfa: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Sayfa adresi"
+  },
+  "chatSelection": {
+    "message": "Seçim · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Döküm"
+  },
+  "chatPageText": {
+    "message": "Sayfa metni"
+  },
+  "chatScreenshot": {
+    "message": "Ekran görüntüsü"
+  },
+  "chatRemoveAppMention": {
+    "message": "Uygulama etiketini kaldır"
+  },
+  "chatTenFilesAtMost": {
+    "message": "En fazla on dosya."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Dosyalar en fazla 50 MB olabilir."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "Görsel yüklenemedi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Açık sekme yok."
+  },
+  "chatStop": {
+    "message": "Durdur $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Hiçbir şey kaydedilmedi."
+  },
+  "chatPartPagePng": {
+    "message": "Sayfanın bir bölümü.png"
+  },
+  "chatDictate": {
+    "message": "Dikte et"
+  },
+  "chatDictateMessage": {
+    "message": "Sesle mesaj yaz"
+  },
+  "chatMic": {
+    "message": "Mikrofon"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Açılan sekmede mikrofona izin verin, sonra tekrar deneyin."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Söyledikleriniz yazıya dökülüyor…"
+  },
+  "chatScreenshotPng": {
+    "message": "Ekran görüntüsü.png"
+  },
+  "chatSending": {
+    "message": "$LABEL$ gönderiliyor…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Sekme: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Sayfanın bir bölümü: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Sayfa metni, bu bilgisayarda kısaltıldı (önceki boyut: $SIZE$)",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Bağlandı: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Yaptığını kontrol ediyor…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Önce okuyun: metin sayfanın metin kutusuna eklenir ve sayfa onu görebilir."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Sayfa değişti; bunun yerine yanıtı kopyalayın."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Metin kutusuna eklendi. Kontrol edin, sonra kendiniz gönderin."
+  },
+  "chatTextBoxIsGone": {
+    "message": "Metin kutusu artık yok; bunun yerine yanıtı kopyalayın."
+  },
+  "chatPutItInText": {
+    "message": "Metin kutusuna ekle"
+  },
+  "chatWorking": {
+    "message": "Çalışıyor: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Çalışıyor: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Araç başarısız oldu"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "Botun ekranda yardımınıza ihtiyacı var."
+  },
+  "chatServer": {
+    "message": "Sunucu"
+  },
+  "chatLocalServer": {
+    "message": "Yerel sunucu"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ için Casama masaüstü uygulamasında yeniden oturum açmanız gerekiyor.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Hakkınızda bölümüne kaydedildi."
+  },
+  "chatSavedMemory": {
+    "message": "Hafızaya kaydedildi."
+  },
+  "chatUndo": {
+    "message": "Geri Al"
+  },
+  "chatUndone": {
+    "message": "Geri alındı"
+  },
+  "chatUsingSkill": {
+    "message": "Beceri kullanılıyor: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Yedek bir modele geçildi."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Kontrol noktası kaydedildi: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Botun bilgisayarı başlatılıyor…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Araç takımı güncellendi"
+  },
+  "chatWidget": {
+    "message": "Araç takımı: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "Çalıştırma başarısız oldu."
+  },
+  "chatStopped": {
+    "message": "Durduruldu."
+  },
+  "chatClickPartPageYou": {
+    "message": "Kastettiğiniz sayfa bölümüne tıklayın"
+  },
+  "chatSkill": {
+    "message": "Beceri · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "$NAME$ becerini kullan: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Henüz sayfa komutu yok"
+  },
+  "chatAddThemInSettings": {
+    "message": "Ayarlar'dan ekleyin"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Bu gruptaki tüm botlara sor"
+  },
+  "chatBotInThisGroup": {
+    "message": "Bu gruptaki bot"
+  },
+  "chatApps": {
+    "message": "Uygulamalar"
+  },
+  "chatTabs": {
+    "message": "Sekmeler"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Casama'nın açık sekmeleri listelemesine izin ver"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "@ ile başka bir sekme seçmek için gerekli"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Sekme eklemek için Casama'nın sekme başlıklarınızı görmesi gerekiyor."
+  },
+  "chatThisPageBefore": {
+    "message": "Bu sayfa daha önce: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Göster"
+  },
+  "chatNothingOnServerFor": {
+    "message": "Sunucuda bu sayfa için bir şey yok."
+  },
+  "chatOnThisComputer": {
+    "message": "Bu bilgisayarda:"
+  },
+  "chatThisComputer": {
+    "message": "Bu bilgisayar"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Bu bilgisayarda yanıtlandı. Hiçbir şey gönderilmedi."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Bu bilgisayarda yanıtlanıyor…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Bu bilgisayarda yanıtlandı: sayfa içeriğini özel modellerle sınırlıyorsunuz. Hiçbir şey gönderilmedi."
+  },
+  "chatOnCall": {
+    "message": "Sesli aramada"
+  },
+  "chatCallEnded": {
+    "message": "Arama sona erdi"
+  },
+  "chatCallCouldntStart": {
+    "message": "Arama başlatılamadı"
+  },
+  "chatUnmute": {
+    "message": "Sesi aç"
+  },
+  "chatMute": {
+    "message": "Sessize al"
+  },
+  "chatHangUp": {
+    "message": "Kapat"
+  },
+  "chatClose": {
+    "message": "Kapat"
+  },
+  "chatApproveThisStep": {
+    "message": "Bu adım onaylansın mı?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Düşük risk"
+  },
+  "riskMedium": {
+    "message": "Orta risk"
+  },
+  "riskHigh": {
+    "message": "Yüksek risk"
+  },
+  "riskOnPlace": {
+    "message": " · cihaz: $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "$FILE$ dosyasını $HOST$ sitesindeki bir sayfaya yükler",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Sayfayı çevir"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "Sayfa zaten sizin dilinizde."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Bu bilgisayarda çevrildi."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Bu sayfayı benim dilime çevir."
+  },
+  "moreReadPageAloud": {
+    "message": "Sayfayı sesli oku"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Sesli okunuyor. Durdurmak için tekrar dokunun."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Bu sayfanın bir bölümünü takip et"
+  },
+  "moreReadItForMe": {
+    "message": "Benim için sonra oku"
+  },
+  "moreSendTheseTabs": {
+    "message": "Bu sekmeleri gönder"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Sekmeleri göndermek için Casama'nın onları görmesi gerekiyor."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Bu sekmelerin hiçbiri gönderilemiyor."
+  },
+  "moreSearchCasama": {
+    "message": "Casama'da ara"
+  },
+  "moreThisPage": {
+    "message": "Bu sayfa"
+  },
+  "moreRoutines": {
+    "message": "Rutinler"
+  },
+  "moreLiveView": {
+    "message": "Canlı görünüm"
+  },
+  "moreUsageThisMonth": {
+    "message": "Bu ayki kullanım"
+  },
+  "moreYourBrowser": {
+    "message": "Tarayıcınız"
+  },
+  "moreThisBrowser": {
+    "message": "Bu tarayıcı"
+  },
+  "moreSearching": {
+    "message": "Aranıyor…"
+  },
+  "moreNothingFound": {
+    "message": "Hiçbir şey bulunamadı."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ çalışıyor.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Şimdi çalıştır"
+  },
+  "morePause": {
+    "message": "Duraklat"
+  },
+  "moreResume": {
+    "message": "Sürdür"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Henüz rutin yok."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama, Google Meet'e erişemiyor. Toplantı notlarını Ayarlar'dan yeniden açın."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama altyazılardan not alıyor"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Meet'te altyazıları açın (CC düğmesi): notlar bunlardan alınır."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Altyazılardan not al"
+  },
+  "moreMeetingNotes": {
+    "message": "Toplantı notları"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Bu özellik, siz durdurana kadar Meet altyazılarında görünenleri, yani herkesin sözlerini toplar. Çalışırken ekranınızda bir afiş görünür. Bulunduğunuz yerde başkalarının sözlerini kaydetmek onların onayını gerektirebilir: önce onlara haber verin."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Kopyalandı. Meet sohbetine yapıştırın."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Sohbet için bir not kopyala"
+  },
+  "moreIveToldOthersOn": {
+    "message": "Görüşmedeki diğer kişilere haber verdim"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Altyazılardan not alınıyor"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Hiç altyazı toplanmadı."
+  },
+  "moreStopWriteNotes": {
+    "message": "Durdur ve not yaz"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Durduruldu. Hiçbir şey gönderilmedi."
+  },
+  "moreStopWithoutSending": {
+    "message": "Göndermeden durdur"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Şu anda açık bilgisayar yok."
+  },
+  "morePopOut": {
+    "message": "Ayrı pencere"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Casama'da devral"
+  },
+  "moreStopWatching": {
+    "message": "Takibi durdur"
+  },
+  "moreUnlimited": {
+    "message": "Sınırsız"
+  },
+  "moreUseResetSaved": {
+    "message": "Sıfırlama kullan ($AVAILRESETS$ kayıtlı)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Planları gör"
+  },
+  "moreOwnKeys": {
+    "message": "Kendi anahtarlarınız"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Günlük sıfırlamayı kullan ($AVAILABLERESETS$ kaldı)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Bağlantınızı kontrol edin.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama bu siteyi hâlâ okuyamıyor."
+  },
+  "commonAllowedTryAgain": {
+    "message": "İzin verildi. Tekrar deneyin."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Bu sitede izin ver"
+  },
+  "commonTryAgain": {
+    "message": "Yeniden dene"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ dk önce",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ sa önce",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Çalışıyor…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Bir bot devralmanızı istiyor"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "$LOGIN_HOST$ için oturum açma istendi",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Bilgisayar"
+  },
+  "chatCardTakeControl": {
+    "message": "Kontrolü al"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Kullanıcı adı veya e-posta"
+  },
+  "chatCardPassword": {
+    "message": "Parola"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Kasaya gönder ve oturum aç"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "$HOST$ için doğrudan Kasanıza gönderildi. Bu tarayıcıda asla saklanmaz.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Bir dahaki sefere hatırla"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "$HOST$ için giriş bilgileri paylaşıldı. Bot oturum açıyor.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Giriş bilgilerini paylaş"
+  },
+  "chatCardExpired": {
+    "message": "Süresi doldu."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Bot şunu istiyor: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Kasaya gönder"
+  },
+  "chatCardDeclined": {
+    "message": "Reddedildi."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Kasaya gönderildi. Bot artık bunu kullanabilir."
+  },
+  "chatCardSentVault": {
+    "message": "Kasaya gönderildi."
+  },
+  "chatCardSubmit": {
+    "message": "Gönder"
+  },
+  "chatCardAnswered": {
+    "message": "Yanıtlandı."
+  },
+  "chatCardCancelled": {
+    "message": "İptal edildi."
+  },
+  "chatCardMcpServer": {
+    "message": "MCP sunucusu"
+  },
+  "chatCardCheckingServer": {
+    "message": "Sunucu kontrol ediliyor…"
+  },
+  "chatCardConnect": {
+    "message": "$NAME$ bağla",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ kendi bilgisayarınızda çalışır. Casama masaüstü uygulamasında Yerel MCP sunucuları bölümünden ekleyin.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Casama'da Entegrasyonlar'ı aç"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Açılan sekmede oturum açmayı tamamlayın…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$ bağlandı.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Oturum açma beklenirken süre doldu."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API anahtarı veya token"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Önce bir API anahtarı girin."
+  },
+  "chatCardSignIn": {
+    "message": "$NAME$ için oturum aç",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ aramayı sonlandırdı",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Bağlantı koptu"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Sessizlik nedeniyle sona erdi"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Arama sınırına ulaşıldı"
+  },
+  "chatCardNoAnswer": {
+    "message": "Yanıt yok"
+  },
+  "chatCardVoiceCall": {
+    "message": "Sesli arama"
+  },
+  "chatCardPhoneCall": {
+    "message": "Telefon araması"
+  },
+  "chatCardCallBack": {
+    "message": "Geri ara"
+  },
+  "chatCardWritingSummary": {
+    "message": "Özet yazılıyor…"
+  },
+  "chatCardTranscript": {
+    "message": "Döküm ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Siz: "
+  },
+  "chatCardGalleryItem": {
+    "message": "Galeri öğesi"
+  },
+  "chatCardViewInGallery": {
+    "message": "Galeri'de görüntüle"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ token",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Otomatik"
+  },
+  "screenBotsScreen": {
+    "message": "Botun ekranı"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Botun ekran önizlemesi"
+  },
+  "screenLive": {
+    "message": "Canlı"
+  },
+  "screenHideScreenPreview": {
+    "message": "Ekran önizlemesini gizle"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Çevrimdışısınız. Burada tutuluyor ve tekrar bağlandığınızda gönderilecek."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Ekran görüntüsü Kitaplık'a kaydedildi."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Kitaplık'a PDF olarak kaydedildi."
+  },
+  "librarySavedLibrary": {
+    "message": "Kitaplık'a kaydedildi."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Not Kitaplık'a kaydedildi."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Görsel Kitaplık'a kaydedildi."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "Site bilgi olarak ekleniyor."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "Sayfa bilgi olarak ekleniyor."
+  },
+  "libraryTaskMade": {
+    "message": "Görev oluşturuldu."
+  },
+  "libraryProject": {
+    "message": "Proje"
+  },
+  "libraryNoProject": {
+    "message": "Proje yok"
+  },
+  "libraryWholeWorkspace": {
+    "message": "Tüm çalışma alanı"
+  },
+  "libraryFilterLibrary": {
+    "message": "Kitaplık'ı filtrele…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Kitaplık'ı filtrele"
+  },
+  "libraryImages": {
+    "message": "Görseller"
+  },
+  "libraryDocs": {
+    "message": "Belgeler"
+  },
+  "libraryNotes": {
+    "message": "Notlar"
+  },
+  "libraryFiles": {
+    "message": "Dosyalar"
+  },
+  "librarySaveThisPage": {
+    "message": "Bu sayfayı kaydet"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "Bir projeye"
+  },
+  "librarySendItCasama": {
+    "message": "Casama'ya gönder"
+  },
+  "libraryFor": {
+    "message": "Kimin için"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Sayfayı bilgiye ekle"
+  },
+  "libraryAddWholeSite": {
+    "message": "Tüm siteyi ekle"
+  },
+  "libraryMakeTask": {
+    "message": "Görev oluştur"
+  },
+  "libraryOpenTasks": {
+    "message": "Açık görevler"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Açık görev yok."
+  },
+  "libraryMarkDone": {
+    "message": "\"$TITLE$\" görevini tamamlandı olarak işaretle",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Görev tamamlandı olarak işaretlendi."
+  },
+  "libraryTaskReopened": {
+    "message": "Görev yeniden açıldı."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "Tekrar çevrimiçi olduğunuzda gönderilmeyi bekleyen: $Q$",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Kitaplık'tan kaldırıldı."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Bu filtreyle eşleşen bir şey yok."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "Kitaplık'ta henüz bir şey yok."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Yeniler dahil tüm botlar"
+  },
+  "browserPickAtLeastOne": {
+    "message": "En az bir bot seçin."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "İzin verdiğiniz botlar, zaten oturum açmış olduğunuz bu tarayıcıda sayfa açabilir ve işlem yapabilir. Her bot kendi sekme grubunda çalışır ve diğer sekmelerinizi asla görmez. Gönderme, satın alma, silme, yayınlama, paylaşma veya oturum açma adımlarında önce size sorulur. Bir bot çalışırken Chrome, Casama'nın bu tarayıcıda hata ayıkladığını belirten bir çubuk gösterir; bu çubuktaki İptal düğmesi botu durdurur."
+  },
+  "browserConnected": {
+    "message": "Bağlandı"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Bu tarayıcı eşleştirildi · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Kullanabilecek botlar"
+  },
+  "browserTeachSkillHere": {
+    "message": "Burada bir beceri öğret"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Eşleştirme kaldırıldı. Botlar artık bu tarayıcıyı kullanamaz."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Bu tarayıcının eşleştirmesini kaldır"
+  },
+  "browserNever": {
+    "message": "Hiçbir zaman"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Bu tarayıcıda çalışıyor"
+  },
+  "browserWaitingForYou": {
+    "message": "Sizi bekliyor"
+  },
+  "browserHandBack": {
+    "message": "Geri ver"
+  },
+  "browserStopRecording": {
+    "message": "Kaydı durdur"
+  },
+  "browserBotTeach": {
+    "message": "Öğretilecek bot"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Bulunduğunuz sekmede bir görevi bir kez yapın; Casama bunu botun burada tekrarlayabileceği bir beceriye dönüştürür."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Önce başlanacak sayfayı açın."
+  },
+  "browserTeachInThisTab": {
+    "message": "Bu sekmede öğret"
+  },
+  "browserWritingSkill": {
+    "message": "Beceri yazılıyor…"
+  },
+  "browserSavedSkill": {
+    "message": "\"$NAME$\" becerisi kaydedildi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Beceriyi kaydet"
+  },
+  "browserEditInCasama": {
+    "message": "Casama'da düzenle"
+  },
+  "browserDiscard": {
+    "message": "Vazgeç"
+  },
+  "browserStartOver": {
+    "message": "Baştan başla"
+  },
+  "helperSummarizeVideo": {
+    "message": "Videoyu özetle"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Bu videoyu zaman damgalarıyla beş maddede özetle."
+  },
+  "helperChapters": {
+    "message": "Bölümler"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Bu videonun bölümlerini zaman damgalarıyla listele."
+  },
+  "helperSummarizeThread": {
+    "message": "İleti dizisini özetle"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Bu e-posta dizisini özetle: kim ne istiyor ve neler hâlâ yanıt bekliyor."
+  },
+  "helperDraftReply": {
+    "message": "Yanıt taslağı yaz"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Bu e-posta dizisine benim üslubumla bir yanıt taslağı yaz. Yalnızca e-postanın metniyle yanıt ver."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Pull request'i özetle"
+  },
+  "helperSummarizeIssue": {
+    "message": "Issue'yu özetle"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Bunu özetle: ne hakkında, ne durumda ve ne isteniyor."
+  },
+  "helperReviewNotes": {
+    "message": "İnceleme notları"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Bu pull request için inceleme notları yaz: riskler, sorular ve öneriler."
+  },
+  "helperAnswerThis": {
+    "message": "Bunu yanıtla"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Aramamı bu sonuçlardan, kullandığın bağlantılarla birlikte yanıtla: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Bu tartışmayı özetle: ana noktalar, insanların nerede hemfikir olduğu ve nerede ayrıştığı."
+  },
+  "helperCompare": {
+    "message": "Karşılaştır"
+  },
+  "helperCompareThisProductWith": {
+    "message": "Bu ürünü iki üç alternatifle karşılaştır: fiyat, neyi daha iyi, neyi daha kötü."
+  },
+  "helperWatchPrice": {
+    "message": "Fiyatı takip et"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: özet ve bölümler"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: ileti dizisi özeti ve yanıt taslağı"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: pull request ve issue özetleri, inceleme notları"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Arama sonuçları: yanında bir yanıt"
+  },
+  "helperLongThreadsOnX": {
+    "message": "X, LinkedIn ve Reddit'teki uzun tartışmalar"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Alışveriş sayfaları: karşılaştırma, fiyat takibi"
+  },
+  "pagebarAsk": {
+    "message": "Sor"
+  },
+  "pagebarExplainThis": {
+    "message": "Bunu açıkla."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Bunu özetle."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Bunu Türkçeye çevir (zaten Türkçeyse İngilizceye)."
+  },
+  "pagebarHighlight": {
+    "message": "Vurgula"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Vurgu kaydedilemedi."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Vurgulandı. Botlarınız onu bulabilir."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Casama ile yaz"
+  },
+  "pagebarDraftIt": {
+    "message": "Taslağını yaz"
+  },
+  "pagebarDraftNewOne": {
+    "message": "Yeni bir taslak yaz"
+  },
+  "pagebarShorten": {
+    "message": "Kısalt"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Benim üslubumla yanıtla"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Gizle"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "Bu zaten yanıtlandı."
+  },
+  "askYouCanChangeSites": {
+    "message": "Siteleri daha sonra Casama seçeneklerinde, Tarayıcınız bölümünden değiştirebilirsiniz."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "5 dakika içinde kimse yanıt vermezse bota hayır yanıtı verilir."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "İzlemek için Casama'da oturum açın."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: canlı görünüm",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Canlı video"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · ekran görüntüleri kullanılıyor",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Ekran görüntüleri ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Ekran görüntüleri"
+  },
+  "cardStale": {
+    "message": " · Güncel değil ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "İzleniyor"
+  },
+  "cardWatchPrice": {
+    "message": "Fiyatı takip et"
+  },
+  "cardRefresh": {
+    "message": "Yenile"
+  },
+  "cardStays": {
+    "message": "Konaklamalar"
+  },
+  "cardProducts": {
+    "message": "Ürünler"
+  },
+  "cardOpenMap": {
+    "message": "Haritayı aç ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · yakınlaştırma $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Konu"
+  },
+  "cardDraftPost": {
+    "message": "Gönderi taslağı"
+  },
+  "cardMessageDraft": {
+    "message": "Mesaj taslağı"
+  },
+  "cardTo": {
+    "message": "Alıcı: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Katılımcılar: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Takvime ekle"
+  },
+  "cardSkip": {
+    "message": "Atla"
+  },
+  "cardReply": {
+    "message": "Yanıtla: $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Yanıtla"
+  },
+  "cardChoose": {
+    "message": "Seç: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Seç"
+  },
+  "cardNoneThese": {
+    "message": "Hiçbiri"
+  },
+  "cardNone": {
+    "message": "Hiçbiri"
+  },
+  "cardCancelIt": {
+    "message": "İptal et"
+  },
+  "cardHL": {
+    "message": " Y:$VALUE$° D:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Hissedilen $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Nem %$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Rüzgar $VALUE$ km/sa",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$ tahmini",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Gün: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "en düşük $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Aktarmasız"
+  },
+  "cardHM": {
+    "message": "$VALUE$ sa $VALUE2$ dk",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Uçuşu rezerve et ↗"
+  },
+  "cardPros": {
+    "message": "Artıları"
+  },
+  "cardCons": {
+    "message": "Eksileri"
+  },
+  "cardVerdict": {
+    "message": "Karar: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Doğru! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Doğru yanıt: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Toplam"
+  },
+  "cardConfirm": {
+    "message": "Onayla"
+  },
+  "cardTrackPackage": {
+    "message": "Kargoyu takip et"
+  },
+  "cardTrack": {
+    "message": "Takip et"
+  },
+  "cardViewOrder": {
+    "message": "Siparişi görüntüle ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Casama'da aç ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Oturumunuz kapandı. Ayarlar'dan yeniden oturum açın."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "Sunucu bunu reddetti ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Bilginize: bu görüşmenin notlarını Casama ile altyazılardan alıyorum. İstemezseniz bana söyleyin."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama'nın kendi sayfaları okunamaz veya bir bota gönderilemez."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Bankacılık ve ödeme siteleri varsayılan olarak kapalıdır."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Sağlık siteleri varsayılan olarak kapalıdır."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Parola yöneticileri varsayılan olarak kapalıdır."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Resmî kimlik siteleri varsayılan olarak kapalıdır."
+  },
+  "guardYouPutThisSite": {
+    "message": "Bu siteyi engel listenize eklediniz."
+  },
+  "recordAlreadyRecording": {
+    "message": "Zaten kayıt yapılıyor."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ bir sekmeyi kaydedemiyor.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Mikrofon izni reddedildi."
+  },
+  "contextPageAddressTitle": {
+    "message": "Sayfa adresi ve başlığı"
+  },
+  "contextSelectedText": {
+    "message": "Seçili metin"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Gönderilmeyi bekleyen çok fazla öğe var. Önce internete bağlanın."
+  },
+  "browserCasamaFor": {
+    "message": "$NAME$ için Casama",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Sunucunun adresini girin."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Bu bir web adresi değil."
+  },
+  "serversAddressMustStartWith": {
+    "message": "Adres https:// ile başlamalı."
+  },
+  "serversUseHttpsForServer": {
+    "message": "İnternetteki bir sunucu için https:// kullanın."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Kullanıcı adını adresten çıkarın."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Oturum açma bağlantısının tamamını veya ksc_ ile başlayan kodu yapıştırın."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Bu bağlantı bir Casama oturum açma bağlantısı değil. Uygulamada yeni bir tane gösterin."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama'nın bu sekmeyi okumak için izninize ihtiyacı var."
+  },
+  "pageThisPageHasPassword": {
+    "message": "Bu sayfada parola veya kart alanı olduğu için gönderilmez."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$, uzantıların bu sayfayı okumasına izin vermiyor.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "PDF yüklenemedi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "Bu PDF burada okunamayacak kadar büyük."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Sayfa içeriğini özel modellerle sınırlıyorsunuz (Ayarlar, Cihaz olarak bu tarayıcı) ve bu bot barındırılan bir model kullanıyor. Sayfa çiplerini kapatın veya özel model kullanan bir bota sorun."
+  },
+  "sessionCantReach": {
+    "message": "$SERVER$ sunucusuna ulaşılamıyor.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ bir Casama sunucusu değil.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ oturum açma kodu oluşturamıyor. Bunun yerine e-posta kodu kullanın.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Bu kodun ait olduğu sunucuyu girin."
+  },
+  "sessionThisSignInIs": {
+    "message": "Bu oturum açma $SERVER$ için, ancak o sunucu bu yolla oturum açamıyor.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Bu kod artık geçerli değil. Uygulamadan yeni bir kod alın."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "E-posta adresinizi girin."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "E-postadaki kodu girin."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Oturum açma yanıtı gelmedi. Pencere başka bir sayfada kaldıysa $SERVER$ bu tarayıcıdan oturum açmaya henüz izin vermiyor: bunun yerine e-posta kodu kullanın.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Oturum açma tamamlanmadı. Tekrar deneyin."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Şu anda ekranında hiçbir şey yok."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "Bilgisayar yanıt vermedi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Yeniden bağlanıyor…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Önce bunu kontrol edin."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Bu kart Casama uygulamasında açılır."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Davet bağlantısı kopyalandı."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Tema değiştirildi: $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Casama'da Görünüm açıldı."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Canlı video başlatılıyor…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "Bu bilgisayarda masaüstü yok"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Canlı video kullanılamıyor"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Canlı video bağlantısı kesildi"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Canlı video bağlantısı kurulamadı"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Canlı video sona erdi"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Canlı video zaman aşımına uğradı"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Sekme grubu ($G$ sekme)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Casama'yı diğer cihazlarınızda kullanın"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Sohbetleriniz, botlarınız, onaylarınız ve Kitaplık'ınız cihazlarınız arasında eşitlenir."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone ve iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Sohbet, sesli aramalar ve onaylar her yerde."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Klavye kısayolları ve araç takımlarıyla yerel masaüstü uygulaması."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Sesli istekler, onaylar ve saat kadranı komplikasyonları."
+  },
+  "otherDevicesWebApp": {
+    "message": "Web uygulaması"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Çalışma alanınızı app.casama.ai adresinde, herhangi bir tarayıcıda açın."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Sohbetleriniz, botlarınız, onaylarınız ve Kitaplık'ınız oturum açtığınız her yerde eşitlenir."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android ve Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Google Play'de telefon, tablet ve Wear OS saat."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad ve Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Mobil ve saat uygulamaları: casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows ve Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Kendi bilgisayarınızda çalışma desteğiyle yerel masaüstü uygulamaları."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "app.casama.ai adresinde, her tarayıcıda tam çalışma alanı."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Tüm indirmeler"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Bu bilgisayarın yerleşik modeli kullanılamıyor."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Bu çalıştırmanın adım sınırında duraklatıldı"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Bugünkü ücretsiz limite ulaşıldı"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Şimdilik kredi kalmadı"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Bu ayın bilgisayar saatleri doldu"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Plan limitinize ulaşıldı"
+  },
+  "billingResetsAtInYour": {
+    "message": "Saat diliminize göre $LOCAL$ saatinde sıfırlanır. İlerlemeniz kaydedildi.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Hemen devam etmek için kredi ekleyin veya plan değiştirin."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "UTC gece yarısı sıfırlanır; daha yüksek günlük limitler için planınızı yükseltin."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "Çalışma alanının kredisi tükendi, bu yüzden dikte kapalı. Faturalandırma bölümünden kredi ekleyin veya plan değiştirin."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Bu kod yanlış veya süresi dolmuş. Yeni bir tane isteyin."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "Bu sunucuda o e-postaya ait bir Casama hesabı yok. Önce uygulamada bir hesap oluşturun."
+  },
+  "authTooManyTriesWait": {
+    "message": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin."
+  },
+  "authYouWereSignedOut": {
+    "message": "Oturumunuz kapatıldı. Yeniden oturum açın."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Oturum açma şu anda kullanılamıyor. Birazdan tekrar deneyin."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Bunu daha net ve kısa olacak şekilde yeniden yaz. Anlamı koru."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Onay yanıtlanamadı"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Bir bot onayınızı bekliyor"
+  },
+  "alertsBotAsksFor": {
+    "message": "Bir bot şunu istiyor: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Yalnızca web sayfaları kullanılabilir."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Chrome Web Mağazası bir bot tarafından kullanılamaz."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Casama'nın kendi sayfaları bir bot tarafından kullanılamaz."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Bu site botlara kapalı."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Botların izin isteyebilmesi için Casama seçeneklerinden açın.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Bir bot bu sitede çalışmak istiyor."
+  },
+  "setHiddenOnceToday": {
+    "message": "Site değiştiği için bugün bir kez gizlendi."
+  },
+  "setHiddenTimesToday": {
+    "message": "Site değiştiği için bugün $COUNT$ kez gizlendi.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · son görülme $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "1 yer işareti içe aktarıldı."
+  },
+  "setBroughtInBookmarks": {
+    "message": "$COUNT$ yer işareti içe aktarıldı.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "$TITLE$ sayfasındaki fiyat",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Bir sayfadaki fiyat"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Bir sayfa"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (iptal için Esc)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Tablo"
+  },
+  "pickerHeading": {
+    "message": "Başlık"
+  },
+  "pickerButton": {
+    "message": "Düğme"
+  },
+  "pickerPicture": {
+    "message": "Resim"
+  },
+  "pickerPart": {
+    "message": "Bölüm"
+  },
+  "pageDragOverPart": {
+    "message": "Sormak istediğiniz bölümün üzerine sürükleyin. İptal için Esc."
+  },
+  "chatAskBotAboutPage": {
+    "message": "$NAME$ botuna bu sayfa ya da başka herhangi bir şey hakkında soru sorun.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Bir bota bu sayfa ya da başka herhangi bir şey hakkında soru sorun."
+  },
+  "chatPageTitle": {
+    "message": "Sayfa: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$ botunun ekranı",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "Sonraki mesajınıza 1 sekme eklendi."
+  },
+  "moreTabsAdded": {
+    "message": "Sonraki mesajınıza $COUNT$ sekme eklendi.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "sonraki: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "açık"
+  },
+  "moreRoutinePaused": {
+    "message": "duraklatıldı"
+  },
+  "moreOneCaptionLine": {
+    "message": "Şimdiye kadar 1 altyazı satırı."
+  },
+  "moreCaptionLines": {
+    "message": "Şimdiye kadar $COUNT$ altyazı satırı.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Meet'te altyazılar kapalı."
+  },
+  "moreTranscriptOf": {
+    "message": "Döküm: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet görüşmesi"
+  },
+  "moreCreditsLeft": {
+    "message": "$AMOUNT$ kredi kaldı",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Günlük sınır"
+  },
+  "moreResets": {
+    "message": "sıfırlanma: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "$LIMIT$ saatten $LEFT$ saat kaldı",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "Bu ay 1 çalıştırma"
+  },
+  "moreRunsThisMonth": {
+    "message": "Bu ay $COUNT$ çalıştırma",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "1 sağlayıcı anahtarınız bağlı"
+  },
+  "chatCardOnPlace": {
+    "message": " $PLACE$ üzerinde",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Çalışıyor: $TOOL$ (1 adım)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Çalışıyor: $TOOL$ ($COUNT$ adım)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1 adım kullanıldı ($FAILED$ başarısız)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$ adım kullanıldı ($FAILED$ başarısız)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1 adım kullanıldı"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$ adım kullanıldı",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "son tarih $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "bitiş: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Kaydediliyor · 1 adım. Görevi sekmede yapın; parolalar asla kaydedilmez."
+  },
+  "browserRecordingSteps": {
+    "message": "Kaydediliyor · $COUNT$ adım. Görevi sekmede yapın; parolalar asla kaydedilmez.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Tüm gün"
+  },
+  "cardAudio": {
+    "message": "Ses"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ karakter",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$ bin karakter",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 tepki"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ tepki",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", sizinki dahil"
+  },
+  "askWindowTitle": {
+    "message": "Casama sizden yanıt bekliyor"
+  },
+  "liveWindowTitle": {
+    "message": "Canlı görünüm"
+  }
+}

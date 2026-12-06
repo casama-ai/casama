@@ -15,6 +15,7 @@ import {
   type SensitiveSiteKind,
   sensitiveSiteKind,
 } from "@casama/safety";
+import { i18n } from "./i18n.ts";
 
 export type GuardKind = "casama" | SensitiveSiteKind | "never";
 
@@ -58,12 +59,12 @@ export function guardUrl(url: string | undefined, opts: GuardOptions = {}): Guar
 }
 
 export const GUARD_REASON: Record<GuardKind, string> = {
-  casama: "Casama's own pages can't be read or sent to a bot.",
-  banking: "Banking and payment sites are off by default.",
-  health: "Health sites are off by default.",
-  passwords: "Password managers are off by default.",
-  government: "Government ID sites are off by default.",
-  never: "You put this site on your never-list.",
+  casama: i18n("guardCasamasOwnPagesCant"),
+  banking: i18n("guardBankingPaymentSitesAre"),
+  health: i18n("guardHealthSitesAreOff"),
+  passwords: i18n("guardPasswordManagersAreOff"),
+  government: i18n("guardGovernmentIdSitesAre"),
+  never: i18n("guardYouPutThisSite"),
 };
 
 /** Pages the extension can't script at all (Chrome's own, the store, other extensions). */

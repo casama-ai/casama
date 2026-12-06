@@ -360,7 +360,7 @@ textarea {
 select {
   appearance: none;
   cursor: pointer;
-  padding-right: 40px;
+  padding-inline-end: 40px;
   background-image: var(--chevron-down);
   background-repeat: no-repeat;
   background-position: right 14px center;
@@ -484,7 +484,7 @@ input[type="file"] {
 }
 .empty-badge {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   bottom: 4px;
   width: 38px;
   height: 38px;
@@ -515,7 +515,7 @@ input[type="file"] {
   --badge-icon: var(--i-sparkles);
   width: 32px;
   height: 32px;
-  right: 18px;
+  inset-inline-end: 18px;
   bottom: 8px;
   background: var(--primary);
   color: var(--on-primary);
@@ -528,7 +528,7 @@ input[type="file"] {
   flex-direction: row;
   justify-content: center;
   gap: var(--s-sm);
-  text-align: left;
+  text-align: start;
 }
 .empty-state.compact .empty-art {
   width: 56px;
@@ -617,7 +617,7 @@ details > summary::before {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -2px;
   background: currentColor;
   -webkit-mask: var(--i-chevron-right) center / contain no-repeat;
@@ -704,4 +704,17 @@ dialog.other-devices-dialog .other-devices-item-text strong {
     /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override */
     animation-duration: 0ms !important;
   }
+}
+
+/* Right-to-left languages (Arabic, LOCALIZATION-PLAN Phase 5c): the page's dir comes from
+   chrome.i18n's @@bidi_dir (src/lib/i18n.ts localizePage). Logical properties above cover most
+   of it; these are the pieces CSS can't flip by itself. */
+[dir="rtl"] select {
+  background-position: left 14px center;
+}
+[dir="rtl"] details > summary::before {
+  transform: scaleX(-1);
+}
+[dir="rtl"] details[open] > summary::before {
+  transform: rotate(90deg);
 }

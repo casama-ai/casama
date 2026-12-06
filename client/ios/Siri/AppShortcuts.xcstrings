@@ -54,6 +54,16 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} से पूछें",
+              "${applicationName} में बॉट से पूछें",
+              "${applicationName} में ${bot} से पूछें"
+            ]
+          }
+        },
         "id" : {
           "stringSet" : {
             "state" : "translated",
@@ -94,6 +104,26 @@
             ]
           }
         },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Vraag het ${applicationName}",
+              "Vraag een bot in ${applicationName}",
+              "Vraag ${bot} in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapytaj ${applicationName}",
+              "Zapytaj bota w ${applicationName}",
+              "Zapytaj ${bot} w ${applicationName}"
+            ]
+          }
+        },
         "pt-BR" : {
           "stringSet" : {
             "state" : "translated",
@@ -101,6 +131,26 @@
               "Perguntar ao ${applicationName}",
               "Perguntar a um bot no ${applicationName}",
               "Perguntar para ${bot} no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Спросить ${applicationName}",
+              "Спросить бота в ${applicationName}",
+              "Спросить ${bot} в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "ถาม ${applicationName}",
+              "ถามบอตใน ${applicationName}",
+              "ถาม ${bot} ใน ${applicationName}"
             ]
           }
         },
@@ -194,6 +244,15 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में रूटीन चलाएँ",
+              "${applicationName} में ${routine} चलाएँ"
+            ]
+          }
+        },
         "id" : {
           "stringSet" : {
             "state" : "translated",
@@ -230,12 +289,48 @@
             ]
           }
         },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Voer een routine uit in ${applicationName}",
+              "Voer ${routine} uit in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Uruchom rutynę w ${applicationName}",
+              "Uruchom ${routine} w ${applicationName}"
+            ]
+          }
+        },
         "pt-BR" : {
           "stringSet" : {
             "state" : "translated",
             "values" : [
               "Executar uma rotina no ${applicationName}",
               "Executar ${routine} no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Запустить сценарий в ${applicationName}",
+              "Запустить «${routine}» в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "รันกิจวัตรใน ${applicationName}",
+              "รัน ${routine} ใน ${applicationName}"
             ]
           }
         },
@@ -325,6 +420,15 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में बॉट से बात करें",
+              "${applicationName} में ${bot} से बात करें"
+            ]
+          }
+        },
         "id" : {
           "stringSet" : {
             "state" : "translated",
@@ -361,12 +465,48 @@
             ]
           }
         },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Praat met een bot in ${applicationName}",
+              "Praat met ${bot} in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Porozmawiaj z botem w ${applicationName}",
+              "Porozmawiaj z ${bot} w ${applicationName}"
+            ]
+          }
+        },
         "pt-BR" : {
           "stringSet" : {
             "state" : "translated",
             "values" : [
               "Falar com um bot no ${applicationName}",
               "Falar com ${bot} no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Поговорить с ботом в ${applicationName}",
+              "Поговорить с ${bot} в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "คุยกับบอตใน ${applicationName}",
+              "คุยกับ ${bot} ใน ${applicationName}"
             ]
           }
         },
@@ -456,6 +596,15 @@
             ]
           }
         },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} में किसमें मेरी ज़रूरत है",
+              "${applicationName} में क्या इंतज़ार में है"
+            ]
+          }
+        },
         "id" : {
           "stringSet" : {
             "state" : "translated",
@@ -492,12 +641,48 @@
             ]
           }
         },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Wat wacht op mij in ${applicationName}",
+              "Wat staat te wachten in ${applicationName}"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Co na mnie czeka w ${applicationName}",
+              "Co czeka w ${applicationName}"
+            ]
+          }
+        },
         "pt-BR" : {
           "stringSet" : {
             "state" : "translated",
             "values" : [
               "O que precisa de mim no ${applicationName}",
               "O que está pendente no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Что ждёт меня в ${applicationName}",
+              "Что ожидает в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "มีอะไรรอฉันใน ${applicationName} บ้าง",
+              "มีอะไรรออยู่ใน ${applicationName} บ้าง"
             ]
           }
         },

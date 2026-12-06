@@ -5,6 +5,7 @@
  */
 import type { CasamaClient } from "@casama/client";
 import type { PageContext } from "./context.ts";
+import { i18n } from "./i18n.ts";
 import type { Chips } from "./settings.ts";
 
 /** Whether a message would carry anything from the page. */
@@ -44,5 +45,4 @@ export async function botIsPrivate(api: CasamaClient, botId: string): Promise<bo
   return r.private_model;
 }
 
-export const REFUSED =
-  "You keep page content to private models (Settings, This browser as a device), and this bot uses a hosted model. Switch off the page chips, or ask a bot on a private model.";
+export const REFUSED = i18n("privateModelYouKeepPageContent");

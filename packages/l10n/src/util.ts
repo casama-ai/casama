@@ -21,10 +21,17 @@ export function charLength(text: string): number {
   return [...text].length;
 }
 
-/** Display width: East Asian wide and full-width characters count as 2. */
+const COMBINING = /^[\p{Mn}\p{Me}​-‍]$/u;
+
+/**
+ * Display width: East Asian wide and full-width characters count as 2; combining marks (Thai
+ * vowels and tone marks above and below a letter, Devanagari signs, Arabic points) and
+ * zero-width joiners take no room of their own and count as 0.
+ */
 export function displayWidth(text: string): number {
   let w = 0;
   for (const ch of text) {
+    if (COMBINING.test(ch)) continue;
     const c = ch.codePointAt(0) ?? 0;
     const wide =
       (c >= 0x1100 && c <= 0x115f) ||

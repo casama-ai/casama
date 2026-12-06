@@ -5,10 +5,13 @@
  */
 import { installCrashReporting } from "../lib/crash.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, localizePage } from "../lib/i18n.ts";
 import { LiveView } from "../lib/live-view.ts";
 import { LiveWebRtc } from "../lib/live-webrtc.ts";
 import { initTheme } from "../lib/theme.ts";
 import { appUrl, here } from "../lib/workspace.ts";
+
+localizePage();
 
 initTheme();
 installCrashReporting("live");
@@ -16,16 +19,20 @@ installCrashReporting("live");
 const app = document.getElementById("app") as HTMLElement;
 const q = new URLSearchParams(location.search);
 const id = q.get("computer") ?? "";
-const name = q.get("name") ?? "Computer";
+const name = q.get("name") ?? i18n("chatCardComputer");
 
 async function main() {
   const w = await here().catch(() => null);
   if (!w || !id) {
-    app.replaceChildren(h("p", {}, "Sign in to Casama to watch."));
+    app.replaceChildren(h("p", {}, i18n("liveSignInCasamaWatch")));
     return;
   }
-  document.title = `${name}: live view`;
-  const status = h("span", { className: "muted", "data-testid": "live-status" }, "Connecting…");
+  document.title = i18n("liveLiveView", name);
+  const status = h(
+    "span",
+    { className: "muted", "data-testid": "live-status" },
+    i18n("setConnecting"),
+  );
   const img = h("img", { alt: `${name}'s screen`, "data-testid": "live-img" }) as HTMLImageElement;
   const video = h("video", {
     autoplay: true,
@@ -45,8 +52,8 @@ async function main() {
     rtc = null;
     video.hidden = true;
     img.hidden = false;
-    toggleBtn.textContent = "Live video";
-    if (note) status.textContent = `${note} · using screenshots`;
+    toggleBtn.textContent = i18n("liveLiveVideo");
+    if (note) status.textContent = i18n("liveUsingScreenshots", note);
     jpeg?.stop();
     jpeg = new LiveView({
       account: w.account,
@@ -54,7 +61,7 @@ async function main() {
       computerId: id,
       img,
       status: (t) => {
-        status.textContent = note && t === "Live" ? `Screenshots (${note})` : t;
+        status.textContent = note && t === i18n("screenLive") ? i18n("liveScreenshots", note) : t;
       },
     });
     void jpeg.start().catch((e) => {
@@ -68,7 +75,7 @@ async function main() {
     jpeg = null;
     img.hidden = true;
     video.hidden = false;
-    toggleBtn.textContent = "Screenshots";
+    toggleBtn.textContent = i18n("liveScreenshots2");
     rtc?.stop();
     rtc = new LiveWebRtc({
       api: w.api,
@@ -94,7 +101,7 @@ async function main() {
         else startJpeg();
       },
     },
-    "Live video",
+    i18n("liveLiveVideo"),
   ) as HTMLButtonElement;
 
   app.replaceChildren(
@@ -107,7 +114,7 @@ async function main() {
       h(
         "a",
         { href: appUrl(w.account, `/computer/live?c=${id}`), target: "_blank", rel: "noopener" },
-        "Take over in Casama",
+        i18n("moreTakeOverInCasama"),
       ),
     ),
     h("div", { className: "stage" }, img, video),

@@ -1,0 +1,28 @@
+Casama for Firefox connects your browser to your Casama bots.
+
+ASK ABOUT ANY PAGE
+Open the sidebar and ask any of your bots about the tab you're on. The page's address and the text you've selected go with your message; switch on the page's text, a PDF's text, a YouTube video's captions or a screenshot when you want them. Every chip shows its size, and "What was sent" under each message shows exactly what went.
+
+Replies stream in, with the bot's cards and buttons. Stop a reply, copy it, or have it read aloud. Attach files, paste pictures, drag a box over part of the page, or dictate.
+
+SAVE WHAT MATTERS
+Save a page to your Casama Library as Markdown, a PDF or a screenshot, into a project if you like. Remember a selection, add a page to a bot's knowledge, make a task from it, or bring your bookmarks into a bot's knowledge once. Saves made offline go when you're back.
+
+MORE FROM THE PAGE
+Type / for your saved page commands, @ to add other tabs, or point at the part of the page you mean. Watch part of a page, like a price, and hear when it changes. Talk with a bot in a live call while you look at the page.
+
+RIGHT-CLICK, SHORTCUTS AND THE ADDRESS BAR
+Ask about a selection, link or image from the right-click menu. Keyboard shortcuts open the sidebar, ask about the selection, screenshot part of the page or save it. Type "ca" in the address bar to ask straight away.
+
+STAY IN THE LOOP
+See what your bots need in the Inbox: approve or deny a step, answer requests, accept suggestions and stop runs. A notification tells you when a bot needs you, and the toolbar badge shows what's waiting.
+
+PRIVATE BY DESIGN
+It reads a page only when you ask, never in the background. It never reads Casama's own pages or pages with a password or card field, and you can add your own sites to a never-list. Your sign-in stays in this browser.
+
+USE CASAMA EVERYWHERE
+Your chats, bots, approvals and Library stay in sync on the web (app.casama.ai), Android and Wear OS, Mac, Windows, Linux, and Firefox, Chrome, Edge, Opera and Safari. Get every app at https://casama.ai/download.
+
+Works with Casama Cloud. You need a Casama account (free to start) at https://casama.ai. Letting bots work in your own tabs needs Chrome or Edge.
+
+The Casama desktop apps for Mac (downloaded from casama.ai), Windows and Linux can also run Casama on your own computer. That's free for personal use; business use needs a license.

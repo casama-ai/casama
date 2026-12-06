@@ -1,0 +1,23 @@
+Casama collega il tuo browser ai tuoi bot IA di Casama.
+
+FAI DOMANDE SU QUALSIASI PAGINA
+Apri il pannello laterale di Casama e chiedi a uno dei tuoi bot qualcosa sulla scheda che stai guardando. L'indirizzo della pagina e il testo selezionato vengono inclusi solo quando invii un messaggio; attiva il testo completo della pagina, il testo di un PDF, i sottotitoli di YouTube o uno screenshot quando ti servono. Ogni messaggio mostra esattamente quale contesto è stato inviato.
+
+SALVA CIÒ CHE CONTA
+Salva qualsiasi pagina nella tua Libreria di Casama come Markdown, PDF o screenshot, aggiungila alla conoscenza di un bot o crea un'attività a partire da essa. Ciò che salvi offline si sincronizza da solo quando torni online.
+
+FAI LAVORARE I BOT NEL TUO BROWSER
+Le azioni nel browser, facoltative, permettono a un bot che autorizzi di aprire pagine ed eseguire passaggi nel proprio gruppo di schede compresso, con autorizzazioni chiare per ogni sito e controlli per fermarlo all'istante.
+
+RESTA AGGIORNATO
+Controlla le approvazioni, rispondi alle domande dei bot e gestisci le esecuzioni attive direttamente dalla scheda In arrivo e dal badge nella barra degli strumenti.
+
+PRIVACY FIN DALLA PROGETTAZIONE
+Casama legge una pagina solo quando lo chiedi esplicitamente, mai in background. Non legge mai le pagine di Casama né le pagine con campi per password o pagamenti, e puoi aggiungere i tuoi siti a un elenco di esclusione.
+
+USA CASAMA OVUNQUE
+Chat, bot, approvazioni e Libreria restano sincronizzati sul web (app.casama.ai), Android e Wear OS, Mac, Windows, Linux, e su Opera, Chrome, Edge, Firefox e Safari. Scarica tutte le app su https://casama.ai/download.
+
+Richiede un account Casama (gratuito per iniziare su https://casama.ai).
+
+Le app desktop di Casama per Mac (quella scaricata da casama.ai), Windows e Linux possono anche eseguire Casama sul tuo computer. È gratuito per uso personale; l'uso aziendale richiede una licenza.

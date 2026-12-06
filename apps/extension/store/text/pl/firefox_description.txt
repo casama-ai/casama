@@ -1,0 +1,28 @@
+Casama dla Firefox łączy twoją przeglądarkę z botami Casama.
+
+PYTAJ O DOWOLNĄ STRONĘ
+Otwórz panel boczny i zapytaj wybranego bota o otwartą kartę. Z wiadomością wysyłany jest adres strony i zaznaczony tekst; włącz tekst strony, tekst pliku PDF, napisy z wideo na YouTube albo zrzut ekranu, kiedy zechcesz. Każdy element pokazuje swój rozmiar, a „Co zostało wysłane” pod każdą wiadomością dokładnie pokazuje, co trafiło do bota.
+
+Odpowiedzi napływają na żywo wraz z kartami i przyciskami bota. Możesz zatrzymać odpowiedź, skopiować ją albo odsłuchać. Dołączaj pliki, wklejaj obrazy, zaznaczaj ramką fragment strony lub dyktuj.
+
+ZAPISUJ TO, CO WAŻNE
+Zapisz stronę w Bibliotece Casama jako Markdown, PDF albo zrzut ekranu, a jeśli chcesz – także w konkretnym projekcie. Zapamiętaj zaznaczenie, dodaj stronę do wiedzy bota, utwórz z niej zadanie albo przenieś raz swoje zakładki do wiedzy bota. Zapisy wykonane offline zostaną wysłane po odzyskaniu połączenia.
+
+WIĘCEJ ZE STRONY
+Wpisz /, żeby użyć zapisanych poleceń stron, @, żeby dodać inne karty, albo wskaż fragment strony, o który ci chodzi. Obserwuj fragment strony, na przykład cenę, i dostawaj powiadomienia o zmianach. Porozmawiaj z botem w rozmowie głosowej na żywo, przeglądając stronę.
+
+MENU KONTEKSTOWE, SKRÓTY I PASEK ADRESU
+Pytaj o zaznaczenie, link albo obraz z menu kontekstowego. Skróty klawiszowe otwierają panel boczny, pytają o zaznaczenie, robią zrzut fragmentu strony albo ją zapisują. Wpisz „ca” w pasku adresu, żeby zapytać od razu.
+
+BĄDŹ NA BIEŻĄCO
+Zobacz w Skrzynce, czego potrzebują twoje boty: zatwierdzaj lub odrzucaj kroki, odpowiadaj na prośby, akceptuj sugestie i zatrzymuj uruchomienia. Powiadomienie da ci znać, gdy bot będzie cię potrzebował, a plakietka na pasku narzędzi pokaże, co czeka.
+
+PRYWATNOŚĆ OD PODSTAW
+Rozszerzenie czyta stronę tylko wtedy, gdy o to poprosisz, nigdy w tle. Nigdy nie czyta własnych stron Casama ani stron z polem hasła lub karty, a własne witryny możesz dodać do listy wykluczeń. Twoje logowanie zostaje w tej przeglądarce.
+
+KORZYSTAJ Z CASAMA WSZĘDZIE
+Twoje czaty, boty, zatwierdzenia i Biblioteka pozostają zsynchronizowane w przeglądarce (app.casama.ai), na Android i Wear OS, Mac, Windows, Linux oraz w Firefox, Chrome, Edge, Opera i Safari. Wszystkie aplikacje pobierzesz na https://casama.ai/download.
+
+Działa z Casama Cloud. Wymaga konta Casama (darmowego na start) na https://casama.ai. Praca botów na twoich własnych kartach wymaga przeglądarki Chrome lub Edge.
+
+Aplikacje desktopowe Casama dla Mac (pobrane z casama.ai), Windows i Linux mogą też uruchamiać Casama na twoim własnym komputerze. Do użytku osobistego są bezpłatne; użytek firmowy wymaga licencji.

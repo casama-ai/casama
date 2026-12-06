@@ -2,6 +2,8 @@
  * Something the person started outside the panel (a right-click, a shortcut, the address bar) that
  * the panel picks up when it opens: kept in session storage for a minute.
  */
+import { i18n } from "./i18n.ts";
+
 export interface Intent {
   /** Prefilled text; sent at once when [send] is set. */
   text?: string;
@@ -50,8 +52,8 @@ export async function takeIntent(): Promise<Intent | null> {
 
 /** Ready-made prompts for the right-click menu (A7). */
 export const SELECTION_PROMPTS: Record<string, string> = {
-  explain: "Explain this.",
-  summarize: "Summarize this.",
-  translate: "Translate this into English (or into my language if it's already English).",
-  rewrite: "Rewrite this so it's clearer and shorter. Keep the meaning.",
+  explain: i18n("pagebarExplainThis"),
+  summarize: i18n("pagebarSummarizeThis"),
+  translate: i18n("pagebarTranslateThisIntoEnglish"),
+  rewrite: i18n("intentRewriteThisSoIts"),
 };

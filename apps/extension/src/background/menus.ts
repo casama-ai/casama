@@ -3,6 +3,7 @@
  * side panel with what it started; the panel does the rest where the person can see it.
  */
 import { IS_FIREFOX, IS_SAFARI, sidebarAction } from "../lib/browser.ts";
+import { i18n } from "../lib/i18n.ts";
 import { focusedField } from "../lib/inject.ts";
 import { type Intent, SELECTION_PROMPTS, setIntent } from "../lib/intent.ts";
 import { blockedReason } from "../lib/page.ts";
@@ -13,24 +14,24 @@ type Context = "selection" | "link" | "image" | "page";
 type Item = { id: string; title: string; contexts: [Context, ...Context[]] };
 
 export const MENU: Item[] = [
-  { id: "ask-selection", title: "Ask Casama about “%s”", contexts: ["selection"] },
-  { id: "explain", title: "Explain", contexts: ["selection"] },
-  { id: "summarize", title: "Summarize", contexts: ["selection"] },
-  { id: "translate", title: "Translate", contexts: ["selection"] },
-  { id: "rewrite", title: "Rewrite", contexts: ["selection"] },
-  { id: "remember", title: "Remember this", contexts: ["selection"] },
-  { id: "save-note", title: "Save as a note in the Library", contexts: ["selection"] },
-  { id: "ask-link", title: "Ask Casama about this link", contexts: ["link"] },
-  { id: "save-link", title: "Save this link to the Library", contexts: ["link"] },
-  { id: "send-file", title: "Send this link's file to the bot's computer", contexts: ["link"] },
-  { id: "ask-image", title: "Ask Casama about this image", contexts: ["image"] },
-  { id: "save-image", title: "Save this image to the Library", contexts: ["image"] },
-  { id: "ask-page", title: "Ask Casama about this page", contexts: ["page"] },
-  { id: "save-page", title: "Save this page to the Library", contexts: ["page"] },
-  { id: "knowledge", title: "Add this page to a bot's knowledge", contexts: ["page"] },
-  { id: "task", title: "Make a task from this page", contexts: ["page"] },
-  { id: "read-later", title: "Read it for me (in my next brief)", contexts: ["page"] },
-  { id: "watch", title: "Watch part of this page for changes", contexts: ["page"] },
+  { id: "ask-selection", title: i18n("menuAskCasamaAbout"), contexts: ["selection"] },
+  { id: "explain", title: i18n("menuExplain"), contexts: ["selection"] },
+  { id: "summarize", title: i18n("menuSummarize"), contexts: ["selection"] },
+  { id: "translate", title: i18n("menuTranslate"), contexts: ["selection"] },
+  { id: "rewrite", title: i18n("menuRewrite"), contexts: ["selection"] },
+  { id: "remember", title: i18n("menuRememberThis"), contexts: ["selection"] },
+  { id: "save-note", title: i18n("menuSaveAsNoteIn"), contexts: ["selection"] },
+  { id: "ask-link", title: i18n("menuAskCasamaAboutThis"), contexts: ["link"] },
+  { id: "save-link", title: i18n("menuSaveThisLinkLibrary"), contexts: ["link"] },
+  { id: "send-file", title: i18n("menuSendThisLinksFile"), contexts: ["link"] },
+  { id: "ask-image", title: i18n("menuAskCasamaAboutThis2"), contexts: ["image"] },
+  { id: "save-image", title: i18n("menuSaveThisImageLibrary"), contexts: ["image"] },
+  { id: "ask-page", title: i18n("menuAskCasamaAboutThis3"), contexts: ["page"] },
+  { id: "save-page", title: i18n("menuSaveThisPageLibrary"), contexts: ["page"] },
+  { id: "knowledge", title: i18n("menuAddThisPageBots"), contexts: ["page"] },
+  { id: "task", title: i18n("menuMakeTaskFromThis"), contexts: ["page"] },
+  { id: "read-later", title: i18n("menuReadItForMe"), contexts: ["page"] },
+  { id: "watch", title: i18n("menuWatchPartThisPage"), contexts: ["page"] },
 ];
 
 export function installMenus() {
@@ -70,12 +71,12 @@ export function intentFor(
     case "save-note":
       return { action: "save-note", selection, tabId };
     case "ask-link":
-      return { linkUrl: info.linkUrl, text: "What's at this link?", tabId };
+      return { linkUrl: info.linkUrl, text: i18n("menuWhatsAtThisLink"), tabId };
     case "save-link":
     case "send-file":
       return { action: id, linkUrl: info.linkUrl, tabId };
     case "ask-image":
-      return { imageUrl: info.srcUrl, text: "What's in this image?", tabId };
+      return { imageUrl: info.srcUrl, text: i18n("menuWhatsInThisImage"), tabId };
     case "save-image":
       return { action: "save-image", imageUrl: info.srcUrl, tabId };
     case "ask-page":

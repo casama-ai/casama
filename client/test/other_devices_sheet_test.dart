@@ -100,8 +100,8 @@ void main() {
       }
     });
 
-    test('Google Play (play & unset direct) and Galaxy Store Android builds never link to APK or casama.ai/download', () {
-      for (final dist in ['direct', 'play', 'galaxy']) {
+    test('Google Play (play & unset direct), Galaxy Store and Amazon Appstore Android builds never link to APK or casama.ai/download', () {
+      for (final dist in ['direct', 'play', 'galaxy', 'amazon']) {
         final items = allowedOtherPlatforms(
           l10n: l10n,
           platform: TargetPlatform.android,

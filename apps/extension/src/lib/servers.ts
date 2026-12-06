@@ -4,6 +4,8 @@
  * it never reaches the page the link points at.
  */
 
+import { i18n } from "./i18n.ts";
+
 export const CLOUD_API = "https://api.casama.ai";
 export const CLOUD_APP = "https://app.casama.ai";
 
@@ -28,25 +30,25 @@ function localHost(host: string): boolean {
  */
 export function normalizeServer(input: string): string {
   const raw = input.trim();
-  if (!raw) throw new InputError("Enter the server's address.");
+  if (!raw) throw new InputError(i18n("serversEnterServersAddress"));
   let url: URL;
   try {
     url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`);
   } catch {
-    throw new InputError("That isn't a web address.");
+    throw new InputError(i18n("serversThatIsntWebAddress"));
   }
   if (url.protocol !== "https:" && url.protocol !== "http:")
-    throw new InputError("The address must start with https://.");
+    throw new InputError(i18n("serversAddressMustStartWith"));
   if (url.protocol === "http:" && !localHost(url.hostname))
-    throw new InputError("Use https:// for a server on the internet.");
-  if (url.username || url.password) throw new InputError("Leave the user name out of the address.");
+    throw new InputError(i18n("serversUseHttpsForServer"));
+  if (url.username || url.password) throw new InputError(i18n("serversLeaveUserNameOut"));
   const path = url.pathname.replace(/\/+$/, "");
   return `${url.protocol}//${url.host}${path}`;
 }
 
 /** The host to show for a server: "Casama Cloud" for Casama's own. */
 export function serverLabel(server: string): string {
-  if (server === CLOUD_API) return "Casama Cloud";
+  if (server === CLOUD_API) return i18n("serversCasamaCloud");
   try {
     return new URL(server).host;
   } catch {
@@ -79,12 +81,11 @@ export function parseSignInLink(input: string): SignInLink {
   try {
     url = new URL(raw);
   } catch {
-    throw new InputError("Paste the whole sign-in link, or the code that starts with ksc_.");
+    throw new InputError(i18n("serversPasteWholeSignIn"));
   }
   const params = new URLSearchParams(url.hash.replace(/^#/, "") || url.search.replace(/^\?/, ""));
   const code = params.get("c") ?? "";
   const server = params.get("s") ?? "";
-  if (!CODE.test(code) || !server)
-    throw new InputError("That link isn't a Casama sign-in link. Show a new one in the app.");
+  if (!CODE.test(code) || !server) throw new InputError(i18n("serversThatLinkIsntCasama"));
   return { server: normalizeServer(server), code };
 }

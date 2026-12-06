@@ -9,6 +9,8 @@
  * extension's isolated world, where their state lasts as long as the page.
  */
 
+import { i18n } from "./i18n.ts";
+
 export interface CaptionLine {
   speaker: string;
   text: string;
@@ -21,8 +23,7 @@ export const MEET = /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(?:
 export const isMeetCall = (url: string | undefined) => !!url && MEET.test(url);
 
 /** The words to tell the others, for the Meet chat. */
-export const NOTICE =
-  "Heads up: I'm taking notes of this call from the captions with Casama. Tell me if you'd rather I didn't.";
+export const NOTICE = i18n("captionsHeadsUpImTaking");
 
 /** One transcript from the lines: a speaker's lines run together, with the time they started. */
 export function transcript(lines: CaptionLine[], title?: string): string {

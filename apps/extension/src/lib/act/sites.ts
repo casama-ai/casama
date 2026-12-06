@@ -9,6 +9,7 @@
  */
 import type { SensitiveSiteAdditions } from "@casama/safety";
 import { GUARD_REASON, type GuardKind, guardUrl } from "../guard.ts";
+import { i18n } from "../i18n.ts";
 
 export interface SitePolicy {
   blocked_sites: string[];
@@ -79,26 +80,26 @@ export function siteDecision(
 ): SiteDecision {
   if (url === "about:blank") return { kind: "allowed" };
   const host = hostOf(url);
-  if (!host) return { kind: "refused", host: url, reason: "Only web pages can be used." };
+  if (!host) return { kind: "refused", host: url, reason: i18n("sitesOnlyWebPagesCan") };
   if (/^https?:\/\/(chrome\.google\.com\/webstore|chromewebstore\.google\.com)/i.test(url))
-    return { kind: "refused", host, reason: "The Chrome Web Store can't be used by a bot." };
+    return { kind: "refused", host, reason: i18n("sitesChromeWebStoreCant") };
   const kindOfSite = guardUrl(url, {
     ownHosts: ownHosts(policy.own_urls),
     allowed: policy.allowed_kinds as GuardKind[],
     extraHosts: local.extraHosts,
   });
   if (kindOfSite === "casama")
-    return { kind: "refused", host, reason: "Casama's own pages can't be used by a bot." };
+    return { kind: "refused", host, reason: i18n("sitesCasamasOwnPagesCant") };
   const blocked = [...policy.blocked_sites, ...(local.managedBlocked ?? [])];
   if (blocked.some((p) => siteMatches(host, p)))
-    return { kind: "refused", host, reason: "This site is blocked for bots." };
+    return { kind: "refused", host, reason: i18n("sitesThisSiteIsBlocked") };
   if ((local.neverList ?? []).some((p) => siteMatches(host, p)))
     return { kind: "refused", host, reason: GUARD_REASON.never };
   if (kindOfSite)
     return {
       kind: "refused",
       host,
-      reason: `${GUARD_REASON[kindOfSite]} Switch it on in Casama's options to let bots ask.`,
+      reason: i18n("sitesSwitchItOnIn", GUARD_REASON[kindOfSite]),
     };
   // A kind switched back on still asks, once per run.
   const kindAllowed = guardUrl(url, {
@@ -113,5 +114,5 @@ export function siteDecision(
     return { kind: "ask", host, reason: GUARD_REASON[kindAllowed], kindOfSite: kindAllowed };
   const allowed = [...policy.allowed_sites, ...(local.managedAllowed ?? []), ...(local.once ?? [])];
   if (policy.autonomous || allowed.some((p) => siteMatches(host, p))) return { kind: "allowed" };
-  return { kind: "ask", host, reason: "A bot wants to work on this site." };
+  return { kind: "ask", host, reason: i18n("sitesBotWantsWorkOn") };
 }

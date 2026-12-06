@@ -3,6 +3,12 @@
     <!-- The advertising id permission (AD_ID) comes from src/adId or is removed by src/noAdId, chosen
          by CASAMA_ANDROID_AD_ID in build.gradle.kts (D-573): on unless it is 0, matching Play's
          Advertising ID declaration. -->
+    <!-- Permissions imply hardware features that stores then treat as required. None is: a tablet
+         without GPS, Bluetooth or a microphone (some Fire tablets) must still install Casama
+         (docs/AMAZON-APPSTORE-PLAN.md). -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Device connections (D-149): only asked when the person turns a kind on. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />

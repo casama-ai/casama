@@ -10,5 +10,4643 @@
   "actionTitle": {
     "message": "Casama",
     "description": "Tooltip on the toolbar button."
+  },
+  "cmdOpenCasama": {
+    "message": "Open Casama",
+    "description": "Keyboard shortcut description in the browser's extension shortcuts page."
+  },
+  "cmdAskAboutSelection": {
+    "message": "Ask about the selection",
+    "description": "Keyboard shortcut description in the browser's extension shortcuts page."
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Send a screenshot to a bot",
+    "description": "Keyboard shortcut description in the browser's extension shortcuts page."
+  },
+  "cmdSavePageLibrary": {
+    "message": "Save the page to the Library",
+    "description": "Keyboard shortcut description in the browser's extension shortcuts page."
+  },
+  "menuAskCasamaAbout": {
+    "message": "Ask Casama about “%s”",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuExplain": {
+    "message": "Explain",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSummarize": {
+    "message": "Summarize",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuTranslate": {
+    "message": "Translate",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuRewrite": {
+    "message": "Rewrite",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuRememberThis": {
+    "message": "Remember this",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Save as a note in the Library",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Ask Casama about this link",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Save this link to the Library",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSendThisLinksFile": {
+    "message": "Send this link's file to the bot's computer",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Ask Casama about this image",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Save this image to the Library",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Ask Casama about this page",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Save this page to the Library",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuAddThisPageBots": {
+    "message": "Add this page to a bot's knowledge",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Make a task from this page",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuReadItForMe": {
+    "message": "Read it for me (in my next brief)",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuWatchPartThisPage": {
+    "message": "Watch part of this page for changes",
+    "description": "Item in the browser's right-click menu. Tooltip or screen-reader label."
+  },
+  "menuWhatsAtThisLink": {
+    "message": "What's at this link?",
+    "description": "Item in the browser's right-click menu."
+  },
+  "menuWhatsInThisImage": {
+    "message": "What's in this image?",
+    "description": "Item in the browser's right-click menu."
+  },
+  "handoverThisPageCantSign": {
+    "message": "This page can't sign $PRODUCT$ in.",
+    "description": "Error shown when a Casama web page hands a sign-in to the extension. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "This page can't sign in to that server.",
+    "description": "Error shown when a Casama web page hands a sign-in to the extension."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ is turned off for now.",
+    "description": "Error shown when a Casama web page hands a sign-in to the extension. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Update $PRODUCT$ to $MINVERSION$ or newer first.",
+    "description": "Error shown when a Casama web page hands a sign-in to the extension. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Ask Casama: %s",
+    "description": "Text from the extension's background."
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Sign in to Casama first.",
+    "description": "Notice shown on a web page by the extension."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Highlights are off.",
+    "description": "Notice shown on a web page by the extension."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Pair this browser first (Let bots use this browser).",
+    "description": "Teaching a bot a skill by doing a task in this browser."
+  },
+  "teachSignInAccountThis": {
+    "message": "Sign in to the account this browser was paired with.",
+    "description": "Teaching a bot a skill by doing a task in this browser."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "A recording is already running.",
+    "description": "Teaching a bot a skill by doing a task in this browser."
+  },
+  "askAllowThisOnce": {
+    "message": "Allow this once",
+    "description": "A bot asks to use a website in this browser. Tooltip or screen-reader label."
+  },
+  "askAlwaysAllow": {
+    "message": "Always allow",
+    "description": "A bot asks to use a website in this browser. Tooltip or screen-reader label."
+  },
+  "askAllow": {
+    "message": "Allow",
+    "description": "A bot asks to use a website in this browser. Tooltip or screen-reader label."
+  },
+  "askDeny": {
+    "message": "Deny",
+    "description": "A bot asks to use a website in this browser. Tooltip or screen-reader label."
+  },
+  "actYouTookOver": {
+    "message": "You took over",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actYouHandedBack": {
+    "message": "You handed back",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actYouStoppedIt": {
+    "message": "You stopped it",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actStopped": {
+    "message": "Stopped ($BY$)",
+    "description": "A bot working in this browser was stopped; fallback when the reason has no line of its own. $BY$ is a short English reason.",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Stopped with Chrome's Cancel button",
+    "description": "A bot working in this browser was stopped, in the activity list and notifications."
+  },
+  "actStoppedGroupClosed": {
+    "message": "Stopped: the tab group was closed",
+    "description": "A bot working in this browser was stopped, in the activity list and notifications."
+  },
+  "actStoppedUnpaired": {
+    "message": "Stopped: this browser was unpaired",
+    "description": "A bot working in this browser was stopped, in the activity list and notifications."
+  },
+  "actStoppedSignedOut": {
+    "message": "Stopped: signed out",
+    "description": "A bot working in this browser was stopped, in the activity list and notifications."
+  },
+  "actYouTookTabBack": {
+    "message": "You took a tab back",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actLetWorkOn": {
+    "message": "Let $BOTNAME$ work on $HOST$?",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. Tooltip or screen-reader label. $BOTNAME$ is filled in by the extension.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ You switched this kind back on, so Casama asks every time.",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $REASON$ is filled in by the extension.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ wants to open and use $HOST$ in its tab group, signed in as you.",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $BOTNAME$ is filled in by the extension.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Allowed on $HOST$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Handed to you: $REASON$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $REASON$ is filled in by the extension.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ needs you",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. Tooltip or screen-reader label. $BOTNAME$ is filled in by the extension.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Finish this step yourself in the \"$BOTNAME$\" tab group.",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $REASON$ is filled in by the extension.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Let $BOTNAME$ $WHAT$?",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. Tooltip or screen-reader label. $BOTNAME$ is filled in by the extension.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "It types text read on $FROM$ into $H$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $FROM$ is filled in by the extension.",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Done",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actOpenedInNewTab": {
+    "message": "Opened $HOST$ in a new tab",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "Opened $HOST$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "Looked at $HOST$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "Read $HOST$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Copied tables from the page",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actClicked": {
+    "message": "Clicked \"$NAME$\"",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "Filled \"$NAME$\"",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Typed",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actPressed": {
+    "message": "Pressed $KEY$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $KEY$ is filled in by the extension.",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Took a screenshot",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actDismissedDialog": {
+    "message": "Dismissed a dialog",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actAcceptedDialog": {
+    "message": "Accepted a dialog",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks."
+  },
+  "actPutInUploadField": {
+    "message": "Put $NAME$ in an upload field",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "Downloaded $NAME$",
+    "description": "A bot working in this browser: what the person sees in the activity list, notifications and permission asks. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casama's background didn't answer.",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setBankingPayments": {
+    "message": "Banking and payments",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setHealthPortals": {
+    "message": "Health portals",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setPasswordManagers": {
+    "message": "Password managers",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setGovernmentIdSites": {
+    "message": "Government ID sites",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Your browser: where bots may work",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Your administrator turned off bots in this browser.",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setBotsCanUseThis": {
+    "message": "Bots can use this browser once you pair it: open Casama's panel, then More, then \"Let bots use this browser\".",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setSaved": {
+    "message": "Saved.",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setAdd": {
+    "message": "Add",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setRemove": {
+    "message": "Remove",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setNoneYet": {
+    "message": "None yet.",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Other sites ask the first time a bot wants to use them: this once, always, or never. Casama's own pages are always off.",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Bots may use without asking",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setBotsMayNeverUse": {
+    "message": "Bots may never use",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setOffByDefault": {
+    "message": "Off by default",
+    "description": "Extension settings page: where bots may work in this browser."
+  },
+  "setLetBotsAskUse": {
+    "message": "Let bots ask to use $LABEL$",
+    "description": "Extension settings page: a switch per kind of site. $LABEL$ is one of setBankingPayments, setHealthPortals, setGovernmentIdSites (lowercased in English only).",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "On pages",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "These need site access (on all sites, or on sites you pick) above. With \"When you click\", they stay off.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Only on the sites Casama has access to. They read nothing until you tap them.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setBarBesideTextYou": {
+    "message": "A bar beside text you select",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Ask, explain, summarize, translate, highlight, and your page commands.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setWriteButtonInText": {
+    "message": "A write button in text boxes",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Draft, rewrite, shorten or reply in your voice; the text is put in for you to send.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Show my highlights again",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setSiteHelpers": {
+    "message": "Site helpers",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setLongPages": {
+    "message": "Long pages",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setSendLessLongPages": {
+    "message": "Send less of long pages",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setCutsLongPageDown": {
+    "message": "Cuts a long page down to the parts that match your question, on this computer, before it's sent. Saves credits.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setNameEGTldr": {
+    "message": "Name, e.g. tldr",
+    "description": "Extension settings page: tools on web pages. Placeholder text in an input field."
+  },
+  "setCommandName": {
+    "message": "Command name",
+    "description": "Extension settings page: tools on web pages. Tooltip or screen-reader label."
+  },
+  "setWhatAskEG": {
+    "message": "What to ask, e.g. Summarize this page for my team in three bullets.",
+    "description": "Extension settings page: tools on web pages. Placeholder text in an input field."
+  },
+  "setCommandPrompt": {
+    "message": "Command prompt",
+    "description": "Extension settings page: tools on web pages. Tooltip or screen-reader label."
+  },
+  "setPageCommands": {
+    "message": "Page commands",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "setTypeInPanelUse": {
+    "message": "Type / in the panel to use one. They're kept in your account, so every browser has them.",
+    "description": "Extension settings page: tools on web pages."
+  },
+  "optVersion": {
+    "message": "Version $VERSION$ · ",
+    "description": "Extension settings page: sign-in and account. $VERSION$ is filled in by the extension.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Privacy",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Check the address and your connection. If it's a self-hosted server, $BROWSER$ may need your permission to reach it. ",
+    "description": "Extension settings page: sign-in and account. $MESSAGE$ is filled in by the extension.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Allow access",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWelcome": {
+    "message": "Welcome to $PRODUCT$",
+    "description": "Extension settings page: sign-in and account. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "It connects this browser to your Casama bots. Before you sign in, here is what it does with your data.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optItReadsPageOnly": {
+    "message": "It reads a page only when you ask a bot about it or send it to Casama, never in the background.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWhatYouChooseSend": {
+    "message": "What you choose to send (messages, selected text, page text, screenshots, or voice in calls) goes to the Casama server you sign in to. On Casama Cloud, to write replies and run tasks, Casama sends that data to third-party AI and search providers: OpenRouter (routing to DeepSeek, Google, OpenAI, TypeSafe, and Perplexity), Google Gemini Live (voice calls), and Parallel, Serper, or DeepSeek (web search). Each provider is bound to provide the same or equal data protection described in our Privacy Policy and never trains AI models on your content. With your own API key, data goes directly to that provider.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Each message shows the context that went with it, and you can leave any part out before sending.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optYourSignInStays": {
+    "message": "Your sign-in stays in this browser. It is never synced to your other computers and pages can't read it.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Usage counts are only which features you use, never page addresses or content, and you can turn them off in your account.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama's use of information follows the Chrome Web Store User Data Policy, including the Limited Use requirements. ",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Read the privacy policy",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optAgreeContinue": {
+    "message": "Agree and continue",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optNewCasama": {
+    "message": "New to Casama? ",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optCreateAccount": {
+    "message": "Create an account",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optThenComeBackThrough": {
+    "message": ", then come back through Connect Chrome in the web app.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optThenSignInHere": {
+    "message": ", then sign in here with the link from Sign In on Another Device.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ is turned off for now. The Casama apps still work as usual.",
+    "description": "Extension settings page: sign-in and account. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "This version ($VERSION$) is too old for $SERVER$. Update to $MINVERSION$ or newer. ",
+    "description": "Extension settings page: sign-in and account. $VERSION$ is filled in by the extension.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Update",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ updates extensions by itself within a few hours.",
+    "description": "Extension settings page: sign-in and account. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama is down for maintenance",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optNotAvailable": {
+    "message": "Not available",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSignOut": {
+    "message": "Sign out",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optServer": {
+    "message": "Server: ",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optChange": {
+    "message": "Change",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optServerAddress": {
+    "message": "Server address",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optForSelfHostedServer": {
+    "message": "For a self-hosted server or a Casama Link address. Leave it empty for Casama Cloud.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optUseThisServer": {
+    "message": "Use this server",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optCancel": {
+    "message": "Cancel",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optContinueWith": {
+    "message": "Continue with $NAME$",
+    "description": "Extension settings page: sign-in and account. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Use the web app",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optInCasamaWebApp": {
+    "message": "In the Casama web app, open Settings, then Sign In on Another Device, and press Connect Chrome. This page signs in by itself.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optOpenWebApp": {
+    "message": "Open the web app",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optPasteSignInLink": {
+    "message": "Paste a sign-in link",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optInAnyCasamaApp": {
+    "message": "In any Casama app you're signed in to, open Settings, then Sign In on Another Device, and copy the link. A link works once, for a few minutes.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSignInLinkOr": {
+    "message": "Sign-in link or code",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSignIn": {
+    "message": "Sign in",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optEmailMeCode": {
+    "message": "Email me a code",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWellEmailOneTime": {
+    "message": "We'll email a one-time code to your account on $SERVER$.",
+    "description": "Extension settings page: sign-in and account. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "Email",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSendCode": {
+    "message": "Send code",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optEnterCode": {
+    "message": "Enter the code",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWeSentCode": {
+    "message": "We sent a code to $EMAIL$.",
+    "description": "Extension settings page: sign-in and account. $EMAIL$ is filled in by the extension.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Code",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optUseAnotherEmail": {
+    "message": "Use another email",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optUseCasamaApp": {
+    "message": "Use the Casama app",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSignInFromCasama": {
+    "message": "Sign in from the Casama app",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Already signed in to Casama on this device? Pull a one-time sign-in link directly from the app.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Other ways to sign in",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optAddAccount": {
+    "message": "Add an account",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optSignInCasama": {
+    "message": "Sign in to Casama",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optYouNeverTypePassword": {
+    "message": "You never type a password into the extension.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optBack": {
+    "message": "Back",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optAddAccountOrServer": {
+    "message": "Add an account or server…",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optLoadingBots": {
+    "message": "Loading bots…",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optYoureSignedIn": {
+    "message": "You're signed in",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optAccount": {
+    "message": "Account",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWorkspace": {
+    "message": "Workspace",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optWorkspace2": {
+    "message": "Workspace: $NAME$",
+    "description": "Extension settings page: sign-in and account. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "You're not in a workspace yet. Create one in the Casama app.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optBots": {
+    "message": "Bots",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optNoBotsInThis": {
+    "message": "No bots in this workspace yet. Create one in the Casama app.",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "optOneMoreThing": {
+    "message": "One more thing",
+    "description": "Extension settings page: sign-in and account."
+  },
+  "setOnAllSitesRecommended": {
+    "message": "On all sites (recommended)",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama can read whichever tab you're on when you ask, and the panel follows you from tab to tab. It still reads nothing until you ask.",
+    "description": "Extension settings page."
+  },
+  "setOnSitesYouPick": {
+    "message": "On sites you pick",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setLikeAboveButOnly": {
+    "message": "Like the above, but only on the sites you list. Elsewhere, click the Casama button first.",
+    "description": "Extension settings page."
+  },
+  "setWhenYouClick": {
+    "message": "When you click",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama can read a tab only after you click its button or use its menu or shortcut there.",
+    "description": "Extension settings page."
+  },
+  "setSites": {
+    "message": "Sites",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Where may Casama read pages?",
+    "description": "Extension settings page."
+  },
+  "setSiteAccess": {
+    "message": "Site access",
+    "description": "Extension settings page."
+  },
+  "setPagesAreReadOnly": {
+    "message": "Pages are read only when you ask a bot about them or save them. You can change this any time.",
+    "description": "Extension settings page."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ currently limits Casama's site access more than your saved choice. Pick an option below and click Save to change it.",
+    "description": "Extension settings page. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Sites, one per line (for “On sites you pick”)",
+    "description": "Extension settings page."
+  },
+  "setContinue": {
+    "message": "Continue",
+    "description": "Extension settings page."
+  },
+  "setSave": {
+    "message": "Save",
+    "description": "Extension settings page."
+  },
+  "setListAtLeastOne": {
+    "message": "List at least one site.",
+    "description": "Extension settings page."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ didn't give the permission. Pick another option, or try again.",
+    "description": "Extension settings page. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "The page's address and title",
+    "description": "Extension settings page."
+  },
+  "setTextYouveSelected": {
+    "message": "The text you've selected",
+    "description": "Extension settings page."
+  },
+  "setPagesText": {
+    "message": "The page's text",
+    "description": "Extension settings page."
+  },
+  "setSentWithMessageUnless": {
+    "message": "Sent with a message, unless you switch it off",
+    "description": "Extension settings page."
+  },
+  "setSystem": {
+    "message": "System",
+    "description": "Extension settings page."
+  },
+  "setLight": {
+    "message": "Light",
+    "description": "Extension settings page."
+  },
+  "setDark": {
+    "message": "Dark",
+    "description": "Extension settings page."
+  },
+  "setTheme": {
+    "message": "Theme",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setAppearance": {
+    "message": "Appearance",
+    "description": "Extension settings page."
+  },
+  "setNeverList": {
+    "message": "Never-list",
+    "description": "Extension settings page. Tooltip or screen-reader label."
+  },
+  "setNeverReadTheseSites": {
+    "message": "Never read these sites",
+    "description": "Extension settings page."
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Always off: Casama's own pages, and pages with a password or card field. Off by default: banking and payments, health sites, password managers and government ID sites. Add your own below, one per line.",
+    "description": "Extension settings page."
+  },
+  "setYoureSignedOut": {
+    "message": "You're signed out.",
+    "description": "Extension settings page."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Couldn't save that preference ($STATUS$).",
+    "description": "Extension settings page. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "No devices take notifications yet.",
+    "description": "Extension settings page."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Couldn't load devices.",
+    "description": "Extension settings page."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Notifications and privacy",
+    "description": "Extension settings page."
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Show a notification when a bot needs you or finishes",
+    "description": "Extension settings page."
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Share which features I use (never page content or addresses)",
+    "description": "Extension settings page."
+  },
+  "setShareCrashReportsNever": {
+    "message": "Share crash reports (never page content or addresses)",
+    "description": "Extension settings page."
+  },
+  "setSignedInDevices": {
+    "message": "Signed-in devices",
+    "description": "Extension settings page."
+  },
+  "setSignOutCasamaOn": {
+    "message": "Sign out of Casama on every device, including this browser?",
+    "description": "Extension settings page."
+  },
+  "setSignedOutEverywhere": {
+    "message": "Signed out everywhere.",
+    "description": "Extension settings page."
+  },
+  "setSignOutEverywhere": {
+    "message": "Sign out everywhere",
+    "description": "Extension settings page."
+  },
+  "setSettings": {
+    "message": "Settings",
+    "description": "Extension settings page."
+  },
+  "setMore": {
+    "message": "More",
+    "description": "Extension settings page."
+  },
+  "setKeyboardShortcuts": {
+    "message": "Keyboard shortcuts",
+    "description": "Extension settings page."
+  },
+  "setGetCasamaOnOther": {
+    "message": "Get Casama on other devices",
+    "description": "Extension settings page."
+  },
+  "setWhatsNew": {
+    "message": "What's new",
+    "description": "Extension settings page."
+  },
+  "setHelp": {
+    "message": "Help",
+    "description": "Extension settings page."
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ will ask to use your microphone.",
+    "description": "Extension settings page. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ didn't allow it. Check the microphone setting for Casama in $BROWSER2$'s site settings.",
+    "description": "Extension settings page. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Allow the microphone",
+    "description": "Extension settings page."
+  },
+  "setDoneCloseThisTab": {
+    "message": "Done. Close this tab and use the Mic button in the panel.",
+    "description": "Extension settings page."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Microphone allowed",
+    "description": "Extension settings page."
+  },
+  "setDictation": {
+    "message": "Dictation",
+    "description": "Extension settings page."
+  },
+  "setShareTabInFront": {
+    "message": "Share the tab in front when a bot you allow asks",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setForWhatAmI": {
+    "message": "For \"what am I looking at?\" from your phone or a chat app: the address, title, your selection and the page's text (with site access). Read only when asked; never stored.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Let bots you allow search your history and bookmarks",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setForArticleIRead": {
+    "message": "For \"the article I read last week\". Only pages matching the search go; never stored.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Start your routines from this browser",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setWhenYouOpenSite": {
+    "message": "When you open a site a routine names, a download finishes, or you add a bookmark. Only those events are sent, and only when a routine of yours starts on them. Banking, health, password manager and government ID sites never start routines.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setActivityRecap": {
+    "message": "Activity recap",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setMinutesPerSitePer": {
+    "message": "Minutes per site, per hour (site names only, never pages or titles), for end-of-day recaps. Kept 30 days.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "This browser as a device",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setSaving": {
+    "message": "Saving…",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ didn't give the permission, so it stays off.",
+    "description": "Extension settings page: this browser as a device for bots. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Private models only",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setWhatThisBrowserShares": {
+    "message": "What this browser shares, and page content you send from the panel, goes only to bots whose models all run privately. Otherwise the browser's built-in model answers on this computer where it can, or nothing is sent.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Pick which bots may ask in Casama, under Settings, Device connections. ",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setOpenDeviceConnections": {
+    "message": "Open Device connections",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setListeningForBotsRequests": {
+    "message": "Listening for bots' requests.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setConnecting": {
+    "message": "Connecting…",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setBringInYourBookmarks": {
+    "message": "Bring in your bookmarks",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Your bookmarks and reading list go to a bot's knowledge as one list of titles and addresses, once. Nothing is synced after that. Pages the guard keeps out are left out.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Couldn't load your bots. Reopen Settings to try again.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setBot": {
+    "message": "Bot",
+    "description": "Extension settings page: this browser as a device for bots. Tooltip or screen-reader label."
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ didn't give the permission.",
+    "description": "Extension settings page: this browser as a device for bots. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Bringing them in…",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "You keep this browser's content to private models, and this bot uses a hosted model.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "There are no bookmarks to bring in.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setBookmarksFrom": {
+    "message": "Bookmarks from $BROWSER$",
+    "description": "Extension settings page: this browser as a device for bots. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Bring in bookmarks",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setIncludeReadingList": {
+    "message": "Include the reading list",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ didn't give access to Google Meet, so it stays off.",
+    "description": "Extension settings page: this browser as a device for bots. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Meeting notes from captions",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "setOnGoogleMeetCall": {
+    "message": "On a Google Meet call, start it from Casama's panel: a banner tells everyone in your view that notes are being taken, and the captions go to a bot as a transcript when you stop. Turn on captions in Meet first.",
+    "description": "Extension settings page: this browser as a device for bots."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Only web pages can be watched.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Click the price to watch",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Click the part of the page to watch",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsThatPartHasNo": {
+    "message": "That part has no text to watch. Try a bigger part.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsPriceGoesDown": {
+    "message": "the price goes down",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Only web pages can be read later.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Only files on the public web can be sent this way.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ has no computer of its own yet.",
+    "description": "Casama side panel: tools for the current page. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "The file couldn't be downloaded ($STATUS$).",
+    "description": "Casama side panel: tools for the current page. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "That link leads somewhere Casama doesn't send from.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "That link opens a web page, not a file (it may need you to sign in).",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "Files sent to a computer are limited to 100 MB.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "The computer didn't take the file ($STATUS$).",
+    "description": "Casama side panel: tools for the current page. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "There's no text on this page to read.",
+    "description": "Casama side panel: tools for the current page."
+  },
+  "panelWelcomeCasama": {
+    "message": "Welcome to Casama",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Finish setting up in Settings first: it explains what's sent and lets you sign in.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelOpenSettings": {
+    "message": "Open Settings",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ is off",
+    "description": "Casama side panel: frame, tabs and setup cards. $PRODUCT$ is filled in by the extension.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "It's turned off for now. Casama will say when it's back.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelUpdateNeeded": {
+    "message": "Update needed",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Update to $MINVERSION$ or newer to keep using $PRODUCT$.",
+    "description": "Casama side panel: frame, tabs and setup cards. $MINVERSION$ is filled in by the extension.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Down for maintenance",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelSignInOnceIn": {
+    "message": "Sign in once in Settings, with the web app, a sign-in link or an emailed code.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "No workspace yet",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Create a workspace in the Casama app, then come back.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelSwitchAccount": {
+    "message": "Switch account",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Open in a separate window",
+    "description": "Casama side panel: frame, tabs and setup cards. Tooltip or screen-reader label."
+  },
+  "panelChat": {
+    "message": "Chat",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelInbox": {
+    "message": "Inbox",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelLibrary": {
+    "message": "Library",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Continue on your phone",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Approve bot steps, chat and take voice calls from anywhere.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelGetApp": {
+    "message": "Get the app",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelNotNow": {
+    "message": "Not now",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casama's background didn't answer. Try again.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "This browser is paired.",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Your workspace doesn't let bots use members' browsers.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Let bots use this browser",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelYourBotsCanThen": {
+    "message": "Your bots can then open pages in this browser when you ask them to. Risky steps ask you first.",
+    "description": "Casama side panel: frame, tabs and setup cards."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Added. Your bot will sum it up in your next brief.",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice."
+  },
+  "panelPickBotFirst": {
+    "message": "Pick a bot first.",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Watching it. $NAME$ will tell you when it changes.",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Sending the file…",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice."
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ is in $NAME2$'s computer, under Downloads.",
+    "description": "Casama side panel: frame, tabs and setup cards. Short notice. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Loading…",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxAll": {
+    "message": "All",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxNeedsYou": {
+    "message": "Needs you",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxBriefs": {
+    "message": "Briefs",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxUpdates": {
+    "message": "Updates",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxApprovals": {
+    "message": "Approvals",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Needs you on screen",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxAskedFor": {
+    "message": "Asked for",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxSkillProposals": {
+    "message": "Skill proposals",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxSuggestions": {
+    "message": "Suggestions",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxWorkingNow": {
+    "message": "Working now",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxMarkAllRead": {
+    "message": "Mark all read",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Nothing needs you right now.",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxTodaysBrief": {
+    "message": "Today's brief",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxReadItAllIn": {
+    "message": "Read it all in Casama",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxOpenInCasama": {
+    "message": "Open in Casama",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "description": "Casama side panel, Inbox tab: one approval's line. $RISK$ is riskLow, riskMedium or riskHigh; $PLACENOTE$ is riskOnPlace or empty.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Approved",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDenied": {
+    "message": "Denied",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxApprove": {
+    "message": "Approve",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxPreviewInstructions": {
+    "message": "Preview instructions",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxSavedSkill": {
+    "message": "Saved skill \"$NAME$\".",
+    "description": "Casama side panel, Inbox tab. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Dismissed.",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDismiss": {
+    "message": "Dismiss",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxSetupKey": {
+    "message": "Setup key",
+    "description": "Casama side panel, Inbox tab. Placeholder text in an input field."
+  },
+  "inboxValue": {
+    "message": "Value",
+    "description": "Casama side panel, Inbox tab. Placeholder text in an input field."
+  },
+  "inboxSendServer": {
+    "message": "Send to the server",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDecline": {
+    "message": "Decline",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ asks for $NAME2$",
+    "description": "Casama side panel, Inbox tab. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Declined",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxSentBotCanUse": {
+    "message": "Sent. The bot can use it now.",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxOnIt": {
+    "message": "On it",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Won't suggest again",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDismissed2": {
+    "message": "Dismissed",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDoIt": {
+    "message": "Do it",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Don't suggest again",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxOpen": {
+    "message": "Open",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxMarkRead": {
+    "message": "Mark read",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ is working",
+    "description": "Casama side panel, Inbox tab. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Stopped",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxStop": {
+    "message": "Stop",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "inboxWatch": {
+    "message": "Watch",
+    "description": "Casama side panel, Inbox tab."
+  },
+  "chatComputerPlace": {
+    "message": "Computer place",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatRecordThisTabWith": {
+    "message": "Record this tab, with its sound, for up to two minutes",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatRecordThisTab": {
+    "message": "Record this tab",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatRecord": {
+    "message": "Record",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAskAboutThisPage": {
+    "message": "Ask about this page…",
+    "description": "Casama side panel, Chat tab. Placeholder text in an input field."
+  },
+  "chatMessage": {
+    "message": "Message",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatSend": {
+    "message": "Send",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatConversation": {
+    "message": "Conversation",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatAttachFile": {
+    "message": "Attach a file",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatAttach": {
+    "message": "Attach",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatDragBoxOverPage": {
+    "message": "Drag a box over the page",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatScreenshotPartPage": {
+    "message": "Screenshot part of the page",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatRegion": {
+    "message": "Region",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatPointAtPartPage": {
+    "message": "Point at part of the page",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatPoint": {
+    "message": "Point",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatNewConversation": {
+    "message": "New conversation",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatNew": {
+    "message": "New",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatTalkWithBot": {
+    "message": "Talk with the bot",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatStartLiveCall": {
+    "message": "Start a live call",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatCall": {
+    "message": "Call",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Daily limit reset applied.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "Your workspace is out of credits.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "Today's Casama Cloud limit is used up.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatGroupChats": {
+    "message": "Group chats",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatGeneral": {
+    "message": "General",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatLoadEarlier": {
+    "message": "Load earlier",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Watching price drops.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Stopped watching price.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatPreviousVersion": {
+    "message": "Previous version",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatNextVersion": {
+    "message": "Next version",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatSaveResend": {
+    "message": "Save & resend",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatEdit": {
+    "message": "Edit",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatReportThisReplyReason": {
+    "message": "Report this reply? Reason ($REASONS$):",
+    "description": "Casama side panel, Chat tab. $REASONS$ is filled in by the extension.",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Reported. Thank you.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatReactions": {
+    "message": "Reactions",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatReactWith": {
+    "message": "React with $E$",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label. $E$ is filled in by the extension.",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "React",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Couldn't download that file.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatReadAloud": {
+    "message": "Read aloud",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatRegenerate": {
+    "message": "Regenerate",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatCopied": {
+    "message": "Copied",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatCopy": {
+    "message": "Copy",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatReport": {
+    "message": "Report",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatWhatWasSent": {
+    "message": "What was sent",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatOnlyYourMessage": {
+    "message": "Only your message",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Open the run's timeline",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatPage": {
+    "message": "Page: $TITLE$",
+    "description": "Casama side panel, Chat tab. $TITLE$ is filled in by the extension.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Page address",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatSelection": {
+    "message": "Selection · $SIZE$",
+    "description": "Casama side panel, Chat tab. $SIZE$ is filled in by the extension.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Transcript",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatPageText": {
+    "message": "Page text",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatScreenshot": {
+    "message": "Screenshot",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatRemoveAppMention": {
+    "message": "Remove app mention",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatTenFilesAtMost": {
+    "message": "Ten files at most.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Files are limited to 50 MB.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "The image couldn't be loaded ($STATUS$).",
+    "description": "Casama side panel, Chat tab. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "No tab open.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatStop": {
+    "message": "Stop $TIME$",
+    "description": "Casama side panel, Chat tab. $TIME$ is filled in by the extension.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Nothing was recorded.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatPartPagePng": {
+    "message": "Part of the page.png",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatDictate": {
+    "message": "Dictate",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatDictateMessage": {
+    "message": "Dictate a message",
+    "description": "Casama side panel, Chat tab. Tooltip or screen-reader label."
+  },
+  "chatMic": {
+    "message": "Mic",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Allow the microphone in the tab that opens, then try again.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Writing down what you said…",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatScreenshotPng": {
+    "message": "Screenshot.png",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatSending": {
+    "message": "Sending $LABEL$…",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Tab: $LABEL$",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Part of the page: $LABEL$",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Page text, trimmed from $SIZE$ on this computer",
+    "description": "Casama side panel, Chat tab. $SIZE$ is filled in by the extension.",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Connected $LABEL$",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Checking its work…",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatReadItFirstIt": {
+    "message": "Read it first: it goes into the page's text box, and the page can see it.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatThatPageHasChanged": {
+    "message": "That page has changed; copy the reply instead.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Put into the text box. Check it, then send it yourself.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatTextBoxIsGone": {
+    "message": "The text box is gone; copy the reply instead.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatPutItInText": {
+    "message": "Put it in the text box",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatWorking": {
+    "message": "Working: $TOOL$ ($PLACE$)",
+    "description": "Casama side panel, Chat tab. $TOOL$ is filled in by the extension.",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Working: $TOOL$",
+    "description": "Casama side panel, Chat tab. $TOOL$ is filled in by the extension.",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Tool failed",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "The bot needs your help on screen.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatServer": {
+    "message": "Server",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatLocalServer": {
+    "message": "Local server",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ needs you to sign in again in the Casama desktop app.",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Saved to About you.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatSavedMemory": {
+    "message": "Saved to memory.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatUndo": {
+    "message": "Undo",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatUndone": {
+    "message": "Undone",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatUsingSkill": {
+    "message": "Using skill: $NAME$",
+    "description": "Casama side panel, Chat tab. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Switched to a fallback model.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Saved checkpoint: $LABEL$",
+    "description": "Casama side panel, Chat tab. $LABEL$ is filled in by the extension.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Starting the bot's computer…",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatWidgetUpdated": {
+    "message": "Widget updated",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatWidget": {
+    "message": "Widget: $TITLE$",
+    "description": "Casama side panel, Chat tab. $TITLE$ is filled in by the extension.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "The run failed.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatStopped": {
+    "message": "Stopped.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatClickPartPageYou": {
+    "message": "Click the part of the page you mean",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatSkill": {
+    "message": "Skill · $DESCRIPTION$",
+    "description": "Casama side panel, Chat tab. $DESCRIPTION$ is filled in by the extension.",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Use your $NAME$ skill: ",
+    "description": "Casama side panel, Chat tab. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "No page commands yet",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAddThemInSettings": {
+    "message": "Add them in Settings",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAskAllBotsIn": {
+    "message": "Ask all bots in this group",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatBotInThisGroup": {
+    "message": "Bot in this group",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatApps": {
+    "message": "Apps",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatTabs": {
+    "message": "Tabs",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Allow Casama to list open tabs",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Needed to pick another tab with @",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama needs to see your tabs' titles to add one.",
+    "description": "Casama side panel, Chat tab. Short notice."
+  },
+  "chatThisPageBefore": {
+    "message": "This page before: $BITS$",
+    "description": "Casama side panel, Chat tab. $BITS$ is filled in by the extension.",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Show",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatNothingOnServerFor": {
+    "message": "Nothing on the server for this page.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatOnThisComputer": {
+    "message": "On this computer:",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatThisComputer": {
+    "message": "This computer",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Answered on this computer. Nothing was sent.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Answering on this computer…",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Answered on this computer: you keep page content to private models. Nothing was sent.",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatOnCall": {
+    "message": "On a call",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatCallEnded": {
+    "message": "Call ended",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatCallCouldntStart": {
+    "message": "The call couldn't start",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatUnmute": {
+    "message": "Unmute",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatMute": {
+    "message": "Mute",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatHangUp": {
+    "message": "Hang up",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatClose": {
+    "message": "Close",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatApproveThisStep": {
+    "message": "Approve this step?",
+    "description": "Casama side panel, Chat tab."
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "description": "Casama side panel, Chat tab: an approval card's line. $RISK$ is riskLow, riskMedium or riskHigh; $PLACELINE$ is riskOnPlace or empty.",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Low risk",
+    "description": "Risk level of a step a bot wants to take, in the side panel's approval cards."
+  },
+  "riskMedium": {
+    "message": "Medium risk",
+    "description": "Risk level of a step a bot wants to take, in the side panel's approval cards."
+  },
+  "riskHigh": {
+    "message": "High risk",
+    "description": "Risk level of a step a bot wants to take, in the side panel's approval cards."
+  },
+  "riskOnPlace": {
+    "message": " · on $PLACE$",
+    "description": "Added after the risk level when the step runs on one of the person's own computers. Starts with a space and a middle dot.",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "It puts $FILE$ into a page on $HOST$",
+    "description": "Why a bot asks before uploading a file into a web page. $FILE$ is the file name, $HOST$ the site.",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Translate the page",
+    "description": "Casama side panel, More tab."
+  },
+  "morePageIsAlreadyIn": {
+    "message": "The page is already in your language.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Translated on this computer.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Translate this page into my language.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreReadPageAloud": {
+    "message": "Read the page aloud",
+    "description": "Casama side panel, More tab."
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Reading aloud. Tap again to stop.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Watch part of this page",
+    "description": "Casama side panel, More tab."
+  },
+  "moreReadItForMe": {
+    "message": "Read it for me later",
+    "description": "Casama side panel, More tab."
+  },
+  "moreSendTheseTabs": {
+    "message": "Send these tabs",
+    "description": "Casama side panel, More tab."
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama needs to see your tabs to send them.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "None of these tabs can be sent.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreSearchCasama": {
+    "message": "Search Casama",
+    "description": "Casama side panel, More tab. Placeholder text in an input field."
+  },
+  "moreThisPage": {
+    "message": "This page",
+    "description": "Casama side panel, More tab."
+  },
+  "moreRoutines": {
+    "message": "Routines",
+    "description": "Casama side panel, More tab."
+  },
+  "moreLiveView": {
+    "message": "Live view",
+    "description": "Casama side panel, More tab."
+  },
+  "moreUsageThisMonth": {
+    "message": "Usage this month",
+    "description": "Casama side panel, More tab."
+  },
+  "moreYourBrowser": {
+    "message": "Your browser",
+    "description": "Casama side panel, More tab."
+  },
+  "moreThisBrowser": {
+    "message": "This browser",
+    "description": "Casama side panel, More tab."
+  },
+  "moreSearching": {
+    "message": "Searching…",
+    "description": "Casama side panel, More tab."
+  },
+  "moreNothingFound": {
+    "message": "Nothing found.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ is running.",
+    "description": "Casama side panel, More tab. Short notice. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Run now",
+    "description": "Casama side panel, More tab."
+  },
+  "morePause": {
+    "message": "Pause",
+    "description": "Casama side panel, More tab."
+  },
+  "moreResume": {
+    "message": "Resume",
+    "description": "Casama side panel, More tab."
+  },
+  "moreNoRoutinesYet": {
+    "message": "No routines yet.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama can't reach Google Meet. Turn meeting notes on again in Settings.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama is taking notes from the captions",
+    "description": "Casama side panel, More tab."
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Turn on captions in Meet (the CC button): notes come from them.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Take notes from captions",
+    "description": "Casama side panel, More tab."
+  },
+  "moreMeetingNotes": {
+    "message": "Meeting notes",
+    "description": "Casama side panel, More tab."
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "This collects what Meet's captions show, everyone's words, until you stop. A banner shows on your screen while it runs. Recording what others say can need their consent where you are: tell them first.",
+    "description": "Casama side panel, More tab."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Copied. Paste it in the Meet chat.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Copy a note for the chat",
+    "description": "Casama side panel, More tab."
+  },
+  "moreIveToldOthersOn": {
+    "message": "I've told the others on the call",
+    "description": "Casama side panel, More tab."
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Taking notes from captions",
+    "description": "Casama side panel, More tab."
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "No captions were collected.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreStopWriteNotes": {
+    "message": "Stop and write notes",
+    "description": "Casama side panel, More tab."
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Stopped. Nothing was sent.",
+    "description": "Casama side panel, More tab. Short notice."
+  },
+  "moreStopWithoutSending": {
+    "message": "Stop without sending",
+    "description": "Casama side panel, More tab."
+  },
+  "moreNoComputerIsOn": {
+    "message": "No computer is on right now.",
+    "description": "Casama side panel, More tab."
+  },
+  "morePopOut": {
+    "message": "Pop out",
+    "description": "Casama side panel, More tab."
+  },
+  "moreTakeOverInCasama": {
+    "message": "Take over in Casama",
+    "description": "Casama side panel, More tab."
+  },
+  "moreStopWatching": {
+    "message": "Stop watching",
+    "description": "Casama side panel, More tab."
+  },
+  "moreUnlimited": {
+    "message": "Unlimited",
+    "description": "Casama side panel, More tab."
+  },
+  "moreUseResetSaved": {
+    "message": "Use Reset ($AVAILRESETS$ saved)",
+    "description": "Casama side panel, More tab. $AVAILRESETS$ is filled in by the extension.",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "See plans",
+    "description": "Casama side panel, More tab."
+  },
+  "moreOwnKeys": {
+    "message": "Own keys",
+    "description": "Casama side panel, More tab."
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Use daily reset ($AVAILABLERESETS$ left)",
+    "description": "Casama side panel: shared notices. $AVAILABLERESETS$ is filled in by the extension.",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Check your connection.",
+    "description": "Casama side panel: shared notices. $MESSAGE$ is filled in by the extension.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama still can't read this site.",
+    "description": "Casama side panel: shared notices. Short notice."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Allowed. Try again.",
+    "description": "Casama side panel: shared notices. Short notice."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Allow on this site",
+    "description": "Casama side panel: shared notices."
+  },
+  "commonAllowScreenshots": {
+    "message": "Allow screenshots",
+    "description": "Casama side panel: shared notices."
+  },
+  "commonTryAgain": {
+    "message": "Try again",
+    "description": "Casama side panel: shared notices."
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ min ago",
+    "description": "Casama side panel: shared notices. $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ h ago",
+    "description": "Casama side panel: shared notices. $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Working…",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "A bot needs you to take over",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Sign-in requested for $LOGIN_HOST$",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $LOGIN_HOST$ is filled in by the extension.",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Computer",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardTakeControl": {
+    "message": "Take Control",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Username or email",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. Placeholder text in an input field."
+  },
+  "chatCardPassword": {
+    "message": "Password",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. Placeholder text in an input field."
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Send to Vault & sign in",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Sent straight to your Vault for $HOST$. Never stored in this browser.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Remember for next time",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Shared login for $HOST$. The bot is signing in.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $HOST$ is filled in by the extension.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Share Login",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardExpired": {
+    "message": "Expired.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Bot asks for $NAME$",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Send to Vault",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardDeclined": {
+    "message": "Declined.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Sent to Vault. The bot can use it now.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSentVault": {
+    "message": "Sent to Vault.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSubmit": {
+    "message": "Submit",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardAnswered": {
+    "message": "Answered.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardCancelled": {
+    "message": "Cancelled.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardMcpServer": {
+    "message": "MCP Server",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardCheckingServer": {
+    "message": "Checking server…",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardConnect": {
+    "message": "Connect $NAME$",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ runs on your own computer. Add it in the Casama desktop app under Local MCP servers.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Open Integrations in Casama",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Finish signing in in the tab that opened…",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardConnected": {
+    "message": "Connected $NAME$.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Timed out waiting for sign-in.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API key or token",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. Placeholder text in an input field."
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Enter an API key first.",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardSignIn": {
+    "message": "Sign in to $NAME$",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ ended the call",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $BOTNAME$ is filled in by the extension.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Connection dropped",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Ended after silence",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Reached call limit",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardNoAnswer": {
+    "message": "No answer",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardVoiceCall": {
+    "message": "Voice call",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardPhoneCall": {
+    "message": "Phone call",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardCallBack": {
+    "message": "Call back",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardWritingSummary": {
+    "message": "Writing a summary…",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardTranscript": {
+    "message": "Transcript ($TRANSCRIPT$)",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $TRANSCRIPT$ is filled in by the extension.",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "You: ",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardGalleryItem": {
+    "message": "Gallery item",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardViewInGallery": {
+    "message": "View in Gallery",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ tokens",
+    "description": "Casama side panel, Chat tab: cards inside the conversation. $TOTAL$ is filled in by the extension.",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Auto place",
+    "description": "Casama side panel, Chat tab: cards inside the conversation."
+  },
+  "screenBotsScreen": {
+    "message": "Bot's screen",
+    "description": "Casama side panel: preview of a bot's computer screen."
+  },
+  "screenBotsScreenPreview": {
+    "message": "Bot's screen preview",
+    "description": "Casama side panel: preview of a bot's computer screen."
+  },
+  "screenLive": {
+    "message": "Live",
+    "description": "Casama side panel: preview of a bot's computer screen."
+  },
+  "screenHideScreenPreview": {
+    "message": "Hide screen preview",
+    "description": "Casama side panel: preview of a bot's computer screen. Tooltip or screen-reader label."
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "You're offline. It's kept here and sent when you're back.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Screenshot saved to the Library.",
+    "description": "Casama side panel, Library tab."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Saved to the Library as a PDF.",
+    "description": "Casama side panel, Library tab."
+  },
+  "librarySavedLibrary": {
+    "message": "Saved to the Library.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Note saved to the Library.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Image saved to the Library.",
+    "description": "Casama side panel, Library tab."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "The site is being added as knowledge.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "The page is being added as knowledge.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryTaskMade": {
+    "message": "Task made.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryProject": {
+    "message": "Project",
+    "description": "Casama side panel, Library tab. Tooltip or screen-reader label."
+  },
+  "libraryNoProject": {
+    "message": "No project",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryWholeWorkspace": {
+    "message": "The whole workspace",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryFilterLibrary": {
+    "message": "Filter Library…",
+    "description": "Casama side panel, Library tab. Placeholder text in an input field."
+  },
+  "libraryFilterLibrary2": {
+    "message": "Filter Library",
+    "description": "Casama side panel, Library tab. Tooltip or screen-reader label."
+  },
+  "libraryImages": {
+    "message": "Images",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryDocs": {
+    "message": "Docs",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryNotes": {
+    "message": "Notes",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryFiles": {
+    "message": "Files",
+    "description": "Casama side panel, Library tab."
+  },
+  "librarySaveThisPage": {
+    "message": "Save this page",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryMarkdown": {
+    "message": "Markdown",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryIntoProject": {
+    "message": "Into a project",
+    "description": "Casama side panel, Library tab."
+  },
+  "librarySendItCasama": {
+    "message": "Send it to Casama",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryFor": {
+    "message": "For",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Add page to knowledge",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryAddWholeSite": {
+    "message": "Add whole site",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryMakeTask": {
+    "message": "Make a task",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryOpenTasks": {
+    "message": "Open tasks",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryNoOpenTasks": {
+    "message": "No open tasks.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryMarkDone": {
+    "message": "Mark \"$TITLE$\" done",
+    "description": "Casama side panel, Library tab. Tooltip or screen-reader label. $TITLE$ is filled in by the extension.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Task marked done.",
+    "description": "Casama side panel, Library tab. Short notice."
+  },
+  "libraryTaskReopened": {
+    "message": "Task reopened.",
+    "description": "Casama side panel, Library tab. Short notice."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$ waiting to be sent when you're back online.",
+    "description": "Casama side panel, Library tab. $Q$ is filled in by the extension.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Removed from Library.",
+    "description": "Casama side panel, Library tab. Short notice."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Nothing matches that filter.",
+    "description": "Casama side panel, Library tab."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "Nothing in the Library yet.",
+    "description": "Casama side panel, Library tab."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " All bots, including new ones",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserPickAtLeastOne": {
+    "message": "Pick at least one bot.",
+    "description": "Casama side panel: letting bots use this browser. Short notice."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "The bots you allow can open pages and act in this browser, where you're already signed in. Each works in its own tab group and never sees your other tabs. Steps that send, buy, delete, publish, share or sign in ask you first. While a bot works, Chrome shows a bar saying Casama is debugging this browser; its Cancel stops the bot.",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserConnected": {
+    "message": "Connected",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "This browser is paired · $STATE$",
+    "description": "Casama side panel: letting bots use this browser. $STATE$ is filled in by the extension.",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Bots that may use it",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserTeachSkillHere": {
+    "message": "Teach a skill here",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Unpaired. Bots can't use this browser now.",
+    "description": "Casama side panel: letting bots use this browser. Short notice."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Unpair this browser",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserNever": {
+    "message": "Never",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Working in this browser",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserWaitingForYou": {
+    "message": "Waiting for you",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserHandBack": {
+    "message": "Hand back",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserStopRecording": {
+    "message": "Stop recording",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserBotTeach": {
+    "message": "Bot to teach",
+    "description": "Casama side panel: letting bots use this browser. Tooltip or screen-reader label."
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Do a task once in the tab you're on, and Casama turns it into a skill the bot can repeat here.",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Open the page to start on first.",
+    "description": "Casama side panel: letting bots use this browser. Short notice."
+  },
+  "browserTeachInThisTab": {
+    "message": "Teach in this tab",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserWritingSkill": {
+    "message": "Writing the skill…",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserSavedSkill": {
+    "message": "Saved the skill \"$NAME$\".",
+    "description": "Casama side panel: letting bots use this browser. Short notice. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Save skill",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserEditInCasama": {
+    "message": "Edit in Casama",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserDiscard": {
+    "message": "Discard",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "browserStartOver": {
+    "message": "Start over",
+    "description": "Casama side panel: letting bots use this browser."
+  },
+  "helperSummarizeVideo": {
+    "message": "Summarize the video",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Summarize this video in five bullet points, with timestamps.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperChapters": {
+    "message": "Chapters",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperListThisVideosChapters": {
+    "message": "List this video's chapters with their timestamps.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizeThread": {
+    "message": "Summarize the thread",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Summarize this email thread: who wants what, and what's left to answer.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperDraftReply": {
+    "message": "Draft a reply",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Draft a reply to this email thread in my voice. Reply with only the email's text.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Summarize the pull request",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizeIssue": {
+    "message": "Summarize the issue",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Summarize this: what it's about, where it stands, and what's being asked.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperReviewNotes": {
+    "message": "Review notes",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Write review notes for this pull request: risks, questions and suggestions.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperAnswerThis": {
+    "message": "Answer this",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Answer my search from these results, with the links you used: $GET$",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot. $GET$ is filled in by the extension.",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Summarize this thread: the main points, where people agree and disagree.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperCompare": {
+    "message": "Compare",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperCompareThisProductWith": {
+    "message": "Compare this product with two or three alternatives: price, what's better, what's worse.",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperWatchPrice": {
+    "message": "Watch the price",
+    "description": "Site helper chip on a web page (YouTube, Gmail, GitHub, search, shopping); the longer texts are what gets asked to the bot."
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: summary and chapters",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: thread summary and a draft reply",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: pull request and issue summaries, review notes",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Search results: an answer beside them",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "helperLongThreadsOnX": {
+    "message": "Long threads on X, LinkedIn and Reddit",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Shopping pages: compare, watch the price",
+    "description": "Extension settings page: list of site helpers."
+  },
+  "pagebarAsk": {
+    "message": "Ask",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarExplainThis": {
+    "message": "Explain this.",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Summarize this.",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Translate this into English (or into my language if it's already English).",
+    "description": "The request sent to the bot when the person taps Translate on selected text. In other languages, ask for a translation into that language, or into English if the text is already in it."
+  },
+  "pagebarHighlight": {
+    "message": "Highlight",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Couldn't save the highlight.",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Highlighted. Your bots can find it.",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Write with Casama",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarDraftIt": {
+    "message": "Draft it",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarDraftNewOne": {
+    "message": "Draft a new one",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarShorten": {
+    "message": "Shorten",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Reply in my voice",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarCasama": {
+    "message": "Casama",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot."
+  },
+  "pagebarHide": {
+    "message": "Hide",
+    "description": "Small Casama bar on web pages (beside selected text and in text boxes); the longer texts are what gets asked to the bot. Tooltip or screen-reader label."
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "This was already answered.",
+    "description": "Window where a bot asks to use a website in this browser."
+  },
+  "askYouCanChangeSites": {
+    "message": "You can change sites later in Casama's options, under Your browser.",
+    "description": "Window where a bot asks to use a website in this browser."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "If nobody answers within 5 minutes, the bot is told no.",
+    "description": "Window where a bot asks to use a website in this browser."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Sign in to Casama to watch.",
+    "description": "Live view window of a bot's computer."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: live view",
+    "description": "Live view window of a bot's computer. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Live video",
+    "description": "Live view window of a bot's computer."
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · using screenshots",
+    "description": "Live view window of a bot's computer. $NOTE$ is filled in by the extension.",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Screenshots ($NOTE$)",
+    "description": "Live view window of a bot's computer. $NOTE$ is filled in by the extension.",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Screenshots",
+    "description": "Live view window of a bot's computer."
+  },
+  "cardStale": {
+    "message": " · Stale ($STALEERR$)",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $STALEERR$ is filled in by the extension.",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Watching",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardWatchPrice": {
+    "message": "Watch price",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardRefresh": {
+    "message": "Refresh",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). Tooltip or screen-reader label."
+  },
+  "cardStays": {
+    "message": "Stays",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardProducts": {
+    "message": "Products",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardOpenMap": {
+    "message": "Open map ↗",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · zoom $ZOOM$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $LAT$ is filled in by the extension.",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Subject",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). Placeholder text in an input field."
+  },
+  "cardDraftPost": {
+    "message": "Draft post",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardMessageDraft": {
+    "message": "Message draft",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardTo": {
+    "message": "To: $TO$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $TO$ is filled in by the extension.",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "With: $ATTENDEES$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $ATTENDEES$ is filled in by the extension.",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Add to calendar",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardSkip": {
+    "message": "Skip",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardReply": {
+    "message": "Reply to $FROM$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $FROM$ is filled in by the extension.",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Reply",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardChoose": {
+    "message": "Choose $TITLE$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $TITLE$ is filled in by the extension.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Choose",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardNoneThese": {
+    "message": "None of these",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardNone": {
+    "message": "None",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardCancelIt": {
+    "message": "Cancel it",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardHL": {
+    "message": " H:$VALUE$° L:$VALUE2$°",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Feels $VALUE$°",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Humidity $VALUE$%",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Wind $VALUE$ km/h",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$ forecast",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $FILTER$ is filled in by the extension.",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Day: $AMOUNT$ – $AMOUNT2$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $AMOUNT$ is filled in by the extension.",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "from $AMOUNT$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $AMOUNT$ is filled in by the extension.",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Nonstop",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardHM": {
+    "message": "$VALUE$h $VALUE2$m",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VALUE$ is filled in by the extension.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Book flight ↗",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardPros": {
+    "message": "Pros",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardCons": {
+    "message": "Cons",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardVerdict": {
+    "message": "Verdict: $VERDICT$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $VERDICT$ is filled in by the extension.",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Correct! $EXPLANATION$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $EXPLANATION$ is filled in by the extension.",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Answer: $CORRECT$. $EXPLANATION$",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…). $CORRECT$ is filled in by the extension.",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Total",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardConfirm": {
+    "message": "Confirm",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardTrackPackage": {
+    "message": "Track package",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardTrack": {
+    "message": "Track",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardViewOrder": {
+    "message": "View order ↗",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "cardOpenInCasama": {
+    "message": "Open in Casama ↗",
+    "description": "Rich card a bot sends in chat (weather, flights, products, events…)."
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "You're signed out. Sign in again in Settings.",
+    "description": "Casama browser extension."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "The server refused it ($STATUS$).",
+    "description": "Casama browser extension. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Heads up: I'm taking notes of this call from the captions with Casama. Tell me if you'd rather I didn't.",
+    "description": "Casama browser extension."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama's own pages can't be read or sent to a bot.",
+    "description": "Casama browser extension."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Banking and payment sites are off by default.",
+    "description": "Casama browser extension."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Health sites are off by default.",
+    "description": "Casama browser extension."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Password managers are off by default.",
+    "description": "Casama browser extension."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Government ID sites are off by default.",
+    "description": "Casama browser extension."
+  },
+  "guardYouPutThisSite": {
+    "message": "You put this site on your never-list.",
+    "description": "Casama browser extension."
+  },
+  "recordAlreadyRecording": {
+    "message": "Already recording.",
+    "description": "Casama browser extension."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ can't record a tab.",
+    "description": "Casama browser extension. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Microphone permission was denied.",
+    "description": "Casama browser extension."
+  },
+  "contextPageAddressTitle": {
+    "message": "Page address and title",
+    "description": "Casama browser extension."
+  },
+  "contextSelectedText": {
+    "message": "Selected text",
+    "description": "Casama browser extension."
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Too many captures are waiting to be sent. Connect to the internet first.",
+    "description": "Casama browser extension."
+  },
+  "browserCasamaFor": {
+    "message": "Casama for $NAME$",
+    "description": "Casama browser extension. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Enter the server's address.",
+    "description": "Casama browser extension."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "That isn't a web address.",
+    "description": "Casama browser extension."
+  },
+  "serversAddressMustStartWith": {
+    "message": "The address must start with https://.",
+    "description": "Casama browser extension."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Use https:// for a server on the internet.",
+    "description": "Casama browser extension."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Leave the user name out of the address.",
+    "description": "Casama browser extension."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud",
+    "description": "Casama browser extension."
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Paste the whole sign-in link, or the code that starts with ksc_.",
+    "description": "Casama browser extension."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "That link isn't a Casama sign-in link. Show a new one in the app.",
+    "description": "Casama browser extension."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama needs your permission to read this tab.",
+    "description": "Casama browser extension."
+  },
+  "pageCasamaNeedsScreenshotPermission": {
+    "message": "Casama needs your permission to capture screenshots.",
+    "description": "Casama browser extension. Shown when captureVisibleTab needs <all_urls> permission."
+  },
+  "pageThisPageHasPassword": {
+    "message": "This page has a password or card field, so it isn't sent.",
+    "description": "Casama browser extension."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ doesn't let extensions read this page.",
+    "description": "Casama browser extension. $BROWSER$ is filled in by the extension.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "The PDF couldn't be loaded ($STATUS$).",
+    "description": "Casama browser extension. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "This PDF is too big to read here.",
+    "description": "Casama browser extension."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "You keep page content to private models (Settings, This browser as a device), and this bot uses a hosted model. Switch off the page chips, or ask a bot on a private model.",
+    "description": "Casama browser extension."
+  },
+  "sessionCantReach": {
+    "message": "Can't reach $SERVER$.",
+    "description": "Casama browser extension. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ isn't a Casama server.",
+    "description": "Casama browser extension. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ can't make sign-in codes. Use an email code instead.",
+    "description": "Casama browser extension. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Enter the server this code is for.",
+    "description": "Casama browser extension."
+  },
+  "sessionThisSignInIs": {
+    "message": "This sign-in is for $SERVER$, which can't sign in this way.",
+    "description": "Casama browser extension. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "That code isn't valid any more. Show a new one in the app.",
+    "description": "Casama browser extension."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Enter your email address.",
+    "description": "Casama browser extension."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Enter the code from the email.",
+    "description": "Casama browser extension."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Sign-in didn't come back. If the window ended on another page, $SERVER$ doesn't allow this browser's sign-in yet: use an email code instead.",
+    "description": "Casama browser extension. $SERVER$ is filled in by the extension.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Sign-in didn't finish. Try again.",
+    "description": "Casama browser extension."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Nothing on its screen right now.",
+    "description": "Casama browser extension."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "The computer didn't answer ($STATUS$).",
+    "description": "Casama browser extension. $STATUS$ is filled in by the extension.",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Reconnecting…",
+    "description": "Casama browser extension."
+  },
+  "cardCheckThisFirst": {
+    "message": "Check this first.",
+    "description": "Rich card a bot sends in chat."
+  },
+  "cardThisCardOpensIn": {
+    "message": "This card opens in the Casama app.",
+    "description": "Rich card a bot sends in chat."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Invite link copied.",
+    "description": "Casama browser extension."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Switched to $MODE$ theme.",
+    "description": "Shown after the person asks for a theme. $MODE$ is the theme name as the settings page shows it: setLight, setDark or setSystem.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Opened Appearance in Casama.",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Starting live video…",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "No desktop on this computer",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Live video unavailable",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Live video disconnected",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Live video connection failed",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Live video ended",
+    "description": "Casama browser extension."
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Live video timed out",
+    "description": "Casama browser extension."
+  },
+  "tabsTabGroupTabs": {
+    "message": "Tab group ($G$ tabs)",
+    "description": "Casama browser extension. $G$ is filled in by the extension.",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Use Casama on your other devices",
+    "description": "Casama browser extension."
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Your chats, bots, approvals and Library stay in sync across your devices.",
+    "description": "Casama browser extension."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone & iPad",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Chat, voice calls and approvals on the go.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Native desktop app with keyboard shortcuts and widgets.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Voice asks, approvals and watch face complications.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesWebApp": {
+    "message": "Web app",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Open your workspace in any browser at app.casama.ai.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Your chats, bots, approvals and Library stay in sync everywhere you sign in.",
+    "description": "Casama browser extension."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android & Wear OS",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Phone, tablet and Wear OS watch on Google Play.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad & Apple Watch",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Mobile & watch apps via casama.ai/download.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows & Linux",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Native desktop apps with local computer support.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Full workspace in any browser at app.casama.ai.",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "All downloads",
+    "description": "Casama browser extension."
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "This computer's built-in model isn't available.",
+    "description": "Casama browser extension."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Paused at this run's step limit",
+    "description": "Casama browser extension."
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Reached today's free limit",
+    "description": "Casama browser extension."
+  },
+  "billingOutCreditsForNow": {
+    "message": "Out of credits for now",
+    "description": "Casama browser extension."
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Reached this month's computer hours",
+    "description": "Casama browser extension."
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Reached your plan limit",
+    "description": "Casama browser extension."
+  },
+  "billingResetsAtInYour": {
+    "message": "Resets at $LOCAL$ in your time zone. Your progress is saved.",
+    "description": "Casama browser extension. $LOCAL$ is filled in by the extension.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Add credits or switch plans to keep going right away.",
+    "description": "Casama browser extension."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "Resets at midnight UTC, or upgrade for higher daily limits.",
+    "description": "Casama browser extension."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "The workspace is out of credits, so dictation is off. Add credits or change plans in Billing.",
+    "description": "Casama browser extension."
+  },
+  "authThatCodeIsWrong": {
+    "message": "That code is wrong or has run out. Ask for a new one.",
+    "description": "Casama browser extension."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "There's no Casama account with that email on this server. Create one in the app first.",
+    "description": "Casama browser extension."
+  },
+  "authTooManyTriesWait": {
+    "message": "Too many tries. Wait a minute, then try again.",
+    "description": "Casama browser extension."
+  },
+  "authYouWereSignedOut": {
+    "message": "You were signed out. Sign in again.",
+    "description": "Casama browser extension."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Sign-in isn't available right now. Try again in a moment.",
+    "description": "Casama browser extension."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Rewrite this so it's clearer and shorter. Keep the meaning.",
+    "description": "Casama browser extension."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Couldn't answer the approval",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "A bot needs your approval",
+    "description": "Casama browser extension. Tooltip or screen-reader label."
+  },
+  "alertsBotAsksFor": {
+    "message": "A bot asks for $NAME$",
+    "description": "Casama browser extension. Tooltip or screen-reader label. $NAME$ is filled in by the extension.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Only web pages can be used.",
+    "description": "Casama browser extension."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "The Chrome Web Store can't be used by a bot.",
+    "description": "Casama browser extension."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Casama's own pages can't be used by a bot.",
+    "description": "Casama browser extension."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "This site is blocked for bots.",
+    "description": "Casama browser extension."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Switch it on in Casama's options to let bots ask.",
+    "description": "Casama browser extension. $KINDOFSITE$ is filled in by the extension.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "A bot wants to work on this site.",
+    "description": "Casama browser extension."
+  },
+  "setHiddenOnceToday": {
+    "message": "Hidden once today because the site changed.",
+    "description": "Extension settings page. A site helper button that could not be placed on the page."
+  },
+  "setHiddenTimesToday": {
+    "message": "Hidden $COUNT$ times today because the site changed.",
+    "description": "Extension settings page. A site helper button that could not be placed on the page. $COUNT$ is 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · seen $DATE$",
+    "description": "Extension settings page. After a device name in the list of signed-in devices. Keep the leading space and dot.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "Brought in 1 bookmark.",
+    "description": "Extension settings page. After copying bookmarks into a bot's knowledge."
+  },
+  "setBroughtInBookmarks": {
+    "message": "Brought in $COUNT$ bookmarks.",
+    "description": "Extension settings page. After copying bookmarks into a bot's knowledge. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Price on $TITLE$",
+    "description": "Casama side panel: watching part of a page for changes; the name of the watch. $TITLE$ is the page title.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Price on a page",
+    "description": "Casama side panel: watching part of a page for changes; the name of the watch."
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "description": "Casama side panel: watching part of a page for changes; the name of the watch. $TITLE$ is the page title, $PART$ the words next to the watched part.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "A page",
+    "description": "Casama side panel: watching part of a page for changes; the name of the watch. Used when the page has no title."
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Esc to cancel)",
+    "description": "Hint shown at the top of a web page while picking part of it. $HINT$ is the instruction.",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Table",
+    "description": "Kind of page element the person picked, shown on a chip: \"Table: …\"."
+  },
+  "pickerHeading": {
+    "message": "Heading",
+    "description": "Kind of page element the person picked, shown on a chip."
+  },
+  "pickerButton": {
+    "message": "Button",
+    "description": "Kind of page element the person picked, shown on a chip."
+  },
+  "pickerPicture": {
+    "message": "Picture",
+    "description": "Kind of page element the person picked, shown on a chip."
+  },
+  "pickerPart": {
+    "message": "Part",
+    "description": "Kind of page element the person picked (anything else), shown on a chip."
+  },
+  "pageDragOverPart": {
+    "message": "Drag over the part to ask about. Esc to cancel.",
+    "description": "Hint shown at the top of a web page while dragging a box over part of it for a screenshot."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Ask $NAME$ about this page, or anything else.",
+    "description": "Casama side panel. Chat tab, empty conversation. $NAME$ is the bot's name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Ask a bot about this page, or anything else.",
+    "description": "Casama side panel. Chat tab, empty conversation."
+  },
+  "chatPageTitle": {
+    "message": "Page: $TITLE$",
+    "description": "Casama side panel. Chat tab: a page a bot published. $TITLE$ is its title.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$'s screen",
+    "description": "Casama side panel. Title of a preview of a bot's computer screen. $NAME$ is the bot's name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "1 tab added to your next message.",
+    "description": "Casama side panel. More tab, after sending tabs."
+  },
+  "moreTabsAdded": {
+    "message": "$COUNT$ tabs added to your next message.",
+    "description": "Casama side panel. More tab, after sending tabs. $COUNT$ is 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "next $WHEN$",
+    "description": "Casama side panel. More tab, routines list: when a routine runs next, after the bot's name. $WHEN$ is a day and time.",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "on",
+    "description": "Casama side panel. More tab, routines list: the routine is on (no time scheduled)."
+  },
+  "moreRoutinePaused": {
+    "message": "paused",
+    "description": "Casama side panel. More tab, routines list: the routine is paused."
+  },
+  "moreOneCaptionLine": {
+    "message": "1 caption line so far.",
+    "description": "Casama side panel. More tab, meeting notes."
+  },
+  "moreCaptionLines": {
+    "message": "$COUNT$ caption lines so far.",
+    "description": "Casama side panel. More tab, meeting notes. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Captions are off in Meet.",
+    "description": "Casama side panel. More tab, meeting notes."
+  },
+  "moreTranscriptOf": {
+    "message": "Transcript: $TITLE$",
+    "description": "Casama side panel. More tab: name of a meeting transcript saved to the Library.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet call",
+    "description": "Casama side panel. More tab: a Google Meet call with no title."
+  },
+  "moreCreditsLeft": {
+    "message": "$AMOUNT$ credits left",
+    "description": "Casama side panel. More tab, usage. $AMOUNT$ is a dollar amount such as $4.20.",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Daily limit",
+    "description": "Casama side panel. More tab, usage meter title."
+  },
+  "moreResets": {
+    "message": "resets $WHEN$",
+    "description": "Casama side panel. More tab, usage: when the daily limit resets. $WHEN$ is a countdown such as \"in 3h\".",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "$LEFT$h of $LIMIT$h left",
+    "description": "Casama side panel. More tab, usage: computer hours left this month (\"h\" = hours).",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 run this month",
+    "description": "Casama side panel. More tab, usage."
+  },
+  "moreRunsThisMonth": {
+    "message": "$COUNT$ runs this month",
+    "description": "Casama side panel. More tab, usage. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "1 own provider key connected",
+    "description": "Casama side panel. More tab, usage: the person's own AI provider API key."
+  },
+  "chatCardOnPlace": {
+    "message": " on $PLACE$",
+    "description": "Casama side panel. Chat tab, working line: the computer a step runs on, after the tool name. Keep the leading space.",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Working: $TOOL$ (1 step)",
+    "description": "Casama side panel. Chat tab: what the bot is doing now. $TOOL$ is the tool, sometimes followed by the computer it runs on. $COUNT$ is always 1 here.",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Working: $TOOL$ ($COUNT$ steps)",
+    "description": "Casama side panel. Chat tab: what the bot is doing now. $TOOL$ is the tool, sometimes followed by the computer it runs on, $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "Used 1 step ($FAILED$ failed)",
+    "description": "Casama side panel. Chat tab: steps a bot took for a reply. $COUNT$ is always 1 here; $FAILED$ is how many failed.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "Used $COUNT$ steps ($FAILED$ failed)",
+    "description": "Casama side panel. Chat tab: steps a bot took for a reply. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "Used 1 step",
+    "description": "Casama side panel. Chat tab: steps a bot took for a reply."
+  },
+  "chatCardUsedSteps": {
+    "message": "Used $COUNT$ steps",
+    "description": "Casama side panel. Chat tab: steps a bot took for a reply. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "due $DATE$",
+    "description": "Casama side panel. Library tab, task list: the task's due date.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "expires $DATE$",
+    "description": "Casama side panel. Inbox tab: when a bot's request expires.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Recording · 1 step. Do the task in the tab; passwords are never recorded.",
+    "description": "Casama side panel. Teaching a bot a skill."
+  },
+  "browserRecordingSteps": {
+    "message": "Recording · $COUNT$ steps. Do the task in the tab; passwords are never recorded.",
+    "description": "Casama side panel. Teaching a bot a skill. $COUNT$ is 0 or 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "All day",
+    "description": "Rich card a bot sends in chat: an event that lasts all day."
+  },
+  "cardAudio": {
+    "message": "Audio",
+    "description": "Rich card a bot sends in chat: screen-reader label of an audio player."
+  },
+  "domCharacters": {
+    "message": "$COUNT$ characters",
+    "description": "Size of text attached to a chat message, such as \"3,200 characters\".",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$k characters",
+    "description": "Size of long text attached to a chat message, in thousands of characters (\"48k characters\").",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 reaction",
+    "description": "Screen-reader label of an emoji reaction on a chat message."
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ reactions",
+    "description": "Screen-reader label of an emoji reaction on a chat message. $COUNT$ is 2 or more.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", including yours",
+    "description": "Screen-reader label of an emoji reaction, after the count. Keep the leading comma."
+  },
+  "askWindowTitle": {
+    "message": "Casama needs you",
+    "description": "Title of the small window where a bot asks to use a website in this browser."
+  },
+  "liveWindowTitle": {
+    "message": "Live view",
+    "description": "Title of the window that shows a bot's computer screen live."
   }
 }

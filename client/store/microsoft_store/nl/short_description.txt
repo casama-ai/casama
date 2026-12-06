@@ -1,0 +1,1 @@
+AI-agent en assistent met een eigen computer. Die voert echte taken uit, onthoudt hoe je het graag hebt en vraagt het je eerst voordat de bot iets betaalt, verstuurt of verwijdert.

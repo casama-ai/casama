@@ -158,7 +158,7 @@ body.panel.popover #app {
 }
 .tl-meta {
   color: var(--hint);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .place-badge {
   font-size: 11px;
@@ -525,7 +525,7 @@ body.panel.popover #app {
 .msg .body ul,
 .msg .body ol {
   margin: var(--s-xxs) 0 var(--s-xs);
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 .msg .body li {
   margin: 2px 0;
@@ -636,11 +636,11 @@ details.sent {
   font-size: var(--t-small);
   color: var(--muted);
   max-width: 85%;
-  text-align: right;
+  text-align: end;
   padding: 0 var(--s-xxs);
 }
 details.sent[open] {
-  text-align: left;
+  text-align: start;
   background: var(--surface-1);
   border: 1px solid var(--hairline);
   border-radius: var(--r-row);
@@ -679,7 +679,7 @@ details.sent a {
   display: inline-block;
   width: 8px;
   height: 8px;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   border-radius: 50%;
   background: currentColor;
   vertical-align: 0.05em;
@@ -689,7 +689,7 @@ details.sent a {
   display: none;
 }
 .msg > .body.typing:empty::after {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 @keyframes pulse {
   50% {
@@ -931,13 +931,13 @@ fieldset.ui-choices.chips {
 }
 .rc-kv dd {
   margin: 0;
-  text-align: right;
+  text-align: end;
   overflow-wrap: anywhere;
 }
 .rc-list,
 .rc-steps {
   margin: 2px 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   font-size: 13px;
 }
 .rc-strip {
@@ -974,7 +974,7 @@ fieldset.ui-choices.chips {
 .rc-card .rc-table td {
   padding: 4px 6px;
   border-bottom: 1px solid var(--hairline);
-  text-align: left;
+  text-align: start;
 }
 .rc-card .rc-table td.rc-best {
   font-weight: 700;
@@ -989,8 +989,8 @@ fieldset.ui-choices.chips {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-left: 2px solid var(--hairline);
-  padding-left: 10px;
+  border-inline-start: 2px solid var(--hairline);
+  padding-inline-start: 10px;
 }
 .rc-tl-row {
   display: flex;
@@ -1141,7 +1141,7 @@ fieldset.ui-choices.chips {
   justify-content: space-between;
 }
 .update-item.unread {
-  border-left: 3px solid var(--info);
+  border-inline-start: 3px solid var(--info);
 }
 .lib-item {
   display: flex;
@@ -1201,7 +1201,7 @@ fieldset.ui-choices.chips {
   border: 1px solid var(--hairline);
   color: var(--fg);
   font-size: var(--t-small);
-  text-align: left;
+  text-align: start;
 }
 .limit-card-title {
   font-weight: 600;
@@ -1367,7 +1367,7 @@ fieldset.ui-choices.chips {
   border: 0;
   border-radius: var(--r-icon);
   padding: var(--s-xs) 10px;
-  text-align: left;
+  text-align: start;
   font-size: var(--t-body);
   font-weight: 600;
   background: transparent;
@@ -1575,7 +1575,7 @@ fieldset.ui-choices.chips {
 }
 ol.steps {
   margin: var(--s-xs) 0 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -1591,5 +1591,16 @@ ol.steps {
   margin: 0;
   padding: 0 var(--s-xxs);
   font-size: var(--t-small);
-  text-align: right;
+  text-align: end;
+}
+
+/* Right-to-left (Arabic): the select arrows sit on the left. */
+[dir="rtl"] .panel-head .ws-select {
+  background-position: left 8px center;
+}
+[dir="rtl"] .place-select {
+  background-position: left 6px center;
+}
+[dir="rtl"] .topbar select {
+  background-position: left 10px center;
 }

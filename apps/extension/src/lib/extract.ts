@@ -254,7 +254,7 @@ export async function youtubeInfo(): Promise<YouTubeInfo | null> {
 }
 
 /** Lets the person drag a box over the page; resolves with it in CSS pixels, or null on Escape. */
-export function pickRegion(): Promise<{
+export function pickRegion(hintText = "Drag over the part to ask about. Esc to cancel."): Promise<{
   x: number;
   y: number;
   w: number;
@@ -271,7 +271,7 @@ export function pickRegion(): Promise<{
       "position:fixed;inset:0;z-index:2147483647;cursor:crosshair;background:rgba(0,0,0,.25);",
     );
     const hint = document.createElement("div");
-    hint.textContent = "Drag over the part to ask about. Esc to cancel.";
+    hint.textContent = hintText;
     hint.setAttribute(
       "style",
       "position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1b1b1f;color:#fff;font:14px system-ui;padding:6px 12px;border-radius:999px;pointer-events:none;",

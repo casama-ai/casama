@@ -11,6 +11,7 @@ import { getManaged } from "../lib/act/managed.ts";
 import { teachFailure } from "../lib/billing.ts";
 import { openSettings } from "../lib/browser.ts";
 import { h } from "../lib/dom.ts";
+import { i18n } from "../lib/i18n.ts";
 import { emptyState } from "../lib/look.ts";
 import { activeTab } from "../lib/page.ts";
 import { appUrl, type Here } from "../lib/workspace.ts";
@@ -28,7 +29,7 @@ interface RunView {
 type Reply<T = unknown> = { ok: true; result: T } | { ok: false; error: string };
 async function act<T = unknown>(m: Record<string, unknown>): Promise<T> {
   const r = (await chrome.runtime.sendMessage(m)) as Reply<T> | undefined;
-  if (!r) throw new Error("Casama's background didn't answer. Try again.");
+  if (!r) throw new Error(i18n("panelCasamasBackgroundDidntAnswer"));
   if (!r.ok) throw new Error(r.error);
   return r.result;
 }
@@ -67,7 +68,7 @@ export class YourBrowser {
           emptyState({
             mascot: "shy",
             compact: true,
-            message: "Your administrator turned off bots in this browser.",
+            message: i18n("setYourAdministratorTurnedOff"),
           }),
         );
         return;
@@ -128,7 +129,7 @@ export class YourBrowser {
     const box = h(
       "div",
       { className: "checks" },
-      h("label", { className: "check" }, input, " All bots, including new ones"),
+      h("label", { className: "check" }, input, i18n("browserAllBotsIncludingNew")),
     );
     return { box, input };
   }
@@ -150,7 +151,7 @@ export class YourBrowser {
         onClick: async () => {
           const botIds = this.checked(checks);
           const allBots = all.input.checked;
-          if (!allBots && !botIds.length) return toast("Pick at least one bot.");
+          if (!allBots && !botIds.length) return toast(i18n("browserPickAtLeastOne"));
           pairBtn.disabled = true;
           try {
             await act({
@@ -160,28 +161,20 @@ export class YourBrowser {
               botIds,
               allBots,
             });
-            toast("This browser is paired.");
+            toast(i18n("panelThisBrowserIsPaired"));
             await this.load();
           } catch (e) {
             const m = message(e);
-            toast(
-              /act_off|doesn't let bots/.test(m)
-                ? "Your workspace doesn't let bots use members' browsers."
-                : m,
-            );
+            toast(/act_off|doesn't let bots/.test(m) ? i18n("panelYourWorkspaceDoesntLet") : m);
           } finally {
             pairBtn.disabled = false;
           }
         },
       },
-      "Let bots use this browser",
+      i18n("panelLetBotsUseThis"),
     );
     this.el.replaceChildren(
-      h(
-        "p",
-        { className: "meta" },
-        "The bots you allow can open pages and act in this browser, where you're already signed in. Each works in its own tab group and never sees your other tabs. Steps that send, buy, delete, publish, share or sign in ask you first. While a bot works, Chrome shows a bar saying Casama is debugging this browser; its Cancel stops the bot.",
-      ),
+      h("p", { className: "meta" }, i18n("browserBotsYouAllowCan")),
       all.box,
       checks,
       h("div", { className: "row" }, pairBtn),
@@ -196,26 +189,30 @@ export class YourBrowser {
           type: "act:update",
           body: { all_bots: all.input.checked, allowed_bot_ids: this.checked(checks) },
         });
-        toast("Saved.");
+        toast(i18n("setSaved"));
       } catch (e) {
         toast(message(e));
       }
     };
     const all = this.allBotsBox(device?.all_bots === true, checks, () => void save());
     checks.addEventListener("change", () => void save());
-    const state = status.online ? "Connected" : status.error ? status.error : "Connecting…";
+    const state = status.online
+      ? i18n("browserConnected")
+      : status.error
+        ? status.error
+        : i18n("setConnecting");
     this.el.replaceChildren(
       h(
         "p",
         { className: "meta", "data-testid": "act-status" },
-        `This browser is paired · ${state}`,
+        i18n("browserThisBrowserIsPaired", state),
       ),
-      h("div", { className: "meta" }, "Bots that may use it"),
+      h("div", { className: "meta" }, i18n("browserBotsThatMayUse")),
       all.box,
       checks,
       this.asks,
       this.live,
-      h("div", { className: "section-title" }, "Teach a skill here"),
+      h("div", { className: "section-title" }, i18n("browserTeachSkillHere")),
       this.teach,
       h(
         "div",
@@ -230,13 +227,13 @@ export class YourBrowser {
               } catch (e) {
                 return toast(message(e));
               }
-              toast("Unpaired. Bots can't use this browser now.");
+              toast(i18n("browserUnpairedBotsCantUse"));
               await this.load();
             },
           },
-          "Unpair this browser",
+          i18n("browserUnpairThisBrowser"),
         ),
-        h("button", { onClick: () => void openSettings() }, "Sites"),
+        h("button", { onClick: () => void openSettings() }, i18n("setSites")),
       ),
     );
     void this.renderLive();
@@ -258,13 +255,13 @@ export class YourBrowser {
             { className: "row" },
             ...(a.kind === "site"
               ? ([
-                  ["Allow this once", "once"],
-                  ["Always allow", "always"],
-                  ["Never", "never"],
+                  [i18n("askAllowThisOnce"), "once"],
+                  [i18n("askAlwaysAllow"), "always"],
+                  [i18n("browserNever"), "never"],
                 ] as const)
               : ([
-                  ["Allow", "allow"],
-                  ["Deny", "deny"],
+                  [i18n("askAllow"), "allow"],
+                  [i18n("askDeny"), "deny"],
                 ] as const)
             ).map(([label, answer]) =>
               h(
@@ -292,12 +289,12 @@ export class YourBrowser {
             "div",
             { className: "meta", "data-testid": "act-run-state" },
             r.state === "working"
-              ? "Working in this browser"
+              ? i18n("browserWorkingInThisBrowser")
               : r.state === "paused"
-                ? "You took over"
+                ? i18n("actYouTookOver")
                 : r.state === "asking"
-                  ? "Waiting for you"
-                  : "Stopped",
+                  ? i18n("browserWaitingForYou")
+                  : i18n("inboxStopped"),
           ),
           h("ol", { className: "steps" }, ...r.steps.slice(-8).map((s) => h("li", {}, s.text))),
         );
@@ -313,7 +310,7 @@ export class YourBrowser {
                   onClick: () =>
                     void act({ type: "act:stop", key: r.key }).catch((e) => toast(message(e))),
                 },
-                "Stop",
+                i18n("inboxStop"),
               ),
               r.state === "paused"
                 ? h(
@@ -325,7 +322,7 @@ export class YourBrowser {
                           toast(message(e)),
                         ),
                     },
-                    "Hand back",
+                    i18n("browserHandBack"),
                   )
                 : "",
             ),
@@ -342,7 +339,7 @@ export class YourBrowser {
         h(
           "p",
           { className: "meta", "data-testid": "teach-recording" },
-          `Recording · ${t.steps} step${t.steps === 1 ? "" : "s"}. Do the task in the tab; passwords are never recorded.`,
+          t.steps === 1 ? i18n("browserRecordingOneStep") : i18n("browserRecordingSteps", t.steps),
         ),
         h(
           "div",
@@ -354,7 +351,7 @@ export class YourBrowser {
               "data-testid": "teach-stop",
               onClick: () => void act({ type: "act:teach-stop" }).catch((e) => toast(message(e))),
             },
-            "Stop recording",
+            i18n("browserStopRecording"),
           ),
         ),
       );
@@ -363,15 +360,11 @@ export class YourBrowser {
     if (t?.status === "stopped") return this.draft(t);
     const select = h(
       "select",
-      { "aria-label": "Bot to teach", "data-testid": "teach-bot" },
+      { "aria-label": i18n("browserBotTeach"), "data-testid": "teach-bot" },
       ...this.bots.map((b) => h("option", { value: b.id }, b.name)),
     ) as HTMLSelectElement;
     this.teach.replaceChildren(
-      h(
-        "p",
-        { className: "meta" },
-        "Do a task once in the tab you're on, and Casama turns it into a skill the bot can repeat here.",
-      ),
+      h("p", { className: "meta" }, i18n("browserDoTaskOnceIn")),
       h(
         "div",
         { className: "row" },
@@ -382,7 +375,7 @@ export class YourBrowser {
             "data-testid": "teach-start",
             onClick: async () => {
               const tab = await activeTab();
-              if (!tab?.id) return toast("Open the page to start on first.");
+              if (!tab?.id) return toast(i18n("browserOpenPageStartOn"));
               try {
                 await act({ type: "act:teach-start", tabId: tab.id, botId: select.value });
               } catch (e) {
@@ -390,7 +383,7 @@ export class YourBrowser {
               }
             },
           },
-          "Teach in this tab",
+          i18n("browserTeachInThisTab"),
         ),
       ),
     );
@@ -399,7 +392,7 @@ export class YourBrowser {
   private async draft(t: TeachState) {
     const { api, account } = this.here;
     this.teach.replaceChildren(
-      h("p", { className: "meta", "data-testid": "teach-drafting" }, "Writing the skill…"),
+      h("p", { className: "meta", "data-testid": "teach-drafting" }, i18n("browserWritingSkill")),
     );
     let last: { error_code?: string | null; error_message?: string | null } | null = null;
     for (let i = 0; i < 60; i++) {
@@ -432,14 +425,14 @@ export class YourBrowser {
                         body: { name: d.name, description: d.description, body: d.body },
                       }),
                     );
-                    toast(`Saved the skill "${d.name}".`);
+                    toast(i18n("browserSavedSkill", d.name));
                     await chrome.storage.session.set({ actTeach: null });
                   } catch (e) {
                     toast(message(e));
                   }
                 },
               },
-              "Save skill",
+              i18n("browserSaveSkill"),
             ),
             h(
               "a",
@@ -448,7 +441,7 @@ export class YourBrowser {
                 target: "_blank",
                 rel: "noopener",
               },
-              "Edit in Casama",
+              i18n("browserEditInCasama"),
             ),
             h(
               "button",
@@ -456,7 +449,7 @@ export class YourBrowser {
                 className: "link",
                 onClick: () => void chrome.storage.session.set({ actTeach: null }),
               },
-              "Discard",
+              i18n("browserDiscard"),
             ),
           ),
         );
@@ -475,7 +468,7 @@ export class YourBrowser {
       h(
         "button",
         { className: "link", onClick: () => void chrome.storage.session.set({ actTeach: null }) },
-        "Start over",
+        i18n("browserStartOver"),
       ),
     );
   }

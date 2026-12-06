@@ -71,6 +71,8 @@ const analyticsClientEvents = <String>{
   'message_reacted',
   'message_reaction_removed',
   'push_permission_result',
+  'push_unavailable',
+  'paywall_unavailable',
   'app_browser_site_allowed',
   'app_browser_done_shown',
   'app_browser_done_answered',
@@ -189,6 +191,10 @@ const analyticsClientEvents = <String>{
   'app_browser_ask_put_off',
   'screen_hold_auto_released',
   'made_here_chat_file_opened',
+  'setapp_limit_notice_shown',
+  'setapp_limit_notice_action',
+  'setapp_membership_opened',
+  'setapp_membership_action',
 };
 
 /// The closed list of `feature_used` features.

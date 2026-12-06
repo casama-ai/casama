@@ -29,7 +29,7 @@ describe("manifest", () => {
     // G9: administrators' settings.
     expect((m as { storage?: unknown }).storage).toEqual({ managed_schema: "managed_schema.json" });
     expect(m.host_permissions).toBeUndefined();
-    expect(m.optional_host_permissions).toEqual(["https://*/*", "http://*/*"]);
+    expect(m.optional_host_permissions).toEqual(["https://*/*", "http://*/*", "<all_urls>"]);
     // Asked only when a feature needs it: Phase 2's "@" tabs, Phase 4's browser as a device.
     expect(m.optional_permissions).toEqual([
       "tabs",

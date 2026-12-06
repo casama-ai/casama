@@ -10,6 +10,8 @@
  *   handed over from the web app). The browser as a device (E2–E7) stays with Chrome and Edge.
  */
 
+import { i18n } from "./i18n.ts";
+
 export const IS_FIREFOX = __CASAMA_BROWSER__ === "firefox";
 export const IS_SAFARI = __CASAMA_BROWSER__ === "safari";
 export const IS_CHROMIUM = __CASAMA_BROWSER__ === "chromium";
@@ -123,5 +125,5 @@ export function sidebarAction(): SidebarAction | undefined {
 
 /** "Casama for Chrome", "Casama for Edge" or "Casama for Firefox". */
 export function productName(name: BrowserName = browserName()): string {
-  return `Casama for ${name}`;
+  return i18n("browserCasamaFor", name);
 }

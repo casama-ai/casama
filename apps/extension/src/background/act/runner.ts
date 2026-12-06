@@ -24,6 +24,7 @@ import {
 import { hostOf, type SitePolicy, siteDecision } from "../../lib/act/sites.ts";
 import type { Ref } from "../../lib/act/snapshot.ts";
 import { guardAdditions } from "../../lib/guard-sites.ts";
+import { i18n } from "../../lib/i18n.ts";
 import { getSettings } from "../../lib/settings.ts";
 import { getLocal } from "../../lib/store.ts";
 import { ask, denyFor } from "./ask.ts";
@@ -268,13 +269,13 @@ function onOverlay(job: Job, _tabId: number, e: OverlayEvent) {
     // The bot's own clicks and keys are real input too: ignore what comes right after them.
     if (e.at - job.lastInput < 500 || job.state !== "working") return;
     job.state = "paused";
-    step(job, "You took over");
+    step(job, i18n("actYouTookOver"));
     void setOverlayState(job, "paused");
     return;
   }
   if (e.type === "handback" && job.state === "paused") {
     job.state = "working";
-    step(job, "You handed back");
+    step(job, i18n("actYouHandedBack"));
     void setOverlayState(job, "working");
     job.resume?.();
   }
@@ -288,11 +289,21 @@ export function handBack(key: string) {
 
 // --- Stopping ---------------------------------------------------------------------------------
 
+/** The activity line for a stopped job, in the extension's language (`by` stays English for the server). */
+function stoppedLabel(by: string): string {
+  if (by === "banner" || by === "panel") return i18n("actYouStoppedIt");
+  if (by === "Chrome's Cancel") return i18n("actStoppedChromeCancel");
+  if (by === "group closed") return i18n("actStoppedGroupClosed");
+  if (by === "unpaired") return i18n("actStoppedUnpaired");
+  if (by === "signed out") return i18n("actStoppedSignedOut");
+  return i18n("actStopped", by);
+}
+
 export async function stopJob(job: Job, by: string) {
   if (job.state === "stopped") return;
   job.state = "stopped";
   job.stoppedBy = by;
-  step(job, by === "banner" || by === "panel" ? "You stopped it" : `Stopped (${by})`);
+  step(job, stoppedLabel(by));
   denyFor(job.key);
   for (const a of job.aborts) a.abort();
   job.resume?.();
@@ -351,7 +362,7 @@ export function installRunner() {
       j.attachedTabs.delete(tabId);
       if (j.current === tabId) j.current = null;
       void hideOverlay(tabId).then(() => cdp.detach(tabId));
-      step(j, "You took a tab back");
+      step(j, i18n("actYouTookTabBack"));
     }
   });
 }
@@ -398,10 +409,10 @@ async function siteGate(job: Job, url: string, policy: SitePolicy): Promise<Brow
       bot: job.botName,
       owner: job.key,
       host: d.host,
-      title: `Let ${job.botName} work on ${d.host}?`,
+      title: i18n("actLetWorkOn", job.botName, d.host),
       detail: d.kindOfSite
-        ? `${d.reason} You switched this kind back on, so Casama asks every time.`
-        : `${job.botName} wants to open and use ${d.host} in its tab group, signed in as you.`,
+        ? i18n("actYouSwitchedThisKind", d.reason)
+        : i18n("actWantsOpenUseIn", job.botName, d.host),
     }),
   );
   if (a === "once") job.once.push(d.host);
@@ -414,7 +425,7 @@ async function siteGate(job: Job, url: string, policy: SitePolicy): Promise<Brow
       await host?.rememberSite("blocked_sites", d.host, policy.blocked_sites).catch(() => {});
     return fail("asked_denied", `The person didn't let you use ${d.host}.`);
   }
-  step(job, `Allowed on ${d.host}`);
+  step(job, i18n("actAllowedOn", d.host));
   return null;
 }
 
@@ -438,13 +449,13 @@ async function asking<T>(job: Job, fn: () => Promise<T>): Promise<T> {
 async function verdictGate(job: Job, v: Verdict, what: string): Promise<BrowserResult | null> {
   if (v.kind === "ok") return null;
   if (v.kind === "hand_off") {
-    step(job, `Handed to you: ${v.reason}`);
+    step(job, i18n("actHandedYou", v.reason));
     void chrome.notifications
       ?.create(`act-handoff:${job.key}:${Date.now()}`, {
         type: "basic",
         iconUrl: chrome.runtime.getURL("icons/icon-128.png"),
-        title: `${job.botName} needs you`,
-        message: `${v.reason}. Finish this step yourself in the "${job.botName}" tab group.`,
+        title: i18n("actNeedsYou", job.botName),
+        message: i18n("actFinishThisStepYourself", v.reason, job.botName),
       })
       .catch?.(() => {});
     return fail(
@@ -458,7 +469,7 @@ async function verdictGate(job: Job, v: Verdict, what: string): Promise<BrowserR
       kind: "step",
       bot: job.botName,
       owner: job.key,
-      title: `Let ${job.botName} ${what}?`,
+      title: i18n("actLet", job.botName, what),
       detail: v.reason,
     }),
   );
@@ -482,7 +493,7 @@ async function crossSiteGate(job: Job, text: string, url: string | undefined) {
   if (!from) return null;
   return verdictGate(
     job,
-    { kind: "ask", reason: `It types text read on ${from.from} into ${h}` },
+    { kind: "ask", reason: i18n("actItTypesTextRead", from.from, h) },
     `type on ${h} what it read on ${from.from}`,
   );
 }
@@ -634,7 +645,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
   const p = pointer(job);
   if (call.action === "stop") {
     await release(job);
-    step(job, "Done");
+    step(job, i18n("actDone"));
     return okText("Stopped using the browser.");
   }
   if (call.action === "page_text") return pageText(job, String(a.url ?? ""), call.policy);
@@ -676,7 +687,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
         await attachTo(job, job.current);
         await page.settle(job.current);
       }
-      step(job, `Opened ${hostOf(a.url) ?? a.url} in a new tab`);
+      step(job, i18n("actOpenedInNewTab", hostOf(a.url) ?? a.url));
       return okText(`Opened ${a.url} in a new tab.`, await tabUrl(job.current));
     }
     const id = Number(a.tab);
@@ -706,7 +717,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       return after;
     }
     const { title } = await cdp.targetInfo(tabId);
-    step(job, `Opened ${hostOf(landed) ?? landed}`);
+    step(job, i18n("actOpened", hostOf(landed) ?? landed));
     return okText(`Opened ${title ? `"${title}" ` : ""}${landed}`, landed);
   }
 
@@ -743,7 +754,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       if (moved) return moved;
       job.refs = Object.fromEntries(Object.entries(s.refs).map(([k, v]) => [k, { ...v, tabId }]));
       remember(job, url, s.text);
-      step(job, `Looked at ${hostOf(url) ?? "the page"}`);
+      step(job, i18n("actLookedAt", hostOf(url) ?? "the page"));
       return okText(s.text, url);
     }
     case "read": {
@@ -751,7 +762,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       const moved = await sameSiteAfter(tabId, url);
       if (moved) return moved;
       remember(job, url, text);
-      step(job, `Read ${hostOf(url) ?? "the page"}`);
+      step(job, i18n("actRead", hostOf(url) ?? "the page"));
       return okText(text || "(no text on the page)", url);
     }
     case "extract": {
@@ -759,7 +770,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       const moved = await sameSiteAfter(tabId, url);
       if (moved) return moved;
       remember(job, url, text);
-      step(job, "Copied tables from the page");
+      step(job, i18n("actCopiedTablesFromPage"));
       return okText(text, url);
     }
     case "click": {
@@ -791,7 +802,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
           url,
         );
       await page.settle(tabId);
-      step(job, `Clicked "${r.name || r.role}"`);
+      step(job, i18n("actClicked", r.name || r.role));
       const now = await tabUrl(tabId);
       return okText(`Clicked "${r.name || r.role}".${now !== url ? ` Now on ${now}` : ""}`, now);
     }
@@ -816,7 +827,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       if (gate) return gate;
       alive(signal);
       await page.fill(tabId, r.backendNodeId, text, p, r.sessionId);
-      step(job, `Filled "${r.name || r.role}"`);
+      step(job, i18n("actFilled", r.name || r.role));
       return okText(`Filled "${r.name || r.role}".`, url);
     }
     case "type": {
@@ -843,7 +854,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       if (gate) return gate;
       alive(signal);
       await page.type(tabId, text, p);
-      step(job, "Typed");
+      step(job, i18n("actTyped"));
       return okText("Typed.", url);
     }
     case "press": {
@@ -876,7 +887,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
           url,
         );
       await page.settle(tabId, 300);
-      step(job, `Pressed ${key}`);
+      step(job, i18n("actPressed", key));
       return okText(`Pressed ${key}.`, await tabUrl(tabId));
     }
     case "scroll": {
@@ -885,7 +896,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
     }
     case "screenshot": {
       const image = await page.screenshot(tabId);
-      step(job, "Took a screenshot");
+      step(job, i18n("actTookScreenshot"));
       return { ok: true, text: "Screenshot of the tab.", image, url };
     }
     case "wait": {
@@ -925,7 +936,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
         accept: a.accept !== false,
         ...(typeof a.text === "string" ? { promptText: a.text } : {}),
       });
-      step(job, a.accept === false ? "Dismissed a dialog" : "Accepted a dialog");
+      step(job, a.accept === false ? i18n("actDismissedDialog") : i18n("actAcceptedDialog"));
       return okText(
         `${a.accept === false ? "Dismissed" : "Accepted"} the ${d.type} ("${d.message.slice(0, 200)}").`,
         url,
@@ -966,13 +977,13 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       if (!info.isFile) return fail("not_upload", "That element isn't an upload field.");
       const gate = await verdictGate(
         job,
-        { kind: "ask", reason: `It puts ${file.name} into a page on ${hostOf(url)}` },
+        { kind: "ask", reason: i18n("actItPutsFileInto", file.name, hostOf(url)) },
         `upload ${file.name}`,
       );
       if (gate) return gate;
       alive(signal);
       await page.upload(tabId, r.backendNodeId, file, r.sessionId);
-      step(job, `Put ${file.name} in an upload field`);
+      step(job, i18n("actPutInUploadField", file.name));
       return okText(`Put ${file.name} in the upload field.`, url);
     }
     case "download": {
@@ -990,7 +1001,7 @@ async function run(job: Job, call: Call, signal: AbortSignal): Promise<BrowserRe
       alive(signal);
       const got = await page.download(tabId, abs, FILE_MAX);
       if ("error" in got) return fail("download_failed", got.error);
-      step(job, `Downloaded ${got.name}`);
+      step(job, i18n("actDownloaded", got.name));
       return { ok: true, text: `Downloaded ${got.name}.`, file: got, url };
     }
   }

@@ -1,0 +1,32 @@
+Casama daje ci współpracowników AI, którzy wykonują pracę, a nie tylko o niej mówią. Każdy bot ma własny komputer, pamięta, jak lubisz, żeby coś było zrobione, działa dalej, gdy cię nie ma, i pyta, zanim zapłaci, coś wyśle lub usunie.
+
+Powiedz zwykłymi słowami: zarezerwuj wyjazd, uporządkuj skrzynkę, zbadaj rynek, zbuduj witrynę. Dostajesz gotowy efekt.
+
+Własny komputer
+Każdy bot pracuje na prywatnym komputerze z przeglądarką, plikami i aplikacjami, odizolowanym od twojego PC. Obserwuj jego pracę na żywo albo przejmij kontrolę, kiedy tylko chcesz.
+
+Wszystko pod twoją kontrolą
+Wysyłanie, rezerwowanie, płacenie i usuwanie czekają na twoje zatwierdzenie. Bot najpierw zapisuje punkt przywracania, więc przycisk „Odrzuć” cofa wprowadzone zmiany. Ustaw budżet dla każdego bota i sprawdzaj koszt każdej odpowiedzi.
+
+Działa, gdy cię nie ma
+Boty uruchamiają się same: według harmonogramu, po otrzymaniu e-maila, przed spotkaniem albo gdy zmieni się strona internetowa. Obudź się z porannym podsumowaniem tego, co czeka na ciebie.
+
+Pamięta
+Fakty, preferencje i wcześniejsze zadania są dostępne we wszystkich czatach. Pokaż botowi zadanie raz, a zapisze je jako umiejętność. Wszystko, co stworzy – od dokumentów po witryny i gry – trafia do twojej Biblioteki.
+
+Zespół, a nie jeden chatbot
+Nadaj każdemu botowi rolę, narzędzia i budżet. Dodaj je do czatu grupowego z rodziną lub współpracownikami, napisz @everyone, a główny bot podzieli zadania. Zacznij od ponad 40 gotowych botów – od osobistego asystenta po badacza, programistę i planera podróży.
+
+Mów, pisz lub dzwoń
+Dyktuj wiadomości, włącz czytanie odpowiedzi na głos albo zadzwoń do bota na żywo. Boty mogą też odpowiadać ci przez WhatsApp, Telegram, Slack, Discord oraz e-mail.
+
+Działa z twoimi aplikacjami
+Połącz Gmail, Kalendarz Google, Notion, Slack, Dysk Google i wiele innych. Dane logowania z menedżera haseł są wpisywane za bota i nigdy nie trafiają do AI.
+
+Open source i w twoich rękach
+Casama to projekt open source: aplikacje, SDK, CLI oraz reguły bezpieczeństwa określające, co bot może zrobić, są publiczne – możesz dokładnie sprawdzić, kiedy bot musi najpierw zapytać cię o zgodę. Boty działają w usłudze Casama Cloud, gdzie modele AI są dobierane za ciebie i nie potrzebujesz własnych kluczy, ale możesz też podłączyć własne klucze dostawców.
+
+Te same czaty na platformach Windows, Mac, Linux, Android, iPhone, w przeglądarkach Edge, Chrome, Firefox i w internecie. Casama Cloud ma plan Darmowy.
+
+Warunki korzystania: https://casama.ai/terms
+Polityka prywatności: https://casama.ai/privacy

@@ -1,0 +1,7 @@
+AI assistant
+side panel
+AI agent
+summarize page
+save to library
+approvals
+browser automation

@@ -68,6 +68,10 @@ drop the Approver step.
 
 ### Description
 
+Translated listings: `../text/<language>/summary.txt`, `edge_description.txt` and
+`edge_search_terms.txt` (Partner Center → Store listings → add a language). `en-US` is the source.
+
+
 Paste the Chrome listing's description (`store/listing.md`, "Description" — including the "USE CASAMA EVERYWHERE" section) with three changes:
 
 1. First line: "Casama for Edge connects your browser to your Casama bots."

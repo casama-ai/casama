@@ -50,7 +50,7 @@ features:
     link: /guide/voice
     linkText: Voice and calls
   - title: Works with your tools
-    details: One-click app connections, MCP servers, plugins and password managers, with secrets kept out of the model's sight. Plus an API, CLI and SDK to build on.
+    details: One-click app connections, MCP servers, plugins and password managers, with secrets kept out of the model's sight, and an API, CLI and SDK to build on.
     link: /guide/connections
     linkText: Apps and connections
   - title: Any model

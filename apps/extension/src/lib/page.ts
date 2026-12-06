@@ -8,22 +8,35 @@ import { type PageContext, TEXT_CAP } from "./context.ts";
 import { hasSecretField, pageMarkdown, pickRegion, snapshotPage, youtubeInfo } from "./extract.ts";
 import { GUARD_REASON, guardUrl, scriptable } from "./guard.ts";
 import { guardAdditions } from "./guard-sites.ts";
+import { i18n } from "./i18n.ts";
 import { markdownToHtml } from "./md.ts";
 import { fetchPdf, looksLikePdf, pdfText } from "./pdf.ts";
 import { getSettings } from "./settings.ts";
 import { getLocal } from "./store.ts";
 import { isYouTubeVideo, transcriptText } from "./youtube.ts";
 
-/** Chrome said no: the tab needs site access (or a click on the toolbar button) first. */
+/** Chrome said no: the tab needs site access (or <all_urls> for screenshots) first. */
 export class NoAccessError extends Error {
   readonly origin?: string;
-  constructor(url?: string) {
-    super("Casama needs your permission to read this tab.");
+  constructor(url?: string, opts?: { message?: string; origin?: string }) {
+    super(opts?.message ?? i18n("pageCasamaNeedsYourPermission"));
+    if (opts?.origin !== undefined) {
+      this.origin = opts.origin;
+      return;
+    }
     try {
-      this.origin = url ? `${new URL(url).origin}/*` : undefined;
+      const u = url ? new URL(url) : null;
+      this.origin = u && /^https?:$/.test(u.protocol) ? `${u.protocol}//${u.hostname}/*` : undefined;
     } catch {
       this.origin = undefined;
     }
+  }
+
+  static forScreenshot() {
+    return new NoAccessError(undefined, {
+      message: i18n("pageCasamaNeedsScreenshotPermission"),
+      origin: "<all_urls>",
+    });
   }
 }
 
@@ -71,7 +84,7 @@ export async function blockedReason(url: string | undefined): Promise<string | n
 }
 const guarded = blockedReason;
 
-const SECRET = "This page has a password or card field, so it isn't sent.";
+const SECRET = i18n("pageThisPageHasPassword");
 
 /** Refuses a page showing a password or card field, before a screenshot or a save. */
 async function refuseSecretFields(tab: chrome.tabs.Tab) {
@@ -134,7 +147,7 @@ export async function readTab(tab: chrome.tabs.Tab | undefined): Promise<PageCon
     return {
       url: tab.url,
       title: tab.title,
-      blocked: `${browserName()} doesn't let extensions read this page.`,
+      blocked: i18n("pageDoesntLetExtensionsRead", browserName()),
     };
   const snap = await run(tab.id, tab.url, snapshotPage, undefined, [TEXT_CAP * 2]);
   if (!snap) return { url: tab.url, title: tab.title };
@@ -166,7 +179,7 @@ export async function tabMarkdown(tab: chrome.tabs.Tab) {
   const blocked = await guarded(tab.url);
   if (blocked) throw new Error(blocked);
   if (!tab.id || !scriptable(tab.url))
-    throw new Error(`${browserName()} doesn't let extensions read this page.`);
+    throw new Error(i18n("pageDoesntLetExtensionsRead", browserName()));
   await refuseSecretFields(tab);
   return run(tab.id, tab.url, pageMarkdown, undefined, [500_000]);
 }
@@ -189,8 +202,10 @@ export async function screenshot(tab: chrome.tabs.Tab): Promise<Blob> {
   try {
     dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: "png" });
   } catch (e) {
+    // Chrome requires activeTab or <all_urls> for captureVisibleTab; a single-site host permission
+    // is not enough, so ask for the optional <all_urls> permission directly.
     if (/permission|activeTab|<all_urls>/i.test((e as Error).message ?? ""))
-      throw new NoAccessError(tab.url);
+      throw NoAccessError.forScreenshot();
     throw e;
   }
   return (await fetch(dataUrl)).blob();
@@ -202,7 +217,7 @@ export async function regionScreenshot(tab: chrome.tabs.Tab): Promise<Blob | nul
   const blocked = await guarded(tab.url);
   if (blocked) throw new Error(blocked);
   await chrome.tabs.update(tab.id, { active: true });
-  const rect = await run(tab.id, tab.url, pickRegion);
+  const rect = await run(tab.id, tab.url, pickRegion, undefined, [i18n("pageDragOverPart")]);
   if (!rect) return null;
   // Let the page repaint without the picker before the screenshot.
   await new Promise((r) => setTimeout(r, 120));

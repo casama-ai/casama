@@ -474,7 +474,7 @@ function strip(text: string, glossary?: Glossary): string {
     .replace(/<[^<>]*>/g, " ")
     .replace(/`[^`]*`/g, " ")
     .replace(/\]\([^)]*\)/g, "] ")
-    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/https?:\/\/[\w\-.~:/?#@!$&*+,;=%[\]]+/g, " ")
     .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, " ")
     .replace(/%(?:\d+\$)?[a-zA-Z@]+|\$[A-Za-z0-9_]+\$/g, " ");
   for (const name of glossary ? keptNames(glossary) : []) s = s.split(name).join(" ");
@@ -541,7 +541,10 @@ function checkGlossary(
 function forTerms(text: string): string {
   return withoutPlaceholders(text)
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, " ")
-    .replace(/(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b(?:\/[^\s"'<>]*)?/g, " ");
+    .replace(
+      /(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b(?:\/[\w\-.~:/?#@!$&*+,;=%[\]]*)?/g,
+      " ",
+    );
 }
 
 /** Case-insensitive; Latin words must start at a word boundary, other scripts match anywhere. */

@@ -1,0 +1,34 @@
+Casama cho Edge kết nối trình duyệt của bạn với bot Casama.
+
+HỎI VỀ BẤT KỲ TRANG NÀO
+Mở bảng bên và hỏi bất kỳ bot nào của bạn về tab đang mở. Địa chỉ trang và văn bản bạn đã chọn được gửi kèm tin nhắn; bật thêm văn bản trên trang, văn bản của PDF, phụ đề video YouTube hoặc ảnh chụp màn hình khi bạn cần. Mỗi thẻ đều hiện dung lượng, và mục “Những gì đã gửi” bên dưới mỗi tin nhắn cho thấy chính xác những gì đã được gửi đi.
+
+Câu trả lời hiện ra ngay khi bot viết, kèm thẻ và nút của bot. Dừng câu trả lời, sao chép, hoặc nghe đọc to. Đính kèm tệp, dán hình ảnh, kéo khung chọn một phần trang, hoặc đọc chính tả.
+
+LƯU NHỮNG GÌ QUAN TRỌNG
+Lưu trang vào Thư viện Casama dưới dạng Markdown, PDF hoặc ảnh chụp màn hình, vào một dự án nếu muốn. Ghi nhớ đoạn đã chọn, thêm trang vào kiến thức của bot, hoặc tạo công việc từ trang. Những gì lưu khi ngoại tuyến sẽ được gửi khi bạn có mạng lại.
+
+TRÊN MỌI TRANG, KHI BẠN CẦN
+Bật thanh công cụ cạnh văn bản đã chọn, nút viết trong ô văn bản (soạn nháp, viết lại, rút gọn, trả lời theo giọng văn của bạn), và công cụ hỗ trợ cho YouTube, Gmail, GitHub, kết quả tìm kiếm, chuỗi thảo luận dài và trang mua sắm. Gõ / để dùng lệnh trang đã lưu, @ để thêm tab khác, hoặc chỉ vào phần trang bạn muốn nói. Tô sáng văn bản để giữ lại; phần tô sáng hiện lại vào lần sau và bot của bạn có thể tìm thấy. Theo dõi một phần trang, như giá cả, và nhận thông báo khi có thay đổi. Thêm trang vào hàng chờ cho bản tóm tắt sáng. Nói chuyện với bot qua cuộc gọi trực tiếp trong lúc xem trang.
+
+TRÊN MÁY TÍNH CỦA BẠN
+Với AI tích hợp sẵn của Edge, nếu Edge của bạn có, bạn có thể tóm tắt, giải thích hoặc dịch đoạn đã chọn mà không gửi gì đi. Trang dài được rút gọn chỉ còn phần quan trọng trước khi gửi, để tiết kiệm tín dụng.
+
+CHUỘT PHẢI, PHÍM TẮT VÀ THANH ĐỊA CHỈ
+Hỏi về đoạn đã chọn, liên kết hoặc hình ảnh từ menu chuột phải. Phím tắt giúp mở bảng, hỏi về đoạn đã chọn, chụp một phần trang hoặc lưu trang. Gõ “ca” vào thanh địa chỉ để hỏi ngay.
+
+LUÔN NẮM TÌNH HÌNH
+Phê duyệt hoặc từ chối bước của bot, trả lời yêu cầu của bot, chấp nhận gợi ý và dừng lượt chạy, ngay từ bảng hoặc từ thông báo của Edge. Huy hiệu trên thanh công cụ cho biết những gì đang chờ. Edge kiểm tra yêu cầu phê duyệt mới mỗi phút một lần.
+
+BOT TRONG CHÍNH TRÌNH DUYỆT CỦA BẠN
+Cho những bot bạn chọn làm việc trong trình duyệt này, nơi bạn đã đăng nhập sẵn, nên bot không bao giờ cần mật khẩu của bạn. Mỗi bot làm việc trong nhóm tab riêng có tên và không bao giờ thấy các tab khác của bạn. Một biểu ngữ có nút Dừng hiện trên mọi tab bot dùng; nhấp vào tab để tiếp quản, rồi trả lại khi bạn xong. Các bước gửi, xóa, đăng, chia sẻ hoặc đăng nhập sẽ hỏi bạn trước; việc mua hàng và nhập mật khẩu luôn do bạn tự làm. Dạy bot một việc bằng cách tự làm một lần.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Tiện ích chỉ đọc trang khi bạn yêu cầu (bắt đầu tin nhắn, bật một thẻ, dùng menu hoặc phím tắt, hoặc lưu), không bao giờ đọc ngầm. Tiện ích không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thẻ, và trang ngân hàng, y tế, trình quản lý mật khẩu và định danh chính phủ bị tắt theo mặc định. Thêm trang web của riêng bạn vào danh sách chặn. Phiên đăng nhập chỉ nằm trong trình duyệt này và không được đồng bộ.
+
+DÙNG CASAMA Ở MỌI NƠI
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Chrome, Edge, Firefox, Opera và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+
+Hoạt động với Casama Cloud. Bạn cần tài khoản Casama (bắt đầu miễn phí) tại https://casama.ai.
+
+Ứng dụng Casama trên máy tính cho Mac (tải từ casama.ai), Windows và Linux cũng có thể chạy Casama trên máy tính của bạn. Miễn phí cho mục đích cá nhân; dùng cho doanh nghiệp cần có giấy phép.

@@ -11,6 +11,7 @@
  */
 import { productName } from "../lib/browser.ts";
 import { hasConsent } from "../lib/consent.ts";
+import { i18n } from "../lib/i18n.ts";
 import { gate, remoteConfig } from "../lib/remote-config.ts";
 import { CLOUD_API, parseSignInLink } from "../lib/servers.ts";
 import { signInWithLink } from "../lib/session.ts";
@@ -43,7 +44,8 @@ export async function handleHandover(
   openFirstRun: () => Promise<void>,
 ): Promise<HandoverReply> {
   const allowed = allowedServersFor(origin, target);
-  if (allowed === null) return { ok: false, error: `This page can't sign ${productName()} in.` };
+  if (allowed === null)
+    return { ok: false, error: i18n("handoverThisPageCantSign", productName()) };
   const m = message as Partial<HandoverMessage & { link: unknown }> | null;
   if (m?.type === "casama.ping") return { ok: true, version: __CASAMA_VERSION__ };
   if (m?.type !== "casama.signIn" || typeof m.link !== "string" || m.link.length > 2000)
@@ -51,12 +53,13 @@ export async function handleHandover(
   try {
     const { server } = parseSignInLink(m.link);
     if (!server || (allowed && !allowed.includes(server)))
-      return { ok: false, error: "This page can't sign in to that server." };
+      return { ok: false, error: i18n("handoverThisPageCantSign2") };
     // The server's kill switch and minimum version apply here too.
     const g = gate(await remoteConfig(server), __CASAMA_VERSION__);
-    if (g.state === "off") return { ok: false, error: `${productName()} is turned off for now.` };
+    if (g.state === "off")
+      return { ok: false, error: i18n("handoverIsTurnedOffFor", productName()) };
     if (g.state === "update")
-      return { ok: false, error: `Update ${productName()} to ${g.minVersion} or newer first.` };
+      return { ok: false, error: i18n("handoverUpdateOrNewerFirst", productName(), g.minVersion) };
     if (!(await hasConsent())) {
       // The person hasn't seen what the extension does yet: show that first, then finish.
       const link = m.link;

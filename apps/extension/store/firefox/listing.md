@@ -60,6 +60,9 @@ permissions (see `../listing.md` for the `0.2.0` changelog; Chrome-only Act/Bot-
 
 ### Description
 
+Translated listings: `../text/<language>/summary.txt` and `firefox_description.txt` (AMO → Edit
+listing → pick the locale). `en-US` is the source.
+
 ```text
 Casama for Firefox connects your browser to your Casama bots.
 

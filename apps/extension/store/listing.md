@@ -43,6 +43,10 @@ Oliver (plan §19). Edge Add-ons and Firefox Add-ons have their own kits in `edg
 
 ### Description
 
+Translated listings (Phase 5c, LOCALIZATION-PLAN): `text/<language>/summary.txt` and
+`chrome_description.txt`, one folder per store language (`en-US` is the text below; edit it there
+first, then rerun l10n-kit). In the dashboard, add each language under Store listing → language.
+
 ```text
 Casama for Chrome connects your browser to your Casama bots.
 

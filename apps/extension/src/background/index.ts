@@ -16,6 +16,7 @@ import { flushQueue } from "../lib/capture.ts";
 import { hasConsent } from "../lib/consent.ts";
 import { installCrashReporting } from "../lib/crash.ts";
 import { guardAdditions } from "../lib/guard-sites.ts";
+import { i18n } from "../lib/i18n.ts";
 import { remoteConfig } from "../lib/remote-config.ts";
 import { activeAccount, getLocal, restrictStorage } from "../lib/store.ts";
 import { simulateCancel } from "./act/cdp.ts";
@@ -112,7 +113,7 @@ chrome.commands?.onCommand?.addListener((command, tab) => void onCommand(command
 chrome.omnibox?.onInputStarted?.addListener(refreshLastWindow);
 chrome.omnibox?.onInputEntered?.addListener(onOmnibox);
 trackWindows();
-chrome.omnibox?.setDefaultSuggestion?.({ description: "Ask Casama: %s" });
+chrome.omnibox?.setDefaultSuggestion?.({ description: i18n("bgAskCasama") });
 
 // Firefox and Safari show no notification buttons; leave onButtonClicked out there.
 if (__CASAMA_BROWSER__ === "chromium")

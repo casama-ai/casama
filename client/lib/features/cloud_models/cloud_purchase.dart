@@ -32,7 +32,8 @@ CloudBuyWay cloudBuyWay({
 }) {
   final inStore =
       channels.contains(PurchaseChannel.appStore) ||
-      channels.contains(PurchaseChannel.googlePlay);
+      channels.contains(PurchaseChannel.googlePlay) ||
+      channels.contains(PurchaseChannel.amazon);
   if (inStore && storeSource != null && storeProductIds[storeSource] != null) {
     return CloudBuyWay.store;
   }

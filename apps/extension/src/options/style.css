@@ -72,7 +72,7 @@ main.narrow :where(header.brand) strong {
 }
 
 ul.points {
-  padding-left: 20px;
+  padding-inline-start: 20px;
   margin: 0 0 var(--s-sm);
 }
 ul.points li {

@@ -1,5 +1,6 @@
 /** Copies the OpenAPI document into the site and writes the API reference page before a build. */
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { DOCS_LOCALES } from "../.vitepress/i18n/locales.ts";
 
 const root = new URL("../../", import.meta.url);
 const here = new URL("../", import.meta.url);
@@ -36,7 +37,16 @@ console.log(`synced OpenAPI ${version}`);
 //   markdown, with VitePress containers turned into quotes and site links made absolute.
 {
   const site = "https://docs.casama.ai";
-  const skip = new Set(["node_modules", "public", "scripts", ".vitepress", ".wrangler"]);
+  // The language folders (built by scripts/locales.ts) and their sources stay out: these outputs are English.
+  const skip = new Set([
+    "node_modules",
+    "public",
+    "scripts",
+    ".vitepress",
+    ".wrangler",
+    "l10n",
+    ...DOCS_LOCALES.map((l) => l.folder),
+  ]);
   const reelRegistry = JSON.parse(
     readFileSync(new URL("packages/formats/src/reels.json", root), "utf8"),
   ) as {
@@ -123,9 +133,9 @@ console.log(`synced OpenAPI ${version}`);
   }
 
   // llms.txt follows the sidebar: a group is a `text:` line without a link, a page has both.
-  const config = readFileSync(new URL(".vitepress/config.ts", here), "utf8");
+  const menu = readFileSync(new URL(".vitepress/menu.ts", here), "utf8");
   const sections: Array<{ title: string; pages: Page[] }> = [];
-  const sidebar = config.slice(config.indexOf("sidebar:"), config.indexOf("socialLinks:"));
+  const sidebar = menu.slice(menu.indexOf("export const sidebar"));
   for (const line of sidebar.split("\n")) {
     const item = line.match(/text: "([^"]+)", link: "([^"]+)"/);
     const group = !item && line.match(/^\s*text: "([^"]+)",\s*$/);

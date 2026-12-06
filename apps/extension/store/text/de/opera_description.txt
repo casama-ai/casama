@@ -1,0 +1,23 @@
+Casama verbindet deinen Browser mit deinen Casama-KI-Bots.
+
+ZU JEDER SEITE FRAGEN
+Öffne die Casama-Seitenleiste und frag einen deiner Bots zum Tab, den du gerade ansiehst. Die Seitenadresse und markierter Text werden nur mitgeschickt, wenn du eine Nachricht sendest; den vollständigen Seitentext, PDF-Text, YouTube-Untertitel oder einen Screenshot schaltest du dazu, wann immer du sie brauchst. Jede Nachricht zeigt genau, welcher Kontext gesendet wurde.
+
+SPEICHERN, WAS ZÄHLT
+Speichere jede Seite als Markdown, PDF oder Screenshot in deiner Casama-Bibliothek, füge sie zum Wissen eines Bots hinzu oder mach eine Aufgabe daraus. Offline Gespeichertes wird automatisch synchronisiert, sobald du wieder verbunden bist.
+
+LASS BOTS IN DEINEM BROWSER ARBEITEN
+Mit optionalen Browser-Aktionen kann ein Bot, den du berechtigst, Seiten öffnen und Schritte in seiner eigenen, eingeklappten Tab-Gruppe ausführen – mit klaren Berechtigungen pro Website und sofortigem Stopp.
+
+IMMER AUF DEM LAUFENDEN
+Prüfe Freigaben, beantworte Fragen von Bots und verwalte laufende Durchläufe direkt im Posteingang-Tab und über den Zähler am Erweiterungssymbol.
+
+PRIVAT VON GRUND AUF
+Casama liest eine Seite nur, wenn du ausdrücklich fragst, nie im Hintergrund. Es liest nie die eigenen Seiten von Casama oder Seiten mit Passwort- oder Zahlungsfeldern, und du kannst eigene Websites auf eine Sperrliste setzen.
+
+CASAMA ÜBERALL NUTZEN
+Deine Chats, Bots, Freigaben und deine Bibliothek bleiben synchron: im Web (app.casama.ai), auf Android und Wear OS, Mac, Windows, Linux sowie in Opera, Chrome, Edge, Firefox und Safari. Alle Apps gibt es unter https://casama.ai/download.
+
+Erfordert ein Casama-Konto (kostenlos starten unter https://casama.ai).
+
+Die Casama-Desktop-Apps für Mac (von casama.ai heruntergeladen), Windows und Linux können Casama auch auf deinem eigenen Computer ausführen. Für die private Nutzung ist das kostenlos; für die geschäftliche Nutzung brauchst du eine Lizenz.

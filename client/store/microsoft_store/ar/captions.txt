@@ -1,0 +1,10 @@
+01-real-work.png	عمل حقيقي، يُنجز عنك
+02-customer-emails.png	رسائل العملاء، يُرد عليها عنك
+03-trips-ok.png	رحلات تُحجز بموافقتك فقط
+04-day-planned.png	يومك مخطط له قبل أن تستيقظ
+05-window-seat.png	مقعد بجانب النافذة؟ يتذكر ذلك
+06-flight-prices.png	أسعار الطيران تحت المراقبة نيابة عنك
+07-sites-games.png	مواقع وألعاب تُصنع لك
+08-inbox.png	صندوق الوارد، مرتب ومنظم
+09-birthday-dinner.png	عشاء عيد الميلاد، يخطط له ثلاثة معًا
+10-make-it-yours.png	اجعله على ذوقك

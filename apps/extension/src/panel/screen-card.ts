@@ -6,6 +6,7 @@
  * with a gliding cursor arrow, click ripple, and typing dots, and auto-hides on finish.
  */
 import { h } from "../lib/dom.ts";
+import { i18n } from "../lib/i18n.ts";
 import { LiveView, popOutLiveView } from "../lib/live-view.ts";
 import { appUrl, type Here } from "../lib/workspace.ts";
 
@@ -88,17 +89,25 @@ export class ScreenCard {
   readonly el = h("div", { className: "screen-card", hidden: true, "data-testid": "screen-card" });
   private here: Here;
   private computerId: string | null = null;
-  private computerName = "Bot's screen";
+  private computerName = i18n("screenBotsScreen");
   private view: LiveView | null = null;
   private cursor = new BotCursorOverlay();
   private img = h("img", {
     className: "screen-card-img",
-    alt: "Bot's screen preview",
+    alt: i18n("screenBotsScreenPreview"),
     "data-testid": "screen-card-img",
   }) as HTMLImageElement;
-  private status = h("span", { className: "meta", "data-testid": "screen-card-status" }, "Live");
-  private badge = h("span", { className: "screen-card-needs", hidden: true }, "Needs you");
-  private title = h("strong", {}, "Bot's screen");
+  private status = h(
+    "span",
+    { className: "meta", "data-testid": "screen-card-status" },
+    i18n("screenLive"),
+  );
+  private badge = h(
+    "span",
+    { className: "screen-card-needs", hidden: true },
+    i18n("inboxNeedsYou"),
+  );
+  private title = h("strong", {}, i18n("screenBotsScreen"));
   private dismissed = false;
 
   constructor(here: Here) {
@@ -140,7 +149,7 @@ export class ScreenCard {
               if (this.computerId) void popOutLiveView(this.computerId, this.computerName);
             },
           },
-          "Pop out",
+          i18n("morePopOut"),
         ),
         h(
           "button",
@@ -148,7 +157,7 @@ export class ScreenCard {
             type: "button",
             className: "link",
             "data-testid": "screen-card-close",
-            "aria-label": "Hide screen preview",
+            "aria-label": i18n("screenHideScreenPreview"),
             onClick: () => {
               this.dismissed = true;
               this.hide();

@@ -441,8 +441,8 @@ final class MacBridge: NSObject {
         sub.title = sub.title.replacingOccurrences(of: "APP_NAME", with: "Casama")
       }
     }
-    // Direct download only (the Mac App Store updates the app itself): Check for Updates….
-    if Bundle.main.object(forInfoDictionaryKey: "CasamaDistribution") as? String != "appstore",
+    // Direct download only (the Mac App Store and Setapp update the app themselves): Check for Updates….
+    if !["appstore", "setapp"].contains(Bundle.main.object(forInfoDictionaryKey: "CasamaDistribution") as? String ?? ""),
        let appMenu = main.items.first?.submenu, appMenu.items.first(where: { $0.representedObject as? String == "checkUpdates" }) == nil {
       appMenu.insertItem(item(NativeL10n.macMenuCheckForUpdates, "", [], "checkUpdates"), at: 1)
     }

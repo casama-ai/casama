@@ -6,6 +6,7 @@ import '../../core/billing.dart';
 import '../../core/providers.dart';
 import 'billing_screen.dart';
 import 'paywall.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
 
 /// Limit codes whose card names the next plan (docs/LIMIT-MOMENT-PLAN.md §2A), and the plan limit
 /// each one is about.
@@ -59,7 +60,7 @@ class LimitOffer {
 /// person's billing not loaded, or no plan above theirs that raises this limit.
 LimitOffer? limitOfferFor(WidgetRef ref, String code) {
   final key = limitOfferKeys[code];
-  if (key == null) return null;
+  if (key == null || !upsellsAllowed) return null;
   final billing = ref.watch(billingProvider).value;
   if (billing == null || !billing.enabled || billing.unlimited) return null;
   final org = ref.watch(currentOrgProvider);
@@ -121,7 +122,7 @@ LimitOffer? limitOfferFor(WidgetRef ref, String code) {
 /// Whether [limitOfferFor] may still change its answer for [code]: the billing summary or the
 /// plan catalog hasn't loaded yet. The card waits for this before it logs what it showed.
 bool limitOfferPending(WidgetRef ref, String code) {
-  if (!limitOfferKeys.containsKey(code)) return false;
+  if (!upsellsAllowed || !limitOfferKeys.containsKey(code)) return false;
   bool waiting(AsyncValue<Object?> v) => !v.hasValue && !v.hasError;
   return waiting(ref.watch(billingProvider)) ||
       waiting(ref.watch(planCatalogProvider));

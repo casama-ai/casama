@@ -28,6 +28,7 @@ import {
   verifyTokenHash,
 } from "./auth.ts";
 import { browserName, FEATURES } from "./browser.ts";
+import { i18n } from "./i18n.ts";
 import { setPictureServer } from "./look.ts";
 import { InputError, normalizeServer, parseSignInLink, serverLabel } from "./servers.ts";
 import {
@@ -44,7 +45,7 @@ import {
 export class UnreachableError extends Error {
   readonly url: string;
   constructor(url: string) {
-    super(`Can't reach ${serverLabel(url)}.`);
+    super(i18n("sessionCantReach", serverLabel(url)));
     this.url = url;
   }
 }
@@ -91,13 +92,11 @@ export async function serverAuth(server: string, needCodes = false): Promise<Aut
     config = await api.unwrap(api.GET("/v1/config"));
   } catch (e) {
     if (e instanceof CasamaError && e.status === 404)
-      throw new InputError(`${serverLabel(server)} isn't a Casama server.`);
+      throw new InputError(i18n("sessionIsntCasamaServer", serverLabel(server)));
     throw e;
   }
   if (needCodes && config.sign_in_codes === false)
-    throw new InputError(
-      `${serverLabel(server)} can't make sign-in codes. Use an email code instead.`,
-    );
+    throw new InputError(i18n("sessionCantMakeSignIn", serverLabel(server)));
   return { authUrl: config.supabase_url, anonKey: config.supabase_anon_key };
 }
 
@@ -151,11 +150,9 @@ export async function signInWithLink(
 ): Promise<Account> {
   const link = parseSignInLink(input);
   const server = link.server ?? (opts.fallbackServer && normalizeServer(opts.fallbackServer));
-  if (!server) throw new InputError("Enter the server this code is for.");
+  if (!server) throw new InputError(i18n("sessionEnterServerThisCode"));
   if (opts.allowedServers && !opts.allowedServers.includes(server))
-    throw new InputError(
-      `This sign-in is for ${serverLabel(server)}, which can't sign in this way.`,
-    );
+    throw new InputError(i18n("sessionThisSignInIs", serverLabel(server)));
   const svc = await serverAuth(server, true);
   const api = publicClient(server);
   let redeemed: Schemas["RedeemedSignInCode"];
@@ -167,7 +164,7 @@ export async function signInWithLink(
     );
   } catch (e) {
     if (e instanceof CasamaError && e.status === 404)
-      throw new InputError("That code isn't valid any more. Show a new one in the app.");
+      throw new InputError(i18n("sessionThatCodeIsntValid"));
     throw e;
   }
   const session = await verifyTokenHash(svc, redeemed.token_hash, authReaching(svc));
@@ -179,7 +176,7 @@ export async function sendEmailCode(serverInput: string, email: string): Promise
   const server = normalizeServer(serverInput);
   const address = email.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))
-    throw new InputError("Enter your email address.");
+    throw new InputError(i18n("sessionEnterYourEmailAddress"));
   const svc = await serverAuth(server);
   await sendCode(svc, address, authReaching(svc));
   return server;
@@ -192,7 +189,7 @@ export async function signInWithEmailCode(
   code: string,
 ): Promise<Account> {
   if (!/^\d{6,10}$/.test(code.replace(/\s+/g, "")))
-    throw new InputError("Enter the code from the email.");
+    throw new InputError(i18n("sessionEnterCodeFromEmail"));
   const svc = await serverAuth(server);
   const session = await verifyEmailCode(svc, email.trim(), code, authReaching(svc));
   return saveSession(server, svc, session, { activate: true });
@@ -222,9 +219,7 @@ export async function signInWithProvider(serverInput: string, provider: string):
     });
   } catch {
     // Closed by the person, or the server sent the window somewhere other than back here.
-    throw new InputError(
-      `Sign-in didn't come back. If the window ended on another page, ${serverLabel(server)} doesn't allow this browser's sign-in yet: use an email code instead.`,
-    );
+    throw new InputError(i18n("sessionSignInDidntCome", serverLabel(server)));
   }
   const url = new URL(back ?? redirect);
   const hashParams = new URLSearchParams(url.hash.slice(1));
@@ -232,7 +227,7 @@ export async function signInWithProvider(serverInput: string, provider: string):
   const err = param("error_description") ?? param("error");
   if (err) throw new InputError(err.replace(/\+/g, " "));
   const code = param("code");
-  if (!code) throw new InputError("Sign-in didn't finish. Try again.");
+  if (!code) throw new InputError(i18n("sessionSignInDidntFinish"));
   const session = await exchangeCode(svc, code, verifier, authReaching(svc));
   return saveSession(server, svc, session, { activate: true });
 }

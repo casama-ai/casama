@@ -6,6 +6,7 @@
  * failing with 409 `no_desktop` or waking sleeping machines.
  */
 import type { CasamaClient } from "@casama/client";
+import { i18n } from "./i18n.ts";
 import { accessToken } from "./session.ts";
 import type { Account } from "./store.ts";
 
@@ -57,7 +58,7 @@ export class LiveView {
       this.o.width ?? 800,
       this.o.wake ?? false,
     );
-    this.o.status("Connecting…");
+    this.o.status(i18n("setConnecting"));
     await this.tick();
   }
 
@@ -75,7 +76,7 @@ export class LiveView {
     try {
       const token = await accessToken(this.o.account.id);
       if (!token) {
-        this.o.status("You're signed out.");
+        this.o.status(i18n("setYoureSignedOut"));
         this.stop();
         return;
       }
@@ -88,15 +89,15 @@ export class LiveView {
         signal: AbortSignal.timeout(10_000),
       });
       if (res.status === 304) {
-        this.o.status("Live");
+        this.o.status(i18n("screenLive"));
         return;
       }
       if (res.status === 409) {
-        this.o.status("Nothing on its screen right now.");
+        this.o.status(i18n("liveViewNothingOnItsScreen"));
         return;
       }
       if (!res.ok) {
-        this.o.status(`The computer didn't answer (${res.status}).`);
+        this.o.status(i18n("liveViewComputerDidntAnswer", res.status));
         return;
       }
       const nextEtag = res.headers.get("etag");
@@ -107,10 +108,10 @@ export class LiveView {
       this.o.img.src = next;
       if (this.url) URL.revokeObjectURL(this.url);
       this.url = next;
-      this.o.status("Live");
+      this.o.status(i18n("screenLive"));
       this.o.onFrame?.();
     } catch {
-      this.o.status("Reconnecting…");
+      this.o.status(i18n("liveViewReconnecting"));
     }
   }
 

@@ -15,6 +15,7 @@ import {
   transcript,
 } from "../lib/captions.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, uiLocale } from "../lib/i18n.ts";
 import { LiveView, popOutLiveView } from "../lib/live-view.ts";
 import { emptyState } from "../lib/look.ts";
 import { openOtherDevicesDialog } from "../lib/other-devices.ts";
@@ -77,28 +78,28 @@ export class MoreView {
       );
     const tab = async () => {
       const t = await activeTab();
-      if (!t) throw new Error("No tab open.");
+      if (!t) throw new Error(i18n("chatNoTabOpen"));
       return t;
     };
     return h(
       "div",
       { className: "row wrap", style: "margin-top:0", "data-testid": "page-tools" },
-      b("Translate the page", "translate-page", async () => {
+      b(i18n("moreTranslatePage"), "translate-page", async () => {
         const t = await tab();
         const r = await translateHere(t);
-        if (r === "same") toast("The page is already in your language.");
-        else if (r) toast("Translated on this computer.");
+        if (r === "same") toast(i18n("morePageIsAlreadyIn"));
+        else if (r) toast(i18n("moreTranslatedOnThisComputer"));
         // This computer can't: the bot translates it in the chat.
-        else await this.hooks?.ask("Translate this page into my language.", true);
+        else await this.hooks?.ask(i18n("moreTranslateThisPageInto"), true);
       }),
-      b("Read the page aloud", "read-page", async () => {
+      b(i18n("moreReadPageAloud"), "read-page", async () => {
         const on = await readPageAloud(await tab());
-        toast(on ? "Reading aloud. Tap again to stop." : "Stopped.");
+        toast(on ? i18n("moreReadingAloudTapAgain") : i18n("chatStopped"));
       }),
-      b("Watch part of this page", "watch-page", async () => this.hooks?.pageAction("watch")),
-      b("Read it for me later", "read-later", async () => this.hooks?.pageAction("read-later")),
-      b("Send these tabs", "send-tabs", async () => {
-        if (!(await ensureTabs())) throw new Error("Casama needs to see your tabs to send them.");
+      b(i18n("moreWatchPartThisPage"), "watch-page", async () => this.hooks?.pageAction("watch")),
+      b(i18n("moreReadItForMe"), "read-later", async () => this.hooks?.pageAction("read-later")),
+      b(i18n("moreSendTheseTabs"), "send-tabs", async () => {
+        if (!(await ensureTabs())) throw new Error(i18n("moreCasamaNeedsSeeYour"));
         const active = await tab();
         const choices = await tabChoices();
         // The tab group the page in view is in, else every tab in this window.
@@ -120,8 +121,10 @@ export class MoreView {
         }
         toast(
           added
-            ? `${added} tab${added === 1 ? "" : "s"} added to your next message.`
-            : "None of these tabs can be sent.",
+            ? added === 1
+              ? i18n("moreOneTabAdded")
+              : i18n("moreTabsAdded", added)
+            : i18n("moreNoneTheseTabsCan"),
         );
       }),
     );
@@ -130,8 +133,8 @@ export class MoreView {
   async load() {
     const q = h("input", {
       type: "search",
-      placeholder: "Search Casama",
-      "aria-label": "Search Casama",
+      placeholder: i18n("moreSearchCasama"),
+      "aria-label": i18n("moreSearchCasama"),
       "data-testid": "search-input",
     }) as HTMLInputElement;
     const results = h("div", { "data-testid": "search-results" });
@@ -143,40 +146,40 @@ export class MoreView {
     const routines = h(
       "div",
       { "data-testid": "routines" },
-      h("p", { className: "empty" }, "Loading…"),
+      h("p", { className: "empty" }, i18n("inboxLoading")),
     );
     const usage = h("div", { "data-testid": "usage" });
     const computers = h("div", { "data-testid": "computers" });
     const captions = h("div", { "data-testid": "captions" });
     this.el.replaceChildren(
-      h("div", { className: "section-title" }, "This page"),
+      h("div", { className: "section-title" }, i18n("moreThisPage")),
       this.pageTools(),
       captions,
       form,
       results,
-      h("div", { className: "section-title" }, "Routines"),
+      h("div", { className: "section-title" }, i18n("moreRoutines")),
       routines,
-      h("div", { className: "section-title" }, "Live view"),
+      h("div", { className: "section-title" }, i18n("moreLiveView")),
       computers,
-      h("div", { className: "section-title" }, "Usage this month"),
+      h("div", { className: "section-title" }, i18n("moreUsageThisMonth")),
       usage,
       ...(FEATURES.act
-        ? [h("div", { className: "section-title" }, "Your browser"), this.yours.el]
+        ? [h("div", { className: "section-title" }, i18n("moreYourBrowser")), this.yours.el]
         : []),
-      h("div", { className: "section-title" }, "This browser"),
+      h("div", { className: "section-title" }, i18n("moreThisBrowser")),
       h(
         "div",
         { className: "row wrap", style: "margin-top:0" },
         h(
           "button",
           { "data-testid": "open-settings", onClick: () => void openSettings() },
-          "Settings",
+          i18n("setSettings"),
         ),
         canOpenShortcuts() &&
           h(
             "button",
             { "data-testid": "open-shortcuts", onClick: () => void openShortcuts() },
-            "Keyboard shortcuts",
+            i18n("setKeyboardShortcuts"),
           ),
         h(
           "button",
@@ -184,7 +187,7 @@ export class MoreView {
             "data-testid": "more-other-devices",
             onClick: () => openOtherDevicesDialog(this.here.account, "more_tab"),
           },
-          "Get Casama on other devices",
+          i18n("setGetCasamaOnOther"),
         ),
       ),
     );
@@ -200,7 +203,7 @@ export class MoreView {
   private async search(text: string, el: HTMLElement) {
     if (!text.trim()) return;
     const { api, org, account } = this.here;
-    el.replaceChildren(h("p", { className: "empty" }, "Searching…"));
+    el.replaceChildren(h("p", { className: "empty" }, i18n("moreSearching")));
     try {
       const r = await api.unwrap(
         api.GET("/v1/search", {
@@ -236,7 +239,7 @@ export class MoreView {
                 it.snippet ? h("p", {}, it.snippet.slice(0, 240)) : "",
               ),
             )
-          : [emptyState({ mascot: "thinker", compact: true, message: "Nothing found." })]),
+          : [emptyState({ mascot: "thinker", compact: true, message: i18n("moreNothingFound") })]),
       );
     } catch (e) {
       el.replaceChildren(errorBox(e));
@@ -272,7 +275,7 @@ export class MoreView {
                 h(
                   "div",
                   { className: "meta" },
-                  `${r.botName} · ${r.enabled ? (r.next_run_at ? `next ${new Date(r.next_run_at).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })}` : "on") : "paused"}`,
+                  `${r.botName} · ${r.enabled ? (r.next_run_at ? i18n("moreRoutineNext", new Date(r.next_run_at).toLocaleString(uiLocale(), { weekday: "short", hour: "numeric", minute: "2-digit" })) : i18n("moreRoutineOn")) : i18n("moreRoutinePaused")}`,
                 ),
               );
               const runBtn = h(
@@ -288,7 +291,7 @@ export class MoreView {
                           signal: T(),
                         }),
                       );
-                      toast(`${r.name} is running.`);
+                      toast(i18n("moreIsRunning", r.name));
                     } catch (e) {
                       toast(message(e));
                     } finally {
@@ -296,7 +299,7 @@ export class MoreView {
                     }
                   },
                 },
-                "Run now",
+                i18n("moreRunNow"),
               ) as HTMLButtonElement;
               const toggleBtn = h(
                 "button",
@@ -319,12 +322,12 @@ export class MoreView {
                     }
                   },
                 },
-                r.enabled ? "Pause" : "Resume",
+                r.enabled ? i18n("morePause") : i18n("moreResume"),
               ) as HTMLButtonElement;
               card.append(h("div", { className: "row" }, runBtn, toggleBtn));
               return card;
             })
-          : [emptyState({ mascot: "sleepy", compact: true, message: "No routines yet." })]),
+          : [emptyState({ mascot: "sleepy", compact: true, message: i18n("moreNoRoutinesYet") })]),
       );
     } catch (e) {
       el.replaceChildren(errorBox(e, () => void this.routines(el)));
@@ -355,7 +358,7 @@ export class MoreView {
         emptyState({
           mascot: "shy",
           compact: true,
-          message: "Casama can't reach Google Meet. Turn meeting notes on again in Settings.",
+          message: i18n("moreCasamaCantReachGoogle"),
         }),
       );
       return;
@@ -375,18 +378,15 @@ export class MoreView {
           onClick: async () => {
             // The Meet tab may have closed or moved on: say so rather than doing nothing.
             try {
-              const s = await run<CaptionsState>(startCaptions, [
-                "Casama is taking notes from the captions",
-              ]);
-              if (!s?.found)
-                toast("Turn on captions in Meet (the CC button): notes come from them.");
+              const s = await run<CaptionsState>(startCaptions, [i18n("moreCasamaIsTakingNotes")]);
+              if (!s?.found) toast(i18n("moreTurnOnCaptionsIn"));
             } catch (e) {
               toast(message(e));
             }
             await this.captions(el);
           },
         },
-        "Take notes from captions",
+        i18n("moreTakeNotesFromCaptions"),
       ) as HTMLButtonElement;
       told.addEventListener("change", () => {
         start.disabled = !told.checked;
@@ -395,12 +395,8 @@ export class MoreView {
         h(
           "div",
           { className: "item", "data-testid": "captions-consent" },
-          h("h3", {}, "Meeting notes"),
-          h(
-            "p",
-            {},
-            "This collects what Meet's captions show, everyone's words, until you stop. A banner shows on your screen while it runs. Recording what others say can need their consent where you are: tell them first.",
-          ),
+          h("h3", {}, i18n("moreMeetingNotes")),
+          h("p", {}, i18n("moreThisCollectsWhatMeets")),
           h(
             "div",
             { className: "row" },
@@ -409,29 +405,24 @@ export class MoreView {
               {
                 onClick: async () => {
                   await navigator.clipboard.writeText(NOTICE).catch(() => {});
-                  toast("Copied. Paste it in the Meet chat.");
+                  toast(i18n("moreCopiedPasteItIn"));
                 },
               },
-              "Copy a note for the chat",
+              i18n("moreCopyNoteForChat"),
             ),
           ),
-          h(
-            "label",
-            { className: "choice" },
-            told,
-            h("span", {}, "I've told the others on the call"),
-          ),
+          h("label", { className: "choice" }, told, h("span", {}, i18n("moreIveToldOthersOn"))),
           h("div", { className: "row" }, start),
         ),
       );
       return;
     }
-    status.textContent = `${state.lines} caption line${state.lines === 1 ? "" : "s"} so far.${state.found ? "" : " Captions are off in Meet."}`;
+    status.textContent = `${state.lines === 1 ? i18n("moreOneCaptionLine") : i18n("moreCaptionLines", state.lines)}${state.found ? "" : ` ${i18n("moreCaptionsOffInMeet")}`}`;
     el.replaceChildren(
       h(
         "div",
         { className: "item" },
-        h("h3", {}, "Taking notes from captions"),
+        h("h3", {}, i18n("moreTakingNotesFromCaptions")),
         status,
         h(
           "div",
@@ -450,9 +441,9 @@ export class MoreView {
                   return this.captions(el);
                 }
                 await this.captions(el);
-                if (!r?.lines?.length) return toast("No captions were collected.");
+                if (!r?.lines?.length) return toast(i18n("moreNoCaptionsWereCollected"));
                 this.hooks?.addTab(
-                  `Transcript: ${r.title || "Meet call"}`,
+                  i18n("moreTranscriptOf", r.title || i18n("moreMeetCall")),
                   transcript(r.lines, r.title),
                 );
                 await this.hooks?.ask(
@@ -461,7 +452,7 @@ export class MoreView {
                 );
               },
             },
-            "Stop and write notes",
+            i18n("moreStopWriteNotes"),
           ),
           h(
             "button",
@@ -470,14 +461,14 @@ export class MoreView {
               onClick: async () => {
                 try {
                   await run(stopCaptions);
-                  toast("Stopped. Nothing was sent.");
+                  toast(i18n("moreStoppedNothingWasSent"));
                 } catch (e) {
                   toast(message(e));
                 }
                 await this.captions(el);
               },
             },
-            "Stop without sending",
+            i18n("moreStopWithoutSending"),
           ),
         ),
       ),
@@ -497,7 +488,7 @@ export class MoreView {
       ).items.filter((c) => c.kind !== "local" && (c.state === "running" || c.state === "idle"));
       if (!list.length) {
         el.replaceChildren(
-          emptyState({ mascot: "sleepy", compact: true, message: "No computer is on right now." }),
+          emptyState({ mascot: "sleepy", compact: true, message: i18n("moreNoComputerIsOn") }),
         );
         return;
       }
@@ -518,14 +509,14 @@ export class MoreView {
                   "data-testid": "watch-computer",
                   onClick: () => void this.watch(c.id, c.name, viewer),
                 },
-                "Watch",
+                i18n("inboxWatch"),
               ),
               h(
                 "button",
                 {
                   onClick: () => void popOutLiveView(c.id, c.name).catch((e) => toast(message(e))),
                 },
-                "Pop out",
+                i18n("morePopOut"),
               ),
               h(
                 "a",
@@ -534,7 +525,7 @@ export class MoreView {
                   target: "_blank",
                   rel: "noopener",
                 },
-                "Take over in Casama",
+                i18n("moreTakeOverInCasama"),
               ),
             ),
           ),
@@ -548,7 +539,11 @@ export class MoreView {
 
   private async watch(id: string, name: string, viewer: HTMLElement) {
     this.watching?.stop();
-    const status = h("span", { className: "meta", "data-testid": "live-status" }, "Connecting…");
+    const status = h(
+      "span",
+      { className: "meta", "data-testid": "live-status" },
+      i18n("setConnecting"),
+    );
     const img = h("img", {
       alt: `${name}'s screen`,
       style: "width:100%;border-radius:6px;display:block",
@@ -572,7 +567,7 @@ export class MoreView {
                 viewer.replaceChildren();
               },
             },
-            "Stop watching",
+            i18n("moreStopWatching"),
           ),
         ),
         img,
@@ -659,7 +654,9 @@ export class MoreView {
         blocks.push(
           meter(
             b.plan_name,
-            b.unlimited ? "Unlimited" : `$${b.credits_usd.toFixed(2)} credits left`,
+            b.unlimited
+              ? i18n("moreUnlimited")
+              : i18n("moreCreditsLeft", `$${b.credits_usd.toFixed(2)}`),
             b.unlimited ? 100 : creditsPct,
             !b.unlimited && b.credits_usd < 1,
           ),
@@ -669,8 +666,8 @@ export class MoreView {
           const resetIn = b.daily.resets_at ? formatResetCountdown(b.daily.resets_at) : "";
           blocks.push(
             meter(
-              "Daily limit",
-              `$${b.daily.used_usd.toFixed(2)} / $${b.daily.cap_usd.toFixed(2)}${resetIn ? ` · resets ${resetIn}` : ""}`,
+              i18n("moreDailyLimit"),
+              `$${b.daily.used_usd.toFixed(2)} / $${b.daily.cap_usd.toFixed(2)}${resetIn ? ` · ${i18n("moreResets", resetIn)}` : ""}`,
               dailyPct,
               dailyPct >= 85,
             ),
@@ -683,7 +680,7 @@ export class MoreView {
           blocks.push(
             meter(
               "Computer hours",
-              `${left.toFixed(1)}h of ${compHoursLimit}h left`,
+              i18n("moreHoursLeft", left.toFixed(1), compHoursLimit),
               (left / compHoursLimit) * 100,
               left < 1,
             ),
@@ -720,7 +717,7 @@ export class MoreView {
                 }
               },
             },
-            `Use Reset (${availResets.length} saved)`,
+            i18n("moreUseResetSaved", availResets.length),
           ) as HTMLButtonElement;
           blocks.push(h("div", { className: "row" }, resetBtn));
         }
@@ -729,16 +726,20 @@ export class MoreView {
         h(
           "div",
           { className: "meta" },
-          `${u.runs ?? 0} runs this month${creds.length ? ` · ${creds.length} own provider key${creds.length === 1 ? "" : "s"} connected` : ""}`,
+          `${(u.runs ?? 0) === 1 ? i18n("moreOneRunThisMonth") : i18n("moreRunsThisMonth", u.runs ?? 0)}${creds.length ? ` · ${creds.length === 1 ? i18n("moreOneOwnKey") : i18n("moreOwnKeys", creds.length)}` : ""}`,
         ),
         h(
           "div",
           { className: "row" },
-          h("a", { href: billingUrl(account), target: "_blank", rel: "noopener" }, "See plans"),
+          h(
+            "a",
+            { href: billingUrl(account), target: "_blank", rel: "noopener" },
+            i18n("moreSeePlans"),
+          ),
           h(
             "a",
             { href: appUrl(account, "/settings/models"), target: "_blank", rel: "noopener" },
-            "Own keys",
+            i18n("moreOwnKeys"),
           ),
         ),
       );

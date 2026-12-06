@@ -1,0 +1,34 @@
+Casama untuk Chrome menghubungkan browsermu ke bot Casama-mu.
+
+TANYA TENTANG HALAMAN APA PUN
+Buka panel samping dan tanyakan kepada bot mana pun tentang tab yang sedang kamu buka. Alamat halaman dan teks yang kamu pilih ikut terkirim bersama pesanmu; aktifkan teks halaman, teks PDF, teks langsung video YouTube, atau tangkapan layar kapan pun kamu mau. Setiap chip menampilkan ukurannya, dan “Yang dikirim” di bawah setiap pesan menampilkan persis apa yang terkirim.
+
+Balasan masuk secara mengalir, lengkap dengan kartu dan tombol bot. Hentikan balasan, salin, atau minta dibacakan dengan lantang. Lampirkan file, tempel gambar, seret kotak di atas bagian halaman, atau diktekan pesan.
+
+SIMPAN YANG PENTING
+Simpan halaman ke Pustaka Casama-mu sebagai Markdown, PDF, atau tangkapan layar, ke dalam proyek jika mau. Ingat bagian yang dipilih, tambahkan halaman ke pengetahuan bot, atau buat tugas darinya. Simpanan yang dibuat saat offline akan terkirim saat kamu kembali online.
+
+DI SETIAP HALAMAN, KAPAN PUN KAMU MAU
+Aktifkan bilah di samping teks yang dipilih, tombol tulis di kotak teks (buat draf, tulis ulang, persingkat, balas dengan gayamu), dan bantuan untuk YouTube, Gmail, GitHub, hasil pencarian, utas panjang, dan halaman belanja. Ketik / untuk perintah halaman tersimpan, @ untuk menambahkan tab lain, atau tunjuk bagian halaman yang kamu maksud. Sorot teks untuk menyimpannya; sorotan tampil lagi lain kali dan botmu bisa menemukannya. Pantau bagian halaman, seperti harga, dan dapatkan kabar saat berubah. Antrekan halaman untuk ringkasan pagimu. Bicara dengan bot dalam panggilan langsung sambil melihat halaman.
+
+DI KOMPUTERMU
+Dengan AI bawaan Chrome, ringkas, jelaskan, atau terjemahkan pilihan tanpa mengirim apa pun. Halaman panjang dipangkas ke bagian yang penting sebelum dikirim, untuk menghemat kredit.
+
+KLIK KANAN, PINTASAN, DAN BILAH ALAMAT
+Tanya tentang teks pilihan, tautan, atau gambar dari menu klik kanan. Pintasan keyboard membuka panel, menanyakan teks pilihan, menangkap layar sebagian halaman, atau menyimpannya. Ketik “ca” di bilah alamat untuk langsung bertanya.
+
+TETAP TERHUBUNG
+Setujui atau tolak langkah bot, jawab permintaannya, terima saran, dan hentikan eksekusi, dari panel atau langsung dari notifikasi Chrome. Lencana bilah alat menunjukkan apa yang menunggu.
+
+BOT DI BROWSERMU SENDIRI
+Izinkan bot yang kamu pilih bekerja di browser ini, tempat kamu sudah masuk, sehingga tidak pernah memerlukan kata sandimu. Masing-masing bekerja di grup tab bernama miliknya sendiri dan tidak pernah melihat tabmu yang lain. Spanduk dengan tombol Hentikan tampil di setiap tab yang dipakainya; klik ke tab untuk mengambil alih, kembalikan saat selesai. Langkah yang mengirim, menghapus, menerbitkan, membagikan, atau masuk akan bertanya kepadamu dulu; pembelian dan kata sandi selalu kamu tangani sendiri. Ajari bot sebuah tugas dengan mencontohkannya sekali.
+
+PRIVAT SECARA DESAIN
+Ekstensi ini membaca halaman hanya saat kamu meminta (memulai pesan, mengaktifkan chip, memakai menu atau pintasan, atau menyimpan), tidak pernah di latar belakang. Ekstensi tidak pernah membaca halaman Casama sendiri atau halaman dengan kolom kata sandi maupun kartu, sedangkan situs perbankan, kesehatan, pengelola kata sandi, dan identitas pemerintah nonaktif secara default. Tambahkan situsmu sendiri ke daftar blokir. Sesi masukmu tetap di browser ini dan tidak disinkronkan.
+
+PAKAI CASAMA DI MANA SAJA
+Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), Android dan Wear OS, Mac, Windows, Linux, serta Chrome, Edge, Firefox, Opera, dan Safari. Dapatkan setiap aplikasi di https://casama.ai/download.
+
+Bekerja dengan Casama Cloud. Kamu memerlukan akun Casama (gratis untuk mulai) di https://casama.ai.
+
+Aplikasi desktop Casama untuk Mac (diunduh dari casama.ai), Windows, dan Linux juga bisa menjalankan Casama di komputermu sendiri. Gratis untuk penggunaan pribadi; penggunaan bisnis memerlukan lisensi.

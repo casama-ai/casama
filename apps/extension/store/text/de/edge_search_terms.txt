@@ -1,0 +1,7 @@
+KI-Assistent
+Seitenleiste
+KI-Agent
+Seite zusammenfassen
+in Bibliothek speichern
+Freigaben
+Browser-Automatisierung

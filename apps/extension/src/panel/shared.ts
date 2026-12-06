@@ -10,6 +10,7 @@ import {
   planMessage,
 } from "../lib/billing.ts";
 import { h } from "../lib/dom.ts";
+import { i18n } from "../lib/i18n.ts";
 import { NoAccessError } from "../lib/page.ts";
 import { UnreachableError } from "../lib/session.ts";
 import { activeAccount } from "../lib/store.ts";
@@ -48,7 +49,7 @@ export function seePlans(opts?: {
         await chrome.tabs.create({ url: billingUrl(account) });
       },
     },
-    "See plans",
+    i18n("moreSeePlans"),
   );
 }
 
@@ -85,7 +86,7 @@ export function limitCard(text: string, opts: LimitCardOptions = {}): HTMLElemen
           }
         },
       },
-      `Use daily reset (${opts.availableResets} left)`,
+      i18n("commonUseDailyResetLeft", opts.availableResets),
     ) as HTMLButtonElement;
     actions.push(btn);
   }
@@ -105,7 +106,7 @@ export function limitCard(text: string, opts: LimitCardOptions = {}): HTMLElemen
             dismiss();
           },
         },
-        "Dismiss",
+        i18n("inboxDismiss"),
       ),
     );
   }
@@ -171,7 +172,7 @@ export function message(e: unknown): string {
     return text;
   }
   if (e instanceof CasamaError) return e.message || `The server said no (${e.status}).`;
-  if (e instanceof UnreachableError) return `${e.message} Check your connection.`;
+  if (e instanceof UnreachableError) return i18n("commonCheckYourConnection", e.message);
   return (e as Error)?.message || "Something went wrong.";
 }
 
@@ -208,15 +209,18 @@ export function errorBox(
             } catch (err) {
               return toast(message(err));
             }
-            if (!granted) return toast("Casama still can't read this site.");
+            if (!granted) return toast(i18n("commonCasamaStillCantRead"));
+            // The notice is answered: it goes, whether or not there's a retry to redraw over it.
+            box.remove();
             if (retry) retry();
-            else toast("Allowed. Try again.");
+            else toast(i18n("commonAllowedTryAgain"));
           },
         },
-        "Allow on this site",
+        origin === "<all_urls>" ? i18n("commonAllowScreenshots") : i18n("commonAllowOnThisSite"),
       ),
     );
-  } else if (retry) box.append(h("button", { className: "link", onClick: retry }, "Try again"));
+  } else if (retry)
+    box.append(h("button", { className: "link", onClick: retry }, i18n("commonTryAgain")));
   return box;
 }
 
@@ -226,7 +230,7 @@ export const ago = (iso: string | null | undefined) => {
   if (!iso) return "";
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
   if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+  if (s < 3600) return i18n("commonMinAgo", Math.floor(s / 60));
+  if (s < 86400) return i18n("commonHAgo", Math.floor(s / 3600));
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 };

@@ -1,0 +1,28 @@
+O Casama para Firefox conecta seu navegador aos seus bots do Casama.
+
+PERGUNTE SOBRE QUALQUER PÁGINA
+Abra a barra lateral e pergunte a qualquer um dos seus bots sobre a guia em que você está. O endereço da página e o texto que você selecionou vão junto com a sua mensagem; ative o texto da página, o texto de um PDF, as legendas de um vídeo do YouTube ou uma captura de tela quando quiser. Cada chip mostra o tamanho, e “O que foi enviado”, embaixo de cada mensagem, mostra exatamente o que foi.
+
+As respostas chegam em tempo real, com os cards e botões do bot. Pare uma resposta, copie ou ouça em voz alta. Anexe arquivos, cole imagens, arraste uma caixa sobre parte da página ou dite.
+
+SALVE O QUE IMPORTA
+Salve uma página na sua Biblioteca do Casama como Markdown, PDF ou captura de tela, dentro de um projeto se quiser. Guarde uma seleção na memória, adicione uma página ao conhecimento de um bot, crie uma tarefa a partir dela ou importe seus favoritos para o conhecimento de um bot de uma vez. O que você salvar off-line é enviado quando você voltar.
+
+MAIS DA PÁGINA
+Digite / para seus comandos de página salvos, @ para adicionar outras guias, ou aponte para a parte da página a que você se refere. Monitore parte de uma página, como um preço, e receba um aviso quando mudar. Fale com um bot em uma chamada ao vivo enquanto olha a página.
+
+CLIQUE DIREITO, ATALHOS E BARRA DE ENDEREÇO
+Pergunte sobre uma seleção, um link ou uma imagem pelo menu do clique direito. Atalhos de teclado abrem a barra lateral, perguntam sobre a seleção, capturam parte da página ou salvam a página. Digite “ca” na barra de endereço para perguntar na hora.
+
+FIQUE POR DENTRO
+Veja na Caixa de entrada o que seus bots precisam: aprove ou recuse uma etapa, responda a pedidos, aceite sugestões e pare execuções. Uma notificação avisa quando um bot precisa de você, e o selo na barra de ferramentas mostra o que está esperando.
+
+PRIVADO DESDE A ORIGEM
+A extensão lê uma página só quando você pede, nunca em segundo plano. Ela nunca lê as páginas do próprio Casama nem páginas com campo de senha ou de cartão, e você pode adicionar seus próprios sites a uma lista de bloqueio. Seu login fica neste navegador.
+
+USE O CASAMA EM TODO LUGAR
+Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no Android e Wear OS, no Mac, Windows e Linux, e no Firefox, Chrome, Edge, Opera e Safari. Baixe todos os apps em https://casama.ai/download.
+
+Funciona com o Casama Cloud. Você precisa de uma conta do Casama (grátis para começar) em https://casama.ai. Para deixar os bots trabalharem nas suas próprias guias, é preciso usar o Chrome ou o Edge.
+
+Os apps do Casama para computador no Mac (a versão baixada em casama.ai), Windows e Linux também podem rodar o Casama no seu próprio computador. Isso é grátis para uso pessoal; o uso empresarial exige uma licença.

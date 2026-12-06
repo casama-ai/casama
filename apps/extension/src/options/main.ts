@@ -8,6 +8,7 @@ import { browserName, FEATURES, IS_CHROMIUM, productName } from "../lib/browser.
 import { giveConsent, hasConsent, PRIVACY_URL } from "../lib/consent.ts";
 import { installCrashReporting } from "../lib/crash.ts";
 import { type Child, h } from "../lib/dom.ts";
+import { i18n, localizePage } from "../lib/i18n.ts";
 import { botAvatar } from "../lib/look.ts";
 import { type Gate, gate, remoteConfig } from "../lib/remote-config.ts";
 import {
@@ -35,6 +36,8 @@ import { initTheme } from "../lib/theme.ts";
 import { appUrl } from "../lib/workspace.ts";
 import { microphoneScreen, settingsSection, siteAccessCard } from "./settings.ts";
 
+localizePage();
+
 initTheme();
 installCrashReporting("options");
 
@@ -56,8 +59,8 @@ function footer() {
   return h(
     "footer",
     { className: "muted" },
-    `Version ${VERSION} · `,
-    h("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener" }, "Privacy"),
+    i18n("optVersion", VERSION),
+    h("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener" }, i18n("optPrivacy")),
   );
 }
 
@@ -96,7 +99,7 @@ function errorView(e: unknown, retry: () => void): HTMLElement {
   const box = h("div", { className: "error", role: "alert", "data-testid": "error" });
   if (e instanceof UnreachableError) {
     box.append(
-      `${e.message} Check the address and your connection. If it's a self-hosted server, ${browserName()} may need your permission to reach it. `,
+      i18n("optCheckAddressYourConnection", e.message, browserName()),
       h(
         "button",
         {
@@ -108,7 +111,7 @@ function errorView(e: unknown, retry: () => void): HTMLElement {
             if (granted) retry();
           },
         },
-        "Allow access",
+        i18n("optAllowAccess"),
       ),
     );
   } else box.textContent = (e as Error)?.message || "Something went wrong.";
@@ -145,51 +148,29 @@ function busyForm(form: HTMLFormElement, action: () => Promise<void>) {
 
 function consentScreen() {
   renderNarrow(
-    h("h1", {}, `Welcome to ${productName()}`),
-    h(
-      "p",
-      { className: "muted" },
-      "It connects this browser to your Casama bots. Before you sign in, here is what it does with your data.",
-    ),
+    h("h1", {}, i18n("optWelcome", productName())),
+    h("p", { className: "muted" }, i18n("optItConnectsThisBrowser")),
     h(
       "div",
       { className: "card", "data-testid": "consent" },
       h(
         "ul",
         { className: "points" },
-        h(
-          "li",
-          {},
-          "It reads a page only when you ask a bot about it or send it to Casama, never in the background.",
-        ),
-        h(
-          "li",
-          {},
-          "What you choose to send (messages, selected text, page text, screenshots, or voice in calls) goes to the Casama server you sign in to. On Casama Cloud, to write replies and run tasks, Casama sends that data to third-party AI and search providers: OpenRouter (routing to DeepSeek, Google, OpenAI, TypeSafe, and Perplexity), Google Gemini Live (voice calls), and Parallel, Serper, or DeepSeek (web search). Each provider is bound to provide the same or equal data protection described in our Privacy Policy and never trains AI models on your content. With your own API key, data goes directly to that provider.",
-        ),
-        h(
-          "li",
-          {},
-          "Each message shows the context that went with it, and you can leave any part out before sending.",
-        ),
-        h(
-          "li",
-          {},
-          "Your sign-in stays in this browser. It is never synced to your other computers and pages can't read it.",
-        ),
-        h(
-          "li",
-          {},
-          "Usage counts are only which features you use, never page addresses or content, and you can turn them off in your account.",
-        ),
+        h("li", {}, i18n("optItReadsPageOnly")),
+        h("li", {}, i18n("optWhatYouChooseSend")),
+        h("li", {}, i18n("optEachMessageShowsContext")),
+        h("li", {}, i18n("optYourSignInStays")),
+        h("li", {}, i18n("optUsageCountsAreOnly")),
       ),
       h(
         "p",
         { className: "muted" },
-        !IS_CHROMIUM
-          ? ""
-          : "Casama's use of information follows the Chrome Web Store User Data Policy, including the Limited Use requirements. ",
-        h("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener" }, "Read the privacy policy"),
+        !IS_CHROMIUM ? "" : i18n("optCasamasUseInformationFollows"),
+        h(
+          "a",
+          { href: PRIVACY_URL, target: "_blank", rel: "noopener" },
+          i18n("optReadPrivacyPolicy"),
+        ),
       ),
       h(
         "div",
@@ -205,22 +186,20 @@ function consentScreen() {
               await refresh();
             },
           },
-          "Agree and continue",
+          i18n("optAgreeContinue"),
         ),
       ),
     ),
     h(
       "p",
       {},
-      "New to Casama? ",
+      i18n("optNewCasama"),
       h(
         "button",
         { className: "link", onClick: () => openTab(`${CLOUD_APP}/signup`) },
-        "Create an account",
+        i18n("optCreateAccount"),
       ),
-      FEATURES.webAppSignIn
-        ? ", then come back through Connect Chrome in the web app."
-        : ", then sign in here with the link from Sign In on Another Device.",
+      FEATURES.webAppSignIn ? i18n("optThenComeBackThrough") : i18n("optThenSignInHere"),
     ),
   );
 }
@@ -228,22 +207,31 @@ function consentScreen() {
 function gateScreen(g: Exclude<Gate, { state: "ok" }>, account: Account | null) {
   const body =
     g.state === "off"
-      ? h("p", {}, `${productName()} is turned off for now. The Casama apps still work as usual.`)
+      ? h("p", {}, i18n("optIsTurnedOffFor", productName()))
       : g.state === "update"
         ? h(
             "p",
             {},
-            `This version (${VERSION}) is too old for ${serverLabel(account?.server ?? CLOUD_API)}. Update to ${g.minVersion} or newer. `,
+            i18n(
+              "optThisVersionIsToo",
+              VERSION,
+              serverLabel(account?.server ?? CLOUD_API),
+              g.minVersion,
+            ),
             g.updateUrl
-              ? h("a", { href: g.updateUrl, target: "_blank", rel: "noopener" }, "Update")
-              : `${browserName()} updates extensions by itself within a few hours.`,
+              ? h("a", { href: g.updateUrl, target: "_blank", rel: "noopener" }, i18n("optUpdate"))
+              : i18n("optUpdatesExtensionsByItself", browserName()),
           )
         : h("p", {}, g.message);
   renderNarrow(
-    h("h1", {}, g.state === "maintenance" ? "Casama is down for maintenance" : "Not available"),
+    h("h1", {}, g.state === "maintenance" ? i18n("optCasamaIsDownFor") : i18n("optNotAvailable")),
     h("div", { className: "card", "data-testid": `gate-${g.state}` }, body),
     account &&
-      h("button", { onClick: async () => (await signOut(account.id), refresh()) }, "Sign out"),
+      h(
+        "button",
+        { onClick: async () => (await signOut(account.id), refresh()) },
+        i18n("optSignOut"),
+      ),
   );
 }
 
@@ -252,7 +240,7 @@ function serverPicker() {
     return h(
       "p",
       { "data-testid": "server" },
-      "Server: ",
+      i18n("optServer"),
       h("strong", {}, serverLabel(ui.server)),
       " · ",
       h(
@@ -262,7 +250,7 @@ function serverPicker() {
           "data-testid": "change-server",
           onClick: () => setUi({ editingServer: true }),
         },
-        "Change",
+        i18n("optChange"),
       ),
     );
   const input = h("input", {
@@ -276,12 +264,8 @@ function serverPicker() {
     h(
       "form",
       { className: "card" },
-      h("label", { for: "server" }, "Server address"),
-      h(
-        "p",
-        { className: "muted" },
-        "For a self-hosted server or a Casama Link address. Leave it empty for Casama Cloud.",
-      ),
+      h("label", { for: "server" }, i18n("optServerAddress")),
+      h("p", { className: "muted" }, i18n("optForSelfHostedServer")),
       input,
       h(
         "div",
@@ -289,9 +273,13 @@ function serverPicker() {
         h(
           "button",
           { className: "primary", type: "submit", "data-testid": "use-server" },
-          "Use this server",
+          i18n("optUseThisServer"),
         ),
-        h("button", { type: "button", onClick: () => setUi({ editingServer: false }) }, "Cancel"),
+        h(
+          "button",
+          { type: "button", onClick: () => setUi({ editingServer: false }) },
+          i18n("optCancel"),
+        ),
       ),
     ),
     async () => {
@@ -344,7 +332,7 @@ function providerButtons() {
           className: `brand-pill brand-${name}`,
           "data-testid": `provider-${name}`,
         },
-        `Continue with ${PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice(1)}`,
+        i18n("optContinueWith", PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice(1)),
       );
       const logo = name === "google" ? GOOGLE_G : name === "apple" ? APPLE_LOGO : "";
       if (logo) b.insertAdjacentHTML("afterbegin", `<span class="brand-logo">${logo}</span>`);
@@ -376,19 +364,15 @@ function webAppCard() {
   return h(
     "div",
     { className: "card", "data-testid": "route-webapp" },
-    h("h2", {}, "Use the web app"),
-    h(
-      "p",
-      { className: "muted" },
-      "In the Casama web app, open Settings, then Sign In on Another Device, and press Connect Chrome. This page signs in by itself.",
-    ),
+    h("h2", {}, i18n("optUseWebApp")),
+    h("p", { className: "muted" }, i18n("optInCasamaWebApp")),
     h(
       "div",
       { className: "row" },
       h(
         "button",
         { className: "primary", onClick: () => openTab(`${CLOUD_APP}/settings`) },
-        "Open the web app",
+        i18n("optOpenWebApp"),
       ),
     ),
   );
@@ -405,13 +389,9 @@ function pasteCard() {
     h(
       "form",
       { className: "card", "data-testid": "route-paste" },
-      h("h2", {}, "Paste a sign-in link"),
-      h(
-        "p",
-        { className: "muted" },
-        "In any Casama app you're signed in to, open Settings, then Sign In on Another Device, and copy the link. A link works once, for a few minutes.",
-      ),
-      h("label", { for: "link" }, "Sign-in link or code"),
+      h("h2", {}, i18n("optPasteSignInLink")),
+      h("p", { className: "muted" }, i18n("optInAnyCasamaApp")),
+      h("label", { for: "link" }, i18n("optSignInLinkOr")),
       field,
       h(
         "div",
@@ -419,7 +399,7 @@ function pasteCard() {
         h(
           "button",
           { className: "primary", type: "submit", "data-testid": "link-submit" },
-          "Sign in",
+          i18n("optSignIn"),
         ),
       ),
     ),
@@ -444,13 +424,9 @@ function emailCard() {
       h(
         "form",
         { className: "card", "data-testid": "route-email" },
-        h("h2", {}, "Email me a code"),
-        h(
-          "p",
-          { className: "muted" },
-          `We'll email a one-time code to your account on ${serverLabel(ui.server)}.`,
-        ),
-        h("label", { for: "email" }, "Email"),
+        h("h2", {}, i18n("optEmailMeCode")),
+        h("p", { className: "muted" }, i18n("optWellEmailOneTime", serverLabel(ui.server))),
+        h("label", { for: "email" }, i18n("optEmail")),
         email,
         h(
           "div",
@@ -458,7 +434,7 @@ function emailCard() {
           h(
             "button",
             { className: "primary", type: "submit", "data-testid": "email-submit" },
-            "Send code",
+            i18n("optSendCode"),
           ),
         ),
       ),
@@ -479,9 +455,9 @@ function emailCard() {
     h(
       "form",
       { className: "card", "data-testid": "route-email" },
-      h("h2", {}, "Enter the code"),
-      h("p", { className: "muted" }, `We sent a code to ${sent.email}.`),
-      h("label", { for: "code" }, "Code"),
+      h("h2", {}, i18n("optEnterCode")),
+      h("p", { className: "muted" }, i18n("optWeSentCode", sent.email)),
+      h("label", { for: "code" }, i18n("optCode")),
       code,
       h(
         "div",
@@ -489,12 +465,12 @@ function emailCard() {
         h(
           "button",
           { className: "primary", type: "submit", "data-testid": "code-submit" },
-          "Sign in",
+          i18n("optSignIn"),
         ),
         h(
           "button",
           { type: "button", onClick: () => setUi({ emailSentTo: null }) },
-          "Use another email",
+          i18n("optUseAnotherEmail"),
         ),
       ),
     ),
@@ -516,7 +492,7 @@ function nativeAppCard() {
       className: "primary",
       "data-testid": "native-app-signin",
     },
-    "Use the Casama app",
+    i18n("optUseCasamaApp"),
   ) as HTMLButtonElement;
   btn.addEventListener("click", async () => {
     btn.disabled = true;
@@ -544,12 +520,8 @@ function nativeAppCard() {
   return h(
     "div",
     { className: "card", "data-testid": "route-native-app" },
-    h("h2", {}, "Sign in from the Casama app"),
-    h(
-      "p",
-      { className: "muted" },
-      "Already signed in to Casama on this device? Pull a one-time sign-in link directly from the app.",
-    ),
+    h("h2", {}, i18n("optSignInFromCasama")),
+    h("p", { className: "muted" }, i18n("optAlreadySignedInCasama")),
     h("div", { className: "row" }, btn),
     slot,
   );
@@ -561,7 +533,7 @@ function otherWays() {
   const box = h(
     "details",
     { className: "other-ways", "data-testid": "other-ways", open: ui.otherWaysOpen },
-    h("summary", {}, "Other ways to sign in"),
+    h("summary", {}, i18n("optOtherWaysSignIn")),
     ...cards,
   ) as HTMLDetailsElement;
   box.addEventListener("toggle", () => {
@@ -572,22 +544,22 @@ function otherWays() {
 
 function signInScreen(hasAccounts: boolean) {
   renderNarrow(
-    h("h1", {}, hasAccounts ? "Add an account" : "Sign in to Casama"),
-    h("p", { className: "muted" }, "You never type a password into the extension."),
+    h("h1", {}, hasAccounts ? i18n("optAddAccount") : i18n("optSignInCasama")),
+    h("p", { className: "muted" }, i18n("optYouNeverTypePassword")),
     serverPicker(),
     providerButtons(),
     emailCard(),
     otherWays(),
-    hasAccounts && h("button", { onClick: () => setUi({ adding: false }) }, "Back"),
+    hasAccounts && h("button", { onClick: () => setUi({ adding: false }) }, i18n("optBack")),
     !hasAccounts &&
       h(
         "p",
         {},
-        "New to Casama? ",
+        i18n("optNewCasama"),
         h(
           "button",
           { className: "link", onClick: () => openTab(`${CLOUD_APP}/signup`) },
-          "Create an account",
+          i18n("optCreateAccount"),
         ),
       ),
   );
@@ -617,21 +589,21 @@ async function homeScreen(accounts: Account[], account: Account) {
         `${a.email} · ${serverLabel(a.server)}`,
       ),
     ),
-    h("option", { value: "__add" }, "Add an account or server…"),
+    h("option", { value: "__add" }, i18n("optAddAccountOrServer")),
   );
   const workspaceSlot = h("div");
   const settingsSlot = h("div");
   const botsSlot = h(
     "div",
     { className: "card", "data-testid": "bots" },
-    h("p", { className: "muted" }, "Loading bots…"),
+    h("p", { className: "muted" }, i18n("optLoadingBots")),
   );
   render(
-    h("h1", {}, "You're signed in"),
+    h("h1", {}, i18n("optYoureSignedIn")),
     h(
       "div",
       { className: "card" },
-      h("label", { for: "account" }, "Account"),
+      h("label", { for: "account" }, i18n("optAccount")),
       accountSelect,
       workspaceSlot,
       h(
@@ -646,7 +618,7 @@ async function homeScreen(accounts: Account[], account: Account) {
               await refresh();
             },
           },
-          "Sign out",
+          i18n("optSignOut"),
         ),
         h(
           "button",
@@ -654,7 +626,7 @@ async function homeScreen(accounts: Account[], account: Account) {
             className: "link",
             onClick: () => openTab(appUrl(account)),
           },
-          "Open Casama",
+          i18n("cmdOpenCasama"),
         ),
       ),
     ),
@@ -680,7 +652,7 @@ async function homeScreen(accounts: Account[], account: Account) {
   }
   if (orgs.length > 1)
     workspaceSlot.replaceChildren(
-      h("label", { for: "workspace" }, "Workspace"),
+      h("label", { for: "workspace" }, i18n("optWorkspace")),
       h(
         "select",
         {
@@ -696,12 +668,10 @@ async function homeScreen(accounts: Account[], account: Account) {
     );
   else if (org)
     workspaceSlot.replaceChildren(
-      h("p", { className: "muted", "data-testid": "workspace" }, `Workspace: ${org.name}`),
+      h("p", { className: "muted", "data-testid": "workspace" }, i18n("optWorkspace2", org.name)),
     );
   if (!org) {
-    botsSlot.replaceChildren(
-      h("p", {}, "You're not in a workspace yet. Create one in the Casama app."),
-    );
+    botsSlot.replaceChildren(h("p", {}, i18n("optYoureNotInWorkspace")));
     void settingsSection(account, () => void refresh(true))
       .then((el) => settingsSlot.replaceChildren(el))
       .catch((e) => settingsSlot.replaceChildren(errorView(e, () => void refresh(true))));
@@ -717,7 +687,7 @@ async function homeScreen(accounts: Account[], account: Account) {
       )
     ).items;
     botsSlot.replaceChildren(
-      h("h2", {}, "Bots"),
+      h("h2", {}, i18n("optBots")),
       bots.length
         ? h(
             "ul",
@@ -731,11 +701,7 @@ async function homeScreen(accounts: Account[], account: Account) {
               ),
             ),
           )
-        : h(
-            "p",
-            { className: "muted" },
-            "No bots in this workspace yet. Create one in the Casama app.",
-          ),
+        : h("p", { className: "muted" }, i18n("optNoBotsInThis")),
     );
     // B21: pass already-fetched org + bots to settingsSection to avoid duplicate /v1/orgs & /v1/bots calls.
     void settingsSection(account, () => void refresh(true), { api, org, bots })
@@ -817,7 +783,7 @@ async function draw(force: boolean) {
   // First run, after the agreement: where may it read pages (G1, recommended "all sites").
   if (!(await getSettings()).siteAccessChosen)
     return renderNarrow(
-      h("h1", {}, "One more thing"),
+      h("h1", {}, i18n("optOneMoreThing")),
       await siteAccessCard(() => void refresh(true), true),
     );
   if (!account || ui.adding) return signInScreen(state.accounts.length > 0);

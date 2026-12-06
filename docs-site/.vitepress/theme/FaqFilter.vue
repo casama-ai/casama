@@ -4,9 +4,12 @@
 // what follows it until the next h2 or h3, and a group (h2) with nothing left is hidden too.
 import { useRoute } from "vitepress";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { useWords } from "./i18n";
 
 const route = useRoute();
-const isFaq = computed(() => /^\/faq(\.html)?$/.test(route.path));
+// /faq, and a language's /de/faq.
+const isFaq = computed(() => /^(\/[a-z]{2}(-[a-z]+)?)?\/faq(\.html)?$/.test(route.path));
+const t = useWords();
 const query = ref("");
 const shown = ref(-1);
 
@@ -86,12 +89,12 @@ function askHelp() {
 
 <template>
   <div v-if="isFaq" class="faq-filter" role="search">
-    <label for="faq-filter-input" class="visually-hidden">Search the questions</label>
+    <label for="faq-filter-input" class="visually-hidden">{{ t("faqSearch") }}</label>
     <input
       id="faq-filter-input"
       v-model="query"
       type="search"
-      placeholder="Search the questions"
+      :placeholder="t('faqSearch')"
       autocomplete="off"
       spellcheck="false"
       maxlength="200"
@@ -99,9 +102,9 @@ function askHelp() {
     <p class="visually-hidden" aria-live="polite">
       {{ shown < 0 ? "" : shown === 1 ? "1 matching question" : `${shown} matching questions` }}
     </p>
-    <p v-if="shown === 0" class="faq-filter-none">No matching questions.</p>
+    <p v-if="shown === 0" class="faq-filter-none">{{ t("faqNone") }}</p>
     <button v-if="query.trim()" type="button" class="faq-filter-ask" @click="askHelp">
-      Ask Casama Help about “{{ query.trim().length > 80 ? `${query.trim().slice(0, 80)}…` : query.trim() }}”
+      {{ t("askHelp") }} “{{ query.trim().length > 80 ? `${query.trim().slice(0, 80)}…` : query.trim() }}”
     </button>
   </div>
 </template>

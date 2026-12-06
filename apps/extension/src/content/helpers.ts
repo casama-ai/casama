@@ -4,6 +4,8 @@
  * site changed), so a broken helper disappears instead of misbehaving. Nothing is read until the
  * person taps a button; the panel then reads the page as usual.
  */
+
+import { i18n } from "../lib/i18n.ts";
 import type { HelperName } from "./protocol.ts";
 
 export interface HelperAction {
@@ -35,13 +37,13 @@ export const SITE_HELPERS: Helper[] = [
     anchor: (d) => q(d, "ytd-watch-metadata #title, #above-the-fold #title, h1.ytd-watch-metadata"),
     actions: () => [
       {
-        label: "Summarize the video",
-        prompt: "Summarize this video in five bullet points, with timestamps.",
+        label: i18n("helperSummarizeVideo"),
+        prompt: i18n("helperSummarizeThisVideoIn"),
         readText: true,
       },
       {
-        label: "Chapters",
-        prompt: "List this video's chapters with their timestamps.",
+        label: i18n("helperChapters"),
+        prompt: i18n("helperListThisVideosChapters"),
         readText: true,
       },
     ],
@@ -52,13 +54,13 @@ export const SITE_HELPERS: Helper[] = [
     anchor: (d) => q(d, "h2.hP"),
     actions: () => [
       {
-        label: "Summarize the thread",
-        prompt: "Summarize this email thread: who wants what, and what's left to answer.",
+        label: i18n("helperSummarizeThread"),
+        prompt: i18n("helperSummarizeThisEmailThread"),
         readText: true,
       },
       {
-        label: "Draft a reply",
-        prompt: "Draft a reply to this email thread in my voice. Reply with only the email's text.",
+        label: i18n("helperDraftReply"),
+        prompt: i18n("helperDraftReplyThisEmail"),
         readText: true,
       },
     ],
@@ -74,15 +76,17 @@ export const SITE_HELPERS: Helper[] = [
       ),
     actions: (u) => [
       {
-        label: /\/pull\//.test(u.pathname) ? "Summarize the pull request" : "Summarize the issue",
-        prompt: "Summarize this: what it's about, where it stands, and what's being asked.",
+        label: /\/pull\//.test(u.pathname)
+          ? i18n("helperSummarizePullRequest")
+          : i18n("helperSummarizeIssue"),
+        prompt: i18n("helperSummarizeThisWhatIts"),
         readText: true,
       },
       ...(/\/pull\//.test(u.pathname)
         ? [
             {
-              label: "Review notes",
-              prompt: "Write review notes for this pull request: risks, questions and suggestions.",
+              label: i18n("helperReviewNotes"),
+              prompt: i18n("helperWriteReviewNotesFor"),
               readText: true,
             },
           ]
@@ -99,8 +103,8 @@ export const SITE_HELPERS: Helper[] = [
     anchor: (d) => q(d, '#search, #b_results, [data-testid="mainline"], #results'),
     actions: (u) => [
       {
-        label: "Answer this",
-        prompt: `Answer my search from these results, with the links you used: ${u.searchParams.get("q") ?? ""}`,
+        label: i18n("helperAnswerThis"),
+        prompt: i18n("helperAnswerMySearchFrom", u.searchParams.get("q") ?? ""),
         readText: true,
       },
     ],
@@ -118,8 +122,8 @@ export const SITE_HELPERS: Helper[] = [
       ),
     actions: () => [
       {
-        label: "Summarize the thread",
-        prompt: "Summarize this thread: the main points, where people agree and disagree.",
+        label: i18n("helperSummarizeThread"),
+        prompt: i18n("helperSummarizeThisThreadMain"),
         readText: true,
       },
     ],
@@ -131,12 +135,11 @@ export const SITE_HELPERS: Helper[] = [
     anchor: (d) => q(d, '#productTitle, [itemprop="name"], h1'),
     actions: () => [
       {
-        label: "Compare",
-        prompt:
-          "Compare this product with two or three alternatives: price, what's better, what's worse.",
+        label: i18n("helperCompare"),
+        prompt: i18n("helperCompareThisProductWith"),
         readText: true,
       },
-      { label: "Watch the price", watchPrice: true },
+      { label: i18n("helperWatchPrice"), watchPrice: true },
     ],
   },
 ];

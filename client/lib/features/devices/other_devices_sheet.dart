@@ -53,7 +53,8 @@ class OtherPlatformItem {
   final Uri? url;
 }
 
-/// Whether this build must obey Apple App Store / Mac App Store platform-mention rules.
+/// Whether this build must obey Apple App Store / Mac App Store platform-mention rules. The Setapp
+/// build gets the same strict list: Setapp apps don't point members at other places to get the app.
 bool isAppleStoreBuild({
   required TargetPlatform platform,
   required bool isWeb,
@@ -61,10 +62,10 @@ bool isAppleStoreBuild({
 }) {
   if (isWeb) return false;
   if (platform == TargetPlatform.iOS) return true;
-  return platform == TargetPlatform.macOS && distribution == 'appstore';
+  return platform == TargetPlatform.macOS && (distribution == 'appstore' || distribution == 'setapp');
 }
 
-/// Whether this build is a restricted Android app-store build (Google Play or Galaxy Store).
+/// Whether this build is a restricted Android app-store build (Google Play, Galaxy Store or Amazon Appstore).
 ///
 /// Uses [androidDistribution], where unset (`direct`) and `play` both normalize to `play`,
 /// while `apk` and `foss` are direct Android builds.
@@ -74,7 +75,7 @@ bool isAndroidStoreBuild({
   required String distribution,
 }) {
   if (isWeb || platform != TargetPlatform.android) return false;
-  return const {'play', 'galaxy'}.contains(androidDistribution(distribution));
+  return const {'play', 'galaxy', 'amazon'}.contains(androidDistribution(distribution));
 }
 
 /// Whether the sheet may show the `casama.ai/download` QR code + "All downloads" button.

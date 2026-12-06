@@ -7,51 +7,44 @@
 import type { Schemas } from "@casama/client";
 import { getManaged } from "../lib/act/managed.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, uiLocale } from "../lib/i18n.ts";
 
 type Reply<T> = { ok: true; result: T } | { ok: false; error: string };
 async function act<T>(m: Record<string, unknown>): Promise<T> {
   const r = (await chrome.runtime.sendMessage(m)) as Reply<T> | undefined;
-  if (!r) throw new Error("Casama's background didn't answer.");
+  if (!r) throw new Error(i18n("setCasamasBackgroundDidntAnswer"));
   if (!r.ok) throw new Error(r.error);
   return r.result;
 }
 
 const KINDS = [
-  ["banking", "Banking and payments"],
-  ["health", "Health portals"],
-  ["passwords", "Password managers"],
-  ["government", "Government ID sites"],
+  ["banking", i18n("setBankingPayments")],
+  ["health", i18n("setHealthPortals")],
+  ["passwords", i18n("setPasswordManagers")],
+  ["government", i18n("setGovernmentIdSites")],
 ] as const;
 
 export async function actSitesCard(): Promise<HTMLElement> {
   const card = h(
     "div",
     { className: "card", "data-testid": "act-sites" },
-    h("h2", {}, "Your browser: where bots may work"),
+    h("h2", {}, i18n("setYourBrowserWhereBots")),
   );
   const managed = await getManaged();
   if (managed.ActDisabled) {
-    card.append(
-      h("p", { className: "muted" }, "Your administrator turned off bots in this browser."),
-    );
+    card.append(h("p", { className: "muted" }, i18n("setYourAdministratorTurnedOff")));
     return card;
   }
   const device = await act<Schemas["LocalDevice"] | null>({ type: "act:device" }).catch(() => null);
   if (!device) {
-    card.append(
-      h(
-        "p",
-        { className: "muted" },
-        'Bots can use this browser once you pair it: open Casama\'s panel, then More, then "Let bots use this browser".',
-      ),
-    );
+    card.append(h("p", { className: "muted" }, i18n("setBotsCanUseThis")));
     return card;
   }
   const status = h("p", { className: "muted", role: "status" });
   const save = async (body: Record<string, unknown>) => {
     try {
       await act({ type: "act:update", body });
-      status.textContent = "Saved.";
+      status.textContent = i18n("setSaved");
       card.replaceWith(await actSitesCard());
     } catch (e) {
       status.textContent = (e as Error).message;
@@ -69,7 +62,12 @@ export async function actSitesCard(): Promise<HTMLElement> {
       "aria-label": title,
       "data-testid": `${testid}-input`,
     }) as HTMLInputElement;
-    const form = h("form", { className: "row" }, input, h("button", { type: "submit" }, "Add"));
+    const form = h(
+      "form",
+      { className: "row" },
+      input,
+      h("button", { type: "submit" }, i18n("setAdd")),
+    );
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const v = input.value.trim();
@@ -95,25 +93,21 @@ export async function actSitesCard(): Promise<HTMLElement> {
                     className: "link",
                     onClick: () => void save({ [key]: items.filter((x) => x !== s) }),
                   },
-                  "Remove",
+                  i18n("setRemove"),
                 ),
               ),
             ),
           )
-        : h("p", { className: "muted" }, "None yet."),
+        : h("p", { className: "muted" }, i18n("setNoneYet")),
       form,
     );
   };
   const kinds = device.allowed_kinds ?? [];
   card.append(
-    h(
-      "p",
-      { className: "muted" },
-      "Other sites ask the first time a bot wants to use them: this once, always, or never. Casama's own pages are always off.",
-    ),
-    list("Bots may use without asking", "allowed_sites", device.allowed_sites ?? [], "act-allowed"),
-    list("Bots may never use", "blocked_sites", device.blocked_sites ?? [], "act-blocked"),
-    h("h3", {}, "Off by default"),
+    h("p", { className: "muted" }, i18n("setOtherSitesAskFirst")),
+    list(i18n("setBotsMayUseWithout"), "allowed_sites", device.allowed_sites ?? [], "act-allowed"),
+    list(i18n("setBotsMayNeverUse"), "blocked_sites", device.blocked_sites ?? [], "act-blocked"),
+    h("h3", {}, i18n("setOffByDefault")),
     ...KINDS.map(([k, label]) =>
       h(
         "label",
@@ -129,7 +123,11 @@ export async function actSitesCard(): Promise<HTMLElement> {
             });
           },
         }),
-        h("span", {}, `Let bots ask to use ${label.toLowerCase()}`),
+        h(
+          "span",
+          {},
+          i18n("setLetBotsAskUse", uiLocale().startsWith("en") ? label.toLowerCase() : label),
+        ),
       ),
     ),
     managed.BlockedSites?.length || managed.AllowedSites?.length

@@ -43,6 +43,8 @@ final canBuyDomainsProvider = Provider<bool>((ref) {
           false) {
     return false;
   }
+  // Setapp members buy nothing in the app (docs/SETAPP-PLAN.md).
+  if (!upsellsAllowed) return false;
   var channels = purchaseChannels(platform: platform, isWeb: kIsWeb);
   // Only the App Store builds depend on the storefront; ask the store only there.
   if (!channels.contains(PurchaseChannel.web) &&

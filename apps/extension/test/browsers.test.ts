@@ -87,7 +87,7 @@ describe("Firefox's manifest", () => {
     expect(m.permissions).toContain("identity");
     expect(m.optional_permissions).toEqual(["tabs", "bookmarks"]);
     expect(m.host_permissions).toBeUndefined();
-    expect(m.optional_host_permissions).toEqual(["https://*/*", "http://*/*"]);
+    expect(m.optional_host_permissions).toEqual(["https://*/*", "http://*/*", "<all_urls>"]);
     // Firefox has no externally_connectable, no managed schema for Act's settings, and no key.
     expect(m.externally_connectable).toBeUndefined();
     expect(m.storage).toBeUndefined();
@@ -120,7 +120,7 @@ describe("Firefox's manifest", () => {
       "screenshot",
       "save-page",
     ]);
-    expect(m.commands._execute_sidebar_action?.description).toBe("Open Casama");
+    expect(m.commands._execute_sidebar_action?.description).toBe("__MSG_cmdOpenCasama__");
   });
 
   it("gives the e2e build its permissions up front, as Chrome's e2e build has", () => {

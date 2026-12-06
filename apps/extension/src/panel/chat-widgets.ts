@@ -10,6 +10,7 @@
  */
 import type { Schemas } from "@casama/client";
 import { h } from "../lib/dom.ts";
+import { i18n } from "../lib/i18n.ts";
 import { popOutLiveView } from "../lib/live-view.ts";
 import { markdownNodes } from "../lib/md.ts";
 import { appUrl, type Here } from "../lib/workspace.ts";
@@ -41,7 +42,7 @@ export function friendlyToolName(wire: string): string {
 
 export class ToolTimeline {
   readonly el: HTMLDetailsElement;
-  private summary = h("summary", { className: "tl-summary" }, "Working…");
+  private summary = h("summary", { className: "tl-summary" }, i18n("chatCardWorking"));
   private list = h("div", { className: "tl-list" });
   private steps = new Map<string, ToolStepRow>();
 
@@ -64,13 +65,26 @@ export class ToolTimeline {
     const failed = all.filter((s) => s.status === "failed").length;
     if (running.length) {
       const cur = running.at(-1)!;
-      const place = cur.place?.kind === "local" && cur.place.name ? ` on ${cur.place.name}` : "";
-      this.summary.textContent = `Working: ${friendlyToolName(cur.tool)}${place} (${all.length} step${all.length === 1 ? "" : "s"})`;
+      const place =
+        cur.place?.kind === "local" && cur.place.name
+          ? i18n("chatCardOnPlace", cur.place.name)
+          : "";
+      this.summary.textContent = i18n(
+        all.length === 1 ? "chatCardWorkingOneStep" : "chatCardWorkingSteps",
+        friendlyToolName(cur.tool) + place,
+        all.length,
+      );
     } else {
       this.summary.textContent =
         failed > 0
-          ? `Used ${all.length} step${all.length === 1 ? "" : "s"} (${failed} failed)`
-          : `Used ${all.length} step${all.length === 1 ? "" : "s"}`;
+          ? i18n(
+              all.length === 1 ? "chatCardUsedOneStepFailed" : "chatCardUsedStepsFailed",
+              all.length,
+              failed,
+            )
+          : all.length === 1
+            ? i18n("chatCardUsedOneStep")
+            : i18n("chatCardUsedSteps", all.length);
     }
   }
 
@@ -156,10 +170,10 @@ export function takeoverCard(
   const card = h(
     "div",
     { className: "item takeover-card", "data-testid": "takeover-card" },
-    h("h3", {}, info.botName ? `${info.botName} needs you` : "A bot needs you to take over"),
+    h("h3", {}, info.botName ? i18n("actNeedsYou", info.botName) : i18n("chatCardBotNeedsYouTake")),
     h("p", {}, info.reason),
     info.login_host
-      ? h("div", { className: "meta" }, `Sign-in requested for ${info.login_host}`)
+      ? h("div", { className: "meta" }, i18n("chatCardSignInRequestedFor", info.login_host))
       : "",
   );
   const actions = h("div", { className: "row" });
@@ -178,14 +192,19 @@ export function takeoverCard(
         className: "primary",
         "data-testid": "takeover-control",
         onClick: () => {
-          void popOutLiveView(info.computer_id, info.botName ?? "Computer").catch(() => {
-            void chrome.tabs.create({
-              url: appUrl(here.account, `/computer/live?c=${encodeURIComponent(info.computer_id)}`),
-            });
-          });
+          void popOutLiveView(info.computer_id, info.botName ?? i18n("chatCardComputer")).catch(
+            () => {
+              void chrome.tabs.create({
+                url: appUrl(
+                  here.account,
+                  `/computer/live?c=${encodeURIComponent(info.computer_id)}`,
+                ),
+              });
+            },
+          );
         },
       },
-      "Take Control",
+      i18n("chatCardTakeControl"),
     ),
   );
 
@@ -197,16 +216,16 @@ export function takeoverCard(
       type: "text",
       name: "username",
       autocomplete: "username",
-      placeholder: "Username or email",
-      "aria-label": "Username or email",
+      placeholder: i18n("chatCardUsernameOrEmail"),
+      "aria-label": i18n("chatCardUsernameOrEmail"),
       "data-testid": "share-login-user",
     }) as HTMLInputElement;
     const passInput = h("input", {
       type: "password",
       name: "password",
       autocomplete: "current-password",
-      placeholder: "Password",
-      "aria-label": "Password",
+      placeholder: i18n("chatCardPassword"),
+      "aria-label": i18n("chatCardPassword"),
       "data-testid": "share-login-pass",
     }) as HTMLInputElement;
     const rememberBox = h("input", {
@@ -216,20 +235,21 @@ export function takeoverCard(
     const submitBtn = h(
       "button",
       { type: "submit", className: "primary", "data-testid": "share-login-submit" },
-      "Send to Vault & sign in",
+      i18n("chatCardSendVaultSignIn"),
     ) as HTMLButtonElement;
     const errSlot = h("div");
     const loginForm = h(
       "form",
       { className: "share-login-form", "data-testid": "share-login-form" },
-      h(
-        "div",
-        { className: "meta" },
-        `Sent straight to your Vault for ${host}. Never stored in this browser.`,
-      ),
+      h("div", { className: "meta" }, i18n("chatCardSentStraightYourVault", host)),
       userInput,
       passInput,
-      h("label", { className: "choice" }, rememberBox, h("span", {}, "Remember for next time")),
+      h(
+        "label",
+        { className: "choice" },
+        rememberBox,
+        h("span", {}, i18n("chatCardRememberForNextTime")),
+      ),
       h("div", { className: "row" }, submitBtn),
       errSlot,
     );
@@ -250,7 +270,7 @@ export function takeoverCard(
         );
         userInput.value = "";
         passInput.value = "";
-        resolve(`Shared login for ${host}. The bot is signing in.`, "credentials");
+        resolve(i18n("chatCardSharedLoginForBot", host), "credentials");
       } catch (e) {
         errSlot.replaceChildren(errorBox(e));
       } finally {
@@ -270,7 +290,7 @@ export function takeoverCard(
             if (!formWrap.hidden) userInput.focus();
           },
         },
-        "Share Login",
+        i18n("chatCardShareLogin"),
       ),
     );
   }
@@ -294,14 +314,14 @@ export function takeoverCard(
                 signal: T(),
               }),
             );
-            resolve("Dismissed.", "dismissed");
+            resolve(i18n("inboxDismissed"), "dismissed");
           } catch (e) {
             dismissBtn.disabled = false;
             toast(message(e));
           }
         },
       },
-      "Dismiss",
+      i18n("inboxDismiss"),
     ) as HTMLButtonElement;
     actions.append(dismissBtn);
   }
@@ -314,8 +334,8 @@ export function takeoverCard(
         outcome === "completed" || outcome === "credentials"
           ? note || "Handled. The bot is continuing."
           : outcome === "dismissed"
-            ? "Dismissed."
-            : "Expired.";
+            ? i18n("inboxDismissed")
+            : i18n("chatCardExpired");
       resolve(label, outcome);
     },
   };
@@ -336,7 +356,7 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
   const input = h("input", {
     type: "password",
     autocomplete: "off",
-    placeholder: s.kind === "totp" ? "Setup key" : "Value",
+    placeholder: s.kind === "totp" ? i18n("inboxSetupKey") : i18n("inboxValue"),
     "aria-label": s.name,
     "data-testid": "inline-secret-input",
   }) as HTMLInputElement;
@@ -344,7 +364,7 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
   const card = h(
     "form",
     { className: "item", "data-testid": "secret-inline" },
-    h("h3", {}, `Bot asks for ${s.name}`),
+    h("h3", {}, i18n("chatCardBotAsksFor", s.name)),
     h("div", { className: "meta" }, `${s.service} · ${s.reason}`),
     input,
     errSlot,
@@ -353,12 +373,12 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
   const sendBtn = h(
     "button",
     { className: "primary", type: "submit", "data-testid": "inline-secret-send" },
-    "Send to Vault",
+    i18n("chatCardSendVault"),
   ) as HTMLButtonElement;
   const declineBtn = h(
     "button",
     { type: "button", onClick: () => void decline() },
-    "Decline",
+    i18n("inboxDecline"),
   ) as HTMLButtonElement;
   const setBusy = (on: boolean) => {
     busy = on;
@@ -380,7 +400,7 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
           signal: T(),
         }),
       );
-      finish("Declined.");
+      finish(i18n("chatCardDeclined"));
     } catch (e) {
       setBusy(false);
       errSlot.replaceChildren(errorBox(e));
@@ -401,7 +421,7 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
           signal: T(),
         }),
       );
-      finish("Sent to Vault. The bot can use it now.");
+      finish(i18n("chatCardSentVaultBotCan"));
     } catch (e) {
       setBusy(false);
       errSlot.replaceChildren(errorBox(e));
@@ -412,10 +432,10 @@ export function inlineSecretCard(here: Here, s: SecretInfo) {
     resolve: (outcome: string) =>
       finish(
         outcome === "fulfilled"
-          ? "Sent to Vault."
+          ? i18n("chatCardSentVault")
           : outcome === "declined"
-            ? "Declined."
-            : "Expired.",
+            ? i18n("chatCardDeclined")
+            : i18n("chatCardExpired"),
       ),
   };
 }
@@ -486,12 +506,12 @@ export function mcpQuestionCard(here: Here, q: McpQuestionInfo) {
   const submitBtn = h(
     "button",
     { type: "submit", className: "primary", "data-testid": "mcp-question-submit" },
-    "Submit",
+    i18n("chatCardSubmit"),
   ) as HTMLButtonElement;
   const declineBtn = h(
     "button",
     { type: "button", onClick: () => void answer("decline") },
-    "Decline",
+    i18n("inboxDecline"),
   ) as HTMLButtonElement;
   const setBusy = (on: boolean) => {
     busy = on;
@@ -517,7 +537,7 @@ export function mcpQuestionCard(here: Here, q: McpQuestionInfo) {
           signal: T(),
         }),
       );
-      finish(action === "accept" ? "Answered." : "Declined.");
+      finish(action === "accept" ? i18n("chatCardAnswered") : i18n("chatCardDeclined"));
     } catch (e) {
       setBusy(false);
       errSlot.replaceChildren(errorBox(e));
@@ -533,12 +553,12 @@ export function mcpQuestionCard(here: Here, q: McpQuestionInfo) {
     resolve: (outcome: string) =>
       finish(
         outcome === "accepted"
-          ? "Answered."
+          ? i18n("chatCardAnswered")
           : outcome === "declined"
-            ? "Declined."
+            ? i18n("chatCardDeclined")
             : outcome === "cancelled"
-              ? "Cancelled."
-              : "Expired.",
+              ? i18n("chatCardCancelled")
+              : i18n("chatCardExpired"),
       ),
   };
 }
@@ -571,7 +591,7 @@ export function extractOfferedServer(ctx: Record<string, unknown>): OfferedServe
       ? srv.name.trim()
       : url
         ? new URL(url).hostname
-        : "MCP Server";
+        : i18n("chatCardMcpServer");
   return { name, url, command };
 }
 
@@ -580,21 +600,17 @@ export function mcpConnectCard(
   info: OfferedServerInfo,
   opts: { botId?: string; onConnected: (label: string) => void | Promise<void> },
 ): HTMLElement {
-  const body = h("div", { className: "meta" }, "Checking server…");
+  const body = h("div", { className: "meta" }, i18n("chatCardCheckingServer"));
   const card = h(
     "div",
     { className: "item", "data-testid": "mcp-connect-card" },
-    h("h3", {}, `Connect ${info.name}`),
+    h("h3", {}, i18n("chatCardConnect", info.name)),
     body,
   );
 
   if (info.command && !info.url) {
     body.replaceChildren(
-      h(
-        "p",
-        {},
-        `${info.name} runs on your own computer. Add it in the Casama desktop app under Local MCP servers.`,
-      ),
+      h("p", {}, i18n("chatCardRunsOnYourOwn", info.name)),
       h(
         "a",
         {
@@ -602,14 +618,14 @@ export function mcpConnectCard(
           target: "_blank",
           rel: "noopener",
         },
-        "Open Integrations in Casama",
+        i18n("chatCardOpenIntegrationsInCasama"),
       ),
     );
     return card;
   }
 
   const pollFlow = async (flowId: string, statusEl: HTMLElement) => {
-    statusEl.textContent = "Finish signing in in the tab that opened…";
+    statusEl.textContent = i18n("chatCardFinishSigningInIn");
     for (let i = 0; i < 90; i++) {
       await new Promise((r) => setTimeout(r, 2000));
       if (!card.isConnected) return;
@@ -622,7 +638,7 @@ export function mcpConnectCard(
         )
         .catch(() => null);
       if (r?.status === "connected") {
-        card.replaceChildren(h("div", { className: "meta" }, `Connected ${info.name}.`));
+        card.replaceChildren(h("div", { className: "meta" }, i18n("chatCardConnected", info.name)));
         await opts.onConnected(info.name);
         return;
       }
@@ -631,7 +647,7 @@ export function mcpConnectCard(
         return;
       }
     }
-    statusEl.textContent = "Timed out waiting for sign-in.";
+    statusEl.textContent = i18n("chatCardTimedOutWaitingFor");
   };
 
   void (async () => {
@@ -654,7 +670,7 @@ export function mcpConnectCard(
           ? (h("input", {
               type: "password",
               autocomplete: "off",
-              placeholder: "API key or token",
+              placeholder: i18n("chatCardApiKeyOrToken"),
               "aria-label": "API key",
               "data-testid": "mcp-api-key",
             }) as HTMLInputElement)
@@ -667,11 +683,11 @@ export function mcpConnectCard(
           "data-testid": "mcp-connect-btn",
           onClick: async () => {
             connectBtn.disabled = true;
-            status.textContent = "Connecting…";
+            status.textContent = i18n("setConnecting");
             try {
               const apiKey = keyInput?.value.trim();
               if (auth === "key" && !apiKey) {
-                status.textContent = "Enter an API key first.";
+                status.textContent = i18n("chatCardEnterApiKeyFirst");
                 connectBtn.disabled = false;
                 return;
               }
@@ -704,7 +720,9 @@ export function mcpConnectCard(
                   );
               if (keyInput) keyInput.value = "";
               if (res.status === "connected") {
-                card.replaceChildren(h("div", { className: "meta" }, `Connected ${info.name}.`));
+                card.replaceChildren(
+                  h("div", { className: "meta" }, i18n("chatCardConnected", info.name)),
+                );
                 await opts.onConnected(info.name);
               } else if (res.status === "authorize" && res.authorize_url && res.flow_id) {
                 await chrome.tabs.create({ url: res.authorize_url });
@@ -721,7 +739,7 @@ export function mcpConnectCard(
             }
           },
         },
-        auth === "oauth" ? `Sign in to ${info.name}` : `Connect ${info.name}`,
+        auth === "oauth" ? i18n("chatCardSignIn", info.name) : i18n("chatCardConnect", info.name),
       ) as HTMLButtonElement;
       body.replaceChildren(
         info.url ? h("div", { className: "meta" }, info.url) : "",
@@ -733,7 +751,7 @@ export function mcpConnectCard(
           h(
             "button",
             { type: "button", className: "link", onClick: () => card.remove() },
-            "Cancel",
+            i18n("optCancel"),
           ),
         ),
         status,
@@ -780,14 +798,14 @@ export function callRecapCard(
   },
 ): HTMLElement {
   const endedLabel: Record<string, string> = {
-    hung_up: "Call ended",
-    bot_hung_up: `${opts.botName} ended the call`,
-    dropped: "Connection dropped",
-    idle: "Ended after silence",
-    limit: "Reached call limit",
-    silent: "No answer",
+    hung_up: i18n("chatCallEnded"),
+    bot_hung_up: i18n("chatCardEndedCall", opts.botName),
+    dropped: i18n("chatCardConnectionDropped"),
+    idle: i18n("chatCardEndedAfterSilence"),
+    limit: i18n("chatCardReachedCallLimit"),
+    silent: i18n("chatCardNoAnswer"),
   };
-  const statusText = endedLabel[part.ended ?? ""] ?? "Voice call";
+  const statusText = endedLabel[part.ended ?? ""] ?? i18n("chatCardVoiceCall");
   const dur = typeof part.seconds === "number" ? formatDuration(part.seconds) : "";
   const metaBits = [statusText, dur, part.turns ? `${part.turns} turns` : ""].filter(Boolean);
 
@@ -797,7 +815,11 @@ export function callRecapCard(
     h(
       "div",
       { className: "row", style: "margin-top:0;justify-content:space-between" },
-      h("strong", {}, part.kind === "phone" ? "Phone call" : "Voice call"),
+      h(
+        "strong",
+        {},
+        part.kind === "phone" ? i18n("chatCardPhoneCall") : i18n("chatCardVoiceCall"),
+      ),
       opts.onCallBack
         ? h(
             "button",
@@ -807,7 +829,7 @@ export function callRecapCard(
               "data-testid": "call-back",
               onClick: () => opts.onCallBack?.(),
             },
-            "Call back",
+            i18n("chatCardCallBack"),
           )
         : "",
     ),
@@ -817,7 +839,7 @@ export function callRecapCard(
   if (part.summary?.text) {
     card.append(h("div", { className: "body" }, markdownNodes(part.summary.text)));
   } else if (part.summary?.status === "pending") {
-    card.append(h("div", { className: "meta" }, "Writing a summary…"));
+    card.append(h("div", { className: "meta" }, i18n("chatCardWritingSummary")));
   } else if (part.reason) {
     card.append(h("p", {}, part.reason));
   }
@@ -869,12 +891,12 @@ export function callRecapCard(
                 "data-testid": "call-step-do",
                 onClick: () => void act("start"),
               },
-              "Do it",
+              i18n("inboxDoIt"),
             ),
             h(
               "button",
               { type: "button", className: "link", onClick: () => void act("dismiss") },
-              "Dismiss",
+              i18n("inboxDismiss"),
             ),
           ),
         );
@@ -905,12 +927,12 @@ export function callRecapCard(
       h(
         "details",
         { className: "call-transcript", "data-testid": "call-transcript" },
-        h("summary", {}, `Transcript (${opts.transcript.length})`),
+        h("summary", {}, i18n("chatCardTranscript", opts.transcript.length)),
         ...opts.transcript.map((t) =>
           h(
             "div",
             { className: `turn ${t.role}` },
-            h("strong", {}, t.role === "user" ? "You: " : `${opts.botName}: `),
+            h("strong", {}, t.role === "user" ? i18n("chatCardYou") : `${opts.botName}: `),
             t.text,
           ),
         ),
@@ -954,7 +976,7 @@ export function quietNotice(
 }
 
 export function galleryCard(here: Here, part: Record<string, unknown>): HTMLElement {
-  const title = String(part.title ?? part.name ?? "Gallery item");
+  const title = String(part.title ?? part.name ?? i18n("chatCardGalleryItem"));
   const desc = String(part.description ?? part.summary ?? "");
   const type = String(part.item_type ?? part.kind ?? "item");
   const id = String(part.item_id ?? part.id ?? "");
@@ -973,7 +995,7 @@ export function galleryCard(here: Here, part: Record<string, unknown>): HTMLElem
         target: "_blank",
         rel: "noopener",
       },
-      "View in Gallery",
+      i18n("chatCardViewInGallery"),
     ),
   );
 }
@@ -987,7 +1009,7 @@ export function formatReplyUsage(u: {
   const parts: string[] = [];
   if (typeof u.tokens_in === "number" || typeof u.tokens_out === "number") {
     const total = (u.tokens_in ?? 0) + (u.tokens_out ?? 0);
-    if (total > 0) parts.push(`${total.toLocaleString()} tokens`);
+    if (total > 0) parts.push(i18n("chatCardTokens", total.toLocaleString()));
   }
   if (typeof u.cost_usd === "number" && u.cost_usd > 0) {
     parts.push(u.cost_usd < 0.01 ? `<$0.01` : `$${u.cost_usd.toFixed(3)}`);
@@ -1006,7 +1028,7 @@ export function computerPlacesOf(
   computers: Schemas["Computer"][],
   botId: string | null,
 ): PlaceChoice[] {
-  const choices: PlaceChoice[] = [{ id: "auto", label: "Auto place", kind: "auto" }];
+  const choices: PlaceChoice[] = [{ id: "auto", label: i18n("chatCardAutoPlace"), kind: "auto" }];
   for (const c of computers) {
     if (c.kind === "private" && botId && c.owner_bot_id !== botId) continue;
     choices.push({

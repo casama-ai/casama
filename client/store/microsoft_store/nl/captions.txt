@@ -1,0 +1,10 @@
+01-real-work.png	Echt werk, voor je gedaan
+02-customer-emails.png	Klantmails, voor je beantwoord
+03-trips-ok.png	Reizen geboekt, pas na je akkoord
+04-day-planned.png	Je dag, gepland voordat je wakker bent
+05-window-seat.png	Raamplek? Dat onthoudt de bot
+06-flight-prices.png	Vluchtprijzen, voor je gevolgd
+07-sites-games.png	Sites en games, voor je gemaakt
+08-inbox.png	Je Inbox, afgehandeld
+09-birthday-dinner.png	Verjaardagsdiner, met z'n drieën gepland
+10-make-it-yours.png	Maak het helemaal van jou

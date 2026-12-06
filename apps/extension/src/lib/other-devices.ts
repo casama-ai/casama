@@ -15,6 +15,7 @@ import {
 } from "./analytics.ts";
 import { IS_SAFARI } from "./browser.ts";
 import { h } from "./dom.ts";
+import { i18n } from "./i18n.ts";
 import type { Account } from "./store.ts";
 
 export interface OtherPlatformOption {
@@ -35,28 +36,28 @@ export interface OtherDevicesCatalog {
 export function extensionOtherPlatforms(isSafari: boolean = IS_SAFARI): OtherDevicesCatalog {
   if (isSafari) {
     return {
-      heading: "Use Casama on your other devices",
-      intro: "Your chats, bots, approvals and Library stay in sync across your devices.",
+      heading: i18n("otherDevicesUseCasamaOnYour"),
+      intro: i18n("otherDevicesYourChatsBotsApprovals"),
       items: [
         {
           id: "ios",
-          title: "iPhone & iPad",
-          subtitle: "Chat, voice calls and approvals on the go.",
+          title: i18n("otherDevicesIphoneIpad"),
+          subtitle: i18n("otherDevicesChatVoiceCallsApprovals"),
         },
         {
           id: "macos",
           title: "Mac",
-          subtitle: "Native desktop app with keyboard shortcuts and widgets.",
+          subtitle: i18n("otherDevicesNativeDesktopAppWith"),
         },
         {
           id: "watchos",
           title: "Apple Watch",
-          subtitle: "Voice asks, approvals and watch face complications.",
+          subtitle: i18n("otherDevicesVoiceAsksApprovalsWatch"),
         },
         {
           id: "web",
-          title: "Web app",
-          subtitle: "Open your workspace in any browser at app.casama.ai.",
+          title: i18n("otherDevicesWebApp"),
+          subtitle: i18n("otherDevicesOpenYourWorkspaceIn"),
           url: "https://app.casama.ai",
         },
       ],
@@ -65,31 +66,31 @@ export function extensionOtherPlatforms(isSafari: boolean = IS_SAFARI): OtherDev
   }
 
   return {
-    heading: "Get Casama on other devices",
-    intro: "Your chats, bots, approvals and Library stay in sync everywhere you sign in.",
+    heading: i18n("setGetCasamaOnOther"),
+    intro: i18n("otherDevicesYourChatsBotsApprovals2"),
     items: [
       {
         id: "android",
-        title: "Android & Wear OS",
-        subtitle: "Phone, tablet and Wear OS watch on Google Play.",
+        title: i18n("otherDevicesAndroidWearOs"),
+        subtitle: i18n("otherDevicesPhoneTabletWearOs"),
         url: "https://casama.ai/get/android-play",
       },
       {
         id: "ios",
-        title: "iPhone, iPad & Apple Watch",
-        subtitle: "Mobile & watch apps via casama.ai/download.",
+        title: i18n("otherDevicesIphoneIpadAppleWatch"),
+        subtitle: i18n("otherDevicesMobileWatchAppsVia"),
         url: "https://casama.ai/download",
       },
       {
         id: "macos",
-        title: "Mac, Windows & Linux",
-        subtitle: "Native desktop apps with local computer support.",
+        title: i18n("otherDevicesMacWindowsLinux"),
+        subtitle: i18n("otherDevicesNativeDesktopAppsWith"),
         url: "https://casama.ai/download",
       },
       {
         id: "web",
-        title: "Web app",
-        subtitle: "Full workspace in any browser at app.casama.ai.",
+        title: i18n("otherDevicesWebApp"),
+        subtitle: i18n("otherDevicesFullWorkspaceInAny"),
         url: "https://app.casama.ai",
       },
     ],
@@ -164,7 +165,7 @@ export function openOtherDevicesDialog(
               trackOtherDevicesLinkClicked(account, "download_page", source);
             },
           },
-          "All downloads",
+          i18n("otherDevicesAllDownloads"),
         )
       : false,
     h(
@@ -174,7 +175,7 @@ export function openOtherDevicesDialog(
         "data-testid": "other-devices-close",
         onClick: close,
       },
-      "Done",
+      i18n("actDone"),
     ),
   ];
 

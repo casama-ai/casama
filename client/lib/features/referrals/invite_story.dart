@@ -174,7 +174,8 @@ Future<Uint8List> renderInviteStory({
     color: _ink,
     letterSpacing: 8,
   );
-  while (codeP.longestLine > textW && codeSize > 40) {
+  // A code that doesn't fit wraps instead of overflowing, so shrink until it sits on one line.
+  while ((codeP.computeLineMetrics().length > 1 || codeP.longestLine > textW) && codeSize > 40) {
     codeSize -= 6;
     codeP = _paragraph(
       code,

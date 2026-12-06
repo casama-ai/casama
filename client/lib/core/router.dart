@@ -87,6 +87,7 @@ import '../features/admin/agent_access.dart' show AdminAgentApproveScreen;
 import '../features/owner_live/owner_live_screen.dart';
 import '../features/billing/billing_screen.dart';
 import '../features/billing/redeem_code_screen.dart';
+import '../features/billing/setapp_membership.dart';
 import '../features/privacy/privacy_screen.dart';
 import '../features/settings/support_screen.dart';
 import '../features/moderation/report_sheet.dart';
@@ -118,6 +119,7 @@ import '../features/app_browser/app_browser_screen.dart';
 import '../features/app_browser/app_browser_settings.dart';
 import '../features/permissions/permissions_screen.dart';
 import '../features/move/move_screen.dart';
+import 'distribution.dart' show upsellsAllowed;
 
 /// The page's screen name for analytics (PostHog's `$screen`): its route as a template, such as
 /// /bots/:botId/chat, never the ids in its address. A nested route's own path is relative ("keys" for
@@ -1185,7 +1187,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'billing',
-                pageBuilder: _page((_, s) => BillingScreen(highlight: s.uri.queryParameters['highlight'])),
+                pageBuilder: _page(
+                  (_, s) => upsellsAllowed ? BillingScreen(highlight: s.uri.queryParameters['highlight']) : const SetappMembershipScreen(),
+                ),
                 routes: [
                   // Gift codes for a free plan (docs/COMP-PLANS-PLAN.md); web and desktop only.
                   GoRoute(

@@ -41,7 +41,7 @@ Pass these with `--dart-define=NAME=value`. All are optional.
 | Setting | What it does |
 | --- | --- |
 | `CASAMA_API_URL` | The default server address (default `http://localhost:8787`; empty on web means the page's own origin) |
-| `CASAMA_DISTRIBUTION` | `direct` (default; signed desktop download or Google Play on Android), `appstore` (sandboxed Mac App Store build), `play` (Google Play Android), `apk` (direct Android APK: GitHub Releases, Obtainium, Aptoide, APKPure, Uptodown; web checkout), or `galaxy` (Samsung Galaxy Store; web checkout) |
+| `CASAMA_DISTRIBUTION` | `direct` (default; signed desktop download or Google Play on Android), `appstore` (sandboxed Mac App Store build), `play` (Google Play Android), `apk` (direct Android APK: GitHub Releases, Obtainium, Aptoide, APKPure, Uptodown; web checkout), `galaxy` (Samsung Galaxy Store; web checkout), or `amazon` (Amazon Appstore, Fire tablets: no Google sign-in or FCM, no web checkout; `docs/AMAZON-APPSTORE-PLAN.md`) |
 | `CASAMA_HELP_URL` | Where **Help** in the macOS menu bar points (default: the docs on GitHub) |
 | `CASAMA_SELFHOST_BUNDLE` | A fixed bundle for **Run Casama on this computer** (with `latest` images). Unset, it downloads the commit tagged `selfhost` and pulls that commit's published images |
 | `SENTRY_DSN`, `POSTHOG_API_KEY`, `POSTHOG_HOST`, `ERROR_REPORTING` | Error reporting and screen analytics (off unless set). Official builds (the `scripts/package-*` scripts with `CASAMA_OFFICIAL_BUILD=1`) pass `--dart-define-from-file=config/telemetry.json`, which is gitignored (template: `config/telemetry.example.json`): Sentry project `casama-app` and the Stackwares PostHog project. Self-hosters building their own apps leave it out or point it at their own projects |

@@ -1,0 +1,23 @@
+Casama connects your browser to your Casama AI bots.
+
+ASK ABOUT ANY PAGE
+Open the Casama side panel and ask any of your bots about the tab you are viewing. The page address and selected text are included only when you send a message; toggle full page text, PDF text, YouTube captions, or a screenshot whenever you need them. Every message shows exactly what context was sent.
+
+SAVE WHAT MATTERS
+Save any page to your Casama Library as Markdown, a PDF, or a screenshot, add it to a bot's knowledge, or create a task from it. Offline saves sync automatically when you reconnect.
+
+LET BOTS WORK IN YOUR BROWSER
+Optional browser actions let a bot you authorize open pages and carry out steps in its own collapsed tab group, with clear per-site permissions and instant stop controls.
+
+STAY IN THE LOOP
+Review approvals, answer bot questions, and manage active runs right from the Inbox tab and toolbar badge.
+
+PRIVATE BY DESIGN
+Casama reads a page only when you explicitly ask, never in the background. It never reads Casama's own pages or pages with password or payment fields, and you can add your own sites to a never-list.
+
+USE CASAMA EVERYWHERE
+Your chats, bots, approvals and Library stay in sync on the web (app.casama.ai), Android and Wear OS, Mac, Windows, Linux, and Opera, Chrome, Edge, Firefox and Safari. Get every app at https://casama.ai/download.
+
+Requires a Casama account (free to start at https://casama.ai).
+
+The Casama desktop apps for Mac (downloaded from casama.ai), Windows and Linux can also run Casama on your own computer. That's free for personal use; business use needs a license.

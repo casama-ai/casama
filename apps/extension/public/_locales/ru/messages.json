@@ -1,0 +1,3766 @@
+{
+  "extName": {
+    "message": "Casama: ИИ-боты и помощник в браузере"
+  },
+  "extDescription": {
+    "message": "ИИ-помощник в браузере: спрашивайте о любой странице, сохраняйте важное и отвечайте ботам прямо во вкладке."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Открыть Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Спросить о выделенном тексте"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Отправить скриншот боту"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Сохранить страницу в Библиотеку"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Спросить Casama о «%s»"
+  },
+  "menuExplain": {
+    "message": "Объяснить"
+  },
+  "menuSummarize": {
+    "message": "Пересказать кратко"
+  },
+  "menuTranslate": {
+    "message": "Перевести"
+  },
+  "menuRewrite": {
+    "message": "Переписать"
+  },
+  "menuRememberThis": {
+    "message": "Запомнить это"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Сохранить как заметку в Библиотеку"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Спросить Casama об этой ссылке"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Сохранить ссылку в Библиотеку"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Отправить файл по ссылке на компьютер бота"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Спросить Casama об этом изображении"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Сохранить изображение в Библиотеку"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Спросить Casama об этой странице"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Сохранить страницу в Библиотеку"
+  },
+  "menuAddThisPageBots": {
+    "message": "Добавить страницу в знания бота"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Создать задачу из этой страницы"
+  },
+  "menuReadItForMe": {
+    "message": "Прочитать за меня (в следующей сводке)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Отслеживать изменения части страницы"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Что по этой ссылке?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Что на этом изображении?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Эта страница не может выполнить вход в $PRODUCT$.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Эта страница не может выполнить вход на этот сервер."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "Расширение $PRODUCT$ пока отключено.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Сначала обновите $PRODUCT$ до версии $MINVERSION$ или новее.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Спросить Casama: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Сначала войдите в Casama."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Выделения выключены."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Сначала привяжите этот браузер («Разрешить ботам использовать этот браузер»)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Войдите в аккаунт, к которому привязан этот браузер."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Запись уже идёт."
+  },
+  "askAllowThisOnce": {
+    "message": "Разрешить на этот раз"
+  },
+  "askAlwaysAllow": {
+    "message": "Всегда разрешать"
+  },
+  "askAllow": {
+    "message": "Разрешить"
+  },
+  "askDeny": {
+    "message": "Отклонить"
+  },
+  "actYouTookOver": {
+    "message": "Вы взяли управление"
+  },
+  "actYouHandedBack": {
+    "message": "Вы вернули управление"
+  },
+  "actYouStoppedIt": {
+    "message": "Вы остановили работу"
+  },
+  "actStopped": {
+    "message": "Остановлено ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Остановлено кнопкой «Отмена» в Chrome"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Остановлено: группа вкладок закрыта"
+  },
+  "actStoppedUnpaired": {
+    "message": "Остановлено: этот браузер отвязан"
+  },
+  "actStoppedSignedOut": {
+    "message": "Остановлено: выполнен выход"
+  },
+  "actYouTookTabBack": {
+    "message": "Вы забрали вкладку себе"
+  },
+  "actLetWorkOn": {
+    "message": "Разрешить боту $BOTNAME$ работать на $HOST$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Вы снова включили этот тип запросов, поэтому Casama спрашивает каждый раз.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ хочет открыть $HOST$ в своей группе вкладок и работать там от вашего имени.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Разрешено на $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Передано вам: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ ждёт вас",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Завершите этот шаг сами в группе вкладок «$BOTNAME$».",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Разрешить боту $BOTNAME$ $WHAT$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "Текст с $FROM$ вводится на $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Готово"
+  },
+  "actOpenedInNewTab": {
+    "message": "Открыт $HOST$ в новой вкладке",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "Открыт $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "Просмотрен сайт $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "Прочитан сайт $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Таблицы скопированы со страницы"
+  },
+  "actClicked": {
+    "message": "Нажат элемент «$NAME$»",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "Заполнено поле «$NAME$»",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Введён текст"
+  },
+  "actPressed": {
+    "message": "Нажата клавиша $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Сделан скриншот"
+  },
+  "actDismissedDialog": {
+    "message": "Диалог закрыт"
+  },
+  "actAcceptedDialog": {
+    "message": "Диалог подтверждён"
+  },
+  "actPutInUploadField": {
+    "message": "Файл $NAME$ добавлен в поле загрузки",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "Скачан файл $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Фоновый процесс Casama не ответил."
+  },
+  "setBankingPayments": {
+    "message": "Банки и платежи"
+  },
+  "setHealthPortals": {
+    "message": "Медицинские порталы"
+  },
+  "setPasswordManagers": {
+    "message": "Менеджеры паролей"
+  },
+  "setGovernmentIdSites": {
+    "message": "Сайты госуслуг и документов"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Ваш браузер: где боты могут работать"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Администратор отключил работу ботов в этом браузере."
+  },
+  "setBotsCanUseThis": {
+    "message": "Боты смогут пользоваться этим браузером после привязки: откройте панель Casama, затем «Ещё» и нажмите «Разрешить ботам использовать этот браузер»."
+  },
+  "setSaved": {
+    "message": "Сохранено."
+  },
+  "setAdd": {
+    "message": "Добавить"
+  },
+  "setRemove": {
+    "message": "Убрать"
+  },
+  "setNoneYet": {
+    "message": "Пока нет."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Остальные сайты запрашивают разрешение при первом обращении бота: один раз, всегда или никогда. Собственные страницы Casama всегда недоступны."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Боты могут использовать без запроса"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Ботам запрещено использовать"
+  },
+  "setOffByDefault": {
+    "message": "Выключено по умолчанию"
+  },
+  "setLetBotsAskUse": {
+    "message": "Разрешать ботам запрашивать доступ к категории «$LABEL$»",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "На страницах"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Этим функциям выше нужен доступ к сайтам (ко всем или к выбранным). В режиме «По нажатию» они не работают."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Только на сайтах, к которым у Casama есть доступ. Ничего не читается, пока вы не нажмёте."
+  },
+  "setBarBesideTextYou": {
+    "message": "Панель рядом с выделенным текстом"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Спросить, объяснить, пересказать, перевести, выделить и ваши команды для страниц."
+  },
+  "setWriteButtonInText": {
+    "message": "Кнопка письма в текстовых полях"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Черновик, перефразирование, сокращение или ответ в вашем стиле — текст вставляется в поле, а отправляете его вы."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Снова показывать мои выделения"
+  },
+  "setSiteHelpers": {
+    "message": "Помощники на сайтах"
+  },
+  "setLongPages": {
+    "message": "Длинные страницы"
+  },
+  "setSendLessLongPages": {
+    "message": "Отправлять меньше текста с длинных страниц"
+  },
+  "setCutsLongPageDown": {
+    "message": "Перед отправкой сокращает длинную страницу на этом компьютере до фрагментов по вашему вопросу. Экономит кредиты."
+  },
+  "setNameEGTldr": {
+    "message": "Название, например: tldr"
+  },
+  "setCommandName": {
+    "message": "Название команды"
+  },
+  "setWhatAskEG": {
+    "message": "Что спросить, например: Кратко перескажи эту страницу для команды в трёх пунктах."
+  },
+  "setCommandPrompt": {
+    "message": "Запрос команды"
+  },
+  "setPageCommands": {
+    "message": "Команды для страниц"
+  },
+  "setTypeInPanelUse": {
+    "message": "Введите / в панели, чтобы применить команду. Они хранятся в вашем аккаунте и доступны в каждом браузере."
+  },
+  "optVersion": {
+    "message": "Версия $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Конфиденциальность"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Проверьте адрес и подключение. Если Casama развёрнута на своём сервере, браузеру $BROWSER$ может понадобиться ваше разрешение для подключения к нему. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Разрешить доступ"
+  },
+  "optWelcome": {
+    "message": "Добро пожаловать в $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "Это расширение связывает браузер с вашими ботами Casama. Перед входом посмотрите, как оно работает с вашими данными."
+  },
+  "optItReadsPageOnly": {
+    "message": "Оно читает страницу только тогда, когда вы спрашиваете о ней бота или отправляете её в Casama, и никогда в фоне."
+  },
+  "optWhatYouChooseSend": {
+    "message": "То, что вы решите отправить (сообщения, выделенный текст, текст страницы, скриншоты или голос во время звонка), передаётся на сервер Casama, в который вы вошли. На Casama Cloud для подготовки ответов и выполнения задач Casama передаёт эти данные сторонним провайдерам ИИ и поиска: OpenRouter (с маршрутизацией к DeepSeek, Google, OpenAI, TypeSafe и Perplexity), Google Gemini Live (голосовые звонки) и Parallel, Serper или DeepSeek (веб-поиск). Каждый провайдер обязан обеспечивать такой же или равный уровень защиты данных, описанный в нашей Политике конфиденциальности, и никогда не обучает ИИ-модели на вашем контенте. При использовании своих ключей API данные передаются напрямую соответствующему провайдеру."
+  },
+  "optEachMessageShowsContext": {
+    "message": "В каждом сообщении видно, какой контекст с ним отправляется, и вы можете убрать любую часть перед отправкой."
+  },
+  "optYourSignInStays": {
+    "message": "Данные входа остаются только в этом браузере. Они не синхронизируются на другие ваши компьютеры, и страницы не могут их прочитать."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Статистика использования учитывает только то, какими функциями вы пользуетесь, без адресов и содержимого страниц — её можно отключить в аккаунте."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Использование данных сервисом Casama соответствует Политике в отношении пользовательских данных Chrome Web Store, включая требования Limited Use. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Прочитать политику конфиденциальности"
+  },
+  "optAgreeContinue": {
+    "message": "Согласиться и продолжить"
+  },
+  "optNewCasama": {
+    "message": "Впервые в Casama? "
+  },
+  "optCreateAccount": {
+    "message": "Создать аккаунт"
+  },
+  "optThenComeBackThrough": {
+    "message": ", а затем вернитесь через «Подключить Chrome» в веб-приложении."
+  },
+  "optThenSignInHere": {
+    "message": ", а затем войдите здесь по ссылке из раздела «Вход на другом устройстве»."
+  },
+  "optIsTurnedOffFor": {
+    "message": "Расширение $PRODUCT$ пока отключено. Приложения Casama по-прежнему работают как обычно.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Эта версия ($VERSION$) устарела для $SERVER$. Обновитесь до версии $MINVERSION$ или новее. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Обновить"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ сам обновляет расширения в течение нескольких часов.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "На Casama идут технические работы"
+  },
+  "optNotAvailable": {
+    "message": "Недоступно"
+  },
+  "optSignOut": {
+    "message": "Выйти"
+  },
+  "optServer": {
+    "message": "Сервер: "
+  },
+  "optChange": {
+    "message": "Изменить"
+  },
+  "optServerAddress": {
+    "message": "Адрес сервера"
+  },
+  "optForSelfHostedServer": {
+    "message": "Для размещения на своём сервере или адреса Casama Link. Оставьте пустым для Casama Cloud."
+  },
+  "optUseThisServer": {
+    "message": "Использовать этот сервер"
+  },
+  "optCancel": {
+    "message": "Отмена"
+  },
+  "optContinueWith": {
+    "message": "Продолжить с $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Открыть веб-приложение"
+  },
+  "optInCasamaWebApp": {
+    "message": "В веб-приложении Casama откройте «Настройки», затем «Вход на другом устройстве» и нажмите «Подключить Chrome». Эта страница выполнит вход сама."
+  },
+  "optOpenWebApp": {
+    "message": "Открыть веб-приложение"
+  },
+  "optPasteSignInLink": {
+    "message": "Вставить ссылку для входа"
+  },
+  "optInAnyCasamaApp": {
+    "message": "В любом приложении Casama, где вы вошли в аккаунт, откройте «Настройки» → «Вход на другом устройстве» и скопируйте ссылку. Ссылка работает один раз в течение нескольких минут."
+  },
+  "optSignInLinkOr": {
+    "message": "Ссылка или код для входа"
+  },
+  "optSignIn": {
+    "message": "Войти"
+  },
+  "optEmailMeCode": {
+    "message": "Отправить код на почту"
+  },
+  "optWellEmailOneTime": {
+    "message": "Мы отправим одноразовый код на почту вашего аккаунта на $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "Эл. почта"
+  },
+  "optSendCode": {
+    "message": "Отправить код"
+  },
+  "optEnterCode": {
+    "message": "Введите код"
+  },
+  "optWeSentCode": {
+    "message": "Мы отправили код на $EMAIL$.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Код"
+  },
+  "optUseAnotherEmail": {
+    "message": "Другая почта"
+  },
+  "optUseCasamaApp": {
+    "message": "Использовать приложение Casama"
+  },
+  "optSignInFromCasama": {
+    "message": "Войти из приложения Casama"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Уже вошли в Casama на этом устройстве? Получите одноразовую ссылку для входа прямо из приложения."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Другие способы входа"
+  },
+  "optAddAccount": {
+    "message": "Добавить аккаунт"
+  },
+  "optSignInCasama": {
+    "message": "Вход в Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Вы никогда не вводите пароль в расширении."
+  },
+  "optBack": {
+    "message": "Назад"
+  },
+  "optAddAccountOrServer": {
+    "message": "Добавить аккаунт или сервер…"
+  },
+  "optLoadingBots": {
+    "message": "Загрузка ботов…"
+  },
+  "optYoureSignedIn": {
+    "message": "Вход выполнен"
+  },
+  "optAccount": {
+    "message": "Аккаунт"
+  },
+  "optWorkspace": {
+    "message": "Рабочее пространство"
+  },
+  "optWorkspace2": {
+    "message": "Рабочее пространство: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Вы пока не состоите ни в одном рабочем пространстве. Создайте его в приложении Casama."
+  },
+  "optBots": {
+    "message": "Боты"
+  },
+  "optNoBotsInThis": {
+    "message": "В этом рабочем пространстве пока нет ботов. Создайте бота в приложении Casama."
+  },
+  "optOneMoreThing": {
+    "message": "И ещё кое-что"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "На всех сайтах (рекомендуется)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama может читать открытую вкладку, когда вы спрашиваете, а панель следует за вами при переключении вкладок. Пока вы не спросите, ничего не читается."
+  },
+  "setOnSitesYouPick": {
+    "message": "На выбранных сайтах"
+  },
+  "setLikeAboveButOnly": {
+    "message": "То же самое, но только на сайтах из вашего списка. На остальных сначала нажмите кнопку Casama."
+  },
+  "setWhenYouClick": {
+    "message": "По нажатию"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama может прочитать вкладку только после того, как вы нажмёте её кнопку, воспользуетесь меню или горячей клавишей на ней."
+  },
+  "setSites": {
+    "message": "Сайты"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Где Casama может читать страницы?"
+  },
+  "setSiteAccess": {
+    "message": "Доступ к сайтам"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Страницы читаются только тогда, когда вы спрашиваете о них бота или сохраняете их. Это можно изменить в любой момент."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "Сейчас $BROWSER$ ограничивает доступ Casama к сайтам сильнее, чем указано в ваших настройках. Выберите вариант ниже и нажмите «Сохранить».",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Сайты, по одному в строке (для варианта «На выбранных сайтах»)"
+  },
+  "setContinue": {
+    "message": "Продолжить"
+  },
+  "setSave": {
+    "message": "Сохранить"
+  },
+  "setListAtLeastOne": {
+    "message": "Укажите хотя бы один сайт."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ не выдал разрешение. Выберите другой вариант или попробуйте ещё раз.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "Адрес и заголовок страницы"
+  },
+  "setTextYouveSelected": {
+    "message": "Выделенный текст"
+  },
+  "setPagesText": {
+    "message": "Текст страницы"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Отправляется с сообщением, если не отключить"
+  },
+  "setSystem": {
+    "message": "Системная"
+  },
+  "setLight": {
+    "message": "Светлая"
+  },
+  "setDark": {
+    "message": "Тёмная"
+  },
+  "setTheme": {
+    "message": "Тема"
+  },
+  "setAppearance": {
+    "message": "Оформление"
+  },
+  "setNeverList": {
+    "message": "Список исключений"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Никогда не читать эти сайты"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Всегда выключено: собственные страницы Casama и страницы с полем для пароля или карты. Выключено по умолчанию: банки и платежи, медицинские сайты, менеджеры паролей и сайты госуслуг. Добавьте свои ниже — по одному в строке."
+  },
+  "setYoureSignedOut": {
+    "message": "Вы вышли из аккаунта."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Не удалось сохранить настройку ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Пока нет устройств, принимающих уведомления."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Не удалось загрузить устройства."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Уведомления и приватность"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Показывать уведомление, когда бот ждёт вас или закончил задачу"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Делиться статистикой используемых функций (без адресов и содержимого страниц)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Отправлять отчёты о сбоях (без адресов и содержимого страниц)"
+  },
+  "setSignedInDevices": {
+    "message": "Устройства со входом"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Выйти из Casama на всех устройствах, включая этот браузер?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Выход выполнен везде."
+  },
+  "setSignOutEverywhere": {
+    "message": "Выйти везде"
+  },
+  "setSettings": {
+    "message": "Настройки"
+  },
+  "setMore": {
+    "message": "Ещё"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Сочетания клавиш"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Установить Casama на другие устройства"
+  },
+  "setWhatsNew": {
+    "message": "Что нового"
+  },
+  "setHelp": {
+    "message": "Помощь"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ запросит доступ к микрофону.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ не выдал разрешение. Проверьте доступ к микрофону для Casama в настройках сайтов $BROWSER2$.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Разрешить микрофон"
+  },
+  "setDoneCloseThisTab": {
+    "message": "Готово. Закройте эту вкладку и нажмите кнопку микрофона в панели."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Микрофон разрешён"
+  },
+  "setDictation": {
+    "message": "Диктовка"
+  },
+  "setShareTabInFront": {
+    "message": "Передавать открытую вкладку, когда спрашивает разрешённый вами бот"
+  },
+  "setForWhatAmI": {
+    "message": "Для запросов вроде «что у меня на экране?» с телефона или из чата: адрес, заголовок, выделение и текст страницы (при наличии доступа к сайту). Читается только по запросу и нигде не сохраняется."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Разрешить выбранным ботам искать по истории и закладкам"
+  },
+  "setForArticleIRead": {
+    "message": "Для запросов вроде «статья, которую я читал на прошлой неделе». Отправляются только найденные страницы; ничего не сохраняется."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Запускать сценарии из этого браузера"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Когда вы открываете указанный в сценарии сайт, завершается загрузка или вы добавляете закладку. Отправляются только эти события и только если на них настроен ваш сценарий. Банки, медицина, менеджеры паролей и сайты госуслуг никогда не запускают сценарии."
+  },
+  "setActivityRecap": {
+    "message": "Итоги активности"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Минуты по сайтам за каждый час (только названия сайтов, без страниц и заголовков) для итогов дня. Хранится 30 дней."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Этот браузер как устройство"
+  },
+  "setSaving": {
+    "message": "Сохранение…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ не выдал разрешение, поэтому функция остаётся выключенной.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Только приватные модели"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Всё, чем делится этот браузер, и содержимое страниц из панели отправляются только ботам, у которых все модели работают приватно. Иначе, где возможно, отвечает встроенная модель браузера на этом компьютере — либо ничего не отправляется."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Выберите ботов, которым можно запрашивать доступ, в Casama: «Настройки» → «Подключения устройства». "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Открыть «Подключения устройства»"
+  },
+  "setListeningForBotsRequests": {
+    "message": "Ожидание запросов от ботов."
+  },
+  "setConnecting": {
+    "message": "Подключение…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Импортировать закладки"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Ваши закладки и список для чтения передаются в знания бота одним списком заголовков и адресов — однократно. После этого ничего не синхронизируется. Страницы из списка исключений пропускаются."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Не удалось загрузить ботов. Откройте «Настройки» заново, чтобы повторить."
+  },
+  "setBot": {
+    "message": "Бот"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ не выдал разрешение.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Импорт…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Вы ограничили передачу данных этого браузера приватными моделями, а этот бот использует облачную модель."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "Нет закладок для импорта."
+  },
+  "setBookmarksFrom": {
+    "message": "Закладки из $BROWSER$",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Импортировать закладки"
+  },
+  "setIncludeReadingList": {
+    "message": "Включить список для чтения"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ не выдал доступ к Google Meet, поэтому функция остаётся выключенной.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Заметки со встреч из субтитров"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "На звонке в Google Meet запустите запись из панели Casama: баннер покажет всем участникам у вас на экране, что ведутся заметки, а после остановки расшифровка субтитров отправится боту. Сначала включите субтитры в Meet."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Отслеживать можно только веб-страницы."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Нажмите на цену, чтобы отслеживать её"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Нажмите на часть страницы для отслеживания"
+  },
+  "toolsThatPartHasNo": {
+    "message": "В этой части нет текста для отслеживания. Выберите область побольше."
+  },
+  "toolsPriceGoesDown": {
+    "message": "цена снизится"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Отложить на потом можно только веб-страницы."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Таким способом можно отправлять только файлы из открытого интернета."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "У бота $NAME$ пока нет собственного компьютера.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "Не удалось скачать файл ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Эта ссылка ведёт на ресурс, откуда Casama не отправляет файлы."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Эта ссылка открывает веб-страницу, а не файл (возможно, требуется вход)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "На компьютер можно отправить файл размером до 100 МБ."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "Компьютер не принял файл ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "На этой странице нет текста для чтения."
+  },
+  "panelWelcomeCasama": {
+    "message": "Добро пожаловать в Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Сначала завершите настройку в «Настройках»: там показано, что передаётся, и можно войти в аккаунт."
+  },
+  "panelOpenSettings": {
+    "message": "Открыть «Настройки»"
+  },
+  "panelIsOff": {
+    "message": "Расширение $PRODUCT$ отключено",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "Сейчас оно отключено. Casama сообщит, когда снова заработает."
+  },
+  "panelUpdateNeeded": {
+    "message": "Требуется обновление"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Обновитесь до $MINVERSION$ или новее, чтобы продолжить пользоваться $PRODUCT$.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Технические работы"
+  },
+  "panelSignInOnceIn": {
+    "message": "Войдите один раз в «Настройках» — через веб-приложение, по ссылке для входа или по коду на почту."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Рабочих пространств пока нет"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Создайте рабочее пространство в приложении Casama, а затем вернитесь сюда."
+  },
+  "panelSwitchAccount": {
+    "message": "Сменить аккаунт"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Открыть в отдельном окне"
+  },
+  "panelChat": {
+    "message": "Чат"
+  },
+  "panelInbox": {
+    "message": "Входящие"
+  },
+  "panelLibrary": {
+    "message": "Библиотека"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Продолжить на телефоне"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Одобряйте шаги ботов, общайтесь в чате и принимайте звонки откуда угодно."
+  },
+  "panelGetApp": {
+    "message": "Скачать приложение"
+  },
+  "panelNotNow": {
+    "message": "Не сейчас"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Фоновый процесс Casama не ответил. Повторите попытку."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Этот браузер привязан."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Ваше рабочее пространство не разрешает ботам использовать браузеры участников."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Разрешить ботам использовать этот браузер"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Тогда ваши боты смогут открывать страницы в этом браузере по вашей просьбе. Перед рискованными действиями они спросят вас."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Добавлено. Бот включит это в вашу следующую сводку."
+  },
+  "panelPickBotFirst": {
+    "message": "Сначала выберите бота."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Отслеживание включено. $NAME$ сообщит об изменениях.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Отправка файла…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "Файл $NAME$ на компьютере бота $NAME2$, в папке «Загрузки».",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Загрузка…"
+  },
+  "inboxAll": {
+    "message": "Все"
+  },
+  "inboxNeedsYou": {
+    "message": "Ждёт вас"
+  },
+  "inboxBriefs": {
+    "message": "Сводки"
+  },
+  "inboxUpdates": {
+    "message": "Обновления"
+  },
+  "inboxApprovals": {
+    "message": "Одобрения"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Ждёт вас на экране"
+  },
+  "inboxAskedFor": {
+    "message": "Запрос от"
+  },
+  "inboxSkillProposals": {
+    "message": "Предложения навыков"
+  },
+  "inboxSuggestions": {
+    "message": "Предложения"
+  },
+  "inboxWorkingNow": {
+    "message": "Работает сейчас"
+  },
+  "inboxMarkAllRead": {
+    "message": "Отметить всё прочитанным"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Сейчас ничего не ждёт вашего внимания."
+  },
+  "inboxTodaysBrief": {
+    "message": "Сводка за сегодня"
+  },
+  "inboxReadItAllIn": {
+    "message": "Прочитать полностью в Casama"
+  },
+  "inboxOpenInCasama": {
+    "message": "Открыть в Casama"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Одобрено"
+  },
+  "inboxDenied": {
+    "message": "Запрещено"
+  },
+  "inboxApprove": {
+    "message": "Одобрить"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Посмотреть инструкции"
+  },
+  "inboxSavedSkill": {
+    "message": "Навык «$NAME$» сохранён.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Скрыто."
+  },
+  "inboxDismiss": {
+    "message": "Скрыть"
+  },
+  "inboxSetupKey": {
+    "message": "Ключ настройки"
+  },
+  "inboxValue": {
+    "message": "Значение"
+  },
+  "inboxSendServer": {
+    "message": "Отправить на сервер"
+  },
+  "inboxDecline": {
+    "message": "Отклонить"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ запрашивает $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Отклонён"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Отправлено. Теперь бот может этим пользоваться."
+  },
+  "inboxOnIt": {
+    "message": "Уже делаю"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Больше не предлагать"
+  },
+  "inboxDismissed2": {
+    "message": "Скрыто"
+  },
+  "inboxDoIt": {
+    "message": "Сделать"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Больше не предлагать"
+  },
+  "inboxOpen": {
+    "message": "Открыть"
+  },
+  "inboxMarkRead": {
+    "message": "Отметить прочитанным"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ работает",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Остановлено"
+  },
+  "inboxStop": {
+    "message": "Остановить"
+  },
+  "inboxWatch": {
+    "message": "Отслеживать"
+  },
+  "chatComputerPlace": {
+    "message": "Место компьютера"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Записать эту вкладку со звуком (до двух минут)"
+  },
+  "chatRecordThisTab": {
+    "message": "Записать эту вкладку"
+  },
+  "chatRecord": {
+    "message": "Записать"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Спросить об этой странице…"
+  },
+  "chatMessage": {
+    "message": "Сообщение"
+  },
+  "chatSend": {
+    "message": "Отправить"
+  },
+  "chatConversation": {
+    "message": "Разговор"
+  },
+  "chatAttachFile": {
+    "message": "Прикрепить файл"
+  },
+  "chatAttach": {
+    "message": "Прикрепить"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Выделить область на странице"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Скриншот части страницы"
+  },
+  "chatRegion": {
+    "message": "Область"
+  },
+  "chatPointAtPartPage": {
+    "message": "Указать на часть страницы"
+  },
+  "chatPoint": {
+    "message": "Указать"
+  },
+  "chatNewConversation": {
+    "message": "Новый разговор"
+  },
+  "chatNew": {
+    "message": "Новое"
+  },
+  "chatTalkWithBot": {
+    "message": "Поговорить с ботом"
+  },
+  "chatStartLiveCall": {
+    "message": "Начать живой звонок"
+  },
+  "chatCall": {
+    "message": "Позвонить"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Применён сброс дневного лимита."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "В вашем рабочем пространстве закончились кредиты."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "Сегодняшний лимит Casama Cloud исчерпан."
+  },
+  "chatGroupChats": {
+    "message": "Групповые чаты"
+  },
+  "chatGeneral": {
+    "message": "Общее"
+  },
+  "chatLoadEarlier": {
+    "message": "Загрузить более ранние"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Отслеживаю снижение цены."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Отслеживание цены остановлено."
+  },
+  "chatPreviousVersion": {
+    "message": "Предыдущая версия"
+  },
+  "chatNextVersion": {
+    "message": "Следующая версия"
+  },
+  "chatSaveResend": {
+    "message": "Сохранить и отправить"
+  },
+  "chatEdit": {
+    "message": "Правка"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Пожаловаться на этот ответ? Причина ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Жалоба отправлена. Спасибо."
+  },
+  "chatReactions": {
+    "message": "Реакции"
+  },
+  "chatReactWith": {
+    "message": "Поставить реакцию $E$",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Отреагировать"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Не удалось скачать этот файл."
+  },
+  "chatReadAloud": {
+    "message": "Чтение вслух"
+  },
+  "chatRegenerate": {
+    "message": "Ответить заново"
+  },
+  "chatCopied": {
+    "message": "Скопировано"
+  },
+  "chatCopy": {
+    "message": "Копировать"
+  },
+  "chatReport": {
+    "message": "Пожаловаться"
+  },
+  "chatWhatWasSent": {
+    "message": "Что было отправлено"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Только ваше сообщение"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Открыть хронологию запуска"
+  },
+  "chatPage": {
+    "message": "Страница: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Адрес страницы"
+  },
+  "chatSelection": {
+    "message": "Выделение · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Расшифровка"
+  },
+  "chatPageText": {
+    "message": "Текст страницы"
+  },
+  "chatScreenshot": {
+    "message": "Снимок экрана"
+  },
+  "chatRemoveAppMention": {
+    "message": "Убрать упоминание приложения"
+  },
+  "chatTenFilesAtMost": {
+    "message": "Не больше десяти файлов."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Максимальный размер файла — 50 МБ."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "Не удалось загрузить изображение ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Нет открытых вкладок."
+  },
+  "chatStop": {
+    "message": "Остановить $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Ничего не записано."
+  },
+  "chatPartPagePng": {
+    "message": "Фрагмент страницы.png"
+  },
+  "chatDictate": {
+    "message": "Диктовать"
+  },
+  "chatDictateMessage": {
+    "message": "Надиктовать сообщение"
+  },
+  "chatMic": {
+    "message": "Микрофон"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Разрешите микрофон в открывшейся вкладке и повторите попытку."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Записываем то, что вы сказали…"
+  },
+  "chatScreenshotPng": {
+    "message": "Скриншот.png"
+  },
+  "chatSending": {
+    "message": "Отправка: $LABEL$…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Вкладка: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Фрагмент страницы: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Текст страницы, сокращённый с $SIZE$ на этом компьютере",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Подключено: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Проверяет свою работу…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Прочитайте сначала: текст попадёт в текстовое поле на странице, и страница сможет его увидеть."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Эта страница изменилась; лучше скопируйте ответ."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Вставлено в текстовое поле. Проверьте и отправьте сами."
+  },
+  "chatTextBoxIsGone": {
+    "message": "Текстовое поле исчезло; лучше скопируйте ответ."
+  },
+  "chatPutItInText": {
+    "message": "Вставить в текстовое поле"
+  },
+  "chatWorking": {
+    "message": "Выполняется: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Выполняется: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Сбой инструмента"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "Боту нужна ваша помощь на экране."
+  },
+  "chatServer": {
+    "message": "Сервер"
+  },
+  "chatLocalServer": {
+    "message": "Локальный сервер"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ просит вас снова войти в десктопном приложении Casama.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Сохранено в раздел «О вас»."
+  },
+  "chatSavedMemory": {
+    "message": "Сохранено в память."
+  },
+  "chatUndo": {
+    "message": "Отменить"
+  },
+  "chatUndone": {
+    "message": "Отменено"
+  },
+  "chatUsingSkill": {
+    "message": "Используется навык: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Выполнен переход на резервную модель."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Точка восстановления сохранена: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Запускается компьютер бота…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Виджет обновлён"
+  },
+  "chatWidget": {
+    "message": "Виджет: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "Сбой запуска."
+  },
+  "chatStopped": {
+    "message": "Остановлено."
+  },
+  "chatClickPartPageYou": {
+    "message": "Нажмите на нужную часть страницы"
+  },
+  "chatSkill": {
+    "message": "Навык · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Использовать навык «$NAME$»: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Команд для страниц пока нет"
+  },
+  "chatAddThemInSettings": {
+    "message": "Добавьте их в «Настройках»"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Спросить всех ботов в этой группе"
+  },
+  "chatBotInThisGroup": {
+    "message": "Бот в этой группе"
+  },
+  "chatApps": {
+    "message": "Приложения"
+  },
+  "chatTabs": {
+    "message": "Вкладки"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Разрешить Casama видеть список открытых вкладок"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Нужно, чтобы выбирать другую вкладку через @"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Чтобы добавить вкладку, Casama нужно видеть названия ваших вкладок."
+  },
+  "chatThisPageBefore": {
+    "message": "Эта страница раньше: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Показать"
+  },
+  "chatNothingOnServerFor": {
+    "message": "На сервере ничего нет для этой страницы."
+  },
+  "chatOnThisComputer": {
+    "message": "На этом компьютере:"
+  },
+  "chatThisComputer": {
+    "message": "Этот компьютер"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Ответ подготовлен на этом компьютере. Ничего не отправлялось."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Отвечаем на этом компьютере…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Ответ подготовлен на этом компьютере: вы ограничили содержимое страниц приватными моделями. Ничего не отправлялось."
+  },
+  "chatOnCall": {
+    "message": "На звонке"
+  },
+  "chatCallEnded": {
+    "message": "Звонок завершён"
+  },
+  "chatCallCouldntStart": {
+    "message": "Не удалось начать звонок"
+  },
+  "chatUnmute": {
+    "message": "Вкл. звук"
+  },
+  "chatMute": {
+    "message": "Выкл. звук"
+  },
+  "chatHangUp": {
+    "message": "Завершить"
+  },
+  "chatClose": {
+    "message": "Закрыть"
+  },
+  "chatApproveThisStep": {
+    "message": "Одобрить этот шаг?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Низкий риск"
+  },
+  "riskMedium": {
+    "message": "Средний риск"
+  },
+  "riskHigh": {
+    "message": "Высокий риск"
+  },
+  "riskOnPlace": {
+    "message": " · на $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "Файл $FILE$ вставляется на страницу $HOST$",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Перевести страницу"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "Эта страница уже на вашем языке."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Переведено на этом компьютере."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Перевести эту страницу на мой язык."
+  },
+  "moreReadPageAloud": {
+    "message": "Прочитать страницу вслух"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Читаю вслух. Нажмите ещё раз, чтобы остановить."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Отслеживать часть этой страницы"
+  },
+  "moreReadItForMe": {
+    "message": "Прочитать за меня позже"
+  },
+  "moreSendTheseTabs": {
+    "message": "Отправить эти вкладки"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Чтобы отправить вкладки, Casama нужно их видеть."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Ни одну из этих вкладок нельзя отправить."
+  },
+  "moreSearchCasama": {
+    "message": "Поиск по Casama"
+  },
+  "moreThisPage": {
+    "message": "Эта страница"
+  },
+  "moreRoutines": {
+    "message": "Сценарии"
+  },
+  "moreLiveView": {
+    "message": "Живой экран"
+  },
+  "moreUsageThisMonth": {
+    "message": "Использование за этот месяц"
+  },
+  "moreYourBrowser": {
+    "message": "Ваш браузер"
+  },
+  "moreThisBrowser": {
+    "message": "Этот браузер"
+  },
+  "moreSearching": {
+    "message": "Ищем…"
+  },
+  "moreNothingFound": {
+    "message": "Ничего не найдено."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ выполняется.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Запустить"
+  },
+  "morePause": {
+    "message": "Пауза"
+  },
+  "moreResume": {
+    "message": "Возобновить"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Сценариев пока нет."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama не может подключиться к Google Meet. Включите заметки со встреч заново в «Настройках»."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama делает заметки из субтитров"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Включите субтитры в Meet (кнопка CC): заметки формируются из них."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Вести заметки из субтитров"
+  },
+  "moreMeetingNotes": {
+    "message": "Итоги встреч"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Будут собираться субтитры Meet — слова всех участников, пока вы не остановите запись. На экране появится баннер. В вашей стране для записи слов других участников может требоваться их согласие: предупредите их заранее."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Скопировано. Вставьте в чат Meet."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Скопировать сообщение для чата"
+  },
+  "moreIveToldOthersOn": {
+    "message": "Остальные участники звонка уже в курсе"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Ведутся заметки из субтитров"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Субтитры не собраны."
+  },
+  "moreStopWriteNotes": {
+    "message": "Остановить и записать заметки"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Остановлено. Ничего не отправлено."
+  },
+  "moreStopWithoutSending": {
+    "message": "Остановить без отправки"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Сейчас ни один компьютер не включён."
+  },
+  "morePopOut": {
+    "message": "В отдельном окне"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Взять управление в Casama"
+  },
+  "moreStopWatching": {
+    "message": "Остановить отслеживание"
+  },
+  "moreUnlimited": {
+    "message": "Без ограничений"
+  },
+  "moreUseResetSaved": {
+    "message": "Использовать обновление (сохранено: $AVAILRESETS$)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Посмотреть тарифы"
+  },
+  "moreOwnKeys": {
+    "message": "Свои ключи"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Использовать дневной сброс (осталось: $AVAILABLERESETS$)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Проверьте подключение.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama по-прежнему не может прочитать этот сайт."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Разрешено. Повторите попытку."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Разрешить на этом сайте"
+  },
+  "commonAllowScreenshots": {
+    "message": "Разрешить снимки экрана"
+  },
+  "commonTryAgain": {
+    "message": "Повторить"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ мин назад",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ ч назад",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Работает…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Бот просит вас взять управление"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Запрошен вход на $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Компьютер"
+  },
+  "chatCardTakeControl": {
+    "message": "Взять управление"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Имя пользователя или эл. почта"
+  },
+  "chatCardPassword": {
+    "message": "Пароль"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Отправить в Хранилище и войти"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Отправлено прямо в ваше Хранилище для $HOST$. Никогда не сохраняется в этом браузере.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Запомнить на следующий раз"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Данные входа для $HOST$ переданы. Бот выполняет вход.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Передать логин"
+  },
+  "chatCardExpired": {
+    "message": "Срок истёк."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Бот запрашивает: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Отправить в Хранилище"
+  },
+  "chatCardDeclined": {
+    "message": "Отклонено."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Отправлено в Хранилище. Теперь бот может этим пользоваться."
+  },
+  "chatCardSentVault": {
+    "message": "Отправлено в Хранилище."
+  },
+  "chatCardSubmit": {
+    "message": "Отправить"
+  },
+  "chatCardAnswered": {
+    "message": "Ответ дан."
+  },
+  "chatCardCancelled": {
+    "message": "Отменено."
+  },
+  "chatCardMcpServer": {
+    "message": "MCP-сервер"
+  },
+  "chatCardCheckingServer": {
+    "message": "Проверяем сервер…"
+  },
+  "chatCardConnect": {
+    "message": "Подключить $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ работает на вашем компьютере. Добавьте его в десктопном приложении Casama в разделе «Локальные MCP-серверы».",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Открыть «Подключения» в Casama"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Завершите вход в открывшейся вкладке…"
+  },
+  "chatCardConnected": {
+    "message": "Подключено: $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Время ожидания входа истекло."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API-ключ или токен"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Сначала введите API-ключ."
+  },
+  "chatCardSignIn": {
+    "message": "Войти в $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ завершил звонок",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Соединение прервано"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Звонок завершён после тишины"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Достигнут лимит звонков"
+  },
+  "chatCardNoAnswer": {
+    "message": "Нет ответа"
+  },
+  "chatCardVoiceCall": {
+    "message": "Голосовой звонок"
+  },
+  "chatCardPhoneCall": {
+    "message": "Телефонный звонок"
+  },
+  "chatCardCallBack": {
+    "message": "Перезвонить"
+  },
+  "chatCardWritingSummary": {
+    "message": "Составляет сводку…"
+  },
+  "chatCardTranscript": {
+    "message": "Расшифровка ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Вы: "
+  },
+  "chatCardGalleryItem": {
+    "message": "Элемент галереи"
+  },
+  "chatCardViewInGallery": {
+    "message": "Открыть в Галерее"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ токенов",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Выбор места автоматически"
+  },
+  "screenBotsScreen": {
+    "message": "Экран бота"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Предпросмотр экрана бота"
+  },
+  "screenLive": {
+    "message": "В сети"
+  },
+  "screenHideScreenPreview": {
+    "message": "Скрыть предпросмотр экрана"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Вы не в сети. Всё сохранено здесь и отправится, когда появится интернет."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Скриншот сохранён в Библиотеку."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Сохранено в Библиотеку как PDF."
+  },
+  "librarySavedLibrary": {
+    "message": "Сохранено в Библиотеку."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Заметка сохранена в Библиотеку."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Изображение сохранено в Библиотеку."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "Сайт добавляется в знания."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "Страница добавляется в знания."
+  },
+  "libraryTaskMade": {
+    "message": "Задача создана."
+  },
+  "libraryProject": {
+    "message": "Проект"
+  },
+  "libraryNoProject": {
+    "message": "Без проекта"
+  },
+  "libraryWholeWorkspace": {
+    "message": "Всего рабочего пространства"
+  },
+  "libraryFilterLibrary": {
+    "message": "Фильтр Библиотеки…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Фильтр Библиотеки"
+  },
+  "libraryImages": {
+    "message": "Изображения"
+  },
+  "libraryDocs": {
+    "message": "Документация"
+  },
+  "libraryNotes": {
+    "message": "Заметки"
+  },
+  "libraryFiles": {
+    "message": "Файлы"
+  },
+  "librarySaveThisPage": {
+    "message": "Сохранить эту страницу"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "В проект"
+  },
+  "librarySendItCasama": {
+    "message": "Отправить в Casama"
+  },
+  "libraryFor": {
+    "message": "Для кого"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Добавить страницу в знания"
+  },
+  "libraryAddWholeSite": {
+    "message": "Добавить весь сайт"
+  },
+  "libraryMakeTask": {
+    "message": "Создать задачу"
+  },
+  "libraryOpenTasks": {
+    "message": "Открытые задачи"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Открытых задач нет."
+  },
+  "libraryMarkDone": {
+    "message": "Отметить «$TITLE$» выполненной",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Задача отмечена выполненной."
+  },
+  "libraryTaskReopened": {
+    "message": "Задача открыта снова."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "Ожидает отправки при появлении сети: $Q$.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Удалено из Библиотеки."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "По этому фильтру ничего не найдено."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "В Библиотеке пока ничего нет."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Все боты, включая новых"
+  },
+  "browserPickAtLeastOne": {
+    "message": "Выберите хотя бы одного бота."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "Выбранные вами боты могут открывать страницы и действовать в этом браузере, где вы уже вошли в аккаунты. Каждый работает в своей группе вкладок и не видит ваши остальные вкладки. Действия с отправкой, оплатой, удалением, публикацией, передачей доступа или входом сначала спрашивают вас. Пока бот работает, Chrome показывает панель с надписью о том, что Casama отлаживает браузер; её кнопка «Отмена» останавливает бота."
+  },
+  "browserConnected": {
+    "message": "Подключён"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Этот браузер привязан · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Боты, которым можно"
+  },
+  "browserTeachSkillHere": {
+    "message": "Научить навыку здесь"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Отвязано. Боты больше не могут использовать этот браузер."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Отвязать этот браузер"
+  },
+  "browserNever": {
+    "message": "Никогда"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Работает в этом браузере"
+  },
+  "browserWaitingForYou": {
+    "message": "Ждёт вас"
+  },
+  "browserHandBack": {
+    "message": "Вернуть управление"
+  },
+  "browserStopRecording": {
+    "message": "Остановить запись"
+  },
+  "browserBotTeach": {
+    "message": "Бот для обучения"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Выполните задачу один раз на текущей вкладке, и Casama превратит её в навык, который бот сможет повторять здесь."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Сначала откройте страницу, с которой нужно начать."
+  },
+  "browserTeachInThisTab": {
+    "message": "Научить на этой вкладке"
+  },
+  "browserWritingSkill": {
+    "message": "Записываем навык…"
+  },
+  "browserSavedSkill": {
+    "message": "Навык «$NAME$» сохранён.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Сохранить навык"
+  },
+  "browserEditInCasama": {
+    "message": "Изменить в Casama"
+  },
+  "browserDiscard": {
+    "message": "Удалить"
+  },
+  "browserStartOver": {
+    "message": "Начать заново"
+  },
+  "helperSummarizeVideo": {
+    "message": "Пересказать видео"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Кратко перескажи это видео в пяти пунктах с тайм-кодами."
+  },
+  "helperChapters": {
+    "message": "Главы"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Перечисли главы этого видео с их тайм-кодами."
+  },
+  "helperSummarizeThread": {
+    "message": "Пересказать переписку"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Кратко перескажи эту цепочку писем: кто чего хочет и на что ещё нужно ответить."
+  },
+  "helperDraftReply": {
+    "message": "Написать черновик ответа"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Напиши черновик ответа на эту цепочку писем в моём стиле. В ответе оставь только текст письма."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Пересказать pull request"
+  },
+  "helperSummarizeIssue": {
+    "message": "Пересказать задачу"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Кратко перескажи суть: о чём это, на каком этапе и что требуется."
+  },
+  "helperReviewNotes": {
+    "message": "Заметки к ревью"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Напиши заметки к ревью этого pull request: риски, вопросы и предложения."
+  },
+  "helperAnswerThis": {
+    "message": "Ответить на это"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Ответь на мой поисковый запрос по этим результатам и укажи использованные ссылки: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Кратко перескажи эту ветку: главные мысли, в чём мнения сходятся и в чём расходятся."
+  },
+  "helperCompare": {
+    "message": "Сравнение"
+  },
+  "helperCompareThisProductWith": {
+    "message": "Сравни этот товар с двумя-тремя аналогами: цена, что лучше и что хуже."
+  },
+  "helperWatchPrice": {
+    "message": "Отслеживать цену"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: пересказ и главы"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: пересказ переписки и черновик ответа"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: пересказы pull request и задач, заметки к ревью"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Результаты поиска: ответ рядом с выдачей"
+  },
+  "helperLongThreadsOnX": {
+    "message": "Длинные ветки в X, LinkedIn и Reddit"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Страницы магазинов: сравнение и отслеживание цены"
+  },
+  "pagebarAsk": {
+    "message": "Спросить"
+  },
+  "pagebarExplainThis": {
+    "message": "Объясни это."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Кратко перескажи это."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Переведи это на русский язык (или на английский, если текст уже на русском)."
+  },
+  "pagebarHighlight": {
+    "message": "Выделить"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Не удалось сохранить выделение."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Выделено. Ваши боты смогут это найти."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Написать с Casama"
+  },
+  "pagebarDraftIt": {
+    "message": "Сделать черновик"
+  },
+  "pagebarDraftNewOne": {
+    "message": "Написать новый"
+  },
+  "pagebarShorten": {
+    "message": "Сократить"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Ответить в моём стиле"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Скрыть"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "На этот запрос уже ответили."
+  },
+  "askYouCanChangeSites": {
+    "message": "Сайты можно изменить позже в настройках Casama, в разделе «Ваш браузер»."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "Если никто не ответит за 5 минут, бот получит отказ."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Войдите в Casama, чтобы смотреть."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: живой экран",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Живое видео"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · по снимкам экрана",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Снимки экрана ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Снимки экрана"
+  },
+  "cardStale": {
+    "message": " · Устарело ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Следит"
+  },
+  "cardWatchPrice": {
+    "message": "Отслеживать цену"
+  },
+  "cardRefresh": {
+    "message": "Обновить"
+  },
+  "cardStays": {
+    "message": "Жильё"
+  },
+  "cardProducts": {
+    "message": "Товары"
+  },
+  "cardOpenMap": {
+    "message": "Открыть карту ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · масштаб $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Тема"
+  },
+  "cardDraftPost": {
+    "message": "Черновик поста"
+  },
+  "cardMessageDraft": {
+    "message": "Черновик сообщения"
+  },
+  "cardTo": {
+    "message": "Кому: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Участники: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Добавить в календарь"
+  },
+  "cardSkip": {
+    "message": "Пропустить"
+  },
+  "cardReply": {
+    "message": "Ответить $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Ответить"
+  },
+  "cardChoose": {
+    "message": "Выбрать: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Выбрать"
+  },
+  "cardNoneThese": {
+    "message": "Никого из них"
+  },
+  "cardNone": {
+    "message": "Нет"
+  },
+  "cardCancelIt": {
+    "message": "Отменить"
+  },
+  "cardHL": {
+    "message": " Макс:$VALUE$° Мин:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Ощущается как $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Влажность $VALUE$ %",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Ветер $VALUE$ км/ч",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "Прогноз: $FILTER$",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "День: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "от $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Прямой"
+  },
+  "cardHM": {
+    "message": "$VALUE$ ч $VALUE2$ мин",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Купить билет ↗"
+  },
+  "cardPros": {
+    "message": "Плюсы"
+  },
+  "cardCons": {
+    "message": "Минусы"
+  },
+  "cardVerdict": {
+    "message": "Итог: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Верно! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Ответ: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Итого"
+  },
+  "cardConfirm": {
+    "message": "Подтвердить"
+  },
+  "cardTrackPackage": {
+    "message": "Отследить посылку"
+  },
+  "cardTrack": {
+    "message": "Отследить"
+  },
+  "cardViewOrder": {
+    "message": "Открыть заказ ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Открыть в Casama ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Вы вышли из аккаунта. Войдите снова в «Настройках»."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "Сервер отклонил запрос ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Предупреждаю: я записываю заметки с этого звонка по субтитрам с помощью Casama. Скажите, если вы против."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Собственные страницы Casama нельзя читать или отправлять боту."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Банковские и платёжные сайты выключены по умолчанию."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Медицинские сайты выключены по умолчанию."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Менеджеры паролей выключены по умолчанию."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Сайты госуслуг и документов выключены по умолчанию."
+  },
+  "guardYouPutThisSite": {
+    "message": "Вы добавили этот сайт в список исключений."
+  },
+  "recordAlreadyRecording": {
+    "message": "Запись уже идёт."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ не может записывать вкладку.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Доступ к микрофону запрещён."
+  },
+  "contextPageAddressTitle": {
+    "message": "Адрес и заголовок страницы"
+  },
+  "contextSelectedText": {
+    "message": "Выбранный текст"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Слишком много записей ждут отправки. Сначала подключитесь к интернету."
+  },
+  "browserCasamaFor": {
+    "message": "Casama для $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Введите адрес сервера."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Это не похоже на веб-адрес."
+  },
+  "serversAddressMustStartWith": {
+    "message": "Адрес должен начинаться с https://."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Для сервера в интернете используйте https://."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Уберите имя пользователя из адреса."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Вставьте ссылку для входа целиком или код, начинающийся с ksc_."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Эта ссылка не для входа в Casama. Получите новую в приложении."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama нужно ваше разрешение, чтобы прочитать эту вкладку."
+  },
+  "pageCasamaNeedsScreenshotPermission": {
+    "message": "Casama нужно ваше разрешение, чтобы делать снимки экрана."
+  },
+  "pageThisPageHasPassword": {
+    "message": "На этой странице есть поле для пароля или карты, поэтому она не отправляется."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ не разрешает расширениям читать эту страницу.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "Не удалось загрузить PDF ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "Этот PDF слишком большой, чтобы прочитать его здесь."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Вы ограничили содержимое страниц приватными моделями («Настройки» → «Этот браузер как устройство»), а этот бот использует облачную модель. Отключите чипы страницы или обратитесь к боту на приватной модели."
+  },
+  "sessionCantReach": {
+    "message": "Нет связи с $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ не является сервером Casama.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ не может создавать коды для входа. Войдите по коду на почту.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Укажите сервер, для которого предназначен этот код."
+  },
+  "sessionThisSignInIs": {
+    "message": "Этот вход предназначен для $SERVER$, но такой способ входа там недоступен.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Этот код больше недействителен. Покажите новый в приложении."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Введите адрес эл. почты."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Введите код из письма."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Вход не вернулся в расширение. Если окно осталось на другой странице, значит $SERVER$ пока не разрешает вход из этого браузера — используйте код на почту.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Вход не завершился. Попробуйте ещё раз."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "На экране сейчас ничего нет."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "Компьютер не ответил ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Переподключение…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Сначала проверьте это."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Эта карточка открывается в приложении Casama."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Ссылка-приглашение скопирована."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Включена тема: $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "В Casama открыт раздел «Оформление»."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Запуск живого видео…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "На этом компьютере нет рабочего стола"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Живое видео недоступно"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Живое видео отключено"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Не удалось подключить живое видео"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Живое видео завершено"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Время ожидания живого видео истекло"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Группа вкладок (вкладок: $G$)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Используйте Casama на других устройствах"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Ваши чаты, боты, одобрения и Библиотека синхронизируются на всех устройствах."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone и iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Чаты, звонки и одобрения в пути."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Нативное приложение для компьютера с горячими клавишами и виджетами."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Голосовые запросы, одобрения и расширения на циферблате."
+  },
+  "otherDevicesWebApp": {
+    "message": "Веб-приложение"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Откройте рабочее пространство в любом браузере на app.casama.ai."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Ваши чаты, боты, одобрения и Библиотека синхронизируются везде, где вы вошли."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android и Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Телефон, планшет и часы Wear OS в Google Play."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad и Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Приложения для телефона и часов на casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows и Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Нативные приложения для компьютера с поддержкой локального компьютера."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Полноценное рабочее пространство в любом браузере на app.casama.ai."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Все загрузки"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Встроенная модель на этом компьютере недоступна."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Приостановлено на лимите шагов этого запуска"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Достигнут бесплатный лимит на сегодня"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Кредиты пока закончились"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Исчерпаны часы компьютера за этот месяц"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Достигнут лимит вашего тарифа"
+  },
+  "billingResetsAtInYour": {
+    "message": "Сброс в $LOCAL$ по вашему времени. Прогресс сохранён.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Докупите кредиты или смените тариф, чтобы продолжить прямо сейчас."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "Обновляется в полночь по UTC — или улучшите тариф для более высоких дневных лимитов."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "В рабочем пространстве закончились кредиты, поэтому диктовка отключена. Докупите кредиты или смените тариф в разделе «Оплата»."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Код неверный или истёк. Запросите новый."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "На этом сервере нет аккаунта Casama с такой почтой. Сначала создайте его в приложении."
+  },
+  "authTooManyTriesWait": {
+    "message": "Слишком много попыток. Подождите минуту и попробуйте ещё раз."
+  },
+  "authYouWereSignedOut": {
+    "message": "Вы вышли из аккаунта. Войдите снова."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Вход сейчас недоступен. Попробуйте ещё раз через минуту."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Перепиши это короче и понятнее. Сохрани смысл."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Не удалось ответить на запрос одобрения"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Бот ждёт вашего одобрения"
+  },
+  "alertsBotAsksFor": {
+    "message": "Бот запрашивает: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Использовать можно только веб-страницы."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Бот не может работать в Chrome Web Store."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Бот не может работать на собственных страницах Casama."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Этот сайт заблокирован для ботов."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Включите в настройках Casama, чтобы боты могли спрашивать.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Бот хочет работать на этом сайте."
+  },
+  "setHiddenOnceToday": {
+    "message": "Скрыто сегодня 1 раз, потому что сайт изменился."
+  },
+  "setHiddenTimesToday": {
+    "message": "Скрыто сегодня раз: $COUNT$, потому что сайт изменился.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · вход $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "Добавлена 1 закладка."
+  },
+  "setBroughtInBookmarks": {
+    "message": "Добавлено закладок: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Цена: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Цена на странице"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Страница"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Esc — отмена)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Таблица"
+  },
+  "pickerHeading": {
+    "message": "Заголовок"
+  },
+  "pickerButton": {
+    "message": "Кнопка"
+  },
+  "pickerPicture": {
+    "message": "Картинка"
+  },
+  "pickerPart": {
+    "message": "Фрагмент"
+  },
+  "pageDragOverPart": {
+    "message": "Выделите область, о которой хотите спросить. Esc — отмена."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Спросите $NAME$ об этой странице или о чём угодно.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Спросите бота об этой странице или о чём угодно."
+  },
+  "chatPageTitle": {
+    "message": "Страница: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "Экран $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "1 вкладка добавлена к следующему сообщению."
+  },
+  "moreTabsAdded": {
+    "message": "Вкладок добавлено к следующему сообщению: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "следующий: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "включён"
+  },
+  "moreRoutinePaused": {
+    "message": "на паузе"
+  },
+  "moreOneCaptionLine": {
+    "message": "Пока 1 строка субтитров."
+  },
+  "moreCaptionLines": {
+    "message": "Строк субтитров пока: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Субтитры в Meet выключены."
+  },
+  "moreTranscriptOf": {
+    "message": "Расшифровка: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Звонок в Meet"
+  },
+  "moreCreditsLeft": {
+    "message": "Осталось кредитов: $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Дневной лимит"
+  },
+  "moreResets": {
+    "message": "сброс $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "Осталось $LEFT$ ч из $LIMIT$ ч",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 запуск за этот месяц"
+  },
+  "moreRunsThisMonth": {
+    "message": "Запусков за этот месяц: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "Подключён 1 свой ключ провайдера"
+  },
+  "chatCardOnPlace": {
+    "message": " на $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Выполняется: $TOOL$ (1 шаг)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Выполняется: $TOOL$ (шагов: $COUNT$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "Использован 1 шаг (ошибок: $FAILED$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "Использовано шагов: $COUNT$ (ошибок: $FAILED$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "Использован 1 шаг"
+  },
+  "chatCardUsedSteps": {
+    "message": "Использовано шагов: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "срок $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "истекает $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Запись · 1 шаг. Выполните задачу во вкладке — пароли никогда не записываются."
+  },
+  "browserRecordingSteps": {
+    "message": "Запись · шагов: $COUNT$. Выполните задачу во вкладке — пароли никогда не записываются.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Весь день"
+  },
+  "cardAudio": {
+    "message": "Аудио"
+  },
+  "domCharacters": {
+    "message": "Символов: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "Символов: $COUNT$ тыс.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 реакция"
+  },
+  "reactionsMany": {
+    "message": "Реакций: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", включая вашу"
+  },
+  "askWindowTitle": {
+    "message": "Casama ждёт вас"
+  },
+  "liveWindowTitle": {
+    "message": "Живой экран"
+  }
+}

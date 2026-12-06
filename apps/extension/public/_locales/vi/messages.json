@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama: AI Agent & trợ lý trình duyệt"
+  },
+  "extDescription": {
+    "message": "AI agent ngay trong trình duyệt: hỏi về mọi trang, lưu điều quan trọng và trả lời bot mà không rời tab."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Mở Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Hỏi về đoạn đã chọn"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Gửi ảnh chụp màn hình cho bot"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Lưu trang vào Thư viện"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Hỏi Casama về “%s”"
+  },
+  "menuExplain": {
+    "message": "Giải thích"
+  },
+  "menuSummarize": {
+    "message": "Tóm tắt"
+  },
+  "menuTranslate": {
+    "message": "Dịch"
+  },
+  "menuRewrite": {
+    "message": "Viết lại"
+  },
+  "menuRememberThis": {
+    "message": "Ghi nhớ điều này"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Lưu thành ghi chú trong Thư viện"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Hỏi Casama về liên kết này"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Lưu liên kết này vào Thư viện"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Gửi tệp của liên kết này tới máy tính của bot"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Hỏi Casama về hình ảnh này"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Lưu hình ảnh này vào Thư viện"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Hỏi Casama về trang này"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Lưu trang này vào Thư viện"
+  },
+  "menuAddThisPageBots": {
+    "message": "Thêm trang này vào kiến thức của bot"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Tạo công việc từ trang này"
+  },
+  "menuReadItForMe": {
+    "message": "Đọc giúp tôi (trong bản tóm tắt tiếp theo)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Theo dõi thay đổi ở một phần trang này"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Liên kết này có gì?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Hình ảnh này có gì?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Trang này không thể đăng nhập $PRODUCT$.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Trang này không thể đăng nhập vào máy chủ đó."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ hiện đang tắt.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Hãy cập nhật $PRODUCT$ lên $MINVERSION$ hoặc mới hơn trước đã.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Hỏi Casama: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Hãy đăng nhập Casama trước."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Tô sáng đang tắt."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Hãy ghép nối trình duyệt này trước (Cho bot dùng trình duyệt này)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Đăng nhập vào tài khoản đã ghép nối với trình duyệt này."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Đang có một phiên ghi chạy rồi."
+  },
+  "askAllowThisOnce": {
+    "message": "Cho phép lần này"
+  },
+  "askAlwaysAllow": {
+    "message": "Luôn cho phép"
+  },
+  "askAllow": {
+    "message": "Cho phép"
+  },
+  "askDeny": {
+    "message": "Từ chối"
+  },
+  "actYouTookOver": {
+    "message": "Bạn đã tiếp quản"
+  },
+  "actYouHandedBack": {
+    "message": "Bạn đã trả lại"
+  },
+  "actYouStoppedIt": {
+    "message": "Bạn đã dừng bot"
+  },
+  "actStopped": {
+    "message": "Đã dừng ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Đã dừng bằng nút Hủy của Chrome"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Đã dừng: nhóm thẻ đã bị đóng"
+  },
+  "actStoppedUnpaired": {
+    "message": "Đã dừng: trình duyệt này đã bị hủy ghép nối"
+  },
+  "actStoppedSignedOut": {
+    "message": "Đã dừng: đã đăng xuất"
+  },
+  "actYouTookTabBack": {
+    "message": "Bạn đã lấy lại một tab"
+  },
+  "actLetWorkOn": {
+    "message": "Cho $BOTNAME$ làm việc trên $HOST$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Bạn đã bật lại loại này, nên Casama sẽ hỏi mỗi lần.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ muốn mở và dùng $HOST$ trong nhóm tab của bot, bằng tài khoản đăng nhập của bạn.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Đã cho phép trên $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Đã chuyển cho bạn: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ cần bạn",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Hãy tự hoàn tất bước này trong nhóm tab “$BOTNAME$”.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Cho $BOTNAME$ $WHAT$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "Bot sẽ nhập văn bản đọc được trên $FROM$ vào $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Xong"
+  },
+  "actOpenedInNewTab": {
+    "message": "Đã mở $HOST$ trong tab mới",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "Đã mở $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "Đã xem $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "Đã đọc $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Đã sao chép bảng từ trang"
+  },
+  "actClicked": {
+    "message": "Đã nhấp “$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "Đã điền “$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Đã nhập"
+  },
+  "actPressed": {
+    "message": "Đã nhấn $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Đã chụp màn hình"
+  },
+  "actDismissedDialog": {
+    "message": "Đã đóng hộp thoại"
+  },
+  "actAcceptedDialog": {
+    "message": "Đã chấp nhận hộp thoại"
+  },
+  "actPutInUploadField": {
+    "message": "Đã đưa $NAME$ vào ô tải lên",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "Đã tải xuống $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Tiến trình nền của Casama không phản hồi."
+  },
+  "setBankingPayments": {
+    "message": "Ngân hàng và thanh toán"
+  },
+  "setHealthPortals": {
+    "message": "Cổng thông tin y tế"
+  },
+  "setPasswordManagers": {
+    "message": "Trình quản lý mật khẩu"
+  },
+  "setGovernmentIdSites": {
+    "message": "Trang web định danh chính phủ"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Trình duyệt của bạn: nơi bot được làm việc"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Quản trị viên đã tắt bot trong trình duyệt này."
+  },
+  "setBotsCanUseThis": {
+    "message": "Bot có thể dùng trình duyệt này sau khi bạn ghép nối: mở bảng Casama, chọn Khác, rồi “Cho bot dùng trình duyệt này”."
+  },
+  "setSaved": {
+    "message": "Đã lưu."
+  },
+  "setAdd": {
+    "message": "Thêm"
+  },
+  "setRemove": {
+    "message": "Gỡ bỏ"
+  },
+  "setNoneYet": {
+    "message": "Chưa có."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Với trang web khác, Casama sẽ hỏi vào lần đầu bot muốn dùng: chỉ lần này, luôn luôn hoặc không bao giờ. Trang của chính Casama luôn tắt."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Bot được dùng mà không cần hỏi"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Bot không bao giờ được dùng"
+  },
+  "setOffByDefault": {
+    "message": "Tắt theo mặc định"
+  },
+  "setLetBotsAskUse": {
+    "message": "Cho bot xin dùng $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "Trên trang web"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Các công cụ này cần quyền truy cập trang web (trên mọi trang web hoặc trên trang web bạn chọn) ở trên. Với “Khi bạn nhấp”, chúng luôn tắt."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Chỉ trên trang web Casama có quyền truy cập. Chúng không đọc gì cho đến khi bạn chạm vào."
+  },
+  "setBarBesideTextYou": {
+    "message": "Thanh công cụ cạnh văn bản bạn chọn"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Hỏi, giải thích, tóm tắt, dịch, tô sáng và lệnh trang của bạn."
+  },
+  "setWriteButtonInText": {
+    "message": "Nút viết trong ô văn bản"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Soạn nháp, viết lại, rút gọn hoặc trả lời theo giọng văn của bạn; văn bản được điền sẵn để bạn tự gửi."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Hiện lại phần tô sáng của tôi"
+  },
+  "setSiteHelpers": {
+    "message": "Công cụ hỗ trợ trang web"
+  },
+  "setLongPages": {
+    "message": "Trang dài"
+  },
+  "setSendLessLongPages": {
+    "message": "Gửi ít nội dung hơn từ trang dài"
+  },
+  "setCutsLongPageDown": {
+    "message": "Rút gọn trang dài, chỉ giữ phần khớp với câu hỏi, ngay trên máy tính này trước khi gửi. Tiết kiệm tín dụng."
+  },
+  "setNameEGTldr": {
+    "message": "Tên, vd: tldr"
+  },
+  "setCommandName": {
+    "message": "Tên lệnh"
+  },
+  "setWhatAskEG": {
+    "message": "Điều cần hỏi, vd: Tóm tắt trang này cho nhóm tôi bằng ba gạch đầu dòng."
+  },
+  "setCommandPrompt": {
+    "message": "Nội dung lệnh"
+  },
+  "setPageCommands": {
+    "message": "Lệnh trang"
+  },
+  "setTypeInPanelUse": {
+    "message": "Gõ / trong bảng để dùng lệnh. Lệnh được lưu trong tài khoản, nên trình duyệt nào cũng có."
+  },
+  "optVersion": {
+    "message": "Phiên bản $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Quyền riêng tư"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Kiểm tra địa chỉ và kết nối mạng. Nếu đây là máy chủ tự lưu trữ, $BROWSER$ có thể cần bạn cho phép để kết nối tới máy chủ. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Cho phép truy cập"
+  },
+  "optWelcome": {
+    "message": "Chào mừng đến với $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "Tiện ích mở rộng này kết nối trình duyệt với bot Casama của bạn. Trước khi bạn đăng nhập, đây là cách tiện ích xử lý dữ liệu của bạn."
+  },
+  "optItReadsPageOnly": {
+    "message": "Tiện ích chỉ đọc trang khi bạn hỏi bot về trang đó hoặc gửi trang tới Casama, không bao giờ đọc ngầm."
+  },
+  "optWhatYouChooseSend": {
+    "message": "Những gì bạn chọn gửi (tin nhắn, văn bản đã chọn, văn bản trên trang, ảnh chụp màn hình hoặc giọng nói trong cuộc gọi) sẽ đến máy chủ Casama mà bạn đăng nhập. Trên Casama Cloud, để viết câu trả lời và thực hiện tác vụ, Casama gửi dữ liệu đó đến các nhà cung cấp AI và tìm kiếm bên thứ ba: OpenRouter (định tuyến đến DeepSeek, Google, OpenAI, TypeSafe và Perplexity), Google Gemini Live (cuộc gọi thoại) và Parallel, Serper hoặc DeepSeek (tìm kiếm web). Mỗi nhà cung cấp đều có nghĩa vụ bảo vệ dữ liệu giống hoặc tương đương với mức được mô tả trong Chính sách quyền riêng tư của chúng tôi, và không bao giờ huấn luyện mô hình AI bằng nội dung của bạn. Khi dùng khóa API của riêng bạn, dữ liệu sẽ đi thẳng đến nhà cung cấp đó."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Mỗi tin nhắn đều hiển thị ngữ cảnh đi kèm, và bạn có thể bỏ bớt bất kỳ phần nào trước khi gửi."
+  },
+  "optYourSignInStays": {
+    "message": "Phiên đăng nhập chỉ nằm trong trình duyệt này. Phiên này không bao giờ được đồng bộ sang máy tính khác của bạn và các trang web không thể đọc phiên này."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Số liệu sử dụng chỉ gồm những tính năng bạn dùng, không bao giờ có địa chỉ hay nội dung trang, và bạn có thể tắt trong tài khoản."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Việc Casama sử dụng thông tin tuân theo Chính sách dữ liệu người dùng của Chrome Web Store, bao gồm các yêu cầu về Sử dụng giới hạn. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Đọc chính sách quyền riêng tư"
+  },
+  "optAgreeContinue": {
+    "message": "Đồng ý và tiếp tục"
+  },
+  "optNewCasama": {
+    "message": "Mới dùng Casama? "
+  },
+  "optCreateAccount": {
+    "message": "Tạo tài khoản"
+  },
+  "optThenComeBackThrough": {
+    "message": ", rồi quay lại qua Kết nối Chrome trong ứng dụng web."
+  },
+  "optThenSignInHere": {
+    "message": ", rồi đăng nhập tại đây bằng liên kết từ Đăng nhập trên thiết bị khác."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ hiện đang tắt. Ứng dụng Casama vẫn hoạt động bình thường.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Phiên bản này ($VERSION$) quá cũ so với $SERVER$. Hãy cập nhật lên $MINVERSION$ hoặc mới hơn. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Cập nhật"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ sẽ tự cập nhật tiện ích mở rộng trong vài giờ.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama đang bảo trì"
+  },
+  "optNotAvailable": {
+    "message": "Không khả dụng"
+  },
+  "optSignOut": {
+    "message": "Đăng xuất"
+  },
+  "optServer": {
+    "message": "Máy chủ: "
+  },
+  "optChange": {
+    "message": "Thay đổi"
+  },
+  "optServerAddress": {
+    "message": "Địa chỉ máy chủ"
+  },
+  "optForSelfHostedServer": {
+    "message": "Dành cho máy chủ tự lưu trữ hoặc địa chỉ Casama Link. Để trống nếu dùng Casama Cloud."
+  },
+  "optUseThisServer": {
+    "message": "Dùng máy chủ này"
+  },
+  "optCancel": {
+    "message": "Hủy"
+  },
+  "optContinueWith": {
+    "message": "Tiếp tục với $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Dùng ứng dụng web"
+  },
+  "optInCasamaWebApp": {
+    "message": "Trong ứng dụng web Casama, mở Cài đặt, chọn Đăng nhập trên thiết bị khác, rồi nhấn Kết nối Chrome. Trang này sẽ tự đăng nhập."
+  },
+  "optOpenWebApp": {
+    "message": "Mở ứng dụng web"
+  },
+  "optPasteSignInLink": {
+    "message": "Dán liên kết đăng nhập"
+  },
+  "optInAnyCasamaApp": {
+    "message": "Trong bất kỳ ứng dụng Casama nào bạn đã đăng nhập, mở Cài đặt, chọn Đăng nhập trên thiết bị khác, rồi sao chép liên kết. Mỗi liên kết chỉ dùng được một lần, trong vài phút."
+  },
+  "optSignInLinkOr": {
+    "message": "Liên kết hoặc mã đăng nhập"
+  },
+  "optSignIn": {
+    "message": "Đăng nhập"
+  },
+  "optEmailMeCode": {
+    "message": "Gửi mã qua email cho tôi"
+  },
+  "optWellEmailOneTime": {
+    "message": "Chúng tôi sẽ gửi mã dùng một lần tới email tài khoản của bạn trên $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "Email"
+  },
+  "optSendCode": {
+    "message": "Gửi mã"
+  },
+  "optEnterCode": {
+    "message": "Nhập mã"
+  },
+  "optWeSentCode": {
+    "message": "Chúng tôi đã gửi mã tới $EMAIL$.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Mã"
+  },
+  "optUseAnotherEmail": {
+    "message": "Dùng email khác"
+  },
+  "optUseCasamaApp": {
+    "message": "Dùng ứng dụng Casama"
+  },
+  "optSignInFromCasama": {
+    "message": "Đăng nhập từ ứng dụng Casama"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Đã đăng nhập Casama trên thiết bị này? Lấy liên kết đăng nhập dùng một lần thẳng từ ứng dụng."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Cách đăng nhập khác"
+  },
+  "optAddAccount": {
+    "message": "Thêm tài khoản"
+  },
+  "optSignInCasama": {
+    "message": "Đăng nhập Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Bạn không bao giờ phải nhập mật khẩu vào tiện ích mở rộng."
+  },
+  "optBack": {
+    "message": "Quay lại"
+  },
+  "optAddAccountOrServer": {
+    "message": "Thêm tài khoản hoặc máy chủ…"
+  },
+  "optLoadingBots": {
+    "message": "Đang tải bot…"
+  },
+  "optYoureSignedIn": {
+    "message": "Bạn đã đăng nhập"
+  },
+  "optAccount": {
+    "message": "Tài khoản"
+  },
+  "optWorkspace": {
+    "message": "Không gian làm việc"
+  },
+  "optWorkspace2": {
+    "message": "Không gian làm việc: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Bạn chưa ở trong không gian làm việc nào. Hãy tạo một không gian trong ứng dụng Casama."
+  },
+  "optBots": {
+    "message": "Bot"
+  },
+  "optNoBotsInThis": {
+    "message": "Chưa có bot nào trong không gian làm việc này. Hãy tạo bot trong ứng dụng Casama."
+  },
+  "optOneMoreThing": {
+    "message": "Còn một việc nữa"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "Trên mọi trang web (khuyên dùng)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama có thể đọc tab bạn đang mở khi bạn hỏi, và bảng sẽ đi theo bạn từ tab này sang tab khác. Casama vẫn không đọc gì cho đến khi bạn hỏi."
+  },
+  "setOnSitesYouPick": {
+    "message": "Trên trang web bạn chọn"
+  },
+  "setLikeAboveButOnly": {
+    "message": "Như trên, nhưng chỉ trên trang web bạn liệt kê. Ở nơi khác, hãy nhấp nút Casama trước."
+  },
+  "setWhenYouClick": {
+    "message": "Khi bạn nhấp"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama chỉ đọc được một tab sau khi bạn nhấp nút Casama, hoặc dùng menu hay phím tắt của Casama ở tab đó."
+  },
+  "setSites": {
+    "message": "Trang web"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casama được đọc trang ở đâu?"
+  },
+  "setSiteAccess": {
+    "message": "Quyền truy cập trang web"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Trang chỉ được đọc khi bạn hỏi bot về trang đó hoặc lưu trang. Bạn có thể đổi lựa chọn này bất cứ lúc nào."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ hiện đang giới hạn quyền truy cập trang web của Casama nhiều hơn lựa chọn bạn đã lưu. Chọn một tùy chọn bên dưới và nhấp Lưu để thay đổi.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Trang web, mỗi dòng một trang (cho “Trên trang web bạn chọn”)"
+  },
+  "setContinue": {
+    "message": "Tiếp tục"
+  },
+  "setSave": {
+    "message": "Lưu"
+  },
+  "setListAtLeastOne": {
+    "message": "Hãy liệt kê ít nhất một trang web."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ không cấp quyền. Hãy chọn tùy chọn khác hoặc thử lại.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "Địa chỉ và tiêu đề trang"
+  },
+  "setTextYouveSelected": {
+    "message": "Văn bản bạn đã chọn"
+  },
+  "setPagesText": {
+    "message": "Văn bản trên trang"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Gửi kèm tin nhắn, trừ khi bạn tắt"
+  },
+  "setSystem": {
+    "message": "Hệ thống"
+  },
+  "setLight": {
+    "message": "Sáng"
+  },
+  "setDark": {
+    "message": "Tối"
+  },
+  "setTheme": {
+    "message": "Diện mạo"
+  },
+  "setAppearance": {
+    "message": "Giao diện"
+  },
+  "setNeverList": {
+    "message": "Danh sách chặn"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Không bao giờ đọc các trang web này"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Luôn tắt: trang của chính Casama, và trang có ô nhập mật khẩu hoặc thẻ. Tắt theo mặc định: ngân hàng và thanh toán, trang y tế, trình quản lý mật khẩu và trang web định danh chính phủ. Thêm trang của bạn bên dưới, mỗi dòng một trang."
+  },
+  "setYoureSignedOut": {
+    "message": "Bạn đã đăng xuất."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Không lưu được tùy chọn đó ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Chưa có thiết bị nào nhận thông báo."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Không tải được danh sách thiết bị."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Thông báo và quyền riêng tư"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Hiện thông báo khi bot cần bạn hoặc làm xong"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Chia sẻ tính năng tôi dùng (không bao giờ có nội dung hay địa chỉ trang)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Chia sẻ báo cáo sự cố (không bao giờ có nội dung hay địa chỉ trang)"
+  },
+  "setSignedInDevices": {
+    "message": "Thiết bị đã đăng nhập"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Đăng xuất Casama trên mọi thiết bị, kể cả trình duyệt này?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Đã đăng xuất ở mọi nơi."
+  },
+  "setSignOutEverywhere": {
+    "message": "Đăng xuất ở mọi nơi"
+  },
+  "setSettings": {
+    "message": "Cài đặt"
+  },
+  "setMore": {
+    "message": "Khác"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Phím tắt"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Cài Casama trên thiết bị khác"
+  },
+  "setWhatsNew": {
+    "message": "Có gì mới"
+  },
+  "setHelp": {
+    "message": "Trợ giúp"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ sẽ hỏi quyền dùng micrô của bạn.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ chưa cho phép. Hãy kiểm tra cài đặt micrô cho Casama trong phần cài đặt trang web của $BROWSER2$.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Cho phép dùng micrô"
+  },
+  "setDoneCloseThisTab": {
+    "message": "Xong. Đóng tab này và dùng nút Micrô trong bảng."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Đã cho phép micrô"
+  },
+  "setDictation": {
+    "message": "Đọc chính tả"
+  },
+  "setShareTabInFront": {
+    "message": "Chia sẻ tab đang xem khi một bot bạn đã cho phép yêu cầu"
+  },
+  "setForWhatAmI": {
+    "message": "Dành cho câu hỏi “tôi đang xem gì?” từ điện thoại hoặc ứng dụng chat: địa chỉ, tiêu đề, phần bạn chọn và văn bản trên trang (khi có quyền truy cập trang web). Chỉ đọc khi được hỏi; không bao giờ lưu lại."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Cho bot bạn đã cho phép tìm trong lịch sử và dấu trang"
+  },
+  "setForArticleIRead": {
+    "message": "Dành cho câu hỏi “bài báo tôi đọc tuần trước”. Chỉ gửi những trang khớp với tìm kiếm; không bao giờ lưu lại."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Bắt đầu quy trình từ trình duyệt này"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Khi bạn mở một trang web mà quy trình chỉ định, khi một lượt tải xuống hoàn tất, hoặc khi bạn thêm dấu trang. Chỉ những sự kiện đó được gửi, và chỉ khi có quy trình của bạn bắt đầu từ chúng. Trang ngân hàng, y tế, trình quản lý mật khẩu và định danh chính phủ không bao giờ khởi động quy trình."
+  },
+  "setActivityRecap": {
+    "message": "Tóm tắt hoạt động"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Số phút trên mỗi trang web, theo từng giờ (chỉ tên trang web, không bao giờ có trang hay tiêu đề), dùng cho bản tóm tắt cuối ngày. Lưu trong 30 ngày."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Dùng trình duyệt này làm thiết bị"
+  },
+  "setSaving": {
+    "message": "Đang lưu…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ không cấp quyền, nên tính năng này vẫn tắt.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Chỉ mô hình riêng tư"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Những gì trình duyệt này chia sẻ, cùng nội dung trang bạn gửi từ bảng, chỉ đến những bot có mọi mô hình đều chạy riêng tư. Nếu không, mô hình tích hợp sẵn của trình duyệt sẽ trả lời ngay trên máy tính này khi có thể, hoặc không gửi gì cả."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Chọn bot nào được phép hỏi trong Casama, ở Cài đặt, Kết nối thiết bị. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Mở Kết nối thiết bị"
+  },
+  "setListeningForBotsRequests": {
+    "message": "Đang lắng nghe yêu cầu từ bot."
+  },
+  "setConnecting": {
+    "message": "Đang kết nối…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Nhập dấu trang"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Dấu trang và danh sách đọc của bạn được đưa vào kiến thức của bot một lần, dưới dạng một danh sách tiêu đề và địa chỉ. Sau đó không có gì được đồng bộ. Những trang bị bộ lọc chặn sẽ được bỏ qua."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Không tải được bot của bạn. Mở lại Cài đặt để thử lại."
+  },
+  "setBot": {
+    "message": "Bot"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ không cấp quyền.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Đang nhập…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Bạn chỉ gửi nội dung của trình duyệt này cho mô hình riêng tư, nhưng bot này dùng mô hình được lưu trữ bên ngoài."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "Không có dấu trang nào để nhập."
+  },
+  "setBookmarksFrom": {
+    "message": "Dấu trang từ $BROWSER$",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Nhập dấu trang"
+  },
+  "setIncludeReadingList": {
+    "message": "Bao gồm danh sách đọc"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ không cấp quyền truy cập Google Meet, nên tính năng này vẫn tắt.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Ghi chú cuộc họp từ phụ đề"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Trong cuộc gọi Google Meet, hãy bắt đầu từ bảng Casama: một biểu ngữ báo cho mọi người trong khung nhìn của bạn rằng đang có người ghi chú, và phụ đề sẽ được gửi tới bot dưới dạng bản ghi khi bạn dừng. Hãy bật phụ đề trong Meet trước."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Chỉ có thể theo dõi trang web."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Nhấp vào giá cần theo dõi"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Nhấp vào phần trang cần theo dõi"
+  },
+  "toolsThatPartHasNo": {
+    "message": "Phần này không có văn bản để theo dõi. Hãy thử chọn phần lớn hơn."
+  },
+  "toolsPriceGoesDown": {
+    "message": "giá giảm"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Chỉ có thể để dành đọc sau cho trang web."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Chỉ có thể gửi theo cách này các tệp trên web công khai."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ chưa có máy tính riêng.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "Không tải xuống được tệp ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Liên kết đó dẫn tới nơi mà Casama không gửi tệp từ đó."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Liên kết đó mở ra một trang web, không phải tệp (có thể cần bạn đăng nhập)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "Tệp gửi tới máy tính có dung lượng tối đa 100 MB."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "Máy tính không nhận tệp ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "Trang này không có văn bản để đọc."
+  },
+  "panelWelcomeCasama": {
+    "message": "Chào mừng đến với Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Hãy hoàn tất thiết lập trong Cài đặt trước: phần này giải thích những gì được gửi và cho phép bạn đăng nhập."
+  },
+  "panelOpenSettings": {
+    "message": "Mở Cài đặt"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ đang tắt",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "Tính năng này hiện đang tắt. Casama sẽ báo khi bật lại."
+  },
+  "panelUpdateNeeded": {
+    "message": "Cần cập nhật"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Hãy cập nhật lên $MINVERSION$ hoặc mới hơn để tiếp tục dùng $PRODUCT$.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Đang bảo trì"
+  },
+  "panelSignInOnceIn": {
+    "message": "Đăng nhập một lần trong Cài đặt, bằng ứng dụng web, liên kết đăng nhập hoặc mã gửi qua email."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Chưa có không gian làm việc"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Hãy tạo không gian làm việc trong ứng dụng Casama, rồi quay lại."
+  },
+  "panelSwitchAccount": {
+    "message": "Đổi tài khoản"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Mở trong cửa sổ riêng"
+  },
+  "panelChat": {
+    "message": "Trò chuyện"
+  },
+  "panelInbox": {
+    "message": "Hộp thư đến"
+  },
+  "panelLibrary": {
+    "message": "Thư viện"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Tiếp tục trên điện thoại"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Phê duyệt bước của bot, trò chuyện và nhận cuộc gọi thoại ở bất cứ đâu."
+  },
+  "panelGetApp": {
+    "message": "Tải ứng dụng"
+  },
+  "panelNotNow": {
+    "message": "Để sau"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Tiến trình nền của Casama không phản hồi. Hãy thử lại."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Trình duyệt này đã được ghép nối."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Không gian làm việc của bạn không cho phép bot dùng trình duyệt của thành viên."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Cho bot dùng trình duyệt này"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Sau đó, bot của bạn có thể mở trang trong trình duyệt này khi bạn yêu cầu. Bước rủi ro sẽ hỏi bạn trước."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Đã thêm. Bot sẽ tóm tắt nội dung này trong bản tóm tắt tiếp theo."
+  },
+  "panelPickBotFirst": {
+    "message": "Hãy chọn bot trước."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Đang theo dõi. $NAME$ sẽ báo cho bạn khi có thay đổi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Đang gửi tệp…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ đã nằm trong máy tính của $NAME2$, ở mục Downloads.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Đang tải…"
+  },
+  "inboxAll": {
+    "message": "Tất cả"
+  },
+  "inboxNeedsYou": {
+    "message": "Cần bạn"
+  },
+  "inboxBriefs": {
+    "message": "Tóm tắt"
+  },
+  "inboxUpdates": {
+    "message": "Cập nhật"
+  },
+  "inboxApprovals": {
+    "message": "Phê duyệt"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Cần bạn trên màn hình"
+  },
+  "inboxAskedFor": {
+    "message": "Đã yêu cầu"
+  },
+  "inboxSkillProposals": {
+    "message": "Đề xuất kỹ năng"
+  },
+  "inboxSuggestions": {
+    "message": "Gợi ý"
+  },
+  "inboxWorkingNow": {
+    "message": "Đang làm việc"
+  },
+  "inboxMarkAllRead": {
+    "message": "Đánh dấu tất cả đã đọc"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Hiện không có gì cần bạn."
+  },
+  "inboxTodaysBrief": {
+    "message": "Tóm tắt hôm nay"
+  },
+  "inboxReadItAllIn": {
+    "message": "Đọc đầy đủ trong Casama"
+  },
+  "inboxOpenInCasama": {
+    "message": "Mở trong Casama"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Đã phê duyệt"
+  },
+  "inboxDenied": {
+    "message": "Đã từ chối"
+  },
+  "inboxApprove": {
+    "message": "Phê duyệt"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Xem trước hướng dẫn"
+  },
+  "inboxSavedSkill": {
+    "message": "Đã lưu kỹ năng “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Đã bỏ qua."
+  },
+  "inboxDismiss": {
+    "message": "Bỏ qua"
+  },
+  "inboxSetupKey": {
+    "message": "Khóa thiết lập"
+  },
+  "inboxValue": {
+    "message": "Giá trị"
+  },
+  "inboxSendServer": {
+    "message": "Gửi tới máy chủ"
+  },
+  "inboxDecline": {
+    "message": "Từ chối"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ yêu cầu $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Đã từ chối"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Đã gửi. Bot có thể dùng ngay."
+  },
+  "inboxOnIt": {
+    "message": "Làm ngay"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Sẽ không gợi ý lại"
+  },
+  "inboxDismissed2": {
+    "message": "Đã bỏ qua"
+  },
+  "inboxDoIt": {
+    "message": "Làm đi"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Không gợi ý lại"
+  },
+  "inboxOpen": {
+    "message": "Mở"
+  },
+  "inboxMarkRead": {
+    "message": "Đánh dấu đã đọc"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ đang làm việc",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Đã dừng"
+  },
+  "inboxStop": {
+    "message": "Dừng"
+  },
+  "inboxWatch": {
+    "message": "Xem"
+  },
+  "chatComputerPlace": {
+    "message": "Chọn máy tính"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Ghi lại tab này, kèm âm thanh, tối đa hai phút"
+  },
+  "chatRecordThisTab": {
+    "message": "Ghi lại tab này"
+  },
+  "chatRecord": {
+    "message": "Ghi"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Hỏi về trang này…"
+  },
+  "chatMessage": {
+    "message": "Tin nhắn"
+  },
+  "chatSend": {
+    "message": "Gửi"
+  },
+  "chatConversation": {
+    "message": "Cuộc trò chuyện"
+  },
+  "chatAttachFile": {
+    "message": "Đính kèm tệp"
+  },
+  "chatAttach": {
+    "message": "Đính kèm"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Kéo một khung trên trang"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Chụp một phần trang"
+  },
+  "chatRegion": {
+    "message": "Vùng"
+  },
+  "chatPointAtPartPage": {
+    "message": "Chỉ vào một phần trang"
+  },
+  "chatPoint": {
+    "message": "Chỉ"
+  },
+  "chatNewConversation": {
+    "message": "Cuộc trò chuyện mới"
+  },
+  "chatNew": {
+    "message": "Mới"
+  },
+  "chatTalkWithBot": {
+    "message": "Nói chuyện với bot"
+  },
+  "chatStartLiveCall": {
+    "message": "Bắt đầu cuộc gọi trực tiếp"
+  },
+  "chatCall": {
+    "message": "Gọi"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Đã áp dụng lượt đặt lại giới hạn ngày."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "Không gian làm việc của bạn đã hết tín dụng."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "Giới hạn Casama Cloud hôm nay đã hết."
+  },
+  "chatGroupChats": {
+    "message": "Chat nhóm"
+  },
+  "chatGeneral": {
+    "message": "Chung"
+  },
+  "chatLoadEarlier": {
+    "message": "Tải tin cũ hơn"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Đang theo dõi giảm giá."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Đã dừng theo dõi giá."
+  },
+  "chatPreviousVersion": {
+    "message": "Phiên bản trước"
+  },
+  "chatNextVersion": {
+    "message": "Phiên bản sau"
+  },
+  "chatSaveResend": {
+    "message": "Lưu và gửi lại"
+  },
+  "chatEdit": {
+    "message": "Sửa"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Báo cáo câu trả lời này? Lý do ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Đã báo cáo. Cảm ơn bạn."
+  },
+  "chatReactions": {
+    "message": "Cảm xúc"
+  },
+  "chatReactWith": {
+    "message": "Bày tỏ cảm xúc bằng $E$",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Thả cảm xúc"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Không tải xuống được tệp đó."
+  },
+  "chatReadAloud": {
+    "message": "Đọc to"
+  },
+  "chatRegenerate": {
+    "message": "Tạo lại"
+  },
+  "chatCopied": {
+    "message": "Đã sao chép"
+  },
+  "chatCopy": {
+    "message": "Sao chép"
+  },
+  "chatReport": {
+    "message": "Báo cáo"
+  },
+  "chatWhatWasSent": {
+    "message": "Những gì đã gửi"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Chỉ tin nhắn của bạn"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Mở dòng thời gian lượt chạy"
+  },
+  "chatPage": {
+    "message": "Trang: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Địa chỉ trang"
+  },
+  "chatSelection": {
+    "message": "Phần đã chọn · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Bản ghi lời thoại"
+  },
+  "chatPageText": {
+    "message": "Văn bản trên trang"
+  },
+  "chatScreenshot": {
+    "message": "Ảnh chụp màn hình"
+  },
+  "chatRemoveAppMention": {
+    "message": "Xóa ứng dụng được nhắc đến"
+  },
+  "chatTenFilesAtMost": {
+    "message": "Tối đa mười tệp."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Tệp có dung lượng tối đa 50 MB."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "Không tải được hình ảnh ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Không có tab nào đang mở."
+  },
+  "chatStop": {
+    "message": "Dừng $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Không ghi được gì."
+  },
+  "chatPartPagePng": {
+    "message": "Một phần trang.png"
+  },
+  "chatDictate": {
+    "message": "Đọc chính tả"
+  },
+  "chatDictateMessage": {
+    "message": "Đọc chính tả tin nhắn"
+  },
+  "chatMic": {
+    "message": "Micrô"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Cho phép micrô trong tab vừa mở, rồi thử lại."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Đang ghi lại lời bạn nói…"
+  },
+  "chatScreenshotPng": {
+    "message": "Ảnh chụp màn hình.png"
+  },
+  "chatSending": {
+    "message": "Đang gửi $LABEL$…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Tab: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Một phần trang: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Văn bản trên trang, rút gọn từ $SIZE$ trên máy tính này",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Đã kết nối $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Đang kiểm tra lại…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Đọc kỹ trước: nội dung này sẽ được đưa vào ô văn bản của trang, và trang có thể thấy nó."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Trang đó đã thay đổi; hãy sao chép câu trả lời."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Đã đưa vào ô văn bản. Hãy kiểm tra, rồi tự gửi."
+  },
+  "chatTextBoxIsGone": {
+    "message": "Ô văn bản không còn nữa; hãy sao chép câu trả lời."
+  },
+  "chatPutItInText": {
+    "message": "Đưa vào ô văn bản"
+  },
+  "chatWorking": {
+    "message": "Đang làm: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Đang làm: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Công cụ bị lỗi"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "Bot cần bạn giúp trên màn hình."
+  },
+  "chatServer": {
+    "message": "Máy chủ"
+  },
+  "chatLocalServer": {
+    "message": "Máy chủ cục bộ"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ cần bạn đăng nhập lại trong ứng dụng Casama trên máy tính.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Đã lưu vào Giới thiệu về bạn."
+  },
+  "chatSavedMemory": {
+    "message": "Đã lưu vào trí nhớ."
+  },
+  "chatUndo": {
+    "message": "Hoàn tác"
+  },
+  "chatUndone": {
+    "message": "Đã hoàn tác"
+  },
+  "chatUsingSkill": {
+    "message": "Đang dùng kỹ năng: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Đã chuyển sang mô hình dự phòng."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Đã lưu điểm khôi phục: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Đang khởi động máy tính của bot…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Đã cập nhật tiện ích"
+  },
+  "chatWidget": {
+    "message": "Tiện ích: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "Lượt chạy đã thất bại."
+  },
+  "chatStopped": {
+    "message": "Đã dừng."
+  },
+  "chatClickPartPageYou": {
+    "message": "Nhấp vào phần trang bạn muốn nói"
+  },
+  "chatSkill": {
+    "message": "Kỹ năng · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Dùng kỹ năng $NAME$ của bạn: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Chưa có lệnh trang"
+  },
+  "chatAddThemInSettings": {
+    "message": "Thêm lệnh trong Cài đặt"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Hỏi tất cả bot trong nhóm này"
+  },
+  "chatBotInThisGroup": {
+    "message": "Bot trong nhóm này"
+  },
+  "chatApps": {
+    "message": "Ứng dụng"
+  },
+  "chatTabs": {
+    "message": "Tab"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Cho phép Casama liệt kê tab đang mở"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Cần thiết để chọn tab khác bằng @"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama cần thấy tiêu đề các tab để thêm một tab."
+  },
+  "chatThisPageBefore": {
+    "message": "Trang này trước đây: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Hiện"
+  },
+  "chatNothingOnServerFor": {
+    "message": "Máy chủ không có gì về trang này."
+  },
+  "chatOnThisComputer": {
+    "message": "Trên máy tính này:"
+  },
+  "chatThisComputer": {
+    "message": "Máy tính này"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Đã trả lời trên máy tính này. Không có gì được gửi đi."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Đang trả lời trên máy tính này…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Đã trả lời trên máy tính này: bạn chỉ cho phép nội dung trang đến mô hình riêng tư. Không có gì được gửi đi."
+  },
+  "chatOnCall": {
+    "message": "Đang trong cuộc gọi"
+  },
+  "chatCallEnded": {
+    "message": "Cuộc gọi đã kết thúc"
+  },
+  "chatCallCouldntStart": {
+    "message": "Không thể bắt đầu cuộc gọi"
+  },
+  "chatUnmute": {
+    "message": "Bật tiếng"
+  },
+  "chatMute": {
+    "message": "Tắt tiếng"
+  },
+  "chatHangUp": {
+    "message": "Cúp máy"
+  },
+  "chatClose": {
+    "message": "Đóng"
+  },
+  "chatApproveThisStep": {
+    "message": "Phê duyệt bước này?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Rủi ro thấp"
+  },
+  "riskMedium": {
+    "message": "Rủi ro vừa"
+  },
+  "riskHigh": {
+    "message": "Rủi ro cao"
+  },
+  "riskOnPlace": {
+    "message": " · trên $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "Bot sẽ đưa $FILE$ vào một trang trên $HOST$",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Dịch trang"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "Trang này đã ở ngôn ngữ của bạn."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Đã dịch trên máy tính này."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Dịch trang này sang ngôn ngữ của tôi."
+  },
+  "moreReadPageAloud": {
+    "message": "Đọc to trang"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Đang đọc to. Chạm lần nữa để dừng."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Theo dõi một phần trang này"
+  },
+  "moreReadItForMe": {
+    "message": "Đọc giúp tôi sau"
+  },
+  "moreSendTheseTabs": {
+    "message": "Gửi các tab này"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama cần thấy các tab của bạn để gửi."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Không tab nào trong số này gửi được."
+  },
+  "moreSearchCasama": {
+    "message": "Tìm trong Casama"
+  },
+  "moreThisPage": {
+    "message": "Trang này"
+  },
+  "moreRoutines": {
+    "message": "Quy trình"
+  },
+  "moreLiveView": {
+    "message": "Xem trực tiếp"
+  },
+  "moreUsageThisMonth": {
+    "message": "Mức sử dụng tháng này"
+  },
+  "moreYourBrowser": {
+    "message": "Trình duyệt của bạn"
+  },
+  "moreThisBrowser": {
+    "message": "Trình duyệt này"
+  },
+  "moreSearching": {
+    "message": "Đang tìm…"
+  },
+  "moreNothingFound": {
+    "message": "Không tìm thấy gì."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ đang chạy.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Chạy ngay"
+  },
+  "morePause": {
+    "message": "Tạm dừng"
+  },
+  "moreResume": {
+    "message": "Tiếp tục"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Chưa có quy trình."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama không kết nối được với Google Meet. Hãy bật lại ghi chú cuộc họp trong Cài đặt."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama đang ghi chú từ phụ đề"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Hãy bật phụ đề trong Meet (nút CC): ghi chú được lấy từ phụ đề."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Ghi chú từ phụ đề"
+  },
+  "moreMeetingNotes": {
+    "message": "Ghi chú cuộc họp"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Tính năng này thu thập những gì phụ đề của Meet hiển thị, tức lời của mọi người, cho đến khi bạn dừng. Một biểu ngữ hiện trên màn hình của bạn trong lúc chạy. Ở nơi bạn sống, việc ghi lại lời người khác có thể cần họ đồng ý: hãy báo cho họ trước."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Đã sao chép. Hãy dán vào khung chat của Meet."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Sao chép thông báo cho khung chat"
+  },
+  "moreIveToldOthersOn": {
+    "message": "Tôi đã báo cho những người khác trong cuộc gọi"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Đang ghi chú từ phụ đề"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Không thu được phụ đề nào."
+  },
+  "moreStopWriteNotes": {
+    "message": "Dừng và viết ghi chú"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Đã dừng. Không có gì được gửi đi."
+  },
+  "moreStopWithoutSending": {
+    "message": "Dừng mà không gửi"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Hiện không có máy tính nào đang bật."
+  },
+  "morePopOut": {
+    "message": "Mở cửa sổ riêng"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Tiếp quản trong Casama"
+  },
+  "moreStopWatching": {
+    "message": "Dừng theo dõi"
+  },
+  "moreUnlimited": {
+    "message": "Không giới hạn"
+  },
+  "moreUseResetSaved": {
+    "message": "Dùng lượt đặt lại (đã lưu $AVAILRESETS$)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Xem các gói"
+  },
+  "moreOwnKeys": {
+    "message": "Khóa API riêng"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Dùng lượt đặt lại ngày (còn $AVAILABLERESETS$)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Hãy kiểm tra kết nối mạng.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama vẫn chưa đọc được trang web này."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Đã cho phép. Hãy thử lại."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Cho phép trên trang web này"
+  },
+  "commonTryAgain": {
+    "message": "Thử lại"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ phút trước",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ giờ trước",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Đang làm việc…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Bot cần bạn tiếp quản"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Yêu cầu đăng nhập cho $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Máy tính"
+  },
+  "chatCardTakeControl": {
+    "message": "Tiếp quản"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Tên đăng nhập hoặc email"
+  },
+  "chatCardPassword": {
+    "message": "Mật khẩu"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Gửi vào két và đăng nhập"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Đã gửi thẳng vào két bảo mật của bạn cho $HOST$. Không bao giờ lưu trong trình duyệt này.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Ghi nhớ cho lần sau"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Đã chia sẻ thông tin đăng nhập cho $HOST$. Bot đang đăng nhập.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Chia sẻ đăng nhập"
+  },
+  "chatCardExpired": {
+    "message": "Đã hết hạn."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Bot yêu cầu $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Gửi vào két"
+  },
+  "chatCardDeclined": {
+    "message": "Đã từ chối."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Đã gửi vào két bảo mật. Bot có thể dùng ngay."
+  },
+  "chatCardSentVault": {
+    "message": "Đã gửi vào két bảo mật."
+  },
+  "chatCardSubmit": {
+    "message": "Gửi"
+  },
+  "chatCardAnswered": {
+    "message": "Đã trả lời."
+  },
+  "chatCardCancelled": {
+    "message": "Đã hủy."
+  },
+  "chatCardMcpServer": {
+    "message": "Máy chủ MCP"
+  },
+  "chatCardCheckingServer": {
+    "message": "Đang kiểm tra máy chủ…"
+  },
+  "chatCardConnect": {
+    "message": "Kết nối $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ chạy trên máy tính của bạn. Hãy thêm trong ứng dụng Casama trên máy tính, ở mục Máy chủ MCP cục bộ.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Mở Tích hợp trong Casama"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Hoàn tất đăng nhập trong tab vừa mở…"
+  },
+  "chatCardConnected": {
+    "message": "Đã kết nối $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Hết thời gian chờ đăng nhập."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "Khóa API hoặc token"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Hãy nhập khóa API trước."
+  },
+  "chatCardSignIn": {
+    "message": "Đăng nhập $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ đã kết thúc cuộc gọi",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Mất kết nối"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Đã kết thúc do im lặng"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Đã đạt giới hạn cuộc gọi"
+  },
+  "chatCardNoAnswer": {
+    "message": "Không có câu trả lời"
+  },
+  "chatCardVoiceCall": {
+    "message": "Cuộc gọi thoại"
+  },
+  "chatCardPhoneCall": {
+    "message": "Cuộc gọi điện thoại"
+  },
+  "chatCardCallBack": {
+    "message": "Gọi lại"
+  },
+  "chatCardWritingSummary": {
+    "message": "Đang viết tóm tắt…"
+  },
+  "chatCardTranscript": {
+    "message": "Bản ghi lời thoại ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Bạn: "
+  },
+  "chatCardGalleryItem": {
+    "message": "Mục trên Kho mẫu"
+  },
+  "chatCardViewInGallery": {
+    "message": "Xem trong Kho mẫu"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ token",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Tự động"
+  },
+  "screenBotsScreen": {
+    "message": "Màn hình của bot"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Xem trước màn hình của bot"
+  },
+  "screenLive": {
+    "message": "Trực tiếp"
+  },
+  "screenHideScreenPreview": {
+    "message": "Ẩn xem trước màn hình"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Bạn đang ngoại tuyến. Mục này được giữ ở đây và sẽ gửi khi bạn có mạng lại."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Đã lưu ảnh chụp màn hình vào Thư viện."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Đã lưu vào Thư viện dưới dạng PDF."
+  },
+  "librarySavedLibrary": {
+    "message": "Đã lưu vào Thư viện."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Đã lưu ghi chú vào Thư viện."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Đã lưu hình ảnh vào Thư viện."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "Đang thêm trang web vào kiến thức."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "Đang thêm trang vào kiến thức."
+  },
+  "libraryTaskMade": {
+    "message": "Đã tạo công việc."
+  },
+  "libraryProject": {
+    "message": "Dự án"
+  },
+  "libraryNoProject": {
+    "message": "Không thuộc dự án nào"
+  },
+  "libraryWholeWorkspace": {
+    "message": "Toàn không gian làm việc"
+  },
+  "libraryFilterLibrary": {
+    "message": "Lọc Thư viện…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Lọc Thư viện"
+  },
+  "libraryImages": {
+    "message": "Hình ảnh"
+  },
+  "libraryDocs": {
+    "message": "Tài liệu"
+  },
+  "libraryNotes": {
+    "message": "Ghi chú"
+  },
+  "libraryFiles": {
+    "message": "Tệp"
+  },
+  "librarySaveThisPage": {
+    "message": "Lưu trang này"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "Vào một dự án"
+  },
+  "librarySendItCasama": {
+    "message": "Gửi tới Casama"
+  },
+  "libraryFor": {
+    "message": "Dành cho"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Thêm trang vào kiến thức"
+  },
+  "libraryAddWholeSite": {
+    "message": "Thêm cả trang web"
+  },
+  "libraryMakeTask": {
+    "message": "Tạo công việc"
+  },
+  "libraryOpenTasks": {
+    "message": "Công việc đang mở"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Không có công việc nào đang mở."
+  },
+  "libraryMarkDone": {
+    "message": "Đánh dấu “$TITLE$” đã xong",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Đã đánh dấu công việc là xong."
+  },
+  "libraryTaskReopened": {
+    "message": "Đã mở lại công việc."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$ đang chờ gửi khi bạn có mạng trở lại.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Đã xóa khỏi Thư viện."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Không có gì khớp với bộ lọc đó."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "Thư viện chưa có gì."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Tất cả bot, kể cả bot mới"
+  },
+  "browserPickAtLeastOne": {
+    "message": "Hãy chọn ít nhất một bot."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "Những bot bạn cho phép có thể mở trang và thao tác trong trình duyệt này, nơi bạn đã đăng nhập sẵn. Mỗi bot làm việc trong nhóm tab riêng và không bao giờ thấy các tab khác của bạn. Các bước gửi, mua, xóa, đăng, chia sẻ hoặc đăng nhập sẽ hỏi bạn trước. Khi bot đang làm việc, Chrome hiện một thanh báo Casama đang gỡ lỗi trình duyệt này; nút Hủy trên thanh đó sẽ dừng bot."
+  },
+  "browserConnected": {
+    "message": "Đã kết nối"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Trình duyệt này đã được ghép nối · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Bot được phép dùng"
+  },
+  "browserTeachSkillHere": {
+    "message": "Dạy kỹ năng tại đây"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Đã hủy ghép nối. Bot không thể dùng trình duyệt này nữa."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Hủy ghép nối trình duyệt này"
+  },
+  "browserNever": {
+    "message": "Không bao giờ"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Đang làm việc trong trình duyệt này"
+  },
+  "browserWaitingForYou": {
+    "message": "Đang chờ bạn"
+  },
+  "browserHandBack": {
+    "message": "Trả lại"
+  },
+  "browserStopRecording": {
+    "message": "Dừng ghi"
+  },
+  "browserBotTeach": {
+    "message": "Bot cần dạy"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Làm một việc một lần trong tab bạn đang mở, Casama sẽ biến nó thành kỹ năng để bot có thể lặp lại tại đây."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Mở trang bắt đầu trước."
+  },
+  "browserTeachInThisTab": {
+    "message": "Dạy trong tab này"
+  },
+  "browserWritingSkill": {
+    "message": "Đang viết kỹ năng…"
+  },
+  "browserSavedSkill": {
+    "message": "Đã lưu kỹ năng “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Lưu kỹ năng"
+  },
+  "browserEditInCasama": {
+    "message": "Sửa trong Casama"
+  },
+  "browserDiscard": {
+    "message": "Hủy bỏ"
+  },
+  "browserStartOver": {
+    "message": "Làm lại từ đầu"
+  },
+  "helperSummarizeVideo": {
+    "message": "Tóm tắt video"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Tóm tắt video này thành năm gạch đầu dòng, kèm mốc thời gian."
+  },
+  "helperChapters": {
+    "message": "Chương"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Liệt kê các chương của video này kèm mốc thời gian."
+  },
+  "helperSummarizeThread": {
+    "message": "Tóm tắt chuỗi thư"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Tóm tắt chuỗi email này: ai muốn gì, và còn điều gì cần trả lời."
+  },
+  "helperDraftReply": {
+    "message": "Soạn thư trả lời"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Soạn thư trả lời cho chuỗi email này theo giọng văn của tôi. Chỉ trả lời bằng nội dung email."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Tóm tắt pull request"
+  },
+  "helperSummarizeIssue": {
+    "message": "Tóm tắt issue"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Tóm tắt nội dung này: nói về điều gì, đang ở giai đoạn nào và đang được yêu cầu gì."
+  },
+  "helperReviewNotes": {
+    "message": "Ghi chú review"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Viết ghi chú review cho pull request này: rủi ro, câu hỏi và góp ý."
+  },
+  "helperAnswerThis": {
+    "message": "Trả lời câu này"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Trả lời truy vấn tìm kiếm của tôi dựa trên các kết quả này, kèm những liên kết bạn đã dùng: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Tóm tắt chuỗi thảo luận này: ý chính, những điểm mọi người đồng ý và không đồng ý."
+  },
+  "helperCompare": {
+    "message": "So sánh"
+  },
+  "helperCompareThisProductWith": {
+    "message": "So sánh sản phẩm này với hai hoặc ba lựa chọn khác: giá, điểm hơn, điểm kém."
+  },
+  "helperWatchPrice": {
+    "message": "Theo dõi giá"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: tóm tắt và chương"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: tóm tắt chuỗi thư và bản nháp trả lời"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: tóm tắt pull request và issue, ghi chú review"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Kết quả tìm kiếm: câu trả lời ngay bên cạnh"
+  },
+  "helperLongThreadsOnX": {
+    "message": "Chuỗi thảo luận dài trên X, LinkedIn và Reddit"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Trang mua sắm: so sánh, theo dõi giá"
+  },
+  "pagebarAsk": {
+    "message": "Hỏi"
+  },
+  "pagebarExplainThis": {
+    "message": "Giải thích nội dung này."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Tóm tắt nội dung này."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Dịch đoạn này sang tiếng Việt (hoặc sang tiếng Anh nếu đã là tiếng Việt)."
+  },
+  "pagebarHighlight": {
+    "message": "Tô sáng"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Không lưu được phần tô sáng."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Đã tô sáng. Bot của bạn có thể tìm thấy."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Viết cùng Casama"
+  },
+  "pagebarDraftIt": {
+    "message": "Soạn nháp"
+  },
+  "pagebarDraftNewOne": {
+    "message": "Soạn bản mới"
+  },
+  "pagebarShorten": {
+    "message": "Rút gọn"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Trả lời theo giọng văn của tôi"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Ẩn"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "Yêu cầu này đã được trả lời rồi."
+  },
+  "askYouCanChangeSites": {
+    "message": "Bạn có thể đổi trang web sau trong tùy chọn của Casama, ở mục Trình duyệt của bạn."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "Nếu không ai trả lời trong 5 phút, bot sẽ nhận câu trả lời là không."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Đăng nhập Casama để xem."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: xem trực tiếp",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Video trực tiếp"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · dùng ảnh chụp màn hình",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Ảnh chụp màn hình ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Ảnh chụp màn hình"
+  },
+  "cardStale": {
+    "message": " · Đã cũ ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Đang theo dõi"
+  },
+  "cardWatchPrice": {
+    "message": "Theo dõi giá"
+  },
+  "cardRefresh": {
+    "message": "Làm mới"
+  },
+  "cardStays": {
+    "message": "Chỗ ở"
+  },
+  "cardProducts": {
+    "message": "Sản phẩm"
+  },
+  "cardOpenMap": {
+    "message": "Mở bản đồ ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · thu phóng $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Tiêu đề"
+  },
+  "cardDraftPost": {
+    "message": "Bản nháp bài đăng"
+  },
+  "cardMessageDraft": {
+    "message": "Bản nháp tin nhắn"
+  },
+  "cardTo": {
+    "message": "Tới: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Với: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Thêm vào lịch"
+  },
+  "cardSkip": {
+    "message": "Bỏ qua"
+  },
+  "cardReply": {
+    "message": "Trả lời $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Trả lời"
+  },
+  "cardChoose": {
+    "message": "Chọn $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Chọn"
+  },
+  "cardNoneThese": {
+    "message": "Không có ai ở đây"
+  },
+  "cardNone": {
+    "message": "Không có"
+  },
+  "cardCancelIt": {
+    "message": "Hủy mục này"
+  },
+  "cardHL": {
+    "message": " C:$VALUE$° T:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Cảm giác như $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Độ ẩm $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Gió $VALUE$ km/h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "Dự báo $FILTER$",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Ngày: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "từ $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Bay thẳng"
+  },
+  "cardHM": {
+    "message": "$VALUE$ giờ $VALUE2$ phút",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Đặt vé máy bay ↗"
+  },
+  "cardPros": {
+    "message": "Ưu điểm"
+  },
+  "cardCons": {
+    "message": "Nhược điểm"
+  },
+  "cardVerdict": {
+    "message": "Kết luận: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Chính xác! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Đáp án: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Tổng cộng"
+  },
+  "cardConfirm": {
+    "message": "Xác nhận"
+  },
+  "cardTrackPackage": {
+    "message": "Theo dõi kiện hàng"
+  },
+  "cardTrack": {
+    "message": "Theo dõi"
+  },
+  "cardViewOrder": {
+    "message": "Xem đơn hàng ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Mở trong Casama ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Bạn đã đăng xuất. Hãy đăng nhập lại trong Cài đặt."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "Máy chủ đã từ chối ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Thông báo: tôi đang dùng Casama để ghi chú cuộc gọi này từ phụ đề. Nếu ai không muốn, hãy cho tôi biết."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Không thể đọc hoặc gửi trang của chính Casama tới bot."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Trang ngân hàng và thanh toán bị tắt theo mặc định."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Trang y tế bị tắt theo mặc định."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Trình quản lý mật khẩu bị tắt theo mặc định."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Trang web định danh chính phủ bị tắt theo mặc định."
+  },
+  "guardYouPutThisSite": {
+    "message": "Bạn đã đưa trang web này vào danh sách chặn."
+  },
+  "recordAlreadyRecording": {
+    "message": "Đang ghi rồi."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ không thể ghi lại tab.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Quyền dùng micrô đã bị từ chối."
+  },
+  "contextPageAddressTitle": {
+    "message": "Địa chỉ và tiêu đề trang"
+  },
+  "contextSelectedText": {
+    "message": "Văn bản đã chọn"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Có quá nhiều nội dung đang chờ gửi. Hãy kết nối Internet trước."
+  },
+  "browserCasamaFor": {
+    "message": "Casama cho $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Nhập địa chỉ máy chủ."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Đó không phải là địa chỉ web."
+  },
+  "serversAddressMustStartWith": {
+    "message": "Địa chỉ phải bắt đầu bằng https://."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Dùng https:// cho máy chủ trên Internet."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Bỏ tên người dùng ra khỏi địa chỉ."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Dán toàn bộ liên kết đăng nhập, hoặc mã bắt đầu bằng ksc_."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Liên kết đó không phải liên kết đăng nhập Casama. Hãy tạo liên kết mới trong ứng dụng."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama cần bạn cho phép để đọc tab này."
+  },
+  "pageThisPageHasPassword": {
+    "message": "Trang này có ô nhập mật khẩu hoặc thẻ, nên không được gửi."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ không cho phép tiện ích mở rộng đọc trang này.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "Không tải được PDF ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "PDF này quá lớn để đọc tại đây."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Bạn chỉ gửi nội dung trang cho mô hình riêng tư (Cài đặt, Dùng trình duyệt này làm thiết bị), nhưng bot này dùng mô hình được lưu trữ bên ngoài. Hãy tắt các thẻ nội dung trang, hoặc hỏi một bot dùng mô hình riêng tư."
+  },
+  "sessionCantReach": {
+    "message": "Không kết nối được $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ không phải máy chủ Casama.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ không tạo được mã đăng nhập. Hãy dùng mã qua email.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Nhập máy chủ dành cho mã này."
+  },
+  "sessionThisSignInIs": {
+    "message": "Lượt đăng nhập này dành cho $SERVER$, nơi không hỗ trợ đăng nhập theo cách này.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Mã đó không còn hợp lệ. Hãy tạo mã mới trong ứng dụng."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Nhập địa chỉ email của bạn."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Nhập mã trong email."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Đăng nhập không trả kết quả về. Nếu cửa sổ dừng ở một trang khác, nghĩa là $SERVER$ chưa cho phép đăng nhập từ trình duyệt này: hãy dùng mã qua email.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Đăng nhập chưa hoàn tất. Hãy thử lại."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Màn hình hiện không có gì."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "Máy tính không phản hồi ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Đang kết nối lại…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Hãy kiểm tra mục này trước."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Thẻ này mở trong ứng dụng Casama."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Đã sao chép liên kết mời."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Đã chuyển sang diện mạo $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Đã mở Giao diện trong Casama."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Đang bắt đầu video trực tiếp…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "Máy tính này không có màn hình desktop"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Video trực tiếp không khả dụng"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Video trực tiếp đã ngắt kết nối"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Kết nối video trực tiếp thất bại"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Video trực tiếp đã kết thúc"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Video trực tiếp hết thời gian chờ"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Nhóm tab ($G$ tab)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Dùng Casama trên các thiết bị khác"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên mọi thiết bị của bạn."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone & iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Trò chuyện, cuộc gọi thoại và phê duyệt mọi lúc mọi nơi."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Ứng dụng máy tính gốc với phím tắt và tiện ích."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Hỏi bằng giọng nói, phê duyệt và tiện ích trên mặt đồng hồ."
+  },
+  "otherDevicesWebApp": {
+    "message": "Ứng dụng web"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Mở không gian làm việc trong mọi trình duyệt tại app.casama.ai."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ ở mọi nơi bạn đăng nhập."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android & Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Điện thoại, máy tính bảng và đồng hồ Wear OS trên Google Play."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad & Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Ứng dụng di động và đồng hồ tại casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows và Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Ứng dụng máy tính gốc, hỗ trợ chạy trên máy tính của bạn."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Toàn bộ không gian làm việc trong mọi trình duyệt tại app.casama.ai."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Tất cả bản tải xuống"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Mô hình tích hợp sẵn của máy tính này không khả dụng."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Đã tạm dừng ở giới hạn bước của lượt chạy này"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Đã đạt giới hạn miễn phí hôm nay"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Tạm thời hết tín dụng"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Đã dùng hết số giờ máy tính tháng này"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Đã đạt giới hạn gói"
+  },
+  "billingResetsAtInYour": {
+    "message": "Đặt lại lúc $LOCAL$ theo múi giờ của bạn. Tiến độ của bạn đã được lưu.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Nạp thêm tín dụng hoặc đổi gói để tiếp tục ngay."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "Đặt lại lúc nửa đêm UTC, hoặc nâng cấp để có giới hạn hằng ngày cao hơn."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "Không gian làm việc đã hết tín dụng, nên tính năng đọc chính tả đã tắt. Hãy nạp thêm tín dụng hoặc đổi gói trong mục Thanh toán."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Mã đó sai hoặc đã hết hạn. Hãy yêu cầu mã mới."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "Máy chủ này không có tài khoản Casama nào với email đó. Hãy tạo tài khoản trong ứng dụng trước."
+  },
+  "authTooManyTriesWait": {
+    "message": "Thử quá nhiều lần. Đợi một phút rồi thử lại."
+  },
+  "authYouWereSignedOut": {
+    "message": "Bạn đã bị đăng xuất. Hãy đăng nhập lại."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Tính năng đăng nhập hiện không khả dụng. Hãy thử lại sau giây lát."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Viết lại đoạn này cho rõ ràng và ngắn gọn hơn. Giữ nguyên ý."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Không thể trả lời yêu cầu phê duyệt"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Bot cần bạn phê duyệt"
+  },
+  "alertsBotAsksFor": {
+    "message": "Bot yêu cầu $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Chỉ có thể dùng trang web."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Bot không thể dùng Chrome Web Store."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Bot không thể dùng trang của chính Casama."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Trang web này đã bị chặn với bot."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Bật trong tùy chọn của Casama để cho phép bot hỏi.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Một bot muốn làm việc trên trang web này."
+  },
+  "setHiddenOnceToday": {
+    "message": "Đã ẩn một lần hôm nay vì trang web đã thay đổi."
+  },
+  "setHiddenTimesToday": {
+    "message": "Đã ẩn $COUNT$ lần hôm nay vì trang web đã thay đổi.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · hoạt động lần cuối $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "Đã nhập 1 dấu trang."
+  },
+  "setBroughtInBookmarks": {
+    "message": "Đã nhập $COUNT$ dấu trang.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Giá trên $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Giá trên một trang"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Một trang"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Esc để hủy)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Bảng"
+  },
+  "pickerHeading": {
+    "message": "Tiêu đề"
+  },
+  "pickerButton": {
+    "message": "Nút"
+  },
+  "pickerPicture": {
+    "message": "Hình ảnh"
+  },
+  "pickerPart": {
+    "message": "Phần"
+  },
+  "pageDragOverPart": {
+    "message": "Kéo qua phần muốn hỏi. Esc để hủy."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Hỏi $NAME$ về trang này, hoặc bất cứ điều gì khác.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Hỏi bot về trang này, hoặc bất cứ điều gì khác."
+  },
+  "chatPageTitle": {
+    "message": "Trang: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "Màn hình của $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "Đã thêm 1 tab vào tin nhắn tiếp theo."
+  },
+  "moreTabsAdded": {
+    "message": "Đã thêm $COUNT$ tab vào tin nhắn tiếp theo.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "tiếp theo $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "đang bật"
+  },
+  "moreRoutinePaused": {
+    "message": "đã tạm dừng"
+  },
+  "moreOneCaptionLine": {
+    "message": "Đến giờ có 1 dòng phụ đề."
+  },
+  "moreCaptionLines": {
+    "message": "Đến giờ có $COUNT$ dòng phụ đề.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Phụ đề đang tắt trong Meet."
+  },
+  "moreTranscriptOf": {
+    "message": "Bản ghi lời thoại: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Cuộc gọi Meet"
+  },
+  "moreCreditsLeft": {
+    "message": "Còn $AMOUNT$ tín dụng",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Giới hạn mỗi ngày"
+  },
+  "moreResets": {
+    "message": "đặt lại $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "Còn $LEFT$/$LIMIT$ giờ",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 lượt chạy tháng này"
+  },
+  "moreRunsThisMonth": {
+    "message": "$COUNT$ lượt chạy tháng này",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "Đã kết nối 1 khóa API của riêng bạn"
+  },
+  "chatCardOnPlace": {
+    "message": " trên $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Đang làm: $TOOL$ (1 bước)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Đang làm: $TOOL$ ($COUNT$ bước)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "Đã dùng 1 bước ($FAILED$ lỗi)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "Đã dùng $COUNT$ bước ($FAILED$ lỗi)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "Đã dùng 1 bước"
+  },
+  "chatCardUsedSteps": {
+    "message": "Đã dùng $COUNT$ bước",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "hạn $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "hết hạn $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Đang ghi · 1 bước. Hãy làm việc đó trong tab; mật khẩu không bao giờ bị ghi lại."
+  },
+  "browserRecordingSteps": {
+    "message": "Đang ghi · $COUNT$ bước. Hãy làm việc đó trong tab; mật khẩu không bao giờ bị ghi lại.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Cả ngày"
+  },
+  "cardAudio": {
+    "message": "Âm thanh"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ ký tự",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$ nghìn ký tự",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 lượt bày tỏ cảm xúc"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ lượt bày tỏ cảm xúc",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", kể cả của bạn"
+  },
+  "askWindowTitle": {
+    "message": "Casama cần bạn"
+  },
+  "liveWindowTitle": {
+    "message": "Xem trực tiếp"
+  }
+}

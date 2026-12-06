@@ -1,0 +1,28 @@
+Casama pour Firefox relie votre navigateur à vos bots Casama.
+
+INTERROGEZ N'IMPORTE QUELLE PAGE
+Ouvrez la barre latérale et posez à n'importe lequel de vos bots une question sur l'onglet ouvert. L'adresse de la page et le texte sélectionné accompagnent votre message ; ajoutez le texte de la page, le texte d'un PDF, les sous-titres d'une vidéo YouTube ou une capture d'écran quand vous en avez besoin. Chaque pastille indique sa taille, et « Ce qui a été envoyé », sous chaque message, montre exactement ce qui est parti.
+
+Les réponses s'affichent au fil de l'eau, avec les cartes et les boutons du bot. Arrêtez une réponse, copiez-la ou faites-la lire à voix haute. Joignez des fichiers, collez des images, tracez un cadre sur une partie de la page ou dictez.
+
+GARDEZ L'ESSENTIEL
+Enregistrez une page dans votre Bibliothèque Casama en Markdown, en PDF ou en capture d'écran, dans un projet si vous le souhaitez. Mémorisez une sélection, ajoutez une page aux connaissances d'un bot, créez-en une tâche, ou importez une fois vos favoris dans les connaissances d'un bot. Ce que vous enregistrez hors ligne part dès votre retour en ligne.
+
+ENCORE PLUS SUR LA PAGE
+Tapez / pour vos commandes de page enregistrées, @ pour ajouter d'autres onglets, ou pointez la partie de la page qui vous intéresse. Surveillez une partie d'une page, comme un prix, et recevez une alerte quand elle change. Parlez avec un bot en appel en direct tout en regardant la page.
+
+CLIC DROIT, RACCOURCIS ET BARRE D'ADRESSE
+Posez une question sur une sélection, un lien ou une image depuis le menu du clic droit. Les raccourcis clavier ouvrent la barre latérale, posent une question sur la sélection, capturent une partie de la page ou l'enregistrent. Tapez « ca » dans la barre d'adresse pour poser votre question directement.
+
+GARDEZ LA MAIN
+Retrouvez dans la Boîte de réception ce dont vos bots ont besoin : approuvez ou refusez une étape, répondez aux demandes, acceptez des suggestions et arrêtez des exécutions. Une notification vous prévient quand un bot a besoin de vous, et le badge de la barre d'outils indique ce qui vous attend.
+
+CONFIDENTIEL DÈS LA CONCEPTION
+L'extension ne lit une page que lorsque vous le demandez, jamais en arrière-plan. Elle ne lit jamais les pages de Casama ni les pages contenant un champ de mot de passe ou de carte, et vous pouvez ajouter vos propres sites à une liste d'exclusion. Votre connexion reste dans ce navigateur.
+
+UTILISEZ CASAMA PARTOUT
+Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur le web (app.casama.ai), Android et Wear OS, Mac, Windows, Linux, ainsi que Firefox, Chrome, Edge, Opera et Safari. Téléchargez toutes les apps sur https://casama.ai/download.
+
+Fonctionne avec Casama Cloud. Vous avez besoin d'un compte Casama (gratuit pour commencer) sur https://casama.ai. Pour laisser des bots travailler dans vos propres onglets, il faut Chrome ou Edge.
+
+Les apps de bureau Casama pour Mac (à télécharger sur casama.ai), Windows et Linux peuvent aussi faire tourner Casama sur votre propre ordinateur. C'est gratuit pour une utilisation personnelle ; une utilisation professionnelle nécessite une licence.

@@ -8,6 +8,8 @@
  * If the computer has no desktop (409 no_desktop), needs a plan, or WebRTC fails/times out,
  * calls [onFallback] so the pop-out seamlessly returns to lightweight JPEG polling (LiveView).
  */
+
+import { i18n } from "./i18n.ts";
 import type { Here } from "./workspace.ts";
 
 export interface WebRtcOptions {
@@ -40,7 +42,7 @@ export class LiveWebRtc {
   async start(): Promise<void> {
     this.stopped = false;
     this.live = false;
-    this.opts.status("Starting live video…");
+    this.opts.status(i18n("liveWebrtcStartingLiveVideo"));
     let session: {
       signaling_url: string;
       ice_servers: Array<{ urls: string | string[]; username?: string; credential?: string }>;
@@ -58,10 +60,10 @@ export class LiveWebRtc {
       const status = (err as { status?: number } | null)?.status;
       const msg =
         code === "no_desktop" || status === 409
-          ? "No desktop on this computer"
+          ? i18n("liveWebrtcNoDesktopOnThis")
           : err instanceof Error
             ? err.message
-            : "Live video unavailable";
+            : i18n("liveWebrtcLiveVideoUnavailable");
       this.fallback(msg);
       return;
     }
@@ -101,9 +103,9 @@ export class LiveWebRtc {
       if (pc.connectionState === "connected") {
         this.live = true;
         this.clearTimer();
-        this.opts.status("Live video");
+        this.opts.status(i18n("liveLiveVideo"));
       } else if (pc.connectionState === "failed" || pc.connectionState === "closed") {
-        this.fallback("Live video disconnected");
+        this.fallback(i18n("liveWebrtcLiveVideoDisconnected"));
       }
     };
 
@@ -151,15 +153,18 @@ export class LiveWebRtc {
     };
 
     ws.onerror = () => {
-      if (!this.stopped) this.fallback("Live video connection failed");
+      if (!this.stopped) this.fallback(i18n("liveWebrtcLiveVideoConnectionFailed"));
     };
     ws.onclose = () => {
-      if (!this.stopped) this.fallback(this.live ? "Live video ended" : "Live video unavailable");
+      if (!this.stopped)
+        this.fallback(
+          this.live ? i18n("liveWebrtcLiveVideoEnded") : i18n("liveWebrtcLiveVideoUnavailable"),
+        );
     };
 
     this.timeout = setTimeout(() => {
       if (!this.stopped && !this.live) {
-        this.fallback("Live video timed out");
+        this.fallback(i18n("liveWebrtcLiveVideoTimedOut"));
       }
     }, CONNECT_TIMEOUT_MS);
   }

@@ -6,5 +6,5 @@ export default defineConfig({
     __CASAMA_VERSION__: JSON.stringify("0.1.0"),
     __CASAMA_BROWSER__: JSON.stringify("chromium"),
   },
-  test: { include: ["test/**/*.test.ts"], environment: "node" },
+  test: { include: ["test/**/*.test.ts"], environment: "node", setupFiles: ["test/setup-i18n.ts"] },
 });

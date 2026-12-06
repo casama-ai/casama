@@ -96,6 +96,7 @@ import '../../core/snap_plugs.dart';
 import 'widgets/intro_video.dart';
 import '../permissions/permissions_card.dart';
 import '../widgets/canvas_preview_card.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
 
 /// The computer a bot uses, picked as the server picks it (`Computers.forBot`): its default
 /// computer when it has one (and nothing else then), else its private computer, else the team
@@ -2645,7 +2646,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           icon: Icon(fix.route.startsWith('/settings/billing') || fix.route == '/settings/plans' ? LucideIcons.gem : LucideIcons.keyRound, size: 18),
                           label: Text(fix.label),
                         ),
-                      if (n.errorCode == 'own_provider_required')
+                      if (upsellsAllowed && n.errorCode == 'own_provider_required')
                         TextButton.icon(
                           key: const Key('noticeUpgrade'),
                           onPressed: () {
@@ -2669,7 +2670,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             label: Text(context.l10n.keepGoing),
                           ),
                         ),
-                      if (n.errorCode == 'max_steps' &&
+                      if (upsellsAllowed &&
+                          n.errorCode == 'max_steps' &&
                           ref.watch(billingProvider).value?.planCode == 'free')
                         FilledButton.tonalIcon(
                           key: const Key('noticeMaxStepsUpgrade'),
@@ -3240,6 +3242,7 @@ class _EmptyThread extends ConsumerWidget {
                               icon: const Icon(LucideIcons.keyRound, size: 16),
                               label: Text(l10n.addKey),
                             ),
+                            if (upsellsAllowed)
                             TextButton(
                               key: const Key('ownProviderSeePlans'),
                               onPressed: () {

@@ -4,6 +4,7 @@
  */
 import { HELPER_LABELS, HELPERS } from "../content/protocol.ts";
 import { h } from "../lib/dom.ts";
+import { i18n } from "../lib/i18n.ts";
 import { clientFor } from "../lib/session.ts";
 import { currentSiteAccess, getSettings, updateSettings } from "../lib/settings.ts";
 import type { Account } from "../lib/store.ts";
@@ -45,36 +46,34 @@ export async function onPagesCard(): Promise<HTMLElement> {
   const card = h(
     "div",
     { className: "card", "data-testid": "on-pages" },
-    h("h2", {}, "On pages"),
+    h("h2", {}, i18n("setOnPages")),
     h(
       "p",
       { className: "muted" },
-      actualAccess === "click"
-        ? 'These need site access (on all sites, or on sites you pick) above. With "When you click", they stay off.'
-        : "Only on the sites Casama has access to. They read nothing until you tap them.",
+      actualAccess === "click" ? i18n("setTheseNeedSiteAccess") : i18n("setOnlyOnSitesCasama"),
     ),
     toggle(
-      "A bar beside text you select",
+      i18n("setBarBesideTextYou"),
       "opt-selection-bar",
       s.selectionBar,
       (on) =>
         void updateSettings((x) => {
           x.selectionBar = on;
         }),
-      "Ask, explain, summarize, translate, highlight, and your page commands.",
+      i18n("setAskExplainSummarizeTranslate"),
     ),
     toggle(
-      "A write button in text boxes",
+      i18n("setWriteButtonInText"),
       "opt-write-box",
       s.writeBox,
       (on) =>
         void updateSettings((x) => {
           x.writeBox = on;
         }),
-      "Draft, rewrite, shorten or reply in your voice; the text is put in for you to send.",
+      i18n("setDraftRewriteShortenOr"),
     ),
     toggle(
-      "Show my highlights again",
+      i18n("setShowMyHighlightsAgain"),
       "opt-highlights",
       s.highlights,
       (on) =>
@@ -82,7 +81,7 @@ export async function onPagesCard(): Promise<HTMLElement> {
           x.highlights = on;
         }),
     ),
-    h("h3", { style: "margin:16px 0 4px;font-size:14px" }, "Site helpers"),
+    h("h3", { style: "margin:16px 0 4px;font-size:14px" }, i18n("setSiteHelpers")),
     ...HELPERS.map((n) =>
       toggle(
         HELPER_LABELS[n],
@@ -93,20 +92,22 @@ export async function onPagesCard(): Promise<HTMLElement> {
             x.helpers[n] = on;
           }),
         misses[n]
-          ? `Hidden ${misses[n]} time${misses[n] === 1 ? "" : "s"} today because the site changed.`
+          ? misses[n] === 1
+            ? i18n("setHiddenOnceToday")
+            : i18n("setHiddenTimesToday", misses[n])
           : undefined,
       ),
     ),
-    h("h3", { style: "margin:16px 0 4px;font-size:14px" }, "Long pages"),
+    h("h3", { style: "margin:16px 0 4px;font-size:14px" }, i18n("setLongPages")),
     toggle(
-      "Send less of long pages",
+      i18n("setSendLessLongPages"),
       "opt-send-less",
       s.sendLess,
       (on) =>
         void updateSettings((x) => {
           x.sendLess = on;
         }),
-      "Cuts a long page down to the parts that match your question, on this computer, before it's sent. Saves credits.",
+      i18n("setCutsLongPageDown"),
     ),
   );
   return card;
@@ -118,15 +119,15 @@ export async function pageCommandsCard(account: Account): Promise<HTMLElement> {
   const list = h("ul", { className: "bots", "data-testid": "page-commands" });
   const note = h("p", { className: "muted", role: "status" });
   const name = h("input", {
-    placeholder: "Name, e.g. tldr",
+    placeholder: i18n("setNameEGTldr"),
     maxLength: 60,
-    "aria-label": "Command name",
+    "aria-label": i18n("setCommandName"),
     "data-testid": "command-name",
   }) as HTMLInputElement;
   const prompt = h("textarea", {
-    placeholder: "What to ask, e.g. Summarize this page for my team in three bullets.",
+    placeholder: i18n("setWhatAskEG"),
     maxLength: 4000,
-    "aria-label": "Command prompt",
+    "aria-label": i18n("setCommandPrompt"),
     "data-testid": "command-prompt",
   }) as HTMLTextAreaElement;
   const draw = async () => {
@@ -160,7 +161,7 @@ export async function pageCommandsCard(account: Account): Promise<HTMLElement> {
                 ),
               ),
             )
-          : [h("li", { className: "muted" }, "None yet.")]),
+          : [h("li", { className: "muted" }, i18n("setNoneYet"))]),
       );
     } catch (e) {
       note.textContent = (e as Error).message;
@@ -168,10 +169,15 @@ export async function pageCommandsCard(account: Account): Promise<HTMLElement> {
   };
   const form = h(
     "form",
-    {},
+    // A gap between the fields, with Add at its own width under them.
+    { style: "display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-sm)" },
     name,
     prompt,
-    h("button", { type: "submit", className: "primary", "data-testid": "add-command" }, "Add"),
+    h(
+      "button",
+      { type: "submit", className: "primary", "data-testid": "add-command" },
+      i18n("setAdd"),
+    ),
   );
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -197,12 +203,8 @@ export async function pageCommandsCard(account: Account): Promise<HTMLElement> {
   return h(
     "div",
     { className: "card", id: "page-commands", "data-testid": "page-commands-card" },
-    h("h2", {}, "Page commands"),
-    h(
-      "p",
-      { className: "muted" },
-      "Type / in the panel to use one. They're kept in your account, so every browser has them.",
-    ),
+    h("h2", {}, i18n("setPageCommands")),
+    h("p", { className: "muted" }, i18n("setTypeInPanelUse")),
     list,
     form,
     note,

@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama : agent IA et assistant de navigateur"
+  },
+  "extDescription": {
+    "message": "Un agent IA dans votre navigateur : interrogez une page, gardez l'essentiel et répondez à vos bots sur place."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Ouvrir Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Poser une question sur la sélection"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Envoyer une capture d'écran à un bot"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Enregistrer la page dans la Bibliothèque"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Demander à Casama à propos de « %s »"
+  },
+  "menuExplain": {
+    "message": "Expliquer"
+  },
+  "menuSummarize": {
+    "message": "Résumer"
+  },
+  "menuTranslate": {
+    "message": "Traduire"
+  },
+  "menuRewrite": {
+    "message": "Reformuler"
+  },
+  "menuRememberThis": {
+    "message": "Mémoriser ceci"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Enregistrer comme note dans la Bibliothèque"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Demander à Casama à propos de ce lien"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Enregistrer ce lien dans la Bibliothèque"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Envoyer le fichier de ce lien sur l'ordinateur du bot"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Demander à Casama à propos de cette image"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Enregistrer cette image dans la Bibliothèque"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Demander à Casama à propos de cette page"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Enregistrer cette page dans la Bibliothèque"
+  },
+  "menuAddThisPageBots": {
+    "message": "Ajouter cette page aux connaissances d'un bot"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Créer une tâche à partir de cette page"
+  },
+  "menuReadItForMe": {
+    "message": "Le lire pour moi (dans mon prochain résumé)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Surveiller les changements d'une partie de cette page"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Qu'y a-t-il derrière ce lien ?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Que montre cette image ?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Cette page ne peut pas connecter $PRODUCT$.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Cette page ne peut pas vous connecter à ce serveur."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ est désactivé pour le moment.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Mettez d'abord $PRODUCT$ à jour vers la version $MINVERSION$ ou ultérieure.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Demander à Casama : %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Connectez-vous d'abord à Casama."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Les surlignages sont désactivés."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Associez d'abord ce navigateur (Laisser les bots utiliser ce navigateur)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Connectez-vous au compte auquel ce navigateur a été associé."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Un enregistrement est déjà en cours."
+  },
+  "askAllowThisOnce": {
+    "message": "Autoriser cette fois"
+  },
+  "askAlwaysAllow": {
+    "message": "Toujours autoriser"
+  },
+  "askAllow": {
+    "message": "Autoriser"
+  },
+  "askDeny": {
+    "message": "Refuser"
+  },
+  "actYouTookOver": {
+    "message": "Vous avez pris le contrôle"
+  },
+  "actYouHandedBack": {
+    "message": "Vous avez rendu le contrôle"
+  },
+  "actYouStoppedIt": {
+    "message": "Vous l'avez arrêté"
+  },
+  "actStopped": {
+    "message": "Arrêté ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Arrêté avec le bouton Annuler de Chrome"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Arrêté : le groupe d’onglets a été fermé"
+  },
+  "actStoppedUnpaired": {
+    "message": "Arrêté : ce navigateur a été dissocié"
+  },
+  "actStoppedSignedOut": {
+    "message": "Arrêté : déconnexion"
+  },
+  "actYouTookTabBack": {
+    "message": "Vous avez repris un onglet"
+  },
+  "actLetWorkOn": {
+    "message": "Laisser $BOTNAME$ travailler sur $HOST$ ?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Vous avez réactivé ce type de site : Casama vous demande donc à chaque fois.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ veut ouvrir et utiliser $HOST$ dans son groupe d'onglets, connecté avec votre compte.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Autorisé sur $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "La main vous revient : $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ a besoin de vous",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Terminez cette étape vous-même dans le groupe d'onglets « $BOTNAME$ ».",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Laisser $BOTNAME$ $WHAT$ ?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "Il saisit du texte lu sur $FROM$ dans $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Terminé"
+  },
+  "actOpenedInNewTab": {
+    "message": "$HOST$ ouvert dans un nouvel onglet",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ ouvert",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ consulté",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ lu",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Tableaux copiés depuis la page"
+  },
+  "actClicked": {
+    "message": "Clic sur « $NAME$ »",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "Champ « $NAME$ » rempli",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Texte saisi"
+  },
+  "actPressed": {
+    "message": "Appui sur $KEY$",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Capture d'écran prise"
+  },
+  "actDismissedDialog": {
+    "message": "Boîte de dialogue fermée"
+  },
+  "actAcceptedDialog": {
+    "message": "Boîte de dialogue acceptée"
+  },
+  "actPutInUploadField": {
+    "message": "$NAME$ ajouté à un champ de fichier",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ téléchargé",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Le service d'arrière-plan de Casama n'a pas répondu."
+  },
+  "setBankingPayments": {
+    "message": "Banque et paiements"
+  },
+  "setHealthPortals": {
+    "message": "Portails de santé"
+  },
+  "setPasswordManagers": {
+    "message": "Gestionnaires de mots de passe"
+  },
+  "setGovernmentIdSites": {
+    "message": "Sites d'identité officielle"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Votre navigateur : où les bots peuvent travailler"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Votre administrateur a désactivé les bots dans ce navigateur."
+  },
+  "setBotsCanUseThis": {
+    "message": "Les bots peuvent utiliser ce navigateur une fois que vous l'avez associé : ouvrez le panneau Casama, puis Plus, puis « Laisser les bots utiliser ce navigateur »."
+  },
+  "setSaved": {
+    "message": "Enregistré."
+  },
+  "setAdd": {
+    "message": "Ajouter"
+  },
+  "setRemove": {
+    "message": "Retirer"
+  },
+  "setNoneYet": {
+    "message": "Aucun pour l'instant."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Pour les autres sites, Casama vous demande la première fois qu'un bot veut les utiliser : cette fois, toujours ou jamais. Les pages de Casama elles-mêmes sont toujours exclues."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Les bots peuvent utiliser sans demander"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Les bots ne peuvent jamais utiliser"
+  },
+  "setOffByDefault": {
+    "message": "Désactivé par défaut"
+  },
+  "setLetBotsAskUse": {
+    "message": "Laisser les bots demander à utiliser : $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "Sur les pages"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Ces outils nécessitent l'accès aux sites (sur tous les sites ou sur ceux que vous choisissez) ci-dessus. Avec « Quand vous cliquez », ils restent désactivés."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Uniquement sur les sites auxquels Casama a accès. Ils ne lisent rien tant que vous n'appuyez pas dessus."
+  },
+  "setBarBesideTextYou": {
+    "message": "Une barre à côté du texte sélectionné"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Demander, expliquer, résumer, traduire, surligner et vos commandes de page."
+  },
+  "setWriteButtonInText": {
+    "message": "Un bouton d'écriture dans les zones de texte"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Rédiger, reformuler, raccourcir ou répondre avec votre style ; le texte est inséré pour que vous l'envoyiez."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Réafficher mes surlignages"
+  },
+  "setSiteHelpers": {
+    "message": "Aides pour les sites"
+  },
+  "setLongPages": {
+    "message": "Pages longues"
+  },
+  "setSendLessLongPages": {
+    "message": "Alléger l'envoi des pages longues"
+  },
+  "setCutsLongPageDown": {
+    "message": "Réduit une page longue aux passages liés à votre question, sur cet ordinateur, avant l'envoi. Économise des crédits."
+  },
+  "setNameEGTldr": {
+    "message": "Nom, p. ex. tldr"
+  },
+  "setCommandName": {
+    "message": "Nom de la commande"
+  },
+  "setWhatAskEG": {
+    "message": "Ce qu'il faut demander, p. ex. Résumer cette page pour mon équipe en trois points."
+  },
+  "setCommandPrompt": {
+    "message": "Texte de la commande"
+  },
+  "setPageCommands": {
+    "message": "Commandes de page"
+  },
+  "setTypeInPanelUse": {
+    "message": "Tapez / dans le panneau pour en utiliser une. Elles sont enregistrées dans votre compte, donc disponibles dans tous vos navigateurs."
+  },
+  "optVersion": {
+    "message": "Version $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Confidentialité"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Vérifiez l'adresse et votre connexion. S'il s'agit d'un serveur auto-hébergé, $BROWSER$ aura peut-être besoin de votre autorisation pour y accéder. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Autoriser l'accès"
+  },
+  "optWelcome": {
+    "message": "Bienvenue dans $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "Elle relie ce navigateur à vos bots Casama. Avant de vous connecter, voici ce qu'elle fait de vos données."
+  },
+  "optItReadsPageOnly": {
+    "message": "Elle lit une page uniquement quand vous interrogez un bot à son sujet ou que vous l'envoyez à Casama, jamais en arrière-plan."
+  },
+  "optWhatYouChooseSend": {
+    "message": "Ce que vous choisissez d'envoyer (messages, texte sélectionné, texte de page, captures d'écran ou voix pendant les appels) va au serveur Casama auquel vous vous connectez. Sur Casama Cloud, pour rédiger les réponses et exécuter les tâches, Casama envoie ces données à des fournisseurs tiers d'IA et de recherche : OpenRouter (qui les achemine vers DeepSeek, Google, OpenAI, TypeSafe et Perplexity), Google Gemini Live (appels vocaux) et Parallel, Serper ou DeepSeek (recherche web). Chaque fournisseur est tenu d'assurer une protection des données identique ou équivalente à celle décrite dans notre Politique de confidentialité et n'entraîne jamais de modèles d'IA sur votre contenu. Avec votre propre clé API, les données vont directement à ce fournisseur."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Chaque message indique le contexte envoyé avec lui, et vous pouvez en retirer n'importe quelle partie avant l'envoi."
+  },
+  "optYourSignInStays": {
+    "message": "Votre connexion reste dans ce navigateur. Elle n'est jamais synchronisée avec vos autres ordinateurs et les pages ne peuvent pas la lire."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Les statistiques d'utilisation indiquent seulement quelles fonctions vous utilisez, jamais l'adresse ni le contenu des pages, et vous pouvez les désactiver dans votre compte."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "L'utilisation des informations par Casama respecte le Règlement sur les données utilisateur du Chrome Web Store, y compris les exigences relatives à l'utilisation limitée. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Lire la politique de confidentialité"
+  },
+  "optAgreeContinue": {
+    "message": "Accepter et continuer"
+  },
+  "optNewCasama": {
+    "message": "Pas encore de compte Casama ? "
+  },
+  "optCreateAccount": {
+    "message": "Créez un compte"
+  },
+  "optThenComeBackThrough": {
+    "message": ", puis revenez via Connecter Chrome dans l'app web."
+  },
+  "optThenSignInHere": {
+    "message": ", puis connectez-vous ici avec le lien de « Se connecter sur un autre appareil »."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ est désactivé pour le moment. Les apps Casama fonctionnent toujours normalement.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Cette version ($VERSION$) est trop ancienne pour $SERVER$. Passez à la version $MINVERSION$ ou ultérieure. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Mettre à jour"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ met à jour les extensions de lui-même en quelques heures.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama est en maintenance"
+  },
+  "optNotAvailable": {
+    "message": "Non disponible"
+  },
+  "optSignOut": {
+    "message": "Se déconnecter"
+  },
+  "optServer": {
+    "message": "Serveur : "
+  },
+  "optChange": {
+    "message": "Modifier"
+  },
+  "optServerAddress": {
+    "message": "Adresse du serveur"
+  },
+  "optForSelfHostedServer": {
+    "message": "Pour un serveur auto-hébergé ou une adresse Casama Link. Laissez vide pour Casama Cloud."
+  },
+  "optUseThisServer": {
+    "message": "Utiliser ce serveur"
+  },
+  "optCancel": {
+    "message": "Annuler"
+  },
+  "optContinueWith": {
+    "message": "Continuer avec $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Utiliser l'app web"
+  },
+  "optInCasamaWebApp": {
+    "message": "Dans l'app web Casama, ouvrez Réglages, puis Se connecter sur un autre appareil, et appuyez sur Connecter Chrome. Cette page se connecte d'elle-même."
+  },
+  "optOpenWebApp": {
+    "message": "Ouvrir l'app web"
+  },
+  "optPasteSignInLink": {
+    "message": "Coller un lien de connexion"
+  },
+  "optInAnyCasamaApp": {
+    "message": "Dans n'importe quelle app Casama connectée à votre compte, ouvrez Réglages, puis Se connecter sur un autre appareil, et copiez le lien. Un lien ne fonctionne qu'une fois, pendant quelques minutes."
+  },
+  "optSignInLinkOr": {
+    "message": "Lien ou code de connexion"
+  },
+  "optSignIn": {
+    "message": "Se connecter"
+  },
+  "optEmailMeCode": {
+    "message": "M'envoyer un code par e-mail"
+  },
+  "optWellEmailOneTime": {
+    "message": "Nous enverrons un code à usage unique à l'adresse e-mail de votre compte sur $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "E-mail"
+  },
+  "optSendCode": {
+    "message": "Envoyer le code"
+  },
+  "optEnterCode": {
+    "message": "Saisir le code"
+  },
+  "optWeSentCode": {
+    "message": "Nous avons envoyé un code à $EMAIL$.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Code"
+  },
+  "optUseAnotherEmail": {
+    "message": "Utiliser une autre adresse e-mail"
+  },
+  "optUseCasamaApp": {
+    "message": "Utiliser l'app Casama"
+  },
+  "optSignInFromCasama": {
+    "message": "Se connecter depuis l'app Casama"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Votre compte Casama est déjà ouvert sur cet appareil ? Récupérez un lien de connexion à usage unique directement depuis l'app."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Autres façons de se connecter"
+  },
+  "optAddAccount": {
+    "message": "Ajouter un compte"
+  },
+  "optSignInCasama": {
+    "message": "Se connecter à Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Vous ne saisissez jamais de mot de passe dans l'extension."
+  },
+  "optBack": {
+    "message": "Précédent"
+  },
+  "optAddAccountOrServer": {
+    "message": "Ajouter un compte ou un serveur…"
+  },
+  "optLoadingBots": {
+    "message": "Chargement des bots…"
+  },
+  "optYoureSignedIn": {
+    "message": "Connexion réussie"
+  },
+  "optAccount": {
+    "message": "Compte"
+  },
+  "optWorkspace": {
+    "message": "Espace de travail"
+  },
+  "optWorkspace2": {
+    "message": "Espace de travail : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Vous n'êtes encore dans aucun espace de travail. Créez-en un dans l'app Casama."
+  },
+  "optBots": {
+    "message": "Bots"
+  },
+  "optNoBotsInThis": {
+    "message": "Aucun bot dans cet espace de travail pour l'instant. Créez-en un dans l'app Casama."
+  },
+  "optOneMoreThing": {
+    "message": "Encore une chose"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "Sur tous les sites (recommandé)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama peut lire l'onglet où vous êtes quand vous le demandez, et le panneau vous suit d'onglet en onglet. Mais il ne lit rien tant que vous ne le demandez pas."
+  },
+  "setOnSitesYouPick": {
+    "message": "Sur les sites choisis"
+  },
+  "setLikeAboveButOnly": {
+    "message": "Comme ci-dessus, mais uniquement sur les sites de votre liste. Ailleurs, cliquez d'abord sur le bouton Casama."
+  },
+  "setWhenYouClick": {
+    "message": "Quand vous cliquez"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama ne peut lire un onglet qu'après que vous avez cliqué sur son bouton ou utilisé son menu ou son raccourci sur cet onglet."
+  },
+  "setSites": {
+    "message": "Sites"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Où Casama peut-il lire les pages ?"
+  },
+  "setSiteAccess": {
+    "message": "Accès aux sites"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Les pages ne sont lues que lorsque vous interrogez un bot à leur sujet ou que vous les enregistrez. Vous pouvez modifier ce choix à tout moment."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ limite actuellement l'accès de Casama aux sites plus que votre choix enregistré. Choisissez une option ci-dessous et cliquez sur Enregistrer pour le modifier.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Sites, un par ligne (pour « Sur les sites choisis »)"
+  },
+  "setContinue": {
+    "message": "Continuer"
+  },
+  "setSave": {
+    "message": "Enregistrer"
+  },
+  "setListAtLeastOne": {
+    "message": "Indiquez au moins un site."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ n'a pas accordé l'autorisation. Choisissez une autre option ou réessayez.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "L'adresse et le titre de la page"
+  },
+  "setTextYouveSelected": {
+    "message": "Le texte sélectionné"
+  },
+  "setPagesText": {
+    "message": "Le texte de la page"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Envoyé avec un message, sauf si vous le désactivez"
+  },
+  "setSystem": {
+    "message": "Système"
+  },
+  "setLight": {
+    "message": "Clair"
+  },
+  "setDark": {
+    "message": "Sombre"
+  },
+  "setTheme": {
+    "message": "Thème"
+  },
+  "setAppearance": {
+    "message": "Apparence"
+  },
+  "setNeverList": {
+    "message": "Liste d'exclusion"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Ne jamais lire ces sites"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Toujours désactivé : les pages de Casama et les pages contenant un champ de mot de passe ou de carte. Désactivé par défaut : banque et paiements, sites de santé, gestionnaires de mots de passe et sites d'identité officielle. Ajoutez les vôtres ci-dessous, un par ligne."
+  },
+  "setYoureSignedOut": {
+    "message": "Déconnexion effectuée."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Impossible d'enregistrer cette préférence ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Aucun appareil ne reçoit encore de notifications."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Impossible de charger les appareils."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Notifications et confidentialité"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Afficher une notification quand un bot a besoin de vous ou a terminé"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Partager les fonctions que j'utilise (jamais le contenu ni l'adresse des pages)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Partager les rapports de plantage (jamais le contenu ni l'adresse des pages)"
+  },
+  "setSignedInDevices": {
+    "message": "Appareils connectés"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Se déconnecter de Casama sur tous les appareils, y compris ce navigateur ?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Déconnexion effectuée partout."
+  },
+  "setSignOutEverywhere": {
+    "message": "Se déconnecter partout"
+  },
+  "setSettings": {
+    "message": "Réglages"
+  },
+  "setMore": {
+    "message": "Plus"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Installer Casama sur d'autres appareils"
+  },
+  "setWhatsNew": {
+    "message": "Nouveautés"
+  },
+  "setHelp": {
+    "message": "Aide"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ va demander l'accès à votre micro.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ ne l'a pas autorisé. Vérifiez le réglage du micro pour Casama dans les paramètres des sites de $BROWSER2$.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Autoriser le micro"
+  },
+  "setDoneCloseThisTab": {
+    "message": "C'est fait. Fermez cet onglet et utilisez le bouton Micro dans le panneau."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Micro autorisé"
+  },
+  "setDictation": {
+    "message": "Dictée"
+  },
+  "setShareTabInFront": {
+    "message": "Partager l'onglet affiché quand un bot autorisé le demande"
+  },
+  "setForWhatAmI": {
+    "message": "Pour « qu'est-ce que je regarde ? » depuis votre téléphone ou une app de messagerie : l'adresse, le titre, votre sélection et le texte de la page (avec l'accès aux sites). Lu uniquement sur demande, jamais stocké."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Laisser les bots autorisés chercher dans votre historique et vos favoris"
+  },
+  "setForArticleIRead": {
+    "message": "Pour « l'article que j'ai lu la semaine dernière ». Seules les pages correspondant à la recherche sont envoyées, jamais stockées."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Lancer vos routines depuis ce navigateur"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Quand vous ouvrez un site nommé dans une routine, qu'un téléchargement se termine ou que vous ajoutez un favori. Seuls ces événements sont envoyés, et uniquement si l'une de vos routines se déclenche sur eux. Les sites de banque, de santé, de gestionnaires de mots de passe et d'identité officielle ne lancent jamais de routines."
+  },
+  "setActivityRecap": {
+    "message": "Bilan d'activité"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Minutes par site et par heure (noms de sites uniquement, jamais de pages ni de titres), pour les bilans de fin de journée. Données conservées 30 jours."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Ce navigateur comme appareil"
+  },
+  "setSaving": {
+    "message": "Enregistrement…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ n'a pas accordé l'autorisation, l'option reste donc désactivée.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Modèles privés uniquement"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Ce que partage ce navigateur, et le contenu de page envoyé depuis le panneau, ne va qu'aux bots dont tous les modèles tournent en privé. Sinon, le modèle intégré au navigateur répond sur cet ordinateur quand c'est possible, ou rien n'est envoyé."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Choisissez quels bots peuvent demander dans Casama, sous Réglages, Connexions de l'appareil. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Ouvrir Connexions de l'appareil"
+  },
+  "setListeningForBotsRequests": {
+    "message": "À l'écoute des demandes des bots."
+  },
+  "setConnecting": {
+    "message": "Connexion…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Importer vos favoris"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Vos favoris et votre liste de lecture sont ajoutés une seule fois aux connaissances d'un bot, sous forme d'une liste de titres et d'adresses. Rien n'est synchronisé ensuite. Les pages bloquées par le filtre de protection sont exclues."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Impossible de charger vos bots. Rouvrez Réglages pour réessayer."
+  },
+  "setBot": {
+    "message": "Bot"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ n'a pas accordé l'autorisation.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Importation…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Vous réservez le contenu de ce navigateur aux modèles privés, et ce bot utilise un modèle hébergé."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "Aucun favori à importer."
+  },
+  "setBookmarksFrom": {
+    "message": "Favoris de $BROWSER$",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Importer les favoris"
+  },
+  "setIncludeReadingList": {
+    "message": "Inclure la liste de lecture"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ n'a pas donné accès à Google Meet, l'option reste donc désactivée.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Notes de réunion à partir des sous-titres"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Pendant un appel Google Meet, lancez-les depuis le panneau Casama : une bannière signale à toutes les personnes affichées à votre écran que des notes sont prises, et les sous-titres sont envoyés à un bot sous forme de transcription quand vous arrêtez. Activez d'abord les sous-titres dans Meet."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Seules les pages web peuvent être surveillées."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Cliquez sur le prix à surveiller"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Cliquez sur la partie de la page à surveiller"
+  },
+  "toolsThatPartHasNo": {
+    "message": "Cette partie ne contient pas de texte à surveiller. Essayez une zone plus grande."
+  },
+  "toolsPriceGoesDown": {
+    "message": "le prix baisse"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Seules les pages web peuvent être lues plus tard."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Seuls les fichiers publics sur le web peuvent être envoyés ainsi."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ n'a pas encore son propre ordinateur.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "Le fichier n'a pas pu être téléchargé ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Ce lien mène vers un emplacement d'où Casama n'envoie rien."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Ce lien ouvre une page web, pas un fichier (il faut peut-être vous connecter)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "Les fichiers envoyés à un ordinateur sont limités à 100 Mo."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "L'ordinateur n'a pas accepté le fichier ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "Cette page ne contient aucun texte à lire."
+  },
+  "panelWelcomeCasama": {
+    "message": "Bienvenue dans Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Terminez d'abord la configuration dans Réglages : vous y verrez ce qui est envoyé et pourrez vous connecter."
+  },
+  "panelOpenSettings": {
+    "message": "Ouvrir les réglages"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ est désactivé",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "Le service est désactivé pour le moment. Casama vous préviendra quand il sera de retour."
+  },
+  "panelUpdateNeeded": {
+    "message": "Mise à jour requise"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Passez à la version $MINVERSION$ ou ultérieure pour continuer à utiliser $PRODUCT$.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "En maintenance"
+  },
+  "panelSignInOnceIn": {
+    "message": "Connectez-vous une fois dans Réglages, avec l'app web, un lien de connexion ou un code reçu par e-mail."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Aucun espace de travail"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Créez un espace de travail dans l'app Casama, puis revenez."
+  },
+  "panelSwitchAccount": {
+    "message": "Changer de compte"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Ouvrir dans une fenêtre séparée"
+  },
+  "panelChat": {
+    "message": "Discussion"
+  },
+  "panelInbox": {
+    "message": "Boîte de réception"
+  },
+  "panelLibrary": {
+    "message": "Bibliothèque"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Continuer sur votre téléphone"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Approuvez les étapes des bots, discutez et prenez les appels vocaux où que vous soyez."
+  },
+  "panelGetApp": {
+    "message": "Télécharger l'app"
+  },
+  "panelNotNow": {
+    "message": "Pas maintenant"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "L'arrière-plan de Casama n'a pas répondu. Réessayez."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Ce navigateur est associé."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Votre espace de travail n'autorise pas les bots à utiliser les navigateurs des membres."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Laisser les bots utiliser ce navigateur"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Vos bots pourront alors ouvrir des pages dans ce navigateur quand vous le leur demandez. Les étapes risquées vous sont d'abord soumises."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Ajouté. Votre bot en parlera dans votre prochain résumé."
+  },
+  "panelPickBotFirst": {
+    "message": "Choisissez d'abord un bot."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Surveillance en cours. $NAME$ vous préviendra en cas de changement.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Envoi du fichier…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ est sur l'ordinateur de $NAME2$, dans Téléchargements.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Chargement…"
+  },
+  "inboxAll": {
+    "message": "Tout"
+  },
+  "inboxNeedsYou": {
+    "message": "Vous attend"
+  },
+  "inboxBriefs": {
+    "message": "Résumés"
+  },
+  "inboxUpdates": {
+    "message": "Mises à jour"
+  },
+  "inboxApprovals": {
+    "message": "Approbations"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Besoin de vous à l'écran"
+  },
+  "inboxAskedFor": {
+    "message": "Demandes"
+  },
+  "inboxSkillProposals": {
+    "message": "Compétences proposées"
+  },
+  "inboxSuggestions": {
+    "message": "Suggestions"
+  },
+  "inboxWorkingNow": {
+    "message": "En cours"
+  },
+  "inboxMarkAllRead": {
+    "message": "Tout marquer comme lu"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Rien ne vous attend pour le moment."
+  },
+  "inboxTodaysBrief": {
+    "message": "Résumé du jour"
+  },
+  "inboxReadItAllIn": {
+    "message": "Tout lire dans Casama"
+  },
+  "inboxOpenInCasama": {
+    "message": "Ouvrir dans Casama"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Approuvé"
+  },
+  "inboxDenied": {
+    "message": "Refusé"
+  },
+  "inboxApprove": {
+    "message": "Approuver"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Aperçu des instructions"
+  },
+  "inboxSavedSkill": {
+    "message": "Compétence « $NAME$ » enregistrée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Ignoré."
+  },
+  "inboxDismiss": {
+    "message": "Ignorer"
+  },
+  "inboxSetupKey": {
+    "message": "Clé de configuration"
+  },
+  "inboxValue": {
+    "message": "Valeur"
+  },
+  "inboxSendServer": {
+    "message": "Envoyer au serveur"
+  },
+  "inboxDecline": {
+    "message": "Refuser"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ demande : $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Refusée"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Envoyé. Le bot peut l'utiliser dès maintenant."
+  },
+  "inboxOnIt": {
+    "message": "Je m'en occupe"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Ne sera plus suggéré"
+  },
+  "inboxDismissed2": {
+    "message": "Ignoré"
+  },
+  "inboxDoIt": {
+    "message": "Allez-y"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Ne plus suggérer"
+  },
+  "inboxOpen": {
+    "message": "Ouvrir"
+  },
+  "inboxMarkRead": {
+    "message": "Marquer comme lu"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ travaille",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Arrêté"
+  },
+  "inboxStop": {
+    "message": "Arrêter"
+  },
+  "inboxWatch": {
+    "message": "Regarder"
+  },
+  "chatComputerPlace": {
+    "message": "Ordinateur utilisé"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Enregistrer cet onglet, avec le son, pendant deux minutes maximum"
+  },
+  "chatRecordThisTab": {
+    "message": "Enregistrer cet onglet"
+  },
+  "chatRecord": {
+    "message": "Enregistrer"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Poser une question sur cette page…"
+  },
+  "chatMessage": {
+    "message": "Message"
+  },
+  "chatSend": {
+    "message": "Envoyer"
+  },
+  "chatConversation": {
+    "message": "Conversation"
+  },
+  "chatAttachFile": {
+    "message": "Joindre un fichier"
+  },
+  "chatAttach": {
+    "message": "Joindre"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Tracer un cadre sur la page"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Capturer une partie de la page"
+  },
+  "chatRegion": {
+    "message": "Zone"
+  },
+  "chatPointAtPartPage": {
+    "message": "Pointer une partie de la page"
+  },
+  "chatPoint": {
+    "message": "Pointer"
+  },
+  "chatNewConversation": {
+    "message": "Nouvelle conversation"
+  },
+  "chatNew": {
+    "message": "Nouveau"
+  },
+  "chatTalkWithBot": {
+    "message": "Parler avec le bot"
+  },
+  "chatStartLiveCall": {
+    "message": "Lancer un appel en direct"
+  },
+  "chatCall": {
+    "message": "Appeler"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Recharge appliquée : limite quotidienne rétablie."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "Votre espace de travail n'a plus de crédits."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "La limite Casama Cloud d'aujourd'hui est épuisée."
+  },
+  "chatGroupChats": {
+    "message": "Discussions de groupe"
+  },
+  "chatGeneral": {
+    "message": "Général"
+  },
+  "chatLoadEarlier": {
+    "message": "Charger les précédents"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Suivi des baisses de prix activé."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Suivi du prix arrêté."
+  },
+  "chatPreviousVersion": {
+    "message": "Version précédente"
+  },
+  "chatNextVersion": {
+    "message": "Version suivante"
+  },
+  "chatSaveResend": {
+    "message": "Enregistrer et renvoyer"
+  },
+  "chatEdit": {
+    "message": "Édition"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Signaler cette réponse ? Motif ($REASONS$) :",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Signalé. Merci."
+  },
+  "chatReactions": {
+    "message": "Réactions"
+  },
+  "chatReactWith": {
+    "message": "Réagir avec $E$",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Réagir"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Impossible de télécharger ce fichier."
+  },
+  "chatReadAloud": {
+    "message": "Lire à voix haute"
+  },
+  "chatRegenerate": {
+    "message": "Régénérer"
+  },
+  "chatCopied": {
+    "message": "Copié"
+  },
+  "chatCopy": {
+    "message": "Copier"
+  },
+  "chatReport": {
+    "message": "Signaler"
+  },
+  "chatWhatWasSent": {
+    "message": "Ce qui a été envoyé"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Seulement votre message"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Ouvrir la chronologie de l'exécution"
+  },
+  "chatPage": {
+    "message": "Page : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Adresse de la page"
+  },
+  "chatSelection": {
+    "message": "Sélection · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Transcription"
+  },
+  "chatPageText": {
+    "message": "Texte de la page"
+  },
+  "chatScreenshot": {
+    "message": "Capture d'écran"
+  },
+  "chatRemoveAppMention": {
+    "message": "Retirer la mention de l'app"
+  },
+  "chatTenFilesAtMost": {
+    "message": "Dix fichiers maximum."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Les fichiers sont limités à 50 Mo."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "L'image n'a pas pu être chargée ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Aucun onglet ouvert."
+  },
+  "chatStop": {
+    "message": "Arrêter $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Rien n'a été enregistré."
+  },
+  "chatPartPagePng": {
+    "message": "Partie de la page.png"
+  },
+  "chatDictate": {
+    "message": "Dicter"
+  },
+  "chatDictateMessage": {
+    "message": "Dicter un message"
+  },
+  "chatMic": {
+    "message": "Micro"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Autorisez le micro dans l'onglet qui s'ouvre, puis réessayez."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Transcription de vos paroles…"
+  },
+  "chatScreenshotPng": {
+    "message": "Capture d'écran.png"
+  },
+  "chatSending": {
+    "message": "Envoi de $LABEL$…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Onglet : $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Partie de la page : $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Texte de la page, réduit sur cet ordinateur (taille d'origine : $SIZE$)",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "Connecté : $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Vérification de sa réponse…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Relisez-le d'abord : il va dans la zone de texte de la page, et la page peut le voir."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Cette page a changé ; copiez plutôt la réponse."
+  },
+  "chatPutIntoTextBox": {
+    "message": "Inséré dans la zone de texte. Vérifiez-le, puis envoyez-le vous-même."
+  },
+  "chatTextBoxIsGone": {
+    "message": "La zone de texte a disparu ; copiez plutôt la réponse."
+  },
+  "chatPutItInText": {
+    "message": "L'insérer dans la zone de texte"
+  },
+  "chatWorking": {
+    "message": "En cours : $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "En cours : $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Échec de l'outil"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "Le bot a besoin de votre aide à l'écran."
+  },
+  "chatServer": {
+    "message": "Serveur"
+  },
+  "chatLocalServer": {
+    "message": "Serveur local"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ a besoin que vous vous reconnectiez dans l'app de bureau Casama.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Enregistré dans À propos de vous."
+  },
+  "chatSavedMemory": {
+    "message": "Enregistré en mémoire."
+  },
+  "chatUndo": {
+    "message": "Annuler"
+  },
+  "chatUndone": {
+    "message": "Annulé"
+  },
+  "chatUsingSkill": {
+    "message": "Compétence utilisée : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Passage à un modèle de secours."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Point de contrôle enregistré : $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Démarrage de l'ordinateur du bot…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Widget mis à jour"
+  },
+  "chatWidget": {
+    "message": "Widget : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "L'exécution a échoué."
+  },
+  "chatStopped": {
+    "message": "Arrêté."
+  },
+  "chatClickPartPageYou": {
+    "message": "Cliquez sur la partie de la page qui vous intéresse"
+  },
+  "chatSkill": {
+    "message": "Compétence · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Utiliser la compétence $NAME$ : ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Aucune commande de page"
+  },
+  "chatAddThemInSettings": {
+    "message": "Ajoutez-en dans Réglages"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Demander à tous les bots de ce groupe"
+  },
+  "chatBotInThisGroup": {
+    "message": "Bot de ce groupe"
+  },
+  "chatApps": {
+    "message": "Apps"
+  },
+  "chatTabs": {
+    "message": "Onglets"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Autoriser Casama à lister les onglets ouverts"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Nécessaire pour choisir un autre onglet avec @"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama doit voir les titres de vos onglets pour en ajouter un."
+  },
+  "chatThisPageBefore": {
+    "message": "Cette page auparavant : $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Afficher"
+  },
+  "chatNothingOnServerFor": {
+    "message": "Rien sur le serveur pour cette page."
+  },
+  "chatOnThisComputer": {
+    "message": "Sur cet ordinateur :"
+  },
+  "chatThisComputer": {
+    "message": "Cet ordinateur"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Réponse donnée sur cet ordinateur. Rien n'a été envoyé."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Réponse en cours sur cet ordinateur…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Réponse donnée sur cet ordinateur : vous réservez le contenu des pages aux modèles privés. Rien n'a été envoyé."
+  },
+  "chatOnCall": {
+    "message": "En appel"
+  },
+  "chatCallEnded": {
+    "message": "Appel terminé"
+  },
+  "chatCallCouldntStart": {
+    "message": "L'appel n'a pas pu démarrer"
+  },
+  "chatUnmute": {
+    "message": "Réactiver le son"
+  },
+  "chatMute": {
+    "message": "Couper le son"
+  },
+  "chatHangUp": {
+    "message": "Raccrocher"
+  },
+  "chatClose": {
+    "message": "Fermer"
+  },
+  "chatApproveThisStep": {
+    "message": "Approuver cette étape ?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Risque faible"
+  },
+  "riskMedium": {
+    "message": "Risque moyen"
+  },
+  "riskHigh": {
+    "message": "Risque élevé"
+  },
+  "riskOnPlace": {
+    "message": " · sur $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "Il ajoute $FILE$ à une page sur $HOST$",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Traduire la page"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "La page est déjà dans votre langue."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Traduit sur cet ordinateur."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Traduire cette page dans ma langue."
+  },
+  "moreReadPageAloud": {
+    "message": "Lire la page à voix haute"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Lecture à voix haute. Appuyez à nouveau pour arrêter."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Surveiller une partie de cette page"
+  },
+  "moreReadItForMe": {
+    "message": "La lire pour moi plus tard"
+  },
+  "moreSendTheseTabs": {
+    "message": "Envoyer ces onglets"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama doit voir vos onglets pour les envoyer."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Aucun de ces onglets ne peut être envoyé."
+  },
+  "moreSearchCasama": {
+    "message": "Rechercher dans Casama"
+  },
+  "moreThisPage": {
+    "message": "Cette page"
+  },
+  "moreRoutines": {
+    "message": "Routines"
+  },
+  "moreLiveView": {
+    "message": "Vue en direct"
+  },
+  "moreUsageThisMonth": {
+    "message": "Utilisation ce mois-ci"
+  },
+  "moreYourBrowser": {
+    "message": "Votre navigateur"
+  },
+  "moreThisBrowser": {
+    "message": "Ce navigateur"
+  },
+  "moreSearching": {
+    "message": "Recherche…"
+  },
+  "moreNothingFound": {
+    "message": "Aucun résultat."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ est en cours.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Exécuter"
+  },
+  "morePause": {
+    "message": "Mettre en pause"
+  },
+  "moreResume": {
+    "message": "Reprendre"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Aucune routine pour l'instant."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama n'arrive pas à joindre Google Meet. Réactivez les notes de réunion dans Réglages."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama prend des notes à partir des sous-titres"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Activez les sous-titres dans Meet (bouton CC) : les notes en proviennent."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Prendre des notes à partir des sous-titres"
+  },
+  "moreMeetingNotes": {
+    "message": "Notes de réunion"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Cette fonction recueille ce qu'affichent les sous-titres de Meet, les paroles de tout le monde, jusqu'à ce que vous arrêtiez. Une bannière s'affiche à votre écran pendant ce temps. Enregistrer les propos des autres peut nécessiter leur consentement là où vous êtes : prévenez-les d'abord."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Copié. Collez-le dans le chat de Meet."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Copier un message pour le chat"
+  },
+  "moreIveToldOthersOn": {
+    "message": "J'ai prévenu les autres participants"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Prise de notes à partir des sous-titres"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Aucun sous-titre n'a été recueilli."
+  },
+  "moreStopWriteNotes": {
+    "message": "Arrêter et rédiger les notes"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Arrêté. Rien n'a été envoyé."
+  },
+  "moreStopWithoutSending": {
+    "message": "Arrêter sans envoyer"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Aucun ordinateur n'est allumé pour le moment."
+  },
+  "morePopOut": {
+    "message": "Détacher"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Prendre le contrôle dans Casama"
+  },
+  "moreStopWatching": {
+    "message": "Arrêter le suivi"
+  },
+  "moreUnlimited": {
+    "message": "Illimité"
+  },
+  "moreUseResetSaved": {
+    "message": "Utiliser une recharge ($AVAILRESETS$ en réserve)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Voir les forfaits"
+  },
+  "moreOwnKeys": {
+    "message": "Vos propres clés"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Utiliser la recharge quotidienne (reste : $AVAILABLERESETS$)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Vérifiez votre connexion.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama ne peut toujours pas lire ce site."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Autorisé. Réessayez."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Autoriser sur ce site"
+  },
+  "commonTryAgain": {
+    "message": "Réessayer"
+  },
+  "commonMinAgo": {
+    "message": "il y a $VALUE$ min",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "il y a $VALUE$ h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "En cours…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Un bot a besoin que vous preniez le contrôle"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Connexion demandée pour $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Ordinateur"
+  },
+  "chatCardTakeControl": {
+    "message": "Prendre le contrôle"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Nom d'utilisateur ou e-mail"
+  },
+  "chatCardPassword": {
+    "message": "Mot de passe"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Envoyer au coffre et se connecter"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Envoyé directement dans votre coffre pour $HOST$. Jamais stocké dans ce navigateur.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Mémoriser pour la prochaine fois"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Identifiant partagé pour $HOST$. Le bot se connecte.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Partager l'identifiant"
+  },
+  "chatCardExpired": {
+    "message": "Expiré."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Le bot demande : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Envoyer au coffre"
+  },
+  "chatCardDeclined": {
+    "message": "Refusé."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Envoyé au coffre. Le bot peut l'utiliser dès maintenant."
+  },
+  "chatCardSentVault": {
+    "message": "Envoyé au coffre."
+  },
+  "chatCardSubmit": {
+    "message": "Proposer"
+  },
+  "chatCardAnswered": {
+    "message": "Réponse envoyée."
+  },
+  "chatCardCancelled": {
+    "message": "Annulé."
+  },
+  "chatCardMcpServer": {
+    "message": "Serveur MCP"
+  },
+  "chatCardCheckingServer": {
+    "message": "Vérification du serveur…"
+  },
+  "chatCardConnect": {
+    "message": "Connecter $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ fonctionne sur votre propre ordinateur. Ajoutez-le dans l'app de bureau Casama, sous Serveurs MCP locaux.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Ouvrir Intégrations dans Casama"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Terminez la connexion dans l'onglet qui s'est ouvert…"
+  },
+  "chatCardConnected": {
+    "message": "Connecté : $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Délai dépassé en attendant la connexion."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "Clé API ou jeton"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Saisissez d'abord une clé API."
+  },
+  "chatCardSignIn": {
+    "message": "Se connecter à $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ a mis fin à l'appel",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Connexion perdue"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Terminé après un silence"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Limite d'appel atteinte"
+  },
+  "chatCardNoAnswer": {
+    "message": "Aucune réponse"
+  },
+  "chatCardVoiceCall": {
+    "message": "Appel vocal"
+  },
+  "chatCardPhoneCall": {
+    "message": "Appel téléphonique"
+  },
+  "chatCardCallBack": {
+    "message": "Rappeler"
+  },
+  "chatCardWritingSummary": {
+    "message": "Rédaction d'un résumé…"
+  },
+  "chatCardTranscript": {
+    "message": "Transcription ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Vous : "
+  },
+  "chatCardGalleryItem": {
+    "message": "Élément de la galerie"
+  },
+  "chatCardViewInGallery": {
+    "message": "Voir dans la Galerie"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ jetons",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Automatique"
+  },
+  "screenBotsScreen": {
+    "message": "Écran du bot"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Aperçu de l'écran du bot"
+  },
+  "screenLive": {
+    "message": "En direct"
+  },
+  "screenHideScreenPreview": {
+    "message": "Masquer l'aperçu de l'écran"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Vous êtes hors ligne. L'élément est gardé ici et sera envoyé à votre retour en ligne."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Capture d'écran enregistrée dans la Bibliothèque."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Enregistré dans la Bibliothèque en PDF."
+  },
+  "librarySavedLibrary": {
+    "message": "Enregistré dans la Bibliothèque."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Note enregistrée dans la Bibliothèque."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Image enregistrée dans la Bibliothèque."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "Le site est en cours d'ajout aux connaissances."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "La page est en cours d'ajout aux connaissances."
+  },
+  "libraryTaskMade": {
+    "message": "Tâche créée."
+  },
+  "libraryProject": {
+    "message": "Projet"
+  },
+  "libraryNoProject": {
+    "message": "Aucun projet"
+  },
+  "libraryWholeWorkspace": {
+    "message": "Tout l'espace de travail"
+  },
+  "libraryFilterLibrary": {
+    "message": "Filtrer la Bibliothèque…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Filtrer la Bibliothèque"
+  },
+  "libraryImages": {
+    "message": "Images"
+  },
+  "libraryDocs": {
+    "message": "Docs"
+  },
+  "libraryNotes": {
+    "message": "Notes"
+  },
+  "libraryFiles": {
+    "message": "Fichiers"
+  },
+  "librarySaveThisPage": {
+    "message": "Enregistrer cette page"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "Dans un projet"
+  },
+  "librarySendItCasama": {
+    "message": "L'envoyer à Casama"
+  },
+  "libraryFor": {
+    "message": "Pour"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Ajouter la page aux connaissances"
+  },
+  "libraryAddWholeSite": {
+    "message": "Ajouter tout le site"
+  },
+  "libraryMakeTask": {
+    "message": "Créer une tâche"
+  },
+  "libraryOpenTasks": {
+    "message": "Tâches à faire"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Aucune tâche à faire."
+  },
+  "libraryMarkDone": {
+    "message": "Marquer « $TITLE$ » comme terminée",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Tâche marquée comme terminée."
+  },
+  "libraryTaskReopened": {
+    "message": "Tâche rouverte."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$ en attente d'envoi à votre retour en ligne.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Retiré de la Bibliothèque."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Rien ne correspond à ce filtre."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "La Bibliothèque est vide pour l'instant."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Tous les bots, y compris les nouveaux"
+  },
+  "browserPickAtLeastOne": {
+    "message": "Choisissez au moins un bot."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "Les bots autorisés peuvent ouvrir des pages et agir dans ce navigateur, où vos sessions sont déjà ouvertes. Chacun travaille dans son propre groupe d'onglets et ne voit jamais vos autres onglets. Les étapes qui envoient, achètent, suppriment, publient, partagent ou se connectent vous sont d'abord soumises. Pendant qu'un bot travaille, Chrome affiche une barre indiquant que Casama débogue ce navigateur ; son bouton Annuler arrête le bot."
+  },
+  "browserConnected": {
+    "message": "Connecté"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Ce navigateur est associé · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Bots autorisés à l'utiliser"
+  },
+  "browserTeachSkillHere": {
+    "message": "Enseigner une compétence ici"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Dissocié. Les bots ne peuvent plus utiliser ce navigateur."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Dissocier ce navigateur"
+  },
+  "browserNever": {
+    "message": "Jamais"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "En cours dans ce navigateur"
+  },
+  "browserWaitingForYou": {
+    "message": "En attente"
+  },
+  "browserHandBack": {
+    "message": "Rendre le contrôle"
+  },
+  "browserStopRecording": {
+    "message": "Arrêter l'enregistrement"
+  },
+  "browserBotTeach": {
+    "message": "Bot à qui enseigner"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Faites une tâche une fois dans l'onglet ouvert, et Casama en fait une compétence que le bot pourra refaire ici."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Ouvrez d'abord la page de départ."
+  },
+  "browserTeachInThisTab": {
+    "message": "Enseigner dans cet onglet"
+  },
+  "browserWritingSkill": {
+    "message": "Rédaction de la compétence…"
+  },
+  "browserSavedSkill": {
+    "message": "Compétence « $NAME$ » enregistrée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Enregistrer la compétence"
+  },
+  "browserEditInCasama": {
+    "message": "Modifier dans Casama"
+  },
+  "browserDiscard": {
+    "message": "Ignorer"
+  },
+  "browserStartOver": {
+    "message": "Recommencer"
+  },
+  "helperSummarizeVideo": {
+    "message": "Résumer la vidéo"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Résumez cette vidéo en cinq points, avec les horodatages."
+  },
+  "helperChapters": {
+    "message": "Chapitres"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Listez les chapitres de cette vidéo avec leurs horodatages."
+  },
+  "helperSummarizeThread": {
+    "message": "Résumer la discussion"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Résumez cette conversation e-mail : qui veut quoi, et à quoi il reste à répondre."
+  },
+  "helperDraftReply": {
+    "message": "Rédiger une réponse"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Rédigez une réponse à cette conversation e-mail avec mon style. Répondez uniquement avec le texte de l'e-mail."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Résumer la pull request"
+  },
+  "helperSummarizeIssue": {
+    "message": "Résumer l'issue"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Résumez ceci : de quoi il s'agit, où ça en est et ce qui est demandé."
+  },
+  "helperReviewNotes": {
+    "message": "Notes de revue"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Rédigez des notes de revue pour cette pull request : risques, questions et suggestions."
+  },
+  "helperAnswerThis": {
+    "message": "Répondre"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Répondez à ma recherche à partir de ces résultats, avec les liens utilisés : $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Résumez cette discussion : les points principaux, les accords et les désaccords."
+  },
+  "helperCompare": {
+    "message": "Comparer"
+  },
+  "helperCompareThisProductWith": {
+    "message": "Comparez ce produit à deux ou trois alternatives : prix, points forts, points faibles."
+  },
+  "helperWatchPrice": {
+    "message": "Suivre le prix"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube : résumé et chapitres"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail : résumé de la conversation et brouillon de réponse"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub : résumés de pull requests et d'issues, notes de revue"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Résultats de recherche : une réponse à côté"
+  },
+  "helperLongThreadsOnX": {
+    "message": "Longues discussions sur X, LinkedIn et Reddit"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Pages d'achat : comparer, suivre le prix"
+  },
+  "pagebarAsk": {
+    "message": "Demander"
+  },
+  "pagebarExplainThis": {
+    "message": "Expliquez ceci."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Résumez ceci."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Traduis ceci en français (ou en anglais s’il est déjà en français)."
+  },
+  "pagebarHighlight": {
+    "message": "Surligner"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Impossible d'enregistrer le surlignage."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Surligné. Vos bots peuvent le retrouver."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Écrire avec Casama"
+  },
+  "pagebarDraftIt": {
+    "message": "Le rédiger"
+  },
+  "pagebarDraftNewOne": {
+    "message": "En rédiger un nouveau"
+  },
+  "pagebarShorten": {
+    "message": "Raccourcir"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Répondre avec mon style"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Masquer"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "Une réponse a déjà été donnée."
+  },
+  "askYouCanChangeSites": {
+    "message": "Vous pourrez modifier les sites plus tard dans les options de Casama, sous Votre navigateur."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "Sans réponse sous 5 minutes, le bot reçoit un refus."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Connectez-vous à Casama pour regarder."
+  },
+  "liveLiveView": {
+    "message": "$NAME$ : vue en direct",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Vidéo en direct"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · avec des captures d'écran",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Captures d'écran ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Captures d'écran"
+  },
+  "cardStale": {
+    "message": " · Obsolète ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Surveillé"
+  },
+  "cardWatchPrice": {
+    "message": "Suivre le prix"
+  },
+  "cardRefresh": {
+    "message": "Actualiser"
+  },
+  "cardStays": {
+    "message": "Hébergements"
+  },
+  "cardProducts": {
+    "message": "Produits"
+  },
+  "cardOpenMap": {
+    "message": "Ouvrir la carte ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · zoom $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Objet"
+  },
+  "cardDraftPost": {
+    "message": "Brouillon de publication"
+  },
+  "cardMessageDraft": {
+    "message": "Brouillon de message"
+  },
+  "cardTo": {
+    "message": "À : $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Avec : $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Ajouter au calendrier"
+  },
+  "cardSkip": {
+    "message": "Passer"
+  },
+  "cardReply": {
+    "message": "Répondre à $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Répondre"
+  },
+  "cardChoose": {
+    "message": "Choisir : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Choisir"
+  },
+  "cardNoneThese": {
+    "message": "Aucun de ceux-ci"
+  },
+  "cardNone": {
+    "message": "Aucun"
+  },
+  "cardCancelIt": {
+    "message": "Annuler"
+  },
+  "cardHL": {
+    "message": " Max. $VALUE$° Min. $VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Ressenti $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Humidité $VALUE$ %",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Vent $VALUE$ km/h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "Prévisions $FILTER$",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Jour : $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "à partir de $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Direct"
+  },
+  "cardHM": {
+    "message": "$VALUE$ h $VALUE2$ min",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Réserver le vol ↗"
+  },
+  "cardPros": {
+    "message": "Avantages"
+  },
+  "cardCons": {
+    "message": "Inconvénients"
+  },
+  "cardVerdict": {
+    "message": "Verdict : $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Bonne réponse ! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Réponse : $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Total"
+  },
+  "cardConfirm": {
+    "message": "Confirmer"
+  },
+  "cardTrackPackage": {
+    "message": "Suivre le colis"
+  },
+  "cardTrack": {
+    "message": "Suivre"
+  },
+  "cardViewOrder": {
+    "message": "Voir la commande ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Ouvrir dans Casama ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Déconnexion effectuée. Reconnectez-vous dans Réglages."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "Le serveur a refusé ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Pour info : je prends des notes de cet appel à partir des sous-titres avec Casama. Dites-moi si vous préférez que je ne le fasse pas."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Les pages de Casama ne peuvent pas être lues ni envoyées à un bot."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Les sites de banque et de paiement sont désactivés par défaut."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Les sites de santé sont désactivés par défaut."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Les gestionnaires de mots de passe sont désactivés par défaut."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Les sites d'identité officielle sont désactivés par défaut."
+  },
+  "guardYouPutThisSite": {
+    "message": "Vous avez mis ce site sur votre liste d'exclusion."
+  },
+  "recordAlreadyRecording": {
+    "message": "Enregistrement déjà en cours."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ ne peut pas enregistrer d'onglet.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "L'autorisation du micro a été refusée."
+  },
+  "contextPageAddressTitle": {
+    "message": "Adresse et titre de la page"
+  },
+  "contextSelectedText": {
+    "message": "Texte sélectionné"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Trop de captures attendent d'être envoyées. Connectez-vous d'abord à Internet."
+  },
+  "browserCasamaFor": {
+    "message": "Casama pour $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Saisissez l'adresse du serveur."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Ce n'est pas une adresse web."
+  },
+  "serversAddressMustStartWith": {
+    "message": "L'adresse doit commencer par https://."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Utilisez https:// pour un serveur sur Internet."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Retirez le nom d'utilisateur de l'adresse."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Collez le lien de connexion complet, ou le code qui commence par ksc_."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Ce lien n'est pas un lien de connexion Casama. Affichez-en un nouveau dans l'app."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama a besoin de votre autorisation pour lire cet onglet."
+  },
+  "pageThisPageHasPassword": {
+    "message": "Cette page contient un champ de mot de passe ou de carte, elle n'est donc pas envoyée."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ ne permet pas aux extensions de lire cette page.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "Le PDF n'a pas pu être chargé ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "Ce PDF est trop volumineux pour être lu ici."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Vous réservez le contenu des pages aux modèles privés (Réglages, Ce navigateur comme appareil), et ce bot utilise un modèle hébergé. Désactivez les pastilles de page, ou interrogez un bot qui utilise un modèle privé."
+  },
+  "sessionCantReach": {
+    "message": "Impossible de joindre $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ n'est pas un serveur Casama.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ ne peut pas générer de codes de connexion. Utilisez plutôt un code par e-mail.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Saisissez le serveur auquel ce code est destiné."
+  },
+  "sessionThisSignInIs": {
+    "message": "Cette connexion est destinée à $SERVER$, qui ne permet pas ce mode de connexion.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Ce code n'est plus valide. Affichez-en un nouveau dans l'app."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Saisissez votre adresse e-mail."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Saisissez le code reçu par e-mail."
+  },
+  "sessionSignInDidntCome": {
+    "message": "La connexion n'a pas abouti. Si la fenêtre s'est arrêtée sur une autre page, $SERVER$ n'autorise pas encore la connexion depuis ce navigateur : utilisez plutôt un code par e-mail.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "La connexion n'a pas abouti. Réessayez."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Rien sur son écran pour le moment."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "L'ordinateur n'a pas répondu ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Reconnexion…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Vérifiez ceci d'abord."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Cette carte s'ouvre dans l'app Casama."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Lien d'invitation copié."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Thème changé : $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Apparence ouverte dans Casama."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Démarrage de la vidéo en direct…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "Aucun bureau sur cet ordinateur"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Vidéo en direct indisponible"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Vidéo en direct déconnectée"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Échec de la connexion vidéo en direct"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Vidéo en direct terminée"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Délai dépassé pour la vidéo en direct"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Groupe d'onglets ($G$ onglets)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Utilisez Casama sur vos autres appareils"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur tous vos appareils."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone et iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Discussions, appels vocaux et approbations en déplacement."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "App de bureau native avec raccourcis clavier et widgets."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Demandes vocales, approbations et complications de cadran."
+  },
+  "otherDevicesWebApp": {
+    "message": "App web"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Ouvrez votre espace de travail dans n'importe quel navigateur sur app.casama.ai."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Vos discussions, bots, approbations et Bibliothèque restent synchronisés partout où vous vous connectez."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android et Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Téléphone, tablette et montre Wear OS sur Google Play."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad et Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Apps mobiles et montre via casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows et Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Apps de bureau natives, avec prise en charge de l'ordinateur local."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Espace de travail complet dans n'importe quel navigateur sur app.casama.ai."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Tous les téléchargements"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Le modèle intégré de cet ordinateur n'est pas disponible."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "En pause : limite d'étapes de cette exécution atteinte"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Limite gratuite du jour atteinte"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Crédits épuisés pour le moment"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Heures d'ordinateur de ce mois épuisées"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Limite du forfait atteinte"
+  },
+  "billingResetsAtInYour": {
+    "message": "La limite se réinitialise à $LOCAL$, dans votre fuseau horaire. Votre progression est enregistrée.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Ajoutez des crédits ou changez de forfait pour continuer tout de suite."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "La limite se réinitialise à minuit UTC. Sinon, passez à un forfait supérieur pour des limites quotidiennes plus élevées."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "L'espace de travail n'a plus de crédits, la dictée est donc désactivée. Ajoutez des crédits ou changez de forfait dans Facturation."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Ce code est incorrect ou a expiré. Demandez-en un nouveau."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "Aucun compte Casama n'utilise cette adresse e-mail sur ce serveur. Créez-en d'abord un dans l'app."
+  },
+  "authTooManyTriesWait": {
+    "message": "Trop de tentatives. Attendez une minute, puis réessayez."
+  },
+  "authYouWereSignedOut": {
+    "message": "Votre session a pris fin. Reconnectez-vous."
+  },
+  "authSignInIsntAvailable": {
+    "message": "La connexion n'est pas disponible pour le moment. Réessayez dans un instant."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Reformulez ceci pour le rendre plus clair et plus court. Gardez le sens."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Impossible de répondre à l'approbation"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Un bot a besoin de votre approbation"
+  },
+  "alertsBotAsksFor": {
+    "message": "Un bot demande : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Seules les pages web peuvent être utilisées."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Le Chrome Web Store ne peut pas être utilisé par un bot."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Les pages de Casama ne peuvent pas être utilisées par un bot."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Ce site est bloqué pour les bots."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Activez-les dans les options de Casama pour que les bots puissent demander.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Un bot veut travailler sur ce site."
+  },
+  "setHiddenOnceToday": {
+    "message": "Masqué une fois aujourd'hui, car le site a changé."
+  },
+  "setHiddenTimesToday": {
+    "message": "Masqué $COUNT$ fois aujourd'hui, car le site a changé.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · vu le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "1 favori importé."
+  },
+  "setBroughtInBookmarks": {
+    "message": "$COUNT$ favoris importés.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Prix : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Prix sur une page"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$ : $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Une page"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Échap pour annuler)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Tableau"
+  },
+  "pickerHeading": {
+    "message": "Titre"
+  },
+  "pickerButton": {
+    "message": "Bouton"
+  },
+  "pickerPicture": {
+    "message": "Image"
+  },
+  "pickerPart": {
+    "message": "Élément"
+  },
+  "pageDragOverPart": {
+    "message": "Faites glisser sur la zone qui vous intéresse. Échap pour annuler."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Interrogez $NAME$ sur cette page, ou sur autre chose.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Interrogez un bot sur cette page, ou sur autre chose."
+  },
+  "chatPageTitle": {
+    "message": "Page : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "Écran de $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "1 onglet ajouté à votre prochain message."
+  },
+  "moreTabsAdded": {
+    "message": "$COUNT$ onglets ajoutés à votre prochain message.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "prochaine : $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "activée"
+  },
+  "moreRoutinePaused": {
+    "message": "en pause"
+  },
+  "moreOneCaptionLine": {
+    "message": "1 ligne de sous-titres pour l'instant."
+  },
+  "moreCaptionLines": {
+    "message": "$COUNT$ lignes de sous-titres pour l'instant.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Les sous-titres sont désactivés dans Meet."
+  },
+  "moreTranscriptOf": {
+    "message": "Transcription : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Appel Meet"
+  },
+  "moreCreditsLeft": {
+    "message": "Crédits restants : $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Limite quotidienne"
+  },
+  "moreResets": {
+    "message": "réinitialisation $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "$LEFT$ h restantes sur $LIMIT$ h",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 exécution ce mois-ci"
+  },
+  "moreRunsThisMonth": {
+    "message": "$COUNT$ exécutions ce mois-ci",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "1 clé de fournisseur personnelle connectée"
+  },
+  "chatCardOnPlace": {
+    "message": " sur $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "En cours : $TOOL$ (1 étape)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "En cours : $TOOL$ ($COUNT$ étapes)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1 étape utilisée ($FAILED$ en échec)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$ étapes utilisées ($FAILED$ en échec)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1 étape utilisée"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$ étapes utilisées",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "échéance : $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "expiration : $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Enregistrement · 1 étape. Faites la tâche dans l'onglet ; les mots de passe ne sont jamais enregistrés."
+  },
+  "browserRecordingSteps": {
+    "message": "Enregistrement · $COUNT$ étapes. Faites la tâche dans l'onglet ; les mots de passe ne sont jamais enregistrés.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Toute la journée"
+  },
+  "cardAudio": {
+    "message": "Audio"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ caractères",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$ k caractères",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 réaction"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ réactions",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", dont la vôtre"
+  },
+  "askWindowTitle": {
+    "message": "Casama a besoin de vous"
+  },
+  "liveWindowTitle": {
+    "message": "Vue en direct"
+  }
+}

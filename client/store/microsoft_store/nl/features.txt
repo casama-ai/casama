@@ -1,0 +1,8 @@
+AI-collega's met hun eigen afgeschermde computers: een browser, bestanden en apps
+Kijk live mee terwijl een bot werkt, of neem de besturing op elk moment over
+Versturen, boeken, betalen en verwijderen wachten op je akkoord, en Weigeren maakt het werk ongedaan
+Bots starten volgens een schema, als er een e-mail binnenkomt of als een webpagina verandert
+Geheugen en skills die in elke chat beschikbaar blijven
+Ruim 40 kant-en-klare bots, en groepschats met mensen en bots samen
+Bots antwoorden in WhatsApp, Telegram, Slack, Discord en per e-mail
+Open-source apps, SDK's, CLI en veiligheidsregels

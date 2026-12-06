@@ -35,6 +35,12 @@
             "value" : "Vos bots peuvent programmer des alarmes et minuteurs qui sonnent même en mode silencieux, uniquement lorsque vous autorisez Alarmes dans Connexions de l'appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बॉट ऐसे अलार्म और टाइमर सेट कर सकते हैं जो साइलेंट मोड में भी बजें, केवल तब जब आप डिवाइस कनेक्शन में अलार्म की अनुमति दें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,10 +65,34 @@
             "value" : "기기 연결에서 알람을 허용한 경우에만 봇이 무음 모드에서도 울리는 알람과 타이머를 설정할 수 있어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen wekkers en timers instellen die ook in de stille modus afgaan, alleen wanneer je Wekkers toestaat bij Apparaatkoppelingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą ustawiać alarmy i minutniki dzwoniące mimo trybu cichego tylko wtedy, gdy zezwolisz na Alarmy w Połączeniach urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem definir alarmes e timers que tocam mesmo no modo silencioso, somente quando você permitir Alarmes em Conexões de dispositivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут ставить будильники и таймеры, которые звонят даже в беззвучном режиме, только если вы разрешите «Будильники» в разделе «Подключения устройства»."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณจะตั้งนาฬิกาปลุกและตัวจับเวลาที่ดังทะลุโหมดเงียบได้เฉพาะเมื่อคุณอนุญาต นาฬิกาปลุก ใน การเชื่อมต่ออุปกรณ์ เท่านั้น"
           }
         },
         "tr" : {
@@ -125,6 +155,12 @@
             "value" : "Vos bots peuvent répondre aux questions sur votre emploi du temps et ajouter des événements, uniquement lorsque vous activez Calendrier dans Connexions de l'appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बॉट आपके शेड्यूल से जुड़े सवालों के जवाब दे सकते हैं और इवेंट जोड़ सकते हैं, केवल तब जब आप डिवाइस कनेक्शन में कैलेंडर चालू करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -149,10 +185,34 @@
             "value" : "기기 연결에서 캘린더를 켠 경우에만 봇이 일정 질문에 답하고 이벤트를 추가할 수 있어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen vragen over je planning beantwoorden en afspraken toevoegen, alleen wanneer je Agenda aanzet bij Apparaatkoppelingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą odpowiadać na pytania o twój harmonogram i dodawać wydarzenia tylko wtedy, gdy włączysz Kalendarz w Połączeniach urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem responder perguntas sobre sua agenda e adicionar eventos, somente quando você ativar Calendário em Conexões de dispositivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут отвечать на вопросы о расписании и добавлять события только если вы включите «Календарь» в разделе «Подключения устройства»."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณจะตอบคำถามเกี่ยวกับตารางนัดและเพิ่มกิจกรรมได้เฉพาะเมื่อคุณเปิด ปฏิทิน ใน การเชื่อมต่ออุปกรณ์ เท่านั้น"
           }
         },
         "tr" : {
@@ -215,6 +275,12 @@
             "value" : "Vos bots peuvent répondre aux questions sur votre emploi du temps et ajouter des événements, uniquement lorsque vous activez Calendrier dans Connexions de l'appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बॉट आपके शेड्यूल से जुड़े सवालों के जवाब दे सकते हैं और इवेंट जोड़ सकते हैं, केवल तब जब आप डिवाइस कनेक्शन में कैलेंडर चालू करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -239,10 +305,34 @@
             "value" : "기기 연결에서 캘린더를 켠 경우에만 봇이 일정 질문에 답하고 이벤트를 추가할 수 있어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen vragen over je planning beantwoorden en afspraken toevoegen, alleen wanneer je Agenda aanzet bij Apparaatkoppelingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą odpowiadać na pytania o twój harmonogram i dodawać wydarzenia tylko wtedy, gdy włączysz Kalendarz w Połączeniach urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem responder perguntas sobre sua agenda e adicionar eventos, somente quando você ativar Calendário em Conexões de dispositivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут отвечать на вопросы о расписании и добавлять события только если вы включите «Календарь» в разделе «Подключения устройства»."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณจะตอบคำถามเกี่ยวกับตารางนัดและเพิ่มกิจกรรมได้เฉพาะเมื่อคุณเปิด ปฏิทิน ใน การเชื่อมต่ออุปกรณ์ เท่านั้น"
           }
         },
         "tr" : {
@@ -305,6 +395,12 @@
             "value" : "Casama utilise l'appareil photo lorsque vous prenez une photo à envoyer à un bot ou pour votre profil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी बॉट को भेजने या अपनी प्रोफ़ाइल के लिए फ़ोटो खींचते समय, Casama कैमरे का उपयोग करता है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -329,10 +425,34 @@
             "value" : "봇에게 보내거나 프로필에 사용할 사진을 찍을 때 Casama가 카메라를 사용해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama gebruikt de camera wanneer je een foto maakt om naar een bot te sturen of voor je profiel."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama używa aparatu, gdy robisz zdjęcie do wysłania botowi lub na swój profil."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama usa a câmera quando você tira uma foto para enviar a um bot ou usar no seu perfil."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama использует камеру, когда вы делаете фото для отправки боту или для профиля."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama จะใช้กล้องเมื่อคุณถ่ายรูปเพื่อส่งให้บอตหรือตั้งเป็นรูปโปรไฟล์"
           }
         },
         "tr" : {
@@ -395,6 +515,12 @@
             "value" : "Vos bots peuvent rechercher des personnes que vous connaissez, uniquement lorsque vous activez Contacts dans Connexions de l'appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बॉट आपके जानने वाले लोगों को तभी खोज सकते हैं, जब आप डिवाइस कनेक्शन में संपर्क चालू करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -419,10 +545,34 @@
             "value" : "기기 연결에서 연락처를 켠 경우에만 봇이 지인을 찾아볼 수 있어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen bekenden opzoeken, alleen wanneer je Contacten aanzet bij Apparaatkoppelingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą wyszukiwać osoby, które znasz, tylko wtedy, gdy włączysz Kontakty w Połączeniach urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem consultar pessoas que você conhece, somente quando você ativar Contatos em Conexões de dispositivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут находить ваших знакомых только если вы включите «Контакты» в разделе «Подключения устройства»."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณจะค้นหาข้อมูลคนที่คุณรู้จักได้เฉพาะเมื่อคุณเปิด รายชื่อ ใน การเชื่อมต่ออุปกรณ์ เท่านั้น"
           }
         },
         "tr" : {
@@ -485,6 +635,12 @@
             "value" : "Casama utilise Face ID pour déverrouiller l'app lorsque vous activez le verrouillage de l'app et pour confirmer les actions risquées."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप लॉक चालू होने पर, ऐप को अनलॉक करने और जोखिम भरे कामों की पुष्टि करने के लिए Casama Face ID का उपयोग करता है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -509,10 +665,34 @@
             "value" : "Casama는 앱 잠금을 켰을 때 앱 잠금을 해제하고 민감한 작업을 확인하기 위해 Face ID를 사용해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama gebruikt Face ID om de app te ontgrendelen wanneer het appslot aanstaat en om risicovolle acties te bevestigen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama używa Face ID do odblokowania aplikacji po włączeniu blokady aplikacji oraz do potwierdzania ryzykownych działań."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama usa o Face ID para desbloquear o app quando o bloqueio do app está ativado e para confirmar ações arriscadas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama использует Face ID для разблокировки при включённой блокировке приложения и для подтверждения рискованных действий."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama ใช้ Face ID เพื่อปลดล็อกแอปเมื่อคุณเปิดล็อกแอป และเพื่อยืนยันการทำรายการที่มีความเสี่ยง"
           }
         },
         "tr" : {
@@ -575,6 +755,12 @@
             "value" : "Vos bots peuvent voir des résumés quotidiens de votre sommeil, activité, entraînements et rythme cardiaque depuis Apple Santé, uniquement lorsque vous activez Apple Santé dans Connexions de l'appareil. Casama n'écrit jamais dans Apple Santé et ne l'utilise jamais pour des publicités."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके बॉट Apple Health से आपकी नींद, गतिविधि, वर्कआउट और दिल की सेहत का रोज़ का सारांश तभी देख सकते हैं, जब आप डिवाइस कनेक्शन में Apple Health चालू करें। Casama कभी Apple Health में कुछ लिखता नहीं है और इसका उपयोग विज्ञापनों के लिए कभी नहीं करता।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -599,10 +785,34 @@
             "value" : "기기 연결에서 Apple 건강을 켠 경우에만 봇이 수면, 활동, 운동, 심박수 일일 요약을 볼 수 있어요. Casama는 Apple 건강에 절대 기록하지 않으며 이 데이터를 광고에 사용하지도 않아요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen dagelijkse overzichten zien van je slaap, activiteit, work-outs en hart uit Apple Gezondheid, alleen wanneer je Apple Gezondheid aanzet bij Apparaatkoppelingen. Casama schrijft nooit naar Apple Gezondheid en gebruikt het nooit voor advertenties."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą widzieć dzienne podsumowania snu, aktywności, treningów i tętna z Apple Health tylko po włączeniu Apple Health w Połączeniach urządzenia. Casama nigdy nie zapisuje danych w Apple Health i nigdy nie używa ich do reklam."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem ver resumos diários do seu sono, atividade, treinos e coração no Apple Saúde, somente quando você ativar o Apple Saúde em Conexões de dispositivos. O Casama nunca grava no Apple Saúde e nunca usa esses dados para anúncios."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут видеть ежедневные сводки о сне, активности, тренировках и пульсе из Apple Здоровья только если вы включите «Apple Здоровье» в разделе «Подключения устройства». Casama никогда не записывает в Apple Здоровье и не использует эти данные для рекламы."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณจะเห็นสรุปรายวันของการนอนหลับ กิจกรรม การออกกำลังกาย และหัวใจจากแอปสุขภาพของ Apple ได้เฉพาะเมื่อคุณเปิด แอปสุขภาพ ใน การเชื่อมต่ออุปกรณ์ เท่านั้น Casama ไม่เคยเขียนข้อมูลลงแอปสุขภาพและไม่เคยนำไปใช้กับการโฆษณา"
           }
         },
         "tr" : {
@@ -665,6 +875,12 @@
             "value" : "Casama lit uniquement les données Apple Santé ; il n'y écrit jamais."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama केवल Apple Health डेटा पढ़ता है; वह उसमें कभी कुछ लिखता नहीं है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,10 +905,34 @@
             "value" : "Casama는 Apple 건강 데이터를 읽기만 하며 절대 기록하지 않아요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama leest alleen gegevens uit Apple Gezondheid en schrijft er nooit naartoe."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama tylko odczytuje dane Apple Health; nigdy ich nie zapisuje."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama apenas lê dados do Apple Saúde; nunca escreve neles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama только читает данные Apple Здоровья и никогда в них не записывает."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama อ่านข้อมูลจากแอปสุขภาพของ Apple เท่านั้น และไม่เคยเขียนข้อมูลกลับเข้าไป"
           }
         },
         "tr" : {
@@ -755,6 +995,12 @@
             "value" : "Vos bots peuvent consulter et contrôler votre maison HomeKit lorsque vous autorisez Maison dans Connexions de l'appareil ; toute modification demande toujours votre approbation au préalable."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आप डिवाइस कनेक्शन में Home की अनुमति दें, तब आपके बॉट आपके HomeKit घर को चेक और कंट्रोल कर सकते हैं; बदलावों के लिए हमेशा पहले मंज़ूरी माँगी जाती है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -779,10 +1025,34 @@
             "value" : "기기 연결에서 홈을 허용하면 봇이 HomeKit 홈을 확인하고 제어할 수 있으며, 변경 시 항상 먼저 승인을 요청해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je bots kunnen je HomeKit-woning bekijken en bedienen wanneer je Woning toestaat bij Apparaatkoppelingen; wijzigingen vragen altijd eerst om goedkeuring."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje boty mogą sprawdzać i sterować twoim domem HomeKit, gdy zezwolisz na Dom w Połączeniach urządzenia; zmiany zawsze wymagają najpierw zatwierdzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seus bots podem verificar e controlar sua casa do HomeKit quando você permitir Casa em Conexões de dispositivos; alterações sempre pedem aprovação antes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши боты смогут проверять и настраивать ваш дом в HomeKit, если вы разрешите «Дом» в разделе «Подключения устройства». Любое изменение сначала требует вашего одобрения."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตของคุณตรวจเช็กและควบคุมบ้าน HomeKit ได้เมื่อคุณอนุญาต บ้าน ใน การเชื่อมต่ออุปกรณ์ โดยการเปลี่ยนแปลงทุกครั้งจะขอการอนุมัติจากคุณก่อนเสมอ"
           }
         },
         "tr" : {
@@ -845,6 +1115,12 @@
             "value" : "Informez vos bots lorsque vous arrivez à vos lieux nommés ou les quittez, même lorsque Casama est fermé. Seuls le nom du lieu et l'heure sont partagés, jamais votre itinéraire."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama बंद होने पर भी अपनी नामित जगहों पर पहुँचने और वहाँ से निकलने की जानकारी अपने बॉट को दें। केवल जगह का नाम और समय शेयर होता है, आपका रास्ता कभी नहीं।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -869,10 +1145,34 @@
             "value" : "Casama가 닫혀 있을 때도 지정한 장소에 도착하거나 떠날 때 봇에게 알려 줘요. 장소 이름과 시간만 공유되며 이동 경로는 절대 공유되지 않아요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertel je bots wanneer je aankomt bij of vertrekt van je opgeslagen plekken, ook als Casama gesloten is. Alleen de naam van de plek en de tijd worden gedeeld, nooit je route."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informuj boty, kiedy przychodzisz do zapisanych miejsc lub z nich wychodzisz – nawet gdy Casama jest zamknięte. Udostępniana jest tylko nazwa miejsca i czas, nigdy twoja trasa."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avise seus bots quando você chegar ou sair dos seus lugares salvos, mesmo com o Casama fechado. Apenas o nome do lugar e o horário são compartilhados, nunca seu trajeto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщает ботам, когда вы приходите в сохранённые места или уходите из них, даже если Casama закрыт. Передаётся только название места и время — никогда не ваш маршрут."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แจ้งให้บอตรู้เมื่อคุณมาถึงหรือออกจากสถานที่ที่คุณตั้งชื่อไว้ แม้ในขณะที่ปิด Casama อยู่ โดยแชร์เฉพาะชื่อสถานที่และเวลาเท่านั้น ไม่เคยแชร์เส้นทางของคุณ"
           }
         },
         "tr" : {
@@ -935,6 +1235,12 @@
             "value" : "Enregistrez des lieux nommés, comme Maison ou Travail, et laissez vos bots vous rappeler quand partir pour votre prochain rendez-vous. Utilisé uniquement si vous activez Lieux dans Connexions de l'appareil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "घर या दफ़्तर जैसी अपनी नामित जगहें सहेजें, और अपने बॉट को याद दिलाने दें कि आपकी अगली मीटिंग के लिए कब निकलना है। इसका उपयोग तभी होता है जब आप डिवाइस कनेक्शन में “जगहें” चालू करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -959,10 +1265,34 @@
             "value" : "집이나 직장처럼 직접 이름을 붙인 장소를 저장하고, 다음 일정에 맞춰 언제 출발해야 할지 봇이 알려 줘요. ‘기기 연결’에서 ‘장소’를 켠 경우에만 사용돼요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar plekken die je een naam geeft, zoals Thuis of Werk, en laat je bots je eraan herinneren wanneer je moet vertrekken voor je volgende afspraak. Wordt alleen gebruikt als je Plekken aanzet bij Apparaatkoppelingen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuj nazwane miejsca, takie jak Dom czy Praca, i pozwól botom przypominać, kiedy wyjść na następne spotkanie. Używane tylko po włączeniu Miejsc w Połączeniach urządzenia."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salve lugares que você nomear, como Casa ou Trabalho, e deixe seus bots lembrarem quando sair para seu próximo compromisso. Usado somente se você ativar Lugares em Conexões de dispositivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняйте места со своими названиями, например «Дом» или «Работа», чтобы боты напоминали, когда пора выходить на следующую встречу. Используется только если вы включите «Места» в разделе «Подключения устройства»."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกสถานที่ที่คุณตั้งชื่อไว้ เช่น บ้าน หรือ ที่ทำงาน และให้บอตเตือนเมื่อถึงเวลาออกเดินทางไปนัดถัดไป โดยจะใช้เฉพาะเมื่อคุณเปิด สถานที่ ใน การเชื่อมต่ออุปกรณ์ เท่านั้น"
           }
         },
         "tr" : {
@@ -1025,6 +1355,12 @@
             "value" : "Casama utilise le micro pour la dictée et les appels en direct avec vos bots. Uniquement après votre accord, votre voix est envoyée aux fournisseurs d'IA pour vous répondre : Google Gemini pour les appels, OpenAI pour transcrire la dictée en texte."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama आपके बॉट के साथ डिक्टेशन और लाइव कॉल के लिए माइक्रोफ़ोन का उपयोग करता है। केवल आपकी सहमति के बाद, आपको जवाब देने के लिए आपकी आवाज़ AI प्रदाताओं के पास जाती है: कॉल के लिए Google Gemini और डिक्टेशन को टेक्स्ट में बदलने के लिए OpenAI।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1049,10 +1385,34 @@
             "value" : "Casama는 봇과의 받아쓰기와 실시간 통화를 위해 마이크를 사용해요. 동의하신 후에만 음성이 AI 제공업체로 전송돼요(통화는 Google Gemini, 받아쓰기 텍스트 변환은 OpenAI)."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama gebruikt de microfoon voor dicteren en live spraakgesprekken met je bots. Pas nadat je akkoord geeft, gaat je stem naar AI-aanbieders om je te antwoorden: Google Gemini voor gesprekken en OpenAI om dicteren om te zetten in tekst."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama używa mikrofonu do dyktowania i rozmów głosowych na żywo z botami. Dopiero po twojej zgodzie głos trafia do dostawców AI, żeby odpowiedzieć: Google Gemini do rozmów i OpenAI do zamiany dyktowania na tekst."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama usa o microfone para ditado e chamadas ao vivo com seus bots. Só depois que você concordar, sua voz é enviada a provedores de IA para responder a você: Google Gemini nas chamadas e OpenAI para transformar ditado em texto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama использует микрофон для диктовки и звонков с вашими ботами. Только после вашего согласия ваш голос передаётся ИИ-провайдерам для ответа: Google Gemini — для звонков, OpenAI — для преобразования речи в текст."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama ใช้ไมโครโฟนสำหรับการพิมพ์ด้วยเสียงและการโทรแบบสดกับบอตของคุณ เฉพาะเมื่อคุณตกลง เสียงของคุณจะถูกส่งไปยังผู้ให้บริการ AI เพื่อตอบกลับ: Google Gemini สำหรับการโทร และ OpenAI สำหรับแปลงเสียงพูดเป็นข้อความ"
           }
         },
         "tr" : {
@@ -1115,6 +1475,12 @@
             "value" : "Casama ouvre votre photothèque lorsque vous choisissez une photo à envoyer à un bot ou pour votre profil."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी बॉट को भेजने या अपनी प्रोफ़ाइल के लिए फ़ोटो चुनते समय, Casama आपकी फ़ोटो लाइब्रेरी खोलता है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1139,10 +1505,34 @@
             "value" : "봇에게 보내거나 프로필에 사용할 사진을 고를 때 Casama가 사진 라이브러리를 열어요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama opent je fotobibliotheek wanneer je een foto kiest om naar een bot te sturen of voor je profiel."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama otwiera twoją bibliotekę zdjęć, gdy wybierasz zdjęcie do wysłania botowi lub na swój profil."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama abre sua biblioteca de fotos quando você escolhe uma foto para enviar a um bot ou usar no seu perfil."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama открывает вашу библиотеку фото, когда вы выбираете снимок для отправки боту или для профиля."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama จะเปิดคลังรูปภาพของคุณเมื่อคุณเลือกรูปเพื่อส่งให้บอตหรือตั้งเป็นรูปโปรไฟล์"
           }
         },
         "tr" : {
@@ -1205,6 +1595,12 @@
             "value" : "Lorsque le service de dictée de Casama est inaccessible, la reconnaissance vocale intégrée à votre appareil transforme vos paroles en texte."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब Casama की डिक्टेशन सेवा तक न पहुँचा जा सके, तो आपके डिवाइस की अपनी स्पीच रिकग्निशन आपकी बोली गई बात को टेक्स्ट में बदलती है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1229,10 +1625,34 @@
             "value" : "Casama 받아쓰기 서비스에 연결할 수 없을 때 기기 자체 음성 인식으로 말한 내용을 텍스트로 변환해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wanneer de dicteerdienst van Casama onbereikbaar is, zet de spraakherkenning van je eigen apparaat wat je zegt om in tekst."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy usługa dyktowania Casama jest nieosiągalna, rozpoznawanie mowy wbudowane w urządzenie zamienia twoje słowa na tekst."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quando o serviço de ditado do Casama não estiver acessível, o reconhecimento de voz do próprio dispositivo transforma o que você fala em texto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда сервис диктовки Casama недоступен, встроенное распознавание речи вашего устройства переводит сказанное в текст."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อติดต่อบริการพิมพ์ด้วยเสียงของ Casama ไม่ได้ ระบบรู้จำเสียงพูดของอุปกรณ์จะแปลงคำพูดของคุณเป็นข้อความแทน"
           }
         },
         "tr" : {
@@ -1295,6 +1715,12 @@
             "value" : "Si vous l'autorisez, Casama informe Meta lorsque vous installez l'app, rejoignez Casama ou vous abonnez après avoir vu une publicité Casama sur Facebook ou Instagram, afin que nous puissions mesurer quelles publicités fonctionnent. Casama n'affiche jamais de publicités et ne partage jamais vos discussions ni vos fichiers."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आप अनुमति देते हैं, तो Facebook या Instagram पर Casama का विज्ञापन देखने के बाद आपके इंस्टॉल करने, जुड़ने या सदस्यता लेने पर Casama, Meta को बताता है, ताकि हम समझ सकें कि कौन-से विज्ञापन काम करते हैं। Casama कभी विज्ञापन नहीं दिखाता और आपकी चैट या फ़ाइलें कभी शेयर नहीं करता।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1319,10 +1745,34 @@
             "value" : "허용하면 Facebook이나 Instagram에서 Casama 광고를 본 뒤 앱을 설치하거나 가입, 구독할 때 Casama가 Meta에 알려 어떤 광고가 효과적인지 측정해요. Casama는 광고를 절대 표시하지 않으며 대화나 파일도 절대 공유하지 않아요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je dit toestaat, vertelt Casama het aan Meta wanneer je de app installeert, je aanmeldt of je abonneert na een Casama-advertentie op Facebook of Instagram, zodat we kunnen meten welke advertenties werken. Casama toont nooit advertenties en deelt nooit je chats of bestanden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli pozwolisz, Casama poinformuje Meta, gdy zainstalujesz aplikację, założysz konto lub zaczniesz subskrypcję po zobaczeniu reklamy Casama na Facebooku albo Instagramie – żebyśmy mogli mierzyć skuteczność reklam. Casama nigdy nie wyświetla reklam i nigdy nie udostępnia twoich czatów ani plików."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se você permitir, o Casama avisa a Meta quando você instalar, se cadastrar ou assinar após ver um anúncio do Casama no Facebook ou Instagram, para medirmos quais anúncios funcionam. O Casama nunca exibe anúncios e nunca compartilha seus chats ou arquivos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вы разрешите, Casama будет сообщать Meta об установке, регистрации или подписке после просмотра рекламы Casama в Facebook или Instagram, чтобы оценивать эффективность рекламы. Casama никогда не показывает рекламу и никогда не делится вашими чатами или файлами."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากคุณอนุญาต Casama จะแจ้ง Meta เมื่อคุณติดตั้ง สมัครใช้งาน หรือสมัครสมาชิกหลังจากเห็นโฆษณา Casama บน Facebook หรือ Instagram เพื่อใช้วัดผลว่าโฆษณาใดได้ผล Casama จะไม่แสดงโฆษณาและไม่แชร์แชทหรือไฟล์ของคุณเลย"
           }
         },
         "tr" : {

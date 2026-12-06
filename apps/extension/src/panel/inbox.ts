@@ -13,6 +13,7 @@
 import type { Schemas } from "@casama/client";
 import { updateBadge } from "../lib/alerts.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, riskLabel, uiLocale } from "../lib/i18n.ts";
 import { botAvatar, emptyState } from "../lib/look.ts";
 import { markdownNodes } from "../lib/md.ts";
 import { appUrl, type Here, rest } from "../lib/workspace.ts";
@@ -87,7 +88,7 @@ export class InboxView {
     const { api, org, account } = this.here;
     const mine = ++this.loads;
     if (!this.el.childElementCount)
-      this.el.replaceChildren(h("p", { className: "empty" }, "Loading…"));
+      this.el.replaceChildren(h("p", { className: "empty" }, i18n("inboxLoading")));
     try {
       const [bots, approvals, secrets, takeovers, proposals, suggestions, runs, feed, updates] =
         await Promise.all([
@@ -170,10 +171,10 @@ export class InboxView {
     const d = this.lastData;
     if (!d) return;
     const filters: Array<{ id: InboxFilter; label: string }> = [
-      { id: "all", label: "All" },
-      { id: "needs", label: "Needs you" },
-      { id: "briefs", label: "Briefs" },
-      { id: "updates", label: "Updates" },
+      { id: "all", label: i18n("inboxAll") },
+      { id: "needs", label: i18n("inboxNeedsYou") },
+      { id: "briefs", label: i18n("inboxBriefs") },
+      { id: "updates", label: i18n("inboxUpdates") },
     ];
     const bar = h(
       "div",
@@ -210,7 +211,7 @@ export class InboxView {
               .slice(0, 1);
       if (briefs.length) {
         if (this.filter === "briefs")
-          sections.push(h("div", { className: "section-title" }, "Briefs"));
+          sections.push(h("div", { className: "section-title" }, i18n("inboxBriefs")));
         sections.push(...briefs.map((b) => this.brief(b)));
       }
     }
@@ -218,12 +219,12 @@ export class InboxView {
     if (show("needs")) {
       if (d.approvals.length)
         sections.push(
-          h("div", { className: "section-title" }, "Approvals"),
+          h("div", { className: "section-title" }, i18n("inboxApprovals")),
           ...d.approvals.map((a) => this.approval(a)),
         );
       if (d.takeovers.length)
         sections.push(
-          h("div", { className: "section-title" }, "Needs you on screen"),
+          h("div", { className: "section-title" }, i18n("inboxNeedsYouOnScreen")),
           ...d.takeovers.map(
             (t) =>
               takeoverCard(
@@ -251,22 +252,22 @@ export class InboxView {
         );
       if (d.secrets.length)
         sections.push(
-          h("div", { className: "section-title" }, "Asked for"),
+          h("div", { className: "section-title" }, i18n("inboxAskedFor")),
           ...d.secrets.map((s) => this.secret(s)),
         );
       if (d.proposals.length)
         sections.push(
-          h("div", { className: "section-title" }, "Skill proposals"),
+          h("div", { className: "section-title" }, i18n("inboxSkillProposals")),
           ...d.proposals.map((p) => this.skillProposal(p)),
         );
       if (d.suggestions.length)
         sections.push(
-          h("div", { className: "section-title" }, "Suggestions"),
+          h("div", { className: "section-title" }, i18n("inboxSuggestions")),
           ...d.suggestions.map((s) => this.suggestion(s)),
         );
       if (d.runs.length)
         sections.push(
-          h("div", { className: "section-title" }, "Working now"),
+          h("div", { className: "section-title" }, i18n("inboxWorkingNow")),
           ...d.runs.map((r) => this.run(r)),
         );
     }
@@ -277,7 +278,7 @@ export class InboxView {
         h(
           "div",
           { className: "section-title section-row" },
-          h("span", {}, "Updates"),
+          h("span", {}, i18n("inboxUpdates")),
           unread.length
             ? (() => {
                 const btn = h(
@@ -288,7 +289,7 @@ export class InboxView {
                     "data-testid": "mark-all-read",
                     onClick: () => void this.markAllRead(unread, btn),
                   },
-                  "Mark all read",
+                  i18n("inboxMarkAllRead"),
                 ) as HTMLButtonElement;
                 return btn;
               })()
@@ -319,7 +320,7 @@ export class InboxView {
               testid: "inbox-empty",
               message:
                 this.filter === "all"
-                  ? "Nothing needs you right now."
+                  ? i18n("inboxNothingNeedsYouRight")
                   : `Nothing in ${filters.find((f) => f.id === this.filter)?.label ?? "this view"}.`,
             }),
           ]),
@@ -348,7 +349,11 @@ export class InboxView {
     return h(
       "div",
       { className: "item brief", "data-testid": "brief" },
-      this.head(b.bot_id, "Today's brief", `${this.name(b.bot_id)} · ${ago(b.created_at)}`),
+      this.head(
+        b.bot_id,
+        i18n("inboxTodaysBrief"),
+        `${this.name(b.bot_id)} · ${ago(b.created_at)}`,
+      ),
       h("div", { className: "body" }, markdownNodes(long ? `${b.text.slice(0, 1500)}…` : b.text)),
       h(
         "a",
@@ -357,7 +362,7 @@ export class InboxView {
           target: "_blank",
           rel: "noopener",
         },
-        long ? "Read it all in Casama" : "Open in Casama",
+        long ? i18n("inboxReadItAllIn") : i18n("inboxOpenInCasama"),
       ),
     );
   }
@@ -382,14 +387,14 @@ export class InboxView {
       .filter(([, v]) => v !== undefined && v !== null && v !== "")
       .slice(0, 4);
     const place = (a as { place?: { name?: string; kind?: string } }).place;
-    const placeNote = place?.name ? ` · on ${place.name}` : "";
+    const placeNote = place?.name ? i18n("riskOnPlace", place.name) : "";
     const card = h(
       "div",
       { className: "item", "data-testid": "approval" },
       this.head(
         a.bot_id,
         a.summary || a.tool_name,
-        `${this.name(a.bot_id)} · ${a.risk} risk${placeNote} · ${ago(a.created_at)}`,
+        i18n("inboxRisk", this.name(a.bot_id), riskLabel(a.risk), placeNote, ago(a.created_at)),
       ),
       argPairs.length
         ? h(
@@ -417,7 +422,11 @@ export class InboxView {
           this.lastData.approvals = this.lastData.approvals.filter((x) => x.id !== a.id);
         this.updateCount();
         card.replaceChildren(
-          h("div", { className: "meta" }, decision === "approved" ? "Approved" : "Denied"),
+          h(
+            "div",
+            { className: "meta" },
+            decision === "approved" ? i18n("inboxApproved") : i18n("inboxDenied"),
+          ),
         );
         void updateBadge().catch(() => {});
       } catch (e) {
@@ -432,19 +441,19 @@ export class InboxView {
         "data-testid": "approve",
         onClick: () => void decide("approved"),
       },
-      "Approve",
+      i18n("inboxApprove"),
     ) as HTMLButtonElement;
     const denyBtn = h(
       "button",
       { "data-testid": "deny", onClick: () => void decide("denied") },
-      "Deny",
+      i18n("askDeny"),
     ) as HTMLButtonElement;
     const alwaysBtn =
       a.risk !== "high"
         ? (h(
             "button",
             { className: "link", onClick: () => void decide("approved", true) },
-            "Always allow",
+            i18n("askAlwaysAllow"),
           ) as HTMLButtonElement)
         : null;
     buttons.push(approveBtn, denyBtn, ...(alwaysBtn ? [alwaysBtn] : []));
@@ -467,7 +476,7 @@ export class InboxView {
         ? h(
             "details",
             { style: "margin-top:6px" },
-            h("summary", { className: "meta" }, "Preview instructions"),
+            h("summary", { className: "meta" }, i18n("inboxPreviewInstructions")),
             h("pre", { className: "tl-out", style: "margin-left:0" }, p.body_md.slice(0, 800)),
           )
         : "",
@@ -502,7 +511,11 @@ export class InboxView {
           this.lastData.proposals = this.lastData.proposals.filter((x) => x.id !== p.id);
         this.updateCount();
         card.replaceChildren(
-          h("div", { className: "meta" }, accept ? `Saved skill "${p.name}".` : "Dismissed."),
+          h(
+            "div",
+            { className: "meta" },
+            accept ? i18n("inboxSavedSkill", p.name) : i18n("inboxDismissed"),
+          ),
         );
         void updateBadge().catch(() => {});
       } catch (e) {
@@ -517,12 +530,12 @@ export class InboxView {
         "data-testid": "proposal-approve",
         onClick: () => void decide(true),
       },
-      "Approve",
+      i18n("inboxApprove"),
     ) as HTMLButtonElement;
     const dismissBtn = h(
       "button",
       { "data-testid": "proposal-dismiss", onClick: () => void decide(false) },
-      "Dismiss",
+      i18n("inboxDismiss"),
     ) as HTMLButtonElement;
     buttons.push(approveBtn, dismissBtn);
     card.append(h("div", { className: "row" }, approveBtn, dismissBtn));
@@ -534,7 +547,7 @@ export class InboxView {
     const input = h("input", {
       type: "password",
       autocomplete: "off",
-      placeholder: s.kind === "totp" ? "Setup key" : "Value",
+      placeholder: s.kind === "totp" ? i18n("inboxSetupKey") : i18n("inboxValue"),
       "aria-label": s.name,
       "data-secret-id": s.id,
     }) as HTMLInputElement;
@@ -547,12 +560,12 @@ export class InboxView {
     const sendBtn = h(
       "button",
       { className: "primary", type: "submit" },
-      "Send to the server",
+      i18n("inboxSendServer"),
     ) as HTMLButtonElement;
     const declineBtn = h(
       "button",
       { type: "button", onClick: () => void decline() },
-      "Decline",
+      i18n("inboxDecline"),
     ) as HTMLButtonElement;
     const setBusy = (on: boolean) => {
       busy = on;
@@ -565,7 +578,7 @@ export class InboxView {
       { className: "item", "data-testid": "secret" },
       this.head(
         s.bot_id,
-        `${this.name(s.bot_id)} asks for ${s.name}`,
+        i18n("inboxAsksFor", this.name(s.bot_id), s.name),
         `${s.service} · ${s.reason}`,
       ),
       input,
@@ -585,7 +598,7 @@ export class InboxView {
         if (this.lastData)
           this.lastData.secrets = this.lastData.secrets.filter((x) => x.id !== s.id);
         this.updateCount();
-        card.replaceChildren(h("div", { className: "meta" }, "Declined"));
+        card.replaceChildren(h("div", { className: "meta" }, i18n("inboxDeclined")));
         void updateBadge().catch(() => {});
       } catch (e) {
         setBusy(false);
@@ -609,7 +622,7 @@ export class InboxView {
         if (this.lastData)
           this.lastData.secrets = this.lastData.secrets.filter((x) => x.id !== s.id);
         this.updateCount();
-        card.replaceChildren(h("div", { className: "meta" }, "Sent. The bot can use it now."));
+        card.replaceChildren(h("div", { className: "meta" }, i18n("inboxSentBotCanUse")));
         void updateBadge().catch(() => {});
       } catch (e) {
         setBusy(false);
@@ -620,7 +633,9 @@ export class InboxView {
   }
 
   private suggestion(s: Suggestion) {
-    const exp = s.expires_at ? ` · expires ${new Date(s.expires_at).toLocaleDateString()}` : "";
+    const exp = s.expires_at
+      ? ` · ${i18n("inboxExpires", new Date(s.expires_at).toLocaleDateString(uiLocale()))}`
+      : "";
     const card = h(
       "div",
       { className: "item", "data-testid": "suggestion" },
@@ -658,7 +673,11 @@ export class InboxView {
           h(
             "div",
             { className: "meta" },
-            what === "accept" ? "On it" : neverAgain ? "Won't suggest again" : "Dismissed",
+            what === "accept"
+              ? i18n("inboxOnIt")
+              : neverAgain
+                ? i18n("inboxWontSuggestAgain")
+                : i18n("inboxDismissed2"),
           ),
         );
       } catch (e) {
@@ -669,12 +688,12 @@ export class InboxView {
     const doBtn = h(
       "button",
       { className: "primary", onClick: () => void act("accept") },
-      "Do it",
+      i18n("inboxDoIt"),
     ) as HTMLButtonElement;
     const notNowBtn = h(
       "button",
       { onClick: () => void act("dismiss", false) },
-      "Not now",
+      i18n("panelNotNow"),
     ) as HTMLButtonElement;
     const neverBtn = h(
       "button",
@@ -683,7 +702,7 @@ export class InboxView {
         "data-testid": "suggestion-never",
         onClick: () => void act("dismiss", true),
       },
-      "Don't suggest again",
+      i18n("inboxDontSuggestAgain"),
     ) as HTMLButtonElement;
     buttons.push(doBtn, notNowBtn, neverBtn);
     card.append(h("div", { className: "row" }, doBtn, notNowBtn, neverBtn));
@@ -711,7 +730,7 @@ export class InboxView {
           ? h(
               "a",
               { href: appUrl(this.here.account, link), target: "_blank", rel: "noopener" },
-              "Open",
+              i18n("inboxOpen"),
             )
           : "",
         !u.read_at
@@ -741,7 +760,7 @@ export class InboxView {
                     }
                   },
                 },
-                "Mark read",
+                i18n("inboxMarkRead"),
               ) as HTMLButtonElement;
               return btn;
             })()
@@ -781,7 +800,7 @@ export class InboxView {
       { className: "item", "data-testid": "running" },
       this.head(
         r.bot_id,
-        `${this.name(r.bot_id)} is working`,
+        i18n("inboxIsWorking", this.name(r.bot_id)),
         `${r.trigger} · started ${ago(r.created_at)}`,
       ),
     );
@@ -794,14 +813,14 @@ export class InboxView {
           try {
             await this.here.api.cancelRun(r.id);
             if (this.lastData) this.lastData.runs = this.lastData.runs.filter((x) => x.id !== r.id);
-            card.replaceChildren(h("div", { className: "meta" }, "Stopped"));
+            card.replaceChildren(h("div", { className: "meta" }, i18n("inboxStopped")));
           } catch (e) {
             stopBtn.disabled = false;
             toast(message(e));
           }
         },
       },
-      "Stop",
+      i18n("inboxStop"),
     ) as HTMLButtonElement;
     card.append(
       h(
@@ -815,7 +834,7 @@ export class InboxView {
             target: "_blank",
             rel: "noopener",
           },
-          "Watch",
+          i18n("inboxWatch"),
         ),
       ),
     );

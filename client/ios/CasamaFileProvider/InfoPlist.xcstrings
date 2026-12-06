@@ -35,6 +35,12 @@
             "value" : "Ordinateurs Casama"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama कंप्यूटर"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,10 +65,34 @@
             "value" : "Casama 컴퓨터"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama-computers"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komputery Casama"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Computadores Casama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Компьютеры Casama"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คอมพิวเตอร์ Casama"
           }
         },
         "tr" : {

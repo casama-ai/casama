@@ -2705,6 +2705,33 @@
       "funnels": []
     },
     {
+      "name": "push_unavailable",
+      "by": ["client"],
+      "description": "This build or device can't receive pushes, so the person gets none: the Amazon Appstore build (Fire OS has no Google Play services, so no FCM) or Firebase failing to start. Segment by the distribution super property.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["no_fcm_build", "init_failed"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "paywall_unavailable",
+      "by": ["client"],
+      "description": "The paywall opened but the store showed no plans to buy: the Amazon Appstore build until its in-app purchase items exist, or a store that returned nothing. source is the screen that opened it.",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "values": ["store_empty"]
+        }
+      },
+      "funnels": ["F6"]
+    },
+    {
       "name": "app_browser_site_allowed",
       "by": ["client"],
       "description": "The person tapped Let My Bots Use This Site in their device's in-app browser (Sign In to a Site). outcome: saved, failed (reason says why) or already (the site was allowed before).",
@@ -6583,6 +6610,43 @@
           "type": "string",
           "values": ["archive", "file"]
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "setapp_limit_notice_shown",
+      "by": ["client"],
+      "description": "A Setapp member hit a Casama Cloud limit (free allowance used up, paid feature, own provider needed) and saw the calm notice that replaces the paywall, which the Setapp build never shows (docs/SETAPP-PLAN.md). `source` is the same name the paywall uses for where the limit was hit.",
+      "properties": {
+        "source": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "setapp_limit_notice_action",
+      "by": ["client"],
+      "description": "What a Setapp member did with the limit notice: opened Model keys, or closed it (docs/SETAPP-PLAN.md).",
+      "properties": {
+        "source": { "type": "string" },
+        "action": { "type": "string", "values": ["add_key", "dismiss"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "setapp_membership_opened",
+      "by": ["client"],
+      "description": "A Setapp member opened Settings → Casama on Setapp, the page that replaces Billing (docs/SETAPP-PLAN.md).",
+      "properties": {
+        "source": { "type": "string", "values": ["settings"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "setapp_membership_action",
+      "by": ["client"],
+      "description": "A Setapp member tapped one of the free ways to go further on the membership page: a model key, their own sandbox provider, or their own server (docs/SETAPP-PLAN.md).",
+      "properties": {
+        "action": { "type": "string", "values": ["add_key", "own_sandbox", "own_server"] }
       },
       "funnels": []
     }

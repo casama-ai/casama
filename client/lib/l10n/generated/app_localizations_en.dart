@@ -32437,4 +32437,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareMadeWithCasama(String link) {
     return 'Made with Casama: $link';
   }
+
+  @override
+  String get setappMembershipTitle => 'Casama on Setapp';
+
+  @override
+  String get setappMembershipRow => 'Included with your Setapp membership';
+
+  @override
+  String get setappMembershipIntro =>
+      'Casama is part of your Setapp membership, so there is nothing to buy and no plan to pick here.';
+
+  @override
+  String get setappIncludedTitle => 'What your membership includes';
+
+  @override
+  String get setappIncludedLocal =>
+      'Local models: run Ollama, LM Studio or vLLM on this Mac, with no limit and no cost.';
+
+  @override
+  String get setappIncludedKeys =>
+      'Your own keys: use OpenAI, Anthropic, Gemini or OpenRouter at their own prices.';
+
+  @override
+  String get setappIncludedSandbox =>
+      'Your own sandboxes: run bot computers on a provider you already pay for.';
+
+  @override
+  String get setappIncludedServer =>
+      'Your own server: install Casama on this Mac or any computer you own, in one click.';
+
+  @override
+  String get setappIncludedCloud =>
+      'Casama Cloud\'s free allowance, to try bots and computers with nothing set up.';
+
+  @override
+  String get setappLimitTitle => 'You\'ve used Casama Cloud\'s free allowance';
+
+  @override
+  String get setappLimitBody =>
+      'Your Setapp membership covers the app. Casama Cloud\'s free allowance is used up for now, and it refills on its own. To keep going right away, use a model key, a local model or your own server.';
+
+  @override
+  String setappLimitBodyReason(String reason) {
+    return '$reason Your Setapp membership covers the app. To keep going right away, use a model key, a local model or your own server.';
+  }
+
+  @override
+  String get setappAddKey => 'Add a model key';
+
+  @override
+  String get setappOwnSandbox => 'Use your own sandbox';
+
+  @override
+  String get setappOwnServer => 'Run your own server';
 }

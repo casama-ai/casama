@@ -1,0 +1,28 @@
+Casama untuk Firefox menghubungkan browsermu ke bot Casama-mu.
+
+TANYA TENTANG HALAMAN APA PUN
+Buka bilah samping dan tanyakan kepada bot mana pun tentang tab yang sedang kamu buka. Alamat halaman dan teks yang kamu pilih ikut terkirim bersama pesanmu; aktifkan teks halaman, teks PDF, teks langsung video YouTube, atau tangkapan layar kapan pun kamu mau. Setiap chip menampilkan ukurannya, dan “Yang dikirim” di bawah setiap pesan menampilkan persis apa yang terkirim.
+
+Balasan masuk secara mengalir, lengkap dengan kartu dan tombol bot. Hentikan balasan, salin, atau minta dibacakan dengan lantang. Lampirkan file, tempel gambar, seret kotak di atas bagian halaman, atau diktekan pesan.
+
+SIMPAN YANG PENTING
+Simpan halaman ke Pustaka Casama-mu sebagai Markdown, PDF, atau tangkapan layar, ke dalam proyek jika mau. Ingat bagian yang dipilih, tambahkan halaman ke pengetahuan bot, buat tugas darinya, atau impor bookmark-mu ke pengetahuan bot sekali saja. Simpanan yang dibuat saat offline akan terkirim saat kamu kembali online.
+
+LEBIH BANYAK DARI HALAMAN
+Ketik / untuk perintah halaman tersimpan, @ untuk menambahkan tab lain, atau tunjuk bagian halaman yang kamu maksud. Pantau bagian halaman, seperti harga, dan dapatkan kabar saat berubah. Bicara dengan bot dalam panggilan langsung sambil melihat halaman.
+
+KLIK KANAN, PINTASAN, DAN BILAH ALAMAT
+Tanya tentang teks pilihan, tautan, atau gambar dari menu klik kanan. Pintasan keyboard membuka bilah samping, menanyakan teks pilihan, menangkap layar sebagian halaman, atau menyimpannya. Ketik “ca” di bilah alamat untuk langsung bertanya.
+
+TETAP TERHUBUNG
+Lihat apa yang dibutuhkan botmu di Kotak masuk: setujui atau tolak langkah, jawab permintaan, terima saran, dan hentikan eksekusi. Notifikasi memberi tahu saat bot membutuhkanmu, dan lencana bilah alat menunjukkan apa yang menunggu.
+
+PRIVAT SECARA DESAIN
+Ekstensi ini membaca halaman hanya saat kamu meminta, tidak pernah di latar belakang. Ekstensi tidak pernah membaca halaman Casama sendiri atau halaman dengan kolom kata sandi maupun kartu, dan kamu bisa menambahkan situsmu sendiri ke daftar blokir. Sesi masukmu tetap di browser ini.
+
+PAKAI CASAMA DI MANA SAJA
+Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), Android dan Wear OS, Mac, Windows, Linux, serta Firefox, Chrome, Edge, Opera, dan Safari. Dapatkan setiap aplikasi di https://casama.ai/download.
+
+Bekerja dengan Casama Cloud. Kamu memerlukan akun Casama (gratis untuk mulai) di https://casama.ai. Mengizinkan bot bekerja di tabmu sendiri memerlukan Chrome atau Edge.
+
+Aplikasi desktop Casama untuk Mac (diunduh dari casama.ai), Windows, dan Linux juga bisa menjalankan Casama di komputermu sendiri. Gratis untuk penggunaan pribadi; penggunaan bisnis memerlukan lisensi.

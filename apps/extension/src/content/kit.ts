@@ -8,6 +8,8 @@
  * the page as usual, where the person can see what's sent. Its buttons live in a shadow root and
  * ignore clicks the page makes up (isTrusted), so a page can't press them.
  */
+
+import { i18n, uiDir } from "../lib/i18n.ts";
 import { type Helper, helperFor } from "./helpers.ts";
 import type { KitConfig, KitMessage, WriteMode } from "./protocol.ts";
 
@@ -42,6 +44,8 @@ declare const __CASAMA_TARGET__: string;
   `;
 
   const host = document.createElement("casama-kit");
+  // The bar reads in the extension's language, Arabic right to left, whatever the page's own dir.
+  host.setAttribute("dir", uiDir());
   // The page can't hide or shrink the kit to trick a click: these inline !important rules beat its
   // stylesheets, and a click counts only when the kit is visible and on top (see btn).
   host.setAttribute(
@@ -158,15 +162,15 @@ declare const __CASAMA_TARGET__: string;
         void send({ type: "kit:ask", prompt, send: sendNow, selection: text });
       };
       bar.append(
-        btn("Ask", "sb-ask", ask(undefined, false)),
-        btn("Explain", "sb-explain", ask("Explain this.", true)),
-        btn("Summarize", "sb-summarize", ask("Summarize this.", true)),
+        btn(i18n("pagebarAsk"), "sb-ask", ask(undefined, false)),
+        btn(i18n("menuExplain"), "sb-explain", ask(i18n("pagebarExplainThis"), true)),
+        btn(i18n("menuSummarize"), "sb-summarize", ask(i18n("pagebarSummarizeThis"), true)),
         btn(
-          "Translate",
+          i18n("menuTranslate"),
           "sb-translate",
-          ask("Translate this into English (or into my language if it's already English).", true),
+          ask(i18n("pagebarTranslateThisIntoEnglish"), true),
         ),
-        btn("Highlight", "sb-highlight", () => {
+        btn(i18n("pagebarHighlight"), "sb-highlight", () => {
           hideBar();
           void highlight(sel);
         }),
@@ -331,11 +335,11 @@ declare const __CASAMA_TARGET__: string;
       prefix,
       suffix,
     });
-    if (!r?.id) return note(r?.error ?? "Couldn't save the highlight.");
+    if (!r?.id) return note(r?.error ?? i18n("pagebarCouldntSaveHighlight"));
     marks.push(range);
     paint();
     sel.removeAllRanges();
-    note("Highlighted. Your bots can find it.");
+    note(i18n("pagebarHighlightedYourBotsCan"));
   }
 
   // ---------------------------------------------------------------------------
@@ -391,7 +395,7 @@ declare const __CASAMA_TARGET__: string;
         if (!pen) {
           pen = div("pen", "write-button");
           pen.textContent = "C";
-          pen.title = "Write with Casama";
+          pen.title = i18n("pagebarWriteWithCasama");
           pen.addEventListener("mousedown", (ev) => ev.preventDefault());
           pen.addEventListener("click", (ev) => {
             if (!ev.isTrusted) return;
@@ -403,14 +407,18 @@ declare const __CASAMA_TARGET__: string;
                 : (field as HTMLTextAreaElement | null)?.value
             )?.trim();
             menu.append(
-              btn(empty ? "Draft it" : "Draft a new one", "write-draft", pick("draft")),
+              btn(
+                empty ? i18n("pagebarDraftIt") : i18n("pagebarDraftNewOne"),
+                "write-draft",
+                pick("draft"),
+              ),
               ...(empty
                 ? []
                 : [
-                    btn("Rewrite", "write-rewrite", pick("rewrite")),
-                    btn("Shorten", "write-shorten", pick("shorten")),
+                    btn(i18n("menuRewrite"), "write-rewrite", pick("rewrite")),
+                    btn(i18n("pagebarShorten"), "write-shorten", pick("shorten")),
                   ]),
-              btn("Reply in my voice", "write-reply", pick("reply")),
+              btn(i18n("pagebarReplyInMyVoice"), "write-reply", pick("reply")),
             );
             mount(menu);
             const pr = pen!.getBoundingClientRect();
@@ -468,7 +476,7 @@ declare const __CASAMA_TARGET__: string;
       const el = div("helper", `helper-${helper.name}`);
       const name = document.createElement("span");
       name.className = "name";
-      name.textContent = "Casama";
+      name.textContent = i18n("pagebarCasama");
       el.append(name);
       for (const a of helper.actions(u))
         el.append(
@@ -485,7 +493,7 @@ declare const __CASAMA_TARGET__: string;
         }),
       );
       (el.lastChild as HTMLElement).className = "x";
-      (el.lastChild as HTMLElement).setAttribute("aria-label", "Hide");
+      (el.lastChild as HTMLElement).setAttribute("aria-label", i18n("pagebarHide"));
       mount(el);
       shown = { helper, el };
     };

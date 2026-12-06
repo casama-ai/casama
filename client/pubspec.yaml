@@ -2,7 +2,7 @@ name: casama
 description: "Casama: persistent AI teammates."
 publish_to: none
 # The build number (+N) is shared by every platform and only goes up: raise it for each release.
-version: 0.1.0+142
+version: 0.1.0+143
 
 environment:
   sdk: ^3.13.0
@@ -198,7 +198,7 @@ dependency_overrides:
 # not the Microsoft Store.
 msix_config:
   # gen-native-strings: languages
-  languages: en-us, ar, de, es, fr, id, it, ja, ko, pt-br, tr, vi, zh-hans, zh-hant
+  languages: en-us, ar, de, es, fr, hi, id, it, ja, ko, nl, pl, pt-br, ru, th, tr, vi, zh-hans, zh-hant
   display_name: Casama
   publisher_display_name: Casama
   identity_name: ai.casama.app

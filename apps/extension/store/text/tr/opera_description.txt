@@ -1,0 +1,23 @@
+Casama, tarayıcınızı Casama yapay zeka botlarınıza bağlar.
+
+HER SAYFA HAKKINDA SORUN
+Casama yan panelini açın ve görüntülediğiniz sekme hakkında botlarınızdan herhangi birine soru sorun. Sayfa adresi ve seçili metin yalnızca bir mesaj gönderdiğinizde eklenir; sayfanın tam metnini, PDF metnini, YouTube altyazılarını veya bir ekran görüntüsünü ihtiyaç duyduğunuzda açın. Her mesaj, tam olarak hangi bağlamın gönderildiğini gösterir.
+
+ÖNEMLİ OLANI KAYDEDİN
+Herhangi bir sayfayı Casama Kitaplığınıza Markdown, PDF veya ekran görüntüsü olarak kaydedin, bir botun bilgisine ekleyin ya da ondan bir görev oluşturun. Çevrimdışıyken yaptığınız kayıtlar, tekrar bağlandığınızda otomatik olarak eşitlenir.
+
+BOTLAR TARAYICINIZDA ÇALIŞSIN
+İsteğe bağlı tarayıcı işlemleriyle, izin verdiğiniz bir bot kendi daraltılmış sekme grubunda sayfa açabilir ve adımları yürütebilir; site bazında net izinler ve anında durdurma denetimleriyle.
+
+HER ŞEYDEN HABERDAR OLUN
+Onayları inceleyin, botların sorularını yanıtlayın ve devam eden çalıştırmaları doğrudan Gelen Kutusu sekmesinden ve araç çubuğu rozetinden yönetin.
+
+GİZLİLİK ODAKLI TASARIM
+Casama bir sayfayı yalnızca siz açıkça istediğinizde okur, asla arka planda okumaz. Casama'nın kendi sayfalarını veya parola ya da ödeme alanı olan sayfaları asla okumaz; kendi sitelerinizi de bir engel listesine ekleyebilirsiniz.
+
+CASAMA'YI HER YERDE KULLANIN
+Sohbetleriniz, botlarınız, onaylarınız ve Kitaplığınız web'de (app.casama.ai), Android ve Wear OS'ta, Mac, Windows ve Linux'ta, ayrıca Opera, Chrome, Edge, Firefox ve Safari'de eşitlenir. Tüm uygulamaları https://casama.ai/download adresinden edinin.
+
+Bir Casama hesabı gerekir (https://casama.ai adresinde başlangıç ücretsizdir).
+
+Mac (casama.ai'den indirilen), Windows ve Linux için Casama masaüstü uygulamaları Casama'yı kendi bilgisayarınızda da çalıştırabilir. Kişisel kullanım ücretsizdir; ticari kullanım için lisans gerekir.

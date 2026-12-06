@@ -10,6 +10,7 @@
 
 import { siteDecision } from "../../lib/act/sites.ts";
 import { guardAdditions } from "../../lib/guard-sites.ts";
+import { i18n } from "../../lib/i18n.ts";
 import { clientFor } from "../../lib/session.ts";
 import { getLocal } from "../../lib/store.ts";
 import * as cdp from "./cdp.ts";
@@ -109,9 +110,9 @@ async function world(tabId: number) {
 
 async function api() {
   const d = await pairedDevice();
-  if (!d) throw new Error("Pair this browser first (Let bots use this browser).");
+  if (!d) throw new Error(i18n("teachPairThisBrowserFirst"));
   const account = (await getLocal()).accounts.find((a) => a.id === d.accountId);
-  if (!account) throw new Error("Sign in to the account this browser was paired with.");
+  if (!account) throw new Error(i18n("teachSignInAccountThis"));
   return { d, api: clientFor(account) };
 }
 
@@ -131,7 +132,7 @@ async function publish() {
 
 /** Starts recording in [tabId] for [botId]. */
 export async function startTeach(tabId: number, botId: string): Promise<TeachState> {
-  if (current) throw new Error("A recording is already running.");
+  if (current) throw new Error(i18n("teachRecordingIsAlreadyRunning"));
   // Through the debugger: chrome.tabs leaves the address empty without host access.
   const url = (await cdp.targetInfo(tabId)).url;
   const ownUrls = (await getLocal()).accounts.flatMap((a) => [a.server, a.authUrl]);

@@ -4,6 +4,8 @@
  * keep its own copy of the session in storage we don't control.
  */
 
+import { i18n } from "./i18n.ts";
+
 export interface AuthService {
   authUrl: string;
   anonKey: string;
@@ -30,21 +32,21 @@ export class AuthError extends Error {
 function messageFor(status: number, code: string | undefined, raw: string): string {
   switch (code) {
     case "otp_expired":
-      return "That code is wrong or has run out. Ask for a new one.";
+      return i18n("authThatCodeIsWrong");
     case "otp_disabled":
     case "signup_disabled":
     case "user_not_found":
-      return "There's no Casama account with that email on this server. Create one in the app first.";
+      return i18n("authTheresNoCasamaAccount");
     case "over_email_send_rate_limit":
     case "over_request_rate_limit":
-      return "Too many tries. Wait a minute, then try again.";
+      return i18n("authTooManyTriesWait");
     case "refresh_token_not_found":
     case "refresh_token_already_used":
     case "session_not_found":
-      return "You were signed out. Sign in again.";
+      return i18n("authYouWereSignedOut");
   }
-  if (status === 429) return "Too many tries. Wait a minute, then try again.";
-  if (status >= 500) return "Sign-in isn't available right now. Try again in a moment.";
+  if (status === 429) return i18n("authTooManyTriesWait");
+  if (status >= 500) return i18n("authSignInIsntAvailable");
   return raw || "Sign-in didn't work. Try again.";
 }
 
@@ -85,7 +87,7 @@ async function call<T>(
 
 function checkSession(s: Partial<AuthSession>): AuthSession {
   if (!s.access_token || !s.refresh_token || !s.user?.id)
-    throw new AuthError("Sign-in didn't finish. Try again.", 502);
+    throw new AuthError(i18n("sessionSignInDidntFinish"), 502);
   return { expires_in: 3600, ...s } as AuthSession;
 }
 

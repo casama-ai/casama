@@ -6,6 +6,8 @@
  * Kinds: "site" (this once, always, never) and "step" (allow, deny).
  */
 
+import { i18n } from "../../lib/i18n.ts";
+
 export type AskKind = "site" | "step";
 export type SiteAnswer = "once" | "always" | "never";
 export type StepAnswer = "allow" | "deny";
@@ -67,8 +69,8 @@ export async function ask(input: Omit<Ask, "id" | "created">): Promise<Answer> {
   if (entry && w?.id !== undefined) entry.windowId = w.id;
   const buttons =
     a.kind === "site"
-      ? [{ title: "Allow this once" }, { title: "Always allow" }]
-      : [{ title: "Allow" }, { title: "Deny" }];
+      ? [{ title: i18n("askAllowThisOnce") }, { title: i18n("askAlwaysAllow") }]
+      : [{ title: i18n("askAllow") }, { title: i18n("askDeny") }];
   await chrome.notifications
     ?.create(`act-ask:${a.id}`, {
       type: "basic",

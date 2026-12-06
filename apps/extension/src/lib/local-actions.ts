@@ -3,6 +3,7 @@
  * `app:route`, `app:connect`, `app:invite`, `app:appearance`. Never sent to the chat as a message.
  */
 import type { UiAction } from "./cards.ts";
+import { i18n } from "./i18n.ts";
 import { updateSettings } from "./settings.ts";
 import { applyTheme } from "./theme.ts";
 import { appUrl, type Here } from "./workspace.ts";
@@ -92,7 +93,7 @@ export async function handleLocalUiAction(
         const url = (invite as { url?: string }).url;
         if (url) {
           await copy(url);
-          notify("Invite link copied.");
+          notify(i18n("localActionsInviteLinkCopied"));
         } else {
           await open(appUrl(here.account, "/settings/members"));
         }
@@ -109,10 +110,15 @@ export async function handleLocalUiAction(
           s.theme = mode;
         });
         applyTheme(mode);
-        notify(`Switched to ${mode} theme.`);
+        notify(
+          i18n(
+            "localActionsSwitchedTheme",
+            i18n(mode === "light" ? "setLight" : mode === "dark" ? "setDark" : "setSystem"),
+          ),
+        );
       } else {
         await open(appUrl(here.account, "/settings/appearance"));
-        notify("Opened Appearance in Casama.");
+        notify(i18n("localActionsOpenedAppearanceInCasama"));
       }
       return true;
     }

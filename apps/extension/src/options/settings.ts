@@ -14,6 +14,7 @@ import {
   openShortcuts,
 } from "../lib/browser.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, uiLocale } from "../lib/i18n.ts";
 import { openOtherDevicesDialog } from "../lib/other-devices.ts";
 import { accessToken, signOut } from "../lib/session.ts";
 import {
@@ -42,18 +43,18 @@ export interface PreloadedWorkspace {
 const ACCESS: Array<{ value: SiteAccess; title: string; text: string }> = [
   {
     value: "all",
-    title: "On all sites (recommended)",
-    text: "Casama can read whichever tab you're on when you ask, and the panel follows you from tab to tab. It still reads nothing until you ask.",
+    title: i18n("setOnAllSitesRecommended"),
+    text: i18n("setCasamaCanReadWhichever"),
   },
   {
     value: "sites",
-    title: "On sites you pick",
-    text: "Like the above, but only on the sites you list. Elsewhere, click the Casama button first.",
+    title: i18n("setOnSitesYouPick"),
+    text: i18n("setLikeAboveButOnly"),
   },
   {
     value: "click",
-    title: "When you click",
-    text: "Casama can read a tab only after you click its button or use its menu or shortcut there.",
+    title: i18n("setWhenYouClick"),
+    text: i18n("setCasamaCanReadTab"),
   },
 ];
 
@@ -65,6 +66,7 @@ export async function applySiteAccess(access: SiteAccess, sites: string[]): Prom
   // Only what this card granted: the all-sites patterns and the previous list. Origins granted
   // elsewhere stay (a self-hosted server, Meet for captions, "Allow on this site" in the panel).
   const mine = new Set([
+    "<all_urls>",
     "https://*/*",
     "http://*/*",
     ...originsFor("sites", (await getSettings()).sites ?? []),
@@ -87,25 +89,21 @@ export async function siteAccessCard(onDone: () => void, firstRun = false): Prom
   const sitesInput = h("textarea", {
     placeholder: "docs.example.com\nmail.example.com",
     "data-testid": "sites-input",
-    "aria-label": "Sites",
+    "aria-label": i18n("setSites"),
   }) as HTMLTextAreaElement;
   sitesInput.value = s.sites.join("\n");
   const error = h("div", { className: "error", role: "alert" });
   const form = h(
     "form",
     { className: "card", "data-testid": firstRun ? "first-run-access" : "site-access" },
-    h("h2", {}, firstRun ? "Where may Casama read pages?" : "Site access"),
-    h(
-      "p",
-      { className: "muted" },
-      "Pages are read only when you ask a bot about them or save them. You can change this any time.",
-    ),
+    h("h2", {}, firstRun ? i18n("setWhereMayCasamaRead") : i18n("setSiteAccess")),
+    h("p", { className: "muted" }, i18n("setPagesAreReadOnly")),
     ...(revoked
       ? [
           h(
             "p",
             { className: "muted", "data-testid": "site-access-revoked" },
-            `${browserName()} currently limits Casama's site access more than your saved choice. Pick an option below and click Save to change it.`,
+            i18n("setCurrentlyLimitsCasamasSite", browserName()),
           ),
         ]
       : []),
@@ -123,7 +121,7 @@ export async function siteAccessCard(onDone: () => void, firstRun = false): Prom
         h("span", {}, h("strong", {}, a.title), h("br"), h("span", { className: "muted" }, a.text)),
       ),
     ),
-    h("label", { for: "sites" }, "Sites, one per line (for “On sites you pick”)"),
+    h("label", { for: "sites" }, i18n("setSitesOnePerLine")),
     sitesInput,
     h(
       "div",
@@ -131,7 +129,7 @@ export async function siteAccessCard(onDone: () => void, firstRun = false): Prom
       h(
         "button",
         { className: "primary", type: "submit", "data-testid": "save-access" },
-        firstRun ? "Continue" : "Save",
+        firstRun ? i18n("setContinue") : i18n("setSave"),
       ),
     ),
     error,
@@ -145,27 +143,26 @@ export async function siteAccessCard(onDone: () => void, firstRun = false): Prom
       .map(cleanHost)
       .filter((x): x is string => !!x);
     if (access === "sites" && !sites.length) {
-      error.textContent = "List at least one site.";
+      error.textContent = i18n("setListAtLeastOne");
       return;
     }
     if (await applySiteAccess(access, sites)) onDone();
-    else
-      error.textContent = `${browserName()} didn't give the permission. Pick another option, or try again.`;
+    else error.textContent = i18n("setDidntGivePermissionPick", browserName());
   });
   return form;
 }
 
 function chipsCard(chips: Chips) {
   const labels: Record<keyof Chips, string> = {
-    page: "The page's address and title",
-    selection: "The text you've selected",
-    text: "The page's text",
+    page: i18n("setPagesAddressTitle"),
+    selection: i18n("setTextYouveSelected"),
+    text: i18n("setPagesText"),
     screenshot: "A screenshot",
   };
   return h(
     "div",
     { className: "card", "data-testid": "chip-defaults" },
-    h("h2", {}, "Sent with a message, unless you switch it off"),
+    h("h2", {}, i18n("setSentWithMessageUnless")),
     ...(Object.keys(labels) as (keyof Chips)[]).map((k) =>
       h(
         "label",
@@ -187,14 +184,14 @@ function chipsCard(chips: Chips) {
 
 function themeCard(theme: ThemeMode) {
   const modes: Array<{ value: ThemeMode; label: string }> = [
-    { value: "system", label: "System" },
-    { value: "light", label: "Light" },
-    { value: "dark", label: "Dark" },
+    { value: "system", label: i18n("setSystem") },
+    { value: "light", label: i18n("setLight") },
+    { value: "dark", label: i18n("setDark") },
   ];
   const select = h(
     "select",
     {
-      "aria-label": "Theme",
+      "aria-label": i18n("setTheme"),
       "data-testid": "theme-select",
       onChange: async (e: Event) => {
         const next = (e.target as HTMLSelectElement).value as ThemeMode;
@@ -209,8 +206,8 @@ function themeCard(theme: ThemeMode) {
   return h(
     "div",
     { className: "card", "data-testid": "theme-card" },
-    h("h2", {}, "Appearance"),
-    h("label", { for: "theme-select" }, "Theme"),
+    h("h2", {}, i18n("setAppearance")),
+    h("label", { for: "theme-select" }, i18n("setTheme")),
     select,
   );
 }
@@ -219,19 +216,15 @@ async function neverCard() {
   const s = await getSettings();
   const input = h("textarea", {
     "data-testid": "never-input",
-    "aria-label": "Never-list",
+    "aria-label": i18n("setNeverList"),
   }) as HTMLTextAreaElement;
   input.value = s.neverList.join("\n");
   const note = h("div", { className: "notice", role: "status" });
   return h(
     "div",
     { className: "card", "data-testid": "never-list" },
-    h("h2", {}, "Never read these sites"),
-    h(
-      "p",
-      { className: "muted" },
-      "Always off: Casama's own pages, and pages with a password or card field. Off by default: banking and payments, health sites, password managers and government ID sites. Add your own below, one per line.",
-    ),
+    h("h2", {}, i18n("setNeverReadTheseSites")),
+    h("p", { className: "muted" }, i18n("setAlwaysOffCasamasOwn")),
     input,
     h(
       "div",
@@ -253,10 +246,10 @@ async function neverCard() {
               x.neverList = list;
             });
             input.value = list.join("\n");
-            note.textContent = "Saved.";
+            note.textContent = i18n("setSaved");
           },
         },
-        "Save",
+        i18n("setSave"),
       ),
     ),
     note,
@@ -288,14 +281,14 @@ async function accountCard(account: Account) {
     analytics.disabled = true;
     try {
       const token = await accessToken(account.id);
-      if (!token) throw new Error("You're signed out.");
+      if (!token) throw new Error(i18n("setYoureSignedOut"));
       const res = await fetch(`${account.server}/v1/me/analytics-opt-out`, {
         method: "POST",
         headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
         body: JSON.stringify({ opt_out: !want }),
         signal: AbortSignal.timeout(15_000),
       });
-      if (!res.ok) throw new Error(`Couldn't save that preference (${res.status}).`);
+      if (!res.ok) throw new Error(i18n("setCouldntSaveThatPreference", res.status));
       void chrome.storage.local.set({ crashAccountOptOut: !want }).catch(() => {});
     } catch (e) {
       analytics.checked = !want;
@@ -330,20 +323,20 @@ async function accountCard(account: Account) {
                 h(
                   "span",
                   { className: "muted" },
-                  ` · seen ${new Date(d.last_seen_at).toLocaleDateString("en-US")}`,
+                  i18n("setSeen", new Date(d.last_seen_at).toLocaleDateString(uiLocale())),
                 ),
               ),
             )
-          : [h("li", { className: "muted" }, "No devices take notifications yet.")]),
+          : [h("li", { className: "muted" }, i18n("setNoDevicesTakeNotifications"))]),
       ),
     )
     .catch(() =>
-      devices.replaceChildren(h("li", { className: "muted" }, "Couldn't load devices.")),
+      devices.replaceChildren(h("li", { className: "muted" }, i18n("setCouldntLoadDevices"))),
     );
   return h(
     "div",
     { className: "card", "data-testid": "account-settings" },
-    h("h2", {}, "Notifications and privacy"),
+    h("h2", {}, i18n("setNotificationsPrivacy")),
     h(
       "label",
       { className: "choice" },
@@ -356,14 +349,9 @@ async function accountCard(account: Account) {
             x.notifications = (e.target as HTMLInputElement).checked;
           }),
       }),
-      h("span", {}, "Show a notification when a bot needs you or finishes"),
+      h("span", {}, i18n("setShowNotificationWhenBot")),
     ),
-    h(
-      "label",
-      { className: "choice" },
-      analytics,
-      h("span", {}, "Share which features I use (never page content or addresses)"),
-    ),
+    h("label", { className: "choice" }, analytics, h("span", {}, i18n("setShareWhichFeaturesI"))),
     h(
       "label",
       { className: "choice" },
@@ -376,10 +364,10 @@ async function accountCard(account: Account) {
             x.crashReports = (e.target as HTMLInputElement).checked;
           }),
       }),
-      h("span", {}, "Share crash reports (never page content or addresses)"),
+      h("span", {}, i18n("setShareCrashReportsNever")),
     ),
     err,
-    h("h2", { style: "margin-top:16px" }, "Signed-in devices"),
+    h("h2", { style: "margin-top:16px" }, i18n("setSignedInDevices")),
     devices,
     h(
       "div",
@@ -389,7 +377,7 @@ async function accountCard(account: Account) {
         {
           "data-testid": "sign-out-everywhere",
           onClick: async () => {
-            if (!confirm("Sign out of Casama on every device, including this browser?")) return;
+            if (!confirm(i18n("setSignOutCasamaOn"))) return;
             const token = await accessToken(account.id);
             if (token)
               await logout(
@@ -399,10 +387,10 @@ async function accountCard(account: Account) {
                 "global",
               ).catch(() => {});
             await signOut(account.id);
-            note.textContent = "Signed out everywhere.";
+            note.textContent = i18n("setSignedOutEverywhere");
           },
         },
-        "Sign out everywhere",
+        i18n("setSignOutEverywhere"),
       ),
     ),
     note,
@@ -419,7 +407,7 @@ export async function settingsSection(
   const wrap = h(
     "div",
     { "data-testid": "settings" },
-    h("h1", { style: "margin-top:32px" }, "Settings"),
+    h("h1", { style: "margin-top:32px" }, i18n("setSettings")),
   );
   wrap.append(
     await siteAccessCard(redraw),
@@ -438,7 +426,7 @@ export async function settingsSection(
     h(
       "div",
       { className: "card" },
-      h("h2", {}, "More"),
+      h("h2", {}, i18n("setMore")),
       h(
         "div",
         { className: "row" },
@@ -446,7 +434,7 @@ export async function settingsSection(
           h(
             "button",
             { "data-testid": "open-shortcuts", onClick: () => void openShortcuts() },
-            "Keyboard shortcuts",
+            i18n("setKeyboardShortcuts"),
           ),
         h(
           "button",
@@ -455,17 +443,17 @@ export async function settingsSection(
             "data-testid": "settings-other-devices",
             onClick: () => openOtherDevicesDialog(account, "settings"),
           },
-          "Get Casama on other devices",
+          i18n("setGetCasamaOnOther"),
         ),
         h(
           "a",
           { href: "https://casama.ai/chrome/whats-new", target: "_blank", rel: "noopener" },
-          "What's new",
+          i18n("setWhatsNew"),
         ),
         h(
           "a",
           { href: "https://docs.casama.ai/guide/chrome", target: "_blank", rel: "noopener" },
-          "Help",
+          i18n("setHelp"),
         ),
       ),
     ),
@@ -478,7 +466,7 @@ export async function microphoneScreen(): Promise<HTMLElement> {
   const status = h(
     "p",
     { className: "muted", role: "status" },
-    `${browserName()} will ask to use your microphone.`,
+    i18n("setWillAskUseYour", browserName()),
   );
   const button = h(
     "button",
@@ -490,19 +478,19 @@ export async function microphoneScreen(): Promise<HTMLElement> {
           for (const t of s.getTracks()) t.stop();
           allowed();
         } catch {
-          status.textContent = `${browserName()} didn't allow it. Check the microphone setting for Casama in ${browserName()}'s site settings.`;
+          status.textContent = i18n("setDidntAllowItCheck", browserName(), browserName());
         }
       },
     },
-    "Allow the microphone",
+    i18n("setAllowMicrophone"),
   ) as HTMLButtonElement;
   const allowed = () => {
-    status.textContent = "Done. Close this tab and use the Mic button in the panel.";
-    button.textContent = "Microphone allowed";
+    status.textContent = i18n("setDoneCloseThisTab");
+    button.textContent = i18n("setMicrophoneAllowed");
     button.disabled = true;
   };
   const blocked = () => {
-    button.textContent = "Allow the microphone";
+    button.textContent = i18n("setAllowMicrophone");
     button.disabled = false;
   };
   // Already allowed (or allowed later in the browser's own settings): show it, not the ask.
@@ -516,7 +504,7 @@ export async function microphoneScreen(): Promise<HTMLElement> {
   const card = h(
     "div",
     { className: "card", "data-testid": "microphone" },
-    h("h1", {}, "Dictation"),
+    h("h1", {}, i18n("setDictation")),
     status,
     button,
   );

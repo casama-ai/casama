@@ -1,0 +1,34 @@
+Casama pour Chrome relie votre navigateur à vos bots Casama.
+
+INTERROGEZ N'IMPORTE QUELLE PAGE
+Ouvrez le panneau latéral et posez à n'importe lequel de vos bots une question sur l'onglet ouvert. L'adresse de la page et le texte sélectionné accompagnent votre message ; ajoutez le texte de la page, le texte d'un PDF, les sous-titres d'une vidéo YouTube ou une capture d'écran quand vous en avez besoin. Chaque pastille indique sa taille, et « Ce qui a été envoyé », sous chaque message, montre exactement ce qui est parti.
+
+Les réponses s'affichent au fil de l'eau, avec les cartes et les boutons du bot. Arrêtez une réponse, copiez-la ou faites-la lire à voix haute. Joignez des fichiers, collez des images, tracez un cadre sur une partie de la page ou dictez.
+
+GARDEZ L'ESSENTIEL
+Enregistrez une page dans votre Bibliothèque Casama en Markdown, en PDF ou en capture d'écran, dans un projet si vous le souhaitez. Mémorisez une sélection, ajoutez une page aux connaissances d'un bot ou créez-en une tâche. Ce que vous enregistrez hors ligne part dès votre retour en ligne.
+
+SUR CHAQUE PAGE, QUAND VOUS LE VOULEZ
+Activez une barre à côté du texte sélectionné, un bouton d'écriture dans les zones de texte (rédiger, reformuler, raccourcir, répondre avec votre style) et des aides pour YouTube, Gmail, GitHub, les résultats de recherche, les longues discussions et les pages d'achat. Tapez / pour vos commandes de page enregistrées, @ pour ajouter d'autres onglets, ou pointez la partie de la page qui vous intéresse. Surlignez du texte pour le garder : il réapparaît la fois suivante et vos bots peuvent le retrouver. Surveillez une partie d'une page, comme un prix, et recevez une alerte quand elle change. Mettez des pages de côté pour votre résumé du matin. Parlez avec un bot en appel en direct tout en regardant la page.
+
+SUR VOTRE ORDINATEUR
+Avec l'IA intégrée de Chrome, résumez, expliquez ou traduisez une sélection sans rien envoyer. Les pages longues sont réduites à l'essentiel avant l'envoi, pour économiser des crédits.
+
+CLIC DROIT, RACCOURCIS ET BARRE D'ADRESSE
+Posez une question sur une sélection, un lien ou une image depuis le menu du clic droit. Les raccourcis clavier ouvrent le panneau, posent une question sur la sélection, capturent une partie de la page ou l'enregistrent. Tapez « ca » dans la barre d'adresse pour poser votre question directement.
+
+GARDEZ LA MAIN
+Approuvez ou refusez l'étape d'un bot, répondez à ses demandes, acceptez des suggestions et arrêtez des exécutions, depuis le panneau ou directement depuis une notification Chrome. Le badge de la barre d'outils indique ce qui vous attend.
+
+DES BOTS DANS VOTRE PROPRE NAVIGATEUR
+Laissez les bots de votre choix travailler dans ce navigateur, où vos sessions sont déjà ouvertes : ils n'ont jamais besoin de vos mots de passe. Chacun travaille dans son propre groupe d'onglets nommé et ne voit jamais vos autres onglets. Une bannière avec un bouton Arrêter s'affiche sur chaque onglet qu'il utilise ; cliquez dans l'onglet pour prendre le contrôle, puis rendez le contrôle quand vous avez terminé. Les étapes qui envoient, suppriment, publient, partagent ou se connectent vous sont d'abord soumises ; les achats et les mots de passe restent toujours entre vos mains. Enseignez une tâche à un bot en la faisant une fois.
+
+CONFIDENTIEL DÈS LA CONCEPTION
+L'extension ne lit une page que lorsque vous le demandez (en commençant un message, en activant une pastille, en utilisant le menu ou un raccourci, ou en enregistrant), jamais en arrière-plan. Elle ne lit jamais les pages de Casama ni les pages contenant un champ de mot de passe ou de carte, et les sites de banque, de santé, de gestionnaires de mots de passe et d'identité officielle sont désactivés par défaut. Ajoutez vos propres sites à la liste d'exclusion. Votre connexion reste dans ce navigateur et n'est pas synchronisée.
+
+UTILISEZ CASAMA PARTOUT
+Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur le web (app.casama.ai), Android et Wear OS, Mac, Windows, Linux, ainsi que Chrome, Edge, Firefox, Opera et Safari. Téléchargez toutes les apps sur https://casama.ai/download.
+
+Fonctionne avec Casama Cloud. Vous avez besoin d'un compte Casama (gratuit pour commencer) sur https://casama.ai.
+
+Les apps de bureau Casama pour Mac (à télécharger sur casama.ai), Windows et Linux peuvent aussi faire tourner Casama sur votre propre ordinateur. C'est gratuit pour une utilisation personnelle ; une utilisation professionnelle nécessite une licence.

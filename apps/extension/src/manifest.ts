@@ -107,19 +107,19 @@ export const OPTIONAL_PERMISSIONS = [
 export const COMMANDS: chrome.runtime.ManifestV3["commands"] = {
   _execute_action: {
     suggested_key: { default: "Alt+Shift+C" },
-    description: "Open Casama",
+    description: "__MSG_cmdOpenCasama__",
   },
   "ask-selection": {
     suggested_key: { default: "Alt+Shift+A" },
-    description: "Ask about the selection",
+    description: "__MSG_cmdAskAboutSelection__",
   },
   screenshot: {
     suggested_key: { default: "Alt+Shift+S" },
-    description: "Send a screenshot to a bot",
+    description: "__MSG_cmdSendScreenshotBot__",
   },
   "save-page": {
     suggested_key: { default: "Alt+Shift+L" },
-    description: "Save the page to the Library",
+    description: "__MSG_cmdSavePageLibrary__",
   },
 };
 
@@ -162,7 +162,7 @@ export function buildManifest(
     // Phase 2: `tabs` for "@" other tabs and "send these tabs", asked when first used. Phase 4:
     // the browser as a device, each asked when its switch is turned on.
     optional_permissions: OPTIONAL_PERMISSIONS as chrome.runtime.ManifestOptionalPermission[],
-    optional_host_permissions: ["https://*/*", "http://*/*"],
+    optional_host_permissions: ["https://*/*", "http://*/*", "<all_urls>"],
     ...(target === "e2e" ? { host_permissions: ["<all_urls>"] } : {}),
     externally_connectable: { matches: webAppOrigins(target) },
     commands: COMMANDS,
@@ -216,10 +216,10 @@ function firefoxManifest(target: Target, version: string): chrome.runtime.Manife
       ? [...permissions, ...optional]
       : permissions) as chrome.runtime.ManifestPermission[],
     optional_permissions: optional as chrome.runtime.ManifestOptionalPermission[],
-    optional_host_permissions: ["https://*/*", "http://*/*"],
+    optional_host_permissions: ["https://*/*", "http://*/*", "<all_urls>"],
     ...(target === "e2e" ? { host_permissions: ["<all_urls>"] } : {}),
     commands: {
-      _execute_sidebar_action: { ..._execute_action, description: "Open Casama" },
+      _execute_sidebar_action: { ..._execute_action, description: "__MSG_cmdOpenCasama__" },
       ...commands,
     },
     omnibox: { keyword: "ca" },
@@ -274,7 +274,7 @@ function safariManifest(target: Target, version: string): chrome.runtime.Manifes
     options_ui: { page: "options/options.html", open_in_tab: true },
     permissions: permissions as chrome.runtime.ManifestPermission[],
     optional_permissions: ["tabs"] as chrome.runtime.ManifestOptionalPermission[],
-    optional_host_permissions: ["https://*/*", "http://*/*"],
+    optional_host_permissions: ["https://*/*", "http://*/*", "<all_urls>"],
     ...(target === "e2e" ? { host_permissions: ["<all_urls>"] } : {}),
     commands: COMMANDS,
     omnibox: { keyword: "ca" },

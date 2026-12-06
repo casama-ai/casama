@@ -16,7 +16,7 @@ import '../../core/app_language.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../core/distribution.dart' show isMicrosoftStoreBuild, isSnapBuild, kDistribution;
+import '../../core/distribution.dart' show isMicrosoftStoreBuild, isSnapBuild, kDistribution, upsellsAllowed;
 import '../desktop/full_app_row.dart';
 import '../../core/mac_bridge.dart';
 import '../island/island_settings.dart';
@@ -273,13 +273,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                     subtitle: l10n.usageSubtitle,
                   ),
-                  if (billing?.enabled ?? false)
+                  if (!upsellsAllowed || (billing?.enabled ?? false))
                     GroupedTile(
                       key: const Key('settingsBilling'),
                       icon: LucideIcons.gem,
                       iconColor: colors.warning,
-                      title: l10n.billing,
-                      subtitle: billing!.planName,
+                      title: upsellsAllowed ? l10n.billing : l10n.setappMembershipTitle,
+                      subtitle: upsellsAllowed ? billing!.planName : l10n.setappMembershipRow,
                       onTap: () => open('/settings/billing'), selected: sel('/settings/billing'),
                     ),
                   // Invite friends (D-211): Casama Cloud only.

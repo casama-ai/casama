@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama: AI 에이전트 & 브라우저 도우미"
+  },
+  "extDescription": {
+    "message": "브라우저 속 AI 봇: 탭을 떠나지 않고 페이지에 대해 묻고, 중요한 건 저장하고, 봇에게 답하세요."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Casama 열기"
+  },
+  "cmdAskAboutSelection": {
+    "message": "선택한 내용에 대해 묻기"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "봇에게 스크린샷 보내기"
+  },
+  "cmdSavePageLibrary": {
+    "message": "페이지를 라이브러리에 저장"
+  },
+  "menuAskCasamaAbout": {
+    "message": "“%s”에 대해 Casama에게 묻기"
+  },
+  "menuExplain": {
+    "message": "설명하기"
+  },
+  "menuSummarize": {
+    "message": "요약하기"
+  },
+  "menuTranslate": {
+    "message": "번역하기"
+  },
+  "menuRewrite": {
+    "message": "다시 쓰기"
+  },
+  "menuRememberThis": {
+    "message": "이 내용 기억하기"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "라이브러리에 메모로 저장"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "이 링크에 대해 Casama에게 묻기"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "이 링크를 라이브러리에 저장"
+  },
+  "menuSendThisLinksFile": {
+    "message": "이 링크의 파일을 봇의 컴퓨터로 보내기"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "이 이미지에 대해 Casama에게 묻기"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "이 이미지를 라이브러리에 저장"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "이 페이지에 대해 Casama에게 묻기"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "이 페이지를 라이브러리에 저장"
+  },
+  "menuAddThisPageBots": {
+    "message": "이 페이지를 봇의 지식에 추가"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "이 페이지로 할 일 만들기"
+  },
+  "menuReadItForMe": {
+    "message": "대신 읽어 주기 (다음 브리핑에서)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "이 페이지 일부의 변경 사항 지켜보기"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "이 링크에는 뭐가 있나요?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "이 이미지에는 뭐가 있나요?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "이 페이지에서는 $PRODUCT$에 로그인할 수 없어요.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "이 페이지에서는 그 서버에 로그인할 수 없어요."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ 기능이 지금은 꺼져 있어요.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "먼저 $PRODUCT$ 버전을 $MINVERSION$ 이상으로 업데이트해 주세요.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Casama에 묻기: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "먼저 Casama에 로그인해 주세요."
+  },
+  "kitHighlightsAreOff": {
+    "message": "하이라이트가 꺼져 있어요."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "먼저 이 브라우저를 연결해 주세요 (봇이 이 브라우저 사용하게 하기)."
+  },
+  "teachSignInAccountThis": {
+    "message": "이 브라우저와 연결한 계정으로 로그인해 주세요."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "이미 녹화가 진행 중이에요."
+  },
+  "askAllowThisOnce": {
+    "message": "이번 한 번만 허용"
+  },
+  "askAlwaysAllow": {
+    "message": "항상 허용"
+  },
+  "askAllow": {
+    "message": "허용"
+  },
+  "askDeny": {
+    "message": "거부"
+  },
+  "actYouTookOver": {
+    "message": "직접 조작했어요"
+  },
+  "actYouHandedBack": {
+    "message": "봇에게 돌려줬어요"
+  },
+  "actYouStoppedIt": {
+    "message": "직접 중지했어요"
+  },
+  "actStopped": {
+    "message": "중지됨 ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Chrome의 취소 버튼으로 중지됨"
+  },
+  "actStoppedGroupClosed": {
+    "message": "중지됨: 탭 그룹이 닫혔어요"
+  },
+  "actStoppedUnpaired": {
+    "message": "중지됨: 이 브라우저의 연결이 해제됐어요"
+  },
+  "actStoppedSignedOut": {
+    "message": "중지됨: 로그아웃했어요"
+  },
+  "actYouTookTabBack": {
+    "message": "탭을 다시 가져왔어요"
+  },
+  "actLetWorkOn": {
+    "message": "$BOTNAME$에게 $HOST$에서 작업하도록 허용할까요?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ 이 종류를 다시 켰기 때문에 Casama가 매번 물어봐요.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ 봇이 자기 탭 그룹에서 내 계정으로 로그인한 상태로 $HOST$ 사이트를 열어 사용하려고 해요.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "$HOST$에서 허용됨",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "나에게 넘어옴: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$에게 확인이 필요해요",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. “$BOTNAME$” 탭 그룹에서 이 단계를 직접 마무리해 주세요.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "$BOTNAME$에게 허용할까요: $WHAT$",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "$FROM$에서 읽은 텍스트를 $H$에 입력해요",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "완료"
+  },
+  "actOpenedInNewTab": {
+    "message": "새 탭에서 $HOST$ 열었어요",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ 열었어요",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ 살펴봤어요",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ 읽었어요",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "페이지에서 표를 복사했어요"
+  },
+  "actClicked": {
+    "message": "“$NAME$” 클릭했어요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "“$NAME$” 입력했어요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "입력했어요"
+  },
+  "actPressed": {
+    "message": "$KEY$ 키를 눌렀어요",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "스크린샷을 찍었어요"
+  },
+  "actDismissedDialog": {
+    "message": "대화상자를 닫았어요"
+  },
+  "actAcceptedDialog": {
+    "message": "대화상자를 수락했어요"
+  },
+  "actPutInUploadField": {
+    "message": "업로드 칸에 $NAME$ 파일을 넣었어요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ 다운로드했어요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casama 백그라운드가 응답하지 않았어요."
+  },
+  "setBankingPayments": {
+    "message": "금융 및 결제"
+  },
+  "setHealthPortals": {
+    "message": "건강 포털"
+  },
+  "setPasswordManagers": {
+    "message": "비밀번호 관리자"
+  },
+  "setGovernmentIdSites": {
+    "message": "정부 신분증 사이트"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "내 브라우저: 봇이 작업할 수 있는 곳"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "관리자가 이 브라우저에서 봇을 꺼 두었어요."
+  },
+  "setBotsCanUseThis": {
+    "message": "이 브라우저를 연결하면 봇이 사용할 수 있어요. Casama 패널을 열고 ‘더보기’에서 “봇이 이 브라우저 사용하게 하기”를 누르세요."
+  },
+  "setSaved": {
+    "message": "저장되었어요."
+  },
+  "setAdd": {
+    "message": "추가"
+  },
+  "setRemove": {
+    "message": "삭제"
+  },
+  "setNoneYet": {
+    "message": "아직 없어요."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "다른 사이트는 봇이 처음 사용하려 할 때 물어봐요: 이번 한 번만, 항상, 또는 허용 안 함. Casama 자체 페이지는 항상 꺼져 있어요."
+  },
+  "setBotsMayUseWithout": {
+    "message": "봇이 묻지 않고 사용할 수 있는 곳"
+  },
+  "setBotsMayNeverUse": {
+    "message": "봇이 절대 사용할 수 없는 곳"
+  },
+  "setOffByDefault": {
+    "message": "기본적으로 꺼짐"
+  },
+  "setLetBotsAskUse": {
+    "message": "봇이 $LABEL$ 사용을 요청할 수 있게 하기",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "페이지에서"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "이 기능에는 위의 사이트 접근 권한(모든 사이트 또는 선택한 사이트)이 필요해요. “클릭할 때”로 두면 꺼져 있어요."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Casama가 접근할 수 있는 사이트에서만 동작해요. 누르기 전에는 아무것도 읽지 않아요."
+  },
+  "setBarBesideTextYou": {
+    "message": "선택한 텍스트 옆에 나오는 바"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "묻기, 설명, 요약, 번역, 하이라이트, 그리고 내 페이지 명령어."
+  },
+  "setWriteButtonInText": {
+    "message": "텍스트 상자 안의 쓰기 버튼"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "내 말투로 초안 쓰기, 다시 쓰기, 줄이기, 답장하기. 텍스트가 입력되면 직접 보내면 돼요."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "내 하이라이트 다시 보여 주기"
+  },
+  "setSiteHelpers": {
+    "message": "사이트 도우미"
+  },
+  "setLongPages": {
+    "message": "긴 페이지"
+  },
+  "setSendLessLongPages": {
+    "message": "긴 페이지는 덜 보내기"
+  },
+  "setCutsLongPageDown": {
+    "message": "보내기 전에 이 컴퓨터에서 긴 페이지를 질문과 맞는 부분만 남기고 줄여요. 크레딧이 절약돼요."
+  },
+  "setNameEGTldr": {
+    "message": "이름 (예: tldr)"
+  },
+  "setCommandName": {
+    "message": "명령어 이름"
+  },
+  "setWhatAskEG": {
+    "message": "물어볼 내용 (예: 팀을 위해 이 페이지를 세 줄로 요약해 줘.)"
+  },
+  "setCommandPrompt": {
+    "message": "명령어 프롬프트"
+  },
+  "setPageCommands": {
+    "message": "페이지 명령어"
+  },
+  "setTypeInPanelUse": {
+    "message": "패널에서 /를 입력해 사용하세요. 계정에 저장되므로 모든 브라우저에서 쓸 수 있어요."
+  },
+  "optVersion": {
+    "message": "버전 $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "개인정보 보호"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ 주소와 인터넷 연결을 확인해 주세요. 자체 호스팅 서버라면 $BROWSER$에서 접근 권한을 허용해야 할 수 있어요. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "접근 허용"
+  },
+  "optWelcome": {
+    "message": "$PRODUCT$에 오신 걸 환영해요",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "이 브라우저를 내 Casama 봇과 연결해 줘요. 로그인하기 전에, 내 데이터를 어떻게 다루는지 알려 드릴게요."
+  },
+  "optItReadsPageOnly": {
+    "message": "봇에게 페이지에 대해 묻거나 Casama로 보낼 때만 페이지를 읽어요. 백그라운드에서는 절대 읽지 않아요."
+  },
+  "optWhatYouChooseSend": {
+    "message": "직접 보내기로 선택한 내용(메시지, 선택한 텍스트, 페이지 텍스트, 스크린샷, 통화 중 음성)은 로그인한 Casama 서버로 전송돼요. Casama Cloud에서는 답장을 쓰고 작업을 실행하기 위해 Casama가 이 데이터를 외부 AI 및 검색 제공업체에 보내요: OpenRouter(DeepSeek, Google, OpenAI, TypeSafe, Perplexity로 라우팅), Google Gemini Live(음성 통화), Parallel, Serper 또는 DeepSeek(웹 검색). 각 제공업체는 개인정보 처리방침에 설명된 것과 같거나 동등한 수준의 데이터 보호를 제공할 의무가 있으며, 내 콘텐츠로 AI 모델을 학습시키지 않아요. 내 API 키를 사용하면 데이터는 해당 제공업체로 바로 전송돼요."
+  },
+  "optEachMessageShowsContext": {
+    "message": "각 메시지에는 함께 보낸 맥락이 표시되고, 보내기 전에 원하는 부분을 뺄 수 있어요."
+  },
+  "optYourSignInStays": {
+    "message": "로그인 정보는 이 브라우저에만 남아요. 다른 컴퓨터와 동기화되지 않고, 페이지에서 읽을 수도 없어요."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "사용 통계는 어떤 기능을 쓰는지만 기록하고, 페이지 주소나 내용은 절대 기록하지 않아요. 계정에서 끌 수도 있어요."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama의 정보 사용은 제한적 사용 요구사항을 포함한 Chrome 웹 스토어 사용자 데이터 정책을 따라요. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "개인정보 처리방침 읽기"
+  },
+  "optAgreeContinue": {
+    "message": "동의하고 계속하기"
+  },
+  "optNewCasama": {
+    "message": "Casama가 처음이신가요? "
+  },
+  "optCreateAccount": {
+    "message": "계정 만들기"
+  },
+  "optThenComeBackThrough": {
+    "message": ", 그다음 웹 앱의 ‘Chrome 연결’을 통해 다시 돌아오세요."
+  },
+  "optThenSignInHere": {
+    "message": ", 그다음 ‘다른 기기에서 로그인’의 링크로 여기서 로그인하세요."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ 기능이 지금은 꺼져 있어요. Casama 앱은 평소처럼 작동해요.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "이 버전($VERSION$)은 $SERVER$에서 쓰기에 너무 오래됐어요. $MINVERSION$ 이상으로 업데이트해 주세요. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "업데이트"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$에서 몇 시간 안에 확장 프로그램을 자동으로 업데이트해요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama가 점검 중이에요"
+  },
+  "optNotAvailable": {
+    "message": "사용할 수 없음"
+  },
+  "optSignOut": {
+    "message": "로그아웃"
+  },
+  "optServer": {
+    "message": "서버: "
+  },
+  "optChange": {
+    "message": "변경"
+  },
+  "optServerAddress": {
+    "message": "서버 주소"
+  },
+  "optForSelfHostedServer": {
+    "message": "자체 호스팅 서버나 Casama Link 주소용이에요. Casama Cloud를 쓰려면 비워 두세요."
+  },
+  "optUseThisServer": {
+    "message": "이 서버 사용"
+  },
+  "optCancel": {
+    "message": "취소"
+  },
+  "optContinueWith": {
+    "message": "$NAME$ 계정으로 계속하기",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "웹 앱 사용"
+  },
+  "optInCasamaWebApp": {
+    "message": "Casama 웹 앱에서 ‘설정’을 열고 ‘다른 기기에서 로그인’으로 이동한 뒤 ‘Chrome 연결’을 누르세요. 이 페이지가 알아서 로그인해요."
+  },
+  "optOpenWebApp": {
+    "message": "웹 앱 열기"
+  },
+  "optPasteSignInLink": {
+    "message": "로그인 링크 붙여넣기"
+  },
+  "optInAnyCasamaApp": {
+    "message": "로그인된 Casama 앱에서 ‘설정’을 열고 ‘다른 기기에서 로그인’으로 이동해 링크를 복사하세요. 링크는 몇 분 동안 한 번만 쓸 수 있어요."
+  },
+  "optSignInLinkOr": {
+    "message": "로그인 링크 또는 코드"
+  },
+  "optSignIn": {
+    "message": "로그인"
+  },
+  "optEmailMeCode": {
+    "message": "이메일로 코드 받기"
+  },
+  "optWellEmailOneTime": {
+    "message": "$SERVER$ 계정으로 일회용 코드를 이메일로 보내 드릴게요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "이메일"
+  },
+  "optSendCode": {
+    "message": "코드 보내기"
+  },
+  "optEnterCode": {
+    "message": "코드 입력"
+  },
+  "optWeSentCode": {
+    "message": "$EMAIL$ 주소로 코드를 보냈어요.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "코드"
+  },
+  "optUseAnotherEmail": {
+    "message": "다른 이메일 사용"
+  },
+  "optUseCasamaApp": {
+    "message": "Casama 앱 사용"
+  },
+  "optSignInFromCasama": {
+    "message": "Casama 앱에서 로그인"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "이 기기에서 이미 Casama에 로그인되어 있나요? 앱에서 바로 일회용 로그인 링크를 가져오세요."
+  },
+  "optOtherWaysSignIn": {
+    "message": "다른 로그인 방법"
+  },
+  "optAddAccount": {
+    "message": "계정 추가"
+  },
+  "optSignInCasama": {
+    "message": "Casama에 로그인"
+  },
+  "optYouNeverTypePassword": {
+    "message": "확장 프로그램에 비밀번호를 입력할 일은 없어요."
+  },
+  "optBack": {
+    "message": "뒤로"
+  },
+  "optAddAccountOrServer": {
+    "message": "계정 또는 서버 추가…"
+  },
+  "optLoadingBots": {
+    "message": "봇 불러오는 중…"
+  },
+  "optYoureSignedIn": {
+    "message": "로그인했어요"
+  },
+  "optAccount": {
+    "message": "계정"
+  },
+  "optWorkspace": {
+    "message": "워크스페이스"
+  },
+  "optWorkspace2": {
+    "message": "워크스페이스: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "아직 워크스페이스가 없어요. Casama 앱에서 만들어 주세요."
+  },
+  "optBots": {
+    "message": "봇"
+  },
+  "optNoBotsInThis": {
+    "message": "이 워크스페이스에는 아직 봇이 없어요. Casama 앱에서 하나 만들어 주세요."
+  },
+  "optOneMoreThing": {
+    "message": "하나만 더요"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "모든 사이트에서 (추천)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "요청하면 Casama가 지금 보고 있는 탭을 읽을 수 있고, 패널도 탭을 옮길 때마다 따라와요. 그래도 요청하기 전에는 아무것도 읽지 않아요."
+  },
+  "setOnSitesYouPick": {
+    "message": "선택한 사이트에서"
+  },
+  "setLikeAboveButOnly": {
+    "message": "위와 같지만 목록에 있는 사이트에서만 적용돼요. 다른 곳에서는 먼저 Casama 버튼을 클릭하세요."
+  },
+  "setWhenYouClick": {
+    "message": "클릭할 때"
+  },
+  "setCasamaCanReadTab": {
+    "message": "해당 탭에서 버튼을 클릭하거나 메뉴 또는 단축키를 사용한 뒤에만 Casama가 그 탭을 읽을 수 있어요."
+  },
+  "setSites": {
+    "message": "사이트"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casama가 어디서 페이지를 읽어도 될까요?"
+  },
+  "setSiteAccess": {
+    "message": "사이트 접근"
+  },
+  "setPagesAreReadOnly": {
+    "message": "봇에게 페이지에 대해 묻거나 저장할 때만 페이지를 읽어요. 언제든지 바꿀 수 있어요."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "현재 $BROWSER$에서 저장된 선택보다 Casama의 사이트 접근을 더 제한하고 있어요. 아래에서 옵션을 고른 뒤 ‘저장’을 클릭해 바꾸세요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "사이트 (한 줄에 하나씩, “선택한 사이트에서”용)"
+  },
+  "setContinue": {
+    "message": "계속"
+  },
+  "setSave": {
+    "message": "저장"
+  },
+  "setListAtLeastOne": {
+    "message": "사이트를 하나 이상 입력해 주세요."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$에서 권한을 주지 않았어요. 다른 옵션을 고르거나 다시 시도해 주세요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "페이지 주소와 제목"
+  },
+  "setTextYouveSelected": {
+    "message": "선택한 텍스트"
+  },
+  "setPagesText": {
+    "message": "페이지 텍스트"
+  },
+  "setSentWithMessageUnless": {
+    "message": "끄지 않으면 메시지와 함께 전송돼요"
+  },
+  "setSystem": {
+    "message": "시스템"
+  },
+  "setLight": {
+    "message": "라이트"
+  },
+  "setDark": {
+    "message": "다크"
+  },
+  "setTheme": {
+    "message": "테마"
+  },
+  "setAppearance": {
+    "message": "화면 모드"
+  },
+  "setNeverList": {
+    "message": "차단 목록"
+  },
+  "setNeverReadTheseSites": {
+    "message": "이 사이트는 절대 읽지 않기"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "항상 꺼짐: Casama 자체 페이지, 그리고 비밀번호나 카드 입력란이 있는 페이지. 기본적으로 꺼짐: 금융 및 결제, 건강 사이트, 비밀번호 관리자, 정부 신분증 사이트. 아래에 직접 추가하세요(한 줄에 하나씩)."
+  },
+  "setYoureSignedOut": {
+    "message": "로그아웃되었어요."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "설정을 저장하지 못했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "아직 알림을 받는 기기가 없어요."
+  },
+  "setCouldntLoadDevices": {
+    "message": "기기를 불러오지 못했어요."
+  },
+  "setNotificationsPrivacy": {
+    "message": "알림 및 개인정보"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "봇이 확인을 기다리거나 작업을 마치면 알림 보내기"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "어떤 기능을 쓰는지 공유하기 (페이지 내용이나 주소는 절대 공유하지 않아요)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "오류 보고서 공유하기 (페이지 내용이나 주소는 절대 공유하지 않아요)"
+  },
+  "setSignedInDevices": {
+    "message": "로그인된 기기"
+  },
+  "setSignOutCasamaOn": {
+    "message": "이 브라우저를 포함한 모든 기기에서 Casama 로그아웃할까요?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "모든 기기에서 로그아웃했어요."
+  },
+  "setSignOutEverywhere": {
+    "message": "모든 기기에서 로그아웃"
+  },
+  "setSettings": {
+    "message": "설정"
+  },
+  "setMore": {
+    "message": "더보기"
+  },
+  "setKeyboardShortcuts": {
+    "message": "키보드 단축키"
+  },
+  "setGetCasamaOnOther": {
+    "message": "다른 기기에서 Casama 받기"
+  },
+  "setWhatsNew": {
+    "message": "새로운 기능"
+  },
+  "setHelp": {
+    "message": "도움말"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$에서 마이크 사용 권한을 요청할 거예요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$에서 허용하지 않았어요. $BROWSER2$ 사이트 설정에서 Casama의 마이크 설정을 확인해 주세요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "마이크 허용"
+  },
+  "setDoneCloseThisTab": {
+    "message": "완료했어요. 이 탭을 닫고 패널의 마이크 버튼을 사용하세요."
+  },
+  "setMicrophoneAllowed": {
+    "message": "마이크 허용됨"
+  },
+  "setDictation": {
+    "message": "받아쓰기"
+  },
+  "setShareTabInFront": {
+    "message": "허용한 봇이 요청하면 지금 보고 있는 탭 공유하기"
+  },
+  "setForWhatAmI": {
+    "message": "휴대폰이나 채팅 앱에서 “지금 보고 있는 게 뭐야?”라고 물을 때 쓰여요: 주소, 제목, 선택한 내용, 페이지 텍스트(사이트 접근 권한이 있을 때). 요청할 때만 읽고, 저장하지 않아요."
+  },
+  "setLetBotsYouAllow": {
+    "message": "허용한 봇이 방문 기록과 북마크를 검색할 수 있게 하기"
+  },
+  "setForArticleIRead": {
+    "message": "“지난주에 읽은 기사” 같은 요청에 쓰여요. 검색과 일치하는 페이지만 보내고, 저장하지 않아요."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "이 브라우저에서 루틴 시작하기"
+  },
+  "setWhenYouOpenSite": {
+    "message": "루틴에 지정된 사이트를 열 때, 다운로드가 끝날 때, 북마크를 추가할 때 시작돼요. 이런 이벤트만, 그리고 내 루틴이 그 이벤트로 시작될 때만 전송돼요. 금융, 건강, 비밀번호 관리자, 정부 신분증 사이트에서는 루틴이 절대 시작되지 않아요."
+  },
+  "setActivityRecap": {
+    "message": "활동 요약"
+  },
+  "setMinutesPerSitePer": {
+    "message": "하루를 마무리하는 요약을 위해 사이트별, 시간별 이용 시간(분)을 기록해요(사이트 이름만, 페이지나 제목은 절대 기록하지 않아요). 30일 동안 보관돼요."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "이 브라우저를 기기로 쓰기"
+  },
+  "setSaving": {
+    "message": "저장 중…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$에서 권한을 주지 않아서 꺼진 상태로 유지돼요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "비공개 모델만"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "이 브라우저가 공유하는 내용과 패널에서 보내는 페이지 내용은 모든 모델이 비공개로 실행되는 봇에게만 전송돼요. 그런 봇이 아니면 가능한 경우 이 컴퓨터에서 브라우저의 내장 모델이 답하고, 그것도 안 되면 아무것도 전송하지 않아요."
+  },
+  "setPickWhichBotsMay": {
+    "message": "어떤 봇이 요청할 수 있는지는 Casama의 ‘설정’ → ‘기기 연결’에서 고르세요. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "기기 연결 열기"
+  },
+  "setListeningForBotsRequests": {
+    "message": "봇의 요청을 기다리고 있어요."
+  },
+  "setConnecting": {
+    "message": "연결 중…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "북마크 가져오기"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "북마크와 읽기 목록을 제목과 주소 목록 하나로 묶어 봇의 지식에 한 번 보내요. 그 뒤에는 동기화되지 않아요. 보호 장치가 막는 페이지는 빠져요."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "봇을 불러오지 못했어요. ‘설정’을 다시 열어 다시 시도해 주세요."
+  },
+  "setBot": {
+    "message": "봇"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$에서 권한을 주지 않았어요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "가져오는 중…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "이 브라우저의 내용을 비공개 모델에만 보내도록 설정했는데, 이 봇은 호스팅 모델을 사용해요."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "가져올 북마크가 없어요."
+  },
+  "setBookmarksFrom": {
+    "message": "$BROWSER$의 북마크",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "북마크 가져오기"
+  },
+  "setIncludeReadingList": {
+    "message": "읽기 목록 포함"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$에서 Google Meet 접근 권한을 주지 않아서 꺼진 상태로 유지돼요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "자막으로 회의록 만들기"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Google Meet 통화 중에 Casama 패널에서 시작하세요. 회의록을 작성 중이라는 배너가 화면에 보이는 모든 참여자에게 표시되고, 중지하면 자막이 대화록으로 봇에게 전달돼요. 먼저 Meet에서 자막을 켜 주세요."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "웹 페이지만 지켜볼 수 있어요."
+  },
+  "toolsClickPriceWatch": {
+    "message": "지켜볼 가격을 클릭하세요"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "지켜볼 페이지 부분을 클릭하세요"
+  },
+  "toolsThatPartHasNo": {
+    "message": "그 부분에는 지켜볼 텍스트가 없어요. 더 넓은 부분을 골라 보세요."
+  },
+  "toolsPriceGoesDown": {
+    "message": "가격이 내려가면"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "웹 페이지만 나중에 읽을 수 있어요."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "공개 웹에 있는 파일만 이 방법으로 보낼 수 있어요."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ 봇에게는 아직 전용 컴퓨터가 없어요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "파일을 다운로드하지 못했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "그 링크는 Casama가 파일을 보내지 않는 곳으로 연결돼요."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "그 링크는 파일이 아니라 웹 페이지를 열어요 (로그인이 필요할 수 있어요)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "컴퓨터로 보내는 파일은 최대 100MB까지 가능해요."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "컴퓨터가 파일을 받지 못했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "이 페이지에는 읽을 텍스트가 없어요."
+  },
+  "panelWelcomeCasama": {
+    "message": "Casama에 오신 걸 환영해요"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "먼저 ‘설정’에서 설정을 마쳐 주세요. 어떤 내용이 전송되는지 알려 주고, 로그인도 할 수 있어요."
+  },
+  "panelOpenSettings": {
+    "message": "설정 열기"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ 꺼짐",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "지금은 꺼져 있어요. 다시 켜지면 Casama가 알려 드릴게요."
+  },
+  "panelUpdateNeeded": {
+    "message": "업데이트 필요"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "$PRODUCT$ 기능을 계속 쓰려면 $MINVERSION$ 이상으로 업데이트해 주세요.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "점검 중"
+  },
+  "panelSignInOnceIn": {
+    "message": "‘설정’에서 한 번만 로그인하세요. 웹 앱, 로그인 링크, 이메일 코드 중 하나로 할 수 있어요."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "아직 워크스페이스가 없어요"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Casama 앱에서 워크스페이스를 만든 뒤 다시 오세요."
+  },
+  "panelSwitchAccount": {
+    "message": "계정 전환"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "별도 창에서 열기"
+  },
+  "panelChat": {
+    "message": "채팅"
+  },
+  "panelInbox": {
+    "message": "수신함"
+  },
+  "panelLibrary": {
+    "message": "라이브러리"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "휴대폰에서 계속하기"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "어디서든 봇의 단계를 승인하고, 채팅하고, 통화를 받으세요."
+  },
+  "panelGetApp": {
+    "message": "앱 받기"
+  },
+  "panelNotNow": {
+    "message": "나중에"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casama 백그라운드가 응답하지 않았어요. 다시 시도해 주세요."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "이 브라우저가 연결됐어요."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "워크스페이스 설정상 봇이 멤버의 브라우저를 사용할 수 없어요."
+  },
+  "panelLetBotsUseThis": {
+    "message": "봇이 이 브라우저 사용하게 하기"
+  },
+  "panelYourBotsCanThen": {
+    "message": "그러면 요청할 때 봇이 이 브라우저에서 페이지를 열 수 있어요. 위험한 단계는 먼저 물어봐요."
+  },
+  "panelAddedYourBotWill": {
+    "message": "추가했어요. 다음 브리핑에서 봇이 요약해 드릴게요."
+  },
+  "panelPickBotFirst": {
+    "message": "먼저 봇을 골라 주세요."
+  },
+  "panelWatchingItWillTell": {
+    "message": "지켜보고 있어요. 바뀌면 $NAME$에게서 알림이 와요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "파일 보내는 중…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ 파일이 $NAME2$의 컴퓨터 ‘다운로드’ 폴더에 있어요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "불러오는 중…"
+  },
+  "inboxAll": {
+    "message": "전체"
+  },
+  "inboxNeedsYou": {
+    "message": "확인 필요"
+  },
+  "inboxBriefs": {
+    "message": "브리핑"
+  },
+  "inboxUpdates": {
+    "message": "업데이트"
+  },
+  "inboxApprovals": {
+    "message": "승인 요청"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "화면에서 확인 필요"
+  },
+  "inboxAskedFor": {
+    "message": "요청 내용"
+  },
+  "inboxSkillProposals": {
+    "message": "스킬 제안"
+  },
+  "inboxSuggestions": {
+    "message": "제안"
+  },
+  "inboxWorkingNow": {
+    "message": "지금 작업 중"
+  },
+  "inboxMarkAllRead": {
+    "message": "모두 읽음으로 표시"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "지금은 확인이 필요한 항목이 없어요."
+  },
+  "inboxTodaysBrief": {
+    "message": "오늘의 브리핑"
+  },
+  "inboxReadItAllIn": {
+    "message": "Casama에서 전체 읽기"
+  },
+  "inboxOpenInCasama": {
+    "message": "Casama에서 열기"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "승인됨"
+  },
+  "inboxDenied": {
+    "message": "거부됨"
+  },
+  "inboxApprove": {
+    "message": "승인"
+  },
+  "inboxPreviewInstructions": {
+    "message": "지침 미리보기"
+  },
+  "inboxSavedSkill": {
+    "message": "“$NAME$” 스킬을 저장했어요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "닫았어요."
+  },
+  "inboxDismiss": {
+    "message": "닫기"
+  },
+  "inboxSetupKey": {
+    "message": "설정 키"
+  },
+  "inboxValue": {
+    "message": "값"
+  },
+  "inboxSendServer": {
+    "message": "서버로 보내기"
+  },
+  "inboxDecline": {
+    "message": "거부"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ 봇이 $NAME2$ 항목을 요청해요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "반려됨"
+  },
+  "inboxSentBotCanUse": {
+    "message": "보냈어요. 이제 봇이 사용할 수 있어요."
+  },
+  "inboxOnIt": {
+    "message": "바로 할게요"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "다시 제안하지 않아요"
+  },
+  "inboxDismissed2": {
+    "message": "닫음"
+  },
+  "inboxDoIt": {
+    "message": "실행"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "다시 제안하지 않기"
+  },
+  "inboxOpen": {
+    "message": "열기"
+  },
+  "inboxMarkRead": {
+    "message": "읽음으로 표시"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ 작업 중",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "중지됨"
+  },
+  "inboxStop": {
+    "message": "중단"
+  },
+  "inboxWatch": {
+    "message": "보기"
+  },
+  "chatComputerPlace": {
+    "message": "컴퓨터 장소"
+  },
+  "chatRecordThisTabWith": {
+    "message": "이 탭을 소리와 함께 최대 2분 동안 녹화"
+  },
+  "chatRecordThisTab": {
+    "message": "이 탭 녹화"
+  },
+  "chatRecord": {
+    "message": "녹화"
+  },
+  "chatAskAboutThisPage": {
+    "message": "이 페이지에 대해 물어보세요…"
+  },
+  "chatMessage": {
+    "message": "메시지"
+  },
+  "chatSend": {
+    "message": "보내기"
+  },
+  "chatConversation": {
+    "message": "대화"
+  },
+  "chatAttachFile": {
+    "message": "파일 첨부"
+  },
+  "chatAttach": {
+    "message": "첨부"
+  },
+  "chatDragBoxOverPage": {
+    "message": "페이지 위에 영역을 드래그하세요"
+  },
+  "chatScreenshotPartPage": {
+    "message": "페이지 일부 스크린샷"
+  },
+  "chatRegion": {
+    "message": "영역"
+  },
+  "chatPointAtPartPage": {
+    "message": "페이지 일부 가리키기"
+  },
+  "chatPoint": {
+    "message": "가리키기"
+  },
+  "chatNewConversation": {
+    "message": "새 대화"
+  },
+  "chatNew": {
+    "message": "신규"
+  },
+  "chatTalkWithBot": {
+    "message": "봇과 대화하기"
+  },
+  "chatStartLiveCall": {
+    "message": "실시간 통화 시작"
+  },
+  "chatCall": {
+    "message": "통화"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "일일 한도 초기화를 적용했어요."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "워크스페이스의 크레딧이 모두 소진되었어요."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "오늘의 Casama Cloud 한도를 모두 사용했어요."
+  },
+  "chatGroupChats": {
+    "message": "그룹 채팅"
+  },
+  "chatGeneral": {
+    "message": "일반"
+  },
+  "chatLoadEarlier": {
+    "message": "이전 내용 불러오기"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "가격 하락을 지켜보고 있어요."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "가격 지켜보기를 중지했어요."
+  },
+  "chatPreviousVersion": {
+    "message": "이전 버전"
+  },
+  "chatNextVersion": {
+    "message": "다음 버전"
+  },
+  "chatSaveResend": {
+    "message": "저장 후 다시 보내기"
+  },
+  "chatEdit": {
+    "message": "편집"
+  },
+  "chatReportThisReplyReason": {
+    "message": "이 답장을 신고할까요? 이유 ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "신고했어요. 감사합니다."
+  },
+  "chatReactions": {
+    "message": "반응"
+  },
+  "chatReactWith": {
+    "message": "$E$ 반응 남기기",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "반응"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "그 파일을 다운로드하지 못했어요."
+  },
+  "chatReadAloud": {
+    "message": "소리 내어 읽기"
+  },
+  "chatRegenerate": {
+    "message": "다시 생성"
+  },
+  "chatCopied": {
+    "message": "복사됨"
+  },
+  "chatCopy": {
+    "message": "복사하기"
+  },
+  "chatReport": {
+    "message": "신고"
+  },
+  "chatWhatWasSent": {
+    "message": "전송된 내용"
+  },
+  "chatOnlyYourMessage": {
+    "message": "내 메시지만"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "실행 타임라인 열기"
+  },
+  "chatPage": {
+    "message": "페이지: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "페이지 주소"
+  },
+  "chatSelection": {
+    "message": "선택 영역 · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "대화 기록"
+  },
+  "chatPageText": {
+    "message": "페이지 텍스트"
+  },
+  "chatScreenshot": {
+    "message": "스크린샷"
+  },
+  "chatRemoveAppMention": {
+    "message": "앱 멘션 삭제"
+  },
+  "chatTenFilesAtMost": {
+    "message": "파일은 최대 10개까지예요."
+  },
+  "chatFilesAreLimited50": {
+    "message": "파일 크기는 최대 50MB까지 가능해요."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "이미지를 불러오지 못했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "열린 탭이 없어요."
+  },
+  "chatStop": {
+    "message": "중지 $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "녹화된 내용이 없어요."
+  },
+  "chatPartPagePng": {
+    "message": "페이지 일부.png"
+  },
+  "chatDictate": {
+    "message": "받아쓰기"
+  },
+  "chatDictateMessage": {
+    "message": "음성으로 메시지 입력"
+  },
+  "chatMic": {
+    "message": "마이크"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "새로 열리는 탭에서 마이크를 허용한 뒤 다시 시도해 주세요."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "말한 내용을 받아 적는 중…"
+  },
+  "chatScreenshotPng": {
+    "message": "스크린샷.png"
+  },
+  "chatSending": {
+    "message": "$LABEL$ 보내는 중…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "탭: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "페이지 일부: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "페이지 텍스트 (이 컴퓨터에서 $SIZE$에서 줄임)",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "$LABEL$ 연결됨",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "답변 확인 중…"
+  },
+  "chatReadItFirstIt": {
+    "message": "먼저 읽어 보세요. 페이지의 텍스트 상자에 들어가며, 페이지에서 볼 수 있어요."
+  },
+  "chatThatPageHasChanged": {
+    "message": "페이지가 바뀌었어요. 대신 답장을 복사하세요."
+  },
+  "chatPutIntoTextBox": {
+    "message": "텍스트 상자에 넣었어요. 확인한 뒤 직접 보내세요."
+  },
+  "chatTextBoxIsGone": {
+    "message": "텍스트 상자가 사라졌어요. 대신 답장을 복사하세요."
+  },
+  "chatPutItInText": {
+    "message": "텍스트 상자에 넣기"
+  },
+  "chatWorking": {
+    "message": "작업 중: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "작업 중: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "도구 실행 실패"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "봇이 화면에서 도움을 기다리고 있어요."
+  },
+  "chatServer": {
+    "message": "서버"
+  },
+  "chatLocalServer": {
+    "message": "로컬 서버"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$: Casama 데스크톱 앱에서 다시 로그인해야 해요.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "‘내 정보’에 저장했어요."
+  },
+  "chatSavedMemory": {
+    "message": "기억에 저장했어요."
+  },
+  "chatUndo": {
+    "message": "실행 취소"
+  },
+  "chatUndone": {
+    "message": "실행 취소됨"
+  },
+  "chatUsingSkill": {
+    "message": "스킬 사용 중: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "대체 모델로 전환했어요."
+  },
+  "chatSavedCheckpoint": {
+    "message": "체크포인트 저장됨: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "봇의 컴퓨터를 켜는 중…"
+  },
+  "chatWidgetUpdated": {
+    "message": "위젯 업데이트됨"
+  },
+  "chatWidget": {
+    "message": "위젯: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "실행에 실패했어요."
+  },
+  "chatStopped": {
+    "message": "멈췄어요."
+  },
+  "chatClickPartPageYou": {
+    "message": "말하려는 페이지 부분을 클릭하세요"
+  },
+  "chatSkill": {
+    "message": "스킬 · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "내 $NAME$ 스킬 사용: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "아직 페이지 명령어가 없어요"
+  },
+  "chatAddThemInSettings": {
+    "message": "‘설정’에서 추가하세요"
+  },
+  "chatAskAllBotsIn": {
+    "message": "이 그룹의 모든 봇에게 묻기"
+  },
+  "chatBotInThisGroup": {
+    "message": "이 그룹의 봇"
+  },
+  "chatApps": {
+    "message": "앱"
+  },
+  "chatTabs": {
+    "message": "탭"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Casama가 열린 탭 목록을 볼 수 있게 허용"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "@로 다른 탭을 고르려면 필요해요"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "탭을 추가하려면 Casama가 탭 제목을 볼 수 있어야 해요."
+  },
+  "chatThisPageBefore": {
+    "message": "이전에 이 페이지: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "표시"
+  },
+  "chatNothingOnServerFor": {
+    "message": "서버에 이 페이지에 대한 내용이 없어요."
+  },
+  "chatOnThisComputer": {
+    "message": "이 컴퓨터에서:"
+  },
+  "chatThisComputer": {
+    "message": "이 컴퓨터"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "이 컴퓨터에서 답했어요. 아무것도 전송되지 않았어요."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "이 컴퓨터에서 답하는 중…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "이 컴퓨터에서 답했어요. 페이지 내용을 비공개 모델에만 보내도록 설정했기 때문이에요. 아무것도 전송되지 않았어요."
+  },
+  "chatOnCall": {
+    "message": "통화 중"
+  },
+  "chatCallEnded": {
+    "message": "통화 종료됨"
+  },
+  "chatCallCouldntStart": {
+    "message": "통화를 시작하지 못했어요"
+  },
+  "chatUnmute": {
+    "message": "음소거 해제"
+  },
+  "chatMute": {
+    "message": "음소거"
+  },
+  "chatHangUp": {
+    "message": "통화 종료"
+  },
+  "chatClose": {
+    "message": "닫기"
+  },
+  "chatApproveThisStep": {
+    "message": "이 단계를 승인할까요?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "낮은 위험"
+  },
+  "riskMedium": {
+    "message": "보통 위험"
+  },
+  "riskHigh": {
+    "message": "높은 위험"
+  },
+  "riskOnPlace": {
+    "message": " · $PLACE$에서",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "$FILE$ 파일을 $HOST$ 페이지에 올려요",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "페이지 번역"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "이미 내 언어로 된 페이지예요."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "이 컴퓨터에서 번역했어요."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "이 페이지를 내 언어로 번역해 줘."
+  },
+  "moreReadPageAloud": {
+    "message": "페이지 소리 내어 읽기"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "소리 내어 읽는 중이에요. 멈추려면 다시 누르세요."
+  },
+  "moreWatchPartThisPage": {
+    "message": "이 페이지 일부 지켜보기"
+  },
+  "moreReadItForMe": {
+    "message": "나중에 대신 읽어 주기"
+  },
+  "moreSendTheseTabs": {
+    "message": "이 탭들 보내기"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "탭을 보내려면 Casama가 탭을 볼 수 있어야 해요."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "보낼 수 있는 탭이 없어요."
+  },
+  "moreSearchCasama": {
+    "message": "Casama 검색"
+  },
+  "moreThisPage": {
+    "message": "이 페이지"
+  },
+  "moreRoutines": {
+    "message": "루틴"
+  },
+  "moreLiveView": {
+    "message": "실시간 보기"
+  },
+  "moreUsageThisMonth": {
+    "message": "이번 달 사용량"
+  },
+  "moreYourBrowser": {
+    "message": "내 브라우저"
+  },
+  "moreThisBrowser": {
+    "message": "이 브라우저"
+  },
+  "moreSearching": {
+    "message": "검색 중…"
+  },
+  "moreNothingFound": {
+    "message": "검색 결과가 없어요."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ 실행 중이에요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "지금 실행"
+  },
+  "morePause": {
+    "message": "일시 정지"
+  },
+  "moreResume": {
+    "message": "재개"
+  },
+  "moreNoRoutinesYet": {
+    "message": "아직 루틴이 없어요."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama가 Google Meet에 접근할 수 없어요. ‘설정’에서 회의록을 다시 켜 주세요."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama가 자막으로 회의록을 작성하고 있어요"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Meet에서 자막(CC 버튼)을 켜 주세요. 회의록은 자막을 바탕으로 만들어져요."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "자막으로 회의록 작성"
+  },
+  "moreMeetingNotes": {
+    "message": "회의록"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "중지할 때까지 Meet 자막에 표시되는 모든 사람의 말을 수집해요. 실행되는 동안 화면에 배너가 표시돼요. 지역에 따라 다른 사람의 말을 기록하려면 동의가 필요할 수 있으니, 먼저 알려 주세요."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "복사했어요. Meet 채팅에 붙여넣으세요."
+  },
+  "moreCopyNoteForChat": {
+    "message": "채팅용 안내 문구 복사"
+  },
+  "moreIveToldOthersOn": {
+    "message": "통화 참여자들에게 알렸어요"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "자막으로 회의록 작성 중"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "수집된 자막이 없어요."
+  },
+  "moreStopWriteNotes": {
+    "message": "중지하고 회의록 작성"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "중지했어요. 아무것도 전송되지 않았어요."
+  },
+  "moreStopWithoutSending": {
+    "message": "보내지 않고 중지"
+  },
+  "moreNoComputerIsOn": {
+    "message": "지금 켜져 있는 컴퓨터가 없어요."
+  },
+  "morePopOut": {
+    "message": "새 창으로 열기"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Casama에서 직접 조작하기"
+  },
+  "moreStopWatching": {
+    "message": "지켜보기 중지"
+  },
+  "moreUnlimited": {
+    "message": "무제한"
+  },
+  "moreUseResetSaved": {
+    "message": "초기화권 사용 ($AVAILRESETS$개 보유)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "플랜 보기"
+  },
+  "moreOwnKeys": {
+    "message": "내 API 키"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "일일 초기화 사용 ($AVAILABLERESETS$개 남음)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ 인터넷 연결을 확인해 주세요.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama가 아직 이 사이트를 읽을 수 없어요."
+  },
+  "commonAllowedTryAgain": {
+    "message": "허용했어요. 다시 시도해 주세요."
+  },
+  "commonAllowOnThisSite": {
+    "message": "이 사이트에서 허용"
+  },
+  "commonTryAgain": {
+    "message": "다시 시도"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$분 전",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$시간 전",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "작업 중…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "봇이 직접 조작을 요청해요"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "$LOGIN_HOST$ 로그인 요청",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "컴퓨터"
+  },
+  "chatCardTakeControl": {
+    "message": "직접 조작"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "사용자 이름 또는 이메일"
+  },
+  "chatCardPassword": {
+    "message": "비밀번호"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "금고로 보내고 로그인"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "$HOST$용으로 내 금고에 바로 보냈어요. 이 브라우저에는 절대 저장되지 않아요.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "다음에도 기억하기"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "$HOST$ 로그인 정보를 공유했어요. 봇이 로그인하는 중이에요.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "로그인 공유"
+  },
+  "chatCardExpired": {
+    "message": "만료됨."
+  },
+  "chatCardBotAsksFor": {
+    "message": "봇이 $NAME$ 항목을 요청해요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "금고로 보내기"
+  },
+  "chatCardDeclined": {
+    "message": "거절됨."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "금고로 보냈어요. 이제 봇이 사용할 수 있어요."
+  },
+  "chatCardSentVault": {
+    "message": "금고로 보냈어요."
+  },
+  "chatCardSubmit": {
+    "message": "제출"
+  },
+  "chatCardAnswered": {
+    "message": "답변함."
+  },
+  "chatCardCancelled": {
+    "message": "취소됨."
+  },
+  "chatCardMcpServer": {
+    "message": "MCP 서버"
+  },
+  "chatCardCheckingServer": {
+    "message": "서버 확인 중…"
+  },
+  "chatCardConnect": {
+    "message": "$NAME$ 연결",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ 서버는 내 컴퓨터에서 실행돼요. Casama 데스크톱 앱의 ‘로컬 MCP 서버’에서 추가하세요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Casama에서 연동 열기"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "새로 열린 탭에서 로그인을 마쳐 주세요…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$ 연결됨.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "로그인을 기다리다 시간이 초과됐어요."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API 키 또는 토큰"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "먼저 API 키를 입력해 주세요."
+  },
+  "chatCardSignIn": {
+    "message": "$NAME$에 로그인",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ 봇이 통화를 종료했어요",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "연결이 끊어졌어요"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "말이 없어서 종료됨"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "통화 한도 도달"
+  },
+  "chatCardNoAnswer": {
+    "message": "응답 없음"
+  },
+  "chatCardVoiceCall": {
+    "message": "음성 통화"
+  },
+  "chatCardPhoneCall": {
+    "message": "전화 통화"
+  },
+  "chatCardCallBack": {
+    "message": "다시 통화하기"
+  },
+  "chatCardWritingSummary": {
+    "message": "요약 작성 중…"
+  },
+  "chatCardTranscript": {
+    "message": "대화 기록 ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "나: "
+  },
+  "chatCardGalleryItem": {
+    "message": "갤러리 항목"
+  },
+  "chatCardViewInGallery": {
+    "message": "갤러리에서 보기"
+  },
+  "chatCardTokens": {
+    "message": "토큰 $TOTAL$개",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "자동 장소"
+  },
+  "screenBotsScreen": {
+    "message": "봇의 화면"
+  },
+  "screenBotsScreenPreview": {
+    "message": "봇 화면 미리보기"
+  },
+  "screenLive": {
+    "message": "실시간"
+  },
+  "screenHideScreenPreview": {
+    "message": "화면 미리보기 숨기기"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "오프라인 상태예요. 여기에 보관해 두었다가 다시 연결되면 보낼게요."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "스크린샷을 라이브러리에 저장했어요."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "라이브러리에 PDF로 저장했어요."
+  },
+  "librarySavedLibrary": {
+    "message": "라이브러리에 저장했어요."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "메모를 라이브러리에 저장했어요."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "이미지를 라이브러리에 저장했어요."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "사이트를 지식으로 추가하는 중이에요."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "페이지를 지식으로 추가하는 중이에요."
+  },
+  "libraryTaskMade": {
+    "message": "할 일을 만들었어요."
+  },
+  "libraryProject": {
+    "message": "프로젝트"
+  },
+  "libraryNoProject": {
+    "message": "프로젝트 없음"
+  },
+  "libraryWholeWorkspace": {
+    "message": "전체 워크스페이스"
+  },
+  "libraryFilterLibrary": {
+    "message": "라이브러리 필터…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "라이브러리 필터"
+  },
+  "libraryImages": {
+    "message": "이미지"
+  },
+  "libraryDocs": {
+    "message": "문서"
+  },
+  "libraryNotes": {
+    "message": "메모"
+  },
+  "libraryFiles": {
+    "message": "파일"
+  },
+  "librarySaveThisPage": {
+    "message": "이 페이지 저장"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "프로젝트에 넣기"
+  },
+  "librarySendItCasama": {
+    "message": "Casama로 보내기"
+  },
+  "libraryFor": {
+    "message": "대상"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "페이지를 지식에 추가"
+  },
+  "libraryAddWholeSite": {
+    "message": "사이트 전체 추가"
+  },
+  "libraryMakeTask": {
+    "message": "할 일 만들기"
+  },
+  "libraryOpenTasks": {
+    "message": "남은 할 일"
+  },
+  "libraryNoOpenTasks": {
+    "message": "남은 할 일이 없어요."
+  },
+  "libraryMarkDone": {
+    "message": "“$TITLE$” 완료로 표시",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "할 일을 완료로 표시했어요."
+  },
+  "libraryTaskReopened": {
+    "message": "할 일을 다시 열었어요."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$개 항목이 다시 온라인이 되면 전송되기를 기다리고 있어요.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "라이브러리에서 삭제했어요."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "필터와 일치하는 항목이 없어요."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "라이브러리에 아직 아무것도 없어요."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " 새 봇을 포함한 모든 봇"
+  },
+  "browserPickAtLeastOne": {
+    "message": "봇을 하나 이상 골라 주세요."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "허용한 봇은 이미 로그인되어 있는 이 브라우저에서 페이지를 열고 작업할 수 있어요. 각 봇은 자기 탭 그룹에서만 작업하며 다른 탭은 절대 보지 못해요. 보내기, 구매, 삭제, 게시, 공유, 로그인 단계는 먼저 물어봐요. 봇이 작업하는 동안 Chrome에 Casama가 이 브라우저를 디버깅 중이라는 바가 표시되며, 그 바의 ‘취소’를 누르면 봇이 멈춰요."
+  },
+  "browserConnected": {
+    "message": "연결됨"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "이 브라우저가 연결됨 · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "사용할 수 있는 봇"
+  },
+  "browserTeachSkillHere": {
+    "message": "여기서 스킬 가르치기"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "연결을 해제했어요. 이제 봇이 이 브라우저를 사용할 수 없어요."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "이 브라우저 연결 해제"
+  },
+  "browserNever": {
+    "message": "허용 안 함"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "이 브라우저에서 작업 중"
+  },
+  "browserWaitingForYou": {
+    "message": "답변 대기 중"
+  },
+  "browserHandBack": {
+    "message": "봇에게 돌려주기"
+  },
+  "browserStopRecording": {
+    "message": "녹화 중지"
+  },
+  "browserBotTeach": {
+    "message": "가르칠 봇"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "지금 열린 탭에서 작업을 한 번 해 보이면, Casama가 봇이 여기서 반복할 수 있는 스킬로 만들어요."
+  },
+  "browserOpenPageStartOn": {
+    "message": "먼저 시작할 페이지를 열어 주세요."
+  },
+  "browserTeachInThisTab": {
+    "message": "이 탭에서 가르치기"
+  },
+  "browserWritingSkill": {
+    "message": "스킬 작성 중…"
+  },
+  "browserSavedSkill": {
+    "message": "“$NAME$” 스킬을 저장했어요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "스킬 저장"
+  },
+  "browserEditInCasama": {
+    "message": "Casama에서 편집"
+  },
+  "browserDiscard": {
+    "message": "삭제"
+  },
+  "browserStartOver": {
+    "message": "처음부터 다시"
+  },
+  "helperSummarizeVideo": {
+    "message": "동영상 요약"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "이 동영상을 타임스탬프와 함께 다섯 가지 요점으로 요약해 줘."
+  },
+  "helperChapters": {
+    "message": "챕터"
+  },
+  "helperListThisVideosChapters": {
+    "message": "이 동영상의 챕터를 타임스탬프와 함께 정리해 줘."
+  },
+  "helperSummarizeThread": {
+    "message": "스레드 요약"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "이 이메일 스레드를 요약해 줘: 누가 무엇을 원하는지, 아직 답해야 할 게 뭔지."
+  },
+  "helperDraftReply": {
+    "message": "답장 초안 작성"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "이 이메일 스레드에 대한 답장 초안을 내 말투로 써 줘. 이메일 본문만 답해 줘."
+  },
+  "helperSummarizePullRequest": {
+    "message": "풀 리퀘스트 요약"
+  },
+  "helperSummarizeIssue": {
+    "message": "이슈 요약"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "이걸 요약해 줘: 무슨 내용인지, 현재 상황은 어떤지, 무엇을 요청하는지."
+  },
+  "helperReviewNotes": {
+    "message": "리뷰 노트"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "이 풀 리퀘스트의 리뷰 노트를 써 줘: 위험 요소, 질문, 제안."
+  },
+  "helperAnswerThis": {
+    "message": "답 찾기"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "이 검색 결과를 바탕으로 내 검색에 답해 줘. 참고한 링크도 함께 알려 줘: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "이 스레드를 요약해 줘: 핵심 내용, 사람들이 동의하는 점과 의견이 갈리는 점."
+  },
+  "helperCompare": {
+    "message": "비교"
+  },
+  "helperCompareThisProductWith": {
+    "message": "이 제품을 대안 두세 가지와 비교해 줘: 가격, 더 나은 점, 더 못한 점."
+  },
+  "helperWatchPrice": {
+    "message": "가격 지켜보기"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: 요약과 챕터"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: 스레드 요약과 답장 초안"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: 풀 리퀘스트와 이슈 요약, 리뷰 노트"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "검색 결과: 옆에 답변 표시"
+  },
+  "helperLongThreadsOnX": {
+    "message": "X, LinkedIn, Reddit의 긴 스레드"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "쇼핑 페이지: 비교, 가격 지켜보기"
+  },
+  "pagebarAsk": {
+    "message": "묻기"
+  },
+  "pagebarExplainThis": {
+    "message": "이거 설명해 줘."
+  },
+  "pagebarSummarizeThis": {
+    "message": "이거 요약해 줘."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "이 내용을 한국어로 번역해 줘(이미 한국어라면 영어로)."
+  },
+  "pagebarHighlight": {
+    "message": "하이라이트"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "하이라이트를 저장하지 못했어요."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "하이라이트했어요. 봇이 찾을 수 있어요."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Casama로 쓰기"
+  },
+  "pagebarDraftIt": {
+    "message": "초안 쓰기"
+  },
+  "pagebarDraftNewOne": {
+    "message": "새로 초안 쓰기"
+  },
+  "pagebarShorten": {
+    "message": "줄이기"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "내 말투로 답장"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "숨기기"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "이미 답변한 요청이에요."
+  },
+  "askYouCanChangeSites": {
+    "message": "사이트는 나중에 Casama 옵션의 ‘내 브라우저’에서 바꿀 수 있어요."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "5분 안에 아무도 답하지 않으면 봇에게 거절로 전달돼요."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "보려면 Casama에 로그인하세요."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: 실시간 보기",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "실시간 영상"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · 스크린샷 사용 중",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "스크린샷 ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "스크린샷"
+  },
+  "cardStale": {
+    "message": " · 오래된 정보 ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "지켜보는 중"
+  },
+  "cardWatchPrice": {
+    "message": "가격 지켜보기"
+  },
+  "cardRefresh": {
+    "message": "새로고침"
+  },
+  "cardStays": {
+    "message": "숙소"
+  },
+  "cardProducts": {
+    "message": "상품"
+  },
+  "cardOpenMap": {
+    "message": "지도 열기 ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · 확대 $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "제목"
+  },
+  "cardDraftPost": {
+    "message": "게시물 초안"
+  },
+  "cardMessageDraft": {
+    "message": "메시지 초안"
+  },
+  "cardTo": {
+    "message": "받는 사람: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "참석자: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "캘린더에 추가"
+  },
+  "cardSkip": {
+    "message": "건너뛰기"
+  },
+  "cardReply": {
+    "message": "$FROM$에게 답장",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "답장"
+  },
+  "cardChoose": {
+    "message": "$TITLE$ 선택",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "선택"
+  },
+  "cardNoneThese": {
+    "message": "해당 없음"
+  },
+  "cardNone": {
+    "message": "없음"
+  },
+  "cardCancelIt": {
+    "message": "취소하기"
+  },
+  "cardHL": {
+    "message": " 최고:$VALUE$° 최저:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "체감 $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "습도 $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "바람 $VALUE$km/h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$ 날씨 예보",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "당일: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "$AMOUNT$부터",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "직항"
+  },
+  "cardHM": {
+    "message": "$VALUE$시간 $VALUE2$분",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "항공권 예약 ↗"
+  },
+  "cardPros": {
+    "message": "장점"
+  },
+  "cardCons": {
+    "message": "단점"
+  },
+  "cardVerdict": {
+    "message": "결론: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ 정답이에요! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ 정답: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "합계"
+  },
+  "cardConfirm": {
+    "message": "결제 승인"
+  },
+  "cardTrackPackage": {
+    "message": "배송 조회"
+  },
+  "cardTrack": {
+    "message": "배송 조회"
+  },
+  "cardViewOrder": {
+    "message": "주문 보기 ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Casama에서 열기 ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "로그아웃되었어요. ‘설정’에서 다시 로그인해 주세요."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "서버에서 거부했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "알려 드려요: Casama로 자막을 이용해 이 통화의 회의록을 작성하고 있어요. 원하지 않으시면 말씀해 주세요."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama 자체 페이지는 읽거나 봇에게 보낼 수 없어요."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "금융 및 결제 사이트는 기본적으로 꺼져 있어요."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "건강 사이트는 기본적으로 꺼져 있어요."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "비밀번호 관리자는 기본적으로 꺼져 있어요."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "정부 신분증 사이트는 기본적으로 꺼져 있어요."
+  },
+  "guardYouPutThisSite": {
+    "message": "이 사이트를 차단 목록에 추가했어요."
+  },
+  "recordAlreadyRecording": {
+    "message": "이미 녹화 중이에요."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$에서는 탭을 녹화할 수 없어요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "마이크 권한이 거부되었어요."
+  },
+  "contextPageAddressTitle": {
+    "message": "페이지 주소와 제목"
+  },
+  "contextSelectedText": {
+    "message": "선택한 텍스트"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "전송을 기다리는 캡처가 너무 많아요. 먼저 인터넷에 연결해 주세요."
+  },
+  "browserCasamaFor": {
+    "message": "Casama for $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "서버 주소를 입력해 주세요."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "올바른 웹 주소가 아니에요."
+  },
+  "serversAddressMustStartWith": {
+    "message": "주소는 https://로 시작해야 해요."
+  },
+  "serversUseHttpsForServer": {
+    "message": "인터넷에 있는 서버는 https://를 사용하세요."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "주소에서 사용자 이름은 빼 주세요."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "로그인 링크 전체 또는 ksc_로 시작하는 코드를 붙여넣으세요."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Casama 로그인 링크가 아니에요. 앱에서 새 링크를 띄워 주세요."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "이 탭을 읽으려면 Casama에 권한이 필요해요."
+  },
+  "pageThisPageHasPassword": {
+    "message": "이 페이지에는 비밀번호나 카드 입력란이 있어서 전송되지 않아요."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$에서는 확장 프로그램이 이 페이지를 읽을 수 없어요.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "PDF를 불러오지 못했어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "이 PDF는 너무 커서 여기서 읽을 수 없어요."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "페이지 내용을 비공개 모델에만 보내도록 설정했는데(‘설정’ → ‘이 브라우저를 기기로 쓰기’), 이 봇은 호스팅 모델을 사용해요. 페이지 칩을 끄거나 비공개 모델을 쓰는 봇에게 물어보세요."
+  },
+  "sessionCantReach": {
+    "message": "$SERVER$에 연결할 수 없어요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ 주소는 Casama 서버가 아니에요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$에서는 로그인 코드를 만들 수 없어요. 대신 이메일 코드를 사용하세요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "이 코드를 사용할 서버를 입력해 주세요."
+  },
+  "sessionThisSignInIs": {
+    "message": "이 로그인은 $SERVER$용인데, 이 서버에서는 이 방법으로 로그인할 수 없어요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "더 이상 유효하지 않은 코드예요. 앱에서 새 코드를 띄워 주세요."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "이메일 주소를 입력해 주세요."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "이메일로 받은 코드를 입력해 주세요."
+  },
+  "sessionSignInDidntCome": {
+    "message": "로그인 결과가 돌아오지 않았어요. 창이 다른 페이지에서 끝났다면 $SERVER$에서 아직 이 브라우저의 로그인을 허용하지 않는 거예요. 대신 이메일 코드를 사용하세요.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "로그인이 완료되지 않았어요. 다시 시도해 주세요."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "지금은 화면에 아무것도 없어요."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "컴퓨터가 응답하지 않았어요 ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "다시 연결 중…"
+  },
+  "cardCheckThisFirst": {
+    "message": "먼저 확인해 주세요."
+  },
+  "cardThisCardOpensIn": {
+    "message": "이 카드는 Casama 앱에서 열려요."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "초대 링크가 복사되었어요."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "$MODE$ 테마로 바꿨어요.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Casama에서 ‘화면 모드’를 열었어요."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "실시간 영상 시작 중…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "이 컴퓨터에는 데스크톱이 없어요"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "실시간 영상 사용 불가"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "실시간 영상 연결 끊김"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "실시간 영상 연결 실패"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "실시간 영상 종료됨"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "실시간 영상 시간 초과"
+  },
+  "tabsTabGroupTabs": {
+    "message": "탭 그룹 (탭 $G$개)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "다른 기기에서도 Casama 사용하기"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "채팅, 봇, 승인, 라이브러리가 모든 기기에서 동기화돼요."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone 및 iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "어디서든 채팅, 통화, 승인."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "키보드 단축키와 위젯을 지원하는 네이티브 데스크톱 앱."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "음성 요청, 승인, 워치 페이스 컴플리케이션."
+  },
+  "otherDevicesWebApp": {
+    "message": "웹 앱"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "어떤 브라우저에서든 app.casama.ai로 워크스페이스를 열어요."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "채팅, 봇, 승인, 라이브러리가 로그인한 모든 곳에서 동기화돼요."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android 및 Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Google Play의 휴대폰, 태블릿, Wear OS 워치 앱."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad 및 Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "모바일 및 워치 앱은 casama.ai/download에서 받으세요."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows 및 Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "내 컴퓨터를 지원하는 네이티브 데스크톱 앱."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "어떤 브라우저에서든 app.casama.ai에서 워크스페이스 전체를 사용해요."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "모든 다운로드"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "이 컴퓨터의 내장 모델을 사용할 수 없어요."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "이 실행의 단계 한도에 도달해 일시 정지됨"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "오늘의 무료 한도에 도달했어요"
+  },
+  "billingOutCreditsForNow": {
+    "message": "지금은 크레딧을 다 썼어요"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "이번 달 컴퓨터 사용 시간을 다 썼어요"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "플랜 한도에 도달했어요"
+  },
+  "billingResetsAtInYour": {
+    "message": "현지 시간 기준 $LOCAL$에 초기화돼요. 진행 상황은 저장돼요.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "바로 계속하려면 크레딧을 추가하거나 플랜을 바꾸세요."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "UTC 자정에 초기화돼요. 일일 한도를 늘리려면 업그레이드하세요."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "워크스페이스의 크레딧을 다 써서 받아쓰기가 꺼졌어요. ‘결제’에서 크레딧을 추가하거나 플랜을 변경해 주세요."
+  },
+  "authThatCodeIsWrong": {
+    "message": "코드가 틀렸거나 만료되었어요. 새 코드를 요청하세요."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "이 서버에 그 이메일로 된 Casama 계정이 없어요. 먼저 앱에서 계정을 만들어 주세요."
+  },
+  "authTooManyTriesWait": {
+    "message": "시도 횟수가 너무 많아요. 1분 정도 기다린 뒤 다시 시도해 주세요."
+  },
+  "authYouWereSignedOut": {
+    "message": "로그아웃되었어요. 다시 로그인해 주세요."
+  },
+  "authSignInIsntAvailable": {
+    "message": "지금은 로그인할 수 없어요. 잠시 후 다시 시도해 주세요."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "이걸 더 명확하고 짧게 다시 써 줘. 의미는 그대로 유지해 줘."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "승인에 답하지 못했어요"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "봇이 승인을 기다리고 있어요"
+  },
+  "alertsBotAsksFor": {
+    "message": "봇이 $NAME$ 항목을 요청해요",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "웹 페이지만 사용할 수 있어요."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "봇은 Chrome 웹 스토어를 사용할 수 없어요."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "봇은 Casama 자체 페이지를 사용할 수 없어요."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "이 사이트는 봇에게 차단되어 있어요."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ 봇이 요청할 수 있게 하려면 Casama 옵션에서 켜 주세요.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "봇이 이 사이트에서 작업하려고 해요."
+  },
+  "setHiddenOnceToday": {
+    "message": "사이트가 바뀌어서 오늘 한 번 숨겨졌어요."
+  },
+  "setHiddenTimesToday": {
+    "message": "사이트가 바뀌어서 오늘 $COUNT$번 숨겨졌어요.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · 마지막 접속 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "북마크 1개를 가져왔어요."
+  },
+  "setBroughtInBookmarks": {
+    "message": "북마크 $COUNT$개를 가져왔어요.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "$TITLE$의 가격",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "페이지의 가격"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "페이지"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (취소하려면 Esc)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "표"
+  },
+  "pickerHeading": {
+    "message": "제목"
+  },
+  "pickerButton": {
+    "message": "버튼"
+  },
+  "pickerPicture": {
+    "message": "사진"
+  },
+  "pickerPart": {
+    "message": "부분"
+  },
+  "pageDragOverPart": {
+    "message": "물어볼 부분 위로 드래그하세요. 취소하려면 Esc."
+  },
+  "chatAskBotAboutPage": {
+    "message": "이 페이지나 다른 무엇이든 $NAME$에게 물어보세요.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "이 페이지나 다른 무엇이든 봇에게 물어보세요."
+  },
+  "chatPageTitle": {
+    "message": "페이지: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$의 화면",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "다음 메시지에 탭 1개를 추가했어요."
+  },
+  "moreTabsAdded": {
+    "message": "다음 메시지에 탭 $COUNT$개를 추가했어요.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "다음 실행 $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "켜짐"
+  },
+  "moreRoutinePaused": {
+    "message": "일시 정지됨"
+  },
+  "moreOneCaptionLine": {
+    "message": "지금까지 자막 1줄."
+  },
+  "moreCaptionLines": {
+    "message": "지금까지 자막 $COUNT$줄.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Meet에서 자막이 꺼져 있어요."
+  },
+  "moreTranscriptOf": {
+    "message": "대화 기록: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet 통화"
+  },
+  "moreCreditsLeft": {
+    "message": "크레딧 $AMOUNT$ 남음",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "일일 한도"
+  },
+  "moreResets": {
+    "message": "$WHEN$ 초기화",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "$LIMIT$시간 중 $LEFT$시간 남음",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "이번 달 실행 1회"
+  },
+  "moreRunsThisMonth": {
+    "message": "이번 달 실행 $COUNT$회",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "내 제공업체 API 키 1개 연결됨"
+  },
+  "chatCardOnPlace": {
+    "message": " · $PLACE$에서",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "작업 중: $TOOL$ (1단계)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "작업 중: $TOOL$ ($COUNT$단계)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1단계 사용 ($FAILED$개 실패)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$단계 사용 ($FAILED$개 실패)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1단계 사용"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$단계 사용",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "마감 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "만료 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "녹화 중 · 1단계. 탭에서 작업을 진행하세요. 비밀번호는 절대 녹화되지 않아요."
+  },
+  "browserRecordingSteps": {
+    "message": "녹화 중 · $COUNT$단계. 탭에서 작업을 진행하세요. 비밀번호는 절대 녹화되지 않아요.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "종일"
+  },
+  "cardAudio": {
+    "message": "오디오"
+  },
+  "domCharacters": {
+    "message": "$COUNT$자",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$k자",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "반응 1개"
+  },
+  "reactionsMany": {
+    "message": "반응 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", 내 반응 포함"
+  },
+  "askWindowTitle": {
+    "message": "Casama에서 확인이 필요해요"
+  },
+  "liveWindowTitle": {
+    "message": "실시간 보기"
+  }
+}

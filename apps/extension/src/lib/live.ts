@@ -5,6 +5,8 @@
  * approvals (`/v1/voice/tool`); the transcript is saved to the conversation at the end.
  */
 
+import { i18n } from "./i18n.ts";
+
 export const INPUT_RATE = 16_000;
 export const OUTPUT_RATE = 24_000;
 
@@ -20,7 +22,7 @@ export interface ToolCall {
 }
 
 export class MicPermissionError extends Error {
-  constructor(message = "Microphone permission was denied.") {
+  constructor(message = i18n("liveMicrophonePermissionWasDenied")) {
     super(message);
     this.name = "MicPermissionError";
   }

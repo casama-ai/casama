@@ -330,7 +330,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                   ),
                 if (isAdmin)
                   ShowHide(
-                    child: !channels.contains(PurchaseChannel.appStore) && !channels.contains(PurchaseChannel.googlePlay)
+                    child: !channels.contains(PurchaseChannel.appStore) &&
+                            !channels.contains(PurchaseChannel.googlePlay) &&
+                            !(channels.contains(PurchaseChannel.amazon) && ref.watch(storeProvider).source != null)
                         ? null
                         : Padding(
                             padding: const EdgeInsets.only(top: AppSpace.sm),

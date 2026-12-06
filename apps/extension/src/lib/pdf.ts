@@ -4,6 +4,7 @@
  * site access, or the PDF's own server).
  */
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
+import { i18n } from "./i18n.ts";
 
 export function looksLikePdf(url: string | undefined): boolean {
   if (!url) return false;
@@ -51,10 +52,10 @@ export async function pdfText(
 /** Fetches the PDF's bytes; throws when the server or site access doesn't allow it. */
 export async function fetchPdf(url: string, maxBytes = 30 * 1024 * 1024): Promise<Uint8Array> {
   const res = await fetch(url, { credentials: "include" });
-  if (!res.ok) throw new Error(`The PDF couldn't be loaded (${res.status}).`);
+  if (!res.ok) throw new Error(i18n("pdfPdfCouldntBeLoaded", res.status));
   const len = Number(res.headers.get("content-length") ?? 0);
-  if (len > maxBytes) throw new Error("This PDF is too big to read here.");
+  if (len > maxBytes) throw new Error(i18n("pdfThisPdfIsToo"));
   const data = new Uint8Array(await res.arrayBuffer());
-  if (data.length > maxBytes) throw new Error("This PDF is too big to read here.");
+  if (data.length > maxBytes) throw new Error(i18n("pdfThisPdfIsToo"));
   return data;
 }

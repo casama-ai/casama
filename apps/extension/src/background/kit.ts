@@ -7,6 +7,7 @@
 import type { HelperName, KitConfig, KitMessage } from "../content/protocol.ts";
 import { HELPERS } from "../content/protocol.ts";
 import { hasConsent } from "../lib/consent.ts";
+import { i18n } from "../lib/i18n.ts";
 import { setIntent } from "../lib/intent.ts";
 import { blockedReason } from "../lib/page.ts";
 import { noteHighlight, pageEntry } from "../lib/page-index.ts";
@@ -119,7 +120,7 @@ async function saveHighlight(m: Extract<KitMessage, { type: "kit:highlight" }>, 
   const blocked = await blockedReason(tabUrl);
   if (blocked) return { error: blocked };
   const h = await here();
-  if (!h) return { error: "Sign in to Casama first." };
+  if (!h) return { error: i18n("kitSignInCasamaFirst") };
   try {
     const r = await h.api.unwrap(
       h.api.POST("/v1/me/highlights", {
@@ -200,7 +201,7 @@ export function onKitMessage(
       return false;
     case "kit:highlight":
       void allowed((c) => c.selectionBar).then((ok) =>
-        ok ? saveHighlight(m, url).then(reply) : reply({ error: "Highlights are off." }),
+        ok ? saveHighlight(m, url).then(reply) : reply({ error: i18n("kitHighlightsAreOff") }),
       );
       return true;
     case "kit:helper-missing":

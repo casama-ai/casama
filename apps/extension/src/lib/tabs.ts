@@ -3,6 +3,7 @@
  * asked the first time; each tab is read only when the person picks it, through the same guard.
  */
 import { TEXT_CAP } from "./context.ts";
+import { i18n } from "./i18n.ts";
 import { readTab } from "./page.ts";
 
 export const TAB_CAP = 12_000;
@@ -37,7 +38,7 @@ export async function tabChoices(activeId?: number): Promise<TabChoice[]> {
     if (t.groupId !== undefined && t.groupId >= 0 && t.url && !t.url.startsWith(own))
       groups.set(t.groupId, [...(groups.get(t.groupId) ?? []), t]);
   for (const [, g] of groups)
-    out.push({ kind: "group", label: `Tab group (${g.length} tabs)`, tabs: g });
+    out.push({ kind: "group", label: i18n("tabsTabGroupTabs", g.length), tabs: g });
   return out;
 }
 

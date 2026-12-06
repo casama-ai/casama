@@ -1,0 +1,3766 @@
+{
+  "extName": {
+    "message": "Casama: AI-bot en browserhulp"
+  },
+  "extDescription": {
+    "message": "AI-bot in je browser: stel vragen over elke pagina, bewaar wat telt en beantwoord bots vanuit je tabblad."
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Open Casama"
+  },
+  "cmdAskAboutSelection": {
+    "message": "Vragen over de selectie"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "Schermafbeelding naar een bot sturen"
+  },
+  "cmdSavePageLibrary": {
+    "message": "Pagina opslaan in Bibliotheek"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Vraag Casama over “%s”"
+  },
+  "menuExplain": {
+    "message": "Uitleggen"
+  },
+  "menuSummarize": {
+    "message": "Samenvatten"
+  },
+  "menuTranslate": {
+    "message": "Vertalen"
+  },
+  "menuRewrite": {
+    "message": "Herschrijven"
+  },
+  "menuRememberThis": {
+    "message": "Onthoud dit"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "Opslaan als notitie in Bibliotheek"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Vraag Casama over deze link"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "Deze link opslaan in Bibliotheek"
+  },
+  "menuSendThisLinksFile": {
+    "message": "Bestand van deze link naar de computer van de bot sturen"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Vraag Casama over deze afbeelding"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "Deze afbeelding opslaan in Bibliotheek"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Vraag Casama over deze pagina"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "Deze pagina opslaan in Bibliotheek"
+  },
+  "menuAddThisPageBots": {
+    "message": "Deze pagina toevoegen aan de kennis van een bot"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "Maak een taak van deze pagina"
+  },
+  "menuReadItForMe": {
+    "message": "Lees dit voor me (in mijn volgende briefing)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "Deel van deze pagina volgen op wijzigingen"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "Wat staat er achter deze link?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "Wat staat er op deze afbeelding?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "Deze pagina kan $PRODUCT$ niet inloggen.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "Deze pagina kan niet inloggen op die server."
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ staat voorlopig uit.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "Werk $PRODUCT$ eerst bij naar $MINVERSION$ of nieuwer.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Vraag Casama: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "Log eerst in bij Casama."
+  },
+  "kitHighlightsAreOff": {
+    "message": "Markeringen staan uit."
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "Koppel deze browser eerst (Laat bots deze browser gebruiken)."
+  },
+  "teachSignInAccountThis": {
+    "message": "Log in op het account waarmee deze browser is gekoppeld."
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "Er loopt al een opname."
+  },
+  "askAllowThisOnce": {
+    "message": "Deze keer toestaan"
+  },
+  "askAlwaysAllow": {
+    "message": "Altijd toestaan"
+  },
+  "askAllow": {
+    "message": "Toestaan"
+  },
+  "askDeny": {
+    "message": "Weigeren"
+  },
+  "actYouTookOver": {
+    "message": "Je hebt het overgenomen"
+  },
+  "actYouHandedBack": {
+    "message": "Je hebt het teruggegeven"
+  },
+  "actYouStoppedIt": {
+    "message": "Je hebt het gestopt"
+  },
+  "actStopped": {
+    "message": "Gestopt ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Gestopt via de knop Annuleren van Chrome"
+  },
+  "actStoppedGroupClosed": {
+    "message": "Gestopt: de tabbladgroep is gesloten"
+  },
+  "actStoppedUnpaired": {
+    "message": "Gestopt: deze browser is losgekoppeld"
+  },
+  "actStoppedSignedOut": {
+    "message": "Gestopt: uitgelogd"
+  },
+  "actYouTookTabBack": {
+    "message": "Je hebt een tabblad teruggepakt"
+  },
+  "actLetWorkOn": {
+    "message": "Mag $BOTNAME$ werken op $HOST$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ Je hebt dit soort weer aangezet, dus Casama vraagt het elke keer.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ wil $HOST$ openen en gebruiken in een eigen tabbladgroep, ingelogd als jij.",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "Toegestaan op $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "Aan jou overgedragen: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ wacht op jou",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$. Rond deze stap zelf af in de tabbladgroep “$BOTNAME$”.",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "Mag $BOTNAME$ $WHAT$?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "De bot typt tekst die is gelezen op $FROM$ in $H$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "Klaar"
+  },
+  "actOpenedInNewTab": {
+    "message": "$HOST$ geopend in een nieuw tabblad",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ geopend",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ bekeken",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ gelezen",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "Tabellen van de pagina gekopieerd"
+  },
+  "actClicked": {
+    "message": "Geklikt op “$NAME$”",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "“$NAME$” ingevuld",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "Getypt"
+  },
+  "actPressed": {
+    "message": "Op $KEY$ gedrukt",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "Schermafbeelding gemaakt"
+  },
+  "actDismissedDialog": {
+    "message": "Dialoogvenster gesloten"
+  },
+  "actAcceptedDialog": {
+    "message": "Dialoogvenster geaccepteerd"
+  },
+  "actPutInUploadField": {
+    "message": "$NAME$ in een uploadveld gezet",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ gedownload",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "De achtergrond van Casama antwoordde niet."
+  },
+  "setBankingPayments": {
+    "message": "Bankzaken en betalingen"
+  },
+  "setHealthPortals": {
+    "message": "Gezondheidsportalen"
+  },
+  "setPasswordManagers": {
+    "message": "Wachtwoordmanagers"
+  },
+  "setGovernmentIdSites": {
+    "message": "Overheids- en ID-sites"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "Je browser: waar bots mogen werken"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "Je beheerder heeft bots in deze browser uitgezet."
+  },
+  "setBotsCanUseThis": {
+    "message": "Bots kunnen deze browser gebruiken zodra je hem koppelt: open het paneel van Casama, ga naar Meer en kies “Laat bots deze browser gebruiken”."
+  },
+  "setSaved": {
+    "message": "Opgeslagen."
+  },
+  "setAdd": {
+    "message": "Toevoegen"
+  },
+  "setRemove": {
+    "message": "Verwijderen"
+  },
+  "setNoneYet": {
+    "message": "Nog geen."
+  },
+  "setOtherSitesAskFirst": {
+    "message": "Andere sites vragen het de eerste keer dat een bot ze wil gebruiken: alleen deze keer, altijd of nooit. Casama's eigen pagina's staan altijd uit."
+  },
+  "setBotsMayUseWithout": {
+    "message": "Bots mogen gebruiken zonder te vragen"
+  },
+  "setBotsMayNeverUse": {
+    "message": "Bots mogen nooit gebruiken"
+  },
+  "setOffByDefault": {
+    "message": "Standaard uit"
+  },
+  "setLetBotsAskUse": {
+    "message": "Laat bots vragen om $LABEL$ te gebruiken",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "Op pagina's"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "Hiervoor is sitetoegang nodig (op alle sites, of op sites die je kiest) hierboven. Bij “Wanneer je klikt” blijven ze uit."
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Alleen op de sites waartoe Casama toegang heeft. Ze lezen niets totdat je erop tikt."
+  },
+  "setBarBesideTextYou": {
+    "message": "Een balk naast tekst die je selecteert"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "Vragen, uitleggen, samenvatten, vertalen, markeren en je paginaopdrachten."
+  },
+  "setWriteButtonInText": {
+    "message": "Een schrijfknop in tekstvakken"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "Opstellen, herschrijven, inkorten of antwoorden in jouw stijl; de tekst wordt voor je ingevuld zodat je hem kunt versturen."
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "Mijn markeringen opnieuw tonen"
+  },
+  "setSiteHelpers": {
+    "message": "Sitehulpen"
+  },
+  "setLongPages": {
+    "message": "Lange pagina's"
+  },
+  "setSendLessLongPages": {
+    "message": "Minder van lange pagina's versturen"
+  },
+  "setCutsLongPageDown": {
+    "message": "Kort een lange pagina op deze computer in tot de delen die bij je vraag passen, voordat deze wordt verstuurd. Bespaart credits."
+  },
+  "setNameEGTldr": {
+    "message": "Naam, bijv. tldr"
+  },
+  "setCommandName": {
+    "message": "Opdrachtnaam"
+  },
+  "setWhatAskEG": {
+    "message": "Wat te vragen, bijv. Vat deze pagina voor mijn team samen in drie punten."
+  },
+  "setCommandPrompt": {
+    "message": "Opdrachtprompt"
+  },
+  "setPageCommands": {
+    "message": "Paginaopdrachten"
+  },
+  "setTypeInPanelUse": {
+    "message": "Typ / in het paneel om er een te gebruiken. Ze worden bewaard in je account, zodat elke browser ze heeft."
+  },
+  "optVersion": {
+    "message": "Versie $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "Privacy"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ Controleer het adres en je verbinding. Als het een zelf gehoste server is, heeft $BROWSER$ mogelijk je toestemming nodig om die te bereiken. ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "Toegang toestaan"
+  },
+  "optWelcome": {
+    "message": "Welkom bij $PRODUCT$",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "De extensie verbindt deze browser met je Casama-bots. Voordat je inlogt, zie je hier wat de extensie met je gegevens doet."
+  },
+  "optItReadsPageOnly": {
+    "message": "De extensie leest een pagina alleen wanneer je een bot erover vraagt of die naar Casama stuurt, nooit op de achtergrond."
+  },
+  "optWhatYouChooseSend": {
+    "message": "Wat je kiest te versturen (berichten, geselecteerde tekst, paginatekst, schermafbeeldingen of spraak in gesprekken) gaat naar de Casama-server waarop je inlogt. Op Casama Cloud stuurt Casama die gegevens, om antwoorden te schrijven en taken uit te voeren, naar externe AI- en zoekproviders: OpenRouter (routerend naar DeepSeek, Google, OpenAI, TypeSafe en Perplexity), Google Gemini Live (spraakgesprekken) en Parallel, Serper of DeepSeek (webzoekopdrachten). Elke provider is verplicht dezelfde of gelijkwaardige gegevensbescherming te bieden als beschreven in ons privacybeleid en traint nooit AI-modellen op jouw inhoud. Met je eigen API-sleutel gaan gegevens rechtstreeks naar die provider."
+  },
+  "optEachMessageShowsContext": {
+    "message": "Elk bericht toont de context die is meegestuurd, en je kunt elk onderdeel weglaten voordat je verstuurt."
+  },
+  "optYourSignInStays": {
+    "message": "Je login blijft in deze browser. Deze wordt nooit gesynchroniseerd naar je andere computers en pagina's kunnen hem niet lezen."
+  },
+  "optUsageCountsAreOnly": {
+    "message": "Gebruiksaantallen gaan alleen over welke functies je gebruikt, nooit over pagina-adressen of inhoud, en je kunt ze uitzetten in je account."
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama's gebruik van gegevens volgt het Chrome Web Store User Data Policy, inclusief de Limited Use-vereisten. "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "Lees het privacybeleid"
+  },
+  "optAgreeContinue": {
+    "message": "Akkoord en doorgaan"
+  },
+  "optNewCasama": {
+    "message": "Nieuw bij Casama? "
+  },
+  "optCreateAccount": {
+    "message": "Account aanmaken"
+  },
+  "optThenComeBackThrough": {
+    "message": ", en keer dan terug via Chrome koppelen in de web-app."
+  },
+  "optThenSignInHere": {
+    "message": ", en log dan hier in met de link uit Inloggen op een ander apparaat."
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ staat voorlopig uit. De Casama-apps werken nog gewoon.",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "Deze versie ($VERSION$) is te oud voor $SERVER$. Werk bij naar $MINVERSION$ of nieuwer. ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "Bijwerken"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ werkt extensies binnen enkele uren vanzelf bij.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casama is offline voor onderhoud"
+  },
+  "optNotAvailable": {
+    "message": "Niet beschikbaar"
+  },
+  "optSignOut": {
+    "message": "Uitloggen"
+  },
+  "optServer": {
+    "message": "Server: "
+  },
+  "optChange": {
+    "message": "Wijzigen"
+  },
+  "optServerAddress": {
+    "message": "Serveradres"
+  },
+  "optForSelfHostedServer": {
+    "message": "Voor een zelf gehoste server of een Casama Link-adres. Laat leeg voor Casama Cloud."
+  },
+  "optUseThisServer": {
+    "message": "Deze server gebruiken"
+  },
+  "optCancel": {
+    "message": "Annuleren"
+  },
+  "optContinueWith": {
+    "message": "Doorgaan met $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "De web-app gebruiken"
+  },
+  "optInCasamaWebApp": {
+    "message": "Open in de Casama-web-app Instellingen, ga naar Inloggen op een ander apparaat en druk op Chrome koppelen. Deze pagina logt vanzelf in."
+  },
+  "optOpenWebApp": {
+    "message": "Webapp openen"
+  },
+  "optPasteSignInLink": {
+    "message": "Plak een inloglink"
+  },
+  "optInAnyCasamaApp": {
+    "message": "Open in een Casama-app waarop je bent ingelogd Instellingen, ga naar Inloggen op een ander apparaat en kopieer de link. Een link werkt één keer, een paar minuten lang."
+  },
+  "optSignInLinkOr": {
+    "message": "Inloglink of -code"
+  },
+  "optSignIn": {
+    "message": "Inloggen"
+  },
+  "optEmailMeCode": {
+    "message": "Mail mij een code"
+  },
+  "optWellEmailOneTime": {
+    "message": "We mailen een eenmalige code naar je account op $SERVER$.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "E-mail"
+  },
+  "optSendCode": {
+    "message": "Code sturen"
+  },
+  "optEnterCode": {
+    "message": "Vul de code in"
+  },
+  "optWeSentCode": {
+    "message": "We hebben een code gestuurd naar $EMAIL$.",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "Code"
+  },
+  "optUseAnotherEmail": {
+    "message": "Ander e-mailadres gebruiken"
+  },
+  "optUseCasamaApp": {
+    "message": "De Casama-app gebruiken"
+  },
+  "optSignInFromCasama": {
+    "message": "Inloggen vanuit de Casama-app"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "Al ingelogd bij Casama op dit apparaat? Haal direct een eenmalige inloglink uit de app."
+  },
+  "optOtherWaysSignIn": {
+    "message": "Andere manieren om in te loggen"
+  },
+  "optAddAccount": {
+    "message": "Account toevoegen"
+  },
+  "optSignInCasama": {
+    "message": "Log in bij Casama"
+  },
+  "optYouNeverTypePassword": {
+    "message": "Je typt nooit een wachtwoord in de extensie."
+  },
+  "optBack": {
+    "message": "Terug"
+  },
+  "optAddAccountOrServer": {
+    "message": "Account of server toevoegen…"
+  },
+  "optLoadingBots": {
+    "message": "Bots laden…"
+  },
+  "optYoureSignedIn": {
+    "message": "Je bent ingelogd"
+  },
+  "optAccount": {
+    "message": "Account"
+  },
+  "optWorkspace": {
+    "message": "Werkruimte"
+  },
+  "optWorkspace2": {
+    "message": "Werkruimte: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "Je zit nog niet in een werkruimte. Maak er een aan in de Casama-app."
+  },
+  "optBots": {
+    "message": "Bots"
+  },
+  "optNoBotsInThis": {
+    "message": "Nog geen bots in deze werkruimte. Maak er een in de Casama-app."
+  },
+  "optOneMoreThing": {
+    "message": "Nog één ding"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "Op alle sites (aanbevolen)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "Casama kan elk tabblad lezen waarop je bent wanneer je het vraagt, en het paneel volgt je van tabblad naar tabblad. Er wordt nog steeds niets gelezen totdat je het vraagt."
+  },
+  "setOnSitesYouPick": {
+    "message": "Op sites die je kiest"
+  },
+  "setLikeAboveButOnly": {
+    "message": "Zoals hierboven, maar alleen op de sites die je opgeeft. Klik elders eerst op de Casama-knop."
+  },
+  "setWhenYouClick": {
+    "message": "Wanneer je klikt"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama kan een tabblad pas lezen nadat je daar op de knop klikt of het menu of de sneltoets gebruikt."
+  },
+  "setSites": {
+    "message": "Sites"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Waar mag Casama pagina's lezen?"
+  },
+  "setSiteAccess": {
+    "message": "Sitetoegang"
+  },
+  "setPagesAreReadOnly": {
+    "message": "Pagina's worden alleen gelezen wanneer je een bot erover vraagt of ze opslaat. Je kunt dit altijd wijzigen."
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ beperkt de sitetoegang van Casama momenteel meer dan je opgeslagen keuze. Kies hieronder een optie en klik op Opslaan om dit te wijzigen.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "Sites, één per regel (voor “Op sites die je kiest”)"
+  },
+  "setContinue": {
+    "message": "Ga door"
+  },
+  "setSave": {
+    "message": "Opslaan"
+  },
+  "setListAtLeastOne": {
+    "message": "Vermeld minstens één site."
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ gaf geen toestemming. Kies een andere optie of probeer het opnieuw.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "Het adres en de titel van de pagina"
+  },
+  "setTextYouveSelected": {
+    "message": "De tekst die je hebt geselecteerd"
+  },
+  "setPagesText": {
+    "message": "De tekst van de pagina"
+  },
+  "setSentWithMessageUnless": {
+    "message": "Meegestuurd met een bericht, tenzij je dit uitzet"
+  },
+  "setSystem": {
+    "message": "Systeem"
+  },
+  "setLight": {
+    "message": "Licht"
+  },
+  "setDark": {
+    "message": "Donker"
+  },
+  "setTheme": {
+    "message": "Thema"
+  },
+  "setAppearance": {
+    "message": "Weergave"
+  },
+  "setNeverList": {
+    "message": "Nooit-lijst"
+  },
+  "setNeverReadTheseSites": {
+    "message": "Lees deze sites nooit"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "Altijd uit: Casama's eigen pagina's en pagina's met een wachtwoord- of kaartveld. Standaard uit: bankzaken en betalingen, gezondheidssites, wachtwoordmanagers en overheids-ID-sites. Voeg hieronder je eigen sites toe, één per regel."
+  },
+  "setYoureSignedOut": {
+    "message": "Je bent uitgelogd."
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "Kon die voorkeur niet opslaan ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "Nog geen apparaten die meldingen ontvangen."
+  },
+  "setCouldntLoadDevices": {
+    "message": "Kon apparaten niet laden."
+  },
+  "setNotificationsPrivacy": {
+    "message": "Meldingen en privacy"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "Toon een melding wanneer een bot op je wacht of klaar is"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "Deel welke functies ik gebruik (nooit pagina-inhoud of adressen)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "Crashrapporten delen (nooit pagina-inhoud of adressen)"
+  },
+  "setSignedInDevices": {
+    "message": "Ingelogde apparaten"
+  },
+  "setSignOutCasamaOn": {
+    "message": "Uitloggen bij Casama op elk apparaat, inclusief deze browser?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "Overal uitgelogd."
+  },
+  "setSignOutEverywhere": {
+    "message": "Overal uitloggen"
+  },
+  "setSettings": {
+    "message": "Instellingen"
+  },
+  "setMore": {
+    "message": "Meer"
+  },
+  "setKeyboardShortcuts": {
+    "message": "Sneltoetsen"
+  },
+  "setGetCasamaOnOther": {
+    "message": "Zet Casama op andere apparaten"
+  },
+  "setWhatsNew": {
+    "message": "Wat is er nieuw"
+  },
+  "setHelp": {
+    "message": "Hulp"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ vraagt om je microfoon te gebruiken.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ heeft dit niet toegestaan. Controleer de microfooninstelling voor Casama in de site-instellingen van $BROWSER2$.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "Microfoon toestaan"
+  },
+  "setDoneCloseThisTab": {
+    "message": "Klaar. Sluit dit tabblad en gebruik de Mic-knop in het paneel."
+  },
+  "setMicrophoneAllowed": {
+    "message": "Microfoon toegestaan"
+  },
+  "setDictation": {
+    "message": "Dicteren"
+  },
+  "setShareTabInFront": {
+    "message": "Deel het voorste tabblad wanneer een bot die je toestaat het vraagt"
+  },
+  "setForWhatAmI": {
+    "message": "Voor “wat bekijk ik nu?” vanaf je telefoon of een chat-app: het adres, de titel, je selectie en de tekst van de pagina (met sitetoegang). Alleen gelezen wanneer gevraagd; nooit opgeslagen."
+  },
+  "setLetBotsYouAllow": {
+    "message": "Laat bots die je toestaat in je geschiedenis en bladwijzers zoeken"
+  },
+  "setForArticleIRead": {
+    "message": "Voor “het artikel dat ik vorige week las”. Alleen pagina's die bij de zoekopdracht passen worden verstuurd; nooit opgeslagen."
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "Start je routines vanuit deze browser"
+  },
+  "setWhenYouOpenSite": {
+    "message": "Wanneer je een site opent die een routine noemt, een download eindigt of je een bladwijzer toevoegt. Alleen die gebeurtenissen worden verstuurd, en alleen wanneer een routine van jou daarop start. Bank-, gezondheids-, wachtwoordmanager- en overheids-ID-sites starten nooit routines."
+  },
+  "setActivityRecap": {
+    "message": "Activiteitenoverzicht"
+  },
+  "setMinutesPerSitePer": {
+    "message": "Minuten per site, per uur (alleen sitenamen, nooit pagina's of titels), voor overzichten aan het eind van de dag. 30 dagen bewaard."
+  },
+  "setThisBrowserAsDevice": {
+    "message": "Deze browser als apparaat"
+  },
+  "setSaving": {
+    "message": "Opslaan…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ gaf geen toestemming, dus dit blijft uit.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "Alleen privémodellen"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "Wat deze browser deelt, en pagina-inhoud die je vanuit het paneel verstuurt, gaat alleen naar bots waarvan alle modellen privé draaien. Anders antwoordt het ingebouwde model van de browser op deze computer waar mogelijk, of wordt er niets verstuurd."
+  },
+  "setPickWhichBotsMay": {
+    "message": "Kies welke bots het mogen vragen in Casama, onder Instellingen, Apparaatkoppelingen. "
+  },
+  "setOpenDeviceConnections": {
+    "message": "Apparaatkoppelingen openen"
+  },
+  "setListeningForBotsRequests": {
+    "message": "Luistert naar verzoeken van bots."
+  },
+  "setConnecting": {
+    "message": "Verbinden…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "Je bladwijzers importeren"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "Je bladwijzers en leeslijst gaan één keer als één lijst met titels en adressen naar de kennis van een bot. Daarna wordt er niets gesynchroniseerd. Pagina's die de beveiliging tegenhoudt worden weggelaten."
+  },
+  "setCouldntLoadYourBots": {
+    "message": "Kon je bots niet laden. Open Instellingen opnieuw om het nog eens te proberen."
+  },
+  "setBot": {
+    "message": "Bot"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ gaf geen toestemming.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "Importeren…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "Je beperkt de inhoud van deze browser tot privémodellen, en deze bot gebruikt een gehost model."
+  },
+  "setThereAreNoBookmarks": {
+    "message": "Er zijn geen bladwijzers om te importeren."
+  },
+  "setBookmarksFrom": {
+    "message": "Bladwijzers uit $BROWSER$",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "Bladwijzers importeren"
+  },
+  "setIncludeReadingList": {
+    "message": "Leeslijst meenemen"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ gaf geen toegang tot Google Meet, dus dit blijft uit.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "Vergadernotities uit ondertitels"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Start dit tijdens een Google Meet-gesprek vanuit het paneel van Casama: een banner meldt iedereen in jouw beeld dat er notities worden gemaakt, en de ondertitels gaan als transcript naar een bot zodra je stopt. Zet eerst ondertiteling aan in Meet."
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "Alleen webpagina's kunnen worden gevolgd."
+  },
+  "toolsClickPriceWatch": {
+    "message": "Klik op de prijs om te volgen"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "Klik op het deel van de pagina dat je wilt volgen"
+  },
+  "toolsThatPartHasNo": {
+    "message": "Dat deel heeft geen tekst om te volgen. Probeer een groter deel."
+  },
+  "toolsPriceGoesDown": {
+    "message": "de prijs daalt"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "Alleen webpagina's kunnen later worden gelezen."
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "Alleen bestanden op het openbare web kunnen zo worden verstuurd."
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ heeft nog geen eigen computer.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "Het bestand kon niet worden gedownload ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "Die link leidt naar een plek vanwaar Casama niet verstuurt."
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "Die link opent een webpagina, geen bestand (mogelijk moet je inloggen)."
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "Bestanden die naar een computer worden gestuurd mogen maximaal 100 MB zijn."
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "De computer accepteerde het bestand niet ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "Er staat geen tekst op deze pagina om te lezen."
+  },
+  "panelWelcomeCasama": {
+    "message": "Welkom bij Casama"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "Rond de configuratie eerst af in Instellingen: daar staat wat er wordt verstuurd en kun je inloggen."
+  },
+  "panelOpenSettings": {
+    "message": "Instellingen openen"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ staat uit",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "De extensie staat voorlopig uit. Casama laat weten wanneer die weer werkt."
+  },
+  "panelUpdateNeeded": {
+    "message": "Update vereist"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "Werk bij naar $MINVERSION$ of nieuwer om $PRODUCT$ te blijven gebruiken.",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "Offline voor onderhoud"
+  },
+  "panelSignInOnceIn": {
+    "message": "Log eenmalig in bij Instellingen, via de web-app, een inloglink of een gemailde code."
+  },
+  "panelNoWorkspaceYet": {
+    "message": "Nog geen werkruimte"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Maak een werkruimte aan in de Casama-app en kom dan terug."
+  },
+  "panelSwitchAccount": {
+    "message": "Wisselen van account"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "Openen in een apart venster"
+  },
+  "panelChat": {
+    "message": "Chat"
+  },
+  "panelInbox": {
+    "message": "Inbox"
+  },
+  "panelLibrary": {
+    "message": "Bibliotheek"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "Ga verder op je telefoon"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "Botstappen goedkeuren, chatten en spraakgesprekken voeren vanaf elke plek."
+  },
+  "panelGetApp": {
+    "message": "App ophalen"
+  },
+  "panelNotNow": {
+    "message": "Niet nu"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "De achtergrond van Casama antwoordde niet. Probeer het opnieuw."
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "Deze browser is gekoppeld."
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "Je werkruimte staat niet toe dat bots de browsers van leden gebruiken."
+  },
+  "panelLetBotsUseThis": {
+    "message": "Laat bots deze browser gebruiken"
+  },
+  "panelYourBotsCanThen": {
+    "message": "Je bots kunnen dan pagina's in deze browser openen wanneer je ze daarom vraagt. Riskante stappen vragen het je eerst."
+  },
+  "panelAddedYourBotWill": {
+    "message": "Toegevoegd. Je bot vat het samen in je volgende briefing."
+  },
+  "panelPickBotFirst": {
+    "message": "Kies eerst een bot."
+  },
+  "panelWatchingItWillTell": {
+    "message": "Wordt gevolgd. $NAME$ laat het je weten zodra het verandert.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "Bestand versturen…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$ staat op de computer van $NAME2$, onder Downloads.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "Laden…"
+  },
+  "inboxAll": {
+    "message": "Alles"
+  },
+  "inboxNeedsYou": {
+    "message": "Wacht op jou"
+  },
+  "inboxBriefs": {
+    "message": "Briefings"
+  },
+  "inboxUpdates": {
+    "message": "Updates"
+  },
+  "inboxApprovals": {
+    "message": "Goedkeuringen"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "Wacht op jou op het scherm"
+  },
+  "inboxAskedFor": {
+    "message": "Gevraagd"
+  },
+  "inboxSkillProposals": {
+    "message": "Skillvoorstellen"
+  },
+  "inboxSuggestions": {
+    "message": "Suggesties"
+  },
+  "inboxWorkingNow": {
+    "message": "Nu bezig"
+  },
+  "inboxMarkAllRead": {
+    "message": "Alles als gelezen markeren"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "Er wacht nu niets op jou."
+  },
+  "inboxTodaysBrief": {
+    "message": "Briefing van vandaag"
+  },
+  "inboxReadItAllIn": {
+    "message": "Lees alles in Casama"
+  },
+  "inboxOpenInCasama": {
+    "message": "Openen in Casama"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "Goedgekeurd"
+  },
+  "inboxDenied": {
+    "message": "Geweigerd"
+  },
+  "inboxApprove": {
+    "message": "Goedkeuren"
+  },
+  "inboxPreviewInstructions": {
+    "message": "Voorbeeld van instructies"
+  },
+  "inboxSavedSkill": {
+    "message": "Skill “$NAME$” opgeslagen.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "Genegeerd."
+  },
+  "inboxDismiss": {
+    "message": "Negeren"
+  },
+  "inboxSetupKey": {
+    "message": "Instelsleutel"
+  },
+  "inboxValue": {
+    "message": "Waarde"
+  },
+  "inboxSendServer": {
+    "message": "Naar de server sturen"
+  },
+  "inboxDecline": {
+    "message": "Weigeren"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ vraagt om $NAME2$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "Afgewezen"
+  },
+  "inboxSentBotCanUse": {
+    "message": "Verstuurd. De bot kan het nu gebruiken."
+  },
+  "inboxOnIt": {
+    "message": "Komt goed"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "Wordt niet meer voorgesteld"
+  },
+  "inboxDismissed2": {
+    "message": "Genegeerd"
+  },
+  "inboxDoIt": {
+    "message": "Doen"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "Niet meer voorstellen"
+  },
+  "inboxOpen": {
+    "message": "Openen"
+  },
+  "inboxMarkRead": {
+    "message": "Als gelezen markeren"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ is bezig",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "Gestopt"
+  },
+  "inboxStop": {
+    "message": "Stoppen"
+  },
+  "inboxWatch": {
+    "message": "Volgen"
+  },
+  "chatComputerPlace": {
+    "message": "Computerplek"
+  },
+  "chatRecordThisTabWith": {
+    "message": "Dit tabblad opnemen, met geluid, tot twee minuten lang"
+  },
+  "chatRecordThisTab": {
+    "message": "Dit tabblad opnemen"
+  },
+  "chatRecord": {
+    "message": "Opnemen"
+  },
+  "chatAskAboutThisPage": {
+    "message": "Vraag iets over deze pagina…"
+  },
+  "chatMessage": {
+    "message": "Bericht"
+  },
+  "chatSend": {
+    "message": "Versturen"
+  },
+  "chatConversation": {
+    "message": "Gesprek"
+  },
+  "chatAttachFile": {
+    "message": "Bestand bijvoegen"
+  },
+  "chatAttach": {
+    "message": "Bijvoegen"
+  },
+  "chatDragBoxOverPage": {
+    "message": "Sleep een kader over de pagina"
+  },
+  "chatScreenshotPartPage": {
+    "message": "Schermafbeelding van een deel van de pagina"
+  },
+  "chatRegion": {
+    "message": "Gebied"
+  },
+  "chatPointAtPartPage": {
+    "message": "Wijs een deel van de pagina aan"
+  },
+  "chatPoint": {
+    "message": "Aanwijzen"
+  },
+  "chatNewConversation": {
+    "message": "Nieuw gesprek"
+  },
+  "chatNew": {
+    "message": "Nieuw"
+  },
+  "chatTalkWithBot": {
+    "message": "Praten met de bot"
+  },
+  "chatStartLiveCall": {
+    "message": "Een livegesprek starten"
+  },
+  "chatCall": {
+    "message": "Bellen"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "Daglimietreset toegepast."
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "De credits van je werkruimte zijn op."
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "De Casama Cloud-limiet van vandaag is op."
+  },
+  "chatGroupChats": {
+    "message": "Groepschats"
+  },
+  "chatGeneral": {
+    "message": "Algemeen"
+  },
+  "chatLoadEarlier": {
+    "message": "Eerder laden"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "Prijsdalingen worden gevolgd."
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "Gestopt met volgen van prijs."
+  },
+  "chatPreviousVersion": {
+    "message": "Vorige versie"
+  },
+  "chatNextVersion": {
+    "message": "Volgende versie"
+  },
+  "chatSaveResend": {
+    "message": "Opslaan en opnieuw sturen"
+  },
+  "chatEdit": {
+    "message": "Wijzig"
+  },
+  "chatReportThisReplyReason": {
+    "message": "Dit antwoord melden? Reden ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "Gemeld. Bedankt."
+  },
+  "chatReactions": {
+    "message": "Reacties"
+  },
+  "chatReactWith": {
+    "message": "Reageren met $E$",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "Reageren"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "Kon dat bestand niet downloaden."
+  },
+  "chatReadAloud": {
+    "message": "Voorlezen"
+  },
+  "chatRegenerate": {
+    "message": "Opnieuw genereren"
+  },
+  "chatCopied": {
+    "message": "Gekopieerd"
+  },
+  "chatCopy": {
+    "message": "Kopiëren"
+  },
+  "chatReport": {
+    "message": "Melden"
+  },
+  "chatWhatWasSent": {
+    "message": "Wat er is verstuurd"
+  },
+  "chatOnlyYourMessage": {
+    "message": "Alleen je bericht"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "Tijdlijn van de uitvoering openen"
+  },
+  "chatPage": {
+    "message": "Pagina: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "Pagina-adres"
+  },
+  "chatSelection": {
+    "message": "Selectie · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "Transcript"
+  },
+  "chatPageText": {
+    "message": "Paginatekst"
+  },
+  "chatScreenshot": {
+    "message": "Schermafbeelding"
+  },
+  "chatRemoveAppMention": {
+    "message": "App-vermelding verwijderen"
+  },
+  "chatTenFilesAtMost": {
+    "message": "Maximaal tien bestanden."
+  },
+  "chatFilesAreLimited50": {
+    "message": "Bestanden mogen maximaal 50 MB zijn."
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "De afbeelding kon niet worden geladen ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "Geen tabblad open."
+  },
+  "chatStop": {
+    "message": "Stoppen $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "Er is niets opgenomen."
+  },
+  "chatPartPagePng": {
+    "message": "Deel van de pagina.png"
+  },
+  "chatDictate": {
+    "message": "Dicteren"
+  },
+  "chatDictateMessage": {
+    "message": "Bericht dicteren"
+  },
+  "chatMic": {
+    "message": "Mic"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "Sta de microfoon toe in het tabblad dat opent en probeer het opnieuw."
+  },
+  "chatWritingDownWhatYou": {
+    "message": "Opschrijven wat je zei…"
+  },
+  "chatScreenshotPng": {
+    "message": "Schermafbeelding.png"
+  },
+  "chatSending": {
+    "message": "$LABEL$ versturen…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "Tabblad: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "Deel van de pagina: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "Paginatekst, ingekort van $SIZE$ op deze computer",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "$LABEL$ gekoppeld",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "Werk controleren…"
+  },
+  "chatReadItFirstIt": {
+    "message": "Lees het eerst: het gaat in het tekstvak van de pagina en de pagina kan het zien."
+  },
+  "chatThatPageHasChanged": {
+    "message": "Die pagina is gewijzigd; kopieer het antwoord in plaats daarvan."
+  },
+  "chatPutIntoTextBox": {
+    "message": "In het tekstvak gezet. Controleer het en verstuur het zelf."
+  },
+  "chatTextBoxIsGone": {
+    "message": "Het tekstvak is verdwenen; kopieer het antwoord in plaats daarvan."
+  },
+  "chatPutItInText": {
+    "message": "In het tekstvak zetten"
+  },
+  "chatWorking": {
+    "message": "Bezig: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "Bezig: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "Tool mislukt"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "De bot heeft je hulp op het scherm nodig."
+  },
+  "chatServer": {
+    "message": "Server"
+  },
+  "chatLocalServer": {
+    "message": "Lokale server"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ vraagt je opnieuw in te loggen in de Casama-desktopapp.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "Opgeslagen onder Over jou."
+  },
+  "chatSavedMemory": {
+    "message": "Opgeslagen in geheugen."
+  },
+  "chatUndo": {
+    "message": "Ongedaan maken"
+  },
+  "chatUndone": {
+    "message": "Ongedaan gemaakt"
+  },
+  "chatUsingSkill": {
+    "message": "Skill in gebruik: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "Overgeschakeld op een reservemodel."
+  },
+  "chatSavedCheckpoint": {
+    "message": "Herstelpunt opgeslagen: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "Computer van de bot starten…"
+  },
+  "chatWidgetUpdated": {
+    "message": "Widget bijgewerkt"
+  },
+  "chatWidget": {
+    "message": "Widget: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "De uitvoering is mislukt."
+  },
+  "chatStopped": {
+    "message": "Gestopt."
+  },
+  "chatClickPartPageYou": {
+    "message": "Klik op het deel van de pagina dat je bedoelt"
+  },
+  "chatSkill": {
+    "message": "Skill · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "Gebruik je skill $NAME$: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "Nog geen paginaopdrachten"
+  },
+  "chatAddThemInSettings": {
+    "message": "Voeg ze toe in Instellingen"
+  },
+  "chatAskAllBotsIn": {
+    "message": "Vraag het aan alle bots in deze groep"
+  },
+  "chatBotInThisGroup": {
+    "message": "Bot in deze groep"
+  },
+  "chatApps": {
+    "message": "Apps"
+  },
+  "chatTabs": {
+    "message": "Tabbladen"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Sta toe dat Casama open tabbladen toont"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "Nodig om een ander tabblad te kiezen met @"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "Casama moet de titels van je tabbladen kunnen zien om er een toe te voegen."
+  },
+  "chatThisPageBefore": {
+    "message": "Deze pagina eerder: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "Tonen"
+  },
+  "chatNothingOnServerFor": {
+    "message": "Niets op de server voor deze pagina."
+  },
+  "chatOnThisComputer": {
+    "message": "Op deze computer:"
+  },
+  "chatThisComputer": {
+    "message": "Deze computer"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "Beantwoord op deze computer. Er is niets verstuurd."
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "Antwoorden op deze computer…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "Beantwoord op deze computer: je beperkt pagina-inhoud tot privémodellen. Er is niets verstuurd."
+  },
+  "chatOnCall": {
+    "message": "In gesprek"
+  },
+  "chatCallEnded": {
+    "message": "Gesprek beëindigd"
+  },
+  "chatCallCouldntStart": {
+    "message": "Het gesprek kon niet worden gestart"
+  },
+  "chatUnmute": {
+    "message": "Dempen opheffen"
+  },
+  "chatMute": {
+    "message": "Dempen"
+  },
+  "chatHangUp": {
+    "message": "Ophangen"
+  },
+  "chatClose": {
+    "message": "Sluiten"
+  },
+  "chatApproveThisStep": {
+    "message": "Deze stap goedkeuren?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "Laag risico"
+  },
+  "riskMedium": {
+    "message": "Gemiddeld risico"
+  },
+  "riskHigh": {
+    "message": "Hoog risico"
+  },
+  "riskOnPlace": {
+    "message": " · op $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "De bot zet $FILE$ op een pagina op $HOST$",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "Pagina vertalen"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "De pagina staat al in jouw taal."
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "Vertaald op deze computer."
+  },
+  "moreTranslateThisPageInto": {
+    "message": "Vertaal deze pagina naar mijn taal."
+  },
+  "moreReadPageAloud": {
+    "message": "Pagina voorlezen"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "Leest voor. Tik nogmaals om te stoppen."
+  },
+  "moreWatchPartThisPage": {
+    "message": "Deel van deze pagina volgen"
+  },
+  "moreReadItForMe": {
+    "message": "Later voor me lezen"
+  },
+  "moreSendTheseTabs": {
+    "message": "Deze tabbladen versturen"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "Casama moet je tabbladen kunnen zien om ze te versturen."
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "Geen van deze tabbladen kan worden verstuurd."
+  },
+  "moreSearchCasama": {
+    "message": "Zoek in Casama"
+  },
+  "moreThisPage": {
+    "message": "Deze pagina"
+  },
+  "moreRoutines": {
+    "message": "Routines"
+  },
+  "moreLiveView": {
+    "message": "Liveweergave"
+  },
+  "moreUsageThisMonth": {
+    "message": "Gebruik deze maand"
+  },
+  "moreYourBrowser": {
+    "message": "Je browser"
+  },
+  "moreThisBrowser": {
+    "message": "Deze browser"
+  },
+  "moreSearching": {
+    "message": "Zoeken…"
+  },
+  "moreNothingFound": {
+    "message": "Niets gevonden."
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ is actief.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "Nu uitvoeren"
+  },
+  "morePause": {
+    "message": "Pauzeren"
+  },
+  "moreResume": {
+    "message": "Hervatten"
+  },
+  "moreNoRoutinesYet": {
+    "message": "Nog geen routines."
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama kan Google Meet niet bereiken. Zet vergadernotities weer aan in Instellingen."
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama maakt notities op basis van de ondertitels"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Zet ondertiteling aan in Meet (de CC-knop): daar komen de notities vandaan."
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "Notities maken uit ondertitels"
+  },
+  "moreMeetingNotes": {
+    "message": "Vergadernotulen"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "Dit verzamelt wat de ondertitels van Meet tonen, ieders woorden, totdat je stopt. Zolang het loopt staat er een banner op je scherm. Het opnemen van wat anderen zeggen kan op jouw locatie toestemming vereisen: vertel het ze eerst."
+  },
+  "moreCopiedPasteItIn": {
+    "message": "Gekopieerd. Plak het in de Meet-chat."
+  },
+  "moreCopyNoteForChat": {
+    "message": "Een bericht voor de chat kopiëren"
+  },
+  "moreIveToldOthersOn": {
+    "message": "Ik heb het de anderen in het gesprek verteld"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "Bezig met notities uit ondertitels"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "Er zijn geen ondertitels verzameld."
+  },
+  "moreStopWriteNotes": {
+    "message": "Stoppen en notities schrijven"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "Gestopt. Er is niets verstuurd."
+  },
+  "moreStopWithoutSending": {
+    "message": "Stoppen zonder te versturen"
+  },
+  "moreNoComputerIsOn": {
+    "message": "Er staat nu geen computer aan."
+  },
+  "morePopOut": {
+    "message": "Apart venster"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Overnemen in Casama"
+  },
+  "moreStopWatching": {
+    "message": "Stoppen met volgen"
+  },
+  "moreUnlimited": {
+    "message": "Onbeperkt"
+  },
+  "moreUseResetSaved": {
+    "message": "Reset gebruiken ($AVAILRESETS$ bewaard)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "Abonnementen bekijken"
+  },
+  "moreOwnKeys": {
+    "message": "Eigen sleutels"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "Dagelijkse reset gebruiken ($AVAILABLERESETS$ over)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ Controleer je verbinding.",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama kan deze site nog steeds niet lezen."
+  },
+  "commonAllowedTryAgain": {
+    "message": "Toegestaan. Probeer het opnieuw."
+  },
+  "commonAllowOnThisSite": {
+    "message": "Op deze site toestaan"
+  },
+  "commonAllowScreenshots": {
+    "message": "Schermafbeeldingen toestaan"
+  },
+  "commonTryAgain": {
+    "message": "Opnieuw proberen"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ min. geleden",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ u. geleden",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "Bezig…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "Een bot wil dat jij het overneemt"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "Inloggen gevraagd voor $LOGIN_HOST$",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "Computer"
+  },
+  "chatCardTakeControl": {
+    "message": "Overnemen"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "Gebruikersnaam of e-mailadres"
+  },
+  "chatCardPassword": {
+    "message": "Wachtwoord"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "Naar Kluis sturen en inloggen"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "Rechtstreeks naar je Kluis voor $HOST$ gestuurd. Nooit opgeslagen in deze browser.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "Onthouden voor volgende keer"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "Inloggegevens voor $HOST$ gedeeld. De bot logt in.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "Login delen"
+  },
+  "chatCardExpired": {
+    "message": "Verlopen."
+  },
+  "chatCardBotAsksFor": {
+    "message": "Bot vraagt om $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "Naar Kluis sturen"
+  },
+  "chatCardDeclined": {
+    "message": "Afgewezen."
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "Naar Kluis gestuurd. De bot kan het nu gebruiken."
+  },
+  "chatCardSentVault": {
+    "message": "Naar Kluis gestuurd."
+  },
+  "chatCardSubmit": {
+    "message": "Inzenden"
+  },
+  "chatCardAnswered": {
+    "message": "Beantwoord."
+  },
+  "chatCardCancelled": {
+    "message": "Geannuleerd."
+  },
+  "chatCardMcpServer": {
+    "message": "MCP-server"
+  },
+  "chatCardCheckingServer": {
+    "message": "Server controleren…"
+  },
+  "chatCardConnect": {
+    "message": "$NAME$ koppelen",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ draait op je eigen computer. Voeg deze toe in de Casama-desktopapp onder Lokale MCP-servers.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Koppelingen openen in Casama"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "Rond het inloggen af in het geopende tabblad…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$ gekoppeld.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "Time-out bij wachten op inloggen."
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API-sleutel of token"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "Vul eerst een API-sleutel in."
+  },
+  "chatCardSignIn": {
+    "message": "Inloggen bij $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ heeft het spraakgesprek beëindigd",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "Verbinding verbroken"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "Beëindigd na stilte"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "Gesprekslimiet bereikt"
+  },
+  "chatCardNoAnswer": {
+    "message": "Geen antwoord"
+  },
+  "chatCardVoiceCall": {
+    "message": "Spraakgesprek"
+  },
+  "chatCardPhoneCall": {
+    "message": "Telefoongesprek"
+  },
+  "chatCardCallBack": {
+    "message": "Terugbellen"
+  },
+  "chatCardWritingSummary": {
+    "message": "Samenvatting schrijven…"
+  },
+  "chatCardTranscript": {
+    "message": "Transcript ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "Jij: "
+  },
+  "chatCardGalleryItem": {
+    "message": "Galerij-item"
+  },
+  "chatCardViewInGallery": {
+    "message": "Bekijken in Galerij"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ tokens",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "Automatische plek"
+  },
+  "screenBotsScreen": {
+    "message": "Scherm van bot"
+  },
+  "screenBotsScreenPreview": {
+    "message": "Voorvertoning van botscherm"
+  },
+  "screenLive": {
+    "message": "Live"
+  },
+  "screenHideScreenPreview": {
+    "message": "Schermvoorvertoning verbergen"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "Je bent offline. Dit wordt hier bewaard en verstuurd zodra je weer online bent."
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "Schermafbeelding opgeslagen in Bibliotheek."
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "Opgeslagen in Bibliotheek als pdf."
+  },
+  "librarySavedLibrary": {
+    "message": "Opgeslagen in Bibliotheek."
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "Notitie opgeslagen in Bibliotheek."
+  },
+  "libraryImageSavedLibrary": {
+    "message": "Afbeelding opgeslagen in Bibliotheek."
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "De site wordt toegevoegd als kennis."
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "De pagina wordt toegevoegd als kennis."
+  },
+  "libraryTaskMade": {
+    "message": "Taak aangemaakt."
+  },
+  "libraryProject": {
+    "message": "Project"
+  },
+  "libraryNoProject": {
+    "message": "Geen project"
+  },
+  "libraryWholeWorkspace": {
+    "message": "De hele werkruimte"
+  },
+  "libraryFilterLibrary": {
+    "message": "Bibliotheek filteren…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "Bibliotheek filteren"
+  },
+  "libraryImages": {
+    "message": "Afbeeldingen"
+  },
+  "libraryDocs": {
+    "message": "Docs"
+  },
+  "libraryNotes": {
+    "message": "Notities"
+  },
+  "libraryFiles": {
+    "message": "Bestanden"
+  },
+  "librarySaveThisPage": {
+    "message": "Deze pagina opslaan"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "In een project"
+  },
+  "librarySendItCasama": {
+    "message": "Naar Casama sturen"
+  },
+  "libraryFor": {
+    "message": "Voor"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "Pagina toevoegen aan kennis"
+  },
+  "libraryAddWholeSite": {
+    "message": "Hele site toevoegen"
+  },
+  "libraryMakeTask": {
+    "message": "Taak maken"
+  },
+  "libraryOpenTasks": {
+    "message": "Openstaande taken"
+  },
+  "libraryNoOpenTasks": {
+    "message": "Geen openstaande taken."
+  },
+  "libraryMarkDone": {
+    "message": "“$TITLE$” markeren als klaar",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "Taak gemarkeerd als klaar."
+  },
+  "libraryTaskReopened": {
+    "message": "Taak heropend."
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$ in de wachtrij om te versturen zodra je weer online bent.",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "Verwijderd uit Bibliotheek."
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "Niets komt overeen met dat filter."
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "Nog niets in de Bibliotheek."
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " Alle bots, inclusief nieuwe"
+  },
+  "browserPickAtLeastOne": {
+    "message": "Kies minstens één bot."
+  },
+  "browserBotsYouAllowCan": {
+    "message": "De bots die je toestaat kunnen pagina's openen en acties uitvoeren in deze browser, waarin je al bent ingelogd. Elke bot werkt in een eigen tabbladgroep en ziet nooit je andere tabbladen. Stappen die iets versturen, kopen, verwijderen, publiceren, delen of inloggen vragen het je eerst. Terwijl een bot werkt, toont Chrome een balk met de melding dat Casama foutopsporing uitvoert in deze browser; klikken op Annuleren stopt de bot."
+  },
+  "browserConnected": {
+    "message": "Gekoppeld"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "Deze browser is gekoppeld · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "Bots die hem mogen gebruiken"
+  },
+  "browserTeachSkillHere": {
+    "message": "Hier een skill aanleren"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "Losgekoppeld. Bots kunnen deze browser nu niet gebruiken."
+  },
+  "browserUnpairThisBrowser": {
+    "message": "Deze browser loskoppelen"
+  },
+  "browserNever": {
+    "message": "Nooit"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "Bezig in deze browser"
+  },
+  "browserWaitingForYou": {
+    "message": "Wacht op jou"
+  },
+  "browserHandBack": {
+    "message": "Teruggeven"
+  },
+  "browserStopRecording": {
+    "message": "Opname stoppen"
+  },
+  "browserBotTeach": {
+    "message": "Bot om aan te leren"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "Voer een taak eenmalig uit in het tabblad waarop je bent, en Casama maakt er een skill van die de bot hier kan herhalen."
+  },
+  "browserOpenPageStartOn": {
+    "message": "Open eerst de pagina om op te beginnen."
+  },
+  "browserTeachInThisTab": {
+    "message": "Aanleren in dit tabblad"
+  },
+  "browserWritingSkill": {
+    "message": "Skill schrijven…"
+  },
+  "browserSavedSkill": {
+    "message": "De skill “$NAME$” opgeslagen.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "Skill opslaan"
+  },
+  "browserEditInCasama": {
+    "message": "Bewerken in Casama"
+  },
+  "browserDiscard": {
+    "message": "Weggooien"
+  },
+  "browserStartOver": {
+    "message": "Opnieuw beginnen"
+  },
+  "helperSummarizeVideo": {
+    "message": "Video samenvatten"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "Vat deze video samen in vijf punten, met tijdstempels."
+  },
+  "helperChapters": {
+    "message": "Hoofdstukken"
+  },
+  "helperListThisVideosChapters": {
+    "message": "Zet de hoofdstukken van deze video op een rij met bijbehorende tijdstempels."
+  },
+  "helperSummarizeThread": {
+    "message": "Thread samenvatten"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "Vat deze e-mailthread samen: wie wil wat, en wat moet nog beantwoord worden."
+  },
+  "helperDraftReply": {
+    "message": "Antwoord opstellen"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "Stel een antwoord op voor deze e-mailthread in mijn stijl. Antwoord alleen met de tekst van de e-mail."
+  },
+  "helperSummarizePullRequest": {
+    "message": "Pull request samenvatten"
+  },
+  "helperSummarizeIssue": {
+    "message": "Issue samenvatten"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "Vat dit samen: waar het over gaat, wat de status is en wat er wordt gevraagd."
+  },
+  "helperReviewNotes": {
+    "message": "Reviewnotities"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "Schrijf reviewnotities voor dit pull request: risico's, vragen en suggesties."
+  },
+  "helperAnswerThis": {
+    "message": "Beantwoord dit"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "Beantwoord mijn zoekopdracht op basis van deze resultaten, met de links die je hebt gebruikt: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "Vat deze thread samen: de hoofdpunten, waar mensen het over eens zijn en waarover niet."
+  },
+  "helperCompare": {
+    "message": "Vergelijken"
+  },
+  "helperCompareThisProductWith": {
+    "message": "Vergelijk dit product met twee of drie alternatieven: prijs, wat er beter is, wat er minder is."
+  },
+  "helperWatchPrice": {
+    "message": "Prijs volgen"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: samenvatting en hoofdstukken"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: threadsamenvatting en een conceptantwoord"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: samenvattingen van pull requests en issues, reviewnotities"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "Zoekresultaten: een antwoord ernaast"
+  },
+  "helperLongThreadsOnX": {
+    "message": "Lange threads op X, LinkedIn en Reddit"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "Winkelpagina's: vergelijken, prijs volgen"
+  },
+  "pagebarAsk": {
+    "message": "Vraag"
+  },
+  "pagebarExplainThis": {
+    "message": "Leg dit uit."
+  },
+  "pagebarSummarizeThis": {
+    "message": "Vat dit samen."
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "Vertaal dit naar het Nederlands (of naar het Engels als het al Nederlands is)."
+  },
+  "pagebarHighlight": {
+    "message": "Markeren"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "Kon de markering niet opslaan."
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "Gemarkeerd. Je bots kunnen het vinden."
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Schrijven met Casama"
+  },
+  "pagebarDraftIt": {
+    "message": "Opstellen"
+  },
+  "pagebarDraftNewOne": {
+    "message": "Nieuwe opstellen"
+  },
+  "pagebarShorten": {
+    "message": "Inkorten"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "Antwoorden in mijn stijl"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "Verbergen"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "Dit is al beantwoord."
+  },
+  "askYouCanChangeSites": {
+    "message": "Je kunt sites later wijzigen in de opties van Casama, onder Je browser."
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "Als niemand binnen 5 minuten antwoordt, krijgt de bot nee te horen."
+  },
+  "liveSignInCasamaWatch": {
+    "message": "Log in bij Casama om mee te kijken."
+  },
+  "liveLiveView": {
+    "message": "$NAME$: liveweergave",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "Live video"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · met schermafbeeldingen",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "Schermafbeeldingen ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "Schermafbeeldingen"
+  },
+  "cardStale": {
+    "message": " · Verouderd ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "Bewaakt"
+  },
+  "cardWatchPrice": {
+    "message": "Prijs volgen"
+  },
+  "cardRefresh": {
+    "message": "Vernieuwen"
+  },
+  "cardStays": {
+    "message": "Verblijven"
+  },
+  "cardProducts": {
+    "message": "Producten"
+  },
+  "cardOpenMap": {
+    "message": "Kaart openen ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · zoom $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "Onderwerp"
+  },
+  "cardDraftPost": {
+    "message": "Conceptbericht"
+  },
+  "cardMessageDraft": {
+    "message": "Conceptbericht"
+  },
+  "cardTo": {
+    "message": "Aan: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "Met: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "Aan agenda toevoegen"
+  },
+  "cardSkip": {
+    "message": "Overslaan"
+  },
+  "cardReply": {
+    "message": "Antwoord op $FROM$",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "Antwoorden"
+  },
+  "cardChoose": {
+    "message": "Kies $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "Kiezen"
+  },
+  "cardNoneThese": {
+    "message": "Geen van deze"
+  },
+  "cardNone": {
+    "message": "Geen"
+  },
+  "cardCancelIt": {
+    "message": "Annuleren"
+  },
+  "cardHL": {
+    "message": " H:$VALUE$° L:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "Gevoel $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "Luchtvochtigheid $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "Wind $VALUE$ km/u",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "Verwachting voor $FILTER$",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "Dag: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "vanaf $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "Rechtstreeks"
+  },
+  "cardHM": {
+    "message": "$VALUE$u $VALUE2$m",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "Vlucht boeken ↗"
+  },
+  "cardPros": {
+    "message": "Voordelen"
+  },
+  "cardCons": {
+    "message": "Nadelen"
+  },
+  "cardVerdict": {
+    "message": "Oordeel: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ Goed! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ Antwoord: $CORRECT$. $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "Totaal"
+  },
+  "cardConfirm": {
+    "message": "Bevestigen"
+  },
+  "cardTrackPackage": {
+    "message": "Pakket volgen"
+  },
+  "cardTrack": {
+    "message": "Volgen"
+  },
+  "cardViewOrder": {
+    "message": "Bestelling bekijken ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Openen in Casama ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "Je bent uitgelogd. Log opnieuw in bij Instellingen."
+  },
+  "workspaceServerRefusedIt": {
+    "message": "De server heeft het geweigerd ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "Even ter info: ik maak notities van dit gesprek op basis van de ondertitels met Casama. Laat het me weten als je dat liever niet hebt."
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama's eigen pagina's kunnen niet worden gelezen of naar een bot gestuurd."
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "Bank- en betaalsites staan standaard uit."
+  },
+  "guardHealthSitesAreOff": {
+    "message": "Gezondheidssites staan standaard uit."
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "Wachtwoordmanagers staan standaard uit."
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "Overheids-ID-sites staan standaard uit."
+  },
+  "guardYouPutThisSite": {
+    "message": "Je hebt deze site op je nooit-lijst gezet."
+  },
+  "recordAlreadyRecording": {
+    "message": "Neemt al op."
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ kan geen tabblad opnemen.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "Microfoontoestemming is geweigerd."
+  },
+  "contextPageAddressTitle": {
+    "message": "Pagina-adres en titel"
+  },
+  "contextSelectedText": {
+    "message": "Geselecteerde tekst"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "Te veel opnames wachten op verzending. Maak eerst verbinding met internet."
+  },
+  "browserCasamaFor": {
+    "message": "Casama voor $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "Vul het adres van de server in."
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Dat is geen webadres."
+  },
+  "serversAddressMustStartWith": {
+    "message": "Het adres moet beginnen met https://."
+  },
+  "serversUseHttpsForServer": {
+    "message": "Gebruik https:// voor een server op internet."
+  },
+  "serversLeaveUserNameOut": {
+    "message": "Laat de gebruikersnaam weg uit het adres."
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "Plak de hele inloglink, of de code die begint met ksc_."
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "Die link is geen Casama-inloglink. Toon een nieuwe in de app."
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "Casama heeft je toestemming nodig om dit tabblad te lezen."
+  },
+  "pageCasamaNeedsScreenshotPermission": {
+    "message": "Casama heeft je toestemming nodig om schermafbeeldingen te maken."
+  },
+  "pageThisPageHasPassword": {
+    "message": "Deze pagina bevat een wachtwoord- of kaartveld, dus hij wordt niet verstuurd."
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ staat niet toe dat extensies deze pagina lezen.",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "De pdf kon niet worden geladen ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "Deze pdf is te groot om hier te lezen."
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "Je beperkt pagina-inhoud tot privémodellen (Instellingen, Deze browser als apparaat), en deze bot gebruikt een gehost model. Zet de paginachips uit of vraag het een bot met een privémodel."
+  },
+  "sessionCantReach": {
+    "message": "Kan $SERVER$ niet bereiken.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ is geen Casama-server.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ kan geen inlogcodes maken. Gebruik in plaats daarvan een code per e-mail.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "Vul de server in waar deze code voor is."
+  },
+  "sessionThisSignInIs": {
+    "message": "Deze login is voor $SERVER$, en die ondersteunt deze manier van inloggen niet.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "Die code is niet meer geldig. Toon een nieuwe in de app."
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "Vul je e-mailadres in."
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "Vul de code uit de e-mail in."
+  },
+  "sessionSignInDidntCome": {
+    "message": "Het inloggen is niet teruggekomen. Als het venster op een andere pagina eindigde, staat $SERVER$ inloggen via deze browser nog niet toe: gebruik in plaats daarvan een code per e-mail.",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "Inloggen is niet afgerond. Probeer het opnieuw."
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "Er staat nu niets op het scherm."
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "De computer antwoordde niet ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "Opnieuw verbinden…"
+  },
+  "cardCheckThisFirst": {
+    "message": "Controleer dit eerst."
+  },
+  "cardThisCardOpensIn": {
+    "message": "Deze kaart opent in de Casama-app."
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "Uitnodigingslink gekopieerd."
+  },
+  "localActionsSwitchedTheme": {
+    "message": "Overgeschakeld naar thema $MODE$.",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Weergave geopend in Casama."
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "Live video starten…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "Geen bureaublad op deze computer"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "Live video niet beschikbaar"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "Live video verbroken"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "Live videoverbinding mislukt"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "Live video beëindigd"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "Time-out van live video"
+  },
+  "tabsTabGroupTabs": {
+    "message": "Tabbladgroep ($G$ tabbladen)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "Gebruik Casama op je andere apparaten"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op al je apparaten."
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone en iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "Chat, spraakgesprekken en goedkeuringen voor onderweg."
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "Native desktopapp met sneltoetsen en widgets."
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "Spraakvragen, goedkeuringen en wijzerplaatcomplicaties."
+  },
+  "otherDevicesWebApp": {
+    "message": "Web-app"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "Open je werkruimte in elke browser op app.casama.ai."
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon overal waar je inlogt."
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android en Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Telefoon, tablet en Wear OS-horloge op Google Play."
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad en Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "Mobiele apps en horloge-apps via casama.ai/download."
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows & Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "Native desktopapps met ondersteuning voor lokale computers."
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "Volledige werkruimte in elke browser op app.casama.ai."
+  },
+  "otherDevicesAllDownloads": {
+    "message": "Alle downloads"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "Het ingebouwde model van deze computer is niet beschikbaar."
+  },
+  "billingPausedAtThisRuns": {
+    "message": "Gepauzeerd bij de staplimiet van deze uitvoering"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "Gratis limiet van vandaag bereikt"
+  },
+  "billingOutCreditsForNow": {
+    "message": "Credits voorlopig op"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "Computeruren van deze maand bereikt"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "Abonnementslimiet bereikt"
+  },
+  "billingResetsAtInYour": {
+    "message": "Reset om $LOCAL$ in jouw tijdzone. Je voortgang blijft bewaard.",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "Voeg credits toe of wissel van abonnement om direct door te gaan."
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "Reset om middernacht UTC, of upgrade voor hogere daglimieten."
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "De werkruimte heeft geen credits meer, dus dicteren staat uit. Voeg credits toe of wijzig je abonnement bij Facturering."
+  },
+  "authThatCodeIsWrong": {
+    "message": "Die code klopt niet of is verlopen. Vraag een nieuwe aan."
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "Er is op deze server geen Casama-account met dat e-mailadres. Maak er eerst een aan in de app."
+  },
+  "authTooManyTriesWait": {
+    "message": "Te veel pogingen. Wacht een minuut en probeer het opnieuw."
+  },
+  "authYouWereSignedOut": {
+    "message": "Je bent uitgelogd. Log opnieuw in."
+  },
+  "authSignInIsntAvailable": {
+    "message": "Inloggen is nu niet beschikbaar. Probeer het over een moment opnieuw."
+  },
+  "intentRewriteThisSoIts": {
+    "message": "Herschrijf dit zodat het duidelijker en korter is. Behoud de betekenis."
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "Kon de goedkeuring niet beantwoorden"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "Een bot wacht op je goedkeuring"
+  },
+  "alertsBotAsksFor": {
+    "message": "Een bot vraagt om $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "Alleen webpagina's kunnen worden gebruikt."
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "De Chrome Web Store kan niet door een bot worden gebruikt."
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Casama's eigen pagina's kunnen niet door een bot worden gebruikt."
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "Deze site is geblokkeerd voor bots."
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ Zet het aan in de opties van Casama zodat bots het kunnen vragen.",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "Een bot wil op deze site werken."
+  },
+  "setHiddenOnceToday": {
+    "message": "Vandaag één keer verborgen omdat de site is gewijzigd."
+  },
+  "setHiddenTimesToday": {
+    "message": "Vandaag $COUNT$ keer verborgen omdat de site is gewijzigd.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · gezien op $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "1 bladwijzer geïmporteerd."
+  },
+  "setBroughtInBookmarks": {
+    "message": "$COUNT$ bladwijzers geïmporteerd.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "Prijs op $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "Prijs op een pagina"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "Een pagina"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (Esc om te annuleren)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "Tabel"
+  },
+  "pickerHeading": {
+    "message": "Kop"
+  },
+  "pickerButton": {
+    "message": "Knop"
+  },
+  "pickerPicture": {
+    "message": "Afbeelding"
+  },
+  "pickerPart": {
+    "message": "Deel"
+  },
+  "pageDragOverPart": {
+    "message": "Sleep over het deel waarover je iets wilt vragen. Esc om te annuleren."
+  },
+  "chatAskBotAboutPage": {
+    "message": "Vraag $NAME$ iets over deze pagina, of iets anders.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "Vraag een bot iets over deze pagina, of iets anders."
+  },
+  "chatPageTitle": {
+    "message": "Pagina: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "Scherm van $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "1 tabblad toegevoegd aan je volgende bericht."
+  },
+  "moreTabsAdded": {
+    "message": "$COUNT$ tabbladen toegevoegd aan je volgende bericht.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "volgende $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "aan"
+  },
+  "moreRoutinePaused": {
+    "message": "gepauzeerd"
+  },
+  "moreOneCaptionLine": {
+    "message": "1 regel ondertitels tot nu toe."
+  },
+  "moreCaptionLines": {
+    "message": "$COUNT$ regels ondertitels tot nu toe.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Ondertiteling staat uit in Meet."
+  },
+  "moreTranscriptOf": {
+    "message": "Transcript: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet-gesprek"
+  },
+  "moreCreditsLeft": {
+    "message": "Nog $AMOUNT$ aan credits over",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "Daglimiet"
+  },
+  "moreResets": {
+    "message": "reset $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "Nog $LEFT$u van $LIMIT$u over",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "1 uitvoering deze maand"
+  },
+  "moreRunsThisMonth": {
+    "message": "$COUNT$ uitvoeringen deze maand",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "1 eigen providersleutel gekoppeld"
+  },
+  "chatCardOnPlace": {
+    "message": " op $PLACE$",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "Bezig: $TOOL$ (1 stap)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "Bezig: $TOOL$ ($COUNT$ stappen)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1 stap gebruikt ($FAILED$ mislukt)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$ stappen gebruikt ($FAILED$ mislukt)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1 stap gebruikt"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$ stappen gebruikt",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "vervalt op $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "verloopt op $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "Opnemen · 1 stap. Voer de taak uit in het tabblad; wachtwoorden worden nooit opgenomen."
+  },
+  "browserRecordingSteps": {
+    "message": "Opnemen · $COUNT$ stappen. Voer de taak uit in het tabblad; wachtwoorden worden nooit opgenomen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "Hele dag"
+  },
+  "cardAudio": {
+    "message": "Audio"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ tekens",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$k tekens",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 reactie"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ reacties",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", inclusief die van jou"
+  },
+  "askWindowTitle": {
+    "message": "Casama wacht op jou"
+  },
+  "liveWindowTitle": {
+    "message": "Liveweergave"
+  }
+}

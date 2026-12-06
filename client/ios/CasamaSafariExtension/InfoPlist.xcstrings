@@ -35,6 +35,12 @@
             "value" : "Casama pour Safari"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Safari के लिए Casama"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,10 +65,34 @@
             "value" : "Safari용 Casama"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama voor Safari"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama dla Safari"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Casama para Safari"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama для Safari"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama สำหรับ Safari"
           }
         },
         "tr" : {

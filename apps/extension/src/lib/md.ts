@@ -4,6 +4,8 @@
  * own: a reply could otherwise send data out in a picture's address just by being shown (a page
  * can ask a bot to do that), so they become links that open in a new tab when clicked.
  */
+import { i18n } from "./i18n.ts";
+
 const esc = (s: string) =>
   s.replace(
     /[&<>"']/g,
@@ -211,13 +213,13 @@ export function markdownNodes(md: string): DocumentFragment {
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "link code-copy";
-    copy.textContent = "Copy";
+    copy.textContent = i18n("chatCopy");
     copy.addEventListener("click", () => {
       const text = code?.textContent ?? "";
       void navigator.clipboard?.writeText(text).then(() => {
-        copy.textContent = "Copied";
+        copy.textContent = i18n("chatCopied");
         setTimeout(() => {
-          copy.textContent = "Copy";
+          copy.textContent = i18n("chatCopy");
         }, 1500);
       });
     });

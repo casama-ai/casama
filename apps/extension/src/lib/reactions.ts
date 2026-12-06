@@ -1,3 +1,5 @@
+import { i18n } from "./i18n.ts";
+
 /** Emoji reactions in the side panel (D-331): the same six quick ones as the app, and the change
  * shown before the server answers. */
 
@@ -35,5 +37,5 @@ export function toggled(groups: readonly Reaction[], emoji: string): string | nu
 
 /** A chip's spoken label: "👍, 2 reactions, including yours". */
 export function chipLabel(g: Reaction): string {
-  return `${g.emoji}, ${g.count === 1 ? "1 reaction" : `${g.count} reactions`}${g.mine ? ", including yours" : ""}`;
+  return `${g.emoji}, ${g.count === 1 ? i18n("reactionsOne") : i18n("reactionsMany", g.count)}${g.mine ? i18n("reactionsIncludingYours") : ""}`;
 }

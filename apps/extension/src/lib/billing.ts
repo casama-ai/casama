@@ -5,6 +5,7 @@
  */
 import { CasamaError } from "@casama/client";
 import { IS_SAFARI } from "./browser.ts";
+import { i18n } from "./i18n.ts";
 import type { Account } from "./store.ts";
 import { appUrl } from "./workspace.ts";
 
@@ -60,16 +61,16 @@ export function limitCardTitle(code: string | null | undefined): string {
   switch (code) {
     case "max_steps":
     case "max_steps_exceeded":
-      return "Paused at this run's step limit";
+      return i18n("billingPausedAtThisRuns");
     case "cloud_daily_cap":
-      return "Reached today's free limit";
+      return i18n("billingReachedTodaysFreeLimit");
     case "out_of_credits":
     case "budget_exceeded":
-      return "Out of credits for now";
+      return i18n("billingOutCreditsForNow");
     case "computer_hours_exceeded":
-      return "Reached this month's computer hours";
+      return i18n("billingReachedThisMonthsComputer");
     default:
-      return "Reached your plan limit";
+      return i18n("billingReachedYourPlanLimit");
   }
 }
 
@@ -82,14 +83,14 @@ export function limitCardHint(
     const dt = new Date(dailyResetsAt);
     if (!Number.isNaN(dt.getTime())) {
       const local = dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      return `Resets at ${local} in your time zone. Your progress is saved.`;
+      return i18n("billingResetsAtInYour", local);
     }
   }
   if (code === "out_of_credits") {
-    return "Add credits or switch plans to keep going right away.";
+    return i18n("billingAddCreditsOrSwitch");
   }
   if (code === "cloud_daily_cap") {
-    return "Resets at midnight UTC, or upgrade for higher daily limits.";
+    return i18n("billingResetsAtMidnightUtc");
   }
   return null;
 }
@@ -127,8 +128,7 @@ export async function responseError(res: Response): Promise<CasamaError> {
       code: "out_of_credits",
       title: e.title,
       status: res.status,
-      detail:
-        "The workspace is out of credits, so dictation is off. Add credits or change plans in Billing.",
+      detail: i18n("billingWorkspaceIsOutCredits"),
     });
   return e;
 }

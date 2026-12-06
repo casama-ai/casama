@@ -5,6 +5,7 @@
  */
 import { renderRichCard } from "./card-kit.ts";
 import { h } from "./dom.ts";
+import { i18n } from "./i18n.ts";
 import { markdownNodes } from "./md.ts";
 
 type Comp = Record<string, unknown> & { id: string; component: string };
@@ -155,7 +156,7 @@ export function checkCall(o: Record<string, unknown>, data: Record<string, unkno
 /** The first failing check's message, or null. */
 export function failingCheck(c: Comp, data: Record<string, unknown>): string | null {
   for (const ch of (c.checks as Array<{ condition: unknown; message?: string }>) ?? [])
-    if (resolve(ch.condition, data) !== true) return ch.message ?? "Check this first.";
+    if (resolve(ch.condition, data) !== true) return ch.message ?? i18n("cardCheckThisFirst");
   return null;
 }
 
@@ -290,9 +291,13 @@ export function renderSurface(
   });
   if (!root) {
     card.append(
-      h("p", { className: "muted" }, "This card opens in the Casama app."),
+      h("p", { className: "muted" }, i18n("cardThisCardOpensIn")),
       opts.openUrl
-        ? h("a", { href: opts.openUrl, target: "_blank", rel: "noopener" }, "Open in Casama")
+        ? h(
+            "a",
+            { href: opts.openUrl, target: "_blank", rel: "noopener" },
+            i18n("inboxOpenInCasama"),
+          )
         : "",
     );
     return card;
@@ -416,7 +421,7 @@ export function renderSurface(
               src: u,
               controls: true,
               preload: "metadata",
-              "aria-label": String(r(c.description) ?? "Audio"),
+              "aria-label": String(r(c.description) ?? i18n("cardAudio")),
             })
           : document.createTextNode("");
       }

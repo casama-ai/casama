@@ -4,6 +4,8 @@
  * PDF's text. Each part is a chip the person can switch off; screenshots go as attachments.
  */
 
+import { i18n } from "./i18n.ts";
+
 /** A selection is cut at 8,000 characters, as in quick ask. */
 export const SELECTION_CAP = 8_000;
 /** Page text, transcripts and PDFs have their own, larger cap; the chip shows the size. */
@@ -83,8 +85,8 @@ export function sentRecord(
 ): SentRecord {
   const parts: string[] = [];
   const page = !ctx.blocked;
-  if (page && on.page && ctx.url) parts.push("Page address and title");
-  if (page && on.selection && ctx.selection?.trim()) parts.push("Selected text");
+  if (page && on.page && ctx.url) parts.push(i18n("contextPageAddressTitle"));
+  if (page && on.selection && ctx.selection?.trim()) parts.push(i18n("contextSelectedText"));
   if (page && on.text && ctx.text?.trim()) parts.push(TEXT_LABEL[ctx.textKind ?? "page"]);
   for (const a of attachments) parts.push(a);
   return {

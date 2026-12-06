@@ -118,8 +118,8 @@ You can also save the steps as a replay that runs without the model. See [Teach 
 
 Grok Bot gives each account one address shared by all its Bots. Casama gives each bot its own:
 open the bot, then **Bot profile** → **Email address**, and pick a name. Mail from you is a chat
-message the bot answers; mail from strangers is kept but starts nothing. Plus addresses
-(`ada+shop@`) give each job a lane, and routines can watch them. See
+message the bot answers; mail from strangers is kept but starts nothing. Addresses with a plus
+sign (`ada+shop@`) give each job a lane, and routines can watch them. See
 [A bot's email address](/guide/bot-email).
 
 ## What's different

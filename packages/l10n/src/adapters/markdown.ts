@@ -7,7 +7,8 @@
  * written with a backslash escape, and the segmenter drops that escape again when reading.
  *
  * Options:
- * - `frontMatter` (default ["title", "description"]): top-level front matter fields to translate.
+ * - `frontMatter` (default ["title", "description"]): front matter fields to translate. A nested
+ *   field is a dotted path without list numbers: `hero.tagline`, `features.details`.
  */
 import type { Adapter, AdapterContext, Unit } from "../types.ts";
 import { segmentKey } from "../util.ts";
@@ -107,7 +108,7 @@ function hasLetters(text: string): boolean {
     .replace(/<!--.*?-->/g, " ")
     .replace(/<\/?[A-Za-z][^<>]*>/g, " ")
     .replace(/\]\((?:[^()]|\([^()]*\))*\)/g, "] ")
-    .replace(/\bhttps?:\/\/\S+/g, " ")
+    .replace(/\bhttps?:\/\/[\w\-.~:/?#@!$&*+,;=%[\]]+/g, " ") // ASCII only: CJK text has no space after a URL
     .replace(/&#?\w+;/g, " ");
   return /\p{L}/u.test(rest);
 }
@@ -117,13 +118,20 @@ function hasLetters(text: string): boolean {
 
 const YAML_KEYWORD = /^(?:true|false|null|yes|no|on|off|~)$/i;
 
-/** One `key: value` line with a single-line scalar, or null for anything else. */
-function frontMatterValue(line: Line, next: Line | undefined, fields: Set<string>): Segment | null {
-  const m = /^([^\s:#][^:]*):([ \t]+)(.*?)[ \t]*$/.exec(line.text);
+/**
+ * One `key: value` line with a single-line scalar, or null for anything else. `key` is where the
+ * key starts on the line, `column` its indentation (a value continues on a line indented deeper).
+ */
+function frontMatterValue(
+  line: Line,
+  next: Line | undefined,
+  at: { key: number; column: number; field: string },
+): Segment | null {
+  const m = /^([^\s:#][^:]*):([ \t]+)(.*?)[ \t]*$/.exec(line.text.slice(at.key));
   if (!m) return null;
-  const [, field = "", gap = "", raw = ""] = m;
-  if (!fields.has(field)) return null;
-  const start = line.start + field.length + 1 + gap.length;
+  const [, name = "", gap = "", raw = ""] = m;
+  const field = at.field;
+  const start = line.start + at.key + name.length + 1 + gap.length;
 
   const double = /^"((?:[^"\\]|\\.)*)"(?=$|[ \t]+#)/.exec(raw);
   if (double) {
@@ -144,10 +152,48 @@ function frontMatterValue(line: Line, next: Line | undefined, fields: Set<string
     return { start, end: start + single[0].length, text, field, quote: "'" };
   }
   // Block scalars, lists, anchors and values that continue on the next line are left alone.
-  if (/^["'|>[\]{}&*!#%@`]/.test(raw) || (next && /^[ \t]+\S/.test(next.text))) return null;
+  if (
+    /^["'|>[\]{}&*!#%@`]/.test(raw) ||
+    (next && /\S/.test(next.text) && indentOf(next.text) > at.column)
+  )
+    return null;
   const value = raw.replace(/[ \t]+#.*$/, "");
   if (YAML_KEYWORD.test(value)) return null;
   return { start, end: start + value.length, text: value, field, quote: "" };
+}
+
+/**
+ * The front matter's `key: value` lines with their paths: `title`, `hero.text`, and for list items
+ * `features.2.title`. A field matches the path without its list numbers (`features.title`).
+ */
+function frontMatterKeys(
+  lines: Line[],
+): { index: number; key: number; column: number; path: string; field: string }[] {
+  const out: { index: number; key: number; column: number; path: string; field: string }[] = [];
+  const stack: { column: number; name: string }[] = [];
+  const counts = new Map<string, number>();
+  lines.forEach((line, index) => {
+    const m = /^([ ]*)(-[ ]+)?([^\s:#-][^:]*):(?:[ \t]|$)/.exec(line.text);
+    if (!m) return;
+    const indent = m[1]?.length ?? 0;
+    const dash = m[2]?.length ?? 0;
+    const column = indent + dash;
+    if (dash) {
+      while (stack.length && (stack.at(-1)?.column ?? 0) >= indent) stack.pop();
+      const parent = stack.map((s) => s.name).join(".");
+      const n = counts.get(parent) ?? 0;
+      counts.set(parent, n + 1);
+      stack.push({ column: indent, name: String(n) });
+    } else {
+      while (stack.length && (stack.at(-1)?.column ?? 0) >= column) stack.pop();
+    }
+    const name = (m[3] ?? "").trimEnd();
+    const path = [...stack.map((s) => s.name), name].join(".");
+    counts.delete(path);
+    stack.push({ column, name });
+    out.push({ index, key: column, column, path, field: path.replace(/\.\d+(?=\.|$)/g, "") });
+  });
+  return out;
 }
 
 function encodeFrontMatter(text: string, quote: '"' | "'" | ""): string {
@@ -505,12 +551,15 @@ function segments(content: string, ctx: AdapterContext): Segment[] {
     if (close > 0) {
       const option = ctx.options.frontMatter;
       const fields = new Set(Array.isArray(option) ? option.map(String) : ["title", "description"]);
-      for (let i = 1; i < close; i++) {
+      const seen = new Set<string>();
+      for (const k of frontMatterKeys(lines.slice(1, close))) {
+        if (!fields.has(k.field) || seen.has(k.path)) continue;
+        const i = k.index + 1;
         const next = i + 1 < close ? lines[i + 1] : undefined;
-        const value = frontMatterValue(lines[i] as Line, next, fields);
+        const value = frontMatterValue(lines[i] as Line, next, { ...k, field: k.path });
         if (!value) continue;
         add(value);
-        fields.delete(value.field ?? ""); // one unit per field
+        seen.add(k.path); // one unit per field
       }
       body = close + 1;
     }

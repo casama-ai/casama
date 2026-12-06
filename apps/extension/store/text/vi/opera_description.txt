@@ -1,0 +1,23 @@
+Casama kết nối trình duyệt của bạn với bot AI Casama.
+
+HỎI VỀ BẤT KỲ TRANG NÀO
+Mở bảng bên Casama và hỏi bất kỳ bot nào của bạn về tab đang xem. Địa chỉ trang và văn bản đã chọn chỉ được gửi kèm khi bạn gửi tin nhắn; bật toàn bộ văn bản trên trang, văn bản PDF, phụ đề YouTube hoặc ảnh chụp màn hình bất cứ khi nào bạn cần. Mỗi tin nhắn đều cho thấy chính xác ngữ cảnh nào đã được gửi.
+
+LƯU NHỮNG GÌ QUAN TRỌNG
+Lưu bất kỳ trang nào vào Thư viện Casama dưới dạng Markdown, PDF hoặc ảnh chụp màn hình, thêm trang vào kiến thức của bot, hoặc tạo công việc từ trang. Những gì lưu khi ngoại tuyến sẽ tự đồng bộ khi bạn kết nối lại.
+
+CHO BOT LÀM VIỆC TRONG TRÌNH DUYỆT CỦA BẠN
+Tính năng thao tác trình duyệt (tùy chọn) giúp bot bạn đã cho phép mở trang và thực hiện các bước trong nhóm tab thu gọn riêng của bot, với quyền rõ ràng cho từng trang web và nút dừng tức thì.
+
+LUÔN NẮM TÌNH HÌNH
+Xem yêu cầu phê duyệt, trả lời câu hỏi của bot và quản lý lượt chạy đang hoạt động ngay từ tab Hộp thư đến và huy hiệu trên thanh công cụ.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Casama chỉ đọc trang khi bạn yêu cầu rõ ràng, không bao giờ đọc ngầm. Casama không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thanh toán, và bạn có thể thêm trang web của riêng mình vào danh sách chặn.
+
+DÙNG CASAMA Ở MỌI NƠI
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Opera, Chrome, Edge, Firefox và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+
+Cần có tài khoản Casama (bắt đầu miễn phí tại https://casama.ai).
+
+Ứng dụng Casama trên máy tính cho Mac (tải từ casama.ai), Windows và Linux cũng có thể chạy Casama trên máy tính của bạn. Miễn phí cho mục đích cá nhân; dùng cho doanh nghiệp cần có giấy phép.

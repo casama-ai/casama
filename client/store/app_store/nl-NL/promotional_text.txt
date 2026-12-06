@@ -1,0 +1,1 @@
+Geef een bot de taak en leg je telefoon weg. De bot werkt op een eigen computer, onthoudt je voorkeuren en vraagt eerst of iets betaald, verstuurd of gewist mag worden.

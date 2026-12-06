@@ -1,0 +1,34 @@
+O Casama para Chrome conecta seu navegador aos seus bots do Casama.
+
+PERGUNTE SOBRE QUALQUER PÁGINA
+Abra o painel lateral e pergunte a qualquer um dos seus bots sobre a guia em que você está. O endereço da página e o texto que você selecionou vão junto com a sua mensagem; ative o texto da página, o texto de um PDF, as legendas de um vídeo do YouTube ou uma captura de tela quando quiser. Cada chip mostra o tamanho, e “O que foi enviado”, embaixo de cada mensagem, mostra exatamente o que foi.
+
+As respostas chegam em tempo real, com os cards e botões do bot. Pare uma resposta, copie ou ouça em voz alta. Anexe arquivos, cole imagens, arraste uma caixa sobre parte da página ou dite.
+
+SALVE O QUE IMPORTA
+Salve uma página na sua Biblioteca do Casama como Markdown, PDF ou captura de tela, dentro de um projeto se quiser. Guarde uma seleção na memória, adicione uma página ao conhecimento de um bot ou crie uma tarefa a partir dela. O que você salvar off-line é enviado quando você voltar.
+
+EM TODA PÁGINA, QUANDO VOCÊ QUISER
+Ative uma barra ao lado do texto selecionado, um botão de escrita nas caixas de texto (rascunhar, reescrever, encurtar, responder no seu estilo) e ajudantes para YouTube, Gmail, GitHub, resultados de busca, discussões longas e páginas de compras. Digite / para seus comandos de página salvos, @ para adicionar outras guias, ou aponte para a parte da página a que você se refere. Destaque um texto para guardá-lo; ele aparece de novo na próxima vez e seus bots conseguem encontrá-lo. Monitore parte de uma página, como um preço, e receba um aviso quando mudar. Coloque páginas na fila para o seu resumo da manhã. Fale com um bot em uma chamada ao vivo enquanto olha a página.
+
+NO SEU COMPUTADOR
+Com a IA integrada do Chrome, resuma, explique ou traduza uma seleção sem enviar nada. Páginas longas são reduzidas ao que importa antes do envio, para economizar créditos.
+
+CLIQUE DIREITO, ATALHOS E BARRA DE ENDEREÇO
+Pergunte sobre uma seleção, um link ou uma imagem pelo menu do clique direito. Atalhos de teclado abrem o painel, perguntam sobre a seleção, capturam parte da página ou salvam a página. Digite “ca” na barra de endereço para perguntar na hora.
+
+FIQUE POR DENTRO
+Aprove ou recuse uma etapa de um bot, responda aos pedidos dele, aceite sugestões e pare execuções, pelo painel ou direto de uma notificação do Chrome. O selo na barra de ferramentas mostra o que está esperando por você.
+
+BOTS NO SEU PRÓPRIO NAVEGADOR
+Deixe os bots que você escolher trabalharem neste navegador, onde você já fez login, para que nunca precisem das suas senhas. Cada um trabalha no próprio grupo de guias com nome e nunca vê suas outras guias. Um aviso com o botão Parar aparece em cada guia que ele usa; clique na guia para assumir o controle e devolva o controle quando terminar. Etapas que enviam, excluem, publicam, compartilham ou fazem login pedem sua confirmação antes; compras e senhas ficam sempre com você. Ensine uma tarefa a um bot fazendo-a uma vez.
+
+PRIVADO DESDE A ORIGEM
+A extensão lê uma página só quando você pede (ao começar uma mensagem, ativar um chip, usar o menu ou um atalho, ou salvar), nunca em segundo plano. Ela nunca lê as páginas do próprio Casama nem páginas com campo de senha ou de cartão, e sites de bancos, saúde, gerenciadores de senhas e identidade do governo ficam desativados por padrão. Adicione seus próprios sites à lista de bloqueio. Seu login fica neste navegador e não é sincronizado.
+
+USE O CASAMA EM TODO LUGAR
+Suas conversas, bots, aprovações e Biblioteca ficam sincronizados na web (app.casama.ai), no Android e Wear OS, no Mac, Windows e Linux, e no Chrome, Edge, Firefox, Opera e Safari. Baixe todos os apps em https://casama.ai/download.
+
+Funciona com o Casama Cloud. Você precisa de uma conta do Casama (grátis para começar) em https://casama.ai.
+
+Os apps do Casama para computador no Mac (a versão baixada em casama.ai), Windows e Linux também podem rodar o Casama no seu próprio computador. Isso é grátis para uso pessoal; o uso empresarial exige uma licença.

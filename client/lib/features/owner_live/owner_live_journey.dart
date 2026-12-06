@@ -49,6 +49,7 @@ const _distributionNames = {
   'mac_app_store': 'Mac App Store',
   'android_apk': 'APK',
   'galaxy_store': 'Galaxy Store',
+  'amazon_appstore': 'Amazon Appstore',
   'fdroid': 'F-Droid',
   'direct': 'Direct download',
   'web': 'app.casama.ai',

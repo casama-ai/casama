@@ -7,6 +7,7 @@ import type { Schemas } from "@casama/client";
 import { trackFeature } from "../lib/analytics.ts";
 import { type Capture, capture, queued, toBase64 } from "../lib/capture.ts";
 import { h } from "../lib/dom.ts";
+import { i18n, uiLocale } from "../lib/i18n.ts";
 import { emptyState } from "../lib/look.ts";
 import {
   activeTab,
@@ -46,9 +47,7 @@ export class Captures {
     try {
       const r = await capture(this.here.account, c);
       trackFeature(this.here.account, "extension_capture");
-      toast(
-        r.state === "sent" ? done : "You're offline. It's kept here and sent when you're back.",
-      );
+      toast(r.state === "sent" ? done : i18n("libraryYoureOfflineItsKept"));
       return true;
     } catch (e) {
       toast(message(e));
@@ -80,7 +79,7 @@ export class Captures {
             new Uint8Array(await png.arrayBuffer()),
             "image/png",
           ),
-          "Screenshot saved to the Library.",
+          i18n("libraryScreenshotSavedLibrary"),
         );
       }
       if (as === "pdf") {
@@ -92,14 +91,14 @@ export class Captures {
             "text/html",
             "pdf",
           ),
-          "Saved to the Library as a PDF.",
+          i18n("librarySavedLibraryAsPdf"),
         );
       }
       const md = await tabMarkdown(tab);
       const body = `# ${md.title}\n\nFrom ${md.url}, saved ${new Date().toISOString().slice(0, 10)}\n\n${md.markdown}\n`;
       return this.run(
         this.library(fileName(md.title, "md"), new TextEncoder().encode(body), "text/markdown"),
-        "Saved to the Library.",
+        i18n("librarySavedLibrary"),
       );
     } catch (e) {
       toast(message(e));
@@ -112,7 +111,7 @@ export class Captures {
     const title = text.trim().split("\n")[0]!.slice(0, 60) || "Note";
     return this.run(
       this.library(fileName(title, "md"), new TextEncoder().encode(body), "text/markdown"),
-      "Note saved to the Library.",
+      i18n("libraryNoteSavedLibrary"),
     );
   }
 
@@ -123,7 +122,7 @@ export class Captures {
   async saveImage(url: string) {
     try {
       const res = await fetch(url, { signal: T() });
-      if (!res.ok) throw new Error(`The image couldn't be loaded (${res.status}).`);
+      if (!res.ok) throw new Error(i18n("chatImageCouldntBeLoaded", res.status));
       const blob = await res.blob();
       const raw = new URL(url).pathname.split("/").pop() || "image";
       let decoded = raw;
@@ -135,7 +134,7 @@ export class Captures {
       const name = decoded || "image";
       return this.run(
         this.library(name, new Uint8Array(await blob.arrayBuffer()), blob.type || "image/png"),
-        "Image saved to the Library.",
+        i18n("libraryImageSavedLibrary"),
       );
     } catch (e) {
       toast(message(e));
@@ -144,7 +143,7 @@ export class Captures {
   }
 
   remember(text: string) {
-    return this.run({ kind: "fact", text: text.trim() }, "Saved to About you.");
+    return this.run({ kind: "fact", text: text.trim() }, i18n("chatSavedAboutYou"));
   }
 
   async knowledge(botId: string | undefined, site: boolean) {
@@ -160,7 +159,7 @@ export class Captures {
         name: site ? new URL(tab.url).hostname : tab.title || tab.url,
         site,
       },
-      site ? "The site is being added as knowledge." : "The page is being added as knowledge.",
+      site ? i18n("librarySiteIsBeingAdded") : i18n("libraryPageIsBeingAdded"),
     );
   }
 
@@ -200,7 +199,7 @@ export class Captures {
         details,
         botId,
       },
-      "Task made.",
+      i18n("libraryTaskMade"),
     );
   }
 }
@@ -221,8 +220,8 @@ export class LibraryView {
     const { api, org } = this.here;
     const projectSelect = h(
       "select",
-      { "aria-label": "Project", "data-testid": "project-select" },
-      h("option", { value: "" }, "No project"),
+      { "aria-label": i18n("libraryProject"), "data-testid": "project-select" },
+      h("option", { value: "" }, i18n("libraryNoProject")),
     ) as HTMLSelectElement;
     // Until the list loads, the select shows "No project": the picked one is restored below.
     projectSelect.addEventListener("change", () => {
@@ -230,23 +229,23 @@ export class LibraryView {
     });
     const bots = h(
       "select",
-      { "aria-label": "Bot", "data-testid": "capture-bot" },
-      h("option", { value: "" }, "The whole workspace"),
+      { "aria-label": i18n("setBot"), "data-testid": "capture-bot" },
+      h("option", { value: "" }, i18n("libraryWholeWorkspace")),
     ) as HTMLSelectElement;
     const tasksEl = h(
       "div",
       { "data-testid": "open-tasks" },
-      h("p", { className: "empty" }, "Loading…"),
+      h("p", { className: "empty" }, i18n("inboxLoading")),
     );
     const recent = h(
       "div",
       { "data-testid": "recent" },
-      h("p", { className: "empty" }, "Loading…"),
+      h("p", { className: "empty" }, i18n("inboxLoading")),
     );
     const searchInput = h("input", {
       type: "search",
-      placeholder: "Filter Library…",
-      "aria-label": "Filter Library",
+      placeholder: i18n("libraryFilterLibrary"),
+      "aria-label": i18n("libraryFilterLibrary2"),
       "data-testid": "library-search",
       value: this.searchQuery,
       onInput: () => {
@@ -255,11 +254,11 @@ export class LibraryView {
       },
     }) as HTMLInputElement;
     const kinds: Array<{ id: string; label: string }> = [
-      { id: "all", label: "All" },
-      { id: "image", label: "Images" },
-      { id: "document", label: "Docs" },
-      { id: "note", label: "Notes" },
-      { id: "file", label: "Files" },
+      { id: "all", label: i18n("inboxAll") },
+      { id: "image", label: i18n("libraryImages") },
+      { id: "document", label: i18n("libraryDocs") },
+      { id: "note", label: i18n("libraryNotes") },
+      { id: "file", label: i18n("libraryFiles") },
     ];
     const kindBar = h("div", { className: "chips filter-bar", "data-testid": "library-filters" });
     const drawKinds = () => {
@@ -308,32 +307,34 @@ export class LibraryView {
         label,
       );
     this.el.replaceChildren(
-      h("div", { className: "section-title" }, "Save this page"),
+      h("div", { className: "section-title" }, i18n("librarySaveThisPage")),
       h(
         "div",
         { className: "row", style: "margin-top:0" },
-        btn("Markdown", "save-markdown", () => this.captures.savePage("markdown")),
+        btn(i18n("libraryMarkdown"), "save-markdown", () => this.captures.savePage("markdown")),
         btn("PDF", "save-pdf", () => this.captures.savePage("pdf")),
-        btn("Screenshot", "save-screenshot", () => this.captures.savePage("screenshot")),
+        btn(i18n("chatScreenshot"), "save-screenshot", () => this.captures.savePage("screenshot")),
       ),
-      h("label", {}, "Into a project", projectSelect),
-      h("div", { className: "section-title" }, "Send it to Casama"),
-      h("label", {}, "For", bots),
+      h("label", {}, i18n("libraryIntoProject"), projectSelect),
+      h("div", { className: "section-title" }, i18n("librarySendItCasama")),
+      h("label", {}, i18n("libraryFor"), bots),
       h(
         "div",
         { className: "row" },
-        btn("Add page to knowledge", "add-knowledge", () =>
+        btn(i18n("libraryAddPageKnowledge"), "add-knowledge", () =>
           this.captures.knowledge(bots.value || undefined, false),
         ),
-        btn("Add whole site", "add-site", () =>
+        btn(i18n("libraryAddWholeSite"), "add-site", () =>
           this.captures.knowledge(bots.value || undefined, true),
         ),
-        btn("Make a task", "make-task", () => this.captures.task(bots.value || undefined, true)),
+        btn(i18n("libraryMakeTask"), "make-task", () =>
+          this.captures.task(bots.value || undefined, true),
+        ),
       ),
       pending,
-      h("div", { className: "section-title" }, "Open tasks"),
+      h("div", { className: "section-title" }, i18n("libraryOpenTasks")),
       tasksEl,
-      h("div", { className: "section-title" }, "Library"),
+      h("div", { className: "section-title" }, i18n("panelLibrary")),
       searchInput,
       kindBar,
       recent,
@@ -369,7 +370,7 @@ export class LibraryView {
       const open = res.items.filter((t) => t.status !== "done").slice(0, 10);
       if (!open.length) {
         el.replaceChildren(
-          emptyState({ mascot: "starry", compact: true, message: "No open tasks." }),
+          emptyState({ mascot: "starry", compact: true, message: i18n("libraryNoOpenTasks") }),
         );
         return;
       }
@@ -377,7 +378,7 @@ export class LibraryView {
         ...open.map((t) => {
           const box = h("input", {
             type: "checkbox",
-            "aria-label": `Mark "${t.title}" done`,
+            "aria-label": i18n("libraryMarkDone", t.title),
             "data-testid": "task-complete",
             onChange: async () => {
               box.disabled = true;
@@ -389,7 +390,7 @@ export class LibraryView {
                     signal: T(),
                   }),
                 );
-                toast(box.checked ? "Task marked done." : "Task reopened.");
+                toast(box.checked ? i18n("libraryTaskMarkedDone") : i18n("libraryTaskReopened"));
               } catch (e) {
                 box.checked = !box.checked;
                 toast(message(e));
@@ -413,7 +414,7 @@ export class LibraryView {
                   ? h(
                       "span",
                       { className: "meta" },
-                      ` · due ${new Date(t.due_at).toLocaleDateString()}`,
+                      ` · ${i18n("libraryDue", new Date(t.due_at).toLocaleDateString(uiLocale()))}`,
                     )
                   : "",
               ),
@@ -428,7 +429,7 @@ export class LibraryView {
 
   private async pending(el: HTMLElement) {
     const q = (await queued()).filter((x) => x.accountId === this.here.account.id);
-    el.textContent = q.length ? `${q.length} waiting to be sent when you're back online.` : "";
+    el.textContent = q.length ? i18n("libraryWaitingBeSentWhen", q.length) : "";
   }
 
   private async recent(el: HTMLElement) {
@@ -526,7 +527,7 @@ export class LibraryView {
                           );
                           this.allCreations = this.allCreations.filter((x) => x.id !== c.id);
                           card.remove();
-                          toast("Removed from Library.");
+                          toast(i18n("libraryRemovedFromLibrary"));
                         } catch (e) {
                           toast(message(e));
                         }
@@ -549,8 +550,8 @@ export class LibraryView {
               mascot: "sleepy",
               compact: true,
               message: this.allCreations.length
-                ? "Nothing matches that filter."
-                : "Nothing in the Library yet.",
+                ? i18n("libraryNothingMatchesThatFilter")
+                : i18n("libraryNothingInLibraryYet"),
             }),
           ]),
     );

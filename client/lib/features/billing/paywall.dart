@@ -29,6 +29,8 @@ import 'billing_screen.dart';
 import 'plan_change_sheet.dart';
 import 'purchase_terms.dart';
 import '../testimonials/testimonials.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
+import 'setapp_membership.dart' show showSetappLimitNotice;
 
 /// Opens the paywall over everything on screen, sheets and dialogs included, so it is never hidden
 /// under the sheet that hit the limit. Closing it goes back to exactly where the person was (the
@@ -40,6 +42,11 @@ Future<bool> openPaywall(
   String source = 'limit',
   String? tier,
 }) async {
+  // Setapp's rules forbid our own paywall: say what to do on a limit instead (docs/SETAPP-PLAN.md).
+  if (!upsellsAllowed) {
+    await showSetappLimitNotice(context, reason: reason, source: source);
+    return false;
+  }
   final upgraded = await Navigator.of(context, rootNavigator: true).push<bool>(
     MaterialPageRoute(
       fullscreenDialog: true,
@@ -183,6 +190,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   PaywallPeriod? _pickedPeriod;
   var _busy = false;
   var _viewLogged = false;
+  var _unavailableLogged = false;
   String? _startPlan;
 
   @override
@@ -332,7 +340,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
 
     // In a store with no web checkout, only plans the store sells are offered, so no tier or
     // period leads to a button that does nothing (D-248). Until the store answers, all show.
-    final storeOnly = storeChannel && !channels.contains(PurchaseChannel.web) && source != null;
+    // The Amazon build is store-only even before its store exists (no key yet): it never falls
+    // back to web checkout, so with no products it says the store isn't showing plans.
+    final storeOnly =
+        storeChannel && !channels.contains(PurchaseChannel.web) && (source != null || channels.contains(PurchaseChannel.amazon));
     final sellable = (catalog?.plans ?? const <Plan>[]).where(
       (p) => !storeOnly || products.isEmpty || products[p.storeProductIds[source]] != null,
     );
@@ -354,6 +365,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         : tiers.isNotEmpty && storeGaveNothing
         ? _Empty.store
         : _Empty.failed;
+    if (!_unavailableLogged && empty == _Empty.store) {
+      _unavailableLogged = true;
+      Analytics.log('paywall_unavailable', {'source': widget.source, 'reason': 'store_empty'});
+    }
     final periods = paywallPeriods(tiers);
     final pickedPeriod = _pickedPeriod ?? defaultPaywallPeriod(tiers);
     // A period no tier sells (say weekly, before the store lists it) falls back to the default.
@@ -636,7 +651,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                       _TopBar(
                         onClose: _close,
                         // Anyone can restore: it only re-links purchases the store already has.
-                        onRestore: storeChannel ? _restore : null,
+                        onRestore: storeChannel && source != null ? _restore : null,
                       ),
                       Expanded(
                         child: LayoutBuilder(

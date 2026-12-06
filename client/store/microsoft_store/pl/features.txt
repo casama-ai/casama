@@ -1,0 +1,8 @@
+Współpracownicy AI z własnymi odizolowanymi komputerami: przeglądarką, plikami i aplikacjami
+Obserwuj pracę bota na żywo albo przejmij kontrolę w dowolnej chwili
+Wysyłanie, rezerwowanie, płatności i usuwanie czekają na twoje zatwierdzenie, a „Odrzuć” cofa zmiany
+Boty uruchamiają się według harmonogramu, po przyjściu e-maila lub po zmianie na stronie internetowej
+Pamięć i umiejętności przenoszone między wszystkimi czatami
+Ponad 40 gotowych botów oraz czaty grupowe ludzi i botów razem
+Boty odpowiadają przez WhatsApp, Telegram, Slack, Discord i e-mail
+Aplikacje, SDK, CLI i reguły bezpieczeństwa open source

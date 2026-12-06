@@ -1,7 +1,10 @@
 import DefaultTheme from "vitepress/theme";
 import { h } from "vue";
 import BrandMark from "./BrandMark.vue";
+import FallbackNote from "./FallbackNote.vue";
 import FaqFilter from "./FaqFilter.vue";
+import LangSuggest from "./LangSuggest.vue";
+import { type DocsLang, watchLanguageMenu } from "./lang";
 import NotFound from "./NotFound.vue";
 import PageActions from "./PageActions.vue";
 import ReelEmbed from "./ReelEmbed.vue";
@@ -230,7 +233,7 @@ function addCasamaHelp() {
  * In the docs search (VitePress's local search), a last row: "Ask Casama Help about “query”". Watches
  * for the search box; if VitePress ever changes its markup and the box isn't found, nothing happens.
  */
-function watchSearch() {
+function watchSearch(askHelp: () => string) {
   let row: HTMLButtonElement | null = null;
   let input: HTMLInputElement | null = null;
   const update = () => {
@@ -254,7 +257,7 @@ function watchSearch() {
     row = document.createElement("button");
     row.type = "button";
     row.className = "casama-help-search-row";
-    row.innerHTML = "Ask Casama Help about “<span></span>”";
+    row.append(`${askHelp()} “`, document.createElement("span"), "”");
     row.addEventListener("click", () => {
       countDocsEvent("docs_action", { action: "search_help" });
       const text = (input?.value ?? "").trim().slice(0, 1000);
@@ -282,15 +285,34 @@ function watchSearch() {
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ app, router }) {
+  enhanceApp({ app, router, siteData }) {
     app.component("ReelEmbed", ReelEmbed);
     app.component("ReelStrip", ReelStrip);
     if (typeof window === "undefined") return;
     countPageView();
     const engagement = trackDocsEngagement();
+    // The language shown, from the address: /de/… is German (the docs' languages, LOCALIZATION-PLAN 5b).
+    const langs = (): DocsLang[] =>
+      (siteData.value.themeConfig as { l10n?: { langs?: DocsLang[] } }).l10n?.langs ?? [];
+    const folder = () => {
+      const first = location.pathname.split("/")[1] ?? "";
+      return langs().some((l) => l.folder && l.folder === first) ? first : "";
+    };
+    const current = () => langs().find((l) => l.folder === folder()) ?? null;
+    const word = (key: string, english: string) =>
+      (
+        siteData.value.locales[folder()]?.themeConfig as
+          | { i18n?: Record<string, string> }
+          | undefined
+      )?.i18n?.[key] || english;
+    try {
+      watchLanguageMenu(langs, current);
+    } catch {
+      // Counting is never worth breaking the docs for.
+    }
     try {
       addCasamaHelp();
-      watchSearch();
+      watchSearch(() => word("askHelp", "Ask Casama Help about"));
     } catch {
       // The help chat is never worth breaking the docs for.
     }
@@ -305,7 +327,8 @@ export default {
     return h(DefaultTheme.Layout, null, {
       "nav-bar-title-before": () => h(BrandMark, { class: "casama-mark-nav" }),
       "home-hero-image": () => h(BrandMark, { class: "image-src casama-mark-hero" }),
-      "doc-before": () => [h(PageActions), h(FaqFilter)],
+      "layout-top": () => h(LangSuggest),
+      "doc-before": () => [h(FallbackNote), h(PageActions), h(FaqFilter)],
       "not-found": () => h(NotFound),
     });
   },

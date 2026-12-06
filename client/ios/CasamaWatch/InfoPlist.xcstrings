@@ -35,6 +35,12 @@
             "value" : "Casama enregistre votre voix lorsque vous posez une question à un bot et l'envoie à votre serveur Casama, où un fournisseur d'IA (OpenAI, sur Casama Cloud) la transcrit en texte pour votre bot."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आप किसी बॉट से कुछ पूछें, तो Casama आपकी आवाज़ रिकॉर्ड करता है और आपके Casama सर्वर पर भेजता है, जहाँ एक AI प्रदाता (Casama Cloud पर OpenAI) इसे आपके बॉट के लिए टेक्स्ट में बदलता है।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -59,10 +65,34 @@
             "value" : "봇에게 질문할 때 음성을 녹음해 Casama 서버로 보내며, AI 제공업체(Casama Cloud의 OpenAI)가 이를 봇을 위한 텍스트로 변환해요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama neemt je stem op wanneer je een bot iets vraagt en stuurt die naar je Casama-server, waar een AI-aanbieder (OpenAI, op Casama Cloud) die omzet in tekst voor je bot."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama nagrywa twój głos, gdy pytasz bota, i wysyła go na twój serwer Casama, gdzie dostawca AI (OpenAI w Casama Cloud) zamienia go na tekst dla bota."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Casama grava sua voz quando você pergunta algo a um bot e a envia ao seu servidor do Casama, onde um provedor de IA (OpenAI, no Casama Cloud) a transforma em texto para o bot."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama записывает ваш голос, когда вы задаёте боту вопрос, и отправляет его на ваш сервер Casama, где ИИ-провайдер (OpenAI на Casama Cloud) преобразует речь в текст для вашего бота."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama จะบันทึกเสียงของคุณเมื่อคุณถามอะไรบอต แล้วส่งไปยังเซิร์ฟเวอร์ Casama ของคุณ เพื่อให้ผู้ให้บริการ AI (OpenAI บน Casama Cloud) แปลงเป็นข้อความให้บอต"
           }
         },
         "tr" : {

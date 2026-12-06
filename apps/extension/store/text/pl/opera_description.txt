@@ -1,0 +1,23 @@
+Casama łączy twoją przeglądarkę z botami AI Casama.
+
+PYTAJ O DOWOLNĄ STRONĘ
+Otwórz panel boczny Casama i zapytaj wybranego bota o przeglądaną kartę. Adres strony i zaznaczony tekst są dołączane tylko wtedy, gdy wyślesz wiadomość; włącz pełny tekst strony, tekst pliku PDF, napisy z YouTube albo zrzut ekranu, kiedy tylko zechcesz. Każda wiadomość dokładnie pokazuje, jaki kontekst został wysłany.
+
+ZAPISUJ TO, CO WAŻNE
+Zapisz dowolną stronę w Bibliotece Casama jako Markdown, PDF albo zrzut ekranu, dodaj ją do wiedzy bota albo utwórz z niej zadanie. Zapisy wykonane offline zsynchronizują się automatycznie po powrocie online.
+
+POZWÓL BOTOM DZIAŁAĆ W TWOJEJ PRZEGLĄDARCE
+Opcjonalne akcje przeglądarki pozwalają uprawnionemu przez ciebie botowi otwierać strony i wykonywać kroki we własnej zwiniętej grupie kart, z czytelnymi uprawnieniami dla każdej witryny i natychmiastowym zatrzymywaniem.
+
+BĄDŹ NA BIEŻĄCO
+Przeglądaj zatwierdzenia, odpowiadaj na pytania botów i zarządzaj aktywnymi uruchomieniami prosto z karty Skrzynka i plakietki na pasku narzędzi.
+
+PRYWATNOŚĆ OD PODSTAW
+Casama czyta stronę tylko wtedy, gdy wyraźnie o to poprosisz, nigdy w tle. Nigdy nie czyta własnych stron Casama ani stron z polami hasła lub płatności, a własne witryny możesz dodać do listy wykluczeń.
+
+KORZYSTAJ Z CASAMA WSZĘDZIE
+Twoje czaty, boty, zatwierdzenia i Biblioteka pozostają zsynchronizowane w przeglądarce (app.casama.ai), na Android i Wear OS, Mac, Windows, Linux oraz w Opera, Chrome, Edge, Firefox i Safari. Wszystkie aplikacje pobierzesz na https://casama.ai/download.
+
+Wymaga konta Casama (darmowego na start na https://casama.ai).
+
+Aplikacje desktopowe Casama dla Mac (pobrane z casama.ai), Windows i Linux mogą też uruchamiać Casama na twoim własnym komputerze. Do użytku osobistego są bezpłatne; użytek firmowy wymaga licencji.

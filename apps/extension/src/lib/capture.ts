@@ -4,6 +4,7 @@
  * server gives (no permission, a full Library) are shown, not queued.
  */
 import { CasamaError } from "@casama/client";
+import { i18n } from "./i18n.ts";
 import { accessToken, clientFor, UnreachableError } from "./session.ts";
 import { type Account, getLocal, withLock } from "./store.ts";
 
@@ -86,7 +87,7 @@ export async function uploadMedia(
   type: string,
 ): Promise<UploadResult> {
   const token = await accessToken(account.id);
-  if (!token) throw new Error("You're signed out. Sign in again in Settings.");
+  if (!token) throw new Error(i18n("workspaceYoureSignedOutSign"));
   const url = new URL(`${account.server}/v1/media`);
   url.searchParams.set("org_id", q.orgId);
   url.searchParams.set("name", q.name.slice(0, 200));
@@ -199,7 +200,7 @@ export async function enqueue(accountId: string, capture: Capture): Promise<Queu
       q.length >= QUEUE_MAX ||
       q.reduce((n, x) => n + sizeOf(x), 0) + sizeOf(item) > QUEUE_MAX_BYTES
     )
-      throw new Error("Too many captures are waiting to be sent. Connect to the internet first.");
+      throw new Error(i18n("captureTooManyCapturesAre"));
     q.push(item);
     await writeQueue(q);
     return item;

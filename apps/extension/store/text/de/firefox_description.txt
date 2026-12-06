@@ -1,0 +1,28 @@
+Casama für Firefox verbindet deinen Browser mit deinen Casama-Bots.
+
+ZU JEDER SEITE FRAGEN
+Öffne die Sidebar und frag einen deiner Bots zum Tab, in dem du gerade bist. Die Adresse der Seite und der Text, den du markiert hast, gehen mit deiner Nachricht mit; schalte den Text der Seite, den Text eines PDFs, die Untertitel eines YouTube-Videos oder einen Screenshot dazu, wenn du sie brauchst. Jeder Chip zeigt seine Größe, und „Was gesendet wurde“ unter jeder Nachricht zeigt genau, was mitging.
+
+Antworten erscheinen live, mit den Karten und Buttons des Bots. Stoppe eine Antwort, kopiere sie oder lass sie dir vorlesen. Hänge Dateien an, füge Bilder ein, zieh einen Rahmen über einen Teil der Seite oder diktiere.
+
+SPEICHERN, WAS ZÄHLT
+Speichere eine Seite als Markdown, PDF oder Screenshot in deiner Casama-Bibliothek, auf Wunsch in einem Projekt. Speichere eine Auswahl im Gedächtnis, füge eine Seite zum Wissen eines Bots hinzu, mach eine Aufgabe daraus oder übernimm deine Lesezeichen einmalig ins Wissen eines Bots. Was du offline speicherst, wird gesendet, sobald du wieder online bist.
+
+MEHR AUS DER SEITE HOLEN
+Tippe / für deine gespeicherten Seitenbefehle, @ für weitere Tabs, oder zeig auf den Teil der Seite, den du meinst. Beobachte einen Teil einer Seite, etwa einen Preis, und erfahre, wenn er sich ändert. Sprich in einem Live-Anruf mit einem Bot, während du dir die Seite ansiehst.
+
+RECHTSKLICK, TASTENKOMBINATIONEN UND ADRESSLEISTE
+Frag über das Rechtsklick-Menü zu einer Auswahl, einem Link oder einem Bild. Mit Tastenkombinationen öffnest du die Sidebar, fragst zur Auswahl, machst einen Screenshot von einem Teil der Seite oder speicherst sie. Tippe „ca“ in die Adressleiste, um direkt zu fragen.
+
+IMMER AUF DEM LAUFENDEN
+Im Posteingang siehst du, was deine Bots brauchen: Gib einen Schritt frei oder lehne ihn ab, beantworte Anfragen, nimm Vorschläge an und stoppe Durchläufe. Eine Benachrichtigung sagt dir, wenn ein Bot dich braucht, und ein Zähler am Erweiterungssymbol zeigt, was wartet.
+
+PRIVAT VON GRUND AUF
+Die Erweiterung liest eine Seite nur, wenn du fragst, nie im Hintergrund. Sie liest nie die eigenen Seiten von Casama oder Seiten mit einem Passwort- oder Kartenfeld, und du kannst eigene Websites auf eine Sperrliste setzen. Deine Anmeldung bleibt in diesem Browser.
+
+CASAMA ÜBERALL NUTZEN
+Deine Chats, Bots, Freigaben und deine Bibliothek bleiben synchron: im Web (app.casama.ai), auf Android und Wear OS, Mac, Windows, Linux sowie in Firefox, Chrome, Edge, Opera und Safari. Alle Apps gibt es unter https://casama.ai/download.
+
+Funktioniert mit Casama Cloud. Du brauchst ein Casama-Konto (kostenlos starten) unter https://casama.ai. Damit Bots in deinen eigenen Tabs arbeiten können, brauchst du Chrome oder Edge.
+
+Die Casama-Desktop-Apps für Mac (von casama.ai heruntergeladen), Windows und Linux können Casama auch auf deinem eigenen Computer ausführen. Für die private Nutzung ist das kostenlos; für die geschäftliche Nutzung brauchst du eine Lizenz.

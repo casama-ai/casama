@@ -119,6 +119,7 @@ void main() {
     expect(name(TargetPlatform.android, 'play'), 'google_play');
     expect(name(TargetPlatform.android, 'apk'), 'android_apk');
     expect(name(TargetPlatform.android, 'galaxy'), 'galaxy_store');
+    expect(name(TargetPlatform.android, 'amazon'), 'amazon_appstore');
     expect(name(TargetPlatform.android, 'foss'), 'fdroid');
     expect(name(TargetPlatform.iOS, 'direct'), 'app_store');
     expect(name(TargetPlatform.macOS, 'appstore'), 'mac_app_store');

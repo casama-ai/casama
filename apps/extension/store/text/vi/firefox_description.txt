@@ -1,0 +1,28 @@
+Casama cho Firefox kết nối trình duyệt của bạn với bot Casama.
+
+HỎI VỀ BẤT KỲ TRANG NÀO
+Mở thanh bên và hỏi bất kỳ bot nào của bạn về tab đang mở. Địa chỉ trang và văn bản bạn đã chọn được gửi kèm tin nhắn; bật thêm văn bản trên trang, văn bản của PDF, phụ đề video YouTube hoặc ảnh chụp màn hình khi bạn cần. Mỗi thẻ đều hiện dung lượng, và mục “Những gì đã gửi” bên dưới mỗi tin nhắn cho thấy chính xác những gì đã được gửi đi.
+
+Câu trả lời hiện ra ngay khi bot viết, kèm thẻ và nút của bot. Dừng câu trả lời, sao chép, hoặc nghe đọc to. Đính kèm tệp, dán hình ảnh, kéo khung chọn một phần trang, hoặc đọc chính tả.
+
+LƯU NHỮNG GÌ QUAN TRỌNG
+Lưu trang vào Thư viện Casama dưới dạng Markdown, PDF hoặc ảnh chụp màn hình, vào một dự án nếu muốn. Ghi nhớ đoạn đã chọn, thêm trang vào kiến thức của bot, tạo công việc từ trang, hoặc đưa dấu trang của bạn vào kiến thức của bot một lần. Những gì lưu khi ngoại tuyến sẽ được gửi khi bạn có mạng lại.
+
+LÀM NHIỀU HƠN VỚI TRANG
+Gõ / để dùng lệnh trang đã lưu, @ để thêm tab khác, hoặc chỉ vào phần trang bạn muốn nói. Theo dõi một phần trang, như giá cả, và nhận thông báo khi có thay đổi. Nói chuyện với bot qua cuộc gọi trực tiếp trong lúc xem trang.
+
+CHUỘT PHẢI, PHÍM TẮT VÀ THANH ĐỊA CHỈ
+Hỏi về đoạn đã chọn, liên kết hoặc hình ảnh từ menu chuột phải. Phím tắt giúp mở thanh bên, hỏi về đoạn đã chọn, chụp một phần trang hoặc lưu trang. Gõ “ca” vào thanh địa chỉ để hỏi ngay.
+
+LUÔN NẮM TÌNH HÌNH
+Xem bot cần gì trong Hộp thư đến: phê duyệt hoặc từ chối một bước, trả lời yêu cầu, chấp nhận gợi ý và dừng lượt chạy. Thông báo cho bạn biết khi bot cần bạn, và huy hiệu trên thanh công cụ cho biết những gì đang chờ.
+
+RIÊNG TƯ NGAY TỪ THIẾT KẾ
+Tiện ích chỉ đọc trang khi bạn yêu cầu, không bao giờ đọc ngầm. Tiện ích không bao giờ đọc trang của chính Casama hay trang có ô nhập mật khẩu hoặc thẻ, và bạn có thể thêm trang web của riêng mình vào danh sách chặn. Phiên đăng nhập chỉ nằm trong trình duyệt này.
+
+DÙNG CASAMA Ở MỌI NƠI
+Cuộc trò chuyện, bot, phê duyệt và Thư viện luôn đồng bộ trên web (app.casama.ai), Android và Wear OS, Mac, Windows, Linux, cùng Firefox, Chrome, Edge, Opera và Safari. Tải mọi ứng dụng tại https://casama.ai/download.
+
+Hoạt động với Casama Cloud. Bạn cần tài khoản Casama (bắt đầu miễn phí) tại https://casama.ai. Để bot làm việc trong chính các tab của bạn, bạn cần Chrome hoặc Edge.
+
+Ứng dụng Casama trên máy tính cho Mac (tải từ casama.ai), Windows và Linux cũng có thể chạy Casama trên máy tính của bạn. Miễn phí cho mục đích cá nhân; dùng cho doanh nghiệp cần có giấy phép.

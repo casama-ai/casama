@@ -17,12 +17,14 @@ import 'review_prompt.dart';
 import '../l10n/generated/app_localizations.dart';
 
 /// Where a purchase can happen (D-070).
-enum PurchaseChannel { web, appStore, googlePlay }
+enum PurchaseChannel { web, appStore, googlePlay, amazon }
 
 /// Store rules (SPEC "Monetization"): digital subscriptions bought in the iOS app use Apple in-app
 /// purchase, and a link to web checkout is shown only on the US storefront. Google Play Android
 /// builds use Google Play billing; direct APK and Galaxy Store Android builds, web, and desktop
-/// use Dodo checkout. Re-check store rules every quarter.
+/// use Dodo checkout. The Amazon Appstore build (Fire tablets) buys only through Amazon's own
+/// in-app purchasing, never web checkout (Amazon's policy), and sells nothing until its SKUs and
+/// key exist (docs/AMAZON-APPSTORE-PLAN.md). Re-check store rules every quarter.
 List<PurchaseChannel> purchaseChannels({
   required TargetPlatform platform,
   required bool isWeb,
@@ -30,6 +32,8 @@ List<PurchaseChannel> purchaseChannels({
   @visibleForTesting String? distribution,
 }) {
   if (isWeb) return const [PurchaseChannel.web];
+  // Setapp members pay Setapp: no purchase channel at all (docs/SETAPP-PLAN.md).
+  if (platform == TargetPlatform.macOS && isSetappBuild) return const [];
   switch (platform) {
     case TargetPlatform.iOS:
       final us = storefront == 'USA' || storefront == 'US';
@@ -38,9 +42,9 @@ List<PurchaseChannel> purchaseChannels({
     // content links program (its fee, reporting and API), which we decided against on 2026-11-14.
     // Non-Play Android distributions (`apk`, `galaxy`, `foss`) use Dodo web checkout directly.
     case TargetPlatform.android:
-      if (androidUsesWebBilling(distribution ?? kDistribution)) {
-        return const [PurchaseChannel.web];
-      }
+      final dist = androidDistribution(distribution ?? kDistribution);
+      if (dist == 'amazon') return const [PurchaseChannel.amazon];
+      if (androidUsesWebBilling(dist)) return const [PurchaseChannel.web];
       return const [PurchaseChannel.googlePlay];
     // The Mac App Store build buys through StoreKit, with the same storefront rule as iOS.
     case TargetPlatform.macOS when isMacAppStoreBuild:
@@ -63,7 +67,7 @@ bool giftCodesAllowed({
 }) {
   if (isWeb) return true;
   return switch (platform) {
-    TargetPlatform.macOS => !isMacAppStoreBuild,
+    TargetPlatform.macOS => !isMacAppStoreBuild && !isSetappBuild,
     TargetPlatform.android => androidUsesWebBilling(distribution ?? kDistribution),
     TargetPlatform.windows || TargetPlatform.linux => true,
     _ => false,
@@ -74,6 +78,12 @@ bool giftCodesAllowed({
 /// at another RevenueCat project with these defines.
 const kRevenueCatAppleKey = String.fromEnvironment('CASAMA_REVENUECAT_APPLE_KEY', defaultValue: 'appl_latZWsuTtiUgUXjNfDEIIXcRpwm');
 const kRevenueCatGoogleKey = String.fromEnvironment('CASAMA_REVENUECAT_GOOGLE_KEY', defaultValue: 'goog_wnpnuPIbuxupCqOPgzEAQhWbUBa');
+
+/// RevenueCat's Amazon Appstore SDK key. Empty until the Amazon IAP items and the RevenueCat Amazon
+/// app exist (docs/AMAZON-APPSTORE-PLAN.md §5): the Amazon build then starts no store and sells
+/// nothing, so the paywall shows no plans to buy. Pass `--dart-define=CASAMA_REVENUECAT_AMAZON_KEY=amzn_…`
+/// once the server also accepts the `amazon` source.
+const kRevenueCatAmazonKey = String.fromEnvironment('CASAMA_REVENUECAT_AMAZON_KEY');
 
 /// Where a store purchase stands.
 enum PurchaseStatus { pending, purchased, restored, error, canceled }
@@ -105,7 +115,7 @@ class StorePurchase {
     this.raw,
     this.orgId,
   });
-  final String source; // app_store | google_play
+  final String source; // app_store | google_play | amazon (the server doesn't accept amazon yet)
   final String productId;
   final String? transactionId;
   final String? purchaseToken;
@@ -222,7 +232,8 @@ class RevenueCatStore implements StorePurchases, StoreCustomerRelease {
   Future<void> _ready([String? orgId]) async {
     _configured ??= () async {
       _user = orgId ?? _currentOrg();
-      await rc.Purchases.configure(rc.PurchasesConfiguration(_apiKey)..appUserID = _user);
+      final config = source == 'amazon' ? rc.AmazonConfiguration(_apiKey) : rc.PurchasesConfiguration(_apiKey);
+      await rc.Purchases.configure(config..appUserID = _user);
       rc.Purchases.addCustomerInfoUpdateListener(_onCustomerInfo);
     }();
     await _configured;
@@ -432,6 +443,7 @@ StorePurchases defaultStore(
   @visibleForTesting TargetPlatform? platform,
   @visibleForTesting bool? isWeb,
   @visibleForTesting String? distribution,
+  @visibleForTesting String? amazonKey,
 }) {
   if (isWeb ?? kIsWeb) return const NoStore();
   final target = platform ?? defaultTargetPlatform;
@@ -440,6 +452,9 @@ StorePurchases defaultStore(
     TargetPlatform.iOS => RevenueCatStore('app_store', kRevenueCatAppleKey, currentOrg),
     TargetPlatform.android when androidDistribution(dist) == 'play' =>
       RevenueCatStore('google_play', kRevenueCatGoogleKey, currentOrg),
+    // Amazon: no store at all until its key exists, so RevenueCat never starts on a Fire tablet.
+    TargetPlatform.android when androidDistribution(dist) == 'amazon' && (amazonKey ?? kRevenueCatAmazonKey).isNotEmpty =>
+      RevenueCatStore('amazon', amazonKey ?? kRevenueCatAmazonKey, currentOrg),
     TargetPlatform.macOS when dist == 'appstore' =>
       RevenueCatStore('app_store', kRevenueCatAppleKey, currentOrg),
     _ => const NoStore(),

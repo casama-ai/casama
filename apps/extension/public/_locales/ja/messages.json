@@ -1,0 +1,3760 @@
+{
+  "extName": {
+    "message": "Casama：AIエージェント＆ブラウザーアシスタント"
+  },
+  "extDescription": {
+    "message": "ブラウザーで使えるAIエージェント。どのページについても質問でき、大切な情報を保存し、タブを離れずにボットに返信できます。"
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Casamaを開く"
+  },
+  "cmdAskAboutSelection": {
+    "message": "選択範囲について質問"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "スクリーンショットをボットに送信"
+  },
+  "cmdSavePageLibrary": {
+    "message": "ページをライブラリに保存"
+  },
+  "menuAskCasamaAbout": {
+    "message": "「%s」についてCasamaに質問"
+  },
+  "menuExplain": {
+    "message": "説明"
+  },
+  "menuSummarize": {
+    "message": "要約"
+  },
+  "menuTranslate": {
+    "message": "翻訳"
+  },
+  "menuRewrite": {
+    "message": "書き直す"
+  },
+  "menuRememberThis": {
+    "message": "これを覚える"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "メモとしてライブラリに保存"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "このリンクについてCasamaに質問"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "このリンクをライブラリに保存"
+  },
+  "menuSendThisLinksFile": {
+    "message": "このリンクのファイルをボットのコンピューターに送信"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "この画像についてCasamaに質問"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "この画像をライブラリに保存"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "このページについてCasamaに質問"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "このページをライブラリに保存"
+  },
+  "menuAddThisPageBots": {
+    "message": "このページをボットのナレッジに追加"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "このページからタスクを作成"
+  },
+  "menuReadItForMe": {
+    "message": "代わりに読んでもらう（次のブリーフィングで）"
+  },
+  "menuWatchPartThisPage": {
+    "message": "このページの一部の変化を監視"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "このリンク先には何がある？"
+  },
+  "menuWhatsInThisImage": {
+    "message": "この画像には何が写っている？"
+  },
+  "handoverThisPageCantSign": {
+    "message": "このページから$PRODUCT$にサインインすることはできません。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "このページからそのサーバーにサインインすることはできません。"
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$は現在オフになっています。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "先に$PRODUCT$を$MINVERSION$以降にアップデートしてください。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Casamaに質問：%s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "まずCasamaにサインインしてください。"
+  },
+  "kitHighlightsAreOff": {
+    "message": "ハイライトはオフです。"
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "先にこのブラウザーをペアリングしてください（「ボットにこのブラウザーを使わせる」）。"
+  },
+  "teachSignInAccountThis": {
+    "message": "このブラウザーをペアリングしたアカウントにサインインしてください。"
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "すでに記録中です。"
+  },
+  "askAllowThisOnce": {
+    "message": "今回だけ許可"
+  },
+  "askAlwaysAllow": {
+    "message": "常に許可"
+  },
+  "askAllow": {
+    "message": "許可"
+  },
+  "askDeny": {
+    "message": "拒否"
+  },
+  "actYouTookOver": {
+    "message": "操作を代わりました"
+  },
+  "actYouHandedBack": {
+    "message": "操作を戻しました"
+  },
+  "actYouStoppedIt": {
+    "message": "あなたが停止しました"
+  },
+  "actStopped": {
+    "message": "停止しました（$BY$）",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Chromeのキャンセルボタンで停止"
+  },
+  "actStoppedGroupClosed": {
+    "message": "停止：タブグループが閉じられました"
+  },
+  "actStoppedUnpaired": {
+    "message": "停止：このブラウザーの連携が解除されました"
+  },
+  "actStoppedSignedOut": {
+    "message": "停止：サインアウトしました"
+  },
+  "actYouTookTabBack": {
+    "message": "タブを取り戻しました"
+  },
+  "actLetWorkOn": {
+    "message": "$BOTNAME$に$HOST$での作業を許可しますか？",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ この種類をオンに戻したため、Casamaは毎回確認します。",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$が、あなたのアカウントでサインインしたまま、専用のタブグループで$HOST$を開いて使おうとしています。",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "$HOST$で許可済み",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "あなたに交代：$REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$が確認待ちです",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$。このステップは「$BOTNAME$」タブグループで自分で完了してください。",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "$BOTNAME$に「$WHAT$」を許可しますか？",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "$FROM$で読み取ったテキストを$H$に入力します",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "完了"
+  },
+  "actOpenedInNewTab": {
+    "message": "$HOST$を新しいタブで開きました",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$を開きました",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$を確認しました",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$を読み取りました",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "ページから表をコピーしました"
+  },
+  "actClicked": {
+    "message": "「$NAME$」をクリックしました",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "「$NAME$」に入力しました",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "入力しました"
+  },
+  "actPressed": {
+    "message": "$KEY$を押しました",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "スクリーンショットを撮りました"
+  },
+  "actDismissedDialog": {
+    "message": "ダイアログを閉じました"
+  },
+  "actAcceptedDialog": {
+    "message": "ダイアログを承諾しました"
+  },
+  "actPutInUploadField": {
+    "message": "$NAME$をアップロード欄に追加しました",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$をダウンロードしました",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casamaのバックグラウンドから応答がありませんでした。"
+  },
+  "setBankingPayments": {
+    "message": "銀行・決済"
+  },
+  "setHealthPortals": {
+    "message": "医療ポータル"
+  },
+  "setPasswordManagers": {
+    "message": "パスワードマネージャー"
+  },
+  "setGovernmentIdSites": {
+    "message": "行政・本人確認サイト"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "ブラウザー：ボットが作業できる場所"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "管理者がこのブラウザーでのボットをオフにしています。"
+  },
+  "setBotsCanUseThis": {
+    "message": "ペアリングすると、ボットがこのブラウザーを使えるようになります。Casamaのパネルを開き、「その他」→「ボットにこのブラウザーを使わせる」を選んでください。"
+  },
+  "setSaved": {
+    "message": "保存しました。"
+  },
+  "setAdd": {
+    "message": "追加"
+  },
+  "setRemove": {
+    "message": "削除"
+  },
+  "setNoneYet": {
+    "message": "まだありません。"
+  },
+  "setOtherSitesAskFirst": {
+    "message": "そのほかのサイトは、ボットが初めて使おうとしたときに確認します（今回だけ、常に、または許可しない）。Casama自身のページは常にオフです。"
+  },
+  "setBotsMayUseWithout": {
+    "message": "確認なしでボットが使えるサイト"
+  },
+  "setBotsMayNeverUse": {
+    "message": "ボットが使えないサイト"
+  },
+  "setOffByDefault": {
+    "message": "デフォルトでオフ"
+  },
+  "setLetBotsAskUse": {
+    "message": "ボットが$LABEL$の利用許可を求めることを許可する",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "ページ上"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "これらを使うには、上でサイトへのアクセス（すべてのサイト、または選んだサイト）を許可する必要があります。「クリックしたとき」の場合はオフのままです。"
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "Casamaがアクセスできるサイトでのみ動作します。タップするまで何も読み取りません。"
+  },
+  "setBarBesideTextYou": {
+    "message": "選択したテキストの横にバーを表示"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "質問、説明、要約、翻訳、ハイライト、ページコマンドが使えます。"
+  },
+  "setWriteButtonInText": {
+    "message": "テキストボックスに作成ボタンを表示"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "あなたらしい文体で下書き、書き直し、短縮、返信ができます。作成したテキストが入力欄に入るので、確認して送信できます。"
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "ハイライトを再表示する"
+  },
+  "setSiteHelpers": {
+    "message": "サイト別ヘルパー"
+  },
+  "setLongPages": {
+    "message": "長いページ"
+  },
+  "setSendLessLongPages": {
+    "message": "長いページの送信量を減らす"
+  },
+  "setCutsLongPageDown": {
+    "message": "送信前にこのコンピューター上で、長いページを質問に関係する部分だけに絞ります。クレジットを節約できます。"
+  },
+  "setNameEGTldr": {
+    "message": "名前（例：tldr）"
+  },
+  "setCommandName": {
+    "message": "コマンド名"
+  },
+  "setWhatAskEG": {
+    "message": "質問内容（例：このページをチーム向けに3つの箇条書きで要約して）"
+  },
+  "setCommandPrompt": {
+    "message": "コマンドのプロンプト"
+  },
+  "setPageCommands": {
+    "message": "ページコマンド"
+  },
+  "setTypeInPanelUse": {
+    "message": "パネルで「/」と入力すると使えます。アカウントに保存されるので、どのブラウザーでも使えます。"
+  },
+  "optVersion": {
+    "message": "バージョン$VERSION$・ ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "プライバシー"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ アドレスと接続を確認してください。セルフホストのサーバーの場合、アクセスするには$BROWSER$の許可が必要なことがあります。 ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "アクセスを許可"
+  },
+  "optWelcome": {
+    "message": "$PRODUCT$へようこそ",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "このブラウザーとCasamaのボットをつなぎます。サインインする前に、データの扱いについてご確認ください。"
+  },
+  "optItReadsPageOnly": {
+    "message": "ページを読み取るのは、そのページについてボットに質問したときか、Casamaに送信したときだけです。バックグラウンドで読み取ることはありません。"
+  },
+  "optWhatYouChooseSend": {
+    "message": "送信するよう選んだもの（メッセージ、選択したテキスト、ページのテキスト、スクリーンショット、通話中の音声）は、サインインしているCasamaサーバーに送られます。Casama Cloudでは、返信の作成とタスクの実行のために、Casamaがそのデータを第三者のAIおよび検索プロバイダーに送信します：OpenRouter（DeepSeek、Google、OpenAI、TypeSafe、Perplexityへのルーティング）、Google Gemini Live（音声通話）、Parallel、Serper、またはDeepSeek（Web検索）。各プロバイダーは、当社のプライバシーポリシーに記載されたものと同一または同等のデータ保護を提供する義務を負い、あなたのコンテンツでAIモデルをトレーニングすることはありません。自分のAPIキーを使う場合、データはそのプロバイダーに直接送られます。"
+  },
+  "optEachMessageShowsContext": {
+    "message": "各メッセージには一緒に送られたコンテキストが表示され、送信前にどの部分でも外すことができます。"
+  },
+  "optYourSignInStays": {
+    "message": "サインイン情報はこのブラウザー内に保持されます。ほかのコンピューターに同期されることはなく、ページから読み取られることもありません。"
+  },
+  "optUsageCountsAreOnly": {
+    "message": "利用状況として記録するのは使った機能だけで、ページのアドレスや内容は含みません。アカウントでオフにすることもできます。"
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casamaによる情報の使用は、限定使用の要件を含むChrome ウェブストアのユーザーデータに関するポリシーに準拠しています。 "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "プライバシーポリシーを読む"
+  },
+  "optAgreeContinue": {
+    "message": "同意して続行"
+  },
+  "optNewCasama": {
+    "message": "Casamaは初めてですか？ "
+  },
+  "optCreateAccount": {
+    "message": "アカウントを作成"
+  },
+  "optThenComeBackThrough": {
+    "message": "し、Webアプリの「Chromeを接続」から戻ってきてください。"
+  },
+  "optThenSignInHere": {
+    "message": "し、「別のデバイスでサインイン」のリンクを使ってここでサインインしてください。"
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$は現在オフになっています。Casamaアプリは通常どおり使えます。",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "このバージョン（$VERSION$）は$SERVER$には古すぎます。$MINVERSION$以降にアップデートしてください。 ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "アップデート"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$は数時間以内に拡張機能を自動でアップデートします。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "Casamaはメンテナンス中です"
+  },
+  "optNotAvailable": {
+    "message": "利用できません"
+  },
+  "optSignOut": {
+    "message": "サインアウト"
+  },
+  "optServer": {
+    "message": "サーバー： "
+  },
+  "optChange": {
+    "message": "変更"
+  },
+  "optServerAddress": {
+    "message": "サーバーアドレス"
+  },
+  "optForSelfHostedServer": {
+    "message": "セルフホストのサーバーまたはCasama Linkのアドレス用です。Casama Cloudの場合は空欄のままにしてください。"
+  },
+  "optUseThisServer": {
+    "message": "このサーバーを使う"
+  },
+  "optCancel": {
+    "message": "キャンセル"
+  },
+  "optContinueWith": {
+    "message": "$NAME$で続ける",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "Webアプリを使う"
+  },
+  "optInCasamaWebApp": {
+    "message": "CasamaのWebアプリで「設定」→「別のデバイスでサインイン」を開き、「Chromeを接続」を押してください。このページは自動でサインインします。"
+  },
+  "optOpenWebApp": {
+    "message": "Webアプリを開く"
+  },
+  "optPasteSignInLink": {
+    "message": "サインインリンクを貼り付け"
+  },
+  "optInAnyCasamaApp": {
+    "message": "サインイン済みのCasamaアプリで「設定」→「別のデバイスでサインイン」を開き、リンクをコピーしてください。リンクは1回だけ、数分間有効です。"
+  },
+  "optSignInLinkOr": {
+    "message": "サインインリンクまたはコード"
+  },
+  "optSignIn": {
+    "message": "サインイン"
+  },
+  "optEmailMeCode": {
+    "message": "コードをメールで受け取る"
+  },
+  "optWellEmailOneTime": {
+    "message": "$SERVER$のアカウントにワンタイムコードをメールで送信します。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "メールアドレス"
+  },
+  "optSendCode": {
+    "message": "コードを送信"
+  },
+  "optEnterCode": {
+    "message": "コードを入力"
+  },
+  "optWeSentCode": {
+    "message": "$EMAIL$にコードを送信しました。",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "コード"
+  },
+  "optUseAnotherEmail": {
+    "message": "別のメールアドレスを使う"
+  },
+  "optUseCasamaApp": {
+    "message": "Casamaアプリを使う"
+  },
+  "optSignInFromCasama": {
+    "message": "Casamaアプリからサインイン"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "このデバイスでCasamaにサインイン済みですか？アプリから直接ワンタイムのサインインリンクを取得できます。"
+  },
+  "optOtherWaysSignIn": {
+    "message": "その他のサインイン方法"
+  },
+  "optAddAccount": {
+    "message": "アカウントを追加"
+  },
+  "optSignInCasama": {
+    "message": "Casamaにサインイン"
+  },
+  "optYouNeverTypePassword": {
+    "message": "拡張機能にパスワードを入力することはありません。"
+  },
+  "optBack": {
+    "message": "戻る"
+  },
+  "optAddAccountOrServer": {
+    "message": "アカウントまたはサーバーを追加…"
+  },
+  "optLoadingBots": {
+    "message": "ボットを読み込み中…"
+  },
+  "optYoureSignedIn": {
+    "message": "サインインしました"
+  },
+  "optAccount": {
+    "message": "アカウント"
+  },
+  "optWorkspace": {
+    "message": "ワークスペース"
+  },
+  "optWorkspace2": {
+    "message": "ワークスペース：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "まだワークスペースに参加していません。Casamaアプリで作成してください。"
+  },
+  "optBots": {
+    "message": "ボット"
+  },
+  "optNoBotsInThis": {
+    "message": "このワークスペースにはまだボットがありません。Casamaアプリで作成してください。"
+  },
+  "optOneMoreThing": {
+    "message": "あと1つだけ"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "すべてのサイト（おすすめ）"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "質問したときに表示中のタブをCasamaが読み取れるようになり、パネルもタブを切り替えるたびについてきます。質問するまで何も読み取りません。"
+  },
+  "setOnSitesYouPick": {
+    "message": "選んだサイトのみ"
+  },
+  "setLikeAboveButOnly": {
+    "message": "上と同じですが、リストに追加したサイトのみが対象です。それ以外のサイトでは、先にCasamaボタンをクリックしてください。"
+  },
+  "setWhenYouClick": {
+    "message": "クリックしたとき"
+  },
+  "setCasamaCanReadTab": {
+    "message": "そのタブでCasamaのボタンをクリックするか、メニューやショートカットを使ったときだけ、Casamaがタブを読み取れます。"
+  },
+  "setSites": {
+    "message": "サイト"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casamaがページを読み取れる場所"
+  },
+  "setSiteAccess": {
+    "message": "サイトへのアクセス"
+  },
+  "setPagesAreReadOnly": {
+    "message": "ページを読み取るのは、そのページについてボットに質問したときか、保存したときだけです。この設定はいつでも変更できます。"
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "現在、$BROWSER$は保存した設定よりもCasamaのサイトへのアクセスを制限しています。変更するには、下のオプションを選んで「保存」をクリックしてください。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "サイト（1行に1つ。「選んだサイトのみ」用）"
+  },
+  "setContinue": {
+    "message": "続行"
+  },
+  "setSave": {
+    "message": "保存"
+  },
+  "setListAtLeastOne": {
+    "message": "サイトを1つ以上入力してください。"
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$が許可しませんでした。別のオプションを選ぶか、もう一度お試しください。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "ページのアドレスとタイトル"
+  },
+  "setTextYouveSelected": {
+    "message": "選択したテキスト"
+  },
+  "setPagesText": {
+    "message": "ページのテキスト"
+  },
+  "setSentWithMessageUnless": {
+    "message": "オフにしない限り、メッセージと一緒に送信"
+  },
+  "setSystem": {
+    "message": "システム"
+  },
+  "setLight": {
+    "message": "ライト"
+  },
+  "setDark": {
+    "message": "ダーク"
+  },
+  "setTheme": {
+    "message": "テーマ"
+  },
+  "setAppearance": {
+    "message": "外観"
+  },
+  "setNeverList": {
+    "message": "除外リスト"
+  },
+  "setNeverReadTheseSites": {
+    "message": "これらのサイトは読み取らない"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "常にオフ：Casama自身のページと、パスワードやカード番号の入力欄があるページ。デフォルトでオフ：銀行・決済、医療サイト、パスワードマネージャー、行政・本人確認サイト。独自のサイトを下に1行に1つずつ追加できます。"
+  },
+  "setYoureSignedOut": {
+    "message": "サインアウトしています。"
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "設定を保存できませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "通知を受け取るデバイスはまだありません。"
+  },
+  "setCouldntLoadDevices": {
+    "message": "デバイスを読み込めませんでした。"
+  },
+  "setNotificationsPrivacy": {
+    "message": "通知とプライバシー"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "ボットが確認待ちになったときや作業を終えたときに通知する"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "使っている機能を共有する（ページの内容やアドレスは含みません）"
+  },
+  "setShareCrashReportsNever": {
+    "message": "クラッシュレポートを共有する（ページの内容やアドレスは含みません）"
+  },
+  "setSignedInDevices": {
+    "message": "サインイン中のデバイス"
+  },
+  "setSignOutCasamaOn": {
+    "message": "このブラウザーを含むすべてのデバイスでCasamaからサインアウトしますか？"
+  },
+  "setSignedOutEverywhere": {
+    "message": "すべてのデバイスからサインアウトしました。"
+  },
+  "setSignOutEverywhere": {
+    "message": "すべてのデバイスからサインアウト"
+  },
+  "setSettings": {
+    "message": "設定"
+  },
+  "setMore": {
+    "message": "その他"
+  },
+  "setKeyboardShortcuts": {
+    "message": "キーボードショートカット"
+  },
+  "setGetCasamaOnOther": {
+    "message": "他のデバイスでCasamaを入手"
+  },
+  "setWhatsNew": {
+    "message": "新機能"
+  },
+  "setHelp": {
+    "message": "ヘルプ"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$からマイクの使用許可を求められます。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$で許可されませんでした。$BROWSER2$のサイト設定で、Casamaのマイク設定を確認してください。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "マイクを許可"
+  },
+  "setDoneCloseThisTab": {
+    "message": "完了しました。このタブを閉じて、パネルのマイクボタンを使ってください。"
+  },
+  "setMicrophoneAllowed": {
+    "message": "マイクを許可しました"
+  },
+  "setDictation": {
+    "message": "音声入力"
+  },
+  "setShareTabInFront": {
+    "message": "許可したボットから求められたら、表示中のタブを共有する"
+  },
+  "setForWhatAmI": {
+    "message": "スマートフォンやチャットアプリから「今何を見てる？」と聞かれたときに答えます。送るのはアドレス、タイトル、選択範囲、ページのテキスト（サイトへのアクセスがある場合）です。求められたときだけ読み取り、保存はしません。"
+  },
+  "setLetBotsYouAllow": {
+    "message": "許可したボットが履歴とブックマークを検索できるようにする"
+  },
+  "setForArticleIRead": {
+    "message": "「先週読んだ記事」を探すための機能です。検索に一致したページだけが送られ、保存はされません。"
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "このブラウザーからルーティンを開始する"
+  },
+  "setWhenYouOpenSite": {
+    "message": "ルーティンで指定したサイトを開いたとき、ダウンロードが完了したとき、ブックマークを追加したときが対象です。送信されるのはこれらのイベントだけで、それをきっかけに開始するルーティンがある場合に限ります。銀行、医療、パスワードマネージャー、行政・本人確認のサイトでルーティンが開始されることはありません。"
+  },
+  "setActivityRecap": {
+    "message": "アクティビティのまとめ"
+  },
+  "setMinutesPerSitePer": {
+    "message": "1日の終わりのまとめ用に、サイトごと・1時間ごとの利用時間（分）を記録します（サイト名のみで、ページやタイトルは記録しません）。30日間保持されます。"
+  },
+  "setThisBrowserAsDevice": {
+    "message": "デバイスとしてのこのブラウザー"
+  },
+  "setSaving": {
+    "message": "保存中…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$が許可しなかったため、オフのままです。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "プライベートモデルのみ"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "このブラウザーが共有する情報や、パネルから送信するページの内容は、すべてのモデルがプライベートに動作するボットにのみ送られます。それ以外の場合は、可能であればブラウザー内蔵のモデルがこのコンピューター上で回答し、できなければ何も送信されません。"
+  },
+  "setPickWhichBotsMay": {
+    "message": "どのボットがリクエストできるかは、Casamaの「設定」→「デバイス接続」で選べます。 "
+  },
+  "setOpenDeviceConnections": {
+    "message": "「デバイス接続」を開く"
+  },
+  "setListeningForBotsRequests": {
+    "message": "ボットからのリクエストを待機しています。"
+  },
+  "setConnecting": {
+    "message": "接続中…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "ブックマークを取り込む"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "ブックマークとリーディングリストを、タイトルとアドレスの一覧として一度だけボットのナレッジに追加します。その後は同期されません。ガードで除外されるページは含まれません。"
+  },
+  "setCouldntLoadYourBots": {
+    "message": "ボットを読み込めませんでした。設定を開き直して、もう一度お試しください。"
+  },
+  "setBot": {
+    "message": "ボット"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$が許可しませんでした。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "取り込み中…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "このブラウザーの内容はプライベートモデルにのみ送る設定ですが、このボットはホスト型モデルを使っています。"
+  },
+  "setThereAreNoBookmarks": {
+    "message": "取り込めるブックマークがありません。"
+  },
+  "setBookmarksFrom": {
+    "message": "$BROWSER$のブックマーク",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "ブックマークを取り込む"
+  },
+  "setIncludeReadingList": {
+    "message": "リーディングリストも含める"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$がGoogle Meetへのアクセスを許可しなかったため、オフのままです。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "字幕から会議メモを作成"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Google Meetの通話中に、Casamaのパネルから開始します。画面に表示されている参加者全員に、メモを取っていることがバナーで知らされます。停止すると、字幕が文字起こしとしてボットに送られます。先にMeetで字幕をオンにしてください。"
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "監視できるのはWebページだけです。"
+  },
+  "toolsClickPriceWatch": {
+    "message": "監視する価格をクリック"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "監視するページの部分をクリック"
+  },
+  "toolsThatPartHasNo": {
+    "message": "その部分には監視できるテキストがありません。もっと広い範囲を選んでください。"
+  },
+  "toolsPriceGoesDown": {
+    "message": "価格が下がったとき"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "あとで読めるのはWebページだけです。"
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "この方法で送れるのは、公開されているWeb上のファイルだけです。"
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$にはまだ専用のコンピューターがありません。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "ファイルをダウンロードできませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "そのリンク先からはCasamaで送信できません。"
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "そのリンクはファイルではなくWebページを開きます（サインインが必要な場合があります）。"
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "コンピューターに送れるファイルの上限は100MBです。"
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "コンピューターがファイルを受け取りませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "このページには読み取れるテキストがありません。"
+  },
+  "panelWelcomeCasama": {
+    "message": "Casamaへようこそ"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "先に設定画面でセットアップを完了してください。送信される内容の説明があり、サインインもできます。"
+  },
+  "panelOpenSettings": {
+    "message": "設定を開く"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$はオフです",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "現在オフになっています。再開したらCasamaからお知らせします。"
+  },
+  "panelUpdateNeeded": {
+    "message": "アップデートが必要です"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "$PRODUCT$を引き続き使うには、$MINVERSION$以降にアップデートしてください。",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "メンテナンス中"
+  },
+  "panelSignInOnceIn": {
+    "message": "設定画面で一度サインインしてください。Webアプリ、サインインリンク、メールで届くコードのいずれかを使えます。"
+  },
+  "panelNoWorkspaceYet": {
+    "message": "ワークスペースはまだありません"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Casamaアプリでワークスペースを作成してから、戻ってきてください。"
+  },
+  "panelSwitchAccount": {
+    "message": "アカウントを切り替え"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "別ウィンドウで開く"
+  },
+  "panelChat": {
+    "message": "チャット"
+  },
+  "panelInbox": {
+    "message": "受信トレイ"
+  },
+  "panelLibrary": {
+    "message": "ライブラリ"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "スマートフォンで続ける"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "ボットのステップの承認、チャット、通話をどこからでも。"
+  },
+  "panelGetApp": {
+    "message": "アプリを入手"
+  },
+  "panelNotNow": {
+    "message": "今はしない"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casamaのバックグラウンドから応答がありませんでした。もう一度お試しください。"
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "このブラウザーはペアリング済みです。"
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "このワークスペースでは、ボットによるメンバーのブラウザー使用を許可していません。"
+  },
+  "panelLetBotsUseThis": {
+    "message": "ボットにこのブラウザーを使わせる"
+  },
+  "panelYourBotsCanThen": {
+    "message": "頼んだときに、ボットがこのブラウザーでページを開けるようになります。リスクのあるステップは事前に確認します。"
+  },
+  "panelAddedYourBotWill": {
+    "message": "追加しました。次のブリーフィングでボットが要約します。"
+  },
+  "panelPickBotFirst": {
+    "message": "先にボットを選んでください。"
+  },
+  "panelWatchingItWillTell": {
+    "message": "監視中です。変化があれば$NAME$がお知らせします。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "ファイルを送信中…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$は$NAME2$のコンピューターの「Downloads」にあります。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "読み込み中…"
+  },
+  "inboxAll": {
+    "message": "すべて"
+  },
+  "inboxNeedsYou": {
+    "message": "確認待ち"
+  },
+  "inboxBriefs": {
+    "message": "ブリーフィング"
+  },
+  "inboxUpdates": {
+    "message": "更新情報"
+  },
+  "inboxApprovals": {
+    "message": "承認"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "画面での確認待ち"
+  },
+  "inboxAskedFor": {
+    "message": "リクエストされた情報"
+  },
+  "inboxSkillProposals": {
+    "message": "スキルの提案"
+  },
+  "inboxSuggestions": {
+    "message": "提案"
+  },
+  "inboxWorkingNow": {
+    "message": "作業中"
+  },
+  "inboxMarkAllRead": {
+    "message": "すべて既読にする"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "今すぐ対応が必要なものはありません。"
+  },
+  "inboxTodaysBrief": {
+    "message": "今日のブリーフィング"
+  },
+  "inboxReadItAllIn": {
+    "message": "Casamaですべて読む"
+  },
+  "inboxOpenInCasama": {
+    "message": "Casamaで開く"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "承認済み"
+  },
+  "inboxDenied": {
+    "message": "拒否済み"
+  },
+  "inboxApprove": {
+    "message": "承認"
+  },
+  "inboxPreviewInstructions": {
+    "message": "指示をプレビュー"
+  },
+  "inboxSavedSkill": {
+    "message": "スキル「$NAME$」を保存しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "閉じました。"
+  },
+  "inboxDismiss": {
+    "message": "閉じる"
+  },
+  "inboxSetupKey": {
+    "message": "セットアップキー"
+  },
+  "inboxValue": {
+    "message": "値"
+  },
+  "inboxSendServer": {
+    "message": "サーバーに送信"
+  },
+  "inboxDecline": {
+    "message": "拒否"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$が$NAME2$を求めています",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "見送り"
+  },
+  "inboxSentBotCanUse": {
+    "message": "送信しました。ボットが使えるようになりました。"
+  },
+  "inboxOnIt": {
+    "message": "取りかかります"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "今後提案しません"
+  },
+  "inboxDismissed2": {
+    "message": "閉じました"
+  },
+  "inboxDoIt": {
+    "message": "実行"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "今後提案しない"
+  },
+  "inboxOpen": {
+    "message": "開く"
+  },
+  "inboxMarkRead": {
+    "message": "既読にする"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$が作業中",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "停止しました"
+  },
+  "inboxStop": {
+    "message": "停止"
+  },
+  "inboxWatch": {
+    "message": "見る"
+  },
+  "chatComputerPlace": {
+    "message": "使用するコンピューター"
+  },
+  "chatRecordThisTabWith": {
+    "message": "このタブを音声付きで最大2分間録画"
+  },
+  "chatRecordThisTab": {
+    "message": "このタブを録画"
+  },
+  "chatRecord": {
+    "message": "録画"
+  },
+  "chatAskAboutThisPage": {
+    "message": "このページについて質問…"
+  },
+  "chatMessage": {
+    "message": "メッセージ"
+  },
+  "chatSend": {
+    "message": "送信"
+  },
+  "chatConversation": {
+    "message": "会話"
+  },
+  "chatAttachFile": {
+    "message": "ファイルを添付"
+  },
+  "chatAttach": {
+    "message": "添付"
+  },
+  "chatDragBoxOverPage": {
+    "message": "ページ上をドラッグして範囲を囲む"
+  },
+  "chatScreenshotPartPage": {
+    "message": "ページの一部のスクリーンショット"
+  },
+  "chatRegion": {
+    "message": "範囲"
+  },
+  "chatPointAtPartPage": {
+    "message": "ページの一部を指し示す"
+  },
+  "chatPoint": {
+    "message": "指し示す"
+  },
+  "chatNewConversation": {
+    "message": "新しい会話"
+  },
+  "chatNew": {
+    "message": "新規"
+  },
+  "chatTalkWithBot": {
+    "message": "ボットと話す"
+  },
+  "chatStartLiveCall": {
+    "message": "ライブ通話を開始"
+  },
+  "chatCall": {
+    "message": "電話"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "1日の上限がリセットされました。"
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "ワークスペースのクレジットがなくなりました。"
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "今日のCasama Cloudの上限に達しました。"
+  },
+  "chatGroupChats": {
+    "message": "グループチャット"
+  },
+  "chatGeneral": {
+    "message": "一般"
+  },
+  "chatLoadEarlier": {
+    "message": "以前のメッセージを読み込む"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "値下がりを監視しています。"
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "価格の監視を停止しました。"
+  },
+  "chatPreviousVersion": {
+    "message": "前のバージョン"
+  },
+  "chatNextVersion": {
+    "message": "次のバージョン"
+  },
+  "chatSaveResend": {
+    "message": "保存して再送信"
+  },
+  "chatEdit": {
+    "message": "編集"
+  },
+  "chatReportThisReplyReason": {
+    "message": "この返信を報告しますか？理由（$REASONS$）：",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "報告しました。ありがとうございます。"
+  },
+  "chatReactions": {
+    "message": "リアクション"
+  },
+  "chatReactWith": {
+    "message": "$E$でリアクション",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "リアクション"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "そのファイルをダウンロードできませんでした。"
+  },
+  "chatReadAloud": {
+    "message": "読み上げ"
+  },
+  "chatRegenerate": {
+    "message": "再生成"
+  },
+  "chatCopied": {
+    "message": "コピー済み"
+  },
+  "chatCopy": {
+    "message": "コピー"
+  },
+  "chatReport": {
+    "message": "報告する"
+  },
+  "chatWhatWasSent": {
+    "message": "送信内容"
+  },
+  "chatOnlyYourMessage": {
+    "message": "メッセージのみ"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "実行タイムラインを開く"
+  },
+  "chatPage": {
+    "message": "ページ：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "ページのアドレス"
+  },
+  "chatSelection": {
+    "message": "選択範囲・$SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "文字起こし"
+  },
+  "chatPageText": {
+    "message": "ページのテキスト"
+  },
+  "chatScreenshot": {
+    "message": "スクリーンショット"
+  },
+  "chatRemoveAppMention": {
+    "message": "アプリのメンションを削除"
+  },
+  "chatTenFilesAtMost": {
+    "message": "ファイルは10個までです。"
+  },
+  "chatFilesAreLimited50": {
+    "message": "ファイルの上限は50MBです。"
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "画像を読み込めませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "開いているタブがありません。"
+  },
+  "chatStop": {
+    "message": "停止（$TIME$）",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "何も記録されませんでした。"
+  },
+  "chatPartPagePng": {
+    "message": "ページの一部.png"
+  },
+  "chatDictate": {
+    "message": "音声入力"
+  },
+  "chatDictateMessage": {
+    "message": "メッセージを音声入力"
+  },
+  "chatMic": {
+    "message": "マイク"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "開いたタブでマイクを許可してから、もう一度お試しください。"
+  },
+  "chatWritingDownWhatYou": {
+    "message": "話した内容を文字に起こしています…"
+  },
+  "chatScreenshotPng": {
+    "message": "スクリーンショット.png"
+  },
+  "chatSending": {
+    "message": "$LABEL$を送信中…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "タブ：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "ページの一部：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "ページのテキスト（このコンピューター上で$SIZE$から短縮）",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "$LABEL$を接続しました",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "内容を確認中…"
+  },
+  "chatReadItFirstIt": {
+    "message": "先に内容を確認してください：ページのテキストボックスに入力され、ページ側からも見える状態になります。"
+  },
+  "chatThatPageHasChanged": {
+    "message": "ページが変わりました。代わりに返信をコピーしてください。"
+  },
+  "chatPutIntoTextBox": {
+    "message": "テキストボックスに入力しました。内容を確認してから、自分で送信してください。"
+  },
+  "chatTextBoxIsGone": {
+    "message": "テキストボックスが見つかりません。代わりに返信をコピーしてください。"
+  },
+  "chatPutItInText": {
+    "message": "テキストボックスに入力"
+  },
+  "chatWorking": {
+    "message": "作業中：$TOOL$（$PLACE$）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "作業中：$TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "ツールが失敗しました"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "ボットが画面での操作を求めています。"
+  },
+  "chatServer": {
+    "message": "サーバー"
+  },
+  "chatLocalServer": {
+    "message": "ローカルサーバー"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$：Casamaデスクトップアプリで再度サインインしてください。",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "「あなたについて」に保存しました。"
+  },
+  "chatSavedMemory": {
+    "message": "メモリーに保存しました。"
+  },
+  "chatUndo": {
+    "message": "取り消す"
+  },
+  "chatUndone": {
+    "message": "取り消しました"
+  },
+  "chatUsingSkill": {
+    "message": "スキルを使用中：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "予備のモデルに切り替えました。"
+  },
+  "chatSavedCheckpoint": {
+    "message": "チェックポイントを保存しました：$LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "ボットのコンピューターを起動中…"
+  },
+  "chatWidgetUpdated": {
+    "message": "ウィジェットを更新しました"
+  },
+  "chatWidget": {
+    "message": "ウィジェット：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "実行に失敗しました。"
+  },
+  "chatStopped": {
+    "message": "停止しました。"
+  },
+  "chatClickPartPageYou": {
+    "message": "指したいページの部分をクリック"
+  },
+  "chatSkill": {
+    "message": "スキル・$DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "$NAME$スキルを使って： ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "ページコマンドはまだありません"
+  },
+  "chatAddThemInSettings": {
+    "message": "設定で追加できます"
+  },
+  "chatAskAllBotsIn": {
+    "message": "このグループのすべてのボットに質問"
+  },
+  "chatBotInThisGroup": {
+    "message": "このグループのボット"
+  },
+  "chatApps": {
+    "message": "アプリ"
+  },
+  "chatTabs": {
+    "message": "タブ"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "開いているタブの一覧をCasamaに許可"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "「@」でほかのタブを選ぶのに必要です"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "タブを追加するには、Casamaがタブのタイトルを確認できる必要があります。"
+  },
+  "chatThisPageBefore": {
+    "message": "このページの以前の記録：$BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "表示"
+  },
+  "chatNothingOnServerFor": {
+    "message": "このページについてサーバーには何もありません。"
+  },
+  "chatOnThisComputer": {
+    "message": "このコンピューター上："
+  },
+  "chatThisComputer": {
+    "message": "このコンピューター"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "このコンピューター上で回答しました。何も送信していません。"
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "このコンピューター上で回答中…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "このコンピューター上で回答しました：ページの内容はプライベートモデルにのみ送る設定です。何も送信していません。"
+  },
+  "chatOnCall": {
+    "message": "通話中"
+  },
+  "chatCallEnded": {
+    "message": "通話を終了しました"
+  },
+  "chatCallCouldntStart": {
+    "message": "通話を開始できませんでした"
+  },
+  "chatUnmute": {
+    "message": "ミュート解除"
+  },
+  "chatMute": {
+    "message": "ミュート"
+  },
+  "chatHangUp": {
+    "message": "通話を終了"
+  },
+  "chatClose": {
+    "message": "閉じる"
+  },
+  "chatApproveThisStep": {
+    "message": "このステップを承認しますか？"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "低リスク"
+  },
+  "riskMedium": {
+    "message": "中リスク"
+  },
+  "riskHigh": {
+    "message": "高リスク"
+  },
+  "riskOnPlace": {
+    "message": " · $PLACE$で",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "$FILE$を$HOST$のページにアップロードします",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "ページを翻訳"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "このページはすでにお使いの言語です。"
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "このコンピューター上で翻訳しました。"
+  },
+  "moreTranslateThisPageInto": {
+    "message": "このページを私の言語に翻訳して。"
+  },
+  "moreReadPageAloud": {
+    "message": "ページを読み上げる"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "読み上げ中です。もう一度タップすると停止します。"
+  },
+  "moreWatchPartThisPage": {
+    "message": "このページの一部を監視"
+  },
+  "moreReadItForMe": {
+    "message": "あとで代わりに読んでもらう"
+  },
+  "moreSendTheseTabs": {
+    "message": "これらのタブを送信"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "タブを送信するには、Casamaがタブを確認できる必要があります。"
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "送信できるタブがありません。"
+  },
+  "moreSearchCasama": {
+    "message": "Casamaを検索"
+  },
+  "moreThisPage": {
+    "message": "このページ"
+  },
+  "moreRoutines": {
+    "message": "ルーティン"
+  },
+  "moreLiveView": {
+    "message": "ライブビュー"
+  },
+  "moreUsageThisMonth": {
+    "message": "今月の利用状況"
+  },
+  "moreYourBrowser": {
+    "message": "ブラウザー"
+  },
+  "moreThisBrowser": {
+    "message": "このブラウザー"
+  },
+  "moreSearching": {
+    "message": "検索中…"
+  },
+  "moreNothingFound": {
+    "message": "見つかりませんでした。"
+  },
+  "moreIsRunning": {
+    "message": "$NAME$を実行中です。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "今すぐ実行"
+  },
+  "morePause": {
+    "message": "一時停止"
+  },
+  "moreResume": {
+    "message": "再開"
+  },
+  "moreNoRoutinesYet": {
+    "message": "ルーティンはまだありません。"
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "CasamaがGoogle Meetにアクセスできません。設定で会議メモをもう一度オンにしてください。"
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casamaが字幕からメモを取っています"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Meetで字幕（CCボタン）をオンにしてください。メモは字幕から作成されます。"
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "字幕からメモを取る"
+  },
+  "moreMeetingNotes": {
+    "message": "会議メモ"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "停止するまで、Meetの字幕に表示される内容（参加者全員の発言）を収集します。実行中は画面にバナーが表示されます。地域によっては、ほかの人の発言を記録するのに本人の同意が必要な場合があります。先に伝えてください。"
+  },
+  "moreCopiedPasteItIn": {
+    "message": "コピーしました。Meetのチャットに貼り付けてください。"
+  },
+  "moreCopyNoteForChat": {
+    "message": "チャット用のお知らせをコピー"
+  },
+  "moreIveToldOthersOn": {
+    "message": "通話の参加者に伝えました"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "字幕からメモを取っています"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "字幕は収集されませんでした。"
+  },
+  "moreStopWriteNotes": {
+    "message": "停止してメモを作成"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "停止しました。何も送信していません。"
+  },
+  "moreStopWithoutSending": {
+    "message": "送信せずに停止"
+  },
+  "moreNoComputerIsOn": {
+    "message": "現在オンになっているコンピューターはありません。"
+  },
+  "morePopOut": {
+    "message": "別ウィンドウで表示"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Casamaで操作を代わる"
+  },
+  "moreStopWatching": {
+    "message": "監視を停止"
+  },
+  "moreUnlimited": {
+    "message": "無制限"
+  },
+  "moreUseResetSaved": {
+    "message": "リセットを使う（保存済み$AVAILRESETS$回）",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "プランを見る"
+  },
+  "moreOwnKeys": {
+    "message": "自分のキー"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "1日のリセットを使う（残り$AVAILABLERESETS$回）",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ 接続を確認してください。",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casamaはまだこのサイトを読み取れません。"
+  },
+  "commonAllowedTryAgain": {
+    "message": "許可しました。もう一度お試しください。"
+  },
+  "commonAllowOnThisSite": {
+    "message": "このサイトで許可"
+  },
+  "commonTryAgain": {
+    "message": "再試行"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$分前",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$時間前",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "作業中…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "ボットが操作の交代を求めています"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "$LOGIN_HOST$へのサインインがリクエストされました",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "コンピューター"
+  },
+  "chatCardTakeControl": {
+    "message": "操作を代わる"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "ユーザー名またはメールアドレス"
+  },
+  "chatCardPassword": {
+    "message": "パスワード"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "保管庫に送信してサインイン"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "$HOST$用に保管庫へ直接送信しました。このブラウザーには保存されません。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "次回のために記憶する"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "$HOST$のログイン情報を共有しました。ボットがサインインしています。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "ログイン情報を共有"
+  },
+  "chatCardExpired": {
+    "message": "期限切れです。"
+  },
+  "chatCardBotAsksFor": {
+    "message": "ボットが$NAME$を求めています",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "保管庫に送信"
+  },
+  "chatCardDeclined": {
+    "message": "拒否しました。"
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "保管庫に送信しました。ボットが使えるようになりました。"
+  },
+  "chatCardSentVault": {
+    "message": "保管庫に送信しました。"
+  },
+  "chatCardSubmit": {
+    "message": "送信"
+  },
+  "chatCardAnswered": {
+    "message": "回答済みです。"
+  },
+  "chatCardCancelled": {
+    "message": "キャンセルしました。"
+  },
+  "chatCardMcpServer": {
+    "message": "MCPサーバー"
+  },
+  "chatCardCheckingServer": {
+    "message": "サーバーを確認中…"
+  },
+  "chatCardConnect": {
+    "message": "$NAME$を接続",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$は自分のコンピューターで動作します。Casamaデスクトップアプリの「ローカルMCPサーバー」で追加してください。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Casamaで「連携」を開く"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "開いたタブでサインインを完了してください…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$を接続しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "サインインの待機がタイムアウトしました。"
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "APIキーまたはトークン"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "先にAPIキーを入力してください。"
+  },
+  "chatCardSignIn": {
+    "message": "$NAME$にサインイン",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$が通話を終了しました",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "接続が切れました"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "無音が続いたため終了しました"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "通話の上限に達しました"
+  },
+  "chatCardNoAnswer": {
+    "message": "返答なし"
+  },
+  "chatCardVoiceCall": {
+    "message": "音声通話"
+  },
+  "chatCardPhoneCall": {
+    "message": "電話"
+  },
+  "chatCardCallBack": {
+    "message": "かけ直す"
+  },
+  "chatCardWritingSummary": {
+    "message": "要約を作成中…"
+  },
+  "chatCardTranscript": {
+    "message": "文字起こし（$TRANSCRIPT$）",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "あなた： "
+  },
+  "chatCardGalleryItem": {
+    "message": "ギャラリー項目"
+  },
+  "chatCardViewInGallery": {
+    "message": "ギャラリーで見る"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$トークン",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "場所を自動選択"
+  },
+  "screenBotsScreen": {
+    "message": "ボットの画面"
+  },
+  "screenBotsScreenPreview": {
+    "message": "ボットの画面のプレビュー"
+  },
+  "screenLive": {
+    "message": "ライブ"
+  },
+  "screenHideScreenPreview": {
+    "message": "画面のプレビューを隠す"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "オフラインです。ここに保持され、オンラインに戻ると送信されます。"
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "スクリーンショットをライブラリに保存しました。"
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "PDFとしてライブラリに保存しました。"
+  },
+  "librarySavedLibrary": {
+    "message": "ライブラリに保存しました。"
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "メモをライブラリに保存しました。"
+  },
+  "libraryImageSavedLibrary": {
+    "message": "画像をライブラリに保存しました。"
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "サイトをナレッジとして追加しています。"
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "ページをナレッジとして追加しています。"
+  },
+  "libraryTaskMade": {
+    "message": "タスクを作成しました。"
+  },
+  "libraryProject": {
+    "message": "プロジェクト"
+  },
+  "libraryNoProject": {
+    "message": "プロジェクトなし"
+  },
+  "libraryWholeWorkspace": {
+    "message": "ワークスペース全体"
+  },
+  "libraryFilterLibrary": {
+    "message": "ライブラリを絞り込む…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "ライブラリを絞り込む"
+  },
+  "libraryImages": {
+    "message": "画像"
+  },
+  "libraryDocs": {
+    "message": "ドキュメント"
+  },
+  "libraryNotes": {
+    "message": "メモ"
+  },
+  "libraryFiles": {
+    "message": "ファイル"
+  },
+  "librarySaveThisPage": {
+    "message": "このページを保存"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "プロジェクトに保存"
+  },
+  "librarySendItCasama": {
+    "message": "Casamaに送信"
+  },
+  "libraryFor": {
+    "message": "対象"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "ページをナレッジに追加"
+  },
+  "libraryAddWholeSite": {
+    "message": "サイト全体を追加"
+  },
+  "libraryMakeTask": {
+    "message": "タスクを作成"
+  },
+  "libraryOpenTasks": {
+    "message": "未完了のタスク"
+  },
+  "libraryNoOpenTasks": {
+    "message": "未完了のタスクはありません。"
+  },
+  "libraryMarkDone": {
+    "message": "「$TITLE$」を完了にする",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "タスクを完了にしました。"
+  },
+  "libraryTaskReopened": {
+    "message": "タスクを再開しました。"
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "$Q$件がオンラインに戻ったときの送信待ちです。",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "ライブラリから削除しました。"
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "その条件に一致するものはありません。"
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "ライブラリにはまだ何もありません。"
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " すべてのボット（新しいボットも含む）"
+  },
+  "browserPickAtLeastOne": {
+    "message": "ボットを1体以上選んでください。"
+  },
+  "browserBotsYouAllowCan": {
+    "message": "許可したボットは、あなたがすでにサインインしているこのブラウザーでページを開き、操作できます。各ボットは専用のタブグループで作業し、ほかのタブを見ることはありません。送信、購入、削除、公開、共有、サインインを行うステップは、事前にあなたに確認します。ボットの作業中、Chromeには「Casamaがこのブラウザーをデバッグしています」というバーが表示され、その「キャンセル」でボットを停止できます。"
+  },
+  "browserConnected": {
+    "message": "接続済み"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "このブラウザーはペアリング済みです・$STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "使用できるボット"
+  },
+  "browserTeachSkillHere": {
+    "message": "ここでスキルを教える"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "ペアリングを解除しました。ボットはこのブラウザーを使えなくなりました。"
+  },
+  "browserUnpairThisBrowser": {
+    "message": "このブラウザーのペアリングを解除"
+  },
+  "browserNever": {
+    "message": "許可しない"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "このブラウザーで作業中"
+  },
+  "browserWaitingForYou": {
+    "message": "返信待ち"
+  },
+  "browserHandBack": {
+    "message": "操作を戻す"
+  },
+  "browserStopRecording": {
+    "message": "記録を停止"
+  },
+  "browserBotTeach": {
+    "message": "教えるボット"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "表示中のタブでタスクを一度実演すると、Casamaがそれをスキルにして、ボットがここで繰り返せるようにします。"
+  },
+  "browserOpenPageStartOn": {
+    "message": "先に開始するページを開いてください。"
+  },
+  "browserTeachInThisTab": {
+    "message": "このタブで教える"
+  },
+  "browserWritingSkill": {
+    "message": "スキルを作成中…"
+  },
+  "browserSavedSkill": {
+    "message": "スキル「$NAME$」を保存しました。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "スキルを保存"
+  },
+  "browserEditInCasama": {
+    "message": "Casamaで編集"
+  },
+  "browserDiscard": {
+    "message": "破棄"
+  },
+  "browserStartOver": {
+    "message": "最初からやり直す"
+  },
+  "helperSummarizeVideo": {
+    "message": "動画を要約"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "この動画を、タイムスタンプ付きの5つの箇条書きで要約して。"
+  },
+  "helperChapters": {
+    "message": "チャプター"
+  },
+  "helperListThisVideosChapters": {
+    "message": "この動画のチャプターをタイムスタンプ付きで一覧にして。"
+  },
+  "helperSummarizeThread": {
+    "message": "スレッドを要約"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "このメールのスレッドを要約して。誰が何を求めているか、まだ返答が必要なことは何か。"
+  },
+  "helperDraftReply": {
+    "message": "返信を下書き"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "このメールのスレッドへの返信を、私らしい文体で下書きして。メール本文だけを返して。"
+  },
+  "helperSummarizePullRequest": {
+    "message": "プルリクエストを要約"
+  },
+  "helperSummarizeIssue": {
+    "message": "Issueを要約"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "これを要約して。何についての内容か、現在の状況、何が求められているか。"
+  },
+  "helperReviewNotes": {
+    "message": "レビューメモ"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "このプルリクエストのレビューメモを書いて。リスク、質問、提案。"
+  },
+  "helperAnswerThis": {
+    "message": "これに答える"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "これらの検索結果から、参照したリンク付きで私の検索に答えて：$GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "このスレッドを要約して。主なポイントと、意見が一致している点・分かれている点。"
+  },
+  "helperCompare": {
+    "message": "比較"
+  },
+  "helperCompareThisProductWith": {
+    "message": "この商品を2〜3つの代替品と比較して。価格、優れている点、劣っている点。"
+  },
+  "helperWatchPrice": {
+    "message": "価格を監視"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube：要約とチャプター"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail：スレッドの要約と返信の下書き"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub：プルリクエストとIssueの要約、レビューメモ"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "検索結果：横に回答を表示"
+  },
+  "helperLongThreadsOnX": {
+    "message": "X、LinkedIn、Redditの長いスレッド"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "ショッピングページ：比較、価格の監視"
+  },
+  "pagebarAsk": {
+    "message": "質問"
+  },
+  "pagebarExplainThis": {
+    "message": "これを説明して。"
+  },
+  "pagebarSummarizeThis": {
+    "message": "これを要約して。"
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "これを日本語に翻訳してください（すでに日本語なら英語に）。"
+  },
+  "pagebarHighlight": {
+    "message": "ハイライト"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "ハイライトを保存できませんでした。"
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "ハイライトしました。ボットが見つけられます。"
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Casamaで書く"
+  },
+  "pagebarDraftIt": {
+    "message": "下書きする"
+  },
+  "pagebarDraftNewOne": {
+    "message": "新しく下書き"
+  },
+  "pagebarShorten": {
+    "message": "短くする"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "私らしく返信"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "隠す"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "これはすでに回答済みです。"
+  },
+  "askYouCanChangeSites": {
+    "message": "サイトはあとでCasamaのオプションの「ブラウザー」で変更できます。"
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "5分以内に誰も回答しない場合、ボットには拒否として伝えられます。"
+  },
+  "liveSignInCasamaWatch": {
+    "message": "見るにはCasamaにサインインしてください。"
+  },
+  "liveLiveView": {
+    "message": "$NAME$：ライブビュー",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "ライブ映像"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$・スクリーンショットを使用中",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "スクリーンショット（$NOTE$）",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "スクリーンショット"
+  },
+  "cardStale": {
+    "message": " ・古いデータ（$STALEERR$）",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "ウォッチ中"
+  },
+  "cardWatchPrice": {
+    "message": "価格を監視"
+  },
+  "cardRefresh": {
+    "message": "更新"
+  },
+  "cardStays": {
+    "message": "宿泊先"
+  },
+  "cardProducts": {
+    "message": "商品"
+  },
+  "cardOpenMap": {
+    "message": "地図を開く ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$・ズーム$ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "件名"
+  },
+  "cardDraftPost": {
+    "message": "投稿の下書き"
+  },
+  "cardMessageDraft": {
+    "message": "メッセージの下書き"
+  },
+  "cardTo": {
+    "message": "宛先：$TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "参加者：$ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "カレンダーに追加"
+  },
+  "cardSkip": {
+    "message": "スキップ"
+  },
+  "cardReply": {
+    "message": "$FROM$に返信",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "返信"
+  },
+  "cardChoose": {
+    "message": "$TITLE$を選択",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "選択"
+  },
+  "cardNoneThese": {
+    "message": "該当なし"
+  },
+  "cardNone": {
+    "message": "なし"
+  },
+  "cardCancelIt": {
+    "message": "キャンセルする"
+  },
+  "cardHL": {
+    "message": " 最高$VALUE$° 最低$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "体感$VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "湿度$VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "風速$VALUE$km/h",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$の天気予報",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "本日の値幅：$AMOUNT$〜$AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "$AMOUNT$〜",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "直行便"
+  },
+  "cardHM": {
+    "message": "$VALUE$時間$VALUE2$分",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "フライトを予約 ↗"
+  },
+  "cardPros": {
+    "message": "メリット"
+  },
+  "cardCons": {
+    "message": "デメリット"
+  },
+  "cardVerdict": {
+    "message": "結論：$VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ 正解！$EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ 正解：$CORRECT$。$EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "合計"
+  },
+  "cardConfirm": {
+    "message": "支払いを確定"
+  },
+  "cardTrackPackage": {
+    "message": "荷物を追跡"
+  },
+  "cardTrack": {
+    "message": "追跡"
+  },
+  "cardViewOrder": {
+    "message": "注文を見る ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Casamaで開く ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "サインアウトしています。設定でもう一度サインインしてください。"
+  },
+  "workspaceServerRefusedIt": {
+    "message": "サーバーに拒否されました（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "お知らせ：この通話のメモを、Casamaで字幕から取っています。控えてほしい場合はお知らせください。"
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama自身のページは、読み取ることもボットに送ることもできません。"
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "銀行・決済サイトはデフォルトでオフです。"
+  },
+  "guardHealthSitesAreOff": {
+    "message": "医療サイトはデフォルトでオフです。"
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "パスワードマネージャーはデフォルトでオフです。"
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "行政・本人確認サイトはデフォルトでオフです。"
+  },
+  "guardYouPutThisSite": {
+    "message": "このサイトは除外リストに追加されています。"
+  },
+  "recordAlreadyRecording": {
+    "message": "すでに記録中です。"
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ではタブを録画できません。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "マイクの使用が許可されませんでした。"
+  },
+  "contextPageAddressTitle": {
+    "message": "ページのアドレスとタイトル"
+  },
+  "contextSelectedText": {
+    "message": "選択したテキスト"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "送信待ちのキャプチャが多すぎます。先にインターネットに接続してください。"
+  },
+  "browserCasamaFor": {
+    "message": "Casama for $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "サーバーのアドレスを入力してください。"
+  },
+  "serversThatIsntWebAddress": {
+    "message": "Webアドレスではありません。"
+  },
+  "serversAddressMustStartWith": {
+    "message": "アドレスはhttps://で始まる必要があります。"
+  },
+  "serversUseHttpsForServer": {
+    "message": "インターネット上のサーバーにはhttps://を使ってください。"
+  },
+  "serversLeaveUserNameOut": {
+    "message": "アドレスにユーザー名を含めないでください。"
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "サインインリンク全体、またはksc_で始まるコードを貼り付けてください。"
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "そのリンクはCasamaのサインインリンクではありません。アプリで新しいリンクを表示してください。"
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "このタブを読み取るには、Casamaへの許可が必要です。"
+  },
+  "pageThisPageHasPassword": {
+    "message": "このページにはパスワードまたはカード番号の入力欄があるため、送信されません。"
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$では、拡張機能がこのページを読み取ることはできません。",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "PDFを読み込めませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "このPDFは大きすぎるため、ここでは読み取れません。"
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "ページの内容はプライベートモデルにのみ送る設定ですが（「設定」→「デバイスとしてのこのブラウザー」）、このボットはホスト型モデルを使っています。ページのチップをオフにするか、プライベートモデルのボットに質問してください。"
+  },
+  "sessionCantReach": {
+    "message": "$SERVER$に接続できません。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$はCasamaのサーバーではありません。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ではサインインコードを作成できません。代わりにメールのコードを使ってください。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "このコードのサーバーを入力してください。"
+  },
+  "sessionThisSignInIs": {
+    "message": "このサインインは$SERVER$用ですが、このサーバーではこの方法でサインインできません。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "そのコードはもう有効ではありません。アプリで新しいコードを表示してください。"
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "メールアドレスを入力してください。"
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "メールに届いたコードを入力してください。"
+  },
+  "sessionSignInDidntCome": {
+    "message": "サインインが完了しませんでした。ウィンドウが別のページで終わった場合、$SERVER$はまだこのブラウザーからのサインインに対応していません。代わりにメールのコードを使ってください。",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "サインインが完了しませんでした。もう一度お試しください。"
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "現在、画面には何も表示されていません。"
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "コンピューターから応答がありませんでした（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "再接続中…"
+  },
+  "cardCheckThisFirst": {
+    "message": "先にこれを確認してください。"
+  },
+  "cardThisCardOpensIn": {
+    "message": "このカードはCasamaアプリで開きます。"
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "招待リンクをコピーしました。"
+  },
+  "localActionsSwitchedTheme": {
+    "message": "テーマを$MODE$に切り替えました。",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Casamaで「外観」を開きました。"
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "ライブ映像を開始中…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "このコンピューターにはデスクトップがありません"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "ライブ映像を利用できません"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "ライブ映像の接続が切れました"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "ライブ映像に接続できませんでした"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "ライブ映像が終了しました"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "ライブ映像がタイムアウトしました"
+  },
+  "tabsTabGroupTabs": {
+    "message": "タブグループ（$G$個のタブ）",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "ほかのデバイスでCasamaを使う"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "チャット、ボット、承認、ライブラリは、すべてのデバイスで同期されます。"
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone・iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "外出先でもチャット、通話、承認。"
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "キーボードショートカットとウィジェットに対応したネイティブのデスクトップアプリ。"
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "音声での依頼、承認、文字盤のコンプリケーション。"
+  },
+  "otherDevicesWebApp": {
+    "message": "Webアプリ"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "app.casama.aiで、どのブラウザーからでもワークスペースを開けます。"
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "チャット、ボット、承認、ライブラリは、サインインしたすべての場所で同期されます。"
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android・Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "スマートフォン、タブレット、Wear OSウォッチ向けにGoogle Playで公開中。"
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone・iPad・Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "モバイル・ウォッチ向けアプリはcasama.ai/downloadから。"
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac・Windows・Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "ローカルコンピューターに対応したネイティブのデスクトップアプリ。"
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "app.casama.aiで、どのブラウザーからでもワークスペースのすべての機能を使えます。"
+  },
+  "otherDevicesAllDownloads": {
+    "message": "すべてのダウンロード"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "このコンピューターの内蔵モデルは利用できません。"
+  },
+  "billingPausedAtThisRuns": {
+    "message": "この実行のステップ上限で一時停止しました"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "今日の無料枠の上限に達しました"
+  },
+  "billingOutCreditsForNow": {
+    "message": "現在クレジットがありません"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "今月のコンピューター時間の上限に達しました"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "プランの上限に達しました"
+  },
+  "billingResetsAtInYour": {
+    "message": "お住まいのタイムゾーンで$LOCAL$にリセットされます。進行状況は保存されています。",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "すぐに続けるには、クレジットを追加するかプランを変更してください。"
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "UTCの午前0時にリセットされます。1日の上限を増やすにはアップグレードしてください。"
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "ワークスペースのクレジットがなくなったため、音声入力はオフになっています。「請求」でクレジットを追加するか、プランを変更してください。"
+  },
+  "authThatCodeIsWrong": {
+    "message": "コードが間違っているか、有効期限が切れています。新しいコードをリクエストしてください。"
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "このサーバーには、そのメールアドレスのCasamaアカウントがありません。先にアプリで作成してください。"
+  },
+  "authTooManyTriesWait": {
+    "message": "試行回数が多すぎます。1分ほど待ってから、もう一度お試しください。"
+  },
+  "authYouWereSignedOut": {
+    "message": "サインアウトされました。もう一度サインインしてください。"
+  },
+  "authSignInIsntAvailable": {
+    "message": "現在サインインを利用できません。しばらくしてからもう一度お試しください。"
+  },
+  "intentRewriteThisSoIts": {
+    "message": "意味はそのままで、もっと分かりやすく短く書き直して。"
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "承認に回答できませんでした"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "ボットが承認を求めています"
+  },
+  "alertsBotAsksFor": {
+    "message": "ボットが$NAME$を求めています",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "使えるのはWebページだけです。"
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "Chrome ウェブストアはボットでは使えません。"
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "Casama自身のページはボットでは使えません。"
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "このサイトはボットに対してブロックされています。"
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ ボットから利用の確認を受けるには、Casamaのオプションでオンにしてください。",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "ボットがこのサイトで作業しようとしています。"
+  },
+  "setHiddenOnceToday": {
+    "message": "サイトが変更されたため、今日は1回非表示になりました。"
+  },
+  "setHiddenTimesToday": {
+    "message": "サイトが変更されたため、今日は$COUNT$回非表示になりました。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " ・最終アクセス：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "ブックマークを1件取り込みました。"
+  },
+  "setBroughtInBookmarks": {
+    "message": "ブックマークを$COUNT$件取り込みました。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "$TITLE$の価格",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "ページ上の価格"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$：$PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "ページ"
+  },
+  "pickerHint": {
+    "message": "$HINT$（Escでキャンセル）",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "表"
+  },
+  "pickerHeading": {
+    "message": "見出し"
+  },
+  "pickerButton": {
+    "message": "ボタン"
+  },
+  "pickerPicture": {
+    "message": "画像"
+  },
+  "pickerPart": {
+    "message": "部分"
+  },
+  "pageDragOverPart": {
+    "message": "質問したい部分をドラッグして囲んでください。Escでキャンセル。"
+  },
+  "chatAskBotAboutPage": {
+    "message": "このページのことでも、それ以外のことでも、$NAME$に質問できます。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "このページのことでも、それ以外のことでも、ボットに質問できます。"
+  },
+  "chatPageTitle": {
+    "message": "ページ：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$の画面",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "次のメッセージにタブを1個追加しました。"
+  },
+  "moreTabsAdded": {
+    "message": "次のメッセージにタブを$COUNT$個追加しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "次回：$WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "オン"
+  },
+  "moreRoutinePaused": {
+    "message": "一時停止中"
+  },
+  "moreOneCaptionLine": {
+    "message": "これまでの字幕：1行"
+  },
+  "moreCaptionLines": {
+    "message": "これまでの字幕：$COUNT$行",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Meetの字幕がオフになっています。"
+  },
+  "moreTranscriptOf": {
+    "message": "文字起こし：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meetの通話"
+  },
+  "moreCreditsLeft": {
+    "message": "クレジット残り$AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "1日の上限"
+  },
+  "moreResets": {
+    "message": "リセット：$WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "残り$LEFT$時間／$LIMIT$時間",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "今月の実行：1回"
+  },
+  "moreRunsThisMonth": {
+    "message": "今月の実行：$COUNT$回",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "自分のプロバイダーキーを1件接続済み"
+  },
+  "chatCardOnPlace": {
+    "message": " （$PLACE$）",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "作業中：$TOOL$（1ステップ）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "作業中：$TOOL$（$COUNT$ステップ）",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1ステップを使用（$FAILED$件失敗）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$ステップを使用（$FAILED$件失敗）",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1ステップを使用"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$ステップを使用",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "期限：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "有効期限：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "記録中・1ステップ。タブでタスクを行ってください。パスワードは記録されません。"
+  },
+  "browserRecordingSteps": {
+    "message": "記録中・$COUNT$ステップ。タブでタスクを行ってください。パスワードは記録されません。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "終日"
+  },
+  "cardAudio": {
+    "message": "音声"
+  },
+  "domCharacters": {
+    "message": "$COUNT$文字",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$千文字",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "リアクション1件"
+  },
+  "reactionsMany": {
+    "message": "リアクション$COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": "、あなたのリアクションを含む"
+  },
+  "askWindowTitle": {
+    "message": "Casama：確認待ち"
+  },
+  "liveWindowTitle": {
+    "message": "ライブビュー"
+  }
+}

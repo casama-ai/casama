@@ -13,6 +13,7 @@ import '../../billing/out_of_credits.dart';
 import '../../billing/paywall.dart';
 import '../chat_controller.dart';
 import 'chat_look.dart';
+import '../../../core/distribution.dart' show upsellsAllowed;
 
 /// Error codes that should render as a calm, plain limit card instead of a raw failure notice
 /// (docs/CONVERSION-FUNNEL-PLAN.md §5).
@@ -62,10 +63,14 @@ class LimitCard extends ConsumerWidget {
       return 'Resets at $local in your time zone. Your progress is saved so you can pick right back up.';
     }
     if (code == 'max_steps' || code == 'max_steps_exceeded') {
-      return 'Your progress is saved. Tap Keep going to continue from where it stopped, or upgrade for longer runs.';
+      return upsellsAllowed
+          ? 'Your progress is saved. Tap Keep going to continue from where it stopped, or upgrade for longer runs.'
+          : 'Your progress is saved. Tap Keep going to continue from where it stopped.';
     }
     if (code == 'out_of_credits') {
-      return 'Add credits or switch plans to keep going right away.';
+      return upsellsAllowed
+          ? 'Add credits or switch plans to keep going right away.'
+          : 'Add a model key or use a local model to keep going right away.';
     }
     return null;
   }
@@ -219,14 +224,14 @@ class LimitCard extends ConsumerWidget {
                   key: const Key('noticeFix'),
                   onPressed: seePlans,
                   icon: const Icon(LucideIcons.sparkles, size: 16),
-                  label: Text(context.l10n.seePlans),
+                  label: Text(upsellsAllowed ? context.l10n.seePlans : context.l10n.setappAddKey),
                 )
               else
                 FilledButton.tonalIcon(
                   key: const Key('noticeFix'),
                   onPressed: seePlans,
                   icon: const Icon(LucideIcons.sparkles, size: 16),
-                  label: Text(context.l10n.seePlans),
+                  label: Text(upsellsAllowed ? context.l10n.seePlans : context.l10n.setappAddKey),
                 ),
               if (showRetry)
                 TextButton.icon(

@@ -4,7 +4,8 @@
  */
 import type { Schemas } from "@casama/client";
 import { privateHost } from "../lib/hosts.ts";
-import { insertIntoField, pickElement, translatePage } from "../lib/inject.ts";
+import { i18n } from "../lib/i18n.ts";
+import { insertIntoField, pickElement, pickerKinds, translatePage } from "../lib/inject.ts";
 import { blockedReason, readTab } from "../lib/page.ts";
 import { accessToken } from "../lib/session.ts";
 import type { Here } from "../lib/workspace.ts";
@@ -25,17 +26,23 @@ async function inTab<T, A extends unknown[]>(
 export async function watchPart(here: Here, bot: Bot, tab: chrome.tabs.Tab, hint?: "price") {
   const blocked = await blockedReason(tab.url);
   if (blocked) throw new Error(blocked);
-  if (!tab.url || !/^https?:/.test(tab.url)) throw new Error("Only web pages can be watched.");
+  if (!tab.url || !/^https?:/.test(tab.url)) throw new Error(i18n("toolsOnlyWebPagesCan"));
   await chrome.tabs.update(tab.id!, { active: true });
   const picked = await inTab(tab, pickElement, [
-    hint === "price" ? "Click the price to watch" : "Click the part of the page to watch",
+    i18n(
+      "pickerHint",
+      hint === "price" ? i18n("toolsClickPriceWatch") : i18n("toolsClickPartPageWatch"),
+    ),
+    pickerKinds(),
   ]);
   if (!picked) return null;
-  if (!picked.anchor) throw new Error("That part has no text to watch. Try a bigger part.");
+  if (!picked.anchor) throw new Error(i18n("toolsThatPartHasNo"));
   const name = (
     hint === "price"
-      ? `Price on ${tab.title ?? "a page"}`
-      : `${tab.title ?? "A page"}: ${picked.anchor}`
+      ? tab.title
+        ? i18n("toolsPriceOn", tab.title)
+        : i18n("toolsPriceOnPage")
+      : i18n("toolsWatchedPart", tab.title ?? i18n("toolsAPage"), picked.anchor)
   ).slice(0, 120);
   const w = await here.api.unwrap(
     here.api.POST("/v1/watchers", {
@@ -45,7 +52,7 @@ export async function watchPart(here: Here, bot: Bot, tab: chrome.tabs.Tab, hint
         url: tab.url,
         anchor: picked.anchor.slice(0, 200),
         chars: picked.chars,
-        condition: hint === "price" ? "the price goes down" : undefined,
+        condition: hint === "price" ? i18n("toolsPriceGoesDown") : undefined,
         check_every_minutes: 60,
       },
       signal: T(),
@@ -58,7 +65,7 @@ export async function watchPart(here: Here, bot: Bot, tab: chrome.tabs.Tab, hint
 export async function readLater(here: Here, tab: chrome.tabs.Tab) {
   const blocked = await blockedReason(tab.url);
   if (blocked) throw new Error(blocked);
-  if (!tab.url || !/^https?:/.test(tab.url)) throw new Error("Only web pages can be read later.");
+  if (!tab.url || !/^https?:/.test(tab.url)) throw new Error(i18n("toolsOnlyWebPagesCan2"));
   return here.api.unwrap(
     here.api.POST("/v1/tasks", {
       body: {
@@ -77,7 +84,7 @@ export async function sendFile(here: Here, bot: Bot, linkUrl: string, from?: chr
   const blocked = (await blockedReason(from?.url)) ?? (await blockedReason(linkUrl));
   if (blocked) throw new Error(blocked);
   if (!/^https?:/i.test(linkUrl) || privateHost(linkUrl))
-    throw new Error("Only files on the public web can be sent this way.");
+    throw new Error(i18n("toolsOnlyFilesOnPublic"));
   // The bot's own computer only; never a shared one by surprise.
   let computerId = (bot as { default_computer_id?: string | null }).default_computer_id ?? null;
   if (!computerId) {
@@ -86,18 +93,17 @@ export async function sendFile(here: Here, bot: Bot, linkUrl: string, from?: chr
     );
     computerId = list.items.find((c) => c.owner_bot_id === bot.id)?.id ?? null;
   }
-  if (!computerId) throw new Error(`${bot.name} has no computer of its own yet.`);
+  if (!computerId) throw new Error(i18n("toolsHasNoComputerIts", bot.name));
   // No cookies go with it: a file behind a sign-in comes back as a page, and is refused below.
   const res = await fetch(linkUrl, { signal: T(120_000), credentials: "omit" });
-  if (!res.ok) throw new Error(`The file couldn't be downloaded (${res.status}).`);
+  if (!res.ok) throw new Error(i18n("toolsFileCouldntBeDownloaded", res.status));
   const landed = res.url || linkUrl;
   if (privateHost(landed) || (await blockedReason(landed)))
-    throw new Error("That link leads somewhere Casama doesn't send from.");
+    throw new Error(i18n("toolsThatLinkLeadsSomewhere"));
   if (/^text\/html/i.test(res.headers.get("content-type") ?? ""))
-    throw new Error("That link opens a web page, not a file (it may need you to sign in).");
+    throw new Error(i18n("toolsThatLinkOpensWeb"));
   const blob = await res.blob();
-  if (blob.size > 100 * 1024 * 1024)
-    throw new Error("Files sent to a computer are limited to 100 MB.");
+  if (blob.size > 100 * 1024 * 1024) throw new Error(i18n("toolsFilesSentComputerAre"));
   const rawName = new URL(res.url || linkUrl).pathname.split("/").pop() || "download";
   let decodedName = rawName;
   try {
@@ -116,7 +122,7 @@ export async function sendFile(here: Here, bot: Bot, linkUrl: string, from?: chr
       signal: T(300_000),
     },
   );
-  if (!put.ok) throw new Error(`The computer didn't take the file (${put.status}).`);
+  if (!put.ok) throw new Error(i18n("toolsComputerDidntTakeFile", put.status));
   return { name, size: blob.size };
 }
 
@@ -144,7 +150,7 @@ export async function readPageAloud(tab: chrome.tabs.Tab): Promise<boolean> {
   const ctx = await readTab(tab);
   if (ctx.blocked) throw new Error(ctx.blocked);
   const text = (ctx.text ?? "").trim();
-  if (!text) throw new Error("There's no text on this page to read.");
+  if (!text) throw new Error(i18n("toolsTheresNoTextOn"));
   const gen = ++speakGen;
   speechSynthesis.cancel();
   // Chrome stops long utterances; speak it in pieces.

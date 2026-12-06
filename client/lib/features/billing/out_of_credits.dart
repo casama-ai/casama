@@ -23,6 +23,8 @@ import '../../ui/mascot.dart';
 import 'billing_screen.dart';
 import 'paywall.dart';
 import 'purchase_terms.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
+import 'setapp_membership.dart' show showSetappLimitNotice;
 
 /// When a workspace runs out of credits (D-248): a paying workspace is offered credit packs first,
 /// since its plan is fine and only this month ran dry; a free one goes to the paywall, with the
@@ -31,6 +33,11 @@ Future<void> openOutOfCredits(
   BuildContext context, {
   String source = 'credits_depleted',
 }) async {
+  // No packs or plans for a Setapp member (docs/SETAPP-PLAN.md).
+  if (!upsellsAllowed) {
+    await showSetappLimitNotice(context, source: source);
+    return;
+  }
   final container = ProviderScope.containerOf(context, listen: false);
   // The workspace first: billing is per workspace, and right after launch it may still be loading.
   // Listened to while waiting: a provider nobody listens to may be paused and never finish.

@@ -14,6 +14,8 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import 'paywall.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
+import 'setapp_membership.dart' show showSetappLimitNotice;
 
 /// Opens a calm, contextual sheet when a person taps a paid feature (4th bot, 2nd proactive bot,
 /// faster check-ins, 2nd computer, custom domain, outbound mail — docs/CONVERSION-FUNNEL-PLAN.md §6).
@@ -26,6 +28,11 @@ Future<void> showUpgradePrompt(
   required String planName,
   String? tier,
 }) async {
+  // Setapp members never see a plan sheet (docs/SETAPP-PLAN.md).
+  if (!upsellsAllowed) {
+    await showSetappLimitNotice(context, reason: description, source: 'feature_$feature');
+    return;
+  }
   Analytics.log('upgrade_prompt_shown', {'feature': feature, 'plan': planName});
   final acted = await showAdaptiveSheet<bool>(
     context: context,

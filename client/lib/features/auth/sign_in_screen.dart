@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../../core/auth_return_error.dart';
 import '../../core/backend.dart';
+import '../../core/distribution.dart' show googleServicesExpected;
 import '../../core/providers.dart';
 import '../../core/server_address.dart';
 import '../../core/widgets.dart';
@@ -708,7 +709,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
                 // With the email boxes open, the error sits by their button instead.
                 if (_error != null && !_showEmail) _errorNote(context),
                 // Apple and Google: the two ways most people come in.
-                for (final button in appleFirst ? [apple, google] : [google, apple]) ...[
+                for (final button in !googleServicesExpected() ? [apple] : appleFirst ? [apple, google] : [google, apple]) ...[
                   button,
                   const SizedBox(height: AppSpace.sm),
                 ],

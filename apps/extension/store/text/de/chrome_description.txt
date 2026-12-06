@@ -1,0 +1,34 @@
+Casama für Chrome verbindet deinen Browser mit deinen Casama-Bots.
+
+ZU JEDER SEITE FRAGEN
+Öffne die Seitenleiste und frag einen deiner Bots zum Tab, in dem du gerade bist. Die Adresse der Seite und der Text, den du markiert hast, gehen mit deiner Nachricht mit; schalte den Text der Seite, den Text eines PDFs, die Untertitel eines YouTube-Videos oder einen Screenshot dazu, wenn du sie brauchst. Jeder Chip zeigt seine Größe, und „Was gesendet wurde“ unter jeder Nachricht zeigt genau, was mitging.
+
+Antworten erscheinen live, mit den Karten und Buttons des Bots. Stoppe eine Antwort, kopiere sie oder lass sie dir vorlesen. Hänge Dateien an, füge Bilder ein, zieh einen Rahmen über einen Teil der Seite oder diktiere.
+
+SPEICHERN, WAS ZÄHLT
+Speichere eine Seite als Markdown, PDF oder Screenshot in deiner Casama-Bibliothek, auf Wunsch in einem Projekt. Speichere eine Auswahl im Gedächtnis, füge eine Seite zum Wissen eines Bots hinzu oder mach eine Aufgabe daraus. Was du offline speicherst, wird gesendet, sobald du wieder online bist.
+
+AUF JEDER SEITE, WENN DU WILLST
+Schalte eine Leiste neben markiertem Text ein, einen Schreib-Button in Textfeldern (entwerfen, umschreiben, kürzen, in deinem Stil antworten) und Helfer für YouTube, Gmail, GitHub, Suchergebnisse, lange Threads und Shopping-Seiten. Tippe / für deine gespeicherten Seitenbefehle, @ für weitere Tabs, oder zeig auf den Teil der Seite, den du meinst. Markiere Text, um ihn zu behalten: Er erscheint beim nächsten Mal wieder, und deine Bots können ihn finden. Beobachte einen Teil einer Seite, etwa einen Preis, und erfahre, wenn er sich ändert. Merk dir Seiten für dein Morgen-Briefing vor. Sprich in einem Live-Anruf mit einem Bot, während du dir die Seite ansiehst.
+
+AUF DEINEM COMPUTER
+Mit der integrierten KI von Chrome kannst du eine Auswahl zusammenfassen, erklären oder übersetzen, ohne etwas zu senden. Lange Seiten werden vor dem Senden auf das Wesentliche gekürzt, um Credits zu sparen.
+
+RECHTSKLICK, TASTENKOMBINATIONEN UND ADRESSLEISTE
+Frag über das Rechtsklick-Menü zu einer Auswahl, einem Link oder einem Bild. Mit Tastenkombinationen öffnest du das Panel, fragst zur Auswahl, machst einen Screenshot von einem Teil der Seite oder speicherst sie. Tippe „ca“ in die Adressleiste, um direkt zu fragen.
+
+IMMER AUF DEM LAUFENDEN
+Gib Schritte eines Bots frei oder lehne sie ab, beantworte seine Anfragen, nimm Vorschläge an und stoppe Durchläufe – im Panel oder direkt aus einer Chrome-Benachrichtigung. Ein Zähler am Erweiterungssymbol zeigt, was wartet.
+
+BOTS IN DEINEM EIGENEN BROWSER
+Lass die Bots, die du auswählst, in diesem Browser arbeiten, in dem du schon angemeldet bist – so brauchen sie nie deine Passwörter. Jeder arbeitet in seiner eigenen, benannten Tab-Gruppe und sieht deine anderen Tabs nie. Auf jedem Tab, den er nutzt, erscheint ein Banner mit Stopp-Button; klick in den Tab, um zu übernehmen, und gib die Steuerung zurück, wenn du fertig bist. Bevor ein Bot etwas sendet, löscht, veröffentlicht, teilt oder sich anmeldet, fragt er dich; Käufe und Passwörter bleiben immer bei dir. Bring einem Bot eine Aufgabe bei, indem du sie einmal vormachst.
+
+PRIVAT VON GRUND AUF
+Die Erweiterung liest eine Seite nur, wenn du fragst (eine Nachricht beginnst, einen Chip einschaltest, das Menü oder eine Tastenkombination nutzt oder speicherst), nie im Hintergrund. Sie liest nie die eigenen Seiten von Casama oder Seiten mit einem Passwort- oder Kartenfeld, und Websites für Banking, Gesundheit, Passwortmanager sowie Behörden und Ausweise sind standardmäßig aus. Füge eigene Websites zur Sperrliste hinzu. Deine Anmeldung bleibt in diesem Browser und wird nicht synchronisiert.
+
+CASAMA ÜBERALL NUTZEN
+Deine Chats, Bots, Freigaben und deine Bibliothek bleiben synchron: im Web (app.casama.ai), auf Android und Wear OS, Mac, Windows, Linux sowie in Chrome, Edge, Firefox, Opera und Safari. Alle Apps gibt es unter https://casama.ai/download.
+
+Funktioniert mit Casama Cloud. Du brauchst ein Casama-Konto (kostenlos starten) unter https://casama.ai.
+
+Die Casama-Desktop-Apps für Mac (von casama.ai heruntergeladen), Windows und Linux können Casama auch auf deinem eigenen Computer ausführen. Für die private Nutzung ist das kostenlos; für die geschäftliche Nutzung brauchst du eine Lizenz.

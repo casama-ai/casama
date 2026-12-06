@@ -34,6 +34,12 @@
             "value" : "Autoriser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58,10 +64,34 @@
             "value" : "허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาต"
           }
         },
         "tr" : {
@@ -123,6 +153,12 @@
             "value" : "Pour répondre, Casama envoie votre voix et vos messages via OpenRouter à OpenAI (voix en texte), DeepSeek (réponses), et TypeSafe, Perplexity et OpenAI (sécurité), avec protection équivalente, jamais pour l’entraînement IA. Gérer dans Réglages sur iPhone."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब देने के लिए, Casama आपकी आवाज़ और संदेश OpenRouter (आवाज़ से टेक्स्ट के लिए OpenAI, जवाबों के लिए DeepSeek, तथा सुरक्षा जाँच के लिए TypeSafe, Perplexity, और OpenAI) को समान डेटा सुरक्षा के तहत भेजता है, कभी भी AI प्रशिक्षण के लिए नहीं। इसे iPhone की सेटिंग्स में प्रबंधित करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,10 +183,34 @@
             "value" : "답변을 위해 Casama는 음성과 메시지를 OpenRouter(음성 변환 OpenAI, 응답 DeepSeek, 안전 확인 TypeSafe·Perplexity·OpenAI)로 전송합니다. 동등한 보호가 적용되며 AI 학습에 쓰이지 않습니다. iPhone 설정에서 관리할 수 있습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om te antwoorden stuurt Casama je spraak en berichten naar OpenRouter (OpenAI voor spraak-naar-tekst, DeepSeek voor antwoorden en TypeSafe, Perplexity en OpenAI voor veiligheidscontroles) onder gelijkwaardige gegevensbescherming, nooit voor AI-training. Beheer dit in Instellingen op iPhone."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby odpowiadać, Casama wysyła twój głos i wiadomości do OpenRouter (OpenAI do zamiany mowy na tekst, DeepSeek do odpowiedzi oraz TypeSafe, Perplexity i OpenAI do kontroli bezpieczeństwa) z zachowaniem równej ochrony danych i nigdy do trenowania AI. Zarządzaj tym w Ustawieniach na urządzeniu iPhone."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para responder, o Casama envia sua voz e mensagens ao OpenRouter (OpenAI para voz em texto, DeepSeek para respostas e TypeSafe, Perplexity e OpenAI para segurança), sob proteção equivalente e nunca para treinamento de IA. Gerencie em Configurações no iPhone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы отвечать, Casama отправляет ваш голос и сообщения в OpenRouter (OpenAI для распознавания речи, DeepSeek для ответов, а также TypeSafe, Perplexity и OpenAI для проверки безопасности) с равной защитой данных и никогда для обучения ИИ. Управляйте в настройках на iPhone."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ในการตอบกลับ Casama จะส่งเสียงและข้อความของคุณไปยัง OpenRouter (OpenAI สำหรับแปลงเสียงเป็นข้อความ, DeepSeek สำหรับคำตอบ และ TypeSafe, Perplexity และ OpenAI สำหรับตรวจสอบความปลอดภัย) ภายใต้การคุ้มครองข้อมูลระดับเดียวกัน และจะไม่นำไปใช้ฝึก AI จัดการได้ในการตั้งค่าบน iPhone"
           }
         },
         "tr" : {
@@ -212,6 +272,12 @@
             "value" : "Refuser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अस्वीकार करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -236,10 +302,34 @@
             "value" : "거부"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weigeren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odrzuć"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recusar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отклонить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปฏิเสธ"
           }
         },
         "tr" : {
@@ -301,6 +391,12 @@
             "value" : "Autoriser les fournisseurs d’IA ?"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या AI प्रदाताओं को अनुमति दें?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -325,10 +421,34 @@
             "value" : "AI 제공업체를 허용할까요?"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI-providers toestaan?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwolić dostawcom AI?"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir provedores de IA?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить ИИ-провайдеров?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาตผู้ให้บริการ AI ไหม"
           }
         },
         "tr" : {
@@ -391,6 +511,12 @@
             "value" : "Tout est bon"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सब ठीक है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -415,10 +541,34 @@
             "value" : "모두 완료"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles klaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystko załatwione"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tudo em ordem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё чисто"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เรียบร้อยดี"
           }
         },
         "tr" : {
@@ -481,6 +631,12 @@
             "value" : "Autoriser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -505,10 +661,34 @@
             "value" : "허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาต"
           }
         },
         "tr" : {
@@ -571,6 +751,12 @@
             "value" : "Autorisé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमत"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -595,10 +781,34 @@
             "value" : "허용됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegestaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwolono"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาตแล้ว"
           }
         },
         "tr" : {
@@ -661,6 +871,12 @@
             "value" : "Déjà répondu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले ही जवाब दिया गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -685,10 +901,34 @@
             "value" : "이미 응답함"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al beantwoord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Już odpowiedziano"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Já respondido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ уже дан"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตอบไปแล้ว"
           }
         },
         "tr" : {
@@ -751,6 +991,12 @@
             "value" : "à {time}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{time} तक"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -775,10 +1021,34 @@
             "value" : "{time} 기준"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vanaf {time}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stan na {time}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "às {time}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "на {time}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อ {time}"
           }
         },
         "tr" : {
@@ -841,6 +1111,12 @@
             "value" : "Demander"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूछें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -865,10 +1141,34 @@
             "value" : "질문"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapytaj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perguntar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спросить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถาม"
           }
         },
         "tr" : {
@@ -931,6 +1231,12 @@
             "value" : "Demander à {bot}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} से पूछें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -955,10 +1261,34 @@
             "value" : "{bot}에게 질문"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag {bot}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapytaj: {bot}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perguntar a {bot}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спросить {bot}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถาม {bot}"
           }
         },
         "tr" : {
@@ -1021,6 +1351,12 @@
             "value" : "Impossible d'envoyer votre demande de {time}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{time} पर आपने जो पूछा वह नहीं भेजा जा सका"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1045,10 +1381,34 @@
             "value" : "{time}에 질문한 내용을 보내지 못했어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon niet versturen wat je om {time} vroeg"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wysłać pytania z {time}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível enviar o que você pediu às {time}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось отправить запрос от {time}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งสิ่งที่ถามไว้ตอน {time} ไม่ได้"
           }
         },
         "tr" : {
@@ -1111,6 +1471,12 @@
             "value" : "Bot pour Demander"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूछने का बॉट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1135,10 +1501,34 @@
             "value" : "‘질문’ 담당 봇"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bot voor Vraag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bot dla Zapytaj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bot para Perguntar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бот для «Спросить»"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตสำหรับถาม"
           }
         },
         "tr" : {
@@ -1201,6 +1591,12 @@
             "value" : "Bots"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1225,10 +1621,34 @@
             "value" : "봇"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bots"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bots"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Боты"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอต"
           }
         },
         "tr" : {
@@ -1291,6 +1711,12 @@
             "value" : "Résumé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सारांश"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1315,10 +1741,34 @@
             "value" : "브리핑"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briefing"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podsumowanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сводка"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลสรุป"
           }
         },
         "tr" : {
@@ -1381,6 +1831,12 @@
             "value" : "Résumé à {time}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{time} पर सारांश"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1405,10 +1861,34 @@
             "value" : "{time} 브리핑"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briefing om {time}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podsumowanie o {time}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumo às {time}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сводка в {time}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลสรุป {time}"
           }
         },
         "tr" : {
@@ -1471,6 +1951,12 @@
             "value" : "Résumé demain à {time}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कल {time} पर सारांश"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1495,10 +1981,34 @@
             "value" : "내일 {time} 브리핑"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briefing morgen om {time}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podsumowanie jutro o {time}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumo às {time} amanhã"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сводка завтра в {time}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลสรุปพรุ่งนี้ {time}"
           }
         },
         "tr" : {
@@ -1561,6 +2071,12 @@
             "value" : "Autre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1585,10 +2101,34 @@
             "value" : "기타"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inne"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другое"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อื่น ๆ"
           }
         },
         "tr" : {
@@ -1651,6 +2191,12 @@
             "value" : "Réponses"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1675,10 +2221,34 @@
             "value" : "답변"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwoorden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedzi"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respostas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คำตอบ"
           }
         },
         "tr" : {
@@ -1741,6 +2311,12 @@
             "value" : "Demandes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुरोध"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1765,10 +2341,34 @@
             "value" : "요청"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzoeken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prośby"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คำขอ"
           }
         },
         "tr" : {
@@ -1831,6 +2431,12 @@
             "value" : "Bots au travail"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "काम कर रहे बॉट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1855,10 +2461,34 @@
             "value" : "작업 중인 봇"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werkende bots"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracujące boty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bots trabalhando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работающие боты"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตที่กำลังทำงาน"
           }
         },
         "tr" : {
@@ -1921,6 +2551,12 @@
             "value" : "Discussion"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चैट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1945,10 +2581,34 @@
             "value" : "채팅"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чат"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แชต"
           }
         },
         "tr" : {
@@ -2011,6 +2671,12 @@
             "value" : "Choisir un bot"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक बॉट चुनें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2035,10 +2701,34 @@
             "value" : "봇 선택"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een bot"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz bota"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um bot"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите бота"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกบอต"
           }
         },
         "tr" : {
@@ -2101,6 +2791,12 @@
             "value" : "Code de connexion {code}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन-इन कोड {code}"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2125,10 +2821,34 @@
             "value" : "로그인 코드 {code}"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inlogcode {code}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod logowania {code}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Código de login {code}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код входа {code}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสเข้าสู่ระบบ {code}"
           }
         },
         "tr" : {
@@ -2191,6 +2911,12 @@
             "value" : "Saisissez-le dans Casama sur votre téléphone ou ordinateur : Réglages → Montre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसे अपने फ़ोन या कंप्यूटर पर Casama में टाइप करें: सेटिंग्स → वॉच"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2215,10 +2941,34 @@
             "value" : "휴대폰이나 컴퓨터의 Casama에서 입력하세요: 설정 → 워치"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ de code in Casama op je telefoon of computer: Instellingen → Watch"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz go w Casama na telefonie lub komputerze: Ustawienia → Zegarek"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digite no Casama no celular ou computador: Configurações → Relógio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите код в Casama на телефоне или компьютере: Настройки → Часы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พิมพ์รหัสนี้ใน Casama บนโทรศัพท์หรือคอมพิวเตอร์: การตั้งค่า → นาฬิกา"
           }
         },
         "tr" : {
@@ -2281,6 +3031,12 @@
             "value" : "En attente du code…"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड की प्रतीक्षा में…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2305,10 +3061,34 @@
             "value" : "코드 입력을 기다리는 중…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachten op de code…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekiwanie na kod…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aguardando o código…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидаем ввод кода…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังรอรับรหัส…"
           }
         },
         "tr" : {
@@ -2371,6 +3151,12 @@
             "value" : "Demander à un bot"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉट से पूछें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2395,10 +3181,34 @@
             "value" : "봇에게 질문"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag een bot"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapytaj bota"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perguntar a um bot"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спросить бота"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถามบอต"
           }
         },
         "tr" : {
@@ -2461,6 +3271,12 @@
             "value" : "Bot"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2485,10 +3301,34 @@
             "value" : "봇"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bot"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bot"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bot"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бот"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอต"
           }
         },
         "tr" : {
@@ -2551,6 +3391,12 @@
             "value" : "Casama"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2575,7 +3421,31 @@
             "value" : "Casama"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama"
+          }
+        },
+        "th" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Casama"
@@ -2641,6 +3511,12 @@
             "value" : "Demander à un bot à la voix en un geste"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक टैप में आवाज़ से बॉट से पूछें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2665,10 +3541,34 @@
             "value" : "한 번의 탭으로 봇에게 음성으로 질문해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag een bot met je stem in één tik"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapytaj bota głosem jednym naciśnięciem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pergunte a um bot por voz com um toque"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задайте вопрос боту голосом в одно касание"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถามบอตด้วยเสียงในแตะเดียว"
           }
         },
         "tr" : {
@@ -2731,6 +3631,12 @@
             "value" : "État d'un bot et ce qu'il fait"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉट की स्थिति और वह क्या कर रहा है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2755,10 +3661,34 @@
             "value" : "봇의 현재 상태와 작업 내용을 표시해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoe een bot ervoor staat en wat hij doet"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status bota i nad czym teraz pracuje"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onde um bot está e o que está fazendo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние бота и чем он сейчас занят"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สถานะของบอตและสิ่งที่กำลังทำอยู่"
           }
         },
         "tr" : {
@@ -2821,6 +3751,12 @@
             "value" : "Le résumé de ce matin"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज सुबह का सारांश"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2845,10 +3781,34 @@
             "value" : "오늘 아침 브리핑"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De briefing van vanochtend"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejsze poranne podsumowanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O resumo desta manhã"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Утренняя сводка"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลสรุปตอนเช้าวันนี้"
           }
         },
         "tr" : {
@@ -2911,6 +3871,12 @@
             "value" : "Crédits utilisés sur cette période"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस अवधि में उपयोग हुए क्रेडिट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2935,10 +3901,34 @@
             "value" : "이번 기간에 사용한 크레딧이에요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits gebruikt in deze periode"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kredyty zużyte w tym okresie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créditos usados neste período"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кредиты, потраченные за этот период"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เครดิตที่ใช้ไปในรอบนี้"
           }
         },
         "tr" : {
@@ -3001,6 +3991,12 @@
             "value" : "Nombre de demandes en attente et la première d'entre elles"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कितने अनुरोध प्रतीक्षा में हैं, और पहला अनुरोध"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3025,10 +4021,34 @@
             "value" : "대기 중인 요청 수와 첫 번째 요청을 표시해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoeveel verzoeken er wachten, en het eerste"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ile próśb czeka oraz pierwsza z nich"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quantas solicitações aguardam e a primeira delas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько запросов ждёт ответа и какой первый"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำนวนคำขอที่รออยู่ และรายการแรก"
           }
         },
         "tr" : {
@@ -3091,6 +4111,12 @@
             "value" : "La prochaine routine et son heure d'exécution"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगला रूटीन और उसके चलने का समय"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3115,10 +4141,34 @@
             "value" : "다음 루틴과 실행 시간을 표시해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De volgende routine en wanneer die draait"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Następna rutyna i kiedy ruszy"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A próxima rotina e quando ela roda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ближайший сценарий и время его запуска"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กิจวัตรถัดไปและเวลาที่จะรัน"
           }
         },
         "tr" : {
@@ -3181,6 +4231,12 @@
             "value" : "Qui travaille et ce qu'il fait"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कौन काम कर रहा है और क्या कर रहा है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3205,10 +4261,34 @@
             "value" : "작업 중인 봇과 진행 내용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie er aan het werk is en wat diegene doet"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kto pracuje i nad czym"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quem está trabalhando e o que está fazendo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кто работает и что именно делает"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บอตตัวไหนทำงานอยู่และกำลังทำอะไร"
           }
         },
         "tr" : {
@@ -3271,6 +4351,12 @@
             "value" : "Vous attend"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी ज़रूरत है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3295,10 +4381,34 @@
             "value" : "확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymaga uwagi"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Precisa de você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждёт вас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอคุณ"
           }
         },
         "tr" : {
@@ -3361,6 +4471,12 @@
             "value" : "À venir"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आगे"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3385,10 +4501,34 @@
             "value" : "다음 일정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hierna"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wkrótce"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A seguir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถัดไป"
           }
         },
         "tr" : {
@@ -3451,6 +4591,12 @@
             "value" : "Suite sur iPhone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone पर जारी है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3475,10 +4621,34 @@
             "value" : "iPhone에서 계속"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaat verder op iPhone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciąg dalszy na telefonie iPhone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continua no iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжение на iPhone"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านต่อบน iPhone"
           }
         },
         "tr" : {
@@ -3541,6 +4711,12 @@
             "value" : "Suite sur téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोन पर जारी है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3565,10 +4741,34 @@
             "value" : "휴대폰에서 계속"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaat verder op telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciąg dalszy na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continua no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжение на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านต่อบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -3631,6 +4831,12 @@
             "value" : "Demander à Casama"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama से पूछें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3655,10 +4861,34 @@
             "value" : "Casama에 질문"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag het Casama"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapytaj Casama"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perguntar ao Casama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спросить Casama"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถาม Casama"
           }
         },
         "tr" : {
@@ -3721,6 +4951,12 @@
             "value" : "Exécuter une routine"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रूटीन चलाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3745,10 +4981,34 @@
             "value" : "루틴 실행"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer een routine uit"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchom rutynę"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Executar uma rotina"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить сценарий"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รันกิจวัตร"
           }
         },
         "tr" : {
@@ -3811,6 +5071,12 @@
             "value" : "Parler à un bot"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बॉट से बात करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3835,10 +5101,34 @@
             "value" : "봇과 대화"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Praat met een bot"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porozmawiaj z botem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falar com um bot"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позвонить боту"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุยกับบอต"
           }
         },
         "tr" : {
@@ -3901,6 +5191,12 @@
             "value" : "Impossible de terminer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा नहीं हो सका"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3925,10 +5221,34 @@
             "value" : "완료하지 못함"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon niet voltooien"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się dokończyć"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não concluído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось завершить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทำไม่สำเร็จ"
           }
         },
         "tr" : {
@@ -3991,6 +5311,12 @@
             "value" : "Casama inaccessible"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casama तक नहीं पहुँच सका"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4015,10 +5341,34 @@
             "value" : "Casama에 연결할 수 없어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Casama niet bereiken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak połączenia z Casama"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem conexão com o Casama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось связаться с Casama"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมต่อ Casama ไม่ได้"
           }
         },
         "tr" : {
@@ -4081,6 +5431,12 @@
             "value" : "Crédits"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रेडिट"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4105,10 +5461,34 @@
             "value" : "크레딧"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kredyty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créditos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кредиты"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เครดิต"
           }
         },
         "tr" : {
@@ -4171,6 +5551,12 @@
             "value" : "Limite quotidienne atteinte"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दैनिक सीमा पूरी हुई"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4195,10 +5581,34 @@
             "value" : "일일 한도 도달"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daglimiet bereikt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnięto limit dzienny"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite diário atingido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достигнут дневной лимит"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้งานถึงขีดจำกัดวันนี้แล้ว"
           }
         },
         "tr" : {
@@ -4261,6 +5671,12 @@
             "value" : "Refusé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अस्वीकृत"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4285,10 +5701,34 @@
             "value" : "거부됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geweigerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odmówiono"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recusado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрещено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปฏิเสธแล้ว"
           }
         },
         "tr" : {
@@ -4351,6 +5791,12 @@
             "value" : "Refuser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मना करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4375,10 +5821,34 @@
             "value" : "거부"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weigeren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odmów"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recusar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отклонить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปฏิเสธ"
           }
         },
         "tr" : {
@@ -4441,6 +5911,12 @@
             "value" : "Pas compris. Réessayez"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समझ नहीं आया। फिर से कोशिश करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4465,10 +5941,34 @@
             "value" : "잘 듣지 못했어요. 다시 시도해 주세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet verstaan. Probeer het opnieuw"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się zrozumieć. Spróbuj ponownie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não entendi. Tente novamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не расслышал. Попробуйте ещё раз"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฟังไม่ถนัด ลองอีกครั้ง"
           }
         },
         "tr" : {
@@ -4531,6 +6031,12 @@
             "value" : "Ignorer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हटाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4555,10 +6061,34 @@
             "value" : "삭제"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weggooien"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odrzuć"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descartar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทิ้ง"
           }
         },
         "tr" : {
@@ -4621,6 +6151,12 @@
             "value" : "Faire"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कर दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4645,10 +6181,34 @@
             "value" : "실행"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób to"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fazer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделать"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทำเลย"
           }
         },
         "tr" : {
@@ -4711,6 +6271,12 @@
             "value" : "Fait"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हो गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4735,10 +6301,34 @@
             "value" : "완료됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowe"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feito"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสร็จแล้ว"
           }
         },
         "tr" : {
@@ -4801,6 +6391,12 @@
             "value" : "Terminé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा हुआ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4825,10 +6421,34 @@
             "value" : "완료됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakończono"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสร็จแล้ว"
           }
         },
         "tr" : {
@@ -4891,6 +6511,12 @@
             "value" : "Compris"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठीक है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4915,10 +6541,34 @@
             "value" : "확인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begrepen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozumiem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entendi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Понятно"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รับทราบ"
           }
         },
         "tr" : {
@@ -4980,6 +6630,12 @@
             "value" : "Vibrations"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हैप्टिक्स"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5004,10 +6660,34 @@
             "value" : "햅틱"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptiek"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptyka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tátil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тактильный отклик"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การสั่น"
           }
         },
         "tr" : {
@@ -5070,6 +6750,12 @@
             "value" : "Entendu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुना गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5094,10 +6780,34 @@
             "value" : "인식됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehoord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usłyszano"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entendido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Услышано"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ได้ยินแล้ว"
           }
         },
         "tr" : {
@@ -5160,6 +6870,12 @@
             "value" : "Masquer les détails poignet baissé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कलाई नीचे होने पर विवरण छिपाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5184,10 +6900,34 @@
             "value" : "손목을 내리면 세부 정보 숨기기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details verbergen als mijn pols omlaag is"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukryj szczegóły przy opuszczonym nadgarstku"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar detalhes ao abaixar o pulso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывать детали, когда рука опущена"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ซ่อนรายละเอียดเมื่อลดข้อมือลง"
           }
         },
         "tr" : {
@@ -5250,6 +6990,12 @@
             "value" : "Risque élevé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उच्च जोखिम"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5274,10 +7020,34 @@
             "value" : "높은 위험"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoog risico"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysokie ryzyko"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alto risco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Высокий риск"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ความเสี่ยงสูง"
           }
         },
         "tr" : {
@@ -5340,6 +7110,12 @@
             "value" : "Autoriser ? Touchez deux fois pour autoriser."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति दें? अनुमति देने के लिए डबल टैप करें।"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5364,10 +7140,34 @@
             "value" : "허용할까요? 허용하려면 두 번 탭하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit toestaan? Tik dubbel om toe te staan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwolić? Naciśnij dwukrotnie, żeby zezwolić."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir isto? Toque duas vezes para permitir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить? Нажмите дважды, чтобы разрешить."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาตไหม แตะสองครั้งเพื่ออนุญาต"
           }
         },
         "tr" : {
@@ -5430,6 +7230,12 @@
             "value" : "Maintenir pour autoriser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुमति के लिए दबाकर रखें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5454,10 +7260,34 @@
             "value" : "길게 눌러 허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd vast om toe te staan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przytrzymaj, żeby zezwolić"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segure para permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удерживайте"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กดค้างเพื่ออนุญาต"
           }
         },
         "tr" : {
@@ -5520,6 +7350,12 @@
             "value" : "Inactif"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाली"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5544,10 +7380,34 @@
             "value" : "대기 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inactief"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezczynny"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inativo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свободен"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ว่างอยู่"
           }
         },
         "tr" : {
@@ -5610,6 +7470,12 @@
             "value" : "dans {minutes} min"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{minutes} मिनट में"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5634,10 +7500,34 @@
             "value" : "{minutes}분 후"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "over {minutes} min."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "za {minutes} min"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "em {minutes} min"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "через {minutes} мин"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ในอีก {minutes} นาที"
           }
         },
         "tr" : {
@@ -5700,6 +7590,12 @@
             "value" : "{bot} travaille"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} काम कर रहा है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5724,10 +7620,34 @@
             "value" : "{bot} 봇 작업 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} is bezig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} pracuje"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "{bot} está trabalhando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} работает"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} กำลังทำงาน"
           }
         },
         "tr" : {
@@ -5790,6 +7710,12 @@
             "value" : "Enregistré. Envoi dès le retour en ligne"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहेजा गया। ऑनलाइन आने पर भेज दिया जाएगा"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5814,10 +7740,34 @@
             "value" : "저장됨. 온라인으로 돌아오면 전송돼요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgeslagen. Wordt verstuurd zodra je weer online bent"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisano. Wyśle się po powrocie online"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvo. Será enviado quando você ficar online de novo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранено. Отправится, когда появится сеть"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกไว้แล้ว จะส่งเมื่อกลับมาออนไลน์"
           }
         },
         "tr" : {
@@ -5880,6 +7830,12 @@
             "value" : "Envoyer votre demande de {time} ?"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{time} पर पूछा गया संदेश भेजें?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5904,10 +7860,34 @@
             "value" : "{time}에 물었던 내용을 보낼까요?"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versturen wat je om {time} vroeg?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłać pytanie z {time}?"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar o que você pediu às {time}?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить то, что вы спросили в {time}?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งสิ่งที่ถามไว้ตอน {time} ไหม"
           }
         },
         "tr" : {
@@ -5970,6 +7950,12 @@
             "value" : "Plus tard"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाद में"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5994,10 +7980,34 @@
             "value" : "나중에"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Później"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Depois"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позже"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไว้ทีหลัง"
           }
         },
         "tr" : {
@@ -6060,6 +8070,12 @@
             "value" : "Écoute…"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुन रहा है…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6084,10 +8100,34 @@
             "value" : "듣는 중…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luisteren…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Słucham…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvindo…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушаю…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังฟัง…"
           }
         },
         "tr" : {
@@ -6150,6 +8190,12 @@
             "value" : "Définissez un code sur cette montre pour autoriser depuis celle-ci"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे अनुमति देने के लिए इस वॉच पर पासकोड सेट करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6174,10 +8220,34 @@
             "value" : "워치에서 허용하려면 워치 암호를 설정하세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel een toegangscode in op dit horloge om vanaf hier toe te staan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustaw kod na zegarku, żeby z niego zezwalać"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Defina um código neste relógio para permitir por ele"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установите код-пароль на часы, чтобы разрешать с них"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตั้งรหัสผ่านบนนาฬิกาเพื่ออนุญาตจากตรงนี้"
           }
         },
         "tr" : {
@@ -6240,6 +8310,12 @@
             "value" : "Risque faible"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कम जोखिम"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6264,10 +8340,34 @@
             "value" : "낮은 위험"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laag risico"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niskie ryzyko"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Baixo risco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Низкий риск"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ความเสี่ยงต่ำ"
           }
         },
         "tr" : {
@@ -6330,6 +8430,12 @@
             "value" : "Risque moyen"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मध्यम जोखिम"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6354,10 +8460,34 @@
             "value" : "보통 위험"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemiddeld risico"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Średnie ryzyko"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Médio risco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средний риск"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ความเสี่ยงปานกลาง"
           }
         },
         "tr" : {
@@ -6420,6 +8550,12 @@
             "value" : "Autorisez le micro dans Réglages pour parler"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आवाज़ से पूछने के लिए सेटिंग्स में माइक्रोफ़ोन की अनुमति दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6444,10 +8580,34 @@
             "value" : "음성으로 질문하려면 설정에서 마이크를 허용하세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geef toegang tot de microfoon bij Instellingen om met je stem te vragen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz mikrofon w Ustawieniach, żeby pytać głosem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permita o microfone em Ajustes para perguntar por voz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите микрофон в настройках, чтобы спрашивать голосом"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อนุญาตไมโครโฟนในการตั้งค่าเพื่อถามด้วยเสียง"
           }
         },
         "tr" : {
@@ -6510,6 +8670,12 @@
             "value" : "{count} de plus sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके फ़ोन पर {count} और"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6534,10 +8700,34 @@
             "value" : "휴대폰에 {count}건 더 있음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog {count} op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Więcej na telefonie: {count}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "mais {count} no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё {count} на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อีก {count} รายการบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -6600,6 +8790,12 @@
             "value" : "en attente"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंतज़ार में"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6624,10 +8820,34 @@
             "value" : "확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wachtend"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "czeka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "aguardam"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ждут вас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอคุณ"
           }
         },
         "tr" : {
@@ -6690,6 +8910,12 @@
             "value" : "Cette montre ne peut joindre votre serveur qu'en https ou sur votre réseau local"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह वॉच आपके सर्वर से केवल https पर या आपके होम नेटवर्क पर ही जुड़ सकती है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6714,10 +8940,34 @@
             "value" : "이 워치는 https 또는 홈 네트워크를 통해서만 서버에 연결할 수 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit horloge kan je server alleen via https of op je thuisnetwerk bereiken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek może łączyć się z serwerem tylko przez https albo w sieci domowej"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este relógio só alcança seu servidor por https ou na rede local"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часы могут связываться с вашим сервером только по HTTPS или в домашней сети"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นาฬิกานี้เชื่อมต่อเซิร์ฟเวอร์ของคุณได้เฉพาะผ่าน https หรือในเครือข่ายบ้านเท่านั้น"
           }
         },
         "tr" : {
@@ -6780,6 +9030,12 @@
             "value" : "Accord requis"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी मंज़ूरी चाहिए"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6804,10 +9060,34 @@
             "value" : "승인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht op je akkoord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymaga zgody"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Precisa do seu OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждёт одобрения"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอคุณยืนยัน"
           }
         },
         "tr" : {
@@ -6870,6 +9150,12 @@
             "value" : "{bot} attend votre accord"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} को मंज़ूरी चाहिए"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6894,10 +9180,34 @@
             "value" : "{bot} 봇 확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} heeft je akkoord nodig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} wymaga zgody"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "{bot} precisa do seu OK"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} ждёт одобрения"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} รอคุณยืนยัน"
           }
         },
         "tr" : {
@@ -6960,6 +9270,12 @@
             "value" : "Vous attend"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी ज़रूरत है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6984,10 +9300,34 @@
             "value" : "확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymaga uwagi"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Precisa de você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждёт вас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอคุณ"
           }
         },
         "tr" : {
@@ -7050,6 +9390,12 @@
             "value" : "{count} vous attendent"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} इंतज़ार में"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7074,10 +9420,34 @@
             "value" : "{count}건 확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} wachten op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czeka na ciebie: {count}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "{count} precisam de você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждут вас: {count}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} รายการรอคุณ"
           }
         },
         "tr" : {
@@ -7140,6 +9510,12 @@
             "value" : "1 vous attend"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 इंतज़ार में"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7164,10 +9540,34 @@
             "value" : "1건 확인 필요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 wacht op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 czeka na ciebie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 precisa de você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ждёт вас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 รายการรอคุณ"
           }
         },
         "tr" : {
@@ -7230,6 +9630,12 @@
             "value" : "Nouveau code"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नया कोड"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7254,10 +9660,34 @@
             "value" : "새 코드"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe code"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowy kod"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novo código"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый код"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสใหม่"
           }
         },
         "tr" : {
@@ -7320,6 +9750,12 @@
             "value" : "Aucun bot. Créez-en un sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई बॉट नहीं। अपने फ़ोन पर बनाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7344,10 +9780,34 @@
             "value" : "아직 봇이 없어요. 휴대폰에서 만들어 보세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen bots. Maak er een op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak botów. Utwórz pierwszego na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum bot ainda. Crie um no seu celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ботов пока нет. Создайте бота на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่มีบอต สร้างได้บนโทรศัพท์"
           }
         },
         "tr" : {
@@ -7410,6 +9870,12 @@
             "value" : "Aucun résumé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई सारांश सेट नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7434,10 +9900,34 @@
             "value" : "설정된 브리핑 없음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen briefing ingesteld"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie ustawiono podsumowania"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum resumo configurado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сводка не настроена"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่ได้ตั้งค่าข้อมูลสรุป"
           }
         },
         "tr" : {
@@ -7500,6 +9990,12 @@
             "value" : "Ce serveur n'a pas de service vocal. Utilisez « Écrire plutôt »"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस सर्वर में वॉइस सेवा नहीं है। इसके बजाय टाइप करें उपयोग करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7524,10 +10020,34 @@
             "value" : "이 서버는 음성 서비스를 지원하지 않아요. ‘직접 입력’을 사용해 주세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze server heeft geen spraakservice. Gebruik Typen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten serwer nie ma usługi głosowej. Użyj Wpisz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este servidor não tem serviço de voz. Use “Digitar”"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом сервере нет голосового ввода. Используйте ввод текста"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เซิร์ฟเวอร์นี้ไม่มีบริการเสียง ใช้ พิมพ์แทน"
           }
         },
         "tr" : {
@@ -7590,6 +10110,12 @@
             "value" : "Aucune routine"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई रूटीन नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7614,10 +10140,34 @@
             "value" : "아직 루틴 없음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen routines"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak rutyn"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma rotina ainda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сценариев пока нет"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยังไม่มีกิจวัตร"
           }
         },
         "tr" : {
@@ -7680,6 +10230,12 @@
             "value" : "Pas maintenant"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7704,10 +10260,34 @@
             "value" : "나중에"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet nu"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie teraz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora não"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ใช่ตอนนี้"
           }
         },
         "tr" : {
@@ -7770,6 +10350,12 @@
             "value" : "Cette montre ne peut pas répondre à celle-ci. Ouvrez-la sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह वॉच इसका जवाब नहीं दे सकती। इसे अपने फ़ोन पर खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7794,10 +10380,34 @@
             "value" : "이 워치에서는 응답할 수 없어요. 휴대폰에서 열어 주세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit horloge kan dit niet beantwoorden. Open het op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten zegarek nie może na to odpowiedzieć. Otwórz to na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este relógio não pode responder a esta solicitação. Abra no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этих часах нельзя ответить на этот запрос. Откройте его на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นาฬิกานี้ตอบรายการนี้ไม่ได้ เปิดดูบนโทรศัพท์ของคุณ"
           }
         },
         "tr" : {
@@ -7860,6 +10470,12 @@
             "value" : "Rien ne vous attend"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंतज़ार में कुछ नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7884,10 +10500,34 @@
             "value" : "확인 필요한 항목 없음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets wacht op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nic nie czeka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada precisa de você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не ждёт"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีอะไรรอคุณ"
           }
         },
         "tr" : {
@@ -7950,6 +10590,12 @@
             "value" : "Maintenant"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7974,10 +10620,34 @@
             "value" : "지금"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teraz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตอนนี้"
           }
         },
         "tr" : {
@@ -8040,6 +10710,12 @@
             "value" : "Désactivé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8064,10 +10740,34 @@
             "value" : "꺼짐"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wył."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выкл."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปิด"
           }
         },
         "tr" : {
@@ -8130,6 +10830,12 @@
             "value" : "Hors ligne"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑफ़लाइन"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8154,10 +10860,34 @@
             "value" : "오프라인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Offline"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сети"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ออฟไลน์"
           }
         },
         "tr" : {
@@ -8220,6 +10950,12 @@
             "value" : "Ouvrir"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8244,10 +10980,34 @@
             "value" : "열기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Openen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด"
           }
         },
         "tr" : {
@@ -8310,6 +11070,12 @@
             "value" : "Ouvrir sur iPhone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone पर खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8334,10 +11100,34 @@
             "value" : "iPhone에서 열기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open op iPhone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz na telefonie iPhone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir no iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть на iPhone"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดบน iPhone"
           }
         },
         "tr" : {
@@ -8400,6 +11190,12 @@
             "value" : "Ouvrir sur téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोन पर खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8424,10 +11220,34 @@
             "value" : "휴대폰에서 열기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open op telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -8490,6 +11310,12 @@
             "value" : "Ouvrez Casama sur votre téléphone pour terminer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा करने के लिए फ़ोन पर Casama खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8514,10 +11340,34 @@
             "value" : "완료하려면 휴대폰에서 Casama를 여세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Casama op je telefoon om af te ronden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz Casama na telefonie, żeby dokończyć"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abra o Casama no celular para concluir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Casama на телефоне, чтобы завершить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด Casama บนโทรศัพท์เพื่อทำต่อให้เสร็จ"
           }
         },
         "tr" : {
@@ -8580,6 +11430,12 @@
             "value" : "Ouvrez Casama sur votre iPhone pour terminer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा करने के लिए iPhone पर Casama खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8604,10 +11460,34 @@
             "value" : "완료하려면 iPhone에서 Casama를 여세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Casama op je iPhone om af te ronden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz Casama na telefonie iPhone, żeby dokończyć"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abra o Casama no iPhone para concluir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Casama на iPhone, чтобы завершить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด Casama บน iPhone เพื่อทำต่อให้เสร็จ"
           }
         },
         "tr" : {
@@ -8670,6 +11550,12 @@
             "value" : "Ouvrez Casama pour vous connecter"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन इन के लिए Casama खोलें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8694,10 +11580,34 @@
             "value" : "Casama를 열어 로그인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Casama om in te loggen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz Casama, żeby się zalogować"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abra o Casama para entrar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Casama для входа"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด Casama เพื่อเข้าสู่ระบบ"
           }
         },
         "tr" : {
@@ -8760,6 +11670,12 @@
             "value" : "Ceci est dans un autre espace de travail. Répondez sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह किसी दूसरे वर्कस्पेस में है। इसका जवाब अपने फ़ोन पर दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8784,10 +11700,34 @@
             "value" : "다른 워크스페이스의 알림이에요. 휴대폰에서 응답해 주세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit staat in een andere werkruimte. Beantwoord het op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To dotyczy innej przestrzeni roboczej. Odpowiedz na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Isto está em outro espaço de trabalho. Responda no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это из другого рабочего пространства. Ответьте на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายการนี้อยู่ในพื้นที่ทำงานอื่น ตอบบนโทรศัพท์ของคุณ"
           }
         },
         "tr" : {
@@ -8850,6 +11790,12 @@
             "value" : "Plus de crédits"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रेडिट समाप्त"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8874,10 +11820,34 @@
             "value" : "크레딧 부족"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits op"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak kredytów"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem créditos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закончились кредиты"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เครดิตหมดแล้ว"
           }
         },
         "tr" : {
@@ -8940,6 +11910,12 @@
             "value" : "Limite du forfait atteinte"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्लान की सीमा पूरी हुई"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8964,10 +11940,34 @@
             "value" : "요금제 한도 도달"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnementslimiet bereikt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnięto limit planu"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite do plano atingido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достигнут лимит тарифа"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้งานถึงขีดจำกัดแพ็กเกจแล้ว"
           }
         },
         "tr" : {
@@ -9030,6 +12030,12 @@
             "value" : "Arrêté avec un problème"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समस्या के कारण रुका"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9054,10 +12060,34 @@
             "value" : "문제로 중단됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt met een probleem"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymano z problemem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parou com um problema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановлен из-за проблемы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดเพราะมีปัญหา"
           }
         },
         "tr" : {
@@ -9120,6 +12150,12 @@
             "value" : "Non"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9144,10 +12180,34 @@
             "value" : "아니요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่"
           }
         },
         "tr" : {
@@ -9210,6 +12270,12 @@
             "value" : "Pas maintenant"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी नहीं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9234,10 +12300,34 @@
             "value" : "지금은 아니요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet nu"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie teraz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora não"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่ใช่ตอนนี้"
           }
         },
         "tr" : {
@@ -9300,6 +12390,12 @@
             "value" : "Dites-m'en plus"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "और बताएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9324,10 +12420,34 @@
             "value" : "자세히 알려줘"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertel meer"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiedz więcej"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Me diga mais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расскажи подробнее"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เล่าเพิ่มหน่อย"
           }
         },
         "tr" : {
@@ -9390,6 +12510,12 @@
             "value" : "Oui"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9414,10 +12540,34 @@
             "value" : "네"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ได้"
           }
         },
         "tr" : {
@@ -9480,6 +12630,12 @@
             "value" : "Lire à voix haute"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोलकर सुनाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9504,10 +12660,34 @@
             "value" : "소리 내어 읽기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorlezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czytaj na głos"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ler em voz alta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитать вслух"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านออกเสียง"
           }
         },
         "tr" : {
@@ -9570,6 +12750,12 @@
             "value" : "Lire les réponses à voix haute"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब बोलकर सुनाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9594,10 +12780,34 @@
             "value" : "답변 소리 내어 읽기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwoorden voorlezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czytaj odpowiedzi na głos"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ler respostas em voz alta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читать ответы вслух"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านคำตอบออกเสียง"
           }
         },
         "tr" : {
@@ -9660,6 +12870,12 @@
             "value" : "Rappeler"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "याद दिलाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9684,10 +12900,34 @@
             "value" : "알림 설정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herinner"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomnij"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lembrar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напомнить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เตือนฉัน"
           }
         },
         "tr" : {
@@ -9750,6 +12990,12 @@
             "value" : "Réponse à {time}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब {time}"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9774,10 +13020,34 @@
             "value" : "{time} 답변"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{time} geantwoord"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedź: {time}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respondeu às {time}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ в {time}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตอบเมื่อ {time}"
           }
         },
         "tr" : {
@@ -9840,6 +13110,12 @@
             "value" : "Répondre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9864,10 +13140,34 @@
             "value" : "답변"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwoorden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Responder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตอบ"
           }
         },
         "tr" : {
@@ -9930,6 +13230,12 @@
             "value" : "Impossible d'envoyer votre réponse"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका जवाब नहीं भेजा जा सका"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9954,10 +13260,34 @@
             "value" : "답장을 보내지 못했어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon je antwoord niet versturen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wysłać odpowiedzi"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível enviar sua resposta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось отправить ответ"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งคำตอบของคุณไม่ได้"
           }
         },
         "tr" : {
@@ -10020,6 +13350,12 @@
             "value" : "Réponse prête"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जवाब तैयार है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10044,10 +13380,34 @@
             "value" : "답변 준비됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwoord klaar"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedź gotowa"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resposta pronta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ готов"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "มีคำตอบแล้ว"
           }
         },
         "tr" : {
@@ -10110,6 +13470,12 @@
             "value" : "Envoyé"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजा गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10134,10 +13500,34 @@
             "value" : "전송됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłano"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งแล้ว"
           }
         },
         "tr" : {
@@ -10200,6 +13590,12 @@
             "value" : "Vérifier"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "समीक्षा करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10224,10 +13620,34 @@
             "value" : "검토"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจดู"
           }
         },
         "tr" : {
@@ -10290,6 +13710,12 @@
             "value" : "Voir sur iPhone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone पर समीक्षा करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10314,10 +13740,34 @@
             "value" : "iPhone에서 검토"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijken op iPhone"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź na telefonie iPhone"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar no iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить на iPhone"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูบน iPhone"
           }
         },
         "tr" : {
@@ -10380,6 +13830,12 @@
             "value" : "Voir sur téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ोन पर समीक्षा करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10404,10 +13860,34 @@
             "value" : "휴대폰에서 검토"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijken op telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -10470,6 +13950,12 @@
             "value" : "Exécuter"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी चलाएँ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10494,10 +13980,34 @@
             "value" : "지금 실행"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu uitvoeren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchom teraz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Executar agora"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รันเลย"
           }
         },
         "tr" : {
@@ -10560,6 +14070,12 @@
             "value" : "Envoyer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10584,10 +14100,34 @@
             "value" : "보내기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versturen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyślij"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่ง"
           }
         },
         "tr" : {
@@ -10650,6 +14190,12 @@
             "value" : "Envoi…"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजा जा रहा है…"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10674,10 +14220,34 @@
             "value" : "전송 중…"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versturen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysyłanie…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviando…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка…"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังส่ง…"
           }
         },
         "tr" : {
@@ -10740,6 +14310,12 @@
             "value" : "Envoyé sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके फ़ोन पर भेजा गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10764,10 +14340,34 @@
             "value" : "휴대폰으로 보냄"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar je telefoon gestuurd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłano na telefon"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado para seu celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено на телефон"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งไปที่โทรศัพท์แล้ว"
           }
         },
         "tr" : {
@@ -10830,6 +14430,12 @@
             "value" : "Mettez à jour votre serveur Casama pour utiliser la montre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉच उपयोग करने के लिए अपना Casama सर्वर अपडेट करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10854,10 +14460,34 @@
             "value" : "워치를 사용하려면 Casama 서버를 업데이트하세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werk je Casama-server bij om het horloge te gebruiken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaktualizuj swój serwer Casama, żeby używać zegarka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualize seu servidor do Casama para usar o relógio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновите ваш сервер Casama, чтобы использовать часы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อัปเดตเซิร์ฟเวอร์ Casama เพื่อใช้นาฬิกา"
           }
         },
         "tr" : {
@@ -10920,6 +14550,12 @@
             "value" : "Réglages"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10944,10 +14580,34 @@
             "value" : "설정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configurações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การตั้งค่า"
           }
         },
         "tr" : {
@@ -11010,6 +14670,12 @@
             "value" : "Partager les rapports de plantage"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रैश रिपोर्ट शेयर करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11034,10 +14700,34 @@
             "value" : "비정상 종료 리포트 공유"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashrapporten delen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniaj raporty o awariach"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartilhar relatórios de falhas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлять отчёты о сбоях"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แชร์รายงานข้อผิดพลาด"
           }
         },
         "tr" : {
@@ -11100,6 +14790,12 @@
             "value" : "Se connecter"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन इन करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11124,10 +14820,34 @@
             "value" : "로그인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inloggen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้าสู่ระบบ"
           }
         },
         "tr" : {
@@ -11190,6 +14910,12 @@
             "value" : "Déconnecter cette montre"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस वॉच से साइन आउट करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11214,10 +14940,34 @@
             "value" : "이 워치에서 로그아웃"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitloggen op dit horloge"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyloguj się z tego zegarka"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desconectar este relógio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти с этих часов"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ออกจากระบบบนนาฬิกานี้"
           }
         },
         "tr" : {
@@ -11280,6 +15030,12 @@
             "value" : "Compte : {name}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name} के रूप में साइन इन"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11304,10 +15060,34 @@
             "value" : "{name} 님으로 로그인됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingelogd als {name}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zalogowano: {name}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conectado como {name}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы вошли как {name}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้าสู่ระบบในชื่อ {name}"
           }
         },
         "tr" : {
@@ -11370,6 +15150,12 @@
             "value" : "Compte"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन-इन खाता"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11394,10 +15180,34 @@
             "value" : "로그인 계정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingelogd als"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zalogowano jako"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conectado como"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аккаунт"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้าสู่ระบบในชื่อ"
           }
         },
         "tr" : {
@@ -11460,6 +15270,12 @@
             "value" : "Cette montre est déconnectée"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह वॉच साइन आउट है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11484,10 +15300,34 @@
             "value" : "이 워치는 로그아웃되어 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit horloge is uitgelogd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zegarek jest wylogowany"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este relógio está desconectado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На часах выполнен выход"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นาฬิกานี้ออกจากระบบอยู่"
           }
         },
         "tr" : {
@@ -11550,6 +15390,12 @@
             "value" : "Connexion"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साइन इन हो रहा है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11574,10 +15420,34 @@
             "value" : "로그인하는 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezig met inloggen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logowanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Входим в аккаунт"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังเข้าสู่ระบบให้คุณ"
           }
         },
         "tr" : {
@@ -11640,6 +15510,12 @@
             "value" : "{count} vous attendent. En premier : {text}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} को आपकी ज़रूरत है। पहला: {text}"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11664,10 +15540,34 @@
             "value" : "{count}건이 확인을 기다리고 있어요. 첫 번째 항목: {text}"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} wachten op jou. Eerste: {text}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czeka na ciebie: {count}. Pierwsze: {text}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "{count} precisam de você. Primeiro: {text}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждут вас: {count}. Первый: {text}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{count} รายการรอคุณ อันแรก: {text}"
           }
         },
         "tr" : {
@@ -11730,6 +15630,12 @@
             "value" : "Démarrée"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू हुआ"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11754,10 +15660,34 @@
             "value" : "시작됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestart"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uruchomiono"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запущено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เริ่มแล้ว"
           }
         },
         "tr" : {
@@ -11820,6 +15750,12 @@
             "value" : "Étape {count}"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चरण {count}"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11844,10 +15780,34 @@
             "value" : "{count}단계"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stap {count}"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krok {count}"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etapa {count}"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаг {count}"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ขั้นตอนที่ {count}"
           }
         },
         "tr" : {
@@ -11910,6 +15870,12 @@
             "value" : "Arrêter"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोकें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11934,10 +15900,34 @@
             "value" : "중지"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymaj"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стоп"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุด"
           }
         },
         "tr" : {
@@ -12000,6 +15990,12 @@
             "value" : "Arrêter la lecture"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पढ़ना बंद करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12024,10 +16020,34 @@
             "value" : "읽기 중지"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen met voorlezen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymaj czytanie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parar leitura"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить чтение"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดอ่าน"
           }
         },
         "tr" : {
@@ -12090,6 +16110,12 @@
             "value" : "Arrêté"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोका गया"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12114,10 +16140,34 @@
             "value" : "중지됨"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymano"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановлено"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดแล้ว"
           }
         },
         "tr" : {
@@ -12180,6 +16230,12 @@
             "value" : "{bot} suggère"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} का सुझाव"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12204,10 +16260,34 @@
             "value" : "{bot} 봇의 제안"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} stelt voor"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} sugeruje"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "{bot} sugere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} предлагает"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{bot} แนะนำ"
           }
         },
         "tr" : {
@@ -12270,6 +16350,12 @@
             "value" : "Prendre le contrôle"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चाहता है कि आप कंट्रोल लें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12294,10 +16380,34 @@
             "value" : "직접 조작 요청"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wil dat je het overneemt"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prosi o przejęcie kontroli"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quer que você assuma o controle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просит взять управление"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ให้คุณเข้าควบคุม"
           }
         },
         "tr" : {
@@ -12360,6 +16470,12 @@
             "value" : "Parler"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बात करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12384,10 +16500,34 @@
             "value" : "통화"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmowa"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conversar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позвонить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุย"
           }
         },
         "tr" : {
@@ -12450,6 +16590,12 @@
             "value" : "Démarrage de l'appel sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके फ़ोन पर कॉल शुरू हो रही है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12474,10 +16620,34 @@
             "value" : "휴대폰에서 통화를 시작하고 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesprek starten op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozpoczynanie rozmowy na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciando a chamada no seu celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начинаю звонок на вашем телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังเริ่มการโทรบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -12540,6 +16710,12 @@
             "value" : "Touchez pour arrêter"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोकने के लिए टैप करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12564,10 +16740,34 @@
             "value" : "탭하여 중지"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik om te stoppen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naciśnij, żeby zatrzymać"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toque para parar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы остановить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แตะเพื่อหยุด"
           }
         },
         "tr" : {
@@ -12630,6 +16830,12 @@
             "value" : "Réessayer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर से कोशिश करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12654,10 +16860,34 @@
             "value" : "다시 시도"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw proberen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar novamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลองอีกครั้ง"
           }
         },
         "tr" : {
@@ -12720,6 +16950,12 @@
             "value" : "Activer"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12744,10 +16980,34 @@
             "value" : "켜기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aanzetten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Włącz"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดเลย"
           }
         },
         "tr" : {
@@ -12810,6 +17070,12 @@
             "value" : "Écrire plutôt"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसके बजाय टाइप करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12834,10 +17100,34 @@
             "value" : "직접 입력"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wpisz zamiast mówić"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digitar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Набрать текстом"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พิมพ์แทน"
           }
         },
         "tr" : {
@@ -12900,6 +17190,12 @@
             "value" : "Annuler"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वापस लें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12924,10 +17220,34 @@
             "value" : "실행 취소"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ongedaan maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofnij"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfazer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลิกทำ"
           }
         },
         "tr" : {
@@ -12990,6 +17310,12 @@
             "value" : "À venir"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आगे"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13014,10 +17340,34 @@
             "value" : "다음 일정"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hierna"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wkrótce"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A seguir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถัดไป"
           }
         },
         "tr" : {
@@ -13080,6 +17430,12 @@
             "value" : "Se connecter avec un code"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड से साइन इन करें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13104,10 +17460,34 @@
             "value" : "코드로 로그인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inloggen met een code"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się kodem"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entrar com um código"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти по коду"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้าสู่ระบบด้วยรหัส"
           }
         },
         "tr" : {
@@ -13170,6 +17550,12 @@
             "value" : "En attente"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका इंतज़ार"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13194,10 +17580,34 @@
             "value" : "답변 대기 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht op jou"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czeka na ciebie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esperando você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждёт вас"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รอคุณอยู่"
           }
         },
         "tr" : {
@@ -13260,6 +17670,12 @@
             "value" : "Risque élevé : répondez sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उच्च जोखिम: फ़ोन पर जवाब दें"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13284,10 +17700,34 @@
             "value" : "고위험 요청: 휴대폰에서 응답하세요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoog risico: beantwoord op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysokie ryzyko: odpowiedz na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alto risco: responda no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Высокий риск: ответьте на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสี่ยงสูง: ตอบบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -13350,6 +17790,12 @@
             "value" : "Seule la personne qui a lancé cette discussion peut l'autoriser"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केवल वही व्यक्ति इसे अनुमति दे सकता है जिसने यह चैट शुरू की"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13374,10 +17820,34 @@
             "value" : "이 대화를 시작한 사용자만 허용할 수 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen degene die deze chat begon kan dit toestaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwolić może tylko osoba, która rozpoczęła ten czat"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só quem iniciou este chat pode permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить может только тот, кто начал этот чат"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เฉพาะผู้ที่เริ่มแชตนี้เท่านั้นที่อนุญาตได้"
           }
         },
         "tr" : {
@@ -13440,6 +17910,12 @@
             "value" : "Les paiements se confirment sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भुगतान का जवाब फ़ोन पर दिया जाता है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13464,10 +17940,34 @@
             "value" : "결제는 휴대폰에서 응답해야 해요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betalingen beantwoord je op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na płatności odpowiada się na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pagamentos são respondidos no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оплата подтверждается на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การจ่ายเงินต้องตอบบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -13530,6 +18030,12 @@
             "value" : "Vos réglages gardent ceci sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी सेटिंग्स इसे फ़ोन पर रखती हैं"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13554,10 +18060,34 @@
             "value" : "설정에 따라 휴대폰에서만 응답할 수 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je instellingen houden dit op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje ustawienia zostawiają to na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suas configurações mantêm isto no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По вашим настройкам — только на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การตั้งค่าของคุณให้ตอบบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -13620,6 +18150,12 @@
             "value" : "Votre espace de travail garde ceci sur votre téléphone"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका वर्कस्पेस इसे फ़ोन पर रखता है"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13644,10 +18180,34 @@
             "value" : "워크스페이스 설정에 따라 휴대폰에서만 응답할 수 있어요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je werkruimte houdt dit op je telefoon"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja przestrzeń robocza zostawia to na telefonie"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu espaço de trabalho mantém isto no celular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По правилам рабочего пространства — только на телефоне"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พื้นที่ทำงานให้ตอบบนโทรศัพท์"
           }
         },
         "tr" : {
@@ -13710,6 +18270,12 @@
             "value" : "Au travail"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "काम जारी"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13734,10 +18300,34 @@
             "value" : "작업 중"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezig"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pracuje"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trabalhando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังทำงาน"
           }
         },
         "tr" : {
@@ -13800,6 +18390,12 @@
             "value" : "Espace de travail"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्कस्पेस"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13824,10 +18420,34 @@
             "value" : "워크스페이스"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werkruimte"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przestrzeń robocza"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaço de trabalho"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочее пространство"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พื้นที่ทำงาน"
           }
         },
         "tr" : {
@@ -13890,6 +18510,12 @@
             "value" : "Vous"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13914,10 +18540,34 @@
             "value" : "나"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jij"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ty"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณ"
           }
         },
         "tr" : {

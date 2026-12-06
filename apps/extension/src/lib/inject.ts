@@ -3,6 +3,8 @@
  * stands alone: Chrome serializes the function, so nothing from this module's scope is inside it.
  */
 
+import { i18n } from "./i18n.ts";
+
 export interface Picked {
   /** What the element says, cut to 4,000 characters. */
   text: string;
@@ -19,7 +21,16 @@ export interface Picked {
  * A19 and B10: the person points at part of the page. Hover outlines, a click picks, Esc cancels.
  * Resolves null when cancelled.
  */
-export function pickElement(hint: string): Promise<Picked | null> {
+/** The translated kinds for pickElement (it runs in the page, where chrome.i18n isn't). */
+export const pickerKinds = () =>
+  ["pickerTable", "pickerHeading", "pickerButton", "pickerPicture", "pickerPart"].map((k) =>
+    i18n(k),
+  );
+
+export function pickElement(
+  hint: string,
+  kinds: readonly string[] = ["Table", "Heading", "Button", "Picture", "Part"],
+): Promise<Picked | null> {
   return new Promise((resolve) => {
     const host = document.createElement("div");
     host.setAttribute("data-casama-picker", "");
@@ -29,7 +40,7 @@ export function pickElement(hint: string): Promise<Picked | null> {
       .tip{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#111;color:#fff;font:13px system-ui,sans-serif;padding:8px 12px;border-radius:8px;z-index:2147483647;pointer-events:none}
     </style><div class="box"></div><div class="tip"></div>`;
     const box = root.querySelector(".box") as HTMLElement;
-    (root.querySelector(".tip") as HTMLElement).textContent = `${hint} (Esc to cancel)`;
+    (root.querySelector(".tip") as HTMLElement).textContent = hint;
     document.documentElement.append(host);
     let target: Element | null = null;
     const meaningful = (el: Element | null): Element | null => {
@@ -74,14 +85,14 @@ export function pickElement(hint: string): Promise<Picked | null> {
       const first = text.replace(/\s+/g, " ").slice(0, 60).trim();
       const kind =
         tag === "table"
-          ? "Table"
+          ? kinds[0]
           : /^h[1-6]$/.test(tag)
-            ? "Heading"
+            ? kinds[1]
             : tag === "button"
-              ? "Button"
+              ? kinds[2]
               : tag === "img"
-                ? "Picture"
-                : "Part";
+                ? kinds[3]
+                : kinds[4];
       // A watcher finds the part again by the steady words just before it (a label or heading),
       // not by its own text, which is what changes (a price).
       const flat = (s: string) => s.replace(/\s+/g, " ");

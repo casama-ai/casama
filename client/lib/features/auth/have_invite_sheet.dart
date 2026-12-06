@@ -10,6 +10,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/backend.dart';
+import '../../core/distribution.dart' show googleServicesExpected;
 import '../../core/display_text.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
@@ -360,7 +361,7 @@ class _HaveInviteSheetState extends ConsumerState<HaveInviteSheet> {
             onPressed: _busy ? null : () => _provider('apple'),
           ),
         ),
-      if (backend.inviteSignInAvailable('google'))
+      if (googleServicesExpected() && backend.inviteSignInAvailable('google'))
         SizedBox(
           height: 50,
           child: GoogleSignInButton(

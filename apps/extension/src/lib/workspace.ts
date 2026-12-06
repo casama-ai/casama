@@ -3,6 +3,7 @@
  * workspace (the first one when none was picked). Shared by the panel and the service worker.
  */
 import type { CasamaClient, Schemas } from "@casama/client";
+import { i18n } from "./i18n.ts";
 import { accessToken, clientFor } from "./session.ts";
 import { type Account, activeAccount, updateLocal } from "./store.ts";
 
@@ -41,7 +42,7 @@ export async function rest(
   init: RequestInit = {},
 ): Promise<Response> {
   const token = await accessToken(account.id);
-  if (!token) throw new Error("You're signed out. Sign in again in Settings.");
+  if (!token) throw new Error(i18n("workspaceYoureSignedOutSign"));
   const headers = new Headers(init.headers);
   headers.set("apikey", account.anonKey);
   headers.set("authorization", `Bearer ${token}`);
@@ -51,7 +52,7 @@ export async function rest(
     headers,
     signal: init.signal ?? T(),
   });
-  if (!res.ok) throw new Error(`The server refused it (${res.status}).`);
+  if (!res.ok) throw new Error(i18n("workspaceServerRefusedIt", res.status));
   return res;
 }
 

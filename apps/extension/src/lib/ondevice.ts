@@ -4,6 +4,8 @@
  * disabled, and nothing else depends on it (plan §9.7). Nothing leaves the computer.
  */
 
+import { i18n } from "./i18n.ts";
+
 type Availability = "unavailable" | "downloadable" | "downloading" | "available";
 interface Summarizer {
   summarize(text: string, o?: { context?: string }): Promise<string>;
@@ -94,7 +96,7 @@ export async function quickAnswer(kind: QuickKind, text: string): Promise<string
       }
     }
   }
-  if (!g().LanguageModel) throw new Error("This computer's built-in model isn't available.");
+  if (!g().LanguageModel) throw new Error(i18n("ondeviceThisComputersBuiltIn"));
   const s = await g().LanguageModel!.create();
   try {
     const ask = {

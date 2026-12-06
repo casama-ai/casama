@@ -179,12 +179,62 @@ describe("markdown read", () => {
     expect(write(source, () => "L'été", c)).toContain("tagline: 'L''été'\n");
   });
 
+  it("translates nested front matter fields by their dotted path", () => {
+    const source = [
+      "---",
+      "layout: home",
+      "hero:",
+      "  name: Casama",
+      "  text: AI teammates",
+      "  actions:",
+      "    - theme: brand",
+      "      text: Quick start",
+      "      link: /quick-start",
+      "    - theme: alt",
+      "      text: Self-host",
+      "features:",
+      "  - title: Bots",
+      "    details: They remember.",
+      "    linkText: Bots and models",
+      "  - title: Computers",
+      "    details: A real one",
+      "      each.",
+      "---",
+      "",
+    ].join("\n");
+    const c = {
+      ...ctx,
+      options: {
+        frontMatter: ["hero.text", "hero.actions.text", "features.title", "features.details"],
+      },
+    };
+    expect(read(source, c).map((u) => [u.key, u.text])).toEqual([
+      ["fm.hero.text", "AI teammates"],
+      ["fm.hero.actions.0.text", "Quick start"],
+      ["fm.hero.actions.1.text", "Self-host"],
+      ["fm.features.0.title", "Bots"],
+      ["fm.features.0.details", "They remember."],
+      ["fm.features.1.title", "Computers"],
+    ]);
+    const out = write(source, (t) => `${t}!`, c);
+    expect(out).toContain("      text: Quick start!\n      link: /quick-start\n");
+    expect(out).toContain("  - title: Computers!\n    details: A real one\n      each.\n");
+    expect(out).toContain("  name: Casama\n");
+  });
+
   it("leaves letter-free segments and multi-line plain scalars alone", () => {
     expect(
       texts(
         "---\ntitle: a long\n  folded value\n---\n\n123\n\n{{ expr }}\n\nhttps://casama.ai\n\n![](/a.png)\n",
       ),
     ).toEqual([]);
+  });
+
+  it("ends a URL at the first character a URL can't hold (CJK text has no space after it)", () => {
+    expect(texts("`https://`を除いたドメイン\n\nhttps://casama.aiからダウンロード\n")).toEqual([
+      "`https://`を除いたドメイン",
+      "https://casama.aiからダウンロード",
+    ]);
   });
 
   it("ends a segment at a hard line break", () => {

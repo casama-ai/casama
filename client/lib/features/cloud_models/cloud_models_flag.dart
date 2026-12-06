@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/distribution.dart' show upsellsAllowed;
+
 /// Casama Cloud models' build switch (docs/SELFHOST-CLOUD-MODELS-PLAN.md §7.4.1): on only in builds
 /// made with `--dart-define=CASAMA_CLOUD_MODELS=true` (`scripts/cloud-models-switch.sh on` prints
 /// it). Both stores forbid hidden features switched on later, so store builds stay off until the
@@ -17,5 +19,6 @@ const kCloudModels = bool.fromEnvironment(
 /// so tests) keep the code; [cloudModelsBuildProvider] still says no unless a test overrides it.
 const kCloudModelsCode = kCloudModels || kDebugMode;
 
-/// Whether this build has Casama Cloud models ([kCloudModels]); tests override it.
-final cloudModelsBuildProvider = Provider<bool>((ref) => kCloudModels);
+/// Whether this build has Casama Cloud models ([kCloudModels]); tests override it. Never in the
+/// Setapp build: Cloud models is a paid service, and Setapp apps sell nothing (docs/SETAPP-PLAN.md).
+final cloudModelsBuildProvider = Provider<bool>((ref) => kCloudModels && upsellsAllowed);

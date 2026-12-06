@@ -1,0 +1,3766 @@
+{
+  "extName": {
+    "message": "Casama: AI एजेंट और ब्राउज़र असिस्टेंट"
+  },
+  "extDescription": {
+    "message": "ब्राउज़र में AI एजेंट: किसी भी पेज के बारे में पूछें, ज़रूरी बातें सहेजें और टैब छोड़े बिना बॉट को जवाब दें।"
+  },
+  "actionTitle": {
+    "message": "Casama"
+  },
+  "cmdOpenCasama": {
+    "message": "Casama खोलें"
+  },
+  "cmdAskAboutSelection": {
+    "message": "चुने गए हिस्से के बारे में पूछें"
+  },
+  "cmdSendScreenshotBot": {
+    "message": "बॉट को स्क्रीनशॉट भेजें"
+  },
+  "cmdSavePageLibrary": {
+    "message": "पेज को लाइब्रेरी में सहेजें"
+  },
+  "menuAskCasamaAbout": {
+    "message": "Casama से “%s” के बारे में पूछें"
+  },
+  "menuExplain": {
+    "message": "समझाएँ"
+  },
+  "menuSummarize": {
+    "message": "सारांश बनाएँ"
+  },
+  "menuTranslate": {
+    "message": "अनुवाद करें"
+  },
+  "menuRewrite": {
+    "message": "फिर से लिखें"
+  },
+  "menuRememberThis": {
+    "message": "इसे याद रखें"
+  },
+  "menuSaveAsNoteIn": {
+    "message": "लाइब्रेरी में नोट के रूप में सहेजें"
+  },
+  "menuAskCasamaAboutThis": {
+    "message": "Casama से इस लिंक के बारे में पूछें"
+  },
+  "menuSaveThisLinkLibrary": {
+    "message": "इस लिंक को लाइब्रेरी में सहेजें"
+  },
+  "menuSendThisLinksFile": {
+    "message": "इस लिंक की फ़ाइल बॉट के कंप्यूटर पर भेजें"
+  },
+  "menuAskCasamaAboutThis2": {
+    "message": "Casama से इस इमेज के बारे में पूछें"
+  },
+  "menuSaveThisImageLibrary": {
+    "message": "इस इमेज को लाइब्रेरी में सहेजें"
+  },
+  "menuAskCasamaAboutThis3": {
+    "message": "Casama से इस पेज के बारे में पूछें"
+  },
+  "menuSaveThisPageLibrary": {
+    "message": "इस पेज को लाइब्रेरी में सहेजें"
+  },
+  "menuAddThisPageBots": {
+    "message": "इस पेज को किसी बॉट की जानकारी में जोड़ें"
+  },
+  "menuMakeTaskFromThis": {
+    "message": "इस पेज से एक टास्क बनाएँ"
+  },
+  "menuReadItForMe": {
+    "message": "मेरे लिए इसे पढ़ें (मेरे अगले सारांश में)"
+  },
+  "menuWatchPartThisPage": {
+    "message": "बदलावों के लिए इस पेज के हिस्से पर नज़र रखें"
+  },
+  "menuWhatsAtThisLink": {
+    "message": "इस लिंक पर क्या है?"
+  },
+  "menuWhatsInThisImage": {
+    "message": "इस इमेज में क्या है?"
+  },
+  "handoverThisPageCantSign": {
+    "message": "यह पेज $PRODUCT$ में साइन इन नहीं कर सकता।",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverThisPageCantSign2": {
+    "message": "यह पेज उस सर्वर में साइन इन नहीं कर सकता।"
+  },
+  "handoverIsTurnedOffFor": {
+    "message": "$PRODUCT$ अभी बंद है।",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "handoverUpdateOrNewerFirst": {
+    "message": "पहले $PRODUCT$ को $MINVERSION$ या नए संस्करण पर अपडेट करें।",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      },
+      "minversion": {
+        "content": "$2",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "bgAskCasama": {
+    "message": "Casama से पूछें: %s"
+  },
+  "kitSignInCasamaFirst": {
+    "message": "पहले Casama में साइन इन करें।"
+  },
+  "kitHighlightsAreOff": {
+    "message": "हाइलाइट बंद हैं।"
+  },
+  "teachPairThisBrowserFirst": {
+    "message": "पहले इस ब्राउज़र को पेयर करें (बॉट को यह ब्राउज़र उपयोग करने दें)।"
+  },
+  "teachSignInAccountThis": {
+    "message": "उस खाते में साइन इन करें जिसके साथ यह ब्राउज़र पेयर किया गया था।"
+  },
+  "teachRecordingIsAlreadyRunning": {
+    "message": "एक रिकॉर्डिंग पहले से चल रही है।"
+  },
+  "askAllowThisOnce": {
+    "message": "सिर्फ़ इस बार अनुमति दें"
+  },
+  "askAlwaysAllow": {
+    "message": "हमेशा अनुमति दें"
+  },
+  "askAllow": {
+    "message": "अनुमति दें"
+  },
+  "askDeny": {
+    "message": "मना करें"
+  },
+  "actYouTookOver": {
+    "message": "आपने कंट्रोल लिया"
+  },
+  "actYouHandedBack": {
+    "message": "आपने कंट्रोल वापस दिया"
+  },
+  "actYouStoppedIt": {
+    "message": "आपने इसे रोका"
+  },
+  "actStopped": {
+    "message": "रोका गया ($BY$)",
+    "placeholders": {
+      "by": {
+        "content": "$1",
+        "example": "by"
+      }
+    }
+  },
+  "actStoppedChromeCancel": {
+    "message": "Chrome के Cancel बटन से रोका गया"
+  },
+  "actStoppedGroupClosed": {
+    "message": "रोका गया: टैब समूह बंद हो गया था"
+  },
+  "actStoppedUnpaired": {
+    "message": "रोका गया: इस ब्राउज़र को अनपेयर किया गया था"
+  },
+  "actStoppedSignedOut": {
+    "message": "रोका गया: साइन आउट हो गया"
+  },
+  "actYouTookTabBack": {
+    "message": "आपने एक टैब वापस लिया"
+  },
+  "actLetWorkOn": {
+    "message": "क्या $BOTNAME$ को $HOST$ पर काम करने दें?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actYouSwitchedThisKind": {
+    "message": "$REASON$ आपने इसे फिर से चालू किया है, इसलिए Casama हर बार पूछता है।",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "d.reason"
+      }
+    }
+  },
+  "actWantsOpenUseIn": {
+    "message": "$BOTNAME$ अपने टैब समूह में आपके खाते से साइन इन होकर $HOST$ को खोलना और उपयोग करना चाहता है।",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "host": {
+        "content": "$2",
+        "example": "d.host"
+      }
+    }
+  },
+  "actAllowedOn": {
+    "message": "$HOST$ पर अनुमति दी गई",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "d.host"
+      }
+    }
+  },
+  "actHandedYou": {
+    "message": "आपको कंट्रोल दिया गया: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      }
+    }
+  },
+  "actNeedsYou": {
+    "message": "$BOTNAME$ को आपकी ज़रूरत है",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actFinishThisStepYourself": {
+    "message": "$REASON$। “$BOTNAME$” टैब समूह में यह चरण खुद पूरा करें।",
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "v.reason"
+      },
+      "botname": {
+        "content": "$2",
+        "example": "job.botName"
+      }
+    }
+  },
+  "actLet": {
+    "message": "क्या $BOTNAME$ को $WHAT$ करने दें?",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "job.botName"
+      },
+      "what": {
+        "content": "$2",
+        "example": "what"
+      }
+    }
+  },
+  "actItTypesTextRead": {
+    "message": "यह $FROM$ पर पढ़ा गया टेक्स्ट $H$ में टाइप करता है",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "from.from"
+      },
+      "h": {
+        "content": "$2",
+        "example": "h"
+      }
+    }
+  },
+  "actDone": {
+    "message": "हो गया"
+  },
+  "actOpenedInNewTab": {
+    "message": "नए टैब में $HOST$ खोला गया",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(a.url) ?? a.url"
+      }
+    }
+  },
+  "actOpened": {
+    "message": "$HOST$ खोला गया",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(landed) ?? landed"
+      }
+    }
+  },
+  "actLookedAt": {
+    "message": "$HOST$ को देखा गया",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actRead": {
+    "message": "$HOST$ को पढ़ा गया",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "hostOf(url) ?? \"the page\""
+      }
+    }
+  },
+  "actCopiedTablesFromPage": {
+    "message": "पेज से टेबल कॉपी की गईं"
+  },
+  "actClicked": {
+    "message": "“$NAME$” पर क्लिक किया गया",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actFilled": {
+    "message": "“$NAME$” भरा गया",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name || r.role"
+      }
+    }
+  },
+  "actTyped": {
+    "message": "टाइप किया गया"
+  },
+  "actPressed": {
+    "message": "$KEY$ दबाया गया",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "key"
+      }
+    }
+  },
+  "actTookScreenshot": {
+    "message": "स्क्रीनशॉट लिया गया"
+  },
+  "actDismissedDialog": {
+    "message": "डायलॉग बंद किया गया"
+  },
+  "actAcceptedDialog": {
+    "message": "डायलॉग स्वीकार किया गया"
+  },
+  "actPutInUploadField": {
+    "message": "अपलोड फ़ील्ड में $NAME$ डाला गया",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "file.name"
+      }
+    }
+  },
+  "actDownloaded": {
+    "message": "$NAME$ डाउनलोड किया गया",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "got.name"
+      }
+    }
+  },
+  "setCasamasBackgroundDidntAnswer": {
+    "message": "Casama के बैकग्राउंड ने जवाब नहीं दिया।"
+  },
+  "setBankingPayments": {
+    "message": "बैंकिंग और भुगतान"
+  },
+  "setHealthPortals": {
+    "message": "स्वास्थ्य पोर्टल"
+  },
+  "setPasswordManagers": {
+    "message": "पासवर्ड मैनेजर"
+  },
+  "setGovernmentIdSites": {
+    "message": "सरकारी पहचान पत्र वाली साइटें"
+  },
+  "setYourBrowserWhereBots": {
+    "message": "आपका ब्राउज़र: जहाँ बॉट काम कर सकते हैं"
+  },
+  "setYourAdministratorTurnedOff": {
+    "message": "आपके व्यवस्थापक ने इस ब्राउज़र में बॉट बंद कर दिए हैं।"
+  },
+  "setBotsCanUseThis": {
+    "message": "बॉट को पेयर करने के बाद वे इस ब्राउज़र का उपयोग कर सकते हैं: Casama का पैनल खोलें, फिर अधिक, फिर “बॉट को यह ब्राउज़र उपयोग करने दें”।"
+  },
+  "setSaved": {
+    "message": "सहेजा गया"
+  },
+  "setAdd": {
+    "message": "जोड़ें"
+  },
+  "setRemove": {
+    "message": "हटाएँ"
+  },
+  "setNoneYet": {
+    "message": "अभी कोई नहीं।"
+  },
+  "setOtherSitesAskFirst": {
+    "message": "जब कोई बॉट पहली बार अन्य साइटों का उपयोग करना चाहे, तो वे पूछती हैं: सिर्फ़ इस बार, हमेशा, या कभी नहीं। Casama के अपने पेज हमेशा बंद रहते हैं।"
+  },
+  "setBotsMayUseWithout": {
+    "message": "बॉट बिना पूछे उपयोग कर सकते हैं"
+  },
+  "setBotsMayNeverUse": {
+    "message": "बॉट कभी उपयोग नहीं कर सकते"
+  },
+  "setOffByDefault": {
+    "message": "डिफ़ॉल्ट रूप से बंद"
+  },
+  "setLetBotsAskUse": {
+    "message": "बॉटों को $LABEL$ के उपयोग के लिए पूछने दें",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label.toLowerCase()"
+      }
+    }
+  },
+  "setOnPages": {
+    "message": "पेज पर"
+  },
+  "setTheseNeedSiteAccess": {
+    "message": "इनके लिए ऊपर साइट एक्सेस (सभी साइटों पर, या आपकी चुनी हुई साइटों पर) ज़रूरी है। “जब आप क्लिक करें” के साथ, ये बंद रहते हैं।"
+  },
+  "setOnlyOnSitesCasama": {
+    "message": "केवल उन साइटों पर जिनका एक्सेस Casama के पास है। जब तक आप उन पर टैप न करें, वे कुछ नहीं पढ़ते।"
+  },
+  "setBarBesideTextYou": {
+    "message": "आपके चुने गए टेक्स्ट के पास एक बार"
+  },
+  "setAskExplainSummarizeTranslate": {
+    "message": "पूछें, समझाएँ, सारांश बनाएँ, अनुवाद करें, हाइलाइट करें और आपके पेज कमांड।"
+  },
+  "setWriteButtonInText": {
+    "message": "टेक्स्ट बॉक्स में लिखने का बटन"
+  },
+  "setDraftRewriteShortenOr": {
+    "message": "अपनी शैली में ड्राफ़्ट करें, फिर से लिखें, छोटा करें या जवाब दें; भेजने के लिए टेक्स्ट डाल दिया जाता है।"
+  },
+  "setShowMyHighlightsAgain": {
+    "message": "मेरे हाइलाइट फिर से दिखाएँ"
+  },
+  "setSiteHelpers": {
+    "message": "साइट सहायक"
+  },
+  "setLongPages": {
+    "message": "लंबे पेज"
+  },
+  "setSendLessLongPages": {
+    "message": "लंबे पेजों का कम हिस्सा भेजें"
+  },
+  "setCutsLongPageDown": {
+    "message": "भेजे जाने से पहले ही, इस कंप्यूटर पर लंबे पेज को काटकर आपके सवाल से मेल खाने वाले हिस्सों तक सीमित कर देता है। इससे क्रेडिट बचते हैं।"
+  },
+  "setNameEGTldr": {
+    "message": "नाम, जैसे tldr"
+  },
+  "setCommandName": {
+    "message": "कमांड का नाम"
+  },
+  "setWhatAskEG": {
+    "message": "क्या पूछना है, जैसे इस पेज का सारांश मेरी टीम के लिए तीन बिंदुओं में बनाएँ।"
+  },
+  "setCommandPrompt": {
+    "message": "कमांड प्रॉम्प्ट"
+  },
+  "setPageCommands": {
+    "message": "पेज कमांड"
+  },
+  "setTypeInPanelUse": {
+    "message": "किसी एक का उपयोग करने के लिए पैनल में / टाइप करें। ये आपके खाते में सहेजे जाते हैं, इसलिए हर ब्राउज़र में उपलब्ध रहते हैं।"
+  },
+  "optVersion": {
+    "message": "संस्करण $VERSION$ · ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      }
+    }
+  },
+  "optPrivacy": {
+    "message": "गोपनीयता"
+  },
+  "optCheckAddressYourConnection": {
+    "message": "$MESSAGE$ पता और अपना इंटरनेट कनेक्शन जाँचें। यदि यह सेल्फ़-होस्टेड सर्वर है, तो उस तक पहुँचने के लिए $BROWSER$ को आपकी अनुमति की ज़रूरत हो सकती है। ",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      },
+      "browser": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optAllowAccess": {
+    "message": "एक्सेस की अनुमति दें"
+  },
+  "optWelcome": {
+    "message": "$PRODUCT$ में आपका स्वागत है",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optItConnectsThisBrowser": {
+    "message": "यह इस ब्राउज़र को आपके Casama बॉटों से जोड़ता है। साइन इन करने से पहले, यहाँ जानें कि यह आपके डेटा का क्या करता है।"
+  },
+  "optItReadsPageOnly": {
+    "message": "यह पेज को केवल तभी पढ़ता है जब आप किसी बॉट से उसके बारे में पूछें या उसे Casama पर भेजें, बैकग्राउंड में कभी नहीं।"
+  },
+  "optWhatYouChooseSend": {
+    "message": "आप जो कुछ भी भेजना चुनते हैं (संदेश, चुना हुआ टेक्स्ट, पेज का टेक्स्ट, स्क्रीनशॉट, या कॉल में आवाज़), वह उस Casama सर्वर पर जाता है जिसमें आपने साइन इन किया है। Casama Cloud पर, जवाब लिखने और काम चलाने के लिए, Casama वह डेटा तीसरे पक्ष के AI और खोज प्रदाताओं को भेजता है: OpenRouter (जो DeepSeek, Google, OpenAI, TypeSafe और Perplexity तक रूट करता है), Google Gemini Live (वॉइस कॉल), और Parallel, Serper या DeepSeek (वेब खोज)। प्रत्येक प्रदाता हमारी गोपनीयता नीति में बताए गए समान या समतुल्य डेटा सुरक्षा स्तर प्रदान करने के लिए बाध्य है और आपकी सामग्री पर कभी AI मॉडल प्रशिक्षित नहीं करता। आपकी अपनी API कुंजी के साथ, डेटा सीधे उस प्रदाता के पास जाता है।"
+  },
+  "optEachMessageShowsContext": {
+    "message": "प्रत्येक संदेश में उसके साथ गया संदर्भ दिखता है, और भेजने से पहले किसी भी हिस्से को हटाया जा सकता है।"
+  },
+  "optYourSignInStays": {
+    "message": "आपका साइन-इन इसी ब्राउज़र में रहता है। यह आपके दूसरे कंप्यूटरों पर कभी सिंक नहीं होता और पेज इसे पढ़ नहीं सकते।"
+  },
+  "optUsageCountsAreOnly": {
+    "message": "उपयोग की गिनती में केवल यह शामिल होता है कि किन सुविधाओं का उपयोग किया जाता है, न कि पेज के पते या सामग्री, और इसे आपके खाते में बंद किया जा सकता है।"
+  },
+  "optCasamasUseInformationFollows": {
+    "message": "Casama द्वारा जानकारी का उपयोग Chrome Web Store की उपयोगकर्ता डेटा नीति का पालन करता है, जिसमें सीमित उपयोग की शर्तें भी शामिल हैं। "
+  },
+  "optReadPrivacyPolicy": {
+    "message": "गोपनीयता नीति पढ़ें"
+  },
+  "optAgreeContinue": {
+    "message": "सहमत हों और जारी रखें"
+  },
+  "optNewCasama": {
+    "message": "Casama पर पहली बार? "
+  },
+  "optCreateAccount": {
+    "message": "खाता बनाएँ"
+  },
+  "optThenComeBackThrough": {
+    "message": ", फिर वेब ऐप में Connect Chrome के ज़रिए वापस आएँ।"
+  },
+  "optThenSignInHere": {
+    "message": ", फिर “किसी दूसरे डिवाइस पर साइन इन करें” से मिले लिंक के ज़रिए यहाँ साइन इन करें।"
+  },
+  "optIsTurnedOffFor": {
+    "message": "$PRODUCT$ अभी बंद है। Casama ऐप हमेशा की तरह काम करते रहेंगे।",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "optThisVersionIsToo": {
+    "message": "यह संस्करण ($VERSION$) $SERVER$ के लिए बहुत पुराना है। $MINVERSION$ या नए संस्करण पर अपडेट करें। ",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "VERSION"
+      },
+      "server": {
+        "content": "$2",
+        "example": "serverLabel(account?.server ?? CLOUD_API)"
+      },
+      "minversion": {
+        "content": "$3",
+        "example": "g.minVersion"
+      }
+    }
+  },
+  "optUpdate": {
+    "message": "अपडेट करें"
+  },
+  "optUpdatesExtensionsByItself": {
+    "message": "$BROWSER$ कुछ घंटों के भीतर एक्सटेंशन अपने आप अपडेट कर देता है।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "optCasamaIsDownFor": {
+    "message": "रखरखाव के लिए Casama अभी बंद है"
+  },
+  "optNotAvailable": {
+    "message": "उपलब्ध नहीं है"
+  },
+  "optSignOut": {
+    "message": "साइन आउट करें"
+  },
+  "optServer": {
+    "message": "सर्वर: "
+  },
+  "optChange": {
+    "message": "बदलें"
+  },
+  "optServerAddress": {
+    "message": "सर्वर का पता"
+  },
+  "optForSelfHostedServer": {
+    "message": "सेल्फ़-होस्टेड सर्वर या Casama Link पते के लिए। Casama Cloud के लिए इसे खाली छोड़ दें।"
+  },
+  "optUseThisServer": {
+    "message": "यह सर्वर उपयोग करें"
+  },
+  "optCancel": {
+    "message": "रद्द करें"
+  },
+  "optContinueWith": {
+    "message": "$NAME$ के साथ जारी रखें",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "PROVIDER_NAMES[name] ?? name[0]!.toUpperCase() + name.slice("
+      }
+    }
+  },
+  "optUseWebApp": {
+    "message": "वेब ऐप उपयोग करें"
+  },
+  "optInCasamaWebApp": {
+    "message": "Casama वेब ऐप में, सेटिंग्स खोलें, फिर दूसरे डिवाइस पर साइन इन करें चुनें, और Connect Chrome दबाएँ। यह पेज अपने आप साइन इन हो जाएगा।"
+  },
+  "optOpenWebApp": {
+    "message": "वेब ऐप खोलें"
+  },
+  "optPasteSignInLink": {
+    "message": "साइन-इन लिंक पेस्ट करें"
+  },
+  "optInAnyCasamaApp": {
+    "message": "किसी भी Casama ऐप में जिसमें आप साइन इन हैं, सेटिंग्स खोलें, फिर दूसरे डिवाइस पर साइन इन करें चुनें, और लिंक कॉपी करें। एक लिंक कुछ मिनटों के लिए, केवल एक बार काम करता है।"
+  },
+  "optSignInLinkOr": {
+    "message": "साइन-इन लिंक या कोड"
+  },
+  "optSignIn": {
+    "message": "साइन इन करें"
+  },
+  "optEmailMeCode": {
+    "message": "मुझे ईमेल से कोड भेजें"
+  },
+  "optWellEmailOneTime": {
+    "message": "हम $SERVER$ पर आपके खाते में एक बार उपयोग होने वाला कोड ईमेल करेंगे।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(ui.server)"
+      }
+    }
+  },
+  "optEmail": {
+    "message": "ईमेल"
+  },
+  "optSendCode": {
+    "message": "कोड भेजें"
+  },
+  "optEnterCode": {
+    "message": "कोड दर्ज करें"
+  },
+  "optWeSentCode": {
+    "message": "हमने $EMAIL$ पर एक कोड भेजा है।",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "sent.email"
+      }
+    }
+  },
+  "optCode": {
+    "message": "कोड"
+  },
+  "optUseAnotherEmail": {
+    "message": "कोई दूसरा ईमेल उपयोग करें"
+  },
+  "optUseCasamaApp": {
+    "message": "Casama ऐप उपयोग करें"
+  },
+  "optSignInFromCasama": {
+    "message": "Casama ऐप से साइन इन करें"
+  },
+  "optAlreadySignedInCasama": {
+    "message": "इस डिवाइस पर Casama में पहले से साइन इन हैं? सीधे ऐप से एक बार उपयोग होने वाला साइन-इन लिंक पाएँ।"
+  },
+  "optOtherWaysSignIn": {
+    "message": "साइन इन करने के अन्य तरीके"
+  },
+  "optAddAccount": {
+    "message": "खाता जोड़ें"
+  },
+  "optSignInCasama": {
+    "message": "Casama में साइन इन करें"
+  },
+  "optYouNeverTypePassword": {
+    "message": "आपको एक्सटेंशन में कभी पासवर्ड टाइप नहीं करना होता।"
+  },
+  "optBack": {
+    "message": "पीछे"
+  },
+  "optAddAccountOrServer": {
+    "message": "कोई खाता या सर्वर जोड़ें…"
+  },
+  "optLoadingBots": {
+    "message": "बॉट लोड हो रहे हैं…"
+  },
+  "optYoureSignedIn": {
+    "message": "आप साइन इन हैं"
+  },
+  "optAccount": {
+    "message": "खाता"
+  },
+  "optWorkspace": {
+    "message": "वर्कस्पेस"
+  },
+  "optWorkspace2": {
+    "message": "वर्कस्पेस: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "org.name"
+      }
+    }
+  },
+  "optYoureNotInWorkspace": {
+    "message": "आप अभी किसी वर्कस्पेस में नहीं हैं। Casama ऐप में एक वर्कस्पेस बनाएँ।"
+  },
+  "optBots": {
+    "message": "बॉट"
+  },
+  "optNoBotsInThis": {
+    "message": "इस वर्कस्पेस में अभी कोई बॉट नहीं है। Casama ऐप में एक बॉट बनाएँ।"
+  },
+  "optOneMoreThing": {
+    "message": "एक और बात"
+  },
+  "setOnAllSitesRecommended": {
+    "message": "सभी साइटों पर (अनुशंसित)"
+  },
+  "setCasamaCanReadWhichever": {
+    "message": "जब आप पूछें, तब आप जिस भी टैब पर हों Casama उसे पढ़ सकता है, और पैनल हर टैब पर आपके साथ रहता है। जब तक आप न पूछें, यह कुछ भी नहीं पढ़ता।"
+  },
+  "setOnSitesYouPick": {
+    "message": "आपकी चुनी हुई साइटों पर"
+  },
+  "setLikeAboveButOnly": {
+    "message": "ऊपर जैसा ही, लेकिन केवल आपकी सूचीबद्ध साइटों पर। बाकी जगह पहले Casama बटन पर क्लिक करें।"
+  },
+  "setWhenYouClick": {
+    "message": "जब आप क्लिक करें"
+  },
+  "setCasamaCanReadTab": {
+    "message": "Casama किसी टैब को केवल तभी पढ़ सकता है जब आप वहाँ उसका बटन दबाएँ, उसका मेनू या शॉर्टकट उपयोग करें।"
+  },
+  "setSites": {
+    "message": "साइटें"
+  },
+  "setWhereMayCasamaRead": {
+    "message": "Casama पेज कहाँ पढ़ सकता है?"
+  },
+  "setSiteAccess": {
+    "message": "साइट एक्सेस"
+  },
+  "setPagesAreReadOnly": {
+    "message": "पेज तभी पढ़े जाते हैं जब आप किसी बॉट से उनके बारे में पूछें या उन्हें सहेजें। इसे कभी भी बदला जा सकता है।"
+  },
+  "setCurrentlyLimitsCasamasSite": {
+    "message": "$BROWSER$ फ़िलहाल आपके सहेजे गए विकल्प से ज़्यादा Casama के साइट एक्सेस को सीमित करता है। इसे बदलने के लिए नीचे कोई विकल्प चुनें और सहेजें पर क्लिक करें।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setSitesOnePerLine": {
+    "message": "साइटें, प्रति पंक्ति एक (“आपकी चुनी हुई साइटों पर” के लिए)"
+  },
+  "setContinue": {
+    "message": "जारी रखें"
+  },
+  "setSave": {
+    "message": "सहेजें"
+  },
+  "setListAtLeastOne": {
+    "message": "कम से कम एक साइट लिखें।"
+  },
+  "setDidntGivePermissionPick": {
+    "message": "$BROWSER$ ने अनुमति नहीं दी। कोई दूसरा विकल्प चुनें, या फिर से कोशिश करें।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPagesAddressTitle": {
+    "message": "पेज का पता और शीर्षक"
+  },
+  "setTextYouveSelected": {
+    "message": "आपका चुना हुआ टेक्स्ट"
+  },
+  "setPagesText": {
+    "message": "पेज का टेक्स्ट"
+  },
+  "setSentWithMessageUnless": {
+    "message": "जब तक आप इसे बंद न करें, संदेश के साथ भेजा जाता है"
+  },
+  "setSystem": {
+    "message": "सिस्टम"
+  },
+  "setLight": {
+    "message": "लाइट"
+  },
+  "setDark": {
+    "message": "डार्क"
+  },
+  "setTheme": {
+    "message": "थीम"
+  },
+  "setAppearance": {
+    "message": "दिखावट"
+  },
+  "setNeverList": {
+    "message": "ब्लॉक सूची"
+  },
+  "setNeverReadTheseSites": {
+    "message": "ये साइटें कभी न पढ़ें"
+  },
+  "setAlwaysOffCasamasOwn": {
+    "message": "हमेशा बंद: Casama के अपने पेज, और पासवर्ड या कार्ड फ़ील्ड वाले पेज। डिफ़ॉल्ट रूप से बंद: बैंकिंग और भुगतान, स्वास्थ्य साइटें, पासवर्ड मैनेजर और सरकारी पहचान पत्र वाली साइटें। नीचे अपनी साइटें जोड़ें, प्रति पंक्ति एक।"
+  },
+  "setYoureSignedOut": {
+    "message": "आप साइन आउट हो गए हैं।"
+  },
+  "setCouldntSaveThatPreference": {
+    "message": "वह प्राथमिकता सहेजी नहीं जा सकी ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "setNoDevicesTakeNotifications": {
+    "message": "अभी कोई डिवाइस सूचनाएँ नहीं लेता।"
+  },
+  "setCouldntLoadDevices": {
+    "message": "डिवाइस लोड नहीं हो सके।"
+  },
+  "setNotificationsPrivacy": {
+    "message": "सूचनाएँ और गोपनीयता"
+  },
+  "setShowNotificationWhenBot": {
+    "message": "जब किसी बॉट को आपकी ज़रूरत हो या वह काम पूरा कर ले, तो सूचना दिखाएँ"
+  },
+  "setShareWhichFeaturesI": {
+    "message": "मेरे फ़ीचर उपयोग की जानकारी साझा करें (पेज की सामग्री या पते कभी नहीं)"
+  },
+  "setShareCrashReportsNever": {
+    "message": "क्रैश रिपोर्ट साझा करें (पेज की सामग्री या पते कभी नहीं)"
+  },
+  "setSignedInDevices": {
+    "message": "साइन-इन किए गए डिवाइस"
+  },
+  "setSignOutCasamaOn": {
+    "message": "इस ब्राउज़र सहित, हर डिवाइस पर Casama से साइन आउट करें?"
+  },
+  "setSignedOutEverywhere": {
+    "message": "हर जगह से साइन आउट हो गया।"
+  },
+  "setSignOutEverywhere": {
+    "message": "हर जगह से साइन आउट करें"
+  },
+  "setSettings": {
+    "message": "सेटिंग्स"
+  },
+  "setMore": {
+    "message": "अधिक"
+  },
+  "setKeyboardShortcuts": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "setGetCasamaOnOther": {
+    "message": "अन्य डिवाइस पर Casama प्राप्त करें"
+  },
+  "setWhatsNew": {
+    "message": "नया क्या है"
+  },
+  "setHelp": {
+    "message": "सहायता"
+  },
+  "setWillAskUseYour": {
+    "message": "$BROWSER$ आपका माइक्रोफ़ोन उपयोग करने की अनुमति माँगेगा।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setDidntAllowItCheck": {
+    "message": "$BROWSER$ ने इसकी अनुमति नहीं दी। $BROWSER2$ की साइट सेटिंग्स में Casama के लिए माइक्रोफ़ोन सेटिंग जाँचें।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      },
+      "browser2": {
+        "content": "$2",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setAllowMicrophone": {
+    "message": "माइक्रोफ़ोन की अनुमति दें"
+  },
+  "setDoneCloseThisTab": {
+    "message": "हो गया। इस टैब को बंद करें और पैनल में माइक बटन का उपयोग करें।"
+  },
+  "setMicrophoneAllowed": {
+    "message": "माइक्रोफ़ोन की अनुमति दी गई"
+  },
+  "setDictation": {
+    "message": "डिक्टेशन"
+  },
+  "setShareTabInFront": {
+    "message": "आपके द्वारा अनुमत किसी बॉट के पूछने पर सामने वाला टैब साझा करें"
+  },
+  "setForWhatAmI": {
+    "message": "आपके फ़ोन या किसी चैट ऐप से “मैं अभी क्या देख रहा हूँ?” पूछने के लिए: पता, शीर्षक, आपका चुना हुआ हिस्सा और पेज का टेक्स्ट (साइट एक्सेस के साथ)। केवल पूछने पर पढ़ा जाता है; कभी सहेजा नहीं जाता।"
+  },
+  "setLetBotsYouAllow": {
+    "message": "आपके द्वारा अनुमत बॉट को अपना इतिहास और बुकमार्क खोजने दें"
+  },
+  "setForArticleIRead": {
+    "message": "“वह लेख जो मैंने पिछले हफ़्ते पढ़ा था” जैसी खोजों के लिए। केवल खोज से मेल खाने वाले पेज भेजे जाते हैं; कभी सहेजे नहीं जाते।"
+  },
+  "setStartYourRoutinesFrom": {
+    "message": "इस ब्राउज़र से अपने रूटीन शुरू करें"
+  },
+  "setWhenYouOpenSite": {
+    "message": "जब आप कोई ऐसी साइट खोलें जिसका नाम रूटीन में हो, कोई डाउनलोड पूरा हो, या आप बुकमार्क जोड़ें। केवल वे इवेंट भेजे जाते हैं, और तभी जब आपका कोई रूटीन उन पर शुरू हो। बैंकिंग, स्वास्थ्य, पासवर्ड मैनेजर और सरकारी पहचान पत्र वाली साइटें कभी रूटीन शुरू नहीं करतीं।"
+  },
+  "setActivityRecap": {
+    "message": "गतिविधि सारांश"
+  },
+  "setMinutesPerSitePer": {
+    "message": "दिन के अंत के सारांश के लिए प्रति साइट, प्रति घंटे के मिनट (केवल साइट के नाम, कभी पेज या शीर्षक नहीं)। 30 दिनों तक रखे जाते हैं।"
+  },
+  "setThisBrowserAsDevice": {
+    "message": "एक डिवाइस के रूप में यह ब्राउज़र"
+  },
+  "setSaving": {
+    "message": "सहेजा जा रहा है…"
+  },
+  "setDidntGivePermissionSo": {
+    "message": "$BROWSER$ ने अनुमति नहीं दी, इसलिए यह बंद ही रहता है।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setPrivateModelsOnly": {
+    "message": "केवल निजी मॉडल"
+  },
+  "setWhatThisBrowserShares": {
+    "message": "यह ब्राउज़र जो साझा करता है, और पैनल से जो पेज सामग्री भेजी जाती है, वह केवल उन्हीं बॉटों के पास जाती है जिनके सभी मॉडल निजी रूप से चलते हैं। अन्यथा जहाँ संभव हो इस कंप्यूटर पर ब्राउज़र का बिल्ट-इन मॉडल जवाब देता है, या कुछ भी नहीं भेजा जाता।"
+  },
+  "setPickWhichBotsMay": {
+    "message": "Casama में, सेटिंग्स के अंतर्गत डिवाइस कनेक्शन में चुनें कि कौन-से बॉट पूछ सकते हैं। "
+  },
+  "setOpenDeviceConnections": {
+    "message": "डिवाइस कनेक्शन खोलें"
+  },
+  "setListeningForBotsRequests": {
+    "message": "बॉटों के अनुरोधों की प्रतीक्षा की जा रही है।"
+  },
+  "setConnecting": {
+    "message": "कनेक्ट हो रहा है…"
+  },
+  "setBringInYourBookmarks": {
+    "message": "अपने बुकमार्क लाएँ"
+  },
+  "setYourBookmarksReadingList": {
+    "message": "आपके बुकमार्क और रीडिंग लिस्ट एक बार में शीर्षकों और पतों की एक सूची के रूप में किसी बॉट की जानकारी में जाते हैं। इसके बाद कुछ भी सिंक नहीं होता। सुरक्षा गार्ड जिन पेजों को बाहर रखता है वे छोड़ दिए जाते हैं।"
+  },
+  "setCouldntLoadYourBots": {
+    "message": "आपके बॉट लोड नहीं हो सके। फिर से कोशिश करने के लिए सेटिंग्स दोबारा खोलें।"
+  },
+  "setBot": {
+    "message": "बॉट"
+  },
+  "setDidntGivePermission": {
+    "message": "$BROWSER$ ने अनुमति नहीं दी।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringingThemIn": {
+    "message": "लाए जा रहे हैं…"
+  },
+  "setYouKeepThisBrowsers": {
+    "message": "आपने इस ब्राउज़र की सामग्री केवल निजी मॉडल तक सीमित रखी है, और यह बॉट होस्टेड मॉडल उपयोग करता है।"
+  },
+  "setThereAreNoBookmarks": {
+    "message": "लाने के लिए कोई बुकमार्क नहीं है।"
+  },
+  "setBookmarksFrom": {
+    "message": "$BROWSER$ से बुकमार्क",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setBringInBookmarks": {
+    "message": "बुकमार्क लाएँ"
+  },
+  "setIncludeReadingList": {
+    "message": "रीडिंग लिस्ट शामिल करें"
+  },
+  "setDidntGiveAccessGoogle": {
+    "message": "$BROWSER$ ने Google Meet का एक्सेस नहीं दिया, इसलिए यह बंद ही रहता है।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "setMeetingNotesFromCaptions": {
+    "message": "कैप्शन से मीटिंग नोट्स"
+  },
+  "setOnGoogleMeetCall": {
+    "message": "Google Meet कॉल पर, इसे Casama के पैनल से शुरू करें: आपके व्यू में मौजूद सभी लोगों को एक बैनर बताता है कि नोट्स लिए जा रहे हैं, और रोकने पर कैप्शन ट्रांसक्रिप्ट के रूप में एक बॉट के पास जाते हैं। पहले Meet में कैप्शन चालू करें।"
+  },
+  "toolsOnlyWebPagesCan": {
+    "message": "केवल वेब पेजों पर नज़र रखी जा सकती है।"
+  },
+  "toolsClickPriceWatch": {
+    "message": "नज़र रखने के लिए कीमत पर क्लिक करें"
+  },
+  "toolsClickPartPageWatch": {
+    "message": "नज़र रखने के लिए पेज के हिस्से पर क्लिक करें"
+  },
+  "toolsThatPartHasNo": {
+    "message": "उस हिस्से में नज़र रखने के लिए कोई टेक्स्ट नहीं है। कोई बड़ा हिस्सा चुनें।"
+  },
+  "toolsPriceGoesDown": {
+    "message": "कीमत कम होने पर"
+  },
+  "toolsOnlyWebPagesCan2": {
+    "message": "केवल वेब पेजों को बाद में पढ़ा जा सकता है।"
+  },
+  "toolsOnlyFilesOnPublic": {
+    "message": "इस तरह केवल सार्वजनिक वेब की फ़ाइलें ही भेजी जा सकती हैं।"
+  },
+  "toolsHasNoComputerIts": {
+    "message": "$NAME$ का अभी अपना कोई कंप्यूटर नहीं है।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "toolsFileCouldntBeDownloaded": {
+    "message": "फ़ाइल डाउनलोड नहीं हो सकी ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "toolsThatLinkLeadsSomewhere": {
+    "message": "यह लिंक ऐसी जगह जाता है जहाँ से Casama भेजता नहीं है।"
+  },
+  "toolsThatLinkOpensWeb": {
+    "message": "यह लिंक कोई फ़ाइल नहीं, बल्कि वेब पेज खोलता है (इसमें आपको साइन इन करना पड़ सकता है)।"
+  },
+  "toolsFilesSentComputerAre": {
+    "message": "कंप्यूटर पर भेजी जाने वाली फ़ाइलों की सीमा 100 MB है।"
+  },
+  "toolsComputerDidntTakeFile": {
+    "message": "कंप्यूटर ने फ़ाइल स्वीकार नहीं की ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "put.status"
+      }
+    }
+  },
+  "toolsTheresNoTextOn": {
+    "message": "इस पेज पर पढ़ने के लिए कोई टेक्स्ट नहीं है।"
+  },
+  "panelWelcomeCasama": {
+    "message": "Casama में आपका स्वागत है"
+  },
+  "panelFinishSettingUpIn": {
+    "message": "पहले सेटिंग्स में सेटअप पूरा करें: वहाँ बताया गया है कि क्या भेजा जाता है और साइन इन करने का विकल्प मिलता है।"
+  },
+  "panelOpenSettings": {
+    "message": "सेटिंग्स खोलें"
+  },
+  "panelIsOff": {
+    "message": "$PRODUCT$ बंद है",
+    "placeholders": {
+      "product": {
+        "content": "$1",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelItsTurnedOffFor": {
+    "message": "यह अभी बंद है। वापस आने पर Casama सूचित करेगा।"
+  },
+  "panelUpdateNeeded": {
+    "message": "अपडेट ज़रूरी है"
+  },
+  "panelUpdateOrNewerKeep": {
+    "message": "$PRODUCT$ का उपयोग जारी रखने के लिए $MINVERSION$ या नए संस्करण पर अपडेट करें।",
+    "placeholders": {
+      "minversion": {
+        "content": "$1",
+        "example": "g.minVersion"
+      },
+      "product": {
+        "content": "$2",
+        "example": "productName()"
+      }
+    }
+  },
+  "panelDownForMaintenance": {
+    "message": "रखरखाव के लिए बंद है"
+  },
+  "panelSignInOnceIn": {
+    "message": "वेब ऐप, साइन-इन लिंक या ईमेल कोड के ज़रिए सेटिंग्स में एक बार साइन इन करें।"
+  },
+  "panelNoWorkspaceYet": {
+    "message": "अभी कोई वर्कस्पेस नहीं"
+  },
+  "panelCreateWorkspaceInCasama": {
+    "message": "Casama ऐप में एक वर्कस्पेस बनाएँ, फिर वापस आएँ।"
+  },
+  "panelSwitchAccount": {
+    "message": "खाता बदलें"
+  },
+  "panelOpenInSeparateWindow": {
+    "message": "अलग विंडो में खोलें"
+  },
+  "panelChat": {
+    "message": "चैट"
+  },
+  "panelInbox": {
+    "message": "इनबॉक्स"
+  },
+  "panelLibrary": {
+    "message": "लाइब्रेरी"
+  },
+  "panelContinueOnYourPhone": {
+    "message": "अपने फ़ोन पर जारी रखें"
+  },
+  "panelApproveBotStepsChat": {
+    "message": "कहीं से भी बॉट के चरण मंज़ूर करें, चैट करें और वॉइस कॉल लें।"
+  },
+  "panelGetApp": {
+    "message": "ऐप डाउनलोड करें"
+  },
+  "panelNotNow": {
+    "message": "अभी नहीं"
+  },
+  "panelCasamasBackgroundDidntAnswer": {
+    "message": "Casama के बैकग्राउंड ने जवाब नहीं दिया। फिर से कोशिश करें।"
+  },
+  "panelThisBrowserIsPaired": {
+    "message": "यह ब्राउज़र पेयर किया गया है।"
+  },
+  "panelYourWorkspaceDoesntLet": {
+    "message": "आपका वर्कस्पेस बॉटों को सदस्यों के ब्राउज़र का उपयोग नहीं करने देता।"
+  },
+  "panelLetBotsUseThis": {
+    "message": "बॉट को यह ब्राउज़र उपयोग करने दें"
+  },
+  "panelYourBotsCanThen": {
+    "message": "फिर जब आप कहें, तो आपके बॉट इस ब्राउज़र में पेज खोल सकते हैं। जोखिम वाले चरणों के लिए आपसे पहले पूछा जाएगा।"
+  },
+  "panelAddedYourBotWill": {
+    "message": "जोड़ा गया। आपका बॉट आपके अगले सारांश में इसका निचोड़ देगा।"
+  },
+  "panelPickBotFirst": {
+    "message": "पहले एक बॉट चुनें।"
+  },
+  "panelWatchingItWillTell": {
+    "message": "नज़र रखी जा रही है। बदलाव होने पर $NAME$ आपको बताएगा।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "bot.name"
+      }
+    }
+  },
+  "panelSendingFile": {
+    "message": "फ़ाइल भेजी जा रही है…"
+  },
+  "panelIsInComputerUnder": {
+    "message": "$NAME$, $NAME2$ के कंप्यूटर में Downloads फ़ोल्डर में है।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "bot.name"
+      }
+    }
+  },
+  "inboxLoading": {
+    "message": "लोड हो रहा है…"
+  },
+  "inboxAll": {
+    "message": "सभी"
+  },
+  "inboxNeedsYou": {
+    "message": "आपकी ज़रूरत है"
+  },
+  "inboxBriefs": {
+    "message": "सारांश"
+  },
+  "inboxUpdates": {
+    "message": "अपडेट"
+  },
+  "inboxApprovals": {
+    "message": "मंज़ूरियाँ"
+  },
+  "inboxNeedsYouOnScreen": {
+    "message": "स्क्रीन पर आपकी ज़रूरत है"
+  },
+  "inboxAskedFor": {
+    "message": "माँगा गया"
+  },
+  "inboxSkillProposals": {
+    "message": "स्किल प्रस्ताव"
+  },
+  "inboxSuggestions": {
+    "message": "सुझाव"
+  },
+  "inboxWorkingNow": {
+    "message": "अभी काम कर रहा है"
+  },
+  "inboxMarkAllRead": {
+    "message": "सभी को पढ़ा हुआ मानें"
+  },
+  "inboxNothingNeedsYouRight": {
+    "message": "अभी किसी चीज़ को आपकी ज़रूरत नहीं है।"
+  },
+  "inboxTodaysBrief": {
+    "message": "आज का सारांश"
+  },
+  "inboxReadItAllIn": {
+    "message": "सब Casama में पढ़ें"
+  },
+  "inboxOpenInCasama": {
+    "message": "Casama में खोलें"
+  },
+  "inboxRisk": {
+    "message": "$NAME$ · $RISK$$PLACENOTE$ · $WHEN$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(a.bot_id)"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "a.risk"
+      },
+      "placenote": {
+        "content": "$3",
+        "example": "placeNote"
+      },
+      "when": {
+        "content": "$4",
+        "example": "ago(a.created_at)"
+      }
+    }
+  },
+  "inboxApproved": {
+    "message": "मंज़ूर"
+  },
+  "inboxDenied": {
+    "message": "अस्वीकृत"
+  },
+  "inboxApprove": {
+    "message": "मंज़ूर करें"
+  },
+  "inboxPreviewInstructions": {
+    "message": "निर्देशों का पूर्वावलोकन"
+  },
+  "inboxSavedSkill": {
+    "message": "स्किल “$NAME$” सहेजा गया।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "p.name"
+      }
+    }
+  },
+  "inboxDismissed": {
+    "message": "ख़ारिज किया गया।"
+  },
+  "inboxDismiss": {
+    "message": "हटाएँ"
+  },
+  "inboxSetupKey": {
+    "message": "सेटअप कुंजी"
+  },
+  "inboxValue": {
+    "message": "मान"
+  },
+  "inboxSendServer": {
+    "message": "सर्वर पर भेजें"
+  },
+  "inboxDecline": {
+    "message": "अस्वीकार करें"
+  },
+  "inboxAsksFor": {
+    "message": "$NAME$ ने $NAME2$ माँगा है",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(s.bot_id)"
+      },
+      "name2": {
+        "content": "$2",
+        "example": "s.name"
+      }
+    }
+  },
+  "inboxDeclined": {
+    "message": "अस्वीकृत"
+  },
+  "inboxSentBotCanUse": {
+    "message": "भेजा गया। बॉट अब इसका उपयोग कर सकता है।"
+  },
+  "inboxOnIt": {
+    "message": "अभी करता हूँ"
+  },
+  "inboxWontSuggestAgain": {
+    "message": "फिर से सुझाव नहीं देगा"
+  },
+  "inboxDismissed2": {
+    "message": "ख़ारिज किया गया"
+  },
+  "inboxDoIt": {
+    "message": "कर दें"
+  },
+  "inboxDontSuggestAgain": {
+    "message": "फिर से सुझाव न दें"
+  },
+  "inboxOpen": {
+    "message": "खोलें"
+  },
+  "inboxMarkRead": {
+    "message": "पढ़ा हुआ मानें"
+  },
+  "inboxIsWorking": {
+    "message": "$NAME$ काम कर रहा है",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "this.name(r.bot_id)"
+      }
+    }
+  },
+  "inboxStopped": {
+    "message": "रोका गया"
+  },
+  "inboxStop": {
+    "message": "रोकें"
+  },
+  "inboxWatch": {
+    "message": "नज़र रखें"
+  },
+  "chatComputerPlace": {
+    "message": "कंप्यूटर की जगह"
+  },
+  "chatRecordThisTabWith": {
+    "message": "इस टैब को इसकी आवाज़ के साथ दो मिनट तक रिकॉर्ड करें"
+  },
+  "chatRecordThisTab": {
+    "message": "यह टैब रिकॉर्ड करें"
+  },
+  "chatRecord": {
+    "message": "रिकॉर्ड करें"
+  },
+  "chatAskAboutThisPage": {
+    "message": "इस पेज के बारे में पूछें…"
+  },
+  "chatMessage": {
+    "message": "संदेश"
+  },
+  "chatSend": {
+    "message": "भेजें"
+  },
+  "chatConversation": {
+    "message": "बातचीत"
+  },
+  "chatAttachFile": {
+    "message": "फ़ाइल अटैच करें"
+  },
+  "chatAttach": {
+    "message": "संलग्न करें"
+  },
+  "chatDragBoxOverPage": {
+    "message": "पेज पर एक बॉक्स खींचें"
+  },
+  "chatScreenshotPartPage": {
+    "message": "पेज के हिस्से का स्क्रीनशॉट लें"
+  },
+  "chatRegion": {
+    "message": "क्षेत्र"
+  },
+  "chatPointAtPartPage": {
+    "message": "पेज के किसी हिस्से की ओर इशारा करें"
+  },
+  "chatPoint": {
+    "message": "इशारा करें"
+  },
+  "chatNewConversation": {
+    "message": "नई बातचीत"
+  },
+  "chatNew": {
+    "message": "नया"
+  },
+  "chatTalkWithBot": {
+    "message": "बॉट से बात करें"
+  },
+  "chatStartLiveCall": {
+    "message": "लाइव कॉल शुरू करें"
+  },
+  "chatCall": {
+    "message": "कॉल"
+  },
+  "chatDailyLimitResetApplied": {
+    "message": "दैनिक सीमा रीसेट लागू हो गया।"
+  },
+  "chatYourWorkspaceIsOut": {
+    "message": "आपके वर्कस्पेस के क्रेडिट समाप्त हो गए हैं।"
+  },
+  "chatTodaysCasamaCloudLimit": {
+    "message": "आज की Casama Cloud सीमा समाप्त हो गई है।"
+  },
+  "chatGroupChats": {
+    "message": "ग्रुप चैट"
+  },
+  "chatGeneral": {
+    "message": "सामान्य"
+  },
+  "chatLoadEarlier": {
+    "message": "पहले के संदेश लोड करें"
+  },
+  "chatWatchingPriceDrops": {
+    "message": "कीमत में गिरावट पर नज़र रखी जा रही है।"
+  },
+  "chatStoppedWatchingPrice": {
+    "message": "कीमत पर नज़र रखना बंद किया गया।"
+  },
+  "chatPreviousVersion": {
+    "message": "पिछला संस्करण"
+  },
+  "chatNextVersion": {
+    "message": "अगला संस्करण"
+  },
+  "chatSaveResend": {
+    "message": "सहेजें और फिर भेजें"
+  },
+  "chatEdit": {
+    "message": "संपादित करें"
+  },
+  "chatReportThisReplyReason": {
+    "message": "इस जवाब की रिपोर्ट करें? कारण ($REASONS$):",
+    "placeholders": {
+      "reasons": {
+        "content": "$1",
+        "example": "reasons.join(\", \")"
+      }
+    }
+  },
+  "chatReportedThankYou": {
+    "message": "रिपोर्ट किया गया। धन्यवाद।"
+  },
+  "chatReactions": {
+    "message": "प्रतिक्रियाएँ"
+  },
+  "chatReactWith": {
+    "message": "$E$ से प्रतिक्रिया दें",
+    "placeholders": {
+      "e": {
+        "content": "$1",
+        "example": "e"
+      }
+    }
+  },
+  "chatReact": {
+    "message": "प्रतिक्रिया दें"
+  },
+  "chatCouldntDownloadThatFile": {
+    "message": "वह फ़ाइल डाउनलोड नहीं हो सकी।"
+  },
+  "chatReadAloud": {
+    "message": "बोलकर सुनना"
+  },
+  "chatRegenerate": {
+    "message": "फिर से बनाएँ"
+  },
+  "chatCopied": {
+    "message": "कॉपी किया गया"
+  },
+  "chatCopy": {
+    "message": "कॉपी करें"
+  },
+  "chatReport": {
+    "message": "रिपोर्ट करें"
+  },
+  "chatWhatWasSent": {
+    "message": "क्या भेजा गया था"
+  },
+  "chatOnlyYourMessage": {
+    "message": "केवल आपका संदेश"
+  },
+  "chatOpenRunsTimeline": {
+    "message": "रन की टाइमलाइन खोलें"
+  },
+  "chatPage": {
+    "message": "पेज: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "c.title"
+      }
+    }
+  },
+  "chatPageAddress": {
+    "message": "पेज का पता"
+  },
+  "chatSelection": {
+    "message": "चुना हुआ हिस्सा · $SIZE$",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(c.selection.trim().length)"
+      }
+    }
+  },
+  "chatTranscript": {
+    "message": "ट्रांसक्रिप्ट"
+  },
+  "chatPageText": {
+    "message": "पेज का टेक्स्ट"
+  },
+  "chatScreenshot": {
+    "message": "स्क्रीनशॉट"
+  },
+  "chatRemoveAppMention": {
+    "message": "ऐप मेंशन हटाएँ"
+  },
+  "chatTenFilesAtMost": {
+    "message": "अधिकतम दस फ़ाइलें।"
+  },
+  "chatFilesAreLimited50": {
+    "message": "फ़ाइलों की सीमा 50 MB है।"
+  },
+  "chatImageCouldntBeLoaded": {
+    "message": "इमेज लोड नहीं हो सकी ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "chatNoTabOpen": {
+    "message": "कोई टैब खुला नहीं है।"
+  },
+  "chatStop": {
+    "message": "रोकें $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "clock(sec)"
+      }
+    }
+  },
+  "chatNothingWasRecorded": {
+    "message": "कुछ भी रिकॉर्ड नहीं हुआ।"
+  },
+  "chatPartPagePng": {
+    "message": "पेज का हिस्सा.png"
+  },
+  "chatDictate": {
+    "message": "बोलकर लिखें"
+  },
+  "chatDictateMessage": {
+    "message": "संदेश बोलकर लिखें"
+  },
+  "chatMic": {
+    "message": "माइक"
+  },
+  "chatAllowMicrophoneInTab": {
+    "message": "जो टैब खुले उसमें माइक्रोफ़ोन की अनुमति दें, फिर से कोशिश करें।"
+  },
+  "chatWritingDownWhatYou": {
+    "message": "आपने जो कहा, उसे लिखा जा रहा है…"
+  },
+  "chatScreenshotPng": {
+    "message": "Screenshot.png"
+  },
+  "chatSending": {
+    "message": "$LABEL$ भेजा जा रहा है…",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "f.label"
+      }
+    }
+  },
+  "chatTab": {
+    "message": "टैब: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPartPage": {
+    "message": "पेज का हिस्सा: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "x.label"
+      }
+    }
+  },
+  "chatPageTextTrimmedFrom": {
+    "message": "पेज का टेक्स्ट, इस कंप्यूटर पर $SIZE$ से छोटा किया गया",
+    "placeholders": {
+      "size": {
+        "content": "$1",
+        "example": "sizeLabel(trimmedFrom)"
+      }
+    }
+  },
+  "chatConnected": {
+    "message": "$LABEL$ कनेक्ट किया गया",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatCheckingItsWork": {
+    "message": "अपना काम जाँच रहा है…"
+  },
+  "chatReadItFirstIt": {
+    "message": "पहले इसे पढ़ें: यह पेज के टेक्स्ट बॉक्स में जाता है, और पेज इसे देख सकता है।"
+  },
+  "chatThatPageHasChanged": {
+    "message": "वह पेज बदल गया है; इसके बजाय जवाब कॉपी करें।"
+  },
+  "chatPutIntoTextBox": {
+    "message": "टेक्स्ट बॉक्स में डाल दिया गया। इसे जाँचें, फिर खुद भेजें।"
+  },
+  "chatTextBoxIsGone": {
+    "message": "टेक्स्ट बॉक्स हट गया है; इसके बजाय जवाब कॉपी करें।"
+  },
+  "chatPutItInText": {
+    "message": "इसे टेक्स्ट बॉक्स में डालें"
+  },
+  "chatWorking": {
+    "message": "काम हो रहा है: $TOOL$ ($PLACE$)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "place": {
+        "content": "$2",
+        "example": "place"
+      }
+    }
+  },
+  "chatWorking2": {
+    "message": "काम हो रहा है: $TOOL$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      }
+    }
+  },
+  "chatToolFailed": {
+    "message": "टूल विफल रहा"
+  },
+  "chatBotNeedsYourHelp": {
+    "message": "बॉट को स्क्रीन पर आपकी मदद की ज़रूरत है।"
+  },
+  "chatServer": {
+    "message": "सर्वर"
+  },
+  "chatLocalServer": {
+    "message": "लोकल सर्वर"
+  },
+  "chatNeedsYouSignIn": {
+    "message": "$LABEL$ के लिए आपको Casama डेस्कटॉप ऐप में फिर से साइन इन करना होगा।",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "label"
+      }
+    }
+  },
+  "chatSavedAboutYou": {
+    "message": "“आपके बारे में” में सहेजा गया।"
+  },
+  "chatSavedMemory": {
+    "message": "मेमोरी में सहेजा गया।"
+  },
+  "chatUndo": {
+    "message": "पूर्ववत करें"
+  },
+  "chatUndone": {
+    "message": "पूर्ववत किया गया"
+  },
+  "chatUsingSkill": {
+    "message": "स्किल उपयोग हो रहा है: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "String(p.name ?? \"\")"
+      }
+    }
+  },
+  "chatSwitchedFallbackModel": {
+    "message": "फ़ॉलबैक मॉडल पर स्विच किया गया।"
+  },
+  "chatSavedCheckpoint": {
+    "message": "रीस्टोर पॉइंट सहेजा गया: $LABEL$",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "String(p.label ?? \"\")"
+      }
+    }
+  },
+  "chatStartingBotsComputer": {
+    "message": "बॉट का कंप्यूटर शुरू हो रहा है…"
+  },
+  "chatWidgetUpdated": {
+    "message": "विजेट अपडेट किया गया"
+  },
+  "chatWidget": {
+    "message": "विजेट: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "title"
+      }
+    }
+  },
+  "chatRunFailed": {
+    "message": "रन विफल रहा।"
+  },
+  "chatStopped": {
+    "message": "रोका गया।"
+  },
+  "chatClickPartPageYou": {
+    "message": "पेज के जिस हिस्से की बात हो रही है, उस पर क्लिक करें"
+  },
+  "chatSkill": {
+    "message": "स्किल · $DESCRIPTION$",
+    "placeholders": {
+      "description": {
+        "content": "$1",
+        "example": "sk.description.slice(0, 50)"
+      }
+    }
+  },
+  "chatUseYourSkill": {
+    "message": "अपना $NAME$ स्किल उपयोग करें: ",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "sk.name"
+      }
+    }
+  },
+  "chatNoPageCommandsYet": {
+    "message": "अभी कोई पेज कमांड नहीं है"
+  },
+  "chatAddThemInSettings": {
+    "message": "इन्हें सेटिंग्स में जोड़ें"
+  },
+  "chatAskAllBotsIn": {
+    "message": "इस समूह के सभी बॉटों से पूछें"
+  },
+  "chatBotInThisGroup": {
+    "message": "इस समूह का बॉट"
+  },
+  "chatApps": {
+    "message": "ऐप्स"
+  },
+  "chatTabs": {
+    "message": "टैब"
+  },
+  "chatAllowCasamaListOpen": {
+    "message": "Casama को खुले टैब की सूची देखने की अनुमति दें"
+  },
+  "chatNeededPickAnotherTab": {
+    "message": "@ के साथ कोई दूसरा टैब चुनने के लिए ज़रूरी"
+  },
+  "chatCasamaNeedsSeeYour": {
+    "message": "टैब जोड़ने के लिए Casama को आपके टैब के शीर्षक देखने की ज़रूरत है।"
+  },
+  "chatThisPageBefore": {
+    "message": "यह पेज पहले: $BITS$",
+    "placeholders": {
+      "bits": {
+        "content": "$1",
+        "example": "bits.join(\" · \")"
+      }
+    }
+  },
+  "chatShow": {
+    "message": "दिखाएँ"
+  },
+  "chatNothingOnServerFor": {
+    "message": "सर्वर पर इस पेज के लिए कुछ नहीं है।"
+  },
+  "chatOnThisComputer": {
+    "message": "इस कंप्यूटर पर:"
+  },
+  "chatThisComputer": {
+    "message": "यह कंप्यूटर"
+  },
+  "chatAnsweredOnThisComputer": {
+    "message": "इस कंप्यूटर पर जवाब दिया गया। कुछ भी नहीं भेजा गया।"
+  },
+  "chatAnsweringOnThisComputer": {
+    "message": "इस कंप्यूटर पर जवाब दिया जा रहा है…"
+  },
+  "chatAnsweredOnThisComputer2": {
+    "message": "इस कंप्यूटर पर जवाब दिया गया: आपने पेज की सामग्री केवल निजी मॉडल तक सीमित रखी है। कुछ भी नहीं भेजा गया।"
+  },
+  "chatOnCall": {
+    "message": "कॉल पर"
+  },
+  "chatCallEnded": {
+    "message": "कॉल समाप्त हुई"
+  },
+  "chatCallCouldntStart": {
+    "message": "कॉल शुरू नहीं हो सकी"
+  },
+  "chatUnmute": {
+    "message": "अनम्यूट करें"
+  },
+  "chatMute": {
+    "message": "म्यूट करें"
+  },
+  "chatHangUp": {
+    "message": "कॉल काटें"
+  },
+  "chatClose": {
+    "message": "बंद करें"
+  },
+  "chatApproveThisStep": {
+    "message": "क्या यह चरण मंज़ूर करें?"
+  },
+  "chatRisk": {
+    "message": "$TOOL$ · $RISK$$PLACELINE$",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "tool"
+      },
+      "risk": {
+        "content": "$2",
+        "example": "risk"
+      },
+      "placeline": {
+        "content": "$3",
+        "example": "placeLine"
+      }
+    }
+  },
+  "riskLow": {
+    "message": "कम जोखिम"
+  },
+  "riskMedium": {
+    "message": "मध्यम जोखिम"
+  },
+  "riskHigh": {
+    "message": "उच्च जोखिम"
+  },
+  "riskOnPlace": {
+    "message": " · $PLACE$ पर",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "Office Mac"
+      }
+    }
+  },
+  "actItPutsFileInto": {
+    "message": "यह $HOST$ के एक पेज में $FILE$ डालता है",
+    "placeholders": {
+      "file": {
+        "content": "$1",
+        "example": "report.pdf"
+      },
+      "host": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "moreTranslatePage": {
+    "message": "पेज का अनुवाद करें"
+  },
+  "morePageIsAlreadyIn": {
+    "message": "पेज पहले से ही आपकी भाषा में है।"
+  },
+  "moreTranslatedOnThisComputer": {
+    "message": "इस कंप्यूटर पर अनुवाद किया गया।"
+  },
+  "moreTranslateThisPageInto": {
+    "message": "इस पेज का अनुवाद मेरी भाषा में करें।"
+  },
+  "moreReadPageAloud": {
+    "message": "पेज को ज़ोर से पढ़ें"
+  },
+  "moreReadingAloudTapAgain": {
+    "message": "ज़ोर से पढ़ा जा रहा है। रोकने के लिए फिर से टैप करें।"
+  },
+  "moreWatchPartThisPage": {
+    "message": "इस पेज के हिस्से पर नज़र रखें"
+  },
+  "moreReadItForMe": {
+    "message": "मेरे लिए इसे बाद में पढ़ें"
+  },
+  "moreSendTheseTabs": {
+    "message": "ये टैब भेजें"
+  },
+  "moreCasamaNeedsSeeYour": {
+    "message": "टैब भेजने के लिए Casama को उन्हें देखने की ज़रूरत है।"
+  },
+  "moreNoneTheseTabsCan": {
+    "message": "इनमें से कोई भी टैब भेजा नहीं जा सकता।"
+  },
+  "moreSearchCasama": {
+    "message": "Casama में खोजें"
+  },
+  "moreThisPage": {
+    "message": "यह पेज"
+  },
+  "moreRoutines": {
+    "message": "रूटीन"
+  },
+  "moreLiveView": {
+    "message": "लाइव व्यू"
+  },
+  "moreUsageThisMonth": {
+    "message": "इस महीने का उपयोग"
+  },
+  "moreYourBrowser": {
+    "message": "आपका ब्राउज़र"
+  },
+  "moreThisBrowser": {
+    "message": "यह ब्राउज़र"
+  },
+  "moreSearching": {
+    "message": "खोजा जा रहा है…"
+  },
+  "moreNothingFound": {
+    "message": "कुछ नहीं मिला।"
+  },
+  "moreIsRunning": {
+    "message": "$NAME$ चल रहा है।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "r.name"
+      }
+    }
+  },
+  "moreRunNow": {
+    "message": "अभी चलाएँ"
+  },
+  "morePause": {
+    "message": "रोकें"
+  },
+  "moreResume": {
+    "message": "फिर से शुरू करें"
+  },
+  "moreNoRoutinesYet": {
+    "message": "अभी कोई रूटीन नहीं है।"
+  },
+  "moreCasamaCantReachGoogle": {
+    "message": "Casama Google Meet तक नहीं पहुँच सका। सेटिंग्स में मीटिंग नोट्स फिर से चालू करें।"
+  },
+  "moreCasamaIsTakingNotes": {
+    "message": "Casama कैप्शन से नोट्स ले रहा है"
+  },
+  "moreTurnOnCaptionsIn": {
+    "message": "Meet में कैप्शन (CC बटन) चालू करें: नोट्स उन्हीं से बनते हैं।"
+  },
+  "moreTakeNotesFromCaptions": {
+    "message": "कैप्शन से नोट्स लें"
+  },
+  "moreMeetingNotes": {
+    "message": "मीटिंग नोट्स"
+  },
+  "moreThisCollectsWhatMeets": {
+    "message": "जब तक आप न रोकें, यह Meet के कैप्शन में दिखने वाले सभी लोगों के शब्द एकत्र करता है। जब तक यह चलता है, आपकी स्क्रीन पर एक बैनर दिखता है। आप जहाँ हैं वहाँ दूसरों की कही बातें रिकॉर्ड करने के लिए उनकी सहमति की ज़रूरत हो सकती है: उन्हें पहले बता दें।"
+  },
+  "moreCopiedPasteItIn": {
+    "message": "कॉपी किया गया। इसे Meet चैट में पेस्ट करें।"
+  },
+  "moreCopyNoteForChat": {
+    "message": "चैट के लिए एक नोट कॉपी करें"
+  },
+  "moreIveToldOthersOn": {
+    "message": "मैंने कॉल पर बाकी लोगों को बता दिया है"
+  },
+  "moreTakingNotesFromCaptions": {
+    "message": "कैप्शन से नोट्स लिए जा रहे हैं"
+  },
+  "moreNoCaptionsWereCollected": {
+    "message": "कोई कैप्शन एकत्र नहीं हुआ।"
+  },
+  "moreStopWriteNotes": {
+    "message": "रोकें और नोट्स लिखें"
+  },
+  "moreStoppedNothingWasSent": {
+    "message": "रोका गया। कुछ भी नहीं भेजा गया।"
+  },
+  "moreStopWithoutSending": {
+    "message": "बिना भेजे रोकें"
+  },
+  "moreNoComputerIsOn": {
+    "message": "अभी कोई कंप्यूटर चालू नहीं है।"
+  },
+  "morePopOut": {
+    "message": "पॉप आउट करें"
+  },
+  "moreTakeOverInCasama": {
+    "message": "Casama में कंट्रोल लें"
+  },
+  "moreStopWatching": {
+    "message": "नज़र रखना बंद करें"
+  },
+  "moreUnlimited": {
+    "message": "असीमित"
+  },
+  "moreUseResetSaved": {
+    "message": "रीसेट उपयोग करें ($AVAILRESETS$ सहेजे गए)",
+    "placeholders": {
+      "availresets": {
+        "content": "$1",
+        "example": "availResets.length"
+      }
+    }
+  },
+  "moreSeePlans": {
+    "message": "प्लान देखें"
+  },
+  "moreOwnKeys": {
+    "message": "खुद की कुंजियाँ"
+  },
+  "commonUseDailyResetLeft": {
+    "message": "दैनिक रीसेट उपयोग करें ($AVAILABLERESETS$ शेष)",
+    "placeholders": {
+      "availableresets": {
+        "content": "$1",
+        "example": "opts.availableResets"
+      }
+    }
+  },
+  "commonCheckYourConnection": {
+    "message": "$MESSAGE$ अपना कनेक्शन जाँचें।",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "e.message"
+      }
+    }
+  },
+  "commonCasamaStillCantRead": {
+    "message": "Casama अभी भी इस साइट को नहीं पढ़ सकता।"
+  },
+  "commonAllowedTryAgain": {
+    "message": "अनुमति दी गई। फिर से कोशिश करें।"
+  },
+  "commonAllowOnThisSite": {
+    "message": "इस साइट पर अनुमति दें"
+  },
+  "commonAllowScreenshots": {
+    "message": "स्क्रीनशॉट की अनुमति दें"
+  },
+  "commonTryAgain": {
+    "message": "फिर से कोशिश करें"
+  },
+  "commonMinAgo": {
+    "message": "$VALUE$ मिनट पहले",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 60)"
+      }
+    }
+  },
+  "commonHAgo": {
+    "message": "$VALUE$ घंटे पहले",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(s / 3600)"
+      }
+    }
+  },
+  "chatCardWorking": {
+    "message": "काम हो रहा है…"
+  },
+  "chatCardBotNeedsYouTake": {
+    "message": "एक बॉट को चाहिए कि आप कंट्रोल लें"
+  },
+  "chatCardSignInRequestedFor": {
+    "message": "$LOGIN_HOST$ के लिए साइन-इन का अनुरोध किया गया",
+    "placeholders": {
+      "login_host": {
+        "content": "$1",
+        "example": "info.login_host"
+      }
+    }
+  },
+  "chatCardComputer": {
+    "message": "कंप्यूटर"
+  },
+  "chatCardTakeControl": {
+    "message": "कंट्रोल लें"
+  },
+  "chatCardUsernameOrEmail": {
+    "message": "उपयोगकर्ता नाम या ईमेल"
+  },
+  "chatCardPassword": {
+    "message": "पासवर्ड"
+  },
+  "chatCardSendVaultSignIn": {
+    "message": "वॉल्ट पर भेजें और साइन इन करें"
+  },
+  "chatCardSentStraightYourVault": {
+    "message": "$HOST$ के लिए सीधे आपके वॉल्ट में भेजा गया। इस ब्राउज़र में कभी सहेजा नहीं जाता।",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardRememberForNextTime": {
+    "message": "अगली बार के लिए याद रखें"
+  },
+  "chatCardSharedLoginForBot": {
+    "message": "$HOST$ के लिए लॉगिन साझा किया गया। बॉट साइन इन कर रहा है।",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "host"
+      }
+    }
+  },
+  "chatCardShareLogin": {
+    "message": "लॉगिन साझा करें"
+  },
+  "chatCardExpired": {
+    "message": "समय-सीमा समाप्त।"
+  },
+  "chatCardBotAsksFor": {
+    "message": "बॉट ने $NAME$ माँगा है",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "chatCardSendVault": {
+    "message": "वॉल्ट में भेजें"
+  },
+  "chatCardDeclined": {
+    "message": "अस्वीकृत।"
+  },
+  "chatCardSentVaultBotCan": {
+    "message": "वॉल्ट में भेजा गया। बॉट अब इसका उपयोग कर सकता है।"
+  },
+  "chatCardSentVault": {
+    "message": "वॉल्ट में भेजा गया।"
+  },
+  "chatCardSubmit": {
+    "message": "सबमिट करें"
+  },
+  "chatCardAnswered": {
+    "message": "जवाब दिया गया।"
+  },
+  "chatCardCancelled": {
+    "message": "रद्द किया गया।"
+  },
+  "chatCardMcpServer": {
+    "message": "MCP सर्वर"
+  },
+  "chatCardCheckingServer": {
+    "message": "सर्वर की जाँच हो रही है…"
+  },
+  "chatCardConnect": {
+    "message": "$NAME$ कनेक्ट करें",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardRunsOnYourOwn": {
+    "message": "$NAME$ आपके अपने कंप्यूटर पर चलता है। इसे Casama डेस्कटॉप ऐप में लोकल MCP सर्वर के अंतर्गत जोड़ें।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardOpenIntegrationsInCasama": {
+    "message": "Casama में इंटीग्रेशन खोलें"
+  },
+  "chatCardFinishSigningInIn": {
+    "message": "खुले हुए टैब में साइन इन करना पूरा करें…"
+  },
+  "chatCardConnected": {
+    "message": "$NAME$ कनेक्ट हो गया।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardTimedOutWaitingFor": {
+    "message": "साइन-इन का इंतज़ार करते हुए समय समाप्त हो गया।"
+  },
+  "chatCardApiKeyOrToken": {
+    "message": "API कुंजी या टोकन"
+  },
+  "chatCardEnterApiKeyFirst": {
+    "message": "पहले API कुंजी दर्ज करें।"
+  },
+  "chatCardSignIn": {
+    "message": "$NAME$ में साइन इन करें",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "info.name"
+      }
+    }
+  },
+  "chatCardEndedCall": {
+    "message": "$BOTNAME$ ने कॉल समाप्त की",
+    "placeholders": {
+      "botname": {
+        "content": "$1",
+        "example": "opts.botName"
+      }
+    }
+  },
+  "chatCardConnectionDropped": {
+    "message": "कनेक्शन टूट गया"
+  },
+  "chatCardEndedAfterSilence": {
+    "message": "चुप्पी के बाद कॉल समाप्त हुई"
+  },
+  "chatCardReachedCallLimit": {
+    "message": "कॉल की सीमा पूरी हुई"
+  },
+  "chatCardNoAnswer": {
+    "message": "कोई जवाब नहीं"
+  },
+  "chatCardVoiceCall": {
+    "message": "वॉइस कॉल"
+  },
+  "chatCardPhoneCall": {
+    "message": "फ़ोन कॉल"
+  },
+  "chatCardCallBack": {
+    "message": "वापस कॉल करें"
+  },
+  "chatCardWritingSummary": {
+    "message": "सारांश लिखा जा रहा है…"
+  },
+  "chatCardTranscript": {
+    "message": "ट्रांसक्रिप्ट ($TRANSCRIPT$)",
+    "placeholders": {
+      "transcript": {
+        "content": "$1",
+        "example": "opts.transcript.length"
+      }
+    }
+  },
+  "chatCardYou": {
+    "message": "आप: "
+  },
+  "chatCardGalleryItem": {
+    "message": "गैलरी आइटम"
+  },
+  "chatCardViewInGallery": {
+    "message": "गैलरी में देखें"
+  },
+  "chatCardTokens": {
+    "message": "$TOTAL$ टोकन",
+    "placeholders": {
+      "total": {
+        "content": "$1",
+        "example": "total.toLocaleString()"
+      }
+    }
+  },
+  "chatCardAutoPlace": {
+    "message": "स्वतः जगह"
+  },
+  "screenBotsScreen": {
+    "message": "बॉट की स्क्रीन"
+  },
+  "screenBotsScreenPreview": {
+    "message": "बॉट की स्क्रीन का पूर्वावलोकन"
+  },
+  "screenLive": {
+    "message": "लाइव"
+  },
+  "screenHideScreenPreview": {
+    "message": "स्क्रीन पूर्वावलोकन छिपाएँ"
+  },
+  "libraryYoureOfflineItsKept": {
+    "message": "आप ऑफ़लाइन हैं। इसे यहीं रखा गया है और वापस ऑनलाइन आने पर भेज दिया जाएगा।"
+  },
+  "libraryScreenshotSavedLibrary": {
+    "message": "स्क्रीनशॉट लाइब्रेरी में सहेजा गया।"
+  },
+  "librarySavedLibraryAsPdf": {
+    "message": "PDF के रूप में लाइब्रेरी में सहेजा गया।"
+  },
+  "librarySavedLibrary": {
+    "message": "लाइब्रेरी में सहेजा गया।"
+  },
+  "libraryNoteSavedLibrary": {
+    "message": "नोट लाइब्रेरी में सहेजा गया।"
+  },
+  "libraryImageSavedLibrary": {
+    "message": "इमेज लाइब्रेरी में सहेजी गई।"
+  },
+  "librarySiteIsBeingAdded": {
+    "message": "साइट को जानकारी के रूप में जोड़ा जा रहा है।"
+  },
+  "libraryPageIsBeingAdded": {
+    "message": "पेज को जानकारी के रूप में जोड़ा जा रहा है।"
+  },
+  "libraryTaskMade": {
+    "message": "टास्क बन गया।"
+  },
+  "libraryProject": {
+    "message": "प्रोजेक्ट"
+  },
+  "libraryNoProject": {
+    "message": "कोई प्रोजेक्ट नहीं"
+  },
+  "libraryWholeWorkspace": {
+    "message": "पूरा वर्कस्पेस"
+  },
+  "libraryFilterLibrary": {
+    "message": "लाइब्रेरी फ़िल्टर करें…"
+  },
+  "libraryFilterLibrary2": {
+    "message": "लाइब्रेरी फ़िल्टर करें"
+  },
+  "libraryImages": {
+    "message": "इमेज"
+  },
+  "libraryDocs": {
+    "message": "दस्तावेज़"
+  },
+  "libraryNotes": {
+    "message": "नोट्स"
+  },
+  "libraryFiles": {
+    "message": "फ़ाइलें"
+  },
+  "librarySaveThisPage": {
+    "message": "यह पेज सहेजें"
+  },
+  "libraryMarkdown": {
+    "message": "Markdown"
+  },
+  "libraryIntoProject": {
+    "message": "किसी प्रोजेक्ट में"
+  },
+  "librarySendItCasama": {
+    "message": "Casama पर भेजें"
+  },
+  "libraryFor": {
+    "message": "किसके लिए"
+  },
+  "libraryAddPageKnowledge": {
+    "message": "पेज को जानकारी में जोड़ें"
+  },
+  "libraryAddWholeSite": {
+    "message": "पूरी साइट जोड़ें"
+  },
+  "libraryMakeTask": {
+    "message": "एक टास्क बनाएँ"
+  },
+  "libraryOpenTasks": {
+    "message": "खुले टास्क"
+  },
+  "libraryNoOpenTasks": {
+    "message": "कोई खुला टास्क नहीं है।"
+  },
+  "libraryMarkDone": {
+    "message": "“$TITLE$” को पूर्ण चिह्नित करें",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "t.title"
+      }
+    }
+  },
+  "libraryTaskMarkedDone": {
+    "message": "टास्क पूर्ण चिह्नित किया गया।"
+  },
+  "libraryTaskReopened": {
+    "message": "टास्क फिर से खोला गया।"
+  },
+  "libraryWaitingBeSentWhen": {
+    "message": "वापस ऑनलाइन आने पर भेजने के लिए $Q$ इंतज़ार में हैं।",
+    "placeholders": {
+      "q": {
+        "content": "$1",
+        "example": "q.length"
+      }
+    }
+  },
+  "libraryRemovedFromLibrary": {
+    "message": "लाइब्रेरी से हटाया गया।"
+  },
+  "libraryNothingMatchesThatFilter": {
+    "message": "उस फ़िल्टर से कुछ मेल नहीं खाता।"
+  },
+  "libraryNothingInLibraryYet": {
+    "message": "लाइब्रेरी में अभी कुछ भी नहीं है।"
+  },
+  "browserAllBotsIncludingNew": {
+    "message": " सभी बॉट, नए बॉट सहित"
+  },
+  "browserPickAtLeastOne": {
+    "message": "कम से कम एक बॉट चुनें।"
+  },
+  "browserBotsYouAllowCan": {
+    "message": "जिन बॉटों को आप अनुमति देते हैं, वे इस ब्राउज़र में पेज खोलकर काम कर सकते हैं जहाँ आप पहले से साइन इन हैं। प्रत्येक बॉट अपने अलग टैब समूह में काम करता है और आपके बाकी टैब कभी नहीं देखता। भेजने, खरीदने, हटाने, प्रकाशित करने, साझा करने या साइन इन करने वाले चरण पहले आपसे पूछते हैं। जब कोई बॉट काम करता है, तो Chrome एक बार दिखाता है कि Casama इस ब्राउज़र को डीबग कर रहा है; उसका Cancel बॉट को रोक देता है।"
+  },
+  "browserConnected": {
+    "message": "कनेक्ट किया गया"
+  },
+  "browserThisBrowserIsPaired": {
+    "message": "यह ब्राउज़र पेयर किया गया है · $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1",
+        "example": "state"
+      }
+    }
+  },
+  "browserBotsThatMayUse": {
+    "message": "वे बॉट जो इसे उपयोग कर सकते हैं"
+  },
+  "browserTeachSkillHere": {
+    "message": "यहाँ एक स्किल सिखाएँ"
+  },
+  "browserUnpairedBotsCantUse": {
+    "message": "अनपेयर किया गया। बॉट अब इस ब्राउज़र का उपयोग नहीं कर सकते।"
+  },
+  "browserUnpairThisBrowser": {
+    "message": "इस ब्राउज़र को अनपेयर करें"
+  },
+  "browserNever": {
+    "message": "कभी नहीं"
+  },
+  "browserWorkingInThisBrowser": {
+    "message": "इस ब्राउज़र में काम कर रहा है"
+  },
+  "browserWaitingForYou": {
+    "message": "आपका इंतज़ार कर रहा है"
+  },
+  "browserHandBack": {
+    "message": "कंट्रोल वापस दें"
+  },
+  "browserStopRecording": {
+    "message": "रिकॉर्डिंग रोकें"
+  },
+  "browserBotTeach": {
+    "message": "सिखाने के लिए बॉट"
+  },
+  "browserDoTaskOnceIn": {
+    "message": "जिस टैब पर आप हैं उसमें एक बार कोई काम करें, और Casama उसे एक ऐसे स्किल में बदल देगा जिसे बॉट यहाँ दोहरा सकता है।"
+  },
+  "browserOpenPageStartOn": {
+    "message": "पहले शुरू करने वाला पेज खोलें।"
+  },
+  "browserTeachInThisTab": {
+    "message": "इस टैब में काम सिखाएँ"
+  },
+  "browserWritingSkill": {
+    "message": "स्किल लिखा जा रहा है…"
+  },
+  "browserSavedSkill": {
+    "message": "स्किल “$NAME$” सहेजा गया।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "d.name"
+      }
+    }
+  },
+  "browserSaveSkill": {
+    "message": "स्किल सहेजें"
+  },
+  "browserEditInCasama": {
+    "message": "Casama में बदलें"
+  },
+  "browserDiscard": {
+    "message": "हटाएँ"
+  },
+  "browserStartOver": {
+    "message": "शुरू से चलाएँ"
+  },
+  "helperSummarizeVideo": {
+    "message": "वीडियो का सारांश बनाएँ"
+  },
+  "helperSummarizeThisVideoIn": {
+    "message": "इस वीडियो का सारांश टाइमस्टैम्प के साथ पाँच बिंदुओं में बनाएँ।"
+  },
+  "helperChapters": {
+    "message": "अध्याय"
+  },
+  "helperListThisVideosChapters": {
+    "message": "इस वीडियो के अध्यायों की सूची उनके टाइमस्टैम्प के साथ दें।"
+  },
+  "helperSummarizeThread": {
+    "message": "थ्रेड का सारांश बनाएँ"
+  },
+  "helperSummarizeThisEmailThread": {
+    "message": "इस ईमेल थ्रेड का सारांश बनाएँ: किसे क्या चाहिए, और किस बात का जवाब देना बाकी है।"
+  },
+  "helperDraftReply": {
+    "message": "जवाब का ड्राफ़्ट बनाएँ"
+  },
+  "helperDraftReplyThisEmail": {
+    "message": "इस ईमेल थ्रेड के लिए मेरी शैली में जवाब का ड्राफ़्ट बनाएँ। जवाब में केवल ईमेल का टेक्स्ट लिखें।"
+  },
+  "helperSummarizePullRequest": {
+    "message": "पुल रिक्वेस्ट का सारांश बनाएँ"
+  },
+  "helperSummarizeIssue": {
+    "message": "इश्यू का सारांश बनाएँ"
+  },
+  "helperSummarizeThisWhatIts": {
+    "message": "इसका सारांश बनाएँ: यह किस बारे में है, अभी कहाँ पहुँचा है, और क्या माँगा जा रहा है।"
+  },
+  "helperReviewNotes": {
+    "message": "समीक्षा नोट्स"
+  },
+  "helperWriteReviewNotesFor": {
+    "message": "इस पुल रिक्वेस्ट के लिए समीक्षा नोट्स लिखें: जोखिम, सवाल और सुझाव।"
+  },
+  "helperAnswerThis": {
+    "message": "इसका जवाब दें"
+  },
+  "helperAnswerMySearchFrom": {
+    "message": "इन परिणामों से, आपके उपयोग किए गए लिंक के साथ मेरी खोज का जवाब दें: $GET$",
+    "placeholders": {
+      "get": {
+        "content": "$1",
+        "example": "u.searchParams.get(\"q\") ?? \"\""
+      }
+    }
+  },
+  "helperSummarizeThisThreadMain": {
+    "message": "इस थ्रेड का सारांश बनाएँ: मुख्य बिंदु, और लोग कहाँ सहमत व असहमत हैं।"
+  },
+  "helperCompare": {
+    "message": "तुलना"
+  },
+  "helperCompareThisProductWith": {
+    "message": "इस उत्पाद की दो या तीन विकल्पों से तुलना करें: कीमत, क्या बेहतर है, क्या खराब है।"
+  },
+  "helperWatchPrice": {
+    "message": "कीमत पर नज़र रखें"
+  },
+  "helperYoutubeSummaryChapters": {
+    "message": "YouTube: सारांश और अध्याय"
+  },
+  "helperGmailThreadSummaryDraft": {
+    "message": "Gmail: थ्रेड सारांश और ड्राफ़्ट जवाब"
+  },
+  "helperGithubPullRequestIssue": {
+    "message": "GitHub: पुल रिक्वेस्ट और इश्यू सारांश, समीक्षा नोट्स"
+  },
+  "helperSearchResultsAnswerBeside": {
+    "message": "खोज परिणाम: उनके बगल में एक जवाब"
+  },
+  "helperLongThreadsOnX": {
+    "message": "X, LinkedIn और Reddit पर लंबे थ्रेड"
+  },
+  "helperShoppingPagesCompareWatch": {
+    "message": "शॉपिंग पेज: तुलना करें, कीमत पर नज़र रखें"
+  },
+  "pagebarAsk": {
+    "message": "पूछें"
+  },
+  "pagebarExplainThis": {
+    "message": "इसे समझाएँ।"
+  },
+  "pagebarSummarizeThis": {
+    "message": "इसका सारांश बनाएँ।"
+  },
+  "pagebarTranslateThisIntoEnglish": {
+    "message": "इसका अनुवाद हिंदी में करें (या यदि यह पहले से हिंदी में है, तो अंग्रेज़ी में करें)।"
+  },
+  "pagebarHighlight": {
+    "message": "हाइलाइट करें"
+  },
+  "pagebarCouldntSaveHighlight": {
+    "message": "हाइलाइट सहेजा नहीं जा सका।"
+  },
+  "pagebarHighlightedYourBotsCan": {
+    "message": "हाइलाइट किया गया। आपके बॉट इसे ढूँढ सकते हैं।"
+  },
+  "pagebarWriteWithCasama": {
+    "message": "Casama से लिखें"
+  },
+  "pagebarDraftIt": {
+    "message": "ड्राफ़्ट करें"
+  },
+  "pagebarDraftNewOne": {
+    "message": "नया ड्राफ़्ट बनाएँ"
+  },
+  "pagebarShorten": {
+    "message": "छोटा करें"
+  },
+  "pagebarReplyInMyVoice": {
+    "message": "मेरी शैली में जवाब दें"
+  },
+  "pagebarCasama": {
+    "message": "Casama"
+  },
+  "pagebarHide": {
+    "message": "छिपाएँ"
+  },
+  "askThisWasAlreadyAnswered": {
+    "message": "इसका जवाब पहले ही दिया जा चुका है।"
+  },
+  "askYouCanChangeSites": {
+    "message": "बाद में Casama के विकल्पों में, “आपका ब्राउज़र” के अंतर्गत साइटें बदली जा सकती हैं।"
+  },
+  "askIfNobodyAnswersWithin": {
+    "message": "यदि 5 मिनट के भीतर कोई जवाब नहीं देता, तो बॉट को ना कह दिया जाता है।"
+  },
+  "liveSignInCasamaWatch": {
+    "message": "देखने के लिए Casama में साइन इन करें।"
+  },
+  "liveLiveView": {
+    "message": "$NAME$: लाइव व्यू",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "liveLiveVideo": {
+    "message": "लाइव वीडियो"
+  },
+  "liveUsingScreenshots": {
+    "message": "$NOTE$ · स्क्रीनशॉट का उपयोग",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots": {
+    "message": "स्क्रीनशॉट ($NOTE$)",
+    "placeholders": {
+      "note": {
+        "content": "$1",
+        "example": "note"
+      }
+    }
+  },
+  "liveScreenshots2": {
+    "message": "स्क्रीनशॉट"
+  },
+  "cardStale": {
+    "message": " · पुराना ($STALEERR$)",
+    "placeholders": {
+      "staleerr": {
+        "content": "$1",
+        "example": "staleErr"
+      }
+    }
+  },
+  "cardWatching": {
+    "message": "निगरानी जारी है"
+  },
+  "cardWatchPrice": {
+    "message": "कीमत पर नज़र रखें"
+  },
+  "cardRefresh": {
+    "message": "रीफ़्रेश करें"
+  },
+  "cardStays": {
+    "message": "ठहरने के स्थान"
+  },
+  "cardProducts": {
+    "message": "उत्पाद"
+  },
+  "cardOpenMap": {
+    "message": "मानचित्र खोलें ↗"
+  },
+  "cardZoom": {
+    "message": "$LAT$, $LNG$ · ज़ूम $ZOOM$",
+    "placeholders": {
+      "lat": {
+        "content": "$1",
+        "example": "lat.toFixed(4)"
+      },
+      "lng": {
+        "content": "$2",
+        "example": "lng.toFixed(4)"
+      },
+      "zoom": {
+        "content": "$3",
+        "example": "zoom"
+      }
+    }
+  },
+  "cardSubject": {
+    "message": "विषय"
+  },
+  "cardDraftPost": {
+    "message": "पोस्ट का ड्राफ़्ट बनाएँ"
+  },
+  "cardMessageDraft": {
+    "message": "संदेश ड्राफ़्ट"
+  },
+  "cardTo": {
+    "message": "प्रति: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1",
+        "example": "to.join(\", \")"
+      }
+    }
+  },
+  "cardWith": {
+    "message": "साथ में: $ATTENDEES$",
+    "placeholders": {
+      "attendees": {
+        "content": "$1",
+        "example": "attendees.join(\", \")"
+      }
+    }
+  },
+  "cardAddCalendar": {
+    "message": "कैलेंडर में जोड़ें"
+  },
+  "cardSkip": {
+    "message": "छोड़ें"
+  },
+  "cardReply": {
+    "message": "$FROM$ को जवाब दें",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "str(m.from)"
+      }
+    }
+  },
+  "cardReply2": {
+    "message": "जवाब दें"
+  },
+  "cardChoose": {
+    "message": "$TITLE$ चुनें",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "str(it.title)"
+      }
+    }
+  },
+  "cardChoose2": {
+    "message": "चुनें"
+  },
+  "cardNoneThese": {
+    "message": "इनमें से कोई नहीं"
+  },
+  "cardNone": {
+    "message": "कोई नहीं"
+  },
+  "cardCancelIt": {
+    "message": "इसे रद्द करें"
+  },
+  "cardHL": {
+    "message": " उच्च:$VALUE$° निम्न:$VALUE2$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(day.high))"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Math.round(Number(day.low))"
+      }
+    }
+  },
+  "cardFeels": {
+    "message": "महसूस $VALUE$°",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.feels))"
+      }
+    }
+  },
+  "cardHumidity": {
+    "message": "नमी $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.humidity))"
+      }
+    }
+  },
+  "cardWindKmH": {
+    "message": "हवा $VALUE$ किमी/घंटा",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.round(Number(now.windKph))"
+      }
+    }
+  },
+  "cardForecast2": {
+    "message": "$FILTER$ पूर्वानुमान",
+    "placeholders": {
+      "filter": {
+        "content": "$1",
+        "example": "[place.name, place.country].filter(Boolean).join(\", \")"
+      }
+    }
+  },
+  "cardDay": {
+    "message": "दिन: $AMOUNT$ – $AMOUNT2$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.dayLow, c.currency)"
+      },
+      "amount2": {
+        "content": "$2",
+        "example": "fmtMoney(c.dayHigh, c.currency)"
+      }
+    }
+  },
+  "cardFrom": {
+    "message": "$AMOUNT$ से",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "fmtMoney(c.cheapest, c.currency)"
+      }
+    }
+  },
+  "cardNonstop": {
+    "message": "नॉनस्टॉप"
+  },
+  "cardHM": {
+    "message": "$VALUE$घं $VALUE2$मि",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "Math.floor(Number(o.durationMin) / 60)"
+      },
+      "value2": {
+        "content": "$2",
+        "example": "Number(o.durationMin) % 60"
+      }
+    }
+  },
+  "cardBookFlight": {
+    "message": "फ़्लाइट बुक करें ↗"
+  },
+  "cardPros": {
+    "message": "ख़ूबियाँ"
+  },
+  "cardCons": {
+    "message": "कमियाँ"
+  },
+  "cardVerdict": {
+    "message": "निष्कर्ष: $VERDICT$",
+    "placeholders": {
+      "verdict": {
+        "content": "$1",
+        "example": "str(c.verdict)"
+      }
+    }
+  },
+  "cardCorrect": {
+    "message": "✓ सही! $EXPLANATION$",
+    "placeholders": {
+      "explanation": {
+        "content": "$1",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardAnswer": {
+    "message": "✕ उत्तर: $CORRECT$। $EXPLANATION$",
+    "placeholders": {
+      "correct": {
+        "content": "$1",
+        "example": "options[correct] ?? \"\""
+      },
+      "explanation": {
+        "content": "$2",
+        "example": "str(c.explanation)"
+      }
+    }
+  },
+  "cardTotal": {
+    "message": "कुल"
+  },
+  "cardConfirm": {
+    "message": "पुष्टि करें"
+  },
+  "cardTrackPackage": {
+    "message": "पैकेज ट्रैक करें"
+  },
+  "cardTrack": {
+    "message": "ट्रैक करें"
+  },
+  "cardViewOrder": {
+    "message": "ऑर्डर देखें ↗"
+  },
+  "cardOpenInCasama": {
+    "message": "Casama में खोलें ↗"
+  },
+  "workspaceYoureSignedOutSign": {
+    "message": "आप साइन आउट हो गए हैं। सेटिंग्स में फिर से साइन इन करें।"
+  },
+  "workspaceServerRefusedIt": {
+    "message": "सर्वर ने इसे अस्वीकार कर दिया ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "captionsHeadsUpImTaking": {
+    "message": "जानकारी के लिए: मेरी ओर से Casama के ज़रिए कैप्शन से इस कॉल के नोट्स लिए जा रहे हैं। अगर आप ऐसा न चाहें, तो मुझे बताएँ।"
+  },
+  "guardCasamasOwnPagesCant": {
+    "message": "Casama के अपने पेज पढ़े या बॉट को भेजे नहीं जा सकते।"
+  },
+  "guardBankingPaymentSitesAre": {
+    "message": "बैंकिंग और भुगतान साइटें डिफ़ॉल्ट रूप से बंद हैं।"
+  },
+  "guardHealthSitesAreOff": {
+    "message": "स्वास्थ्य साइटें डिफ़ॉल्ट रूप से बंद हैं।"
+  },
+  "guardPasswordManagersAreOff": {
+    "message": "पासवर्ड मैनेजर डिफ़ॉल्ट रूप से बंद हैं।"
+  },
+  "guardGovernmentIdSitesAre": {
+    "message": "सरकारी पहचान पत्र वाली साइटें डिफ़ॉल्ट रूप से बंद हैं।"
+  },
+  "guardYouPutThisSite": {
+    "message": "आपने यह साइट अपनी ब्लॉक सूची में डाली है।"
+  },
+  "recordAlreadyRecording": {
+    "message": "रिकॉर्डिंग पहले से चल रही है।"
+  },
+  "recordCantRecordTab": {
+    "message": "$BROWSER$ कोई टैब रिकॉर्ड नहीं कर सकता।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "liveMicrophonePermissionWasDenied": {
+    "message": "माइक्रोफ़ोन की अनुमति अस्वीकार कर दी गई थी।"
+  },
+  "contextPageAddressTitle": {
+    "message": "पेज का पता और शीर्षक"
+  },
+  "contextSelectedText": {
+    "message": "चुना गया टेक्स्ट"
+  },
+  "captureTooManyCapturesAre": {
+    "message": "बहुत सारे कैप्चर भेजे जाने का इंतज़ार कर रहे हैं। पहले इंटरनेट से कनेक्ट करें।"
+  },
+  "browserCasamaFor": {
+    "message": "$NAME$ के लिए Casama",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "name"
+      }
+    }
+  },
+  "serversEnterServersAddress": {
+    "message": "सर्वर का पता दर्ज करें।"
+  },
+  "serversThatIsntWebAddress": {
+    "message": "यह कोई वेब पता नहीं है।"
+  },
+  "serversAddressMustStartWith": {
+    "message": "पता https:// से शुरू होना चाहिए।"
+  },
+  "serversUseHttpsForServer": {
+    "message": "इंटरनेट पर मौजूद सर्वर के लिए https:// का उपयोग करें।"
+  },
+  "serversLeaveUserNameOut": {
+    "message": "पते में उपयोगकर्ता नाम न लिखें।"
+  },
+  "serversCasamaCloud": {
+    "message": "Casama Cloud"
+  },
+  "serversPasteWholeSignIn": {
+    "message": "पूरा साइन-इन लिंक, या ksc_ से शुरू होने वाला कोड पेस्ट करें।"
+  },
+  "serversThatLinkIsntCasama": {
+    "message": "वह लिंक Casama साइन-इन लिंक नहीं है। ऐप में एक नया लिंक दिखाएँ।"
+  },
+  "pageCasamaNeedsYourPermission": {
+    "message": "इस टैब को पढ़ने के लिए Casama को आपकी अनुमति चाहिए।"
+  },
+  "pageCasamaNeedsScreenshotPermission": {
+    "message": "स्क्रीनशॉट लेने के लिए Casama को आपकी अनुमति चाहिए।"
+  },
+  "pageThisPageHasPassword": {
+    "message": "इस पेज में पासवर्ड या कार्ड फ़ील्ड है, इसलिए इसे नहीं भेजा जाता।"
+  },
+  "pageDoesntLetExtensionsRead": {
+    "message": "$BROWSER$ एक्सटेंशन को यह पेज नहीं पढ़ने देता।",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "browserName()"
+      }
+    }
+  },
+  "pdfPdfCouldntBeLoaded": {
+    "message": "PDF लोड नहीं हो सकी ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "pdfThisPdfIsToo": {
+    "message": "यह PDF यहाँ पढ़ने के लिए बहुत बड़ी है।"
+  },
+  "privateModelYouKeepPageContent": {
+    "message": "आपने पेज की सामग्री केवल निजी मॉडल तक सीमित रखी है (सेटिंग्स, एक डिवाइस के रूप में यह ब्राउज़र), और यह बॉट होस्टेड मॉडल उपयोग करता है। पेज चिप्स बंद करें, या निजी मॉडल वाले बॉट से पूछें।"
+  },
+  "sessionCantReach": {
+    "message": "$SERVER$ तक नहीं पहुँचा जा सका।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(url)"
+      }
+    }
+  },
+  "sessionIsntCasamaServer": {
+    "message": "$SERVER$ कोई Casama सर्वर नहीं है।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionCantMakeSignIn": {
+    "message": "$SERVER$ साइन-इन कोड नहीं बना सकता। इसके बजाय ईमेल कोड का उपयोग करें।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionEnterServerThisCode": {
+    "message": "वह सर्वर दर्ज करें जिसके लिए यह कोड है।"
+  },
+  "sessionThisSignInIs": {
+    "message": "यह साइन-इन $SERVER$ के लिए है, जो इस तरीके से साइन इन नहीं कर सकता।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionThatCodeIsntValid": {
+    "message": "वह कोड अब मान्य नहीं है। ऐप में एक नया कोड दिखाएँ।"
+  },
+  "sessionEnterYourEmailAddress": {
+    "message": "अपना ईमेल पता दर्ज करें।"
+  },
+  "sessionEnterCodeFromEmail": {
+    "message": "ईमेल से मिला कोड दर्ज करें।"
+  },
+  "sessionSignInDidntCome": {
+    "message": "साइन-इन वापस नहीं आया। यदि विंडो किसी दूसरे पेज पर समाप्त हुई, तो $SERVER$ अभी इस ब्राउज़र के साइन-इन की अनुमति नहीं देता: इसके बजाय ईमेल कोड का उपयोग करें।",
+    "placeholders": {
+      "server": {
+        "content": "$1",
+        "example": "serverLabel(server)"
+      }
+    }
+  },
+  "sessionSignInDidntFinish": {
+    "message": "साइन-इन पूरा नहीं हुआ। फिर से कोशिश करें।"
+  },
+  "liveViewNothingOnItsScreen": {
+    "message": "अभी इसकी स्क्रीन पर कुछ नहीं है।"
+  },
+  "liveViewComputerDidntAnswer": {
+    "message": "कंप्यूटर ने जवाब नहीं दिया ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1",
+        "example": "res.status"
+      }
+    }
+  },
+  "liveViewReconnecting": {
+    "message": "फिर से कनेक्ट हो रहा है…"
+  },
+  "cardCheckThisFirst": {
+    "message": "पहले इसे जाँचें।"
+  },
+  "cardThisCardOpensIn": {
+    "message": "यह कार्ड Casama ऐप में खुलता है।"
+  },
+  "localActionsInviteLinkCopied": {
+    "message": "इनवाइट लिंक कॉपी किया गया।"
+  },
+  "localActionsSwitchedTheme": {
+    "message": "$MODE$ थीम पर स्विच किया गया।",
+    "placeholders": {
+      "mode": {
+        "content": "$1",
+        "example": "mode"
+      }
+    }
+  },
+  "localActionsOpenedAppearanceInCasama": {
+    "message": "Casama में दिखावट खोली गई।"
+  },
+  "liveWebrtcStartingLiveVideo": {
+    "message": "लाइव वीडियो शुरू हो रहा है…"
+  },
+  "liveWebrtcNoDesktopOnThis": {
+    "message": "इस कंप्यूटर पर कोई डेस्कटॉप नहीं है"
+  },
+  "liveWebrtcLiveVideoUnavailable": {
+    "message": "लाइव वीडियो उपलब्ध नहीं है"
+  },
+  "liveWebrtcLiveVideoDisconnected": {
+    "message": "लाइव वीडियो डिस्कनेक्ट हो गया"
+  },
+  "liveWebrtcLiveVideoConnectionFailed": {
+    "message": "लाइव वीडियो कनेक्शन विफल रहा"
+  },
+  "liveWebrtcLiveVideoEnded": {
+    "message": "लाइव वीडियो समाप्त हुआ"
+  },
+  "liveWebrtcLiveVideoTimedOut": {
+    "message": "लाइव वीडियो का समय समाप्त हो गया"
+  },
+  "tabsTabGroupTabs": {
+    "message": "टैब समूह ($G$ टैब)",
+    "placeholders": {
+      "g": {
+        "content": "$1",
+        "example": "g.length"
+      }
+    }
+  },
+  "otherDevicesUseCasamaOnYour": {
+    "message": "अपने अन्य डिवाइस पर Casama उपयोग करें"
+  },
+  "otherDevicesYourChatsBotsApprovals": {
+    "message": "आपकी चैट, बॉट, मंज़ूरियाँ और लाइब्रेरी आपके सभी डिवाइस पर सिंक रहती हैं।"
+  },
+  "otherDevicesIphoneIpad": {
+    "message": "iPhone और iPad"
+  },
+  "otherDevicesChatVoiceCallsApprovals": {
+    "message": "चलते-फिरते चैट, वॉइस कॉल और मंज़ूरियाँ।"
+  },
+  "otherDevicesNativeDesktopAppWith": {
+    "message": "कीबोर्ड शॉर्टकट और विजेट के साथ नेटिव डेस्कटॉप ऐप।"
+  },
+  "otherDevicesVoiceAsksApprovalsWatch": {
+    "message": "घड़ी पर वॉइस सवाल, मंज़ूरियाँ और वॉच फ़ेस कॉम्प्लिकेशन्स।"
+  },
+  "otherDevicesWebApp": {
+    "message": "वेब ऐप"
+  },
+  "otherDevicesOpenYourWorkspaceIn": {
+    "message": "app.casama.ai पर किसी भी ब्राउज़र में अपना वर्कस्पेस खोलें।"
+  },
+  "otherDevicesYourChatsBotsApprovals2": {
+    "message": "जहाँ भी आप साइन इन करें, आपकी चैट, बॉट, मंज़ूरियाँ और लाइब्रेरी सिंक रहती हैं।"
+  },
+  "otherDevicesAndroidWearOs": {
+    "message": "Android और Wear OS"
+  },
+  "otherDevicesPhoneTabletWearOs": {
+    "message": "Google Play पर फ़ोन, टैबलेट और Wear OS घड़ी।"
+  },
+  "otherDevicesIphoneIpadAppleWatch": {
+    "message": "iPhone, iPad और Apple Watch"
+  },
+  "otherDevicesMobileWatchAppsVia": {
+    "message": "मोबाइल और घड़ी के ऐप casama.ai/download के ज़रिए।"
+  },
+  "otherDevicesMacWindowsLinux": {
+    "message": "Mac, Windows और Linux"
+  },
+  "otherDevicesNativeDesktopAppsWith": {
+    "message": "लोकल कंप्यूटर सपोर्ट के साथ नेटिव डेस्कटॉप ऐप।"
+  },
+  "otherDevicesFullWorkspaceInAny": {
+    "message": "app.casama.ai पर किसी भी ब्राउज़र में पूरा वर्कस्पेस।"
+  },
+  "otherDevicesAllDownloads": {
+    "message": "सभी डाउनलोड"
+  },
+  "ondeviceThisComputersBuiltIn": {
+    "message": "इस कंप्यूटर का बिल्ट-इन मॉडल उपलब्ध नहीं है।"
+  },
+  "billingPausedAtThisRuns": {
+    "message": "इस रन की चरण सीमा पर रोका गया"
+  },
+  "billingReachedTodaysFreeLimit": {
+    "message": "आज की मुफ़्त सीमा पूरी हो गई"
+  },
+  "billingOutCreditsForNow": {
+    "message": "फ़िलहाल क्रेडिट समाप्त हो गए हैं"
+  },
+  "billingReachedThisMonthsComputer": {
+    "message": "इस महीने के कंप्यूटर घंटे पूरे हो गए"
+  },
+  "billingReachedYourPlanLimit": {
+    "message": "आपके प्लान की सीमा पूरी हो गई"
+  },
+  "billingResetsAtInYour": {
+    "message": "आपके समय क्षेत्र में $LOCAL$ को रीसेट होगा। आपकी प्रगति सहेजी गई है।",
+    "placeholders": {
+      "local": {
+        "content": "$1",
+        "example": "local"
+      }
+    }
+  },
+  "billingAddCreditsOrSwitch": {
+    "message": "तुरंत जारी रखने के लिए क्रेडिट जोड़ें या प्लान बदलें।"
+  },
+  "billingResetsAtMidnightUtc": {
+    "message": "UTC आधी रात को रीसेट होता है, या उच्च दैनिक सीमा के लिए अपग्रेड करें।"
+  },
+  "billingWorkspaceIsOutCredits": {
+    "message": "वर्कस्पेस के क्रेडिट खत्म हो गए हैं, इसलिए बोलकर लिखना बंद है। बिलिंग में क्रेडिट जोड़ें या प्लान बदलें।"
+  },
+  "authThatCodeIsWrong": {
+    "message": "वह कोड गलत है या समाप्त हो गया है। नया कोड मँगवाएँ।"
+  },
+  "authTheresNoCasamaAccount": {
+    "message": "इस सर्वर पर उस ईमेल से कोई Casama खाता नहीं है। पहले ऐप में एक खाता बनाएँ।"
+  },
+  "authTooManyTriesWait": {
+    "message": "बहुत बार कोशिश हो चुकी है। एक मिनट रुकें, फिर से कोशिश करें।"
+  },
+  "authYouWereSignedOut": {
+    "message": "आपको साइन आउट किया गया। फिर से साइन इन करें।"
+  },
+  "authSignInIsntAvailable": {
+    "message": "अभी साइन-इन उपलब्ध नहीं है। एक पल में फिर से कोशिश करें।"
+  },
+  "intentRewriteThisSoIts": {
+    "message": "इसे इस तरह फिर से लिखें कि यह अधिक स्पष्ट और छोटा हो। अर्थ वही रखें।"
+  },
+  "alertsCouldntAnswerApproval": {
+    "message": "मंज़ूरी का जवाब नहीं दिया जा सका"
+  },
+  "alertsBotNeedsYourApproval": {
+    "message": "एक बॉट को आपकी मंज़ूरी चाहिए"
+  },
+  "alertsBotAsksFor": {
+    "message": "एक बॉट ने $NAME$ माँगा है",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "s.name"
+      }
+    }
+  },
+  "sitesOnlyWebPagesCan": {
+    "message": "केवल वेब पेजों का ही उपयोग किया जा सकता है।"
+  },
+  "sitesChromeWebStoreCant": {
+    "message": "बॉट Chrome Web Store का उपयोग नहीं कर सकता।"
+  },
+  "sitesCasamasOwnPagesCant": {
+    "message": "बॉट Casama के अपने पेजों का उपयोग नहीं कर सकता।"
+  },
+  "sitesThisSiteIsBlocked": {
+    "message": "बॉटों के लिए यह साइट ब्लॉक है।"
+  },
+  "sitesSwitchItOnIn": {
+    "message": "$KINDOFSITE$ बॉटों को पूछने देने के लिए Casama के विकल्पों में इसे चालू करें।",
+    "placeholders": {
+      "kindofsite": {
+        "content": "$1",
+        "example": "GUARD_REASON[kindOfSite]"
+      }
+    }
+  },
+  "sitesBotWantsWorkOn": {
+    "message": "एक बॉट इस साइट पर काम करना चाहता है।"
+  },
+  "setHiddenOnceToday": {
+    "message": "साइट बदलने के कारण आज एक बार छिपाया गया।"
+  },
+  "setHiddenTimesToday": {
+    "message": "साइट बदलने के कारण आज $COUNT$ बार छिपाया गया।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "setSeen": {
+    "message": " · देखा गया $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/5/2026"
+      }
+    }
+  },
+  "setBroughtInOneBookmark": {
+    "message": "1 बुकमार्क लाया गया।"
+  },
+  "setBroughtInBookmarks": {
+    "message": "$COUNT$ बुकमार्क लाए गए।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "toolsPriceOn": {
+    "message": "$TITLE$ पर कीमत",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Kettle – Shop"
+      }
+    }
+  },
+  "toolsPriceOnPage": {
+    "message": "पेज पर कीमत"
+  },
+  "toolsWatchedPart": {
+    "message": "$TITLE$: $PART$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weather"
+      },
+      "part": {
+        "content": "$2",
+        "example": "Tomorrow"
+      }
+    }
+  },
+  "toolsAPage": {
+    "message": "एक पेज"
+  },
+  "pickerHint": {
+    "message": "$HINT$ (रद्द करने के लिए Esc)",
+    "placeholders": {
+      "hint": {
+        "content": "$1",
+        "example": "Click the part of the page you mean"
+      }
+    }
+  },
+  "pickerTable": {
+    "message": "तालिका"
+  },
+  "pickerHeading": {
+    "message": "शीर्षक"
+  },
+  "pickerButton": {
+    "message": "बटन"
+  },
+  "pickerPicture": {
+    "message": "तस्वीर"
+  },
+  "pickerPart": {
+    "message": "हिस्सा"
+  },
+  "pageDragOverPart": {
+    "message": "जिस हिस्से के बारे में पूछना है उस पर ड्रैग करें। रद्द करने के लिए Esc दबाएँ।"
+  },
+  "chatAskBotAboutPage": {
+    "message": "इस पेज के बारे में, या किसी भी अन्य विषय पर $NAME$ से पूछें।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "chatAskABotAboutPage": {
+    "message": "इस पेज के बारे में, या किसी भी अन्य विषय पर किसी बॉट से पूछें।"
+  },
+  "chatPageTitle": {
+    "message": "पेज: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Trip plan"
+      }
+    }
+  },
+  "chatBotsScreen": {
+    "message": "$NAME$ की स्क्रीन",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Chief"
+      }
+    }
+  },
+  "moreOneTabAdded": {
+    "message": "आपके अगले संदेश में 1 टैब जोड़ा गया।"
+  },
+  "moreTabsAdded": {
+    "message": "आपके अगले संदेश में $COUNT$ टैब जोड़े गए।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreRoutineNext": {
+    "message": "अगला $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "Mon 9:00 AM"
+      }
+    }
+  },
+  "moreRoutineOn": {
+    "message": "चालू"
+  },
+  "moreRoutinePaused": {
+    "message": "रुका हुआ"
+  },
+  "moreOneCaptionLine": {
+    "message": "अब तक 1 कैप्शन पंक्ति।"
+  },
+  "moreCaptionLines": {
+    "message": "अब तक $COUNT$ कैप्शन पंक्तियाँ।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "moreCaptionsOffInMeet": {
+    "message": "Meet में कैप्शन बंद हैं।"
+  },
+  "moreTranscriptOf": {
+    "message": "ट्रांसक्रिप्ट: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Weekly sync"
+      }
+    }
+  },
+  "moreMeetCall": {
+    "message": "Meet कॉल"
+  },
+  "moreCreditsLeft": {
+    "message": "$AMOUNT$ क्रेडिट शेष",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "$4.20"
+      }
+    }
+  },
+  "moreDailyLimit": {
+    "message": "दैनिक सीमा"
+  },
+  "moreResets": {
+    "message": "$WHEN$ को रीसेट होगा",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "in 3h"
+      }
+    }
+  },
+  "moreHoursLeft": {
+    "message": "$LIMIT$ में से $LEFT$ घंटे शेष",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "3.5"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "moreOneRunThisMonth": {
+    "message": "इस महीने 1 रन"
+  },
+  "moreRunsThisMonth": {
+    "message": "इस महीने $COUNT$ रन",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "moreOneOwnKey": {
+    "message": "आपकी अपनी 1 प्रदाता कुंजी कनेक्टेड है"
+  },
+  "chatCardOnPlace": {
+    "message": " $PLACE$ पर",
+    "placeholders": {
+      "place": {
+        "content": "$1",
+        "example": "My Mac"
+      }
+    }
+  },
+  "chatCardWorkingOneStep": {
+    "message": "काम हो रहा है: $TOOL$ (1 चरण)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardWorkingSteps": {
+    "message": "काम हो रहा है: $TOOL$ ($COUNT$ चरण)",
+    "placeholders": {
+      "tool": {
+        "content": "$1",
+        "example": "Web search"
+      },
+      "count": {
+        "content": "$2",
+        "example": "4"
+      }
+    }
+  },
+  "chatCardUsedOneStepFailed": {
+    "message": "1 चरण उपयोग हुआ ($FAILED$ विफल)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedStepsFailed": {
+    "message": "$COUNT$ चरण उपयोग हुए ($FAILED$ विफल)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      },
+      "failed": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardUsedOneStep": {
+    "message": "1 चरण उपयोग हुआ"
+  },
+  "chatCardUsedSteps": {
+    "message": "$COUNT$ चरण उपयोग हुए",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "6"
+      }
+    }
+  },
+  "libraryDue": {
+    "message": "नियत तारीख $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "inboxExpires": {
+    "message": "$DATE$ को समाप्त होगा",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12/9/2026"
+      }
+    }
+  },
+  "browserRecordingOneStep": {
+    "message": "रिकॉर्डिंग · 1 चरण। टैब में काम करें; पासवर्ड कभी रिकॉर्ड नहीं होते।"
+  },
+  "browserRecordingSteps": {
+    "message": "रिकॉर्डिंग · $COUNT$ चरण। टैब में काम करें; पासवर्ड कभी रिकॉर्ड नहीं होते।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "cardAllDay": {
+    "message": "पूरे दिन"
+  },
+  "cardAudio": {
+    "message": "ऑडियो"
+  },
+  "domCharacters": {
+    "message": "$COUNT$ अक्षर",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,200"
+      }
+    }
+  },
+  "domThousandCharacters": {
+    "message": "$COUNT$k अक्षर",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "48"
+      }
+    }
+  },
+  "reactionsOne": {
+    "message": "1 प्रतिक्रिया"
+  },
+  "reactionsMany": {
+    "message": "$COUNT$ प्रतिक्रियाएँ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "reactionsIncludingYours": {
+    "message": ", आपकी प्रतिक्रिया सहित"
+  },
+  "askWindowTitle": {
+    "message": "Casama को आपकी ज़रूरत है"
+  },
+  "liveWindowTitle": {
+    "message": "लाइव व्यू"
+  }
+}

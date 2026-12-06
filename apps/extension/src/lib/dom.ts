@@ -1,4 +1,6 @@
 /** A tiny element builder shared by the extension's pages. Plain DOM; no framework. */
+import { i18n, uiLocale } from "./i18n.ts";
+
 export type Child = Node | string | null | undefined | false;
 
 export function h<K extends keyof HTMLElementTagNameMap>(
@@ -22,8 +24,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 /** Text size as people read it: "3,200 characters", "48 KB". */
 export function sizeLabel(chars: number): string {
   return chars < 10_000
-    ? `${chars.toLocaleString("en-US")} characters`
-    : `${Math.round(chars / 1000).toLocaleString("en-US")}k characters`;
+    ? i18n("domCharacters", chars.toLocaleString(uiLocale()))
+    : i18n("domThousandCharacters", Math.round(chars / 1000).toLocaleString(uiLocale()));
 }
 
 export function bytesLabel(n: number): string {

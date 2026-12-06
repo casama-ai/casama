@@ -60,8 +60,9 @@ if (androidHealth) {
 val androidAdId = System.getenv("CASAMA_ANDROID_AD_ID") != "0"
 androidComponents {
     onVariants { variant ->
+        val useAdId = androidAdId && variant.flavorName != "foss"
         variant.sources.manifests.addStaticManifestFile(
-            if (androidAdId) "src/adId/AndroidManifest.xml" else "src/noAdId/AndroidManifest.xml",
+            if (useAdId) "src/adId/AndroidManifest.xml" else "src/noAdId/AndroidManifest.xml",
         )
     }
 }
@@ -102,27 +103,40 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
 
-        // Google Analytics (D-532): the Android Firebase Analytics SDK reads the app id from
-        // Android string resources (what google-services.json would make), not from the options
-        // Dart starts Firebase with. Read client/config/firebase.json here so every build (plain
-        // `flutter run` and `flutter build`, not only scripts/package-android.sh) gets them.
-        // Remove any legacy generated firebase_ids.xml so it can't collide with these resValues.
-        file("src/main/res/values/firebase_ids.xml").delete()
-        val firebaseConfigFile = rootProject.file("../config/firebase.json")
-        if (firebaseConfigFile.exists()) {
-            @Suppress("UNCHECKED_CAST")
-            val firebase = JsonSlurper().parse(firebaseConfigFile) as? Map<String, Any?>
-            val appId = firebase?.get("FIREBASE_ANDROID_APP_ID")?.toString()?.takeIf { it.isNotBlank() }
-            if (appId != null) {
-                listOf(
-                    "google_app_id" to appId,
-                    "google_api_key" to firebase["FIREBASE_ANDROID_API_KEY"]?.toString(),
-                    "gcm_defaultSenderId" to firebase["FIREBASE_MESSAGING_SENDER_ID"]?.toString(),
-                    "project_id" to firebase["FIREBASE_PROJECT_ID"]?.toString(),
-                ).forEach { (key, value) ->
-                    if (!value.isNullOrBlank()) {
-                        resValue("string", key, value)
+    // Store flavors: `standard` (default: Google Play, direct APK, Galaxy, Amazon) includes
+    // Play Services / Firebase / Meta / RevenueCat; `foss` (F-Droid and pure open-source builds)
+    // strips all proprietary Google/Firebase/Meta/Play Billing/ML Kit dependencies.
+    flavorDimensions += "store"
+    productFlavors {
+        create("foss") {
+            dimension = "store"
+        }
+        create("standard") {
+            dimension = "store"
+            isDefault = true
+
+            // Google Analytics (D-532): the Android Firebase Analytics SDK reads the app id from
+            // Android string resources (what google-services.json would make), not from the options
+            // Dart starts Firebase with. Read client/config/firebase.json here so every standard
+            // build gets them. The foss flavor never embeds Firebase IDs.
+            file("src/main/res/values/firebase_ids.xml").delete()
+            val firebaseConfigFile = rootProject.file("../config/firebase.json")
+            if (firebaseConfigFile.exists()) {
+                @Suppress("UNCHECKED_CAST")
+                val firebase = JsonSlurper().parse(firebaseConfigFile) as? Map<String, Any?>
+                val appId = firebase?.get("FIREBASE_ANDROID_APP_ID")?.toString()?.takeIf { it.isNotBlank() }
+                if (appId != null) {
+                    listOf(
+                        "google_app_id" to appId,
+                        "google_api_key" to firebase["FIREBASE_ANDROID_API_KEY"]?.toString(),
+                        "gcm_defaultSenderId" to firebase["FIREBASE_MESSAGING_SENDER_ID"]?.toString(),
+                        "project_id" to firebase["FIREBASE_PROJECT_ID"]?.toString(),
+                    ).forEach { (key, value) ->
+                        if (!value.isNullOrBlank()) {
+                            resValue("string", key, value)
+                        }
                     }
                 }
             }
@@ -164,7 +178,7 @@ flutter {
 // registrations right before compiling a release or profile build so the race can't break it.
 val pluginRegistrant = file("src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java")
 val pluginDependencies = rootProject.file("../.flutter-plugins-dependencies")
-tasks.matching { it.name == "compileReleaseJavaWithJavac" || it.name == "compileProfileJavaWithJavac" }
+tasks.matching { Regex("^compile.*(Release|Profile)JavaWithJavac$").matches(it.name) }
     .configureEach {
         doFirst {
             if (!pluginRegistrant.exists() || !pluginDependencies.exists()) return@doFirst
@@ -199,12 +213,11 @@ dependencies {
     // Widgets fresh while the app is closed (GlanceRefresh.kt, D-405). home_widget brings WorkManager
     // in with `implementation`, which doesn't reach this module.
     implementation("androidx.work:work-runtime-ktx:2.11.2")
-    // The Wear OS link (WearBridge.kt, D-410): Data Layer messages with the watch app.
-    implementation("com.google.android.gms:play-services-wearable:20.0.1")
-    // Meta's SDK app id and client token set at runtime (MainActivity.kt MetaBridge,
-    // docs/ADS-ATTRIBUTION-PLAN.md §6.5). facebook_app_events brings the SDK in with
-    // `implementation`, which doesn't reach this module; same major as the plugin.
-    implementation("com.facebook.android:facebook-core:[19.0,20.0)")
+    // The Wear OS link (WearBridge.kt, D-410): Data Layer messages with the watch app (standard only).
+    "standardImplementation"("com.google.android.gms:play-services-wearable:20.0.1")
+    // Meta's SDK app id and client token set at runtime (MetaBridge.kt,
+    // docs/ADS-ATTRIBUTION-PLAN.md §6.5). Standard flavor only; foss has no Meta SDK.
+    "standardImplementation"("com.facebook.android:facebook-core:[19.0,20.0)")
     // The phone browser's WebView (AppBrowserBridge.kt): profiles and isolated script worlds need
     // 1.16 or later. Only in builds with the switch on.
     if (appBrowser) implementation("androidx.webkit:webkit:1.18.0")
@@ -214,5 +227,80 @@ dependencies {
         implementation("androidx.appfunctions:appfunctions:1.0.0")
         add("ksp", "androidx.appfunctions:appfunctions-compiler:1.0.0")
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    }
+}
+
+// foss: no proprietary Google, Firebase, Meta, Play Billing, or ML Kit code (F-Droid).
+// Dropped plugin Android projects are replaced by no-op FlutterPlugin stand-ins under src/foss/kotlin/.
+val fossDroppedPlugins = listOf(
+    "facebook_app_events",
+    "firebase_core",
+    "firebase_analytics",
+    "firebase_crashlytics",
+    "firebase_messaging",
+    "google_sign_in_android",
+    "in_app_review",
+    "mobile_scanner",
+    "native_geofence",
+    "passkeys_android",
+    "passkeys_doctor",
+    "play_install_referrer",
+    "purchases_flutter",
+    "geolocator_android",
+)
+val fossBannedGroups = listOf(
+    "com.google.android.gms",
+    "com.google.mlkit",
+    "com.google.firebase",
+    "com.google.android.datatransport",
+    "com.google.android.odml",
+    "com.google.android.libraries.identity.googleid",
+    "com.google.android.play",
+    "com.android.billingclient",
+    "com.android.installreferrer",
+    "com.revenuecat.purchases",
+    "com.facebook.android",
+)
+configurations.configureEach {
+    if (name.startsWith("foss")) {
+        fossDroppedPlugins.forEach { exclude(module = it) }
+        fossBannedGroups.forEach { exclude(group = it) }
+        exclude(group = "androidx.credentials", module = "credentials-play-services-auth")
+    }
+}
+
+// `standard` is the default Android flavor. A flavorless build (`flutter run`, `flutter build apk`,
+// `scripts/package-android.sh` for play/apk/galaxy/amazon) disables `foss` variants and copies
+// `standard` outputs to the flavorless paths Flutter and existing release scripts expect.
+val flavorlessRequest = Regex("^(:app:)?(assemble|bundle)(Debug|Profile|Release)$")
+val buildsDefaultFlavorOnly = gradle.startParameter.taskNames.any { flavorlessRequest.matches(it) }
+if (buildsDefaultFlavorOnly) {
+    androidComponents {
+        beforeVariants { variant ->
+            if (variant.flavorName == "foss") variant.enable = false
+        }
+    }
+}
+listOf("debug", "profile", "release").forEach { type ->
+    val cap = type.replaceFirstChar { it.uppercase() }
+    val copyApk = tasks.register<Copy>("copyDefaultFlavorApk$cap") {
+        from(layout.buildDirectory.dir("outputs/flutter-apk")) {
+            include("app-standard-$type.apk")
+            include("app-*-standard-$type.apk")
+            include("app-standard-*-$type.apk")
+        }
+        into(layout.buildDirectory.dir("outputs/flutter-apk"))
+        rename { name -> name.replace("-standard-", "-") }
+    }
+    val copyAab = tasks.register<Copy>("copyDefaultFlavorAab$cap") {
+        from(layout.buildDirectory.file("outputs/bundle/standard$cap/app-standard-$type.aab"))
+        into(layout.buildDirectory.dir("outputs/bundle/$type"))
+        rename { "app-$type.aab" }
+    }
+    tasks.matching { it.name == "assemble$cap" }.configureEach {
+        if (buildsDefaultFlavorOnly) finalizedBy(copyApk)
+    }
+    tasks.matching { it.name == "bundle$cap" }.configureEach {
+        if (buildsDefaultFlavorOnly) finalizedBy(copyAab)
     }
 }

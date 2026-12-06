@@ -73,8 +73,7 @@ class MainActivity : FlutterFragmentActivity() {
                     result.notImplemented()
                 } else {
                     // Before the plugin's initializeSdk(): sdkInitialize keeps ids already set.
-                    com.facebook.FacebookSdk.setApplicationId(appId)
-                    com.facebook.FacebookSdk.setClientToken(token)
+                    MetaBridge.configure(appId, token)
                     result.success(null)
                 }
             }

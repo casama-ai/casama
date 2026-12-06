@@ -295,6 +295,13 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "push_permission_result": [
     "result"
   ],
+  "push_unavailable": [
+    "reason"
+  ],
+  "paywall_unavailable": [
+    "source",
+    "reason"
+  ],
   "app_browser_site_allowed": [
     "outcome",
     "reason",
@@ -735,6 +742,19 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "made_here_chat_file_opened": [
     "kind"
+  ],
+  "setapp_limit_notice_shown": [
+    "source"
+  ],
+  "setapp_limit_notice_action": [
+    "source",
+    "action"
+  ],
+  "setapp_membership_opened": [
+    "source"
+  ],
+  "setapp_membership_action": [
+    "action"
   ]
 };
 

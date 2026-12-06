@@ -511,9 +511,10 @@ class InviteCardPreview extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   Image.asset(
-                    inviteStoryArt.first,
+                    // The link preview's own art: the mascot on the right, clear of the headline.
+                    'assets/share/invite-card.jpg',
                     fit: BoxFit.cover,
-                    alignment: const Alignment(0, -0.42),
+                    alignment: Alignment.centerRight,
                     cacheWidth: 900,
                     excludeFromSemantics: true,
                     errorBuilder: (_, _, _) => const DecoratedBox(
@@ -529,24 +530,27 @@ class InviteCardPreview extends StatelessWidget {
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        stops: [0.35, 1],
-                        colors: [Color(0x00000000), Color(0xB31E0B3D)],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: [0, 0.75],
+                        colors: [Color(0x991E0B3D), Color(0x001E0B3D)],
                       ),
                     ),
                   ),
-                  Positioned(
+                  // The text keeps to the left 60%, like the link preview the friend sees.
+                  Positioned.fill(
                     left: AppSpace.md,
-                    right: AppSpace.md,
-                    bottom: AppSpace.sm,
-                    child: Column(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: FractionallySizedBox(
+                        widthFactor: 0.6,
+                        child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
                           headline,
-                          maxLines: 2,
+                          maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: context.textTheme.titleMedium?.copyWith(
                             color: Colors.white,
@@ -555,10 +559,10 @@ class InviteCardPreview extends StatelessWidget {
                             letterSpacing: -0.2,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 4),
                         Text(
                           perk,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: context.textTheme.bodySmall?.copyWith(
                             color: Colors.white.withValues(alpha: 0.86),
@@ -566,6 +570,8 @@ class InviteCardPreview extends StatelessWidget {
                           ),
                         ),
                       ],
+                        ),
+                      ),
                     ),
                   ),
                 ],

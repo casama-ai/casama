@@ -1,5 +1,9 @@
-import { existsSync, readFileSync } from "node:fs";
-import { defineConfig } from "vitepress";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { type DefaultTheme, defineConfig, type LocaleConfig } from "vitepress";
+import { DOCS_LOCALES, type DocsLocale, splitLocale } from "./i18n/locales.ts";
+import { UI, type UiKey } from "./i18n/ui.ts";
+import { nav, sidebar } from "./menu.ts";
 
 const repo = "https://github.com/casama-ai/casama";
 const site = "https://docs.casama.ai";
@@ -40,6 +44,117 @@ const sectionNames: Record<string, string> = {
   guide: "Guides",
   develop: "Build on Casama",
   "self-hosting": "Self-hosting",
+};
+
+// ---------------------------------------------------------------- languages (LOCALIZATION-PLAN 5b)
+
+/** Which pages each language has translated, written by scripts/locales.ts before the build. */
+const built = (() => {
+  try {
+    return JSON.parse(readFileSync(new URL("./i18n/built.json", import.meta.url), "utf8")) as {
+      pages: string[];
+      translated: Record<string, string[]>;
+    };
+  } catch {
+    return { pages: [], translated: {} };
+  }
+})();
+const builtLocales = DOCS_LOCALES.filter((l) => built.translated[l.folder]);
+const translatedIn = (path: string) =>
+  builtLocales.filter((l) => built.translated[l.folder]?.includes(path));
+
+type Catalog = { ui?: Partial<Record<UiKey, string>>; menu?: Record<string, string> };
+const catalogs = new Map<string, Catalog>(
+  builtLocales.map((l) => {
+    try {
+      const url = new URL(`./i18n/${l.folder}.json`, import.meta.url);
+      return [l.folder, JSON.parse(readFileSync(url, "utf8")) as Catalog];
+    } catch {
+      return [l.folder, {}];
+    }
+  }),
+);
+/** A UI string in a language, English when it isn't translated. */
+const ui = (folder: string | null, key: UiKey, language = "") =>
+  ((folder && catalogs.get(folder)?.ui?.[key]) || UI[key]).replace("{language}", language);
+const menuText = (folder: string, text: string) => catalogs.get(folder)?.menu?.[text] || text;
+
+/** A docs link in a language: our own pages move under /<folder>/, the API and other sites don't. */
+const localLink = (folder: string, link: string) =>
+  link.startsWith("/") && !link.startsWith("/api/") && !/\.[a-z0-9]+$/i.test(link.split(/[?#]/)[0])
+    ? `/${folder}${link}`
+    : link;
+
+const localSidebar = (
+  folder: string,
+  items: DefaultTheme.SidebarItem[],
+): DefaultTheme.SidebarItem[] =>
+  items.map((item) => ({
+    ...item,
+    ...(item.text ? { text: menuText(folder, item.text) } : {}),
+    ...(item.link ? { link: localLink(folder, item.link) } : {}),
+    ...(item.items ? { items: localSidebar(folder, item.items) } : {}),
+  }));
+
+/** The words VitePress itself shows, in a language. */
+const themeWords = (folder: string | null) => ({
+  outline: { level: [2, 3] as [number, number], label: ui(folder, "outlineTitle") },
+  docFooter: { prev: ui(folder, "prevPage"), next: ui(folder, "nextPage") },
+  lastUpdated: { text: ui(folder, "lastUpdated") },
+  darkModeSwitchLabel: ui(folder, "appearance"),
+  lightModeSwitchTitle: ui(folder, "switchToLight"),
+  darkModeSwitchTitle: ui(folder, "switchToDark"),
+  sidebarMenuLabel: ui(folder, "menu"),
+  returnToTopLabel: ui(folder, "returnToTop"),
+  langMenuLabel: ui(folder, "changeLanguage"),
+  skipToContentLabel: ui(folder, "skipToContent"),
+  // Our components' words (theme/i18n.ts reads them).
+  i18n: Object.fromEntries(Object.keys(UI).map((k) => [k, ui(folder, k as UiKey)])),
+});
+
+const searchWords = (folder: string) => ({
+  button: { buttonText: ui(folder, "searchButton"), buttonAriaLabel: ui(folder, "searchButton") },
+  modal: {
+    displayDetails: ui(folder, "searchDetails"),
+    resetButtonTitle: ui(folder, "searchReset"),
+    backButtonTitle: ui(folder, "searchClose"),
+    noResultsText: ui(folder, "searchNoResults"),
+    footer: {
+      selectText: ui(folder, "searchSelect"),
+      navigateText: ui(folder, "searchNavigate"),
+      closeText: ui(folder, "searchCloseKey"),
+    },
+  },
+});
+
+const locales: LocaleConfig<DefaultTheme.Config> = {
+  root: { label: "English", lang: "en" },
+  ...Object.fromEntries(
+    builtLocales.map((l: DocsLocale) => [
+      l.folder,
+      {
+        label: l.name,
+        lang: l.code,
+        ...(l.dir ? { dir: l.dir } : {}),
+        link: `/${l.folder}/`,
+        description: ui(l.folder, "siteDescription"),
+        themeConfig: {
+          ...themeWords(l.folder),
+          nav: nav.map((item) => ({
+            ...item,
+            text: menuText(l.folder, item.text),
+            link: localLink(l.folder, item.link),
+          })),
+          sidebar: localSidebar(l.folder, sidebar),
+          // A translated page is edited in l10n/<folder>/ (its English copies hide the link).
+          editLink: {
+            pattern: `${repo}/edit/main/docs-site/l10n/:path`,
+            text: ui(l.folder, "editLink"),
+          },
+        },
+      },
+    ]),
+  ),
 };
 
 /** introduction.md → /introduction, self-hosting/index.md → /self-hosting/, index.md → /. */
@@ -152,12 +267,36 @@ export default defineConfig({
     "Casama docs: guides, the HTTP API, SDKs and self-hosting for open-source AI teammates that have their own computers.",
   sitemap: {
     hostname: "https://docs.casama.ai",
+    // English pages and translated pages, each with its hreflang alternates. A page that is only
+    // shown in English under a language's folder stays out (it points to the English page).
+    transformItems: (items) =>
+      items.flatMap((item) => {
+        const rel = `${item.url.replace(/\/$/, "/index").replace(/^\/?$/, "index") || "index"}.md`;
+        const { locale, path } = splitLocale(rel.replace(/^\//, ""));
+        const known = built.pages.includes(path);
+        if (locale && !(known && built.translated[locale.folder]?.includes(path))) return [];
+        const others = known ? translatedIn(path) : [];
+        if (!others.length) return [item];
+        const page = cleanPath(path);
+        return [
+          {
+            ...item,
+            links: [
+              { lang: "en", url: `${site}${page}` },
+              ...others.map((l) => ({ lang: l.code, url: `${site}/${l.folder}${page}` })),
+              { lang: "x-default", url: `${site}${page}` },
+            ],
+          },
+        ];
+      }),
   },
   cleanUrls: true,
   lastUpdated: true,
   // public/ holds each page's markdown copy (scripts/sync.ts). Without this VitePress builds those
   // copies as pages too, so every page existed twice, once under /public/ (docs/SEO-PLAN.md §2.3).
-  srcExclude: ["public/**", "node_modules/**", "scripts/**"],
+  // l10n/ holds the translations; scripts/locales.ts builds the language folders from it.
+  srcExclude: ["public/**", "node_modules/**", "scripts/**", "l10n/**"],
+  locales,
   ignoreDeadLinks: [/^\/api\//],
   markdown: {
     // Inline code shows placeholders like {{secret:NAME}} as written, instead of Vue evaluating them.
@@ -165,6 +304,17 @@ export default defineConfig({
       const render = md.renderer.rules.code_inline;
       md.renderer.rules.code_inline = (...args) =>
         (render?.(...args) ?? "").replace("<code", "<code v-pre");
+      // In a language's page, links to other docs pages stay in that language. The translations keep
+      // the English link targets (l10n-kit checks them), so the folder is added here.
+      const linkOpen = md.renderer.rules.link_open;
+      md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+        const { locale } = splitLocale((env as { relativePath?: string }).relativePath ?? "");
+        const href = tokens[idx].attrGet("href");
+        if (locale && href) tokens[idx].attrSet("href", localLink(locale.folder, href));
+        return linkOpen
+          ? linkOpen(tokens, idx, options, env, self)
+          : self.renderToken(tokens, idx, options);
+      };
     },
   },
   head: [
@@ -196,12 +346,45 @@ export default defineConfig({
     ["link", { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "llms.txt" }],
     // Share images are per page (transformHead below).
   ],
+  // One sitemap per language (sitemap-de.xml …) next to the full sitemap.xml, each page with its
+  // hreflang alternates, and robots.txt names them all.
+  buildEnd: ({ outDir }) => {
+    const esc = (u: string) => u.replace(/&/g, "&amp;");
+    const files: string[] = [];
+    for (const l of builtLocales) {
+      const urls = (built.translated[l.folder] ?? []).map((path) => {
+        const page = cleanPath(path);
+        const links = [
+          `<xhtml:link rel="alternate" hreflang="en" href="${esc(`${site}${page}`)}"/>`,
+          ...translatedIn(path).map(
+            (o) =>
+              `<xhtml:link rel="alternate" hreflang="${o.code}" href="${esc(`${site}/${o.folder}${page}`)}"/>`,
+          ),
+          `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(`${site}${page}`)}"/>`,
+        ];
+        return `<url><loc>${esc(`${site}/${l.folder}${page}`)}</loc>${links.join("")}</url>`;
+      });
+      const name = `sitemap-${l.folder}.xml`;
+      writeFileSync(
+        join(outDir, name),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join("")}</urlset>\n`,
+      );
+      files.push(name);
+    }
+    if (files.length) {
+      const robots = join(outDir, "robots.txt");
+      const text = readFileSync(robots, "utf8").trimEnd();
+      writeFileSync(robots, `${text}\n${files.map((f) => `Sitemap: ${site}/${f}`).join("\n")}\n`);
+    }
+  },
   // A page with no description of its own gets its first paragraph, so search results and share
   // cards say what the page is about instead of repeating the site's one line.
   transformPageData: (pageData) => {
     // A one-word page title ("Packs", "CLI") says little in a search result, and two pages shared
     // "Packs". These pages get a fuller <title>; their on-page heading stays as written.
-    const fuller = searchTitles[pageData.relativePath];
+    const fuller = splitLocale(pageData.relativePath).locale
+      ? undefined
+      : searchTitles[pageData.relativePath];
     if (fuller) pageData.title = fuller;
     if (pageData.frontmatter.description) return;
     const description = firstParagraph(pageData.relativePath);
@@ -211,20 +394,28 @@ export default defineConfig({
   // markdown copy (written by scripts/sync.ts), for AI agents.
   transformHead: ({ pageData }) => {
     if (pageData.isNotFound) return [];
+    const { locale, path } = splitLocale(pageData.relativePath);
     const url = `${site}${cleanPath(pageData.relativePath)}`;
-    const home = pageData.relativePath === "index.md";
+    const englishUrl = `${site}${cleanPath(path)}`;
+    const isFallback = !!locale && !!pageData.frontmatter.fallback;
+    const home = path === "index.md";
     const title = home ? "Casama docs" : `${pageData.title} | Casama docs`;
     const description =
       pageData.description || "Self-hostable AI teammates with their own computers.";
     // Each page shares its own card (public/cards/<path>.jpg, drawn by visuals/render-cards.mjs);
     // the docs home, and a page whose card isn't drawn yet, share the docs card.
-    const cardPath = `cards/${pageData.relativePath.replace(/\.md$/, ".jpg")}`;
+    const cardPath = `cards/${path.replace(/\.md$/, ".jpg")}`;
     const hasCard = !home && existsSync(new URL(`../public/${cardPath}`, import.meta.url));
     const image = `${site}/${hasCard ? cardPath : "og-card.jpg"}`;
     const imageAlt = hasCard
       ? `${pageData.title} · Casama docs`
       : "Casama docs: guides for using, hosting and building on Casama.";
-    const crumbs = cleanPath(pageData.relativePath).split("/").filter(Boolean);
+    const crumbs = cleanPath(path).split("/").filter(Boolean);
+    const prefix = locale ? `${site}/${locale.folder}` : site;
+    const section = (part: string) =>
+      sectionNames[part] && locale
+        ? menuText(locale.folder, sectionNames[part])
+        : (sectionNames[part] ?? part);
     const data: Record<string, unknown>[] = [
       {
         "@context": "https://schema.org",
@@ -232,7 +423,7 @@ export default defineConfig({
         headline: pageData.title || "Casama docs",
         description,
         url,
-        inLanguage: "en",
+        inLanguage: isFallback ? "en" : (locale?.code ?? "en"),
         ...(pageData.lastUpdated
           ? { dateModified: new Date(pageData.lastUpdated).toISOString() }
           : {}),
@@ -246,17 +437,17 @@ export default defineConfig({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Docs", item: `${site}/` },
+          { "@type": "ListItem", position: 1, name: "Docs", item: `${prefix}/` },
           ...crumbs.map((part, i) => ({
             "@type": "ListItem",
             position: i + 2,
-            name: i === crumbs.length - 1 ? pageData.title || part : (sectionNames[part] ?? part),
-            item: `${site}/${crumbs.slice(0, i + 1).join("/")}${i === crumbs.length - 1 ? "" : "/"}`,
+            name: i === crumbs.length - 1 ? pageData.title || part : section(part),
+            item: `${prefix}/${crumbs.slice(0, i + 1).join("/")}${i === crumbs.length - 1 ? "" : "/"}`,
           })),
         ],
       });
     }
-    if (pageData.relativePath === "faq.md") {
+    if (path === "faq.md") {
       const questions = faqQuestions(pageData.relativePath);
       if (questions.length) {
         data.push({
@@ -290,9 +481,41 @@ export default defineConfig({
         publisher: { "@type": "Organization", name: "Casama", url: "https://casama.ai/" },
       });
     }
+    // hreflang: the English page and every language that has this page translated, plus x-default.
+    // A page shown in English under a language's folder points to the English page instead.
+    const translations = translatedIn(path);
+    const alternates: [string, Record<string, string>][] =
+      translations.length && !isFallback
+        ? [
+            ["link", { rel: "alternate", hreflang: "en", href: englishUrl }],
+            ...translations.map((l): [string, Record<string, string>] => [
+              "link",
+              { rel: "alternate", hreflang: l.code, href: `${site}/${l.folder}${cleanPath(path)}` },
+            ]),
+            ["link", { rel: "alternate", hreflang: "x-default", href: englishUrl }],
+          ]
+        : [];
     return [
-      ["link", { rel: "canonical", href: url }],
-      ["link", { rel: "alternate", type: "text/markdown", href: `/${pageData.relativePath}` }],
+      ["link", { rel: "canonical", href: isFallback ? englishUrl : url }],
+      ...(isFallback
+        ? [
+            ["meta", { name: "robots", content: "noindex, follow" }] as [
+              string,
+              Record<string, string>,
+            ],
+          ]
+        : []),
+      ...alternates,
+      // The markdown copies are English (scripts/sync.ts).
+      ["link", { rel: "alternate", type: "text/markdown", href: `/${path}` }],
+      ...(locale && !isFallback
+        ? [
+            ["meta", { property: "og:locale", content: locale.code.replace("-", "_") }] as [
+              string,
+              Record<string, string>,
+            ],
+          ]
+        : []),
       ["meta", { property: "og:type", content: home ? "website" : "article" }],
       ["meta", { property: "og:site_name", content: "Casama docs" }],
       ["meta", { property: "og:url", content: url }],
@@ -311,142 +534,8 @@ export default defineConfig({
     ];
   },
   themeConfig: {
-    nav: [
-      { text: "Get started", link: "/quick-start" },
-      { text: "Guides", link: "/guide/bots" },
-      { text: "Self-hosting", link: "/self-hosting/" },
-      { text: "Build on Casama", link: "/develop/api" },
-      { text: "API", link: "/api/", target: "_self" },
-      // D-577: the repo, asked for plainly; the count lives on GitHub.
-      { text: "Star on GitHub", link: repo, noIcon: true },
-    ],
-    sidebar: [
-      {
-        text: "Get started",
-        items: [
-          { text: "What is Casama", link: "/introduction" },
-          { text: "Quick start", link: "/quick-start" },
-          { text: "FAQ", link: "/faq" },
-          { text: "Signing up", link: "/guide/getting-an-invite" },
-        ],
-      },
-      {
-        text: "Bots",
-        collapsed: false,
-        items: [
-          { text: "Bots and models", link: "/guide/bots" },
-          { text: "Memory and knowledge", link: "/guide/memory" },
-          { text: "Skills", link: "/guide/skills" },
-          { text: "Templates, sharing and import", link: "/guide/sharing" },
-          { text: "Packs", link: "/guide/packs" },
-          { text: "Bots working together", link: "/guide/bots-together" },
-          { text: "Moving from Grok Bot", link: "/guide/moving-from-grok-bot" },
-        ],
-      },
-      {
-        text: "Chat",
-        collapsed: false,
-        items: [
-          { text: "Chatting with a bot", link: "/guide/chat" },
-          { text: "Group chats", link: "/guide/group-chats" },
-          { text: "The Library", link: "/guide/library" },
-          { text: "Pages", link: "/guide/pages" },
-          { text: "Sites and domains", link: "/guide/sites-and-domains" },
-          { text: "Domain terms and prices", link: "/guide/domain-terms" },
-          { text: "Voice and calls", link: "/guide/voice" },
-          { text: "Chat apps", link: "/guide/chat-apps" },
-          { text: "A bot's email address", link: "/guide/bot-email" },
-          { text: "Appearance and themes", link: "/guide/appearance" },
-        ],
-      },
-      {
-        text: "Getting work done",
-        collapsed: false,
-        items: [
-          { text: "Computers", link: "/guide/computers" },
-          { text: "File tools", link: "/guide/file-tools" },
-          { text: "Your own computer", link: "/guide/companion" },
-          { text: "In-app browser", link: "/guide/in-app-browser" },
-          { text: "Casama for Chrome", link: "/guide/chrome" },
-          { text: "Bots in the notch and menu bar", link: "/guide/notch" },
-          { text: "Bots on the Lock Screen", link: "/guide/lock-screen" },
-          { text: "Widgets and controls", link: "/guide/widgets" },
-          { text: "Live cards: weather, prices and more", link: "/guide/live-cards" },
-          { text: "Casama on Apple Watch", link: "/guide/apple-watch" },
-          { text: "Casama on Wear OS", link: "/guide/wear-os" },
-          { text: "Casama on a folding phone", link: "/guide/folding-phones" },
-          { text: "Coding agents", link: "/guide/coding-agents" },
-          { text: "Teach by showing", link: "/guide/teach" },
-          { text: "Routines and triggers", link: "/guide/routines" },
-          { text: "Meeting notes", link: "/guide/meetings" },
-          { text: "Projects and tickets", link: "/guide/projects" },
-        ],
-      },
-      {
-        text: "Connections",
-        collapsed: false,
-        items: [
-          { text: "Apps and connections", link: "/guide/connections" },
-          { text: "Device connections and health", link: "/guide/devices" },
-          { text: "Payments", link: "/guide/payments" },
-          { text: "Connect AI apps (MCP)", link: "/guide/mcp" },
-        ],
-      },
-      {
-        text: "Control and privacy",
-        collapsed: false,
-        items: [
-          { text: "Autonomy and approvals", link: "/guide/autonomy" },
-          { text: "Notifications and attention", link: "/guide/attention" },
-          { text: "Usage, budgets and plans", link: "/guide/usage" },
-          { text: "Saved resets", link: "/guide/saved-resets" },
-          { text: "Limits", link: "/guide/limits" },
-          { text: "Workspaces and teams", link: "/guide/workspaces" },
-          { text: "Privacy and security", link: "/guide/privacy" },
-        ],
-      },
-      {
-        text: "Self-hosting",
-        collapsed: false,
-        items: [
-          { text: "Overview", link: "/self-hosting/" },
-          { text: "Install on your computer", link: "/self-hosting/desktop" },
-          { text: "Install on a server", link: "/self-hosting/server" },
-          { text: "Licenses", link: "/self-hosting/licenses" },
-          { text: "Updates and rollback", link: "/self-hosting/updates" },
-          { text: "What goes home", link: "/self-hosting/what-goes-home" },
-          { text: "Configuration", link: "/self-hosting/configuration" },
-          { text: "Casama Link", link: "/guide/casama-link" },
-          { text: "Use it on your phone", link: "/self-hosting/remote-access" },
-          { text: "Cloud models, computers and credits", link: "/self-hosting/casama-link-cloud" },
-          { text: "Move to Casama Cloud", link: "/self-hosting/move-to-cloud" },
-          { text: "Computer providers", link: "/self-hosting/computers" },
-          { text: "Operations", link: "/self-hosting/operations" },
-          { text: "Troubleshooting", link: "/self-hosting/troubleshooting" },
-        ],
-      },
-      {
-        text: "Build on Casama",
-        collapsed: false,
-        items: [
-          { text: "Build with AI agents", link: "/develop/agents" },
-          { text: "HTTP API", link: "/develop/api" },
-          { text: "CLI", link: "/develop/cli" },
-          { text: "Dart SDK", link: "/develop/sdk" },
-          { text: "TypeScript client", link: "/develop/typescript" },
-          { text: "Plugins", link: "/develop/plugins" },
-          { text: "Packs", link: "/develop/packs" },
-          { text: "Webhooks", link: "/develop/webhooks" },
-          { text: "Bot template format", link: "/develop/bot-templates" },
-          { text: "Gallery catalog format", link: "/develop/gallery-format" },
-          { text: "Routines and skills as files", link: "/develop/workspace-files" },
-          { text: "Agent-to-agent (A2A)", link: "/develop/a2a" },
-          { text: "How Casama is built", link: "/develop/architecture" },
-          { text: "Contribute to Casama", link: "/develop/contributing" },
-          { text: "API reference", link: "/api/", target: "_self" },
-        ],
-      },
-    ],
+    nav,
+    sidebar,
     socialLinks: [
       { icon: "github", link: repo },
       { icon: "discord", link: "https://discord.gg/e86XbXFHwz", ariaLabel: "Casama on Discord" },
@@ -467,8 +556,50 @@ export default defineConfig({
         ariaLabel: "Casama on Facebook",
       },
     ],
-    search: { provider: "local" },
-    outline: { level: [2, 3] },
+    search: {
+      provider: "local",
+      options: {
+        locales: Object.fromEntries(
+          builtLocales.map((l) => [l.folder, { translations: searchWords(l.folder) }]),
+        ),
+        // A language's English-only copies stay out of its search: the English results already have them.
+        _render(src, env, md) {
+          const html = md.render(src, env);
+          return env.frontmatter?.search === false ? "" : html;
+        },
+      },
+    },
+    ...themeWords(null),
+    // For the language bar and the language menu's counts (theme/lang.ts): every published language,
+    // its offer in its own words, and which pages it has translated (indexes into `pages`).
+    l10n: {
+      langs: [
+        {
+          code: "en",
+          folder: "",
+          name: "English",
+          ask: ui(null, "suggest", "English"),
+          go: ui(null, "suggestGo", "English"),
+          close: ui(null, "close"),
+        },
+        ...builtLocales.map((l) => ({
+          code: l.code,
+          folder: l.folder,
+          name: l.name,
+          ...(l.dir ? { dir: l.dir } : {}),
+          ask: ui(l.folder, "suggest", l.name),
+          go: ui(l.folder, "suggestGo", l.name),
+          close: ui(l.folder, "close"),
+        })),
+      ],
+      pages: built.pages,
+      done: Object.fromEntries(
+        builtLocales.map((l) => [
+          l.folder,
+          (built.translated[l.folder] ?? []).map((p) => built.pages.indexOf(p)),
+        ]),
+      ),
+    },
     editLink: {
       pattern: `${repo}/edit/main/docs-site/:path`,
       text: "Suggest a change to this page",

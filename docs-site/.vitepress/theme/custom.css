@@ -687,3 +687,84 @@ body {
   text-align: center;
   color: #fff;
 }
+
+/* Languages (LOCALIZATION-PLAN 5b). A page not translated yet keeps its English text left to right,
+   even in Arabic, under a one-line note in the reader's language. */
+.casama-fallback-note {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.is-fallback .vp-doc {
+  direction: ltr;
+  text-align: left;
+}
+
+/* The bar that offers this page in the visitor's language. */
+.casama-lang-bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 8px 48px 8px 16px;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 14px;
+}
+.casama-lang-bar p {
+  margin: 0;
+  color: var(--vp-c-text-1);
+}
+.casama-lang-bar-go {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 500;
+  text-decoration: none;
+}
+.casama-lang-bar-go:hover {
+  background: var(--vp-c-brand-2);
+}
+.casama-lang-bar-close {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--vp-c-text-2);
+}
+.casama-lang-bar-close:hover {
+  background: var(--vp-c-default-soft);
+}
+.casama-lang-bar[dir="rtl"] {
+  padding: 8px 16px 8px 48px;
+}
+
+/* The nav bar's items and social icons don't fit next to the sidebar below 1440px wide: they ran off
+   the right edge, and in Arabic over the wordmark. There the icons give way ("Star on GitHub" stays,
+   and the icons stay in the mobile menu). */
+@media (min-width: 960px) and (max-width: 1439px) {
+  .VPNavBar .VPNavBarSocialLinks {
+    display: none;
+  }
+}
+
+/* The reels' words are English: keep them left to right inside a right-to-left page. */
+[dir="rtl"] .vp-reel-body,
+[dir="rtl"] .vp-reel-dialog-head,
+[dir="rtl"] .vp-reel-dialog-foot {
+  direction: ltr;
+  text-align: left;
+}

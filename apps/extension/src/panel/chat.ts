@@ -22,7 +22,8 @@ import {
 } from "../lib/context.ts";
 import { recordExtensionChatSent } from "../lib/devices-card.ts";
 import { bytesLabel, h, sizeLabel } from "../lib/dom.ts";
-import { pickElement } from "../lib/inject.ts";
+import { i18n, riskLabel } from "../lib/i18n.ts";
+import { pickElement, pickerKinds } from "../lib/inject.ts";
 import type { Intent } from "../lib/intent.ts";
 import { LiveCall, MicPermissionError, type ToolCall } from "../lib/live.ts";
 import { handleLocalUiAction, isLocalUiAction } from "../lib/local-actions.ts";
@@ -148,7 +149,7 @@ export class ChatView {
   private runUsage = new Map<string, { tokens_in: number; tokens_out: number; cost_usd: number }>();
   private placeSelect = h("select", {
     className: "place-select",
-    "aria-label": "Computer place",
+    "aria-label": i18n("chatComputerPlace"),
     "data-testid": "place-select",
     hidden: true,
     onChange: () => {
@@ -208,12 +209,12 @@ export class ChatView {
       type: "button",
       className: "icon-btn",
       "data-icon": "record",
-      title: "Record this tab, with its sound, for up to two minutes",
-      "aria-label": "Record this tab",
+      title: i18n("chatRecordThisTabWith"),
+      "aria-label": i18n("chatRecordThisTab"),
       "data-testid": "record-tab",
       onClick: () => void this.toggleRecording(),
     },
-    "Record",
+    i18n("chatRecord"),
   ) as HTMLButtonElement;
   private call: LiveCall | null = null;
   private savedTurns = new WeakMap<LiveCall, number>();
@@ -239,22 +240,22 @@ export class ChatView {
   private failures = new Map<string, { text: string; code: string | null }>();
   private chipRow = h("div", { className: "chips", "data-testid": "chips" });
   private input = h("textarea", {
-    placeholder: "Ask about this page…",
-    "aria-label": "Message",
+    placeholder: i18n("chatAskAboutThisPage"),
+    "aria-label": i18n("chatMessage"),
     "data-testid": "composer",
   }) as HTMLTextAreaElement;
   private sendBtn = h(
     "button",
     { className: "primary", type: "submit", "data-testid": "send" },
-    "Send",
+    i18n("chatSend"),
   ) as HTMLButtonElement;
   private topAvatar = h("span", { className: "topbar-avatar", "aria-hidden": "true" });
   private topBots = h("select", {
-    "aria-label": "Bot",
+    "aria-label": i18n("setBot"),
     "data-testid": "bot-select",
   }) as HTMLSelectElement;
   private topConvs = h("select", {
-    "aria-label": "Conversation",
+    "aria-label": i18n("chatConversation"),
     "data-testid": "conv-select",
   }) as HTMLSelectElement;
   private status = h("div", { className: "notice-line", "data-testid": "status" });
@@ -334,11 +335,11 @@ export class ChatView {
               type: "button",
               className: "icon-btn",
               "data-icon": "attach",
-              title: "Attach a file",
-              "aria-label": "Attach a file",
+              title: i18n("chatAttachFile"),
+              "aria-label": i18n("chatAttachFile"),
               onClick: () => fileInput.click(),
             },
-            "Attach",
+            i18n("chatAttach"),
           ),
           h(
             "button",
@@ -346,12 +347,12 @@ export class ChatView {
               type: "button",
               className: "icon-btn",
               "data-icon": "region",
-              title: "Drag a box over the page",
-              "aria-label": "Screenshot part of the page",
+              title: i18n("chatDragBoxOverPage"),
+              "aria-label": i18n("chatScreenshotPartPage"),
               "data-testid": "region",
               onClick: () => void this.region(),
             },
-            "Region",
+            i18n("chatRegion"),
           ),
           // B12 needs tab capture, which Firefox doesn't have.
           FEATURES.record && this.recordBtn,
@@ -361,12 +362,12 @@ export class ChatView {
               type: "button",
               className: "icon-btn",
               "data-icon": "point",
-              title: "Point at part of the page",
-              "aria-label": "Point at part of the page",
+              title: i18n("chatPointAtPartPage"),
+              "aria-label": i18n("chatPointAtPartPage"),
               "data-testid": "point",
               onClick: () => void this.point(),
             },
-            "Point",
+            i18n("chatPoint"),
           ),
           this.micButton(),
           this.placeSelect,
@@ -448,24 +449,24 @@ export class ChatView {
           {
             className: "icon-btn",
             "data-icon": "new",
-            title: "New conversation",
-            "aria-label": "New conversation",
+            title: i18n("chatNewConversation"),
+            "aria-label": i18n("chatNewConversation"),
             "data-testid": "new-chat",
             onClick: () => void this.pickConv(null),
           },
-          "New",
+          i18n("chatNew"),
         ),
         h(
           "button",
           {
             className: "icon-btn",
             "data-icon": "call",
-            title: "Talk with the bot",
-            "aria-label": "Start a live call",
+            title: i18n("chatTalkWithBot"),
+            "aria-label": i18n("chatStartLiveCall"),
             "data-testid": "call",
             onClick: () => void this.startCall(),
           },
-          "Call",
+          i18n("chatCall"),
         ),
       ),
       this.callBar,
@@ -493,7 +494,7 @@ export class ChatView {
         signal: T(),
       }),
     );
-    toast("Daily limit reset applied.");
+    toast(i18n("chatDailyLimitResetApplied"));
     this.limitBannerDismissed = false;
     await this.refreshBillingBanner();
   }
@@ -538,10 +539,10 @@ export class ChatView {
       let text = "";
       if (b.credits_usd <= 0) {
         code = "out_of_credits";
-        text = "Your workspace is out of credits.";
+        text = i18n("chatYourWorkspaceIsOut");
       } else if (b.daily && b.daily.cap_usd > 0 && b.daily.used_usd >= b.daily.cap_usd) {
         code = "cloud_daily_cap";
-        text = "Today's Casama Cloud limit is used up.";
+        text = i18n("chatTodaysCasamaCloudLimit");
       }
       if (!code) {
         this.limitBanner.hidden = true;
@@ -618,7 +619,7 @@ export class ChatView {
         emptyState({
           mascot: "sleepy",
           badge: "bot",
-          message: "No bots in this workspace yet. Create one in the Casama app.",
+          message: i18n("optNoBotsInThis"),
         }),
       );
       return;
@@ -629,12 +630,12 @@ export class ChatView {
       this.topBots.replaceChildren(
         h(
           "optgroup",
-          { label: "Bots" },
+          { label: i18n("optBots") },
           ...this.bots.map((b) => h("option", { value: b.id }, b.name)),
         ),
         h(
           "optgroup",
-          { label: "Group chats" },
+          { label: i18n("chatGroupChats") },
           ...this.groupChats.map((g) =>
             h("option", { value: `group:${g.id}` }, (g.title || "Group chat").slice(0, 60)),
           ),
@@ -722,7 +723,7 @@ export class ChatView {
         // Not the previous bot's conversation: a message sent now starts a new one with this bot.
         this.convs = [];
         this.convId = null;
-        this.topConvs.replaceChildren(h("option", { value: NEW }, "New conversation"));
+        this.topConvs.replaceChildren(h("option", { value: NEW }, i18n("chatNewConversation")));
         this.topConvs.value = NEW;
         this.thread.replaceChildren(errorBox(e, () => void this.pickBot(id)));
       }
@@ -731,12 +732,12 @@ export class ChatView {
     // Another bot was picked while this one's conversations loaded.
     if (this.bot?.id !== id) return;
     this.topConvs.replaceChildren(
-      h("option", { value: NEW }, "New conversation"),
+      h("option", { value: NEW }, i18n("chatNewConversation")),
       ...this.convs.map((c) =>
         h(
           "option",
           { value: c.id },
-          (c.title || (c.is_main ? "General" : "Conversation")).slice(0, 60),
+          (c.title || (c.is_main ? i18n("chatGeneral") : i18n("chatConversation"))).slice(0, 60),
         ),
       ),
     );
@@ -763,10 +764,12 @@ export class ChatView {
       this.thread.replaceChildren(
         // The bot itself over the line, as the app's empty chat shows it.
         emptyState({
-          art: botAvatar(this.bot?.name ?? "Bot", this.bot?.avatar_url, 72),
+          art: botAvatar(this.bot?.name ?? i18n("setBot"), this.bot?.avatar_url, 72),
           badge: "sparkles",
           testid: "empty-thread",
-          message: `Ask ${this.bot?.name ?? "a bot"} about this page, or anything else.`,
+          message: this.bot?.name
+            ? i18n("chatAskBotAboutPage", this.bot.name)
+            : i18n("chatAskABotAboutPage"),
         }),
         this.live,
       );
@@ -856,7 +859,7 @@ export class ChatView {
               "data-testid": "load-earlier",
               onClick: () => void this.loadThread(items[0]!.id),
             },
-            "Load earlier",
+            i18n("chatLoadEarlier"),
           )
         : null;
     this.thread.replaceChildren(
@@ -946,7 +949,7 @@ export class ChatView {
                 signal: T(),
               }),
             );
-            toast("Watching price drops.");
+            toast(i18n("chatWatchingPriceDrops"));
           } else {
             await this.here.api.unwrap(
               this.here.api.DELETE("/v1/live-cards/{id}/watch", {
@@ -954,7 +957,7 @@ export class ChatView {
                 signal: T(),
               }),
             );
-            toast("Stopped watching price.");
+            toast(i18n("chatStoppedWatchingPrice"));
           }
           return true;
         } catch (e) {
@@ -986,8 +989,8 @@ export class ChatView {
         h(
           "div",
           { className: "who" },
-          botAvatar(sender?.name ?? "Bot", sender?.avatar_url, 18),
-          h("span", {}, sender?.name ?? "Bot"),
+          botAvatar(sender?.name ?? i18n("setBot"), sender?.avatar_url, 18),
+          h("span", {}, sender?.name ?? i18n("setBot")),
           ts ? h("span", { className: "ts" }, ts) : "",
         ),
       );
@@ -1020,7 +1023,7 @@ export class ChatView {
         const callPart = p as unknown as CallPartData;
         el.append(
           callRecapCard(this.here, callPart, {
-            botName: sender?.name ?? "Bot",
+            botName: sender?.name ?? i18n("setBot"),
             transcript: callPart.live_call_id
               ? callTranscripts?.get(callPart.live_call_id)
               : undefined,
@@ -1061,7 +1064,7 @@ export class ChatView {
               target: "_blank",
               rel: "noopener",
             },
-            `Page: ${String(p.title ?? "Open")}`,
+            i18n("chatPageTitle", String(p.title ?? i18n("inboxOpen"))),
           ),
         );
     }
@@ -1112,7 +1115,7 @@ export class ChatView {
         {
           type: "button",
           disabled: idx <= 0,
-          "aria-label": "Previous version",
+          "aria-label": i18n("chatPreviousVersion"),
           onClick: () => void switchTo(siblings[idx - 1]!),
         },
         "‹",
@@ -1123,7 +1126,7 @@ export class ChatView {
         {
           type: "button",
           disabled: idx >= siblings.length - 1,
-          "aria-label": "Next version",
+          "aria-label": i18n("chatNextVersion"),
           onClick: () => void switchTo(siblings[idx + 1]!),
         },
         "›",
@@ -1153,12 +1156,12 @@ export class ChatView {
                 h(
                   "button",
                   { type: "submit", className: "primary", "data-testid": "msg-edit-save" },
-                  "Save & resend",
+                  i18n("chatSaveResend"),
                 ),
                 h(
                   "button",
                   { type: "button", className: "link", onClick: () => box.remove() },
-                  "Cancel",
+                  i18n("optCancel"),
                 ),
               ),
             );
@@ -1184,7 +1187,7 @@ export class ChatView {
             area.focus();
           },
         },
-        "Edit",
+        i18n("chatEdit"),
       ),
       h(
         "button",
@@ -1225,7 +1228,7 @@ export class ChatView {
       "impersonation",
       "other",
     ];
-    const picked = prompt(`Report this reply? Reason (${reasons.join(", ")}):`, "other");
+    const picked = prompt(i18n("chatReportThisReplyReason", reasons.join(", ")), "other");
     if (picked === null) return;
     const reason = (
       reasons.includes(picked.trim() as Schemas["ReportReason"]) ? picked.trim() : "other"
@@ -1237,7 +1240,7 @@ export class ChatView {
           signal: T(),
         }),
       );
-      toast("Reported. Thank you.");
+      toast(i18n("chatReportedThankYou"));
     } catch (e) {
       toast(message(e));
     }
@@ -1288,14 +1291,19 @@ export class ChatView {
       );
     const strip = h(
       "div",
-      { className: "quick-reactions", hidden: true, role: "group", "aria-label": "Reactions" },
+      {
+        className: "quick-reactions",
+        hidden: true,
+        role: "group",
+        "aria-label": i18n("chatReactions"),
+      },
       ...QUICK_REACTIONS.map((e) =>
         h(
           "button",
           {
             className: groups.some((g) => g.mine && g.emoji === e) ? "mine" : "",
             "data-testid": `quick-${e}`,
-            "aria-label": `React with ${e}`,
+            "aria-label": i18n("chatReactWith", e),
             onClick: () => void react(toggled(groups, e)),
           },
           e,
@@ -1308,8 +1316,8 @@ export class ChatView {
         {
           className: "reaction add",
           "data-testid": "react",
-          title: "React",
-          "aria-label": "React",
+          title: i18n("chatReact"),
+          "aria-label": i18n("chatReact"),
           onClick: () => {
             strip.hidden = !strip.hidden;
           },
@@ -1343,7 +1351,7 @@ export class ChatView {
           "data-testid": "file-download",
           onClick: async () => {
             const u = await mediaUrl(this.here, id);
-            if (!u) return toast("Couldn't download that file.");
+            if (!u) return toast(i18n("chatCouldntDownloadThatFile"));
             const a = document.createElement("a");
             a.href = u;
             a.download = name;
@@ -1363,7 +1371,7 @@ export class ChatView {
       '[data-testid="read-aloud"]',
     )) {
       const playing = btn.dataset.messageId === active;
-      btn.textContent = playing ? "Stop" : "Read aloud";
+      btn.textContent = playing ? i18n("inboxStop") : i18n("chatReadAloud");
       btn.setAttribute("aria-pressed", String(playing));
     }
   }
@@ -1404,7 +1412,7 @@ export class ChatView {
           }
         },
       },
-      playing ? "Stop" : "Read aloud",
+      playing ? i18n("inboxStop") : i18n("chatReadAloud"),
     ) as HTMLButtonElement;
     const regenBtn =
       prevMsg?.role === "user" && SAVED_ID.test(prevMsg.id)
@@ -1439,7 +1447,7 @@ export class ChatView {
                 }
               },
             },
-            "Regenerate",
+            i18n("chatRegenerate"),
           )
         : null;
     return h(
@@ -1450,9 +1458,10 @@ export class ChatView {
         {
           type: "button",
           className: "link",
-          onClick: () => void navigator.clipboard.writeText(text).then(() => toast("Copied")),
+          onClick: () =>
+            void navigator.clipboard.writeText(text).then(() => toast(i18n("chatCopied"))),
         },
-        "Copy",
+        i18n("chatCopy"),
       ),
       speakBtn,
       regenBtn ?? "",
@@ -1477,7 +1486,7 @@ export class ChatView {
               "data-testid": "msg-report",
               onClick: () => void this.reportMessage(messageId),
             },
-            "Report",
+            i18n("chatReport"),
           )
         : "",
     );
@@ -1488,8 +1497,8 @@ export class ChatView {
     return h(
       "details",
       { className: "sent", "data-testid": "what-was-sent" },
-      h("summary", {}, "What was sent"),
-      h("div", {}, r.parts.length ? r.parts.join(" · ") : "Only your message"),
+      h("summary", {}, i18n("chatWhatWasSent")),
+      h("div", {}, r.parts.length ? r.parts.join(" · ") : i18n("chatOnlyYourMessage")),
       r.url ? h("div", {}, r.url) : "",
       h("div", {}, sizeLabel(r.chars)),
       runId && this.bot
@@ -1500,7 +1509,7 @@ export class ChatView {
               target: "_blank",
               rel: "noopener",
             },
-            "Open the run's timeline",
+            i18n("chatOpenRunsTimeline"),
           )
         : "",
     );
@@ -1552,6 +1561,8 @@ export class ChatView {
     this.ctx = ctx;
     this.ctxError = error;
     this.readFor = key;
+    if (!error && this.status.querySelector('[data-testid="allow-site"]'))
+      this.status.textContent = "";
     this.drawChips();
   }
 
@@ -1581,20 +1592,25 @@ export class ChatView {
     if (c.blocked)
       row.push(h("span", { className: "notice-line", "data-testid": "blocked" }, c.blocked));
     else {
-      if (c.url) row.push(this.chip("page", c.title ? `Page: ${c.title}` : "Page address", c.url));
+      if (c.url)
+        row.push(
+          this.chip("page", c.title ? i18n("chatPage", c.title) : i18n("chatPageAddress"), c.url),
+        );
       if (c.selection?.trim())
-        row.push(this.chip("selection", `Selection · ${sizeLabel(c.selection.trim().length)}`));
+        row.push(
+          this.chip("selection", i18n("chatSelection", sizeLabel(c.selection.trim().length))),
+        );
       const kind =
         c.textKind === "pdf"
           ? "PDF text"
           : c.textKind === "transcript"
-            ? "Transcript"
-            : "Page text";
+            ? i18n("chatTranscript")
+            : i18n("chatPageText");
       // Before it's read, the chip offers the text without a size; after, only if there is some.
       if (c.text?.trim()) row.push(this.chip("text", `${kind} · ${sizeLabel(c.text.length)}`));
       else if (!this.readFor && c.url && /^(https?|file):/.test(c.url))
         row.push(this.chip("text", kind));
-      if (c.url) row.push(this.chip("screenshot", "Screenshot"));
+      if (c.url) row.push(this.chip("screenshot", i18n("chatScreenshot")));
     }
     for (const [i, x] of this.extras.entries())
       row.push(
@@ -1605,7 +1621,7 @@ export class ChatView {
             className: "chip",
             "aria-pressed": "true",
             "data-testid": x.kind === "tab" ? "extra-tab" : "extra-part",
-            title: "Remove",
+            title: i18n("setRemove"),
             onClick: () => {
               this.extras.splice(i, 1);
               this.drawChips();
@@ -1624,7 +1640,7 @@ export class ChatView {
             className: "chip",
             "aria-pressed": "true",
             "data-testid": "app-mention-chip",
-            title: "Remove app mention",
+            title: i18n("chatRemoveAppMention"),
             onClick: () => {
               this.appMentions.splice(i, 1);
               this.drawChips();
@@ -1643,7 +1659,7 @@ export class ChatView {
             className: "chip",
             "aria-pressed": "true",
             "data-testid": "attachment",
-            title: "Remove",
+            title: i18n("setRemove"),
             onClick: () => {
               this.attachments.splice(i, 1);
               this.drawChips();
@@ -1660,8 +1676,8 @@ export class ChatView {
   }
 
   private addAttachment(blob: Blob, name: string) {
-    if (this.attachments.length >= 10) return toast("Ten files at most.");
-    if (blob.size > 50 * 1024 * 1024) return toast("Files are limited to 50 MB.");
+    if (this.attachments.length >= 10) return toast(i18n("chatTenFilesAtMost"));
+    if (blob.size > 50 * 1024 * 1024) return toast(i18n("chatFilesAreLimited50"));
     this.attachments.push({ name, blob, label: name });
     this.drawChips();
   }
@@ -1669,7 +1685,7 @@ export class ChatView {
   private async attachImageUrl(url: string) {
     try {
       const res = await fetch(url, { signal: T() });
-      if (!res.ok) throw new Error(`The image couldn't be loaded (${res.status}).`);
+      if (!res.ok) throw new Error(i18n("chatImageCouldntBeLoaded", res.status));
       const blob = await res.blob();
       const raw = new URL(url).pathname.split("/").pop() || "image";
       let decoded = raw;
@@ -1692,20 +1708,20 @@ export class ChatView {
       return;
     }
     const tab = await activeTab();
-    if (!tab?.id) return toast("No tab open.");
+    if (!tab?.id) return toast(i18n("chatNoTabOpen"));
     const blocked = await blockedReason(tab.url);
     if (blocked) return toast(blocked);
     try {
       this.recordBtn.setAttribute("aria-pressed", "true");
       const video = await this.recorder.start(tab.id, (sec) => {
-        this.recordBtn.textContent = `Stop ${clock(sec)}`;
+        this.recordBtn.textContent = i18n("chatStop", clock(sec));
       });
       if (video.size) this.addAttachment(video, recordingName());
-      else toast("Nothing was recorded.");
+      else toast(i18n("chatNothingWasRecorded"));
     } catch (e) {
       toast(message(e));
     } finally {
-      this.recordBtn.textContent = "Record";
+      this.recordBtn.textContent = i18n("chatRecord");
       this.recordBtn.removeAttribute("aria-pressed");
     }
   }
@@ -1715,7 +1731,7 @@ export class ChatView {
     if (!tab) return;
     try {
       const shot = await regionScreenshot(tab);
-      if (shot) this.addAttachment(shot, "Part of the page.png");
+      if (shot) this.addAttachment(shot, i18n("chatPartPagePng"));
     } catch (e) {
       this.ctxError = e;
       this.drawChips();
@@ -1733,11 +1749,11 @@ export class ChatView {
         type: "button",
         className: "icon-btn",
         "data-icon": "mic",
-        title: "Dictate",
-        "aria-label": "Dictate a message",
+        title: i18n("chatDictate"),
+        "aria-label": i18n("chatDictateMessage"),
         "data-testid": "mic",
       },
-      "Mic",
+      i18n("chatMic"),
     ) as HTMLButtonElement;
     btn.addEventListener("click", async () => {
       if (rec) {
@@ -1749,7 +1765,7 @@ export class ChatView {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch {
         // The side panel can't ask for the microphone itself: Settings asks once, then it works here.
-        toast("Allow the microphone in the tab that opens, then try again.");
+        toast(i18n("chatAllowMicrophoneInTab"));
         void openSettings("microphone");
         return;
       }
@@ -1759,10 +1775,10 @@ export class ChatView {
       rec.onstop = async () => {
         for (const t of stream.getTracks()) t.stop();
         rec = null;
-        btn.textContent = "Mic";
+        btn.textContent = i18n("chatMic");
         btn.setAttribute("aria-pressed", "false");
         if (!this.bot) return;
-        this.status.textContent = "Writing down what you said…";
+        this.status.textContent = i18n("chatWritingDownWhatYou");
         try {
           const token = await accessToken(this.here.account.id);
           const res = await fetch(
@@ -1784,7 +1800,7 @@ export class ChatView {
         }
       };
       rec.start();
-      btn.textContent = "Stop";
+      btn.textContent = i18n("inboxStop");
       btn.setAttribute("aria-pressed", "true");
     });
     return btn;
@@ -1794,7 +1810,7 @@ export class ChatView {
   // Sending and the live reply
 
   private setRunning(on: boolean) {
-    this.sendBtn.textContent = on ? "Stop" : "Send";
+    this.sendBtn.textContent = on ? i18n("inboxStop") : i18n("chatSend");
     this.sendBtn.dataset.testid = on ? "stop" : "send";
     this.sendBtn.className = on ? "" : "primary";
   }
@@ -1863,10 +1879,14 @@ export class ChatView {
       const tab = await activeTab();
       const files = [...this.attachments];
       if (this.chips.screenshot && tab && !this.ctx.blocked)
-        files.unshift({ name: "Screenshot.png", blob: await screenshot(tab), label: "Screenshot" });
+        files.unshift({
+          name: i18n("chatScreenshotPng"),
+          blob: await screenshot(tab),
+          label: i18n("chatScreenshot"),
+        });
       const uploaded: Schemas["MessageAttachment"][] = [];
       for (const f of files) {
-        this.status.textContent = `Sending ${f.label}…`;
+        this.status.textContent = i18n("chatSending", f.label);
         const r = await uploadMedia(
           this.here.account,
           { orgId: this.here.org.id, name: f.name, purpose: "attachment" },
@@ -1955,7 +1975,7 @@ export class ChatView {
       const record = {
         ...sentRecord(ctx, this.chips, text, [
           ...extras.map((x) =>
-            x.kind === "tab" ? `Tab: ${x.label}` : `Part of the page: ${x.label}`,
+            x.kind === "tab" ? i18n("chatTab", x.label) : i18n("chatPartPage", x.label),
           ),
           ...files.map((f) => f.label),
         ]),
@@ -1965,9 +1985,7 @@ export class ChatView {
       };
       if (trimmedFrom)
         record.parts = record.parts.map((p) =>
-          p === "Page text"
-            ? `Page text, trimmed from ${sizeLabel(trimmedFrom)} on this computer`
-            : p,
+          p === "Page text" ? i18n("chatPageTextTrimmedFrom", sizeLabel(trimmedFrom)) : p,
         );
       if (write) this.writeRun = { ...write, runId: sent.run_id };
       // The message is sent: clear the composer first, so a failure below can't invite a resend.
@@ -1983,7 +2001,9 @@ export class ChatView {
       await this.loadThread();
       if (!(sent as { joined?: boolean }).joined) void this.watch(sent.run_id);
     } catch (e) {
-      this.status.replaceChildren(errorBox(e));
+      this.status.replaceChildren(
+        errorBox(e, e instanceof NoAccessError ? () => void this.refreshContext(true) : undefined),
+      );
     } finally {
       this.sendBtn.disabled = false;
     }
@@ -2031,7 +2051,7 @@ export class ChatView {
             mcpConnectCard(this.here, offered, {
               botId: this.bot?.id,
               onConnected: async (label) => {
-                await this.answer(`Connected ${label}`, {
+                await this.answer(i18n("chatConnected", label), {
                   surface_id: act.surface_id,
                   name: "connected",
                   context: { server: label },
@@ -2056,7 +2076,7 @@ export class ChatView {
                     act.context.after.startsWith("welcome.")
                       ? act.context.after
                       : "connected";
-                  await this.answer(`Connected ${label}`, {
+                  await this.answer(i18n("chatConnected", label), {
                     surface_id: act.surface_id,
                     name: after,
                     context: { app: appId },
@@ -2115,8 +2135,8 @@ export class ChatView {
         h(
           "div",
           { className: "who" },
-          botAvatar(sender?.name ?? "Bot", sender?.avatar_url, 18),
-          h("span", {}, sender?.name ?? "Bot"),
+          botAvatar(sender?.name ?? i18n("setBot"), sender?.avatar_url, 18),
+          h("span", {}, sender?.name ?? i18n("setBot")),
         ),
         body,
       );
@@ -2206,7 +2226,7 @@ export class ChatView {
                   const hadText = existing.text.trim().length > 0;
                   existing.bubble.remove();
                   streams.delete(msgId);
-                  if (hadText) this.status.textContent = "Checking its work…";
+                  if (hadText) this.status.textContent = i18n("chatCheckingItsWork");
                 }
                 return;
               }
@@ -2262,11 +2282,7 @@ export class ChatView {
     const card = h(
       "div",
       { className: "item", "data-testid": "insert-card" },
-      h(
-        "div",
-        { className: "meta" },
-        "Read it first: it goes into the page's text box, and the page can see it.",
-      ),
+      h("div", { className: "meta" }, i18n("chatReadItFirstIt")),
     );
     card.append(
       h(
@@ -2282,7 +2298,7 @@ export class ChatView {
                 // Still the same site, and still allowed?
                 const tab = await chrome.tabs.get(w.tabId).catch(() => undefined);
                 if (!tab?.url || originOf(tab.url) !== w.origin)
-                  throw new Error("That page has changed; copy the reply instead.");
+                  throw new Error(i18n("chatThatPageHasChanged"));
                 const blocked = await blockedReason(tab.url);
                 if (blocked) throw new Error(blocked);
                 const ok = await putInField(w.tabId, w.fieldId, reply);
@@ -2290,9 +2306,7 @@ export class ChatView {
                   h(
                     "div",
                     { className: "meta" },
-                    ok
-                      ? "Put into the text box. Check it, then send it yourself."
-                      : "The text box is gone; copy the reply instead.",
+                    ok ? i18n("chatPutIntoTextBox") : i18n("chatTextBoxIsGone"),
                   ),
                 );
               } catch (e) {
@@ -2300,9 +2314,9 @@ export class ChatView {
               }
             },
           },
-          "Put it in the text box",
+          i18n("chatPutItInText"),
         ),
-        h("button", { onClick: () => card.remove() }, "Not now"),
+        h("button", { onClick: () => card.remove() }, i18n("panelNotNow")),
       ),
     );
     return card;
@@ -2362,12 +2376,17 @@ export class ChatView {
         if (!widgets.timeline.el.isConnected) extras.prepend(widgets.timeline.el);
         widgets.timeline.start(callId, tool, placeObj);
         const place = placeObj?.name;
-        this.status.textContent = place ? `Working: ${tool} (${place})` : `Working: ${tool}`;
+        this.status.textContent = place
+          ? i18n("chatWorking", tool, place)
+          : i18n("chatWorking2", tool);
         // SCREEN-CARD-PLAN: float live preview when bot runs screen tools on its cloud computer.
         const cid =
           placeObj?.kind !== "local" ? (placeObj?.computer_id ?? this.activeComputerId) : null;
         if (cid && isScreenTool(tool)) {
-          this.screenCard.show(cid, placeObj?.name ?? `${this.bot?.name ?? "Bot"}'s screen`);
+          this.screenCard.show(
+            cid,
+            placeObj?.name ?? i18n("chatBotsScreen", this.bot?.name ?? i18n("setBot")),
+          );
         }
         break;
       }
@@ -2382,7 +2401,7 @@ export class ChatView {
         );
         break;
       case "tool.failed":
-        widgets.timeline.fail(String(p.call_id ?? ""), String(p.message ?? "Tool failed"));
+        widgets.timeline.fail(String(p.call_id ?? ""), String(p.message ?? i18n("chatToolFailed")));
         break;
       case "ui.shown": {
         const sid = String(p.surface_id);
@@ -2408,13 +2427,13 @@ export class ChatView {
         const takeoverId = typeof p.takeover_id === "string" ? p.takeover_id : undefined;
         const sender = this.bots.find((b) => b.id === e.bot_id) ?? this.bot;
         if (computerId) {
-          this.screenCard.show(computerId, `${sender?.name ?? "Bot"}'s screen`);
+          this.screenCard.show(computerId, i18n("chatBotsScreen", sender?.name ?? i18n("setBot")));
           this.screenCard.setNeedsYou(true);
         }
         const card = takeoverCard(this.here, {
           id: takeoverId,
           computer_id: computerId,
-          reason: String(p.reason ?? "The bot needs your help on screen."),
+          reason: String(p.reason ?? i18n("chatBotNeedsYourHelp")),
           login_host: typeof p.login_host === "string" ? p.login_host : null,
           botName: sender?.name,
         });
@@ -2449,7 +2468,7 @@ export class ChatView {
         const qid = String(p.question_id ?? "");
         const card = mcpQuestionCard(this.here, {
           question_id: qid,
-          connection: String(p.connection ?? "Server"),
+          connection: String(p.connection ?? i18n("chatServer")),
           message: String(p.message ?? ""),
           schema: (p.schema as Record<string, unknown>) ?? {},
         });
@@ -2464,10 +2483,8 @@ export class ChatView {
         break;
       }
       case "local_mcp.sign_in_needed": {
-        const label = String(p.label ?? p.server ?? "Local server");
-        extras.append(
-          quietNotice(`${label} needs you to sign in again in the Casama desktop app.`),
-        );
+        const label = String(p.label ?? p.server ?? i18n("chatLocalServer"));
+        extras.append(quietNotice(i18n("chatNeedsYouSignIn", label)));
         break;
       }
       case "memory.written": {
@@ -2475,8 +2492,8 @@ export class ChatView {
         const scope = p.scope === "profile" ? "profile" : "bot";
         const botId = e.bot_id || this.bot?.id || "";
         extras.append(
-          quietNotice(scope === "profile" ? "Saved to About you." : "Saved to memory.", {
-            label: "Undo",
+          quietNotice(scope === "profile" ? i18n("chatSavedAboutYou") : i18n("chatSavedMemory"), {
+            label: i18n("chatUndo"),
             testid: "memory-undo",
             onClick: async (btn) => {
               btn.disabled = true;
@@ -2496,7 +2513,7 @@ export class ChatView {
                     }),
                   );
                 }
-                btn.replaceWith(h("span", { className: "meta" }, "Undone"));
+                btn.replaceWith(h("span", { className: "meta" }, i18n("chatUndone")));
               } catch (err) {
                 btn.disabled = false;
                 toast(message(err));
@@ -2507,18 +2524,18 @@ export class ChatView {
         break;
       }
       case "skill.loaded":
-        extras.append(quietNotice(`Using skill: ${String(p.name ?? "")}`));
+        extras.append(quietNotice(i18n("chatUsingSkill", String(p.name ?? ""))));
         break;
       case "model.fallback":
-        extras.append(quietNotice(String(p.message ?? "Switched to a fallback model.")));
+        extras.append(quietNotice(String(p.message ?? i18n("chatSwitchedFallbackModel"))));
         break;
       case "checkpoint.created":
-        extras.append(quietNotice(`Saved checkpoint: ${String(p.label ?? "")}`));
+        extras.append(quietNotice(i18n("chatSavedCheckpoint", String(p.label ?? ""))));
         break;
       case "computer.state": {
         const st = String(p.state ?? "");
         if (st === "starting" || st === "provisioning")
-          this.status.textContent = "Starting the bot's computer…";
+          this.status.textContent = i18n("chatStartingBotsComputer");
         break;
       }
       case "notice":
@@ -2526,10 +2543,10 @@ export class ChatView {
         break;
       case "canvas.preview": {
         const canvas = (p.canvas as Record<string, unknown> | undefined) ?? {};
-        const title = String(canvas.title ?? "Widget updated");
+        const title = String(canvas.title ?? i18n("chatWidgetUpdated"));
         extras.append(
-          quietNotice(`Widget: ${title}`, {
-            label: "Open in Casama",
+          quietNotice(i18n("chatWidget", title), {
+            label: i18n("inboxOpenInCasama"),
             onClick: () =>
               void chrome.tabs.create({ url: appUrl(this.here.account, "/settings/widgets") }),
           }),
@@ -2548,14 +2565,14 @@ export class ChatView {
         break;
       }
       case "run.failed": {
-        const why = String(p.message ?? "The run failed.");
+        const why = String(p.message ?? i18n("chatRunFailed"));
         const code = typeof p.error_code === "string" ? p.error_code : null;
         if (e.run_id) this.failures.set(String(e.run_id), { text: why, code });
         extras.append(failureBox(why, code, undefined, this.chatLimitOpts()));
         break;
       }
       case "run.cancelled":
-        extras.append(h("p", { className: "notice-line" }, "Stopped."));
+        extras.append(h("p", { className: "notice-line" }, i18n("chatStopped")));
         break;
       case "run.completed":
         this.status.textContent = "";
@@ -2619,7 +2636,7 @@ export class ChatView {
       const [r] = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
         func: pickElement,
-        args: ["Click the part of the page you mean"],
+        args: [i18n("pickerHint", i18n("chatClickPartPageYou")), pickerKinds()],
       });
       const picked = r?.result;
       if (!picked?.text) return;
@@ -2689,10 +2706,10 @@ export class ChatView {
         .filter((sk) => sk.name.includes(q))
         .map((sk) => ({
           label: `/${sk.name}`,
-          hint: `Skill · ${sk.description.slice(0, 50)}`,
+          hint: i18n("chatSkill", sk.description.slice(0, 50)),
           testid: "menu-skill",
           run: () => {
-            this.input.value = `Use your ${sk.name} skill: `;
+            this.input.value = i18n("chatUseYourSkill", sk.name);
             this.closeMenu();
             this.input.focus();
           },
@@ -2700,8 +2717,8 @@ export class ChatView {
     ];
     if (!items.length)
       items.push({
-        label: "No page commands yet",
-        hint: "Add them in Settings",
+        label: i18n("chatNoPageCommandsYet"),
+        hint: i18n("chatAddThemInSettings"),
         testid: "menu-empty",
         run: () => {
           this.closeMenu();
@@ -2724,9 +2741,9 @@ export class ChatView {
       const groupBots = this.bots.filter((b) => groupBotIds.has(b.id));
       if ("everyone".includes(query)) {
         items.push({
-          group: "Bots",
+          group: i18n("optBots"),
           label: "@everyone",
-          hint: "Ask all bots in this group",
+          hint: i18n("chatAskAllBotsIn"),
           testid: "menu-bot",
           run: () => {
             this.input.value = `${this.input.value.slice(0, start)}@everyone `;
@@ -2738,9 +2755,9 @@ export class ChatView {
       for (const b of groupBots) {
         if (query && !b.name.toLowerCase().includes(query)) continue;
         items.push({
-          group: "Bots",
+          group: i18n("optBots"),
           label: `@${b.name}`,
-          hint: "Bot in this group",
+          hint: i18n("chatBotInThisGroup"),
           testid: "menu-bot",
           run: () => {
             this.input.value = `${this.input.value.slice(0, start)}@${b.name} `;
@@ -2755,7 +2772,7 @@ export class ChatView {
     for (const app of this.integrations) {
       if (query && !app.name.toLowerCase().includes(query)) continue;
       items.push({
-        group: "Apps",
+        group: i18n("chatApps"),
         label: `@${app.name}`,
         hint: `${app.tools?.length ?? 0} tool${app.tools?.length === 1 ? "" : "s"}`,
         testid: "menu-app",
@@ -2799,9 +2816,9 @@ export class ChatView {
     }
     if (needsTabPerm) {
       items.push({
-        group: "Tabs",
-        label: "Allow Casama to list open tabs",
-        hint: "Needed to pick another tab with @",
+        group: i18n("chatTabs"),
+        label: i18n("chatAllowCasamaListOpen"),
+        hint: i18n("chatNeededPickAnotherTab"),
         testid: "menu-allow-tabs",
         run: () => {
           // Must call ensureTabs() synchronously inside the click/keydown gesture for Firefox.
@@ -2809,7 +2826,7 @@ export class ChatView {
           void req.then(async (ok) => {
             if (!ok) {
               this.closeMenu();
-              return toast("Casama needs to see your tabs' titles to add one.");
+              return toast(i18n("chatCasamaNeedsSeeYour"));
             }
             this.tabList = await tabChoices((await activeTab())?.id);
             setTimeout(() => {
@@ -2822,7 +2839,7 @@ export class ChatView {
     }
     for (const c of filterChoices(this.tabList ?? [], q)) {
       items.push({
-        group: "Tabs",
+        group: i18n("chatTabs"),
         label: c.label.slice(0, 60),
         hint:
           c.kind === "group"
@@ -2906,7 +2923,7 @@ export class ChatView {
     ].filter(Boolean);
     this.pageBefore.hidden = false;
     this.pageBefore.replaceChildren(
-      h("span", {}, `This page before: ${bits.join(" · ")}`),
+      h("span", {}, i18n("chatThisPageBefore", bits.join(" · "))),
       h(
         "button",
         {
@@ -2914,7 +2931,7 @@ export class ChatView {
           "data-testid": "page-before-show",
           onClick: () => void this.showHistory(url),
         },
-        "Show",
+        i18n("chatShow"),
       ),
     );
   }
@@ -2924,7 +2941,7 @@ export class ChatView {
     const list = h(
       "div",
       { className: "history", "data-testid": "page-history" },
-      h("p", { className: "empty" }, "Loading…"),
+      h("p", { className: "empty" }, i18n("inboxLoading")),
     );
     this.pageBefore.replaceChildren(list);
     try {
@@ -2984,9 +3001,7 @@ export class ChatView {
         ),
       );
       if (!r.conversations.length && !r.highlights.length)
-        list.replaceChildren(
-          h("p", { className: "empty" }, "Nothing on the server for this page."),
-        );
+        list.replaceChildren(h("p", { className: "empty" }, i18n("chatNothingOnServerFor")));
     } catch (e) {
       list.replaceChildren(errorBox(e, () => void this.showHistory(url)));
     }
@@ -3006,10 +3021,14 @@ export class ChatView {
       this.quickRow.hidden = true;
       return;
     }
-    const label = { summarize: "Summarize", explain: "Explain", translate: "Translate" };
+    const label = {
+      summarize: i18n("menuSummarize"),
+      explain: i18n("menuExplain"),
+      translate: i18n("menuTranslate"),
+    };
     this.quickRow.hidden = false;
     this.quickRow.replaceChildren(
-      h("span", { className: "meta" }, "On this computer:"),
+      h("span", { className: "meta" }, i18n("chatOnThisComputer")),
       ...this.quick.map((k) =>
         h(
           "button",
@@ -3021,7 +3040,7 @@ export class ChatView {
               const out = h(
                 "div",
                 { className: "msg assistant local", "data-testid": "quick-answer" },
-                h("div", { className: "who" }, "This computer"),
+                h("div", { className: "who" }, i18n("chatThisComputer")),
                 h("div", { className: "body typing" }),
               );
               this.live.replaceChildren(out);
@@ -3030,9 +3049,7 @@ export class ChatView {
                 out.lastElementChild!.replaceWith(
                   h("div", { className: "body" }, markdownNodes(answer)),
                 );
-                out.append(
-                  h("div", { className: "meta" }, "Answered on this computer. Nothing was sent."),
-                );
+                out.append(h("div", { className: "meta" }, i18n("chatAnsweredOnThisComputer")));
               } catch (e) {
                 out.lastElementChild!.replaceWith(errorBox(e));
               }
@@ -3050,7 +3067,7 @@ export class ChatView {
       "div",
       { className: "item", "data-testid": "local-answer" },
       h("h3", {}, question || "About this page"),
-      h("p", { className: "meta" }, "Answering on this computer…"),
+      h("p", { className: "meta" }, i18n("chatAnsweringOnThisComputer")),
     );
     this.live.replaceChildren(out);
     try {
@@ -3059,13 +3076,7 @@ export class ChatView {
         .join("\n\n");
       const answer = await localAnswer(question, page);
       out.lastElementChild!.replaceWith(h("div", { className: "body" }, markdownNodes(answer)));
-      out.append(
-        h(
-          "div",
-          { className: "meta" },
-          "Answered on this computer: you keep page content to private models. Nothing was sent.",
-        ),
-      );
+      out.append(h("div", { className: "meta" }, i18n("chatAnsweredOnThisComputer2")));
       this.input.value = "";
     } catch (e) {
       out.lastElementChild!.replaceWith(errorBox(e));
@@ -3167,7 +3178,7 @@ export class ChatView {
         })
         .catch(() => {});
       if (e instanceof MicPermissionError) {
-        toast("Allow the microphone in the tab that opens, then try again.");
+        toast(i18n("chatAllowMicrophoneInTab"));
         void openSettings("microphone");
       } else {
         toast(message(e));
@@ -3204,10 +3215,10 @@ export class ChatView {
     }
     this.callBar.hidden = false;
     const state = {
-      connecting: "Connecting…",
-      live: "On a call",
-      ended: "Call ended",
-      failed: "The call couldn't start",
+      connecting: i18n("setConnecting"),
+      live: i18n("chatOnCall"),
+      ended: i18n("chatCallEnded"),
+      failed: i18n("chatCallCouldntStart"),
     }[c.state];
     const last = c.ev.turns.slice(-3);
     this.callBar.replaceChildren(
@@ -3217,7 +3228,7 @@ export class ChatView {
         h(
           "strong",
           { "data-testid": "call-state" },
-          `${state}${c.state === "live" ? ` · ${this.bot?.name ?? "Bot"}` : ""}`,
+          `${state}${c.state === "live" ? ` · ${this.bot?.name ?? i18n("setBot")}` : ""}`,
         ),
         c.state === "live" || c.state === "connecting"
           ? h(
@@ -3230,12 +3241,12 @@ export class ChatView {
                   "aria-pressed": String(c.muted),
                   onClick: () => c.setMuted(!c.muted),
                 },
-                c.muted ? "Unmute" : "Mute",
+                c.muted ? i18n("chatUnmute") : i18n("chatMute"),
               ),
               h(
                 "button",
                 { className: "danger", "data-testid": "hang-up", onClick: () => void c.hangUp() },
-                "Hang up",
+                i18n("chatHangUp"),
               ),
             )
           : h(
@@ -3247,7 +3258,7 @@ export class ChatView {
                   this.drawCall();
                 },
               },
-              "Close",
+              i18n("chatClose"),
             ),
       ),
       ...last.map((t) =>
@@ -3290,7 +3301,7 @@ export class ChatView {
       if (this.convId !== conv) {
         this.convId = conv;
         if (!this.convs.some((x) => x.id === conv)) {
-          const opt = h("option", { value: conv }, "Call");
+          const opt = h("option", { value: conv }, i18n("chatCall"));
           this.topConvs.insertBefore(opt, this.topConvs.options[1] ?? null);
         }
         this.topConvs.value = conv;
@@ -3302,18 +3313,22 @@ export class ChatView {
   }
 
   private approvalCard(id: string, tool: string, risk: string, place?: ToolPlace) {
-    const placeLine = place?.name && place.kind === "local" ? ` · on ${place.name}` : "";
+    const placeLine = place?.name && place.kind === "local" ? i18n("riskOnPlace", place.name) : "";
     const card = h(
       "div",
       { className: "item", "data-testid": "approval-inline" },
-      h("h3", {}, "Approve this step?"),
-      h("div", { className: "meta" }, `${tool} · ${risk} risk${placeLine}`),
+      h("h3", {}, i18n("chatApproveThisStep")),
+      h("div", { className: "meta" }, i18n("chatRisk", tool, riskLabel(risk), placeLine)),
     );
     const decide = async (d: "approved" | "denied") => {
       try {
         await this.here.api.decideApproval(id, d);
         card.replaceChildren(
-          h("div", { className: "meta" }, d === "approved" ? "Approved" : "Denied"),
+          h(
+            "div",
+            { className: "meta" },
+            d === "approved" ? i18n("inboxApproved") : i18n("inboxDenied"),
+          ),
         );
       } catch (e) {
         card.append(errorBox(e));
@@ -3323,8 +3338,12 @@ export class ChatView {
       h(
         "div",
         { className: "row" },
-        h("button", { className: "primary", onClick: () => void decide("approved") }, "Approve"),
-        h("button", { onClick: () => void decide("denied") }, "Deny"),
+        h(
+          "button",
+          { className: "primary", onClick: () => void decide("approved") },
+          i18n("inboxApprove"),
+        ),
+        h("button", { onClick: () => void decide("denied") }, i18n("askDeny")),
       ),
     );
     return card;

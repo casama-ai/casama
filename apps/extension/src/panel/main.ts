@@ -34,11 +34,14 @@ import { ChatView } from "./chat.ts";
 
 installCrashReporting("panel");
 
+import { i18n, localizePage } from "../lib/i18n.ts";
 import { InboxView } from "./inbox.ts";
 import { LibraryView } from "./library.ts";
 import { MoreView } from "./more.ts";
 import { readLater, sendFile, watchPart } from "./page-tools.ts";
 import { errorBox, message, toast } from "./shared.ts";
+
+localizePage();
 
 const app = document.getElementById("app")!;
 const VERSION = __CASAMA_VERSION__;
@@ -79,38 +82,27 @@ let shownKey = "";
 
 async function start() {
   if (!(await hasConsent()))
-    return centered(
-      "Welcome to Casama",
-      "Finish setting up in Settings first: it explains what's sent and lets you sign in.",
-      {
-        label: "Open Settings",
-        testid: "finish-setup",
-        run: () => void openSettings(),
-      },
-    );
+    return centered(i18n("panelWelcomeCasama"), i18n("panelFinishSettingUpIn"), {
+      label: i18n("panelOpenSettings"),
+      testid: "finish-setup",
+      run: () => void openSettings(),
+    });
   const account = await activeAccount();
   const g = gate(await remoteConfig(account?.server ?? "https://api.casama.ai"), VERSION);
   if (g.state === "off")
-    return centered(
-      `${productName()} is off`,
-      "It's turned off for now. Casama will say when it's back.",
-    );
+    return centered(i18n("panelIsOff", productName()), i18n("panelItsTurnedOffFor"));
   if (g.state === "update")
     return centered(
-      "Update needed",
-      `Update to ${g.minVersion} or newer to keep using ${productName()}.`,
+      i18n("panelUpdateNeeded"),
+      i18n("panelUpdateOrNewerKeep", g.minVersion, productName()),
     );
-  if (g.state === "maintenance") return centered("Down for maintenance", g.message);
+  if (g.state === "maintenance") return centered(i18n("panelDownForMaintenance"), g.message);
   if (!account)
-    return centered(
-      "Sign in to Casama",
-      "Sign in once in Settings, with the web app, a sign-in link or an emailed code.",
-      {
-        label: "Sign in",
-        testid: "sign-in",
-        run: () => void openSettings(),
-      },
-    );
+    return centered(i18n("optSignInCasama"), i18n("panelSignInOnceIn"), {
+      label: i18n("optSignIn"),
+      testid: "sign-in",
+      run: () => void openSettings(),
+    });
   let h_: Here | null;
   try {
     h_ = await here();
@@ -124,8 +116,7 @@ async function start() {
     );
     return;
   }
-  if (!h_)
-    return centered("No workspace yet", "Create a workspace in the Casama app, then come back.");
+  if (!h_) return centered(i18n("panelNoWorkspaceYet"), i18n("panelCreateWorkspaceInCasama"));
   const key = `${h_.account.id} ${h_.org.id}`;
   if (key === shownKey && views) return;
   shownKey = key;
@@ -149,7 +140,7 @@ function shell(hereNow: Here) {
     "select",
     {
       className: "ws-select",
-      "aria-label": "Workspace",
+      "aria-label": i18n("optWorkspace"),
       "data-testid": "panel-workspace-select",
       onChange: async () => {
         const val = wsSelect.value;
@@ -172,7 +163,7 @@ function shell(hereNow: Here) {
     if (st.accounts.length > 1) {
       const grp = h(
         "optgroup",
-        { label: "Switch account" },
+        { label: i18n("panelSwitchAccount") },
         ...st.accounts
           .filter((a) => a.id !== hereNow.account.id)
           .map((a) => h("option", { value: `acct:${a.id}` }, a.email)),
@@ -189,8 +180,8 @@ function shell(hereNow: Here) {
         {
           type: "button",
           className: "pop-out-btn",
-          title: "Open in a separate window",
-          "aria-label": "Open in a separate window",
+          title: i18n("panelOpenInSeparateWindow"),
+          "aria-label": i18n("panelOpenInSeparateWindow"),
           "data-testid": "pop-out",
           onClick: async () => {
             await chrome.windows.create({
@@ -223,19 +214,27 @@ function shell(hereNow: Here) {
   void realtime.start();
   const count = h("span", { className: "count", hidden: true });
   const tabs: Record<TabName, HTMLButtonElement> = {
-    chat: h("button", { role: "tab", "data-testid": "tab-chat" }, "Chat") as HTMLButtonElement,
+    chat: h(
+      "button",
+      { role: "tab", "data-testid": "tab-chat" },
+      i18n("panelChat"),
+    ) as HTMLButtonElement,
     inbox: h(
       "button",
       { role: "tab", "data-testid": "tab-inbox" },
-      "Inbox",
+      i18n("panelInbox"),
       count,
     ) as HTMLButtonElement,
     library: h(
       "button",
       { role: "tab", "data-testid": "tab-library" },
-      "Library",
+      i18n("panelLibrary"),
     ) as HTMLButtonElement,
-    more: h("button", { role: "tab", "data-testid": "tab-more" }, "More") as HTMLButtonElement,
+    more: h(
+      "button",
+      { role: "tab", "data-testid": "tab-more" },
+      i18n("setMore"),
+    ) as HTMLButtonElement,
   };
   views.more.hooks = {
     pageAction: async (action) => pageAction({ action }, await activeTab()),
@@ -297,8 +296,8 @@ function shell(hereNow: Here) {
         h(
           "div",
           { className: "item", "data-testid": "other-devices-card" },
-          h("h3", {}, "Continue on your phone"),
-          h("p", {}, "Approve bot steps, chat and take voice calls from anywhere."),
+          h("h3", {}, i18n("panelContinueOnYourPhone")),
+          h("p", {}, i18n("panelApproveBotStepsChat")),
           h(
             "div",
             { className: "row" },
@@ -313,7 +312,7 @@ function shell(hereNow: Here) {
                   openOtherDevicesDialog(hereNow.account, "panel_banner");
                 },
               },
-              "Get the app",
+              i18n("panelGetApp"),
             ),
             h(
               "button",
@@ -325,7 +324,7 @@ function shell(hereNow: Here) {
                   void dismissOtherDevicesCard();
                 },
               },
-              "Not now",
+              i18n("panelNotNow"),
             ),
           ),
         ),
@@ -347,33 +346,25 @@ function shell(hereNow: Here) {
               botIds: [],
               allBots: true,
             })) as { ok: boolean; error?: string } | undefined;
-            if (!r) throw new Error("Casama's background didn't answer. Try again.");
+            if (!r) throw new Error(i18n("panelCasamasBackgroundDidntAnswer"));
             if (!r.ok) throw new Error(r.error);
             offer.replaceChildren();
-            toast("This browser is paired.");
+            toast(i18n("panelThisBrowserIsPaired"));
           } catch (e) {
             const m = message(e);
-            toast(
-              /act_off|doesn't let bots/.test(m)
-                ? "Your workspace doesn't let bots use members' browsers."
-                : m,
-            );
+            toast(/act_off|doesn't let bots/.test(m) ? i18n("panelYourWorkspaceDoesntLet") : m);
             setup.disabled = false;
           }
         },
       },
-      "Let bots use this browser",
+      i18n("panelLetBotsUseThis"),
     );
     offer.replaceChildren(
       h(
         "div",
         { className: "item", "data-testid": "pair-card" },
-        h("h3", {}, "Let bots use this browser"),
-        h(
-          "p",
-          {},
-          "Your bots can then open pages in this browser when you ask them to. Risky steps ask you first.",
-        ),
+        h("h3", {}, i18n("panelLetBotsUseThis")),
+        h("p", {}, i18n("panelYourBotsCanThen")),
         h(
           "div",
           { className: "row" },
@@ -387,7 +378,7 @@ function shell(hereNow: Here) {
                 void dismissPairCard();
               },
             },
-            "Not now",
+            i18n("panelNotNow"),
           ),
         ),
       ),
@@ -493,16 +484,16 @@ export async function pageAction(
   try {
     if (intent.action === "read-later") {
       await readLater(h_, tab);
-      toast("Added. Your bot will sum it up in your next brief.");
+      toast(i18n("panelAddedYourBotWill"));
     } else if (intent.action === "watch") {
-      if (!bot) return toast("Pick a bot first.");
+      if (!bot) return toast(i18n("panelPickBotFirst"));
       const r = await watchPart(h_, bot, tab, intent.watchHint);
-      if (r) toast(`Watching it. ${bot.name} will tell you when it changes.`);
+      if (r) toast(i18n("panelWatchingItWillTell", bot.name));
     } else if (intent.action === "send-file" && intent.linkUrl) {
-      if (!bot) return toast("Pick a bot first.");
-      toast("Sending the file…");
+      if (!bot) return toast(i18n("panelPickBotFirst"));
+      toast(i18n("panelSendingFile"));
       const r = await sendFile(h_, bot, intent.linkUrl, tab);
-      toast(`${r.name} is in ${bot.name}'s computer, under Downloads.`);
+      toast(i18n("panelIsInComputerUnder", r.name, bot.name));
     }
   } catch (e) {
     toast(message(e));

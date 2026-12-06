@@ -210,6 +210,14 @@ void main() {
       expect(purchaseChannels(platform: TargetPlatform.windows, isWeb: false), [PurchaseChannel.web]);
       expect(purchaseChannels(platform: TargetPlatform.iOS, isWeb: true), [PurchaseChannel.web]);
     });
+    test('Amazon Appstore builds buy only through Amazon, never web checkout, and start no store without a key', () {
+      expect(purchaseChannels(platform: TargetPlatform.android, isWeb: false, distribution: 'amazon'), [PurchaseChannel.amazon]);
+      // Not even with the US storefront: Amazon requires its own in-app purchasing.
+      expect(purchaseChannels(platform: TargetPlatform.android, isWeb: false, storefront: 'USA', distribution: 'amazon'), [PurchaseChannel.amazon]);
+      expect(defaultStore(() => null, platform: TargetPlatform.android, isWeb: false, distribution: 'amazon'), isA<NoStore>());
+      expect(defaultStore(() => null, platform: TargetPlatform.android, isWeb: false, distribution: 'amazon', amazonKey: 'amzn_test'),
+          isA<RevenueCatStore>().having((s) => s.source, 'source', 'amazon'));
+    });
   });
 
   testWidgets('self-hosted servers show no paywall', (tester) async {

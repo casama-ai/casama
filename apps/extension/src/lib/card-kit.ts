@@ -7,6 +7,7 @@
  *   plugin card with its title, summary, metrics, list items, source/freshness footer, and live refresh.
  */
 import { h } from "./dom.ts";
+import { i18n } from "./i18n.ts";
 import { markdownNodes } from "./md.ts";
 
 export type CardComp = Record<string, unknown> & { id: string; component: string };
@@ -162,7 +163,7 @@ function liveFooter(
     left.append(fmtShortTime(fetchedAt));
   }
   if (staleErr) {
-    left.append(h("span", { className: "rc-stale" }, ` · Stale (${staleErr})`));
+    left.append(h("span", { className: "rc-stale" }, i18n("cardStale", staleErr)));
   }
   foot.append(left);
 
@@ -181,14 +182,14 @@ function liveFooter(
             const ok = await ctx.onWatchLiveCard!(liveId, !watching);
             if (ok) {
               watching = !watching;
-              watchBtn.textContent = watching ? "Watching" : "Watch price";
+              watchBtn.textContent = watching ? i18n("cardWatching") : i18n("cardWatchPrice");
             }
           } finally {
             watchBtn.disabled = false;
           }
         },
       },
-      watching ? "Watching" : "Watch price",
+      watching ? i18n("cardWatching") : i18n("cardWatchPrice"),
     ) as HTMLButtonElement;
     right.append(watchBtn);
   }
@@ -199,7 +200,7 @@ function liveFooter(
         type: "button",
         className: "link rc-refresh",
         "data-testid": "rc-refresh",
-        title: "Refresh",
+        title: i18n("cardRefresh"),
         onClick: async () => {
           refBtn.disabled = true;
           refBtn.textContent = "…";
@@ -298,10 +299,10 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           h(
             "a",
             { href: osmUrl, target: "_blank", rel: "noopener", className: "rc-link" },
-            "Open map ↗",
+            i18n("cardOpenMap"),
           ),
         ),
-        h("div", { className: "meta" }, `${lat.toFixed(4)}, ${lng.toFixed(4)} · zoom ${zoom}`),
+        h("div", { className: "meta" }, i18n("cardZoom", lat.toFixed(4), lng.toFixed(4), zoom)),
         markers.length
           ? h(
               "ul",
@@ -321,7 +322,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
       const subj = h("input", {
         type: "text",
         value: str(c.subject),
-        placeholder: "Subject",
+        placeholder: i18n("cardSubject"),
         disabled: ctx.answered,
         "data-testid": "draft-subject",
       }) as HTMLInputElement;
@@ -339,7 +340,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           "data-testid": "draft-send",
           onClick: () =>
             void ctx.fireAction(
-              "Send",
+              i18n("chatSend"),
               "draft.send",
               {
                 kind: c.kind ?? "email",
@@ -351,7 +352,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               c.id,
             ),
         },
-        "Send",
+        i18n("chatSend"),
       );
       const discardBtn = h(
         "button",
@@ -359,9 +360,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           type: "button",
           disabled: ctx.answered,
           "data-testid": "draft-discard",
-          onClick: () => void ctx.fireAction("Discard", "draft.discard", {}, c.id),
+          onClick: () => void ctx.fireAction(i18n("browserDiscard"), "draft.discard", {}, c.id),
         },
-        "Discard",
+        i18n("browserDiscard"),
       );
       return h(
         "div",
@@ -369,10 +370,14 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
         h(
           "div",
           { className: "rc-head" },
-          h("strong", {}, str(c.title || (c.kind === "post" ? "Draft post" : "Message draft"))),
+          h(
+            "strong",
+            {},
+            str(c.title || (c.kind === "post" ? i18n("cardDraftPost") : i18n("cardMessageDraft"))),
+          ),
           c.app ? h("span", { className: "rc-badge" }, str(c.app)) : "",
         ),
-        to.length ? h("div", { className: "meta" }, `To: ${to.join(", ")}`) : "",
+        to.length ? h("div", { className: "meta" }, i18n("cardTo", to.join(", "))) : "",
         c.kind !== "message" ? subj : "",
         body,
         h("div", { className: "row" }, sendBtn, discardBtn),
@@ -392,7 +397,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           `${fmtShortTime(c.start)}${c.end ? ` – ${fmtShortTime(c.end)}` : ""}`,
         ),
         c.location ? h("div", { className: "meta" }, `📍 ${str(c.location)}`) : "",
-        attendees.length ? h("div", { className: "meta" }, `With: ${attendees.join(", ")}`) : "",
+        attendees.length
+          ? h("div", { className: "meta" }, i18n("cardWith", attendees.join(", ")))
+          : "",
         c.description ? h("p", { className: "rc-text" }, str(c.description)) : "",
         showActions
           ? h(
@@ -406,7 +413,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                   disabled: ctx.answered,
                   onClick: () =>
                     void ctx.fireAction(
-                      "Add to calendar",
+                      i18n("cardAddCalendar"),
                       "event.add",
                       {
                         title: c.title,
@@ -419,16 +426,16 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                       c.id,
                     ),
                 },
-                "Add to calendar",
+                i18n("cardAddCalendar"),
               ),
               h(
                 "button",
                 {
                   type: "button",
                   disabled: ctx.answered,
-                  onClick: () => void ctx.fireAction("Change", "event.change", {}, c.id),
+                  onClick: () => void ctx.fireAction(i18n("optChange"), "event.change", {}, c.id),
                 },
-                "Change",
+                i18n("optChange"),
               ),
               h(
                 "button",
@@ -436,9 +443,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                   type: "button",
                   className: "link",
                   disabled: ctx.answered,
-                  onClick: () => void ctx.fireAction("Skip", "event.skip", {}, c.id),
+                  onClick: () => void ctx.fireAction(i18n("cardSkip"), "event.skip", {}, c.id),
                 },
-                "Skip",
+                i18n("cardSkip"),
               ),
             )
           : "",
@@ -464,7 +471,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                 h(
                   "div",
                   { className: "meta" },
-                  `${ev.allDay ? "All day" : fmtShortTime(ev.start)}${ev.location ? ` · ${str(ev.location)}` : ""}`,
+                  `${ev.allDay ? i18n("cardAllDay") : fmtShortTime(ev.start)}${ev.location ? ` · ${str(ev.location)}` : ""}`,
                 ),
               ),
             ),
@@ -508,13 +515,13 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                       disabled: ctx.answered,
                       onClick: () =>
                         void ctx.fireAction(
-                          `Reply to ${str(m.from)}`,
+                          i18n("cardReply", str(m.from)),
                           "message.reply",
                           { id: m.id, from: m.from, subject: m.subject },
                           c.id,
                         ),
                     },
-                    "Reply",
+                    i18n("cardReply2"),
                   )
                 : "",
             ),
@@ -566,10 +573,10 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               onClick: () => {
                 const done = [...state.entries()].filter(([, v]) => v).map(([k]) => k);
                 const undone = [...state.entries()].filter(([, v]) => !v).map(([k]) => k);
-                void ctx.fireAction("Save", "checklist.save", { done, undone }, c.id);
+                void ctx.fireAction(i18n("setSave"), "checklist.save", { done, undone }, c.id);
               },
             },
-            "Save",
+            i18n("setSave"),
           ),
         ),
       );
@@ -663,13 +670,13 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                       disabled: ctx.answered,
                       onClick: () =>
                         void ctx.fireAction(
-                          `Choose ${str(it.title)}`,
+                          i18n("cardChoose", str(it.title)),
                           "result.choose",
                           { id: it.id, title: it.title },
                           c.id,
                         ),
                     },
-                    "Choose",
+                    i18n("cardChoose2"),
                   )
                 : "",
             );
@@ -724,13 +731,13 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               disabled: ctx.answered,
               onClick: () =>
                 void ctx.fireAction(
-                  "Choose",
+                  i18n("cardChoose2"),
                   "person.pick",
                   { people: [...picked].map((i) => people[i]) },
                   c.id,
                 ),
             },
-            "Choose",
+            i18n("cardChoose2"),
           ),
           h(
             "button",
@@ -738,9 +745,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               type: "button",
               className: "link",
               disabled: ctx.answered,
-              onClick: () => void ctx.fireAction("None of these", "person.none", {}, c.id),
+              onClick: () => void ctx.fireAction(i18n("cardNoneThese"), "person.none", {}, c.id),
             },
-            "None",
+            i18n("cardNone"),
           ),
         ),
       );
@@ -770,9 +777,10 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
             {
               type: "button",
               disabled: ctx.answered,
-              onClick: () => void ctx.fireAction("Change", "schedule.change", { ref: c.ref }, c.id),
+              onClick: () =>
+                void ctx.fireAction(i18n("optChange"), "schedule.change", { ref: c.ref }, c.id),
             },
-            "Change",
+            i18n("optChange"),
           ),
           h(
             "button",
@@ -781,9 +789,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               className: "link",
               disabled: ctx.answered,
               onClick: () =>
-                void ctx.fireAction("Cancel it", "schedule.cancel", { ref: c.ref }, c.id),
+                void ctx.fireAction(i18n("cardCancelIt"), "schedule.cancel", { ref: c.ref }, c.id),
             },
-            "Cancel",
+            i18n("optCancel"),
           ),
         ),
       );
@@ -834,7 +842,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
             ? h(
                 "span",
                 { className: "meta" },
-                ` H:${Math.round(Number(day.high))}° L:${Math.round(Number(day.low))}°`,
+                i18n("cardHL", Math.round(Number(day.high)), Math.round(Number(day.low))),
               )
             : "",
         ),
@@ -842,9 +850,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           "div",
           { className: "meta" },
           [
-            now.feels != null ? `Feels ${Math.round(Number(now.feels))}°` : "",
-            now.humidity != null ? `Humidity ${Math.round(Number(now.humidity))}%` : "",
-            now.windKph != null ? `Wind ${Math.round(Number(now.windKph))} km/h` : "",
+            now.feels != null ? i18n("cardFeels", Math.round(Number(now.feels))) : "",
+            now.humidity != null ? i18n("cardHumidity", Math.round(Number(now.humidity))) : "",
+            now.windKph != null ? i18n("cardWindKmH", Math.round(Number(now.windKph))) : "",
           ]
             .filter(Boolean)
             .join(" · "),
@@ -875,7 +883,11 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
       return h(
         "div",
         { className: "rc-body" },
-        h("strong", {}, `${[place.name, place.country].filter(Boolean).join(", ")} forecast`),
+        h(
+          "strong",
+          {},
+          i18n("cardForecast2", [place.name, place.country].filter(Boolean).join(", ")),
+        ),
         h(
           "div",
           { className: "rc-rows" },
@@ -933,7 +945,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           ? h(
               "div",
               { className: "meta" },
-              `Day: ${fmtMoney(c.dayLow, c.currency)} – ${fmtMoney(c.dayHigh, c.currency)}`,
+              i18n("cardDay", fmtMoney(c.dayLow, c.currency), fmtMoney(c.dayHigh, c.currency)),
             )
           : "",
       );
@@ -1018,7 +1030,11 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           { className: "rc-head" },
           h("strong", {}, `✈ ${from.code || from.city || ""} → ${to.code || to.city || ""}`),
           c.cheapest != null
-            ? h("span", { className: "rc-price" }, `from ${fmtMoney(c.cheapest, c.currency)}`)
+            ? h(
+                "span",
+                { className: "rc-price" },
+                i18n("cardFrom", fmtMoney(c.cheapest, c.currency)),
+              )
             : "",
         ),
         h(
@@ -1048,12 +1064,16 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                   { className: "meta" },
                   [
                     o.stops === 0
-                      ? "Nonstop"
+                      ? i18n("cardNonstop")
                       : o.stops != null
                         ? `${o.stops} stop${o.stops === 1 ? "" : "s"}`
                         : "",
                     o.durationMin
-                      ? `${Math.floor(Number(o.durationMin) / 60)}h ${Number(o.durationMin) % 60}m`
+                      ? i18n(
+                          "cardHM",
+                          Math.floor(Number(o.durationMin) / 60),
+                          Number(o.durationMin) % 60,
+                        )
                       : "",
                     str(o.departTime || ""),
                   ]
@@ -1090,7 +1110,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           ),
         ),
         bookUrl
-          ? h("a", { href: bookUrl, target: "_blank", rel: "noopener" }, "Book flight ↗")
+          ? h("a", { href: bookUrl, target: "_blank", rel: "noopener" }, i18n("cardBookFlight"))
           : "",
       );
     }
@@ -1104,9 +1124,13 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
         h(
           "div",
           { className: "rc-head" },
-          h("strong", {}, `🏨 ${place.name || "Stays"}`),
+          h("strong", {}, `🏨 ${place.name || i18n("cardStays")}`),
           c.cheapest != null
-            ? h("span", { className: "rc-price" }, `from ${fmtMoney(c.cheapest, c.currency)}`)
+            ? h(
+                "span",
+                { className: "rc-price" },
+                i18n("cardFrom", fmtMoney(c.cheapest, c.currency)),
+              )
             : "",
         ),
         h(
@@ -1156,7 +1180,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
       return h(
         "div",
         { className: "rc-body" },
-        h("strong", {}, `🛍 ${str(c.query || "Products")}`),
+        h("strong", {}, `🛍 ${str(c.query || i18n("cardProducts"))}`),
         h(
           "div",
           { className: "rc-rows" },
@@ -1269,17 +1293,17 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
           h(
             "div",
             {},
-            h("div", { className: "rc-delta pos" }, "Pros"),
+            h("div", { className: "rc-delta pos" }, i18n("cardPros")),
             h("ul", { className: "rc-list" }, ...pros.map((p) => h("li", {}, p))),
           ),
           h(
             "div",
             {},
-            h("div", { className: "rc-delta neg" }, "Cons"),
+            h("div", { className: "rc-delta neg" }, i18n("cardCons")),
             h("ul", { className: "rc-list" }, ...cons.map((p) => h("li", {}, p))),
           ),
         ),
-        c.verdict ? h("div", { className: "meta" }, `Verdict: ${str(c.verdict)}`) : "",
+        c.verdict ? h("div", { className: "meta" }, i18n("cardVerdict", str(c.verdict))) : "",
       );
     }
 
@@ -1352,8 +1376,8 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                   if (correct !== null) {
                     feedback.textContent =
                       idx === correct
-                        ? `✓ Correct! ${str(c.explanation)}`
-                        : `✕ Answer: ${options[correct] ?? ""}. ${str(c.explanation)}`;
+                        ? i18n("cardCorrect", str(c.explanation))
+                        : i18n("cardAnswer", options[correct] ?? "", str(c.explanation));
                   }
                   void ctx.fireAction(opt, "quiz.answer", { index: idx, option: opt }, c.id);
                 },
@@ -1431,7 +1455,7 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
             h("dt", {}, f.label),
             h("dd", {}, fmtMoney(f.amount, c.currency)),
           ]),
-          h("dt", {}, h("strong", {}, "Total")),
+          h("dt", {}, h("strong", {}, i18n("cardTotal"))),
           h("dd", {}, h("strong", {}, fmtMoney(c.total, c.currency))),
         ),
         c.terms ? h("div", { className: "meta" }, str(c.terms)) : "",
@@ -1445,18 +1469,23 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               className: "primary",
               disabled: ctx.answered,
               onClick: () =>
-                void ctx.fireAction("Confirm", "checkout.confirm", { total: c.total }, c.id),
+                void ctx.fireAction(
+                  i18n("cardConfirm"),
+                  "checkout.confirm",
+                  { total: c.total },
+                  c.id,
+                ),
             },
-            "Confirm",
+            i18n("cardConfirm"),
           ),
           h(
             "button",
             {
               type: "button",
               disabled: ctx.answered,
-              onClick: () => void ctx.fireAction("Change", "checkout.change", {}, c.id),
+              onClick: () => void ctx.fireAction(i18n("optChange"), "checkout.change", {}, c.id),
             },
-            "Change",
+            i18n("optChange"),
           ),
           h(
             "button",
@@ -1464,9 +1493,9 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
               type: "button",
               className: "link",
               disabled: ctx.answered,
-              onClick: () => void ctx.fireAction("Cancel", "checkout.cancel", {}, c.id),
+              onClick: () => void ctx.fireAction(i18n("optCancel"), "checkout.cancel", {}, c.id),
             },
-            "Cancel",
+            i18n("optCancel"),
           ),
         ),
       );
@@ -1504,16 +1533,16 @@ function renderTier1(c: CardComp, ctx: RichCardContext): HTMLElement | null {
                   disabled: ctx.answered,
                   onClick: () =>
                     void ctx.fireAction(
-                      "Track package",
+                      i18n("cardTrackPackage"),
                       "order.track",
                       { number: c.trackingNumber, carrier: c.carrier },
                       c.id,
                     ),
                 },
-                "Track",
+                i18n("cardTrack"),
               )
             : "",
-          u ? h("a", { href: u, target: "_blank", rel: "noopener" }, "View order ↗") : "",
+          u ? h("a", { href: u, target: "_blank", rel: "noopener" }, i18n("cardViewOrder")) : "",
         ),
       );
     }
@@ -1633,7 +1662,7 @@ export function renderGenericCard(c: CardComp, ctx: RichCardContext): HTMLElemen
           h(
             "a",
             { href: ctx.openUrl, target: "_blank", rel: "noopener", className: "meta" },
-            "Open in Casama ↗",
+            i18n("cardOpenInCasama"),
           ),
         )
       : "",

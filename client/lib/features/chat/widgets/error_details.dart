@@ -21,6 +21,7 @@ import '../../../ui/glow_button.dart';
 import 'chat_widgets.dart' show CodePanel;
 import '../../billing/out_of_credits.dart';
 import '../../billing/paywall.dart';
+import '../../../core/distribution.dart' show upsellsAllowed;
 
 const _keyErrors = {
   'model_credential_not_found',
@@ -52,6 +53,8 @@ final _shownOwnProviderRequired = <String>{};
     return keys;
   }
   // Out of credits offers packs to a paying workspace; the other limits are about the plan (D-248).
+  // A Setapp member is never sent to plans or packs: the way on is a key, a local model or a server.
+  if (!upsellsAllowed && limitErrors.contains(code)) return keys;
   if (code == 'out_of_credits') return (route: '/settings/billing', label: context.l10n.seePlans);
   if (limitErrors.contains(code)) return (route: '/settings/plans', label: context.l10n.seePlans);
   // Casama Cloud runs on its own key and model unless own providers are enabled (D-188).

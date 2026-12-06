@@ -1,0 +1,23 @@
+Casama relie votre navigateur à vos bots IA Casama.
+
+INTERROGEZ N'IMPORTE QUELLE PAGE
+Ouvrez le panneau latéral Casama et posez à n'importe lequel de vos bots une question sur l'onglet que vous consultez. L'adresse de la page et le texte sélectionné ne sont inclus que lorsque vous envoyez un message ; activez le texte complet de la page, le texte d'un PDF, les sous-titres YouTube ou une capture d'écran dès que vous en avez besoin. Chaque message indique exactement le contexte envoyé.
+
+GARDEZ L'ESSENTIEL
+Enregistrez n'importe quelle page dans votre Bibliothèque Casama en Markdown, en PDF ou en capture d'écran, ajoutez-la aux connaissances d'un bot ou créez-en une tâche. Les enregistrements faits hors ligne se synchronisent automatiquement à la reconnexion.
+
+LAISSEZ LES BOTS TRAVAILLER DANS VOTRE NAVIGATEUR
+Des actions de navigateur facultatives permettent à un bot que vous autorisez d'ouvrir des pages et d'effectuer des étapes dans son propre groupe d'onglets réduit, avec des autorisations claires par site et des commandes d'arrêt immédiat.
+
+GARDEZ LA MAIN
+Examinez les approbations, répondez aux questions des bots et gérez les exécutions en cours directement depuis l'onglet Boîte de réception et le badge de la barre d'outils.
+
+CONFIDENTIEL DÈS LA CONCEPTION
+Casama ne lit une page que lorsque vous le demandez explicitement, jamais en arrière-plan. Il ne lit jamais les pages de Casama ni les pages contenant des champs de mot de passe ou de paiement, et vous pouvez ajouter vos propres sites à une liste d'exclusion.
+
+UTILISEZ CASAMA PARTOUT
+Vos discussions, bots, approbations et Bibliothèque restent synchronisés sur le web (app.casama.ai), Android et Wear OS, Mac, Windows, Linux, ainsi que Opera, Chrome, Edge, Firefox et Safari. Téléchargez toutes les apps sur https://casama.ai/download.
+
+Nécessite un compte Casama (gratuit pour commencer sur https://casama.ai).
+
+Les apps de bureau Casama pour Mac (à télécharger sur casama.ai), Windows et Linux peuvent aussi faire tourner Casama sur votre propre ordinateur. C'est gratuit pour une utilisation personnelle ; une utilisation professionnelle nécessite une licence.

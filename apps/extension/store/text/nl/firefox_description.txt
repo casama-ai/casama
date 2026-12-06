@@ -1,0 +1,28 @@
+Casama voor Firefox verbindt je browser met je Casama-bots.
+
+VRAAG OVER ELKE PAGINA
+Open de zijbalk en vraag een van je bots naar het tabblad waarop je bent. Het pagina-adres en je geselecteerde tekst gaan mee met je bericht; schakel de paginatekst, de tekst van een pdf, de ondertitels van een YouTube-video of een schermafbeelding in wanneer je wilt. Elke chip toont zijn grootte, en “Wat er is verstuurd” onder elk bericht toont precies wat er mee is gegaan.
+
+Antwoorden stromen binnen, met de kaarten en knoppen van de bot. Stop een antwoord, kopieer het of laat het voorlezen. Voeg bestanden bij, plak afbeeldingen, sleep een kader over een deel van de pagina of dicteer.
+
+BEWAAR WAT TELT
+Sla een pagina op in je Casama-bibliotheek als Markdown, pdf of schermafbeelding, desgewenst in een project. Onthoud een selectie, voeg een pagina toe aan de kennis van een bot, maak er een taak van of neem je bladwijzers eenmalig mee naar de kennis van een bot. Wat je offline opslaat wordt verstuurd zodra je terug bent.
+
+MEER VANAF DE PAGINA
+Typ / voor je opgeslagen paginaopdrachten, @ om andere tabbladen toe te voegen, of wijs het deel van de pagina aan dat je bedoelt. Volg een deel van een pagina, zoals een prijs, en hoor wanneer het verandert. Praat met een bot in een live spraakgesprek terwijl je naar de pagina kijkt.
+
+RECHTERMUISKNOP, SNELTOETSEN EN ADRESBALK
+Vraag naar een selectie, link of afbeelding via het contextmenu. Sneltoetsen openen de zijbalk, vragen naar de selectie, maken een schermafbeelding van een deel van de pagina of slaan die op. Typ “ca” in de adresbalk om meteen iets te vragen.
+
+BLIJF OP DE HOOGTE
+Zie in de Inbox wat je bots nodig hebben: keur een stap goed of weiger die, beantwoord verzoeken, accepteer suggesties en stop uitvoeringen. Een melding laat je weten wanneer een bot op je wacht, en de badge op de werkbalk toont wat er wacht.
+
+PRIVACY VANAF HET BEGIN
+De extensie leest een pagina alleen wanneer jij het vraagt, nooit op de achtergrond. Casama's eigen pagina's en pagina's met een wachtwoord- of kaartveld worden nooit gelezen, en je kunt zelf sites toevoegen aan een nooit-lijst. Je login blijft in deze browser.
+
+GEBRUIK CASAMA OVERAL
+Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), Android en Wear OS, Mac, Windows, Linux, en Firefox, Chrome, Edge, Opera en Safari. Haal elke app op via https://casama.ai/download.
+
+Werkt met Casama Cloud. Je hebt een Casama-account nodig (gratis om te starten) op https://casama.ai. Om bots in je eigen tabbladen te laten werken heb je Chrome of Edge nodig.
+
+De desktopapps van Casama voor Mac (gedownload via casama.ai), Windows en Linux kunnen Casama ook op je eigen computer draaien. Dat is gratis voor persoonlijk gebruik; voor zakelijk gebruik is een licentie nodig.

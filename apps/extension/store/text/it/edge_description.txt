@@ -1,0 +1,34 @@
+Casama per Edge collega il tuo browser ai tuoi bot di Casama.
+
+FAI DOMANDE SU QUALSIASI PAGINA
+Apri il pannello laterale e chiedi a uno dei tuoi bot qualcosa sulla scheda in cui ti trovi. L'indirizzo della pagina e il testo che hai selezionato vengono inviati con il tuo messaggio; attiva il testo della pagina, il testo di un PDF, i sottotitoli di un video YouTube o uno screenshot quando ti servono. Ogni chip mostra la sua dimensione, e “Cosa è stato inviato” sotto ogni messaggio mostra esattamente cosa è partito.
+
+Le risposte arrivano in tempo reale, con le schede e i pulsanti del bot. Ferma una risposta, copiala o fattela leggere ad alta voce. Allega file, incolla immagini, trascina un riquadro su una parte della pagina o detta.
+
+SALVA CIÒ CHE CONTA
+Salva una pagina nella tua Libreria di Casama come Markdown, PDF o screenshot, anche dentro un progetto. Memorizza una selezione, aggiungi una pagina alla conoscenza di un bot o crea un'attività a partire da essa. Ciò che salvi offline viene inviato quando torni online.
+
+SU OGNI PAGINA, QUANDO VUOI
+Attiva una barra accanto al testo selezionato, un pulsante di scrittura nelle caselle di testo (bozza, riscrittura, accorciamento, risposta con il tuo stile) e aiuti per YouTube, Gmail, GitHub, risultati di ricerca, discussioni lunghe e pagine di shopping. Digita / per i tuoi comandi per le pagine salvati, @ per aggiungere altre schede, oppure indica la parte della pagina che intendi. Evidenzia il testo per conservarlo: lo ritrovi la volta successiva e i tuoi bot possono trovarlo. Monitora una parte di una pagina, come un prezzo, e ricevi un avviso quando cambia. Metti in coda pagine per il tuo riepilogo mattutino. Parla con un bot in una chiamata dal vivo mentre guardi la pagina.
+
+SUL TUO COMPUTER
+Con l'IA integrata di Edge, se la tua versione di Edge la include, riassumi, spiega o traduci una selezione senza inviare nulla. Le pagine lunghe vengono ridotte all'essenziale prima dell'invio, per risparmiare crediti.
+
+CLIC DESTRO, SCORCIATOIE E BARRA DEGLI INDIRIZZI
+Fai domande su una selezione, un link o un'immagine dal menu del clic destro. Le scorciatoie da tastiera aprono il pannello, fanno domande sulla selezione, fanno uno screenshot di una parte della pagina o la salvano. Digita “ca” nella barra degli indirizzi per chiedere subito.
+
+RESTA AGGIORNATO
+Approva o nega un passaggio di un bot, rispondi alle sue richieste, accetta i suggerimenti e ferma le esecuzioni, dal pannello o direttamente da una notifica di Edge. Il badge nella barra degli strumenti mostra cosa ti aspetta. Edge controlla le nuove approvazioni una volta al minuto.
+
+BOT NEL TUO BROWSER
+Lascia lavorare i bot che scegli in questo browser, dove hai già effettuato l'accesso, così non hanno mai bisogno delle tue password. Ognuno lavora nel proprio gruppo di schede con un nome e non vede mai le altre tue schede. Su ogni scheda che usa compare un banner con Ferma; fai clic nella scheda per prendere il controllo e restituisci il controllo quando hai finito. I passaggi che inviano, eliminano, pubblicano, condividono o accedono a un account ti chiedono prima conferma; acquisti e password li gestisci sempre tu. Insegna un'attività a un bot facendola una volta.
+
+PRIVACY FIN DALLA PROGETTAZIONE
+Legge una pagina solo quando lo chiedi (inizi un messaggio, attivi un chip, usi il menu o una scorciatoia, o salvi), mai in background. Non legge mai le pagine di Casama né le pagine con un campo per password o carta, e i siti di banche, sanità, gestori di password e documenti d'identità sono disattivati per impostazione predefinita. Aggiungi i tuoi siti all'elenco di esclusione. Il tuo accesso resta in questo browser e non viene sincronizzato.
+
+USA CASAMA OVUNQUE
+Chat, bot, approvazioni e Libreria restano sincronizzati sul web (app.casama.ai), Android e Wear OS, Mac, Windows, Linux, e su Chrome, Edge, Firefox, Opera e Safari. Scarica tutte le app su https://casama.ai/download.
+
+Funziona con Casama Cloud. Ti serve un account Casama (gratuito per iniziare) su https://casama.ai.
+
+Le app desktop di Casama per Mac (quella scaricata da casama.ai), Windows e Linux possono anche eseguire Casama sul tuo computer. È gratuito per uso personale; l'uso aziendale richiede una licenza.

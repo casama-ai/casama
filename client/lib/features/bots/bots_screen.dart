@@ -49,6 +49,7 @@ import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../billing/paywall.dart';
 import '../siri/focus_filter.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
 
 String botStatusLabel(BuildContext context, BotStatusEnum s) => switch (s) {
   BotStatusEnum.working => context.l10n.botStatusWorking,
@@ -1323,7 +1324,7 @@ class _CreateBotSheetState extends ConsumerState<CreateBotSheet> {
                           : l10n.addModelKeyFirst,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    if (casamaOff)
+                    if (casamaOff && upsellsAllowed)
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(

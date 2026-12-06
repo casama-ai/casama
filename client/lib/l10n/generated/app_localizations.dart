@@ -9,11 +9,16 @@ import 'app_localizations_de.dart' deferred as app_localizations_de;
 import 'app_localizations_en.dart' deferred as app_localizations_en;
 import 'app_localizations_es.dart' deferred as app_localizations_es;
 import 'app_localizations_fr.dart' deferred as app_localizations_fr;
+import 'app_localizations_hi.dart' deferred as app_localizations_hi;
 import 'app_localizations_id.dart' deferred as app_localizations_id;
 import 'app_localizations_it.dart' deferred as app_localizations_it;
 import 'app_localizations_ja.dart' deferred as app_localizations_ja;
 import 'app_localizations_ko.dart' deferred as app_localizations_ko;
+import 'app_localizations_nl.dart' deferred as app_localizations_nl;
+import 'app_localizations_pl.dart' deferred as app_localizations_pl;
 import 'app_localizations_pt.dart' deferred as app_localizations_pt;
+import 'app_localizations_ru.dart' deferred as app_localizations_ru;
+import 'app_localizations_th.dart' deferred as app_localizations_th;
 import 'app_localizations_tr.dart' deferred as app_localizations_tr;
 import 'app_localizations_vi.dart' deferred as app_localizations_vi;
 import 'app_localizations_zh.dart' deferred as app_localizations_zh;
@@ -109,11 +114,16 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('hi'),
     Locale('id'),
     Locale('it'),
     Locale('ja'),
     Locale('ko'),
+    Locale('nl'),
+    Locale('pl'),
     Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
     Locale('tr'),
     Locale('vi'),
     Locale('zh'),
@@ -51601,6 +51611,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made with Casama: {link}'**
   String shareMadeWithCasama(String link);
+
+  /// No description provided for @setappMembershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama on Setapp'**
+  String get setappMembershipTitle;
+
+  /// No description provided for @setappMembershipRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Included with your Setapp membership'**
+  String get setappMembershipRow;
+
+  /// No description provided for @setappMembershipIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama is part of your Setapp membership, so there is nothing to buy and no plan to pick here.'**
+  String get setappMembershipIntro;
+
+  /// No description provided for @setappIncludedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your membership includes'**
+  String get setappIncludedTitle;
+
+  /// No description provided for @setappIncludedLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local models: run Ollama, LM Studio or vLLM on this Mac, with no limit and no cost.'**
+  String get setappIncludedLocal;
+
+  /// No description provided for @setappIncludedKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own keys: use OpenAI, Anthropic, Gemini or OpenRouter at their own prices.'**
+  String get setappIncludedKeys;
+
+  /// No description provided for @setappIncludedSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own sandboxes: run bot computers on a provider you already pay for.'**
+  String get setappIncludedSandbox;
+
+  /// No description provided for @setappIncludedServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own server: install Casama on this Mac or any computer you own, in one click.'**
+  String get setappIncludedServer;
+
+  /// No description provided for @setappIncludedCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama Cloud\'s free allowance, to try bots and computers with nothing set up.'**
+  String get setappIncludedCloud;
+
+  /// No description provided for @setappLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used Casama Cloud\'s free allowance'**
+  String get setappLimitTitle;
+
+  /// No description provided for @setappLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Setapp membership covers the app. Casama Cloud\'s free allowance is used up for now, and it refills on its own. To keep going right away, use a model key, a local model or your own server.'**
+  String get setappLimitBody;
+
+  /// No description provided for @setappLimitBodyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Your Setapp membership covers the app. To keep going right away, use a model key, a local model or your own server.'**
+  String setappLimitBodyReason(String reason);
+
+  /// No description provided for @setappAddKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a model key'**
+  String get setappAddKey;
+
+  /// No description provided for @setappOwnSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your own sandbox'**
+  String get setappOwnSandbox;
+
+  /// No description provided for @setappOwnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Run your own server'**
+  String get setappOwnServer;
 }
 
 class _AppLocalizationsDelegate
@@ -51619,11 +51719,16 @@ class _AppLocalizationsDelegate
     'en',
     'es',
     'fr',
+    'hi',
     'id',
     'it',
     'ja',
     'ko',
+    'nl',
+    'pl',
     'pt',
+    'ru',
+    'th',
     'tr',
     'vi',
     'zh',
@@ -51670,6 +51775,10 @@ Future<AppLocalizations> lookupAppLocalizations(Locale locale) {
       return app_localizations_fr.loadLibrary().then(
         (dynamic _) => app_localizations_fr.AppLocalizationsFr(),
       );
+    case 'hi':
+      return app_localizations_hi.loadLibrary().then(
+        (dynamic _) => app_localizations_hi.AppLocalizationsHi(),
+      );
     case 'id':
       return app_localizations_id.loadLibrary().then(
         (dynamic _) => app_localizations_id.AppLocalizationsId(),
@@ -51686,9 +51795,25 @@ Future<AppLocalizations> lookupAppLocalizations(Locale locale) {
       return app_localizations_ko.loadLibrary().then(
         (dynamic _) => app_localizations_ko.AppLocalizationsKo(),
       );
+    case 'nl':
+      return app_localizations_nl.loadLibrary().then(
+        (dynamic _) => app_localizations_nl.AppLocalizationsNl(),
+      );
+    case 'pl':
+      return app_localizations_pl.loadLibrary().then(
+        (dynamic _) => app_localizations_pl.AppLocalizationsPl(),
+      );
     case 'pt':
       return app_localizations_pt.loadLibrary().then(
         (dynamic _) => app_localizations_pt.AppLocalizationsPt(),
+      );
+    case 'ru':
+      return app_localizations_ru.loadLibrary().then(
+        (dynamic _) => app_localizations_ru.AppLocalizationsRu(),
+      );
+    case 'th':
+      return app_localizations_th.loadLibrary().then(
+        (dynamic _) => app_localizations_th.AppLocalizationsTh(),
       );
     case 'tr':
       return app_localizations_tr.loadLibrary().then(

@@ -1,0 +1,34 @@
+Chrome için Casama, tarayıcınızı Casama botlarınıza bağlar.
+
+HER SAYFA HAKKINDA SORUN
+Yan paneli açın ve bulunduğunuz sekme hakkında botlarınızdan herhangi birine soru sorun. Sayfanın adresi ve seçtiğiniz metin mesajınızla birlikte gider; istediğinizde sayfanın metnini, bir PDF'in metnini, bir YouTube videosunun altyazılarını veya bir ekran görüntüsünü de açın. Her çip kendi boyutunu gösterir ve her mesajın altındaki "Gönderilenler" tam olarak neyin gittiğini gösterir.
+
+Yanıtlar, botun kartları ve düğmeleriyle birlikte akarak gelir. Bir yanıtı durdurun, kopyalayın veya sesli okutun. Dosya ekleyin, görsel yapıştırın, sayfanın bir bölümünün üzerine kutu çizin veya sesle yazın.
+
+ÖNEMLİ OLANI KAYDEDİN
+Bir sayfayı Casama Kitaplığınıza Markdown, PDF veya ekran görüntüsü olarak, isterseniz bir projenin içine kaydedin. Bir seçimi hafızaya kaydedin, bir sayfayı bir botun bilgisine ekleyin veya ondan bir görev oluşturun. Çevrimdışıyken yaptığınız kayıtlar tekrar bağlandığınızda gönderilir.
+
+HER SAYFADA, İSTEDİĞİNİZ ZAMAN
+Seçili metnin yanında bir çubuk, metin kutularında bir yazma düğmesi (taslak yazma, yeniden yazma, kısaltma, kendi üslubunuzla yanıtlama) ve YouTube, Gmail, GitHub, arama sonuçları, uzun tartışmalar ve alışveriş sayfaları için yardımcılar açın. Kayıtlı sayfa komutlarınız için /, başka sekmeler eklemek için @ yazın veya sayfanın kastettiğiniz bölümünü işaret edin. Saklamak istediğiniz metni vurgulayın; bir dahaki sefere yeniden görünür ve botlarınız onu bulabilir. Bir sayfanın fiyat gibi bir bölümünü takip edin, değiştiğinde haber alın. Sayfaları sabah özetiniz için sıraya alın. Sayfaya bakarken bir botla canlı aramada konuşun.
+
+BİLGİSAYARINIZDA
+Chrome'un yerleşik yapay zekasıyla bir seçimi hiçbir şey göndermeden özetleyin, açıklayın veya çevirin. Uzun sayfalar, kredi tasarrufu için gönderilmeden önce önemli kısımlarına indirilir.
+
+SAĞ TIK, KISAYOLLAR VE ADRES ÇUBUĞU
+Sağ tık menüsünden bir seçim, bağlantı veya görsel hakkında soru sorun. Klavye kısayollarıyla paneli açın, seçim hakkında soru sorun, sayfanın bir bölümünün ekran görüntüsünü alın veya sayfayı kaydedin. Hemen sormak için adres çubuğuna "ca" yazın.
+
+HER ŞEYDEN HABERDAR OLUN
+Bir botun adımını onaylayın veya reddedin, isteklerini yanıtlayın, önerileri kabul edin ve çalıştırmaları durdurun; panelden ya da doğrudan bir Chrome bildiriminden. Araç çubuğundaki rozet neyin beklediğini gösterir.
+
+KENDİ TARAYICINIZDA BOTLAR
+Seçtiğiniz botların, zaten oturum açmış olduğunuz bu tarayıcıda çalışmasına izin verin; böylece parolalarınıza asla ihtiyaç duymazlar. Her bot kendi adlandırılmış sekme grubunda çalışır ve diğer sekmelerinizi asla görmez. Kullandığı her sekmede Durdur düğmeli bir bilgi şeridi görünür; devralmak için sekmeye tıklayın, işiniz bitince geri verin. Bot gönderme, silme, yayınlama, paylaşma veya oturum açma adımlarından önce size sorar; satın almalar ve parolalar her zaman size kalır. Bir görevi bir kez yaparak bir bota öğretin.
+
+GİZLİLİK ODAKLI TASARIM
+Bir sayfayı yalnızca siz istediğinizde okur (bir mesaj başlattığınızda, bir çipi açtığınızda, menüyü veya bir kısayolu kullandığınızda ya da kaydettiğinizde), asla arka planda okumaz. Casama'nın kendi sayfalarını veya parola ya da kart alanı olan sayfaları asla okumaz; bankacılık, sağlık, parola yöneticisi ve resmî kimlik siteleri varsayılan olarak kapalıdır. Kendi sitelerinizi engel listesine ekleyin. Oturumunuz bu tarayıcıda kalır ve eşitlenmez.
+
+CASAMA'YI HER YERDE KULLANIN
+Sohbetleriniz, botlarınız, onaylarınız ve Kitaplığınız web'de (app.casama.ai), Android ve Wear OS'ta, Mac, Windows ve Linux'ta, ayrıca Chrome, Edge, Firefox, Opera ve Safari'de eşitlenir. Tüm uygulamaları https://casama.ai/download adresinden edinin.
+
+Casama Cloud ile çalışır. https://casama.ai adresinden açacağınız bir Casama hesabı gerekir (başlangıç ücretsizdir).
+
+Mac (casama.ai'den indirilen), Windows ve Linux için Casama masaüstü uygulamaları Casama'yı kendi bilgisayarınızda da çalıştırabilir. Kişisel kullanım ücretsizdir; ticari kullanım için lisans gerekir.

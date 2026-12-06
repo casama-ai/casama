@@ -1,0 +1,10 @@
+01-real-work.png	Prawdziwa praca wykonana za ciebie
+02-customer-emails.png	E-maile klientów obsłużone za ciebie
+03-trips-ok.png	Podróże rezerwowane tylko po twoim zatwierdzeniu
+04-day-planned.png	Twój dzień zaplanowany, zanim się obudzisz
+05-window-seat.png	Miejsce przy oknie? Bot pamięta
+06-flight-prices.png	Ceny lotów obserwowane za ciebie
+07-sites-games.png	Witryny i gry tworzone dla ciebie
+08-inbox.png	Twoja skrzynka uporządkowana
+09-birthday-dinner.png	Kolacja urodzinowa zaplanowana we troje
+10-make-it-yours.png	Dopasuj do siebie

@@ -4,6 +4,7 @@
  * FCM messages, D-323); a server without one is checked every minute while Chrome is open.
  */
 import { FEATURES } from "./browser.ts";
+import { i18n } from "./i18n.ts";
 import { clientFor } from "./session.ts";
 import { getSettings } from "./settings.ts";
 import { type Account, activeAccount, getLocal, updateLocal } from "./store.ts";
@@ -44,7 +45,7 @@ export async function showNotification(account: Account, data: PushData) {
     requireInteraction: !!approvalId,
     // Firefox shows no buttons: a click opens the approval in the web app instead.
     ...(approvalId && FEATURES.notificationButtons
-      ? { buttons: [{ title: "Approve" }, { title: "Deny" }] }
+      ? { buttons: [{ title: i18n("inboxApprove") }, { title: i18n("askDeny") }] }
       : {}),
   });
 }
@@ -67,7 +68,7 @@ export async function onNotificationButton(id: string, button: number) {
     await chrome.notifications.create(`${id}:error`, {
       type: "basic",
       iconUrl: chrome.runtime.getURL("icons/icon-128.png"),
-      title: "Couldn't answer the approval",
+      title: i18n("alertsCouldntAnswerApproval"),
       message: (e as Error).message || "Open Casama to answer it.",
     });
   }
@@ -202,7 +203,7 @@ export async function pollApprovals(): Promise<number> {
     if (seenSet.has(a.id)) continue;
     added.push(a.id);
     await showNotification(h.account, {
-      title: "A bot needs your approval",
+      title: i18n("alertsBotNeedsYourApproval"),
       body: a.summary || a.tool_name,
       link: `/approvals/${a.id}`,
       kind: "approval_request",
@@ -213,7 +214,7 @@ export async function pollApprovals(): Promise<number> {
     if (seenSet.has(key)) continue;
     added.push(key);
     await showNotification(h.account, {
-      title: `A bot asks for ${s.name}`,
+      title: i18n("alertsBotAsksFor", s.name),
       body: `${s.service} · ${s.reason}`,
       link: "/inbox",
       kind: "secret",
@@ -225,7 +226,7 @@ export async function pollApprovals(): Promise<number> {
     if (seenSet.has(key)) continue;
     added.push(key);
     await showNotification(h.account, {
-      title: "A bot needs you to take over",
+      title: i18n("chatCardBotNeedsYouTake"),
       body: t.reason,
       link: `/computer/live?c=${t.computer_id}`,
       kind: "takeover",

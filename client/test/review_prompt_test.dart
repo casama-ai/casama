@@ -238,6 +238,7 @@ void main() {
     test('APK, Galaxy Store, web and desktop downloads never ask', () {
       expect(supported(TargetPlatform.android, 'apk'), isFalse);
       expect(supported(TargetPlatform.android, 'galaxy'), isFalse);
+      expect(supported(TargetPlatform.android, 'amazon'), isFalse);
       expect(supported(TargetPlatform.android, 'play', isWeb: true), isFalse);
       expect(supported(TargetPlatform.macOS, 'direct'), isFalse);
       expect(supported(TargetPlatform.windows, 'direct'), isFalse);

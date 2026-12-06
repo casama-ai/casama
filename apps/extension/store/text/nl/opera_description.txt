@@ -1,0 +1,23 @@
+Casama verbindt je browser met je Casama AI-bots.
+
+VRAAG OVER ELKE PAGINA
+Open het zijpaneel van Casama en vraag een van je bots naar het tabblad dat je bekijkt. Het pagina-adres en je geselecteerde tekst worden alleen meegestuurd wanneer je een bericht verstuurt; schakel de volledige paginatekst, pdf-tekst, YouTube-ondertitels of een schermafbeelding in wanneer je ze nodig hebt. Elk bericht toont precies welke context is verstuurd.
+
+BEWAAR WAT TELT
+Sla elke pagina op in je Casama-bibliotheek als Markdown, pdf of schermafbeelding, voeg die toe aan de kennis van een bot of maak er een taak van. Wat je offline opslaat wordt automatisch gesynchroniseerd zodra je weer verbinding hebt.
+
+LAAT BOTS WERKEN IN JE BROWSER
+Met optionele browseracties kan een bot die je machtigt pagina's openen en stappen uitvoeren in een eigen ingeklapte tabbladgroep, met duidelijke rechten per site en knoppen om direct te stoppen.
+
+BLIJF OP DE HOOGTE
+Beoordeel goedkeuringen, beantwoord vragen van bots en beheer lopende uitvoeringen rechtstreeks vanuit het tabblad Inbox en de badge op de werkbalk.
+
+PRIVACY VANAF HET BEGIN
+Casama leest een pagina alleen wanneer je het expliciet vraagt, nooit op de achtergrond. Casama's eigen pagina's en pagina's met wachtwoord- of betaalvelden worden nooit gelezen, en je kunt zelf sites toevoegen aan een nooit-lijst.
+
+GEBRUIK CASAMA OVERAL
+Je chats, bots, goedkeuringen en Bibliotheek blijven synchroon op het web (app.casama.ai), Android en Wear OS, Mac, Windows, Linux, en Opera, Chrome, Edge, Firefox en Safari. Haal elke app op via https://casama.ai/download.
+
+Vereist een Casama-account (gratis om te starten op https://casama.ai).
+
+De desktopapps van Casama voor Mac (gedownload via casama.ai), Windows en Linux kunnen Casama ook op je eigen computer draaien. Dat is gratis voor persoonlijk gebruik; voor zakelijk gebruik is een licentie nodig.

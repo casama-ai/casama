@@ -177,6 +177,10 @@ abstract final class AppLanguage {
       'vi' => 'Tiếng Việt',
       'ar' => 'العربية',
       'hi' => 'हिन्दी',
+      'ru' => 'Русский',
+      'pl' => 'Polski',
+      'th' => 'ไทย',
+      'nl' => 'Nederlands',
       _ => locale.toLanguageTag(),
     };
   }

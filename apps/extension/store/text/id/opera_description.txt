@@ -1,0 +1,23 @@
+Casama menghubungkan browsermu ke bot AI Casama-mu.
+
+TANYA TENTANG HALAMAN APA PUN
+Buka panel samping Casama dan tanyakan kepada bot mana pun tentang tab yang sedang kamu lihat. Alamat halaman dan teks yang dipilih hanya disertakan saat kamu mengirim pesan; aktifkan teks halaman penuh, teks PDF, teks langsung YouTube, atau tangkapan layar kapan pun kamu perlukan. Setiap pesan menampilkan persis konteks apa yang dikirim.
+
+SIMPAN YANG PENTING
+Simpan halaman mana pun ke Pustaka Casama-mu sebagai Markdown, PDF, atau tangkapan layar, tambahkan ke pengetahuan bot, atau buat tugas darinya. Simpanan offline otomatis disinkronkan saat kamu kembali terhubung.
+
+IZINKAN BOT BEKERJA DI BROWSERMU
+Tindakan browser opsional memungkinkan bot yang kamu izinkan membuka halaman dan menjalankan langkah di grup tab terlipatnya sendiri, dengan izin per situs yang jelas dan tombol berhenti seketika.
+
+TETAP TERHUBUNG
+Tinjau persetujuan, jawab pertanyaan bot, dan kelola eksekusi aktif langsung dari tab Kotak masuk dan lencana bilah alat.
+
+PRIVAT SECARA DESAIN
+Casama membaca halaman hanya saat kamu memintanya secara eksplisit, tidak pernah di latar belakang. Casama tidak pernah membaca halaman Casama sendiri atau halaman dengan kolom kata sandi maupun pembayaran, dan kamu bisa menambahkan situsmu sendiri ke daftar blokir.
+
+PAKAI CASAMA DI MANA SAJA
+Chat, bot, persetujuan, dan Pustaka tetap sinkron di web (app.casama.ai), Android dan Wear OS, Mac, Windows, Linux, serta Opera, Chrome, Edge, Firefox, dan Safari. Dapatkan setiap aplikasi di https://casama.ai/download.
+
+Memerlukan akun Casama (gratis untuk mulai di https://casama.ai).
+
+Aplikasi desktop Casama untuk Mac (diunduh dari casama.ai), Windows, dan Linux juga bisa menjalankan Casama di komputermu sendiri. Gratis untuk penggunaan pribadi; penggunaan bisnis memerlukan lisensi.

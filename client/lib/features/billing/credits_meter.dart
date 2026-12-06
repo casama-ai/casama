@@ -13,6 +13,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../usage/usage_screen.dart';
 import 'paywall.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
 
 /// Fewer runs than this this month and the "runs left" guess is too shaky to show.
 const _minRunsForEstimate = 3;
@@ -142,25 +143,27 @@ class CreditsMeter extends ConsumerWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-        const SizedBox(height: 2),
-        Text(
-          monthly != null && monthly > 0
-              ? l10n.creditsExplainerPlan(
-                  oneCreditPrice(locale),
-                  monthly.humanizedCurrency(
-                    locale,
-                    'USD',
-                    decimalDigits: monthly % 1 == 0 ? 0 : 2,
-                  ),
-                )
-              : l10n.creditsExplainerPacks(oneCreditPrice(locale)),
-          style: muted,
-        ),
+        if (upsellsAllowed) ...[
+          const SizedBox(height: 2),
+          Text(
+            monthly != null && monthly > 0
+                ? l10n.creditsExplainerPlan(
+                    oneCreditPrice(locale),
+                    monthly.humanizedCurrency(
+                      locale,
+                      'USD',
+                      decimalDigits: monthly % 1 == 0 ? 0 : 2,
+                    ),
+                  )
+                : l10n.creditsExplainerPacks(oneCreditPrice(locale)),
+            style: muted,
+          ),
+        ],
         if (ref.watch(backendProvider).ownProviders) ...[
           const SizedBox(height: 4),
           Text(l10n.creditsOwnProviderNote, style: muted),
         ],
-        if (billing.planCode == 'free' && share >= 0.8 && left > 0) ...[
+        if (upsellsAllowed && billing.planCode == 'free' && share >= 0.8 && left > 0) ...[
           const SizedBox(height: AppSpace.xs),
           Align(
             alignment: AlignmentDirectional.centerStart,

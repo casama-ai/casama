@@ -6,6 +6,7 @@
  * panel stops it. The tab's sound keeps playing for the person while it's captured.
  */
 import { browserName } from "./browser.ts";
+import { i18n } from "./i18n.ts";
 
 /** Two minutes at most, a little under 50 MB at these rates. */
 export const MAX_SECONDS = 120;
@@ -37,8 +38,9 @@ export class TabRecorder {
 
   /** Starts recording [tabId]; [onTick] gets the seconds so far. Resolves with the video. */
   async start(tabId: number, onTick: (seconds: number) => void): Promise<Blob> {
-    if (this.recording) throw new Error("Already recording.");
-    if (__CASAMA_BROWSER__ !== "chromium") throw new Error(`${browserName()} can't record a tab.`);
+    if (this.recording) throw new Error(i18n("recordAlreadyRecording"));
+    if (__CASAMA_BROWSER__ !== "chromium")
+      throw new Error(i18n("recordCantRecordTab", browserName()));
     const streamId = await new Promise<string>((resolve, reject) =>
       chrome.tabCapture.getMediaStreamId({ targetTabId: tabId }, (id) => {
         const err = chrome.runtime.lastError;
