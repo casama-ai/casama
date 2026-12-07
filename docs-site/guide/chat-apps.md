@@ -100,6 +100,35 @@ button instead; tap it once, and that address is connected.
 Self-hosted servers with hosted mail can offer the same: set `EMAIL_SIGNUP_NAME` (for example
 `get`) and optionally `EMAIL_SIGNUP_DAILY_MAX` (setup emails a day, 300 by default).
 
+## WhatsApp (Personal Agent)
+
+Connect your own WhatsApp account to a bot using WhatsApp's native **Third-Party Agents** feature
+([WhatsApp Help](https://faq.whatsapp.com/1022679690578731/)) — no Meta Business account, phone
+number ID, or public webhook URL required:
+
+1. In WhatsApp, go to **Settings** → **Agents** → **Add an agent**, give it a name (and optional
+   photo), and tap **Add**. *(Available in supported countries; up to 5 agents per WhatsApp account.)*
+2. Open the new agent's chat, tap **Chat info** → **API key**, and copy the key.
+3. In Casama, open the bot → **Bot profile** → **Advanced** → **Chat apps** → **Connect WhatsApp**,
+   paste the API key, and tap **Connect WhatsApp**.
+4. Send a message to your new agent in WhatsApp.
+
+After that:
+
+- Only you can message your agent (1:1 chat; no groups). Your messages land in the bot's
+  **General** chat, and replies go back to WhatsApp only for messages you sent from WhatsApp.
+- Photos, audio, videos, and documents work both ways (up to 5 MB for images, 16 MB for other
+  files).
+- When a step needs your approval, Casama sends you a push notification and a short note in
+  WhatsApp so you can review it in the app.
+- If you regenerate the key in WhatsApp or reinstall WhatsApp, open the WhatsApp channel in
+  **Chat apps** and tap **Update API key**.
+- **Privacy note:** conversations with third-party agents are managed by Meta on behalf of the
+  agent and are not end-to-end encrypted.
+
+Need a multi-customer business number instead? Tap **+** in **Chat apps**, choose **WhatsApp**, and
+switch to **Business Cloud API (webhook)**.
+
 ## Casama in Messenger
 
 On Casama Cloud you can also message Casama's Facebook Page in Messenger

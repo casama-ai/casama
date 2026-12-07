@@ -1125,6 +1125,7 @@ Class | Method | HTTP request | Description
  - [ChannelEventList](doc/ChannelEventList.md)
  - [ChannelKind](doc/ChannelKind.md)
  - [ChannelList](doc/ChannelList.md)
+ - [ChannelPollStatus](doc/ChannelPollStatus.md)
  - [ChatGptSignInCompleteRequest](doc/ChatGptSignInCompleteRequest.md)
  - [ChatGptSignInStart](doc/ChatGptSignInStart.md)
  - [ChatGptSignInStartRequest](doc/ChatGptSignInStartRequest.md)

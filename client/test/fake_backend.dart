@@ -4385,6 +4385,7 @@ class FakeBackend implements Backend {
     List<String>? allowedSenders,
     bool? enabled,
     bool? anyoneInWorkspace,
+    Map<String, String>? secrets,
   }) async {
     channelActions.add(
       [
@@ -4392,6 +4393,7 @@ class FakeBackend implements Backend {
         if (allowedSenders != null) 'senders:${allowedSenders.join(',')}',
         if (enabled != null) 'enabled:$enabled',
         if (anyoneInWorkspace != null) 'anyone:$anyoneInWorkspace',
+        if (secrets != null && secrets.isNotEmpty) 'secrets:${secrets.keys.join(',')}',
       ].join(' '),
     );
     final i = channelList.indexWhere((c) => c.id == id);
@@ -4401,6 +4403,8 @@ class FakeBackend implements Backend {
       'allowed_senders': ?allowedSenders,
       'enabled': ?enabled,
       if (anyoneInWorkspace != null) 'config': {...c.config, 'anyone_in_workspace': anyoneInWorkspace},
+      if (secrets != null && secrets.containsKey('api_key')) 'last_error': null,
+      if (secrets != null && secrets.containsKey('api_key')) 'poll_status': 'waiting_first_message',
     });
     return channelList[i];
   }

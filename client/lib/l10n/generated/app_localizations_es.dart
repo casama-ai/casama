@@ -10590,6 +10590,83 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chatAppsRow => 'Telegram, correo, SMS, Slack, WhatsApp y más';
 
   @override
+  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+
+  @override
+  String whatsappAgentSubtitle(String bot) {
+    return 'Chat with $bot from your own WhatsApp using an agent API key';
+  }
+
+  @override
+  String get whatsappAgentConnect => 'Connect WhatsApp';
+
+  @override
+  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+
+  @override
+  String get whatsappAgentConnectHelp =>
+      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+
+  @override
+  String get whatsappAgentStep1 =>
+      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+
+  @override
+  String get whatsappAgentStep2 =>
+      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+
+  @override
+  String get whatsappAgentStep3 =>
+      '3. Paste the API key below and tap Connect.';
+
+  @override
+  String get whatsappAgentPrivacyNote =>
+      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+
+  @override
+  String get whatsappAgentLearnMore => 'WhatsApp help';
+
+  @override
+  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+
+  @override
+  String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
+
+  @override
+  String get whatsappAgentConnectedTitle => 'Almost done';
+
+  @override
+  String whatsappAgentConnectedBody(String bot) {
+    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+  }
+
+  @override
+  String get whatsappAgentStatusConnected => 'Connected';
+
+  @override
+  String get whatsappAgentStatusWaiting =>
+      'Waiting for your first message in WhatsApp';
+
+  @override
+  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+
+  @override
+  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+
+  @override
+  String get whatsappAgentStatusPaused => 'Paused';
+
+  @override
+  String get whatsappAgentUpdateKey => 'Update API key';
+
+  @override
+  String get whatsappAgentUpdateKeyHelp =>
+      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+
+  @override
+  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+
+  @override
   String get botEmail => 'Dirección de correo';
 
   @override

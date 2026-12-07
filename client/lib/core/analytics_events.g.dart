@@ -35,6 +35,7 @@ const analyticsClientEvents = <String>{
   'profile_photo_set',
   'canvas_allowed',
   'skill_installed',
+  'chat_app_connect_started',
   'connection_started',
   'connection_failed',
   'attachment_too_large',

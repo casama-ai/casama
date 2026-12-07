@@ -19,6 +19,10 @@ export const ChannelKind = z
   ])
   .openapi("ChannelKind");
 
+export const ChannelPollStatus = z
+  .enum(["connected", "waiting_first_message", "invalid_token", "conflict", "paused"])
+  .openapi("ChannelPollStatus");
+
 export const Channel = z
   .object({
     id: Uuid,
@@ -28,10 +32,12 @@ export const Channel = z
     config: z.record(z.string(), z.unknown()),
     allowed_senders: z.array(z.string()),
     enabled: z.boolean(),
-    /** Where the provider sends messages (none for iMessage). */
+    /** Where the provider sends messages (none for iMessage or WhatsApp Personal Agent). */
     webhook_url: z.string().nullable(),
-    /** WhatsApp and Messenger: the verify token to paste into Meta's setup (shown once). */
+    /** WhatsApp Cloud API and Messenger: the verify token to paste into Meta's setup (shown once). */
     verify_token: z.string().nullable(),
+    /** Live poller status for long-polled channels (WhatsApp Personal Agent); null otherwise. */
+    poll_status: ChannelPollStatus.nullable().optional(),
     last_inbound_at: ts.nullable(),
     last_error: z.string().nullable(),
     created_at: ts,
@@ -60,6 +66,10 @@ export const UpdateChannelRequest = z
      * the list. Off by default.
      */
     anyone_in_workspace: z.boolean().optional(),
+    /**
+     * Rotate secrets on a channel without deleting it (WHATSAPP-AGENT-PLAN: `{ api_key }`).
+     */
+    secrets: z.record(z.string(), z.string().max(5000)).optional(),
   })
   .openapi("UpdateChannelRequest");
 

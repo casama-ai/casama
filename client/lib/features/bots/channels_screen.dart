@@ -20,6 +20,7 @@ import '../../ui/page.dart';
 import '../../ui/revealable.dart';
 import 'slack_install.dart';
 import 'telegram_link.dart';
+import 'whatsapp_agent_sheet.dart';
 
 /// Chat apps (D-134): Telegram, email, SMS, Slack, WhatsApp, Messenger, Feishu and iMessage. Only
 /// allowed senders get answers; everyone else is logged in the activity list.
@@ -112,24 +113,21 @@ class ChannelsScreen extends ConsumerWidget {
       }
     }
 
-    final slackOn = ref.watch(slackInstallAvailableProvider(botId)).value ?? false;
-    // Casama's own Telegram bot and Discord app (CHAT-APPS-HOSTED-PLAN) lead too when the server has them.
-    final offered = ref.watch(chatLinksProvider).value?.offered;
-    final telegramOn = offered?.telegram != null || offered?.discord != null;
+    final botName = ref.watch(botProvider(botId))?.name ?? l10n.theBot;
     final telegram = TelegramLinkTile(
       botId: botId,
-      botName: ref.watch(botProvider(botId))?.name ?? l10n.theBot,
+      botName: botName,
       orgId: ref.watch(botProvider(botId))?.orgId,
     );
     final discord = HostedChatTile(
       provider: ChatLinkProvider.discord,
       botId: botId,
-      botName: ref.watch(botProvider(botId))?.name ?? l10n.theBot,
+      botName: botName,
       orgId: ref.watch(botProvider(botId))?.orgId,
     );
     final slack = SlackInstallTile(
       botId: botId,
-      botName: ref.watch(botProvider(botId))?.name ?? l10n.theBot,
+      botName: botName,
       onReturn: () => ref.invalidate(channelsProvider(botId)),
     );
     return SubPage(
@@ -140,21 +138,19 @@ class ChannelsScreen extends ConsumerWidget {
         value: ref.watch(channelsProvider(botId)),
         onRetry: () => ref.invalidate(channelsProvider(botId)),
         loading: const _ChannelsSkeleton(),
-        // Casama's Slack app (D-277) leads when the server has one; empty, the list is its page.
-        data: (items) => items.isEmpty && !slackOn && !telegramOn
-            ? EmptyState(
-                icon: LucideIcons.messagesSquare,
-                title: l10n.chatAppsEmpty,
-                message: l10n.chatAppsHelp,
-                action: FilledButton(onPressed: add, child: Text(l10n.chatAppsAdd)),
-              )
-            : PageColumn(
+        // Casama's Slack/Telegram/Discord + WhatsApp Personal Agent lead the screen.
+        data: (items) => PageColumn(
                 children: [
                   FormNote(l10n.chatAppsHelp),
                   const SizedBox(height: AppSpace.md),
                   telegram,
                   discord,
                   slack,
+                  WhatsAppAgentTile(
+                    botId: botId,
+                    botName: botName,
+                    hasWhatsAppAgent: items.any(isWhatsAppAgentChannel),
+                  ),
                   if (items.isEmpty)
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -173,7 +169,13 @@ class ChannelsScreen extends ConsumerWidget {
                             key: Key('channel-${c.id}'),
                             icon: channelIcon(c.kind),
                             title: c.name,
-                            subtitle: [channelKindName(c.kind), l10n.chatAppsAllowed(c.allowedSenders.length), if (c.lastError.isUsable) c.lastError!].join(' · '),
+                            subtitle: isWhatsAppAgentChannel(c)
+                                ? [
+                                    l10n.whatsappAgentTitle,
+                                    whatsAppAgentStatusText(l10n, c),
+                                    if (c.lastError.isUsable) c.lastError!,
+                                  ].join(' · ')
+                                : [channelKindName(c.kind), l10n.chatAppsAllowed(c.allowedSenders.length), if (c.lastError.isUsable) c.lastError!].join(' · '),
                             onTap: () => showAdaptiveSheet<void>(
                               context: context,
                               builder: (_) => _ChannelDetail(botId: botId, channel: c),
@@ -206,6 +208,7 @@ class _AddChannel extends ConsumerStatefulWidget {
 
 class _AddChannelState extends ConsumerState<_AddChannel> {
   var _kind = ChannelKind.telegram;
+  var _waAgentMode = false;
   final _name = TextEditingController();
   final _senders = TextEditingController();
   final _values = <String, TextEditingController>{};
@@ -213,6 +216,10 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
   var _busy = false;
 
   TextEditingController _c(String key) => _values.putIfAbsent(key, TextEditingController.new);
+
+  List<_Field> get _activeFields => _kind == ChannelKind.whatsapp && _waAgentMode
+      ? [('api_key', true, (l) => l.chApiKey)]
+      : _fields[_kind]!;
 
   @override
   void dispose() {
@@ -225,11 +232,12 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
   }
 
   bool get _valid =>
-      _name.text.trim().isNotEmpty && _fields[_kind]!.every((f) => _c(f.$1).text.trim().isNotEmpty) && (_kind != ChannelKind.imessage || _mac != null);
+      _name.text.trim().isNotEmpty && _activeFields.every((f) => _c(f.$1).text.trim().isNotEmpty) && (_kind != ChannelKind.imessage || _mac != null);
 
   Future<void> _submit() async {
     setState(() => _busy = true);
-    final fields = _fields[_kind]!;
+    final fields = _activeFields;
+    final isWaAgent = _kind == ChannelKind.whatsapp && _waAgentMode;
     final r = await runGuarded(
       context,
       () => ref
@@ -239,9 +247,14 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
               botId: widget.botId,
               kind: _kind,
               name: _name.text.trim(),
-              config: {for (final f in fields.where((f) => !f.$2)) f.$1: f.$1 == 'phone_number' ? _c(f.$1).text.unformattedPhoneNumber : _c(f.$1).text.trim(), if (_kind == ChannelKind.imessage) 'computer_id': _mac},
+              config: {
+                for (final f in fields.where((f) => !f.$2))
+                  f.$1: f.$1 == 'phone_number' ? _c(f.$1).text.unformattedPhoneNumber : _c(f.$1).text.trim(),
+                if (_kind == ChannelKind.imessage) 'computer_id': _mac,
+                if (isWaAgent) 'mode': 'agent',
+              },
               secrets: {for (final f in fields.where((f) => f.$2)) f.$1: _c(f.$1).text.trim()},
-              allowedSenders: _splitSenders(_senders.text),
+              allowedSenders: isWaAgent ? const [] : _splitSenders(_senders.text),
             ),
           ),
     );
@@ -272,6 +285,18 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
             if (_name.text.isEmpty || ChannelKind.values.any((x) => channelKindName(x) == _name.text)) _name.text = channelKindName(_kind);
           })),
         ),
+        if (_kind == ChannelKind.whatsapp)
+          SegmentedButton<bool>(
+            key: const Key('whatsappModeToggle'),
+            segments: [
+              ButtonSegment<bool>(value: true, label: Text(l10n.whatsappAgentModeAgent)),
+              ButtonSegment<bool>(value: false, label: Text(l10n.whatsappAgentModeCloud)),
+            ],
+            selected: {_waAgentMode},
+            onSelectionChanged: (s) => setState(() => _waAgentMode = s.first),
+          ),
+        if (_kind == ChannelKind.whatsapp && _waAgentMode)
+          FormNote('${l10n.whatsappAgentStep1}\n${l10n.whatsappAgentStep2}\n${l10n.whatsappAgentPrivacyNote}'),
         TextField(
           key: const Key('channelName'),
           controller: _name,
@@ -280,7 +305,7 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l10n.botNameLabel),
         ),
-        for (final f in _fields[_kind]!)
+        for (final f in _activeFields)
           Revealable(builder: (context, hidden, toggle) => TextField(
             key: Key('channelField-${f.$1}'),
             controller: _c(f.$1),
@@ -315,18 +340,19 @@ class _AddChannelState extends ConsumerState<_AddChannel> {
               );
             },
           ),
-        TextField(
-          key: const Key('channelSenders'),
-          controller: _senders,
-          minLines: 2,
-          maxLines: 5,
-          keyboardType: TextInputType.multiline,
-          autocorrect: false,
-          enableSuggestions: false,
-          textInputAction: TextInputAction.newline,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(labelText: l10n.chatAppsSenders, helperText: l10n.chatAppsSendersHelp, helperMaxLines: 3),
-        ),
+        if (!(_kind == ChannelKind.whatsapp && _waAgentMode))
+          TextField(
+            key: const Key('channelSenders'),
+            controller: _senders,
+            minLines: 2,
+            maxLines: 5,
+            keyboardType: TextInputType.multiline,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.newline,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(labelText: l10n.chatAppsSenders, helperText: l10n.chatAppsSendersHelp, helperMaxLines: 3),
+          ),
       ],
     );
   }
@@ -424,6 +450,35 @@ class _ChannelDetailState extends ConsumerState<_ChannelDetail> {
         if (r != null && context.mounted) Navigator.pop(context);
       },
       children: [
+        if (isWhatsAppAgentChannel(c)) ...[
+          FormNote(
+            [
+              whatsAppAgentStatusText(l10n, c),
+              if (c.lastError.isUsable) c.lastError!,
+            ].join(' · '),
+            icon: c.pollStatus == ChannelPollStatus.invalidToken || c.pollStatus == ChannelPollStatus.conflict
+                ? LucideIcons.circleAlert
+                : LucideIcons.messageCircle,
+            color: c.pollStatus == ChannelPollStatus.invalidToken || c.pollStatus == ChannelPollStatus.conflict
+                ? Theme.of(context).colorScheme.error
+                : null,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: const Key('updateWhatsAppApiKey'),
+              icon: const Icon(LucideIcons.keyRound, size: 16),
+              label: Text(l10n.whatsappAgentUpdateKey),
+              onPressed: () async {
+                final rotated = await showAdaptiveSheet<Channel>(
+                  context: context,
+                  builder: (_) => WhatsAppAgentRotateKeySheet(botId: widget.botId, channelId: c.id),
+                );
+                if (rotated != null && context.mounted) Navigator.pop(context);
+              },
+            ),
+          ),
+        ],
         if (c.webhookUrl.isUsable) _Copyable(label: l10n.chatAppsWebhookUrl, value: c.webhookUrl!, keyName: 'webhookUrl'),
         // Casama's own Slack app can be open to everyone in its Slack workspace (CHAT-APPS-HOSTED-PLAN §4).
         if (c.kind == ChannelKind.slack && c.config['app'] == 'casama')

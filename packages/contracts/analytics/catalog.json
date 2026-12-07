@@ -1603,7 +1603,7 @@
     {
       "name": "chat_app_connected",
       "by": ["server"],
-      "description": "A chat app was connected. hosted: through Casama's own shared bot (D-496). via: app (one-time link from the app), email (asked in Telegram, confirmed by email) or signup (a new account made from Telegram).",
+      "description": "A chat app was connected. hosted: through Casama's own shared bot (D-496). via: app (one-time link from the app), email (asked in Telegram, confirmed by email) or signup (a new account made from Telegram). mode: agent or cloud_api for WhatsApp (WHATSAPP-AGENT-PLAN).",
       "properties": {
         "channel": {
           "type": "string"
@@ -1613,19 +1613,28 @@
         },
         "via": {
           "type": "string"
+        },
+        "mode": {
+          "type": "string"
         }
       },
       "funnels": []
     },
     {
       "name": "chat_app_connect_started",
-      "by": ["server"],
-      "description": "Someone asked for a one-time link to Casama's own bot in a chat app (D-496), or get@ mailed a setup or connect link (provider email, via signup or email; D-513).",
+      "by": ["server", "client"],
+      "description": "Someone asked for a one-time link to Casama's own bot in a chat app (D-496), get@ mailed a setup or connect link (provider email, via signup or email; D-513), or opened the WhatsApp Personal Agent connect sheet (WHATSAPP-AGENT-PLAN).",
       "properties": {
         "provider": {
           "type": "string"
         },
         "via": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "mode": {
           "type": "string"
         }
       },
@@ -1634,10 +1643,62 @@
     {
       "name": "chat_app_disconnected",
       "by": ["server"],
-      "description": "A connection to Casama's own bot in a chat app was removed (D-496).",
+      "description": "A connection to a chat app was removed (D-496, WHATSAPP-AGENT-PLAN).",
       "properties": {
         "provider": {
           "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "whatsapp_agent_connect_failed",
+      "by": ["server"],
+      "description": "Connecting or rotating a WhatsApp Personal Agent API key failed validation (WHATSAPP-AGENT-PLAN).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["invalid_token", "poll_conflict", "network", "rate_limited"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "whatsapp_agent_first_message",
+      "by": ["server"],
+      "description": "First real inbound message arrived from a WhatsApp Personal Agent (milestone, WHATSAPP-AGENT-PLAN).",
+      "properties": {
+        "channel": {
+          "type": "string"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "whatsapp_agent_poller_error",
+      "by": ["server"],
+      "description": "The WhatsApp Personal Agent poller hit a notable error or paused (WHATSAPP-AGENT-PLAN).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["invalid_token", "poll_conflict", "send_ambiguous", "rate_limited"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "whatsapp_agent_key_rotated",
+      "by": ["server"],
+      "description": "Someone updated the API key on a connected WhatsApp Personal Agent channel (WHATSAPP-AGENT-PLAN).",
+      "properties": {
+        "recovered_from_error": {
+          "type": "boolean"
         }
       },
       "funnels": []

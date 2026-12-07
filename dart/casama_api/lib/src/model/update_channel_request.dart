@@ -27,6 +27,8 @@ class UpdateChannelRequest {
      this.enabled,
 
      this.anyoneInWorkspace,
+
+     this.secrets,
   });
 
   @JsonKey(
@@ -77,6 +79,18 @@ class UpdateChannelRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'secrets',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, String>? secrets;
+
+
+
 
 
     @override
@@ -84,14 +98,16 @@ class UpdateChannelRequest {
       other.name == name &&
       other.allowedSenders == allowedSenders &&
       other.enabled == enabled &&
-      other.anyoneInWorkspace == anyoneInWorkspace;
+      other.anyoneInWorkspace == anyoneInWorkspace &&
+      other.secrets == secrets;
 
     @override
     int get hashCode =>
         name.hashCode +
         allowedSenders.hashCode +
         enabled.hashCode +
-        anyoneInWorkspace.hashCode;
+        anyoneInWorkspace.hashCode +
+        secrets.hashCode;
 
   factory UpdateChannelRequest.fromJson(Map<String, dynamic> json) => _$UpdateChannelRequestFromJson(json);
 

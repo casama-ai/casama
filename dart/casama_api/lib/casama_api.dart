@@ -362,6 +362,7 @@ export 'package:casama_api/src/model/channel_event.dart';
 export 'package:casama_api/src/model/channel_event_list.dart';
 export 'package:casama_api/src/model/channel_kind.dart';
 export 'package:casama_api/src/model/channel_list.dart';
+export 'package:casama_api/src/model/channel_poll_status.dart';
 export 'package:casama_api/src/model/chat_gpt_sign_in_complete_request.dart';
 export 'package:casama_api/src/model/chat_gpt_sign_in_start.dart';
 export 'package:casama_api/src/model/chat_gpt_sign_in_start_request.dart';

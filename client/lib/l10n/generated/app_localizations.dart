@@ -16402,6 +16402,138 @@ abstract class AppLocalizations {
   /// **'Telegram, email, SMS, Slack, WhatsApp and more'**
   String get chatAppsRow;
 
+  /// No description provided for @whatsappAgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp (Personal Agent)'**
+  String get whatsappAgentTitle;
+
+  /// No description provided for @whatsappAgentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with {bot} from your own WhatsApp using an agent API key'**
+  String whatsappAgentSubtitle(String bot);
+
+  /// No description provided for @whatsappAgentConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect WhatsApp'**
+  String get whatsappAgentConnect;
+
+  /// No description provided for @whatsappAgentConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect WhatsApp'**
+  String get whatsappAgentConnectTitle;
+
+  /// No description provided for @whatsappAgentConnectHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a personal agent in WhatsApp and paste its API key. Only you can message it.'**
+  String get whatsappAgentConnectHelp;
+
+  /// No description provided for @whatsappAgentStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.'**
+  String get whatsappAgentStep1;
+
+  /// No description provided for @whatsappAgentStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Open the agent\'s chat, tap Chat info → API key, and copy the key.'**
+  String get whatsappAgentStep2;
+
+  /// No description provided for @whatsappAgentStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Paste the API key below and tap Connect.'**
+  String get whatsappAgentStep3;
+
+  /// No description provided for @whatsappAgentPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.'**
+  String get whatsappAgentPrivacyNote;
+
+  /// No description provided for @whatsappAgentLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp help'**
+  String get whatsappAgentLearnMore;
+
+  /// No description provided for @whatsappAgentModeAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Agent (API key)'**
+  String get whatsappAgentModeAgent;
+
+  /// No description provided for @whatsappAgentModeCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Cloud API (webhook)'**
+  String get whatsappAgentModeCloud;
+
+  /// No description provided for @whatsappAgentConnectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost done'**
+  String get whatsappAgentConnectedTitle;
+
+  /// No description provided for @whatsappAgentConnectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a message to your new agent in WhatsApp to start chatting with {bot}.'**
+  String whatsappAgentConnectedBody(String bot);
+
+  /// No description provided for @whatsappAgentStatusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get whatsappAgentStatusConnected;
+
+  /// No description provided for @whatsappAgentStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your first message in WhatsApp'**
+  String get whatsappAgentStatusWaiting;
+
+  /// No description provided for @whatsappAgentStatusInvalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key stopped working'**
+  String get whatsappAgentStatusInvalidKey;
+
+  /// No description provided for @whatsappAgentStatusConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Another app is using this API key'**
+  String get whatsappAgentStatusConflict;
+
+  /// No description provided for @whatsappAgentStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get whatsappAgentStatusPaused;
+
+  /// No description provided for @whatsappAgentUpdateKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Update API key'**
+  String get whatsappAgentUpdateKey;
+
+  /// No description provided for @whatsappAgentUpdateKeyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.'**
+  String get whatsappAgentUpdateKeyHelp;
+
+  /// No description provided for @whatsappAgentKeyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp API key updated'**
+  String get whatsappAgentKeyUpdated;
+
   /// No description provided for @botEmail.
   ///
   /// In en, this message translates to:

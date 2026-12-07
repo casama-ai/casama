@@ -14,7 +14,7 @@ void main() {
     final backend = FakeBackend();
     await tester.pumpWidget(harness(backend, const ChannelsScreen(botId: botId)));
     await tester.pumpAndSettle();
-    expect(find.text('No chat apps yet'), findsOneWidget);
+    expect(find.byKey(const Key('whatsappAgentConnectTile')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('addChannel')));
     await tester.pumpAndSettle();
@@ -63,7 +63,7 @@ void main() {
     await tester.tap(find.byKey(const Key('deleteChannel')));
     await tester.pumpAndSettle();
     expect(backend.channelActions.last, 'delete:ch-1');
-    expect(find.text('No chat apps yet'), findsOneWidget);
+    expect(find.byKey(const Key('whatsappAgentConnectTile')), findsOneWidget);
   });
 
   testWidgets('connect Telegram with nobody allowed yet, to find your id in Activity first', (tester) async {

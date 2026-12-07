@@ -2630,6 +2630,7 @@ abstract class Backend {
     List<String>? allowedSenders,
     bool? enabled,
     bool? anyoneInWorkspace,
+    Map<String, String>? secrets,
   });
   Future<void> deleteChannel(String id);
   Future<List<ChannelEvent>> channelEvents(String id);

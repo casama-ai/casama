@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/channel_kind.dart';
+import 'package:casama_api/src/model/channel_poll_status.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -38,6 +39,8 @@ class Channel {
     required  this.webhookUrl,
 
     required  this.verifyToken,
+
+     this.pollStatus,
 
     required  this.lastInboundAt,
 
@@ -156,6 +159,18 @@ class Channel {
 
   @JsonKey(
     
+    name: r'poll_status',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ChannelPollStatus? pollStatus;
+
+
+
+  @JsonKey(
+    
     name: r'last_inbound_at',
     required: true,
     includeIfNull: true,
@@ -203,6 +218,7 @@ class Channel {
       other.enabled == enabled &&
       other.webhookUrl == webhookUrl &&
       other.verifyToken == verifyToken &&
+      other.pollStatus == pollStatus &&
       other.lastInboundAt == lastInboundAt &&
       other.lastError == lastError &&
       other.createdAt == createdAt;
@@ -218,6 +234,7 @@ class Channel {
         enabled.hashCode +
         (webhookUrl == null ? 0 : webhookUrl.hashCode) +
         (verifyToken == null ? 0 : verifyToken.hashCode) +
+        (pollStatus == null ? 0 : pollStatus.hashCode) +
         (lastInboundAt == null ? 0 : lastInboundAt.hashCode) +
         (lastError == null ? 0 : lastError.hashCode) +
         createdAt.hashCode;

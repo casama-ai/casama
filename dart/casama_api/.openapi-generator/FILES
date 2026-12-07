@@ -362,6 +362,7 @@ lib/src/model/channel_event.dart
 lib/src/model/channel_event_list.dart
 lib/src/model/channel_kind.dart
 lib/src/model/channel_list.dart
+lib/src/model/channel_poll_status.dart
 lib/src/model/chat_gpt_sign_in_complete_request.dart
 lib/src/model/chat_gpt_sign_in_start.dart
 lib/src/model/chat_gpt_sign_in_start_request.dart

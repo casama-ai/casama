@@ -1895,6 +1895,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'ChannelList':
           return ChannelList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ChannelPollStatus':
+          
+          
         case 'ChatGptSignInCompleteRequest':
           return ChatGptSignInCompleteRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ChatGptSignInStart':

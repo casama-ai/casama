@@ -26069,6 +26069,9 @@
               "null"
             ]
           },
+          "poll_status": {
+            "$ref": "#/components/schemas/ChannelPollStatus"
+          },
           "last_inbound_at": {
             "type": [
               "string",
@@ -26117,6 +26120,20 @@
           "discord",
           "linear",
           "jira"
+        ]
+      },
+      "ChannelPollStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "connected",
+          "waiting_first_message",
+          "invalid_token",
+          "conflict",
+          "paused",
+          null
         ]
       },
       "CreateChannelRequest": {
@@ -26451,6 +26468,13 @@
           },
           "anyone_in_workspace": {
             "type": "boolean"
+          },
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 5000
+            }
           }
         }
       },

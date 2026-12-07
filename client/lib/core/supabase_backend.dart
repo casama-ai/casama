@@ -4822,6 +4822,7 @@ class SupabaseBackend implements Backend {
     List<String>? allowedSenders,
     bool? enabled,
     bool? anyoneInWorkspace,
+    Map<String, String>? secrets,
   }) async => (await api.channels.updateChannel(
     id: id,
     updateChannelRequest: UpdateChannelRequest(
@@ -4829,6 +4830,7 @@ class SupabaseBackend implements Backend {
       allowedSenders: allowedSenders,
       enabled: enabled,
       anyoneInWorkspace: anyoneInWorkspace,
+      secrets: secrets,
     ),
   )).data!;
 

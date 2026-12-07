@@ -153,6 +153,12 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "source",
     "skill_id"
   ],
+  "chat_app_connect_started": [
+    "provider",
+    "via",
+    "channel",
+    "mode"
+  ],
   "connection_started": [
     "app_id",
     "method",

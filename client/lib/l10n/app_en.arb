@@ -6541,6 +6541,42 @@
   "capMessages": "Messages (iMessage)",
   "chatApps": "Chat apps",
   "chatAppsRow": "Telegram, email, SMS, Slack, WhatsApp and more",
+  "whatsappAgentTitle": "WhatsApp (Personal Agent)",
+  "whatsappAgentSubtitle": "Chat with {bot} from your own WhatsApp using an agent API key",
+  "@whatsappAgentSubtitle": {
+    "placeholders": {
+      "bot": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappAgentConnect": "Connect WhatsApp",
+  "whatsappAgentConnectTitle": "Connect WhatsApp",
+  "whatsappAgentConnectHelp": "Create a personal agent in WhatsApp and paste its API key. Only you can message it.",
+  "whatsappAgentStep1": "1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.",
+  "whatsappAgentStep2": "2. Open the agent's chat, tap Chat info → API key, and copy the key.",
+  "whatsappAgentStep3": "3. Paste the API key below and tap Connect.",
+  "whatsappAgentPrivacyNote": "Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.",
+  "whatsappAgentLearnMore": "WhatsApp help",
+  "whatsappAgentModeAgent": "Personal Agent (API key)",
+  "whatsappAgentModeCloud": "Business Cloud API (webhook)",
+  "whatsappAgentConnectedTitle": "Almost done",
+  "whatsappAgentConnectedBody": "Send a message to your new agent in WhatsApp to start chatting with {bot}.",
+  "@whatsappAgentConnectedBody": {
+    "placeholders": {
+      "bot": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappAgentStatusConnected": "Connected",
+  "whatsappAgentStatusWaiting": "Waiting for your first message in WhatsApp",
+  "whatsappAgentStatusInvalidKey": "API key stopped working",
+  "whatsappAgentStatusConflict": "Another app is using this API key",
+  "whatsappAgentStatusPaused": "Paused",
+  "whatsappAgentUpdateKey": "Update API key",
+  "whatsappAgentUpdateKeyHelp": "If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.",
+  "whatsappAgentKeyUpdated": "WhatsApp API key updated",
   "botEmail": "Email address",
   "botEmailRow": "Give this bot its own address",
   "botEmailClaimTitle": "Give {name} an email address",

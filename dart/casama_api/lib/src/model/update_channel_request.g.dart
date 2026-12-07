@@ -15,6 +15,8 @@ abstract class _$UpdateChannelRequestCWProxy {
 
   UpdateChannelRequest anyoneInWorkspace(bool? anyoneInWorkspace);
 
+  UpdateChannelRequest secrets(Map<String, String>? secrets);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateChannelRequest(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$UpdateChannelRequestCWProxy {
     List<String>? allowedSenders,
     bool? enabled,
     bool? anyoneInWorkspace,
+    Map<String, String>? secrets,
   });
 }
 
@@ -53,6 +56,10 @@ class _$UpdateChannelRequestCWProxyImpl
   UpdateChannelRequest anyoneInWorkspace(bool? anyoneInWorkspace) =>
       call(anyoneInWorkspace: anyoneInWorkspace);
 
+  @override
+  UpdateChannelRequest secrets(Map<String, String>? secrets) =>
+      call(secrets: secrets);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateChannelRequest(...).copyWith.fieldName(value)`.
@@ -67,6 +74,7 @@ class _$UpdateChannelRequestCWProxyImpl
     Object? allowedSenders = const $CopyWithPlaceholder(),
     Object? enabled = const $CopyWithPlaceholder(),
     Object? anyoneInWorkspace = const $CopyWithPlaceholder(),
+    Object? secrets = const $CopyWithPlaceholder(),
   }) {
     return UpdateChannelRequest(
       name: name == const $CopyWithPlaceholder()
@@ -85,6 +93,10 @@ class _$UpdateChannelRequestCWProxyImpl
           ? _value.anyoneInWorkspace
           // ignore: cast_nullable_to_non_nullable
           : anyoneInWorkspace as bool?,
+      secrets: secrets == const $CopyWithPlaceholder()
+          ? _value.secrets
+          // ignore: cast_nullable_to_non_nullable
+          : secrets as Map<String, String>?,
     );
   }
 }
@@ -118,6 +130,12 @@ UpdateChannelRequest _$UpdateChannelRequestFromJson(
         'anyone_in_workspace',
         (v) => v as bool?,
       ),
+      secrets: $checkedConvert(
+        'secrets',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(k, e as String),
+        ),
+      ),
     );
     return val;
   },
@@ -134,4 +152,5 @@ Map<String, dynamic> _$UpdateChannelRequestToJson(
   'allowed_senders': ?instance.allowedSenders,
   'enabled': ?instance.enabled,
   'anyone_in_workspace': ?instance.anyoneInWorkspace,
+  'secrets': ?instance.secrets,
 };

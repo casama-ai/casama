@@ -25,6 +25,8 @@ abstract class _$ChannelCWProxy {
 
   Channel verifyToken(String? verifyToken);
 
+  Channel pollStatus(ChannelPollStatus? pollStatus);
+
   Channel lastInboundAt(DateTime? lastInboundAt);
 
   Channel lastError(String? lastError);
@@ -49,6 +51,7 @@ abstract class _$ChannelCWProxy {
     bool enabled,
     String? webhookUrl,
     String? verifyToken,
+    ChannelPollStatus? pollStatus,
     DateTime? lastInboundAt,
     String? lastError,
     DateTime createdAt,
@@ -91,6 +94,10 @@ class _$ChannelCWProxyImpl implements _$ChannelCWProxy {
   Channel verifyToken(String? verifyToken) => call(verifyToken: verifyToken);
 
   @override
+  Channel pollStatus(ChannelPollStatus? pollStatus) =>
+      call(pollStatus: pollStatus);
+
+  @override
   Channel lastInboundAt(DateTime? lastInboundAt) =>
       call(lastInboundAt: lastInboundAt);
 
@@ -119,6 +126,7 @@ class _$ChannelCWProxyImpl implements _$ChannelCWProxy {
     Object? enabled = const $CopyWithPlaceholder(),
     Object? webhookUrl = const $CopyWithPlaceholder(),
     Object? verifyToken = const $CopyWithPlaceholder(),
+    Object? pollStatus = const $CopyWithPlaceholder(),
     Object? lastInboundAt = const $CopyWithPlaceholder(),
     Object? lastError = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
@@ -162,6 +170,10 @@ class _$ChannelCWProxyImpl implements _$ChannelCWProxy {
           ? _value.verifyToken
           // ignore: cast_nullable_to_non_nullable
           : verifyToken as String?,
+      pollStatus: pollStatus == const $CopyWithPlaceholder()
+          ? _value.pollStatus
+          // ignore: cast_nullable_to_non_nullable
+          : pollStatus as ChannelPollStatus?,
       lastInboundAt: lastInboundAt == const $CopyWithPlaceholder()
           ? _value.lastInboundAt
           // ignore: cast_nullable_to_non_nullable
@@ -226,6 +238,10 @@ Channel _$ChannelFromJson(Map<String, dynamic> json) => $checkedCreate(
       enabled: $checkedConvert('enabled', (v) => v as bool),
       webhookUrl: $checkedConvert('webhook_url', (v) => v as String?),
       verifyToken: $checkedConvert('verify_token', (v) => v as String?),
+      pollStatus: $checkedConvert(
+        'poll_status',
+        (v) => $enumDecodeNullable(_$ChannelPollStatusEnumMap, v),
+      ),
       lastInboundAt: $checkedConvert(
         'last_inbound_at',
         (v) => v == null ? null : DateTime.parse(v as String),
@@ -243,6 +259,7 @@ Channel _$ChannelFromJson(Map<String, dynamic> json) => $checkedCreate(
     'allowedSenders': 'allowed_senders',
     'webhookUrl': 'webhook_url',
     'verifyToken': 'verify_token',
+    'pollStatus': 'poll_status',
     'lastInboundAt': 'last_inbound_at',
     'lastError': 'last_error',
     'createdAt': 'created_at',
@@ -259,6 +276,7 @@ Map<String, dynamic> _$ChannelToJson(Channel instance) => <String, dynamic>{
   'enabled': instance.enabled,
   'webhook_url': instance.webhookUrl,
   'verify_token': instance.verifyToken,
+  'poll_status': ?_$ChannelPollStatusEnumMap[instance.pollStatus],
   'last_inbound_at': instance.lastInboundAt?.toIso8601String(),
   'last_error': instance.lastError,
   'created_at': instance.createdAt.toIso8601String(),
@@ -277,4 +295,12 @@ const _$ChannelKindEnumMap = {
   ChannelKind.discord: 'discord',
   ChannelKind.linear: 'linear',
   ChannelKind.jira: 'jira',
+};
+
+const _$ChannelPollStatusEnumMap = {
+  ChannelPollStatus.connected: 'connected',
+  ChannelPollStatus.waitingFirstMessage: 'waiting_first_message',
+  ChannelPollStatus.invalidToken: 'invalid_token',
+  ChannelPollStatus.conflict: 'conflict',
+  ChannelPollStatus.paused: 'paused',
 };

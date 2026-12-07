@@ -18056,6 +18056,7 @@ export interface components {
             enabled: boolean;
             webhook_url: string | null;
             verify_token: string | null;
+            poll_status?: components["schemas"]["ChannelPollStatus"];
             /** Format: date-time */
             last_inbound_at: string | null;
             last_error: string | null;
@@ -18064,6 +18065,8 @@ export interface components {
         };
         /** @enum {string} */
         ChannelKind: "telegram" | "email" | "sms" | "slack" | "whatsapp" | "messenger" | "feishu" | "imessage" | "teams" | "discord" | "linear" | "jira";
+        /** @enum {string|null} */
+        ChannelPollStatus: "connected" | "waiting_first_message" | "invalid_token" | "conflict" | "paused" | null;
         CreateChannelRequest: {
             /** Format: uuid */
             bot_id: string;
@@ -18153,6 +18156,9 @@ export interface components {
             allowed_senders?: string[];
             enabled?: boolean;
             anyone_in_workspace?: boolean;
+            secrets?: {
+                [key: string]: string;
+            };
         };
         UpdateChatLinkRequest: {
             /** Format: uuid */
