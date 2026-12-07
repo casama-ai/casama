@@ -23,7 +23,7 @@ WHAT TO TRY
 - Approvals: sending, booking, paying, or deleting asks Allow / Not Now.
 - Calls, Dictation & Routines: phone icon (voice call); mic icon (dictation); Bot profile > Routines.
 - Apple Health: Settings > Device connections > Apple Health (read-only daily summaries; raw samples stay on-device; never written; never used for ads; not a medical device).
-- Included: 13 languages, multi-account app integrations, native file previews, Declared Age Range (iOS 26), AlarmKit, HomeKit, Siri & Shortcuts, Focus filters, Handoff, Apple Watch app, Get Casama on other devices (Apple + web only).
+- Included: 19 languages, multi-account app integrations, native file previews, Declared Age Range (iOS 26), AlarmKit, HomeKit, Siri & Shortcuts, Focus filters, Handoff, Apple Watch app, Get Casama on other devices (Apple + web only).
 
 EXTERNAL SERVICES
 OpenRouter, DeepSeek, Google (Gemini Live, Firebase), OpenAI, TypeSafe, Perplexity, Parallel, Serper, Meta (ad measurement only after ATT Allow), RevenueCat, Sign in with Apple, Google Sign-In, Composio, Pipedream, PostHog, Sentry, Cloudflare, Dodo Payments, ZeptoMail, Resend.

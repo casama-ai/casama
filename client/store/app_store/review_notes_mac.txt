@@ -22,7 +22,7 @@ WHAT TO TRY
 - Approvals: sending, booking, paying or deleting asks first (Allow / Not Now).
 - Calls & dictation: phone icon (voice call), mic icon (dictation); both need a microphone.
 - Routines: chat title > Bot profile > Routines.
-- Mac: select text > Services > Ask Casama; Share extension; right-click a file > Quick Actions; Control Center controls; computer files in Finder; Handoff; 13 languages.
+- Mac: select text > Services > Ask Casama; Share extension; right-click a file > Quick Actions; Control Center controls; computer files in Finder; Handoff; 19 languages.
 Apple Health and the Apple Watch app are iPhone-only; this Mac app doesn't use HealthKit.
 
 TRACKING
