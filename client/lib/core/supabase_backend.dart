@@ -186,12 +186,12 @@ class SupabaseBackend implements Backend {
   /// when configured (SIGNUP-HARDENING-PLAN §3), otherwise runs the puzzle off the UI thread.
   Future<Map<String, Object?>?> _signupData() async {
     final cfg = config ?? api.config;
-    final siteKey = cfg?.turnstileSiteKey;
+    final siteKey = cfg.turnstileSiteKey;
     final wantsTurnstile =
         kIsWeb &&
         siteKey != null &&
         siteKey.isNotEmpty &&
-        (cfg?.signupProofs?.any((p) => p.value == 'turnstile') ?? false);
+        (cfg.signupProofs?.any((p) => p.value == 'turnstile') ?? false);
     if (wantsTurnstile) {
       final token = await requestTurnstileToken(siteKey);
       if (token != null && token.isNotEmpty) {
