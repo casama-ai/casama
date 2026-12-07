@@ -96,7 +96,7 @@ Jeder Client, der Streamable HTTP mit eigenen Headern unterstützt, funktioniert
 
 ## Lokal über stdio
 
-Der lokale Server läuft auf deinem Rechner und nutzt dieselbe Anmeldung wie die Casama-CLI. `@casama/mcp` ist auch in der offiziellen MCP Registry als `io.github.stackwares/casama` gelistet, sodass Tools, die die Registry durchsuchen, ihn von dort hinzufügen können.
+Der lokale Server läuft auf deinem Rechner und nutzt dieselbe Anmeldung wie die Casama-CLI. `@casama/mcp` ist auch in der offiziellen MCP Registry als `ai.casama/casama` gelistet, sodass Tools, die die Registry durchsuchen, ihn von dort hinzufügen können.
 
 1. Mit der CLI anmelden:
 
@@ -236,7 +236,7 @@ Ein API-Schlüssel funktioniert nicht mehr, sobald er unter **KI-Apps verbinden*
 
 Casama steht in der [offiziellen MCP Registry](https://registry.modelcontextprotocol.io/) als `ai.casama/casama` und in Verzeichnissen, die daraus lesen:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Verwandte Themen
 

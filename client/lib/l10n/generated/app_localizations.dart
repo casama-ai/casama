@@ -20194,6 +20194,30 @@ abstract class AppLocalizations {
   /// **'YouTube'**
   String get heardFromYoutube;
 
+  /// No description provided for @heardFromAppStore.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store / Play Store'**
+  String get heardFromAppStore;
+
+  /// No description provided for @heardFromReddit.
+  ///
+  /// In en, this message translates to:
+  /// **'Reddit'**
+  String get heardFromReddit;
+
+  /// No description provided for @heardFromX.
+  ///
+  /// In en, this message translates to:
+  /// **'X'**
+  String get heardFromX;
+
+  /// No description provided for @heardFromGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get heardFromGithub;
+
   /// No description provided for @heardFromFriend.
   ///
   /// In en, this message translates to:

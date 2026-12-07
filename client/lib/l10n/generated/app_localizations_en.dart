@@ -12857,6 +12857,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heardFromYoutube => 'YouTube';
 
   @override
+  String get heardFromAppStore => 'App Store / Play Store';
+
+  @override
+  String get heardFromReddit => 'Reddit';
+
+  @override
+  String get heardFromX => 'X';
+
+  @override
+  String get heardFromGithub => 'GitHub';
+
+  @override
   String get heardFromFriend => 'A friend';
 
   @override

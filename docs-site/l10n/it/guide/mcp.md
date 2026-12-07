@@ -96,7 +96,7 @@ Qualsiasi client che supporti Streamable HTTP con header personalizzati funziona
 
 ## In locale tramite stdio
 
-Il server locale gira sul tuo computer e usa lo stesso accesso della CLI di Casama. `@casama/mcp` è anche nel registro MCP ufficiale come `io.github.stackwares/casama`, quindi gli strumenti che esplorano il registro possono aggiungerlo da lì.
+Il server locale gira sul tuo computer e usa lo stesso accesso della CLI di Casama. `@casama/mcp` è anche nel registro MCP ufficiale come `ai.casama/casama`, quindi gli strumenti che esplorano il registro possono aggiungerlo da lì.
 
 1. Accedi con la CLI:
 
@@ -236,7 +236,7 @@ Una chiave API smette di funzionare appena viene revocata in **Collega app IA**,
 
 Casama è nel [registro MCP ufficiale](https://registry.modelcontextprotocol.io/) come `ai.casama/casama`, e nelle directory che leggono da lì:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Correlati
 

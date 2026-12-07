@@ -42,6 +42,7 @@ import 'live_topic.dart';
 import 'rate_limit.dart';
 import 'session_refresh.dart';
 import 'telemetry.dart';
+import 'turnstile_stub.dart' if (dart.library.js_interop) 'turnstile_web.dart';
 
 const _terminal = {'run.completed', 'run.failed', 'run.cancelled'};
 const _finishedStatus = {RunStatus.completed, RunStatus.failed, RunStatus.cancelled};
@@ -181,11 +182,27 @@ class SupabaseBackend implements Backend {
   Future<void> signIn(String email, String password) =>
       supabase.auth.signInWithPassword(email: email, password: password);
 
-  /// A sign-up proof when the server asks for one (D-094); the puzzle runs off the UI thread.
+  /// A sign-up proof when the server asks for one (D-094); on web prefers Cloudflare Turnstile
+  /// when configured (SIGNUP-HARDENING-PLAN §3), otherwise runs the puzzle off the UI thread.
   Future<Map<String, Object?>?> _signupData() async {
+    final cfg = config ?? api.config;
+    final siteKey = cfg?.turnstileSiteKey;
+    final wantsTurnstile =
+        kIsWeb &&
+        siteKey != null &&
+        siteKey.isNotEmpty &&
+        (cfg?.signupProofs?.any((p) => p.value == 'turnstile') ?? false);
+    if (wantsTurnstile) {
+      final token = await requestTurnstileToken(siteKey);
+      if (token != null && token.isNotEmpty) {
+        return {
+          'signup_proof': {'kind': 'turnstile', 'token': token},
+        };
+      }
+    }
     final proof = await signupProof(
       api.api,
-      config ?? api.config,
+      cfg,
       solve: (c, d) => compute(_solvePuzzle, (c, d)),
     );
     return proof == null ? null : {'signup_proof': proof};

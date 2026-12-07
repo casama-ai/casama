@@ -3545,9 +3545,16 @@
               "type": "string",
               "enum": [
                 "app_check",
+                "turnstile",
                 "pow"
               ]
             }
+          },
+          "turnstile_site_key": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "trace_url_template": {
             "type": [
@@ -36014,6 +36021,10 @@
           "facebook",
           "tiktok",
           "youtube",
+          "app_store",
+          "reddit",
+          "x",
+          "github",
           "friend",
           "search",
           "ai_assistant",

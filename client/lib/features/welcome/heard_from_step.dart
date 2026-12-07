@@ -135,6 +135,10 @@ const heardFromChoices = [
   HeardFrom.facebook,
   HeardFrom.tiktok,
   HeardFrom.youtube,
+  HeardFrom.appStore,
+  HeardFrom.reddit,
+  HeardFrom.x,
+  HeardFrom.github,
   HeardFrom.friend,
   HeardFrom.search,
   HeardFrom.aiAssistant,
@@ -391,6 +395,10 @@ class _ChoiceCard extends StatelessWidget {
       HeardFrom.facebook => l10n.heardFromFacebook,
       HeardFrom.tiktok => l10n.heardFromTiktok,
       HeardFrom.youtube => l10n.heardFromYoutube,
+      HeardFrom.appStore => l10n.heardFromAppStore,
+      HeardFrom.reddit => l10n.heardFromReddit,
+      HeardFrom.x => l10n.heardFromX,
+      HeardFrom.github => l10n.heardFromGithub,
       HeardFrom.friend => l10n.heardFromFriend,
       HeardFrom.search => l10n.heardFromSearch,
       HeardFrom.aiAssistant => l10n.heardFromAiAssistant,
@@ -488,9 +496,13 @@ class _SourceMark extends StatelessWidget {
       HeardFrom.facebook => ('facebook', const Color(0xFF0866FF)),
       HeardFrom.tiktok => ('tiktok', const Color(0xFF000000)),
       HeardFrom.youtube => ('youtube', const Color(0xFFFF0000)),
+      HeardFrom.github => ('github', const Color(0xFF181717)),
       _ => (null, null),
     };
     final icon = switch (choice) {
+      HeardFrom.appStore => LucideIcons.smartphone,
+      HeardFrom.reddit => LucideIcons.messageSquare,
+      HeardFrom.x => LucideIcons.atSign,
       HeardFrom.friend => LucideIcons.usersRound,
       HeardFrom.search => LucideIcons.search,
       HeardFrom.aiAssistant => LucideIcons.sparkles,
@@ -504,8 +516,10 @@ class _SourceMark extends StatelessWidget {
         decoration: BoxDecoration(
           color: brand ?? scheme.secondaryContainer,
           borderRadius: BorderRadius.circular(AppRadius.icon),
-          // TikTok's black would vanish on a dark page without an edge.
-          border: dark && brand == const Color(0xFF000000)
+          // TikTok/GitHub dark badges would vanish on a dark page without an edge.
+          border: dark &&
+                  (brand == const Color(0xFF000000) ||
+                      brand == const Color(0xFF181717))
               ? Border.all(color: Colors.white24)
               : null,
         ),

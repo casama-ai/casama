@@ -1,9 +1,5 @@
 # 自托管
 
-::: info 下个版本开放
-自托管将在下个版本回归。在它发布之前，这些页面中的下载、命令和 App 按钮暂时都不可用。
-:::
-
 Casama 可以在 Casama Cloud 上运行，也可以在你自己的电脑或服务器上运行。自托管时，一台装有 Docker 的机器就能运行整套服务：Supabase（Postgres、Auth、REST 和 Realtime）、Casama API 和 worker、用于机器人电脑的沙盒监管程序和出站代理、用于实时画面的 TURN 中继，以及提供 HTTPS 的 Caddy。你需要自带模型密钥或自己运行的模型。
 
 ## 个人版与商业版

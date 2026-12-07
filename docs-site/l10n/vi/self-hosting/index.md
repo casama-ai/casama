@@ -1,9 +1,5 @@
 # Tự lưu trữ
 
-::: info Có từ bản phát hành tiếp theo
-Tính năng tự lưu trữ sẽ trở lại trong bản phát hành tiếp theo. Cho đến khi phát hành, các bản tải về, lệnh và nút trong ứng dụng ở các trang này vẫn chưa dùng được.
-:::
-
 Casama chạy trên Casama Cloud, hoặc trên máy tính hay máy chủ của riêng bạn. Khi tự lưu trữ, một máy có Docker chạy toàn bộ stack: Supabase (Postgres, Auth, REST và Realtime), API và worker của Casama, supervisor sandbox và proxy egress cho máy tính của bot, relay TURN cho xem trực tiếp, và Caddy cho HTTPS. Bạn tự mang khóa mô hình hoặc một mô hình bạn tự chạy.
 
 ## Cá nhân và doanh nghiệp

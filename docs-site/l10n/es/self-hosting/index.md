@@ -1,9 +1,5 @@
 # Autoalojamiento
 
-::: info Disponible a partir de la próxima versión
-El autoalojamiento vuelve con la próxima versión. Hasta que salga, las descargas, los comandos y los botones de la app de estas páginas todavía no están disponibles.
-:::
-
 Casama funciona en Casama Cloud, o en tu propia computadora o servidor. Autoalojado, una sola máquina con Docker ejecuta todo el stack: Supabase (Postgres, Auth, REST y Realtime), la API y el worker de Casama, el supervisor del sandbox y el proxy de salida para las computadoras de los bots, el relé TURN para la vista en vivo y Caddy para HTTPS. Tú pones tus propias claves de modelos o un modelo que ejecutes tú.
 
 ## Personal y para empresas

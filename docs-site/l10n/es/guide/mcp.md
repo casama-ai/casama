@@ -96,7 +96,7 @@ Cualquier cliente que admita HTTP con streaming y encabezados personalizados fun
 
 ## Local por stdio
 
-El servidor local se ejecuta en tu máquina y usa el mismo inicio de sesión que la CLI de Casama. `@casama/mcp` también aparece en el MCP Registry oficial como `io.github.stackwares/casama`, así que las herramientas que exploran el registro pueden agregarlo desde ahí.
+El servidor local se ejecuta en tu máquina y usa el mismo inicio de sesión que la CLI de Casama. `@casama/mcp` también aparece en el MCP Registry oficial como `ai.casama/casama`, así que las herramientas que exploran el registro pueden agregarlo desde ahí.
 
 1. Inicia sesión con la CLI:
 
@@ -236,7 +236,7 @@ Una clave de API deja de funcionar en cuanto se revoca en **Conectar apps de IA*
 
 Casama está en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/) como `ai.casama/casama`, y en los directorios que leen de él:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Relacionado
 

@@ -11892,7 +11892,8 @@ export interface components {
             own_providers?: boolean;
             server_voice?: ("live" | "read_aloud" | "dictation")[];
             watch?: boolean;
-            signup_proofs?: ("app_check" | "pow")[];
+            signup_proofs?: ("app_check" | "turnstile" | "pow")[];
+            turnstile_site_key?: string | null;
             trace_url_template?: string | null;
             google_client_ids?: string[];
             newsletter?: boolean;
@@ -20631,7 +20632,7 @@ export interface components {
             answer: components["schemas"]["HeardFrom"];
         };
         /** @enum {string|null} */
-        HeardFrom: "instagram" | "facebook" | "tiktok" | "youtube" | "friend" | "search" | "ai_assistant" | "other" | null;
+        HeardFrom: "instagram" | "facebook" | "tiktok" | "youtube" | "app_store" | "reddit" | "x" | "github" | "friend" | "search" | "ai_assistant" | "other" | null;
         SetAdsMeasurementRequest: {
             on: boolean;
         };

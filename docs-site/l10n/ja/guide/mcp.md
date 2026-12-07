@@ -96,7 +96,7 @@ claude mcp add --transport http casama https://api.example.com/mcp \
 
 ## ローカル（stdio経由）
 
-ローカルサーバーは自分のマシンで動き、Casama CLIと同じサインインを使います。`@casama/mcp`は公式のMCP Registryにも`io.github.stackwares/casama`として登録されているので、レジストリを参照するツールならそこから追加できます。
+ローカルサーバーは自分のマシンで動き、Casama CLIと同じサインインを使います。`@casama/mcp`は公式のMCP Registryにも`ai.casama/casama`として登録されているので、レジストリを参照するツールならそこから追加できます。
 
 1. CLIでサインインします：
 
@@ -236,7 +236,7 @@ APIキーは**AIアプリを接続**で取り消した時点で使えなくな�
 
 Casamaは[公式MCPレジストリ](https://registry.modelcontextprotocol.io/)に`ai.casama/casama`として登録されていて、そこから情報を取得するディレクトリにも載っています：
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## 関連ページ
 

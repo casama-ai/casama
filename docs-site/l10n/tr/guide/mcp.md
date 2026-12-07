@@ -96,7 +96,7 @@ claude mcp add --transport http casama https://api.example.com/mcp \
 
 ## Yerel, stdio üzerinden
 
-Yerel sunucu bilgisayarınızda çalışır ve Casama CLI ile aynı oturumu kullanır. `@casama/mcp`, resmî MCP Registry'de de `io.github.stackwares/casama` olarak listelenir; böylece kayıt defterine göz atan araçlar onu oradan ekleyebilir.
+Yerel sunucu bilgisayarınızda çalışır ve Casama CLI ile aynı oturumu kullanır. `@casama/mcp`, resmî MCP Registry'de de `ai.casama/casama` olarak listelenir; böylece kayıt defterine göz atan araçlar onu oradan ekleyebilir.
 
 1. CLI ile oturum açın:
 
@@ -236,7 +236,7 @@ Bir API anahtarı, **Yapay zeka uygulamalarını bağla** bölümünde iptal edi
 
 Casama, [resmî MCP kayıt defterinde](https://registry.modelcontextprotocol.io/) `ai.casama/casama` olarak ve oradan okuyan dizinlerde yer alır:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## İlgili
 

@@ -1,9 +1,5 @@
 # Self-hosting
 
-::: info Disponibile dalla prossima release
-Il self-hosting torna con la prossima release. Finché non sarà pubblicata, i download, i comandi e i pulsanti dell'app in queste pagine non sono ancora disponibili.
-:::
-
 Casama funziona su Casama Cloud, oppure sul tuo computer o server. In self-hosting, un solo computer con Docker esegue l'intero stack: Supabase (Postgres, Auth, REST e Realtime), l'API e il worker di Casama, il supervisor della sandbox e il proxy di uscita per i computer dei bot, il relay TURN per la visualizzazione in diretta e Caddy per HTTPS. Porti le tue chiavi dei modelli oppure un modello che esegui tu.
 
 ## Personale e aziendale

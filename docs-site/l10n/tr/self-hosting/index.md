@@ -1,9 +1,5 @@
 # Kendi sunucunuzda barındırma
 
-::: info Bir sonraki sürümle kullanılabilecek
-Kendi sunucunuzda barındırma bir sonraki sürümle geri dönüyor. O sürüm çıkana kadar bu sayfalardaki indirmeler, komutlar ve uygulama düğmeleri henüz kullanılamaz.
-:::
-
 Casama, Casama Cloud'da ya da kendi bilgisayarınızda veya sunucunuzda çalışır. Kendi sunucunuzda barındırdığınızda Docker yüklü tek bir makine tüm yığını çalıştırır: Supabase (Postgres, Auth, REST ve Realtime), Casama API ve worker, bot bilgisayarları için sandbox supervisor ve çıkış proxy'si, canlı görünüm için TURN aktarıcısı ve HTTPS için Caddy. Kendi model anahtarlarınızı ya da kendiniz çalıştırdığınız bir modeli getirirsiniz.
 
 ## Kişisel ve işletme

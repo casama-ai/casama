@@ -96,7 +96,7 @@ Mọi ứng dụng khách hỗ trợ Streamable HTTP với header tùy chỉnh �
 
 ## Cục bộ qua stdio
 
-Máy chủ cục bộ chạy trên máy của bạn và dùng chung phiên đăng nhập với Casama CLI. `@casama/mcp` cũng có trong MCP Registry chính thức với tên `io.github.stackwares/casama`, nên các công cụ duyệt registry có thể thêm nó từ đó.
+Máy chủ cục bộ chạy trên máy của bạn và dùng chung phiên đăng nhập với Casama CLI. `@casama/mcp` cũng có trong MCP Registry chính thức với tên `ai.casama/casama`, nên các công cụ duyệt registry có thể thêm nó từ đó.
 
 1. Đăng nhập bằng CLI:
 
@@ -236,7 +236,7 @@ Khóa API ngừng hoạt động ngay khi bị thu hồi trong **Kết nối ứ
 
 Casama có trong [MCP registry chính thức](https://registry.modelcontextprotocol.io/) với tên `ai.casama/casama`, và trong các danh mục đọc từ registry đó:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Liên quan
 

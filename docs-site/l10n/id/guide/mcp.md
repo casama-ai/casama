@@ -96,7 +96,7 @@ Klien apa pun yang mendukung Streamable HTTP dengan header kustom bekerja dengan
 
 ## Lokal lewat stdio
 
-Server lokal berjalan di mesinmu dan memakai proses masuk yang sama dengan Casama CLI. `@casama/mcp` juga terdaftar di MCP Registry resmi sebagai `io.github.stackwares/casama`, jadi alat yang menjelajahi registry bisa menambahkannya dari sana.
+Server lokal berjalan di mesinmu dan memakai proses masuk yang sama dengan Casama CLI. `@casama/mcp` juga terdaftar di MCP Registry resmi sebagai `ai.casama/casama`, jadi alat yang menjelajahi registry bisa menambahkannya dari sana.
 
 1. Masuk dengan CLI:
 
@@ -236,7 +236,7 @@ Kunci API berhenti berfungsi begitu dicabut di **Hubungkan aplikasi AI**, dan ke
 
 Casama ada di [registry MCP resmi](https://registry.modelcontextprotocol.io/) sebagai `ai.casama/casama`, dan di direktori yang membaca darinya:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Terkait
 

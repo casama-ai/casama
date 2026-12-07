@@ -6116,7 +6116,8 @@
             "device_claim_id",
             "push_device",
             "oauth_identity",
-            "external_account"
+            "external_account",
+            "ip_subnet"
           ]
         },
         "action": {
@@ -6725,6 +6726,10 @@
             "facebook",
             "tiktok",
             "youtube",
+            "app_store",
+            "reddit",
+            "x",
+            "github",
             "friend",
             "search",
             "ai_assistant",
@@ -6734,6 +6739,35 @@
         }
       },
       "funnels": ["F2"]
+    },
+    {
+      "name": "signup_challenge_rate_limited",
+      "by": ["server"],
+      "description": "Per-IP rate limit blocked a /v1/signup/challenge request (SIGNUP-HARDENING-PLAN).",
+      "properties": {
+        "window_min": { "type": "integer" },
+        "escalated": { "type": "boolean" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "signup_burst_detected",
+      "by": ["server"],
+      "description": "Global PoW email sign-ups crossed the 10-minute burst threshold and raised challenge difficulty.",
+      "properties": {
+        "pow_count_10m": { "type": "integer" },
+        "difficulty": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "signup_turnstile_checked",
+      "by": ["server"],
+      "description": "Cloudflare Turnstile verification outcome on email sign-up.",
+      "properties": {
+        "outcome": { "type": "string", "values": ["pass", "fail", "missing"] }
+      },
+      "funnels": []
     },
     {
       "name": "post_value_trial_offer_shown",

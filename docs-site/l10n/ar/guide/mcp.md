@@ -96,7 +96,7 @@ claude mcp add --transport http casama https://api.example.com/mcp \
 
 ## محلي عبر stdio
 
-يعمل الخادم المحلي على جهازك ويستخدم تسجيل الدخول نفسه الذي تستخدمه Casama CLI. كما أن `@casama/mcp` مدرج في سجل MCP الرسمي باسم `io.github.stackwares/casama`، لذا يمكن للأدوات التي تتصفح السجل إضافته من هناك.
+يعمل الخادم المحلي على جهازك ويستخدم تسجيل الدخول نفسه الذي تستخدمه Casama CLI. كما أن `@casama/mcp` مدرج في سجل MCP الرسمي باسم `ai.casama/casama`، لذا يمكن للأدوات التي تتصفح السجل إضافته من هناك.
 
 1. سجّل الدخول عبر CLI:
 
@@ -236,7 +236,7 @@ claude mcp add casama-docs -- npx -y @casama/mcp --docs-only
 
 يوجد Casama في [سجل MCP الرسمي](https://registry.modelcontextprotocol.io/) باسم `ai.casama/casama`، وفي الأدلة التي تقرأ منه:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## ذو صلة
 

@@ -1,9 +1,5 @@
 # 自架
 
-::: info 下一個版本起提供
-自架功能將在下一個版本回歸。在推出之前，這些頁面中的下載、指令和 App 按鈕都還無法使用。
-:::
-
 Casama 可以在 Casama Cloud 上執行，也可以在你自己的電腦或伺服器上執行。自架時，一台裝有 Docker 的機器就能執行整套服務：Supabase（Postgres、Auth、REST 和 Realtime）、Casama API 和 worker、機器人電腦所用的沙箱 supervisor 和 egress 代理、即時畫面所用的 TURN 中繼，以及提供 HTTPS 的 Caddy。你需要自備模型金鑰，或使用你自行執行的模型。
 
 ## 個人版與企業版

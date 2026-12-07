@@ -1,9 +1,5 @@
 # Hosting mandiri
 
-::: info Tersedia mulai rilis berikutnya
-Hosting mandiri kembali di rilis berikutnya. Sampai rilis itu tersedia, unduhan, perintah, dan tombol aplikasi di halaman-halaman ini belum bisa dipakai.
-:::
-
 Casama berjalan di Casama Cloud, atau di komputer atau servermu sendiri. Kalau dihosting sendiri, satu mesin dengan Docker menjalankan seluruh stack: Supabase (Postgres, Auth, REST, dan Realtime), API dan worker Casama, supervisor sandbox dan proxy egress untuk komputer bot, relay TURN untuk tampilan langsung, serta Caddy untuk HTTPS. Kamu membawa kunci model sendiri atau model yang kamu jalankan sendiri.
 
 ## Pribadi dan bisnis

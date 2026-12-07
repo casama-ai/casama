@@ -308,7 +308,8 @@ export const PublicConfig = z
      * Proofs a new account must carry in its user metadata (`signup_proof`), D-094. Empty: none.
      * app_check: a Firebase App Check token; pow: a solved GET /v1/signup/challenge puzzle.
      */
-    signup_proofs: z.array(z.enum(["app_check", "pow"])).optional(),
+    signup_proofs: z.array(z.enum(["app_check", "turnstile", "pow"])).optional(),
+    turnstile_site_key: z.string().nullable().optional(),
     /** Where a run's trace opens, with {trace_id} in it (Grafana, Jaeger, Honeycomb…; D-107). */
     trace_url_template: z.string().nullable().optional(),
     /**

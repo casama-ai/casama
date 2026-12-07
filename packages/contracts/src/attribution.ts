@@ -91,7 +91,20 @@ export const PostAttributionInstallRequest = z
   .openapi("PostAttributionInstallRequest");
 
 export const HeardFrom = z
-  .enum(["instagram", "facebook", "tiktok", "youtube", "friend", "search", "ai_assistant", "other"])
+  .enum([
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube",
+    "app_store",
+    "reddit",
+    "x",
+    "github",
+    "friend",
+    "search",
+    "ai_assistant",
+    "other",
+  ])
   .openapi("HeardFrom");
 
 export const PostHeardFromRequest = z

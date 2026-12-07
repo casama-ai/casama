@@ -15,6 +15,14 @@ enum HeardFrom {
       tiktok(r'tiktok'),
       @JsonValue(r'youtube')
       youtube(r'youtube'),
+      @JsonValue(r'app_store')
+      appStore(r'app_store'),
+      @JsonValue(r'reddit')
+      reddit(r'reddit'),
+      @JsonValue(r'x')
+      x(r'x'),
+      @JsonValue(r'github')
+      github(r'github'),
       @JsonValue(r'friend')
       friend(r'friend'),
       @JsonValue(r'search')

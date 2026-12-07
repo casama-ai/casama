@@ -1,9 +1,5 @@
 # Auto-hospedagem
 
-::: info Disponível a partir da próxima versão
-A auto-hospedagem volta na próxima versão. Até ela sair, os downloads, comandos e botões do app destas páginas ainda não estão disponíveis.
-:::
-
 O Casama roda no Casama Cloud, ou no seu próprio computador ou servidor. Na auto-hospedagem, uma única máquina com Docker roda a pilha inteira: Supabase (Postgres, Auth, REST e Realtime), a API e o worker do Casama, o supervisor do sandbox e o proxy de saída para os computadores dos bots, o relay TURN para a visualização ao vivo e o Caddy para HTTPS. Você traz suas próprias chaves de modelo ou um modelo que você mesmo roda.
 
 ## Pessoal e empresarial

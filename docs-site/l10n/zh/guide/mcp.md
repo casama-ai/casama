@@ -96,7 +96,7 @@ claude mcp add --transport http casama https://api.example.com/mcp \
 
 ## 本地，通过 stdio
 
-本地服务器在你的机器上运行，使用与 Casama CLI 相同的登录。`@casama/mcp` 也以 `io.github.stackwares/casama` 的名称收录在官方 MCP Registry 中，因此能浏览该注册表的工具可以直接从那里添加。
+本地服务器在你的机器上运行，使用与 Casama CLI 相同的登录。`@casama/mcp` 也以 `ai.casama/casama` 的名称收录在官方 MCP Registry 中，因此能浏览该注册表的工具可以直接从那里添加。
 
 1. 用 CLI 登录：
 
@@ -236,7 +236,7 @@ API 密钥在 **连接 AI 应用** 中被撤销后会立即失效，离开工作
 
 Casama 以 `ai.casama/casama` 的名称收录在[官方 MCP 注册表](https://registry.modelcontextprotocol.io/)中，也收录在从中读取数据的各个目录中：
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## 相关内容
 

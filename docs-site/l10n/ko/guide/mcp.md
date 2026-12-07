@@ -96,7 +96,7 @@ claude mcp add --transport http casama https://api.example.com/mcp \
 
 ## stdio로 로컬 연결
 
-로컬 서버는 내 컴퓨터에서 실행되며 Casama CLI와 같은 로그인을 써요. `@casama/mcp`는 공식 MCP Registry에도 `io.github.stackwares/casama`로 등록되어 있어서, 레지스트리를 탐색하는 도구라면 거기서 추가할 수 있어요.
+로컬 서버는 내 컴퓨터에서 실행되며 Casama CLI와 같은 로그인을 써요. `@casama/mcp`는 공식 MCP Registry에도 `ai.casama/casama`로 등록되어 있어서, 레지스트리를 탐색하는 도구라면 거기서 추가할 수 있어요.
 
 1. CLI로 로그인하세요.
 
@@ -236,7 +236,7 @@ API 키는 **AI 앱 연결**에서 취소하는 즉시 작동을 멈추며, 워�
 
 Casama는 [공식 MCP 레지스트리](https://registry.modelcontextprotocol.io/)에 `ai.casama/casama`로 등록되어 있고, 이 레지스트리를 읽는 디렉터리에도 있어요.
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## 관련 문서
 

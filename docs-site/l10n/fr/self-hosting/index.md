@@ -1,9 +1,5 @@
 # Auto-hébergement
 
-::: info Disponible à partir de la prochaine version
-L'auto-hébergement revient avec la prochaine version. D'ici là, les téléchargements, commandes et boutons de l'app décrits dans ces pages ne sont pas encore disponibles.
-:::
-
 Casama tourne sur Casama Cloud, ou sur votre propre ordinateur ou serveur. En auto-hébergement, une seule machine avec Docker fait tourner toute la pile : Supabase (Postgres, Auth, REST et Realtime), l'API et le worker Casama, le superviseur de sandbox et le proxy de sortie pour les ordinateurs des bots, le relais TURN pour la vue en direct, et Caddy pour le HTTPS. Vous apportez vos propres clés de modèle ou un modèle que vous faites tourner vous-même.
 
 ## Personnelle et professionnelle

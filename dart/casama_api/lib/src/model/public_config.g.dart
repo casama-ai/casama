@@ -35,6 +35,8 @@ abstract class _$PublicConfigCWProxy {
 
   PublicConfig signupProofs(List<PublicConfigSignupProofsEnum>? signupProofs);
 
+  PublicConfig turnstileSiteKey(String? turnstileSiteKey);
+
   PublicConfig traceUrlTemplate(String? traceUrlTemplate);
 
   PublicConfig googleClientIds(List<String>? googleClientIds);
@@ -85,6 +87,7 @@ abstract class _$PublicConfigCWProxy {
     List<PublicConfigServerVoiceEnum>? serverVoice,
     bool? watch,
     List<PublicConfigSignupProofsEnum>? signupProofs,
+    String? turnstileSiteKey,
     String? traceUrlTemplate,
     List<String>? googleClientIds,
     bool? newsletter,
@@ -161,6 +164,10 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
       call(signupProofs: signupProofs);
 
   @override
+  PublicConfig turnstileSiteKey(String? turnstileSiteKey) =>
+      call(turnstileSiteKey: turnstileSiteKey);
+
+  @override
   PublicConfig traceUrlTemplate(String? traceUrlTemplate) =>
       call(traceUrlTemplate: traceUrlTemplate);
 
@@ -234,6 +241,7 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
     Object? serverVoice = const $CopyWithPlaceholder(),
     Object? watch = const $CopyWithPlaceholder(),
     Object? signupProofs = const $CopyWithPlaceholder(),
+    Object? turnstileSiteKey = const $CopyWithPlaceholder(),
     Object? traceUrlTemplate = const $CopyWithPlaceholder(),
     Object? googleClientIds = const $CopyWithPlaceholder(),
     Object? newsletter = const $CopyWithPlaceholder(),
@@ -312,6 +320,10 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
           ? _value.signupProofs
           // ignore: cast_nullable_to_non_nullable
           : signupProofs as List<PublicConfigSignupProofsEnum>?,
+      turnstileSiteKey: turnstileSiteKey == const $CopyWithPlaceholder()
+          ? _value.turnstileSiteKey
+          // ignore: cast_nullable_to_non_nullable
+          : turnstileSiteKey as String?,
       traceUrlTemplate: traceUrlTemplate == const $CopyWithPlaceholder()
           ? _value.traceUrlTemplate
           // ignore: cast_nullable_to_non_nullable
@@ -434,6 +446,10 @@ PublicConfig _$PublicConfigFromJson(
             ?.map((e) => $enumDecode(_$PublicConfigSignupProofsEnumEnumMap, e))
             .toList(),
       ),
+      turnstileSiteKey: $checkedConvert(
+        'turnstile_site_key',
+        (v) => v as String?,
+      ),
       traceUrlTemplate: $checkedConvert(
         'trace_url_template',
         (v) => v as String?,
@@ -505,6 +521,7 @@ PublicConfig _$PublicConfigFromJson(
     'ownProviders': 'own_providers',
     'serverVoice': 'server_voice',
     'signupProofs': 'signup_proofs',
+    'turnstileSiteKey': 'turnstile_site_key',
     'traceUrlTemplate': 'trace_url_template',
     'googleClientIds': 'google_client_ids',
     'signInCodes': 'sign_in_codes',
@@ -541,6 +558,7 @@ Map<String, dynamic> _$PublicConfigToJson(PublicConfig instance) =>
       'signup_proofs': ?instance.signupProofs
           ?.map((e) => _$PublicConfigSignupProofsEnumEnumMap[e]!)
           .toList(),
+      'turnstile_site_key': ?instance.turnstileSiteKey,
       'trace_url_template': ?instance.traceUrlTemplate,
       'google_client_ids': ?instance.googleClientIds,
       'newsletter': ?instance.newsletter,
@@ -574,5 +592,6 @@ const _$PublicConfigServerVoiceEnumEnumMap = {
 
 const _$PublicConfigSignupProofsEnumEnumMap = {
   PublicConfigSignupProofsEnum.appCheck: 'app_check',
+  PublicConfigSignupProofsEnum.turnstile: 'turnstile',
   PublicConfigSignupProofsEnum.pow: 'pow',
 };

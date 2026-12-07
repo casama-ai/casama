@@ -53,6 +53,8 @@ class PublicConfig {
 
      this.signupProofs,
 
+     this.turnstileSiteKey,
+
      this.traceUrlTemplate,
 
      this.googleClientIds,
@@ -241,6 +243,18 @@ class PublicConfig {
 
   @JsonKey(
     
+    name: r'turnstile_site_key',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? turnstileSiteKey;
+
+
+
+  @JsonKey(
+    
     name: r'trace_url_template',
     required: false,
     includeIfNull: false,
@@ -424,6 +438,7 @@ class PublicConfig {
       other.serverVoice == serverVoice &&
       other.watch == watch &&
       other.signupProofs == signupProofs &&
+      other.turnstileSiteKey == turnstileSiteKey &&
       other.traceUrlTemplate == traceUrlTemplate &&
       other.googleClientIds == googleClientIds &&
       other.newsletter == newsletter &&
@@ -454,6 +469,7 @@ class PublicConfig {
         serverVoice.hashCode +
         watch.hashCode +
         signupProofs.hashCode +
+        (turnstileSiteKey == null ? 0 : turnstileSiteKey.hashCode) +
         (traceUrlTemplate == null ? 0 : traceUrlTemplate.hashCode) +
         googleClientIds.hashCode +
         newsletter.hashCode +
@@ -526,6 +542,8 @@ String toString() => value;
 enum PublicConfigSignupProofsEnum {
 @JsonValue(r'app_check')
 appCheck(r'app_check'),
+@JsonValue(r'turnstile')
+turnstile(r'turnstile'),
 @JsonValue(r'pow')
 pow(r'pow');
 

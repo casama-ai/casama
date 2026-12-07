@@ -110,7 +110,7 @@ Any client that supports Streamable HTTP with custom headers works the same way.
 ## Local over stdio
 
 The local server runs on your machine and uses the same sign-in as the Casama CLI. `@casama/mcp` is
-also listed in the official MCP Registry as `io.github.stackwares/casama`, so tools that browse the
+also listed in the official MCP Registry as `ai.casama/casama`, so tools that browse the
 registry can add it from there.
 
 1. Sign in with the CLI:
@@ -280,7 +280,7 @@ cuts off every connection you made to it. Questions:
 Casama is in the [official MCP registry](https://registry.modelcontextprotocol.io/) as
 `ai.casama/casama`, and in directories that read from it:
 
-<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a>
+<a href="https://serverdex.io/server/ai-casama-casama?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Casama — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/connectors/ai.casama/casama"><img src="https://glama.ai/mcp/connectors/ai.casama/casama/badges/score.svg" alt="Casama — MCP connector on Glama" width="110" height="20" loading="lazy"></a>
 
 ## Related
 
