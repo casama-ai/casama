@@ -159,8 +159,8 @@ live with the next `scripts/deploy-web.sh`).
 ```text
 Casama for Chrome needs a Casama account. Please use this test account on Casama Cloud:
 
-  Email: <reviewer account email, from Vaultwarden "Chrome Web Store reviewer">
-  Password: <from the same Vaultwarden item>
+  Email: <reviewer account email, from Liso "Casama · store review account (review@casama.ai)">
+  Password: <from the same Liso item>
 
 Steps:
 1. After installing, the extension's Settings open. Tap "Agree and continue", then pick "On all sites" (recommended) or "When you click" and tap Save.

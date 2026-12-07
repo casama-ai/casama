@@ -244,88 +244,96 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
           // A hub with signed-in apps is listed as those apps, not as one "Composio" card.
           final hubsWithApps = {for (final h in hubApps) h.hub.id};
           final count = items.length - hubsWithApps.length + hubApps.length;
-          return PageColumn(
+          return PageSliverView(
             maxWidth: kWidePageMaxWidth,
-            children: [
-              _Readable(
-                child: AppSegmentedControl<_HubTab>(
-                  values: _HubTab.values,
-                  labels: {
-                    _HubTab.connected: count == 0
-                        ? l10n.connectedTab
-                        : '${l10n.connectedTab} · $count',
-                    _HubTab.browse: l10n.browseTab,
-                  },
-                  icons: const {
-                    _HubTab.connected: LucideIcons.plug,
-                    _HubTab.browse: LucideIcons.layoutGrid,
-                  },
-                  groupValue: tab,
-                  onValueChanged: (t) => setState(() => _tab = t),
+            sliversBuilder: (context, layout) => [
+              layout.box(
+                _Readable(
+                  child: AppSegmentedControl<_HubTab>(
+                    values: _HubTab.values,
+                    labels: {
+                      _HubTab.connected: count == 0
+                          ? l10n.connectedTab
+                          : '${l10n.connectedTab} · $count',
+                      _HubTab.browse: l10n.browseTab,
+                    },
+                    icons: const {
+                      _HubTab.connected: LucideIcons.plug,
+                      _HubTab.browse: LucideIcons.layoutGrid,
+                    },
+                    groupValue: tab,
+                    onValueChanged: (t) => setState(() => _tab = t),
+                  ),
                 ),
               ),
-              const SizedBox(height: AppSpace.md),
+              const SliverToBoxAdapter(child: SizedBox(height: AppSpace.md)),
               if (tab == _HubTab.connected)
-                _Readable(
-                  child: _Connected(
-                    items: items,
-                    hubApps: hubApps,
-                    onBrowse: () => setState(() => _tab = _HubTab.browse),
+                layout.box(
+                  _Readable(
+                    child: _Connected(
+                      items: items,
+                      hubApps: hubApps,
+                      onBrowse: () => setState(() => _tab = _HubTab.browse),
+                    ),
                   ),
                 )
               else
                 // Spread into the page, so each part gets the page's side padding and the sideways
-                // lists can reach the edges (PageBleed).
+                // lists can reach the edges while the app grid stays lazy as a SliverGrid.
                 ...catalog.when<List<Widget>>(
-                  loading: () => const [_CatalogSkeleton()],
+                  loading: () => [layout.box(const _CatalogSkeleton())],
                   error: (e, _) => [
-                    FormNote(
-                      errorText(context, e),
-                      icon: LucideIcons.triangleAlert,
+                    layout.box(
+                      FormNote(
+                        errorText(context, e),
+                        icon: LucideIcons.triangleAlert,
+                      ),
                     ),
                   ],
-                  data: (cat) => _browse(context, cat, items, hubApps),
+                  data: (cat) => _browse(context, layout, cat, items, hubApps),
                 ),
               // Hubs and custom servers, folded on both tabs (D-182): the one way to add a server by hand.
-              _Readable(
-                start: tab == _HubTab.browse,
-                child: AdvancedSection(
-                  id: 'integrations',
-                  // Searching for a server by hand ("mcp", "custom") opens where that's done.
-                  forceOpen: RegExp(r'mcp|server|custom|composio|pipedream|openapi')
-                      .hasMatch(_search.text.toLowerCase()),
-                  summary: l10n.integrationsAdvancedSummary,
-                  children: [
-                    GroupedCard(
-                      children: [
-                        GroupedTile(
-                          key: const Key('setupComposio'),
-                          icon: LucideIcons.blocks,
-                          title: 'Composio',
-                          subtitle: l10n.composioHelp,
-                          onTap: () =>
-                              showProviderSetup(context, ProviderKind.composio),
-                        ),
-                        GroupedTile(
-                          key: const Key('setupPipedream'),
-                          icon: LucideIcons.cable,
-                          title: 'Pipedream',
-                          subtitle: l10n.pipedreamHelp,
-                          onTap: () => showProviderSetup(
-                            context,
-                            ProviderKind.pipedream,
+              layout.box(
+                _Readable(
+                  start: tab == _HubTab.browse,
+                  child: AdvancedSection(
+                    id: 'integrations',
+                    // Searching for a server by hand ("mcp", "custom") opens where that's done.
+                    forceOpen: RegExp(r'mcp|server|custom|composio|pipedream|openapi')
+                        .hasMatch(_search.text.toLowerCase()),
+                    summary: l10n.integrationsAdvancedSummary,
+                    children: [
+                      GroupedCard(
+                        children: [
+                          GroupedTile(
+                            key: const Key('setupComposio'),
+                            icon: LucideIcons.blocks,
+                            title: 'Composio',
+                            subtitle: l10n.composioHelp,
+                            onTap: () =>
+                                showProviderSetup(context, ProviderKind.composio),
                           ),
-                        ),
-                        GroupedTile(
-                          key: const Key('addIntegration'),
-                          icon: LucideIcons.squareTerminal,
-                          title: l10n.customServer,
-                          subtitle: l10n.customServerHelp,
-                          onTap: _addCustom,
-                        ),
-                      ],
-                    ),
-                  ],
+                          GroupedTile(
+                            key: const Key('setupPipedream'),
+                            icon: LucideIcons.cable,
+                            title: 'Pipedream',
+                            subtitle: l10n.pipedreamHelp,
+                            onTap: () => showProviderSetup(
+                              context,
+                              ProviderKind.pipedream,
+                            ),
+                          ),
+                          GroupedTile(
+                            key: const Key('addIntegration'),
+                            icon: LucideIcons.squareTerminal,
+                            title: l10n.customServer,
+                            subtitle: l10n.customServerHelp,
+                            onTap: _addCustom,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -337,6 +345,7 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
 
   List<Widget> _browse(
     BuildContext context,
+    PageSliverLayout layout,
     AppCatalog cat,
     List<Integration> connected,
     List<HubApp> hubApps,
@@ -348,6 +357,7 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
       for (final h in hubApps)
         if (h.status == ProviderAccountStatusEnum.connected) ?h.app?.id,
     };
+    final connectedCounts = ref.watch(connectedAccountCountByAppProvider);
     final categories = [
       for (final c in [
         ...appCategoryOrder,
@@ -377,28 +387,35 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
         if (a.popular && !connectedIds.contains(a.id)) a,
     ];
     final filtering = q.isNotEmpty || _category != null;
+    final columns = layout.contentWidth > 1120
+        ? 4
+        : (layout.contentWidth > 820
+            ? 3
+            : (layout.contentWidth > 560 ? 2 : 1));
     return [
-      TextField(
-        key: const Key('appSearch'),
-        controller: _search,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: l10n.searchApps,
-          prefixIcon: const Icon(LucideIcons.search, size: 20),
-          suffixIcon: _search.text.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: MaterialLocalizations.of(context)
-                      .deleteButtonTooltip,
-                  icon: const Icon(LucideIcons.x, size: 18),
-                  onPressed: () => setState(_search.clear),
-                ),
+      layout.box(
+        TextField(
+          key: const Key('appSearch'),
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: l10n.searchApps,
+            prefixIcon: const Icon(LucideIcons.search, size: 20),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: MaterialLocalizations.of(context)
+                        .deleteButtonTooltip,
+                    icon: const Icon(LucideIcons.x, size: 18),
+                    onPressed: () => setState(_search.clear),
+                  ),
+          ),
+          onChanged: (_) => setState(() {}),
         ),
-        onChanged: (_) => setState(() {}),
       ),
-      const SizedBox(height: AppSpace.sm),
-      PageBleed(
-        child: SizedBox(
+      const SliverToBoxAdapter(child: SizedBox(height: AppSpace.sm)),
+      layout.bleed(
+        SizedBox(
           height: 38,
           child: EdgeFade(
             child: ListView(
@@ -429,66 +446,63 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
         ),
       ),
       if (!filtering && popular.isNotEmpty) ...[
-        SectionHeader(title: l10n.popularApps),
-        CalmList(
-          dividerIndent: 68,
-          children: [
-            for (final app in popular)
-              CalmRow(
-                key: Key('popularApp-${app.id}'),
-                leading: AppLogo(
-                  appId: app.id,
-                  name: app.name,
-                  color: app.color,
-                  size: 38,
+        layout.box(SectionHeader(title: l10n.popularApps)),
+        layout.box(
+          CalmList(
+            dividerIndent: 68,
+            children: [
+              for (final app in popular)
+                CalmRow(
+                  key: Key('popularApp-${app.id}'),
+                  leading: AppLogo(
+                    appId: app.id,
+                    name: app.name,
+                    color: app.color,
+                    size: 38,
+                  ),
+                  title: app.name,
+                  subtitle: app.description,
+                  onTap: () => _connect(app),
                 ),
-                title: app.name,
-                subtitle: app.description,
-                onTap: () => _connect(app),
-              ),
-          ],
+            ],
+          ),
         ),
       ],
       // A bare "0" read as a stray number: say what's counted, and nothing when there's nothing.
       if (!filtering || shown.isNotEmpty)
-        SectionHeader(
-          title: filtering ? l10n.appsFound(shown.length) : l10n.allApps,
+        layout.box(
+          SectionHeader(
+            title: filtering ? l10n.appsFound(shown.length) : l10n.allApps,
+          ),
         ),
       if (shown.isEmpty)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpace.xl),
-          child: Text(
-            l10n.noAppsMatch,
-            textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium,
+        layout.box(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpace.xl),
+            child: Text(
+              l10n.noAppsMatch,
+              textAlign: TextAlign.center,
+              style: context.textTheme.bodyMedium,
+            ),
           ),
         )
       else
-        LayoutBuilder(
-          builder: (context, c) {
-            final columns = c.maxWidth > 1120
-                ? 4
-                : (c.maxWidth > 820 ? 3 : (c.maxWidth > 560 ? 2 : 1));
-            return GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                mainAxisSpacing: AppSpace.sm,
-                crossAxisSpacing: AppSpace.sm,
-                mainAxisExtent: 100,
-              ),
-              itemCount: shown.length,
-              itemBuilder: (_, i) => _AppTile(
-                app: shown[i],
-                connected: connectedIds.contains(shown[i].id),
-                connectedCount:
-                    ref.watch(connectedAccountCountByAppProvider)[shown[i].id] ?? 1,
-                onTap: () => _connect(shown[i]),
-              ),
-            );
-          },
+        layout.sliver(
+          SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisSpacing: AppSpace.sm,
+              crossAxisSpacing: AppSpace.sm,
+              mainAxisExtent: 100,
+            ),
+            itemCount: shown.length,
+            itemBuilder: (_, i) => _AppTile(
+              app: shown[i],
+              connected: connectedIds.contains(shown[i].id),
+              connectedCount: connectedCounts[shown[i].id] ?? 1,
+              onTap: () => _connect(shown[i]),
+            ),
+          ),
         ),
     ];
   }

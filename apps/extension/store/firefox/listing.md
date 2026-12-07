@@ -128,8 +128,8 @@ analytics is on in the person's account) never carry page addresses or content.
 ```text
 Casama for Firefox needs a Casama account. Please use this test account on Casama Cloud:
 
-  Email: <reviewer account email, from Vaultwarden "Chrome Web Store reviewer">
-  Password: <from the same Vaultwarden item>
+  Email: <reviewer account email, from Liso "Casama · store review account (review@casama.ai)">
+  Password: <from the same Liso item>
 
 Steps:
 1. After installing, the extension's settings open in a tab. Tap "Agree and continue", pick "On all sites" or "When you click", and tap Continue.

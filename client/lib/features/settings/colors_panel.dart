@@ -109,71 +109,79 @@ class _ColorsPanelState extends ConsumerState<ColorsPanel> {
       for (final f in SchemeFamily.values)
         if (f != SchemeFamily.brand) (f, schemeFamilyLabel(context, f)),
     ];
-    return PageColumn(
-      children: [
-        TextField(
-          key: const Key('themeSearch'),
-          controller: _search,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: l10n.searchThemes,
-            prefixIcon: const Icon(LucideIcons.search, size: 20),
-            suffixIcon: _search.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .deleteButtonTooltip,
-                    icon: const Icon(LucideIcons.x, size: 18),
-                    onPressed: () => setState(_search.clear),
-                  ),
+    return PageSliverView(
+      sliversBuilder: (context, layout) {
+        final columns = (layout.contentWidth / 150).floor().clamp(2, 5);
+        return [
+          layout.box(
+            TextField(
+              key: const Key('themeSearch'),
+              controller: _search,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: l10n.searchThemes,
+                prefixIcon: const Icon(LucideIcons.search, size: 20),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: MaterialLocalizations.of(context)
+                            .deleteButtonTooltip,
+                        icon: const Icon(LucideIcons.x, size: 18),
+                        onPressed: () => setState(_search.clear),
+                      ),
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
           ),
-          onChanged: (_) => setState(() {}),
-        ),
-        const SizedBox(height: AppSpace.sm),
-        PageBleed(child: SizedBox(
-          height: 40,
-          child: EdgeFade(child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
-            children: [
-              for (final (f, label) in filters)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
-                  child: RevealWhenSelected(selected: _filter == f, child: ChoiceChip(
-                    key: Key('family-${switch (f) {
-                      null => 'all',
-                      SchemeFamily() => f.name,
-                      _ => '$f',
-                    }}'),
-                    selected: _filter == f,
-                    showCheckmark: false,
-                    label: Text(label),
-                    onSelected: (_) => setState(() => _filter = f),
-                  )),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpace.sm)),
+          layout.bleed(
+            SizedBox(
+              height: 40,
+              child: EdgeFade(
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
+                  children: [
+                    for (final (f, label) in filters)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
+                        child: RevealWhenSelected(
+                          selected: _filter == f,
+                          child: ChoiceChip(
+                            key: Key('family-${switch (f) {
+                              null => 'all',
+                              SchemeFamily() => f.name,
+                              _ => '$f',
+                            }}'),
+                            selected: _filter == f,
+                            showCheckmark: false,
+                            label: Text(label),
+                            onSelected: (_) => setState(() => _filter = f),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-            ],
-          )),
-        )),
-        const SizedBox(height: AppSpace.md),
-        if (shown.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpace.xxl),
-            child: Text(
-              l10n.noThemesFound,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
               ),
             ),
-          )
-        else
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final columns = (constraints.maxWidth / 150).floor().clamp(2, 5);
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.zero,
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpace.md)),
+          if (shown.isEmpty)
+            layout.box(
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpace.xxl),
+                child: Text(
+                  l10n.noThemesFound,
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            )
+          else
+            layout.sliver(
+              SliverGrid.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: columns,
                   mainAxisSpacing: AppSpace.sm,
@@ -195,10 +203,10 @@ class _ColorsPanelState extends ConsumerState<ColorsPanel> {
                     },
                   );
                 },
-              );
-            },
-          ),
-      ],
+              ),
+            ),
+        ];
+      },
     );
   }
 }

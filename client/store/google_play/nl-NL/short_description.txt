@@ -1,1 +1,1 @@
-AI-agent & chatbot die taken doet op een eigen computer en het je eerst vraagt.
+AI-agent & chatbot die taken doet op een eigen computer en het vooraf vraagt.

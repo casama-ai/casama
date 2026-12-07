@@ -32,7 +32,7 @@ nothing has been sent for review.
   generative AI apps need a licence. Release is manual, so approval alone doesn't publish it.
 - **Copyright.** 2026 Stackwares.
 - **App Review.** The demo account `review@casama.ai` exists on Casama Cloud (email and password,
-  no two-step, Free plan, one workspace with the bot Casama). Its password is in Vaultwarden as
+  no two-step, Free plan, one workspace with the bot Casama). Its password is in Liso as
   "Casama · store review account (review@casama.ai)". Play's sign-in details use the same account.
   `review_notes.txt` shows its invite code as `REVIEW-XXXXXX` because this repo is public: the real
   code (Admin → Waitlist) is only in App Store Connect, so put it back when you push the notes.
@@ -75,6 +75,8 @@ gplay listings update --package ai.casama.app --edit "$E" --locale en-US \
   --full-description "$(cat google_play/en-US/full_description.txt)"
 gplay edits commit --package ai.casama.app --edit "$E"
 ```
+
+Whenever uploading new screenshots to Google Play, also upload **Desktop assets** (`3200×1800` `16:9` from `Marketing/casama/out/screenshots/<locale>/chromebook/`) in the Play Console UI (`Store listings → Edit default listing → Desktop assets`), because `gplay` / Play's Developer API only covers phone, 7-inch tablet, 10-inch tablet, TV, and Wear OS.
 
 Play's Data safety form and app category are changed in Play Console, not through the API: the
 Data safety API replaces the whole form.

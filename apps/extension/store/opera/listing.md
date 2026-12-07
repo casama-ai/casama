@@ -19,6 +19,7 @@ Everything `addons.opera.com` asks for, ready to paste (`docs/SAFARI-AND-OPERA-E
 | Website | https://casama.ai |
 | Support email | support@casama.ai |
 | Screenshots (1280×800) | `store/screenshot-1-chat.png` … `store/screenshot-5-settings.png` |
+| Promotional image (300×188, optional) | `store/opera/promo-300x188.png` |
 | Icon | `public/icons/icon-128.png` |
 
 ### Description
@@ -58,7 +59,7 @@ The Casama desktop apps for Mac (downloaded from casama.ai), Windows and Linux c
 Casama needs a Casama account. Please use this test account on Casama Cloud:
 
   Email: review@casama.ai
-  Password: <from Vaultwarden "Casama · store review account (review@casama.ai)">
+  Password: <from Liso "Casama · store review account (review@casama.ai)">
 
 Source code: This package is unminified and built directly from our public AGPL-3.0 repository at https://github.com/casama-ai/casama (directory: apps/extension, command: scripts/build-extension.sh opera).
 

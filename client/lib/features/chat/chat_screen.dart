@@ -1799,36 +1799,49 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   final focusId = _focusPending ?? _highlight;
                   final focusIndex = focusId == null ? -1 : rows.indexWhere((r) => r.key == ValueKey(focusId));
                   if (_focusPending != null && focusIndex >= 0) _scrollToFocus(_focusPending!, focusIndex, rows.length);
+                  // Short threads shrink-wrap under topCenter so a fresh chat starts near the top;
+                  // once there are enough rows to fill this viewport, drop shrinkWrap so SliverList
+                  // lays out lazily in O(viewport) without jumping on tall windows.
+                  final est = constraints.maxHeight.isFinite ? (constraints.maxHeight / 40).ceil() + 4 : 15;
+                  final lazyThreshold = est > 15 ? est : 15;
+                  final shortThread = !chat.hasEarlier && rows.length <= lazyThreshold;
                   return Align(
                     alignment: Alignment.topCenter,
-                    child: ListView.builder(
+                    child: CustomScrollView(
+                      key: const Key('chatThread'),
                       controller: _scroll,
                       reverse: true,
-                      shrinkWrap: true,
+                      shrinkWrap: shortThread,
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: EdgeInsets.fromLTRB(side, AppSpace.md, side, AppSpace.xl),
-                      itemCount: rows.length,
-                      itemBuilder: (context, revIndex) {
-                        final i = rows.length - 1 - revIndex;
-                        final row = _rowWidget(rows[i]);
-                        final child = rows[i].fresh ? row.appMessageEntrance() : row;
-                        final focused = i == focusIndex;
-                        return Padding(
-                          key: focused ? _focusKey : rows[i].key,
-                          padding: EdgeInsets.only(top: i == 0 ? 0 : rows[i].gap),
-                          child: !focused
-                              ? child
-                              : AnimatedContainer(
-                                  key: const Key('focusedMessage'),
-                                  duration: const Duration(milliseconds: 400),
-                                  decoration: BoxDecoration(
-                                    color: _highlight == focusId ? context.colorScheme.primary.withValues(alpha: 0.10) : Colors.transparent,
-                                    borderRadius: AppRadius.cardAll,
-                                  ),
-                                  child: child,
-                                ),
-                        );
-                      },
+                      slivers: [
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(side, AppSpace.md, side, AppSpace.xl),
+                          sliver: SliverList.builder(
+                            itemCount: rows.length,
+                            itemBuilder: (context, revIndex) {
+                              final i = rows.length - 1 - revIndex;
+                              final row = _rowWidget(rows[i]);
+                              final child = rows[i].fresh ? row.appMessageEntrance() : row;
+                              final focused = i == focusIndex;
+                              return Padding(
+                                key: focused ? _focusKey : rows[i].key,
+                                padding: EdgeInsets.only(top: i == 0 ? 0 : rows[i].gap),
+                                child: !focused
+                                    ? child
+                                    : AnimatedContainer(
+                                        key: const Key('focusedMessage'),
+                                        duration: const Duration(milliseconds: 400),
+                                        decoration: BoxDecoration(
+                                          color: _highlight == focusId ? context.colorScheme.primary.withValues(alpha: 0.10) : Colors.transparent,
+                                          borderRadius: AppRadius.cardAll,
+                                        ),
+                                        child: child,
+                                      ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 },

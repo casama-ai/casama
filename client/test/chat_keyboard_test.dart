@@ -26,7 +26,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final list = find.byType(ListView).first;
+    final list = find.byKey(const Key('chatThread'));
     bool latestVisible() {
       final latest = find.text('Message number 29', findRichText: true);
       if (latest.evaluate().isEmpty) return false;

@@ -97,15 +97,19 @@ class _SkillCatalogScreenState extends ConsumerState<SkillCatalogScreen> {
         value: catalog,
         onRetry: () => ref.invalidate(skillCatalogProvider),
         loading: const _CatalogSkeleton(),
-        data: (cat) => PageColumn(
+        data: (cat) => PageSliverView(
           maxWidth: kWidePageMaxWidth,
-          children: _browse(context, cat),
+          sliversBuilder: (context, layout) => _browse(context, layout, cat),
         ),
       ),
     );
   }
 
-  List<Widget> _browse(BuildContext context, SkillCatalog cat) {
+  List<Widget> _browse(
+    BuildContext context,
+    PageSliverLayout layout,
+    SkillCatalog cat,
+  ) {
     final l10n = context.l10n;
     final installed = ref.watch(skillsProvider).value ?? const <SkillView>[];
     // Loaded up front, so Install knows which bots it could go to.
@@ -125,18 +129,30 @@ class _SkillCatalogScreenState extends ConsumerState<SkillCatalogScreen> {
           s,
     ];
     final filtering = q.isNotEmpty || _category != null;
-    Widget grid(List<CatalogSkill> items) => _SkillGrid(
-      children: [
-        for (final s in items)
-          _SkillTile(
+    final columns = _skillGridColumns(layout.contentWidth);
+    Widget grid(List<CatalogSkill> items) => layout.sliver(
+      SliverGrid.builder(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          mainAxisSpacing: AppSpace.sm,
+          crossAxisSpacing: AppSpace.sm,
+          // Room for a title and two lines of description; a single column needs less.
+          mainAxisExtent: columns == 1 ? 96 : 104,
+        ),
+        itemCount: items.length,
+        itemBuilder: (_, i) {
+          final s = items[i];
+          return _SkillTile(
             skill: s,
             targets: catalogInstallTargets(s, installed),
             onOpen: () => _openDetail(s),
             onInstall: () => installCatalogSkill(context, ref, s),
-          ),
-      ],
+          );
+        },
+      ),
     );
     return [
+      layout.box(
         TextField(
           key: const Key('catalogSearch'),
           controller: _search,
@@ -155,37 +171,47 @@ class _SkillCatalogScreenState extends ConsumerState<SkillCatalogScreen> {
           ),
           onChanged: (_) => setState(() {}),
         ),
-        const SizedBox(height: AppSpace.sm),
-        PageBleed(child: SizedBox(
+      ),
+      const SliverToBoxAdapter(child: SizedBox(height: AppSpace.sm)),
+      layout.bleed(
+        SizedBox(
           height: 38,
-          child: EdgeFade(child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
-            children: [
-              for (final c in [null, ...categories])
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
-                  child: RevealWhenSelected(selected: _category == c, child: ChoiceChip(
-                    key: Key('category-${c ?? 'all'}'),
-                    showCheckmark: false,
-                    avatar: c == null
-                        ? null
-                        : paintedChipAvatar(c) ?? Icon(
-                            skillCategoryIcon(c),
-                            size: 16,
-                            color: skillCategoryColor(context, c),
-                          ),
-                    selected: _category == c,
-                    label: Text(
-                      c == null ? l10n.all : skillCategoryLabel(context, c),
+          child: EdgeFade(
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
+              children: [
+                for (final c in [null, ...categories])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
+                    child: RevealWhenSelected(
+                      selected: _category == c,
+                      child: ChoiceChip(
+                        key: Key('category-${c ?? 'all'}'),
+                        showCheckmark: false,
+                        avatar: c == null
+                            ? null
+                            : paintedChipAvatar(c) ??
+                                Icon(
+                                  skillCategoryIcon(c),
+                                  size: 16,
+                                  color: skillCategoryColor(context, c),
+                                ),
+                        selected: _category == c,
+                        label: Text(
+                          c == null ? l10n.all : skillCategoryLabel(context, c),
+                        ),
+                        onSelected: (_) => setState(() => _category = c),
+                      ),
                     ),
-                    onSelected: (_) => setState(() => _category = c),
-                  )),
-                ),
-            ],
-          )),
-        )),
-        if (shown.isEmpty)
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      if (shown.isEmpty)
+        layout.box(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpace.xl),
             child: Text(
@@ -195,26 +221,32 @@ class _SkillCatalogScreenState extends ConsumerState<SkillCatalogScreen> {
                 color: context.colorScheme.onSurfaceVariant,
               ),
             ),
-          )
-        else if (filtering) ...[
-          SectionHeader(title: l10n.skillCount(shown.length)),
-          grid(shown),
-        ] else
-          // Browsing: one section per category, in the catalog's order.
-          for (final c in categories) ...[
+          ),
+        )
+      else if (filtering) ...[
+        layout.box(SectionHeader(title: l10n.skillCount(shown.length))),
+        grid(shown),
+      ] else
+        // Browsing: one section per category, in the catalog's order.
+        for (final c in categories) ...[
+          layout.box(
             PaintedSectionHeader(
               key: Key('section-$c'),
               category: c,
               icon: skillCategoryIcon(c),
               title: skillCategoryLabel(context, c),
-              count: shown.where((s) => s.category == c).length.humanizedCount(context.l10n.localeName),
+              count: shown
+                  .where((s) => s.category == c)
+                  .length
+                  .humanizedCount(context.l10n.localeName),
             ),
-            grid([
-              for (final s in shown)
-                if (s.category == c) s,
-            ]),
-          ],
-        const SizedBox(height: AppSpace.xl),
+          ),
+          grid([
+            for (final s in shown)
+              if (s.category == c) s,
+          ]),
+        ],
+      const SliverToBoxAdapter(child: SizedBox(height: AppSpace.xl)),
     ];
   }
 
@@ -274,6 +306,9 @@ Future<void> installCatalogSkill(
   }
 }
 
+int _skillGridColumns(double width) =>
+    width > 1120 ? 4 : (width > 820 ? 3 : (width > 560 ? 2 : 1));
+
 /// One to four columns, as wide as the window allows.
 class _SkillGrid extends StatelessWidget {
   const _SkillGrid({required this.children});
@@ -282,9 +317,7 @@ class _SkillGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
-      final columns = c.maxWidth > 1120
-          ? 4
-          : (c.maxWidth > 820 ? 3 : (c.maxWidth > 560 ? 2 : 1));
+      final columns = _skillGridColumns(c.maxWidth);
       return GridView.count(
         crossAxisCount: columns,
         shrinkWrap: true,

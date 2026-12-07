@@ -1,1 +1,1 @@
-Kendi bilgisayarında iş yapan, önce size soran yapay zeka ajanı ve sohbet botu.
+Kendi bilgisayarında iş yapan, başlamadan size soran AI ajanı ve sohbet botu.

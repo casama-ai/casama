@@ -125,3 +125,80 @@ class PageListView extends StatelessWidget {
     );
   }
 }
+
+/// A centered scrolling page of slivers: gutters on phones, centered at [maxWidth] on wide
+/// windows, so long grids and lists stay lazy instead of nesting `shrinkWrap: true` scroll views.
+class PageSliverView extends StatelessWidget {
+  const PageSliverView({
+    super.key,
+    required this.sliversBuilder,
+    this.maxWidth = kPageMaxWidth,
+    this.top = AppSpace.xs,
+    this.controller,
+    this.physics,
+    this.primary,
+  });
+
+  final List<Widget> Function(BuildContext context, PageSliverLayout layout) sliversBuilder;
+  final double maxWidth;
+  final double top;
+  final ScrollController? controller;
+  final ScrollPhysics? physics;
+  final bool? primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final bottom = AppSpace.xxl + MediaQuery.paddingOf(context).bottom;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final inset = AppBreakpoints.centeringInset(constraints.maxWidth, maxWidth: maxWidth);
+        final side = AppSpace.gutter + inset;
+        final contentWidth = (constraints.maxWidth - side * 2).clamp(0.0, double.infinity);
+        final layout = PageSliverLayout(inset: inset, side: side, contentWidth: contentWidth);
+        return CustomScrollView(
+          controller: controller,
+          physics: physics,
+          primary: primary,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            if (top > 0) SliverToBoxAdapter(child: SizedBox(height: top)),
+            ...sliversBuilder(context, layout),
+            SliverToBoxAdapter(child: SizedBox(height: bottom)),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Geometry and sliver-wrapping helpers for a [PageSliverView].
+class PageSliverLayout {
+  const PageSliverLayout({required this.inset, required this.side, required this.contentWidth});
+
+  /// Horizontal centering margin outside the gutters (0 on narrow screens).
+  final double inset;
+
+  /// Horizontal padding for regular sections (`AppSpace.gutter + inset`).
+  final double side;
+
+  /// Width available inside the gutters (`viewportWidth - side * 2`).
+  final double contentWidth;
+
+  /// Wraps a box widget as a sliver with standard horizontal page padding.
+  Widget box(Widget child) => SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: side),
+        sliver: SliverToBoxAdapter(child: child),
+      );
+
+  /// Wraps a horizontal-bleed box widget (such as a chip strip) as a sliver, skipping the gutter.
+  Widget bleed(Widget child) => SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: inset),
+        sliver: SliverToBoxAdapter(child: child),
+      );
+
+  /// Wraps any sliver (e.g. [SliverGrid], [SliverList]) with standard horizontal page padding.
+  Widget sliver(Widget sliver) => SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: side),
+        sliver: sliver,
+      );
+}

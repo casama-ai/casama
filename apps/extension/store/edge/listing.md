@@ -18,7 +18,7 @@ Center account. **`0.2.0` is built and ready** (zero new permissions; same zip a
 What Partner Center wanted that differs from the notes below: the support contact must be an email
 (`support@casama.ai`, not a URL); the Privacy page asks the Chrome store's questions (single purpose,
 a reason per permission including `identity` and `gcm`, remote code, data usage, privacy URL), so
-copy them from `../listing.md`. The reviewer account (Vaultwarden "Casama · store review account")
+copy them from `../listing.md`. The reviewer account (Liso "Casama · store review account (review@casama.ai)")
 has the bots "Anna" and "Casama", not "Researcher" and "Approver", so the notes sent use Anna and
 drop the Approver step.
 
@@ -85,24 +85,26 @@ Re-render in Edge later if wanted (plan §19).
 
 ## Submission options: notes for certification
 
+Keep under Partner Center's 2,000-character limit once the password is pasted:
+
 ```text
 Casama for Edge needs a Casama account. Please use this test account on Casama Cloud:
 
-  Email: <reviewer account email, from Vaultwarden "Casama · store review account (review@casama.ai)">
-  Password: <from the same Vaultwarden item>
+  Email: <reviewer account email, from Liso "Casama · store review account (review@casama.ai)">
+  Password: <from the same Liso item>
 
-This is the same package as our Chrome Web Store item. The steps are the same as there:
+This is the same package as our Chrome Web Store item:
 
-1. After installing, the extension's Settings open. Tap "Agree and continue", pick "On all sites" (recommended), and tap Continue.
-2. In another tab, sign in at https://app.casama.ai with the account above (Continue with Email, then Use a Password Instead). Open Settings, Sign In on Another Device, copy the sign-in link, and paste it under "Paste a sign-in link" in the extension's settings. (The "Use the web app" button works once our server knows this Edge item's id.)
-3. The sign-in card in the side panel offers "Let bots use this browser": one press pairs the browser; "Not now" hides the card.
-4. Open any news article, select a sentence, and click the Casama button in the toolbar. The side panel opens. Type a question and press Enter: the reply streams in.
-4. Library tab: tap "Markdown" to save the page.
-5. Send "Ask me to approve something" to the "Approver" bot: an approval appears in the Inbox, and within a minute as an Edge notification with Approve and Deny buttons.
+1. After installing, Settings opens. Tap "Agree and continue", pick "On all sites" (recommended), and tap Continue.
+2. In another tab, sign in at https://app.casama.ai with the account above (Continue with Email, then Use a Password Instead). Open Settings -> Sign In on Another Device, copy the sign-in link, and paste it under "Paste a sign-in link" in the extension's Settings. ("Use the web app" works once our server knows this Edge item's id.)
+3. In the side panel, press "Let bots use this browser" to pair (or "Not now").
+4. Open any article, select a sentence, click the Casama toolbar icon, type a question, and press Enter: the reply streams in.
+5. Library tab: tap "Markdown" to save the page.
+6. Send "Ask me to approve something" to the "Approver" bot: an approval appears in Inbox and within a minute as an Edge notification with Approve and Deny buttons.
 
-Bots in your browser (the debugger permission): in the panel's More tab, under "Your browser", tick the Researcher bot and press "Let bots use this browser". In the Researcher chat, send "In my browser, open https://example.com and tell me its heading", and allow example.com once. The bot works in its own collapsed tab group; the debugger is attached only to tabs in that group, while it works, and Edge shows its debugging bar.
+Bots in your browser (debugger permission): in More -> Your browser, tick Researcher and press "Let bots use this browser". In Researcher chat, send "In my browser, open https://example.com and tell me its heading" and allow example.com once. The bot works in its own collapsed tab group; the debugger attaches only to tabs in that group while it works, and Edge shows its debugging bar.
 
-What is read and when: a page is read only when the user sends a message, uses the menu or a shortcut, or saves. It never reads Casama's own pages or pages with password or card fields. "What was sent" under each message shows exactly what went with it. No remote code: bot steps arrive as data and the packaged code carries them out.
+Privacy & no remote code: pages are read only when the user sends a message, uses a menu/shortcut, or saves (never Casama pages or password/card fields). "What was sent" under each message shows what was sent. Bot steps arrive as data and packaged code carries them out.
 ```
 
 ## Before each submission

@@ -174,72 +174,70 @@ class MadeHereList extends ConsumerWidget {
                 58 * MediaQuery.textScalerOf(context).scale(1);
             Widget grid(List<Creation> items, {List<AttachmentRef> attachments = const []}) {
               final total = items.length + attachments.length;
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.zero,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: cols,
-                  mainAxisSpacing: AppSpace.xs,
-                  crossAxisSpacing: AppSpace.xs,
-                  mainAxisExtent: tileExtent,
-                ),
-                itemCount: total,
-                itemBuilder: (context, i) {
-                  if (i < items.length) {
-                    return CreationTile(
-                      creation: items[i],
-                      selected: items[i].id == selectedId,
-                      onTap: () => onOpen(items[i]),
-                    );
-                  }
-                  final file = attachments[i - items.length];
-                  return _ChatAttachmentTile(
-                    file: file,
-                    onTap: () {
-                      Analytics.log('made_here_chat_file_opened', {
-                        'kind': creationIcon(CreationKind.file, mime: file.mimeType, title: file.name) ==
-                                LucideIcons.fileArchive
-                            ? 'archive'
-                            : 'file',
-                      });
-                      final cid = file.isChatMedia ? '' : (computerId ?? '');
-                      showComputerFile(
-                        context,
-                        computerId: cid,
-                        path: file.path,
-                        name: file.name,
-                        surface: 'made_here',
+              return SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
+                sliver: SliverGrid.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: cols,
+                    mainAxisSpacing: AppSpace.xs,
+                    crossAxisSpacing: AppSpace.xs,
+                    mainAxisExtent: tileExtent,
+                  ),
+                  itemCount: total,
+                  itemBuilder: (context, i) {
+                    if (i < items.length) {
+                      return CreationTile(
+                        creation: items[i],
+                        selected: items[i].id == selectedId,
+                        onTap: () => onOpen(items[i]),
                       );
-                    },
-                  );
-                },
+                    }
+                    final file = attachments[i - items.length];
+                    return _ChatAttachmentTile(
+                      file: file,
+                      onTap: () {
+                        Analytics.log('made_here_chat_file_opened', {
+                          'kind': creationIcon(CreationKind.file, mime: file.mimeType, title: file.name) ==
+                                  LucideIcons.fileArchive
+                              ? 'archive'
+                              : 'file',
+                        });
+                        final cid = file.isChatMedia ? '' : (computerId ?? '');
+                        showComputerFile(
+                          context,
+                          computerId: cid,
+                          path: file.path,
+                          name: file.name,
+                          surface: 'made_here',
+                        );
+                      },
+                    );
+                  },
+                ),
               );
             }
-            Widget heading(String text, String id) => Padding(
-              padding: const EdgeInsets.only(
-                top: AppSpace.md,
-                bottom: AppSpace.xs,
+            Widget heading(String text, String id) => SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpace.gutter,
+                AppSpace.md,
+                AppSpace.gutter,
+                AppSpace.xs,
               ),
-              child: Text(
-                text,
-                key: Key('madeHereHeading-$id'),
-                style: context.textTheme.labelLarge?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w700,
+              sliver: SliverToBoxAdapter(
+                child: Text(
+                  text,
+                  key: Key('madeHereHeading-$id'),
+                  style: context.textTheme.labelLarge?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             );
-            return ListView(
+            return CustomScrollView(
               key: const Key('madeHereList'),
               shrinkWrap: shrinkWrap,
-              padding: const EdgeInsets.fromLTRB(
-                AppSpace.gutter,
-                0,
-                AppSpace.gutter,
-                AppSpace.xl,
-              ),
-              children: [
+              slivers: [
                 if (made.here.isNotEmpty || extraFiles.isNotEmpty) ...[
                   heading(l10n.madeHereThisChat, 'here'),
                   grid(made.here, attachments: extraFiles),
@@ -254,14 +252,20 @@ class MadeHereList extends ConsumerWidget {
                   grid(made.others),
                 ],
                 if (made.more)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton(
-                      key: const Key('madeHereSeeAll'),
-                      onPressed: () => context.pushOnce('/library?bot=$botId'),
-                      child: Text(l10n.projectSeeAll),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.gutter),
+                    sliver: SliverToBoxAdapter(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton(
+                          key: const Key('madeHereSeeAll'),
+                          onPressed: () => context.pushOnce('/library?bot=$botId'),
+                          child: Text(l10n.projectSeeAll),
+                        ),
+                      ),
                     ),
                   ),
+                const SliverToBoxAdapter(child: SizedBox(height: AppSpace.xl)),
               ],
             );
           },

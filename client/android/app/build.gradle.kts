@@ -8,7 +8,7 @@ plugins {
 }
 
 // Official release builds sign with Casama's upload key: android/key.properties (never committed;
-// a copy of ~/.config/casama/android-key.properties, keystore and passwords in Vaultwarden).
+// a copy of ~/.config/casama/android-key.properties, keystore and passwords in Liso).
 // Without it (self-hosters, CI) release builds sign with the debug key so they still run.
 val keyProperties = Properties().apply {
     val file = rootProject.file("key.properties")

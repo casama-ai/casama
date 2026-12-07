@@ -87,7 +87,7 @@ void main() {
     expect(find.text('Message number 150'), findsOneWidget);
     expect(backend.messageRequests.where((r) => r.before != null), isEmpty);
 
-    final list = find.byType(ListView).first;
+    final list = find.byKey(const Key('chatThread'));
     for (var i = 0; i < 40 && backend.messageRequests.every((r) => r.before == null); i++) {
       await tester.drag(list, const Offset(0, 800));
       await tester.pumpAndSettle();
@@ -96,6 +96,28 @@ void main() {
     // The page before is in the thread now.
     final container = ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
     expect(_ids(container.read(chatControllerProvider(botId))).first, 'm-31');
+  });
+
+  testWidgets('short threads stay top-aligned', (tester) async {
+    await setSize(tester, const Size(500, 900));
+    final backend = FakeBackend()..storedMessages = _thread(3);
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    final view = tester.widget<CustomScrollView>(find.byKey(const Key('chatThread')));
+    expect(view.shrinkWrap, isTrue);
+    expect(tester.getTopLeft(find.text('Message number 1')).dy, lessThan(250));
+  });
+
+  testWidgets('long threads stay lazy (no shrinkWrap) and do not build off-screen rows', (tester) async {
+    await setSize(tester, const Size(500, 900));
+    final backend = FakeBackend()..storedMessages = _thread(150);
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    final view = tester.widget<CustomScrollView>(find.byKey(const Key('chatThread')));
+    expect(view.shrinkWrap, isFalse);
+    expect(find.text('Message number 150'), findsOneWidget);
+    // Earliest message in the loaded 60-message page is off-screen and not eagerly built.
+    expect(find.text('Message number 91'), findsNothing);
   });
 
   testWidgets('opening a search hit from far back shows that message', (tester) async {
