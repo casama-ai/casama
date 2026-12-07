@@ -220,6 +220,7 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**unsuspendLinkServer**](doc/AdminApi.md#unsuspendlinkserver) | **DELETE** /v1/admin/link/servers/{id}/suspend | Lift a server&#39;s suspension; it gets its tunnel back when it next checks in
 [*AdminApi*](doc/AdminApi.md) | [**unsuspendOrg**](doc/AdminApi.md#unsuspendorg) | **DELETE** /v1/admin/orgs/{id}/suspend | Lift a workspace&#39;s suspension
 [*AdminApi*](doc/AdminApi.md) | [**updateAdminAbuseSettings**](doc/AdminApi.md#updateadminabusesettings) | **PATCH** /v1/admin/abuse/settings | Update anti-abuse policy settings (owner only)
+[*AdminApi*](doc/AdminApi.md) | [**wipeUser**](doc/AdminApi.md#wipeuser) | **POST** /v1/admin/users/{id}/wipe | Permanently wipe a user account immediately (owner only)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**createAdminDiscount**](doc/AdminDiscountsApi.md#createadmindiscount) | **POST** /v1/admin/discounts | Make a Dodo discount code (instance owner)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**deleteAdminDiscount**](doc/AdminDiscountsApi.md#deleteadmindiscount) | **DELETE** /v1/admin/discounts/{id} | Delete an unused Dodo discount code (instance owner)
 [*AdminDiscountsApi*](doc/AdminDiscountsApi.md) | [**listAdminDiscounts**](doc/AdminDiscountsApi.md#listadmindiscounts) | **GET** /v1/admin/discounts | Every Dodo discount code and the active plans (instance owner)
@@ -2210,6 +2211,9 @@ Class | Method | HTTP request | Description
  - [WidgetKeyUpdate](doc/WidgetKeyUpdate.md)
  - [WidgetPushToken](doc/WidgetPushToken.md)
  - [WidgetPushTokenSaved](doc/WidgetPushTokenSaved.md)
+ - [WipeUserRequest](doc/WipeUserRequest.md)
+ - [WipeUserResult](doc/WipeUserResult.md)
+ - [WipeUserResultStorePlansInner](doc/WipeUserResultStorePlansInner.md)
  - [WorkspaceBadge](doc/WorkspaceBadge.md)
  - [WorkspaceBadgeList](doc/WorkspaceBadgeList.md)
  - [WorkspaceFilesExport](doc/WorkspaceFilesExport.md)

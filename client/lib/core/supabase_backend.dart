@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -542,8 +543,17 @@ class SupabaseBackend implements Backend {
   /// in (offline, say), their watches' records go back to signed in: they were marked on the way
   /// out, and a watch mustn't be taken back later for a sign-out that never happened.
   Future<void> _endSession(String? me, Future<void> Function() signOut) async {
-    // The next person to sign in on this device sees the AI providers step again.
+    // The next person to sign in on this device sees the AI providers step again (including voice
+    // and dictation consent), and never inherits the previous account's queued device events,
+    // selected workspace, or pending newsletter opt-in.
     await AiConsentDevice.save(null);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('casama.aiice_events');
+      await prefs.remove('casama.selected_org');
+      await prefs.remove('casama.newsletter.signup');
+      await prefs.remove('casama.review.firstRun');
+    } catch (_) {}
     try {
       await signOut();
     } catch (_) {
@@ -6175,6 +6185,21 @@ class SupabaseBackend implements Backend {
       (await api.admin.setUserTeam(
         id: userId,
         setUserTeamRequest: SetUserTeamRequest(team: team),
+      )).data!;
+  @override
+  Future<WipeUserResult> wipeUser(
+    String userId, {
+    required String confirmEmail,
+    bool resetEligibility = false,
+    bool allowPaid = false,
+  }) async =>
+      (await api.admin.wipeUser(
+        id: userId,
+        wipeUserRequest: WipeUserRequest(
+          confirmEmail: confirmEmail,
+          resetEligibility: resetEligibility,
+          allowPaid: allowPaid,
+        ),
       )).data!;
   @override
   Future<AdminOrg> setOrgLimits(String orgId, Map<String, num> limits) async =>

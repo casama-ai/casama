@@ -8,6 +8,14 @@ import '../../core/router.dart';
 import '../billing/paywall.dart';
 import 'heard_from_step.dart';
 
+/// Whether [_FirstRunSteps] currently covers the app with a full-screen onboarding step.
+/// Read by post-reply prompts so dialogs never pop up underneath or on top of onboarding covers.
+class FirstRunOverlayState {
+  FirstRunOverlayState._();
+
+  static var covered = false;
+}
+
 /// Whether this session has finished at least one person-asked reply (docs/CONVERSION-FUNNEL-PLAN.md §3).
 ///
 /// On a brand-new account's first run (`heardFromFirstRunProvider == true`), secondary onboarding

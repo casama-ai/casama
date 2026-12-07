@@ -32,9 +32,17 @@ class _ValueIntroDone extends Notifier<bool?> {
   }
 
   Future<void> _load(String scopeId) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!ref.mounted) return;
-    state = prefs.getBool(_introPrefKey(scopeId)) ?? false;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!ref.mounted || ref.read(currentOrgProvider)?.id != scopeId || state != null) {
+        return;
+      }
+      state = prefs.getBool(_introPrefKey(scopeId)) ?? false;
+    } catch (_) {
+      if (ref.mounted && ref.read(currentOrgProvider)?.id == scopeId && state == null) {
+        state = false;
+      }
+    }
   }
 
   Future<void> markDone() async {
@@ -49,6 +57,15 @@ class _ValueIntroDone extends Notifier<bool?> {
 final _valueIntroDoneProvider = NotifierProvider<_ValueIntroDone, bool?>(
   _ValueIntroDone.new,
 );
+
+/// False while a brand-new user's intro completion preference is still loading.
+final valueIntroKnownProvider = Provider<bool>((ref) {
+  if (!ref.watch(signInFinishedProvider)) return true;
+  if (!ref.watch(heardFromFirstRunProvider)) return true;
+  if (ref.watch(nameStepNeededProvider) != false) return true;
+  if (ref.watch(currentOrgProvider) == null) return false;
+  return ref.watch(_valueIntroDoneProvider) != null;
+});
 
 /// True while the brand-new user should see the 3-card value-first intro before chat
 /// (MONETIZATION-AND-ONBOARDING-PLAN §3.1). Returning users never see it.
@@ -77,6 +94,8 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
   var _page = 0;
   var _maxSeen = 1;
   var _logged = false;
+  var _done = false;
+  var _wasWide = false;
 
   @override
   void initState() {
@@ -97,6 +116,8 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
   }
 
   void _finish({required bool skipped}) {
+    if (_done) return;
+    _done = true;
     Haptic.select();
     Analytics.log('onboarding_intro_completed', {
       'skipped': skipped,
@@ -124,7 +145,6 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
   }
 
   void _next() {
-    Haptic.select();
     if (_page >= 2) {
       _finish(skipped: false);
       return;
@@ -269,6 +289,16 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
               builder: (context, viewport) {
                 final wide =
                     viewport.maxWidth >= 820 && viewport.maxHeight >= 520;
+                if (!wide && _wasWide && _page > 0) {
+                  // Re-sync the narrow PageView with _page after rotating or narrowing a window.
+                  final target = _page;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted && _pages.hasClients && _pages.page?.round() != target) {
+                      _pages.jumpToPage(target);
+                    }
+                  });
+                }
+                _wasWide = wide;
                 if (wide) {
                   final (icon, title, body, chips) = slides[_page];
                   final cardSurface = context.isDark

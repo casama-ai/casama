@@ -6842,6 +6842,32 @@ class FakeBackend implements Backend {
     return (await adminUsers()).firstWhere((u) => u.id == userId);
   }
 
+  final wipedUsers =
+      <({String userId, String confirmEmail, bool resetEligibility, bool allowPaid})>[];
+
+  @override
+  Future<WipeUserResult> wipeUser(
+    String userId, {
+    required String confirmEmail,
+    bool resetEligibility = false,
+    bool allowPaid = false,
+  }) async {
+    wipedUsers.add((
+      userId: userId,
+      confirmEmail: confirmEmail,
+      resetEligibility: resetEligibility,
+      allowPaid: allowPaid,
+    ));
+    return WipeUserResult(
+      email: confirmEmail,
+      orgsDeleted: 1,
+      botsDeleted: 2,
+      computersDeleted: 0,
+      resetEligibility: resetEligibility,
+      storePlans: const [],
+    );
+  }
+
   /// Live users (D-534): what [adminLiveGa4] and [adminLiveOnline] report.
   AdminLiveGa4? liveGa4;
   AdminLiveOnline? liveOnline;

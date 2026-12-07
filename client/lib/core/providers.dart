@@ -150,6 +150,9 @@ class SelectedOrg extends Notifier<String?> {
 
   @override
   String? build() {
+    ref.listen(signedInProvider, (prev, next) {
+      if (prev?.value == true && next.value == false) select(null);
+    });
     if (_preloaded case final saved?) return saved;
     SharedPreferences.getInstance()
         .then((p) {

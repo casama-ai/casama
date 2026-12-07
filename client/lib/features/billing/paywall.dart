@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
@@ -32,6 +33,54 @@ import '../testimonials/testimonials.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
 import 'setapp_membership.dart' show showSetappLimitNotice;
 
+/// Tracks whether a [PaywallScreen] is currently mounted so first-run overlays and post-reply
+/// prompts never stack on top of it.
+class PaywallState {
+  PaywallState._();
+
+  static final isOpen = ValueNotifier<bool>(false);
+  static var _openCount = 0;
+
+  /// Synchronous read reflecting mounted [PaywallScreen] instances immediately.
+  static bool get active => _openCount > 0;
+
+  static void _sync() {
+    final next = _openCount > 0;
+    if (isOpen.value == next) return;
+    final phase = WidgetsBinding.instance.schedulerPhase;
+    if (phase == SchedulerPhase.persistentCallbacks ||
+        phase == SchedulerPhase.midFrameMicrotasks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final current = _openCount > 0;
+        if (isOpen.value != current) isOpen.value = current;
+      });
+    } else {
+      isOpen.value = next;
+    }
+  }
+
+  static void _enter() {
+    _openCount++;
+    _sync();
+  }
+
+  static void _exit() {
+    if (_openCount > 0) _openCount--;
+    _sync();
+  }
+}
+
+NavigatorState _rootNavigatorOf(BuildContext context) {
+  final ancestor = Navigator.maybeOf(context, rootNavigator: true);
+  if (ancestor != null) return ancestor;
+  // Callers using router.routerDelegate.navigatorKey.currentContext pass the Navigator's own
+  // BuildContext, which findAncestorStateOfType skips unless we read its StatefulElement state.
+  if (context is StatefulElement && context.state is NavigatorState) {
+    return context.state as NavigatorState;
+  }
+  return Navigator.of(context, rootNavigator: true);
+}
+
 /// Opens the paywall over everything on screen, sheets and dialogs included, so it is never hidden
 /// under the sheet that hit the limit. Closing it goes back to exactly where the person was (the
 /// half-filled New bot sheet, say), ready to try again after upgrading. Returns true when the
@@ -47,7 +96,9 @@ Future<bool> openPaywall(
     await showSetappLimitNotice(context, reason: reason, source: source);
     return false;
   }
-  final upgraded = await Navigator.of(context, rootNavigator: true).push<bool>(
+  // Never stack two fullscreen paywalls on top of each other from a rapid double-tap.
+  if (PaywallState.active) return false;
+  final upgraded = await _rootNavigatorOf(context).push<bool>(
     MaterialPageRoute(
       fullscreenDialog: true,
       // Over the whole app, so it keeps clear of a folding phone's strip and fold itself (D-411).
@@ -196,6 +247,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   @override
   void initState() {
     super.initState();
+    PaywallState._enter();
     WidgetsBinding.instance.addObserver(this);
     // Store purchases and restores are verified by the server as they arrive.
     ref.read(purchaseVerifierProvider);
@@ -226,6 +278,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         ),
       );
     }
+    PaywallState._exit();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -239,6 +292,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   String get _orgId => ref.read(currentOrgProvider)!.id;
 
   Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
     setState(() => _busy = true);
     await runGuarded(context, action);
     if (mounted) setState(() => _busy = false);
@@ -1243,7 +1297,6 @@ class _TrialTimeline extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final positive = context.appColors.positive;
-    final midDay = math.max(2, trialDays - 1);
     String fmtUsd(num v) => v.humanizedCurrency(
       l10n.localeName,
       'USD',
@@ -1256,12 +1309,13 @@ class _TrialTimeline extends StatelessWidget {
         l10n.paywallTimelineTodayTitle,
         l10n.paywallTimelineTodayBody(planName),
       ),
-      (
-        LucideIcons.bellRing,
-        scheme.primary,
-        l10n.paywallTimelineMidTitle(midDay),
-        isStore ? l10n.paywallTimelineMidBodyStore : l10n.paywallTimelineMidBodyWeb,
-      ),
+      if (trialDays >= 3)
+        (
+          LucideIcons.bellRing,
+          scheme.primary,
+          l10n.paywallTimelineMidTitle(trialDays - 1),
+          isStore ? l10n.paywallTimelineMidBodyStore : l10n.paywallTimelineMidBodyWeb,
+        ),
       (
         LucideIcons.calendarCheck,
         scheme.onSurfaceVariant,

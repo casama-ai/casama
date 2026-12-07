@@ -75,6 +75,7 @@ import 'photo_editor.dart';
 import 'widgets/chat_time.dart';
 import 'widgets/bot_ui.dart';
 import 'widgets/bundle_summary_card.dart';
+import '../integrations/app_accounts.dart' show connectedAppGroupsProvider;
 import 'widgets/app_tiles.dart';
 import 'widgets/gallery_cards.dart';
 import 'widgets/chat_widgets.dart';
@@ -1690,9 +1691,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             : () => _showConversations(context, chat.conversationId, fromHeader: true),
         titleTooltip: widget.group ? null : l10n.topicsSheetTitle,
         actions: [
-          UsageTrialPill(
-            hasMessages: !chat.empty,
-            compact: phone,
+          HeaderTextAction(
+            child: UsageTrialPill(
+              hasMessages: !chat.empty,
+              compact: phone,
+            ),
           ),
           // Two panes (D-411): the bot's computer takes the list's place beside this chat, and back.
           if (besideList && !widget.group && !teen && computerLive)
@@ -3170,7 +3173,7 @@ class _Same {
 
 /// The first open: the bot's mark and one line of what it can do, centered above starter requests
 /// parked by the composer.
-class _EmptyThread extends ConsumerWidget {
+class _EmptyThread extends ConsumerStatefulWidget {
   const _EmptyThread({required this.botId, required this.name, this.avatar, required this.side, required this.width, required this.onAsk});
   final String botId;
   final String name;
@@ -3182,7 +3185,51 @@ class _EmptyThread extends ConsumerWidget {
   final ValueChanged<String> onAsk;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EmptyThread> createState() => _EmptyThreadState();
+}
+
+class _EmptyThreadState extends ConsumerState<_EmptyThread> {
+  var _sendingStarter = false;
+  Timer? _sendReset;
+
+  @override
+  void didUpdateWidget(covariant _EmptyThread oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.botId != widget.botId) {
+      _sendReset?.cancel();
+      _sendingStarter = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _sendReset?.cancel();
+    super.dispose();
+  }
+
+  void _tapStarter(String source, int index, String? goalId, String prompt) {
+    if (_sendingStarter) return;
+    setState(() => _sendingStarter = true);
+    // If creating the first conversation fails offline, allow retrying after a brief beat.
+    _sendReset?.cancel();
+    _sendReset = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _sendingStarter = false);
+    });
+    Analytics.log('starter_tapped', {'source': source, 'position': index});
+    Analytics.log('starter_card_tapped', {
+      'card_id': '$source:$index',
+      if (goalId != null && goalId.isNotEmpty) 'goal_id': goalId,
+    });
+    widget.onAsk(prompt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final botId = widget.botId;
+    final name = widget.name;
+    final avatar = widget.avatar;
+    final side = widget.side;
+    final width = widget.width;
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     // Written for this person by the server (D-338); the app's own while it first loads (hidden, so
@@ -3191,11 +3238,12 @@ class _EmptyThread extends ConsumerWidget {
     final goalStarters = starterTasksForGoal(goalId);
     final personal = ref.watch(botStartersProvider(botId));
     final served = personal.value;
-    // Apply goal-picked starters on first run or when the server didn't return custom bot starters
-    // so specialized Gallery bots keep their own tailored prompts.
+    // Apply goal-picked starters on first run, or after botStartersProvider finishes loading when
+    // the bot has no custom starters — so specialized Gallery bots never flash generic prompts.
     final useGoalStarters =
         goalStarters.isNotEmpty &&
-        (ref.watch(heardFromFirstRunProvider) || served == null || served.items.isEmpty);
+        (ref.watch(heardFromFirstRunProvider) ||
+            (!personal.isLoading && (served == null || served.items.isEmpty)));
     final waiting = !useGoalStarters && served == null && personal.isLoading;
     final suggestions = useGoalStarters
         ? goalStarters
@@ -3297,29 +3345,77 @@ class _EmptyThread extends ConsumerWidget {
                     ).appCardEntrance(delay: const Duration(milliseconds: 100)),
                     // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
                     ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
-                    if ((goalId == 'morning_inbox' || goalId == 'build_automate') &&
-                        (ref.watch(botIntegrationIdsProvider(botId)).value ?? const {}).isEmpty) ...[
-                      const SizedBox(height: AppSpace.sm),
-                      ActionChip(
-                        key: const Key('firstReplyConnectNudge'),
-                        avatar: Icon(LucideIcons.plug, size: 15, color: scheme.primary),
-                        label: Text(l10n.firstReplyConnectNudge),
-                        onPressed: () {
-                          Analytics.log('first_reply_connect_nudge_tapped', {
-                            'goal_id': goalId!,
-                          });
-                          unawaited(
-                            openBotApps(
-                              context,
-                              ref,
-                              botId: botId,
-                              botName: name,
-                              source: 'empty_chat',
+                    Builder(
+                      builder: (context) {
+                        if (goalId != 'morning_inbox' && goalId != 'build_automate') {
+                          return const SizedBox.shrink();
+                        }
+                        final attached = ref.watch(botIntegrationIdsProvider(botId)).value;
+                        final groups = ref.watch(connectedAppGroupsProvider).value;
+                        // Wait until both direct and Hub app lists load so the nudge never flashes
+                        // on a bot that already has connected apps.
+                        if (attached == null || groups == null) return const SizedBox.shrink();
+                        final hasHubApp = groups.any(
+                          (g) => g.accounts.any(
+                            (a) =>
+                                a.isConnected &&
+                                (a.botIds.contains(botId) || (!a.isHub && attached.contains(a.integrationId))),
+                          ),
+                        );
+                        if (attached.isNotEmpty || hasHubApp) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: AppSpace.sm),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 420),
+                            child: Material(
+                              key: const Key('firstReplyConnectNudge'),
+                              color: scheme.surfaceContainerHigh,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(AppRadius.tile),
+                                side: BorderSide(color: context.appColors.hairline),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                onTap: () {
+                                  Analytics.log('first_reply_connect_nudge_tapped', {
+                                    'goal_id': goalId!,
+                                  });
+                                  unawaited(
+                                    openBotApps(
+                                      context,
+                                      ref,
+                                      botId: botId,
+                                      botName: name,
+                                      source: 'empty_chat',
+                                    ),
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(LucideIcons.plug, size: 15, color: scheme.primary),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          l10n.firstReplyConnectNudge,
+                                          softWrap: true,
+                                          style: context.textTheme.labelMedium?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            height: 1.3,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                          );
-                        },
-                      ),
-                    ],
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
                 const Spacer(),
@@ -3342,16 +3438,9 @@ class _EmptyThread extends ConsumerWidget {
                             padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpace.xs),
                             child: AppCard(
                               key: Key('suggestion-$i'),
-                              onTap: waiting
+                              onTap: (waiting || _sendingStarter)
                                   ? null
-                                  : () {
-                                      Analytics.log('starter_tapped', {'source': source, 'position': i});
-                                      Analytics.log('starter_card_tapped', {
-                                        'card_id': '$source:$i',
-                                        if (goalId != null && goalId.isNotEmpty) 'goal_id': goalId,
-                                      });
-                                      onAsk(suggestions[i].$2);
-                                    },
+                                  : () => _tapStarter(source, i, goalId, suggestions[i].$2),
                               radius: AppRadius.tile,
                               padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.sm, 14),
                               child: Row(

@@ -17,6 +17,8 @@ import '../../ui/adaptive_modal.dart';
 import 'billing_screen.dart';
 import 'paywall.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
+import '../welcome/first_value_gate.dart' show FirstRunOverlayState;
+import '../welcome/heard_from_step.dart' show heardFromFirstRunProvider;
 import 'setapp_membership.dart' show showSetappLimitNotice;
 
 /// Opens a calm, contextual sheet when a person taps a paid feature (4th bot, 2nd proactive bot,
@@ -133,40 +135,48 @@ Future<void> showUpgradePrompt(
   }
 }
 
-/// Tracks distinct days a person has typed on this device so we can ask "What would you pay for?"
-/// once after they've used Casama on 2+ days (docs/CONVERSION-FUNNEL-PLAN.md §6).
+/// Tracks distinct days a workspace has typed on this device so we can ask "What would you pay
+/// for?" once after they've used Casama on 2+ days (docs/CONVERSION-FUNNEL-PLAN.md §6).
+///
+/// Scoped per workspace (`scopeId`) so signing into a brand-new account on a device previously used
+/// by another account starts fresh at 0 days.
 class PayFeedbackTracker {
   PayFeedbackTracker._();
 
-  static const _daysKey = 'casama.payFeedback.typedDays';
-  static const _askedKey = 'casama.payFeedback.asked';
+  static String _daysKey(String scopeId) => 'casama.payFeedback.typedDays.v2.$scopeId';
+  static String _askedKey(String scopeId) => 'casama.payFeedback.asked.v2.$scopeId';
 
-  static Future<int> recordTypedToday({DateTime? now}) async {
+  static Future<int> recordTypedToday({required String scopeId, DateTime? now}) async {
     final prefs = await SharedPreferences.getInstance();
     final today = (now ?? DateTime.now().toUtc()).toIso8601String().substring(0, 10);
-    final days = (prefs.getStringList(_daysKey) ?? const <String>[]).toSet()..add(today);
-    await prefs.setStringList(_daysKey, days.toList());
+    final key = _daysKey(scopeId);
+    final days = (prefs.getStringList(key) ?? const <String>[]).toSet()..add(today);
+    await prefs.setStringList(key, days.toList());
     return days.length;
   }
 
-  static Future<bool> shouldAsk() async {
+  static Future<bool> shouldAsk({required String scopeId}) async {
     final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(_askedKey) == true) return false;
-    final days = prefs.getStringList(_daysKey) ?? const <String>[];
+    if (prefs.getBool(_askedKey(scopeId)) == true) return false;
+    final days = prefs.getStringList(_daysKey(scopeId)) ?? const <String>[];
     return days.length >= ClientTuning.payFeedbackMinDays;
   }
 
-  static Future<void> markAsked() async {
+  static Future<void> markAsked({required String scopeId}) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_askedKey, true);
+    await prefs.setBool(_askedKey(scopeId), true);
   }
 }
 
 /// One-time in-app question ("What would you pay for?") for people who typed on 2+ days
 /// (docs/CONVERSION-FUNNEL-PLAN.md §6). Answers go straight to Admin -> Feedback.
-Future<void> showPayFeedbackSheet(BuildContext context, Ref ref) async {
+Future<void> showPayFeedbackSheet(
+  BuildContext context,
+  Ref ref, {
+  required String scopeId,
+}) async {
   Analytics.log('pay_feedback_shown');
-  await PayFeedbackTracker.markAsked();
+  await PayFeedbackTracker.markAsked(scopeId: scopeId);
   if (!context.mounted) return;
   final controller = TextEditingController();
   final answer = await showAdaptiveSheet<String>(
@@ -250,6 +260,9 @@ class PayFeedbackAsk {
     bool anotherShown = false,
   }) async {
     if (anotherShown || _inFlight || !_ref.mounted) return false;
+    // Never interrupt a brand-new account's first run or an open paywall / onboarding cover.
+    if (_ref.read(heardFromFirstRunProvider)) return false;
+    if (PaywallState.active || FirstRunOverlayState.covered) return false;
     final org = _ref.read(currentOrgProvider);
     if (org == null || org.role == OrgRole.member) return false;
     final billing = _ref.read(billingProvider).value;
@@ -260,15 +273,21 @@ class PayFeedbackAsk {
         billing.comp != null) {
       return false;
     }
-    if (!await PayFeedbackTracker.shouldAsk()) return false;
+    if (!await PayFeedbackTracker.shouldAsk(scopeId: org.id)) return false;
     if (!_ref.mounted) return false;
     _inFlight = true;
     try {
       if (delay > Duration.zero) await Future<void>.delayed(delay);
-      if (!_ref.mounted || !stillIdle()) return false;
+      if (!_ref.mounted ||
+          !stillIdle() ||
+          _ref.read(heardFromFirstRunProvider) ||
+          PaywallState.active ||
+          FirstRunOverlayState.covered) {
+        return false;
+      }
       final ctx = _ref.read(routerProvider).routerDelegate.navigatorKey.currentContext;
       if (ctx == null || !ctx.mounted) return false;
-      await showPayFeedbackSheet(ctx, _ref);
+      await showPayFeedbackSheet(ctx, _ref, scopeId: org.id);
       return true;
     } catch (_) {
       return false;

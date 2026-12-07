@@ -1298,6 +1298,9 @@ import 'package:casama_api/src/model/widget_key_created.dart';
 import 'package:casama_api/src/model/widget_key_update.dart';
 import 'package:casama_api/src/model/widget_push_token.dart';
 import 'package:casama_api/src/model/widget_push_token_saved.dart';
+import 'package:casama_api/src/model/wipe_user_request.dart';
+import 'package:casama_api/src/model/wipe_user_result.dart';
+import 'package:casama_api/src/model/wipe_user_result_store_plans_inner.dart';
 import 'package:casama_api/src/model/workspace_badge.dart';
 import 'package:casama_api/src/model/workspace_badge_list.dart';
 import 'package:casama_api/src/model/workspace_files_export.dart';
@@ -4122,6 +4125,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return WidgetPushToken.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WidgetPushTokenSaved':
           return WidgetPushTokenSaved.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WipeUserRequest':
+          return WipeUserRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WipeUserResult':
+          return WipeUserResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WipeUserResultStorePlansInner':
+          return WipeUserResultStorePlansInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WorkspaceBadge':
           return WorkspaceBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WorkspaceBadgeList':

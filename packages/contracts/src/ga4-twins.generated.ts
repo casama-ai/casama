@@ -769,6 +769,13 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "onboarding_goal_selected": [
     "goal_id"
   ],
+  "onboarding_heard_from_viewed": [
+    "platform"
+  ],
+  "onboarding_heard_from_submitted": [
+    "skipped",
+    "choice"
+  ],
   "post_value_trial_offer_shown": [
     "timing",
     "trial_days",

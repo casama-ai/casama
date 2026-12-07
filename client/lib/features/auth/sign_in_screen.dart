@@ -330,7 +330,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
   }
 
   Future<void> _submit() async {
-    if (!_form.currentState!.validate()) return;
+    if (_busy || !_form.currentState!.validate()) return;
     _started('password', signUp: _signUp);
     setState(() {
       _busy = true;
@@ -339,12 +339,13 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
     final backend = ref.read(backendProvider);
     final ok = await runSignInGuarded(email: _email.text.trim(), onError: _failed, context, () async {
       if (_signUp) {
-        // Sent once the new account signs in (it may need its address confirmed first).
-        if (backend.newsletterAvailable) await NewsletterSignUpChoice.save(_newsletter);
         final signedIn = await backend.signUp(
           _email.text.trim(),
           _password.text,
         );
+        // Save only after sign-up succeeds so a failed attempt never leaves a stale newsletter
+        // flag on this device for another account.
+        if (backend.newsletterAvailable) await NewsletterSignUpChoice.save(_newsletter);
         // The address needs confirming first: the same check-inbox step as a sign-in email
         // (tap the link, or type its code).
         if (!signedIn && mounted) {
@@ -367,6 +368,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
   }
 
   Future<void> _magicLink() async {
+    if (_busy) return;
     if (_sentTo == null && !_form.currentState!.validate()) return;
     if (_sentTo == null) _started('email_code');
     final email = _sentTo ?? _email.text.trim();
@@ -463,6 +465,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
   /// A reset email to the address typed above: its link or code signs in, then the app asks for a
   /// new password.
   Future<void> _forgotPassword() async {
+    if (_busy) return;
     final email = _email.text.trim();
     if (!_validEmail(email)) {
       HapticsHelper.warning();
@@ -507,18 +510,26 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v);
 
   Future<void> _sso() async {
+    if (_busy) return;
     final email = await showAdaptiveSheet<String>(
       context: context,
       builder: (_) => const _SsoForm(),
     );
     if (email == null || !email.contains('@') || !mounted) return;
     _started('sso');
-    setState(() => _error = null);
-    await runSignInGuarded(
-      context,
-      () => ref.read(backendProvider).signInWithSso(email),
-      onError: _failed,
-    );
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await runSignInGuarded(
+        context,
+        () => ref.read(backendProvider).signInWithSso(email),
+        onError: _failed,
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   /// [_error] in red on the sheet, read out by screen readers when it appears.

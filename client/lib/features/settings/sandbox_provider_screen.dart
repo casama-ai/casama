@@ -50,7 +50,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
   }
 
   Future<void> _load() async {
-    final orgId = ref.read(selectedOrgIdProvider);
+    final orgId = ref.read(currentOrgIdProvider) ?? ref.read(selectedOrgIdProvider);
     if (orgId == null) {
       setState(() {
         _loading = false;
@@ -116,7 +116,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
   }
 
   Future<void> _verify(Map<String, dynamic> descriptor) async {
-    final orgId = ref.read(selectedOrgIdProvider);
+    final orgId = ref.read(currentOrgIdProvider) ?? ref.read(selectedOrgIdProvider);
     if (orgId == null) return;
     setState(() {
       _busy = true;
@@ -144,7 +144,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
   }
 
   Future<void> _save(Map<String, dynamic>? descriptor) async {
-    final orgId = ref.read(selectedOrgIdProvider);
+    final orgId = ref.read(currentOrgIdProvider) ?? ref.read(selectedOrgIdProvider);
     if (orgId == null) return;
     setState(() {
       _busy = true;
@@ -176,7 +176,7 @@ class _SandboxProviderScreenState extends ConsumerState<SandboxProviderScreen> {
   }
 
   Future<void> _startProviderOAuth(String providerId, String displayName) async {
-    final orgId = ref.read(selectedOrgIdProvider);
+    final orgId = ref.read(currentOrgIdProvider) ?? ref.read(selectedOrgIdProvider);
     if (orgId == null) return;
     _oauthPollTimer?.cancel();
     setState(() {

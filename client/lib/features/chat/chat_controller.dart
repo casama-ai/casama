@@ -23,8 +23,10 @@ import '../community/community.dart';
 import '../referrals/invite_ask.dart' show inviteAskProvider;
 import '../share/share_moments.dart' show shareMomentsProvider;
 import '../testimonials/testimonials.dart';
+import '../billing/paywall.dart' show PaywallState;
 import '../billing/upgrade_prompt.dart' show PayFeedbackTracker, payFeedbackAskProvider;
-import '../welcome/first_value_gate.dart' show firstValueReachedProvider;
+import '../welcome/first_value_gate.dart' show FirstRunOverlayState, firstValueReachedProvider;
+import '../welcome/post_value_trial_sheet.dart' show postValueOfferNeededProvider;
 
 enum ToolStatus { running, done, failed }
 
@@ -2577,8 +2579,14 @@ class ChatController extends Notifier<ChatState> {
         // one-time invite ask (D-588); each only counts the reply when another ask showed.
         final personAsked = state.activeRunId == _sentRun;
         // Still idle, and still the screen in front: an ask that opened seconds later covered
-        // whatever page the person had moved to (the customer's Memory page, build 108, L12).
-        bool stillIdle() => ref.mounted && state.activeRunId == null && _onScreen();
+        // whatever page the person had moved to (the customer's Memory page, build 108, L12),
+        // or popped up on top of the paywall / onboarding cover.
+        bool stillIdle() =>
+            ref.mounted &&
+            state.activeRunId == null &&
+            _onScreen() &&
+            !PaywallState.active &&
+            !FirstRunOverlayState.covered;
         final review = ref.read(reviewPromptProvider);
         final testimonial = ref.read(testimonialAskProvider);
         final star = ref.read(starAskProvider);
@@ -2586,29 +2594,40 @@ class ChatController extends Notifier<ChatState> {
         final payFeedback = ref.read(payFeedbackAskProvider);
         if (personAsked) {
           ref.read(firstValueReachedProvider.notifier).mark();
-          unawaited(PayFeedbackTracker.recordTypedToday());
-        }
-        unawaited(() async {
-          var shown = await review.moment(
-            ReviewMoment.replyFinished,
-            personAsked: personAsked,
-            stillIdle: stillIdle,
-          );
-          if (!personAsked) return;
-          if (!shown) shown = await testimonial.moment(stillIdle: stillIdle);
-          shown = await star.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
-          // While Cloud is invite-only: "Who else would use this?", once (D-588).
-          shown = await invite.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
-          // Active Free users (typed on 2+ days): one-time "What would you pay for?" (CONVERSION-FUNNEL-PLAN §6).
-          shown = await payFeedback.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
-          // Last, and only on a reply no ask showed for: "Show someone what Ava made?" under a big
-          // moment (SHARE-GROWTH-PLAN #5).
-          if (!ref.mounted) return;
-          final name = _replyBotName();
-          if (name != null) {
-            await ref.read(shareMomentsProvider.notifier).afterReply(chatId: botId, botName: name, entries: state.entries, anotherShown: shown, stillIdle: stillIdle);
+          final orgId = ref.read(currentOrgProvider)?.id;
+          if (orgId != null) {
+            unawaited(PayFeedbackTracker.recordTypedToday(scopeId: orgId));
           }
-        }());
+        }
+        // When this very first reply triggers the first-run PaywallScreen, let it take the stage
+        // cleanly without competing review/feedback modals popping up over it, and consume the
+        // first-run review mark so reply #2 doesn't unexpectedly trigger ReviewMoment.firstReply.
+        final openingFirstRunPaywall = personAsked && ref.read(postValueOfferNeededProvider);
+        if (openingFirstRunPaywall) {
+          unawaited(review.clearFirstRun());
+        } else {
+          unawaited(() async {
+            var shown = await review.moment(
+              ReviewMoment.replyFinished,
+              personAsked: personAsked,
+              stillIdle: stillIdle,
+            );
+            if (!personAsked) return;
+            if (!shown) shown = await testimonial.moment(stillIdle: stillIdle);
+            shown = await star.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
+            // While Cloud is invite-only: "Who else would use this?", once (D-588).
+            shown = await invite.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
+            // Active Free users (typed on 2+ days): one-time "What would you pay for?" (CONVERSION-FUNNEL-PLAN §6).
+            shown = await payFeedback.moment(stillIdle: stillIdle, anotherShown: shown) || shown;
+            // Last, and only on a reply no ask showed for: "Show someone what Ava made?" under a big
+            // moment (SHARE-GROWTH-PLAN #5).
+            if (!ref.mounted) return;
+            final name = _replyBotName();
+            if (name != null) {
+              await ref.read(shareMomentsProvider.notifier).afterReply(chatId: botId, botName: name, entries: state.entries, anotherShown: shown, stillIdle: stillIdle);
+            }
+          }());
+        }
         entries.removeWhere((x) => x is MessageEntry && x.streaming);
         _dropSupersededFailures(entries, e.runId);
         _finishStreaming(entries);

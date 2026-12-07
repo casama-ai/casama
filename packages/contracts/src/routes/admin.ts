@@ -65,13 +65,15 @@ import {
   SnoozeCapacityAlarmRequest,
   SuspendOrgRequest,
   UpdateNotice,
+  WipeUserRequest,
+  WipeUserResult,
 } from "../admin.ts";
 import { jsonBody, jsonResponse, problemResponses, Uuid } from "../common.ts";
 import { AdminCostKey, AdminCosts, AdminCostsQuery } from "../costs.ts";
 import { AdminVendor, VendorSettings } from "../vendors.ts";
 
 const security = [{ bearerAuth: [] }];
-const { 400: e400, 401: e401, 403: e403, 404: e404 } = problemResponses;
+const { 400: e400, 401: e401, 403: e403, 404: e404, 409: e409 } = problemResponses;
 const get = <T extends z.ZodType>(operationId: string, path: string, summary: string, schema: T) =>
   createRoute({
     operationId,
@@ -207,6 +209,23 @@ export const setUserTeam = createRoute({
   summary: "Count an account as team, leaving it out of Growth (owner only)",
   request: { params: z.object({ id: Uuid }), body: jsonBody(SetUserTeamRequest) },
   responses: { 200: jsonResponse("Saved", AdminUser), 401: e401, 403: e403, 404: e404 },
+});
+export const wipeUser = createRoute({
+  operationId: "wipeUser",
+  method: "post",
+  path: "/v1/admin/users/{id}/wipe",
+  tags: ["admin"],
+  security,
+  summary: "Permanently wipe a user account immediately (owner only)",
+  request: { params: z.object({ id: Uuid }), body: jsonBody(WipeUserRequest) },
+  responses: {
+    200: jsonResponse("Wiped", WipeUserResult),
+    400: e400,
+    401: e401,
+    403: e403,
+    404: e404,
+    409: e409,
+  },
 });
 // Growth (D-530, docs/ADMIN-GROWTH-PLAN.md): signups, activity, first steps, money, failures.
 export const adminGrowth = createRoute({

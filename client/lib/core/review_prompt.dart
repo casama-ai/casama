@@ -201,12 +201,28 @@ class ReviewPrompt {
     flags: flags,
   );
 
+  /// Clears session-only flags on sign-out so errors or day-recording from Account A never carry
+  /// over into Account B in the same app session.
+  static void resetSession() {
+    errorThisSession = false;
+    _recorded = false;
+  }
+
   /// The person just started using Casama (the welcome page made their first chat, or the manual
   /// wizard made their first bot): the first reply that finishes counts as the onboarding moment.
   Future<void> markFirstRun() async {
     try {
       final p = await SharedPreferences.getInstance();
       await p.setString(_firstRunKey, _now().toIso8601String());
+    } catch (_) {}
+  }
+
+  /// Consumes the first-run onboarding mark without asking (for example when the first reply opens
+  /// the first-run paywall instead, so reply #2 does not unexpectedly prompt for a store review).
+  Future<void> clearFirstRun() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.remove(_firstRunKey);
     } catch (_) {}
   }
 

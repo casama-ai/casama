@@ -216,6 +216,13 @@ class PushRegistrar {
     }
   }
 
+  /// Clears any pending primer state on sign-out so an unanswered prompt from Account A never
+  /// carries over onto Account B.
+  void signedOut() {
+    needsAsk.value = false;
+    webBlocked.value = false;
+  }
+
   /// Every sign-in, not just the first: another account signing in after a sign-out, without the
   /// app restarting, registers this device again so its pushes go to whoever is signed in now
   /// (D-437).
@@ -512,8 +519,12 @@ final pushProvider = Provider<PushRegistrar>((ref) {
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
     ref.listen<int>(inboxBadgeProvider, (_, count) => unawaited(notificationsChannel.invokeMethod('badge', {'count': count}).catchError((_) => null)), fireImmediately: true);
   }
-  ref.listen(signedInProvider, (_, next) {
-    if (next.value == true) unawaited(registrar.signedIn());
+  ref.listen(signedInProvider, (prev, next) {
+    if (prev?.value == true && next.value == false) {
+      registrar.signedOut();
+    } else if (next.value == true) {
+      unawaited(registrar.signedIn());
+    }
   }, fireImmediately: true);
   return registrar;
 });

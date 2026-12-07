@@ -3,27 +3,19 @@ import 'dart:async';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
-import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
-import '../../core/widgets.dart';
-import '../../theme/app_colors.dart';
-import '../../theme/app_tokens.dart';
-import '../../ui/glow_button.dart';
-import '../../ui/motion.dart';
+import '../../core/router.dart';
 import '../billing/billing_screen.dart';
 import '../billing/paywall.dart';
 import '../settings/name_step.dart';
 import 'first_value_gate.dart';
 import 'heard_from_step.dart';
-import 'onboarding_stages.dart';
 
 String _offerPrefKey(String? scopeId) =>
     'post_value_offer_shown_v1_${scopeId ?? 'default'}';
@@ -39,9 +31,17 @@ class _PostValueOfferDone extends Notifier<bool?> {
   }
 
   Future<void> _load(String scopeId) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!ref.mounted) return;
-    state = prefs.getBool(_offerPrefKey(scopeId)) ?? false;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!ref.mounted || ref.read(currentOrgProvider)?.id != scopeId || state != null) {
+        return;
+      }
+      state = prefs.getBool(_offerPrefKey(scopeId)) ?? false;
+    } catch (_) {
+      if (ref.mounted && ref.read(currentOrgProvider)?.id == scopeId && state == null) {
+        state = false;
+      }
+    }
   }
 
   Future<void> markShown() async {
@@ -56,6 +56,23 @@ class _PostValueOfferDone extends Notifier<bool?> {
 final _postValueOfferDoneProvider =
     NotifierProvider<_PostValueOfferDone, bool?>(_PostValueOfferDone.new);
 
+/// Tracks whether the first-run paywall already opened in this session so closing it returns the
+/// person directly to chat instead of chaining secondary onboarding covers behind it.
+class _FirstRunPaywallShownThisSession extends Notifier<bool> {
+  @override
+  bool build() {
+    ref.watch(signedInProvider);
+    return false;
+  }
+
+  void mark() => state = true;
+}
+
+final firstRunPaywallShownThisSessionProvider =
+    NotifierProvider<_FirstRunPaywallShownThisSession, bool>(
+      _FirstRunPaywallShownThisSession.new,
+    );
+
 /// Remote-configurable timing for the first-run Plus trial offer:
 /// `after_first_value` (default), `before_chat`, or `off`.
 String resolveOnboardingPaywallTiming(Map<String, bool>? flags) {
@@ -64,7 +81,7 @@ String resolveOnboardingPaywallTiming(Map<String, bool>? flags) {
   return 'after_first_value';
 }
 
-/// True when the dismissible first-run Plus trial offer should appear
+/// True when the dismissible first-run Plus trial offer should open the real [PaywallScreen]
 /// (MONETIZATION-AND-ONBOARDING-PLAN §3.1).
 final postValueOfferNeededProvider = Provider<bool>((ref) {
   if (!upsellsAllowed) return false;
@@ -106,466 +123,101 @@ final postValueOfferNeededProvider = Provider<bool>((ref) {
   return true;
 });
 
-/// Dismissible first-run Plus trial offer shown once after the user experiences their first reply
-/// (or at the end of onboarding if `onboarding_paywall_before_chat` is enabled).
+/// Returns the confirmed Plus monthly trial length in days (web `trialAvailable` or store-confirmed
+/// `storeTrials`), or null when no trial is offered on this storefront/account.
+int? plusOfferTrialDays(Ref ref) {
+  final billing = ref.read(billingProvider).value;
+  final catalog = ref.read(planCatalogProvider).value;
+  final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
+  final plusPlan = tiers
+      .where((t) => t.code == 'plus')
+      .firstOrNull
+      ?.planFor(PaywallPeriod.month);
+  if (plusPlan == null) return null;
+  final channels = purchaseChannels(
+    platform: ref.read(platformProvider),
+    isWeb: kIsWeb,
+    storefront: ref.read(storefrontProvider).value,
+  );
+  return offeredTrialDays(
+    billing: billing,
+    plan: plusPlan,
+    storeChannel: channels.any((c) => c != PurchaseChannel.web),
+    source: ref.read(storeProvider).source,
+    products:
+        ref.read(storeProductsProvider).value ??
+        const <String, StoreProduct>{},
+    storeTrials:
+        ref.read(storeTrialsProvider).value ?? const <String, int>{},
+  );
+}
+
+/// Launches the real [PaywallScreen] once on a new Free account's first run (after a brief beat
+/// following their first bot reply by default, or right after onboarding when
+/// `onboarding_paywall_before_chat` is enabled).
 ///
-/// Matches the Paywall's dreamy nebula backdrop with a radiant animated [PostValueHeroStage],
-/// scroll-safe phone layout, and an editorial two-pane card on tablet/desktop (>= 800px).
-class PostValueTrialSheet extends ConsumerStatefulWidget {
-  const PostValueTrialSheet({super.key});
+/// Opens directly on `routerProvider`'s root navigator rather than inside `_FirstRunSteps` (which
+/// sits above `Router`'s navigator), so checkout, celebration, and close work identically to every
+/// other paywall entry point and never unmount mid-tap.
+class FirstRunPaywallLauncher {
+  FirstRunPaywallLauncher(
+    this._ref, {
+    this.afterValueDelay = const Duration(milliseconds: 2200),
+  });
 
-  @override
-  ConsumerState<PostValueTrialSheet> createState() =>
-      _PostValueTrialSheetState();
-}
+  final Ref _ref;
+  final Duration afterValueDelay;
+  var _scheduled = false;
 
-class _PostValueTrialSheetState extends ConsumerState<PostValueTrialSheet> {
-  var _logged = false;
-
-  int? _plusTrialDays(WidgetRef ref) {
-    final billing = ref.watch(billingProvider).value;
-    final catalog = ref.watch(planCatalogProvider).value;
-    final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
-    final plusPlan = tiers
-        .where((t) => t.code == 'plus')
-        .firstOrNull
-        ?.planFor(PaywallPeriod.month);
-    if (plusPlan == null) return null;
-    final channels = purchaseChannels(
-      platform: ref.watch(platformProvider),
-      isWeb: kIsWeb,
-      storefront: ref.watch(storefrontProvider).value,
-    );
-    return offeredTrialDays(
-      billing: billing,
-      plan: plusPlan,
-      storeChannel: channels.any((c) => c != PurchaseChannel.web),
-      source: ref.watch(storeProvider).source,
-      products:
-          ref.watch(storeProductsProvider).value ??
-          const <String, StoreProduct>{},
-      storeTrials:
-          ref.watch(storeTrialsProvider).value ?? const <String, int>{},
-    );
-  }
-
-  void _dismiss(int trialDays) {
-    Haptic.select();
-    Analytics.log('post_value_trial_offer_action', {
-      'action': 'dismiss',
-      'trial_days': trialDays,
-    });
-    unawaited(ref.read(_postValueOfferDoneProvider.notifier).markShown());
-  }
-
-  Future<void> _startTrial(int? trialDays) async {
-    Haptic.select();
-    final hasTrial = trialDays != null && trialDays > 0;
-    Analytics.log('post_value_trial_offer_action', {
-      'action': hasTrial ? 'start_trial' : 'see_plans',
-      'trial_days': trialDays ?? 0,
-    });
+  void maybeLaunch({required bool preChatClear}) {
+    if (_scheduled || !_ref.mounted || !preChatClear) return;
+    if (PaywallState.active) return;
+    if (!_ref.read(postValueOfferNeededProvider)) return;
     final timing = resolveOnboardingPaywallTiming(
-      ref.read(remoteConfigProvider).value?.flags,
+      _ref.read(remoteConfigProvider).value?.flags,
     );
-    final source = timing == 'before_chat'
-        ? 'onboarding_offer'
-        : 'post_value_offer';
-    await ref.read(_postValueOfferDoneProvider.notifier).markShown();
-    if (!mounted) return;
-    await openPaywall(context, source: source, tier: 'plus');
+    if (timing == 'off') return;
+    _scheduled = true;
+    unawaited(_run(timing));
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final trialDays = _plusTrialDays(ref);
-    final hasTrial = trialDays != null && trialDays > 0;
-
-    if (!_logged) {
-      _logged = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        Analytics.log('post_value_trial_offer_shown', {
-          'timing': resolveOnboardingPaywallTiming(
-            ref.read(remoteConfigProvider).value?.flags,
-          ),
-          'trial_days': trialDays ?? 0,
-          'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
-        });
+  Future<void> _run(String timing) async {
+    try {
+      final delay = timing == 'after_first_value'
+          ? afterValueDelay
+          : Duration.zero;
+      if (delay > Duration.zero) await Future<void>.delayed(delay);
+      if (!_ref.mounted || PaywallState.active) return;
+      if (!_ref.read(postValueOfferNeededProvider)) return;
+      final navCtx =
+          _ref.read(routerProvider).routerDelegate.navigatorKey.currentContext;
+      if (navCtx == null || !navCtx.mounted) return;
+      final trialDays = plusOfferTrialDays(_ref);
+      final hasTrial = trialDays != null && trialDays > 0;
+      final source = timing == 'before_chat'
+          ? 'onboarding_offer'
+          : 'post_value_offer';
+      _ref.read(firstRunPaywallShownThisSessionProvider.notifier).mark();
+      await _ref.read(_postValueOfferDoneProvider.notifier).markShown();
+      if (!_ref.mounted || !navCtx.mounted) return;
+      Analytics.log('post_value_trial_offer_shown', {
+        'timing': timing,
+        'trial_days': trialDays ?? 0,
+        'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
       });
+      final upgraded = await openPaywall(navCtx, source: source, tier: 'plus');
+      Analytics.log('post_value_trial_offer_action', {
+        'action': upgraded
+            ? (hasTrial ? 'start_trial' : 'see_plans')
+            : 'dismiss',
+        'trial_days': trialDays ?? 0,
+      });
+    } finally {
+      _scheduled = false;
     }
-
-    final bullets = [
-      (
-        LucideIcons.zap,
-        hasTrial
-            ? l10n.postValueOfferBullet1
-            : l10n.postValueOfferBullet1NoTrial,
-      ),
-      (LucideIcons.monitor, l10n.postValueOfferBullet2),
-      (LucideIcons.bot, l10n.postValueOfferBullet3),
-    ];
-
-    final backdropAsset = context.isDark
-        ? 'assets/scene/paywall-bg-dark.webp'
-        : 'assets/scene/paywall-bg-light.webp';
-    final cardSurface = context.isDark
-        ? scheme.surfaceContainer
-        : scheme.surfaceContainerLowest;
-
-    Widget bulletsCard = Container(
-      padding: const EdgeInsets.all(AppSpace.md),
-      decoration: BoxDecoration(
-        color: cardSurface.withValues(alpha: context.isDark ? 0.88 : 0.94),
-        borderRadius: BorderRadius.circular(AppRadius.card + 4),
-        border: Border.all(color: context.appColors.hairline),
-      ),
-      child: Column(
-        children: [
-          for (final (i, (icon, text)) in bullets.indexed) ...[
-            if (i > 0)
-              Divider(height: AppSpace.lg, color: context.appColors.hairline),
-            Entrance(
-              delay: Duration(milliseconds: 90 + i * 65),
-              offset: const Offset(0, 0.06),
-              child: Row(
-                children: [
-                  Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      color: scheme.primary.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(icon, size: 17, color: scheme.primary),
-                  ),
-                  const SizedBox(width: AppSpace.sm),
-                  Expanded(
-                    child: Text(
-                      text,
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.35,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-
-    Widget ctaBlock = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpace.xs),
-          child: Text(
-            hasTrial ? l10n.paywallTrustTrial : l10n.paywallTrustPaid,
-            textAlign: TextAlign.center,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        GlowButton(
-          key: const Key('postValueOfferPrimary'),
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(54),
-            textStyle: context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          onPressed: () => unawaited(_startTrial(trialDays)),
-          child: Text(
-            hasTrial
-                ? l10n.postValueOfferPrimaryTrial(trialDays)
-                : l10n.postValueOfferPrimary,
-          ),
-        ),
-        const SizedBox(height: AppSpace.xs),
-        TextButton(
-          key: const Key('postValueOfferSecondary'),
-          onPressed: () => _dismiss(trialDays ?? 0),
-          child: Text(l10n.postValueOfferSecondary),
-        ),
-      ],
-    );
-
-    return Scaffold(
-      key: const Key('postValueTrialSheet'),
-      backgroundColor: scheme.surface,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          IgnorePointer(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  backdropAsset,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  excludeFromSemantics: true,
-                  filterQuality: FilterQuality.medium,
-                ),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: scheme.surface.withValues(
-                      alpha: context.isDark ? 0.24 : 0.16,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, viewport) {
-                final wide =
-                    viewport.maxWidth >= 800 && viewport.maxHeight >= 500;
-                if (wide) {
-                  return Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(AppSpace.xl),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 920),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: cardSurface.withValues(
-                              alpha: context.isDark ? 0.86 : 0.92,
-                            ),
-                            borderRadius: BorderRadius.circular(28),
-                            border: Border.all(
-                              color: context.appColors.hairline,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(
-                                  alpha: context.isDark ? 0.34 : 0.09,
-                                ),
-                                blurRadius: 36,
-                                offset: const Offset(0, 14),
-                              ),
-                            ],
-                          ),
-                          padding: const EdgeInsets.all(AppSpace.xxl),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  IconButton(
-                                    key: const Key('postValueOfferClose'),
-                                    tooltip: l10n.close,
-                                    onPressed: () => _dismiss(trialDays ?? 0),
-                                    style: IconButton.styleFrom(
-                                      backgroundColor: scheme
-                                          .surfaceContainerHigh
-                                          .withValues(alpha: 0.7),
-                                    ),
-                                    icon: const Icon(LucideIcons.x, size: 18),
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    flex: 5,
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        SizedBox(
-                                          height: 220,
-                                          child: PostValueHeroStage(
-                                            multiplierLabel: '20x',
-                                            hasTrial: hasTrial,
-                                          ),
-                                        ),
-                                        const SizedBox(height: AppSpace.sm),
-                                        Entrance(
-                                          child: Text(
-                                            l10n.postValueOfferTitle,
-                                            textAlign: TextAlign.center,
-                                            style: context
-                                                .textTheme
-                                                .headlineSmall
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w900,
-                                                  letterSpacing: -0.5,
-                                                  height: 1.15,
-                                                ),
-                                          ),
-                                        ),
-                                        const SizedBox(height: AppSpace.xs),
-                                        Entrance(
-                                          delay: const Duration(
-                                            milliseconds: 50,
-                                          ),
-                                          child: Text(
-                                            hasTrial
-                                                ? l10n.postValueOfferSubtitle(
-                                                    trialDays,
-                                                  )
-                                                : l10n.postValueOfferSubtitleNoTrial,
-                                            textAlign: TextAlign.center,
-                                            style: context.textTheme.bodyMedium
-                                                ?.copyWith(
-                                                  color:
-                                                      scheme.onSurfaceVariant,
-                                                  height: 1.4,
-                                                ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: AppSpace.xxl),
-                                  Expanded(
-                                    flex: 5,
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        bulletsCard,
-                                        const SizedBox(height: AppSpace.lg),
-                                        ctaBlock,
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                // Compact / Phone layout: scroll-safe (never overflows on 360x640 or 2.0x text).
-                final heroHeight = (viewport.maxHeight * 0.25).clamp(
-                  155.0,
-                  210.0,
-                );
-                return Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpace.lg,
-                            AppSpace.xs,
-                            AppSpace.md,
-                            0,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              IconButton(
-                                key: const Key('postValueOfferClose'),
-                                tooltip: l10n.close,
-                                onPressed: () => _dismiss(trialDays ?? 0),
-                                style: IconButton.styleFrom(
-                                  backgroundColor: scheme.surfaceContainerHigh
-                                      .withValues(alpha: 0.7),
-                                ),
-                                icon: const Icon(LucideIcons.x, size: 18),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.fromLTRB(
-                              AppSpace.lg,
-                              0,
-                              AppSpace.lg,
-                              AppSpace.md,
-                            ),
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight: (viewport.maxHeight - 210).clamp(
-                                  0.0,
-                                  double.infinity,
-                                ),
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  SizedBox(
-                                    height: heroHeight,
-                                    child: PostValueHeroStage(
-                                      multiplierLabel: '20x',
-                                      hasTrial: hasTrial,
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpace.sm),
-                                  Entrance(
-                                    child: Text(
-                                      l10n.postValueOfferTitle,
-                                      textAlign: TextAlign.center,
-                                      style: context.textTheme.headlineSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: -0.5,
-                                            height: 1.15,
-                                          ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpace.xs),
-                                  Entrance(
-                                    delay: const Duration(milliseconds: 45),
-                                    child: Text(
-                                      hasTrial
-                                          ? l10n.postValueOfferSubtitle(
-                                              trialDays,
-                                            )
-                                          : l10n.postValueOfferSubtitleNoTrial,
-                                      textAlign: TextAlign.center,
-                                      style: context.textTheme.bodyMedium
-                                          ?.copyWith(
-                                            color: scheme.onSurfaceVariant,
-                                            height: 1.4,
-                                          ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpace.lg),
-                                  bulletsCard,
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpace.lg,
-                            AppSpace.xs,
-                            AppSpace.lg,
-                            AppSpace.md,
-                          ),
-                          child: ctaBlock,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
+
+final firstRunPaywallLauncherProvider = Provider<FirstRunPaywallLauncher>(
+  (ref) => FirstRunPaywallLauncher(ref),
+);

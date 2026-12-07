@@ -523,6 +523,39 @@ void main() {
       // Not a first run (an existing account): never asked.
       expect(container.read(heardFromNeededProvider), isFalse);
     });
+
+    test('persists first-run pending flag across container restarts until answered', () async {
+      AdsAttribution.cloud = true;
+      SharedPreferences.setMockInitialValues({});
+      final backend = FakeBackend()
+        ..attribution = AttributionStatus(
+          offered: false,
+          measureAds: false,
+          metaSdkAllowed: false,
+          heardFromAsked: false,
+          acquisition: null,
+        );
+      // First session marks first run (persists pending flag for this user).
+      final first = ProviderContainer(
+        overrides: [backendProvider.overrideWithValue(backend)],
+      );
+      first.read(heardFromFirstRunProvider.notifier).mark();
+      await Future<void>.delayed(Duration.zero);
+      first.dispose();
+
+      // Second session (fresh ProviderContainer, simulating an app restart) still shows it.
+      final second = ProviderContainer(
+        overrides: [backendProvider.overrideWithValue(backend)],
+      );
+      addTearDown(second.dispose);
+      second.listen(heardFromNeededProvider, (_, _) {});
+      second.listen(attributionStatusProvider, (_, _) {});
+      for (var i = 0; i < 50 && !second.read(heardFromNeededProvider); i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(second.read(heardFromFirstRunProvider), isFalse);
+      expect(second.read(heardFromNeededProvider), isTrue);
+    });
   });
 
   group('Help measure our ads switch', () {

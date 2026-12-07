@@ -164,16 +164,20 @@ final libraryHasTeamProvider = FutureProvider.autoDispose<bool>((ref) async {
   }
 });
 
-/// When this person last had the Library open on this device (LIBRARY-PLAN §5.1, "a dot, not a
-/// count"). Null until it has been opened once, so a first launch shows no dot.
+/// When this workspace last had the Library open on this device (LIBRARY-PLAN §5.1, "a dot, not a
+/// count"). Null until it has been opened once, so a first launch shows no dot. Scoped per
+/// workspace so switching workspaces or accounts never suppresses or fakes the new-items dot.
 class LibrarySeen extends Notifier<DateTime?> {
-  static const _key = 'library.lastSeen';
+  static String _key(String orgId) => 'library.lastSeen.v2.$orgId';
 
   @override
   DateTime? build() {
+    final orgId = ref.watch(currentOrgIdProvider);
+    if (orgId == null) return null;
     SharedPreferences.getInstance()
         .then((p) {
-          final v = DateTime.tryParse(p.getString(_key) ?? '');
+          if (!ref.mounted || ref.read(currentOrgIdProvider) != orgId) return;
+          final v = DateTime.tryParse(p.getString(_key(orgId)) ?? '');
           if (v != null && (state == null || v.isAfter(state!))) state = v;
         })
         .catchError((Object _) {});
@@ -184,8 +188,10 @@ class LibrarySeen extends Notifier<DateTime?> {
   void markNow() {
     final now = DateTime.now().toUtc();
     state = now;
+    final orgId = ref.read(currentOrgIdProvider);
+    if (orgId == null) return;
     SharedPreferences.getInstance()
-        .then((p) => p.setString(_key, now.toIso8601String()))
+        .then((p) => p.setString(_key(orgId), now.toIso8601String()))
         .catchError((Object _) => false);
   }
 }

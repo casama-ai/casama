@@ -25,6 +25,10 @@ class AiConsentDevice {
       final prefs = await SharedPreferences.getInstance();
       if (userId == null) {
         await prefs.remove(key);
+        // App Store 5.1.2(i): voice call (Gemini) and server dictation (OpenAI) consents are also
+        // per-account on this device and must be re-asked after sign-out or withdrawal.
+        await prefs.remove('voice.aiConsent.v1');
+        await prefs.remove('voice.dictationConsent.v1');
       } else {
         await prefs.setString(key, userId);
       }

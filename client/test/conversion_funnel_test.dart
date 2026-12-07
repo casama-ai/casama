@@ -73,15 +73,22 @@ void main() {
     },
   );
 
-  test('PayFeedbackTracker asks once after typing on 2 distinct days', () async {
-    SharedPreferences.setMockInitialValues({});
-    expect(await PayFeedbackTracker.shouldAsk(), isFalse);
-    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 28));
-    expect(await PayFeedbackTracker.shouldAsk(), isFalse);
-    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 29));
-    expect(await PayFeedbackTracker.shouldAsk(), isTrue);
-    await PayFeedbackTracker.markAsked();
-    expect(await PayFeedbackTracker.shouldAsk(), isFalse);
+  test('PayFeedbackTracker asks once after typing on 2 distinct days per workspace (isolated across accounts)', () async {
+    SharedPreferences.setMockInitialValues({
+      // Legacy device-global keys from another account must not leak into a new workspace.
+      'casama.payFeedback.typedDays': ['2026-11-26', '2026-11-27'],
+    });
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-1'), isFalse);
+    await PayFeedbackTracker.recordTypedToday(scopeId: 'org-1', now: DateTime.utc(2026, 11, 28));
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-1'), isFalse);
+    await PayFeedbackTracker.recordTypedToday(scopeId: 'org-1', now: DateTime.utc(2026, 11, 29));
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-1'), isTrue);
+    // A brand-new account on the same device starts fresh at 0 days.
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-2'), isFalse);
+    await PayFeedbackTracker.recordTypedToday(scopeId: 'org-2', now: DateTime.utc(2026, 11, 29));
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-2'), isFalse);
+    await PayFeedbackTracker.markAsked(scopeId: 'org-1');
+    expect(await PayFeedbackTracker.shouldAsk(scopeId: 'org-1'), isFalse);
   });
 
   testWidgets(
@@ -148,10 +155,10 @@ void main() {
     },
   );
 
-  test('PayFeedbackAsk guards paid, comp, loading, and anotherShown states', () async {
+  test('PayFeedbackAsk guards paid, comp, loading, first-run, overlay, and anotherShown states', () async {
     SharedPreferences.setMockInitialValues({});
-    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 28));
-    await PayFeedbackTracker.recordTypedToday(now: DateTime.utc(2026, 11, 29));
+    await PayFeedbackTracker.recordTypedToday(scopeId: 'org-1', now: DateTime.utc(2026, 11, 28));
+    await PayFeedbackTracker.recordTypedToday(scopeId: 'org-1', now: DateTime.utc(2026, 11, 29));
     final org = OrganizationWithRole(
       id: 'org-1',
       name: 'Personal',
@@ -190,7 +197,7 @@ void main() {
       isFalse,
     );
 
-    // Free workspace yields when another prompt already showed.
+    // Free workspace yields when another prompt already showed, during first run, or when covered.
     final freeContainer = ProviderContainer(
       overrides: [
         currentOrgProvider.overrideWithValue(org),
@@ -201,6 +208,20 @@ void main() {
     await freeContainer.read(billingProvider.future);
     expect(
       await freeContainer.read(payFeedbackAskProvider).moment(stillIdle: () => true, anotherShown: true),
+      isFalse,
+    );
+
+    FirstRunOverlayState.covered = true;
+    addTearDown(() => FirstRunOverlayState.covered = false);
+    expect(
+      await freeContainer.read(payFeedbackAskProvider).moment(stillIdle: () => true),
+      isFalse,
+    );
+    FirstRunOverlayState.covered = false;
+
+    freeContainer.read(heardFromFirstRunProvider.notifier).mark();
+    expect(
+      await freeContainer.read(payFeedbackAskProvider).moment(stillIdle: () => true),
       isFalse,
     );
   });

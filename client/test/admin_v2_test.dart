@@ -150,4 +150,58 @@ void main() {
     expect(find.text('anthropic/claude-sonnet'), findsOneWidget);
     expect(find.text('Full profile & usage'), findsOneWidget);
   });
+
+  testWidgets('AdminUserDetailView wipes account after email confirmation and optional eligibility reset', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(900, 1200));
+    final backend = FakeBackend();
+    final users = await backend.adminUsers();
+    final target = users.firstWhere((u) => u.owner != true);
+    var closed = false;
+    await tester.pumpWidget(
+      harness(
+        backend,
+        Scaffold(
+          body: AdminUserDetailView(
+            userId: target.id,
+            onClose: () => closed = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('userDetailWipeBtn')));
+    await tester.pumpAndSettle();
+
+    // Confirm button starts disabled until email matches.
+    final confirmBtn = find.byKey(const Key('confirmWipeUser'));
+    expect(tester.widget<FilledButton>(confirmBtn).onPressed, isNull);
+
+    await tester.tap(find.byKey(const Key('wipeResetEligibility')));
+    await tester.pumpAndSettle();
+
+    final expected = target.email ?? target.id;
+    await tester.enterText(find.byKey(const Key('wipeConfirmEmailInput')), expected);
+    await tester.pumpAndSettle();
+
+    // Paid workspace requires explicit allowPaid opt-in before confirm is enabled.
+    if (find.byKey(const Key('wipeAllowPaid')).evaluate().isNotEmpty) {
+      expect(tester.widget<FilledButton>(confirmBtn).onPressed, isNull);
+      await tester.tap(find.byKey(const Key('wipeAllowPaid')));
+      await tester.pumpAndSettle();
+    }
+    expect(tester.widget<FilledButton>(confirmBtn).onPressed, isNotNull);
+
+    await tester.tap(confirmBtn);
+    await tester.pumpAndSettle();
+
+    expect(backend.wipedUsers, hasLength(1));
+    expect(backend.wipedUsers.single.userId, target.id);
+    expect(backend.wipedUsers.single.confirmEmail, expected);
+    expect(backend.wipedUsers.single.resetEligibility, isTrue);
+    expect(backend.wipedUsers.single.allowPaid, isTrue);
+    expect(closed, isTrue);
+  });
 }

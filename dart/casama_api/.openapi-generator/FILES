@@ -1448,6 +1448,9 @@ lib/src/model/widget_key_created.dart
 lib/src/model/widget_key_update.dart
 lib/src/model/widget_push_token.dart
 lib/src/model/widget_push_token_saved.dart
+lib/src/model/wipe_user_request.dart
+lib/src/model/wipe_user_result.dart
+lib/src/model/wipe_user_result_store_plans_inner.dart
 lib/src/model/workspace_badge.dart
 lib/src/model/workspace_badge_list.dart
 lib/src/model/workspace_files_export.dart

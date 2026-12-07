@@ -3193,6 +3193,14 @@ abstract class Backend {
   /// Counts an account as team, leaving it out of Growth (D-530).
   Future<AdminUser> setUserTeam(String userId, bool team);
 
+  /// Permanently wipes a user account immediately (owner only).
+  Future<WipeUserResult> wipeUser(
+    String userId, {
+    required String confirmEmail,
+    bool resetEligibility = false,
+    bool allowPaid = false,
+  });
+
   /// Suspends a workspace: its computers stop and its bots stop running; data is kept (D-094).
   /// [notify] emails the workspace's owners and admins (D-659); the reason stays internal.
   Future<AdminOrg> suspendOrg(String orgId, String reason, {bool notify = true});

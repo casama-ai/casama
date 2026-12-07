@@ -48,7 +48,8 @@ class UsageTrialPill extends ConsumerWidget {
     }
 
     final catalog = ref.watch(planCatalogProvider).value;
-    final tiers = paywallTiers(catalog?.plans ?? const <Plan>[]);
+    if (catalog == null || !catalog.enabled) return const SizedBox.shrink();
+    final tiers = paywallTiers(catalog.plans);
     final plusPlan = tiers
         .where((t) => t.code == 'plus')
         .firstOrNull

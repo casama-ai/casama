@@ -198,6 +198,8 @@ const analyticsClientEvents = <String>{
   'onboarding_intro_viewed',
   'onboarding_intro_completed',
   'onboarding_goal_selected',
+  'onboarding_heard_from_viewed',
+  'onboarding_heard_from_submitted',
   'post_value_trial_offer_shown',
   'post_value_trial_offer_action',
   'usage_pill_tapped',

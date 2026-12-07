@@ -97,6 +97,20 @@ void main() {
     expect(inApp(kIntroFilmUrl, player: false), isFalse);
   });
 
+  test('browser fallback uses YouTube for direct video files, and keeps non-video remote links', () {
+    expect(introBrowserUri(desktop).toString(), kIntroYoutubeUrl);
+    expect(introBrowserUri(phone).toString(), kIntroYoutubeVerticalUrl);
+    applyRemoteContent(config({
+      'intro_video': 'https://cdn.example.com/film-v9.mp4',
+      'intro_video_youtube': 'https://www.youtube.com/watch?v=new16x9',
+      'intro_video_youtube_vertical': 'https://www.youtube.com/shorts/new9x16',
+    }));
+    expect(introBrowserUri(desktop).toString(), 'https://www.youtube.com/watch?v=new16x9');
+    expect(introBrowserUri(phone).toString(), 'https://www.youtube.com/shorts/new9x16');
+    applyRemoteContent(config({'intro_video': 'https://casama.ai/#film'}));
+    expect(introBrowserUri(desktop).toString(), 'https://casama.ai/#film');
+  });
+
   testWidgets('a film that cannot load shows Try again and Watch on YouTube, not a blank screen', (tester) async {
     await setSize(tester, phone);
     await tester.pumpWidget(MaterialApp(

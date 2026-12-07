@@ -50,9 +50,17 @@ class OnboardingGoalNotifier extends Notifier<String?> {
   }
 
   Future<void> _load(String scopeId) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!ref.mounted) return;
-    state = prefs.getString(_goalPrefKey(scopeId)) ?? '';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!ref.mounted || ref.read(currentOrgProvider)?.id != scopeId || state != null) {
+        return;
+      }
+      state = prefs.getString(_goalPrefKey(scopeId)) ?? '';
+    } catch (_) {
+      if (ref.mounted && ref.read(currentOrgProvider)?.id == scopeId && state == null) {
+        state = '';
+      }
+    }
   }
 
   Future<void> select(String goalId) async {
@@ -70,6 +78,15 @@ final onboardingGoalProvider =
     NotifierProvider<OnboardingGoalNotifier, String?>(
       OnboardingGoalNotifier.new,
     );
+
+/// False while a brand-new user's onboarding goal preference is still loading.
+final goalPickerKnownProvider = Provider<bool>((ref) {
+  if (!ref.watch(signInFinishedProvider)) return true;
+  if (!ref.watch(heardFromFirstRunProvider)) return true;
+  if (ref.watch(nameStepNeededProvider) != false) return true;
+  if (ref.watch(currentOrgProvider) == null) return false;
+  return ref.watch(onboardingGoalProvider) != null;
+});
 
 /// True while a brand-new user should see the 1-tap Goal Picker right after the Value Intro.
 final goalPickerNeededProvider = Provider<bool>((ref) {

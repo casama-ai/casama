@@ -173,8 +173,11 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
   }
 
   Future<void> _connect() async {
+    if (_step == _Step.connecting) return;
     final org = ref.read(currentOrgProvider);
     if (org == null) return;
+    _poll?.cancel();
+    _poll = null;
     setState(() {
       _step = _Step.connecting;
       _error = null;
@@ -218,16 +221,23 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           }
           if (!mounted) return;
           setState(() => _step = _Step.waiting);
+          _poll?.cancel();
           _poll = Timer.periodic(const Duration(seconds: 2), (_) => _check());
           unawaited(_openSignIn());
         case ConnectAppResponseStatusEnum.authorize:
           _authorizeUrl = r.authorizeUrl;
           _flowId = r.flowId;
           setState(() => _step = _Step.waiting);
+          _poll?.cancel();
           _poll = Timer.periodic(const Duration(seconds: 2), (_) => _check());
           unawaited(_openSignIn());
         case ConnectAppResponseStatusEnum.connected:
-          _succeed(r.integration!);
+          final integration = r.integration;
+          if (integration != null) {
+            _succeed(integration);
+          } else {
+            _fail(context.l10n.connectFailedTitle);
+          }
         case ConnectAppResponseStatusEnum.error:
           _fail(r.error ?? r.integration?.error);
       }
@@ -270,7 +280,12 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
       if (!mounted) return;
       switch (s.status) {
         case ConnectFlowStatusStatusEnum.connected:
-          _succeed(s.integration!);
+          final integration = s.integration;
+          if (integration != null) {
+            _succeed(integration);
+          } else {
+            _fail(context.l10n.connectFailedTitle);
+          }
         case ConnectFlowStatusStatusEnum.error:
           _fail(s.error);
         case ConnectFlowStatusStatusEnum.expired:

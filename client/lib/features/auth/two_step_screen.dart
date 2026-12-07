@@ -57,6 +57,7 @@ class _TwoStepSettingsScreenState extends ConsumerState<TwoStepSettingsScreen> {
   }
 
   Future<void> _start() async {
+    if (_busy) return;
     setState(() => _busy = true);
     final e = await runGuarded(
       context,

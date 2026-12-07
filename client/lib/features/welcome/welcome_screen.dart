@@ -26,6 +26,7 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Object? _error;
   var _started = false;
+  var _running = false;
 
   @override
   void initState() {
@@ -41,6 +42,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _start() async {
+    if (_running) return;
+    _running = true;
     setState(() => _error = null);
     try {
       final w = await ref.read(backendProvider).startWelcome();
@@ -75,6 +78,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
+    } finally {
+      _running = false;
     }
   }
 

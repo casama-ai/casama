@@ -14,7 +14,10 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/form_sheet.dart';
+import '../billing/paywall.dart' show PaywallState;
 import '../settings/name_step.dart';
+import '../welcome/first_value_gate.dart' show FirstRunOverlayState;
+import '../welcome/heard_from_step.dart' show heardFromFirstRunProvider;
 
 /// What changed for people in each version, newest first, in plain words: what someone will notice,
 /// not how it was built (CHANGELOG.md is the developers' record). When pubspec.yaml's version goes
@@ -91,8 +94,14 @@ class _WhatsNewGateState extends ConsumerState<WhatsNewGate> {
         return;
       }
       if (!mounted) return;
-      // Not over the name or notifications pages, or over another sheet: next open instead.
-      if ((ref.read(nameStepNeededProvider) ?? false) || ref.read(pushProvider).needsAsk.value) return;
+      // Not over first-run onboarding, notifications, the paywall, or another sheet: next open instead.
+      if ((ref.read(nameStepNeededProvider) ?? false) ||
+          ref.read(pushProvider).needsAsk.value ||
+          ref.read(heardFromFirstRunProvider) ||
+          FirstRunOverlayState.covered ||
+          PaywallState.active) {
+        return;
+      }
       if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
       // Seen the moment it shows, so it never comes back for this version.
       await prefs.setString(whatsNewSeenKey, current);

@@ -6,10 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/ads_attribution.dart';
+import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
+import '../../core/telemetry.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
@@ -17,6 +20,61 @@ import '../../ui/bottom_padding.dart';
 import '../../ui/mascot.dart';
 import '../../ui/progressive_fade.dart';
 import '../settings/name_step.dart';
+
+String _heardFromPendingKey(String userId) => 'casama.heard_from_pending_v1_$userId';
+
+String? _safeUserId(Ref ref) {
+  try {
+    return ref.read(backendProvider).userId;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Persisted across app restarts so a brand-new account that backgrounds or reloads during
+/// onboarding still sees "How did you hear about us?" once (cleared when answered/skipped or once
+/// the server reports `heard_from_asked = true`). Existing accounts never write this key.
+class _HeardFromPending extends Notifier<bool> {
+  @override
+  bool build() {
+    if (ref.watch(signedInProvider).value != true) return false;
+    final userId = _safeUserId(ref);
+    if (userId == null) return false;
+    unawaited(_load(userId));
+    return false;
+  }
+
+  Future<void> _load(String userId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!ref.mounted || _safeUserId(ref) != userId) return;
+      if (prefs.getBool(_heardFromPendingKey(userId)) == true) {
+        state = true;
+      }
+    } catch (_) {}
+  }
+
+  Future<void> markPending(String userId) async {
+    state = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_heardFromPendingKey(userId), true);
+    } catch (_) {}
+  }
+
+  Future<void> clear(String? userId) async {
+    state = false;
+    if (userId == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_heardFromPendingKey(userId));
+    } catch (_) {}
+  }
+}
+
+final _heardFromPendingProvider = NotifierProvider<_HeardFromPending, bool>(
+  _HeardFromPending.new,
+);
 
 /// A new account's first run started in this session (the welcome flow made its space). Only
 /// then is "How did you hear about us?" asked: never for people who joined long ago.
@@ -27,7 +85,13 @@ class HeardFromFirstRun extends Notifier<bool> {
     return false;
   }
 
-  void mark() => state = true;
+  void mark() {
+    state = true;
+    final userId = _safeUserId(ref);
+    if (userId != null) {
+      unawaited(ref.read(_heardFromPendingProvider.notifier).markPending(userId));
+    }
+  }
 }
 
 final heardFromFirstRunProvider = NotifierProvider<HeardFromFirstRun, bool>(
@@ -50,11 +114,14 @@ final _heardFromDoneProvider = NotifierProvider<_HeardFromDone, bool>(
 );
 
 /// Whether "How did you hear about us?" shows (docs/ADS-ATTRIBUTION-PLAN.md §6.3, Decision 9):
-/// once, on a new account's first run, after the name step, on Casama Cloud, while the server
-/// says it was never asked. Hidden whenever the server can't say.
+/// once, on a new account's first run (surviving an app restart while still unanswered), after
+/// the name step, on Casama Cloud, while the server says it was never asked. Hidden whenever
+/// the server can't say.
 final heardFromNeededProvider = Provider.autoDispose<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return false;
-  if (!ref.watch(heardFromFirstRunProvider)) return false;
+  final firstRun = ref.watch(heardFromFirstRunProvider);
+  final pending = ref.watch(_heardFromPendingProvider);
+  if (!firstRun && !pending) return false;
   if (ref.watch(nameStepNeededProvider) != false) return false;
   if (ref.watch(_heardFromDoneProvider)) return false;
   final status = ref.watch(attributionStatusProvider).value;
@@ -95,6 +162,14 @@ class _HeardFromStepState extends ConsumerState<HeardFromStep> {
   HeardFrom? _selected;
   var _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    Analytics.log('onboarding_heard_from_viewed', {
+      'platform': Telemetry.platformName,
+    });
+  }
+
   /// Hides the step at once; the answer goes in the background, and a failure never brings the
   /// question back in this session.
   void _finish(HeardFrom? answer) {
@@ -103,7 +178,12 @@ class _HeardFromStepState extends ConsumerState<HeardFromStep> {
     if (answer != null) Haptic.confirm();
     final backend = ref.read(backendProvider);
     ref.read(_heardFromDoneProvider.notifier).finish();
+    unawaited(ref.read(_heardFromPendingProvider.notifier).clear(backend.userId));
     ref.read(attributionStatusProvider.notifier).markHeardFromAsked();
+    Analytics.log('onboarding_heard_from_submitted', {
+      'skipped': answer == null,
+      'choice': answer?.value ?? 'skip',
+    });
     unawaited(backend.postHeardFrom(answer).catchError((Object _) {}));
   }
 

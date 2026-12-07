@@ -161,6 +161,7 @@ class _OutOfCreditsSheetState extends ConsumerState<OutOfCreditsSheet> {
   }
 
   Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
     setState(() => _busy = true);
     await runGuarded(context, action);
     if (mounted) setState(() => _busy = false);

@@ -6499,7 +6499,8 @@
             "resume_mail",
             "draft_testimonial",
             "abuse_settings",
-            "abuse_override"
+            "abuse_override",
+            "wipe"
           ]
         },
         "surface": {
@@ -6696,6 +6697,38 @@
             "web_research",
             "build_automate",
             "personal_assistant",
+            "skip"
+          ]
+        }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_heard_from_viewed",
+      "by": ["client"],
+      "description": "New user saw the 'How did you hear about us?' attribution step.",
+      "properties": {
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_heard_from_submitted",
+      "by": ["client"],
+      "description": "New user answered or skipped the 'How did you hear about us?' attribution step.",
+      "properties": {
+        "skipped": { "type": "boolean" },
+        "choice": {
+          "type": "string",
+          "values": [
+            "instagram",
+            "facebook",
+            "tiktok",
+            "youtube",
+            "friend",
+            "search",
+            "ai_assistant",
+            "other",
             "skip"
           ]
         }

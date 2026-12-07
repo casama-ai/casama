@@ -305,7 +305,11 @@ class StarAskPrompt {
   }
 }
 
-final starAskProvider = Provider<StarAskPrompt>((ref) => StarAskPrompt(ref));
+final starAskProvider = Provider<StarAskPrompt>((ref) {
+  // Rebuild on sign-in/account switch so the 24h cached StarAsk answer never leaks across accounts.
+  ref.watch(signedInProvider);
+  return StarAskPrompt(ref);
+});
 
 /// The ask itself: true when Star on GitHub was tapped; false or null for Not now or closing it.
 Future<bool?> showStarAskSheet(BuildContext context) => showAdaptiveSheet<bool>(

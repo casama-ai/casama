@@ -24,6 +24,7 @@ import 'features/referrals/partners.dart' show partnerAutoClaimProvider;
 import 'features/voice/call_glance.dart';
 import 'features/billing/billing_screen.dart';
 import 'features/billing/out_of_credits.dart';
+import 'features/billing/paywall.dart' show PaywallState;
 
 import 'core/mobile_extras.dart';
 import 'core/link_browser.dart';
@@ -32,6 +33,7 @@ import 'features/app_browser/app_browser_settings.dart'
     show openDesktopWebLinkInApp;
 import 'core/open_links.dart';
 import 'core/push.dart';
+import 'core/review_prompt.dart';
 import 'core/updater.dart';
 import 'features/notifications/notifications_primer.dart';
 import 'features/settings/name_step.dart';
@@ -142,6 +144,7 @@ class CasamaApp extends ConsumerWidget {
     ref.listen(signedInProvider, (prev, next) {
       if (prev?.value == true && next.value == false) {
         AdminSecurity.lockSession();
+        ReviewPrompt.resetSession();
         unawaited(cacheClear(ref.read(localCacheProvider)));
         unawaited(MediaCache.clear());
         // Signed out (or the session ended): say so, then start a new anonymous identity.
@@ -161,8 +164,11 @@ class CasamaApp extends ConsumerWidget {
         }
         final userId = ref.read(backendProvider).userId;
         if (userId != null) {
-          unawaited(Analytics.identify(userId));
-          unawaited(Analytics.trackAppOpenedFirst());
+          // Identify first so app_opened_first attaches to the signed-in user rather than anonymous.
+          unawaited(() async {
+            await Analytics.identify(userId);
+            await Analytics.trackAppOpenedFirst(userId: userId);
+          }());
           unawaited(Analytics.syncInternal(userId, ref.read(backendProvider).isInternalAccount));
           unawaited(Analytics.syncOptOut(ref.read(backendProvider).setAnalyticsOptOut));
           unawaited(Attribution.sync(userId, ref.read(backendProvider).setAttribution));
@@ -291,42 +297,77 @@ class _FirstRunSteps extends ConsumerWidget {
     final nameNeeded = ref.watch(nameStepNeededProvider);
     final nameKnown = nameNeeded != null;
     final name = nameNeeded ?? false;
-    // New-account value-first intro & 1-tap goal picker (MONETIZATION-AND-ONBOARDING-PLAN §3.1).
+    // New-account onboarding before chat: Value Intro -> Goal Picker -> Heard From.
+    // Wait until intro/goal prefs resolve before showing HeardFromStep or marking preChatClear so
+    // HeardFromStep never flashes ahead of ValueIntroStep and PricingHandoff / Paywall never fire
+    // prematurely while preferences are still loading.
+    final valueIntroKnown = ref.watch(valueIntroKnownProvider);
+    final goalPickerKnown = ref.watch(goalPickerKnownProvider);
+    final firstRun = ref.watch(heardFromFirstRunProvider);
+    final attributionKnown = !firstRun || !ref.watch(attributionStatusProvider).isLoading;
     final valueIntro = ref.watch(valueIntroNeededProvider);
-    final goalPicker = !valueIntro && ref.watch(goalPickerNeededProvider);
-    // Dismissible first-run Plus trial offer (after first reply by default, or before chat via flag).
-    final postValueOffer = !valueIntro && !goalPicker && ref.watch(postValueOfferNeededProvider);
-    // Collapse secondary first-run overlays until the person gets their first reply
-    // (docs/CONVERSION-FUNNEL-PLAN.md §3.3), so they reach the chat composer immediately.
+    final goalPicker = valueIntroKnown && !valueIntro && ref.watch(goalPickerNeededProvider);
+    final heardFrom =
+        valueIntroKnown &&
+        goalPickerKnown &&
+        !valueIntro &&
+        !goalPicker &&
+        ref.watch(heardFromNeededProvider);
+    // Once pre-chat onboarding is clear, the real PaywallScreen opens directly via
+    // FirstRunPaywallLauncher (after the first reply by default, or before chat via flag).
+    final postValueOffer =
+        valueIntroKnown &&
+        goalPickerKnown &&
+        attributionKnown &&
+        !valueIntro &&
+        !goalPicker &&
+        !heardFrom &&
+        ref.watch(postValueOfferNeededProvider);
+    final paywallShownThisSession = ref.watch(firstRunPaywallShownThisSessionProvider);
+    // Secondary covers (gallery picks, notifications primer) stay out of the way before first
+    // value and never stack over or right behind the first-run paywall.
     final deferSecondary = ref.watch(deferSecondaryOnboardingProvider);
-    // "How did you hear about us?" (ADS-ATTRIBUTION-PLAN §6.3): once, after first value on first run.
-    final heardFrom = !deferSecondary && !postValueOffer && ref.watch(heardFromNeededProvider);
-    // "Picks for you" (D-315) follows after first value on first run, when the gallery has sets.
-    final picks = !deferSecondary && !postValueOffer && ref.watch(galleryPicksNeededProvider);
+    final suppressSecondary = deferSecondary || postValueOffer || paywallShownThisSession;
+    final galleryPicksNeeded = ref.watch(galleryPicksNeededProvider);
     // The guided setup (D-309) asks for the name itself and is a page of its own: these wait.
     return ListenableBuilder(
-      listenable: Listenable.merge([push.needsAsk, GuidedSetup.active]),
+      listenable: Listenable.merge([push.needsAsk, GuidedSetup.active, PaywallState.isOpen]),
       builder: (context, _) {
-        final ask = !deferSecondary && !postValueOffer && push.needsAsk.value;
-        // Apple's tracking prompt (D-589) waits until none of these pages is up, nor sign-in.
-        final clear =
+        final paywallOpen = PaywallState.active;
+        final picks = !suppressSecondary && !paywallOpen && galleryPicksNeeded;
+        final ask = !suppressSecondary && !paywallOpen && push.needsAsk.value;
+        final preChatClear =
             signInDone &&
             !consent &&
             !GuidedSetup.active.value &&
             nameKnown &&
             !name &&
+            valueIntroKnown &&
+            goalPickerKnown &&
+            attributionKnown &&
             !valueIntro &&
             !goalPicker &&
+            !heardFrom;
+        // Apple's tracking prompt (D-589) waits until none of these pages is up, nor sign-in.
+        final clear =
+            preChatClear &&
             !postValueOffer &&
-            !heardFrom &&
+            !paywallOpen &&
             !picks &&
             !ask;
+        final covered =
+            consent ||
+            (!GuidedSetup.active.value &&
+                (name || valueIntro || goalPicker || heardFrom || picks || (ask && signInDone)));
+        FirstRunOverlayState.covered = covered;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted) return;
           ref.read(trackingPermissionProvider.notifier).firstRunClear(clear);
-          // If the visitor clicked a paid plan on casama.ai/pricing (?plan=plus|pro|max), open
-          // the paywall on that tier once sign-in and consent are clear (§3.1).
-          if (clear) {
+          if (preChatClear && postValueOffer && !paywallOpen) {
+            ref.read(firstRunPaywallLauncherProvider).maybeLaunch(preChatClear: true);
+          } else if (clear) {
+            // If the visitor clicked a paid plan on casama.ai/pricing (?plan=plus|pro|max), open
+            // the paywall on that tier once sign-in and consent are clear (§3.1).
             unawaited(ref.read(pricingHandoffProvider).openPendingPricingPlan());
           }
         });
@@ -334,7 +375,6 @@ class _FirstRunSteps extends ConsumerWidget {
           return Stack(children: [ExcludeSemantics(child: child), _cover(context, const AiConsentStep())]);
         }
         if (GuidedSetup.active.value) return child;
-        final covered = name || valueIntro || goalPicker || postValueOffer || heardFrom || picks || (ask && signInDone);
         return Stack(
         children: [
           ExcludeSemantics(excluding: covered, child: child),
@@ -344,8 +384,6 @@ class _FirstRunSteps extends ConsumerWidget {
             _cover(context, const ValueIntroStep())
           else if (goalPicker)
             _cover(context, const GoalPickerStep())
-          else if (postValueOffer)
-            _cover(context, const PostValueTrialSheet())
           else if (heardFrom)
             _cover(context, const HeardFromStep())
           else if (picks)

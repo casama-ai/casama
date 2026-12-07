@@ -29,6 +29,7 @@ class _PasskeysScreenState extends ConsumerState<PasskeysScreen> {
   var _busy = false;
 
   Future<void> _add() async {
+    if (_busy) return;
     setState(() => _busy = true);
     final added = await runGuarded(context, () => ref.read(backendProvider).addPasskey());
     if (!mounted) return;

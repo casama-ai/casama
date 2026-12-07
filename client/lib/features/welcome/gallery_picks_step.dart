@@ -56,12 +56,21 @@ class GalleryPicksDone extends Notifier<bool?> {
   }
 
   Future<void> _load() async {
+    final expectedUser = ref.read(backendProvider).userId;
+    final key = _key;
     try {
       final done =
-          (await SharedPreferences.getInstance()).getBool(_key) ?? false;
+          (await SharedPreferences.getInstance()).getBool(key) ?? false;
+      if (!ref.mounted || ref.read(backendProvider).userId != expectedUser) {
+        return;
+      }
       if (state == null) state = done;
     } catch (_) {
-      if (state == null) state = false;
+      if (ref.mounted &&
+          ref.read(backendProvider).userId == expectedUser &&
+          state == null) {
+        state = false;
+      }
     }
   }
 
@@ -289,6 +298,7 @@ class _PicksPageState extends ConsumerState<_PicksPage> {
   var _busy = false;
 
   Future<void> _skip() async {
+    if (_busy) return;
     Analytics.log('onboarding_step_done', {
       'step': 'gallery_picks',
       'action': 'skipped',
@@ -301,32 +311,34 @@ class _PicksPageState extends ConsumerState<_PicksPage> {
     if (orgId == null || _busy) return;
     final l10n = context.l10n;
     setState(() => _busy = true);
-    final result = await runGuarded(
-      context,
-      () => ref.read(backendProvider).installGallerySet(orgId, set.id),
-    );
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (result == null) return;
-    // The set's looks (`device`) are for this device.
-    await applyGallerySetLooks(ref, result);
-    if (!mounted) return;
-    Analytics.log('onboarding_step_done', {
-      'step': 'gallery_picks',
-      'action': 'added',
-      'choice': set.id,
-    });
-    ref.invalidate(skillsProvider);
-    ref.read(galleryPicksDoneProvider.notifier).finish();
-    final apps = result.missingApps.map((a) => a.name).join(', ');
-    showSuccess(
-      context,
-      result.pending
-          ? l10n.galleryPicksPending(set.name)
-          : apps.isEmpty
-          ? l10n.galleryPicksAdded(set.name)
-          : l10n.galleryPicksAddedNeedsApps(set.name, apps),
-    );
+    try {
+      final result = await runGuarded(
+        context,
+        () => ref.read(backendProvider).installGallerySet(orgId, set.id),
+      );
+      if (!mounted || result == null) return;
+      // The set's looks (`device`) are for this device.
+      await applyGallerySetLooks(ref, result);
+      if (!mounted) return;
+      Analytics.log('onboarding_step_done', {
+        'step': 'gallery_picks',
+        'action': 'added',
+        'choice': set.id,
+      });
+      ref.invalidate(skillsProvider);
+      ref.read(galleryPicksDoneProvider.notifier).finish();
+      final apps = result.missingApps.map((a) => a.name).join(', ');
+      showSuccess(
+        context,
+        result.pending
+            ? l10n.galleryPicksPending(set.name)
+            : apps.isEmpty
+            ? l10n.galleryPicksAdded(set.name)
+            : l10n.galleryPicksAddedNeedsApps(set.name, apps),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   void _pick(GalleryItem set) {

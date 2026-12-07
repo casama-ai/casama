@@ -54,19 +54,29 @@ Uri introYoutubeUri(Size screen) => introUpright(screen)
       )
     : remoteUri('intro_video_youtube', kIntroYoutubeUrl);
 
-/// Whether the app's player can take [film]: a video file, on a platform with a player (not
-/// Windows or Linux). Anything else opens in the browser.
-bool introPlaysInApp(Uri film, {bool? playerAvailable}) {
-  final path = film.path.toLowerCase();
-  final file = const [
+bool _isVideoFile(Uri uri) {
+  final path = uri.path.toLowerCase();
+  return const [
     '.mp4',
     '.m4v',
     '.mov',
     '.webm',
     '.m3u8',
   ].any(path.endsWith);
-  return file &&
-      (playerAvailable ?? (inlineVideoSupported && mediaPluginsAvailable));
+}
+
+/// Whether the app's player can take [film]: a video file, on a platform with a player (not
+/// Windows or Linux). Anything else opens in the browser.
+bool introPlaysInApp(Uri film, {bool? playerAvailable}) =>
+    _isVideoFile(film) &&
+    (playerAvailable ?? (inlineVideoSupported && mediaPluginsAvailable));
+
+/// The link to open in the external browser when [showIntroFilm] cannot play in-app.
+/// Direct video files fall back to the YouTube film (so Windows and Linux don't open a raw
+/// `.mp4` URL); non-video remote links (such as a custom page or YouTube URL) open as configured.
+Uri introBrowserUri(Size screen, {Uri? film, Uri? youtube}) {
+  final target = film ?? introFilmUri(screen);
+  return _isVideoFile(target) ? (youtube ?? introYoutubeUri(screen)) : target;
 }
 
 /// Plays the film, in the app's player or (see [introPlaysInApp]) the browser. Says whether it
@@ -79,7 +89,7 @@ Future<bool> showIntroFilm(BuildContext context, String surface) async {
       'surface': surface,
       'player': 'browser',
     });
-    return openWebLink(film);
+    return openWebLink(introBrowserUri(screen, film: film));
   }
   Analytics.log('intro_video_opened', {'surface': surface, 'player': 'app'});
   final played = await Navigator.of(context, rootNavigator: true).push<bool>(

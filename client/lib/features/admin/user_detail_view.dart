@@ -117,6 +117,48 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
     ref.invalidate(adminUserDetailProvider(widget.userId));
   }
 
+  Future<void> _wipeUser(AdminUserDetail d) async {
+    final u = d.user;
+    final expected = (u.email != null && u.email!.trim().isNotEmpty) ? u.email!.trim() : u.id;
+    final owned = d.workspaces.where((w) => w.role == 'owner').toList();
+    final totalBots = owned.fold<int>(0, (sum, w) => sum + w.bots);
+    final paidWorkspaces = owned.where((w) => w.planCode != null && w.planCode != 'free').toList();
+
+    final choice = await showDialog<({bool resetEligibility, bool allowPaid})>(
+      context: context,
+      builder: (dialogContext) => _WipeUserDialog(
+        expected: expected,
+        ownedWorkspaces: owned.length,
+        totalBots: totalBots,
+        paidPlanNames: paidWorkspaces.map((w) => '${w.name} (${w.planCode})').toList(),
+      ),
+    );
+    if (choice == null || !mounted) return;
+
+    final result = await runGuarded(
+      context,
+      () => ref.read(backendProvider).wipeUser(
+            u.id,
+            confirmEmail: expected,
+            resetEligibility: choice.resetEligibility,
+            allowPaid: choice.allowPaid,
+          ),
+    );
+    if (!mounted || result == null) return;
+    unawaited(Analytics.capture('admin_quick_action_run', properties: {'action': 'wipe', 'surface': 'user_detail'}));
+    final eligibilityNote = result.resetEligibility ? ' · eligibility reset' : '';
+    showSuccess(
+      context,
+      'Wiped ${result.email ?? u.id} (${result.orgsDeleted} workspaces, ${result.botsDeleted} bots, ${result.computersDeleted} computers$eligibilityNote)',
+    );
+    ref.invalidate(adminUsersProvider);
+    ref.invalidate(adminUsersPageProvider);
+    ref.invalidate(adminOrgsProvider);
+    ref.invalidate(adminGrowthProvider);
+    ref.invalidate(adminLiveOnlineProvider);
+    widget.onClose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(adminUserDetailProvider(widget.userId));
@@ -296,6 +338,17 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 icon: const Icon(LucideIcons.copy, size: 15),
                 label: const Text('Copy ID'),
               ),
+              if (u.owner != true)
+                OutlinedButton.icon(
+                  key: const Key('userDetailWipeBtn'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: scheme.error,
+                    side: BorderSide(color: scheme.error.withValues(alpha: 0.5)),
+                  ),
+                  onPressed: () => _wipeUser(d),
+                  icon: const Icon(LucideIcons.trash2, size: 15),
+                  label: const Text('Wipe account'),
+                ),
             ],
           ),
           const SizedBox(height: AppSpace.md),
@@ -651,6 +704,127 @@ class _DailySparkline extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _WipeUserDialog extends StatefulWidget {
+  const _WipeUserDialog({
+    required this.expected,
+    required this.ownedWorkspaces,
+    required this.totalBots,
+    required this.paidPlanNames,
+  });
+
+  final String expected;
+  final int ownedWorkspaces;
+  final int totalBots;
+  final List<String> paidPlanNames;
+
+  @override
+  State<_WipeUserDialog> createState() => _WipeUserDialogState();
+}
+
+class _WipeUserDialogState extends State<_WipeUserDialog> {
+  final _controller = TextEditingController();
+  bool _resetEligibility = false;
+  bool _allowPaid = false;
+
+  bool get _hasPaid => widget.paidPlanNames.isNotEmpty;
+
+  bool get _canConfirm =>
+      _controller.text.trim().toLowerCase() == widget.expected.toLowerCase() &&
+      (!_hasPaid || _allowPaid);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: const Text('Wipe account permanently?'),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'This immediately deletes ${widget.expected}, ${widget.ownedWorkspaces} owned workspace(s), '
+                '${widget.totalBots} bot(s), their computers and snapshots, newsletter contact, and analytics. '
+                'This cannot be undone.',
+              ),
+              const SizedBox(height: AppSpace.sm),
+              CheckboxListTile(
+                key: const Key('wipeResetEligibility'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _resetEligibility,
+                onChanged: (v) => setState(() => _resetEligibility = v ?? false),
+                title: const Text('Reset first-time-user eligibility'),
+                subtitle: const Text(
+                  'Also clear credit and trial history so this email can sign up as a brand-new user.',
+                ),
+              ),
+              if (_hasPaid)
+                CheckboxListTile(
+                  key: const Key('wipeAllowPaid'),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: _allowPaid,
+                  onChanged: (v) => setState(() => _allowPaid = v ?? false),
+                  title: Text(
+                    'Allow wiping paid account',
+                    style: TextStyle(color: scheme.error, fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Text('Active plan(s): ${widget.paidPlanNames.join(', ')}'),
+                ),
+              const SizedBox(height: AppSpace.sm),
+              Text(
+                'Type ${widget.expected} to confirm:',
+                style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: AppSpace.xs),
+              TextField(
+                key: const Key('wipeConfirmEmailInput'),
+                controller: _controller,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: widget.expected,
+                  isDense: true,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('confirmWipeUser'),
+          style: FilledButton.styleFrom(
+            backgroundColor: scheme.error,
+            foregroundColor: scheme.onError,
+          ),
+          onPressed: _canConfirm
+              ? () => Navigator.of(context).pop((
+                    resetEligibility: _resetEligibility,
+                    allowPaid: _allowPaid,
+                  ))
+              : null,
+          child: const Text('Wipe account'),
+        ),
+      ],
     );
   }
 }

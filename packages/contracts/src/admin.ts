@@ -441,6 +441,25 @@ export const SetUserKeepRequest = z
   .object({ keep: z.boolean(), note: z.string().trim().max(500).optional() })
   .openapi("SetUserKeepRequest");
 
+export const WipeUserRequest = z
+  .object({
+    confirm_email: z.string().trim().min(1).max(320),
+    reset_eligibility: z.boolean().optional(),
+    allow_paid: z.boolean().optional(),
+  })
+  .openapi("WipeUserRequest");
+
+export const WipeUserResult = z
+  .object({
+    email: z.string().nullable(),
+    orgs_deleted: z.number().int(),
+    bots_deleted: z.number().int(),
+    computers_deleted: z.number().int(),
+    reset_eligibility: z.boolean(),
+    store_plans: z.array(z.object({ source: z.string(), plan: z.string() })),
+  })
+  .openapi("WipeUserResult");
+
 export const AdminOrg = z
   .object({
     id: Uuid,

@@ -167,13 +167,17 @@ class Analytics {
     );
   }
 
-  /// Sends `app_opened_first` once per device after the first signed-in open
-  /// (docs/CONVERSION-FUNNEL-PLAN.md §2.1 step 5).
-  static Future<void> trackAppOpenedFirst() async {
+  /// Sends `app_opened_first` once per account on this device after the first signed-in open
+  /// (docs/CONVERSION-FUNNEL-PLAN.md §2.1 step 5). Scoped by [userId] when provided so a new
+  /// account created on a device previously used by another account is not dropped from the funnel.
+  static Future<void> trackAppOpenedFirst({String? userId}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool('casama.app_opened_first') == true) return;
-      await prefs.setBool('casama.app_opened_first', true);
+      final key = userId == null || userId.isEmpty
+          ? 'casama.app_opened_first'
+          : 'casama.app_opened_first.$userId';
+      if (prefs.getBool(key) == true) return;
+      await prefs.setBool(key, true);
       await capture('app_opened_first', properties: {'platform': Telemetry.platformName});
     } catch (_) {}
   }
