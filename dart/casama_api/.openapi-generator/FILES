@@ -131,6 +131,7 @@ lib/src/model/admin_cost_totals.dart
 lib/src/model/admin_costs.dart
 lib/src/model/admin_costs_by_day_inner.dart
 lib/src/model/admin_costs_series_inner.dart
+lib/src/model/admin_creation_preview_link.dart
 lib/src/model/admin_credit_pack.dart
 lib/src/model/admin_device_challenge.dart
 lib/src/model/admin_device_challenge_request.dart

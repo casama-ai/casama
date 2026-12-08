@@ -45,6 +45,7 @@ import 'package:casama_api/src/model/admin_cost_totals.dart';
 import 'package:casama_api/src/model/admin_costs.dart';
 import 'package:casama_api/src/model/admin_costs_by_day_inner.dart';
 import 'package:casama_api/src/model/admin_costs_series_inner.dart';
+import 'package:casama_api/src/model/admin_creation_preview_link.dart';
 import 'package:casama_api/src/model/admin_credit_pack.dart';
 import 'package:casama_api/src/model/admin_device_challenge.dart';
 import 'package:casama_api/src/model/admin_device_challenge_request.dart';
@@ -1427,6 +1428,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminCostsByDayInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostsSeriesInner':
           return AdminCostsSeriesInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminCreationPreviewLink':
+          return AdminCreationPreviewLink.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCreditPack':
           return AdminCreditPack.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminDeviceChallenge':

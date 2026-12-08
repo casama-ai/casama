@@ -43,6 +43,8 @@ class ReportedCreation {
      this.held,
 
      this.heldReason,
+
+     this.siteHost,
   });
 
   @JsonKey(
@@ -189,6 +191,18 @@ class ReportedCreation {
 
 
 
+  @JsonKey(
+    
+    name: r'site_host',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? siteHost;
+
+
+
 
 
     @override
@@ -204,7 +218,8 @@ class ReportedCreation {
       other.takenDown == takenDown &&
       other.lastReportedAt == lastReportedAt &&
       other.held == held &&
-      other.heldReason == heldReason;
+      other.heldReason == heldReason &&
+      other.siteHost == siteHost;
 
     @override
     int get hashCode =>
@@ -219,7 +234,8 @@ class ReportedCreation {
         takenDown.hashCode +
         lastReportedAt.hashCode +
         held.hashCode +
-        (heldReason == null ? 0 : heldReason.hashCode);
+        (heldReason == null ? 0 : heldReason.hashCode) +
+        (siteHost == null ? 0 : siteHost.hashCode);
 
   factory ReportedCreation.fromJson(Map<String, dynamic> json) => _$ReportedCreationFromJson(json);
 

@@ -20860,6 +20860,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Page approved. Visitors see it again.';
 
   @override
+  String get adminReportsView => 'View';
+
+  @override
   String get adminTicketsSearch => 'Search by reference, subject or email';
 
   @override

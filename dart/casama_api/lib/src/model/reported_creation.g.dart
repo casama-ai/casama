@@ -31,6 +31,8 @@ abstract class _$ReportedCreationCWProxy {
 
   ReportedCreation heldReason(String? heldReason);
 
+  ReportedCreation siteHost(String? siteHost);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportedCreation(...).copyWith.fieldName(value)`.
@@ -52,6 +54,7 @@ abstract class _$ReportedCreationCWProxy {
     DateTime lastReportedAt,
     bool? held,
     String? heldReason,
+    String? siteHost,
   });
 }
 
@@ -101,6 +104,9 @@ class _$ReportedCreationCWProxyImpl implements _$ReportedCreationCWProxy {
   ReportedCreation heldReason(String? heldReason) =>
       call(heldReason: heldReason);
 
+  @override
+  ReportedCreation siteHost(String? siteHost) => call(siteHost: siteHost);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportedCreation(...).copyWith.fieldName(value)`.
@@ -123,6 +129,7 @@ class _$ReportedCreationCWProxyImpl implements _$ReportedCreationCWProxy {
     Object? lastReportedAt = const $CopyWithPlaceholder(),
     Object? held = const $CopyWithPlaceholder(),
     Object? heldReason = const $CopyWithPlaceholder(),
+    Object? siteHost = const $CopyWithPlaceholder(),
   }) {
     return ReportedCreation(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -176,6 +183,10 @@ class _$ReportedCreationCWProxyImpl implements _$ReportedCreationCWProxy {
           ? _value.heldReason
           // ignore: cast_nullable_to_non_nullable
           : heldReason as String?,
+      siteHost: siteHost == const $CopyWithPlaceholder()
+          ? _value.siteHost
+          // ignore: cast_nullable_to_non_nullable
+          : siteHost as String?,
     );
   }
 }
@@ -227,6 +238,7 @@ ReportedCreation _$ReportedCreationFromJson(Map<String, dynamic> json) =>
           ),
           held: $checkedConvert('held', (v) => v as bool?),
           heldReason: $checkedConvert('held_reason', (v) => v as String?),
+          siteHost: $checkedConvert('site_host', (v) => v as String?),
         );
         return val;
       },
@@ -237,6 +249,7 @@ ReportedCreation _$ReportedCreationFromJson(Map<String, dynamic> json) =>
         'takenDown': 'taken_down',
         'lastReportedAt': 'last_reported_at',
         'heldReason': 'held_reason',
+        'siteHost': 'site_host',
       },
     );
 
@@ -254,4 +267,5 @@ Map<String, dynamic> _$ReportedCreationToJson(ReportedCreation instance) =>
       'last_reported_at': instance.lastReportedAt.toIso8601String(),
       'held': ?instance.held,
       'held_reason': ?instance.heldReason,
+      'site_host': ?instance.siteHost,
     };

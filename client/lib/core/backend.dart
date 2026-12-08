@@ -1976,6 +1976,8 @@ abstract class Backend {
   Future<void> takeDownLink(String creationId, bool down);
   /// A public page the phishing and malware check held (D-550): visitors see it again.
   Future<void> approveHeldLink(String creationId);
+  /// Short-lived preview URL on the sandboxed pages origin so an owner can inspect a reported link.
+  Future<String> previewReportedLink(String creationId);
   // Support ticket log (D-303)
   Future<List<SupportTicketRow>> adminSupportTickets({String status = 'open'});
   Future<SupportWebStats> adminSupportWebStats();

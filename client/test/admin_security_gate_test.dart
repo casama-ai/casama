@@ -162,10 +162,12 @@ void main() {
       await unlockAdmin(tester);
       final confirmation = AdminSecurity.authenticate!(true);
       await tester.pumpAndSettle();
-      // A password manager, the mail app's window, the Face ID autofill sheet.
+      // A password manager, the mail app's window, switching tabs, or Face ID autofill.
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       await tester.pumpAndSettle();
       expect(find.text('Confirm admin action'), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -387,6 +389,48 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+      expect(find.text('private data'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
+    'unfocusing or hiding the window stays unlocked before the 5-minute timer expires',
+    (tester) async {
+      var fakeNow = DateTime(2026, 12, 8, 5, 0, 0);
+      AdminSecurity.now = () => fakeNow;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final backend = FakeBackend();
+      await tester.pumpWidget(
+        AdminSessionLifecycle(
+          child: harness(
+            backend,
+            const AdminSecurityGate(child: Text('private data')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await unlockAdmin(tester);
+      expect(find.text('private data'), findsOneWidget);
+
+      // Unfocus and cover/minimize/switch tabs on desktop or web while the timer hasn't expired.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      fakeNow = fakeNow.add(const Duration(minutes: 4));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text('private data'), findsOneWidget);
+
+      // Returning after the 5-minute deadline locks immediately.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      fakeNow = fakeNow.add(const Duration(minutes: 5));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
       expect(find.text('private data'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());

@@ -1979,6 +1979,10 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<String> previewReportedLink(String creationId) async =>
+      (await api.admin.previewReportedCreation(id: creationId)).data!.url;
+
+  @override
   Future<List<SupportTicketRow>> adminSupportTickets({String status = 'open'}) async =>
       (await api.admin.listSupportTickets(status: status)).data!.items;
 

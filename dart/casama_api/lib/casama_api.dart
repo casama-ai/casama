@@ -131,6 +131,7 @@ export 'package:casama_api/src/model/admin_cost_totals.dart';
 export 'package:casama_api/src/model/admin_costs.dart';
 export 'package:casama_api/src/model/admin_costs_by_day_inner.dart';
 export 'package:casama_api/src/model/admin_costs_series_inner.dart';
+export 'package:casama_api/src/model/admin_creation_preview_link.dart';
 export 'package:casama_api/src/model/admin_credit_pack.dart';
 export 'package:casama_api/src/model/admin_device_challenge.dart';
 export 'package:casama_api/src/model/admin_device_challenge_request.dart';

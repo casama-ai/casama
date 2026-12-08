@@ -759,6 +759,31 @@ export const approveHeldCreation = createRoute({
   responses: { 200: jsonResponse("Approved", ReportedCreation), 401: e401, 403: e403, 404: e404 },
 });
 
+export const previewReportedCreation = createRoute({
+  operationId: "previewReportedCreation",
+  method: "post",
+  path: "/v1/admin/creations/{id}/preview-link",
+  tags: ["admin"],
+  security,
+  summary:
+    "Short-lived preview link on the sandboxed pages origin so an instance owner can inspect a reported or held link",
+  request: { params: z.object({ id: Uuid }) },
+  responses: {
+    200: jsonResponse(
+      "Preview link",
+      z
+        .object({
+          url: z.url(),
+          expires_at: z.iso.datetime({ offset: true }),
+        })
+        .openapi("AdminCreationPreviewLink"),
+    ),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
+});
+
 export const adminVendors = get(
   "adminVendors",
   "/v1/admin/vendors",

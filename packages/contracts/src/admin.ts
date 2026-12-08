@@ -1205,6 +1205,8 @@ export const ReportedCreation = z
     held: z.boolean().optional(),
     /** What the check saw, in words, while it is held. */
     held_reason: z.string().nullable().optional(),
+    /** Active site hostname (e.g. name.casama.page) when the reported link is a site. */
+    site_host: z.string().nullable().optional(),
   })
   .openapi("ReportedCreation");
 

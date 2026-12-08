@@ -26,13 +26,16 @@ import '../../ui/otp_code_field.dart';
 import '../../ui/page.dart';
 import 'ui/admin_ui.dart' show adminMaskEmail;
 
-/// Leaving the app locks the console; a window merely losing focus doesn't. On a desktop or the
-/// web, `inactive` only means another window has focus (a password manager, the mail with the
-/// code), and on iOS it's the Face ID sheet for password autofill. The idle timer still runs then.
+/// Leaving the app on mobile (`paused`) or closing it (`detached`) locks the console. Merely
+/// unfocusing a window (`inactive`) or covering, minimizing, or switching tabs (`hidden`) on
+/// desktop or web does not lock while the 5-minute idle timer hasn't expired.
 bool _leftApp(AppLifecycleState state) =>
-    state == AppLifecycleState.paused ||
-    state == AppLifecycleState.hidden ||
-    state == AppLifecycleState.detached;
+    state == AppLifecycleState.paused || state == AppLifecycleState.detached;
+
+bool _stillInApp() {
+  final state = WidgetsBinding.instance.lifecycleState;
+  return state == null || !_leftApp(state);
+}
 
 /// A fresh sign-in in a dialog, for owner actions anywhere in the app (and the console's own
 /// confirmations). True once the person verified; [stillValid] can veto a late answer.
@@ -150,6 +153,11 @@ class _AdminSessionLifecycleState extends State<AdminSessionLifecycle>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_leftApp(state) && AdminSecurity.systemSheets == 0) {
       AdminSecurity.lockSession();
+    } else if (state == AppLifecycleState.resumed) {
+      final at = AdminSecurity.lockAt.value;
+      if (at != null && !AdminSecurity.now().isBefore(at)) {
+        AdminSecurity.lockSession();
+      }
     }
   }
 
@@ -257,7 +265,19 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // A passkey or Face ID sheet can pause the app while it's up; that isn't leaving.
-    if (_leftApp(state) && AdminSecurity.systemSheets == 0) _lock('left app ($state)');
+    if (_leftApp(state) && AdminSecurity.systemSheets == 0) {
+      _lock('left app ($state)');
+    } else if (state == AppLifecycleState.resumed && _unlocked) {
+      final remaining = AdminSecurity.remainingUnlock(
+        _backendIdentity,
+        _identity,
+      );
+      if (remaining == null) {
+        _lock('idle');
+      } else {
+        _scheduleIdle(remaining);
+      }
+    }
   }
 
   void _unlock() {
@@ -335,7 +355,7 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
           mounted &&
           generation == _generation &&
           _isUnlocked() &&
-          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed,
+          _stillInApp(),
     );
     final valid =
         accepted &&
@@ -420,8 +440,7 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
                                       backend,
                                       ref.read(backendProvider),
                                     ) &&
-                                    WidgetsBinding.instance.lifecycleState ==
-                                        AppLifecycleState.resumed) {
+                                    _stillInApp()) {
                                   _unlock();
                                 }
                               },

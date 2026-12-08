@@ -143,14 +143,20 @@ void main() {
           lastReportedAt: DateTime.utc(2026, 11, 25),
           held: true,
           heldReason: 'a password field on a page made in the last 7 days',
+          siteHost: 'paypal-demo.casama.page',
         ),
       ];
     await tester.pumpWidget(_app(backend, const Scaffold(body: ReportsTab())));
     await tester.pumpAndSettle();
     expect(find.text('On hold'), findsOneWidget);
+    expect(find.text('Acme · paypal-demo.casama.page'), findsOneWidget);
     expect(find.byKey(const Key('reportedLinkHeld-c-held')), findsOneWidget);
     expect(find.textContaining('Automatic check:'), findsNothing);
+    expect(find.byKey(const Key('reportedLinkView-c-held')), findsOneWidget);
     expect(find.byKey(const Key('reportedLinkToggle-c-held')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('reportedLinkView-c-held')));
+    await tester.pumpAndSettle();
+    expect(backend.previewedLinks, ['c-held']);
     await tester.tap(find.byKey(const Key('reportedLinkApprove-c-held')));
     await tester.pumpAndSettle();
     expect(backend.approvedHeld, ['c-held']);

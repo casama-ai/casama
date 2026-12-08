@@ -1516,6 +1516,12 @@ class FakeBackend implements Backend {
   final approvedHeld = <String>[];
   @override
   Future<void> approveHeldLink(String creationId) async => approvedHeld.add(creationId);
+  final previewedLinks = <String>[];
+  @override
+  Future<String> previewReportedLink(String creationId) async {
+    previewedLinks.add(creationId);
+    return 'https://pages.casama.test/admin-review/$creationId';
+  }
   List<SupportTicketRow> tickets = [];
   final closedTickets = <String>[];
   @override

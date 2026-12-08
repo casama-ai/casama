@@ -13354,6 +13354,7 @@
   },
   "adminReportsApprove": "Approve",
   "adminReportsApprovedDone": "Page approved. Visitors see it again.",
+  "adminReportsView": "View",
   "adminTicketsSearch": "Search by reference, subject or email",
   "adminTicketsNoMatch": "No messages match your search.",
   "adminTicketCloseTitle": "Close {reference}?",

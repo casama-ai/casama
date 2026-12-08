@@ -181,10 +181,19 @@ class AdminSecurity {
   static Future<bool> _foreground() async {
     final binding = WidgetsBinding.instance;
     final state = binding.lifecycleState;
-    if (state == null || state == AppLifecycleState.resumed) return true;
+    if (state == null ||
+        (state != AppLifecycleState.paused && state != AppLifecycleState.detached)) {
+      return true;
+    }
     final done = Completer<bool>();
     final listener = AppLifecycleListener(
-      onResume: () => done.isCompleted ? null : done.complete(true),
+      onStateChange: (next) {
+        if (next != AppLifecycleState.paused &&
+            next != AppLifecycleState.detached &&
+            !done.isCompleted) {
+          done.complete(true);
+        }
+      },
     );
     final timer = Timer(
       const Duration(seconds: 3),

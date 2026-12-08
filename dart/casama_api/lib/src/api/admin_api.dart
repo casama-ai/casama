@@ -30,6 +30,7 @@ import 'package:casama_api/src/model/admin_client_tuning.dart';
 import 'package:casama_api/src/model/admin_computer_sleep.dart';
 import 'package:casama_api/src/model/admin_cost_key_list.dart';
 import 'package:casama_api/src/model/admin_costs.dart';
+import 'package:casama_api/src/model/admin_creation_preview_link.dart';
 import 'package:casama_api/src/model/admin_credit_pack.dart';
 import 'package:casama_api/src/model/admin_device_challenge.dart';
 import 'package:casama_api/src/model/admin_device_challenge_request.dart';
@@ -7559,6 +7560,84 @@ _responseData = rawData == null ? null : deserialize<SupportTicketList, SupportT
     }
 
     return Response<SupportTicketList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Short-lived preview link on the sandboxed pages origin so an instance owner can inspect a reported or held link
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminCreationPreviewLink] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminCreationPreviewLink>> previewReportedCreation({ 
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/creations/{id}/preview-link'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminCreationPreviewLink? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AdminCreationPreviewLink, AdminCreationPreviewLink>(rawData, 'AdminCreationPreviewLink', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminCreationPreviewLink>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

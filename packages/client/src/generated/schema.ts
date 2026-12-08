@@ -4200,6 +4200,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/creations/{id}/preview-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Short-lived preview link on the sandboxed pages origin so an instance owner can inspect a reported or held link */
+        post: operations["previewReportedCreation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/devices/{id}": {
         parameters: {
             query?: never;
@@ -16239,6 +16256,7 @@ export interface components {
             last_reported_at: string;
             held?: boolean;
             held_reason?: string | null;
+            site_host?: string | null;
         };
         AskAdminAgentRequest: {
             reason: string;
@@ -16253,6 +16271,12 @@ export interface components {
         };
         ReportedCreationList: {
             items: components["schemas"]["ReportedCreation"][];
+        };
+        AdminCreationPreviewLink: {
+            /** Format: uri */
+            url: string;
+            /** Format: date-time */
+            expires_at: string;
         };
         ResumeWorkspaceMailResponse: {
             /** Format: uuid */
@@ -37112,6 +37136,55 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    previewReportedCreation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Preview link */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCreationPreviewLink"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

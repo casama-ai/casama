@@ -134,6 +134,13 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
     ref.invalidate(_reportedLinksProvider);
   }
 
+  /// Opens a short-lived preview on the sandboxed pages origin so an owner can inspect the link.
+  Future<void> _preview(ReportedCreation c) async {
+    final url = await runGuarded(context, () => ref.read(backendProvider).previewReportedLink(c.id));
+    if (url == null || !mounted) return;
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
   @override
   Widget build(BuildContext context) {
     return AsyncView<List<ContentReport>>(
@@ -239,7 +246,10 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
                     children: [
                       Text(c.title, style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
-                      Text(c.orgName, style: muted),
+                      Text(
+                        [c.orgName, if ((c.siteHost ?? '').isNotEmpty) c.siteHost!].join(' · '),
+                        style: muted,
+                      ),
                       if (held && (c.heldReason ?? '').isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(
@@ -270,6 +280,13 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
+                    OutlinedButton.icon(
+                      key: Key('reportedLinkView-${c.id}'),
+                      icon: const Icon(LucideIcons.externalLink, size: 15),
+                      label: Text(l10n.adminReportsView),
+                      onPressed: () => _preview(c),
+                    ),
+                    const SizedBox(height: AppSpace.xs),
                     if (held && !c.takenDown) ...[
                       FilledButton.tonal(key: Key('reportedLinkApprove-${c.id}'), onPressed: () => _approve(c), child: Text(l10n.adminReportsApprove)),
                       const SizedBox(height: AppSpace.xs),

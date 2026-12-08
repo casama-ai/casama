@@ -32848,6 +32848,12 @@ abstract class AppLocalizations {
   /// **'Page approved. Visitors see it again.'**
   String get adminReportsApprovedDone;
 
+  /// No description provided for @adminReportsView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get adminReportsView;
+
   /// No description provided for @adminTicketsSearch.
   ///
   /// In en, this message translates to:
