@@ -54,6 +54,10 @@ class FirstValueReached extends Notifier<bool> {
   void mark() {
     if (!state) state = true;
   }
+
+  void reset() {
+    if (state) state = false;
+  }
 }
 
 final firstValueReachedProvider = NotifierProvider<FirstValueReached, bool>(
@@ -156,6 +160,7 @@ class OnboardingMilestonesNotifier extends Notifier<OnboardingMilestonesState> {
   /// Called when a person-asked bot reply completes (`RunCompletedItem`).
   Future<void> recordCompletedReply({bool longRun = false}) async {
     ref.read(firstValueReachedProvider.notifier).mark();
+    unawaited(ref.read(heardFromFirstRunProvider.notifier).clearPersistedActive());
     final nextReplies = state.completedReplies + 1;
     final nextTrigger =
         state.notifyTrigger ??
@@ -181,6 +186,23 @@ class OnboardingMilestonesNotifier extends Notifier<OnboardingMilestonesState> {
     if (state.notifyTrigger == 'routine_created') return;
     state = state.copyWith(notifyTrigger: 'routine_created');
   }
+
+  /// Clears local onboarding milestones and intro-video state for debug onboarding replay.
+  Future<void> resetForDebug() async {
+    ref.read(firstValueReachedProvider.notifier).reset();
+    FirstRunOverlayState.resetAll();
+    state = const OnboardingMilestonesState(loaded: true);
+    final userId = _safeMilestoneUserId(ref);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('introVideo.done');
+      if (userId != null) {
+        await prefs.remove(_repliesKey(userId));
+        await prefs.remove(_sessionsKey(userId));
+        await prefs.remove(_lastSessionMsKey(userId));
+      }
+    } catch (_) {}
+  }
 }
 
 final onboardingMilestonesProvider =
@@ -198,7 +220,7 @@ final notificationsPrimerTriggerProvider = Provider.autoDispose<String?>((ref) {
   final firstRun = ref.watch(heardFromFirstRunProvider);
   final milestones = ref.watch(onboardingMilestonesProvider);
   if (!firstRun) {
-    if (!milestones.loaded) return null;
+    if (!ref.watch(firstRunKnownProvider) || !milestones.loaded) return null;
     return milestones.notifyTrigger ?? 'returning';
   }
   if (!ref.watch(firstValueReachedProvider)) return null;

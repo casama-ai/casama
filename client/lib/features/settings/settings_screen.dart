@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_browser/app_browser_flag.dart' show appBrowserTitleFor, kAppBrowserCode;
@@ -12,7 +14,10 @@ import '../voice/call_tools_sheet.dart';
 import '../chat/chat_detail.dart';
 import '../../core/fold/fold.dart';
 import '../../core/age_range.dart';
+import '../../core/ai_consent_device.dart';
 import '../../core/app_language.dart';
+import '../../core/local_cache.dart' show cacheClear, localCacheProvider;
+import '../../core/media_cache.dart' show MediaCache;
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -57,6 +62,12 @@ import '../companion/companion.dart';
 import '../referrals/invite_friends.dart';
 import '../sites/domains_providers.dart';
 import '../cloud_models/cloud_account_section.dart';
+import '../privacy/ai_consent_step.dart' show aiConsentNeededProvider;
+import '../welcome/first_value_gate.dart' show onboardingMilestonesProvider;
+import '../welcome/goal_picker_step.dart' show onboardingGoalProvider;
+import '../welcome/heard_from_step.dart' show heardFromFirstRunProvider, resetHeardFromForDebug;
+import '../welcome/post_value_trial_sheet.dart' show resetPostValueOfferForDebug;
+import '../welcome/value_intro_step.dart' show resetValueIntroForDebug;
 import 'language_sheet.dart';
 import '../move/move_switch.dart';
 import '../../core/selfhost_api.dart' show isCasamaCloud;
@@ -439,6 +450,60 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onTap: () => showIntroFilm(context, 'settings'),
                 ),
               ]),
+              if (kDebugMode)
+                ...section('Debug', [ // l10n-ok: debug-only QA tools
+                  GroupedTile(
+                    key: const Key('debugReplayOnboarding'),
+                    icon: LucideIcons.rotateCcw,
+                    title: 'Replay onboarding', // l10n-ok: debug-only QA tools
+                    subtitle: 'Reset local intro, goal & paywall state without wiping your account', // l10n-ok: debug-only QA tools
+                    showChevron: false,
+                    onTap: () async {
+                      await resetValueIntroForDebug(ref);
+                      await ref.read(onboardingGoalProvider.notifier).resetForDebug();
+                      await resetPostValueOfferForDebug(ref);
+                      await ref.read(onboardingMilestonesProvider.notifier).resetForDebug();
+                      resetHeardFromForDebug(ref);
+                      ref.read(heardFromFirstRunProvider.notifier).mark();
+                      if (context.mounted) context.go('/');
+                    },
+                  ),
+                  GroupedTile(
+                    key: const Key('debugQaWipeAccount'),
+                    icon: LucideIcons.trash2,
+                    title: 'Wipe test account & reset app', // l10n-ok: debug-only QA tools
+                    subtitle: 'Wipe this allowlisted QA account remotely, clear all local app data & sign out', // l10n-ok: debug-only QA tools
+                    destructive: true,
+                    showChevron: false,
+                    onTap: () async {
+                      final ok = await showConfirm(
+                        context: context,
+                        title: 'Wipe account & reset app?', // l10n-ok: debug-only QA tools
+                        message:
+                            'Permanently wipes this allowlisted QA account on the server, resets first-time eligibility, clears all local app storage (like a fresh install), and signs out.', // l10n-ok: debug-only QA tools
+                        confirmLabel: 'Wipe & reset', // l10n-ok: debug-only QA tools
+                        destructive: true,
+                      );
+                      if (!ok || !context.mounted) return;
+                      await runGuarded(context, () async {
+                        // Wipe remotely first while the session token is still valid, then clear
+                        // every local store so the app behaves like a brand-new install.
+                        await backend.qaWipeAccount();
+                        await resetValueIntroForDebug(ref);
+                        await ref.read(onboardingGoalProvider.notifier).resetForDebug();
+                        await resetPostValueOfferForDebug(ref);
+                        await ref.read(onboardingMilestonesProvider.notifier).resetForDebug();
+                        resetHeardFromForDebug(ref);
+                        await AiConsentDevice.save(null);
+                        await cacheClear(ref.read(localCacheProvider));
+                        await MediaCache.clear();
+                        await (await SharedPreferences.getInstance()).clear();
+                        await const FlutterSecureStorage().deleteAll().catchError((_) {});
+                        ref.invalidate(aiConsentNeededProvider);
+                      });
+                    },
+                  ),
+                ]),
               ...section(null, gapAbove: AppSpace.sm, [
                 GroupedTile(
                   icon: LucideIcons.logOutDir,

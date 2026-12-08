@@ -3406,6 +3406,10 @@ abstract class Backend {
   Future<bool> orgAnalyticsOptOut(String orgId);
   Future<void> setOrgAnalyticsOptOut(String orgId, bool optOut);
   Future<AccountDeletion> deleteAccount(String confirmEmail);
+
+  /// Debug QA helper: triggers `POST /v1/privacy/qa-wipe` (server-allowlisted via
+  /// `QA_SELF_WIPE_EMAILS`) and signs out.
+  Future<void> qaWipeAccount();
   // Two-step sign-in (D-093)
   Future<List<TwoStepFactor>> twoStepFactors();
 

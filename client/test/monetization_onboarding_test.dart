@@ -744,4 +744,58 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(IntroFilmPlayer), findsNothing);
   });
+
+  test('closing and reopening mid-onboarding restores first-run state and keeps NotificationsPrimer deferred', () async {
+    SharedPreferences.setMockInitialValues({});
+    final backend = FakeBackend();
+
+    // Session 1: brand-new account starts onboarding and closes app before finishing.
+    final firstSession = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        signedInProvider.overrideWithValue(const AsyncData(true)),
+        signInFinishedProvider.overrideWithValue(true),
+        nameStepNeededProvider.overrideWithValue(false),
+      ],
+    );
+    firstSession.read(heardFromFirstRunProvider.notifier).mark();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    firstSession.dispose();
+
+    // Reopen app before onboarding or Reply #1 completed: first-run must restore, and
+    // NotificationsPrimer must stay null rather than hijacking unfinished onboarding.
+    final reopened = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        signedInProvider.overrideWithValue(const AsyncData(true)),
+        signInFinishedProvider.overrideWithValue(true),
+        nameStepNeededProvider.overrideWithValue(false),
+      ],
+    );
+    addTearDown(reopened.dispose);
+    reopened.listen(heardFromFirstRunProvider, (_, _) {});
+    reopened.listen(valueIntroNeededProvider, (_, _) {});
+    reopened.listen(notificationsPrimerTriggerProvider, (_, _) {});
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(reopened.read(firstRunKnownProvider), isTrue);
+    expect(reopened.read(heardFromFirstRunProvider), isTrue);
+    expect(reopened.read(valueIntroNeededProvider), isTrue);
+    expect(reopened.read(notificationsPrimerTriggerProvider), isNull);
+
+    // Once Reply #1 completes, the persisted first-run flag clears for subsequent sessions.
+    await reopened.read(onboardingMilestonesProvider.notifier).recordCompletedReply(longRun: false);
+    final sessionTwo = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        signedInProvider.overrideWithValue(const AsyncData(true)),
+        signInFinishedProvider.overrideWithValue(true),
+        nameStepNeededProvider.overrideWithValue(false),
+      ],
+    );
+    addTearDown(sessionTwo.dispose);
+    sessionTwo.listen(heardFromFirstRunProvider, (_, _) {});
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(sessionTwo.read(firstRunKnownProvider), isTrue);
+    expect(sessionTwo.read(heardFromFirstRunProvider), isFalse);
+  });
 }

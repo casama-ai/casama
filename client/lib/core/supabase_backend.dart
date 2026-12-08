@@ -6659,6 +6659,15 @@ class SupabaseBackend implements Backend {
     return r;
   }
 
+  @override
+  Future<void> qaWipeAccount() async {
+    await api.api.dio.post<Map<String, dynamic>>(
+      '/v1/privacy/qa-wipe',
+      options: Options(headers: authHeaders),
+    );
+    await supabase.auth.signOut().catchError((_) {});
+  }
+
   // --- two-step sign-in (D-093) ---------------------------------------------
 
   @override

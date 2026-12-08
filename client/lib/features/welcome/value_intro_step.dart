@@ -73,15 +73,31 @@ class _ValueIntroDone extends Notifier<bool?> {
       if (orgId != null) await prefs.setBool(_introPrefKey(orgId), true);
     } catch (_) {}
   }
+
+  Future<void> resetForDebug() async {
+    state = false;
+    final userId = _introUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (userId != null) await prefs.remove(_introPrefKey(userId));
+      if (orgId != null) await prefs.remove(_introPrefKey(orgId));
+    } catch (_) {}
+  }
 }
 
 final _valueIntroDoneProvider = NotifierProvider<_ValueIntroDone, bool?>(
   _ValueIntroDone.new,
 );
 
+/// Resets the local Value Intro completion flag so debug builds can replay onboarding.
+Future<void> resetValueIntroForDebug(WidgetRef ref) =>
+    ref.read(_valueIntroDoneProvider.notifier).resetForDebug();
+
 /// False while a brand-new user's intro completion preference is still loading.
 final valueIntroKnownProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return true;
+  if (!ref.watch(firstRunKnownProvider)) return false;
   if (!ref.watch(heardFromFirstRunProvider)) return true;
   if (ref.watch(nameStepNeededProvider) != false) return true;
   if (_introUserId(ref) == null && ref.watch(currentOrgProvider) == null) {

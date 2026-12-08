@@ -52,6 +52,16 @@ class _PostValueOfferDone extends Notifier<bool?> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_offerPrefKey(scopeId), true);
   }
+
+  Future<void> resetForDebug() async {
+    state = false;
+    final scopeId = ref.read(currentOrgProvider)?.id;
+    if (scopeId == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_offerPrefKey(scopeId));
+    } catch (_) {}
+  }
 }
 
 final _postValueOfferDoneProvider =
@@ -67,12 +77,19 @@ class _FirstRunPaywallShownThisSession extends Notifier<bool> {
   }
 
   void mark() => state = true;
+  void reset() => state = false;
 }
 
 final firstRunPaywallShownThisSessionProvider =
     NotifierProvider<_FirstRunPaywallShownThisSession, bool>(
       _FirstRunPaywallShownThisSession.new,
     );
+
+/// Resets the local first-run paywall flags so debug builds can replay onboarding end-to-end.
+Future<void> resetPostValueOfferForDebug(WidgetRef ref) async {
+  ref.read(firstRunPaywallShownThisSessionProvider.notifier).reset();
+  await ref.read(_postValueOfferDoneProvider.notifier).resetForDebug();
+}
 
 /// Remote-configurable timing for the first-run Plus trial offer:
 /// `after_first_value` (default), `before_chat`, or `off`.

@@ -23,6 +23,7 @@ import '../settings/name_step.dart';
 import 'first_value_gate.dart' show firstValueReachedProvider, onboardingMilestonesProvider;
 
 String _heardFromPendingKey(String userId) => 'casama.heard_from_pending_v1_$userId';
+String _firstRunActiveKey(String userId) => 'casama.first_run_active_v1_$userId';
 
 String? _safeUserId(Ref ref) {
   try {
@@ -31,6 +32,25 @@ String? _safeUserId(Ref ref) {
     return null;
   }
 }
+
+/// False while [HeardFromFirstRun] is reading the persisted first-run flag from disk on cold start,
+/// so secondary covers like [NotificationsPrimer] never flash over unfinished onboarding.
+class _FirstRunKnown extends Notifier<bool> {
+  @override
+  bool build() {
+    if (ref.watch(signedInProvider).value != true) return true;
+    if (_safeUserId(ref) == null) return true;
+    return false;
+  }
+
+  void markLoaded() {
+    if (!state) state = true;
+  }
+}
+
+final firstRunKnownProvider = NotifierProvider<_FirstRunKnown, bool>(
+  _FirstRunKnown.new,
+);
 
 /// Persisted across app restarts so a brand-new account that backgrounds or reloads during
 /// onboarding still sees "How did you hear about us?" once (cleared when answered/skipped or once
@@ -77,21 +97,59 @@ final _heardFromPendingProvider = NotifierProvider<_HeardFromPending, bool>(
   _HeardFromPending.new,
 );
 
-/// A new account's first run started in this session (the welcome flow made its space). Only
-/// then is "How did you hear about us?" asked: never for people who joined long ago.
+/// A new account's first run is active (started when the welcome flow made its space, and
+/// persisted until Reply #1 completes so closing and reopening the app mid-onboarding resumes
+/// unfinished intro/goal screens instead of jumping to secondary prompts).
 class HeardFromFirstRun extends Notifier<bool> {
   @override
   bool build() {
-    ref.watch(signedInProvider);
+    if (ref.watch(signedInProvider).value != true) return false;
+    final userId = _safeUserId(ref);
+    if (userId != null) unawaited(_load(userId));
     return false;
+  }
+
+  Future<void> _load(String userId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!ref.mounted || _safeUserId(ref) != userId) return;
+      if (!state && prefs.getBool(_firstRunActiveKey(userId)) == true) {
+        state = true;
+      }
+    } catch (_) {
+    } finally {
+      if (ref.mounted && _safeUserId(ref) == userId) {
+        ref.read(firstRunKnownProvider.notifier).markLoaded();
+      }
+    }
   }
 
   void mark() {
     state = true;
+    ref.read(firstRunKnownProvider.notifier).markLoaded();
     final userId = _safeUserId(ref);
     if (userId != null) {
+      unawaited(_persistActive(userId, true));
       unawaited(ref.read(_heardFromPendingProvider.notifier).markPending(userId));
     }
+  }
+
+  /// Clears the persisted first-run flag once the user has reached their first reply so
+  /// Session 2+ treats them as a returning user while keeping this session's in-memory flag.
+  Future<void> clearPersistedActive() async {
+    final userId = _safeUserId(ref);
+    if (userId != null) await _persistActive(userId, false);
+  }
+
+  Future<void> _persistActive(String userId, bool active) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (active) {
+        await prefs.setBool(_firstRunActiveKey(userId), true);
+      } else {
+        await prefs.remove(_firstRunActiveKey(userId));
+      }
+    } catch (_) {}
   }
 }
 
@@ -108,11 +166,17 @@ class _HeardFromDone extends Notifier<bool> {
   }
 
   void finish() => state = true;
+  void reset() => state = false;
 }
 
 final _heardFromDoneProvider = NotifierProvider<_HeardFromDone, bool>(
   _HeardFromDone.new,
 );
+
+/// Resets the in-memory "heard from done" flag for debug onboarding replay.
+void resetHeardFromForDebug(WidgetRef ref) {
+  ref.read(_heardFromDoneProvider.notifier).reset();
+}
 
 /// Whether "How did you hear about us?" shows (docs/ADS-ATTRIBUTION-PLAN.md §6.3,
 /// docs/ONBOARDING-UX-PLAN.md D8): once, AFTER first value — on Session 2+ open or after Reply #3

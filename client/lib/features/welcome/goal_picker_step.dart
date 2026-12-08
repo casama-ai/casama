@@ -90,6 +90,17 @@ class OnboardingGoalNotifier extends Notifier<String?> {
       if (orgId != null) await prefs.setString(_goalPrefKey(orgId), goalId);
     } catch (_) {}
   }
+
+  Future<void> resetForDebug() async {
+    state = '';
+    final userId = _goalUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (userId != null) await prefs.remove(_goalPrefKey(userId));
+      if (orgId != null) await prefs.remove(_goalPrefKey(orgId));
+    } catch (_) {}
+  }
 }
 
 /// Persisted goal id (`morning_inbox`, `web_research`, `build_automate`, `personal_assistant`,
@@ -102,6 +113,7 @@ final onboardingGoalProvider =
 /// False while a brand-new user's onboarding goal preference is still loading.
 final goalPickerKnownProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return true;
+  if (!ref.watch(firstRunKnownProvider)) return false;
   if (!ref.watch(heardFromFirstRunProvider)) return true;
   if (ref.watch(nameStepNeededProvider) != false) return true;
   if (_goalUserId(ref) == null && ref.watch(currentOrgProvider) == null) {

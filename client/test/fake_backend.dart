@@ -7777,6 +7777,14 @@ class FakeBackend implements Backend {
     );
   }
 
+  bool qaWiped = false;
+
+  @override
+  Future<void> qaWipeAccount() async {
+    qaWiped = true;
+    await signOut();
+  }
+
   @override
   Future<int> retentionDays(String orgId) async => retention;
 
