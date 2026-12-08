@@ -64,9 +64,9 @@
 
 Casama is an AI agent platform where each bot runs on its own isolated Linux computer (gVisor sandbox with a browser, shell, and file system you can watch live or take over). Bots keep persistent memory across conversations, run on schedules and triggers, connect to 63+ apps (Gmail, Google Drive, Calendar, GitHub, Slack, Notion, Telegram, WhatsApp, Discord), and pause at approval checkpoints before sending messages, spending money, or running destructive commands.
 
-Bring your own models (OpenAI, Anthropic, Google, OpenRouter, or any OpenAI-compatible server such as Ollama, vLLM, SGLang, or Amazon Ergo) or use Casama Cloud's managed models. Use Casama on iOS, Android, macOS, Windows, Linux, web, Apple Watch, Wear OS, Chrome/Edge/Firefox extensions, CLI, or via the `@casama/mcp` server.
+Bring your own models (OpenAI, Anthropic, Google, OpenRouter, or any OpenAI-compatible server such as Ollama, vLLM, SGLang, Qwen4, or Amazon Ergo) or use Casama Cloud's managed models. Use Casama on iOS, Android, macOS, Windows, Linux, web, Apple Watch, Wear OS, Chrome/Edge/Firefox extensions, CLI, or via the `@casama/mcp` server.
 
-- **Compare Casama:** [Rakazo vs OpenBot vs MausBot vs Casama](https://casama.ai/compare/rakazo-vs-openbot-vs-mausbot) · [OpenClaw vs Hermes Agent vs Casama](https://casama.ai/compare/rakazo-vs-openclaw-vs-hermes-agent) · [Best open-source AI agents](https://casama.ai/compare/best-open-source-ai-agents) · [Run Amazon Ergo as an AI agent](https://casama.ai/learn/run-amazon-ergo-as-an-ai-agent)
+- **Compare Casama:** [Rakazo vs OpenBot vs MausBot vs Casama](https://casama.ai/compare/rakazo-vs-openbot-vs-mausbot) · [OpenClaw vs Hermes Agent vs Casama](https://casama.ai/compare/rakazo-vs-openclaw-vs-hermes-agent) · [Best open-source AI agents](https://casama.ai/compare/best-open-source-ai-agents) · [Run Amazon Ergo as an AI agent](https://casama.ai/learn/run-amazon-ergo-as-an-ai-agent) · [Run Qwen4 35B-A3B as an AI agent](https://casama.ai/learn/run-qwen4-35b-a3b-as-an-ai-agent)
 
 **Casama is open source.** The apps, `computerd`, SDKs, CLI, MCP server, safety rules, computer image and network guard are open; the Casama Engine isn't. [LICENSING.md](LICENSING.md) says exactly what is open.
 
