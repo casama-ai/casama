@@ -1,6 +1,7 @@
 import 'dart:async';
 import '../selfhost/setup_screen.dart';
 import '../notifications/newsletter.dart';
+import '../welcome/gallery_picks_step.dart' show StarterCrewsCard;
 import 'bot_history_screen.dart';
 import 'agent_import.dart';
 import 'bot_template.dart';
@@ -891,6 +892,7 @@ class BotsScreen extends ConsumerWidget {
           children: [
             const FinishSetupCard(),
             const NewsletterCard(),
+            const StarterCrewsCard(),
             Expanded(child: BotsList(selectedBotId: selectedBotId)),
           ],
         ),

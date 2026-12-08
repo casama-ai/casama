@@ -1,26 +1,79 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/analytics.dart';
+import '../../core/telemetry.dart';
 import '../../core/web_notification_prompt_web.dart' if (dart.library.io) '../../core/web_notification_prompt_stub.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/mascot.dart';
 
-/// "Turn on notifications", shown once after sign-in before the system prompt: a bot, the reason
-/// in one line, and the system prompt behind "Turn on". "Not now" asks again in a week.
-class NotificationsPrimer extends StatelessWidget {
-  const NotificationsPrimer({super.key, required this.onEnable, required this.onLater, this.blocked = false});
+/// "Turn on notifications", shown contextually once earned (routine created, long run, or after
+/// Reply #2; docs/ONBOARDING-UX-PLAN.md D7): a bot, the reason in one line, and the system prompt
+/// behind "Turn on". "Not now" asks again in a week.
+class NotificationsPrimer extends StatefulWidget {
+  const NotificationsPrimer({
+    super.key,
+    required this.onEnable,
+    required this.onLater,
+    this.blocked = false,
+    this.trigger = 'returning',
+  });
   final VoidCallback onEnable;
   final VoidCallback onLater;
 
   /// Chrome already refused, so Turn on cannot show the prompt until the site setting changes.
   final bool blocked;
 
+  /// Why this primer opened (`routine_created`, `long_run`, `after_reply_2`, `returning`).
+  final String trigger;
+
+  @override
+  State<NotificationsPrimer> createState() => _NotificationsPrimerState();
+}
+
+class _NotificationsPrimerState extends State<NotificationsPrimer> {
+  @override
+  void initState() {
+    super.initState();
+    Analytics.log('notifications_primer_shown', {
+      'trigger': widget.trigger,
+      'platform': Telemetry.platformName,
+    });
+  }
+
+  void _handleEnable() {
+    Analytics.log('notifications_primer_action', {
+      'action': widget.blocked ? 'settings' : 'enable',
+      'trigger': widget.trigger,
+      'granted': false,
+      'platform': Telemetry.platformName,
+    });
+    widget.onEnable();
+  }
+
+  void _handleLater() {
+    Analytics.log('notifications_primer_action', {
+      'action': 'later',
+      'trigger': widget.trigger,
+      'granted': false,
+      'platform': Telemetry.platformName,
+    });
+    widget.onLater();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
+    final contextual =
+        widget.trigger == 'routine_created' || widget.trigger == 'long_run';
+    final body = widget.blocked
+        ? l10n.notificationsPrimerBlockedBody
+        : (contextual
+              ? l10n.notificationsPrimerContextualBody
+              : l10n.notificationsPrimerBody);
     return Material(
       key: const Key('notificationsPrimer'),
       color: scheme.surface,
@@ -59,7 +112,7 @@ class NotificationsPrimer extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpace.sm),
                   Text(
-                    blocked ? l10n.notificationsPrimerBlockedBody : l10n.notificationsPrimerBody,
+                    body,
                     textAlign: TextAlign.center,
                     style: context.textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4, fontWeight: FontWeight.w400),
                   ),
@@ -82,7 +135,7 @@ class NotificationsPrimer extends StatelessWidget {
                                 label: l10n.notificationsTurnOn,
                                 background: _css(scheme.onSurface),
                                 foreground: _css(scheme.surface),
-                                onPressed: onEnable,
+                                onPressed: _handleEnable,
                               ),
                             ),
                           ),
@@ -92,7 +145,7 @@ class NotificationsPrimer extends StatelessWidget {
                   const SizedBox(height: AppSpace.xs),
                   TextButton(
                     key: const Key('notificationsNotNow'),
-                    onPressed: onLater,
+                    onPressed: _handleLater,
                     child: Text(l10n.notNow, style: TextStyle(color: scheme.onSurfaceVariant)),
                   ),
                 ],
@@ -112,7 +165,7 @@ class NotificationsPrimer extends StatelessWidget {
       shape: const StadiumBorder(),
       textStyle: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     ),
-    onPressed: onEnable,
+    onPressed: _handleEnable,
     child: Text(context.l10n.notificationsTurnOn),
   );
 }

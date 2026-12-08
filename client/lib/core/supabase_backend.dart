@@ -171,6 +171,12 @@ class SupabaseBackend implements Backend {
   @override
   String? get userId => supabase.auth.currentUser?.id;
 
+  @override
+  String? get signInProvider {
+    final p = supabase.auth.currentUser?.appMetadata['provider'];
+    return p is String && p.isNotEmpty ? p.toLowerCase() : null;
+  }
+
   /// Where sign-in emails and Google, Apple and SSO send people back to: the app itself (the
   /// casama:// scheme, which Supabase picks up), or on the web the site they came from (the
   /// server's site address would be the marketing page, not the web app).

@@ -7495,7 +7495,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatEmptySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Ask {bot} anything, or tap an idea below to get started.'**
+  /// **'Ask {bot} anything, or tap an idea below.'**
   String chatEmptySubtitle(String bot);
 
   /// No description provided for @suggestPlanDay.
@@ -52119,13 +52119,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingIntroSlide2Title.
   ///
   /// In en, this message translates to:
-  /// **'Connected to your real tools'**
+  /// **'Connected to your apps — and asks before acting'**
   String get onboardingIntroSlide2Title;
 
   /// No description provided for @onboardingIntroSlide2Body.
   ///
   /// In en, this message translates to:
-  /// **'Connect Gmail, Calendar, GitHub, Slack or Drive in one tap so your bots can read, draft and organize real work.'**
+  /// **'Connect Gmail, Calendar, GitHub or Slack in one tap. Your bots draft and organize real work, and always wait for your OK before sending or spending.'**
   String get onboardingIntroSlide2Body;
 
   /// No description provided for @onboardingIntroSlide3Title.
@@ -52305,7 +52305,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstReplyConnectNudge.
   ///
   /// In en, this message translates to:
-  /// **'Connect Gmail or Calendar so your bot can work with your real schedule'**
+  /// **'Connect Gmail or Calendar to unlock your real schedule'**
   String get firstReplyConnectNudge;
 
   /// No description provided for @firstReplyConnectAction.
@@ -52319,6 +52319,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try {tier} free for {days} days'**
   String upgradePromptTryTier(String tier, int days);
+
+  /// No description provided for @onboardingIntroChipApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks before acting'**
+  String get onboardingIntroChipApprovals;
+
+  /// No description provided for @onboardingWatchOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch 60s overview'**
+  String get onboardingWatchOverview;
+
+  /// No description provided for @onboardingWatchDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch {seconds}s demo'**
+  String onboardingWatchDemo(int seconds);
+
+  /// No description provided for @notificationsPrimerContextualBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.'**
+  String get notificationsPrimerContextualBody;
+
+  /// No description provided for @paywallContinueFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Free'**
+  String get paywallContinueFree;
+
+  /// No description provided for @paywallHeroGoalMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run your morning brief & inbox on autopilot'**
+  String get paywallHeroGoalMorningTitle;
+
+  /// No description provided for @paywallHeroGoalResearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your bot 30 hrs of live browsing'**
+  String get paywallHeroGoalResearchTitle;
+
+  /// No description provided for @paywallHeroGoalBuildTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build & publish with 20× more daily room'**
+  String get paywallHeroGoalBuildTitle;
+
+  /// No description provided for @paywallHeroGoalOrganizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your whole week running smoothly'**
+  String get paywallHeroGoalOrganizeTitle;
+
+  /// No description provided for @starterCapDailyRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get starterCapDailyRoutine;
+
+  /// No description provided for @starterCapConnectsGmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Gmail'**
+  String get starterCapConnectsGmail;
+
+  /// No description provided for @starterCapGoogleCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get starterCapGoogleCalendar;
+
+  /// No description provided for @starterCapLiveBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Live browser'**
+  String get starterCapLiveBrowser;
+
+  /// No description provided for @starterCapPriceWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Price watch'**
+  String get starterCapPriceWatch;
+
+  /// No description provided for @starterCapDeepResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get starterCapDeepResearch;
+
+  /// No description provided for @starterCapLiveWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get starterCapLiveWebsite;
+
+  /// No description provided for @starterCapSlidesPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Slides'**
+  String get starterCapSlidesPdf;
+
+  /// No description provided for @starterCapConnectsGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get starterCapConnectsGithub;
+
+  /// No description provided for @starterCapSmartReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get starterCapSmartReminders;
+
+  /// No description provided for @starterCrewsCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore starter crews'**
+  String get starterCrewsCardTitle;
+
+  /// No description provided for @starterCrewsCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ready-made bots for work, research or life'**
+  String get starterCrewsCardSubtitle;
 }
 
 class _AppLocalizationsDelegate

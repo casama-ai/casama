@@ -13,6 +13,7 @@ import '../../core/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/app_card.dart';
 import '../../ui/bottom_padding.dart';
 import '../../ui/edge_fade.dart';
 import '../../ui/lucide_names.dart';
@@ -304,6 +305,9 @@ class _PicksPageState extends ConsumerState<_PicksPage> {
       'action': 'skipped',
     });
     ref.read(galleryPicksDoneProvider.notifier).finish();
+    if (mounted && Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    }
   }
 
   Future<void> _add(GalleryItem set) async {
@@ -336,6 +340,9 @@ class _PicksPageState extends ConsumerState<_PicksPage> {
             ? l10n.galleryPicksAdded(set.name)
             : l10n.galleryPicksAddedNeedsApps(set.name, apps),
       );
+      if (mounted && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -1393,4 +1400,87 @@ class _SetCover extends StatelessWidget {
     url: set.cover,
     icon: lucideByName(set.icon) ?? LucideIcons.package,
   );
+}
+
+/// Calm, dismissible Bots-tab card for discovering starter crews (docs/ONBOARDING-UX-PLAN.md D9),
+/// replacing the old full-screen first-run cover so new users master their first bot before adding
+/// more.
+class StarterCrewsCard extends ConsumerWidget {
+  const StarterCrewsCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(galleryPicksDoneProvider) != false) {
+      return const SizedBox.shrink();
+    }
+    final bots = ref.watch(botsProvider).value;
+    if (bots == null || bots.isEmpty) return const SizedBox.shrink();
+    final sets = ref.watch(gallerySetsProvider).value;
+    if (sets == null || sets.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final scheme = context.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.xs, AppSpace.md, AppSpace.xs),
+      child: AppCard(
+        key: const Key('starterCrewsCard'),
+        onTap: () {
+          Analytics.log('gallery_picks_card_action', {'action': 'open'});
+          Navigator.of(context, rootNavigator: true).push<void>(
+            MaterialPageRoute(
+              fullscreenDialog: true,
+              builder: (_) => const GalleryPicksStep(),
+            ),
+          );
+        },
+        radius: AppRadius.tile,
+        padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 10, 4, 10),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: scheme.primary.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: Icon(LucideIcons.sparkles, size: 17, color: scheme.primary),
+            ),
+            const SizedBox(width: AppSpace.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.starterCrewsCardTitle,
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.3,
+                    ),
+                  ),
+                  Text(
+                    l10n.starterCrewsCardSubtitle,
+                    style: context.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              key: const Key('dismissStarterCrewsCard'),
+              tooltip: l10n.dismiss,
+              icon: Icon(LucideIcons.x, size: 16, color: scheme.onSurfaceVariant),
+              visualDensity: VisualDensity.compact,
+              onPressed: () {
+                Analytics.log('gallery_picks_card_action', {'action': 'dismiss'});
+                ref.read(galleryPicksDoneProvider.notifier).finish();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

@@ -125,4 +125,22 @@ void main() {
     expect(verb.style!.color, isNot(shine));
     expect(find.descendant(of: find.byType(ShellHeader), matching: find.byType(Shimmer)), findsOneWidget);
   });
+
+  testWidgets('WorkingIndicator handles rapid repeated status changes without duplicate keys', (tester) async {
+    Future<void> pumpStatus(String status) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: WorkingIndicator(status: status)),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    await pumpStatus('Getting ready…');
+    await pumpStatus('Thinking…');
+    await pumpStatus('Getting ready…');
+    await pumpStatus('Searching…');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(WorkingIndicator), findsOneWidget);
+  });
 }

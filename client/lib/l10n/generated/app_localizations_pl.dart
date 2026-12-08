@@ -33471,4 +33471,75 @@ class AppLocalizationsPl extends AppLocalizations {
   String upgradePromptTryTier(String tier, int days) {
     return 'Wypróbuj $tier za darmo przez $days dni';
   }
+
+  @override
+  String get onboardingIntroChipApprovals => 'Asks before acting';
+
+  @override
+  String get onboardingWatchOverview => 'Watch 60s overview';
+
+  @override
+  String onboardingWatchDemo(int seconds) {
+    return 'Watch ${seconds}s demo';
+  }
+
+  @override
+  String get notificationsPrimerContextualBody =>
+      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+
+  @override
+  String get paywallContinueFree => 'Continue with Free';
+
+  @override
+  String get paywallHeroGoalMorningTitle =>
+      'Run your morning brief & inbox on autopilot';
+
+  @override
+  String get paywallHeroGoalResearchTitle =>
+      'Give your bot 30 hrs of live browsing';
+
+  @override
+  String get paywallHeroGoalBuildTitle =>
+      'Build & publish with 20× more daily room';
+
+  @override
+  String get paywallHeroGoalOrganizeTitle =>
+      'Keep your whole week running smoothly';
+
+  @override
+  String get starterCapDailyRoutine => 'Routine';
+
+  @override
+  String get starterCapConnectsGmail => 'Gmail';
+
+  @override
+  String get starterCapGoogleCalendar => 'Calendar';
+
+  @override
+  String get starterCapLiveBrowser => 'Live browser';
+
+  @override
+  String get starterCapPriceWatch => 'Price watch';
+
+  @override
+  String get starterCapDeepResearch => 'Research';
+
+  @override
+  String get starterCapLiveWebsite => 'Website';
+
+  @override
+  String get starterCapSlidesPdf => 'Slides';
+
+  @override
+  String get starterCapConnectsGithub => 'GitHub';
+
+  @override
+  String get starterCapSmartReminders => 'Schedule';
+
+  @override
+  String get starterCrewsCardTitle => 'Explore starter crews';
+
+  @override
+  String get starterCrewsCardSubtitle =>
+      'Add ready-made bots for work, research or life';
 }

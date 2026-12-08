@@ -7,6 +7,8 @@ import 'package:casama/core/router.dart';
 import 'package:casama/features/billing/billing_screen.dart';
 import 'package:casama/features/billing/paywall.dart';
 import 'package:casama/features/billing/usage_trial_pill.dart';
+import 'package:casama/features/chat/widgets/intro_video.dart'
+    show IntroFilmPlayer, introPlayerAvailableOverride;
 import 'package:casama/features/library/library_providers.dart';
 import 'package:casama/features/settings/name_step.dart';
 import 'package:casama/features/welcome/first_value_gate.dart';
@@ -31,6 +33,7 @@ import 'fake_backend.dart';
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    FirstRunOverlayState.resetAll();
   });
 
   test('paywallFacts leads with daily capacity and tasks instead of raw credit dollars', () {
@@ -55,13 +58,28 @@ void main() {
     expect(facts.any((f) => f.contains('1 person')), isFalse);
   });
 
-  test('starterTasksForGoal returns 3 tailored tasks for each goal', () {
+  test('starterTasksForGoal and goalStartersFor return 3 tailored tasks with at most 1 OAuth starter per goal', () {
     for (final goal in OnboardingGoal.values) {
       final tasks = starterTasksForGoal(goal.id);
+      final cards = goalStartersFor(goal.id);
       expect(tasks, hasLength(3), reason: 'goal ${goal.id} should have 3 starters');
+      expect(cards, hasLength(3), reason: 'goal ${goal.id} should have 3 rich cards');
+      for (final card in cards) {
+        expect(card.title.trim(), isNotEmpty);
+        expect(card.subtitle.trim(), isNotEmpty);
+        expect(card.prompt.trim(), isNotEmpty);
+        expect(card.capabilityKey.trim(), isNotEmpty);
+      }
+      final oauthCount = cards.where((c) => c.requiresConnection).length;
+      expect(
+        oauthCount,
+        lessThanOrEqualTo(1),
+        reason: 'goal ${goal.id} should keep at least 2 zero-setup instant starters',
+      );
     }
     expect(starterTasksForGoal('skip'), isEmpty);
     expect(starterTasksForGoal(null), isEmpty);
+    expect(goalStartersFor('skip'), isEmpty);
   });
 
   test('resolveOnboardingPaywallTiming honors remote flags with after_first_value default', () {
@@ -271,7 +289,9 @@ void main() {
     expect(find.byKey(const Key('valueIntroSkip')), findsOneWidget);
     await tester.tap(find.byKey(const Key('valueIntroNext')));
     await tester.pumpAndSettle();
-    expect(find.text('Connected to your real tools'), findsOneWidget);
+    expect(find.text('Connected to your apps — and asks before acting'), findsOneWidget);
+    expect(find.byKey(const Key('valueIntroWatchOverview')), findsOneWidget);
+    expect(find.byKey(const Key('valueIntroPlay-1')), findsOneWidget);
   });
 
   testWidgets('GoalPickerStep shows all 4 goal cards', (tester) async {
@@ -521,5 +541,207 @@ void main() {
     );
     addTearDown(orgBContainer.dispose);
     expect(orgBContainer.read(librarySeenProvider), isNull);
+  });
+
+  test('notificationsPrimerTriggerProvider stays null before first value and unlocks contextually', () async {
+    SharedPreferences.setMockInitialValues({});
+    final backend = FakeBackend();
+    final container = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(backend),
+        signedInProvider.overrideWith((_) => Stream.value(true)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    // Brand-new first run: never asks before Reply #1.
+    container.read(heardFromFirstRunProvider.notifier).mark();
+    expect(container.read(notificationsPrimerTriggerProvider), isNull);
+
+    // Short Reply #1: still deferred (Reply #1 belongs to the paywall / chat).
+    await container.read(onboardingMilestonesProvider.notifier).recordCompletedReply(longRun: false);
+    expect(container.read(notificationsPrimerTriggerProvider), isNull);
+
+    // Reply #2 unlocks after_reply_2.
+    await container.read(onboardingMilestonesProvider.notifier).recordCompletedReply(longRun: false);
+    expect(container.read(notificationsPrimerTriggerProvider), 'after_reply_2');
+
+    // Creating a routine upgrades trigger to routine_created.
+    container.read(onboardingMilestonesProvider.notifier).recordRoutineCreated();
+    expect(container.read(notificationsPrimerTriggerProvider), 'routine_created');
+  });
+
+  test('passkeyPromptTriggerProvider differentiates email vs OAuth thresholds', () async {
+    // Email user on Session 2 with 3 replies -> eligible ('session_2').
+    SharedPreferences.setMockInitialValues({
+      'casama.completed_replies_v1_me': 3,
+      'casama.session_count_v1_me': 2,
+      'casama.last_session_ms_v1_me': DateTime.now().millisecondsSinceEpoch,
+    });
+    final emailBackend = FakeBackend()..fakeSignInProvider = 'email';
+    final emailContainer = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(emailBackend),
+        signedInProvider.overrideWithValue(const AsyncData(true)),
+        signInFinishedProvider.overrideWithValue(true),
+      ],
+    );
+    addTearDown(emailContainer.dispose);
+    final emailSub = emailContainer.listen(onboardingMilestonesProvider, (_, _) {});
+    addTearDown(emailSub.close);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(emailContainer.read(passkeyPromptTriggerProvider), 'session_2');
+
+    // OAuth user on Session 2 with 3 replies -> still deferred until Session 3 + 5 replies.
+    final oauthBackend = FakeBackend()..fakeSignInProvider = 'google';
+    final oauthContainer = ProviderContainer(
+      overrides: [
+        backendProvider.overrideWithValue(oauthBackend),
+        signedInProvider.overrideWithValue(const AsyncData(true)),
+        signInFinishedProvider.overrideWithValue(true),
+      ],
+    );
+    addTearDown(oauthContainer.dispose);
+    final oauthSub = oauthContainer.listen(onboardingMilestonesProvider, (_, _) {});
+    addTearDown(oauthSub.close);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(oauthContainer.read(passkeyPromptTriggerProvider), isNull);
+  });
+
+  testWidgets('FirstRunPaywallLauncher defers when composer is focused and personalizes hero by goal', (tester) async {
+    await setSize(tester, const Size(430, 1400));
+    final backend = FakeBackend()
+      ..billingEnabled = true
+      ..trialAvailable = true
+      ..catalogPlans = trialPlans();
+    final testRouter = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('Chat home'))),
+      ],
+    );
+    addTearDown(testRouter.dispose);
+
+    late ProviderContainer container;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          storeProvider.overrideWithValue(FakeStore(null)),
+          platformProvider.overrideWithValue(TargetPlatform.macOS),
+          signedInProvider.overrideWith((_) => Stream.value(true)),
+          signInFinishedProvider.overrideWithValue(true),
+          nameStepNeededProvider.overrideWithValue(false),
+          routerProvider.overrideWithValue(testRouter),
+          firstRunPaywallLauncherProvider.overrideWith(
+            (ref) => FirstRunPaywallLauncher(ref, afterValueDelay: Duration.zero),
+          ),
+        ],
+        child: Consumer(
+          builder: (context, ref, _) {
+            container = ProviderScope.containerOf(context);
+            ref.watch(postValueOfferNeededProvider);
+            return MaterialApp.router(
+              routerConfig: testRouter,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    container.read(heardFromFirstRunProvider.notifier).mark();
+    await container.read(onboardingGoalProvider.notifier).select('morning_inbox');
+    await container.read(organizationsProvider.future);
+    await container.read(billingProvider.future);
+    await container.read(planCatalogProvider.future);
+    container.read(firstValueReachedProvider.notifier).mark();
+    await tester.pumpAndSettle();
+
+    // While user is actively composing Message #2, launcher must defer.
+    FirstRunOverlayState.composerFocused = true;
+    container.read(firstRunPaywallLauncherProvider).maybeLaunch(preChatClear: true);
+    await settle(tester);
+    expect(find.byType(PaywallScreen), findsNothing);
+
+    // Once idle, launcher opens goal-personalized PaywallScreen with Continue with Free.
+    FirstRunOverlayState.composerFocused = false;
+    container.read(firstRunPaywallLauncherProvider).maybeLaunch(preChatClear: true);
+    await settle(tester);
+    expect(find.byType(PaywallScreen), findsOneWidget);
+    expect(find.text('Run your morning brief & inbox on autopilot'), findsOneWidget);
+    expect(find.byKey(const Key('paywallContinueFree')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('paywallContinueFree')));
+    await settle(tester);
+    expect(find.byType(PaywallScreen), findsNothing);
+    expect(PaywallState.active, isFalse);
+  });
+
+  testWidgets('ValueIntroStep video preview buttons push IntroFilmPlayer even when mounted above Router', (tester) async {
+    await setSize(tester, const Size(430, 900));
+    introPlayerAvailableOverride = true;
+    addTearDown(() => introPlayerAvailableOverride = null);
+
+    final events = <(String, Map<String, Object>?)>[];
+    Analytics.onCaptureForTest = (event, props) => events.add((event, props));
+    addTearDown(() => Analytics.onCaptureForTest = null);
+
+    final testRouter = GoRouter(
+      routes: [GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('behind')))],
+    );
+    addTearDown(testRouter.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          platformProvider.overrideWithValue(TargetPlatform.macOS),
+          signedInProvider.overrideWith((_) => Stream.value(true)),
+        ],
+        child: MaterialApp.router(
+          routerConfig: testRouter,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => Stack(
+            children: [
+              child ?? const SizedBox.shrink(),
+              const Positioned.fill(child: ValueIntroStep()),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap header "Watch 60s overview".
+    await tester.tap(find.byKey(const Key('valueIntroWatchOverview')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(IntroFilmPlayer), findsOneWidget);
+    expect(
+      events.where((e) => e.$1 == 'onboarding_reel_played' && e.$2?['reel_id'] == 'k1'),
+      hasLength(1),
+    );
+    await tester.tap(find.byKey(const Key('introFilmClose')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(IntroFilmPlayer), findsNothing);
+
+    // Tap card demo pill "Watch 26s demo".
+    await tester.tap(find.byKey(const Key('valueIntroPlay-0')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(IntroFilmPlayer), findsOneWidget);
+    expect(
+      events.where((e) => e.$1 == 'onboarding_reel_played' && e.$2?['reel_id'] == 'a1'),
+      hasLength(1),
+    );
+    await tester.tap(find.byKey(const Key('introFilmClose')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(IntroFilmPlayer), findsNothing);
   });
 }

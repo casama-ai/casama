@@ -770,13 +770,15 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "onboarding_intro_completed": [
     "skipped",
-    "slides_seen"
+    "slides_seen",
+    "reels_played"
   ],
   "onboarding_goal_selected": [
     "goal_id"
   ],
   "onboarding_heard_from_viewed": [
-    "platform"
+    "platform",
+    "timing"
   ],
   "onboarding_heard_from_submitted": [
     "skipped",
@@ -797,6 +799,35 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "first_reply_connect_nudge_tapped": [
     "goal_id"
+  ],
+  "onboarding_reel_played": [
+    "reel_id",
+    "card_index",
+    "player",
+    "platform"
+  ],
+  "notifications_primer_shown": [
+    "trigger",
+    "platform"
+  ],
+  "notifications_primer_action": [
+    "action",
+    "trigger",
+    "granted",
+    "platform"
+  ],
+  "passkey_prompt_shown": [
+    "trigger",
+    "auth_method",
+    "platform"
+  ],
+  "passkey_prompt_action": [
+    "action",
+    "reason",
+    "auth_method"
+  ],
+  "gallery_picks_card_action": [
+    "action"
   ]
 };
 

@@ -14,32 +14,50 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/glow_button.dart';
 import '../../ui/splash_scene.dart';
+import '../chat/widgets/intro_video.dart' show showOnboardingReel;
 import '../settings/name_step.dart';
 import 'heard_from_step.dart';
+import 'onboarding_reel_stage.dart';
 import 'onboarding_stages.dart';
 
 String _introPrefKey(String? scopeId) =>
     'onboarding_intro_done_v1_${scopeId ?? 'default'}';
 
+String? _introUserId(Ref ref) {
+  try {
+    return ref.read(backendProvider).userId;
+  } catch (_) {
+    return null;
+  }
+}
+
 class _ValueIntroDone extends Notifier<bool?> {
   @override
   bool? build() {
     if (ref.watch(signedInProvider).value != true) return true;
-    final scopeId = ref.watch(currentOrgProvider)?.id;
+    final userId = _introUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    final scopeId = userId ?? orgId;
     if (scopeId == null) return null;
-    unawaited(_load(scopeId));
+    unawaited(_load(userId: userId, orgId: orgId));
     return null;
   }
 
-  Future<void> _load(String scopeId) async {
+  Future<void> _load({required String? userId, required String? orgId}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (!ref.mounted || ref.read(currentOrgProvider)?.id != scopeId || state != null) {
+      final currentScope = _introUserId(ref) ?? ref.read(currentOrgProvider)?.id;
+      if (!ref.mounted || currentScope != (userId ?? orgId) || state != null) {
         return;
       }
-      state = prefs.getBool(_introPrefKey(scopeId)) ?? false;
+      final doneByUser =
+          userId != null && (prefs.getBool(_introPrefKey(userId)) ?? false);
+      final doneByOrg =
+          orgId != null && (prefs.getBool(_introPrefKey(orgId)) ?? false);
+      state = doneByUser || doneByOrg;
     } catch (_) {
-      if (ref.mounted && ref.read(currentOrgProvider)?.id == scopeId && state == null) {
+      final currentScope = _introUserId(ref) ?? ref.read(currentOrgProvider)?.id;
+      if (ref.mounted && currentScope == (userId ?? orgId) && state == null) {
         state = false;
       }
     }
@@ -47,10 +65,13 @@ class _ValueIntroDone extends Notifier<bool?> {
 
   Future<void> markDone() async {
     state = true;
-    final scopeId = ref.read(currentOrgProvider)?.id;
-    if (scopeId == null) return;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_introPrefKey(scopeId), true);
+    final userId = _introUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (userId != null) await prefs.setBool(_introPrefKey(userId), true);
+      if (orgId != null) await prefs.setBool(_introPrefKey(orgId), true);
+    } catch (_) {}
   }
 }
 
@@ -63,17 +84,22 @@ final valueIntroKnownProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return true;
   if (!ref.watch(heardFromFirstRunProvider)) return true;
   if (ref.watch(nameStepNeededProvider) != false) return true;
-  if (ref.watch(currentOrgProvider) == null) return false;
+  if (_introUserId(ref) == null && ref.watch(currentOrgProvider) == null) {
+    return false;
+  }
   return ref.watch(_valueIntroDoneProvider) != null;
 });
 
 /// True while the brand-new user should see the 3-card value-first intro before chat
-/// (MONETIZATION-AND-ONBOARDING-PLAN §3.1). Returning users never see it.
+/// (MONETIZATION-AND-ONBOARDING-PLAN §3.1, ONBOARDING-UX-PLAN D2). Keyed by `userId` so it can
+/// show immediately while `startWelcome()` creates the personal workspace in parallel.
 final valueIntroNeededProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return false;
   if (!ref.watch(heardFromFirstRunProvider)) return false;
   if (ref.watch(nameStepNeededProvider) != false) return false;
-  if (ref.watch(currentOrgProvider) == null) return false;
+  if (_introUserId(ref) == null && ref.watch(currentOrgProvider) == null) {
+    return false;
+  }
   return ref.watch(_valueIntroDoneProvider) == false;
 });
 
@@ -82,17 +108,33 @@ final valueIntroNeededProvider = Provider<bool>((ref) {
 ///
 /// Adapts across every screen size: scroll-safe full-bleed pager with live scroll-driven stage
 /// parallax on phones, and an editorial two-pane frosted showcase on tablet/desktop (>= 820px).
-class ValueIntroStep extends ConsumerStatefulWidget {
+/// Sits above `Router`'s navigator inside `_FirstRunSteps`, so it provides its own [Navigator]
+/// for playing onboarding reels fullscreen over the intro cards.
+class ValueIntroStep extends StatelessWidget {
   const ValueIntroStep({super.key});
 
   @override
-  ConsumerState<ValueIntroStep> createState() => _ValueIntroStepState();
+  Widget build(BuildContext context) => Navigator(
+    onGenerateRoute: (_) => PageRouteBuilder<void>(
+      transitionDuration: Duration.zero,
+      reverseTransitionDuration: Duration.zero,
+      pageBuilder: (_, _, _) => const _ValueIntroPage(),
+    ),
+  );
 }
 
-class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
+class _ValueIntroPage extends ConsumerStatefulWidget {
+  const _ValueIntroPage();
+
+  @override
+  ConsumerState<_ValueIntroPage> createState() => _ValueIntroStepState();
+}
+
+class _ValueIntroStepState extends ConsumerState<_ValueIntroPage> {
   final _pages = PageController();
   var _page = 0;
   var _maxSeen = 1;
+  var _reelsPlayed = 0;
   var _logged = false;
   var _done = false;
   var _wasWide = false;
@@ -122,8 +164,21 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
     Analytics.log('onboarding_intro_completed', {
       'skipped': skipped,
       'slides_seen': _maxSeen,
+      'reels_played': _reelsPlayed,
     });
     unawaited(ref.read(_valueIntroDoneProvider.notifier).markDone());
+  }
+
+  Future<void> _playReel(OnboardingReel reel, {required int cardIndex}) async {
+    Haptic.select();
+    final played = await showOnboardingReel(
+      context,
+      film: reel.filmUri,
+      fallbackUrl: reel.fallbackUri,
+      reelId: reel.id,
+      cardIndex: cardIndex,
+    );
+    if (played && mounted) setState(() => _reelsPlayed += 1);
   }
 
   void _goTo(int index) {
@@ -152,12 +207,31 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
     _goTo(_page + 1);
   }
 
-  Widget _stageFor(int index, List<String> chips, double pageDelta) =>
-      switch (index) {
-        0 => OnboardingComputerStage(chips: chips, pageDelta: pageDelta),
-        1 => OnboardingToolsStage(pageDelta: pageDelta),
-        _ => OnboardingAutopilotStage(chips: chips, pageDelta: pageDelta),
-      };
+  OnboardingReel _reelFor(int index, {required bool wide}) => switch (index) {
+    0 => wide ? kOnboardingComputerReelWide : kOnboardingComputerReelPortrait,
+    1 => kOnboardingToolsReel,
+    _ => kOnboardingAutopilotReel,
+  };
+
+  Widget _stageFor(
+    int index,
+    List<String> chips,
+    double pageDelta, {
+    required bool wide,
+  }) {
+    final fallback = switch (index) {
+      0 => OnboardingComputerStage(chips: chips, pageDelta: pageDelta),
+      1 => OnboardingToolsStage(pageDelta: pageDelta),
+      _ => OnboardingAutopilotStage(chips: chips, pageDelta: pageDelta),
+    };
+    final reel = _reelFor(index, wide: wide);
+    return OnboardingReelStage(
+      cardIndex: index,
+      reel: reel,
+      fallback: fallback,
+      onPlay: () => unawaited(_playReel(reel, cardIndex: index)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +253,7 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
         LucideIcons.plug,
         l10n.onboardingIntroSlide2Title,
         l10n.onboardingIntroSlide2Body,
-        const ['Gmail', 'Calendar', 'GitHub', 'Slack', 'Drive'],
+        [l10n.onboardingIntroChipApprovals, 'Gmail', 'Calendar', 'GitHub', 'Slack'],
       ),
       (
         LucideIcons.clock,
@@ -356,7 +430,7 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
                                         ),
                                     child: KeyedSubtree(
                                       key: ValueKey('wideStage-$_page'),
-                                      child: _stageFor(_page, chips, 0),
+                                      child: _stageFor(_page, chips, 0, wide: true),
                                     ),
                                   ),
                                 ),
@@ -372,12 +446,44 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
                                     Row(
                                       children: [
                                         dotRow(align: MainAxisAlignment.start),
-                                        const Spacer(),
-                                        TextButton(
-                                          key: const Key('valueIntroSkip'),
-                                          onPressed: () =>
-                                              _finish(skipped: true),
-                                          child: Text(l10n.onboardingSkip),
+                                        const SizedBox(width: AppSpace.xs),
+                                        Expanded(
+                                          child: Align(
+                                            alignment: Alignment.centerRight,
+                                            child: Wrap(
+                                              alignment: WrapAlignment.end,
+                                              crossAxisAlignment: WrapCrossAlignment.center,
+                                              spacing: AppSpace.xxs,
+                                              children: [
+                                                TextButton.icon(
+                                                  key: const Key('valueIntroWatchOverview'),
+                                                  style: TextButton.styleFrom(
+                                                    visualDensity: VisualDensity.compact,
+                                                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                                                  ),
+                                                  onPressed: () => unawaited(
+                                                    _playReel(kOnboardingOverviewReel, cardIndex: -1),
+                                                  ),
+                                                  icon: const Icon(LucideIcons.play, size: 14),
+                                                  label: Text(
+                                                    l10n.onboardingWatchOverview,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                                TextButton(
+                                                  key: const Key('valueIntroSkip'),
+                                                  style: TextButton.styleFrom(
+                                                    visualDensity: VisualDensity.compact,
+                                                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                                                  ),
+                                                  onPressed: () =>
+                                                      _finish(skipped: true),
+                                                  child: Text(l10n.onboardingSkip),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -488,10 +594,34 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
                             children: [
+                              Expanded(
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: TextButton.icon(
+                                    key: const Key('valueIntroWatchOverview'),
+                                    style: TextButton.styleFrom(
+                                      visualDensity: VisualDensity.compact,
+                                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                                    ),
+                                    onPressed: () => unawaited(
+                                      _playReel(kOnboardingOverviewReel, cardIndex: -1),
+                                    ),
+                                    icon: const Icon(LucideIcons.play, size: 14),
+                                    label: Text(
+                                      l10n.onboardingWatchOverview,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ),
+                              ),
                               TextButton(
                                 key: const Key('valueIntroSkip'),
+                                style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                                ),
                                 onPressed: () => _finish(skipped: true),
                                 child: Text(l10n.onboardingSkip),
                               ),
@@ -537,7 +667,7 @@ class _ValueIntroStepState extends ConsumerState<ValueIntroStep> {
                                                   : _page.toDouble();
                                               final delta = (i - currentPage)
                                                   .clamp(-1.0, 1.0);
-                                              return _stageFor(i, chips, delta);
+                                              return _stageFor(i, chips, delta, wide: false);
                                             },
                                           ),
                                         ),

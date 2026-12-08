@@ -50,6 +50,7 @@ import '../island/run_tracker.dart';
 import '../billing/out_of_credits.dart';
 import '../billing/paywall.dart';
 import '../billing/usage_trial_pill.dart';
+import '../welcome/first_value_gate.dart' show FirstRunOverlayState;
 import '../welcome/goal_picker_step.dart';
 import '../welcome/heard_from_step.dart';
 import '../bots/bot_email.dart';
@@ -616,6 +617,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _lifecycle = AppLifecycleListener(onResume: _backInFront);
     serverReachability.addListener(_serverBack);
     _input.addListener(_saveDraftSoon);
+    _input.addListener(_syncComposerFocused);
+    _focus.addListener(_syncComposerFocused);
     _listenToBot();
     // What this chat shows (a routine's result, a reply) is read once the chat is open, including
     // notifications that arrive while it is.
@@ -796,11 +799,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
   }
 
+  void _syncComposerFocused() {
+    final typing = _input.text.trim().isNotEmpty;
+    FirstRunOverlayState.composerFocused =
+        (_focus.hasFocus && (!_keyboardFirst || typing)) || typing;
+  }
+
   @override
   void dispose() {
     _goneTimer?.cancel();
     _convoRefreshTimer?.cancel();
     serverReachability.removeListener(_serverBack);
+    _input.removeListener(_syncComposerFocused);
+    _focus.removeListener(_syncComposerFocused);
+    FirstRunOverlayState.composerFocused = false;
     DroppedFiles.release(_droppedFromApp);
     _chatFocus.close(_focusedConversation);
     _lifecycle.dispose();
@@ -3248,18 +3260,31 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
     // Written for this person by the server (D-338); the app's own while it first loads (hidden, so
     // nothing jumps) or when the server can't give them.
     final goalId = ref.watch(onboardingGoalProvider);
-    final goalStarters = starterTasksForGoal(goalId);
+    final goalCards = goalStartersFor(goalId);
     final personal = ref.watch(botStartersProvider(botId));
     final served = personal.value;
     // Apply goal-picked starters on first run, or after botStartersProvider finishes loading when
     // the bot has no custom starters — so specialized Gallery bots never flash generic prompts.
     final useGoalStarters =
-        goalStarters.isNotEmpty &&
+        goalCards.isNotEmpty &&
         (ref.watch(heardFromFirstRunProvider) ||
             (!personal.isLoading && (served == null || served.items.isEmpty)));
+    String? capabilityLabel(String key) => switch (key) {
+      'daily_routine' => l10n.starterCapDailyRoutine,
+      'connects_gmail' => l10n.starterCapConnectsGmail,
+      'google_calendar' => l10n.starterCapGoogleCalendar,
+      'live_browser' => l10n.starterCapLiveBrowser,
+      'price_watch' => l10n.starterCapPriceWatch,
+      'deep_research' => l10n.starterCapDeepResearch,
+      'live_website' => l10n.starterCapLiveWebsite,
+      'slides_pdf' => l10n.starterCapSlidesPdf,
+      'connects_github' => l10n.starterCapConnectsGithub,
+      'smart_reminders' => l10n.starterCapSmartReminders,
+      _ => null,
+    };
     final waiting = !useGoalStarters && served == null && personal.isLoading;
     final suggestions = useGoalStarters
-        ? goalStarters
+        ? [for (final s in goalCards) (s.emoji, s.prompt)]
         : served != null && served.items.isNotEmpty
         ? [for (final s in served.items) (s.emoji, s.text)]
         : _suggestions(context);
@@ -3273,6 +3298,23 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
     final runsChat = ref.watch(backendProvider).keyProviders.runsChat;
     final hasOwnChatKey = keys.any((k) => k.id != casamaCloudCredentialId && runsChat.contains(k.provider));
     final needsOwnProvider = billing?.casamaModels == BillingSummaryCasamaModelsEnum.off && !hasOwnChatKey;
+    final wantsGoalConnectNudge = goalId == 'morning_inbox' || goalId == 'build_automate';
+    final attachedApps = wantsGoalConnectNudge ? ref.watch(botIntegrationIdsProvider(botId)).value : null;
+    final connectedGroups = wantsGoalConnectNudge ? ref.watch(connectedAppGroupsProvider).value : null;
+    final hasConnectedApp =
+        (attachedApps?.isNotEmpty ?? false) ||
+        (connectedGroups?.any(
+              (g) => g.accounts.any(
+                (a) =>
+                    a.isConnected &&
+                    (a.botIds.contains(botId) || (!a.isHub && (attachedApps?.contains(a.integrationId) ?? false))),
+              ),
+            ) ??
+            false);
+    // Show the contextual connect banner instead of the generic "Connect your apps" pill so the
+    // empty chat never stacks two competing connect CTAs on top of each other.
+    final showGoalConnectNudge =
+        wantsGoalConnectNudge && attachedApps != null && connectedGroups != null && !hasConnectedApp;
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
@@ -3344,7 +3386,7 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _HeroMark(name: name, avatar: avatar).appCardEntrance(),
-                    const SizedBox(height: AppSpace.lg),
+                    const SizedBox(height: AppSpace.md),
                     Text(
                       l10n.emptyChat(name),
                       textAlign: TextAlign.center,
@@ -3354,84 +3396,69 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                     Text(
                       l10n.chatEmptySubtitle(name),
                       textAlign: TextAlign.center,
-                      style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
+                      style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
                     ).appCardEntrance(delay: const Duration(milliseconds: 100)),
-                    // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
-                    ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
-                    Builder(
-                      builder: (context) {
-                        if (goalId != 'morning_inbox' && goalId != 'build_automate') {
-                          return const SizedBox.shrink();
-                        }
-                        final attached = ref.watch(botIntegrationIdsProvider(botId)).value;
-                        final groups = ref.watch(connectedAppGroupsProvider).value;
-                        // Wait until both direct and Hub app lists load so the nudge never flashes
-                        // on a bot that already has connected apps.
-                        if (attached == null || groups == null) return const SizedBox.shrink();
-                        final hasHubApp = groups.any(
-                          (g) => g.accounts.any(
-                            (a) =>
-                                a.isConnected &&
-                                (a.botIds.contains(botId) || (!a.isHub && attached.contains(a.integrationId))),
-                          ),
-                        );
-                        if (attached.isNotEmpty || hasHubApp) return const SizedBox.shrink();
-                        return Padding(
-                          padding: const EdgeInsets.only(top: AppSpace.sm),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 420),
-                            child: Material(
-                              key: const Key('firstReplyConnectNudge'),
-                              color: scheme.surfaceContainerHigh,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(AppRadius.tile),
-                                side: BorderSide(color: context.appColors.hairline),
-                              ),
-                              clipBehavior: Clip.antiAlias,
-                              child: InkWell(
-                                onTap: () {
-                                  Analytics.log('first_reply_connect_nudge_tapped', {
-                                    'goal_id': goalId!,
-                                  });
-                                  unawaited(
-                                    openBotApps(
-                                      context,
-                                      ref,
-                                      botId: botId,
-                                      botName: name,
-                                      source: 'empty_chat',
-                                    ),
-                                  );
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(LucideIcons.plug, size: 15, color: scheme.primary),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                        child: Text(
-                                          l10n.firstReplyConnectNudge,
-                                          softWrap: true,
-                                          style: context.textTheme.labelMedium?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            height: 1.3,
-                                          ),
+                    if (showGoalConnectNudge)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpace.md),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: Material(
+                            key: const Key('firstReplyConnectNudge'),
+                            color: scheme.surfaceContainerHigh,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppRadius.tile),
+                              side: BorderSide(color: context.appColors.hairline),
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: () {
+                                Analytics.log('first_reply_connect_nudge_tapped', {
+                                  'goal_id': goalId!,
+                                });
+                                unawaited(
+                                  openBotApps(
+                                    context,
+                                    ref,
+                                    botId: botId,
+                                    botName: name,
+                                    source: 'empty_chat',
+                                  ),
+                                );
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(LucideIcons.plug, size: 15, color: scheme.primary),
+                                    const SizedBox(width: 10),
+                                    Flexible(
+                                      child: Text(
+                                        l10n.firstReplyConnectNudge,
+                                        softWrap: true,
+                                        style: context.textTheme.labelMedium?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          height: 1.3,
                                         ),
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Icon(LucideIcons.chevronRight, size: 16, color: scheme.onSurfaceVariant),
+                                  ],
                                 ),
                               ),
                             ),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      )
+                    else
+                      // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
+                      ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
                   ],
                 ),
                 const Spacer(),
+                const SizedBox(height: AppSpace.lg),
                 // The intro film, for someone new (one row; it goes once watched or closed).
                 IntroVideoTile(botId: botId),
                 // One offer of an email address for a bot without one (BOT-EMAIL-PLAN §4.5).
@@ -3454,19 +3481,108 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                               onTap: (waiting || _sendingStarter)
                                   ? null
                                   : () => _tapStarter(source, i, goalId, suggestions[i].$2),
+                              borderColor: context.appColors.hairline,
                               radius: AppRadius.tile,
-                              padding: const EdgeInsetsDirectional.fromSTEB(AppSpace.md, 14, AppSpace.sm, 14),
+                              padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
                               child: Row(
                                 children: [
                                   ExcludeSemantics(
-                                    child: SizedBox(width: 24, child: Text(suggestions[i].$1, style: const TextStyle(fontSize: 17, height: 1))),
-                                  ),
-                                  const SizedBox(width: AppSpace.xs),
-                                  Expanded(
-                                    child: Text(suggestions[i].$2, style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.35)),
+                                    child: Container(
+                                      width: 36,
+                                      height: 36,
+                                      decoration: BoxDecoration(
+                                        color: scheme.primary.withValues(alpha: context.isDark ? 0.14 : 0.08),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: useGoalStarters && i < goalCards.length
+                                          ? Icon(goalCards[i].icon, size: 18, color: scheme.primary)
+                                          : Text(
+                                              suggestions[i].$1,
+                                              style: const TextStyle(fontSize: 17, height: 1),
+                                            ),
+                                    ),
                                   ),
                                   const SizedBox(width: AppSpace.sm),
-                                  Icon(LucideIcons.arrowUp, size: 18, color: scheme.onSurfaceVariant),
+                                  Expanded(
+                                    child: useGoalStarters && i < goalCards.length
+                                        ? Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Flexible(
+                                                    child: Text(
+                                                      goalCards[i].title,
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: context.textTheme.titleSmall?.copyWith(
+                                                        fontWeight: FontWeight.w700,
+                                                        height: 1.25,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  if (capabilityLabel(goalCards[i].capabilityKey) case final cap?) ...[
+                                                    const SizedBox(width: 6),
+                                                    Container(
+                                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+                                                      decoration: BoxDecoration(
+                                                        color: scheme.primary.withValues(
+                                                          alpha: context.isDark ? 0.16 : 0.09,
+                                                        ),
+                                                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                                                      ),
+                                                      child: Text(
+                                                        cap,
+                                                        style: context.textTheme.labelSmall?.copyWith(
+                                                          color: scheme.primary,
+                                                          fontWeight: FontWeight.w700,
+                                                          fontSize: 10.5,
+                                                          height: 1.2,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ],
+                                              ),
+                                              const SizedBox(height: 2),
+                                              Text(
+                                                goalCards[i].subtitle,
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: context.textTheme.bodySmall?.copyWith(
+                                                  color: scheme.onSurfaceVariant,
+                                                  height: 1.35,
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        : Text(
+                                            suggestions[i].$2,
+                                            style: context.textTheme.bodyMedium?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              height: 1.35,
+                                            ),
+                                          ),
+                                  ),
+                                  const SizedBox(width: AppSpace.sm),
+                                  Container(
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: scheme.surfaceContainerHighest.withValues(
+                                        alpha: context.isDark ? 0.65 : 0.85,
+                                      ),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Icon(
+                                      LucideIcons.arrowUp,
+                                      size: 15,
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ).appListItemEntrance(i + 2),

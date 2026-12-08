@@ -949,6 +949,10 @@ class WorkingIndicator extends StatelessWidget {
                 duration: AppMotion.of(context, AppMotion.duration),
                 switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
                 switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
+                // Unkeyed FadeTransition so AnimatedSwitcher keys each entry by its monotonic
+                // child index rather than the status string (rapid A -> B -> A -> C changes
+                // within the switch duration otherwise put duplicate keys in the Stack).
+                transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
                 layoutBuilder: (current, previous) => Stack(
                   alignment: AlignmentDirectional.centerStart,
                   children: [...previous, ?current],

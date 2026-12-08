@@ -1553,6 +1553,9 @@ abstract class Backend {
   bool get isSignedIn;
   String? get userEmail;
   String? get userId;
+
+  /// Primary auth provider (`email`, `google`, `apple`, etc.), or null when unknown.
+  String? get signInProvider => null;
   Future<void> signIn(String email, String password);
   Future<bool> signUp(String email, String password);
 

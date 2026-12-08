@@ -90,6 +90,7 @@ Future<bool> openPaywall(
   String? reason,
   String source = 'limit',
   String? tier,
+  String? goalId,
 }) async {
   // Setapp's rules forbid our own paywall: say what to do on a limit instead (docs/SETAPP-PLAN.md).
   if (!upsellsAllowed) {
@@ -102,7 +103,14 @@ Future<bool> openPaywall(
     MaterialPageRoute(
       fullscreenDialog: true,
       // Over the whole app, so it keeps clear of a folding phone's strip and fold itself (D-411).
-      builder: (_) => OutsideShell(child: PaywallScreen(reason: reason, source: source, tier: tier)),
+      builder: (_) => OutsideShell(
+        child: PaywallScreen(
+          reason: reason,
+          source: source,
+          tier: tier,
+          goalId: goalId,
+        ),
+      ),
     ),
   );
   return upgraded == true;
@@ -218,7 +226,13 @@ Set<String> popularPaywallTiers(List<PaywallTier> tiers) {
 /// Casama's paid plans, sold with the mascots: who you get, what they can do, a tier and a billing
 /// period to pick, and one button (D-236, D-244).
 class PaywallScreen extends ConsumerStatefulWidget {
-  const PaywallScreen({super.key, this.reason, this.source = 'limit', this.tier});
+  const PaywallScreen({
+    super.key,
+    this.reason,
+    this.source = 'limit',
+    this.tier,
+    this.goalId,
+  });
 
   /// Why it opened, in the server's words ("Your plan allows 2 bots."). Shown as a small pill.
   final String? reason;
@@ -226,6 +240,10 @@ class PaywallScreen extends ConsumerStatefulWidget {
 
   /// The tier to open on (`pro` from the "Upgrade to Pro" banner), instead of the default one.
   final String? tier;
+
+  /// Optional goal picked during onboarding (`morning_inbox`, `web_research`, `build_automate`,
+  /// `personal_assistant`) to personalize the first-run hero (docs/ONBOARDING-UX-PLAN.md D12).
+  final String? goalId;
 
   @override
   ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
@@ -700,6 +718,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       source: widget.source,
       planName: tier?.name ?? 'Plus',
       trialDays: activeTrialDays,
+      goalId: widget.goalId,
     );
 
     return Scaffold(
@@ -717,12 +736,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                   // and center the whole composition instead of leaving a void above a pinned bar.
                   final wide = viewport.maxWidth >= 760 && tiers.length > 1;
                   final inlineBuy = wide && viewport.maxHeight >= 660;
+                  final isOnboardingOffer =
+                      widget.source == 'onboarding_offer' ||
+                      widget.source == 'post_value_offer';
                   final buyBar = _BuyBar(
                     label: isAdmin || isCurrent ? buyLabel : l10n.close,
                     onBuy: isCurrent ? null : (isAdmin ? buy : _close),
                     busy: _busy,
                     inline: inlineBuy,
                     hasTrial: activeTrialDays != null && activeTrialDays > 0,
+                    onContinueFree: isOnboardingOffer && !isCurrent ? _close : null,
                     onWeb: webToo ? () => _web(selected, existingSub: webSub) : null,
                     terms: PurchaseTerms(
                       price: selected == null || isCurrent ? null : priceFor(selected),
@@ -1253,6 +1276,7 @@ class _ReasonPill extends StatelessWidget {
   required String source,
   required String planName,
   required int? trialDays,
+  String? goalId,
 }) {
   if (source == 'limit' || source == 'limit_offer' || source == 'credits_depleted' || source == 'credits_meter') {
     return (
@@ -1263,7 +1287,25 @@ class _ReasonPill extends StatelessWidget {
     );
   }
   if (source == 'onboarding_offer' || source == 'post_value_offer') {
-    return (l10n.paywallHeroOnboardingTitle, l10n.paywallHeroOnboardingSubtitle);
+    return switch (goalId) {
+      'morning_inbox' => (
+        l10n.paywallHeroGoalMorningTitle,
+        l10n.paywallHeroOnboardingSubtitle,
+      ),
+      'web_research' => (
+        l10n.paywallHeroGoalResearchTitle,
+        l10n.paywallHeroOnboardingSubtitle,
+      ),
+      'build_automate' => (
+        l10n.paywallHeroGoalBuildTitle,
+        l10n.paywallHeroOnboardingSubtitle,
+      ),
+      'personal_assistant' => (
+        l10n.paywallHeroGoalOrganizeTitle,
+        l10n.paywallHeroOnboardingSubtitle,
+      ),
+      _ => (l10n.paywallHeroOnboardingTitle, l10n.paywallHeroOnboardingSubtitle),
+    };
   }
   if (source.startsWith('feature_')) {
     return (l10n.paywallHeroFeatureTitle(planName), l10n.paywallHeroDefaultSubtitle);
@@ -2092,6 +2134,7 @@ class _BuyBar extends StatelessWidget {
     required this.busy,
     required this.terms,
     this.onWeb,
+    this.onContinueFree,
     this.inline = false,
     this.hasTrial = false,
   });
@@ -2102,6 +2145,7 @@ class _BuyBar extends StatelessWidget {
   /// Price, renewal and cancellation terms, with the Terms and Privacy links.
   final Widget terms;
   final VoidCallback? onWeb;
+  final VoidCallback? onContinueFree;
   final bool inline;
   final bool hasTrial;
 
@@ -2160,6 +2204,15 @@ class _BuyBar extends StatelessWidget {
                   key: const Key('paywallWeb'),
                   onPressed: onWeb,
                   child: Text(context.l10n.subscribeOnWeb),
+                ),
+              if (onContinueFree != null)
+                TextButton(
+                  key: const Key('paywallContinueFree'),
+                  onPressed: busy ? null : onContinueFree,
+                  child: Text(
+                    context.l10n.paywallContinueFree,
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
                 ),
               const SizedBox(height: AppSpace.xs),
               terms,

@@ -60,6 +60,9 @@ class FakeBackend implements Backend {
   String? signedInAs = 'me';
   @override
   String? get userId => signedInAs;
+  String? fakeSignInProvider = 'email';
+  @override
+  String? get signInProvider => fakeSignInProvider;
   @override
   Future<void> signIn(String email, String password) async {
     signedIn = true;

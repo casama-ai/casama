@@ -6743,7 +6743,8 @@
       "description": "New user finished or skipped the 3-card value-first onboarding intro.",
       "properties": {
         "skipped": { "type": "boolean" },
-        "slides_seen": { "type": "integer" }
+        "slides_seen": { "type": "integer" },
+        "reels_played": { "type": "integer" }
       },
       "funnels": ["F2"]
     },
@@ -6770,7 +6771,8 @@
       "by": ["client"],
       "description": "New user saw the 'How did you hear about us?' attribution step.",
       "properties": {
-        "platform": { "type": "string" }
+        "platform": { "type": "string" },
+        "timing": { "type": "string", "values": ["session_2", "after_reply_3", "pre_chat"] }
       },
       "funnels": ["F2"]
     },
@@ -6867,6 +6869,77 @@
       "description": "New user tapped the inline app-connection suggestion chip after their first reply.",
       "properties": {
         "goal_id": { "type": "string" }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_reel_played",
+      "by": ["client"],
+      "description": "New user tapped Play on the 60s overview or a card reel during ValueIntroStep (ONBOARDING-UX-PLAN).",
+      "properties": {
+        "reel_id": { "type": "string" },
+        "card_index": { "type": "integer" },
+        "player": { "type": "string", "values": ["app", "browser"] },
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "notifications_primer_shown",
+      "by": ["client"],
+      "description": "Contextual Turn on notifications primer was shown (ONBOARDING-UX-PLAN).",
+      "properties": {
+        "trigger": {
+          "type": "string",
+          "values": ["routine_created", "long_run", "after_reply_2", "returning"]
+        },
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F4"]
+    },
+    {
+      "name": "notifications_primer_action",
+      "by": ["client"],
+      "description": "Person acted on the contextual Turn on notifications primer.",
+      "properties": {
+        "action": { "type": "string", "values": ["enable", "later", "settings"] },
+        "trigger": {
+          "type": "string",
+          "values": ["routine_created", "long_run", "after_reply_2", "returning"]
+        },
+        "granted": { "type": "boolean" },
+        "platform": { "type": "string" }
+      },
+      "funnels": ["F4"]
+    },
+    {
+      "name": "passkey_prompt_shown",
+      "by": ["client"],
+      "description": "Earned post-value passkey suggestion dialog was shown (ONBOARDING-UX-PLAN).",
+      "properties": {
+        "trigger": { "type": "string", "values": ["session_2", "session_3"] },
+        "auth_method": { "type": "string", "values": ["email", "oauth"] },
+        "platform": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "passkey_prompt_action",
+      "by": ["client"],
+      "description": "Person acted on the earned passkey suggestion dialog.",
+      "properties": {
+        "action": { "type": "string", "values": ["add", "dismiss", "failed"] },
+        "reason": { "type": "string" },
+        "auth_method": { "type": "string", "values": ["email", "oauth"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "gallery_picks_card_action",
+      "by": ["client"],
+      "description": "Person interacted with the Explore starter crews card on the Bots tab.",
+      "properties": {
+        "action": { "type": "string", "values": ["open", "dismiss"] }
       },
       "funnels": ["F2"]
     }

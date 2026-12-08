@@ -4767,7 +4767,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return 'Ask $bot anything, or tap an idea below to get started.';
+    return 'Ask $bot anything, or tap an idea below.';
   }
 
   @override
@@ -32748,11 +32748,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingIntroChipDocs => 'Docs & pages';
 
   @override
-  String get onboardingIntroSlide2Title => 'Connected to your real tools';
+  String get onboardingIntroSlide2Title =>
+      'Connected to your apps — and asks before acting';
 
   @override
   String get onboardingIntroSlide2Body =>
-      'Connect Gmail, Calendar, GitHub, Slack or Drive in one tap so your bots can read, draft and organize real work.';
+      'Connect Gmail, Calendar, GitHub or Slack in one tap. Your bots draft and organize real work, and always wait for your OK before sending or spending.';
 
   @override
   String get onboardingIntroSlide3Title => 'Works while you are away';
@@ -32862,7 +32863,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firstReplyConnectNudge =>
-      'Connect Gmail or Calendar so your bot can work with your real schedule';
+      'Connect Gmail or Calendar to unlock your real schedule';
 
   @override
   String get firstReplyConnectAction => 'Connect app';
@@ -32871,4 +32872,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String upgradePromptTryTier(String tier, int days) {
     return 'Try $tier free for $days days';
   }
+
+  @override
+  String get onboardingIntroChipApprovals => 'Asks before acting';
+
+  @override
+  String get onboardingWatchOverview => 'Watch 60s overview';
+
+  @override
+  String onboardingWatchDemo(int seconds) {
+    return 'Watch ${seconds}s demo';
+  }
+
+  @override
+  String get notificationsPrimerContextualBody =>
+      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+
+  @override
+  String get paywallContinueFree => 'Continue with Free';
+
+  @override
+  String get paywallHeroGoalMorningTitle =>
+      'Run your morning brief & inbox on autopilot';
+
+  @override
+  String get paywallHeroGoalResearchTitle =>
+      'Give your bot 30 hrs of live browsing';
+
+  @override
+  String get paywallHeroGoalBuildTitle =>
+      'Build & publish with 20× more daily room';
+
+  @override
+  String get paywallHeroGoalOrganizeTitle =>
+      'Keep your whole week running smoothly';
+
+  @override
+  String get starterCapDailyRoutine => 'Routine';
+
+  @override
+  String get starterCapConnectsGmail => 'Gmail';
+
+  @override
+  String get starterCapGoogleCalendar => 'Calendar';
+
+  @override
+  String get starterCapLiveBrowser => 'Live browser';
+
+  @override
+  String get starterCapPriceWatch => 'Price watch';
+
+  @override
+  String get starterCapDeepResearch => 'Research';
+
+  @override
+  String get starterCapLiveWebsite => 'Website';
+
+  @override
+  String get starterCapSlidesPdf => 'Slides';
+
+  @override
+  String get starterCapConnectsGithub => 'GitHub';
+
+  @override
+  String get starterCapSmartReminders => 'Schedule';
+
+  @override
+  String get starterCrewsCardTitle => 'Explore starter crews';
+
+  @override
+  String get starterCrewsCardSubtitle =>
+      'Add ready-made bots for work, research or life';
 }

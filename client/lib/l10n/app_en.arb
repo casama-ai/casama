@@ -2788,7 +2788,7 @@
   },
   "chatShowLess": "Show less",
   "chatTableTitle": "Table",
-  "chatEmptySubtitle": "Ask {bot} anything, or tap an idea below to get started.",
+  "chatEmptySubtitle": "Ask {bot} anything, or tap an idea below.",
   "@chatEmptySubtitle": {
     "placeholders": {
       "bot": {
@@ -23406,8 +23406,8 @@
   "onboardingIntroChipBrowser": "Live browser",
   "onboardingIntroChipComputer": "Cloud computer",
   "onboardingIntroChipDocs": "Docs & pages",
-  "onboardingIntroSlide2Title": "Connected to your real tools",
-  "onboardingIntroSlide2Body": "Connect Gmail, Calendar, GitHub, Slack or Drive in one tap so your bots can read, draft and organize real work.",
+  "onboardingIntroSlide2Title": "Connected to your apps — and asks before acting",
+  "onboardingIntroSlide2Body": "Connect Gmail, Calendar, GitHub or Slack in one tap. Your bots draft and organize real work, and always wait for your OK before sending or spending.",
   "onboardingIntroSlide3Title": "Works while you are away",
   "onboardingIntroSlide3Body": "Set a morning brief, price watch or inbox check once. Your crew runs it on a schedule and pings you when it matters.",
   "onboardingIntroChipBrief": "Morning brief",
@@ -23465,7 +23465,7 @@
       }
     }
   },
-  "firstReplyConnectNudge": "Connect Gmail or Calendar so your bot can work with your real schedule",
+  "firstReplyConnectNudge": "Connect Gmail or Calendar to unlock your real schedule",
   "firstReplyConnectAction": "Connect app",
   "upgradePromptTryTier": "Try {tier} free for {days} days",
   "@upgradePromptTryTier": {
@@ -23477,5 +23477,33 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onboardingIntroChipApprovals": "Asks before acting",
+  "onboardingWatchOverview": "Watch 60s overview",
+  "onboardingWatchDemo": "Watch {seconds}s demo",
+  "@onboardingWatchDemo": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsPrimerContextualBody": "We'll ping you when your bot finishes a task, runs a routine or needs your OK.",
+  "paywallContinueFree": "Continue with Free",
+  "paywallHeroGoalMorningTitle": "Run your morning brief & inbox on autopilot",
+  "paywallHeroGoalResearchTitle": "Give your bot 30 hrs of live browsing",
+  "paywallHeroGoalBuildTitle": "Build & publish with 20× more daily room",
+  "paywallHeroGoalOrganizeTitle": "Keep your whole week running smoothly",
+  "starterCapDailyRoutine": "Routine",
+  "starterCapConnectsGmail": "Gmail",
+  "starterCapGoogleCalendar": "Calendar",
+  "starterCapLiveBrowser": "Live browser",
+  "starterCapPriceWatch": "Price watch",
+  "starterCapDeepResearch": "Research",
+  "starterCapLiveWebsite": "Website",
+  "starterCapSlidesPdf": "Slides",
+  "starterCapConnectsGithub": "GitHub",
+  "starterCapSmartReminders": "Schedule",
+  "starterCrewsCardTitle": "Explore starter crews",
+  "starterCrewsCardSubtitle": "Add ready-made bots for work, research or life"
 }

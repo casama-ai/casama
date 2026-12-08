@@ -205,6 +205,12 @@ const analyticsClientEvents = <String>{
   'post_value_trial_offer_action',
   'usage_pill_tapped',
   'first_reply_connect_nudge_tapped',
+  'onboarding_reel_played',
+  'notifications_primer_shown',
+  'notifications_primer_action',
+  'passkey_prompt_shown',
+  'passkey_prompt_action',
+  'gallery_picks_card_action',
 };
 
 /// The closed list of `feature_used` features.

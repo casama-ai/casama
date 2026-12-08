@@ -15,6 +15,7 @@ import '../billing/billing_screen.dart';
 import '../billing/paywall.dart';
 import '../settings/name_step.dart';
 import 'first_value_gate.dart';
+import 'goal_picker_step.dart' show onboardingGoalProvider;
 import 'heard_from_step.dart';
 
 String _offerPrefKey(String? scopeId) =>
@@ -162,7 +163,7 @@ int? plusOfferTrialDays(Ref ref) {
 class FirstRunPaywallLauncher {
   FirstRunPaywallLauncher(
     this._ref, {
-    this.afterValueDelay = const Duration(milliseconds: 2200),
+    this.afterValueDelay = const Duration(seconds: 5),
   });
 
   final Ref _ref;
@@ -188,6 +189,13 @@ class FirstRunPaywallLauncher {
           : Duration.zero;
       if (delay > Duration.zero) await Future<void>.delayed(delay);
       if (!_ref.mounted || PaywallState.active) return;
+      // Never interrupt the user mid-typing or while a second run is already in flight
+      // (docs/ONBOARDING-UX-PLAN.md D12): defer cleanly until the next idle completion.
+      if (timing == 'after_first_value' &&
+          (FirstRunOverlayState.activeRunInFlight ||
+              FirstRunOverlayState.composerFocused)) {
+        return;
+      }
       if (!_ref.read(postValueOfferNeededProvider)) return;
       final navCtx =
           _ref.read(routerProvider).routerDelegate.navigatorKey.currentContext;
@@ -197,6 +205,8 @@ class FirstRunPaywallLauncher {
       final source = timing == 'before_chat'
           ? 'onboarding_offer'
           : 'post_value_offer';
+      final goalId = _ref.read(onboardingGoalProvider);
+      FirstRunOverlayState.promptShownThisTurn = true;
       _ref.read(firstRunPaywallShownThisSessionProvider.notifier).mark();
       await _ref.read(_postValueOfferDoneProvider.notifier).markShown();
       if (!_ref.mounted || !navCtx.mounted) return;
@@ -205,7 +215,12 @@ class FirstRunPaywallLauncher {
         'trial_days': trialDays ?? 0,
         'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
       });
-      final upgraded = await openPaywall(navCtx, source: source, tier: 'plus');
+      final upgraded = await openPaywall(
+        navCtx,
+        source: source,
+        tier: 'plus',
+        goalId: goalId,
+      );
       Analytics.log('post_value_trial_offer_action', {
         'action': upgraded
             ? (hasTrial ? 'start_trial' : 'see_plans')

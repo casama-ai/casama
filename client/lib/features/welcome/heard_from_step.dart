@@ -20,6 +20,7 @@ import '../../ui/bottom_padding.dart';
 import '../../ui/mascot.dart';
 import '../../ui/progressive_fade.dart';
 import '../settings/name_step.dart';
+import 'first_value_gate.dart' show firstValueReachedProvider, onboardingMilestonesProvider;
 
 String _heardFromPendingKey(String userId) => 'casama.heard_from_pending_v1_$userId';
 
@@ -113,10 +114,9 @@ final _heardFromDoneProvider = NotifierProvider<_HeardFromDone, bool>(
   _HeardFromDone.new,
 );
 
-/// Whether "How did you hear about us?" shows (docs/ADS-ATTRIBUTION-PLAN.md §6.3, Decision 9):
-/// once, on a new account's first run (surviving an app restart while still unanswered), after
-/// the name step, on Casama Cloud, while the server says it was never asked. Hidden whenever
-/// the server can't say.
+/// Whether "How did you hear about us?" shows (docs/ADS-ATTRIBUTION-PLAN.md §6.3,
+/// docs/ONBOARDING-UX-PLAN.md D8): once, AFTER first value — on Session 2+ open or after Reply #3
+/// — so it never blocks time-to-first-message or collides with the Reply #1 Paywall.
 final heardFromNeededProvider = Provider.autoDispose<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return false;
   final firstRun = ref.watch(heardFromFirstRunProvider);
@@ -125,7 +125,13 @@ final heardFromNeededProvider = Provider.autoDispose<bool>((ref) {
   if (ref.watch(nameStepNeededProvider) != false) return false;
   if (ref.watch(_heardFromDoneProvider)) return false;
   final status = ref.watch(attributionStatusProvider).value;
-  return status != null && !status.heardFromAsked;
+  if (status == null || status.heardFromAsked) return false;
+  // A restarted session with a pending flag (`!firstRun && pending`) is Session 2+: show once.
+  if (!firstRun && pending) return true;
+  final milestones = ref.watch(onboardingMilestonesProvider);
+  if (!milestones.loaded) return false;
+  if (!ref.watch(firstValueReachedProvider)) return false;
+  return milestones.sessionCount >= 2 || milestones.completedReplies >= 3;
 });
 
 /// The choices. Everything but "Other" is shuffled each time the step opens, so no source wins
@@ -169,8 +175,11 @@ class _HeardFromStepState extends ConsumerState<HeardFromStep> {
   @override
   void initState() {
     super.initState();
+    final milestones = ref.read(onboardingMilestonesProvider);
+    final timing = milestones.sessionCount >= 2 ? 'session_2' : 'after_reply_3';
     Analytics.log('onboarding_heard_from_viewed', {
       'platform': Telemetry.platformName,
+      'timing': timing,
     });
   }
 

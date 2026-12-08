@@ -39,7 +39,6 @@ import 'features/notifications/notifications_primer.dart';
 import 'features/settings/name_step.dart';
 import 'features/privacy/ai_consent_step.dart';
 import 'features/welcome/first_value_gate.dart';
-import 'features/welcome/gallery_picks_step.dart';
 import 'features/welcome/goal_picker_step.dart';
 import 'features/welcome/heard_from_step.dart';
 import 'features/welcome/post_value_trial_sheet.dart';
@@ -297,45 +296,37 @@ class _FirstRunSteps extends ConsumerWidget {
     final nameNeeded = ref.watch(nameStepNeededProvider);
     final nameKnown = nameNeeded != null;
     final name = nameNeeded ?? false;
-    // New-account onboarding before chat: Value Intro -> Goal Picker -> Heard From.
-    // Wait until intro/goal prefs resolve before showing HeardFromStep or marking preChatClear so
-    // HeardFromStep never flashes ahead of ValueIntroStep and PricingHandoff / Paywall never fire
-    // prematurely while preferences are still loading.
+    final orgs = ref.watch(organizationsProvider);
+    final orgsReady = !orgs.isLoading && (orgs.value ?? const []).isNotEmpty;
+    // New-account onboarding before chat (ONBOARDING-UX-PLAN D1): Value Intro -> Goal Picker.
+    // Wait until intro/goal prefs resolve before marking preChatClear so PricingHandoff / Paywall
+    // never fire prematurely while preferences are still loading.
     final valueIntroKnown = ref.watch(valueIntroKnownProvider);
     final goalPickerKnown = ref.watch(goalPickerKnownProvider);
-    final firstRun = ref.watch(heardFromFirstRunProvider);
-    final attributionKnown = !firstRun || !ref.watch(attributionStatusProvider).isLoading;
-    final valueIntro = ref.watch(valueIntroNeededProvider);
-    final goalPicker = valueIntroKnown && !valueIntro && ref.watch(goalPickerNeededProvider);
-    final heardFrom =
-        valueIntroKnown &&
-        goalPickerKnown &&
-        !valueIntro &&
-        !goalPicker &&
-        ref.watch(heardFromNeededProvider);
+    final valueIntro = orgsReady && ref.watch(valueIntroNeededProvider);
+    final goalPicker =
+        orgsReady && valueIntroKnown && !valueIntro && ref.watch(goalPickerNeededProvider);
     // Once pre-chat onboarding is clear, the real PaywallScreen opens directly via
     // FirstRunPaywallLauncher (after the first reply by default, or before chat via flag).
     final postValueOffer =
         valueIntroKnown &&
         goalPickerKnown &&
-        attributionKnown &&
         !valueIntro &&
         !goalPicker &&
-        !heardFrom &&
         ref.watch(postValueOfferNeededProvider);
     final paywallShownThisSession = ref.watch(firstRunPaywallShownThisSessionProvider);
-    // Secondary covers (gallery picks, notifications primer) stay out of the way before first
-    // value and never stack over or right behind the first-run paywall.
+    // Secondary covers (HeardFromStep, NotificationsPrimer) stay out of the way before first value,
+    // while organizations / WelcomeScreen are still setting up, and never stack over or right
+    // behind the first-run paywall (ONBOARDING-UX-PLAN D2/D7/D8/D9).
     final deferSecondary = ref.watch(deferSecondaryOnboardingProvider);
     final suppressSecondary = deferSecondary || postValueOffer || paywallShownThisSession;
-    final galleryPicksNeeded = ref.watch(galleryPicksNeededProvider);
+    final heardFromNeeded = ref.watch(heardFromNeededProvider);
+    final notifyTrigger = ref.watch(notificationsPrimerTriggerProvider);
     // The guided setup (D-309) asks for the name itself and is a page of its own: these wait.
     return ListenableBuilder(
       listenable: Listenable.merge([push.needsAsk, GuidedSetup.active, PaywallState.isOpen]),
       builder: (context, _) {
         final paywallOpen = PaywallState.active;
-        final picks = !suppressSecondary && !paywallOpen && galleryPicksNeeded;
-        final ask = !suppressSecondary && !paywallOpen && push.needsAsk.value;
         final preChatClear =
             signInDone &&
             !consent &&
@@ -344,26 +335,39 @@ class _FirstRunSteps extends ConsumerWidget {
             !name &&
             valueIntroKnown &&
             goalPickerKnown &&
-            attributionKnown &&
             !valueIntro &&
-            !goalPicker &&
-            !heardFrom;
+            !goalPicker;
+        final heardFrom =
+            preChatClear &&
+            orgsReady &&
+            !suppressSecondary &&
+            !paywallOpen &&
+            heardFromNeeded;
+        final ask =
+            preChatClear &&
+            orgsReady &&
+            !suppressSecondary &&
+            !paywallOpen &&
+            !heardFrom &&
+            notifyTrigger != null &&
+            push.needsAsk.value;
         // Apple's tracking prompt (D-589) waits until none of these pages is up, nor sign-in.
         final clear =
             preChatClear &&
+            orgsReady &&
             !postValueOffer &&
             !paywallOpen &&
-            !picks &&
+            !heardFrom &&
             !ask;
         final covered =
             consent ||
             (!GuidedSetup.active.value &&
-                (name || valueIntro || goalPicker || heardFrom || picks || (ask && signInDone)));
+                (name || valueIntro || goalPicker || heardFrom || ask));
         FirstRunOverlayState.covered = covered;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted) return;
           ref.read(trackingPermissionProvider.notifier).firstRunClear(clear);
-          if (preChatClear && postValueOffer && !paywallOpen) {
+          if (preChatClear && orgsReady && postValueOffer && !paywallOpen) {
             ref.read(firstRunPaywallLauncherProvider).maybeLaunch(preChatClear: true);
           } else if (clear) {
             // If the visitor clicked a paid plan on casama.ai/pricing (?plan=plus|pro|max), open
@@ -386,14 +390,17 @@ class _FirstRunSteps extends ConsumerWidget {
             _cover(context, const GoalPickerStep())
           else if (heardFrom)
             _cover(context, const HeardFromStep())
-          else if (picks)
-            _cover(context, const GalleryPicksStep())
-          else if (ask && signInDone)
+          else if (ask)
             _cover(
               context,
               ValueListenableBuilder<bool>(
                 valueListenable: push.webBlocked,
-                builder: (context, blocked, _) => NotificationsPrimer(onEnable: push.enable, onLater: push.snooze, blocked: blocked),
+                builder: (context, blocked, _) => NotificationsPrimer(
+                  onEnable: push.enable,
+                  onLater: push.snooze,
+                  blocked: blocked,
+                  trigger: notifyTrigger,
+                ),
               ),
             ),
         ],

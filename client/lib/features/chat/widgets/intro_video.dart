@@ -12,6 +12,7 @@ import '../../../core/link_browser.dart';
 import '../../../core/providers.dart';
 import '../../../core/remote_config.dart';
 import '../../../core/remote_content.dart';
+import '../../../core/telemetry.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
@@ -65,11 +66,17 @@ bool _isVideoFile(Uri uri) {
   ].any(path.endsWith);
 }
 
+/// Overrides player availability in tests so [showOnboardingReel] exercises the in-app route.
+@visibleForTesting
+bool? introPlayerAvailableOverride;
+
 /// Whether the app's player can take [film]: a video file, on a platform with a player (not
 /// Windows or Linux). Anything else opens in the browser.
 bool introPlaysInApp(Uri film, {bool? playerAvailable}) =>
     _isVideoFile(film) &&
-    (playerAvailable ?? (inlineVideoSupported && mediaPluginsAvailable));
+    (playerAvailable ??
+        introPlayerAvailableOverride ??
+        (inlineVideoSupported && mediaPluginsAvailable));
 
 /// The link to open in the external browser when [showIntroFilm] cannot play in-app.
 /// Direct video files fall back to the YouTube film (so Windows and Linux don't open a raw
@@ -77,6 +84,50 @@ bool introPlaysInApp(Uri film, {bool? playerAvailable}) =>
 Uri introBrowserUri(Size screen, {Uri? film, Uri? youtube}) {
   final target = film ?? introFilmUri(screen);
   return _isVideoFile(target) ? (youtube ?? introYoutubeUri(screen)) : target;
+}
+
+/// Marks the empty-chat [IntroVideoTile] as completed so a person who already watched a reel or
+/// overview during onboarding doesn't see a duplicate video banner in empty chat.
+Future<void> markIntroVideoWatched() async {
+  try {
+    await (await SharedPreferences.getInstance()).setBool('introVideo.done', true);
+  } catch (_) {}
+}
+
+/// Plays a specific onboarding reel (`k1`, `a1`, `g3`, `b1`, `b2`) in [IntroFilmPlayer] on
+/// supported platforms (iOS, Android, macOS, Web), or opens [fallbackUrl] in the browser on
+/// Windows/Linux (docs/ONBOARDING-UX-PLAN.md D3/D5).
+Future<bool> showOnboardingReel(
+  BuildContext context, {
+  required Uri film,
+  required Uri fallbackUrl,
+  required String reelId,
+  required int cardIndex,
+}) async {
+  final inApp = introPlaysInApp(film);
+  Analytics.log('onboarding_reel_played', {
+    'reel_id': reelId,
+    'card_index': cardIndex,
+    'player': inApp ? 'app' : 'browser',
+    'platform': Telemetry.platformName,
+  });
+  if (!inApp) {
+    final opened = await openWebLink(fallbackUrl);
+    if (opened) unawaited(markIntroVideoWatched());
+    return opened;
+  }
+  final played = await Navigator.of(context).push<bool>(
+    PageRouteBuilder<bool>(
+      opaque: true,
+      transitionDuration: AppMotion.duration,
+      reverseTransitionDuration: AppMotion.duration,
+      pageBuilder: (_, _, _) => IntroFilmPlayer(film: film, youtube: fallbackUrl),
+      transitionsBuilder: (_, animation, _, child) =>
+          FadeTransition(opacity: animation, child: child),
+    ),
+  );
+  if (played == true) unawaited(markIntroVideoWatched());
+  return played ?? false;
 }
 
 /// Plays the film, in the app's player or (see [introPlaysInApp]) the browser. Says whether it

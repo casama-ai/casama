@@ -25,7 +25,8 @@ import '../share/share_moments.dart' show shareMomentsProvider;
 import '../testimonials/testimonials.dart';
 import '../billing/paywall.dart' show PaywallState;
 import '../billing/upgrade_prompt.dart' show PayFeedbackTracker, payFeedbackAskProvider;
-import '../welcome/first_value_gate.dart' show FirstRunOverlayState, firstValueReachedProvider;
+import '../welcome/first_value_gate.dart'
+    show FirstRunOverlayState, onboardingMilestonesProvider;
 import '../welcome/post_value_trial_sheet.dart' show postValueOfferNeededProvider;
 
 enum ToolStatus { running, done, failed }
@@ -2077,7 +2078,9 @@ class ChatController extends Notifier<ChatState> {
     if (sentHere) {
       _sentRun = runId;
       _sentAt ??= Haptic.debugClock();
+      FirstRunOverlayState.resetTurn();
     }
+    FirstRunOverlayState.activeRunInFlight = true;
     _runs.chatStarted(runId, botId: botId, conversationId: state.conversationId, sentHere: sentHere);
     // Group chats (D-118): the run may belong to any member (an @mention, the last speaker).
     if (group) {
@@ -2333,7 +2336,8 @@ class ChatController extends Notifier<ChatState> {
       case ToolCompletedItem(:final event):
         final i = indexWhere((x) => x is ToolEntry && x.callId == event.payload.callId);
         if (i >= 0) {
-          entries[i] = (entries[i] as ToolEntry).copyWith(
+          final doneTool = entries[i] as ToolEntry;
+          entries[i] = doneTool.copyWith(
             status: ToolStatus.done,
             preview: event.payload.resultPreview,
             durationMs: event.payload.durationMs,
@@ -2341,6 +2345,9 @@ class ChatController extends Notifier<ChatState> {
             // Where it really ran, when that is only known once it has (a browser's pick).
             onComputer: personalPlaceName(event.payload.place),
           );
+          if (doneTool.tool == 'routines.create' || doneTool.tool == 'watchers.create') {
+            ref.read(onboardingMilestonesProvider.notifier).recordRoutineCreated();
+          }
         }
       case ToolFailedItem(:final event):
         final i = indexWhere((x) => x is ToolEntry && x.callId == event.payload.callId);
@@ -2555,6 +2562,7 @@ class ChatController extends Notifier<ChatState> {
         Haptic.reject(visible: _isChatVisible);
         entries.add(_failure(event));
         _finishStreaming(entries);
+        FirstRunOverlayState.activeRunInFlight = false;
         state = state.copyWith(entries: entries, clearActiveRun: true);
         return;
       case RunCancelledItem():
@@ -2566,10 +2574,12 @@ class ChatController extends Notifier<ChatState> {
           entries.add(NoticeEntry(kind: NoticeKind.cancelled, text: '', refId: e.runId));
         }
         _finishStreaming(entries);
+        FirstRunOverlayState.activeRunInFlight = false;
         state = state.copyWith(entries: entries, clearActiveRun: true);
         return;
       case RunCompletedItem() when state.activeRunId != null:
         _runs.chatEnded(state.activeRunId!, RunStatus.completed);
+        FirstRunOverlayState.activeRunInFlight = false;
         // A reply the person asked for finished: a milestone reply, or the first one of their first
         // session, can ask for a rating (D-305, D-460). A new run in the next few seconds cancels it.
         // Only a run the person sent from here can be the onboarding moment, not a check-in.
@@ -2586,14 +2596,22 @@ class ChatController extends Notifier<ChatState> {
             state.activeRunId == null &&
             _onScreen() &&
             !PaywallState.active &&
-            !FirstRunOverlayState.covered;
+            !FirstRunOverlayState.covered &&
+            !FirstRunOverlayState.promptShownThisTurn;
         final review = ref.read(reviewPromptProvider);
         final testimonial = ref.read(testimonialAskProvider);
         final star = ref.read(starAskProvider);
         final invite = ref.read(inviteAskProvider);
         final payFeedback = ref.read(payFeedbackAskProvider);
         if (personAsked) {
-          ref.read(firstValueReachedProvider.notifier).mark();
+          final elapsed = _runStartedAt == null
+              ? Duration.zero
+              : Haptic.debugClock().difference(_runStartedAt!);
+          unawaited(
+            ref
+                .read(onboardingMilestonesProvider.notifier)
+                .recordCompletedReply(longRun: elapsed >= const Duration(seconds: 15)),
+          );
           final orgId = ref.read(currentOrgProvider)?.id;
           if (orgId != null) {
             unawaited(PayFeedbackTracker.recordTypedToday(scopeId: orgId));
@@ -2604,6 +2622,7 @@ class ChatController extends Notifier<ChatState> {
         // first-run review mark so reply #2 doesn't unexpectedly trigger ReviewMoment.firstReply.
         final openingFirstRunPaywall = personAsked && ref.read(postValueOfferNeededProvider);
         if (openingFirstRunPaywall) {
+          FirstRunOverlayState.promptShownThisTurn = true;
           unawaited(review.clearFirstRun());
         } else {
           unawaited(() async {

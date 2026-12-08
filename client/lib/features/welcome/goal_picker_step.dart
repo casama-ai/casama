@@ -20,6 +20,14 @@ import 'heard_from_step.dart';
 String _goalPrefKey(String? scopeId) =>
     'onboarding_goal_v1_${scopeId ?? 'default'}';
 
+String? _goalUserId(Ref ref) {
+  try {
+    return ref.read(backendProvider).userId;
+  } catch (_) {
+    return null;
+  }
+}
+
 /// First-run goals a new user can pick in one tap to personalize starter cards
 /// (MONETIZATION-AND-ONBOARDING-PLAN §3.1).
 enum OnboardingGoal {
@@ -43,21 +51,30 @@ class OnboardingGoalNotifier extends Notifier<String?> {
   @override
   String? build() {
     if (ref.watch(signedInProvider).value != true) return 'skip';
-    final scopeId = ref.watch(currentOrgProvider)?.id;
-    if (scopeId == null) return null;
-    unawaited(_load(scopeId));
+    final userId = _goalUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    if (userId == null && orgId == null) return null;
+    unawaited(_load(userId: userId, orgId: orgId));
     return null;
   }
 
-  Future<void> _load(String scopeId) async {
+  Future<void> _load({required String? userId, required String? orgId}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (!ref.mounted || ref.read(currentOrgProvider)?.id != scopeId || state != null) {
+      final currentScope = _goalUserId(ref) ?? ref.read(currentOrgProvider)?.id;
+      if (!ref.mounted || currentScope != (userId ?? orgId) || state != null) {
         return;
       }
-      state = prefs.getString(_goalPrefKey(scopeId)) ?? '';
+      final byUser = userId != null ? prefs.getString(_goalPrefKey(userId)) : null;
+      final byOrg = orgId != null ? prefs.getString(_goalPrefKey(orgId)) : null;
+      state = (byUser != null && byUser.isNotEmpty)
+          ? byUser
+          : (byOrg != null && byOrg.isNotEmpty)
+          ? byOrg
+          : '';
     } catch (_) {
-      if (ref.mounted && ref.read(currentOrgProvider)?.id == scopeId && state == null) {
+      final currentScope = _goalUserId(ref) ?? ref.read(currentOrgProvider)?.id;
+      if (ref.mounted && currentScope == (userId ?? orgId) && state == null) {
         state = '';
       }
     }
@@ -65,10 +82,13 @@ class OnboardingGoalNotifier extends Notifier<String?> {
 
   Future<void> select(String goalId) async {
     state = goalId;
-    final scopeId = ref.read(currentOrgProvider)?.id;
-    if (scopeId == null) return;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_goalPrefKey(scopeId), goalId);
+    final userId = _goalUserId(ref);
+    final orgId = ref.read(currentOrgProvider)?.id;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (userId != null) await prefs.setString(_goalPrefKey(userId), goalId);
+      if (orgId != null) await prefs.setString(_goalPrefKey(orgId), goalId);
+    } catch (_) {}
   }
 }
 
@@ -84,7 +104,9 @@ final goalPickerKnownProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return true;
   if (!ref.watch(heardFromFirstRunProvider)) return true;
   if (ref.watch(nameStepNeededProvider) != false) return true;
-  if (ref.watch(currentOrgProvider) == null) return false;
+  if (_goalUserId(ref) == null && ref.watch(currentOrgProvider) == null) {
+    return false;
+  }
   return ref.watch(onboardingGoalProvider) != null;
 });
 
@@ -93,71 +115,168 @@ final goalPickerNeededProvider = Provider<bool>((ref) {
   if (!ref.watch(signInFinishedProvider)) return false;
   if (!ref.watch(heardFromFirstRunProvider)) return false;
   if (ref.watch(nameStepNeededProvider) != false) return false;
-  if (ref.watch(currentOrgProvider) == null) return false;
+  if (_goalUserId(ref) == null && ref.watch(currentOrgProvider) == null) {
+    return false;
+  }
   final v = ref.watch(onboardingGoalProvider);
   return v != null && v.isEmpty;
 });
 
-/// Starter prompt pairs (emoji, prompt) tailored to the user's chosen first-run goal.
-List<(String, String)> starterTasksForGoal(String? goalId) => switch (goalId) {
+/// Rich starter card definition tailored to the user's chosen first-run goal.
+class GoalStarter {
+  const GoalStarter({
+    required this.icon,
+    required this.emoji,
+    required this.title,
+    required this.subtitle,
+    required this.prompt,
+    required this.capabilityKey,
+    this.requiresConnection = false,
+  });
+
+  final IconData icon;
+  final String emoji;
+  final String title;
+  final String subtitle;
+  final String prompt;
+  final String capabilityKey;
+  final bool requiresConnection;
+}
+
+/// Rich starter cards tailored to the user's chosen first-run goal (2 instant tasks + at most 1
+/// integration task so new users reach their first live reply without hitting an OAuth wall).
+List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
   'morning_inbox' => const [
-    (
-      '☀️',
-      'Set up a daily 8 AM morning brief for me with weather, top priorities, and anything I should prep for.',
+    GoalStarter(
+      icon: LucideIcons.sun,
+      emoji: '☀️',
+      title: 'Daily 8 AM morning brief',
+      subtitle: 'Weather, top priorities & what to prep',
+      prompt:
+          'Set up a daily 8 AM morning brief for me with weather, top priorities, and anything I should prep for.',
+      capabilityKey: 'daily_routine',
     ),
-    (
-      '📧',
-      'Help me connect my Gmail so you can summarize my important unread emails and draft quick replies.',
+    GoalStarter(
+      icon: LucideIcons.mail,
+      emoji: '📧',
+      title: 'Summarize unread Gmail',
+      subtitle: 'Highlight key emails & draft quick replies',
+      prompt:
+          'Help me connect my Gmail so you can summarize my important unread emails and draft quick replies.',
+      capabilityKey: 'connects_gmail',
+      requiresConnection: true,
     ),
-    (
-      '📅',
-      'Help me connect Google Calendar and build a clear plan for my week.',
+    GoalStarter(
+      icon: LucideIcons.calendarCheck,
+      emoji: '📅',
+      title: 'Plan my week ahead',
+      subtitle: 'Turn your top priorities into a focused schedule',
+      prompt:
+          'Build a clear, realistic plan for my week — ask me my top 3 priorities and time-block my days.',
+      capabilityKey: 'smart_reminders',
     ),
   ],
   'web_research' => const [
-    (
-      '🌐',
-      'Open a real browser and compare the top 3 noise-cancelling headphones under \$300 with current prices.',
+    GoalStarter(
+      icon: LucideIcons.globe,
+      emoji: '🌐',
+      title: 'Compare top headphones live',
+      subtitle: 'Browse real stores for prices under \$300',
+      prompt:
+          'Open a real browser and compare the top 3 noise-cancelling headphones under \$300 with current prices.',
+      capabilityKey: 'live_browser',
     ),
-    (
-      '🏷️',
-      'Help me set up a daily price watch on a product or flight so you alert me when it drops.',
+    GoalStarter(
+      icon: LucideIcons.tag,
+      emoji: '🏷️',
+      title: 'Track a price drop',
+      subtitle: 'Alert me daily when a product or flight drops',
+      prompt:
+          'Help me set up a daily price watch on a product or flight so you alert me when it drops.',
+      capabilityKey: 'price_watch',
     ),
-    (
-      '🔍',
-      'Research the latest developments in local AI models this month and give me a clean executive summary.',
+    GoalStarter(
+      icon: LucideIcons.search,
+      emoji: '🔍',
+      title: 'Research local AI models',
+      subtitle: 'Clean summary of this month’s top releases',
+      prompt:
+          'Research the latest developments in local AI models this month and give me a clean executive summary.',
+      capabilityKey: 'deep_research',
     ),
   ],
   'build_automate' => const [
-    (
-      '🚀',
-      'Build and publish a clean one-page portfolio website for me on your cloud computer.',
+    GoalStarter(
+      icon: LucideIcons.rocket,
+      emoji: '🚀',
+      title: 'Build a portfolio site',
+      subtitle: 'Create & publish a one-page site on its computer',
+      prompt:
+          'Build and publish a clean one-page portfolio website for me on your cloud computer.',
+      capabilityKey: 'live_website',
     ),
-    (
-      '📊',
-      'Create a 5-slide presentation outlining a 90-day product launch plan and share it with me.',
+    GoalStarter(
+      icon: LucideIcons.presentation,
+      emoji: '📊',
+      title: 'Draft a 5-slide launch deck',
+      subtitle: '90-day product launch plan ready to share',
+      prompt:
+          'Create a 5-slide presentation outlining a 90-day product launch plan and share it with me.',
+      capabilityKey: 'slides_pdf',
     ),
-    (
-      '💻',
-      'Help me connect GitHub so you can summarize open issues and draft PRs for me.',
+    GoalStarter(
+      icon: LucideIcons.gitBranch,
+      emoji: '💻',
+      title: 'Triage GitHub issues & PRs',
+      subtitle: 'Summarize open issues & draft pull requests',
+      prompt:
+          'Help me connect GitHub so you can summarize open issues and draft PRs for me.',
+      capabilityKey: 'connects_github',
+      requiresConnection: true,
     ),
   ],
   'personal_assistant' => const [
-    (
-      '✅',
-      'Help me sort out my top 3 priorities for today and set reminders so nothing slips.',
+    GoalStarter(
+      icon: LucideIcons.listChecks,
+      emoji: '✅',
+      title: 'Sort today’s top 3 priorities',
+      subtitle: 'Focus my day & set reminders so nothing slips',
+      prompt:
+          'Help me sort out my top 3 priorities for today and set reminders so nothing slips.',
+      capabilityKey: 'smart_reminders',
     ),
-    (
-      '✈️',
-      'Find live flight and hotel options for a 3-day weekend getaway next month and compare them.',
+    GoalStarter(
+      icon: LucideIcons.plane,
+      emoji: '✈️',
+      title: 'Plan a weekend getaway',
+      subtitle: 'Compare live flights & hotels for next month',
+      prompt:
+          'Find live flight and hotel options for a 3-day weekend getaway next month and compare them.',
+      capabilityKey: 'live_browser',
     ),
-    (
-      '📦',
-      'Set up a routine to remind me of upcoming bills and track my deliveries.',
+    GoalStarter(
+      icon: LucideIcons.package,
+      emoji: '📦',
+      title: 'Track bills & deliveries',
+      subtitle: 'Set up a routine so nothing sneaks up on me',
+      prompt:
+          'Set up a routine to remind me of upcoming bills and track my deliveries.',
+      capabilityKey: 'daily_routine',
     ),
   ],
   _ => const [],
 };
+
+/// Capability badge keys matching each starter prompt in [starterTasksForGoal]
+/// (docs/ONBOARDING-UX-PLAN.md D6).
+List<String> starterCapabilityKeysForGoal(String? goalId) => [
+  for (final s in goalStartersFor(goalId)) s.capabilityKey,
+];
+
+/// Starter prompt pairs (emoji, prompt) tailored to the user's chosen first-run goal.
+List<(String, String)> starterTasksForGoal(String? goalId) => [
+  for (final s in goalStartersFor(goalId)) (s.emoji, s.prompt),
+];
 
 /// Single-tap goal picker (< 10 seconds, skippable) that immediately personalizes the empty chat.
 /// Renders over Casama's continuous painted [SplashScene] with bundled painted covers, a

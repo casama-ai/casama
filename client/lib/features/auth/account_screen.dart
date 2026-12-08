@@ -6,11 +6,17 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics.dart';
 import '../../core/backend.dart';
 import '../../core/display_text.dart';
 import '../../core/open_links.dart';
 import '../../core/providers.dart';
+import '../../core/push.dart';
+import '../../core/telemetry.dart';
 import '../../core/widgets.dart';
+import '../billing/paywall.dart' show PaywallState;
+import '../welcome/first_value_gate.dart'
+    show FirstRunOverlayState, passkeyPromptTriggerProvider;
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/bottom_padding.dart';
@@ -351,22 +357,51 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   }
 }
 
-/// Once per device, after signing in: offer a passkey when the server has them and the account
-/// has none yet (D-184). Quiet on any failure; it's only a suggestion.
-Future<void> maybeSuggestPasskey(BuildContext context, WidgetRef ref) async {
+/// Once per device, once the user has earned repeat value (docs/ONBOARDING-UX-PLAN.md D10):
+/// offer a passkey when the server has them and the account has none yet (D-184). Never collides
+/// with onboarding overlays, paywalls, notifications, or another modal on the same turn, and only
+/// burns `passkey.suggested` once the dialog actually opens.
+Future<void> maybeSuggestPasskey(
+  BuildContext context,
+  WidgetRef ref, {
+  String trigger = 'session_2',
+}) async {
   const key = 'passkey.suggested';
+  if (FirstRunOverlayState.covered ||
+      PaywallState.active ||
+      FirstRunOverlayState.promptShownThisTurn) {
+    return;
+  }
+  try {
+    if (ref.read(pushProvider).needsAsk.value) return;
+  } catch (_) {}
+  String authMethod = 'email';
   try {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(key) == true) return;
     final backend = ref.read(backendProvider);
+    final p = backend.signInProvider;
+    authMethod = (p == 'google' || p == 'apple') ? 'oauth' : 'email';
     final methods = await ref.read(authMethodsProvider.future);
     if (!methods.passkeys || backend.newPasswordNeeded || backend.twoStepCodeNeeded) return;
     if ((await backend.passkeys()).isNotEmpty) return;
+    if (!context.mounted ||
+        FirstRunOverlayState.covered ||
+        PaywallState.active ||
+        FirstRunOverlayState.promptShownThisTurn) {
+      return;
+    }
     await prefs.setBool(key, true);
   } catch (_) {
     return;
   }
   if (!context.mounted) return;
+  FirstRunOverlayState.promptShownThisTurn = true;
+  Analytics.log('passkey_prompt_shown', {
+    'trigger': trigger,
+    'auth_method': authMethod,
+    'platform': Telemetry.platformName,
+  });
   final l10n = context.l10n;
   final add = await showConfirm(
     context: context,
@@ -374,12 +409,33 @@ Future<void> maybeSuggestPasskey(BuildContext context, WidgetRef ref) async {
     message: l10n.passkeySuggestBody,
     confirmLabel: l10n.passkeyAdd,
   );
-  if (!add || !context.mounted) return;
+  if (!add) {
+    Analytics.log('passkey_prompt_action', {
+      'action': 'dismiss',
+      'auth_method': authMethod,
+    });
+    return;
+  }
+  if (!context.mounted) return;
   final added = await runGuarded(context, () => ref.read(backendProvider).addPasskey());
-  if (added == true && context.mounted) showSuccess(context, context.l10n.passkeyAdded);
+  if (added == true) {
+    Analytics.log('passkey_prompt_action', {
+      'action': 'add',
+      'auth_method': authMethod,
+    });
+    if (context.mounted) showSuccess(context, context.l10n.passkeyAdded);
+  } else {
+    Analytics.log('passkey_prompt_action', {
+      'action': 'failed',
+      'reason': 'cancelled_or_error',
+      'auth_method': authMethod,
+    });
+  }
 }
 
-/// Wraps the signed-in shell to run [maybeSuggestPasskey] once, a moment after it first shows.
+/// Wraps the signed-in shell to run [maybeSuggestPasskey] only once earned (Session 2+ / ≥3
+/// replies for email accounts; Session 3+ / ≥5 replies for OAuth), never during first-run
+/// onboarding (docs/ONBOARDING-UX-PLAN.md D10).
 class PasskeySuggestion extends ConsumerStatefulWidget {
   const PasskeySuggestion({super.key, required this.child});
   final Widget child;
@@ -389,23 +445,29 @@ class PasskeySuggestion extends ConsumerStatefulWidget {
 }
 
 class _PasskeySuggestionState extends ConsumerState<PasskeySuggestion> {
-  Timer? _timer;
+  var _attempted = false;
 
-  @override
-  void initState() {
-    super.initState();
-    // Let the first screen settle (and the welcome flow start) before asking.
-    _timer = Timer(const Duration(seconds: 3), () {
-      if (mounted) maybeSuggestPasskey(context, ref);
+  void _check(String? trigger) {
+    if (_attempted || trigger == null || !mounted) return;
+    if (FirstRunOverlayState.covered ||
+        PaywallState.active ||
+        FirstRunOverlayState.promptShownThisTurn) {
+      return;
+    }
+    _attempted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(maybeSuggestPasskey(context, ref, trigger: trigger));
     });
   }
 
   @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+  Widget build(BuildContext context) {
+    final trigger = ref.watch(passkeyPromptTriggerProvider);
+    ref.listen<String?>(passkeyPromptTriggerProvider, (_, next) => _check(next));
+    if (trigger != null && !_attempted) {
+      _check(trigger);
+    }
+    return widget.child;
   }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
 }

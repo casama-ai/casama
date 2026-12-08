@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:casama/core/backend.dart';
 import 'package:casama/features/auth/account_screen.dart';
+import 'package:casama/features/welcome/first_value_gate.dart'
+    show FirstRunOverlayState;
 import 'package:casama/features/auth/sign_in_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,12 +104,28 @@ void main() {
     expect(backend.signedIn, isFalse);
   });
 
-  testWidgets('suggests a passkey once per device, only when the account has none', (tester) async {
+  testWidgets('suggests a passkey once per device only after earned repeat value (Session 2 + 3 replies)', (tester) async {
     await setSize(tester, const Size(900, 1400));
+    FirstRunOverlayState.resetAll();
+    addTearDown(FirstRunOverlayState.resetAll);
+
+    // Session 1 / 0 replies: must NOT interrupt onboarding or first session.
     SharedPreferences.setMockInitialValues({});
     final backend = FakeBackend()..authMethodsValue = const AuthMethods(passkeys: true);
     await tester.pumpWidget(harness(backend, const PasskeySuggestion(child: Scaffold(body: Text('home')))));
     await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in faster next time?'), findsNothing);
+
+    // Session 2 + 3 completed replies (email account): prompts once cleanly.
+    await tester.pumpWidget(const SizedBox());
+    FirstRunOverlayState.resetAll();
+    SharedPreferences.setMockInitialValues({
+      'casama.completed_replies_v1_me': 3,
+      'casama.session_count_v1_me': 2,
+      'casama.last_session_ms_v1_me': DateTime.now().millisecondsSinceEpoch,
+    });
+    await tester.pumpWidget(harness(backend, const PasskeySuggestion(child: Scaffold(body: Text('home')))));
     await tester.pumpAndSettle();
     expect(find.text('Sign in faster next time?'), findsOneWidget);
     await tester.tap(find.text('Add a Passkey'));
@@ -116,8 +134,8 @@ void main() {
 
     // Not again on this device.
     await tester.pumpWidget(const SizedBox());
+    FirstRunOverlayState.resetAll();
     await tester.pumpWidget(harness(backend, const PasskeySuggestion(child: Scaffold(body: Text('home')))));
-    await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
     expect(find.text('Sign in faster next time?'), findsNothing);
   });

@@ -45,10 +45,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     if (_running) return;
     _running = true;
     setState(() => _error = null);
+    // Mark first-run right after the current build frame (never synchronously inside initState)
+    // while startWelcome() runs in parallel; _FirstRunSteps also gates NotificationsPrimer on
+    // orgsReady so it can never flash during setup (docs/ONBOARDING-UX-PLAN.md D2).
+    unawaited(
+      Future<void>.microtask(() {
+        if (mounted) ref.read(heardFromFirstRunProvider.notifier).mark();
+      }),
+    );
     try {
       final w = await ref.read(backendProvider).startWelcome();
-      // A new account's first run: "How did you hear about us?" may show over the chat once.
-      if (mounted) ref.read(heardFromFirstRunProvider.notifier).mark();
       // Their first finished reply in this chat can ask for a store rating (D-460).
       unawaited(ref.read(reviewPromptProvider).markFirstRun());
       if (!mounted) return;
