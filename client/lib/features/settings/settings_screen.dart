@@ -49,9 +49,11 @@ import '../../ui/app_card.dart';
 import '../../ui/shell_header.dart';
 import '../admin/admin_screen.dart';
 import '../link/link_screen.dart';
+import '../../core/remote_config.dart' show remoteFlag;
 import '../devices/other_devices_sheet.dart';
 import '../link/pair_device_sheet.dart';
 import '../notifications/email_tips.dart';
+import 'qa_wipe.dart';
 import '../notifications/gallery_digest.dart';
 import '../notifications/newsletter.dart';
 import '../app_lock/app_lock.dart';
@@ -450,8 +452,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onTap: () => showIntroFilm(context, 'settings'),
                 ),
               ]),
-              if (kDebugMode)
+              // The QA wipe also shows in release builds for the QA test accounts (qa_wipe.dart).
+              if (qaWipeOffered(email))
                 ...section('Debug', [ // l10n-ok: debug-only QA tools
+                  if (kDebugMode)
                   GroupedTile(
                     key: const Key('debugReplayOnboarding'),
                     icon: LucideIcons.rotateCcw,
@@ -665,7 +669,10 @@ List<Widget> _buildSecurityRows(
           )
           ? l10n.otherDevicesRowApple
           : l10n.otherDevicesRowAll,
-      onTap: () => showOtherDevices(context),
+      onTap: () => showOtherDevices(
+        context,
+        iosAppStoreLive: remoteFlag(ref, 'ios_app_store_live'),
+      ),
     ),
     // Passkeys (D-183): when the server has them and this device can make them.
     if (ref.watch(authMethodsProvider).value?.passkeys == true)

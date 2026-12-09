@@ -8,7 +8,7 @@ Casama gibt dir KI-Teamkollegen, genannt Bots, die weiterarbeiten, nachdem du de
 
 Diese Seite erklärt die Grundideen. Zum Ausprobieren geh zum [Schnellstart](/quick-start) oder stöbere im [vollständigen, durchsuchbaren Funktionsverzeichnis](https://casama.ai/features).
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## Die Grundideen
 

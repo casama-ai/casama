@@ -8,6 +8,7 @@ import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/mascot.dart';
+import '../devices/web_native_prompt.dart' show WebNotificationsNativeFallback;
 
 /// "Turn on notifications", shown contextually once earned (routine created, long run, or after
 /// Reply #2; docs/ONBOARDING-UX-PLAN.md D7): a bot, the reason in one line, and the system prompt
@@ -148,6 +149,7 @@ class _NotificationsPrimerState extends State<NotificationsPrimer> {
                     onPressed: _handleLater,
                     child: Text(l10n.notNow, style: TextStyle(color: scheme.onSurfaceVariant)),
                   ),
+                  if (widget.blocked) const WebNotificationsNativeFallback(),
                 ],
               ),
             ),

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 interface ReelEntry {
@@ -75,5 +75,27 @@ describe("reels registry (packages/formats/src/reels.json)", () => {
     expect(raw.reels.filter((r) => r.group === "why").length).toBe(6);
     expect(raw.reels.filter((r) => r.group === "dev").length).toBe(9);
     expect(raw.reels.filter((r) => r.group === "everyday").length).toBe(19);
+  });
+});
+
+describe("hero film block (reels.json film, docs/HERO-FILM-L10N-PLAN.md)", () => {
+  const film = (raw as unknown as { film: { version: string; media_base: string; locales: string[]; files: Record<string, string> } }).film;
+
+  it("lists live locales and the four file names", () => {
+    expect(film.version).toBe("v10");
+    expect(film.media_base).toBe("https://media.casama.ai/film");
+    expect(film.locales.length).toBeGreaterThan(0);
+    for (const l of film.locales) expect(l).toMatch(/^[a-z]{2}(-[a-z]{2,4})?$/);
+    expect(new Set(film.locales).size).toBe(film.locales.length);
+    expect(Object.keys(film.files).sort()).toEqual(["poster_tall", "poster_wide", "tall", "wide"]);
+  });
+
+  it("matches the app's built-in list (client/lib/features/chat/widgets/intro_video.dart)", () => {
+    const dart = new URL("../../../client/lib/features/chat/widgets/intro_video.dart", import.meta.url);
+    if (!existsSync(dart)) return; // a checkout without the app
+    const m = /kIntroFilmLocales\s*=\s*(?:<String>)?\{([^}]*)\}/.exec(readFileSync(dart, "utf8"));
+    expect(m, "kIntroFilmLocales not found in intro_video.dart").not.toBeNull();
+    const app = [...(m?.[1] ?? "").matchAll(/'([^']+)'/g)].map((x) => x[1]).sort();
+    expect(app).toEqual([...film.locales].sort());
   });
 });

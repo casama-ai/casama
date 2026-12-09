@@ -264,7 +264,9 @@ class SelfhostInstaller {
     await _up(dir);
     emit(InstallProgress(InstallStep.waitReady, 'Waiting for ${readyUrl(dir)}/readyz'));
     if (!await _waitReady(dir)) {
-      throw SelfhostException('not_ready', 'The server did not become ready; check: docker ${selfhostComposeArgs(dir).join(' ')} logs migrate api');
+      final summary = await _unhealthySummary(dir);
+      final why = summary == null ? '' : ' ($summary)';
+      throw SelfhostException('not_ready', 'The server did not become ready$why; check: docker ${selfhostComposeArgs(dir).join(' ')} logs migrate api');
     }
     emit(InstallProgress(InstallStep.done, 'Casama ${manifest.version} is running at ${EnvFile.read(envFile)['CASAMA_PUBLIC_URL']}'));
   });
@@ -527,8 +529,12 @@ class SelfhostInstaller {
     final url = Uri.parse('${readyUrl(dir)}/readyz');
     final step = pollInterval.inMicroseconds <= 0 ? 1 : pollInterval.inMicroseconds;
     final attempts = (readyTimeout.inMicroseconds ~/ step).clamp(1, 100000);
+    // For https domains, Caddy may still be issuing its certificate, so the API container's own
+    // health check counts as ready. For plain-HTTP local installs, wait for Caddy on loopback so
+    // the app doesn't try to connect before host port forwarding is actually answering.
+    final allowContainerHealth = url.scheme == 'https';
     for (var i = 0; i < attempts; i++) {
-      if (await _readyOverHttp(url) || await _apiHealthy(dir)) return true;
+      if (await _readyOverHttp(url) || (allowContainerHealth && await _apiHealthy(dir))) return true;
       if (i < attempts - 1) await delay(pollInterval);
     }
     return false;
@@ -554,6 +560,36 @@ class SelfhostInstaller {
       return rows.any((row) => row is Map && row['Health'] == 'healthy');
     } catch (_) {
       return false;
+    }
+  }
+
+  /// A short summary of any containers that exited, are unhealthy, or are still starting, for
+  /// `not_ready` failures so the error says which service stalled.
+  Future<String?> _unhealthySummary(Directory dir) async {
+    try {
+      final r = await runner.run('docker', [...selfhostComposeArgs(dir), 'ps', '--all', '--format', 'json'], workingDirectory: dir.path);
+      if (r.exitCode != 0) return null;
+      final text = '${r.stdout}'.trim();
+      if (text.isEmpty) return null;
+      final rows = text.startsWith('[') ? (jsonDecode(text) as List) : text.split('\n').where((l) => l.trim().isNotEmpty).map(jsonDecode).toList();
+      final bad = <String>[];
+      for (final row in rows) {
+        if (row is! Map) continue;
+        final service = '${row['Service'] ?? row['Name'] ?? ''}'.trim();
+        if (service.isEmpty) continue;
+        final state = '${row['State'] ?? ''}'.trim().toLowerCase();
+        final health = '${row['Health'] ?? ''}'.trim().toLowerCase();
+        final exit = row['ExitCode'];
+        if (service == 'migrate' && state == 'exited' && exit == 0) continue;
+        if (state != 'running') {
+          bad.add('$service: ${state.isEmpty ? 'stopped' : state}${exit != null && exit != 0 ? ' ($exit)' : ''}');
+        } else if (health.isNotEmpty && health != 'healthy') {
+          bad.add('$service: $health');
+        }
+      }
+      return bad.isEmpty ? null : bad.join(', ');
+    } catch (_) {
+      return null;
     }
   }
 }

@@ -8,7 +8,7 @@ Casama는 채팅을 닫은 뒤에도 계속 일하는 AI 팀원, 즉 봇을 제�
 
 이 페이지에서는 주요 개념을 설명해요. 직접 써 보려면 [빠른 시작](/quick-start)으로 가거나, [검색 가능한 전체 기능 목록](https://casama.ai/features)을 둘러보세요.
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## 주요 개념
 

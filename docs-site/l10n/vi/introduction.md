@@ -8,7 +8,7 @@ Casama mang đến cho bạn những đồng đội AI, gọi là bot, tiếp t�
 
 Trang này giải thích các ý chính. Để dùng thử, hãy đến [Bắt đầu nhanh](/quick-start), hoặc xem [danh mục đầy đủ các tính năng, có thể tìm kiếm](https://casama.ai/features).
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## Các ý chính
 

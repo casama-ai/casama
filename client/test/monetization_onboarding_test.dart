@@ -58,7 +58,7 @@ void main() {
     expect(facts.any((f) => f.contains('1 person')), isFalse);
   });
 
-  test('starterTasksForGoal and goalStartersFor return 3 tailored tasks with at most 1 OAuth starter per goal', () {
+  test('goalStartersFor is 100% zero-setup with 0 apps and upgrades live when apps connect', () {
     for (final goal in OnboardingGoal.values) {
       final tasks = starterTasksForGoal(goal.id);
       final cards = goalStartersFor(goal.id);
@@ -69,17 +69,27 @@ void main() {
         expect(card.subtitle.trim(), isNotEmpty);
         expect(card.prompt.trim(), isNotEmpty);
         expect(card.capabilityKey.trim(), isNotEmpty);
+        expect(
+          card.requiresConnection,
+          isFalse,
+          reason: 'goal ${goal.id} with 0 connected apps must not include OAuth-gated starters',
+        );
       }
-      final oauthCount = cards.where((c) => c.requiresConnection).length;
-      expect(
-        oauthCount,
-        lessThanOrEqualTo(1),
-        reason: 'goal ${goal.id} should keep at least 2 zero-setup instant starters',
-      );
     }
     expect(starterTasksForGoal('skip'), isEmpty);
     expect(starterTasksForGoal(null), isEmpty);
     expect(goalStartersFor('skip'), isEmpty);
+
+    // Once Gmail connects to the bot, starter #1 upgrades live to Gmail.
+    final withGmail = goalStartersFor('morning_inbox', connectedAppIds: const {'gmail'});
+    expect(withGmail, hasLength(3));
+    expect(withGmail.first.capabilityKey, 'connects_gmail');
+    expect(withGmail.first.requiresConnection, isTrue);
+
+    // Works even for a returning user with no onboarding goal who attaches GitHub to a new bot.
+    final newBotWithGithub = goalStartersFor(null, connectedAppIds: const {'github'});
+    expect(newBotWithGithub, hasLength(3));
+    expect(newBotWithGithub.first.capabilityKey, 'connects_github');
   });
 
   test('resolveOnboardingPaywallTiming honors remote flags with after_first_value default', () {
@@ -122,7 +132,7 @@ void main() {
     ),
   ];
 
-  testWidgets('paywall shows trial timeline and Free vs Plan diff when trial is available on web', (tester) async {
+  testWidgets('paywall shows trial timeline and video hero when trial is available on web', (tester) async {
     await setSize(tester, const Size(430, 1600));
     final backend = FakeBackend()
       ..billingEnabled = true
@@ -130,11 +140,11 @@ void main() {
       ..catalogPlans = trialPlans();
     await pumpPaywall(tester, backend);
     expect(find.byKey(const Key('paywallTrialTimeline')), findsOneWidget);
-    expect(find.byKey(const Key('paywallFreeVsPlanDiff')), findsOneWidget);
+    expect(find.byKey(const Key('paywallVideoHero')), findsOneWidget);
     expect(find.byKey(const Key('paywallHeroTitle')), findsOneWidget);
   });
 
-  testWidgets('on Android store, tier card shows confirmed trial pill and timeline includes period', (tester) async {
+  testWidgets('on Android store, tier card shows confirmed trial and timeline includes period', (tester) async {
     await setSize(tester, const Size(430, 1600));
     final store = FakeStore('google_play', country: 'USA', trials: const {'casama_plus': 3});
     final backend = FakeBackend()
@@ -142,9 +152,15 @@ void main() {
       ..trialAvailable = false
       ..catalogPlans = trialPlans();
     await pumpPaywall(tester, backend, store: store, platform: TargetPlatform.android);
-    expect(find.text('3 days free'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('paywall-plan-list')),
+        matching: find.textContaining('3 days free', findRichText: true),
+      ),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('paywallTrialTimeline')), findsOneWidget);
-    expect(find.textContaining('/mo unless you cancel'), findsOneWidget);
+    expect(find.textContaining('/month billed, cancel before to pay nothing', findRichText: true), findsOneWidget);
   });
 
   testWidgets(

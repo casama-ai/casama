@@ -18640,7 +18640,7 @@ export interface components {
         SetRemoteAppConfigRequest: {
             [key: string]: unknown;
         };
-        /** @description Words by email kind (welcome, first_bot_nudge, week_one_tips, come_back, gallery_digest): subject, preheader, title, intro, button */
+        /** @description Words by email kind (welcome, first_bot_nudge, get_the_apps, week_one_tips, come_back, gallery_digest): subject, preheader, title, intro, button */
         SetEmailCopyRequest: {
             [key: string]: unknown;
         };

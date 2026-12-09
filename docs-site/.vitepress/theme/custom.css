@@ -313,7 +313,9 @@ body {
   overflow: hidden;
   background: #000;
 }
-.casama-video-frame iframe {
+.casama-video-frame iframe,
+.casama-video-frame video,
+.casama-video-frame .casama-film-trigger {
   position: absolute;
   inset: 0;
   width: 100%;

@@ -76,7 +76,6 @@ import 'photo_editor.dart';
 import 'widgets/chat_time.dart';
 import 'widgets/bot_ui.dart';
 import 'widgets/bundle_summary_card.dart';
-import '../integrations/app_accounts.dart' show connectedAppGroupsProvider;
 import 'widgets/app_tiles.dart';
 import 'widgets/gallery_cards.dart';
 import 'widgets/chat_widgets.dart';
@@ -3260,11 +3259,12 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
     // Written for this person by the server (D-338); the app's own while it first loads (hidden, so
     // nothing jumps) or when the server can't give them.
     final goalId = ref.watch(onboardingGoalProvider);
-    final goalCards = goalStartersFor(goalId);
+    final connectedAppIds = watchBotConnectedAppIds(ref, botId);
+    final goalCards = goalStartersFor(goalId, connectedAppIds: connectedAppIds);
     final personal = ref.watch(botStartersProvider(botId));
     final served = personal.value;
-    // Apply goal-picked starters on first run, or after botStartersProvider finishes loading when
-    // the bot has no custom starters — so specialized Gallery bots never flash generic prompts.
+    // Apply connection-aware goal starters on first run, or when the bot has no custom starters
+    // (specialized Gallery bots keep their own server-written starters).
     final useGoalStarters =
         goalCards.isNotEmpty &&
         (ref.watch(heardFromFirstRunProvider) ||
@@ -3289,7 +3289,7 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
         ? [for (final s in served.items) (s.emoji, s.text)]
         : _suggestions(context);
     final source = useGoalStarters
-        ? 'goal_${goalId!}'
+        ? 'goal_${goalId ?? 'connected'}'
         : served == null || served.items.isEmpty
         ? 'app'
         : served.source_.value;
@@ -3298,23 +3298,6 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
     final runsChat = ref.watch(backendProvider).keyProviders.runsChat;
     final hasOwnChatKey = keys.any((k) => k.id != casamaCloudCredentialId && runsChat.contains(k.provider));
     final needsOwnProvider = billing?.casamaModels == BillingSummaryCasamaModelsEnum.off && !hasOwnChatKey;
-    final wantsGoalConnectNudge = goalId == 'morning_inbox' || goalId == 'build_automate';
-    final attachedApps = wantsGoalConnectNudge ? ref.watch(botIntegrationIdsProvider(botId)).value : null;
-    final connectedGroups = wantsGoalConnectNudge ? ref.watch(connectedAppGroupsProvider).value : null;
-    final hasConnectedApp =
-        (attachedApps?.isNotEmpty ?? false) ||
-        (connectedGroups?.any(
-              (g) => g.accounts.any(
-                (a) =>
-                    a.isConnected &&
-                    (a.botIds.contains(botId) || (!a.isHub && (attachedApps?.contains(a.integrationId) ?? false))),
-              ),
-            ) ??
-            false);
-    // Show the contextual connect banner instead of the generic "Connect your apps" pill so the
-    // empty chat never stacks two competing connect CTAs on top of each other.
-    final showGoalConnectNudge =
-        wantsGoalConnectNudge && attachedApps != null && connectedGroups != null && !hasConnectedApp;
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
@@ -3398,63 +3381,14 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                       textAlign: TextAlign.center,
                       style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
                     ).appCardEntrance(delay: const Duration(milliseconds: 100)),
-                    if (showGoalConnectNudge)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpace.md),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 420),
-                          child: Material(
-                            key: const Key('firstReplyConnectNudge'),
-                            color: scheme.surfaceContainerHigh,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadius.tile),
-                              side: BorderSide(color: context.appColors.hairline),
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: InkWell(
-                              onTap: () {
-                                Analytics.log('first_reply_connect_nudge_tapped', {
-                                  'goal_id': goalId!,
-                                });
-                                unawaited(
-                                  openBotApps(
-                                    context,
-                                    ref,
-                                    botId: botId,
-                                    botName: name,
-                                    source: 'empty_chat',
-                                  ),
-                                );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(LucideIcons.plug, size: 15, color: scheme.primary),
-                                    const SizedBox(width: 10),
-                                    Flexible(
-                                      child: Text(
-                                        l10n.firstReplyConnectNudge,
-                                        softWrap: true,
-                                        style: context.textTheme.labelMedium?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          height: 1.3,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Icon(LucideIcons.chevronRight, size: 16, color: scheme.onSurfaceVariant),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      // Compact Connect Apps pill (or connected apps + "+") right under the subtitle.
-                      ConnectAppTiles(botId: botId, botName: name, width: width - 2 * side),
+                    // Connection-aware app strip: goal-tailored connect pill when 0 apps, 1-tap
+                    // attach chips when workspace already has apps, or connected status pill.
+                    ConnectAppTiles(
+                      botId: botId,
+                      botName: name,
+                      width: width - 2 * side,
+                      goalId: goalId,
+                    ),
                   ],
                 ),
                 const Spacer(),

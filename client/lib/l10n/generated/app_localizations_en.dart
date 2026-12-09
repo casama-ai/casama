@@ -15019,6 +15019,108 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sidebar for Firefox on desktop and Android';
 
   @override
+  String get webGetAppRailLabel => 'Get app';
+
+  @override
+  String get webGetAppSidebarMac => 'Get Mac app';
+
+  @override
+  String get webGetAppSidebarWindows => 'Get Windows app';
+
+  @override
+  String get webGetAppSidebarLinux => 'Get Linux app';
+
+  @override
+  String webGetAppSheetTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webGetAppSheetSubtitle =>
+      'Same bots, chats, files and routines — faster and always one shortcut away.';
+
+  @override
+  String get webGetAppPerkDock =>
+      'Stays in your dock with native notifications';
+
+  @override
+  String get webGetAppPerkBrowser =>
+      'Faster offline cache and built-in app browser';
+
+  @override
+  String get webGetAppPerkComputer =>
+      'Pair your own computer or self-host in one click';
+
+  @override
+  String get webGetAppDownloadMac => 'Download for Mac';
+
+  @override
+  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+
+  @override
+  String get webGetAppDownloadLinux => 'Download for Linux';
+
+  @override
+  String get webGetAppDownloadAndroid => 'Get on Google Play';
+
+  @override
+  String get webGetAppDownloadIosStore => 'Get on the App Store';
+
+  @override
+  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+
+  @override
+  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+
+  @override
+  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+
+  @override
+  String get webGetAppSecondarySnap => 'Install from Snap Store';
+
+  @override
+  String get webGetAppPhoneQrTitle => 'Also on your phone';
+
+  @override
+  String get webGetAppPhoneQrBody =>
+      'Scan to get Android or iPhone & approve steps in 1 tap.';
+
+  @override
+  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+
+  @override
+  String get webGetAppHideSidebar => 'Hide from sidebar';
+
+  @override
+  String webNativeCardTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webNativeCardDesktopBody =>
+      'Native notifications, dock access, offline speed, and a built-in browser.';
+
+  @override
+  String get webNativeCardMobileBody =>
+      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+
+  @override
+  String webNativeCardPrimary(String os) {
+    return 'Get $os app';
+  }
+
+  @override
+  String get webNativeCardAllDevices => 'All devices';
+
+  @override
+  String get webOpenInAppLabel => 'Open in the Casama app';
+
+  @override
+  String webNotificationsNativeFallback(String os) {
+    return 'Or get Casama for $os for reliable alerts';
+  }
+
+  @override
   String get pairDeviceHelp =>
       'Scan this with your phone\'s camera. Or in Casama on the phone: Sign in, then Scan a code.';
 
@@ -32943,4 +33045,138 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get starterCrewsCardSubtitle =>
       'Add ready-made bots for work, research or life';
+
+  @override
+  String get paywallCoreBestValue => 'Best Value';
+
+  @override
+  String paywallCoreSavePercent(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get paywallCoreTrialToggleOn => 'Free trial enabled';
+
+  @override
+  String get paywallCoreTrialToggleOff => 'Enable free trial';
+
+  @override
+  String get paywallCoreMorePlans => 'More plans';
+
+  @override
+  String get paywallCoreFewerPlans => 'Fewer plans';
+
+  @override
+  String get paywallCoreCancelAnytime => 'Cancel anytime.';
+
+  @override
+  String paywallCoreTrialFreeShort(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free',
+      one: '1 day free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCorePricePerWeek(String price) {
+    return '$price/week';
+  }
+
+  @override
+  String paywallCorePricePerMonth(String price) {
+    return '$price/month';
+  }
+
+  @override
+  String paywallCorePricePerYear(String price) {
+    return '$price/year';
+  }
+
+  @override
+  String paywallCoreStartTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Start $days-Day Free Trial',
+      one: 'Start 1-Day Free Trial',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallCoreStartTrialGeneric => 'Start Free Trial';
+
+  @override
+  String paywallCoreCtaTrialTerms(String zero, String price) {
+    return '$zero today, then $price. Cancel anytime.';
+  }
+
+  @override
+  String paywallCoreCtaRenewingTerms(String price) {
+    return '$price. Cancel anytime.';
+  }
+
+  @override
+  String get paywallCoreTimelineToday => 'Today';
+
+  @override
+  String get paywallCoreTimelineTodayBody => 'Full access unlocked';
+
+  @override
+  String paywallCoreTimelineDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String paywallCoreTimelineBillingBody(String price) {
+    return '$price billed, cancel before to pay nothing';
+  }
+
+  @override
+  String get paywallCorePrivacy => 'Privacy';
+
+  @override
+  String get paywallCoreTerms => 'Terms';
+
+  @override
+  String get paywallCoreDisclosureFreeTier =>
+      'Basic features are free. Payment is only required for premium features.';
+
+  @override
+  String paywallCoreDisclosure(
+    String charge,
+    String price,
+    String cancellation,
+  ) {
+    return '$charge Your subscription automatically renews at $price unless cancelled before the trial or current billing period ends. Cancel anytime in $cancellation to avoid the next charge. Daily or other equivalent prices are comparisons only; the full billing amount above is charged.';
+  }
+
+  @override
+  String paywallCoreDisclosureTrialCharge(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-Day Free Trial',
+      one: '1-Day Free Trial',
+    );
+    return '$_temp0, then $price. No payment is due during the free trial.';
+  }
+
+  @override
+  String paywallCoreDisclosurePurchaseCharge(String price) {
+    return 'You will be charged $price starting at purchase.';
+  }
+
+  @override
+  String paywallCoreCancelStore(String store) {
+    String _temp0 = intl.Intl.selectLogic(store, {
+      'app_store': 'your App Store subscription settings',
+      'google_play': 'Google Play subscriptions',
+      'other': 'your billing settings',
+    });
+    return '$_temp0';
+  }
 }

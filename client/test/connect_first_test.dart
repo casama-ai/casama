@@ -155,16 +155,17 @@ void main() {
     expect(find.byKey(const Key('botConnectedAppsPill')), findsNothing);
     expect(find.text('Connect your apps'), findsOneWidget);
 
-    // Connecting an app to the workspace without attaching it to this bot keeps the CTA visible.
+    // Connecting an app to the workspace without attaching it to this bot surfaces a 1-tap attach chip alongside the CTA.
     final notion = (await backend.connectApp(orgId, appId: 'notion', method: 'none')).integration!;
     await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(2), botId: botId, botName: 'Ada'))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('connectAppTiles')), findsOneWidget);
+    expect(find.byKey(const Key('quickAttachApp-notion')), findsOneWidget);
 
-    // Once attached to this bot, the CTA swaps to the quiet connected apps pill.
-    backend.attached.add(notion.id);
-    await tester.pumpWidget(harness(backend, const Scaffold(body: ConnectAppTiles(key: ValueKey(3), botId: botId, botName: 'Ada'))));
+    // Tapping the 1-tap attach chip attaches Notion to this bot and swaps to the quiet connected apps pill.
+    await tester.tap(find.byKey(const Key('quickAttachApp-notion')));
     await tester.pumpAndSettle();
+    expect(backend.attached, contains(notion.id));
     expect(find.byKey(const Key('connectAppTiles')), findsNothing);
     expect(find.byKey(const Key('botConnectedAppsPill')), findsOneWidget);
     expect(find.text('Notion'), findsOneWidget);

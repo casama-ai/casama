@@ -14515,6 +14515,108 @@ class AppLocalizationsZh extends AppLocalizations {
       '适用于桌面版和 Android 版 Firefox 的侧边栏';
 
   @override
+  String get webGetAppRailLabel => 'Get app';
+
+  @override
+  String get webGetAppSidebarMac => 'Get Mac app';
+
+  @override
+  String get webGetAppSidebarWindows => 'Get Windows app';
+
+  @override
+  String get webGetAppSidebarLinux => 'Get Linux app';
+
+  @override
+  String webGetAppSheetTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webGetAppSheetSubtitle =>
+      'Same bots, chats, files and routines — faster and always one shortcut away.';
+
+  @override
+  String get webGetAppPerkDock =>
+      'Stays in your dock with native notifications';
+
+  @override
+  String get webGetAppPerkBrowser =>
+      'Faster offline cache and built-in app browser';
+
+  @override
+  String get webGetAppPerkComputer =>
+      'Pair your own computer or self-host in one click';
+
+  @override
+  String get webGetAppDownloadMac => 'Download for Mac';
+
+  @override
+  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+
+  @override
+  String get webGetAppDownloadLinux => 'Download for Linux';
+
+  @override
+  String get webGetAppDownloadAndroid => 'Get on Google Play';
+
+  @override
+  String get webGetAppDownloadIosStore => 'Get on the App Store';
+
+  @override
+  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+
+  @override
+  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+
+  @override
+  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+
+  @override
+  String get webGetAppSecondarySnap => 'Install from Snap Store';
+
+  @override
+  String get webGetAppPhoneQrTitle => 'Also on your phone';
+
+  @override
+  String get webGetAppPhoneQrBody =>
+      'Scan to get Android or iPhone & approve steps in 1 tap.';
+
+  @override
+  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+
+  @override
+  String get webGetAppHideSidebar => 'Hide from sidebar';
+
+  @override
+  String webNativeCardTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webNativeCardDesktopBody =>
+      'Native notifications, dock access, offline speed, and a built-in browser.';
+
+  @override
+  String get webNativeCardMobileBody =>
+      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+
+  @override
+  String webNativeCardPrimary(String os) {
+    return 'Get $os app';
+  }
+
+  @override
+  String get webNativeCardAllDevices => 'All devices';
+
+  @override
+  String get webOpenInAppLabel => 'Open in the Casama app';
+
+  @override
+  String webNotificationsNativeFallback(String os) {
+    return 'Or get Casama for $os for reliable alerts';
+  }
+
+  @override
   String get pairDeviceHelp => '使用手机相机扫描此代码。或在手机端 Casama 中依次选择“登录”、“扫码登录”。';
 
   @override
@@ -31790,23 +31892,19 @@ class AppLocalizationsZh extends AppLocalizations {
       'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
 
   @override
-  String get paywallContinueFree => 'Continue with Free';
+  String get paywallContinueFree => '继续使用免费版';
 
   @override
-  String get paywallHeroGoalMorningTitle =>
-      'Run your morning brief & inbox on autopilot';
+  String get paywallHeroGoalMorningTitle => '自动处理晨间简报与收件箱';
 
   @override
-  String get paywallHeroGoalResearchTitle =>
-      'Give your bot 30 hrs of live browsing';
+  String get paywallHeroGoalResearchTitle => '为机器人提供 30 小时实时浏览';
 
   @override
-  String get paywallHeroGoalBuildTitle =>
-      'Build & publish with 20× more daily room';
+  String get paywallHeroGoalBuildTitle => '以 20 倍每日额度构建并发布';
 
   @override
-  String get paywallHeroGoalOrganizeTitle =>
-      'Keep your whole week running smoothly';
+  String get paywallHeroGoalOrganizeTitle => '让整周安排井井有条';
 
   @override
   String get starterCapDailyRoutine => 'Routine';
@@ -31844,6 +31942,139 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get starterCrewsCardSubtitle =>
       'Add ready-made bots for work, research or life';
+
+  @override
+  String get paywallCoreBestValue => '最超值';
+
+  @override
+  String paywallCoreSavePercent(int percent) {
+    return '立省$percent%';
+  }
+
+  @override
+  String get paywallCoreTrialToggleOn => '免费试用已启用';
+
+  @override
+  String get paywallCoreTrialToggleOff => '启用免费试用';
+
+  @override
+  String get paywallCoreMorePlans => '更多方案';
+
+  @override
+  String get paywallCoreFewerPlans => '收起方案';
+
+  @override
+  String get paywallCoreCancelAnytime => '随时取消。';
+
+  @override
+  String paywallCoreTrialFreeShort(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '免费$days 天',
+      one: '免费1 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCorePricePerWeek(String price) {
+    return '$price/周';
+  }
+
+  @override
+  String paywallCorePricePerMonth(String price) {
+    return '$price/月';
+  }
+
+  @override
+  String paywallCorePricePerYear(String price) {
+    return '$price/年';
+  }
+
+  @override
+  String paywallCoreStartTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '开始$days 天免费试用',
+      one: '开始1 天免费试用',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallCoreStartTrialGeneric => '开始免费试用';
+
+  @override
+  String paywallCoreCtaTrialTerms(String zero, String price) {
+    return '今天$zero，之后$price。可随时取消。';
+  }
+
+  @override
+  String paywallCoreCtaRenewingTerms(String price) {
+    return '$price。可随时取消。';
+  }
+
+  @override
+  String get paywallCoreTimelineToday => '今天';
+
+  @override
+  String get paywallCoreTimelineTodayBody => '已解锁完整权限';
+
+  @override
+  String paywallCoreTimelineDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String paywallCoreTimelineBillingBody(String price) {
+    return '将扣费$price，在此之前取消则无需付款';
+  }
+
+  @override
+  String get paywallCorePrivacy => '隐私';
+
+  @override
+  String get paywallCoreTerms => '条款';
+
+  @override
+  String get paywallCoreDisclosureFreeTier => '基础功能免费。仅高级功能需要付费。';
+
+  @override
+  String paywallCoreDisclosure(
+    String charge,
+    String price,
+    String cancellation,
+  ) {
+    return '$charge 除非在试用期或当前计费周期结束前取消，否则订阅将按 $price 自动续订。可随时通过 $cancellation 取消，以避免下一次扣款。每日价格或其他等值价格仅供比较；实际将收取上方所示的完整计费金额。';
+  }
+
+  @override
+  String paywallCoreDisclosureTrialCharge(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '免费试用 $days 天，之后为 $price。免费试用期间无需付款。',
+      one: '免费试用 1 天，之后为 $price。免费试用期间无需付款。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCoreDisclosurePurchaseCharge(String price) {
+    return '您将从购买时开始支付 $price。';
+  }
+
+  @override
+  String paywallCoreCancelStore(String store) {
+    String _temp0 = intl.Intl.selectLogic(store, {
+      'app_store': 'App Store 订阅设置',
+      'google_play': 'Google Play 订阅设置',
+      'other': '商店订阅设置',
+    });
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -58794,5 +59025,153 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String upgradePromptTryTier(String tier, int days) {
     return '免費試用 $tier $days 天';
+  }
+
+  @override
+  String get paywallContinueFree => '繼續使用免費版';
+
+  @override
+  String get paywallHeroGoalMorningTitle => '自動處理晨間簡報與收件匣';
+
+  @override
+  String get paywallHeroGoalResearchTitle => '為機器人提供 30 小時即時瀏覽';
+
+  @override
+  String get paywallHeroGoalBuildTitle => '以 20 倍每日額度建構並發布';
+
+  @override
+  String get paywallHeroGoalOrganizeTitle => '讓整週行程井然有序';
+
+  @override
+  String get paywallCoreBestValue => '最超值';
+
+  @override
+  String paywallCoreSavePercent(int percent) {
+    return '立省$percent%';
+  }
+
+  @override
+  String get paywallCoreTrialToggleOn => '免費試用已啟用';
+
+  @override
+  String get paywallCoreTrialToggleOff => '啟用免費試用';
+
+  @override
+  String get paywallCoreMorePlans => '更多方案';
+
+  @override
+  String get paywallCoreFewerPlans => '收合方案';
+
+  @override
+  String get paywallCoreCancelAnytime => '隨時取消。';
+
+  @override
+  String paywallCoreTrialFreeShort(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '免費$days 天',
+      one: '免費1 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCorePricePerWeek(String price) {
+    return '$price/周';
+  }
+
+  @override
+  String paywallCorePricePerMonth(String price) {
+    return '$price/月';
+  }
+
+  @override
+  String paywallCorePricePerYear(String price) {
+    return '$price/年';
+  }
+
+  @override
+  String paywallCoreStartTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '開始$days 天免費試用',
+      one: '開始1 天免費試用',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallCoreStartTrialGeneric => '開始免費試用';
+
+  @override
+  String paywallCoreCtaTrialTerms(String zero, String price) {
+    return '今天$zero，之後$price。可隨時取消。';
+  }
+
+  @override
+  String paywallCoreCtaRenewingTerms(String price) {
+    return '$price。可隨時取消。';
+  }
+
+  @override
+  String get paywallCoreTimelineToday => '今天';
+
+  @override
+  String get paywallCoreTimelineTodayBody => '已解鎖完整存取權限';
+
+  @override
+  String paywallCoreTimelineDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String paywallCoreTimelineBillingBody(String price) {
+    return '將收取$price，在此之前取消則無需付款';
+  }
+
+  @override
+  String get paywallCorePrivacy => '隱私權';
+
+  @override
+  String get paywallCoreTerms => '條款';
+
+  @override
+  String get paywallCoreDisclosureFreeTier => '基本功能免費。僅進階功能需要付費。';
+
+  @override
+  String paywallCoreDisclosure(
+    String charge,
+    String price,
+    String cancellation,
+  ) {
+    return '$charge 除非在試用期或目前計費週期結束前取消，否則訂閱將按 $price 自動續訂。可隨時透過 $cancellation 取消，以避免下一次扣款。每日價格或其他等值價格僅供比較；實際將收取上方所示的完整計費金額。';
+  }
+
+  @override
+  String paywallCoreDisclosureTrialCharge(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '免費試用 $days 天，之後為 $price。免費試用期間無需付款。',
+      one: '免費試用 1 天，之後為 $price。免費試用期間無需付款。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCoreDisclosurePurchaseCharge(String price) {
+    return '您將從購買時開始支付 $price。';
+  }
+
+  @override
+  String paywallCoreCancelStore(String store) {
+    String _temp0 = intl.Intl.selectLogic(store, {
+      'app_store': 'App Store 訂閱設定',
+      'google_play': 'Google Play 訂閱設定',
+      'other': '商店訂閱設定',
+    });
+    return '$_temp0';
   }
 }

@@ -8,7 +8,7 @@ Casamaは、チャットを閉じたあとも作業を続けるAIチームメイ
 
 このページでは主な考え方を説明します。試してみるには[クイックスタート](/quick-start)へ進むか、[検索できる全機能の一覧](https://casama.ai/features)をご覧ください。
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## 主な考え方
 

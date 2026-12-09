@@ -352,5 +352,19 @@ void main() {
         expect(e.params['event_origin'], 'client');
       }
     });
+    test('ga4WebScreenParams populates page_title and page_location for web page_view', () {
+      final superProps = ga4SuperParams(
+        environment: 'production',
+        platform: 'web',
+        distribution: 'web',
+        serverKind: 'cloud',
+      );
+      final p = ga4WebScreenParams('/chat/:id', internal: true, superProps: superProps);
+      expect(p['page_title'], '/chat/:id');
+      expect(p['page_location'], 'https://app.casama.ai/chat/:id');
+      expect(p['screen'], '/chat/:id');
+      expect(p['platform'], 'web');
+      expect(p['traffic_type'], 'internal');
+    });
   });
 }

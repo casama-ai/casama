@@ -183,7 +183,8 @@ void main() {
         ..testimonialsState = two;
       await pumpPaywall(tester, backend);
       expect(find.byKey(const Key('paywallTier-pro')), findsOneWidget);
-      expect(find.text('“It does my errands.”'), findsOneWidget);
+      expect(find.byKey(const Key('paywall-reviews')), findsOneWidget);
+      expect(find.text('It does my errands.'), findsOneWidget);
       expect(
         backend.testimonialPlacesAsked,
         contains(TestimonialPlace.appPaywall),
@@ -198,8 +199,8 @@ void main() {
       final backend = FakeBackend()..billingEnabled = true;
       await pumpPaywall(tester, backend);
       expect(find.byKey(const Key('paywallTier-pro')), findsOneWidget);
-      expect(find.byType(TestimonialQuote), findsOneWidget);
-      expect(find.textContaining('“'), findsNothing);
+      expect(find.byKey(const Key('paywall-reviews')), findsNothing);
+      expect(find.text('It does my errands.'), findsNothing);
     });
 
     testWidgets(

@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../../ui/calm_surface.dart';
+import '../devices/web_native_prompt.dart' show webNativeCardVisibleProvider;
 import '../../ui/motion.dart';
 
 /// Casama's monthly email (D-408): what's new and what's next, once a month at most. Opt-in, off
@@ -161,6 +162,9 @@ class _NewsletterCardState extends ConsumerState<NewsletterCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (ref.watch(webNativeCardVisibleProvider)) {
+      return const ShowHide(child: null);
+    }
     final choice = ref.watch(newsletterProvider).value;
     final show =
         !_gone && choice != null && !choice.asked && !choice.subscribed;

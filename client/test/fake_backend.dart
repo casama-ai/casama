@@ -10064,6 +10064,10 @@ class FakeBackend implements Backend {
   /// isn't registered yet" instead.
   var quietFailures = 0;
   var quietUnregistered = false;
+  Set<String> registeredPlatforms = const <String>{};
+
+  @override
+  Future<Set<String>> accountDevicePlatforms() async => Set<String>.from(registeredPlatforms);
 
   @override
   Future<bool> updateCurrentDeviceQuiet(DateTime? quietUntil) async {

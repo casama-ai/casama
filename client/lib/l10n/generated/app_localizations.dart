@@ -23548,6 +23548,180 @@ abstract class AppLocalizations {
   /// **'Sidebar for Firefox on desktop and Android'**
   String get otherDevicesItemFirefoxSubtitle;
 
+  /// No description provided for @webGetAppRailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Get app'**
+  String get webGetAppRailLabel;
+
+  /// No description provided for @webGetAppSidebarMac.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Mac app'**
+  String get webGetAppSidebarMac;
+
+  /// No description provided for @webGetAppSidebarWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Windows app'**
+  String get webGetAppSidebarWindows;
+
+  /// No description provided for @webGetAppSidebarLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Linux app'**
+  String get webGetAppSidebarLinux;
+
+  /// No description provided for @webGetAppSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Casama for {os}'**
+  String webGetAppSheetTitle(String os);
+
+  /// No description provided for @webGetAppSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Same bots, chats, files and routines — faster and always one shortcut away.'**
+  String get webGetAppSheetSubtitle;
+
+  /// No description provided for @webGetAppPerkDock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays in your dock with native notifications'**
+  String get webGetAppPerkDock;
+
+  /// No description provided for @webGetAppPerkBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster offline cache and built-in app browser'**
+  String get webGetAppPerkBrowser;
+
+  /// No description provided for @webGetAppPerkComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair your own computer or self-host in one click'**
+  String get webGetAppPerkComputer;
+
+  /// No description provided for @webGetAppDownloadMac.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for Mac'**
+  String get webGetAppDownloadMac;
+
+  /// No description provided for @webGetAppDownloadWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Get from Microsoft Store'**
+  String get webGetAppDownloadWindows;
+
+  /// No description provided for @webGetAppDownloadLinux.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for Linux'**
+  String get webGetAppDownloadLinux;
+
+  /// No description provided for @webGetAppDownloadAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Get on Google Play'**
+  String get webGetAppDownloadAndroid;
+
+  /// No description provided for @webGetAppDownloadIosStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get on the App Store'**
+  String get webGetAppDownloadIosStore;
+
+  /// No description provided for @webGetAppDownloadIosBeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Join iPhone Beta (TestFlight)'**
+  String get webGetAppDownloadIosBeta;
+
+  /// No description provided for @webGetAppSecondaryHomebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Or install via Homebrew'**
+  String get webGetAppSecondaryHomebrew;
+
+  /// No description provided for @webGetAppSecondaryWindowsInstaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct installer'**
+  String get webGetAppSecondaryWindowsInstaller;
+
+  /// No description provided for @webGetAppSecondarySnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Install from Snap Store'**
+  String get webGetAppSecondarySnap;
+
+  /// No description provided for @webGetAppPhoneQrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on your phone'**
+  String get webGetAppPhoneQrTitle;
+
+  /// No description provided for @webGetAppPhoneQrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to get Android or iPhone & approve steps in 1 tap.'**
+  String get webGetAppPhoneQrBody;
+
+  /// No description provided for @webGetAppAllPlatforms.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices & browser extensions'**
+  String get webGetAppAllPlatforms;
+
+  /// No description provided for @webGetAppHideSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from sidebar'**
+  String get webGetAppHideSidebar;
+
+  /// No description provided for @webNativeCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Casama for {os}'**
+  String webNativeCardTitle(String os);
+
+  /// No description provided for @webNativeCardDesktopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Native notifications, dock access, offline speed, and a built-in browser.'**
+  String get webNativeCardDesktopBody;
+
+  /// No description provided for @webNativeCardMobileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications for morning briefs, 1-tap approvals, and voice calls.'**
+  String get webNativeCardMobileBody;
+
+  /// No description provided for @webNativeCardPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {os} app'**
+  String webNativeCardPrimary(String os);
+
+  /// No description provided for @webNativeCardAllDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices'**
+  String get webNativeCardAllDevices;
+
+  /// No description provided for @webOpenInAppLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the Casama app'**
+  String get webOpenInAppLabel;
+
+  /// No description provided for @webNotificationsNativeFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Or get Casama for {os} for reliable alerts'**
+  String webNotificationsNativeFallback(String os);
+
   /// No description provided for @pairDeviceHelp.
   ///
   /// In en, this message translates to:
@@ -52445,6 +52619,166 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add ready-made bots for work, research or life'**
   String get starterCrewsCardSubtitle;
+
+  /// No description provided for @paywallCoreBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Value'**
+  String get paywallCoreBestValue;
+
+  /// No description provided for @paywallCoreSavePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywallCoreSavePercent(int percent);
+
+  /// No description provided for @paywallCoreTrialToggleOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial enabled'**
+  String get paywallCoreTrialToggleOn;
+
+  /// No description provided for @paywallCoreTrialToggleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable free trial'**
+  String get paywallCoreTrialToggleOff;
+
+  /// No description provided for @paywallCoreMorePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'More plans'**
+  String get paywallCoreMorePlans;
+
+  /// No description provided for @paywallCoreFewerPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer plans'**
+  String get paywallCoreFewerPlans;
+
+  /// No description provided for @paywallCoreCancelAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime.'**
+  String get paywallCoreCancelAnytime;
+
+  /// No description provided for @paywallCoreTrialFreeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day free} other{{days} days free}}'**
+  String paywallCoreTrialFreeShort(int days);
+
+  /// No description provided for @paywallCorePricePerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/week'**
+  String paywallCorePricePerWeek(String price);
+
+  /// No description provided for @paywallCorePricePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month'**
+  String paywallCorePricePerMonth(String price);
+
+  /// No description provided for @paywallCorePricePerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year'**
+  String paywallCorePricePerYear(String price);
+
+  /// No description provided for @paywallCoreStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Start 1-Day Free Trial} other{Start {days}-Day Free Trial}}'**
+  String paywallCoreStartTrial(int days);
+
+  /// No description provided for @paywallCoreStartTrialGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Free Trial'**
+  String get paywallCoreStartTrialGeneric;
+
+  /// No description provided for @paywallCoreCtaTrialTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{zero} today, then {price}. Cancel anytime.'**
+  String paywallCoreCtaTrialTerms(String zero, String price);
+
+  /// No description provided for @paywallCoreCtaRenewingTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}. Cancel anytime.'**
+  String paywallCoreCtaRenewingTerms(String price);
+
+  /// No description provided for @paywallCoreTimelineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get paywallCoreTimelineToday;
+
+  /// No description provided for @paywallCoreTimelineTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access unlocked'**
+  String get paywallCoreTimelineTodayBody;
+
+  /// No description provided for @paywallCoreTimelineDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String paywallCoreTimelineDay(int day);
+
+  /// No description provided for @paywallCoreTimelineBillingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} billed, cancel before to pay nothing'**
+  String paywallCoreTimelineBillingBody(String price);
+
+  /// No description provided for @paywallCorePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get paywallCorePrivacy;
+
+  /// No description provided for @paywallCoreTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get paywallCoreTerms;
+
+  /// No description provided for @paywallCoreDisclosureFreeTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic features are free. Payment is only required for premium features.'**
+  String get paywallCoreDisclosureFreeTier;
+
+  /// No description provided for @paywallCoreDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'{charge} Your subscription automatically renews at {price} unless cancelled before the trial or current billing period ends. Cancel anytime in {cancellation} to avoid the next charge. Daily or other equivalent prices are comparisons only; the full billing amount above is charged.'**
+  String paywallCoreDisclosure(
+    String charge,
+    String price,
+    String cancellation,
+  );
+
+  /// No description provided for @paywallCoreDisclosureTrialCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-Day Free Trial} other{{days}-Day Free Trial}}, then {price}. No payment is due during the free trial.'**
+  String paywallCoreDisclosureTrialCharge(int days, String price);
+
+  /// No description provided for @paywallCoreDisclosurePurchaseCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be charged {price} starting at purchase.'**
+  String paywallCoreDisclosurePurchaseCharge(String price);
+
+  /// No description provided for @paywallCoreCancelStore.
+  ///
+  /// In en, this message translates to:
+  /// **'{store, select, app_store{your App Store subscription settings} google_play{Google Play subscriptions} other{your billing settings}}'**
+  String paywallCoreCancelStore(String store);
 }
 
 class _AppLocalizationsDelegate

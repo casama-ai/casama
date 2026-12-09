@@ -18,6 +18,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../ui/app_card.dart';
 import '../media/media_kind.dart';
+import 'intro_film_manifest.dart';
 
 /// The intro film (D-390, D-459), played in the app's own player: no ads, no suggestions, no
 /// Shorts feed after it. Every address is a remote link (D-372), changed in Admin → App settings
@@ -35,17 +36,66 @@ const kIntroFilmVerticalUrl =
 const kIntroYoutubeUrl = 'https://www.youtube.com/watch?v=QCdp2VIByDs';
 const kIntroYoutubeVerticalUrl = 'https://www.youtube.com/shorts/sJCxBlKYgKk';
 
+/// Localized cuts of the film (docs/HERO-FILM-L10N-PLAN.md §4.3): `<base>/<locale>/<file>`.
+/// The list of languages comes from `<base>/manifest.json` at run time (intro_film_manifest.dart);
+/// [kIntroFilmLocales] is the built-in fallback until it's read, or when it isn't valid.
+const kIntroFilmMediaBase = 'https://media.casama.ai/film';
+const kIntroFilmVersion = 'v10';
+
+/// Keep in sync with the film block in packages/formats/src/reels.json (a test checks it).
+const kIntroFilmLocales = {'es', 'pt', 'ja', 'ko', 'zh', 'de'};
+const kIntroFilmWideFile = 'casama-film-v10-16x9.mp4';
+const kIntroFilmTallFile = 'casama-film-v10-9x16.mp4';
+
+/// The film's language code for [locale]: the language in lower case, except Traditional
+/// Chinese (script Hant, or Taiwan, Hong Kong, Macau), which is `zh-hant`.
+String introFilmLocaleCode(Locale locale) {
+  final lang = locale.languageCode.toLowerCase();
+  if (lang == 'zh') {
+    final script = locale.scriptCode?.toLowerCase();
+    final region = locale.countryCode?.toUpperCase();
+    if (script == 'hant' || const {'TW', 'HK', 'MO'}.contains(region)) {
+      return 'zh-hant';
+    }
+  }
+  return lang;
+}
+
+/// The localized cut for [locale], or null when there is none (English and every language
+/// without a cut keep the English film). [enabled] defaults to the manifest's list, else the
+/// built-in one ([introFilmLocales]).
+String? introFilmLocale(Locale? locale, {Set<String>? enabled}) {
+  if (locale == null) return null;
+  final code = introFilmLocaleCode(locale);
+  return (enabled ?? introFilmLocales).contains(code) ? code : null;
+}
+
 /// A phone held upright gets the 9:16 cut; everything else 16:9 (casama.ai's film dialog rule).
 bool introUpright(Size screen) =>
     screen.height > screen.width && screen.width <= 600;
 
-/// The film for this screen.
-Uri introFilmUri(Size screen) => introUpright(screen)
-    ? remoteUri(
-        'intro_video_vertical',
-        remoteLink('intro_video', kIntroFilmVerticalUrl),
-      )
-    : remoteUri('intro_video', kIntroFilmUrl);
+/// The film for this screen, in [locale]'s language when a localized cut exists.
+Uri introFilmUri(Size screen, {Locale? locale, Set<String>? enabled}) {
+  final loc = introFilmLocale(locale, enabled: enabled);
+  if (loc != null) {
+    final file = introUpright(screen) ? kIntroFilmTallFile : kIntroFilmWideFile;
+    return Uri.parse('$kIntroFilmMediaBase/$loc/$file');
+  }
+  return introUpright(screen)
+      ? remoteUri(
+          'intro_video_vertical',
+          remoteLink('intro_video', kIntroFilmVerticalUrl),
+        )
+      : remoteUri('intro_video', kIntroFilmUrl);
+}
+
+/// What the player tries after [filmLocale]'s cut failed to load: the English [english] film
+/// once, or null (English failed too, or it already was English), when the error shows.
+Uri? introFilmFallback({
+  required String filmLocale,
+  required Uri film,
+  required Uri english,
+}) => filmLocale == 'en' || film == english ? null : english;
 
 /// The film on YouTube, for this screen.
 Uri introYoutubeUri(Size screen) => introUpright(screen)
@@ -81,7 +131,11 @@ bool introPlaysInApp(Uri film, {bool? playerAvailable}) =>
 /// The link to open in the external browser when [showIntroFilm] cannot play in-app.
 /// Direct video files fall back to the YouTube film (so Windows and Linux don't open a raw
 /// `.mp4` URL); non-video remote links (such as a custom page or YouTube URL) open as configured.
-Uri introBrowserUri(Size screen, {Uri? film, Uri? youtube}) {
+/// A [locale] with a localized cut opens casama.ai's page in that language at the film instead,
+/// since the YouTube film is English.
+Uri introBrowserUri(Size screen, {Uri? film, Uri? youtube, Locale? locale}) {
+  final loc = introFilmLocale(locale);
+  if (loc != null) return Uri.parse('https://casama.ai/$loc/#film');
   final target = film ?? introFilmUri(screen);
   return _isVideoFile(target) ? (youtube ?? introYoutubeUri(screen)) : target;
 }
@@ -134,22 +188,39 @@ Future<bool> showOnboardingReel(
 /// got going, so the empty-chat row stays when it couldn't (offline, say).
 Future<bool> showIntroFilm(BuildContext context, String surface) async {
   final screen = MediaQuery.sizeOf(context);
-  final film = introFilmUri(screen);
+  final locale = Localizations.localeOf(context);
+  // The saved list comes back at once; a slow manifest doesn't hold the tap up for long.
+  await loadIntroFilmManifest().timeout(
+    const Duration(milliseconds: 1500),
+    onTimeout: () {},
+  );
+  if (!context.mounted) return false;
+  final filmLocale = introFilmLocale(locale) ?? 'en';
+  final film = introFilmUri(screen, locale: locale);
   if (!introPlaysInApp(film)) {
     Analytics.log('intro_video_opened', {
       'surface': surface,
       'player': 'browser',
+      'film_locale': filmLocale,
     });
-    return openWebLink(introBrowserUri(screen, film: film));
+    return openWebLink(introBrowserUri(screen, film: film, locale: locale));
   }
-  Analytics.log('intro_video_opened', {'surface': surface, 'player': 'app'});
+  Analytics.log('intro_video_opened', {
+    'surface': surface,
+    'player': 'app',
+    'film_locale': filmLocale,
+  });
   final played = await Navigator.of(context, rootNavigator: true).push<bool>(
     PageRouteBuilder<bool>(
       opaque: true,
       transitionDuration: AppMotion.duration,
       reverseTransitionDuration: AppMotion.duration,
-      pageBuilder: (_, _, _) =>
-          IntroFilmPlayer(film: film, youtube: introYoutubeUri(screen)),
+      pageBuilder: (_, _, _) => IntroFilmPlayer(
+        film: film,
+        youtube: introYoutubeUri(screen),
+        filmLocale: filmLocale,
+        english: filmLocale == 'en' ? null : introFilmUri(screen),
+      ),
       transitionsBuilder: (_, animation, _, child) =>
           FadeTransition(opacity: animation, child: child),
     ),
@@ -164,10 +235,18 @@ class IntroFilmPlayer extends StatefulWidget {
     super.key,
     required this.film,
     required this.youtube,
+    this.filmLocale = 'en',
+    this.english,
     this.controllerFor,
   });
   final Uri film;
   final Uri youtube;
+
+  /// The film's language for analytics: a localized cut's code, or `en`.
+  final String filmLocale;
+
+  /// The English film, tried once when a localized [film] fails to load.
+  final Uri? english;
 
   /// Tests pass a player of their own.
   final VideoPlayerController Function(Uri film)? controllerFor;
@@ -187,6 +266,10 @@ class _IntroFilmPlayerState extends State<IntroFilmPlayer> {
   /// How far they got, for analytics (0 to 100).
   var _furthest = 0;
 
+  /// What plays now: the localized cut, or English after it failed.
+  late Uri _film = widget.film;
+  late String _filmLocale = widget.filmLocale;
+
   @override
   void initState() {
     super.initState();
@@ -204,13 +287,34 @@ class _IntroFilmPlayerState extends State<IntroFilmPlayer> {
       });
     }
     final c =
-        widget.controllerFor?.call(widget.film) ??
-        VideoPlayerController.networkUrl(widget.film);
+        widget.controllerFor?.call(_film) ??
+        VideoPlayerController.networkUrl(_film);
     try {
       await c.initialize().timeout(const Duration(seconds: 20));
-    } catch (_) {
+    } catch (e) {
+      final english = widget.english;
+      final fallback = english == null
+          ? null
+          : introFilmFallback(
+              filmLocale: _filmLocale,
+              film: _film,
+              english: english,
+            );
+      Analytics.log('intro_video_failed', {
+        'film_locale': _filmLocale,
+        'reason': e is TimeoutException ? 'timeout' : 'load_error',
+        'platform': Telemetry.platformName,
+        'fallback': fallback != null,
+      });
       await c.dispose();
-      if (mounted) setState(() => _failed = true);
+      if (!mounted) return;
+      if (fallback != null) {
+        // The localized cut failed: play the English film instead, once.
+        _film = fallback;
+        _filmLocale = 'en';
+        return _load();
+      }
+      setState(() => _failed = true);
       return;
     }
     if (!mounted) {
@@ -310,6 +414,7 @@ class _IntroFilmPlayerState extends State<IntroFilmPlayer> {
     Analytics.log('intro_video_closed', {
       'percent': _furthest,
       'played': _played,
+      'film_locale': _filmLocale,
     });
     _c?.removeListener(_tick);
     _c?.dispose();
@@ -566,6 +671,7 @@ class _IntroVideoTileState extends ConsumerState<IntroVideoTile> {
   @override
   void initState() {
     super.initState();
+    unawaited(loadIntroFilmManifest());
     SharedPreferences.getInstance()
         .then((p) {
           if (mounted) setState(() => _done = p.getBool(_prefKey) ?? false);
@@ -647,7 +753,10 @@ class _IntroVideoTileState extends ConsumerState<IntroVideoTile> {
               ),
               visualDensity: VisualDensity.compact,
               onPressed: () {
-                Analytics.log('intro_video_dismissed', const {});
+                Analytics.log('intro_video_dismissed', {
+                  'film_locale':
+                      introFilmLocale(Localizations.localeOf(context)) ?? 'en',
+                });
                 _finish();
               },
             ),

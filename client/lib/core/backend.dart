@@ -3990,6 +3990,10 @@ abstract class Backend {
   /// registered for pushes yet, so the caller can try again later.
   Future<bool> updateCurrentDeviceQuiet(DateTime? quietUntil);
 
+  /// Platforms this signed-in person has opened Casama on (`devices` ∪ `chat_focus`), used by
+  /// web-to-native discovery to auto-hide download prompts once a native app is installed.
+  Future<Set<String>> accountDevicePlatforms();
+
   /// Mints a read-only `cfk_` key for the Apple File Provider extension (`POST /v1/file-keys`).
   Future<FileKeyCreated> createFileKey({
     required String orgId,

@@ -15298,6 +15298,108 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pasek boczny dla Firefoksa na komputerze i Androidzie';
 
   @override
+  String get webGetAppRailLabel => 'Get app';
+
+  @override
+  String get webGetAppSidebarMac => 'Get Mac app';
+
+  @override
+  String get webGetAppSidebarWindows => 'Get Windows app';
+
+  @override
+  String get webGetAppSidebarLinux => 'Get Linux app';
+
+  @override
+  String webGetAppSheetTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webGetAppSheetSubtitle =>
+      'Same bots, chats, files and routines — faster and always one shortcut away.';
+
+  @override
+  String get webGetAppPerkDock =>
+      'Stays in your dock with native notifications';
+
+  @override
+  String get webGetAppPerkBrowser =>
+      'Faster offline cache and built-in app browser';
+
+  @override
+  String get webGetAppPerkComputer =>
+      'Pair your own computer or self-host in one click';
+
+  @override
+  String get webGetAppDownloadMac => 'Download for Mac';
+
+  @override
+  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+
+  @override
+  String get webGetAppDownloadLinux => 'Download for Linux';
+
+  @override
+  String get webGetAppDownloadAndroid => 'Get on Google Play';
+
+  @override
+  String get webGetAppDownloadIosStore => 'Get on the App Store';
+
+  @override
+  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+
+  @override
+  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+
+  @override
+  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+
+  @override
+  String get webGetAppSecondarySnap => 'Install from Snap Store';
+
+  @override
+  String get webGetAppPhoneQrTitle => 'Also on your phone';
+
+  @override
+  String get webGetAppPhoneQrBody =>
+      'Scan to get Android or iPhone & approve steps in 1 tap.';
+
+  @override
+  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+
+  @override
+  String get webGetAppHideSidebar => 'Hide from sidebar';
+
+  @override
+  String webNativeCardTitle(String os) {
+    return 'Get Casama for $os';
+  }
+
+  @override
+  String get webNativeCardDesktopBody =>
+      'Native notifications, dock access, offline speed, and a built-in browser.';
+
+  @override
+  String get webNativeCardMobileBody =>
+      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+
+  @override
+  String webNativeCardPrimary(String os) {
+    return 'Get $os app';
+  }
+
+  @override
+  String get webNativeCardAllDevices => 'All devices';
+
+  @override
+  String get webOpenInAppLabel => 'Open in the Casama app';
+
+  @override
+  String webNotificationsNativeFallback(String os) {
+    return 'Or get Casama for $os for reliable alerts';
+  }
+
+  @override
   String get pairDeviceHelp =>
       'Zeskanuj to aparatem telefonu. Albo w Casama na telefonie: Zaloguj się, a potem Skanuj kod.';
 
@@ -33488,23 +33590,23 @@ class AppLocalizationsPl extends AppLocalizations {
       'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
 
   @override
-  String get paywallContinueFree => 'Continue with Free';
+  String get paywallContinueFree => 'Kontynuuj z planem Free';
 
   @override
   String get paywallHeroGoalMorningTitle =>
-      'Run your morning brief & inbox on autopilot';
+      'Zautomatyzuj poranny skrót i skrzynkę odbiorczą';
 
   @override
   String get paywallHeroGoalResearchTitle =>
-      'Give your bot 30 hrs of live browsing';
+      'Daj swojemu botowi 30 godz. przeglądania na żywo';
 
   @override
   String get paywallHeroGoalBuildTitle =>
-      'Build & publish with 20× more daily room';
+      'Twórz i publikuj z 20× większym dziennym limitem';
 
   @override
   String get paywallHeroGoalOrganizeTitle =>
-      'Keep your whole week running smoothly';
+      'Utrzymaj cały tydzień w idealnym porządku';
 
   @override
   String get starterCapDailyRoutine => 'Routine';
@@ -33542,4 +33644,141 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get starterCrewsCardSubtitle =>
       'Add ready-made bots for work, research or life';
+
+  @override
+  String get paywallCoreBestValue => 'Najlepsza oferta';
+
+  @override
+  String paywallCoreSavePercent(int percent) {
+    return 'Oszczędź $percent%';
+  }
+
+  @override
+  String get paywallCoreTrialToggleOn => 'Bezpłatny okres próbny włączony';
+
+  @override
+  String get paywallCoreTrialToggleOff => 'Włącz bezpłatny okres próbny';
+
+  @override
+  String get paywallCoreMorePlans => 'Więcej planów';
+
+  @override
+  String get paywallCoreFewerPlans => 'Mniej planów';
+
+  @override
+  String get paywallCoreCancelAnytime => 'Anuluj w dowolnym momencie.';
+
+  @override
+  String paywallCoreTrialFreeShort(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dni za darmo',
+      one: '1 dzień za darmo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCorePricePerWeek(String price) {
+    return '$price/tydzień';
+  }
+
+  @override
+  String paywallCorePricePerMonth(String price) {
+    return '$price/miesiąc';
+  }
+
+  @override
+  String paywallCorePricePerYear(String price) {
+    return '$price/rok';
+  }
+
+  @override
+  String paywallCoreStartTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Rozpocznij bezpłatny okres próbny: $days dni',
+      one: 'Rozpocznij bezpłatny okres próbny: 1 dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallCoreStartTrialGeneric =>
+      'Rozpocznij bezpłatny okres próbny';
+
+  @override
+  String paywallCoreCtaTrialTerms(String zero, String price) {
+    return 'Dziś $zero, potem $price. Anuluj w dowolnym momencie.';
+  }
+
+  @override
+  String paywallCoreCtaRenewingTerms(String price) {
+    return '$price. Anuluj w dowolnym momencie.';
+  }
+
+  @override
+  String get paywallCoreTimelineToday => 'Dziś';
+
+  @override
+  String get paywallCoreTimelineTodayBody => 'Pełny dostęp odblokowany';
+
+  @override
+  String paywallCoreTimelineDay(int day) {
+    return 'Dzień $day';
+  }
+
+  @override
+  String paywallCoreTimelineBillingBody(String price) {
+    return 'Pobierzemy $price, anuluj wcześniej, aby nic nie płacić';
+  }
+
+  @override
+  String get paywallCorePrivacy => 'Prywatność';
+
+  @override
+  String get paywallCoreTerms => 'Warunki';
+
+  @override
+  String get paywallCoreDisclosureFreeTier =>
+      'Podstawowe funkcje są bezpłatne. Płatność jest wymagana tylko za funkcje premium.';
+
+  @override
+  String paywallCoreDisclosure(
+    String charge,
+    String price,
+    String cancellation,
+  ) {
+    return '$charge Subskrypcja odnawia się automatycznie za $price, chyba że zostanie anulowana przed końcem okresu próbnego lub bieżącego okresu rozliczeniowego. Anuluj w dowolnym momencie w $cancellation, aby uniknąć kolejnej opłaty. Ceny dzienne lub inne równoważne ceny służą wyłącznie do porównania; pobrana zostanie pełna kwota rozliczenia podana powyżej.';
+  }
+
+  @override
+  String paywallCoreDisclosureTrialCharge(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Bezpłatny okres próbny: $days dni, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
+      one:
+          'Bezpłatny okres próbny: 1 dzień, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallCoreDisclosurePurchaseCharge(String price) {
+    return 'Opłata $price zostanie pobrana od momentu zakupu.';
+  }
+
+  @override
+  String paywallCoreCancelStore(String store) {
+    String _temp0 = intl.Intl.selectLogic(store, {
+      'app_store': 'ustawieniach subskrypcji w App Store',
+      'google_play': 'ustawieniach subskrypcji Google Play',
+      'other': 'ustawieniach subskrypcji w sklepie',
+    });
+    return '$_temp0';
+  }
 }

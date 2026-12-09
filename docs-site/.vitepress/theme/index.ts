@@ -3,6 +3,7 @@ import { h } from "vue";
 import BrandMark from "./BrandMark.vue";
 import FallbackNote from "./FallbackNote.vue";
 import FaqFilter from "./FaqFilter.vue";
+import FilmEmbed from "./FilmEmbed.vue";
 import LangSuggest from "./LangSuggest.vue";
 import { type DocsLang, watchLanguageMenu } from "./lang";
 import NotFound from "./NotFound.vue";
@@ -286,6 +287,7 @@ function watchSearch(askHelp: () => string) {
 export default {
   extends: DefaultTheme,
   enhanceApp({ app, router, siteData }) {
+    app.component("FilmEmbed", FilmEmbed);
     app.component("ReelEmbed", ReelEmbed);
     app.component("ReelStrip", ReelStrip);
     if (typeof window === "undefined") return;

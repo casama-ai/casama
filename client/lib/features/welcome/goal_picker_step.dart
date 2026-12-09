@@ -155,9 +155,98 @@ class GoalStarter {
   final bool requiresConnection;
 }
 
-/// Rich starter cards tailored to the user's chosen first-run goal (2 instant tasks + at most 1
-/// integration task so new users reach their first live reply without hitting an OAuth wall).
-List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
+/// Connected-app starter cards unlocked dynamically when the bot actually has those apps attached.
+List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
+  final out = <GoalStarter>[];
+  if (connectedAppIds.contains('gmail')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.mail,
+        emoji: '📧',
+        title: 'Summarize unread Gmail',
+        subtitle: 'Highlight key emails & draft quick replies',
+        prompt:
+            'Check my important unread emails in Gmail, summarize what needs attention, and draft quick replies for me.',
+        capabilityKey: 'connects_gmail',
+        requiresConnection: true,
+      ),
+    );
+  }
+  if (connectedAppIds.contains('google_calendar')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.calendar,
+        emoji: '📅',
+        title: 'Plan my week from Calendar',
+        subtitle: 'Review upcoming events & block focus time',
+        prompt:
+            'Check my Google Calendar for this week, summarize what is coming up, and suggest how to block focus time.',
+        capabilityKey: 'google_calendar',
+        requiresConnection: true,
+      ),
+    );
+  }
+  if (connectedAppIds.contains('github')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.gitBranch,
+        emoji: '💻',
+        title: 'Triage GitHub issues & PRs',
+        subtitle: 'Summarize open issues & review pull requests',
+        prompt:
+            'Check my open GitHub issues and pull requests, summarize what needs my attention, and suggest next steps.',
+        capabilityKey: 'connects_github',
+        requiresConnection: true,
+      ),
+    );
+  }
+  if (connectedAppIds.contains('slack')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.messageSquare,
+        emoji: '💬',
+        title: 'Catch up on Slack',
+        subtitle: 'Summarize key messages & action items',
+        prompt:
+            'Check my recent Slack messages, summarize what I missed, and list any action items for me.',
+        capabilityKey: 'daily_routine',
+        requiresConnection: true,
+      ),
+    );
+  }
+  if (connectedAppIds.contains('notion')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.fileText,
+        emoji: '📝',
+        title: 'Summarize my Notion notes',
+        subtitle: 'Pull out open tasks & recent page updates',
+        prompt:
+            'Search my recent Notion pages and summarize my open tasks and key notes.',
+        capabilityKey: 'deep_research',
+        requiresConnection: true,
+      ),
+    );
+  }
+  if (connectedAppIds.contains('google_drive')) {
+    out.add(
+      const GoalStarter(
+        icon: LucideIcons.folderOpen,
+        emoji: '📁',
+        title: 'Review recent Drive docs',
+        subtitle: 'Find recent files & summarize key points',
+        prompt:
+            'Check my recent Google Drive files and summarize the most important updates.',
+        capabilityKey: 'deep_research',
+        requiresConnection: true,
+      ),
+    );
+  }
+  return out;
+}
+
+/// Zero-setup starter cards that work immediately with 0 connected apps (never hit an OAuth wall).
+List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
   'morning_inbox' => const [
     GoalStarter(
       icon: LucideIcons.sun,
@@ -169,16 +258,6 @@ List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
       capabilityKey: 'daily_routine',
     ),
     GoalStarter(
-      icon: LucideIcons.mail,
-      emoji: '📧',
-      title: 'Summarize unread Gmail',
-      subtitle: 'Highlight key emails & draft quick replies',
-      prompt:
-          'Help me connect my Gmail so you can summarize my important unread emails and draft quick replies.',
-      capabilityKey: 'connects_gmail',
-      requiresConnection: true,
-    ),
-    GoalStarter(
       icon: LucideIcons.calendarCheck,
       emoji: '📅',
       title: 'Plan my week ahead',
@@ -186,6 +265,15 @@ List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
       prompt:
           'Build a clear, realistic plan for my week — ask me my top 3 priorities and time-block my days.',
       capabilityKey: 'smart_reminders',
+    ),
+    GoalStarter(
+      icon: LucideIcons.globe,
+      emoji: '🌐',
+      title: 'Brief me on today’s news',
+      subtitle: 'Browse live headlines & summarize in 5 bullets',
+      prompt:
+          'Open a live browser and brief me on today’s top tech and world headlines in 5 quick bullets.',
+      capabilityKey: 'live_browser',
     ),
   ],
   'web_research' => const [
@@ -237,14 +325,13 @@ List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
       capabilityKey: 'slides_pdf',
     ),
     GoalStarter(
-      icon: LucideIcons.gitBranch,
-      emoji: '💻',
-      title: 'Triage GitHub issues & PRs',
-      subtitle: 'Summarize open issues & draft pull requests',
+      icon: LucideIcons.clock,
+      emoji: '⏰',
+      title: 'Watch a site for daily changes',
+      subtitle: 'Monitor a changelog or page & alert me',
       prompt:
-          'Help me connect GitHub so you can summarize open issues and draft PRs for me.',
-      capabilityKey: 'connects_github',
-      requiresConnection: true,
+          'Set up a daily routine to check a webpage or changelog and message me whenever something important changes.',
+      capabilityKey: 'daily_routine',
     ),
   ],
   'personal_assistant' => const [
@@ -278,6 +365,28 @@ List<GoalStarter> goalStartersFor(String? goalId) => switch (goalId) {
   ],
   _ => const [],
 };
+
+/// Connection-aware starter cards for [goalId]:
+/// - With 0 connected apps: 100% zero-setup tasks so every tap works immediately.
+/// - Once apps are attached to this bot: upgrades up to 2 slots with live connected-app tasks.
+List<GoalStarter> goalStartersFor(
+  String? goalId, {
+  Set<String> connectedAppIds = const {},
+}) {
+  final base = _zeroSetupStartersFor(goalId);
+  if (connectedAppIds.isEmpty) return base;
+  final connected = connectedAppStartersFor(connectedAppIds);
+  if (connected.isEmpty) return base;
+  final fallback = base.isNotEmpty
+      ? base
+      : _zeroSetupStartersFor(OnboardingGoal.personalAssistant.id);
+  final picked = <GoalStarter>[...connected.take(2)];
+  for (final card in fallback) {
+    if (picked.length >= 3) break;
+    picked.add(card);
+  }
+  return picked;
+}
 
 /// Capability badge keys matching each starter prompt in [starterTasksForGoal]
 /// (docs/ONBOARDING-UX-PLAN.md D6).

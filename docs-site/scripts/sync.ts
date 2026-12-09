@@ -64,8 +64,11 @@ console.log(`synced OpenAPI ${version}`);
         return `> **Video (${dur}):** [${r.title}](${reelBase}/${r.file}) — ${r.tagline}`;
       })
       .join("\n");
+  // The hero film (<FilmEmbed />): these outputs are English, so it is the English YouTube film.
+  const filmMd = "> **Video:** [Casama walkthrough](https://www.youtube.com/watch?v=QCdp2VIByDs)";
   const replaceReels = (source: string, where: string) =>
     source
+      .replace(/<FilmEmbed\b[^>]*\/>/g, filmMd)
       .replace(/<ReelEmbed\b[^>]*\bid=["']([a-z0-9]+)["'][^>]*\/>/g, (_m, id: string) =>
         formatReelMd([id], where),
       )

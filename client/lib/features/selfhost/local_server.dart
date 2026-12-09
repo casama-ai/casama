@@ -93,8 +93,11 @@ class SystemProcessRunner implements ProcessRunner {
       '/usr/local/bin',
       '/opt/homebrew/bin',
       if (home.isNotEmpty) '$home/.docker/bin',
+      if (home.isNotEmpty) '$home/.orbstack/bin',
       '/Applications/Docker.app/Contents/Resources/bin',
       if (home.isNotEmpty) '$home/Applications/Docker.app/Contents/Resources/bin',
+      '/Applications/OrbStack.app/Contents/MacOS/xbin',
+      if (home.isNotEmpty) '$home/Applications/OrbStack.app/Contents/MacOS/xbin',
       '/snap/bin',
     ];
     final path = (env['PATH'] ?? '/usr/bin:/bin:/usr/sbin:/sbin').split(':');

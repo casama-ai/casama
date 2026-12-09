@@ -9058,6 +9058,63 @@
   "otherDevicesItemEdgeFirefoxSubtitle": "Available on Edge Add-ons and Firefox Add-ons",
   "otherDevicesItemFirefoxTitle": "Firefox add-on",
   "otherDevicesItemFirefoxSubtitle": "Sidebar for Firefox on desktop and Android",
+  "webGetAppRailLabel": "Get app",
+  "webGetAppSidebarMac": "Get Mac app",
+  "webGetAppSidebarWindows": "Get Windows app",
+  "webGetAppSidebarLinux": "Get Linux app",
+  "webGetAppSheetTitle": "Get Casama for {os}",
+  "@webGetAppSheetTitle": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "webGetAppSheetSubtitle": "Same bots, chats, files and routines — faster and always one shortcut away.",
+  "webGetAppPerkDock": "Stays in your dock with native notifications",
+  "webGetAppPerkBrowser": "Faster offline cache and built-in app browser",
+  "webGetAppPerkComputer": "Pair your own computer or self-host in one click",
+  "webGetAppDownloadMac": "Download for Mac",
+  "webGetAppDownloadWindows": "Get from Microsoft Store",
+  "webGetAppDownloadLinux": "Download for Linux",
+  "webGetAppDownloadAndroid": "Get on Google Play",
+  "webGetAppDownloadIosStore": "Get on the App Store",
+  "webGetAppDownloadIosBeta": "Join iPhone Beta (TestFlight)",
+  "webGetAppSecondaryHomebrew": "Or install via Homebrew",
+  "webGetAppSecondaryWindowsInstaller": "Direct installer",
+  "webGetAppSecondarySnap": "Install from Snap Store",
+  "webGetAppPhoneQrTitle": "Also on your phone",
+  "webGetAppPhoneQrBody": "Scan to get Android or iPhone & approve steps in 1 tap.",
+  "webGetAppAllPlatforms": "All devices & browser extensions",
+  "webGetAppHideSidebar": "Hide from sidebar",
+  "webNativeCardTitle": "Get Casama for {os}",
+  "@webNativeCardTitle": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "webNativeCardDesktopBody": "Native notifications, dock access, offline speed, and a built-in browser.",
+  "webNativeCardMobileBody": "Push notifications for morning briefs, 1-tap approvals, and voice calls.",
+  "webNativeCardPrimary": "Get {os} app",
+  "@webNativeCardPrimary": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "webNativeCardAllDevices": "All devices",
+  "webOpenInAppLabel": "Open in the Casama app",
+  "webNotificationsNativeFallback": "Or get Casama for {os} for reliable alerts",
+  "@webNotificationsNativeFallback": {
+    "placeholders": {
+      "os": {
+        "type": "String"
+      }
+    }
+  },
   "pairDeviceHelp": "Scan this with your phone's camera. Or in Casama on the phone: Sign in, then Scan a code.",
   "pairDeviceWarning": "Anyone who scans it is signed in as you. It works once, for a few minutes.",
   "pairDeviceServer": "Signs in to {host}",
@@ -23505,5 +23562,141 @@
   "starterCapConnectsGithub": "GitHub",
   "starterCapSmartReminders": "Schedule",
   "starterCrewsCardTitle": "Explore starter crews",
-  "starterCrewsCardSubtitle": "Add ready-made bots for work, research or life"
+  "starterCrewsCardSubtitle": "Add ready-made bots for work, research or life",
+  "paywallCoreBestValue": "Best Value",
+  "paywallCoreSavePercent": "Save {percent}%",
+  "@paywallCoreSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCoreTrialToggleOn": "Free trial enabled",
+  "paywallCoreTrialToggleOff": "Enable free trial",
+  "paywallCoreMorePlans": "More plans",
+  "paywallCoreFewerPlans": "Fewer plans",
+  "paywallCoreCancelAnytime": "Cancel anytime.",
+  "paywallCoreTrialFreeShort": "{days, plural, =1{1 day free} other{{days} days free}}",
+  "@paywallCoreTrialFreeShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCorePricePerWeek": "{price}/week",
+  "@paywallCorePricePerWeek": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCorePricePerMonth": "{price}/month",
+  "@paywallCorePricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCorePricePerYear": "{price}/year",
+  "@paywallCorePricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreStartTrial": "{days, plural, =1{Start 1-Day Free Trial} other{Start {days}-Day Free Trial}}",
+  "@paywallCoreStartTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCoreStartTrialGeneric": "Start Free Trial",
+  "paywallCoreCtaTrialTerms": "{zero} today, then {price}. Cancel anytime.",
+  "@paywallCoreCtaTrialTerms": {
+    "placeholders": {
+      "zero": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreCtaRenewingTerms": "{price}. Cancel anytime.",
+  "@paywallCoreCtaRenewingTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreTimelineToday": "Today",
+  "paywallCoreTimelineTodayBody": "Full access unlocked",
+  "paywallCoreTimelineDay": "Day {day}",
+  "@paywallCoreTimelineDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCoreTimelineBillingBody": "{price} billed, cancel before to pay nothing",
+  "@paywallCoreTimelineBillingBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCorePrivacy": "Privacy",
+  "paywallCoreTerms": "Terms",
+  "paywallCoreDisclosureFreeTier": "Basic features are free. Payment is only required for premium features.",
+  "paywallCoreDisclosure": "{charge} Your subscription automatically renews at {price} unless cancelled before the trial or current billing period ends. Cancel anytime in {cancellation} to avoid the next charge. Daily or other equivalent prices are comparisons only; the full billing amount above is charged.",
+  "@paywallCoreDisclosure": {
+    "placeholders": {
+      "charge": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "cancellation": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreDisclosureTrialCharge": "{days, plural, =1{1-Day Free Trial} other{{days}-Day Free Trial}}, then {price}. No payment is due during the free trial.",
+  "@paywallCoreDisclosureTrialCharge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreDisclosurePurchaseCharge": "You will be charged {price} starting at purchase.",
+  "@paywallCoreDisclosurePurchaseCharge": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallCoreCancelStore": "{store, select, app_store{your App Store subscription settings} google_play{Google Play subscriptions} other{your billing settings}}",
+  "@paywallCoreCancelStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  }
 }

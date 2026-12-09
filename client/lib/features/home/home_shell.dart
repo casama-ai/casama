@@ -1,4 +1,5 @@
 import '../selfhost/setup_screen.dart';
+import '../devices/web_native_prompt.dart';
 import '../notifications/newsletter.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -1153,6 +1154,7 @@ class _Rail extends ConsumerWidget {
             ),
             SizedBox(height: short ? 6 : 12),
             const ServerReachabilityRailIndicator(),
+            WebRailGetAppButton(short: short),
             DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -1640,6 +1642,8 @@ class _SidebarBody extends ConsumerWidget {
             const SizedBox(height: 6),
             // A server this computer runs: what its setup still has left (D-309).
             const FinishSetupCard(),
+            // Earned post-value web-to-native card (WEB-TO-NATIVE-AND-EMAILS-PLAN §5.4).
+            const WebNativeAppCard(),
             // Casama's monthly email (D-408): asked once, where the server sends it.
             const NewsletterCard(),
             // A minimised call docks here on wide windows (D-327).
@@ -1700,6 +1704,7 @@ class _SidebarBody extends ConsumerWidget {
               },
             ),
             const ServerReachabilitySidebarCard(),
+            const WebSidebarGetAppItem(),
             _SidebarItem(
               key: const Key('sidebarMe'),
               height: 52,

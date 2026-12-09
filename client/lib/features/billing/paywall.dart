@@ -1,47 +1,47 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart' show SchedulerPhase;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:video_player/video_player.dart';
 
 import '../../core/analytics.dart';
-import '../../core/date_format.dart';
 import '../../core/billing.dart';
+import '../../core/date_format.dart';
+import '../../core/distribution.dart' show upsellsAllowed;
 import '../../core/haptics.dart';
 import '../../core/number_format.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
+import '../../core/remote_content.dart';
 import '../../core/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../../theme/app_colors.dart';
-import '../../theme/app_tokens.dart';
-import '../../ui/outside_shell.dart';
 import '../../ui/celebration.dart';
-import '../../ui/effects.dart';
-import '../../ui/form_sheet.dart';
-import '../../ui/glow_button.dart';
 import '../../ui/mascot.dart';
-import '../../ui/painted_cover.dart';
-import 'billing_screen.dart';
-import 'plan_change_sheet.dart';
-import 'purchase_terms.dart';
+import '../../ui/outside_shell.dart';
 import '../testimonials/testimonials.dart';
-import '../../core/distribution.dart' show upsellsAllowed;
+import 'billing_screen.dart';
+import 'legacy_paywall.dart';
+import 'paywall_tier_icons.dart';
+import 'plan_change_sheet.dart';
+import 'purchase_terms.dart' show casamaPrivacyUrl, casamaTermsUrl;
 import 'setapp_membership.dart' show showSetappLimitNotice;
 
-/// Tracks whether a [PaywallScreen] is currently mounted so first-run overlays and post-reply
-/// prompts never stack on top of it.
+export 'legacy_paywall.dart' show LegacyPaywallScreen;
+
+/// Tracks whether a [PaywallScreen] (or [LegacyPaywallScreen]) is currently mounted so first-run
+/// overlays and post-reply prompts never stack on top of it.
 class PaywallState {
   PaywallState._();
 
   static final isOpen = ValueNotifier<bool>(false);
   static var _openCount = 0;
 
-  /// Synchronous read reflecting mounted [PaywallScreen] instances immediately.
+  /// Synchronous read reflecting mounted paywall instances immediately.
   static bool get active => _openCount > 0;
 
   static void _sync() {
@@ -59,12 +59,14 @@ class PaywallState {
     }
   }
 
-  static void _enter() {
+  /// Internal lifecycle hook shared with [LegacyPaywallScreen].
+  static void enter() {
     _openCount++;
     _sync();
   }
 
-  static void _exit() {
+  /// Internal lifecycle hook shared with [LegacyPaywallScreen].
+  static void exit() {
     if (_openCount > 0) _openCount--;
     _sync();
   }
@@ -81,9 +83,14 @@ NavigatorState _rootNavigatorOf(BuildContext context) {
   return Navigator.of(context, rootNavigator: true);
 }
 
+/// Viewport width at or above which the redesigned paywall opens in a centered elevated dialog
+/// instead of taking over the full window.
+const _kPaywallDialogBreakpoint = 760.0;
+
 /// Opens the paywall over everything on screen, sheets and dialogs included, so it is never hidden
-/// under the sheet that hit the limit. Closing it goes back to exactly where the person was (the
-/// half-filled New bot sheet, say), ready to try again after upgrading. Returns true when the
+/// under the sheet that hit the limit. On large screens (>= 760 px wide) the new paywall opens in
+/// a centered dark dialog; on phones it opens fullscreen. Pass `legacy: true` to open the previous
+/// mascot-parade paywall temporarily kept in [LegacyPaywallScreen]. Returns true when the
 /// workspace moved to a paid plan while it was open.
 Future<bool> openPaywall(
   BuildContext context, {
@@ -91,25 +98,103 @@ Future<bool> openPaywall(
   String source = 'limit',
   String? tier,
   String? goalId,
+  bool legacy = false,
 }) async {
   // Setapp's rules forbid our own paywall: say what to do on a limit instead (docs/SETAPP-PLAN.md).
   if (!upsellsAllowed) {
     await showSetappLimitNotice(context, reason: reason, source: source);
     return false;
   }
-  // Never stack two fullscreen paywalls on top of each other from a rapid double-tap.
+  // Never stack two paywalls on top of each other from a rapid double-tap.
   if (PaywallState.active) return false;
-  final upgraded = await _rootNavigatorOf(context).push<bool>(
+  final nav = _rootNavigatorOf(context);
+  final size = MediaQuery.maybeSizeOf(context) ?? MediaQuery.sizeOf(nav.context);
+  final showDialog = !legacy && size.width >= _kPaywallDialogBreakpoint;
+  if (showDialog) {
+    final upgraded = await nav.push<bool>(
+      RawDialogRoute<bool>(
+        barrierDismissible: true,
+        barrierColor: Colors.black.withValues(alpha: 0.72),
+        barrierLabel: MaterialLocalizations.of(nav.context).modalBarrierDismissLabel,
+        transitionDuration: MediaQuery.disableAnimationsOf(nav.context)
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+        transitionBuilder: (ctx, animation, _, child) {
+          final curved = CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+          );
+          return FadeTransition(
+            opacity: curved,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+              child: child,
+            ),
+          );
+        },
+        pageBuilder: (dialogContext, _, _) {
+          final viewport = MediaQuery.sizeOf(dialogContext);
+          final maxHeight = math.min(860.0, viewport.height * 0.92);
+          final theme = _CasamaPaywallTheme.of(dialogContext);
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                key: const Key('paywallDialog'),
+                constraints: BoxConstraints(
+                  maxWidth: 560,
+                  maxHeight: math.max(420, maxHeight),
+                ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.background,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: theme.border, width: 1.2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: theme.isDark ? 0.58 : 0.22),
+                        blurRadius: 42,
+                        offset: const Offset(0, 18),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(23),
+                    child: PaywallScreen(
+                      reason: reason,
+                      source: source,
+                      tier: tier,
+                      goalId: goalId,
+                      inDialog: true,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+    return upgraded == true;
+  }
+  final upgraded = await nav.push<bool>(
     MaterialPageRoute(
       fullscreenDialog: true,
       // Over the whole app, so it keeps clear of a folding phone's strip and fold itself (D-411).
       builder: (_) => OutsideShell(
-        child: PaywallScreen(
-          reason: reason,
-          source: source,
-          tier: tier,
-          goalId: goalId,
-        ),
+        child: legacy
+            ? LegacyPaywallScreen(
+                reason: reason,
+                source: source,
+                tier: tier,
+                goalId: goalId,
+              )
+            : PaywallScreen(
+                reason: reason,
+                source: source,
+                tier: tier,
+                goalId: goalId,
+              ),
       ),
     ),
   );
@@ -214,6 +299,18 @@ bool defaultPaywallYearly(List<PaywallTier> tiers) => defaultPaywallPeriod(tiers
 PaywallPeriod defaultPaywallPeriod(List<PaywallTier> tiers) =>
     tiers.map((t) => t.serverDefault).nonNulls.firstOrNull?.let(paywallPeriodOf) ?? PaywallPeriod.month;
 
+/// The period the paywall opens on for one tier's plans, given in display order: the first plan
+/// with a free trial for this person, else the first plan (Weekly; D-673).
+PaywallPeriod paywallOpeningPeriod(
+  List<(PaywallPeriod, Plan)> plans, {
+  required int? Function(Plan plan) trialDays,
+}) {
+  for (final (period, plan) in plans) {
+    if ((trialDays(plan) ?? 0) > 0) return period;
+  }
+  return plans.firstOrNull?.$1 ?? PaywallPeriod.week;
+}
+
 /// The tiers marked "Most popular": the ones the server marks (D-332). A server from before the
 /// marks existed badges Pro.
 Set<String> popularPaywallTiers(List<PaywallTier> tiers) {
@@ -223,8 +320,202 @@ Set<String> popularPaywallTiers(List<PaywallTier> tiers) {
   return {for (final t in tiers) if (t.plans.any((p) => p.paywallPopular == true)) t.code};
 }
 
-/// Casama's paid plans, sold with the mascots: who you get, what they can do, a tier and a billing
-/// period to pick, and one button (D-236, D-244).
+/// Outcome-first headline facts for a plan (MONETIZATION-AND-ONBOARDING-PLAN §2.2):
+/// lead with daily capacity, monthly task volume, cloud computer hours, and bots/proactive count
+/// rather than raw API credit dollar pass-through.
+List<String> paywallFacts(
+  AppLocalizations l10n,
+  Map<String, num> limits, {
+  Map<String, num>? freeLimits,
+  bool email = false,
+}) {
+  String fmtUsd(num v) => v.humanizedCurrency(
+    l10n.localeName,
+    'USD',
+    decimalDigits: v == v.roundToDouble() ? 0 : 2,
+  );
+  final daily = limits['cloud_daily_usd'];
+  final freeDaily = freeLimits?['cloud_daily_usd'];
+  final mult = (daily != null && freeDaily != null && freeDaily > 0)
+      ? (daily / freeDaily).round()
+      : null;
+  final botsLabel = limits['max_bots'] != null
+      ? l10n.limitBots(limits['max_bots']!.toInt())
+      : l10n.limitBotsUnlimited;
+  final proactive = limits['max_proactive_bots']?.toInt();
+
+  return [
+    if (daily != null && daily > 0)
+      if (mult != null && mult >= 2)
+        l10n.paywallFactDailyLimitMultiple(mult, fmtUsd(daily))
+      else
+        l10n.paywallFactDailyLimit(fmtUsd(daily)),
+    if (limits['monthly_credits_usd'] case final v? when v > 0)
+      l10n.paywallFactTasks(((v / 0.009) / 50).round() * 50),
+    if (limits['computer_hours'] case final v?) l10n.paywallFactHours(v.toInt()),
+    if (proactive != null && proactive > 1)
+      '$botsLabel · ${l10n.paywallFactProactive(proactive)}'
+    else
+      botsLabel,
+    if (limits['seats'] case final v? when v > 1) l10n.paywallPeople(v.toInt()),
+    if (email && (limits['max_mail_addresses'] ?? 0) > 0) ...[
+      l10n.botEmailPerkAddresses(limits['max_mail_addresses']!.toInt()),
+      if ((limits['mail_new_day'] ?? 0) > 0) l10n.botEmailPerkWritesNew else l10n.botEmailPerkRepliesOnly,
+    ],
+  ];
+}
+
+/// Adaptive Casama brand palette (Orchid, Rose, Periwinkle) for light and dark themes.
+@immutable
+class _CasamaPaywallTheme {
+  const _CasamaPaywallTheme({
+    required this.brightness,
+    required this.background,
+    required this.surface,
+    required this.surfaceRaised,
+    required this.foreground,
+    required this.secondaryText,
+    required this.accent,
+    required this.accentLight,
+    required this.accentDeep,
+    required this.ctaGradient,
+    required this.ctaForeground,
+    required this.border,
+    required this.toolbarButtonBg,
+    required this.toolbarButtonFg,
+    required this.wallpaperAsset,
+    required this.heroVideoAsset,
+    required this.heroPosterAsset,
+    required this.heroScrimTop,
+    required this.headlineShadow,
+    required this.subheadlineShadow,
+    required this.savingsBadgeColors,
+  });
+
+  static const light = _CasamaPaywallTheme(
+    brightness: Brightness.light,
+    background: Color(0xFFFCF3FB),
+    surface: Color(0xD8FFFFFF),
+    surfaceRaised: Color(0xFFF5E8F7),
+    foreground: Color(0xFF201A1E),
+    secondaryText: Color(0xFF5E5262),
+    accent: Color(0xFF9C3A9E),
+    accentLight: Color(0xFFB8407F),
+    accentDeep: Color(0xFF5562CF),
+    ctaGradient: [Color(0xFF9C3A9E), Color(0xFFB8407F), Color(0xFF5562CF)],
+    ctaForeground: Colors.white,
+    border: Color(0xFFE3CEE8),
+    toolbarButtonBg: Color(0x18201A1E),
+    toolbarButtonFg: Color(0xFF201A1E),
+    wallpaperAsset: 'assets/scene/paywall-bg-light.webp',
+    heroVideoAsset: 'assets/video/paywall-hero-light.mp4',
+    heroPosterAsset: 'assets/video/paywall-hero-light-poster.jpg',
+    heroScrimTop: Color(0x45FCF3FB),
+    headlineShadow: Shadow(color: Color(0x99FCF3FB), blurRadius: 10),
+    subheadlineShadow: Shadow(color: Color(0x88FCF3FB), blurRadius: 8),
+    savingsBadgeColors: [Color(0xFFB8407F), Color(0xFF8C2F90)],
+  );
+
+  static const dark = _CasamaPaywallTheme(
+    brightness: Brightness.dark,
+    background: Color(0xFF140F17),
+    surface: Color(0xD4231A29),
+    surfaceRaised: Color(0xFF32243B),
+    foreground: Color(0xFFF7F1F8),
+    secondaryText: Color(0xFFCBBDD2),
+    accent: Color(0xFFC459C7),
+    accentLight: Color(0xFFF2B0EC),
+    accentDeep: Color(0xFF6366F1),
+    ctaGradient: [Color(0xFFB94BC0), Color(0xFFD64B93), Color(0xFF5D69E0)],
+    ctaForeground: Colors.white,
+    border: Color(0xFF4B3757),
+    toolbarButtonBg: Color(0x24FFFFFF),
+    toolbarButtonFg: Colors.white,
+    wallpaperAsset: 'assets/scene/paywall-bg-dark.webp',
+    heroVideoAsset: 'assets/video/paywall-hero.mp4',
+    heroPosterAsset: 'assets/video/paywall-hero-poster.jpg',
+    heroScrimTop: Colors.black45,
+    headlineShadow: Shadow(color: Colors.black54, blurRadius: 12),
+    subheadlineShadow: Shadow(color: Colors.black45, blurRadius: 8),
+    savingsBadgeColors: [Color(0xFF9C3A9E), Color(0xFF6B2270)],
+  );
+
+  static _CasamaPaywallTheme of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? dark : light;
+
+  final Brightness brightness;
+  final Color background;
+  final Color surface;
+  final Color surfaceRaised;
+  final Color foreground;
+  final Color secondaryText;
+  final Color accent;
+  final Color accentLight;
+  final Color accentDeep;
+  final List<Color> ctaGradient;
+  final Color ctaForeground;
+  final Color border;
+  final Color toolbarButtonBg;
+  final Color toolbarButtonFg;
+  final String wallpaperAsset;
+  final String heroVideoAsset;
+  final String heroPosterAsset;
+  final Color heroScrimTop;
+  final Shadow headlineShadow;
+  final Shadow subheadlineShadow;
+  final List<Color> savingsBadgeColors;
+
+  bool get isDark => brightness == Brightness.dark;
+  double get cornerRadius => 20;
+
+  ThemeData toTheme(BuildContext context) {
+    final parentText = Theme.of(context).textTheme;
+    final base = ThemeData(
+      brightness: brightness,
+      useMaterial3: true,
+      fontFamily: parentText.bodyMedium?.fontFamily,
+    );
+    final scheme = isDark
+        ? ColorScheme.dark(
+            primary: accent,
+            onPrimary: ctaForeground,
+            secondary: accentLight,
+            onSecondary: ctaForeground,
+            tertiary: accentDeep,
+            surface: surface,
+            onSurface: foreground,
+            surfaceContainerHigh: surface,
+            surfaceContainerHighest: surfaceRaised,
+            onSurfaceVariant: secondaryText,
+            outline: border,
+            outlineVariant: border,
+          )
+        : ColorScheme.light(
+            primary: accent,
+            onPrimary: ctaForeground,
+            secondary: accentLight,
+            onSecondary: ctaForeground,
+            tertiary: accentDeep,
+            surface: surface,
+            onSurface: foreground,
+            surfaceContainerHigh: surface,
+            surfaceContainerHighest: surfaceRaised,
+            onSurfaceVariant: secondaryText,
+            outline: border,
+            outlineVariant: border,
+          );
+    return base.copyWith(
+      scaffoldBackgroundColor: background,
+      colorScheme: scheme,
+    );
+  }
+}
+
+/// Core-style Casama paywall: muted looping video hero header, dark gold-on-obsidian palette,
+/// staggered entrance, compact tier selector, trial toggle (Android/web/desktop only), trial
+/// timeline, stacked plan cards with "BEST VALUE" ribbon + "Save N%" badge + "More plans",
+/// live testimonials carousel, legal links + disclosure, and sticky stadium-pill gradient CTA
+/// (docs/PAYWALL-CORE-REDESIGN-PLAN.md).
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({
     super.key,
@@ -232,6 +523,7 @@ class PaywallScreen extends ConsumerStatefulWidget {
     this.source = 'limit',
     this.tier,
     this.goalId,
+    this.inDialog = false,
   });
 
   /// Why it opened, in the server's words ("Your plan allows 2 bots."). Shown as a small pill.
@@ -245,15 +537,26 @@ class PaywallScreen extends ConsumerStatefulWidget {
   /// `personal_assistant`) to personalize the first-run hero (docs/ONBOARDING-UX-PLAN.md D12).
   final String? goalId;
 
+  /// True when presented inside a centered dialog on large screens.
+  final bool inDialog;
+
   @override
   ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
 }
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  static const _maxVisiblePlans = 2;
+
+  late final AnimationController _entranceController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 820),
+  );
+  var _entranceStarted = false;
+
   late String? _tier = widget.tier;
-  // Null until the person picks a period: then the server's default plan decides (D-332).
   PaywallPeriod? _pickedPeriod;
+  var _showAllPlans = false;
   var _busy = false;
   var _viewLogged = false;
   var _unavailableLogged = false;
@@ -265,20 +568,29 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   @override
   void initState() {
     super.initState();
-    PaywallState._enter();
+    PaywallState.enter();
     WidgetsBinding.instance.addObserver(this);
     // Store purchases and restores are verified by the server as they arrive.
     ref.read(purchaseVerifierProvider);
     _startPlan = ref.read(billingProvider).value?.planCode;
-    // A store that failed to list its products last time gets another try (D-248). Only where
-    // there is a store (the web has none, so its list is always empty), and after this frame:
-    // invalidating while the route builds throws in debug.
     final listed = ref.read(storeProductsProvider);
     if (ref.read(storeProvider).source != null &&
         (listed.hasError || (listed.value?.isEmpty ?? false))) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) ref.invalidate(storeProductsProvider);
       });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _entranceController.value = 1;
+      _entranceStarted = true;
+    } else if (!_entranceStarted) {
+      _entranceStarted = true;
+      unawaited(_entranceController.forward());
     }
   }
 
@@ -296,8 +608,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         ),
       );
     }
-    PaywallState._exit();
+    PaywallState.exit();
     WidgetsBinding.instance.removeObserver(this);
+    _entranceController.dispose();
     super.dispose();
   }
 
@@ -316,11 +629,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     if (mounted) setState(() => _busy = false);
   }
 
-  void _close() => Navigator.of(context).pop(false);
+  void _close() {
+    if (_busy) return;
+    Navigator.of(context).pop(false);
+  }
 
-  // First-time Free -> Paid web checkouts go straight to Dodo checkout (CONVERSION-FUNNEL-PLAN §5.3)
-  // so there is no extra confirmation round-trip before the checkout page; existing web subscribers
-  // still see the proration preview and app-lock confirmation sheet (D-540).
   Future<void> _web(Plan p, {required bool existingSub}) => _run(() async {
     if (existingSub) {
       final outcome = await showPlanChangeSheet(
@@ -379,16 +692,57 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     if (mounted) showSuccess(context, context.l10n.restoreStarted);
   });
 
+  Widget _reveal({
+    required double start,
+    required double end,
+    required Widget child,
+  }) {
+    final opacity = _entranceController.drive(
+      CurveTween(curve: Interval(start, end, curve: Curves.easeOutCubic)),
+    );
+    final offset = opacity.drive(
+      Tween<Offset>(begin: const Offset(0, 0.06), end: Offset.zero),
+    );
+    return FadeTransition(
+      opacity: opacity,
+      child: SlideTransition(position: offset, child: child),
+    );
+  }
+
+  double _heroHeight(BuildContext context, double availableHeight) {
+    if (widget.inDialog) {
+      return (availableHeight * 0.30).clamp(150.0, 230.0);
+    }
+    final viewport = MediaQuery.sizeOf(context).height;
+    final height = viewport.isFinite && viewport > 0 ? viewport * 0.35 : 320.0;
+    return height.clamp(120.0, 440.0);
+  }
+
+  void _logPlanSelect(Plan picked, String? orgId) {
+    Analytics.log('paywall_plan_select', {
+      'plan': picked.code,
+      'interval': picked.interval.value,
+      'source': widget.source,
+    });
+    unawaited(
+      ref.read(backendProvider).recordFunnelEvent(
+        event: RecordFunnelEventRequestEventEnum.paywallPlanSelect,
+        orgId: orgId,
+        source: widget.source,
+        detail: picked.code,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.colorScheme;
+    final t = _CasamaPaywallTheme.of(context);
 
     // The plan changed to a paid one while the paywall was open: celebrate and go back.
     ref.listen(billingProvider, (_, next) {
       final code = next.value?.planCode;
       if (code == null) return;
-      // Opened before billing loaded: the first answer is where they start, not an upgrade.
       if (_startPlan == null) {
         _startPlan = code;
         return;
@@ -396,7 +750,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       if (code == _startPlan || code == 'free') return;
       _startPlan = code;
       _upgraded = true;
-      showCelebration(context, l10n.paywallWelcomePlan(next.value!.planName), mascot: Mascot.starry);
+      showCelebration(
+        context,
+        l10n.paywallWelcomePlan(next.value!.planName),
+        mascot: Mascot.starry,
+      );
       Navigator.of(context).pop(true);
     });
     // Say what happened to a store purchase that didn't simply go through (D-248).
@@ -404,18 +762,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       final o = next.value;
       final text = o == null ? null : purchaseOutcomeText(l10n, o);
       if (text == null || !mounted) return;
-      showToast(context, text, kind: o == PurchaseOutcome.restored ? ToastKind.success : ToastKind.info);
+      showToast(
+        context,
+        text,
+        kind: o == PurchaseOutcome.restored ? ToastKind.success : ToastKind.info,
+      );
     });
 
     final billing = ref.watch(billingProvider).value;
     final catalog = ref.watch(planCatalogProvider).value;
     final products =
-        ref.watch(storeProductsProvider).value ??
-        const <String, StoreProduct>{};
-    final storeTrials = ref.watch(storeTrialsProvider).value ?? const <String, int>{};
+        ref.watch(storeProductsProvider).value ?? const <String, StoreProduct>{};
+    final storeTrials =
+        ref.watch(storeTrialsProvider).value ?? const <String, int>{};
     final source = ref.watch(storeProvider).source;
+    final platform = ref.watch(platformProvider);
+    final isApplePlatform =
+        !kIsWeb && (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS);
     final channels = purchaseChannels(
-      platform: ref.watch(platformProvider),
+      platform: platform,
       isWeb: kIsWeb,
       storefront: ref.watch(storefrontProvider).value,
     );
@@ -423,24 +788,20 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     final isAdmin = org != null && org.role != OrgRole.member;
     final storeChannel = channels.any((c) => c != PurchaseChannel.web);
 
-    // In a store with no web checkout, only plans the store sells are offered, so no tier or
-    // period leads to a button that does nothing (D-248). Until the store answers, all show.
-    // The Amazon build is store-only even before its store exists (no key yet): it never falls
-    // back to web checkout, so with no products it says the store isn't showing plans.
     final storeOnly =
-        storeChannel && !channels.contains(PurchaseChannel.web) && (source != null || channels.contains(PurchaseChannel.amazon));
+        storeChannel &&
+        !channels.contains(PurchaseChannel.web) &&
+        (source != null || channels.contains(PurchaseChannel.amazon));
     final sellable = (catalog?.plans ?? const <Plan>[]).where(
       (p) => !storeOnly || products.isEmpty || products[p.storeProductIds[source]] != null,
     );
     final tiers = paywallTiers(sellable);
-    // No cards to show, and why: still loading, this server sells nothing, the catalog failed, or
-    // the store gave no products (signed out of it, or it couldn't be reached). Never a blank page.
+
     final catalogState = ref.watch(planCatalogProvider);
     final productsState = ref.watch(storeProductsProvider);
-    // Riverpod keeps retrying a failed load, and reads as loading meanwhile: only a first load with
-    // no answer yet is "loading"; once something failed it says so (a retry that works fills in).
     bool waiting(AsyncValue<Object?> v) => !v.hasValue && !v.hasError;
-    final storeGaveNothing = storeOnly && !waiting(productsState) && (productsState.hasError || products.isEmpty);
+    final storeGaveNothing =
+        storeOnly && !waiting(productsState) && (productsState.hasError || products.isEmpty);
     final _Empty? empty = tiers.isNotEmpty && !storeGaveNothing
         ? null
         : waiting(catalogState) || (storeOnly && waiting(productsState))
@@ -454,26 +815,61 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       _unavailableLogged = true;
       Analytics.log('paywall_unavailable', {'source': widget.source, 'reason': 'store_empty'});
     }
-    final periods = paywallPeriods(tiers);
-    final pickedPeriod = _pickedPeriod ?? defaultPaywallPeriod(tiers);
-    // A period no tier sells (say weekly, before the store lists it) falls back to the default.
-    final period = periods.contains(pickedPeriod) || periods.isEmpty
-        ? pickedPeriod
-        : periods.contains(PaywallPeriod.month) ? PaywallPeriod.month : periods.first;
-    final popular = popularPaywallTiers(tiers);
+
     final tier =
-        tiers.where((t) => t.code == _tier).firstOrNull ??
-        tiers.where((t) => t.code == defaultPaywallTier(tiers, billing?.planCode)).firstOrNull;
+        tiers.where((item) => item.code == _tier).firstOrNull ??
+        tiers.where((item) => item.code == defaultPaywallTier(tiers, billing?.planCode)).firstOrNull;
+
+    // Weekly, Yearly, Monthly (Oliver, 2026-12-09, D-673); Monthly sits behind "More plans".
+    final tierPlans = <(PaywallPeriod, Plan)>[
+      if (tier?.weekly case final w?) (PaywallPeriod.week, w),
+      if (tier?.yearly case final y?) (PaywallPeriod.year, y),
+      if (tier?.monthly case final m?) (PaywallPeriod.month, m),
+    ];
+    final availablePeriods = [for (final entry in tierPlans) entry.$1];
+    // Opens on the person's own plan in this tier, else the first plan in that order with a free
+    // trial for them, else Weekly.
+    // Remote switch `paywall_weekly_first` (on unless the server turns it off) goes back to the
+    // server's default plan (D-332).
+    final weeklyFirst = remoteFlag(ref, 'paywall_weekly_first', fallback: true);
+    final paying = billing != null && billing.planCode != 'free' && billing.comp == null;
+    // Someone who already has a plan in this tier (paid or free from Casama) opens on it.
+    final ownCodes = {?billing?.planCode, ?billing?.comp?.planCode};
+    final ownPeriod = tierPlans.where((e) => ownCodes.contains(e.$2.code)).firstOrNull?.$1;
+    final defaultPeriod = weeklyFirst
+        ? ownPeriod ?? paywallOpeningPeriod(
+            tierPlans,
+            trialDays: (plan) => paying
+                ? null
+                : offeredTrialDays(
+                    billing: billing,
+                    plan: plan,
+                    storeChannel: storeChannel,
+                    source: source,
+                    products: products,
+                    storeTrials: storeTrials,
+                  ),
+          )
+        : defaultPaywallPeriod(tiers);
+    final pickedPeriod = _pickedPeriod ?? defaultPeriod;
+    final period = availablePeriods.contains(pickedPeriod) || availablePeriods.isEmpty
+        ? pickedPeriod
+        : availablePeriods.contains(PaywallPeriod.year)
+        ? PaywallPeriod.year
+        : availablePeriods.first;
+
     final selected = tier?.planFor(period);
     final selectedPeriod = selected == null ? null : paywallPeriodOf(selected);
-    if (!_viewLogged && empty == null && selected != null) {
+
+    // Store apps wait for the store's trial answer, so the opening plan logged is the one shown.
+    final trialsKnown = !storeChannel || !waiting(ref.watch(storeTrialsProvider));
+    if (!_viewLogged && empty == null && selected != null && trialsKnown) {
       _viewLogged = true;
       Analytics.log('paywall_view', {
         'source': widget.source,
         'paywall_kind': 'regular',
         'default_plan': selected.code,
         'default_period': (selectedPeriod ?? period).name,
-        // The free trial the opening plan offers this person, 0 for none (PLUS-TRIAL-PLAN).
         'trial_days':
             offeredTrialDays(
               billing: billing,
@@ -494,34 +890,20 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         ),
       );
     }
-    final yearly = selectedPeriod == PaywallPeriod.year;
-    final weekly = selectedPeriod == PaywallPeriod.week;
-    // A plan given free by Casama (docs/COMP-PLANS-PLAN.md) is the current plan until its last
-    // week, when it can be bought to keep it; any other plan can be bought at any time.
+
     final comp = billing?.comp;
-    final keepComp = comp != null && selected?.code == comp.planCode && !DateTime.now().isBefore(comp.keepFrom);
+    final keepComp =
+        comp != null && selected?.code == comp.planCode && !DateTime.now().isBefore(comp.keepFrom);
     final isCurrent = selected != null && selected.code == billing?.planCode && !keepComp;
-    final free = catalog?.plans
-        .where((p) => p.interval.value == 'none')
-        .firstOrNull;
-    final current = billing?.limits ?? free?.limits ?? const <String, num>{};
+    final free = catalog?.plans.where((p) => p.interval.value == 'none').firstOrNull;
 
     StoreProduct? productFor(Plan p) {
       if (!storeChannel || source == null) return null;
       return products[p.storeProductIds[source]];
     }
 
-    String? priceFor(Plan p) => productFor(p)?.price ?? p.priceLabel;
+    String? rawPriceFor(Plan p) => productFor(p)?.price ?? p.priceLabel;
 
-    // Days of free trial the store has confirmed for this person on a plan; null otherwise.
-    int? storeTrialOf(Plan? p) {
-      final product = p == null ? null : productFor(p);
-      final paying = billing != null && billing.planCode != 'free';
-      return product == null || paying ? null : storeTrials[product.id];
-    }
-
-    /// What a plan costs as a number: the store's own price, else the web price label. A store
-    /// product without a number gives null, never the web's dollars beside the store's price.
     double? amountOf(Plan? p) {
       if (p == null) return null;
       final product = productFor(p);
@@ -530,38 +912,70 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       return m == null ? null : double.tryParse(m.group(0)!.replaceAll(',', ''));
     }
 
-    // The currency prices are in: the store's own, else the web's dollars.
     String currencyOf(Plan? p) {
       final product = p == null ? null : productFor(p);
       return product == null ? 'USD' : product.currencyCode ?? 'USD';
     }
 
-    String money(double v, String code) =>
-        v.humanizedCurrency(l10n.localeName, code, decimalDigits: v == v.roundToDouble() ? 0 : 2);
+    String money(double v, String code, {int? decimalDigits}) => v.humanizedCurrency(
+      l10n.localeName,
+      code,
+      decimalDigits: decimalDigits ?? (v == v.roundToDouble() ? 0 : 2),
+    );
 
-    // Months free and percent saved on yearly, worked out from the prices shown (store prices
-    // differ by country).
-    int monthsFreeOf(PaywallTier t) {
-      final m = amountOf(t.monthly), y = amountOf(t.yearly);
-      return m == null || y == null || m <= 0 ? 0 : (12 - y / m).round();
+    String zeroMoney(Plan p) => money(0, currencyOf(p), decimalDigits: 0);
+
+    /// Localized billing price with core period suffix ("$390/year", "$39/month", "$12/week").
+    String billingPriceOf(Plan p) {
+      final product = productFor(p);
+      final pPeriod = paywallPeriodOf(p);
+      final basePrice = product?.price ??
+          (amountOf(p) != null
+              ? money(amountOf(p)!, currencyOf(p))
+              : (p.priceLabel ?? ''));
+      if (basePrice.isEmpty) return '';
+      if (basePrice.contains('/')) return basePrice.replaceAll(' / ', '/');
+      return switch (pPeriod) {
+        PaywallPeriod.year => l10n.paywallCorePricePerYear(basePrice),
+        PaywallPeriod.month => l10n.paywallCorePricePerMonth(basePrice),
+        PaywallPeriod.week => l10n.paywallCorePricePerWeek(basePrice),
+        null => basePrice,
+      };
     }
 
-    int savePercentOf(PaywallTier t) {
-      final m = amountOf(t.monthly), y = amountOf(t.yearly);
-      return m == null || y == null || m <= 0 ? 0 : ((1 - y / (12 * m)) * 100).floor();
+    /// Per-week comparison price ("$7.50/week") for monthly and yearly plans (core_paywall_flutter).
+    String? comparisonWeeklyPrice(Plan p) {
+      final pPeriod = paywallPeriodOf(p);
+      if (pPeriod == null || pPeriod == PaywallPeriod.week) return null;
+      final amount = amountOf(p);
+      if (amount == null || amount <= 0) return null;
+      final days = pPeriod == PaywallPeriod.year ? 365.0 : 365.0 / 12.0;
+      final perWeek = (amount / days) * 7.0;
+      return l10n.paywallCorePricePerWeek(
+        money(perWeek, currencyOf(p), decimalDigits: 2),
+      );
     }
 
-    final bestSave = tiers.fold(0, (best, t) => math.max(best, savePercentOf(t)));
-    final hasBothPeriods = periods.length > 1;
-    // Confirmed trial days for a tier on the currently picked period: works for BOTH web
-    // (trialAvailable) and store channels (storeTrials confirmed by Play/App Store, App Store 3.1.2)
-    // (MONETIZATION-AND-ONBOARDING-PLAN §1.2).
-    int? trialDaysOf(PaywallTier t) {
-      final plan = t.planFor(period);
-      if (plan == null) return null;
+    int? savingsPercentFor(PaywallTier currentTierObj, Plan p) {
+      if (paywallPeriodOf(p) != PaywallPeriod.year) return null;
+      final m = amountOf(currentTierObj.monthly);
+      final y = amountOf(p);
+      if (m == null || y == null || m <= 0) return null;
+      final pct = ((1 - y / (12 * m)) * 100).floor();
+      return pct >= 10 ? pct : null;
+    }
+
+    final paidVia =
+        billing != null && billing.planCode != 'free' && comp == null ? billing.source_.value : null;
+    final storeSub = paidVia == 'app_store' || paidVia == 'google_play';
+    final elsewhere = storeSub && paidVia != source;
+    final webSub = paidVia == 'dodo';
+
+    int? trialDaysForPlan(Plan? p) {
+      if (p == null || paidVia != null) return null;
       return offeredTrialDays(
         billing: billing,
-        plan: plan,
+        plan: p,
         storeChannel: storeChannel,
         source: source,
         products: products,
@@ -569,137 +983,83 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       );
     }
 
-    // What a monthly or yearly plan works out to per week, beside a tier that sells weekly, so the
-    // weekly price reads as the expensive way to pay (D-432).
-    String? perWeekOf(PaywallTier t, Plan plan) {
-      if (t.weekly == null || paywallPeriodOf(plan) == PaywallPeriod.week) return null;
-      final amount = amountOf(plan);
-      if (amount == null) return null;
-      final weeks = paywallPeriodOf(plan) == PaywallPeriod.year ? 52 : 52 / 12;
-      return l10n.paywallPerWeekWorksOut(money(amount / weeks, currencyOf(plan)));
-    }
+    final activeTrialDays = trialDaysForPlan(selected);
+    _lastTrialDays = activeTrialDays ?? 0;
 
-    /// What one tier's card shows for the period picked: its price, how it is billed, and on a
-    /// web yearly plan the monthly price it beats.
-    _CardPrice? cardPrice(PaywallTier t) {
-      final plan = t.planFor(period);
-      if (plan == null) return null;
-      final perWeek = perWeekOf(t, plan);
-      final code = currencyOf(plan);
-      final amount = amountOf(plan);
-      final product = productFor(plan);
-      // A store plan billed yearly leads with what is actually charged, the yearly price; the
-      // per-month figure only follows it (App Store 3.1.2: the billed amount is the most prominent
-      // price). No struck-through monthly price beside it either.
-      final storeTrial = storeTrialOf(plan);
-      if (plan.interval.value == 'year' && product != null) {
-        return _CardPrice(
-          plan: plan,
-          big: product.price,
-          suffix: l10n.paywallPerYearShort,
-          billed: storeTrial != null
-              ? l10n.paywallTrialThenYearly(storeTrial, product.price)
-              : amount == null ? l10n.paywallBilledYearlyPlain : l10n.paywallWorksOutTo(money(amount / 12, code)),
-          monthsFree: monthsFreeOf(t),
-          perWeek: perWeek,
-        );
-      }
-      // Web checkout: the yearly price per month, with the yearly total right under it.
-      if (plan.interval.value == 'year') {
-        final monthly = amountOf(t.monthly);
-        return _CardPrice(
-          plan: plan,
-          // Without a number to divide, the price label stands as it is.
-          big: amount == null ? (priceFor(plan) ?? '') : money(amount / 12, code),
-          suffix: amount == null ? '' : l10n.paywallPerMonthShort,
-          billed: amount == null ? l10n.paywallBilledYearlyPlain : l10n.paywallBilledYearly(money(amount, code)),
-          was: monthly == null || amount == null || monthly * 12 <= amount ? null : money(monthly, code),
-          monthsFree: monthsFreeOf(t),
-          perWeek: perWeek,
-        );
-      }
-      // Weekly: the price charged every week, nothing to divide (D-432).
-      if (plan.interval.value == 'week') {
-        return _CardPrice(
-          plan: plan,
-          big: product?.price ?? (amount == null ? (priceFor(plan) ?? '') : money(amount, code)),
-          suffix: product != null || amount != null ? l10n.paywallPerWeekShort : '',
-          billed: l10n.paywallBilledWeekly,
-        );
-      }
-      return _CardPrice(
-        plan: plan,
-        big: productFor(plan)?.price ?? (amount == null ? (priceFor(plan) ?? '') : money(amount, code)),
-        suffix: productFor(plan) != null || amount != null ? l10n.paywallPerMonthShort : '',
-        billed: storeTrial != null
-            ? l10n.paywallTrialThenMonthly(storeTrial, product!.price)
-            : l10n.paywallBilledMonthly,
-        perWeek: perWeek,
-      );
-    }
+    // Trial toggle eligibility (Android/web/desktop only, never iOS/macOS).
+    final trialPlansInTier = [
+      for (final entry in tierPlans)
+        if ((trialDaysForPlan(entry.$2) ?? 0) > 0) entry,
+    ];
+    final nonTrialPlansInTier = [
+      for (final entry in tierPlans)
+        if ((trialDaysForPlan(entry.$2) ?? 0) == 0) entry,
+    ];
+    final showTrialToggle =
+        !isApplePlatform &&
+        empty == null &&
+        paidVia == null &&
+        trialPlansInTier.isNotEmpty;
+    final trialEnabled = (activeTrialDays ?? 0) > 0;
+    final canSwitchTrial =
+        !_busy && trialPlansInTier.isNotEmpty && nonTrialPlansInTier.isNotEmpty;
 
-    // One subscription per workspace (D-248): someone who already pays changes plans where they
-    // subscribed. A web subscriber is moved in place by web checkout; a store subscriber only in
-    // that store (another store, or the web, would start a second subscription).
-    final paidVia = billing != null && billing.planCode != 'free' && comp == null ? billing.source_.value : null;
-    final storeSub = paidVia == 'app_store' || paidVia == 'google_play';
-    final elsewhere = storeSub && paidVia != source;
-    final webSub = paidVia == 'dodo';
-
-    // A paying workspace picking its own tier's other period, or a smaller tier, is switching, not
-    // upgrading: the button says so (D-248).
-    final currentTier = billing == null ? null : paywallTierOf(billing.planCode);
-    final tierRank = {for (final (i, t) in tiers.indexed) t.code: i};
+    // Switching / upgrade / core CTA copy.
+    final currentTierCode = billing == null ? null : paywallTierOf(billing.planCode);
+    final tierRank = {for (final (i, item) in tiers.indexed) item.code: i};
     String? switchLabel;
-    if (paidVia != null && selected != null && !isCurrent && currentTier != null) {
+    if (paidVia != null && selected != null && !isCurrent && currentTierCode != null) {
       final selectedTier = paywallTierOf(selected.code);
-      if (selectedTier == currentTier) {
+      if (selectedTier == currentTierCode) {
         switchLabel = l10n.paywallSwitchTo(
-          yearly ? l10n.paywallYearly : weekly ? l10n.paywallWeekly : l10n.paywallMonthly,
+          selectedPeriod == PaywallPeriod.year
+              ? l10n.paywallYearly
+              : selectedPeriod == PaywallPeriod.week
+              ? l10n.paywallWeekly
+              : l10n.paywallMonthly,
         );
-      } else if ((tierRank[selectedTier] ?? 0) < (tierRank[currentTier] ?? 0)) {
+      } else if ((tierRank[selectedTier] ?? 0) < (tierRank[currentTierCode] ?? 0)) {
         switchLabel = l10n.paywallSwitchTo(tier!.name);
       }
     }
 
-    // A first-time subscriber to a tier with a trial starts the trial; anyone else gets the plan.
-    final selectedTrial = tier == null || paidVia != null ? null : trialDaysOf(tier);
-    final startLabel = selectedTrial != null
-        ? l10n.paywallStartTrial(selectedTrial)
-        : l10n.paywallGetPlan(tier?.name ?? 'Pro');
-
-    // What the main button does with the chosen plan: the store first, else web checkout.
+    // Core CTA label:
+    // - Free trial plan: "Start N-Day Free Trial" (or "Start Free Trial")
+    // - Paid plan: "Continue"
+    // - Existing subscriber / comp / current plan states preserved.
     VoidCallback? buy;
     String buyLabel = l10n.paywallContinue;
     String? note;
     String? termsStore;
-    int? storeTrial;
     if (isCurrent) {
       buyLabel = comp != null && comp.planCode == selected.code
           ? l10n.compFreeUntil(comp.endsAt.toLocal().formattedWeekdayDate(context))
           : l10n.currentPlan;
     } else if (selected != null && isAdmin) {
       final product = webSub ? null : productFor(selected);
+      final coreStartLabel = activeTrialDays != null && activeTrialDays > 0
+          ? l10n.paywallCoreStartTrial(activeTrialDays)
+          : l10n.paywallContinue;
       if (elsewhere) {
         note = l10n.subscribedThroughStoreNote(paidVia ?? '');
       } else if (product != null) {
         buy = () => _store(product);
-        // The store decides who gets its intro offer: the button promises a trial only when the
-        // store confirmed this person gets it, else only the price.
-        storeTrial = paidVia == null ? storeTrials[product.id] : null;
         buyLabel = keepComp
             ? l10n.compKeepPlan(tier?.name ?? selected.name)
-            : switchLabel ?? (storeTrial != null ? l10n.paywallStartFreeTrial : l10n.subscribeFor(product.price));
+            : switchLabel ?? coreStartLabel;
         termsStore = source;
       } else if (channels.contains(PurchaseChannel.web) && selected.web) {
         buy = () => _web(selected, existingSub: webSub);
-        buyLabel = keepComp ? l10n.compKeepPlan(tier?.name ?? selected.name) : switchLabel ?? startLabel;
+        buyLabel = keepComp
+            ? l10n.compKeepPlan(tier?.name ?? selected.name)
+            : switchLabel ?? coreStartLabel;
       } else if (webSub) {
-        // Where web checkout may not be offered, the note says only where billing happens, never
-        // where to go to pay (App Store 3.1.1, Google Play payments policy).
-        note = channels.contains(PurchaseChannel.web) ? l10n.subscribedOnWebNote : l10n.subscribedOutsideAppNote;
+        note = channels.contains(PurchaseChannel.web)
+            ? l10n.subscribedOnWebNote
+            : l10n.subscribedOutsideAppNote;
       }
     }
+
     final webToo =
         selected != null &&
         !isCurrent &&
@@ -710,8 +1070,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         channels.contains(PurchaseChannel.web) &&
         selected.web;
 
-    final activeTrialDays = termsStore == null ? selectedTrial : storeTrial;
-    _lastTrialDays = activeTrialDays ?? 0;
+    final selectedBillingPrice = selected == null ? '' : billingPriceOf(selected);
+    final String? ctaSubtext = selected == null || isCurrent || selectedBillingPrice.isEmpty
+        ? null
+        : activeTrialDays != null && activeTrialDays > 0
+        ? l10n.paywallCoreCtaTrialTerms(zeroMoney(selected), selectedBillingPrice)
+        : l10n.paywallCoreCtaRenewingTerms(selectedBillingPrice);
 
     final (heroTitle, heroSubtitle) = _heroCopy(
       l10n,
@@ -721,551 +1085,483 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       goalId: widget.goalId,
     );
 
-    return Scaffold(
-      backgroundColor: scheme.surface,
-      body: AbsorbPointer(
-        absorbing: _busy,
-        child: Stack(
-          children: [
-            const Positioned.fill(child: _Backdrop()),
-            SafeArea(
-              bottom: false,
-              child: LayoutBuilder(
-                builder: (context, viewport) {
-                  // Wide windows lay the tiers side by side; tall ones keep the CTA with the cards
-                  // and center the whole composition instead of leaving a void above a pinned bar.
-                  final wide = viewport.maxWidth >= 760 && tiers.length > 1;
-                  final inlineBuy = wide && viewport.maxHeight >= 660;
-                  final isOnboardingOffer =
-                      widget.source == 'onboarding_offer' ||
-                      widget.source == 'post_value_offer';
-                  final buyBar = _BuyBar(
-                    label: isAdmin || isCurrent ? buyLabel : l10n.close,
-                    onBuy: isCurrent ? null : (isAdmin ? buy : _close),
-                    busy: _busy,
-                    inline: inlineBuy,
-                    hasTrial: activeTrialDays != null && activeTrialDays > 0,
-                    onContinueFree: isOnboardingOffer && !isCurrent ? _close : null,
-                    onWeb: webToo ? () => _web(selected, existingSub: webSub) : null,
-                    terms: PurchaseTerms(
-                      price: selected == null || isCurrent ? null : priceFor(selected),
-                      yearly: yearly,
-                      weekly: weekly,
-                      store: termsStore,
-                      priceHasPeriod: termsStore == null,
-                      trialDays: activeTrialDays,
-                    ),
-                  );
-                  return Column(
-                    children: [
-                      _TopBar(
-                        onClose: _close,
-                        // Anyone can restore: it only re-links purchases the store already has.
-                        onRestore: storeChannel && source != null ? _restore : null,
-                      ),
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, box) {
-                            // Short screens (a phone in landscape, a small window) skip the parade.
-                            final parade = box.maxHeight >= 560;
-                            Widget narrow(Widget child) => Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 520),
-                                child: child,
-                              ),
-                            );
-                            final cards = [
-                              for (final t in tiers)
-                                if (cardPrice(t) case final price?)
-                                  _TierCard(
-                                    key: Key('paywallTier-${t.code}'),
-                                    tierCode: t.code,
-                                    name: t.name,
-                                    tagline: switch (t.code) {
-                                      'plus' => l10n.paywallTaglinePlus,
-                                      'pro' => l10n.paywallTaglinePro,
-                                      'max' => l10n.paywallTaglineMax,
-                                      _ => null,
-                                    },
-                                    facts: _facts(
-                                      l10n,
-                                      price.plan.limits,
-                                      freeLimits: free?.limits,
-                                      email: remoteFlag(ref, 'bot_email'),
-                                    ),
-                                    price: price,
-                                    selected: t.code == tier?.code,
-                                    current: currentTier == t.code && (paidVia != null || comp != null),
-                                    popular: popular.contains(t.code),
-                                    trial: trialDaysOf(t)?.let(l10n.trialDaysFree),
-                                    vertical: wide,
-                                    onTap: () {
-                                      HapticsHelper.selection();
-                                      _interacted = true;
-                                      setState(() => _tier = t.code);
-                                      final picked = t.planFor(period);
-                                      if (picked != null) {
-                                        Analytics.log('paywall_plan_select', {
-                                          'plan': picked.code,
-                                          'interval': picked.interval.value,
-                                          'source': widget.source,
-                                        });
-                                        unawaited(
-                                          ref.read(backendProvider).recordFunnelEvent(
-                                            event: RecordFunnelEventRequestEventEnum.paywallPlanSelect,
-                                            orgId: org?.id,
-                                            source: widget.source,
-                                            detail: picked.code,
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                            ];
-                            final children = <Widget>[
-                              if (parade) ...[
-                                const _MascotParade(),
-                                const SizedBox(height: AppSpace.xs),
-                              ],
-                              if (widget.reason case final reason?
-                                  when reason.isNotEmpty) ...[
-                                Center(child: _ReasonPill(reason)),
-                                const SizedBox(height: AppSpace.sm),
-                              ],
-                              narrow(
-                                Text(
-                                  heroTitle,
-                                  key: const Key('paywallHeroTitle'),
-                                  textAlign: TextAlign.center,
-                                  style: context.textTheme.headlineSmall?.copyWith(
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -0.6,
-                                    height: 1.1,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: AppSpace.xs),
-                              narrow(
-                                Text(
-                                  heroSubtitle,
-                                  key: const Key('paywallHeroSubtitle'),
-                                  textAlign: TextAlign.center,
-                                  style: context.textTheme.bodyMedium?.copyWith(
-                                    color: scheme.onSurfaceVariant,
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: AppSpace.lg),
-                              if (empty != null)
-                                narrow(
-                                  _EmptyPlans(
-                                    kind: empty,
-                                    store: source,
-                                    onRetry: () {
-                                      ref.invalidate(planCatalogProvider);
-                                      ref.invalidate(storeProductsProvider);
-                                    },
-                                  ),
-                                )
-                              else if (hasBothPeriods) ...[
-                                Center(
-                                  child: _PeriodToggle(
-                                    periods: periods,
-                                    period: period,
-                                    saveBadge: bestSave >= 1 ? l10n.paywallSaveUpTo(bestSave) : null,
-                                    onChanged: (v) {
-                                      HapticsHelper.selection();
-                                      _interacted = true;
-                                      setState(() => _pickedPeriod = v);
-                                      final picked = tier?.planFor(v);
-                                      if (picked != null) {
-                                        Analytics.log('paywall_plan_select', {
-                                          'plan': picked.code,
-                                          'interval': picked.interval.value,
-                                          'source': widget.source,
-                                        });
-                                        unawaited(
-                                          ref.read(backendProvider).recordFunnelEvent(
-                                            event: RecordFunnelEventRequestEventEnum.paywallPlanSelect,
-                                            orgId: org?.id,
-                                            source: widget.source,
-                                            detail: picked.code,
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(height: AppSpace.md),
-                              ],
-                              if (empty != null)
-                                const SizedBox.shrink()
-                              else if (wide)
-                                Center(
-                                  child: ConstrainedBox(
-                                    constraints: const BoxConstraints(maxWidth: 980),
-                                    child: IntrinsicHeight(
-                                      child: Row(
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                                        children: [
-                                          for (final (i, c) in cards.indexed) ...[
-                                            if (i > 0) const SizedBox(width: AppSpace.sm),
-                                            Expanded(child: c),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              else
-                                narrow(
-                                  Semantics(
-                                    container: true,
-                                    label: l10n.plans,
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                                      children: [
-                                        for (final (i, c) in cards.indexed) ...[
-                                          if (i > 0) const SizedBox(height: AppSpace.sm),
-                                          c,
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              // Visual trial timeline: horizontal 3-column strip on wide desktop
-                              // aligned with the tier cards; vertical 3-step timeline on phones.
-                              if (empty == null &&
-                                  !isCurrent &&
-                                  selected != null &&
-                                  activeTrialDays != null &&
-                                  activeTrialDays > 0) ...[
-                                const SizedBox(height: AppSpace.md),
-                                Center(
-                                  child: ConstrainedBox(
-                                    constraints: BoxConstraints(maxWidth: wide ? 980 : 520),
-                                    child: _TrialTimeline(
-                                      planName: tier?.name ?? selected.name,
-                                      trialDays: activeTrialDays,
-                                      priceLabel: termsStore != null
-                                          ? '${priceFor(selected) ?? ''}${yearly ? l10n.paywallPerYearShort : l10n.paywallPerMonthShort}'
-                                          : (priceFor(selected) ?? ''),
-                                      isStore: termsStore != null,
-                                      horizontal: wide,
-                                      trialDailyCap: selected.limits['trial_cloud_daily_usd'],
-                                      paidDailyCap: selected.limits['cloud_daily_usd'],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                              // A quote from a real person, under the plans (D-545).
-                              if (empty == null)
-                                narrow(
-                                  const TestimonialQuote(
-                                    place: TestimonialPlace.appPaywall,
-                                    padding: EdgeInsets.only(top: AppSpace.lg),
-                                  ),
-                                ),
-                              // Compact Free vs Plan diff table on phones so people see the exact
-                              // jump at a glance (MONETIZATION-AND-ONBOARDING-PLAN §2.3).
-                              if (selected != null && !wide && empty == null) ...[
-                                const SizedBox(height: AppSpace.lg),
-                                narrow(
-                                  _FreeVsPlanDiff(
-                                    currentPlanName: billing?.planName ?? l10n.paywallDiffHeaderFree,
-                                    planName: tier!.name,
-                                    pro: selected.limits,
-                                    current: current,
-                                  ),
-                                ),
-                              ],
-                              if (!isAdmin) ...[
-                                const SizedBox(height: AppSpace.md),
-                                narrow(
-                                  FormNote(
-                                    l10n.paywallAskAdmin,
-                                    icon: LucideIcons.shieldCheck,
-                                  ),
-                                ),
-                              ],
-                              if (note != null) ...[
-                                const SizedBox(height: AppSpace.md),
-                                narrow(
-                                  FormNote(
-                                    note,
-                                    key: const Key('paywallChannelNote'),
-                                    icon: LucideIcons.info,
-                                  ),
-                                ),
-                              ],
-                              if (inlineBuy) ...[
-                                const SizedBox(height: AppSpace.lg),
-                                buyBar,
-                              ],
-                            ];
-                            if (inlineBuy) {
-                              return SingleChildScrollView(
-                                padding: const EdgeInsets.fromLTRB(
-                                  AppSpace.lg,
-                                  0,
-                                  AppSpace.lg,
-                                  AppSpace.lg,
-                                ),
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    minHeight: math.max(0, box.maxHeight - AppSpace.lg),
-                                  ),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    children: children,
-                                  ),
-                                ),
-                              );
-                            }
-                            return ListView(
-                              padding: const EdgeInsets.fromLTRB(
-                                AppSpace.lg,
-                                0,
-                                AppSpace.lg,
-                                AppSpace.lg,
-                              ),
-                              children: children,
-                            );
-                          },
-                        ),
-                      ),
-                      if (!inlineBuy) buyBar,
-                    ],
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+    final benefits = selected == null
+        ? const <String>[]
+        : paywallFacts(
+            l10n,
+            selected.limits,
+            freeLimits: free?.limits,
+            email: remoteFlag(ref, 'bot_email'),
+          );
 
-/// Dreamy nebula backdrop behind the paywall, following light and dark mode.
-class _Backdrop extends StatelessWidget {
-  const _Backdrop();
+    final isOnboardingOffer =
+        widget.source == 'onboarding_offer' || widget.source == 'post_value_offer';
+    final openUrl = ref.read(openUrlProvider);
 
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final asset = context.isDark
-        ? 'assets/scene/paywall-bg-dark.webp'
-        : 'assets/scene/paywall-bg-light.webp';
-    return IgnorePointer(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            asset,
-            fit: BoxFit.cover,
-            alignment: Alignment.topCenter,
-            excludeFromSemantics: true,
-            filterQuality: FilterQuality.medium,
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: scheme.surface.withValues(alpha: context.isDark ? 0.18 : 0.12),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onClose, this.onRestore});
-  final VoidCallback onClose;
-  final VoidCallback? onRestore;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpace.xs,
-        vertical: AppSpace.xxs,
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            key: const Key('paywallClose'),
-            tooltip: l10n.close,
-            onPressed: onClose,
-            style: IconButton.styleFrom(
-              backgroundColor: context.colorScheme.surfaceContainerHigh
-                  .withValues(alpha: 0.7),
-            ),
-            icon: const Icon(LucideIcons.x, size: 20),
-          ),
-          const Spacer(),
-          if (onRestore != null)
-            TextButton(
-              key: const Key('paywallRestore'),
-              onPressed: onRestore,
-              child: Text(l10n.paywallRestore),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Five of the bots bobbing in an arc, Starry in the middle on a glowing halo.
-class _MascotParade extends StatefulWidget {
-  const _MascotParade();
-
-  @override
-  State<_MascotParade> createState() => _MascotParadeState();
-}
-
-class _MascotParadeState extends State<_MascotParade>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _float = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 4),
-  );
-
-  // Left to right: who stands where, how big, and how far below the middle one.
-  static const _cast = [
-    (Mascot.shy, 54.0, 34.0),
-    (Mascot.lovey, 74.0, 14.0),
-    (Mascot.starry, 118.0, 0.0),
-    (Mascot.giggly, 74.0, 14.0),
-    (Mascot.cool, 54.0, 34.0),
-  ];
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (Effects.decorative(context)) {
-      if (!_float.isAnimating) _float.repeat();
+    // Core subscription disclosure text.
+    final String? disclosureText;
+    if (selected == null || selectedBillingPrice.isEmpty) {
+      disclosureText = null;
     } else {
-      _float.stop();
+      final charge = activeTrialDays != null && activeTrialDays > 0
+          ? l10n.paywallCoreDisclosureTrialCharge(activeTrialDays, selectedBillingPrice)
+          : l10n.paywallCoreDisclosurePurchaseCharge(selectedBillingPrice);
+      final cancellation = l10n.paywallCoreCancelStore(termsStore ?? 'web');
+      disclosureText =
+          '${l10n.paywallCoreDisclosureFreeTier} ${l10n.paywallCoreDisclosure(charge, selectedBillingPrice, cancellation)}';
     }
-  }
 
-  @override
-  void dispose() {
-    _float.dispose();
-    super.dispose();
-  }
+    return Theme(
+      data: t.toTheme(context),
+      child: Scaffold(
+        backgroundColor: t.background,
+        body: PopScope<Object?>(
+          canPop: !_busy,
+          child: AbsorbPointer(
+            absorbing: _busy,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final heroHeight = _heroHeight(context, constraints.maxHeight);
+                final visiblePlans = _visiblePlans(tierPlans, selected);
+                final collapsible = tierPlans.length > _maxVisiblePlans;
+                final featuredPlanCode = tier?.yearly?.code ?? tierPlans.firstOrNull?.$2.code;
 
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final moving = Effects.decorative(context);
-    return SizedBox(
-      height: 124,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // The halo behind the star of the show.
-          Container(
-            width: 112,
-            height: 112,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  Color.lerp(
-                    scheme.primary,
-                    scheme.tertiary,
-                    0.4,
-                  )!.withValues(alpha: context.isDark ? 0.45 : 0.28),
-                  scheme.primary.withValues(alpha: 0),
-                ],
-              ),
-            ),
-          ),
-          AnimatedBuilder(
-            animation: _float,
-            // Narrow phones shrink the parade rather than cutting off the outer bots.
-            builder: (context, _) => FittedBox(
-              fit: BoxFit.scaleDown,
-              // The bottom pad makes room for the outer bots, drawn up to 38 px below the row, so
-              // the scaled parade never reaches the title under it.
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 38),
-                child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (final (i, (mascot, size, drop)) in _cast.indexed)
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 18 - drop * 0.5),
-                      child: Transform.translate(
-                        offset: Offset(
-                          0,
-                          drop +
-                              math.sin(_float.value * 2 * math.pi + i * 1.3) *
-                                  (size > 100 ? 5 : 4),
+                return Stack(
+                  children: [
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                              t.wallpaperAsset,
+                              key: const Key('paywallWallpaper'),
+                              fit: BoxFit.cover,
+                              alignment: Alignment.topCenter,
+                              excludeFromSemantics: true,
+                              filterQuality: FilterQuality.medium,
+                              errorBuilder: (_, _, _) => ColoredBox(color: t.background),
+                            ),
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: t.background.withValues(alpha: t.isDark ? 0.24 : 0.16),
+                              ),
+                            ),
+                          ],
                         ),
-                        child: Transform.rotate(
-                          angle: (i - 2) * 0.06,
-                          child: MascotImage(
-                            mascot,
-                            size: size,
-                            animate: moving,
-                            semanticLabel: i == 2 ? mascot.label : null,
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: _CoreVideoHero(
+                        asset: t.heroVideoAsset,
+                        posterAsset: t.heroPosterAsset,
+                        theme: t,
+                        height: heroHeight,
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: heroHeight,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                t.heroScrimTop,
+                                Colors.transparent,
+                                t.background.withValues(alpha: t.isDark ? 0.72 : 0.65),
+                                t.background.withValues(alpha: t.isDark ? 0.94 : 0.88),
+                              ],
+                              stops: const [0, 0.36, 0.82, 1],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                ],
-              ),
-              ),
+                    SafeArea(
+                      top: !widget.inDialog,
+                      bottom: false,
+                      child: Column(
+                        children: [
+                          _reveal(
+                            start: 0,
+                            end: 0.36,
+                            child: SizedBox(
+                              height: 58,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Row(
+                                  children: [
+                                    _ToolbarButton(
+                                      key: const Key('paywallClose'),
+                                      tooltip: l10n.close,
+                                      icon: Icons.close_rounded,
+                                      theme: t,
+                                      onTap: _busy ? null : _close,
+                                    ),
+                                    const Spacer(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 560),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      SizedBox(height: heroHeight * (widget.inDialog ? 0.56 : 0.48)),
+                                      if (widget.reason case final reason? when reason.isNotEmpty) ...[
+                                        _reveal(
+                                          start: 0,
+                                          end: 0.35,
+                                          child: Align(
+                                            alignment: AlignmentDirectional.centerStart,
+                                            child: _ReasonPill(reason, theme: t),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 10),
+                                      ],
+                                      _reveal(
+                                        start: 0,
+                                        end: 0.4,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          children: [
+                                            Text(
+                                              heroTitle,
+                                              key: const Key('paywallHeroTitle'),
+                                              style: TextStyle(
+                                                color: t.foreground,
+                                                fontWeight: FontWeight.w900,
+                                                fontSize: widget.inDialog ? 30 : 34,
+                                                height: 1.05,
+                                                letterSpacing: -0.6,
+                                                shadows: [t.headlineShadow],
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Text(
+                                              heroSubtitle,
+                                              key: const Key('paywallHeroSubtitle'),
+                                              style: TextStyle(
+                                                color: t.foreground,
+                                                fontSize: 14,
+                                                height: 1.45,
+                                                fontWeight: FontWeight.w500,
+                                                shadows: [t.subheadlineShadow],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      if (benefits.isNotEmpty) ...[
+                                        const SizedBox(height: 15),
+                                        for (final entry in benefits.indexed)
+                                          _reveal(
+                                            start: 0.1 + 0.36 * (entry.$1 / benefits.length),
+                                            end: math.min(
+                                              1.0,
+                                              0.1 + 0.36 * (entry.$1 / benefits.length) + 0.3,
+                                            ),
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(bottom: 6),
+                                              child: _BenefitRow(text: entry.$2, theme: t),
+                                            ),
+                                          ),
+                                      ],
+                                      const SizedBox(height: 15),
+                                      if (empty != null)
+                                        _reveal(
+                                          start: 0.4,
+                                          end: 0.85,
+                                          child: _EmptyPlans(
+                                            kind: empty,
+                                            store: source,
+                                            theme: t,
+                                            onRetry: () {
+                                              ref.invalidate(planCatalogProvider);
+                                              ref.invalidate(storeProductsProvider);
+                                            },
+                                          ),
+                                        )
+                                      else ...[
+                                        if (tiers.length > 1) ...[
+                                          _reveal(
+                                            start: 0.35,
+                                            end: 0.7,
+                                            child: _TierSelector(
+                                              tiers: tiers,
+                                              selectedCode: tier?.code,
+                                              currentCode:
+                                                  (paidVia != null || comp != null)
+                                                      ? currentTierCode
+                                                      : null,
+                                              theme: t,
+                                              onChanged: (code) {
+                                                HapticsHelper.selection();
+                                                _interacted = true;
+                                                setState(() => _tier = code);
+                                                final nextTier = tiers
+                                                    .where((item) => item.code == code)
+                                                    .firstOrNull;
+                                                final picked = nextTier?.planFor(period);
+                                                if (picked != null) _logPlanSelect(picked, org?.id);
+                                              },
+                                            ),
+                                          ),
+                                          const SizedBox(height: 10),
+                                        ] else if (tier != null)
+                                          SizedBox.shrink(key: Key('paywallTier-${tier.code}')),
+                                        if (showTrialToggle)
+                                          _reveal(
+                                            start: 0.4,
+                                            end: 0.74,
+                                            child: _TrialToggle(
+                                              key: const Key('paywall-trial-toggle'),
+                                              enabled: trialEnabled,
+                                              canSwitch: canSwitchTrial,
+                                              label: trialEnabled
+                                                  ? l10n.paywallCoreTrialToggleOn
+                                                  : l10n.paywallCoreTrialToggleOff,
+                                              theme: t,
+                                              onChanged: (value) {
+                                                HapticsHelper.selection();
+                                                _interacted = true;
+                                                final target = value
+                                                    ? trialPlansInTier.firstOrNull
+                                                    : nonTrialPlansInTier.firstOrNull;
+                                                if (target == null) return;
+                                                setState(() {
+                                                  _pickedPeriod = target.$1;
+                                                  if (value &&
+                                                      !visiblePlans.any(
+                                                        (e) => e.$2.code == target.$2.code,
+                                                      )) {
+                                                    _showAllPlans = true;
+                                                  }
+                                                });
+                                                Analytics.log('paywall_trial_toggled', {
+                                                  'enabled': value,
+                                                  'source': widget.source,
+                                                });
+                                                _logPlanSelect(target.$2, org?.id);
+                                              },
+                                            ),
+                                          ),
+                                        _reveal(
+                                          start: 0.45,
+                                          end: 0.8,
+                                          child: _MaybeAnimatedSize(
+                                            child: !isCurrent &&
+                                                    selected != null &&
+                                                    activeTrialDays != null &&
+                                                    activeTrialDays > 0
+                                                ? _CoreTrialTimeline(
+                                                    key: const Key('paywallTrialTimeline'),
+                                                    trialDays: activeTrialDays,
+                                                    billingPrice: selectedBillingPrice,
+                                                    theme: t,
+                                                  )
+                                                : const SizedBox(width: double.infinity),
+                                          ),
+                                        ),
+                                        _reveal(
+                                          start: 0.52,
+                                          end: 0.95,
+                                          child: Column(
+                                            key: const Key('paywall-plan-list'),
+                                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                                            children: [
+                                              for (final entry in visiblePlans.indexed) ...[
+                                                if (entry.$1 > 0) const SizedBox(height: 8),
+                                                _CorePlanCard(
+                                                  key: Key('paywallInterval-${entry.$2.$1.name}'),
+                                                  planCode: entry.$2.$2.code,
+                                                  index: entry.$1,
+                                                  title: switch (entry.$2.$1) {
+                                                    PaywallPeriod.year => l10n.paywallYearly,
+                                                    PaywallPeriod.month => l10n.paywallMonthly,
+                                                    PaywallPeriod.week => l10n.paywallWeekly,
+                                                  },
+                                                  billingPrice: billingPriceOf(entry.$2.$2),
+                                                  unitPrice: comparisonWeeklyPrice(entry.$2.$2),
+                                                  trialDays: trialDaysForPlan(entry.$2.$2),
+                                                  selected: entry.$2.$2.code == selected?.code,
+                                                  featured: entry.$2.$2.code == featuredPlanCode,
+                                                  savingsPercent: tier == null
+                                                      ? null
+                                                      : savingsPercentFor(tier, entry.$2.$2),
+                                                  theme: t,
+                                                  onTap: () {
+                                                    HapticsHelper.selection();
+                                                    _interacted = true;
+                                                    setState(() => _pickedPeriod = entry.$2.$1);
+                                                    _logPlanSelect(entry.$2.$2, org?.id);
+                                                  },
+                                                ),
+                                              ],
+                                              if (collapsible &&
+                                                  (_showAllPlans ||
+                                                      visiblePlans.length < tierPlans.length))
+                                                Center(
+                                                  child: TextButton(
+                                                    key: const Key('paywall-more-plans'),
+                                                    onPressed: () {
+                                                      final next = !_showAllPlans;
+                                                      setState(() => _showAllPlans = next);
+                                                      Analytics.log('paywall_more_plans_toggled', {
+                                                        'expanded': next,
+                                                        'source': widget.source,
+                                                      });
+                                                    },
+                                                    style: TextButton.styleFrom(
+                                                      foregroundColor: t.secondaryText,
+                                                      visualDensity: VisualDensity.compact,
+                                                    ),
+                                                    child: Text(
+                                                      _showAllPlans
+                                                          ? l10n.paywallCoreFewerPlans
+                                                          : l10n.paywallCoreMorePlans,
+                                                      style: const TextStyle(
+                                                        fontSize: 13,
+                                                        fontWeight: FontWeight.w700,
+                                                        decoration: TextDecoration.underline,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                      if (!isAdmin) ...[
+                                        const SizedBox(height: 12),
+                                        _DarkNoteCard(
+                                          text: l10n.paywallAskAdmin,
+                                          icon: LucideIcons.shieldCheck,
+                                          theme: t,
+                                        ),
+                                      ],
+                                      if (note != null) ...[
+                                        const SizedBox(height: 12),
+                                        _DarkNoteCard(
+                                          key: const Key('paywallChannelNote'),
+                                          text: note,
+                                          icon: LucideIcons.info,
+                                          theme: t,
+                                        ),
+                                      ],
+                                      if (empty == null) ...[
+                                        const SizedBox(height: 14),
+                                        _reveal(
+                                          start: 0.36,
+                                          end: 0.75,
+                                          child: _CoreReviewCarousel(theme: t),
+                                        ),
+                                      ],
+                                      const SizedBox(height: 12),
+                                      _reveal(
+                                        start: 0.62,
+                                        end: 1.0,
+                                        child: Wrap(
+                                          key: const Key('purchaseTerms'),
+                                          alignment: WrapAlignment.center,
+                                          crossAxisAlignment: WrapCrossAlignment.center,
+                                          spacing: 14,
+                                          children: [
+                                            _CoreLink(
+                                              key: const Key('privacyPolicy'),
+                                              text: l10n.paywallCorePrivacy,
+                                              color: t.secondaryText,
+                                              onTap: () =>
+                                                  openUrl(remoteLink('privacy', casamaPrivacyUrl)),
+                                            ),
+                                            _CoreLink(
+                                              key: const Key('termsOfUse'),
+                                              text: l10n.paywallCoreTerms,
+                                              color: t.secondaryText,
+                                              onTap: () =>
+                                                  openUrl(remoteLink('terms', casamaTermsUrl)),
+                                            ),
+                                            if (storeChannel && source != null)
+                                              _CoreLink(
+                                                key: const Key('paywallRestore'),
+                                                text: l10n.paywallRestore,
+                                                color: t.secondaryText,
+                                                onTap: _busy ? null : _restore,
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                      if (disclosureText != null) ...[
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          disclosureText,
+                                          key: const Key('paywall-subscription-disclosure'),
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: t.secondaryText,
+                                            fontSize: 12,
+                                            height: 1.5,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          _CorePurchaseArea(
+                            theme: t,
+                            label: isAdmin || isCurrent ? buyLabel : l10n.close,
+                            subtext: ctaSubtext,
+                            busy: _busy,
+                            enabled: empty == null &&
+                                (isCurrent ? false : (isAdmin ? buy != null : true)),
+                            onPressed: isCurrent ? null : (isAdmin ? buy : _close),
+                            onWeb: webToo ? () => _web(selected, existingSub: webSub) : null,
+                            onContinueFree: isOnboardingOffer && !isCurrent ? _close : null,
+                            inDialog: widget.inDialog,
+                            reveal: _reveal,
+                            priceLabel: selected == null ? null : rawPriceFor(selected),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
-        ],
+        ),
       ),
     );
   }
-}
 
-/// Why the paywall opened, in a small warning-tinted pill.
-class _ReasonPill extends StatelessWidget {
-  const _ReasonPill(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final warn = context.appColors.warning;
-    return Container(
-      key: const Key('paywallReason'),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: warn.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: warn.withValues(alpha: 0.35)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(LucideIcons.lock, size: 14, color: warn),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              text,
-              textAlign: TextAlign.center,
-              style: context.textTheme.labelMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: context.colorScheme.onSurface,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+  List<(PaywallPeriod, Plan)> _visiblePlans(
+    List<(PaywallPeriod, Plan)> plans,
+    Plan? selected,
+  ) {
+    if (_showAllPlans || plans.length <= _maxVisiblePlans) return plans;
+    final head = plans.take(_maxVisiblePlans).toList();
+    if (selected != null && !head.any((e) => e.$2.code == selected.code)) {
+      final match = plans.where((e) => e.$2.code == selected.code).firstOrNull;
+      if (match != null) head.add(match);
+    }
+    return head;
   }
 }
 
@@ -1278,7 +1574,10 @@ class _ReasonPill extends StatelessWidget {
   required int? trialDays,
   String? goalId,
 }) {
-  if (source == 'limit' || source == 'limit_offer' || source == 'credits_depleted' || source == 'credits_meter') {
+  if (source == 'limit' ||
+      source == 'limit_offer' ||
+      source == 'credits_depleted' ||
+      source == 'credits_meter') {
     return (
       l10n.paywallHeroLimitTitle,
       trialDays != null && trialDays > 0
@@ -1288,18 +1587,9 @@ class _ReasonPill extends StatelessWidget {
   }
   if (source == 'onboarding_offer' || source == 'post_value_offer') {
     return switch (goalId) {
-      'morning_inbox' => (
-        l10n.paywallHeroGoalMorningTitle,
-        l10n.paywallHeroOnboardingSubtitle,
-      ),
-      'web_research' => (
-        l10n.paywallHeroGoalResearchTitle,
-        l10n.paywallHeroOnboardingSubtitle,
-      ),
-      'build_automate' => (
-        l10n.paywallHeroGoalBuildTitle,
-        l10n.paywallHeroOnboardingSubtitle,
-      ),
+      'morning_inbox' => (l10n.paywallHeroGoalMorningTitle, l10n.paywallHeroOnboardingSubtitle),
+      'web_research' => (l10n.paywallHeroGoalResearchTitle, l10n.paywallHeroOnboardingSubtitle),
+      'build_automate' => (l10n.paywallHeroGoalBuildTitle, l10n.paywallHeroOnboardingSubtitle),
       'personal_assistant' => (
         l10n.paywallHeroGoalOrganizeTitle,
         l10n.paywallHeroOnboardingSubtitle,
@@ -1313,993 +1603,1183 @@ class _ReasonPill extends StatelessWidget {
   return (l10n.paywallHeroDefaultTitle, l10n.paywallHeroDefaultSubtitle);
 }
 
-/// Visual 3-step trial timeline ("How your free trial works"), shown only when a trial is
-/// genuinely offered for the selected plan (web trialAvailable or store-confirmed storeTrials).
-class _TrialTimeline extends StatelessWidget {
-  const _TrialTimeline({
-    required this.planName,
-    required this.trialDays,
-    required this.priceLabel,
-    required this.isStore,
-    this.horizontal = false,
-    this.trialDailyCap,
-    this.paidDailyCap,
+class _CoreVideoHero extends StatefulWidget {
+  const _CoreVideoHero({
+    required this.asset,
+    required this.posterAsset,
+    required this.theme,
+    required this.height,
   });
 
-  final String planName;
-  final int trialDays;
-  final String priceLabel;
-  final bool isStore;
-  final bool horizontal;
-  final num? trialDailyCap;
-  final num? paidDailyCap;
+  final String asset;
+  final String posterAsset;
+  final _CasamaPaywallTheme theme;
+  final double height;
+
+  @override
+  State<_CoreVideoHero> createState() => _CoreVideoHeroState();
+}
+
+class _CoreVideoHeroState extends State<_CoreVideoHero> with WidgetsBindingObserver {
+  VideoPlayerController? _controller;
+  bool _failed = false;
+  bool? _motionDisabled;
+  int _epoch = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_init());
+  }
+
+  @override
+  void didUpdateWidget(covariant _CoreVideoHero oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.asset != widget.asset) {
+      final prev = _controller;
+      _controller = null;
+      _failed = false;
+      if (prev != null) unawaited(prev.dispose());
+      unawaited(_init());
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final motionDisabled = MediaQuery.disableAnimationsOf(context);
+    if (_motionDisabled == motionDisabled) return;
+    _motionDisabled = motionDisabled;
+    final controller = _controller;
+    if (controller == null) return;
+    unawaited(motionDisabled ? controller.pause() : controller.play());
+  }
+
+  Future<void> _init() async {
+    final epoch = ++_epoch;
+    VideoPlayerController? controller;
+    try {
+      controller = VideoPlayerController.asset(
+        widget.asset,
+        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
+      );
+      await controller.initialize();
+      await controller.setLooping(true);
+      await controller.setVolume(0);
+      if (!mounted || epoch != _epoch) {
+        await controller.dispose();
+        return;
+      }
+      _controller = controller;
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        await controller.play();
+      }
+      if (mounted) setState(() {});
+    } catch (_) {
+      if (identical(_controller, controller)) _controller = null;
+      try {
+        await controller?.dispose();
+      } catch (_) {}
+      if (mounted && epoch == _epoch) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final controller = _controller;
+    if (state == AppLifecycleState.resumed && _motionDisabled != true && controller != null) {
+      unawaited(controller.play());
+    } else if (controller?.value.isPlaying ?? false) {
+      unawaited(controller!.pause());
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final positive = context.appColors.positive;
-    String fmtUsd(num v) => v.humanizedCurrency(
-      l10n.localeName,
-      'USD',
-      decimalDigits: v == v.roundToDouble() ? 0 : 2,
-    );
-    final steps = [
-      (
-        LucideIcons.sparkles,
-        positive,
-        l10n.paywallTimelineTodayTitle,
-        l10n.paywallTimelineTodayBody(planName),
-      ),
-      if (trialDays >= 3)
-        (
-          LucideIcons.bellRing,
-          scheme.primary,
-          l10n.paywallTimelineMidTitle(trialDays - 1),
-          isStore ? l10n.paywallTimelineMidBodyStore : l10n.paywallTimelineMidBodyWeb,
-        ),
-      (
-        LucideIcons.calendarCheck,
-        scheme.onSurfaceVariant,
-        l10n.paywallTimelineEndTitle(trialDays),
-        l10n.paywallTimelineEndBody(priceLabel),
-      ),
-    ];
-    final showCapNote =
-        trialDailyCap != null &&
-        paidDailyCap != null &&
-        trialDailyCap! > 0 &&
-        paidDailyCap! > trialDailyCap!;
-
-    return Container(
-      key: const Key('paywallTrialTimeline'),
-      padding: const EdgeInsets.all(AppSpace.md),
-      decoration: BoxDecoration(
-        color: (context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest)
-            .withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(AppRadius.card + 4),
-        border: Border.all(color: positive.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final controller = _controller;
+    return SizedBox(
+      key: const Key('paywallVideoHero'),
+      height: widget.height,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          Text(
-            l10n.paywallTimelineTitle,
-            style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: AppSpace.sm),
-          if (horizontal)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final (i, (icon, color, title, body)) in steps.indexed) ...[
-                  if (i > 0) const SizedBox(width: AppSpace.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 26,
-                              height: 26,
-                              decoration: BoxDecoration(
-                                color: color.withValues(alpha: 0.14),
-                                shape: BoxShape.circle,
-                              ),
-                              alignment: Alignment.center,
-                              child: Icon(icon, size: 14, color: color),
-                            ),
-                            if (i < steps.length - 1) ...[
-                              const SizedBox(width: AppSpace.xs),
-                              Expanded(
-                                child: Container(
-                                  height: 2,
-                                  color: context.appColors.hairline,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: AppSpace.xs),
-                        Text(
-                          title,
-                          style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          body,
-                          style: context.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                            height: 1.35,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            )
-          else
-            for (final (i, (icon, color, title, body)) in steps.indexed)
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 28,
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 26,
-                            height: 26,
-                            decoration: BoxDecoration(
-                              color: color.withValues(alpha: 0.14),
-                              shape: BoxShape.circle,
-                            ),
-                            alignment: Alignment.center,
-                            child: Icon(icon, size: 14, color: color),
-                          ),
-                          if (i < steps.length - 1)
-                            Expanded(
-                              child: Container(
-                                width: 2,
-                                margin: const EdgeInsets.symmetric(vertical: 3),
-                                color: context.appColors.hairline,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: AppSpace.sm),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: i < steps.length - 1 ? AppSpace.sm : 0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              title,
-                              style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
-                            ),
-                            const SizedBox(height: 1),
-                            Text(
-                              body,
-                              style: context.textTheme.bodySmall?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                                height: 1.35,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+          Image.asset(
+            widget.posterAsset,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) => DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, -1),
+                  radius: 1.2,
+                  colors: [
+                    widget.theme.accent.withValues(alpha: 0.25),
+                    widget.theme.accentDeep.withValues(alpha: 0.10),
+                    Colors.transparent,
                   ],
                 ),
               ),
-          if (showCapNote) ...[
-            const SizedBox(height: AppSpace.sm),
-            Text(
-              l10n.paywallTimelineTrialCapNote(fmtUsd(trialDailyCap!), fmtUsd(paidDailyCap!)),
-              style: context.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurfaceVariant,
-                height: 1.35,
+            ),
+          ),
+          if (!_failed && controller?.value.isInitialized == true)
+            FittedBox(
+              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox(
+                width: controller!.value.size.width,
+                height: controller.value.size.height,
+                child: VideoPlayer(controller),
               ),
             ),
-          ],
         ],
       ),
     );
   }
 }
 
-/// Compact Current vs Selected Plan comparison table on mobile (MONETIZATION-AND-ONBOARDING-PLAN §2.3).
-class _FreeVsPlanDiff extends StatelessWidget {
-  const _FreeVsPlanDiff({
-    required this.currentPlanName,
-    required this.planName,
-    required this.pro,
-    required this.current,
-  });
-
-  final String currentPlanName;
-  final String planName;
-  final Map<String, num> pro;
-  final Map<String, num> current;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final locale = l10n.localeName;
-    String money(num v) => v.humanizedCurrency(
-      locale,
-      'USD',
-      decimalDigits: v == v.roundToDouble() ? 0 : 2,
-    );
-    String count(num v) => v.humanizedCount(locale, decimalDigits: 0);
-
-    final rows = <(String, String, String)>[
-      if (pro['cloud_daily_usd'] case final v?)
-        (
-          l10n.paywallDiffDailyLimit,
-          current['cloud_daily_usd'] != null ? '${money(current['cloud_daily_usd']!)}/day' : '—',
-          '${money(v)}/day',
-        ),
-      (
-        l10n.paywallDiffBots,
-        current.isEmpty ? '—' : (current['max_bots']?.let(count) ?? l10n.unlimitedValue),
-        pro['max_bots']?.let(count) ?? l10n.unlimitedValue,
-      ),
-      if (pro['computer_hours'] case final v?)
-        (
-          l10n.paywallDiffComputer,
-          current['computer_hours']?.let((c) => l10n.paywallHours(count(c))) ?? '—',
-          l10n.paywallHours(count(v)),
-        ),
-      if (pro['min_scan_hours'] case final v?)
-        (
-          l10n.paywallDiffCheckins,
-          current['min_scan_hours'] != null ? l10n.paywallEveryHours(current['min_scan_hours']!.toInt()) : '—',
-          l10n.paywallEveryHours(v.toInt()),
-        ),
-    ];
-
-    return Container(
-      key: const Key('paywallFreeVsPlanDiff'),
-      decoration: BoxDecoration(
-        color: (context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest)
-            .withValues(alpha: 0.88),
-        borderRadius: BorderRadius.circular(AppRadius.card + 4),
-        border: Border.all(color: context.appColors.hairline),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.sm),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpace.xs),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 5,
-                  child: Text(
-                    l10n.paywallDiffHeaderFeature,
-                    style: context.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    currentPlanName,
-                    textAlign: TextAlign.end,
-                    style: context.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    planName,
-                    textAlign: TextAlign.end,
-                    style: context.textTheme.labelMedium?.copyWith(
-                      color: scheme.primary,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          for (final (i, (label, freeVal, planVal)) in rows.indexed) ...[
-            Divider(height: 1, color: context.appColors.hairline),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: i == rows.length - 1 ? 8 : 9),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 5,
-                    child: Text(
-                      label,
-                      style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Text(
-                      freeVal,
-                      textAlign: TextAlign.end,
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        fontFeatures: AppText.tabular,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Text(
-                      planVal,
-                      textAlign: TextAlign.end,
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.w800,
-                        fontFeatures: AppText.tabular,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-extension<T extends Object> on T {
-  R let<R>(R Function(T) f) => f(this);
-}
-
-/// One tier's price as its card shows it.
-class _CardPrice {
-  const _CardPrice({
-    required this.plan,
-    required this.big,
-    required this.suffix,
-    required this.billed,
-    this.was,
-    this.monthsFree = 0,
-    this.perWeek,
-  });
-
-  /// The plan this card buys for the period picked.
-  final Plan plan;
-
-  /// The headline price: per month (a yearly price divided by 12), or the raw label.
-  final String big;
-
-  /// What follows [big]: "/mo", "/yr", or nothing when the label carries its own period.
-  final String suffix;
-
-  /// How it is charged: "$490 billed yearly", "Billed monthly".
-  final String billed;
-
-  /// The monthly price yearly beats, struck through.
-  final String? was;
-  final int monthsFree;
-
-  /// "That's $3.46 a week": a monthly or yearly price next to a tier's weekly one (D-432).
-  final String? perWeek;
-}
-
-/// Outcome-first headline facts for a plan (MONETIZATION-AND-ONBOARDING-PLAN §2.2):
-/// lead with daily capacity, monthly task volume, cloud computer hours, and bots/proactive count
-/// rather than raw API credit dollar pass-through.
-@visibleForTesting
-List<String> paywallFacts(
-  AppLocalizations l10n,
-  Map<String, num> limits, {
-  Map<String, num>? freeLimits,
-  bool email = false,
-}) => _facts(l10n, limits, freeLimits: freeLimits, email: email);
-
-List<String> _facts(
-  AppLocalizations l10n,
-  Map<String, num> limits, {
-  Map<String, num>? freeLimits,
-  bool email = false,
-}) {
-  String fmtUsd(num v) => v.humanizedCurrency(
-    l10n.localeName,
-    'USD',
-    decimalDigits: v == v.roundToDouble() ? 0 : 2,
-  );
-  final daily = limits['cloud_daily_usd'];
-  final freeDaily = freeLimits?['cloud_daily_usd'];
-  final mult = (daily != null && freeDaily != null && freeDaily > 0)
-      ? (daily / freeDaily).round()
-      : null;
-  final botsLabel = limits['max_bots'] != null
-      ? l10n.limitBots(limits['max_bots']!.toInt())
-      : l10n.limitBotsUnlimited;
-  final proactive = limits['max_proactive_bots']?.toInt();
-
-  return [
-    if (daily != null && daily > 0)
-      if (mult != null && mult >= 2)
-        l10n.paywallFactDailyLimitMultiple(mult, fmtUsd(daily))
-      else
-        l10n.paywallFactDailyLimit(fmtUsd(daily)),
-    if (limits['monthly_credits_usd'] case final v? when v > 0)
-      l10n.paywallFactTasks(((v / 0.009) / 50).round() * 50),
-    if (limits['computer_hours'] case final v?) l10n.paywallFactHours(v.toInt()),
-    if (proactive != null && proactive > 1)
-      '$botsLabel · ${l10n.paywallFactProactive(proactive)}'
-    else
-      botsLabel,
-    if (limits['seats'] case final v? when v > 1) l10n.paywallPeople(v.toInt()),
-    if (email && (limits['max_mail_addresses'] ?? 0) > 0) ...[
-      l10n.botEmailPerkAddresses(limits['max_mail_addresses']!.toInt()),
-      if ((limits['mail_new_day'] ?? 0) > 0) l10n.botEmailPerkWritesNew else l10n.botEmailPerkRepliesOnly,
-    ],
-  ];
-}
-
-/// Weekly | Monthly | Yearly as one pill, with what yearly saves riding on its segment.
-class _PeriodToggle extends StatelessWidget {
-  const _PeriodToggle({required this.periods, required this.period, required this.onChanged, this.saveBadge});
-  final List<PaywallPeriod> periods;
-  final PaywallPeriod period;
-  final ValueChanged<PaywallPeriod> onChanged;
-  final String? saveBadge;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    Widget half(PaywallPeriod p, String label, Key key) {
-      final on = period == p;
-      final isYearly = p == PaywallPeriod.year;
-      return Semantics(
-        button: true,
-        selected: on,
-        inMutuallyExclusiveGroup: true,
-        child: GestureDetector(
-          key: key,
-          behavior: HitTestBehavior.opaque,
-          onTap: () => onChanged(p),
-          child: AnimatedContainer(
-            duration: AppMotion.of(context, AppMotion.fast),
-            curve: AppMotion.curve,
-            constraints: const BoxConstraints(minHeight: 40),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration(
-              color: on ? scheme.onSurface : Colors.transparent,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-            ),
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 6,
-              children: [
-                Text(
-                  label,
-                  style: context.textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: on ? scheme.surface : scheme.onSurfaceVariant,
-                  ),
-                ),
-                if (isYearly && saveBadge != null) ...[
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: context.appColors.positive.withValues(alpha: on ? 0.9 : 0.18),
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                    child: Text(
-                      saveBadge!,
-                      style: context.textTheme.labelSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: on ? Colors.white : context.appColors.positive,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    // Very narrow screens (or large text) shrink the pill rather than overflow it.
-    return Semantics(
-      container: true,
-      label: l10n.paywallBillingPeriod,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: (context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerHigh).withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(color: context.appColors.hairline),
-        ),
-        // Every segment as tall as the tallest one, each as wide as its label.
-        child: IntrinsicHeight(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final p in periods)
-                half(
-                  p,
-                  switch (p) {
-                    PaywallPeriod.week => l10n.paywallWeekly,
-                    PaywallPeriod.month => l10n.paywallMonthly,
-                    PaywallPeriod.year => l10n.paywallYearly,
-                  },
-                  Key('paywallInterval-${p.name}'),
-                ),
-            ],
-          ),
-        ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One tier to pick: name, who it suits, its price for the period picked and its headline numbers.
-/// Stacked rows on phones; [vertical] columns side by side on wide windows.
-class _TierCard extends StatelessWidget {
-  const _TierCard({
+class _ToolbarButton extends StatelessWidget {
+  const _ToolbarButton({
     super.key,
-    required this.tierCode,
-    required this.name,
-    required this.facts,
-    required this.price,
-    required this.selected,
+    required this.tooltip,
+    required this.icon,
+    required this.theme,
     required this.onTap,
-    this.tagline,
-    this.current = false,
-    this.popular = false,
-    this.trial,
-    this.vertical = false,
   });
-  /// The tier (plus, pro, max), the same whichever period is picked; the plan's own code
-  /// changes with the period (plus_yearly, plus_weekly).
-  final String tierCode;
-  final String name;
-  final String? tagline;
-  final List<String> facts;
-  final _CardPrice price;
-  final bool selected;
-  final bool current;
-  final bool popular;
 
-  /// "7 days free" when this tier's trial is still open.
-  final String? trial;
-  final bool vertical;
+  final String tooltip;
+  final IconData icon;
+  final _CasamaPaywallTheme theme;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 44,
+    height: 44,
+    child: IconButton.filledTonal(
+      tooltip: tooltip,
+      onPressed: onTap,
+      icon: Icon(icon),
+      style: IconButton.styleFrom(
+        backgroundColor: theme.toolbarButtonBg,
+        foregroundColor: theme.toolbarButtonFg,
+      ),
+    ),
+  );
+}
+
+class _ReasonPill extends StatelessWidget {
+  const _ReasonPill(this.text, {required this.theme});
+  final String text;
+  final _CasamaPaywallTheme theme;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('paywallReason'),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      color: theme.surface.withValues(alpha: 0.88),
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(color: theme.accent.withValues(alpha: 0.45)),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(LucideIcons.lock, size: 14, color: theme.accentLight),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: theme.foreground,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _BenefitRow extends StatelessWidget {
+  const _BenefitRow({required this.text, required this.theme});
+  final String text;
+  final _CasamaPaywallTheme theme;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 1),
+        child: SizedBox(
+          width: 18,
+          child: Icon(Icons.check_rounded, color: theme.accentLight, size: 17),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Text(
+          text,
+          style: TextStyle(
+            color: theme.foreground,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// Compact adaptive segmented tier switcher (Plus | Pro | Max) with custom visual tier icons.
+class _TierSelector extends StatelessWidget {
+  const _TierSelector({
+    required this.tiers,
+    required this.selectedCode,
+    required this.currentCode,
+    required this.theme,
+    required this.onChanged,
+  });
+
+  final List<PaywallTier> tiers;
+  final String? selectedCode;
+  final String? currentCode;
+  final _CasamaPaywallTheme theme;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: theme.surface,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: theme.border),
+    ),
+    child: Row(
+      children: [
+        for (final tier in tiers)
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: tier.code == selectedCode,
+              inMutuallyExclusiveGroup: true,
+              child: GestureDetector(
+                key: Key('paywallTier-${tier.code}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChanged(tier.code),
+                child: AnimatedContainer(
+                  duration: _motionDuration(context, 160),
+                  padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                  decoration: BoxDecoration(
+                    gradient: tier.code == selectedCode
+                        ? LinearGradient(colors: theme.ctaGradient)
+                        : null,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      PaywallTierIcon(
+                        tierCode: tier.code,
+                        selected: tier.code == selectedCode,
+                        brightness: theme.brightness,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          tier.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: tier.code == selectedCode
+                                ? theme.ctaForeground
+                                : theme.secondaryText,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      if (currentCode == tier.code) ...[
+                        const SizedBox(width: 5),
+                        Container(
+                          width: 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: tier.code == selectedCode
+                                ? theme.ctaForeground
+                                : theme.accentLight,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _TrialToggle extends StatelessWidget {
+  const _TrialToggle({
+    super.key,
+    required this.enabled,
+    required this.canSwitch,
+    required this.label,
+    required this.theme,
+    required this.onChanged,
+  });
+
+  final bool enabled;
+  final bool canSwitch;
+  final String label;
+  final _CasamaPaywallTheme theme;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsetsDirectional.only(start: 10, end: 3, top: 2, bottom: 2),
+    decoration: BoxDecoration(
+      color: theme.surface,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: theme.border),
+    ),
+    child: Row(
+      children: [
+        Icon(Icons.hourglass_bottom_rounded, size: 18, color: theme.accentLight),
+        const SizedBox(width: 8),
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: _motionDuration(context, 180),
+            layoutBuilder: (currentChild, previousChildren) => Stack(
+              alignment: Alignment.centerLeft,
+              children: [...previousChildren, ?currentChild],
+            ),
+            transitionBuilder: (child, animation) =>
+                FadeTransition(opacity: animation, child: child),
+            child: Text(
+              label,
+              key: ValueKey(label),
+              style: TextStyle(color: theme.foreground, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ),
+        Switch.adaptive(
+          value: enabled,
+          onChanged: canSwitch ? onChanged : null,
+          activeThumbColor: theme.accent,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+      ],
+    ),
+  );
+}
+
+/// Compact core_paywall_flutter free-trial timeline: Today + Day N billing.
+class _CoreTrialTimeline extends StatelessWidget {
+  const _CoreTrialTimeline({
+    super.key,
+    required this.trialDays,
+    required this.billingPrice,
+    required this.theme,
+  });
+
+  final int trialDays;
+  final String billingPrice;
+  final _CasamaPaywallTheme theme;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final rows = <(IconData, String, String)>[
+      (Icons.lock_open_rounded, l10n.paywallCoreTimelineToday, l10n.paywallCoreTimelineTodayBody),
+      (
+        Icons.calendar_today_rounded,
+        l10n.paywallCoreTimelineDay(trialDays),
+        l10n.paywallCoreTimelineBillingBody(billingPrice),
+      ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        decoration: BoxDecoration(
+          color: theme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: theme.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (index, row) in rows.indexed) ...[
+              if (index > 0) const SizedBox(height: 5),
+              Row(
+                children: [
+                  Icon(row.$1, size: 14, color: theme.accentLight),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: row.$2,
+                            style: TextStyle(
+                              color: theme.foreground,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '  ${row.$3}',
+                            style: TextStyle(color: theme.secondaryText),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12.5),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CorePlanCard extends StatelessWidget {
+  const _CorePlanCard({
+    super.key,
+    required this.planCode,
+    required this.index,
+    required this.title,
+    required this.billingPrice,
+    required this.unitPrice,
+    required this.trialDays,
+    required this.selected,
+    required this.featured,
+    required this.savingsPercent,
+    required this.theme,
+    required this.onTap,
+  });
+
+  final String planCode;
+  final int index;
+  final String title;
+  final String billingPrice;
+  final String? unitPrice;
+  final int? trialDays;
+  final bool selected;
+  final bool featured;
+  final int? savingsPercent;
+  final _CasamaPaywallTheme theme;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.colorScheme;
-    final base = context.isDark ? scheme.surfaceContainer : scheme.surfaceContainerLowest;
-    final muted = scheme.onSurfaceVariant;
+    final hasTrial = trialDays != null && trialDays! > 0;
+    final badge = featured && savingsPercent != null && savingsPercent! >= 10
+        ? l10n.paywallCoreSavePercent(savingsPercent!)
+        : null;
+    final secondary = TextStyle(color: theme.secondaryText, fontSize: 12);
+    final calculated = secondary.copyWith(fontWeight: FontWeight.w900);
+    final accent = TextStyle(
+      color: theme.accentLight,
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+    );
+    final trailing = hasTrial
+        ? l10n.paywallCoreTrialFreeShort(trialDays!)
+        : l10n.paywallCoreCancelAnytime;
 
-    Widget pill(String text, {required Color color, bool filled = false}) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    List<InlineSpan> detail({required bool oneLine}) => [
+      if (unitPrice != null) ...[
+        TextSpan(text: unitPrice, style: calculated),
+        TextSpan(text: oneLine ? ' · ' : '\n', style: secondary),
+      ],
+      TextSpan(text: trailing, style: hasTrial ? accent : secondary),
+    ];
+
+    final card = AnimatedContainer(
+      duration: _motionDuration(context, 160),
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(14, featured ? 16 : 14, 14, 14),
       decoration: BoxDecoration(
-        color: filled ? color : color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(
-        text,
-        style: context.textTheme.labelSmall?.copyWith(
-          fontWeight: FontWeight.w800,
-          color: filled ? scheme.onPrimary : color,
+        color: selected
+            ? Color.alphaBlend(
+                theme.accent.withValues(alpha: theme.isDark ? 0.22 : 0.10),
+                theme.surface,
+              )
+            : theme.surface,
+        borderRadius: BorderRadius.circular(theme.cornerRadius),
+        border: Border.all(
+          color: selected ? theme.accent : theme.border,
+          width: selected ? 2 : 1,
         ),
       ),
-    );
-
-    final radio = AnimatedContainer(
-      duration: AppMotion.of(context, AppMotion.fast),
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: selected ? scheme.primary : Colors.transparent,
-        border: Border.all(color: selected ? scheme.primary : scheme.outline, width: 2),
-      ),
-      child: selected ? Icon(LucideIcons.check, size: 14, color: scheme.onPrimary) : null,
-    );
-
-    final heading = Wrap(
-      spacing: 6,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(name, style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
-        if (current) pill(l10n.currentPlan, color: muted),
-        if (popular && !current) pill(l10n.paywallMostPopular, color: scheme.primary, filled: true),
-        if (trial != null && !current) pill(trial!, color: context.appColors.positive),
-      ],
-    );
-
-    // Right-aligned only when it sits beside the name; under the name it lines up with the text.
-    Widget priceBlock({required bool start}) => Column(
-      key: Key('paywallPrice-${price.plan.code}'),
-      crossAxisAlignment: start ? CrossAxisAlignment.start : CrossAxisAlignment.end,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text.rich(
-          TextSpan(
-            children: [
-              if (price.was case final was?)
-                TextSpan(
-                  text: '$was ',
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: muted,
-                    decoration: TextDecoration.lineThrough,
-                    fontFeatures: AppText.tabular,
-                  ),
-                ),
-              TextSpan(
-                text: price.big,
-                style: (vertical ? context.textTheme.headlineSmall : context.textTheme.titleLarge)?.copyWith(
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.4,
-                  fontFeatures: AppText.tabular,
-                ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 22,
+            height: 22,
+            child: AnimatedSwitcher(
+              duration: _motionDuration(context, 170),
+              transitionBuilder: (child, animation) => ScaleTransition(
+                scale: animation,
+                child: FadeTransition(opacity: animation, child: child),
               ),
-              if (price.suffix.isNotEmpty)
-                TextSpan(
-                  text: price.suffix,
-                  style: context.textTheme.bodySmall?.copyWith(color: muted),
-                ),
-            ],
-          ),
-          textAlign: start ? TextAlign.start : TextAlign.end,
-        ),
-        Text(
-          price.billed,
-          textAlign: start ? TextAlign.start : TextAlign.end,
-          style: context.textTheme.labelSmall?.copyWith(color: muted),
-        ),
-        if (price.perWeek case final perWeek?)
-          Text(
-            perWeek,
-            key: Key('paywallPerWeek-${price.plan.code}'),
-            textAlign: start ? TextAlign.start : TextAlign.end,
-            style: context.textTheme.labelSmall?.copyWith(color: muted, fontFeatures: AppText.tabular),
-          ),
-        if (price.monthsFree >= 1)
-          Text(
-            l10n.paywallMonthsFree(price.monthsFree),
-            textAlign: start ? TextAlign.start : TextAlign.end,
-            style: context.textTheme.labelSmall?.copyWith(
-              color: context.appColors.positive,
-              fontWeight: FontWeight.w800,
+              child: Icon(
+                selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                key: ValueKey(selected ? 'plan-selected' : 'plan-unselected'),
+                size: 22,
+                color: selected ? theme.accentLight : theme.secondaryText,
+              ),
             ),
           ),
-      ],
-    );
-
-    // A small painted object per plan (visuals/round-10): a star, a gem, a crown.
-    final artAsset = paintedAsset('plan-$tierCode');
-    Widget? art(double size) => artAsset == null
-        ? null
-        : ExcludeSemantics(
-            child: PaintedCover(
-              key: Key('paywallPlanArt-$tierCode'),
-              size: size,
-              seed: 'plan-$tierCode',
-              asset: artAsset,
-            ),
-          );
-
-    final taglineText = tagline == null
-        ? null
-        : Text(tagline!, style: context.textTheme.bodySmall?.copyWith(color: muted, height: 1.3));
-    final factsText = Text(
-      facts.join(' · '),
-      key: Key('paywallFacts-$tierCode'),
-      style: context.textTheme.bodySmall?.copyWith(
-        color: selected ? scheme.onSurface : muted,
-        fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
-        height: 1.4,
-      ),
-    );
-
-    final body = vertical
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [radio, const SizedBox(width: AppSpace.sm), Expanded(child: heading), ?art(48)]),
-              if (taglineText != null) ...[const SizedBox(height: AppSpace.xs), taglineText],
-              const SizedBox(height: AppSpace.md),
-              priceBlock(start: true),
-              const SizedBox(height: AppSpace.md),
-              Divider(height: 1, color: context.appColors.hairline),
-              const SizedBox(height: AppSpace.sm),
-              for (final f in facts)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Icon(LucideIcons.check, size: 14, color: scheme.primary),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(child: Text(f, style: context.textTheme.bodySmall)),
-                    ],
-                  ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: theme.foreground, fontWeight: FontWeight.w800),
                 ),
-            ],
-          )
-        // Phones: name and price share the top line; the numbers run the full width under them.
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(padding: const EdgeInsets.only(top: 2), child: radio),
-              const SizedBox(width: AppSpace.sm),
-              if (art(40) case final a?) ...[a, const SizedBox(width: AppSpace.sm)],
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final name = Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        heading,
-                        if (taglineText != null) ...[const SizedBox(height: 2), taglineText],
-                      ],
+                const SizedBox(height: 2),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final oneLine = TextSpan(
+                      style: DefaultTextStyle.of(context).style,
+                      children: detail(oneLine: true),
                     );
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Narrow cards (small phones, large text) put the price under the name.
-                        if (box.maxWidth < 280) ...[
-                          name,
-                          const SizedBox(height: AppSpace.xs),
-                          Align(alignment: AlignmentDirectional.centerStart, child: priceBlock(start: true)),
-                        ] else
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(child: name),
-                              const SizedBox(width: AppSpace.sm),
-                              Flexible(child: priceBlock(start: false)),
-                            ],
-                          ),
-                        const SizedBox(height: AppSpace.xs),
-                        if (selected) ...[
-                          Divider(height: 1, color: context.appColors.hairline),
-                          const SizedBox(height: AppSpace.xs),
-                        ],
-                        factsText,
-                      ],
+                    final painter = TextPainter(
+                      text: oneLine,
+                      maxLines: 1,
+                      textDirection: Directionality.of(context),
+                      textScaler: MediaQuery.textScalerOf(context),
+                    )..layout(maxWidth: constraints.maxWidth);
+                    final fits = !painter.didExceedMaxLines;
+                    painter.dispose();
+                    return Text.rich(
+                      TextSpan(children: detail(oneLine: fits)),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     );
                   },
                 ),
-              ),
-            ],
-          );
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  billingPrice,
+                  key: Key('paywallPrice-$planCode'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                    color: theme.foreground,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 18,
+                  ),
+                ),
+                if (badge != null) ...[
+                  const SizedBox(height: 4),
+                  _CorePlanBadge(
+                    label: badge,
+                    colors: theme.savingsBadgeColors,
+                    foreground: theme.ctaForeground,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
 
     return Semantics(
       button: true,
       selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: AppMotion.of(context, AppMotion.fast),
-          curve: AppMotion.curve,
-          padding: const EdgeInsets.all(AppSpace.md),
-          decoration: BoxDecoration(
-            color: selected
-                ? Color.alphaBlend(scheme.primary.withValues(alpha: context.isDark ? 0.16 : 0.07), base)
-                : base.withValues(alpha: 0.85),
-            borderRadius: BorderRadius.circular(AppRadius.card + 4),
-            border: Border.all(
-              color: selected ? scheme.primary : context.appColors.hairline,
-              width: selected ? 2 : 1,
+      label: [
+        if (featured) l10n.paywallCoreBestValue,
+        title,
+        billingPrice,
+      ].join(', '),
+      child: Padding(
+        padding: EdgeInsets.only(top: featured ? 10 : 0),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: BorderRadius.circular(theme.cornerRadius),
+                child: card,
+              ),
             ),
-            boxShadow: selected
-                ? [BoxShadow(color: scheme.primary.withValues(alpha: 0.16), blurRadius: 18, offset: const Offset(0, 6))]
-                : null,
-          ),
-          child: body,
+            if (featured)
+              PositionedDirectional(
+                top: -10,
+                start: 46,
+                child: IgnorePointer(
+                  child: ExcludeSemantics(
+                    child: Container(
+                      key: const Key('paywall-featured-ribbon'),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: theme.ctaGradient),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        l10n.paywallCoreBestValue.toUpperCase(),
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: theme.ctaForeground,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// The one button, pinned to the bottom on compact screens or inline below the cards on large ones.
-class _BuyBar extends StatelessWidget {
-  const _BuyBar({
+class _CorePlanBadge extends StatelessWidget {
+  const _CorePlanBadge({
     required this.label,
-    required this.onBuy,
-    required this.busy,
-    required this.terms,
-    this.onWeb,
-    this.onContinueFree,
-    this.inline = false,
-    this.hasTrial = false,
+    required this.colors,
+    required this.foreground,
   });
-  final String label;
-  final VoidCallback? onBuy;
-  final bool busy;
 
-  /// Price, renewal and cancellation terms, with the Terms and Privacy links.
-  final Widget terms;
-  final VoidCallback? onWeb;
-  final VoidCallback? onContinueFree;
-  final bool inline;
-  final bool hasTrial;
+  final String label;
+  final List<Color> colors;
+  final Color foreground;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    final bottom = MediaQuery.paddingOf(context).bottom;
-    final content = Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
-        child: Padding(
-          padding: inline
-              ? EdgeInsets.only(bottom: math.max(bottom, AppSpace.sm))
-              : EdgeInsets.fromLTRB(
-                  AppSpace.lg,
-                  AppSpace.lg,
-                  AppSpace.lg,
-                  math.max(bottom, AppSpace.md),
-                ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpace.xs),
-                child: Text(
-                  hasTrial ? context.l10n.paywallTrustTrial : context.l10n.paywallTrustPaid,
-                  key: const Key('paywallReassurance'),
-                  textAlign: TextAlign.center,
-                  style: context.textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              GlowButton(
-                key: const Key('paywallBuy'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  textStyle: context.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                onPressed: busy ? null : onBuy,
-                child: busy
-                    ? SizedBox.square(
-                        dimension: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: scheme.onPrimary,
-                        ),
-                      )
-                    : Text(label),
-              ),
-              if (onWeb != null)
-                TextButton(
-                  key: const Key('paywallWeb'),
-                  onPressed: onWeb,
-                  child: Text(context.l10n.subscribeOnWeb),
-                ),
-              if (onContinueFree != null)
-                TextButton(
-                  key: const Key('paywallContinueFree'),
-                  onPressed: busy ? null : onContinueFree,
-                  child: Text(
-                    context.l10n.paywallContinueFree,
-                    style: TextStyle(color: scheme.onSurfaceVariant),
-                  ),
-                ),
-              const SizedBox(height: AppSpace.xs),
-              terms,
-            ],
-          ),
-        ),
-      ),
-    );
-    if (inline) return content;
-    return DecoratedBox(
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            scheme.surface.withValues(alpha: 0),
-            scheme.surface,
-            scheme.surface,
-          ],
-          stops: const [0, 0.25, 1],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
         ),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+        boxShadow: [
+          BoxShadow(
+            color: colors.last.withValues(alpha: 0.28),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
-      child: content,
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: foreground, fontSize: 13.5, fontWeight: FontWeight.w900),
+      ),
     );
   }
 }
 
-/// Why the paywall has no plan cards.
-enum _Empty { loading, notSold, failed, store }
+class _CorePurchaseArea extends StatelessWidget {
+  const _CorePurchaseArea({
+    required this.theme,
+    required this.label,
+    required this.subtext,
+    required this.busy,
+    required this.enabled,
+    required this.onPressed,
+    required this.onWeb,
+    required this.onContinueFree,
+    required this.inDialog,
+    required this.reveal,
+    required this.priceLabel,
+  });
 
-/// Stands in for the plan cards when there are none: a spinner while they load, otherwise what
-/// went wrong and a way to try again.
+  final _CasamaPaywallTheme theme;
+  final String label;
+  final String? subtext;
+  final bool busy;
+  final bool enabled;
+  final VoidCallback? onPressed;
+  final VoidCallback? onWeb;
+  final VoidCallback? onContinueFree;
+  final bool inDialog;
+  final Widget Function({required double start, required double end, required Widget child}) reveal;
+  final String? priceLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bottomInset = inDialog ? 0.0 : MediaQuery.paddingOf(context).bottom;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.background.withValues(alpha: theme.isDark ? 0.92 : 0.90),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: theme.isDark ? 0.38 : 0.08),
+            blurRadius: 18,
+          ),
+        ],
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 12, 20, math.max(bottomInset, 20)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                reveal(
+                  start: 0.48,
+                  end: 0.86,
+                  child: SizedBox(
+                    height: 58,
+                    width: double.infinity,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: theme.ctaGradient),
+                        borderRadius: BorderRadius.circular(999),
+                        boxShadow: [
+                          BoxShadow(
+                            color: theme.accent.withValues(alpha: 0.32),
+                            blurRadius: 18,
+                            offset: const Offset(0, 7),
+                          ),
+                        ],
+                      ),
+                      child: FilledButton(
+                        key: const Key('paywallBuy'),
+                        onPressed: enabled && !busy ? onPressed : null,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: theme.ctaForeground,
+                          disabledBackgroundColor: Colors.transparent,
+                          disabledForegroundColor: theme.ctaForeground.withValues(alpha: 0.6),
+                          shadowColor: Colors.transparent,
+                          shape: const StadiumBorder(),
+                        ),
+                        child: AnimatedSwitcher(
+                          duration: _motionDuration(context, 180),
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(opacity: animation, child: child),
+                          child: busy
+                              ? SizedBox.square(
+                                  key: const Key('paywall-purchase-progress'),
+                                  dimension: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: theme.ctaForeground,
+                                  ),
+                                )
+                              : Text(
+                                  label,
+                                  key: ValueKey(label),
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w900,
+                                    color: theme.ctaForeground,
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (subtext != null && subtext!.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  reveal(
+                    start: 0.56,
+                    end: 0.93,
+                    child: AnimatedSwitcher(
+                      duration: _motionDuration(context, 180),
+                      transitionBuilder: (child, animation) =>
+                          FadeTransition(opacity: animation, child: child),
+                      child: Row(
+                        key: ValueKey(subtext),
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              subtext!,
+                              key: const Key('paywall-cta-terms'),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: theme.foreground.withValues(alpha: 0.82),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                if (onWeb != null) ...[
+                  const SizedBox(height: 4),
+                  TextButton(
+                    key: const Key('paywallWeb'),
+                    onPressed: busy ? null : onWeb,
+                    style: TextButton.styleFrom(
+                      foregroundColor: theme.secondaryText,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    child: Text(
+                      l10n.subscribeOnWeb,
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+                if (onContinueFree != null) ...[
+                  const SizedBox(height: 2),
+                  TextButton(
+                    key: const Key('paywallContinueFree'),
+                    onPressed: busy ? null : onContinueFree,
+                    style: TextButton.styleFrom(
+                      foregroundColor: theme.secondaryText,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    child: Text(
+                      l10n.paywallContinueFree,
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Core-style review carousel wired to Casama's live [testimonialsProvider].
+class _CoreReviewCarousel extends ConsumerStatefulWidget {
+  const _CoreReviewCarousel({required this.theme});
+  final _CasamaPaywallTheme theme;
+
+  @override
+  ConsumerState<_CoreReviewCarousel> createState() => _CoreReviewCarouselState();
+}
+
+class _CoreReviewCarouselState extends ConsumerState<_CoreReviewCarousel> {
+  static const _middlePage = 10000;
+  PageController? _pages;
+  Timer? _timer;
+  int _index = 0;
+  int _count = 0;
+  bool? _autoAdvanceEnabled;
+
+  void _sync(int count) {
+    final enabled = count > 1 && !MediaQuery.disableAnimationsOf(context);
+    if (_count != count) {
+      _count = count;
+      _pages?.dispose();
+      final start = count < 2 ? 0 : _middlePage - _middlePage % count;
+      _index = start;
+      _pages = count == 0 ? null : PageController(initialPage: start);
+      _autoAdvanceEnabled = null;
+    }
+    if (_autoAdvanceEnabled == enabled) return;
+    _autoAdvanceEnabled = enabled;
+    _timer?.cancel();
+    _timer = null;
+    if (!enabled) return;
+    _timer = Timer.periodic(const Duration(seconds: 5), (_) {
+      final controller = _pages;
+      if (!mounted || controller == null || !controller.hasClients || _count < 2) return;
+      _index++;
+      controller.animateToPage(
+        _index,
+        duration: _motionDuration(context, 420),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _pages?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items =
+        ref.watch(testimonialsProvider(TestimonialPlace.appPaywall)).value ??
+        const <PublicTestimonial>[];
+    if (items.length < kMinTestimonials) {
+      _timer?.cancel();
+      _timer = null;
+      return const SizedBox.shrink();
+    }
+    _sync(items.length);
+    final t = widget.theme;
+    return Container(
+      key: const Key('paywall-reviews'),
+      height: 112,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+      decoration: BoxDecoration(
+        color: t.surface,
+        borderRadius: BorderRadius.circular(t.cornerRadius),
+        border: Border.all(color: t.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: PageView.builder(
+        controller: _pages,
+        onPageChanged: (index) => _index = index,
+        itemBuilder: (context, index) {
+          final review = items[index % items.length];
+          final stars = (review.rating ?? 5).clamp(0, 5);
+          final initial = review.nameShown.trim().isEmpty
+              ? '•'
+              : review.nameShown.trim().substring(0, 1).toUpperCase();
+          final subtitle = (review.roleShown ?? '').trim();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: t.surfaceRaised,
+                    foregroundColor: t.foreground,
+                    child: Text(initial, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          review.nameShown,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: t.foreground, fontWeight: FontWeight.w700),
+                        ),
+                        Semantics(
+                          label: '$stars/5',
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (var i = 0; i < stars; i++)
+                                Icon(Icons.star_rounded, size: 14, color: t.accentLight),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 5),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        review.quote,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: t.foreground.withValues(alpha: 0.88),
+                          fontSize: 12,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                    if (subtitle.isNotEmpty)
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: t.secondaryText, fontSize: 11),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CoreLink extends StatelessWidget {
+  const _CoreLink({super.key, required this.text, required this.color, required this.onTap});
+  final String text;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: onTap,
+    style: TextButton.styleFrom(
+      foregroundColor: color,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      visualDensity: VisualDensity.compact,
+    ),
+    child: Text(text, style: const TextStyle(fontSize: 11)),
+  );
+}
+
+class _DarkNoteCard extends StatelessWidget {
+  const _DarkNoteCard({
+    super.key,
+    required this.text,
+    required this.icon,
+    required this.theme,
+  });
+
+  final String text;
+  final IconData icon;
+  final _CasamaPaywallTheme theme;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(
+      color: theme.surface,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: theme.border),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 16, color: theme.accentLight),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(color: theme.secondaryText, fontSize: 12.5, height: 1.4),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+enum _Empty { loading, notSold, store, failed }
+
 class _EmptyPlans extends StatelessWidget {
-  const _EmptyPlans({required this.kind, required this.store, required this.onRetry});
+  const _EmptyPlans({
+    required this.kind,
+    required this.store,
+    required this.theme,
+    required this.onRetry,
+  });
+
   final _Empty kind;
   final String? store;
+  final _CasamaPaywallTheme theme;
   final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.colorScheme;
     if (kind == _Empty.loading) {
       return const Padding(
         key: Key('paywallLoading'),
-        padding: EdgeInsets.symmetric(vertical: AppSpace.xxl),
+        padding: EdgeInsets.symmetric(vertical: 26),
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    final (icon, title, body) = switch (kind) {
-      _Empty.notSold => (LucideIcons.store, l10n.paywallNotSoldTitle, l10n.paywallNotSoldBody),
+    final (icon, title, body, retry) = switch (kind) {
+      _Empty.notSold => (
+        LucideIcons.packageX,
+        l10n.paywallNotSoldTitle,
+        l10n.paywallNotSoldBody,
+        false,
+      ),
       _Empty.store => (
-        LucideIcons.wifiOff,
+        LucideIcons.store,
         l10n.paywallStoreEmptyTitle(store ?? ''),
         l10n.paywallStoreEmptyBody(store ?? ''),
+        true,
       ),
-      _ => (LucideIcons.cloudOff, l10n.paywallPlansFailedTitle, l10n.paywallPlansFailedBody),
+      _Empty.failed => (
+        LucideIcons.cloudOff,
+        l10n.paywallPlansFailedTitle,
+        l10n.paywallPlansFailedBody,
+        true,
+      ),
+      _Empty.loading => throw StateError('handled'),
     };
     return Container(
       key: Key('paywallEmpty-${kind.name}'),
-      padding: const EdgeInsets.fromLTRB(AppSpace.lg, AppSpace.xl, AppSpace.lg, AppSpace.lg),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        color: theme.surface,
+        borderRadius: BorderRadius.circular(theme.cornerRadius),
+        border: Border.all(color: theme.border),
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 28, color: scheme.onSurfaceVariant),
-          const SizedBox(height: AppSpace.sm),
+          Icon(icon, size: 28, color: theme.accentLight),
+          const SizedBox(height: 10),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            style: TextStyle(color: theme.foreground, fontSize: 15, fontWeight: FontWeight.w800),
           ),
-          const SizedBox(height: AppSpace.xxs),
+          const SizedBox(height: 6),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
+            style: TextStyle(color: theme.secondaryText, fontSize: 13, height: 1.4),
           ),
-          if (kind != _Empty.notSold) ...[
-            const SizedBox(height: AppSpace.md),
-            OutlinedButton.icon(
+          if (retry) ...[
+            const SizedBox(height: 12),
+            TextButton.icon(
               key: const Key('paywallRetry'),
               onPressed: onRetry,
-              icon: const Icon(LucideIcons.rotateCw, size: 18),
+              icon: const Icon(LucideIcons.refreshCw, size: 15),
               label: Text(l10n.tryAgain),
             ),
           ],
@@ -2307,6 +2787,29 @@ class _EmptyPlans extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MaybeAnimatedSize extends StatelessWidget {
+  const _MaybeAnimatedSize({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? child
+      : AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.topCenter,
+          child: child,
+        );
+}
+
+Duration _motionDuration(BuildContext context, int milliseconds) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? Duration.zero
+    : Duration(milliseconds: milliseconds);
+
+extension<T> on T {
+  R let<R>(R Function(T) f) => f(this);
 }
 
 /// Free-trial days this person would get on [plan] where they would buy it (D-249, PLUS-TRIAL-PLAN),

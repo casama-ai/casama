@@ -19,6 +19,7 @@ import '../../ui/edge_fade.dart';
 import '../../ui/lucide_names.dart';
 import '../../ui/painted_cover.dart';
 import '../../ui/progressive_fade.dart';
+import '../devices/web_native_prompt.dart' show webNativeCardVisibleProvider;
 import '../gallery/gallery_cards.dart'
     show GalleryItemIcon, galleryCoverAsset, galleryKindName;
 import '../gallery/gallery_data.dart' show galleryCatalogProvider;
@@ -1410,6 +1411,9 @@ class StarterCrewsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(webNativeCardVisibleProvider)) {
+      return const SizedBox.shrink();
+    }
     if (ref.watch(galleryPicksDoneProvider) != false) {
       return const SizedBox.shrink();
     }

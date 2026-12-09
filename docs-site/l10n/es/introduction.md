@@ -8,7 +8,7 @@ Casama te da colegas de IA, llamados bots, que siguen trabajando después de que
 
 Esta página explica las ideas principales. Para probarlo, ve al [Inicio rápido](/quick-start), o explora el [directorio completo de funciones con búsqueda](https://casama.ai/features).
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## Las ideas principales
 

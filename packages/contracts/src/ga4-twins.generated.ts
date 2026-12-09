@@ -256,6 +256,14 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "interacted",
     "trial_days"
   ],
+  "paywall_more_plans_toggled": [
+    "expanded",
+    "source"
+  ],
+  "paywall_trial_toggled": [
+    "enabled",
+    "source"
+  ],
   "purchase_started": [
     "store",
     "kind",
@@ -406,18 +414,28 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "intro_video_opened": [
     "surface",
-    "player"
+    "player",
+    "film_locale"
   ],
   "intro_video_closed": [
     "percent",
-    "played"
+    "played",
+    "film_locale"
+  ],
+  "intro_video_failed": [
+    "film_locale",
+    "reason",
+    "platform",
+    "fallback"
   ],
   "linux_window_close": [
     "outcome",
     "tray_host"
   ],
   "intro_video_youtube": [],
-  "intro_video_dismissed": [],
+  "intro_video_dismissed": [
+    "film_locale"
+  ],
   "feature_used": [
     "feature"
   ],
@@ -727,17 +745,21 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "surface"
   ],
   "other_devices_card_shown": [
-    "surface"
+    "surface",
+    "host_os"
   ],
   "other_devices_opened": [
-    "source"
+    "source",
+    "host_os"
   ],
   "other_devices_link_clicked": [
     "target_platform",
-    "source"
+    "source",
+    "host_os"
   ],
   "other_devices_dismissed": [
-    "surface"
+    "surface",
+    "host_os"
   ],
   "stage_owner_chat_opened": [
     "surface"
@@ -796,9 +818,6 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "usage_pill_tapped": [
     "daily_pct",
     "trial_days"
-  ],
-  "first_reply_connect_nudge_tapped": [
-    "goal_id"
   ],
   "onboarding_reel_played": [
     "reel_id",

@@ -1,5 +1,23 @@
 {
   "media_base": "https://media.casama.ai/reels",
+  "film": {
+    "version": "v10",
+    "media_base": "https://media.casama.ai/film",
+    "locales": [
+      "es",
+      "pt",
+      "ja",
+      "ko",
+      "zh",
+      "de"
+    ],
+    "files": {
+      "wide": "casama-film-v10-16x9.mp4",
+      "tall": "casama-film-v10-9x16.mp4",
+      "poster_wide": "casama-film-v10-poster.jpg",
+      "poster_tall": "casama-film-v10-9x16-poster.jpg"
+    }
+  },
   "reels": [
     {
       "id": "i3b",

@@ -2387,6 +2387,34 @@
       "funnels": ["F6"]
     },
     {
+      "name": "paywall_more_plans_toggled",
+      "by": ["client"],
+      "description": "The user expanded or collapsed the extra plans behind 'More plans' on the paywall.",
+      "properties": {
+        "expanded": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "paywall_trial_toggled",
+      "by": ["client"],
+      "description": "The user switched the free-trial toggle on Android, web, or desktop paywall.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "funnels": ["F6"]
+    },
+    {
       "name": "purchase_started",
       "by": ["client"],
       "description": "Checkout or a store purchase started.",
@@ -3439,7 +3467,7 @@
     {
       "name": "intro_video_opened",
       "by": ["client"],
-      "description": "The intro film was opened (D-459). surface is where: the row in a new person's empty chat, or Help. player is app (the app's own full-screen player) or browser (Windows and Linux, or a film link that isn't a video file).",
+      "description": "The intro film was opened (D-459). surface is where: the row in a new person's empty chat, or Help. player is app (the app's own full-screen player) or browser (Windows and Linux, or a film link that isn't a video file). film_locale is the film's language: a localized cut's code (es, pt, zh-hant, ...) or en when the viewer's language has none (docs/HERO-FILM-L10N-PLAN.md).",
       "properties": {
         "surface": {
           "type": "string",
@@ -3448,6 +3476,9 @@
         "player": {
           "type": "string",
           "values": ["app", "browser"]
+        },
+        "film_locale": {
+          "type": "string"
         }
       },
       "funnels": []
@@ -3455,12 +3486,36 @@
     {
       "name": "intro_video_closed",
       "by": ["client"],
-      "description": "The app's intro film player was closed (D-459). percent is how far into the film they got (0 to 100); played is false when it never started (offline, say).",
+      "description": "The app's intro film player was closed (D-459). percent is how far into the film they got (0 to 100); played is false when it never started (offline, say). film_locale is the film's language (a localized cut's code, or en).",
       "properties": {
         "percent": {
           "type": "number"
         },
         "played": {
+          "type": "boolean"
+        },
+        "film_locale": {
+          "type": "string"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "intro_video_failed",
+      "by": ["client"],
+      "description": "The app's intro film player couldn't load the film (docs/HERO-FILM-L10N-PLAN.md). reason: timeout (no start within 20 seconds) or load_error (the player refused it: offline, a missing file). film_locale is the film's language (a localized cut's code, or en); platform is the app's platform. fallback is true when the player goes on to try the English film after a localized cut failed (an English failure then sends its own event with film_locale en and fallback false).",
+      "properties": {
+        "film_locale": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "values": ["timeout", "load_error"]
+        },
+        "platform": {
+          "type": "string"
+        },
+        "fallback": {
           "type": "boolean"
         }
       },
@@ -3491,8 +3546,12 @@
     {
       "name": "intro_video_dismissed",
       "by": ["client"],
-      "description": "The intro film row in an empty chat was closed without watching.",
-      "properties": {},
+      "description": "The intro film row in an empty chat was closed without watching. film_locale is the film it would have played (a localized cut's code, or en).",
+      "properties": {
+        "film_locale": {
+          "type": "string"
+        }
+      },
       "funnels": []
     },
     {
@@ -6168,7 +6227,7 @@
     {
       "name": "abuse_cluster_auto_action",
       "by": ["server"],
-      "description": "Hourly detector automatically held (or shadow-flagged) extra free accounts in a strong-signal multi-account cluster while sparing account #1.",
+      "description": "Hourly detector automatically held (or shadow-flagged) extra free accounts in a strong-signal, custom-domain, MX, or IP-burst multi-account cluster while sparing account #1.",
       "properties": {
         "signal_kind": {
           "type": "string",
@@ -6178,6 +6237,8 @@
             "push_device",
             "oauth_identity",
             "external_account",
+            "custom_domain",
+            "mx_host",
             "ip_subnet"
           ]
         },
@@ -6574,12 +6635,22 @@
     },
     {
       "name": "other_devices_card_shown",
-      "by": ["extension"],
-      "description": "The post-first-value other-devices banner was shown in the browser extension (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "by": ["client", "extension"],
+      "description": "A cross-platform or web-to-native discovery prompt was shown (CROSS-PLATFORM-DISCOVERY-PLAN, WEB-TO-NATIVE-AND-EMAILS-PLAN).",
       "properties": {
         "surface": {
           "type": "string",
-          "values": ["panel_banner"]
+          "values": [
+            "panel_banner",
+            "web_sidebar_rail",
+            "web_post_value_card",
+            "web_contextual_nudge",
+            "web_open_in_app"
+          ]
+        },
+        "host_os": {
+          "type": "string",
+          "values": ["macos", "windows", "linux", "android", "ios", "unknown"]
         }
       },
       "funnels": []
@@ -6587,11 +6658,23 @@
     {
       "name": "other_devices_opened",
       "by": ["client", "extension"],
-      "description": "The person opened the Get Casama on other devices sheet or dialog (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "description": "The person opened the Get Casama on other devices sheet, web get-app sheet, or dialog (CROSS-PLATFORM-DISCOVERY-PLAN, WEB-TO-NATIVE-AND-EMAILS-PLAN).",
       "properties": {
         "source": {
           "type": "string",
-          "values": ["settings", "more_tab", "panel_banner"]
+          "values": [
+            "settings",
+            "more_tab",
+            "panel_banner",
+            "web_sidebar_rail",
+            "web_post_value_card",
+            "web_contextual_nudge",
+            "web_app_sheet"
+          ]
+        },
+        "host_os": {
+          "type": "string",
+          "values": ["macos", "windows", "linux", "android", "ios", "unknown"]
         }
       },
       "funnels": []
@@ -6599,7 +6682,7 @@
     {
       "name": "other_devices_link_clicked",
       "by": ["client", "extension"],
-      "description": "The person tapped a platform link inside Get Casama on other devices (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "description": "The person tapped a platform link inside Get Casama on other devices or a web-to-native prompt (CROSS-PLATFORM-DISCOVERY-PLAN, WEB-TO-NATIVE-AND-EMAILS-PLAN).",
       "properties": {
         "target_platform": {
           "type": "string",
@@ -6617,24 +6700,42 @@
             "opera",
             "safari",
             "web",
-            "download_page"
+            "download_page",
+            "open_in_app"
           ]
         },
         "source": {
           "type": "string",
-          "values": ["settings", "more_tab", "panel_banner"]
+          "values": [
+            "settings",
+            "more_tab",
+            "panel_banner",
+            "web_sidebar_rail",
+            "web_post_value_card",
+            "web_contextual_nudge",
+            "web_app_sheet",
+            "web_open_in_app"
+          ]
+        },
+        "host_os": {
+          "type": "string",
+          "values": ["macos", "windows", "linux", "android", "ios", "unknown"]
         }
       },
       "funnels": []
     },
     {
       "name": "other_devices_dismissed",
-      "by": ["extension"],
-      "description": "The person dismissed the post-first-value other-devices banner (CROSS-PLATFORM-DISCOVERY-PLAN).",
+      "by": ["client", "extension"],
+      "description": "The person dismissed a cross-platform or web-to-native discovery prompt (CROSS-PLATFORM-DISCOVERY-PLAN, WEB-TO-NATIVE-AND-EMAILS-PLAN).",
       "properties": {
         "surface": {
           "type": "string",
-          "values": ["panel_banner"]
+          "values": ["panel_banner", "web_sidebar_rail", "web_post_value_card", "web_open_in_app"]
+        },
+        "host_os": {
+          "type": "string",
+          "values": ["macos", "windows", "linux", "android", "ios", "unknown"]
         }
       },
       "funnels": []
@@ -6864,15 +6965,6 @@
       "funnels": ["F6"]
     },
     {
-      "name": "first_reply_connect_nudge_tapped",
-      "by": ["client"],
-      "description": "New user tapped the inline app-connection suggestion chip after their first reply.",
-      "properties": {
-        "goal_id": { "type": "string" }
-      },
-      "funnels": ["F2"]
-    },
-    {
       "name": "onboarding_reel_played",
       "by": ["client"],
       "description": "New user tapped Play on the 60s overview or a card reel during ValueIntroStep (ONBOARDING-UX-PLAN).",
@@ -6942,6 +7034,60 @@
         "action": { "type": "string", "values": ["open", "dismiss"] }
       },
       "funnels": ["F2"]
+    },
+    {
+      "name": "onboarding_mail_sent",
+      "by": ["server"],
+      "description": "An onboarding or lifecycle account email was delivered (WEB-TO-NATIVE-AND-EMAILS-PLAN).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": [
+            "welcome",
+            "first_bot_nudge",
+            "get_the_apps",
+            "week_one_tips",
+            "come_back",
+            "morning_brief"
+          ]
+        },
+        "segment": {
+          "type": "string",
+          "values": ["all", "web_only", "mobile_only", "desktop_only"]
+        },
+        "locale_code": { "type": "string" }
+      },
+      "funnels": ["F1"]
+    },
+    {
+      "name": "onboarding_mail_skipped",
+      "by": ["server"],
+      "description": "An onboarding or lifecycle account email was skipped or failed to send (WEB-TO-NATIVE-AND-EMAILS-PLAN).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": [
+            "welcome",
+            "first_bot_nudge",
+            "get_the_apps",
+            "week_one_tips",
+            "come_back",
+            "morning_brief"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "values": [
+            "unsubscribed",
+            "no_recipient",
+            "no_postal_address",
+            "email_off",
+            "account_held",
+            "send_error"
+          ]
+        }
+      },
+      "funnels": ["F1"]
     }
   ]
 }

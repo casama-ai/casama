@@ -120,6 +120,23 @@ Map<String, Object> ga4SuperParams({
   'event_origin': 'client',
 };
 
+/// Web `page_view` parameters for a Flutter Web route screen view so GA4 populates
+/// "Page title and screen name" from `page_title` instead of `(not set)`.
+Map<String, Object> ga4WebScreenParams(
+  String name, {
+  bool internal = false,
+  Map<String, Object?>? superProps,
+}) {
+  final screenName = Telemetry.scrub(name, 100).characters100;
+  final path = screenName.startsWith('/') ? screenName : '/$screenName';
+  return ga4Params({
+    ...?superProps,
+    'page_title': screenName,
+    'page_location': 'https://app.casama.ai$path',
+    'screen': screenName,
+  }, internal: internal);
+}
+
 /// The GA4 events for a catalog event: the event, then its recommended twin when the catalog names one
 /// (D-398: `sign_up`, `login`, `tutorial_complete`, `begin_checkout`, …), so GA4's built-in reports fill in.
 List<({String name, Map<String, Object> params})> ga4Events(
@@ -420,9 +437,22 @@ class Ga4Sink implements AnalyticsSink {
   @override
   Future<void> screen(String name) async {
     if (!_live) return;
-    await (await _analytics()).logScreenView(
+    final a = await _analytics();
+    final superProps = ga4SuperParams();
+    if (kIsWeb) {
+      await a.logEvent(
+        name: 'page_view',
+        parameters: ga4WebScreenParams(
+          name,
+          internal: _internal,
+          superProps: superProps,
+        ),
+      );
+      return;
+    }
+    await a.logScreenView(
       screenName: Telemetry.scrub(name, 100).characters100,
-      parameters: ga4Params(ga4SuperParams(), internal: _internal),
+      parameters: ga4Params(superProps, internal: _internal),
     );
   }
 }

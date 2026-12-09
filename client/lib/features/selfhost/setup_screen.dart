@@ -806,7 +806,7 @@ class _ServerStepState extends ConsumerState<ServerStep> {
         setState(() {
           _p = p;
           _part = _partOf(p);
-          if (p.step == LocalServerStep.installing && p.detail != null) {
+          if ((p.step == LocalServerStep.installing || p.step == LocalServerStep.starting) && p.detail != null) {
             final m = _imageLine.firstMatch(p.detail!);
             if (m != null) (m.group(2) == 'Pulled' ? _pulled : _pulling).add(m.group(1)!);
             _log.add(p.detail!);

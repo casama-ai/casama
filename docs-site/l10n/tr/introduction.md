@@ -8,7 +8,7 @@ Casama size sohbeti kapattıktan sonra da çalışmaya devam eden, bot adı veri
 
 Bu sayfa temel fikirleri açıklar. Denemek için [Hızlı başlangıç](/quick-start) bölümüne gidin veya [aranabilir tam özellik dizinine](https://casama.ai/features) göz atın.
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## Temel fikirler
 

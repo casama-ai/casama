@@ -10,6 +10,7 @@ import 'package:casama/features/app_lock/app_lock.dart';
 import 'package:casama/core/analytics.dart';
 import 'package:casama/core/billing.dart';
 import 'package:casama/core/providers.dart';
+import 'package:casama/core/remote_config.dart';
 import 'package:casama/core/widgets.dart';
 import 'package:casama/features/billing/billing_screen.dart';
 import 'package:casama/features/billing/out_of_credits.dart';
@@ -143,9 +144,20 @@ List<Plan> pricingPlans() {
   ];
 }
 
-/// Opens the paywall from a button, the way a 402 or the Billing banner does.
+/// Opens the paywall from a button, the way a 402 or the Billing banner does. Opens on the
+/// server's default plan (D-332) unless [weeklyFirst] (D-673) or the backend's flags say otherwise.
 Future<void> pumpPaywall(WidgetTester tester, FakeBackend backend,
-    {StorePurchases store = const NoStore(), TargetPlatform platform = TargetPlatform.macOS, List<String>? opened}) async {
+    {StorePurchases store = const NoStore(), TargetPlatform platform = TargetPlatform.macOS, List<String>? opened, bool weeklyFirst = false}) async {
+  final config = backend.remoteConfig;
+  if (!config.flags.containsKey('paywall_weekly_first')) {
+    backend.remoteConfig = RemoteAppConfig(
+      minVersions: config.minVersions,
+      updateUrls: config.updateUrls,
+      maintenance: config.maintenance,
+      announcements: config.announcements,
+      flags: {...config.flags, 'paywall_weekly_first': weeklyFirst},
+    );
+  }
   await tester.pumpWidget(ProviderScope(
     overrides: [
       backendProvider.overrideWithValue(backend), unlockersProvider.overrideWithValue(FakeUnlockers()),
@@ -158,7 +170,11 @@ Future<void> pumpPaywall(WidgetTester tester, FakeBackend backend,
     child: MaterialApp(
       localizationsDelegates: testLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(builder: (context) => TextButton(onPressed: () => openPaywall(context), child: const Text('Open'))),
+      // Loads the remote settings before the paywall opens, as the app's RemoteConfigGate does.
+      home: Consumer(builder: (context, ref, _) {
+        ref.watch(remoteConfigProvider);
+        return TextButton(onPressed: () => openPaywall(context), child: const Text('Open'));
+      }),
     ),
   ));
   await tester.pump(const Duration(seconds: 1));
@@ -227,7 +243,7 @@ void main() {
     expect(find.byKey(const Key('plan-pro')), findsNothing);
   });
 
-  testWidgets('the Settings upgrade banner opens the paywall on the default Plus tier', (tester) async {
+  testWidgets('the Settings upgrade banner opens the paywall on the default Plus tier (yearly first without weekly, D-673)', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await setSize(tester, const Size(900, 1800));
     final backend = FakeBackend()
@@ -237,10 +253,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openPaywall')));
     await settle(tester);
-    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Plus')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
     await tester.tap(find.byKey(const Key('paywallBuy')));
     await settle(tester);
-    expect(backend.checkouts, ['plus']);
+    expect(backend.checkouts, ['plus_yearly']);
   });
 
   testWidgets('desktop and web: web checkout, credit packs, usage and Casama Link servers and keys', (tester) async {
@@ -367,9 +383,10 @@ void main() {
     expect(find.byKey(const Key('restorePurchases')), findsOneWidget);
     await tester.tap(find.byKey(const Key('openPaywall')));
     await settle(tester);
-    // App Store only: the store's price on the button, no web checkout.
+    // App Store only: core Continue button with store price in CTA subtext, no web checkout.
     expect(find.byKey(const Key('paywallWeb')), findsNothing);
-    expect(find.text(r'Subscribe for $9.99'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+    expect(find.text(r'$9.99/month. Cancel anytime.'), findsOneWidget);
     await tester.tap(find.byKey(const Key('paywallBuy')));
     await settle(tester);
     await tester.pump(const Duration(seconds: 5));
@@ -432,7 +449,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openPaywall')));
     await settle(tester);
-    expect(find.text(r'Subscribe for $9.99'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+    expect(find.text(r'$9.99/month. Cancel anytime.'), findsOneWidget);
     expect(find.byKey(const Key('paywallWeb')), findsOneWidget);
   });
 
@@ -547,7 +565,8 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text(r'Subscribe for $9.49'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+    expect(find.text(r'$9.49/month. Cancel anytime.'), findsOneWidget);
     await tester.tap(find.byKey(const Key('paywallBuy')));
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 300));
@@ -582,62 +601,46 @@ void main() {
         final opened = <String>[];
         await pumpPaywall(tester, backend, opened: opened);
         expect(find.byType(PaywallScreen), findsOneWidget);
-        // On a small phone the period toggle and the tier cards sit under the headline.
+        // On a small phone the tier selector and plan cards sit under the headline.
         await tester.scrollUntilVisible(find.byKey(const Key('paywallInterval-year')), 100,
             scrollable: find.descendant(of: find.byType(PaywallScreen), matching: find.byType(Scrollable)).first);
         await settle(tester);
-        // Yearly saves 16% on every tier here.
-        expect(find.text('Save up to 16%'), findsOneWidget);
+        // Featured yearly card shows Best Value ribbon and computed Save 16% badge.
+        expect(find.byKey(const Key('paywall-featured-ribbon')), findsOneWidget);
+        expect(find.text('Save 16%'), findsOneWidget);
         for (final t in ['plus', 'pro', 'max']) {
           await revealInPaywall(tester, find.byKey(Key('paywallTier-$t')));
           expect(find.byKey(Key('paywallTier-$t')), findsOneWidget);
         }
-        // From Free: Plus, monthly, the smallest price first.
-        Finder inPrice(String code, Finder f) => find.descendant(of: find.byKey(Key('paywallPrice-$code')), matching: f);
-        expect(find.byKey(const Key('paywallPrice-pro_yearly')), findsNothing);
-        expect(inPrice('plus', find.text(r'$15/mo', findRichText: true)), findsOneWidget);
-        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Plus')), findsOneWidget);
+        // From Free: Plus, monthly selected by default.
+        expect(find.byKey(const Key('paywallPrice-plus')), findsOneWidget);
+        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+        expect(find.text(r'$15/month. Cancel anytime.'), findsOneWidget);
 
-        // Yearly: every tier shows its price a month, how it is billed and the monthly price it
-        // beats (no store on desktop, so the web price labels).
+        // Pick Yearly and Pro tier: yearly card shows billed yearly price and Save 16%.
         await revealInPaywall(tester, find.byKey(const Key('paywallInterval-year')));
         await tester.tap(find.byKey(const Key('paywallInterval-year')));
         await settle(tester);
         await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
         await tester.tap(find.byKey(const Key('paywallTier-pro')));
         await settle(tester);
-        expect(inPrice('pro_yearly', find.text(r'$39 $32.50/mo', findRichText: true)), findsOneWidget);
-        expect(inPrice('pro_yearly', find.text(r'$390 billed yearly')), findsOneWidget);
-        expect(inPrice('pro_yearly', find.text('2 months free')), findsOneWidget);
-        // No trial open here, so the button names the plan.
-        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Pro')), findsOneWidget);
+        expect(find.byKey(const Key('paywallPrice-pro_yearly')), findsOneWidget);
+        expect(find.text(r'$390/year'), findsOneWidget);
+        expect(find.text(r'$390/year. Cancel anytime.'), findsOneWidget);
+        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
 
+        // Pick Max tier, then switch to Monthly.
         await revealInPaywall(tester, find.byKey(const Key('paywallTier-max')));
         await tester.tap(find.byKey(const Key('paywallTier-max')));
         await settle(tester);
-        expect(inPrice('max_yearly', find.text(r'$1,490 billed yearly')), findsOneWidget);
-        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Max')), findsOneWidget);
-        // Each tier keeps its painted picture whichever period is picked (the yearly plan's code is
-        // max_yearly, the picture is the tier's).
-        expect(find.descendant(of: find.byKey(const Key('paywallTier-max')), matching: find.byKey(const Key('paywallPlanArt-max'))),
-            findsOneWidget);
-        // Under the name, the price lines up with the text on the left instead of hanging right.
-        final big = tester.getTopLeft(inPrice('max_yearly', find.textContaining(r'$1,490', findRichText: true)).first);
-        final billed = tester.getTopLeft(inPrice('max_yearly', find.text(r'$1,490 billed yearly')));
-        final nameBottom = tester.getBottomLeft(find.descendant(of: find.byKey(const Key('paywallTier-max')), matching: find.text('Max'))).dy;
-        if (big.dy > nameBottom) expect(billed.dx, moreOrLessEquals(tester.getTopLeft(find.byKey(const Key('paywallPrice-max_yearly'))).dx));
+        expect(find.byKey(const Key('paywallPrice-max_yearly')), findsOneWidget);
+        expect(find.text(r'$1,490/year'), findsOneWidget);
 
         await revealInPaywall(tester, find.byKey(const Key('paywallInterval-month')));
         await tester.tap(find.byKey(const Key('paywallInterval-month')));
         await settle(tester);
-        await revealInPaywall(tester, find.byKey(const Key('paywallPrice-max')));
-        expect(inPrice('max', find.text(r'$149/mo', findRichText: true)), findsOneWidget);
-        expect(find.byKey(const Key('paywallPrice-max_yearly')), findsNothing);
-        if (width < 600) {
-          // Phones compare Max with Free under the cards: 50 bots where Free has 2.
-          await revealInPaywall(tester, find.text('50'));
-          expect(find.text('50'), findsWidgets);
-        }
+        expect(find.byKey(const Key('paywallPrice-max')), findsOneWidget);
+        expect(find.text(r'$149/month'), findsOneWidget);
 
         await tester.tap(find.byKey(const Key('paywallBuy')));
         await settle(tester);
@@ -694,13 +697,14 @@ void main() {
           ..catalogPlans = withWeekly();
         final opened = <String>[];
         await pumpPaywall(tester, backend, opened: opened);
-        Finder inPrice(String code, Finder f) => find.descendant(of: find.byKey(Key('paywallPrice-$code')), matching: f);
-        // Opens on monthly, with each monthly price worked out per week beside the weekly option.
-        await revealInPaywall(tester, find.byKey(const Key('paywallInterval-week')));
+        // Weekly, Yearly, then the server's default (Monthly) shown too since it is selected (D-673),
+        // so all three show and there is no "More plans".
+        await revealInPaywall(tester, find.byKey(const Key('paywallInterval-month')));
+        expect(find.byKey(const Key('paywall-more-plans')), findsNothing);
         expect(find.byKey(const Key('paywallInterval-month')), findsOneWidget);
         expect(find.byKey(const Key('paywallInterval-year')), findsOneWidget);
-        await revealInPaywall(tester, find.byKey(const Key('paywallPrice-plus')));
-        expect(inPrice('plus', find.text(r"That's $3.46 a week")), findsOneWidget);
+        expect(find.byKey(const Key('paywallInterval-week')), findsOneWidget);
+        expect(find.textContaining(r'$3.45/week', findRichText: true), findsOneWidget);
 
         await revealInPaywall(tester, find.byKey(const Key('paywallInterval-week')));
         await tester.tap(find.byKey(const Key('paywallInterval-week')));
@@ -708,14 +712,11 @@ void main() {
         await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
         await tester.tap(find.byKey(const Key('paywallTier-pro')));
         await settle(tester);
-        expect(inPrice('pro_weekly', find.text(r'$19.99/wk', findRichText: true)), findsOneWidget);
-        expect(inPrice('pro_weekly', find.text('Billed weekly')), findsOneWidget);
-        expect(find.byKey(const Key('paywallPerWeek-pro_weekly')), findsNothing);
-        // The Pro trial belongs to monthly and yearly.
-        expect(find.descendant(of: find.byKey(const Key('paywallTier-pro')), matching: find.text('7 days free')), findsNothing);
-        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Pro')), findsOneWidget);
-        final disclosure = tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data!;
-        expect(disclosure, startsWith(r'$19.99 / week, renewing automatically'));
+        expect(find.text(r'$19.99/week'), findsOneWidget);
+        // The Pro trial belongs to monthly and yearly, not weekly.
+        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+        final disclosure = tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data!;
+        expect(disclosure, contains(r'$19.99/week'));
         await tester.tap(find.byKey(const Key('paywallBuy')));
         await settle(tester);
         expect(backend.checkouts, ['pro_weekly']);
@@ -724,9 +725,8 @@ void main() {
         await revealInPaywall(tester, find.byKey(const Key('paywallInterval-year')));
         await tester.tap(find.byKey(const Key('paywallInterval-year')));
         await settle(tester);
-        await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
-        expect(find.descendant(of: find.byKey(const Key('paywallTier-pro')), matching: find.text('7 days free')), findsOneWidget);
-        expect(inPrice('pro_yearly', find.text(r"That's $7.50 a week")), findsOneWidget);
+        expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start 7-Day Free Trial')), findsOneWidget);
+        expect(find.textContaining(r'$7.48/week', findRichText: true), findsOneWidget);
       });
     });
 
@@ -761,13 +761,12 @@ void main() {
         ];
       await pumpPaywall(tester, backend);
       expect(find.byKey(const Key('paywallPrice-max_yearly')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Max')), findsOneWidget);
-      await revealInPaywall(tester, find.byKey(const Key('paywallTier-plus')));
-      expect(find.descendant(of: find.byKey(const Key('paywallTier-plus')), matching: find.text('Most popular')), findsOneWidget);
-      expect(find.text('Most popular'), findsOneWidget);
+      expect(find.byKey(const Key('paywall-featured-ribbon')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+      expect(find.text(r'$1,490/year. Cancel anytime.'), findsOneWidget);
     });
 
-    testWidgets('on Plus it opens on Pro and compares Pro with Plus', (tester) async {
+    testWidgets('on Plus it opens on Pro and marks Plus as current when tapped', (tester) async {
       await setSize(tester, const Size(400, 900));
       final backend = FakeBackend()
         ..billingEnabled = true
@@ -775,11 +774,10 @@ void main() {
         ..catalogPlans = pricingPlans();
       await pumpPaywall(tester, backend);
       expect(find.byKey(const Key('paywallPrice-pro')), findsOneWidget);
-      await revealInPaywall(tester, find.text('100 h'));
-      expect(find.text('100 h'), findsOneWidget);
-      expect(find.text('30 h'), findsOneWidget);
-      // Plus is marked as theirs; switching up is not a trial.
-      expect(find.descendant(of: find.byKey(const Key('paywallTier-plus')), matching: find.text('Current plan')), findsOneWidget);
+      await revealInPaywall(tester, find.byKey(const Key('paywallTier-plus')));
+      await tester.tap(find.byKey(const Key('paywallTier-plus')));
+      await settle(tester);
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Current plan')), findsOneWidget);
     });
 
     testWidgets('a first-time Pro subscriber on the web is offered the trial, on the card and the button', (tester) async {
@@ -799,18 +797,18 @@ void main() {
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
       await tester.tap(find.byKey(const Key('paywallTier-pro')));
       await settle(tester);
-      expect(find.descendant(of: find.byKey(const Key('paywallTier-pro')), matching: find.text('7 days free')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('paywallTier-pro')), matching: find.text('Most popular')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start 7-day free trial')), findsOneWidget);
+      expect(find.textContaining('7 days free', findRichText: true), findsWidgets);
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start 7-Day Free Trial')), findsOneWidget);
+      expect(find.text(r'$0 today, then $39/month. Cancel anytime.'), findsOneWidget);
       // The fine print says when charging starts and how not to be charged.
-      final disclosure = tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data!;
-      expect(disclosure, startsWith('Free for 7 days, then '));
-      expect(disclosure, contains("before the trial ends and you won't be charged"));
-      // Max has no trial: its button names the plan.
+      final disclosure = tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data!;
+      expect(disclosure, contains('7-Day Free Trial, then '));
+      expect(disclosure, contains('No payment is due during the free trial.'));
+      // Max has no trial: its button reads Continue.
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-max')));
       await tester.tap(find.byKey(const Key('paywallTier-max')));
       await settle(tester);
-      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Subscribe to Max')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
     });
 
     testWidgets('in a store the paywall never promises a free trial: the store decides who gets one', (tester) async {
@@ -826,12 +824,12 @@ void main() {
                 : p,
         ];
       await pumpPaywall(tester, backend, store: FakeStore('app_store', country: 'GBR'), platform: TargetPlatform.iOS);
-      expect(find.text('7 days free'), findsNothing);
-      expect(find.textContaining('free trial'), findsNothing);
-      expect(tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data, isNot(contains('Free for')));
+      expect(find.textContaining('7 days free', findRichText: true), findsNothing);
+      expect(find.textContaining('Free Trial'), findsNothing);
+      expect(tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data, isNot(contains('Free Trial')));
     });
 
-    testWidgets('a store trial the store confirms is stated: days free then price, a trial button, charging after it', (tester) async {
+    testWidgets(r'a store trial the store confirms is stated: days free, trial button, and $0 today terms', (tester) async {
       await setSize(tester, const Size(400, 900));
       final backend = FakeBackend()
         ..billingEnabled = true
@@ -841,13 +839,12 @@ void main() {
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
       await tester.tap(find.byKey(const Key('paywallTier-pro')));
       await settle(tester);
-      // The selected card is taller now (divider, bolder facts), so its billed line sits below the fold.
-      await revealInPaywall(tester, find.text(r'7 days free, then $49.99/mo'));
-      expect(find.text(r'7 days free, then $49.99/mo'), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start free trial')), findsOneWidget);
-      final disclosure = tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data!;
-      expect(disclosure, contains('Free for 7 days, then'));
-      expect(disclosure, contains('when the trial ends'));
+      expect(find.textContaining('7 days free', findRichText: true), findsWidgets);
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Start 7-Day Free Trial')), findsOneWidget);
+      expect(find.text(r'$0 today, then $49.99/month. Cancel anytime.'), findsOneWidget);
+      final disclosure = tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data!;
+      expect(disclosure, contains('7-Day Free Trial, then'));
+      expect(disclosure, contains('No payment is due during the free trial.'));
     });
 
     testWidgets('no confirmed store trial (not eligible or unknown): no trial wording at all', (tester) async {
@@ -859,12 +856,12 @@ void main() {
       await revealInPaywall(tester, find.byKey(const Key('paywallTier-pro')));
       await tester.tap(find.byKey(const Key('paywallTier-pro')));
       await settle(tester);
-      expect(find.textContaining('days free'), findsNothing);
-      expect(find.text('Start free trial'), findsNothing);
-      expect(tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data, isNot(contains('Free for')));
+      expect(find.textContaining('days free', findRichText: true), findsNothing);
+      expect(find.textContaining('Free Trial'), findsNothing);
+      expect(tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data, isNot(contains('Free Trial')));
     });
 
-    testWidgets('a store yearly plan leads with the yearly price it charges, the monthly figure after it', (tester) async {
+    testWidgets('a store yearly plan leads with the yearly price it charges, the weekly comparison after it', (tester) async {
       await setSize(tester, const Size(400, 900));
       final backend = FakeBackend()
         ..billingEnabled = true
@@ -875,12 +872,10 @@ void main() {
         await tester.tap(find.byKey(Key(key)));
         await settle(tester);
       }
-      Finder inPrice(Finder f) => find.descendant(of: find.byKey(const Key('paywallPrice-pro_yearly')), matching: f);
-      expect(inPrice(find.text(r'$489.99/yr', findRichText: true)), findsOneWidget);
-      expect(inPrice(find.text(r'Works out to $40.83/mo')), findsOneWidget);
-      // No struck-through monthly price beside a store's yearly price.
-      expect(inPrice(find.textContaining(r'$49.99', findRichText: true)), findsNothing);
-      expect(tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data, contains(r'$489.99 per year'));
+      expect(find.byKey(const Key('paywallPrice-pro_yearly')), findsOneWidget);
+      expect(find.text(r'$489.99/year'), findsOneWidget);
+      expect(find.textContaining(r'$9.40/week', findRichText: true), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data, contains(r'$489.99/year'));
     });
 
     testWidgets('on Pro yearly it opens on Max; picking the plan they have turns the button off', (tester) async {
@@ -910,24 +905,21 @@ void main() {
         ..catalogPlans = pricingPlans();
       final store = FakeStore('google_play', country: 'USA');
       await pumpPaywall(tester, backend, store: store, platform: TargetPlatform.android);
-      // The store's button promises only its price: the store decides who gets its intro offer.
-      expect(find.text(r'Subscribe for $9.49'), findsOneWidget);
+      // The store's button reads Continue with the store's price in the subtext.
+      expect(find.descendant(of: find.byKey(const Key('paywallBuy')), matching: find.text('Continue')), findsOneWidget);
+      expect(find.text(r'$9.49/month. Cancel anytime.'), findsOneWidget);
       // No web checkout link on Android, even on the US storefront.
       expect(find.byKey(const Key('paywallWeb')), findsNothing);
-      Finder inPrice(String code, Finder f) => find.descendant(of: find.byKey(Key('paywallPrice-$code')), matching: f);
       for (final key in ['paywallInterval-year', 'paywallTier-pro']) {
         await revealInPaywall(tester, find.byKey(Key(key)));
         await tester.tap(find.byKey(Key(key)));
         await settle(tester);
       }
-      // The fake store gives no number to divide, so the yearly price stands as it is, never the
-      // web's dollars beside the store's price.
-      expect(inPrice('pro_yearly', find.text(r'$9.49/yr', findRichText: true)), findsOneWidget);
-      expect(inPrice('pro_yearly', find.text('Billed yearly')), findsOneWidget);
+      expect(find.text(r'$9.49/year'), findsOneWidget);
       await revealInPaywall(tester, find.byKey(const Key('paywallInterval-month')));
       await tester.tap(find.byKey(const Key('paywallInterval-month')));
       await settle(tester);
-      expect(inPrice('pro', find.text(r'$9.49/mo', findRichText: true)), findsOneWidget);
+      expect(find.text(r'$9.49/month'), findsOneWidget);
       await tester.tap(find.byKey(const Key('paywallBuy')));
       await settle(tester);
       expect(store.bought, ['casama_pro@$orgId']);
@@ -1031,12 +1023,12 @@ void main() {
         ..catalogPlans = pricingPlans();
       final opened = <String>[];
       await pumpPaywall(tester, backend, store: FakeStore('app_store', country: 'GBR'), platform: TargetPlatform.iOS, opened: opened);
-      final disclosure = tester.widget<Text>(find.byKey(const Key('purchaseDisclosure'))).data!;
-      expect(disclosure, contains(r'$9.99 per month'));
-      expect(disclosure, contains('Apple Account'));
-      expect(disclosure, isNot(contains('Account account')), reason: 'the store name already says account');
-      expect(disclosure, contains('24 hours before it renews'));
+      final disclosure = tester.widget<Text>(find.byKey(const Key('paywall-subscription-disclosure'))).data!;
+      expect(disclosure, contains(r'$9.99/month'));
+      expect(disclosure, contains('App Store subscription settings'));
+      expect(disclosure, contains('automatically renews'));
       expect(find.byKey(const Key('termsOfUse')), findsOneWidget);
+      await revealInPaywall(tester, find.byKey(const Key('privacyPolicy')));
       await tester.tap(find.byKey(const Key('privacyPolicy')));
       await settle(tester);
       expect(opened, ['https://casama.ai/privacy']);
@@ -1329,16 +1321,19 @@ void main() {
     expect(find.descendant(of: find.byKey(const Key('creditHistory')), matching: find.text('Usage')), findsNothing);
   });
 
-  testWidgets('on large screens, the CTA stays close to the cards and the composition is centered', (tester) async {
+  testWidgets('on large screens, openPaywall presents a centered dialog with the CTA inside', (tester) async {
     await setSize(tester, const Size(1440, 1000));
     final backend = FakeBackend()
       ..billingEnabled = true
       ..catalogPlans = pricingPlans();
-    await pumpPaywall(tester, backend);
-    final cardsBottom = tester.getBottomLeft(find.byKey(const Key('paywallTier-plus'))).dy;
-    final buyTop = tester.getTopLeft(find.byKey(const Key('paywallBuy'))).dy;
-    final buyBottom = tester.getBottomLeft(find.byKey(const Key('paywallBuy'))).dy;
-    expect(buyTop - cardsBottom, lessThan(80));
-    expect(buyBottom, lessThan(920));
+    await tester.pumpWidget(app(backend));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('openPaywall')));
+    await settle(tester);
+    final dialog = tester.getRect(find.byKey(const Key('paywallDialog')));
+    expect(dialog.width, lessThanOrEqualTo(560));
+    expect(dialog.height, lessThanOrEqualTo(860));
+    expect(dialog.center.dx, moreOrLessEquals(720, epsilon: 2));
+    expect(find.descendant(of: find.byKey(const Key('paywallDialog')), matching: find.byKey(const Key('paywallBuy'))), findsOneWidget);
   });
 }

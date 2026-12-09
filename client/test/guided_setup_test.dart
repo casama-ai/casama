@@ -227,6 +227,18 @@ void main() {
       expect(r.calls, contains('open -a Docker'));
       expect(await check(_Runner(), mac: false).open(), isFalse);
     });
+
+    test('detects and opens OrbStack when installed without Docker Desktop', () async {
+      final r = _Runner(dockerMissing: true);
+      final orb = DockerCheck(
+        runner: r,
+        platform: TargetPlatform.macOS,
+        exists: (p) => p == '/Applications/OrbStack.app',
+      );
+      expect(await orb.state(), DockerState.notRunning);
+      expect(await orb.open(), isTrue);
+      expect(r.calls, contains('open -a OrbStack'));
+    });
   });
 
   group('what the setup remembers', () {

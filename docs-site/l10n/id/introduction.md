@@ -8,7 +8,7 @@ Casama memberimu rekan tim AI, yang disebut bot, yang terus bekerja setelah kamu
 
 Halaman ini menjelaskan ide-ide utamanya. Untuk mencobanya, buka [Mulai cepat](/quick-start), atau jelajahi [direktori fitur lengkap yang bisa dicari](https://casama.ai/features).
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## Ide-ide utama
 

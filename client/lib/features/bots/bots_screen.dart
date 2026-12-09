@@ -1,6 +1,7 @@
 import 'dart:async';
 import '../selfhost/setup_screen.dart';
 import '../notifications/newsletter.dart';
+import '../devices/web_native_prompt.dart';
 import '../welcome/gallery_picks_step.dart' show StarterCrewsCard;
 import 'bot_history_screen.dart';
 import 'agent_import.dart';
@@ -891,6 +892,8 @@ class BotsScreen extends ConsumerWidget {
         body: Column(
           children: [
             const FinishSetupCard(),
+            const WebOpenInAppBar(),
+            const WebNativeAppCard(),
             const NewsletterCard(),
             const StarterCrewsCard(),
             Expanded(child: BotsList(selectedBotId: selectedBotId)),

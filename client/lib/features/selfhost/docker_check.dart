@@ -47,11 +47,21 @@ class DockerCheck {
   static String get windowsApp => '${Platform.environment['ProgramFiles'] ?? r'C:\Program Files'}\\Docker\\Docker\\Docker Desktop.exe';
 
   /// Docker Desktop's usual places on a Mac.
-  static List<String> get macApps => [
+  static List<String> get macDockerApps => [
     '/Applications/Docker.app',
     if ((Platform.environment['HOME'] ?? '').isNotEmpty)
       '${Platform.environment['HOME']}/Applications/Docker.app',
   ];
+
+  /// OrbStack's usual places on a Mac.
+  static List<String> get macOrbStackApps => [
+    '/Applications/OrbStack.app',
+    if ((Platform.environment['HOME'] ?? '').isNotEmpty)
+      '${Platform.environment['HOME']}/Applications/OrbStack.app',
+  ];
+
+  /// Docker Desktop and OrbStack app bundles on a Mac.
+  static List<String> get macApps => [...macDockerApps, ...macOrbStackApps];
 
   /// What the last [state] check saw, in Docker's own words, for the "taking a while" help.
   String? lastDetail;
@@ -109,7 +119,8 @@ class DockerCheck {
     return remoteUri('docker_mac_$arch', 'https://desktop.docker.com/mac/main/$arch/Docker.dmg');
   }
 
-  /// Opens Docker Desktop on a Mac or Windows. Returns false when it couldn't be opened.
+  /// Opens Docker Desktop (or OrbStack if installed without Docker Desktop) on a Mac, or Docker
+  /// Desktop on Windows. Returns false when it couldn't be opened.
   Future<bool> open() async {
     if (isWindows) {
       try {
@@ -119,11 +130,16 @@ class DockerCheck {
       }
     }
     if (!isMac) return false;
-    try {
-      return (await runner.run('open', ['-a', 'Docker'])).exitCode == 0;
-    } catch (_) {
-      return false;
+    final hasDocker = macDockerApps.any(exists);
+    final hasOrb = macOrbStackApps.any(exists);
+    final apps = !hasDocker && hasOrb ? const ['OrbStack', 'Docker'] : const ['Docker', 'OrbStack'];
+    for (final app in apps) {
+      try {
+        if ((await runner.run('open', ['-a', app])).exitCode == 0) return true;
+      } catch (_) {}
+      if (!hasOrb) break;
     }
+    return false;
   }
 
   /// Free disk space in GB where the server's data goes, or null when it can't be read.

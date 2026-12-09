@@ -26,6 +26,7 @@ class EmailCopyForm extends StatefulWidget {
   static const kinds = <String>[
     'welcome',
     'first_bot_nudge',
+    'get_the_apps',
     'week_one_tips',
     'come_back',
     'gallery_digest',
@@ -34,6 +35,7 @@ class EmailCopyForm extends StatefulWidget {
   static const kindLabels = <String, String>{
     'welcome': 'Welcome',
     'first_bot_nudge': 'First bot nudge',
+    'get_the_apps': 'Get the apps',
     'week_one_tips': 'Week one tips',
     'come_back': 'Come back',
     'gallery_digest': 'Gallery digest',

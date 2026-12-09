@@ -8,7 +8,7 @@ Casama 为你提供 AI 队友，也就是机器人，你关掉聊天后它们仍
 
 本页介绍主要概念。想要试用，请前往[快速入门](/quick-start)，或浏览[完整的可搜索功能目录](https://casama.ai/features)。
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## 主要概念
 

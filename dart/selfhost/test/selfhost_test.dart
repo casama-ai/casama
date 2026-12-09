@@ -465,7 +465,7 @@ void main() {
       );
     });
 
-    test('the API container being healthy also counts as ready', () async {
+    test('the API container being healthy also counts as ready for https domains', () async {
       final bundle = makeBundle(v);
       final runner = FakeRunner(answer: (exe, args) => args.contains('ps') ? ProcessResult(0, 0, '{"Service":"api","Health":"healthy"}\n', '') : null);
       final steps = await install(
@@ -475,6 +475,41 @@ void main() {
         installer: installer(runner, server(bundle, ready: () => 503)),
       ).toList();
       expect(steps.last.step, InstallStep.done);
+    });
+
+    test('local installs wait for HTTP /readyz and report failing containers on not_ready', () async {
+      final bundle = makeBundle(v);
+      final runner = FakeRunner(
+        answer: (exe, args) {
+          if (!args.contains('ps')) return null;
+          if (args.contains('--all')) {
+            return ProcessResult(
+              0,
+              0,
+              '{"Service":"migrate","State":"exited","ExitCode":0,"Health":""}\n'
+              '{"Service":"api","State":"running","ExitCode":0,"Health":"healthy"}\n'
+              '{"Service":"caddy","State":"exited","ExitCode":1,"Health":""}\n',
+              '',
+            );
+          }
+          return ProcessResult(0, 0, '{"Service":"api","Health":"healthy"}\n', '');
+        },
+      );
+      await expectLater(
+        install(
+          manifest: makeManifest(v, bundle),
+          dir: tmp,
+          options: InstallOptions.local(),
+          installer: installer(runner, server(bundle, ready: () => 503)),
+        ),
+        emitsThrough(
+          emitsError(
+            isA<SelfhostException>()
+                .having((e) => e.code, 'code', 'not_ready')
+                .having((e) => e.message, 'message', contains('caddy: exited (1)')),
+          ),
+        ),
+      );
     });
   });
 

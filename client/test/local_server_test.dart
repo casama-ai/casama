@@ -93,7 +93,10 @@ void main() {
     expect(SystemProcessRunner.resolve('docker', env: env, isFile: isFile, windows: false), '/usr/local/bin/docker');
     expect(SystemProcessRunner.resolve('/bin/sh', env: env, isFile: isFile, windows: false), '/bin/sh');
     expect(SystemProcessRunner.resolve('nope', env: env, isFile: isFile, windows: false), 'nope');
-    if (!Platform.isWindows) expect(SystemProcessRunner.environment['PATH'], contains('/usr/local/bin'));
+    if (!Platform.isWindows) {
+      expect(SystemProcessRunner.environment['PATH'], contains('/usr/local/bin'));
+      expect(SystemProcessRunner.environment['PATH'], contains('/Applications/OrbStack.app/Contents/MacOS/xbin'));
+    }
   });
 
   test('on Windows a program is found with its .exe on the semicolon PATH', () {

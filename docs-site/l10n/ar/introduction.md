@@ -8,7 +8,7 @@ description: "ما هو Casama: زملاء بالذكاء الاصطناعي (ب
 
 تشرح هذه الصفحة الأفكار الرئيسية. لتجربته، انتقل إلى [البدء السريع](/quick-start)، أو تصفح [دليل الميزات الكامل القابل للبحث](https://casama.ai/features).
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## الأفكار الرئيسية
 

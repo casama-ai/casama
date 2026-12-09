@@ -2,7 +2,7 @@ name: casama
 description: "Casama: persistent AI teammates."
 publish_to: none
 # The build number (+N) is shared by every platform and only goes up: raise it for each release.
-version: 0.1.0+147
+version: 0.1.0+149
 
 environment:
   sdk: ^3.13.0
@@ -148,6 +148,7 @@ flutter:
     - assets/sets/
     - assets/art/
     - assets/scene/
+    - assets/video/
     - assets/fonts/
     - assets/maps/
     # Share to Story backgrounds, 1080×1920 (docs/SHARE-GROWTH-PLAN.md).

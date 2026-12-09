@@ -8,7 +8,7 @@ Casama 給你稱為機器人的 AI 隊友，在你關掉聊天後也會繼續工
 
 本頁說明主要概念。想實際試用，請前往[快速入門](/quick-start)，或瀏覽[完整、可搜尋的功能目錄](https://casama.ai/features)。
 
-<figure class="casama-video"><div class="casama-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/QCdp2VIByDs?rel=0" title="Casama walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure>
+<FilmEmbed />
 
 ## 主要概念
 

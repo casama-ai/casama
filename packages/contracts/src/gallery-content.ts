@@ -183,7 +183,7 @@ export const SetEmailCopyRequest = z
   .record(z.string(), z.unknown())
   .openapi("SetEmailCopyRequest", {
     description:
-      "Words by email kind (welcome, first_bot_nudge, week_one_tips, come_back, gallery_digest): subject, preheader, title, intro, button",
+      "Words by email kind (welcome, first_bot_nudge, get_the_apps, week_one_tips, come_back, gallery_digest): subject, preheader, title, intro, button",
   });
 
 export const SetRemoteAppConfigRequest = z

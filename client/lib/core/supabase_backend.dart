@@ -8526,6 +8526,28 @@ class SupabaseBackend implements Backend {
   }
 
   @override
+  Future<Set<String>> accountDevicePlatforms() async {
+    final uid = supabase.auth.currentUser?.id;
+    if (uid == null) return const <String>{};
+    final out = <String>{};
+    Future<void> collect(String table) async {
+      try {
+        final rows = await supabase
+            .from(table)
+            .select('platform')
+            .eq('user_id', uid)
+            .timeout(const Duration(seconds: 5));
+        for (final r in rows) {
+          final p = (r['platform'] as String?)?.toLowerCase();
+          if (p != null && p.isNotEmpty) out.add(p);
+        }
+      } catch (_) {}
+    }
+    await Future.wait([collect('devices'), collect('chat_focus')]);
+    return out;
+  }
+
+  @override
   Future<FileKeyCreated> createFileKey({
     required String orgId,
     required FileKeyCreatePlatformEnum platform,

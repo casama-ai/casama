@@ -66,15 +66,32 @@ Future<void> openBotApps(
   }
 }
 
-/// Compact Calm UI pill under the empty-chat subtitle. Shows "Connect your apps" while this bot
-/// has no apps attached, or a quiet status pill of this bot's connected apps + "+" once it does.
+/// Compact Calm UI app strip under the empty-chat subtitle.
+/// - 0 workspace apps: one pill with goal-tailored app logos (`Gmail`, `Calendar`, etc.) -> catalog.
+/// - Workspace has apps, bot has 0: 1-tap attach chips for existing workspace apps + manage pill.
+/// - Bot has apps attached: quiet status pill of this bot's connected apps + `+`.
 class ConnectAppTiles extends ConsumerWidget {
-  const ConnectAppTiles({super.key, required this.botId, required this.botName, this.width});
+  const ConnectAppTiles({
+    super.key,
+    required this.botId,
+    required this.botName,
+    this.width,
+    this.goalId,
+  });
   final String botId;
   final String botName;
 
   /// Optional width hint from the caller.
   final double? width;
+
+  /// Optional onboarding goal id to tailor preview app logos when nothing is connected yet.
+  final String? goalId;
+
+  static List<(String id, String name)> _previewAppsForGoal(String? goalId) => switch (goalId) {
+    'build_automate' => const [('github', 'GitHub'), ('slack', 'Slack')],
+    'web_research' => const [('notion', 'Notion'), ('google_drive', 'Google Drive')],
+    _ => const [('gmail', 'Gmail'), ('google_calendar', 'Google Calendar')],
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ShowHide(child: _pill(context, ref));
@@ -88,57 +105,139 @@ class ConnectAppTiles extends ConsumerWidget {
 
     final botApps = <_BotAppBadge>[];
     final seenIntegrationIds = <String>{};
+    final unattachedWorkspace = <_QuickAttachApp>[];
     for (final g in groups) {
       final enabled = g.accounts.any(
         (a) => a.isConnected && (a.botIds.contains(botId) || (!a.isHub && attached.contains(a.integrationId))),
       );
-      if (!enabled) continue;
       for (final a in g.accounts) {
         if (!a.isHub) seenIntegrationIds.add(a.integrationId);
       }
-      botApps.add(_BotAppBadge(appId: g.app?.id, name: g.name, color: g.app?.color));
+      if (enabled) {
+        botApps.add(_BotAppBadge(appId: g.app?.id, name: g.name, color: g.app?.color));
+      } else {
+        final single = g.accounts.where((a) => a.isConnected).toList();
+        if (single.length == 1) {
+          unattachedWorkspace.add(
+            _QuickAttachApp(
+              appId: g.app?.id,
+              name: g.name,
+              color: g.app?.color,
+              hubAccount: single.first,
+            ),
+          );
+        }
+      }
     }
     for (final i in integrations) {
       if (isHubIntegration(i) || i.kind == IntegrationKind.localMcp || seenIntegrationIds.contains(i.id)) continue;
-      if (!attached.contains(i.id)) continue;
       final appId = i.appId == 'gmail_inbox' ? 'gmail' : i.appId;
       final cat = appId == null ? null : catalog.where((a) => a.id == appId).firstOrNull;
-      botApps.add(_BotAppBadge(appId: appId, name: cat?.name ?? i.name, color: cat?.color));
+      if (attached.contains(i.id)) {
+        botApps.add(_BotAppBadge(appId: appId, name: cat?.name ?? i.name, color: cat?.color));
+      } else {
+        unattachedWorkspace.add(
+          _QuickAttachApp(
+            appId: appId,
+            name: cat?.name ?? i.name,
+            color: cat?.color,
+            directIntegration: i,
+          ),
+        );
+      }
+    }
+
+    Future<void> quickAttach(_QuickAttachApp item) async {
+      Haptic.select();
+      await runGuarded(context, () async {
+        final backend = ref.read(backendProvider);
+        if (item.hubAccount case final a?) {
+          if (a.isHub) {
+            await backend.setIntegrationAccountBots(a.integrationId, a.id, botId: botId, enabled: true);
+          } else {
+            await backend.setBotIntegration(botId, a.integrationId, true);
+          }
+        } else if (item.directIntegration case final i?) {
+          await backend.setBotIntegration(botId, i.id, true);
+        }
+      });
+      ref
+        ..invalidate(botIntegrationIdsProvider(botId))
+        ..invalidate(integrationsProvider)
+        ..invalidate(allHubAccountsProvider)
+        ..invalidate(connectedAppGroupsProvider);
     }
 
     final l10n = context.l10n;
     if (botApps.isEmpty) {
+      final previewApps = _previewAppsForGoal(goalId);
       return Padding(
         padding: const EdgeInsets.only(top: AppSpace.md),
-        child: Center(
-          child: _HeroAppsPill(
-            key: const Key('connectAppTiles'),
-            onTap: () => openBotApps(
-              context,
-              ref,
-              botId: botId,
-              botName: botName,
-              source: 'empty_chat',
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(LucideIcons.puzzle, size: 15, color: context.colorScheme.onSurfaceVariant),
-                const SizedBox(width: 7),
-                Flexible(
-                  child: Text(
-                    l10n.connectAppsTitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: context.colorScheme.onSurface,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppSpace.xs,
+          runSpacing: AppSpace.xs,
+          children: [
+            for (final item in unattachedWorkspace.take(2))
+              _HeroAppsPill(
+                key: Key('quickAttachApp-${item.appId ?? item.name}'),
+                onTap: () => unawaited(quickAttach(item)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppLogo(appId: item.appId, name: item.name, color: item.color, size: 17),
+                    const SizedBox(width: 6),
+                    Text(
+                      '+ ${_shortName(item.name)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: context.colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            _HeroAppsPill(
+              key: const Key('connectAppTiles'),
+              onTap: () => openBotApps(
+                context,
+                ref,
+                botId: botId,
+                botName: botName,
+                source: 'empty_chat',
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (unattachedWorkspace.isEmpty) ...[
+                    for (var i = 0; i < previewApps.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 4),
+                      AppLogo(appId: previewApps[i].$1, name: previewApps[i].$2, size: 17),
+                    ],
+                    const SizedBox(width: 8),
+                  ] else ...[
+                    Icon(LucideIcons.puzzle, size: 15, color: context.colorScheme.onSurfaceVariant),
+                    const SizedBox(width: 7),
+                  ],
+                  Flexible(
+                    child: Text(
+                      l10n.connectAppsTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: context.colorScheme.onSurface,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  Icon(LucideIcons.chevronRight, size: 15, color: context.colorScheme.onSurfaceVariant),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       );
     }
@@ -190,11 +289,55 @@ class ConnectAppTiles extends ConsumerWidget {
   }
 }
 
+/// Normalized app IDs currently attached and connected to [botId] (e.g. `gmail`, `google_calendar`,
+/// `github`), used to dynamically upgrade empty-chat starter cards once apps are connected.
+Set<String> watchBotConnectedAppIds(WidgetRef ref, String botId) {
+  final integrations = ref.watch(integrationsProvider).value ?? const <Integration>[];
+  final attached = ref.watch(botIntegrationIdsProvider(botId)).value ?? const <String>{};
+  final groups = ref.watch(connectedAppGroupsProvider).value ?? const <ConnectedAppGroup>[];
+  final ids = <String>{};
+  final seenIntegrationIds = <String>{};
+  for (final g in groups) {
+    final enabled = g.accounts.any(
+      (a) => a.isConnected && (a.botIds.contains(botId) || (!a.isHub && attached.contains(a.integrationId))),
+    );
+    for (final a in g.accounts) {
+      if (!a.isHub) seenIntegrationIds.add(a.integrationId);
+    }
+    if (enabled) {
+      final raw = g.app?.id;
+      if (raw != null && raw.isNotEmpty) ids.add(raw == 'gmail_inbox' ? 'gmail' : raw);
+    }
+  }
+  for (final i in integrations) {
+    if (isHubIntegration(i) || i.kind == IntegrationKind.localMcp || seenIntegrationIds.contains(i.id)) continue;
+    if (!attached.contains(i.id)) continue;
+    final raw = i.appId;
+    if (raw != null && raw.isNotEmpty) ids.add(raw == 'gmail_inbox' ? 'gmail' : raw);
+  }
+  return ids;
+}
+
 class _BotAppBadge {
   const _BotAppBadge({this.appId, required this.name, this.color});
   final String? appId;
   final String name;
   final String? color;
+}
+
+class _QuickAttachApp {
+  const _QuickAttachApp({
+    this.appId,
+    required this.name,
+    this.color,
+    this.hubAccount,
+    this.directIntegration,
+  });
+  final String? appId;
+  final String name;
+  final String? color;
+  final ConnectedAppAccount? hubAccount;
+  final Integration? directIntegration;
 }
 
 class _HeroAppsPill extends StatelessWidget {
