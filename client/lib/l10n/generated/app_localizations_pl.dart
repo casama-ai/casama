@@ -4832,7 +4832,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return 'Zapytaj $bot o cokolwiek albo stuknij pomysł poniżej, żeby zacząć.';
+    return 'Zapytaj $bot o cokolwiek albo stuknij pomysł poniżej.';
   }
 
   @override
@@ -5058,68 +5058,70 @@ class AppLocalizationsPl extends AppLocalizations {
       'Współpracownik z własnym komputerem i pamięcią.';
 
   @override
-  String get newBotStartTitle => 'What should your bot do?';
+  String get newBotStartTitle => 'Co ma robić twój bot?';
 
   @override
   String get newBotDescribeHint =>
-      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+      'Opisz go jednym zdaniem, np. „Pilnuje mojej skrzynki odbiorczej i szkicuje odpowiedzi”';
 
   @override
-  String get newBotOrPersona => 'Or start from a persona';
+  String get newBotOrPersona => 'Albo zacznij od osobowości';
 
   @override
-  String get newBotImport => 'Import a bot';
+  String get newBotImport => 'Importuj bota';
 
   @override
-  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+  String get newBotImportHelp =>
+      'Z pliku, folderu agenta lub wklejonej konfiguracji';
 
   @override
-  String get newBotStartBlank => 'Start blank';
+  String get newBotStartBlank => 'Zacznij od zera';
 
   @override
-  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+  String get newBotStartBlankHelp =>
+      'Nadaj mu nazwę, a co ma robić, powiesz później';
 
   @override
-  String get newBotDrafting => 'Drafting your bot…';
+  String get newBotDrafting => 'Przygotowuję szkic twojego bota…';
 
   @override
   String get newBotDraftOffline =>
-      'Couldn\'t draft it just now, so your words became its instructions.';
+      'Nie udało się teraz przygotować szkicu, więc twoje słowa stały się jego instrukcjami.';
 
   @override
-  String get newBotCustomize => 'Customize';
+  String get newBotCustomize => 'Dostosuj';
 
   @override
-  String get newBotCustomizeHelp => 'Instructions, model and key';
+  String get newBotCustomizeHelp => 'Instrukcje, model i klucz';
 
   @override
-  String get newBotCustomizeHelpCloud => 'Instructions';
+  String get newBotCustomizeHelpCloud => 'Instrukcje';
 
   @override
   String newBotCreateNamed(String name) {
-    return 'Create $name';
+    return 'Utwórz $name';
   }
 
   @override
-  String get newBotChangeLook => 'Change look';
+  String get newBotChangeLook => 'Zmień styl';
 
   @override
-  String get newBotLookTitle => 'Pick a look';
+  String get newBotLookTitle => 'Wybierz styl';
 
   @override
-  String get newBotEditName => 'Edit name';
+  String get newBotEditName => 'Edytuj nazwę';
 
   @override
   String get newBotBlankSummary =>
-      'Tell it what to do in your first message, or add instructions under Customize.';
+      'Powiedz mu, co ma robić, w pierwszej wiadomości albo dodaj instrukcje w sekcji Dostosuj.';
 
   @override
   String get newBotInstructionsHelp =>
-      'What it does, how it works and how it talks. You can change this any time.';
+      'Co robi, jak działa i jak się wypowiada. Możesz to zmienić w każdej chwili.';
 
   @override
   String newBotMeetTitle(String name) {
-    return 'Meet $name';
+    return 'Poznaj $name';
   }
 
   @override
@@ -5851,7 +5853,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get trackingNotAsked =>
-      'Casama jeszcze nie zapytało. Dopóki nie wyrazisz zgody, z tego urządzenia nic nie trafia do Meta.';
+      'Aplikacja Casama jeszcze nie zapytała o zgodę. Dopóki jej nie wyrazisz, z tego urządzenia nic nie trafia do Meta.';
 
   @override
   String get trackingOpenSettings => 'Otwórz Ustawienia';
@@ -10777,81 +10779,82 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatAppsRow => 'Telegram, e-mail, SMS, Slack, WhatsApp i inne';
 
   @override
-  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+  String get whatsappAgentTitle => 'WhatsApp (agent osobisty)';
 
   @override
   String whatsappAgentSubtitle(String bot) {
-    return 'Chat with $bot from your own WhatsApp using an agent API key';
+    return 'Rozmawiaj z $bot z własnego konta WhatsApp, używając klucza API agenta';
   }
 
   @override
-  String get whatsappAgentConnect => 'Connect WhatsApp';
+  String get whatsappAgentConnect => 'Połącz WhatsApp';
 
   @override
-  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+  String get whatsappAgentConnectTitle => 'Połącz WhatsApp';
 
   @override
   String get whatsappAgentConnectHelp =>
-      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+      'Utwórz w WhatsApp agenta osobistego i wklej jego klucz API. Tylko ty możesz do niego pisać.';
 
   @override
   String get whatsappAgentStep1 =>
-      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+      '1. Otwórz WhatsApp → Ustawienia → Agenci → Dodaj agenta, nadaj mu nazwę i stuknij Dodaj.';
 
   @override
   String get whatsappAgentStep2 =>
-      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+      '2. Otwórz czat agenta, stuknij Informacje o czacie → Klucz API i skopiuj klucz.';
 
   @override
   String get whatsappAgentStep3 =>
-      '3. Paste the API key below and tap Connect.';
+      '3. Wklej klucz API poniżej i stuknij Połącz.';
 
   @override
   String get whatsappAgentPrivacyNote =>
-      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+      'Dostępne w obsługiwanych krajach. Czaty z agentami innych firm są zarządzane przez Meta i nie mają szyfrowania end-to-end.';
 
   @override
-  String get whatsappAgentLearnMore => 'WhatsApp help';
+  String get whatsappAgentLearnMore => 'Pomoc WhatsApp';
 
   @override
-  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+  String get whatsappAgentModeAgent => 'Agent osobisty (klucz API)';
 
   @override
   String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
 
   @override
-  String get whatsappAgentConnectedTitle => 'Almost done';
+  String get whatsappAgentConnectedTitle => 'Prawie gotowe';
 
   @override
   String whatsappAgentConnectedBody(String bot) {
-    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+    return 'Wyślij wiadomość do nowego agenta w WhatsApp, żeby zacząć rozmowę z $bot.';
   }
 
   @override
-  String get whatsappAgentStatusConnected => 'Connected';
+  String get whatsappAgentStatusConnected => 'Podłączono';
 
   @override
   String get whatsappAgentStatusWaiting =>
-      'Waiting for your first message in WhatsApp';
+      'Czekamy na twoją pierwszą wiadomość w WhatsApp';
 
   @override
-  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+  String get whatsappAgentStatusInvalidKey => 'Klucz API przestał działać';
 
   @override
-  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+  String get whatsappAgentStatusConflict =>
+      'Inna aplikacja używa tego klucza API';
 
   @override
-  String get whatsappAgentStatusPaused => 'Paused';
+  String get whatsappAgentStatusPaused => 'Wstrzymany';
 
   @override
-  String get whatsappAgentUpdateKey => 'Update API key';
+  String get whatsappAgentUpdateKey => 'Zaktualizuj klucz API';
 
   @override
   String get whatsappAgentUpdateKeyHelp =>
-      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+      'Jeśli wygenerujesz nowy klucz albo zainstalujesz WhatsApp od nowa, wklej nowy klucz API z Informacje o czacie → Klucz API.';
 
   @override
-  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+  String get whatsappAgentKeyUpdated => 'Zaktualizowano klucz API WhatsApp';
 
   @override
   String get botEmail => 'Adres e-mail';
@@ -15363,105 +15366,107 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pasek boczny dla Firefoksa na komputerze i Androidzie';
 
   @override
-  String get webGetAppRailLabel => 'Get app';
+  String get webGetAppRailLabel => 'Pobierz aplikację';
 
   @override
-  String get webGetAppSidebarMac => 'Get Mac app';
+  String get webGetAppSidebarMac => 'Pobierz aplikację na Mac';
 
   @override
-  String get webGetAppSidebarWindows => 'Get Windows app';
+  String get webGetAppSidebarWindows => 'Pobierz aplikację na Windows';
 
   @override
-  String get webGetAppSidebarLinux => 'Get Linux app';
+  String get webGetAppSidebarLinux => 'Pobierz aplikację na Linux';
 
   @override
   String webGetAppSheetTitle(String os) {
-    return 'Get Casama for $os';
+    return 'Pobierz Casama na $os';
   }
 
   @override
   String get webGetAppSheetSubtitle =>
-      'Same bots, chats, files and routines — faster and always one shortcut away.';
+      'Te same boty, czaty, pliki i rutyny – szybciej i zawsze pod ręką.';
 
   @override
   String get webGetAppPerkDock =>
-      'Stays in your dock with native notifications';
+      'Zostaje w docku i wysyła natywne powiadomienia';
 
   @override
   String get webGetAppPerkBrowser =>
-      'Faster offline cache and built-in app browser';
+      'Szybsza pamięć podręczna offline i wbudowana przeglądarka';
 
   @override
   String get webGetAppPerkComputer =>
-      'Pair your own computer or self-host in one click';
+      'Sparuj własny komputer lub uruchom na własnym serwerze jednym kliknięciem';
 
   @override
-  String get webGetAppDownloadMac => 'Download for Mac';
+  String get webGetAppDownloadMac => 'Pobierz dla Mac';
 
   @override
-  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+  String get webGetAppDownloadWindows => 'Pobierz z Microsoft Store';
 
   @override
-  String get webGetAppDownloadLinux => 'Download for Linux';
+  String get webGetAppDownloadLinux => 'Pobierz dla Linux';
 
   @override
-  String get webGetAppDownloadAndroid => 'Get on Google Play';
+  String get webGetAppDownloadAndroid => 'Pobierz z Google Play';
 
   @override
-  String get webGetAppDownloadIosStore => 'Get on the App Store';
+  String get webGetAppDownloadIosStore => 'Pobierz z App Store';
 
   @override
-  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+  String get webGetAppDownloadIosBeta =>
+      'Dołącz do bety na iPhone (TestFlight)';
 
   @override
-  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+  String get webGetAppSecondaryHomebrew => 'Albo zainstaluj przez Homebrew';
 
   @override
-  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+  String get webGetAppSecondaryWindowsInstaller => 'Instalator bezpośredni';
 
   @override
-  String get webGetAppSecondarySnap => 'Install from Snap Store';
+  String get webGetAppSecondarySnap => 'Zainstaluj ze Snap Store';
 
   @override
-  String get webGetAppPhoneQrTitle => 'Also on your phone';
+  String get webGetAppPhoneQrTitle => 'Także na telefonie';
 
   @override
   String get webGetAppPhoneQrBody =>
-      'Scan to get Android or iPhone & approve steps in 1 tap.';
+      'Zeskanuj kod, by pobrać aplikację na Android lub iPhone i zatwierdzać kroki jednym stuknięciem.';
 
   @override
-  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+  String get webGetAppAllPlatforms =>
+      'Wszystkie urządzenia i rozszerzenia przeglądarki';
 
   @override
-  String get webGetAppHideSidebar => 'Hide from sidebar';
+  String get webGetAppHideSidebar => 'Ukryj z paska bocznego';
 
   @override
   String webNativeCardTitle(String os) {
-    return 'Get Casama for $os';
+    return 'Pobierz Casama na $os';
   }
 
   @override
   String get webNativeCardDesktopBody =>
-      'Native notifications, dock access, offline speed, and a built-in browser.';
+      'Natywne powiadomienia, dostęp z docka, szybkie działanie offline i wbudowana przeglądarka.';
 
   @override
   String get webNativeCardMobileBody =>
-      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+      'Powiadomienia push o porannych podsumowaniach, zatwierdzenia jednym stuknięciem i rozmowy głosowe.';
 
   @override
   String webNativeCardPrimary(String os) {
-    return 'Get $os app';
+    return 'Pobierz aplikację na $os';
   }
 
   @override
-  String get webNativeCardAllDevices => 'All devices';
+  String get webNativeCardAllDevices => 'Wszystkie urządzenia';
 
   @override
-  String get webOpenInAppLabel => 'Open in the Casama app';
+  String get webOpenInAppLabel => 'Otwórz w aplikacji Casama';
 
   @override
   String webNotificationsNativeFallback(String os) {
-    return 'Or get Casama for $os for reliable alerts';
+    return 'Albo pobierz Casama na $os, żeby alerty dochodziły niezawodnie';
   }
 
   @override
@@ -32684,8 +32689,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Uniemożliwia witrynom przekierowywanie poza Casama do innych aplikacji';
 
   @override
-  String get appBrowserBlockPopups =>
-      'Blokowanie wyskakujących okien (Pop-up Windows)';
+  String get appBrowserBlockPopups => 'Blokuj wyskakujące okna';
 
   @override
   String get appBrowserPopupsBlocked => 'Wyskakujące okna są blokowane';
@@ -33062,7 +33066,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'Plus $amount darmowego użycia po pierwszym czacie';
+    return 'Do tego $amount darmowego użycia po pierwszym czacie';
   }
 
   @override
@@ -33679,19 +33683,19 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get onboardingIntroChipApprovals => 'Asks before acting';
+  String get onboardingIntroChipApprovals => 'Pyta przed działaniem';
 
   @override
-  String get onboardingWatchOverview => 'Watch 60s overview';
+  String get onboardingWatchOverview => 'Obejrzyj 60-sekundowy przegląd';
 
   @override
   String onboardingWatchDemo(int seconds) {
-    return 'Watch ${seconds}s demo';
+    return 'Obejrzyj demo: $seconds s';
   }
 
   @override
   String get notificationsPrimerContextualBody =>
-      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+      'Damy ci znać, gdy twój bot skończy zadanie, uruchomi rutynę albo będzie potrzebować twojej zgody.';
 
   @override
   String get paywallContinueFree => 'Kontynuuj z planem Free';
@@ -33713,41 +33717,41 @@ class AppLocalizationsPl extends AppLocalizations {
       'Utrzymaj cały tydzień w idealnym porządku';
 
   @override
-  String get starterCapDailyRoutine => 'Routine';
+  String get starterCapDailyRoutine => 'Rutyna';
 
   @override
   String get starterCapConnectsGmail => 'Gmail';
 
   @override
-  String get starterCapGoogleCalendar => 'Calendar';
+  String get starterCapGoogleCalendar => 'Kalendarz';
 
   @override
-  String get starterCapLiveBrowser => 'Live browser';
+  String get starterCapLiveBrowser => 'Przeglądarka na żywo';
 
   @override
-  String get starterCapPriceWatch => 'Price watch';
+  String get starterCapPriceWatch => 'Śledzenie cen';
 
   @override
-  String get starterCapDeepResearch => 'Research';
+  String get starterCapDeepResearch => 'Badania';
 
   @override
-  String get starterCapLiveWebsite => 'Website';
+  String get starterCapLiveWebsite => 'Witryna';
 
   @override
-  String get starterCapSlidesPdf => 'Slides';
+  String get starterCapSlidesPdf => 'Slajdy';
 
   @override
   String get starterCapConnectsGithub => 'GitHub';
 
   @override
-  String get starterCapSmartReminders => 'Schedule';
+  String get starterCapSmartReminders => 'Zaplanuj';
 
   @override
-  String get starterCrewsCardTitle => 'Explore starter crews';
+  String get starterCrewsCardTitle => 'Poznaj zespoły startowe';
 
   @override
   String get starterCrewsCardSubtitle =>
-      'Add ready-made bots for work, research or life';
+      'Dodaj gotowe boty do pracy, badań lub codziennych spraw';
 
   @override
   String get paywallCoreBestValue => 'Najlepsza oferta';
@@ -33777,8 +33781,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days dni za darmo',
-      one: '1 dzień za darmo',
+      other: '$days dnia za darmo',
+      many: '$days dni za darmo',
+      few: '$days dni za darmo',
+      one: '$days dzień za darmo',
     );
     return '$_temp0';
   }
@@ -33803,8 +33809,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Rozpocznij bezpłatny okres próbny: $days dni',
-      one: 'Rozpocznij bezpłatny okres próbny: 1 dzień',
+      other: 'Rozpocznij bezpłatny okres próbny: $days dnia',
+      many: 'Rozpocznij bezpłatny okres próbny: $days dni',
+      few: 'Rozpocznij bezpłatny okres próbny: $days dni',
+      one: 'Rozpocznij bezpłatny okres próbny: $days dzień',
     );
     return '$_temp0';
   }
@@ -33864,9 +33872,13 @@ class AppLocalizationsPl extends AppLocalizations {
       days,
       locale: localeName,
       other:
+          'Bezpłatny okres próbny: $days dnia, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
+      many:
+          'Bezpłatny okres próbny: $days dni, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
+      few:
           'Bezpłatny okres próbny: $days dni, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
       one:
-          'Bezpłatny okres próbny: 1 dzień, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
+          'Bezpłatny okres próbny: $days dzień, następnie $price. W trakcie bezpłatnego okresu próbnego nie pobierzemy opłaty.',
     );
     return '$_temp0';
   }

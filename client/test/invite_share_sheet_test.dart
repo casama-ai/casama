@@ -111,7 +111,7 @@ void main() {
     expect(find.text('For Maya. Pick how to send it.'), findsOneWidget);
     expect(find.text("Maya, you're invited to Casama"), findsOneWidget);
     expect(
-      find.text('Plus \$2 of free usage after the first chat'),
+      find.text('And \$2 of free usage after the first chat'),
       findsOneWidget,
     );
     expect(find.text('casama.ai/i/K7M2QX?to=Maya'), findsOneWidget);

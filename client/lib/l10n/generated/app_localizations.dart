@@ -49644,7 +49644,7 @@ abstract class AppLocalizations {
   /// **'Set up my morning brief for tomorrow at 8am with my priorities and weather.'**
   String get suggestMorningBrief;
 
-  /// No description provided for @bundleCardTitle.
+  /// Title of the card in chat that lists the steps a bot plans to take and asks the person to approve together: a plan of work, never a subscription plan. {bot} is the bot's name.
   ///
   /// In en, this message translates to:
   /// **'{bot}\'s plan'**
@@ -51117,7 +51117,7 @@ abstract class AppLocalizations {
   /// Browser settings switch for pop-up windows.
   ///
   /// In en, this message translates to:
-  /// **'Block Pop-up Windows'**
+  /// **'Block pop-ups'**
   String get appBrowserBlockPopups;
 
   /// Help under the pop-up switch when it is on.
@@ -51693,7 +51693,7 @@ abstract class AppLocalizations {
   /// Invite sheet: the perk line on the link card preview when new people get free usage. {amount} is a money amount such as $2.
   ///
   /// In en, this message translates to:
-  /// **'Plus {amount} of free usage after the first chat'**
+  /// **'And {amount} of free usage after the first chat'**
   String inviteCardPerkBonus(String amount);
 
   /// Invite sheet: the perk line on the link card preview while Casama Cloud is invite-only.

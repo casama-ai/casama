@@ -4653,7 +4653,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return '有什么都可以问 $bot，或轻点下方灵感开始。';
+    return '有什么都可以问 $bot，或轻点下方灵感。';
   }
 
   @override
@@ -4864,68 +4864,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newBotSubtitle => '拥有自己电脑和记忆的队友。';
 
   @override
-  String get newBotStartTitle => 'What should your bot do?';
+  String get newBotStartTitle => '你的机器人要做什么？';
 
   @override
-  String get newBotDescribeHint =>
-      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+  String get newBotDescribeHint => '用一句话描述，例如“盯着我的收件箱并起草回复”';
 
   @override
-  String get newBotOrPersona => 'Or start from a persona';
+  String get newBotOrPersona => '或从角色设定开始';
 
   @override
-  String get newBotImport => 'Import a bot';
+  String get newBotImport => '导入机器人';
 
   @override
-  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+  String get newBotImportHelp => '从文件、Agent 文件夹或粘贴的设置导入';
 
   @override
-  String get newBotStartBlank => 'Start blank';
+  String get newBotStartBlank => '从空白开始';
 
   @override
-  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+  String get newBotStartBlankHelp => '先取个名字，之后再告诉它要做什么';
 
   @override
-  String get newBotDrafting => 'Drafting your bot…';
+  String get newBotDrafting => '正在起草你的机器人…';
 
   @override
-  String get newBotDraftOffline =>
-      'Couldn\'t draft it just now, so your words became its instructions.';
+  String get newBotDraftOffline => '暂时无法起草，所以先把你的话当作它的指令。';
 
   @override
-  String get newBotCustomize => 'Customize';
+  String get newBotCustomize => '自定义';
 
   @override
-  String get newBotCustomizeHelp => 'Instructions, model and key';
+  String get newBotCustomizeHelp => '指令、模型和密钥';
 
   @override
-  String get newBotCustomizeHelpCloud => 'Instructions';
+  String get newBotCustomizeHelpCloud => '指令';
 
   @override
   String newBotCreateNamed(String name) {
-    return 'Create $name';
+    return '创建 $name';
   }
 
   @override
-  String get newBotChangeLook => 'Change look';
+  String get newBotChangeLook => '更换风格';
 
   @override
-  String get newBotLookTitle => 'Pick a look';
+  String get newBotLookTitle => '选择风格';
 
   @override
-  String get newBotEditName => 'Edit name';
+  String get newBotEditName => '编辑名称';
 
   @override
-  String get newBotBlankSummary =>
-      'Tell it what to do in your first message, or add instructions under Customize.';
+  String get newBotBlankSummary => '在第一条消息里告诉它要做什么，或在“自定义”中添加指令。';
 
   @override
-  String get newBotInstructionsHelp =>
-      'What it does, how it works and how it talks. You can change this any time.';
+  String get newBotInstructionsHelp => '它做什么、怎么工作、怎么说话。你随时可以更改。';
 
   @override
   String newBotMeetTitle(String name) {
-    return 'Meet $name';
+    return '认识 $name';
   }
 
   @override
@@ -10276,81 +10272,78 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatAppsRow => 'Telegram、邮箱、短信、Slack、WhatsApp 等';
 
   @override
-  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+  String get whatsappAgentTitle => 'WhatsApp（个人代理）';
 
   @override
   String whatsappAgentSubtitle(String bot) {
-    return 'Chat with $bot from your own WhatsApp using an agent API key';
+    return '用你自己的 WhatsApp 和代理 API 密钥与 $bot 聊天';
   }
 
   @override
-  String get whatsappAgentConnect => 'Connect WhatsApp';
+  String get whatsappAgentConnect => '连接 WhatsApp';
 
   @override
-  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+  String get whatsappAgentConnectTitle => '连接 WhatsApp';
 
   @override
   String get whatsappAgentConnectHelp =>
-      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+      '在 WhatsApp 中创建个人代理并粘贴它的 API 密钥。只有你能给它发消息。';
 
   @override
   String get whatsappAgentStep1 =>
-      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+      '1. 打开 WhatsApp → 设置 → 代理 → 添加代理，给它取个名字，然后轻点“添加”。';
 
   @override
-  String get whatsappAgentStep2 =>
-      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+  String get whatsappAgentStep2 => '2. 打开代理的聊天，轻点“聊天信息”→“API 密钥”，然后复制密钥。';
 
   @override
-  String get whatsappAgentStep3 =>
-      '3. Paste the API key below and tap Connect.';
+  String get whatsappAgentStep3 => '3. 把 API 密钥粘贴到下方，然后轻点“连接”。';
 
   @override
   String get whatsappAgentPrivacyNote =>
-      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+      '在支持的国家和地区提供。与第三方代理的聊天由 Meta 管理，没有端到端加密。';
 
   @override
-  String get whatsappAgentLearnMore => 'WhatsApp help';
+  String get whatsappAgentLearnMore => 'WhatsApp 帮助';
 
   @override
-  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+  String get whatsappAgentModeAgent => '个人代理（API 密钥）';
 
   @override
-  String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
+  String get whatsappAgentModeCloud => 'Business Cloud API（webhook）';
 
   @override
-  String get whatsappAgentConnectedTitle => 'Almost done';
+  String get whatsappAgentConnectedTitle => '快完成了';
 
   @override
   String whatsappAgentConnectedBody(String bot) {
-    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+    return '在 WhatsApp 中给你的新代理发一条消息，就能开始和 $bot 聊天。';
   }
 
   @override
-  String get whatsappAgentStatusConnected => 'Connected';
+  String get whatsappAgentStatusConnected => '已连接';
 
   @override
-  String get whatsappAgentStatusWaiting =>
-      'Waiting for your first message in WhatsApp';
+  String get whatsappAgentStatusWaiting => '等待你在 WhatsApp 中发出第一条消息';
 
   @override
-  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+  String get whatsappAgentStatusInvalidKey => 'API 密钥已失效';
 
   @override
-  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+  String get whatsappAgentStatusConflict => '另一个应用正在使用这个 API 密钥';
 
   @override
-  String get whatsappAgentStatusPaused => 'Paused';
+  String get whatsappAgentStatusPaused => '已暂停';
 
   @override
-  String get whatsappAgentUpdateKey => 'Update API key';
+  String get whatsappAgentUpdateKey => '更新 API 密钥';
 
   @override
   String get whatsappAgentUpdateKeyHelp =>
-      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+      '如果你生成了新密钥或重新安装了 WhatsApp，请粘贴“聊天信息 → API 密钥”中的新 API 密钥。';
 
   @override
-  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+  String get whatsappAgentKeyUpdated => 'WhatsApp API 密钥已更新';
 
   @override
   String get botEmail => '邮箱地址';
@@ -13118,7 +13111,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '在 Casama Cloud 上：OpenRouter 会将请求转发给 DeepSeek（聊天与摘要）、Google（图片、朗读与视频）、OpenAI（听写、语音消息与记忆搜索），以及 TypeSafe、Perplexity 和 OpenAI（安全与操作检查）。实时语音通话直接发送给 Google Gemini Live。网页搜索查询会发送给 Parallel、Serper 或 DeepSeek。如果你添加了自己的 API 密钥，数据会直接发送给该提供商。';
 
   @override
-  String get aiConsentWhyTitle => '数据保护与您的控制权';
+  String get aiConsentWhyTitle => '数据保护与你的控制权';
 
   @override
   String get aiConsentWhy =>
@@ -14580,105 +14573,98 @@ class AppLocalizationsZh extends AppLocalizations {
       '适用于桌面版和 Android 版 Firefox 的侧边栏';
 
   @override
-  String get webGetAppRailLabel => 'Get app';
+  String get webGetAppRailLabel => '获取应用';
 
   @override
-  String get webGetAppSidebarMac => 'Get Mac app';
+  String get webGetAppSidebarMac => '获取 Mac 应用';
 
   @override
-  String get webGetAppSidebarWindows => 'Get Windows app';
+  String get webGetAppSidebarWindows => '获取 Windows 应用';
 
   @override
-  String get webGetAppSidebarLinux => 'Get Linux app';
+  String get webGetAppSidebarLinux => '获取 Linux 应用';
 
   @override
   String webGetAppSheetTitle(String os) {
-    return 'Get Casama for $os';
+    return '获取 $os 版 Casama';
   }
 
   @override
-  String get webGetAppSheetSubtitle =>
-      'Same bots, chats, files and routines — faster and always one shortcut away.';
+  String get webGetAppSheetSubtitle => '同样的机器人、聊天、文件和例行任务，而且更快，随时一点就开。';
 
   @override
-  String get webGetAppPerkDock =>
-      'Stays in your dock with native notifications';
+  String get webGetAppPerkDock => '常驻 Dock，提供原生通知';
 
   @override
-  String get webGetAppPerkBrowser =>
-      'Faster offline cache and built-in app browser';
+  String get webGetAppPerkBrowser => '离线缓存更快，内置应用浏览器';
 
   @override
-  String get webGetAppPerkComputer =>
-      'Pair your own computer or self-host in one click';
+  String get webGetAppPerkComputer => '一键配对你自己的电脑或自行部署';
 
   @override
-  String get webGetAppDownloadMac => 'Download for Mac';
+  String get webGetAppDownloadMac => '下载 Mac 版';
 
   @override
-  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+  String get webGetAppDownloadWindows => '从 Microsoft Store 获取';
 
   @override
-  String get webGetAppDownloadLinux => 'Download for Linux';
+  String get webGetAppDownloadLinux => '下载 Linux 版';
 
   @override
-  String get webGetAppDownloadAndroid => 'Get on Google Play';
+  String get webGetAppDownloadAndroid => '前往 Google Play 获取';
 
   @override
-  String get webGetAppDownloadIosStore => 'Get on the App Store';
+  String get webGetAppDownloadIosStore => '在 App Store 下载';
 
   @override
-  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+  String get webGetAppDownloadIosBeta => '加入 iPhone 测试版（TestFlight）';
 
   @override
-  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+  String get webGetAppSecondaryHomebrew => '或通过 Homebrew 安装';
 
   @override
-  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+  String get webGetAppSecondaryWindowsInstaller => '直接下载安装程序';
 
   @override
-  String get webGetAppSecondarySnap => 'Install from Snap Store';
+  String get webGetAppSecondarySnap => '从 Snap Store 安装';
 
   @override
-  String get webGetAppPhoneQrTitle => 'Also on your phone';
+  String get webGetAppPhoneQrTitle => '手机上也能用';
 
   @override
-  String get webGetAppPhoneQrBody =>
-      'Scan to get Android or iPhone & approve steps in 1 tap.';
+  String get webGetAppPhoneQrBody => '扫码获取 Android 或 iPhone 版，一点即可批准步骤。';
 
   @override
-  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+  String get webGetAppAllPlatforms => '所有设备和浏览器扩展程序';
 
   @override
-  String get webGetAppHideSidebar => 'Hide from sidebar';
+  String get webGetAppHideSidebar => '从侧边栏隐藏';
 
   @override
   String webNativeCardTitle(String os) {
-    return 'Get Casama for $os';
+    return '获取 $os 版 Casama';
   }
 
   @override
-  String get webNativeCardDesktopBody =>
-      'Native notifications, dock access, offline speed, and a built-in browser.';
+  String get webNativeCardDesktopBody => '原生通知、Dock 快速打开、离线速度，还有内置浏览器。';
 
   @override
-  String get webNativeCardMobileBody =>
-      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+  String get webNativeCardMobileBody => '晨间简报的推送通知、一点即可批准，还有语音通话。';
 
   @override
   String webNativeCardPrimary(String os) {
-    return 'Get $os app';
+    return '获取 $os 应用';
   }
 
   @override
-  String get webNativeCardAllDevices => 'All devices';
+  String get webNativeCardAllDevices => '所有设备';
 
   @override
-  String get webOpenInAppLabel => 'Open in the Casama app';
+  String get webOpenInAppLabel => '在 Casama 应用中打开';
 
   @override
   String webNotificationsNativeFallback(String os) {
-    return 'Or get Casama for $os for reliable alerts';
+    return '或获取 $os 版 Casama，通知更可靠';
   }
 
   @override
@@ -29641,7 +29627,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已暂时搁置 $count 个想法',
+      other: '暂时搁置 $count 个想法',
     );
     return '$_temp0';
   }
@@ -31040,7 +31026,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appBrowserBlockExternalHelp => '阻止网站将你从 Casama 跳转到其他应用';
 
   @override
-  String get appBrowserBlockPopups => '阻止弹出窗口';
+  String get appBrowserBlockPopups => '阻止弹出式窗口';
 
   @override
   String get appBrowserPopupsBlocked => '弹出窗口已被阻止';
@@ -31287,7 +31273,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String limitOfferTry(String plan, int days) {
-    return '免费试用 $plan $days 天';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+    );
+    return '免费试用 $plan $_temp0';
   }
 
   @override
@@ -31367,34 +31358,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linuxCloseConfirmCancel => '保持打开';
 
   @override
-  String get inviteSheetTitle => 'Send Your Invite';
+  String get inviteSheetTitle => '发送你的邀请';
 
   @override
-  String get inviteSheetSubtitle => 'Pick how to send it.';
+  String get inviteSheetSubtitle => '选择发送方式。';
 
   @override
   String inviteSheetSubtitleNamed(String name) {
-    return 'For $name. Pick how to send it.';
+    return '给 $name。选择发送方式。';
   }
 
   @override
-  String get inviteCardHeadline => 'You\'re invited to Casama';
+  String get inviteCardHeadline => '你受邀加入 Casama';
 
   @override
   String inviteCardHeadlineNamed(String name) {
-    return '$name, you\'re invited to Casama';
+    return '$name，你受邀加入 Casama';
   }
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'Plus $amount of free usage after the first chat';
+    return '首次聊天后再送 $amount 免费用量';
   }
 
   @override
-  String get inviteCardPerkScarce => 'Skip the waitlist and get in right away';
+  String get inviteCardPerkScarce => '跳过候补名单，马上就能使用';
 
   @override
-  String get inviteCardPerk => 'AI teammates that get things done for you';
+  String get inviteCardPerk => '能替你把事办妥的 AI 队友';
 
   @override
   String get inviteSendWhatsApp => 'WhatsApp';
@@ -31403,146 +31394,138 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inviteSendTelegram => 'Telegram';
 
   @override
-  String get inviteSendMessages => 'Messages';
+  String get inviteSendMessages => '消息';
 
   @override
-  String get inviteSendEmail => 'Email';
+  String get inviteSendEmail => '电子邮件';
 
   @override
-  String get inviteSendMore => 'More';
+  String get inviteSendMore => '更多';
 
   @override
-  String get inviteSendFailed =>
-      'Couldn\'t open that app. Pick it from More instead.';
+  String get inviteSendFailed => '无法打开该应用，请改从“更多”中选择。';
 
   @override
-  String get inviteEmailSubject => 'Your invite to Casama';
+  String get inviteEmailSubject => '你的 Casama 邀请';
 
   @override
-  String get inviteStory => 'Share to Story';
+  String get inviteStory => '分享到快拍';
 
   @override
-  String get inviteStoryHelp =>
-      'A picture with your QR code, for Stories and Status';
+  String get inviteStoryHelp => '带有你的二维码的图片，适合快拍和状态';
 
   @override
-  String get inviteQr => 'Show QR Code';
+  String get inviteQr => '显示二维码';
 
   @override
-  String get inviteQrHelp => 'For a friend who\'s right next to you';
+  String get inviteQrHelp => '适合就在你身旁的好友';
 
   @override
-  String get inviteContacts => 'From Contacts';
+  String get inviteContacts => '从通讯录选择';
 
   @override
-  String get inviteContactsHelp =>
-      'Pick a friend. Their details stay on this device.';
+  String get inviteContactsHelp => '选择一位好友。对方的资料会留在这台设备上。';
 
   @override
-  String get inviteCopyLinkHelp => 'Paste it anywhere';
+  String get inviteCopyLinkHelp => '随处都能粘贴';
 
   @override
-  String get inviteWatchFilm => 'Watch the Casama Film';
+  String get inviteWatchFilm => '观看 Casama 短片';
 
   @override
-  String get inviteStoryHeadline => 'I saved you a Casama invite';
+  String get inviteStoryHeadline => '我给你留了一个 Casama 邀请';
 
   @override
   String inviteStoryHeadlineNamed(String name) {
-    return '$name, I saved you a Casama invite';
+    return '$name，我给你留了一个 Casama 邀请';
   }
 
   @override
-  String get inviteStoryScan => 'Scan to join';
+  String get inviteStoryScan => '扫码注册';
 
   @override
-  String get inviteStoryShare => 'Share Picture';
+  String get inviteStoryShare => '分享图片';
 
   @override
-  String get inviteStoryPick => 'Swipe to pick a picture';
+  String get inviteStoryPick => '滑动选择图片';
 
   @override
-  String get inviteStoryFailed => 'Couldn\'t make the picture. Try again.';
+  String get inviteStoryFailed => '无法生成图片，请重试。';
 
   @override
-  String get inviteQrTitle => 'Scan to Join Casama';
+  String get inviteQrTitle => '扫码注册 Casama';
 
   @override
-  String get inviteQrBody =>
-      'Let your friend scan this with their phone\'s camera.';
+  String get inviteQrBody => '让你的好友用手机相机扫描这个二维码。';
 
   @override
   String inviteQrCode(String code) {
-    return 'Code $code';
+    return '代码 $code';
   }
 
   @override
-  String get inviteQrShare => 'Share QR Code';
+  String get inviteQrShare => '分享二维码';
 
   @override
-  String get inviteQrClose => 'Close';
+  String get inviteQrClose => '关闭';
 
   @override
   String inviteContactsTitle(String name) {
-    return 'Send to $name';
+    return '发送给 $name';
   }
 
   @override
-  String get inviteContactsTitlePlain => 'Send Your Invite';
+  String get inviteContactsTitlePlain => '发送你的邀请';
 
   @override
-  String get inviteContactsBody =>
-      'Their name goes on the invite page. Nothing else leaves this device.';
+  String get inviteContactsBody => '对方的名字会显示在邀请页面上。除此之外，没有任何资料会离开这台设备。';
 
   @override
-  String get inviteContactsNone =>
-      'This contact has no phone number or email. Pick another way to send it.';
+  String get inviteContactsNone => '这位联系人没有电话号码或电子邮件，请改用其他方式发送。';
 
   @override
-  String get inviteContactsDenied =>
-      'Casama can\'t see your contacts. You can allow it in Settings.';
+  String get inviteContactsDenied => 'Casama 无法读取你的通讯录。你可以在“设置”中允许。';
 
   @override
-  String get inviteContactsOpenSettings => 'Open Settings';
+  String get inviteContactsOpenSettings => '打开设置';
 
   @override
-  String get inviteStatJoined => 'Joined';
+  String get inviteStatJoined => '已注册';
 
   @override
-  String get inviteStatQualified => 'Qualified';
+  String get inviteStatQualified => '符合条件';
 
   @override
-  String get inviteStatEarned => 'Earned';
+  String get inviteStatEarned => '已获得';
 
   @override
-  String get inviteStatLeft => 'Invites Left';
+  String get inviteStatLeft => '剩余邀请';
 
   @override
-  String get settingsFilm => 'Watch the Casama Film';
+  String get settingsFilm => '观看 Casama 短片';
 
   @override
-  String get settingsWordsFilm =>
-      'intro video movie tour demo trailer about what is casama';
+  String get settingsWordsFilm => '介绍 视频 短片 电影 导览 演示 预告 关于 什么是 casama';
 
   @override
-  String get madeWithCasama => 'Made with Casama';
+  String get madeWithCasama => '用 Casama 制作';
 
   @override
-  String get runReelOffer => 'Share a Replay';
+  String get runReelOffer => '分享回放';
 
   @override
   String runReelOfferHint(String bot) {
-    return 'Make a short video of what $bot did on its screen';
+    return '制作一段短视频，记录 $bot 在它的屏幕上做了什么';
   }
 
   @override
   String runReelSubtitle(String bot) {
-    return 'A short, sped-up video of $bot at work.';
+    return '$bot 工作过程的快进短视频。';
   }
 
   @override
   String runReelPrivacy(String bot) {
-    return 'This shows what was on $bot\'s screen. Check it before you share.';
+    return '这会显示 $bot 屏幕上的内容。分享前请先检查。';
   }
 
   @override
@@ -31550,163 +31533,155 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count moments',
-      one: '1 moment',
+      other: '$count 个片段',
     );
     return '$_temp0';
   }
 
   @override
-  String get runReelWide => 'Wide';
+  String get runReelWide => '横屏';
 
   @override
-  String get runReelTall => 'Tall';
+  String get runReelTall => '竖屏';
 
   @override
-  String get runReelMake => 'Make Video';
+  String get runReelMake => '制作视频';
 
   @override
-  String get runReelSending => 'Sending pictures…';
+  String get runReelSending => '正在发送图片…';
 
   @override
-  String get runReelRendering => 'Making the video…';
+  String get runReelRendering => '正在制作视频…';
 
   @override
-  String get runReelReady => 'Your replay is ready';
+  String get runReelReady => '你的回放已就绪';
 
   @override
-  String get runReelShare => 'Share';
+  String get runReelShare => '占比';
 
   @override
-  String get runReelSave => 'Save';
+  String get runReelSave => '保存';
 
   @override
   String runReelShareText(String bot, String link) {
-    return 'Watch $bot do it in Casama. Get your own: $link';
+    return '看 $bot 在 Casama 里是怎么做到的。你也来试试：$link';
   }
 
   @override
   String runReelShareTextNoLink(String bot) {
-    return 'Watch $bot do it in Casama.';
+    return '看 $bot 在 Casama 里是怎么做到的。';
   }
 
   @override
-  String get runReelLimit =>
-      'That\'s all the replays for today. You can make more tomorrow.';
+  String get runReelLimit => '今天的回放次数已用完，明天可以再制作。';
 
   @override
-  String get runReelFailed =>
-      'The video couldn\'t be made. Try again in a moment.';
+  String get runReelFailed => '无法制作视频，请稍后重试。';
 
   @override
-  String get runReelBusy =>
-      'Replays are busy right now. Try again in a minute.';
+  String get runReelBusy => '回放目前较忙，请一分钟后重试。';
 
   @override
-  String get runReelOffline => 'You\'re offline. Connect and try again.';
+  String get runReelOffline => '你目前处于离线状态，请联网后重试。';
 
   @override
-  String get runReelUnavailable =>
-      'Videos can\'t be made here, so you can share the last picture instead.';
+  String get runReelUnavailable => '这里无法制作视频，你可以改为分享最后一张图片。';
 
   @override
-  String get runReelSharePicture => 'Share Picture';
+  String get runReelSharePicture => '分享图片';
 
   @override
-  String get runReelTryAgain => 'Try Again';
+  String get runReelTryAgain => '重试';
 
   @override
   String shareMomentTitle(String bot) {
-    return 'Show someone what $bot made?';
+    return '要让别人看看 $bot 做的成果吗？';
   }
 
   @override
-  String get shareMomentSiteBody => 'Your site is live for anyone to open.';
+  String get shareMomentSiteBody => '你的网站已上线，任何人都能打开。';
 
   @override
   String shareMomentFileBody(String name) {
-    return '$name is ready.';
+    return '$name 已准备就绪。';
   }
 
   @override
   String shareMomentRunBody(String bot, int minutes) {
-    return '$bot worked on its screen for $minutes minutes. Share a replay of it.';
+    return '$bot 在它的屏幕上工作了 $minutes 分钟。分享它的回放吧。';
   }
 
   @override
-  String get shareMomentShare => 'Share';
+  String get shareMomentShare => '占比';
 
   @override
-  String get shareMomentNotNow => 'Not Now';
+  String get shareMomentNotNow => '暂不';
 
   @override
   String shareMomentSiteText(String bot, String url) {
-    return '$bot made this for me in Casama: $url';
+    return '$bot 在 Casama 里帮我做了这个：$url';
   }
 
   @override
   String shareMomentFileText(String bot) {
-    return '$bot made this for me in Casama.';
+    return '$bot 在 Casama 里帮我做了这个。';
   }
 
   @override
   String shareMadeWithCasama(String link) {
-    return 'Made with Casama: $link';
+    return '用 Casama 制作：$link';
   }
 
   @override
-  String get setappMembershipTitle => 'Casama on Setapp';
+  String get setappMembershipTitle => 'Setapp 上的 Casama';
 
   @override
-  String get setappMembershipRow => 'Included with your Setapp membership';
+  String get setappMembershipRow => '已包含在你的 Setapp 会员资格中';
 
   @override
   String get setappMembershipIntro =>
-      'Casama is part of your Setapp membership, so there is nothing to buy and no plan to pick here.';
+      'Casama 已包含在你的 Setapp 会员资格内，所以不用购买，也不用在这里选择方案。';
 
   @override
-  String get setappIncludedTitle => 'What your membership includes';
+  String get setappIncludedTitle => '你的会员资格包含';
 
   @override
   String get setappIncludedLocal =>
-      'Local models: run Ollama, LM Studio or vLLM on this Mac, with no limit and no cost.';
+      '本地模型：在这台 Mac 上运行 Ollama、LM Studio 或 vLLM，不限用量，也不用付费。';
 
   @override
   String get setappIncludedKeys =>
-      'Your own keys: use OpenAI, Anthropic, Gemini or OpenRouter at their own prices.';
+      '自有密钥：使用 OpenAI、Anthropic、Gemini 或 OpenRouter，按它们各自的价格计费。';
 
   @override
-  String get setappIncludedSandbox =>
-      'Your own sandboxes: run bot computers on a provider you already pay for.';
+  String get setappIncludedSandbox => '自己的沙盒：在你已付费的提供商上运行机器人的电脑。';
 
   @override
-  String get setappIncludedServer =>
-      'Your own server: install Casama on this Mac or any computer you own, in one click.';
+  String get setappIncludedServer => '自己的服务器：一键把 Casama 安装在这台 Mac 或任何你拥有的电脑上。';
 
   @override
-  String get setappIncludedCloud =>
-      'Casama Cloud\'s free allowance, to try bots and computers with nothing set up.';
+  String get setappIncludedCloud => 'Casama Cloud 的免费用量，让你什么都不用设置，就能试用机器人和电脑。';
 
   @override
-  String get setappLimitTitle => 'You\'ve used Casama Cloud\'s free allowance';
+  String get setappLimitTitle => '你已用完 Casama Cloud 的免费用量';
 
   @override
   String get setappLimitBody =>
-      'Your Setapp membership covers the app. Casama Cloud\'s free allowance is used up for now, and it refills on its own. To keep going right away, use a model key, a local model or your own server.';
+      '你的 Setapp 会员资格涵盖应用本身。Casama Cloud 的免费用量目前已用完，之后会自动补充。想立刻继续，可以使用模型密钥、本地模型或你自己的服务器。';
 
   @override
   String setappLimitBodyReason(String reason) {
-    return '$reason Your Setapp membership covers the app. To keep going right away, use a model key, a local model or your own server.';
+    return '$reason 你的 Setapp 会员资格涵盖应用本身。想立刻继续，可以使用模型密钥、本地模型或你自己的服务器。';
   }
 
   @override
-  String get setappAddKey => 'Add a model key';
+  String get setappAddKey => '添加模型密钥';
 
   @override
-  String get setappOwnSandbox => 'Use your own sandbox';
+  String get setappOwnSandbox => '使用你自己的沙盒';
 
   @override
-  String get setappOwnServer => 'Run your own server';
+  String get setappOwnServer => '运行你自己的服务器';
 
   @override
   String upgradeBannerTryPlus(int days) {
@@ -31979,19 +31954,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingIntroChipApprovals => 'Asks before acting';
+  String get onboardingIntroChipApprovals => '动手前先询问';
 
   @override
-  String get onboardingWatchOverview => 'Watch 60s overview';
+  String get onboardingWatchOverview => '观看 60 秒简介';
 
   @override
   String onboardingWatchDemo(int seconds) {
-    return 'Watch ${seconds}s demo';
+    return '观看 $seconds 秒演示';
   }
 
   @override
   String get notificationsPrimerContextualBody =>
-      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+      '机器人完成任务、执行例行任务或需要你批准时，我们会通知你。';
 
   @override
   String get paywallContinueFree => '继续使用免费版';
@@ -32009,41 +31984,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallHeroGoalOrganizeTitle => '让整周安排井井有条';
 
   @override
-  String get starterCapDailyRoutine => 'Routine';
+  String get starterCapDailyRoutine => '例行任务';
 
   @override
   String get starterCapConnectsGmail => 'Gmail';
 
   @override
-  String get starterCapGoogleCalendar => 'Calendar';
+  String get starterCapGoogleCalendar => '日历';
 
   @override
-  String get starterCapLiveBrowser => 'Live browser';
+  String get starterCapLiveBrowser => '实时浏览器';
 
   @override
-  String get starterCapPriceWatch => 'Price watch';
+  String get starterCapPriceWatch => '价格监控';
 
   @override
-  String get starterCapDeepResearch => 'Research';
+  String get starterCapDeepResearch => '研究';
 
   @override
-  String get starterCapLiveWebsite => 'Website';
+  String get starterCapLiveWebsite => '网站';
 
   @override
-  String get starterCapSlidesPdf => 'Slides';
+  String get starterCapSlidesPdf => '幻灯片';
 
   @override
   String get starterCapConnectsGithub => 'GitHub';
 
   @override
-  String get starterCapSmartReminders => 'Schedule';
+  String get starterCapSmartReminders => '排期定时启动';
 
   @override
-  String get starterCrewsCardTitle => 'Explore starter crews';
+  String get starterCrewsCardTitle => '探索初始机器人团队';
 
   @override
-  String get starterCrewsCardSubtitle =>
-      'Add ready-made bots for work, research or life';
+  String get starterCrewsCardSubtitle => '添加现成的机器人，处理工作、研究或生活大小事';
 
   @override
   String get paywallCoreBestValue => '最超值';
@@ -35486,7 +35460,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return '詢問 $bot 任何問題，或點一下下方的點子即可開始。';
+    return '問 $bot 任何事，或點一下下方的點子。';
   }
 
   @override
@@ -35694,6 +35668,67 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get newBotSubtitle => '擁有自己電腦與記憶的隊友。';
+
+  @override
+  String get newBotStartTitle => '你的機器人要做什麼？';
+
+  @override
+  String get newBotDescribeHint => '用一句話描述，例如「看管我的收件匣並草擬回覆」';
+
+  @override
+  String get newBotOrPersona => '或從角色設定開始';
+
+  @override
+  String get newBotImport => '匯入機器人';
+
+  @override
+  String get newBotImportHelp => '從檔案、Agent 資料夾或貼上的設定匯入';
+
+  @override
+  String get newBotStartBlank => '從空白開始';
+
+  @override
+  String get newBotStartBlankHelp => '先取個名字，之後再告訴它要做什麼';
+
+  @override
+  String get newBotDrafting => '正在草擬你的機器人…';
+
+  @override
+  String get newBotDraftOffline => '暫時無法草擬，所以先把你的話當作它的指令。';
+
+  @override
+  String get newBotCustomize => '自訂';
+
+  @override
+  String get newBotCustomizeHelp => '指令、模型和金鑰';
+
+  @override
+  String get newBotCustomizeHelpCloud => '指令';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return '建立 $name';
+  }
+
+  @override
+  String get newBotChangeLook => '更換風格';
+
+  @override
+  String get newBotLookTitle => '選擇風格';
+
+  @override
+  String get newBotEditName => '編輯名稱';
+
+  @override
+  String get newBotBlankSummary => '在第一則訊息告訴它要做什麼，或在「自訂」中加入指令。';
+
+  @override
+  String get newBotInstructionsHelp => '它做什麼、怎麼運作、怎麼說話。你隨時可以更改。';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return '認識 $name';
+  }
 
   @override
   String get appearance => '外觀';
@@ -40807,6 +40842,80 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get chatAppsRow => 'Telegram、電子郵件、簡訊、Slack、WhatsApp 等';
 
   @override
+  String get whatsappAgentTitle => 'WhatsApp（個人代理）';
+
+  @override
+  String whatsappAgentSubtitle(String bot) {
+    return '用你自己的 WhatsApp 和代理 API 金鑰與 $bot 聊天';
+  }
+
+  @override
+  String get whatsappAgentConnect => '連結 WhatsApp';
+
+  @override
+  String get whatsappAgentConnectTitle => '連結 WhatsApp';
+
+  @override
+  String get whatsappAgentConnectHelp =>
+      '在 WhatsApp 建立個人代理並貼上它的 API 金鑰。只有你能傳訊息給它。';
+
+  @override
+  String get whatsappAgentStep1 =>
+      '1. 開啟 WhatsApp → 設定 → 代理 → 新增代理，為它取個名字，然後點「新增」。';
+
+  @override
+  String get whatsappAgentStep2 => '2. 開啟代理的聊天，點「聊天資訊」→「API 金鑰」，然後複製金鑰。';
+
+  @override
+  String get whatsappAgentStep3 => '3. 把 API 金鑰貼到下方，然後點「連結」。';
+
+  @override
+  String get whatsappAgentPrivacyNote =>
+      '在支援的國家和地區提供。與第三方代理的聊天由 Meta 管理，沒有端對端加密。';
+
+  @override
+  String get whatsappAgentLearnMore => 'WhatsApp 說明';
+
+  @override
+  String get whatsappAgentModeAgent => '個人代理（API 金鑰）';
+
+  @override
+  String get whatsappAgentModeCloud => 'Business Cloud API（webhook）';
+
+  @override
+  String get whatsappAgentConnectedTitle => '快完成了';
+
+  @override
+  String whatsappAgentConnectedBody(String bot) {
+    return '在 WhatsApp 傳訊息給你的新代理，就能開始和 $bot 聊天。';
+  }
+
+  @override
+  String get whatsappAgentStatusConnected => '已連結';
+
+  @override
+  String get whatsappAgentStatusWaiting => '等待你在 WhatsApp 的第一則訊息';
+
+  @override
+  String get whatsappAgentStatusInvalidKey => 'API 金鑰已失效';
+
+  @override
+  String get whatsappAgentStatusConflict => '另一個應用程式正在使用這組 API 金鑰';
+
+  @override
+  String get whatsappAgentStatusPaused => '已暫停';
+
+  @override
+  String get whatsappAgentUpdateKey => '更新 API 金鑰';
+
+  @override
+  String get whatsappAgentUpdateKeyHelp =>
+      '如果你產生了新金鑰或重新安裝了 WhatsApp，請貼上「聊天資訊 → API 金鑰」中的新 API 金鑰。';
+
+  @override
+  String get whatsappAgentKeyUpdated => 'WhatsApp API 金鑰已更新';
+
+  @override
   String get botEmail => '電子郵件地址';
 
   @override
@@ -43023,6 +43132,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get heardFromYoutube => 'YouTube';
 
   @override
+  String get heardFromAppStore => 'App Store / Play Store';
+
+  @override
+  String get heardFromReddit => 'Reddit';
+
+  @override
+  String get heardFromX => 'X';
+
+  @override
+  String get heardFromGithub => 'GitHub';
+
+  @override
   String get heardFromFriend => '好友介紹';
 
   @override
@@ -43549,7 +43670,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '在 Casama Cloud 上：OpenRouter 會將請求轉送給 DeepSeek（聊天與摘要）、Google（圖片、朗讀與影片）、OpenAI（聽寫、語音訊息與記憶搜尋），以及 TypeSafe、Perplexity 與 OpenAI（安全與操作檢查）。即時語音通話會直接傳送給 Google Gemini Live。網頁搜尋查詢會傳送給 Parallel、Serper 或 DeepSeek。如果你加入自己的 API 金鑰，資料會直接傳送給該供應商。';
 
   @override
-  String get aiConsentWhyTitle => '資料保護與您的控制權';
+  String get aiConsentWhyTitle => '資料保護與你的控制權';
 
   @override
   String get aiConsentWhy =>
@@ -44791,6 +44912,101 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get otherDevicesItemFirefoxSubtitle =>
       '適用於桌面版與 Android 版 Firefox 的側邊欄';
+
+  @override
+  String get webGetAppRailLabel => '下載應用程式';
+
+  @override
+  String get webGetAppSidebarMac => '下載 Mac 應用程式';
+
+  @override
+  String get webGetAppSidebarWindows => '下載 Windows 應用程式';
+
+  @override
+  String get webGetAppSidebarLinux => '下載 Linux 應用程式';
+
+  @override
+  String webGetAppSheetTitle(String os) {
+    return '下載 $os 版 Casama';
+  }
+
+  @override
+  String get webGetAppSheetSubtitle => '一樣的機器人、聊天、檔案和例行任務，而且更快，隨時一點就開。';
+
+  @override
+  String get webGetAppPerkDock => '常駐 Dock，提供原生通知';
+
+  @override
+  String get webGetAppPerkBrowser => '離線快取更快，內建應用程式瀏覽器';
+
+  @override
+  String get webGetAppPerkComputer => '一鍵配對你自己的電腦或自行架設';
+
+  @override
+  String get webGetAppDownloadMac => '下載 Mac 版';
+
+  @override
+  String get webGetAppDownloadWindows => '從 Microsoft Store 下載';
+
+  @override
+  String get webGetAppDownloadLinux => '下載 Linux 版';
+
+  @override
+  String get webGetAppDownloadAndroid => '前往 Google Play 下載';
+
+  @override
+  String get webGetAppDownloadIosStore => '在 App Store 下載';
+
+  @override
+  String get webGetAppDownloadIosBeta => '加入 iPhone 測試版（TestFlight）';
+
+  @override
+  String get webGetAppSecondaryHomebrew => '或透過 Homebrew 安裝';
+
+  @override
+  String get webGetAppSecondaryWindowsInstaller => '直接下載安裝程式';
+
+  @override
+  String get webGetAppSecondarySnap => '從 Snap Store 安裝';
+
+  @override
+  String get webGetAppPhoneQrTitle => '手機也能用';
+
+  @override
+  String get webGetAppPhoneQrBody => '掃描即可下載 Android 或 iPhone 版，一點就能核准步驟。';
+
+  @override
+  String get webGetAppAllPlatforms => '所有裝置與瀏覽器擴充功能';
+
+  @override
+  String get webGetAppHideSidebar => '從側邊欄隱藏';
+
+  @override
+  String webNativeCardTitle(String os) {
+    return '下載 $os 版 Casama';
+  }
+
+  @override
+  String get webNativeCardDesktopBody => '原生通知、Dock 快速開啟、離線速度，還有內建瀏覽器。';
+
+  @override
+  String get webNativeCardMobileBody => '晨間簡報的推播通知、一點即可核准，還有語音通話。';
+
+  @override
+  String webNativeCardPrimary(String os) {
+    return '下載 $os 應用程式';
+  }
+
+  @override
+  String get webNativeCardAllDevices => '所有裝置';
+
+  @override
+  String get webOpenInAppLabel => '在 Casama 應用程式中開啟';
+
+  @override
+  String webNotificationsNativeFallback(String os) {
+    return '或下載 $os 版 Casama，通知更可靠';
+  }
 
   @override
   String get pairDeviceHelp => '用手機相機掃描這個條碼。或者在手機上的 Casama 點選「登入 → 掃描條碼」。';
@@ -57240,7 +57456,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已收起 $count 個點子',
+      other: '收起 $count 個點子',
     );
     return '$_temp0';
   }
@@ -58569,7 +58785,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appBrowserBlockExternalHelp => '阻止網站將你從 Casama 跳轉到其他 App';
 
   @override
-  String get appBrowserBlockPopups => '封鎖彈出視窗';
+  String get appBrowserBlockPopups => '封鎖彈出式視窗';
 
   @override
   String get appBrowserPopupsBlocked => '彈出視窗已被封鎖';
@@ -58816,7 +59032,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String limitOfferTry(String plan, int days) {
-    return '免費試用 $plan $days 天';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 天',
+    );
+    return '免費試用 $plan $_temp0';
   }
 
   @override
@@ -58894,6 +59115,333 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get linuxCloseConfirmCancel => '保持開啟';
+
+  @override
+  String get inviteSheetTitle => '傳送你的邀請';
+
+  @override
+  String get inviteSheetSubtitle => '選擇傳送方式。';
+
+  @override
+  String inviteSheetSubtitleNamed(String name) {
+    return '給 $name。選擇傳送方式。';
+  }
+
+  @override
+  String get inviteCardHeadline => '你受邀加入 Casama';
+
+  @override
+  String inviteCardHeadlineNamed(String name) {
+    return '$name，你受邀加入 Casama';
+  }
+
+  @override
+  String inviteCardPerkBonus(String amount) {
+    return '第一次聊天後再送 $amount 免費額度';
+  }
+
+  @override
+  String get inviteCardPerkScarce => '跳過候補名單，馬上就能使用';
+
+  @override
+  String get inviteCardPerk => '能替你把事辦妥的 AI 隊友';
+
+  @override
+  String get inviteSendWhatsApp => 'WhatsApp';
+
+  @override
+  String get inviteSendTelegram => 'Telegram';
+
+  @override
+  String get inviteSendMessages => '訊息';
+
+  @override
+  String get inviteSendEmail => '電子郵件';
+
+  @override
+  String get inviteSendMore => '更多';
+
+  @override
+  String get inviteSendFailed => '無法開啟該應用程式，請改從「更多」選擇。';
+
+  @override
+  String get inviteEmailSubject => '你的 Casama 邀請';
+
+  @override
+  String get inviteStory => '分享到限時動態';
+
+  @override
+  String get inviteStoryHelp => '附有 QR code 的圖片，適合限時動態和狀態';
+
+  @override
+  String get inviteQr => '顯示 QR code';
+
+  @override
+  String get inviteQrHelp => '適合就在你身旁的好友';
+
+  @override
+  String get inviteContacts => '從聯絡人選擇';
+
+  @override
+  String get inviteContactsHelp => '選擇一位好友。對方的資料會留在這台裝置上。';
+
+  @override
+  String get inviteCopyLinkHelp => '隨處都能貼上';
+
+  @override
+  String get inviteWatchFilm => '觀看 Casama 影片';
+
+  @override
+  String get inviteStoryHeadline => '我幫你留了一個 Casama 邀請';
+
+  @override
+  String inviteStoryHeadlineNamed(String name) {
+    return '$name，我幫你留了一個 Casama 邀請';
+  }
+
+  @override
+  String get inviteStoryScan => '掃描即可註冊';
+
+  @override
+  String get inviteStoryShare => '分享圖片';
+
+  @override
+  String get inviteStoryPick => '滑動選擇圖片';
+
+  @override
+  String get inviteStoryFailed => '無法製作圖片，請重試。';
+
+  @override
+  String get inviteQrTitle => '掃描註冊 Casama';
+
+  @override
+  String get inviteQrBody => '讓你的好友用手機相機掃描這個條碼。';
+
+  @override
+  String inviteQrCode(String code) {
+    return '代碼 $code';
+  }
+
+  @override
+  String get inviteQrShare => '分享 QR code';
+
+  @override
+  String get inviteQrClose => '關閉';
+
+  @override
+  String inviteContactsTitle(String name) {
+    return '傳送給 $name';
+  }
+
+  @override
+  String get inviteContactsTitlePlain => '傳送你的邀請';
+
+  @override
+  String get inviteContactsBody => '對方的名字會顯示在邀請頁面上。除此之外，沒有任何資料會離開這台裝置。';
+
+  @override
+  String get inviteContactsNone => '這位聯絡人沒有電話號碼或電子郵件，請改用其他方式傳送。';
+
+  @override
+  String get inviteContactsDenied => 'Casama 無法讀取你的聯絡人。你可以在「設定」中允許。';
+
+  @override
+  String get inviteContactsOpenSettings => '開啟設定';
+
+  @override
+  String get inviteStatJoined => '已註冊';
+
+  @override
+  String get inviteStatQualified => '符合資格';
+
+  @override
+  String get inviteStatEarned => '已獲得';
+
+  @override
+  String get inviteStatLeft => '剩餘邀請';
+
+  @override
+  String get settingsFilm => '觀看 Casama 影片';
+
+  @override
+  String get settingsWordsFilm => '介紹 影片 電影 導覽 示範 預告 關於 什麼是 casama';
+
+  @override
+  String get madeWithCasama => '用 Casama 製作';
+
+  @override
+  String get runReelOffer => '分享重播';
+
+  @override
+  String runReelOfferHint(String bot) {
+    return '製作一支短片，記錄 $bot 在它的螢幕上做了什麼';
+  }
+
+  @override
+  String runReelSubtitle(String bot) {
+    return '$bot 工作過程的快轉短片。';
+  }
+
+  @override
+  String runReelPrivacy(String bot) {
+    return '這會顯示 $bot 螢幕上的畫面。分享前請先檢查。';
+  }
+
+  @override
+  String runReelMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個片段',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runReelWide => '橫式';
+
+  @override
+  String get runReelTall => '直式';
+
+  @override
+  String get runReelMake => '製作影片';
+
+  @override
+  String get runReelSending => '正在傳送圖片…';
+
+  @override
+  String get runReelRendering => '正在製作影片…';
+
+  @override
+  String get runReelReady => '你的重播已備妥';
+
+  @override
+  String get runReelShare => '佔比';
+
+  @override
+  String get runReelSave => '儲存';
+
+  @override
+  String runReelShareText(String bot, String link) {
+    return '看 $bot 在 Casama 裡怎麼做到的。你也來試試：$link';
+  }
+
+  @override
+  String runReelShareTextNoLink(String bot) {
+    return '看 $bot 在 Casama 裡怎麼做到的。';
+  }
+
+  @override
+  String get runReelLimit => '今天的重播次數已用完，明天可以再製作。';
+
+  @override
+  String get runReelFailed => '無法製作影片，請稍後重試。';
+
+  @override
+  String get runReelBusy => '重播目前較忙碌，請一分鐘後重試。';
+
+  @override
+  String get runReelOffline => '你目前離線，請連上網路後重試。';
+
+  @override
+  String get runReelUnavailable => '這裡無法製作影片，你可以改為分享最後一張圖片。';
+
+  @override
+  String get runReelSharePicture => '分享圖片';
+
+  @override
+  String get runReelTryAgain => '重試';
+
+  @override
+  String shareMomentTitle(String bot) {
+    return '要讓別人看看 $bot 做的成果嗎？';
+  }
+
+  @override
+  String get shareMomentSiteBody => '你的網站已上線，任何人都能開啟。';
+
+  @override
+  String shareMomentFileBody(String name) {
+    return '$name 已準備就緒。';
+  }
+
+  @override
+  String shareMomentRunBody(String bot, int minutes) {
+    return '$bot 在它的螢幕上工作了 $minutes 分鐘。分享它的重播吧。';
+  }
+
+  @override
+  String get shareMomentShare => '佔比';
+
+  @override
+  String get shareMomentNotNow => '稍後再說';
+
+  @override
+  String shareMomentSiteText(String bot, String url) {
+    return '$bot 在 Casama 幫我做了這個：$url';
+  }
+
+  @override
+  String shareMomentFileText(String bot) {
+    return '$bot 在 Casama 幫我做了這個。';
+  }
+
+  @override
+  String shareMadeWithCasama(String link) {
+    return '用 Casama 製作：$link';
+  }
+
+  @override
+  String get setappMembershipTitle => 'Setapp 上的 Casama';
+
+  @override
+  String get setappMembershipRow => '已包含在你的 Setapp 會員資格中';
+
+  @override
+  String get setappMembershipIntro =>
+      'Casama 已包含在你的 Setapp 會員資格內，所以不用購買，也不用在這裡選擇方案。';
+
+  @override
+  String get setappIncludedTitle => '你的會員資格包含';
+
+  @override
+  String get setappIncludedLocal =>
+      '本機模型：在這台 Mac 上執行 Ollama、LM Studio 或 vLLM，不限用量，也不用付費。';
+
+  @override
+  String get setappIncludedKeys =>
+      '自有金鑰：使用 OpenAI、Anthropic、Gemini 或 OpenRouter，按它們各自的價格計費。';
+
+  @override
+  String get setappIncludedSandbox => '自己的沙盒：在你已付費的供應商上執行機器人的電腦。';
+
+  @override
+  String get setappIncludedServer => '自己的伺服器：一鍵把 Casama 安裝在這台 Mac 或任何你擁有的電腦上。';
+
+  @override
+  String get setappIncludedCloud =>
+      'Casama Cloud 的免費試用用量，讓你什麼都不用設定，就能試用機器人和電腦。';
+
+  @override
+  String get setappLimitTitle => '你已用完 Casama Cloud 的免費試用用量';
+
+  @override
+  String get setappLimitBody =>
+      '你的 Setapp 會員資格涵蓋應用程式本身。Casama Cloud 的免費試用用量目前已用完，之後會自動補充。想立刻繼續，可以使用模型金鑰、本機模型或你自己的伺服器。';
+
+  @override
+  String setappLimitBodyReason(String reason) {
+    return '$reason 你的 Setapp 會員資格涵蓋應用程式本身。想立刻繼續，可以使用模型金鑰、本機模型或你自己的伺服器。';
+  }
+
+  @override
+  String get setappAddKey => '新增模型金鑰';
+
+  @override
+  String get setappOwnSandbox => '使用你自己的沙盒';
+
+  @override
+  String get setappOwnServer => '執行你自己的伺服器';
 
   @override
   String upgradeBannerTryPlus(int days) {
@@ -59167,6 +59715,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get onboardingIntroChipApprovals => '動手前先詢問';
+
+  @override
+  String get onboardingWatchOverview => '觀看 60 秒簡介';
+
+  @override
+  String onboardingWatchDemo(int seconds) {
+    return '觀看 $seconds 秒示範';
+  }
+
+  @override
+  String get notificationsPrimerContextualBody =>
+      '機器人完成任務、執行例行任務或需要你核准時，我們會通知你。';
+
+  @override
   String get paywallContinueFree => '繼續使用免費版';
 
   @override
@@ -59180,6 +59743,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get paywallHeroGoalOrganizeTitle => '讓整週行程井然有序';
+
+  @override
+  String get starterCapDailyRoutine => '例行任務';
+
+  @override
+  String get starterCapConnectsGmail => 'Gmail';
+
+  @override
+  String get starterCapGoogleCalendar => '日曆';
+
+  @override
+  String get starterCapLiveBrowser => '即時瀏覽器';
+
+  @override
+  String get starterCapPriceWatch => '價格追蹤';
+
+  @override
+  String get starterCapDeepResearch => '研究';
+
+  @override
+  String get starterCapLiveWebsite => '網站';
+
+  @override
+  String get starterCapSlidesPdf => '投影片';
+
+  @override
+  String get starterCapConnectsGithub => 'GitHub';
+
+  @override
+  String get starterCapSmartReminders => '排程';
+
+  @override
+  String get starterCrewsCardTitle => '探索初始機器人團隊';
+
+  @override
+  String get starterCrewsCardSubtitle => '加入現成的機器人，處理工作、研究或生活大小事';
 
   @override
   String get paywallCoreBestValue => '最超值';

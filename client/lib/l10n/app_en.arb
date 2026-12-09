@@ -21606,6 +21606,7 @@
   "suggestMorningBrief": "Set up my morning brief for tomorrow at 8am with my priorities and weather.",
   "bundleCardTitle": "{bot}'s plan",
   "@bundleCardTitle": {
+    "description": "Title of the card in chat that lists the steps a bot plans to take and asks the person to approve together: a plan of work, never a subscription plan. {bot} is the bot's name.",
     "placeholders": {
       "bot": {
         "type": "String"
@@ -22393,7 +22394,7 @@
   "@appBrowserBlockExternalHelp": {
     "description": "Help under Block External App Links."
   },
-  "appBrowserBlockPopups": "Block Pop-up Windows",
+  "appBrowserBlockPopups": "Block pop-ups",
   "@appBrowserBlockPopups": {
     "description": "Browser settings switch for pop-up windows."
   },
@@ -22938,7 +22939,7 @@
       }
     }
   },
-  "inviteCardPerkBonus": "Plus {amount} of free usage after the first chat",
+  "inviteCardPerkBonus": "And {amount} of free usage after the first chat",
   "@inviteCardPerkBonus": {
     "description": "Invite sheet: the perk line on the link card preview when new people get free usage. {amount} is a money amount such as $2.",
     "placeholders": {

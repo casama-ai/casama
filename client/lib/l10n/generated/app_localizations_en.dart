@@ -32100,7 +32100,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stops sites from redirecting out of Casama into other apps';
 
   @override
-  String get appBrowserBlockPopups => 'Block Pop-up Windows';
+  String get appBrowserBlockPopups => 'Block pop-ups';
 
   @override
   String get appBrowserPopupsBlocked => 'Pop-ups are blocked';
@@ -32470,7 +32470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'Plus $amount of free usage after the first chat';
+    return 'And $amount of free usage after the first chat';
   }
 
   @override

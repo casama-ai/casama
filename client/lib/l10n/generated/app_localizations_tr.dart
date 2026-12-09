@@ -4787,7 +4787,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return 'Başlamak için $bot botuna istediğiniz her şeyi sorun veya aşağıdaki bir fikre dokunun.';
+    return '$bot botuna istediğinizi sorun veya aşağıdaki bir fikre dokunun.';
   }
 
   @override
@@ -5012,68 +5012,70 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kendi bilgisayarına ve hafızasına sahip bir ekip arkadaşı.';
 
   @override
-  String get newBotStartTitle => 'What should your bot do?';
+  String get newBotStartTitle => 'Botunuz ne yapsın?';
 
   @override
   String get newBotDescribeHint =>
-      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+      'Tek cümleyle anlatın, örneğin “Gelen kutumu izler ve yanıt taslakları hazırlar”';
 
   @override
-  String get newBotOrPersona => 'Or start from a persona';
+  String get newBotOrPersona => 'Ya da bir karakterle başlayın';
 
   @override
-  String get newBotImport => 'Import a bot';
+  String get newBotImport => 'Bot içe aktar';
 
   @override
-  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+  String get newBotImportHelp =>
+      'Bir dosyadan, ajan klasöründen veya yapıştırılan kurulumdan';
 
   @override
-  String get newBotStartBlank => 'Start blank';
+  String get newBotStartBlank => 'Boş başlat';
 
   @override
-  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+  String get newBotStartBlankHelp =>
+      'Ona bir ad verin, ne yapacağını sonra söyleyin';
 
   @override
-  String get newBotDrafting => 'Drafting your bot…';
+  String get newBotDrafting => 'Botunuz hazırlanıyor…';
 
   @override
   String get newBotDraftOffline =>
-      'Couldn\'t draft it just now, so your words became its instructions.';
+      'Şu an taslak hazırlanamadı, bu yüzden yazdıklarınız talimat olarak kullanıldı.';
 
   @override
-  String get newBotCustomize => 'Customize';
+  String get newBotCustomize => 'Özelleştir';
 
   @override
-  String get newBotCustomizeHelp => 'Instructions, model and key';
+  String get newBotCustomizeHelp => 'Talimatlar, model ve anahtar';
 
   @override
-  String get newBotCustomizeHelpCloud => 'Instructions';
+  String get newBotCustomizeHelpCloud => 'Talimatlar';
 
   @override
   String newBotCreateNamed(String name) {
-    return 'Create $name';
+    return '$name oluştur';
   }
 
   @override
-  String get newBotChangeLook => 'Change look';
+  String get newBotChangeLook => 'Temayı değiştir';
 
   @override
-  String get newBotLookTitle => 'Pick a look';
+  String get newBotLookTitle => 'Bir tema seçin';
 
   @override
-  String get newBotEditName => 'Edit name';
+  String get newBotEditName => 'Adı düzenle';
 
   @override
   String get newBotBlankSummary =>
-      'Tell it what to do in your first message, or add instructions under Customize.';
+      'İlk mesajınızda ne yapacağını söyleyin veya Özelleştir bölümünden talimat ekleyin.';
 
   @override
   String get newBotInstructionsHelp =>
-      'What it does, how it works and how it talks. You can change this any time.';
+      'Ne yaptığı, nasıl çalıştığı ve nasıl konuştuğu. Bunu istediğiniz zaman değiştirebilirsiniz.';
 
   @override
   String newBotMeetTitle(String name) {
-    return 'Meet $name';
+    return '$name ile tanışın';
   }
 
   @override
@@ -10643,81 +10645,82 @@ class AppLocalizationsTr extends AppLocalizations {
       'Telegram, e-posta, SMS, Slack, WhatsApp ve daha fazlası';
 
   @override
-  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+  String get whatsappAgentTitle => 'WhatsApp (Kişisel Ajan)';
 
   @override
   String whatsappAgentSubtitle(String bot) {
-    return 'Chat with $bot from your own WhatsApp using an agent API key';
+    return 'Ajan API anahtarıyla kendi WhatsApp\'ınızdan $bot ile sohbet edin';
   }
 
   @override
-  String get whatsappAgentConnect => 'Connect WhatsApp';
+  String get whatsappAgentConnect => 'WhatsApp\'ı bağla';
 
   @override
-  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+  String get whatsappAgentConnectTitle => 'WhatsApp\'ı bağla';
 
   @override
   String get whatsappAgentConnectHelp =>
-      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+      'WhatsApp\'ta kişisel bir ajan oluşturun ve API anahtarını yapıştırın. Ona yalnızca siz mesaj gönderebilirsiniz.';
 
   @override
   String get whatsappAgentStep1 =>
-      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+      '1. WhatsApp → Ayarlar → Ajanlar → Ajan ekle yolunu izleyin, ona bir ad verin ve Ekle\'ye dokunun.';
 
   @override
   String get whatsappAgentStep2 =>
-      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+      '2. Ajanın sohbetini açın, Sohbet bilgisi → API anahtarı\'na dokunun ve anahtarı kopyalayın.';
 
   @override
   String get whatsappAgentStep3 =>
-      '3. Paste the API key below and tap Connect.';
+      '3. API anahtarını aşağıya yapıştırın ve Bağla\'ya dokunun.';
 
   @override
   String get whatsappAgentPrivacyNote =>
-      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+      'Desteklenen ülkelerde kullanılabilir. Üçüncü taraf ajanlarla yapılan sohbetleri Meta yönetir ve uçtan uca şifreli değildir.';
 
   @override
-  String get whatsappAgentLearnMore => 'WhatsApp help';
+  String get whatsappAgentLearnMore => 'WhatsApp yardımı';
 
   @override
-  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+  String get whatsappAgentModeAgent => 'Kişisel Ajan (API anahtarı)';
 
   @override
   String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
 
   @override
-  String get whatsappAgentConnectedTitle => 'Almost done';
+  String get whatsappAgentConnectedTitle => 'Neredeyse bitti';
 
   @override
   String whatsappAgentConnectedBody(String bot) {
-    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+    return '$bot ile sohbete başlamak için WhatsApp\'ta yeni ajanınıza bir mesaj gönderin.';
   }
 
   @override
-  String get whatsappAgentStatusConnected => 'Connected';
+  String get whatsappAgentStatusConnected => 'Bağlandı';
 
   @override
   String get whatsappAgentStatusWaiting =>
-      'Waiting for your first message in WhatsApp';
+      'WhatsApp\'ta ilk mesajınız bekleniyor';
 
   @override
-  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+  String get whatsappAgentStatusInvalidKey => 'API anahtarı çalışmayı durdurdu';
 
   @override
-  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+  String get whatsappAgentStatusConflict =>
+      'Başka bir uygulama bu API anahtarını kullanıyor';
 
   @override
-  String get whatsappAgentStatusPaused => 'Paused';
+  String get whatsappAgentStatusPaused => 'Duraklatıldı';
 
   @override
-  String get whatsappAgentUpdateKey => 'Update API key';
+  String get whatsappAgentUpdateKey => 'API anahtarını güncelle';
 
   @override
   String get whatsappAgentUpdateKeyHelp =>
-      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+      'Yeni bir anahtar oluşturduysanız veya WhatsApp\'ı yeniden yüklediyseniz, yeni API anahtarını Sohbet bilgisi → API anahtarı bölümünden yapıştırın.';
 
   @override
-  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+  String get whatsappAgentKeyUpdated => 'WhatsApp API anahtarı güncellendi';
 
   @override
   String get botEmail => 'E-posta adresi';
@@ -13626,7 +13629,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Casama Cloud\'da: OpenRouter istekleri DeepSeek\'e (sohbet ve özetler), Google\'a (görseller, sesli okuma ve video), OpenAI hizmetine (dikte, sesli mesajlar ve hafıza araması) ve TypeSafe, Perplexity ile OpenAI hizmetlerine (güvenlik ve işlem kontrolleri) yönlendirir. Canlı sesli aramalar doğrudan Google Gemini Live\'a gider. Web arama sorguları Parallel, Serper veya DeepSeek\'e gider. Kendi API anahtarınızı eklerseniz veriler doğrudan o sağlayıcıya gider.';
 
   @override
-  String get aiConsentWhyTitle => 'Veriler nasıl korunur ve kontrolünüz';
+  String get aiConsentWhyTitle => 'Verileriniz nasıl korunur, kontrol sizde';
 
   @override
   String get aiConsentWhy =>
@@ -15160,105 +15163,104 @@ class AppLocalizationsTr extends AppLocalizations {
       'Masaüstü ve Android\'de Firefox için kenar çubuğu';
 
   @override
-  String get webGetAppRailLabel => 'Get app';
+  String get webGetAppRailLabel => 'Uygulamayı indir';
 
   @override
-  String get webGetAppSidebarMac => 'Get Mac app';
+  String get webGetAppSidebarMac => 'Mac uygulamasını indir';
 
   @override
-  String get webGetAppSidebarWindows => 'Get Windows app';
+  String get webGetAppSidebarWindows => 'Windows uygulamasını indir';
 
   @override
-  String get webGetAppSidebarLinux => 'Get Linux app';
+  String get webGetAppSidebarLinux => 'Linux uygulamasını indir';
 
   @override
   String webGetAppSheetTitle(String os) {
-    return 'Get Casama for $os';
+    return '$os için Casama\'yı indir';
   }
 
   @override
   String get webGetAppSheetSubtitle =>
-      'Same bots, chats, files and routines — faster and always one shortcut away.';
+      'Aynı botlar, sohbetler, dosyalar ve rutinler — daha hızlı ve hep bir kestirme uzağınızda.';
 
   @override
-  String get webGetAppPerkDock =>
-      'Stays in your dock with native notifications';
+  String get webGetAppPerkDock => 'Yerel bildirimlerle Dock\'ta kalır';
 
   @override
   String get webGetAppPerkBrowser =>
-      'Faster offline cache and built-in app browser';
+      'Daha hızlı çevrimdışı önbellek ve yerleşik uygulama tarayıcısı';
 
   @override
   String get webGetAppPerkComputer =>
-      'Pair your own computer or self-host in one click';
+      'Kendi bilgisayarınızı eşleyin veya tek tıkla kendi sunucunuzda çalıştırın';
 
   @override
-  String get webGetAppDownloadMac => 'Download for Mac';
+  String get webGetAppDownloadMac => 'Mac için indirin';
 
   @override
-  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+  String get webGetAppDownloadWindows => 'Microsoft Store\'dan indir';
 
   @override
-  String get webGetAppDownloadLinux => 'Download for Linux';
+  String get webGetAppDownloadLinux => 'Linux için indirin';
 
   @override
-  String get webGetAppDownloadAndroid => 'Get on Google Play';
+  String get webGetAppDownloadAndroid => 'Google Play\'den indir';
 
   @override
-  String get webGetAppDownloadIosStore => 'Get on the App Store';
+  String get webGetAppDownloadIosStore => 'App Store\'dan indir';
 
   @override
-  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+  String get webGetAppDownloadIosBeta => 'iPhone Beta\'ya katıl (TestFlight)';
 
   @override
-  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+  String get webGetAppSecondaryHomebrew => 'Ya da Homebrew ile kurun';
 
   @override
-  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+  String get webGetAppSecondaryWindowsInstaller => 'Doğrudan yükleyici';
 
   @override
-  String get webGetAppSecondarySnap => 'Install from Snap Store';
+  String get webGetAppSecondarySnap => 'Snap Store\'dan kurun';
 
   @override
-  String get webGetAppPhoneQrTitle => 'Also on your phone';
+  String get webGetAppPhoneQrTitle => 'Telefonunuzda da';
 
   @override
   String get webGetAppPhoneQrBody =>
-      'Scan to get Android or iPhone & approve steps in 1 tap.';
+      'Android veya iPhone uygulamasını indirmek için tarayın ve adımları tek dokunuşla onaylayın.';
 
   @override
-  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+  String get webGetAppAllPlatforms => 'Tüm cihazlar ve tarayıcı uzantıları';
 
   @override
-  String get webGetAppHideSidebar => 'Hide from sidebar';
+  String get webGetAppHideSidebar => 'Kenar çubuğundan gizle';
 
   @override
   String webNativeCardTitle(String os) {
-    return 'Get Casama for $os';
+    return '$os için Casama\'yı indir';
   }
 
   @override
   String get webNativeCardDesktopBody =>
-      'Native notifications, dock access, offline speed, and a built-in browser.';
+      'Yerel bildirimler, Dock erişimi, çevrimdışı hız ve yerleşik tarayıcı.';
 
   @override
   String get webNativeCardMobileBody =>
-      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+      'Sabah özetleri, tek dokunuşla onaylar ve sesli aramalar için anlık bildirimler.';
 
   @override
   String webNativeCardPrimary(String os) {
-    return 'Get $os app';
+    return '$os uygulamasını indir';
   }
 
   @override
-  String get webNativeCardAllDevices => 'All devices';
+  String get webNativeCardAllDevices => 'Tüm cihazlar';
 
   @override
-  String get webOpenInAppLabel => 'Open in the Casama app';
+  String get webOpenInAppLabel => 'Casama uygulamasında aç';
 
   @override
   String webNotificationsNativeFallback(String os) {
-    return 'Or get Casama for $os for reliable alerts';
+    return 'Ya da güvenilir uyarılar için Casama\'nın $os uygulamasını indirin';
   }
 
   @override
@@ -30773,7 +30775,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu telefonda Casama için Gemini kapalı (Casama → Ayarlar → Gizlilik).';
 
   @override
-  String get suggestionActionTurnOn => 'Aç';
+  String get suggestionActionTurnOn => 'Etkinleştir';
 
   @override
   String suggestionActionRemindMe(String date) {
@@ -30818,7 +30820,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get suggestionSnoozed => 'Daha sonra için kaydedildi';
+  String get suggestionSnoozed => 'Daha sonraya ertelendi';
 
   @override
   String get suggestionSnoozedExpired => 'Kenara alındı – iki kez ertelendi';
@@ -32276,7 +32278,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sitelerin sizi Casama\'dan başka uygulamalara yönlendirmesini engeller';
 
   @override
-  String get appBrowserBlockPopups => 'Açılır Pencereleri Engelle';
+  String get appBrowserBlockPopups => 'Açılır pencereleri engelle';
 
   @override
   String get appBrowserPopupsBlocked => 'Açılır pencereler engelleniyor';
@@ -32535,7 +32537,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String limitOfferTry(String plan, int days) {
-    return '$plan planını $days gün ücretsiz dene';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün',
+      one: '$days gün',
+    );
+    return '$plan planını $_temp0 ücretsiz dene';
   }
 
   @override
@@ -32620,34 +32628,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linuxCloseConfirmCancel => 'Açık tut';
 
   @override
-  String get inviteSheetTitle => 'Send Your Invite';
+  String get inviteSheetTitle => 'Davetinizi gönderin';
 
   @override
-  String get inviteSheetSubtitle => 'Pick how to send it.';
+  String get inviteSheetSubtitle => 'Nasıl göndereceğinizi seçin.';
 
   @override
   String inviteSheetSubtitleNamed(String name) {
-    return 'For $name. Pick how to send it.';
+    return '$name için. Nasıl göndereceğinizi seçin.';
   }
 
   @override
-  String get inviteCardHeadline => 'You\'re invited to Casama';
+  String get inviteCardHeadline => 'Casama\'ya davet edildiniz';
 
   @override
   String inviteCardHeadlineNamed(String name) {
-    return '$name, you\'re invited to Casama';
+    return '$name, Casama\'ya davet edildiniz';
   }
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'Plus $amount of free usage after the first chat';
+    return 'Ayrıca ilk sohbetten sonra $amount ücretsiz kullanım';
   }
 
   @override
-  String get inviteCardPerkScarce => 'Skip the waitlist and get in right away';
+  String get inviteCardPerkScarce =>
+      'Bekleme listesini atlayın, hemen içeri girin';
 
   @override
-  String get inviteCardPerk => 'AI teammates that get things done for you';
+  String get inviteCardPerk =>
+      'Sizin için işleri halleden yapay zeka ekip arkadaşları';
 
   @override
   String get inviteSendWhatsApp => 'WhatsApp';
@@ -32656,146 +32666,146 @@ class AppLocalizationsTr extends AppLocalizations {
   String get inviteSendTelegram => 'Telegram';
 
   @override
-  String get inviteSendMessages => 'Messages';
+  String get inviteSendMessages => 'Mesajlar';
 
   @override
-  String get inviteSendEmail => 'Email';
+  String get inviteSendEmail => 'E-posta';
 
   @override
-  String get inviteSendMore => 'More';
+  String get inviteSendMore => 'Daha fazla';
 
   @override
   String get inviteSendFailed =>
-      'Couldn\'t open that app. Pick it from More instead.';
+      'Bu uygulama açılamadı. Bunun yerine Diğer\'den seçin.';
 
   @override
-  String get inviteEmailSubject => 'Your invite to Casama';
+  String get inviteEmailSubject => 'Casama davetiniz';
 
   @override
-  String get inviteStory => 'Share to Story';
+  String get inviteStory => 'Hikâyede paylaş';
 
   @override
   String get inviteStoryHelp =>
-      'A picture with your QR code, for Stories and Status';
+      'QR kodunuzla bir görsel, Hikâyeler ve Durum için';
 
   @override
-  String get inviteQr => 'Show QR Code';
+  String get inviteQr => 'QR kodunu göster';
 
   @override
-  String get inviteQrHelp => 'For a friend who\'s right next to you';
+  String get inviteQrHelp => 'Hemen yanınızdaki bir arkadaş için';
 
   @override
-  String get inviteContacts => 'From Contacts';
+  String get inviteContacts => 'Kişilerden';
 
   @override
   String get inviteContactsHelp =>
-      'Pick a friend. Their details stay on this device.';
+      'Bir arkadaş seçin. Bilgileri bu cihazda kalır.';
 
   @override
-  String get inviteCopyLinkHelp => 'Paste it anywhere';
+  String get inviteCopyLinkHelp => 'Her yere yapıştırın';
 
   @override
-  String get inviteWatchFilm => 'Watch the Casama Film';
+  String get inviteWatchFilm => 'Casama filmini izle';
 
   @override
-  String get inviteStoryHeadline => 'I saved you a Casama invite';
+  String get inviteStoryHeadline => 'Sana bir Casama daveti ayırdım';
 
   @override
   String inviteStoryHeadlineNamed(String name) {
-    return '$name, I saved you a Casama invite';
+    return '$name, sana bir Casama daveti ayırdım';
   }
 
   @override
-  String get inviteStoryScan => 'Scan to join';
+  String get inviteStoryScan => 'Katılmak için tarayın';
 
   @override
-  String get inviteStoryShare => 'Share Picture';
+  String get inviteStoryShare => 'Görseli paylaş';
 
   @override
-  String get inviteStoryPick => 'Swipe to pick a picture';
+  String get inviteStoryPick => 'Bir görsel seçmek için kaydırın';
 
   @override
-  String get inviteStoryFailed => 'Couldn\'t make the picture. Try again.';
+  String get inviteStoryFailed => 'Görsel oluşturulamadı. Tekrar deneyin.';
 
   @override
-  String get inviteQrTitle => 'Scan to Join Casama';
+  String get inviteQrTitle => 'Casama\'ya katılmak için tarayın';
 
   @override
   String get inviteQrBody =>
-      'Let your friend scan this with their phone\'s camera.';
+      'Arkadaşınızdan bunu telefonunun kamerasıyla taramasını isteyin.';
 
   @override
   String inviteQrCode(String code) {
-    return 'Code $code';
+    return 'Kod $code';
   }
 
   @override
-  String get inviteQrShare => 'Share QR Code';
+  String get inviteQrShare => 'QR kodunu paylaş';
 
   @override
-  String get inviteQrClose => 'Close';
+  String get inviteQrClose => 'Kapat';
 
   @override
   String inviteContactsTitle(String name) {
-    return 'Send to $name';
+    return '$name kişisine gönder';
   }
 
   @override
-  String get inviteContactsTitlePlain => 'Send Your Invite';
+  String get inviteContactsTitlePlain => 'Davetinizi gönderin';
 
   @override
   String get inviteContactsBody =>
-      'Their name goes on the invite page. Nothing else leaves this device.';
+      'Adı davet sayfasında görünür. Başka hiçbir şey bu cihazdan çıkmaz.';
 
   @override
   String get inviteContactsNone =>
-      'This contact has no phone number or email. Pick another way to send it.';
+      'Bu kişinin telefon numarası veya e-postası yok. Göndermek için başka bir yol seçin.';
 
   @override
   String get inviteContactsDenied =>
-      'Casama can\'t see your contacts. You can allow it in Settings.';
+      'Casama kişilerinizi göremiyor. Ayarlar\'dan izin verebilirsiniz.';
 
   @override
-  String get inviteContactsOpenSettings => 'Open Settings';
+  String get inviteContactsOpenSettings => 'Ayarları aç';
 
   @override
-  String get inviteStatJoined => 'Joined';
+  String get inviteStatJoined => 'Katıldı';
 
   @override
-  String get inviteStatQualified => 'Qualified';
+  String get inviteStatQualified => 'Koşulu sağladı';
 
   @override
-  String get inviteStatEarned => 'Earned';
+  String get inviteStatEarned => 'Kazanılan';
 
   @override
-  String get inviteStatLeft => 'Invites Left';
+  String get inviteStatLeft => 'Kalan davet';
 
   @override
-  String get settingsFilm => 'Watch the Casama Film';
+  String get settingsFilm => 'Casama filmini izle';
 
   @override
   String get settingsWordsFilm =>
-      'intro video movie tour demo trailer about what is casama';
+      'tanıtım videosu film tur demo fragman casama nedir';
 
   @override
-  String get madeWithCasama => 'Made with Casama';
+  String get madeWithCasama => 'Casama ile yapıldı';
 
   @override
-  String get runReelOffer => 'Share a Replay';
+  String get runReelOffer => 'Kayıtlı tekrarı paylaş';
 
   @override
   String runReelOfferHint(String bot) {
-    return 'Make a short video of what $bot did on its screen';
+    return '$bot botunun ekranında yaptıklarının kısa bir videosunu oluştur';
   }
 
   @override
   String runReelSubtitle(String bot) {
-    return 'A short, sped-up video of $bot at work.';
+    return '$bot botunun iş başındaki kısa, hızlandırılmış videosu.';
   }
 
   @override
   String runReelPrivacy(String bot) {
-    return 'This shows what was on $bot\'s screen. Check it before you share.';
+    return 'Bu, $bot botunun ekranında olanları gösterir. Paylaşmadan önce kontrol edin.';
   }
 
   @override
@@ -32803,163 +32813,163 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count moments',
-      one: '1 moment',
+      other: '$count kare',
+      one: '1 kare',
     );
     return '$_temp0';
   }
 
   @override
-  String get runReelWide => 'Wide';
+  String get runReelWide => 'Yatay';
 
   @override
-  String get runReelTall => 'Tall';
+  String get runReelTall => 'Dikey';
 
   @override
-  String get runReelMake => 'Make Video';
+  String get runReelMake => 'Video oluştur';
 
   @override
-  String get runReelSending => 'Sending pictures…';
+  String get runReelSending => 'Görseller gönderiliyor…';
 
   @override
-  String get runReelRendering => 'Making the video…';
+  String get runReelRendering => 'Video hazırlanıyor…';
 
   @override
-  String get runReelReady => 'Your replay is ready';
+  String get runReelReady => 'Kayıtlı tekrarınız hazır';
 
   @override
-  String get runReelShare => 'Share';
+  String get runReelShare => 'Pay';
 
   @override
-  String get runReelSave => 'Save';
+  String get runReelSave => 'Kaydet';
 
   @override
   String runReelShareText(String bot, String link) {
-    return 'Watch $bot do it in Casama. Get your own: $link';
+    return '$bot botunun bunu Casama\'da yapışını izleyin. Siz de deneyin: $link';
   }
 
   @override
   String runReelShareTextNoLink(String bot) {
-    return 'Watch $bot do it in Casama.';
+    return '$bot botunun bunu Casama\'da yapışını izleyin.';
   }
 
   @override
   String get runReelLimit =>
-      'That\'s all the replays for today. You can make more tomorrow.';
+      'Bugünkü kayıtlı tekrar hakkınız bitti. Yarın yenilerini oluşturabilirsiniz.';
 
   @override
-  String get runReelFailed =>
-      'The video couldn\'t be made. Try again in a moment.';
+  String get runReelFailed => 'Video oluşturulamadı. Birazdan tekrar deneyin.';
 
   @override
   String get runReelBusy =>
-      'Replays are busy right now. Try again in a minute.';
+      'Kayıtlı tekrarlar şu an yoğun. Bir dakika sonra tekrar deneyin.';
 
   @override
-  String get runReelOffline => 'You\'re offline. Connect and try again.';
+  String get runReelOffline => 'Çevrimdışısınız. Bağlanıp tekrar deneyin.';
 
   @override
   String get runReelUnavailable =>
-      'Videos can\'t be made here, so you can share the last picture instead.';
+      'Burada video oluşturulamıyor, bunun yerine son görseli paylaşabilirsiniz.';
 
   @override
-  String get runReelSharePicture => 'Share Picture';
+  String get runReelSharePicture => 'Görseli paylaş';
 
   @override
-  String get runReelTryAgain => 'Try Again';
+  String get runReelTryAgain => 'Yeniden dene';
 
   @override
   String shareMomentTitle(String bot) {
-    return 'Show someone what $bot made?';
+    return '$bot botunun yaptığını birine göstermek ister misiniz?';
   }
 
   @override
-  String get shareMomentSiteBody => 'Your site is live for anyone to open.';
+  String get shareMomentSiteBody => 'Siteniz yayında, herkes açabilir.';
 
   @override
   String shareMomentFileBody(String name) {
-    return '$name is ready.';
+    return '$name hazır.';
   }
 
   @override
   String shareMomentRunBody(String bot, int minutes) {
-    return '$bot worked on its screen for $minutes minutes. Share a replay of it.';
+    return '$bot botu ekranında $minutes dakika çalıştı. Kayıtlı tekrarını paylaşın.';
   }
 
   @override
-  String get shareMomentShare => 'Share';
+  String get shareMomentShare => 'Pay';
 
   @override
-  String get shareMomentNotNow => 'Not Now';
+  String get shareMomentNotNow => 'Şimdi Değil';
 
   @override
   String shareMomentSiteText(String bot, String url) {
-    return '$bot made this for me in Casama: $url';
+    return '$bot bunu benim için Casama\'da yaptı: $url';
   }
 
   @override
   String shareMomentFileText(String bot) {
-    return '$bot made this for me in Casama.';
+    return '$bot bunu benim için Casama\'da yaptı.';
   }
 
   @override
   String shareMadeWithCasama(String link) {
-    return 'Made with Casama: $link';
+    return 'Casama ile yapıldı: $link';
   }
 
   @override
-  String get setappMembershipTitle => 'Casama on Setapp';
+  String get setappMembershipTitle => 'Setapp\'te Casama';
 
   @override
-  String get setappMembershipRow => 'Included with your Setapp membership';
+  String get setappMembershipRow => 'Setapp üyeliğinize dahil';
 
   @override
   String get setappMembershipIntro =>
-      'Casama is part of your Setapp membership, so there is nothing to buy and no plan to pick here.';
+      'Casama, Setapp üyeliğinizin bir parçası; yani burada satın alınacak bir şey ve seçilecek bir plan yok.';
 
   @override
-  String get setappIncludedTitle => 'What your membership includes';
+  String get setappIncludedTitle => 'Üyeliğinize neler dahil';
 
   @override
   String get setappIncludedLocal =>
-      'Local models: run Ollama, LM Studio or vLLM on this Mac, with no limit and no cost.';
+      'Yerel modeller: Ollama, LM Studio veya vLLM\'i bu Mac\'te sınırsız ve ücretsiz çalıştırın.';
 
   @override
   String get setappIncludedKeys =>
-      'Your own keys: use OpenAI, Anthropic, Gemini or OpenRouter at their own prices.';
+      'Kendi anahtarlarınız: OpenAI, Anthropic, Gemini veya OpenRouter\'ı kendi fiyatlarıyla kullanın.';
 
   @override
   String get setappIncludedSandbox =>
-      'Your own sandboxes: run bot computers on a provider you already pay for.';
+      'Kendi sandbox\'larınız: bot bilgisayarlarını zaten ödeme yaptığınız bir sağlayıcıda çalıştırın.';
 
   @override
   String get setappIncludedServer =>
-      'Your own server: install Casama on this Mac or any computer you own, in one click.';
+      'Kendi sunucunuz: Casama\'yı bu Mac\'e veya sahip olduğunuz herhangi bir bilgisayara tek tıkla kurun.';
 
   @override
   String get setappIncludedCloud =>
-      'Casama Cloud\'s free allowance, to try bots and computers with nothing set up.';
+      'Casama Cloud\'un ücretsiz kullanım hakkı: botları ve bilgisayarları hiçbir kurulum yapmadan deneyin.';
 
   @override
-  String get setappLimitTitle => 'You\'ve used Casama Cloud\'s free allowance';
+  String get setappLimitTitle =>
+      'Casama Cloud\'un ücretsiz kullanım hakkını kullandınız';
 
   @override
   String get setappLimitBody =>
-      'Your Setapp membership covers the app. Casama Cloud\'s free allowance is used up for now, and it refills on its own. To keep going right away, use a model key, a local model or your own server.';
+      'Setapp üyeliğiniz uygulamayı kapsar. Casama Cloud\'un ücretsiz kullanım hakkı şimdilik bitti ve kendiliğinden yenilenir. Hemen devam etmek için bir model anahtarı, yerel bir model veya kendi sunucunuzu kullanın.';
 
   @override
   String setappLimitBodyReason(String reason) {
-    return '$reason Your Setapp membership covers the app. To keep going right away, use a model key, a local model or your own server.';
+    return '$reason Setapp üyeliğiniz uygulamayı kapsar. Hemen devam etmek için bir model anahtarı, yerel bir model veya kendi sunucunuzu kullanın.';
   }
 
   @override
-  String get setappAddKey => 'Add a model key';
+  String get setappAddKey => 'Model anahtarı ekle';
 
   @override
-  String get setappOwnSandbox => 'Use your own sandbox';
+  String get setappOwnSandbox => 'Kendi sandbox\'ınızı kullanın';
 
   @override
-  String get setappOwnServer => 'Run your own server';
+  String get setappOwnServer => 'Kendi sunucunuzu çalıştırın';
 
   @override
   String upgradeBannerTryPlus(int days) {
@@ -33253,19 +33263,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get onboardingIntroChipApprovals => 'Asks before acting';
+  String get onboardingIntroChipApprovals => 'Harekete geçmeden önce sorar';
 
   @override
-  String get onboardingWatchOverview => 'Watch 60s overview';
+  String get onboardingWatchOverview => '60 sn\'lik tanıtımı izle';
 
   @override
   String onboardingWatchDemo(int seconds) {
-    return 'Watch ${seconds}s demo';
+    return '$seconds sn\'lik demoyu izle';
   }
 
   @override
   String get notificationsPrimerContextualBody =>
-      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+      'Botunuz bir görevi bitirdiğinde, bir rutin çalıştırdığında veya onayınıza ihtiyaç duyduğunda size haber veririz.';
 
   @override
   String get paywallContinueFree => 'Ücretsiz ile devam et';
@@ -33287,41 +33297,41 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tüm haftanı sorunsuz şekilde yönet';
 
   @override
-  String get starterCapDailyRoutine => 'Routine';
+  String get starterCapDailyRoutine => 'Rutin';
 
   @override
   String get starterCapConnectsGmail => 'Gmail';
 
   @override
-  String get starterCapGoogleCalendar => 'Calendar';
+  String get starterCapGoogleCalendar => 'Takvim';
 
   @override
-  String get starterCapLiveBrowser => 'Live browser';
+  String get starterCapLiveBrowser => 'Canlı tarayıcı';
 
   @override
-  String get starterCapPriceWatch => 'Price watch';
+  String get starterCapPriceWatch => 'Fiyat takibi';
 
   @override
-  String get starterCapDeepResearch => 'Research';
+  String get starterCapDeepResearch => 'Araştırma';
 
   @override
-  String get starterCapLiveWebsite => 'Website';
+  String get starterCapLiveWebsite => 'Web sitesi';
 
   @override
-  String get starterCapSlidesPdf => 'Slides';
+  String get starterCapSlidesPdf => 'Slaytlar';
 
   @override
   String get starterCapConnectsGithub => 'GitHub';
 
   @override
-  String get starterCapSmartReminders => 'Schedule';
+  String get starterCapSmartReminders => 'Zamanla';
 
   @override
-  String get starterCrewsCardTitle => 'Explore starter crews';
+  String get starterCrewsCardTitle => 'Başlangıç ekiplerini keşfedin';
 
   @override
   String get starterCrewsCardSubtitle =>
-      'Add ready-made bots for work, research or life';
+      'İş, araştırma veya günlük hayat için hazır botlar ekleyin';
 
   @override
   String get paywallCoreBestValue => 'En iyi değer';

@@ -4750,7 +4750,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return 'ถามอะไร $bot ก็ได้ หรือแตะไอเดียด้านล่างเพื่อเริ่มต้น';
+    return 'ถาม $bot ได้ทุกเรื่อง หรือแตะไอเดียด้านล่าง';
   }
 
   @override
@@ -4972,68 +4972,69 @@ class AppLocalizationsTh extends AppLocalizations {
       'เพื่อนร่วมทีมที่มีคอมพิวเตอร์และความจำเป็นของตัวเอง';
 
   @override
-  String get newBotStartTitle => 'What should your bot do?';
+  String get newBotStartTitle => 'ต้องการให้บอตทำอะไร';
 
   @override
   String get newBotDescribeHint =>
-      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+      'อธิบายสั้น ๆ ในประโยคเดียว เช่น “คอยดูกล่องข้อความของฉันและร่างคำตอบ”';
 
   @override
-  String get newBotOrPersona => 'Or start from a persona';
+  String get newBotOrPersona => 'หรือเริ่มจากบุคลิก';
 
   @override
-  String get newBotImport => 'Import a bot';
+  String get newBotImport => 'นำเข้าบอต';
 
   @override
-  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+  String get newBotImportHelp =>
+      'จากไฟล์ โฟลเดอร์เอเจนต์ หรือการตั้งค่าที่วางไว้';
 
   @override
-  String get newBotStartBlank => 'Start blank';
+  String get newBotStartBlank => 'เริ่มจากว่างเปล่า';
 
   @override
-  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+  String get newBotStartBlankHelp => 'ตั้งชื่อ แล้วบอกว่าให้ทำอะไรทีหลัง';
 
   @override
-  String get newBotDrafting => 'Drafting your bot…';
+  String get newBotDrafting => 'กำลังร่างบอตของคุณ…';
 
   @override
   String get newBotDraftOffline =>
-      'Couldn\'t draft it just now, so your words became its instructions.';
+      'ร่างตอนนี้ไม่สำเร็จ จึงใช้ข้อความของคุณเป็นคำสั่งแทน';
 
   @override
-  String get newBotCustomize => 'Customize';
+  String get newBotCustomize => 'ปรับแต่ง';
 
   @override
-  String get newBotCustomizeHelp => 'Instructions, model and key';
+  String get newBotCustomizeHelp => 'คำสั่ง โมเดล และคีย์';
 
   @override
-  String get newBotCustomizeHelpCloud => 'Instructions';
+  String get newBotCustomizeHelpCloud => 'คำสั่ง';
 
   @override
   String newBotCreateNamed(String name) {
-    return 'Create $name';
+    return 'สร้าง $name';
   }
 
   @override
-  String get newBotChangeLook => 'Change look';
+  String get newBotChangeLook => 'เปลี่ยนสไตล์';
 
   @override
-  String get newBotLookTitle => 'Pick a look';
+  String get newBotLookTitle => 'เลือกสไตล์';
 
   @override
-  String get newBotEditName => 'Edit name';
+  String get newBotEditName => 'แก้ไขชื่อ';
 
   @override
   String get newBotBlankSummary =>
-      'Tell it what to do in your first message, or add instructions under Customize.';
+      'บอกว่าให้ทำอะไรในข้อความแรก หรือเพิ่มคำสั่งใน “ปรับแต่ง”';
 
   @override
   String get newBotInstructionsHelp =>
-      'What it does, how it works and how it talks. You can change this any time.';
+      'ทำอะไร ทำงานอย่างไร และพูดแบบไหน เปลี่ยนได้ทุกเมื่อ';
 
   @override
   String newBotMeetTitle(String name) {
-    return 'Meet $name';
+    return 'ทำความรู้จัก $name';
   }
 
   @override
@@ -10551,81 +10552,79 @@ class AppLocalizationsTh extends AppLocalizations {
       'Telegram, อีเมล, SMS, Slack, WhatsApp และอีกมากมาย';
 
   @override
-  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+  String get whatsappAgentTitle => 'WhatsApp (เอเจนต์ส่วนตัว)';
 
   @override
   String whatsappAgentSubtitle(String bot) {
-    return 'Chat with $bot from your own WhatsApp using an agent API key';
+    return 'แชทกับ $bot จาก WhatsApp ของคุณเองด้วยคีย์ API ของเอเจนต์';
   }
 
   @override
-  String get whatsappAgentConnect => 'Connect WhatsApp';
+  String get whatsappAgentConnect => 'เชื่อมต่อ WhatsApp';
 
   @override
-  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+  String get whatsappAgentConnectTitle => 'เชื่อมต่อ WhatsApp';
 
   @override
   String get whatsappAgentConnectHelp =>
-      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+      'สร้างเอเจนต์ส่วนตัวใน WhatsApp แล้ววางคีย์ API ของเอเจนต์ มีแค่คุณที่ส่งข้อความหาได้';
 
   @override
   String get whatsappAgentStep1 =>
-      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+      '1. เปิด WhatsApp → การตั้งค่า → เอเจนต์ → เพิ่มเอเจนต์ ตั้งชื่อ แล้วแตะ เพิ่ม';
 
   @override
   String get whatsappAgentStep2 =>
-      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+      '2. เปิดแชทของเอเจนต์ แตะ ข้อมูลแชท → คีย์ API แล้วคัดลอกคีย์';
 
   @override
-  String get whatsappAgentStep3 =>
-      '3. Paste the API key below and tap Connect.';
+  String get whatsappAgentStep3 => '3. วางคีย์ API ด้านล่าง แล้วแตะ เชื่อมต่อ';
 
   @override
   String get whatsappAgentPrivacyNote =>
-      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+      'ใช้ได้ในประเทศที่รองรับ แชทกับเอเจนต์ของบุคคลที่สามจัดการโดย Meta และไม่ได้เข้ารหัสแบบ end-to-end';
 
   @override
-  String get whatsappAgentLearnMore => 'WhatsApp help';
+  String get whatsappAgentLearnMore => 'ความช่วยเหลือ WhatsApp';
 
   @override
-  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+  String get whatsappAgentModeAgent => 'เอเจนต์ส่วนตัว (คีย์ API)';
 
   @override
   String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
 
   @override
-  String get whatsappAgentConnectedTitle => 'Almost done';
+  String get whatsappAgentConnectedTitle => 'เกือบเสร็จแล้ว';
 
   @override
   String whatsappAgentConnectedBody(String bot) {
-    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+    return 'ส่งข้อความถึงเอเจนต์ใหม่ใน WhatsApp เพื่อเริ่มแชทกับ $bot';
   }
 
   @override
-  String get whatsappAgentStatusConnected => 'Connected';
+  String get whatsappAgentStatusConnected => 'เชื่อมต่อแล้ว';
 
   @override
-  String get whatsappAgentStatusWaiting =>
-      'Waiting for your first message in WhatsApp';
+  String get whatsappAgentStatusWaiting => 'รอข้อความแรกของคุณใน WhatsApp';
 
   @override
-  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+  String get whatsappAgentStatusInvalidKey => 'คีย์ API ใช้งานไม่ได้แล้ว';
 
   @override
-  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+  String get whatsappAgentStatusConflict => 'มีแอปอื่นใช้คีย์ API นี้อยู่';
 
   @override
-  String get whatsappAgentStatusPaused => 'Paused';
+  String get whatsappAgentStatusPaused => 'หยุดชั่วคราว';
 
   @override
-  String get whatsappAgentUpdateKey => 'Update API key';
+  String get whatsappAgentUpdateKey => 'อัปเดตคีย์ API';
 
   @override
   String get whatsappAgentUpdateKeyHelp =>
-      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+      'ถ้าสร้างคีย์ใหม่หรือติดตั้ง WhatsApp ใหม่ ให้วางคีย์ API ใหม่จาก ข้อมูลแชท → คีย์ API';
 
   @override
-  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+  String get whatsappAgentKeyUpdated => 'อัปเดตคีย์ API ของ WhatsApp แล้ว';
 
   @override
   String get botEmail => 'ที่อยู่อีเมล';
@@ -15025,105 +15024,103 @@ class AppLocalizationsTh extends AppLocalizations {
       'แถบด้านข้างสำหรับ Firefox บนเดสก์ท็อปและ Android';
 
   @override
-  String get webGetAppRailLabel => 'Get app';
+  String get webGetAppRailLabel => 'ดาวน์โหลดแอป';
 
   @override
-  String get webGetAppSidebarMac => 'Get Mac app';
+  String get webGetAppSidebarMac => 'ดาวน์โหลดแอป Mac';
 
   @override
-  String get webGetAppSidebarWindows => 'Get Windows app';
+  String get webGetAppSidebarWindows => 'ดาวน์โหลดแอป Windows';
 
   @override
-  String get webGetAppSidebarLinux => 'Get Linux app';
+  String get webGetAppSidebarLinux => 'ดาวน์โหลดแอป Linux';
 
   @override
   String webGetAppSheetTitle(String os) {
-    return 'Get Casama for $os';
+    return 'ดาวน์โหลด Casama สำหรับ $os';
   }
 
   @override
   String get webGetAppSheetSubtitle =>
-      'Same bots, chats, files and routines — faster and always one shortcut away.';
+      'บอต แชท ไฟล์ และกิจวัตรชุดเดิม เร็วขึ้นและอยู่ใกล้มือเสมอ';
 
   @override
-  String get webGetAppPerkDock =>
-      'Stays in your dock with native notifications';
+  String get webGetAppPerkDock => 'อยู่ใน Dock พร้อมการแจ้งเตือนแบบเนทีฟ';
 
   @override
-  String get webGetAppPerkBrowser =>
-      'Faster offline cache and built-in app browser';
+  String get webGetAppPerkBrowser => 'แคชออฟไลน์เร็วขึ้นและมีเบราว์เซอร์ในแอป';
 
   @override
   String get webGetAppPerkComputer =>
-      'Pair your own computer or self-host in one click';
+      'จับคู่คอมพิวเตอร์ของคุณเอง หรือโฮสต์เองได้ในคลิกเดียว';
 
   @override
-  String get webGetAppDownloadMac => 'Download for Mac';
+  String get webGetAppDownloadMac => 'ดาวน์โหลดสำหรับ Mac';
 
   @override
-  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+  String get webGetAppDownloadWindows => 'ดาวน์โหลดจาก Microsoft Store';
 
   @override
-  String get webGetAppDownloadLinux => 'Download for Linux';
+  String get webGetAppDownloadLinux => 'ดาวน์โหลดสำหรับ Linux';
 
   @override
-  String get webGetAppDownloadAndroid => 'Get on Google Play';
+  String get webGetAppDownloadAndroid => 'ดาวน์โหลดบน Google Play';
 
   @override
-  String get webGetAppDownloadIosStore => 'Get on the App Store';
+  String get webGetAppDownloadIosStore => 'ดาวน์โหลดบน App Store';
 
   @override
-  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+  String get webGetAppDownloadIosBeta => 'เข้าร่วมเบต้า iPhone (TestFlight)';
 
   @override
-  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+  String get webGetAppSecondaryHomebrew => 'หรือติดตั้งผ่าน Homebrew';
 
   @override
-  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+  String get webGetAppSecondaryWindowsInstaller => 'ตัวติดตั้งโดยตรง';
 
   @override
-  String get webGetAppSecondarySnap => 'Install from Snap Store';
+  String get webGetAppSecondarySnap => 'ติดตั้งจาก Snap Store';
 
   @override
-  String get webGetAppPhoneQrTitle => 'Also on your phone';
+  String get webGetAppPhoneQrTitle => 'ใช้บนโทรศัพท์ด้วย';
 
   @override
   String get webGetAppPhoneQrBody =>
-      'Scan to get Android or iPhone & approve steps in 1 tap.';
+      'สแกนเพื่อดาวน์โหลดสำหรับ Android หรือ iPhone และอนุมัติขั้นตอนได้ในแตะเดียว';
 
   @override
-  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+  String get webGetAppAllPlatforms => 'ทุกอุปกรณ์และส่วนขยายเบราว์เซอร์';
 
   @override
-  String get webGetAppHideSidebar => 'Hide from sidebar';
+  String get webGetAppHideSidebar => 'ซ่อนจากแถบด้านข้าง';
 
   @override
   String webNativeCardTitle(String os) {
-    return 'Get Casama for $os';
+    return 'ดาวน์โหลด Casama สำหรับ $os';
   }
 
   @override
   String get webNativeCardDesktopBody =>
-      'Native notifications, dock access, offline speed, and a built-in browser.';
+      'การแจ้งเตือนแบบเนทีฟ เข้าถึงจาก Dock ทำงานออฟไลน์เร็ว และมีเบราว์เซอร์ในแอป';
 
   @override
   String get webNativeCardMobileBody =>
-      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+      'การแจ้งเตือนแบบพุชสำหรับสรุปช่วงเช้า การอนุมัติในแตะเดียว และการโทรด้วยเสียง';
 
   @override
   String webNativeCardPrimary(String os) {
-    return 'Get $os app';
+    return 'ดาวน์โหลดแอป $os';
   }
 
   @override
-  String get webNativeCardAllDevices => 'All devices';
+  String get webNativeCardAllDevices => 'ทุกอุปกรณ์';
 
   @override
-  String get webOpenInAppLabel => 'Open in the Casama app';
+  String get webOpenInAppLabel => 'เปิดในแอป Casama';
 
   @override
   String webNotificationsNativeFallback(String os) {
-    return 'Or get Casama for $os for reliable alerts';
+    return 'หรือดาวน์โหลด Casama สำหรับ $os เพื่อรับการแจ้งเตือนที่เชื่อถือได้';
   }
 
   @override
@@ -31945,7 +31942,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'ป้องกันไม่ให้เว็บไซต์เปลี่ยนเส้นทางออกจาก Casama ไปยังแอปอื่น';
 
   @override
-  String get appBrowserBlockPopups => 'บล็อก Pop-up Windows';
+  String get appBrowserBlockPopups => 'บล็อกป๊อปอัป';
 
   @override
   String get appBrowserPopupsBlocked => 'บล็อกป๊อปอัปอยู่';
@@ -32312,7 +32309,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'รับเพิ่ม (Plus) โควตาการใช้งานฟรี $amount หลังคุยแชตแรกจบ';
+    return 'และรับโควตาใช้งานฟรี $amount หลังแชตแรก';
   }
 
   @override
@@ -32917,19 +32914,19 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get onboardingIntroChipApprovals => 'Asks before acting';
+  String get onboardingIntroChipApprovals => 'ถามก่อนลงมือ';
 
   @override
-  String get onboardingWatchOverview => 'Watch 60s overview';
+  String get onboardingWatchOverview => 'ดูภาพรวม 60 วินาที';
 
   @override
   String onboardingWatchDemo(int seconds) {
-    return 'Watch ${seconds}s demo';
+    return 'ดูเดโม $seconds วินาที';
   }
 
   @override
   String get notificationsPrimerContextualBody =>
-      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+      'คุณจะได้รับการแจ้งเตือนเมื่อบอตทำงานเสร็จ รันกิจวัตร หรือต้องการให้คุณอนุมัติ';
 
   @override
   String get paywallContinueFree => 'ใช้งานแบบฟรีต่อ';
@@ -32950,41 +32947,41 @@ class AppLocalizationsTh extends AppLocalizations {
   String get paywallHeroGoalOrganizeTitle => 'จัดระเบียบทั้งสัปดาห์ให้ราบรื่น';
 
   @override
-  String get starterCapDailyRoutine => 'Routine';
+  String get starterCapDailyRoutine => 'กิจวัตร';
 
   @override
   String get starterCapConnectsGmail => 'Gmail';
 
   @override
-  String get starterCapGoogleCalendar => 'Calendar';
+  String get starterCapGoogleCalendar => 'ปฏิทิน';
 
   @override
-  String get starterCapLiveBrowser => 'Live browser';
+  String get starterCapLiveBrowser => 'เบราว์เซอร์สด';
 
   @override
-  String get starterCapPriceWatch => 'Price watch';
+  String get starterCapPriceWatch => 'ติดตามราคา';
 
   @override
-  String get starterCapDeepResearch => 'Research';
+  String get starterCapDeepResearch => 'ค้นคว้า';
 
   @override
-  String get starterCapLiveWebsite => 'Website';
+  String get starterCapLiveWebsite => 'เว็บไซต์';
 
   @override
-  String get starterCapSlidesPdf => 'Slides';
+  String get starterCapSlidesPdf => 'สไลด์';
 
   @override
   String get starterCapConnectsGithub => 'GitHub';
 
   @override
-  String get starterCapSmartReminders => 'Schedule';
+  String get starterCapSmartReminders => 'ตั้งเวลา';
 
   @override
-  String get starterCrewsCardTitle => 'Explore starter crews';
+  String get starterCrewsCardTitle => 'สำรวจชุดเริ่มต้น';
 
   @override
   String get starterCrewsCardSubtitle =>
-      'Add ready-made bots for work, research or life';
+      'เพิ่มบอตสำเร็จรูปสำหรับงาน การค้นคว้า หรือชีวิตประจำวัน';
 
   @override
   String get paywallCoreBestValue => 'คุ้มค่าที่สุด';

@@ -4790,7 +4790,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String chatEmptySubtitle(String bot) {
-    return '$bot से कुछ भी पूछें, या शुरू करने के लिए नीचे किसी आइडिया पर टैप करें।';
+    return '$bot से कुछ भी पूछें, या नीचे किसी आइडिया पर टैप करें।';
   }
 
   @override
@@ -5013,68 +5013,69 @@ class AppLocalizationsHi extends AppLocalizations {
   String get newBotSubtitle => 'अपने कंप्यूटर और मेमोरी के साथ एक साथी।';
 
   @override
-  String get newBotStartTitle => 'What should your bot do?';
+  String get newBotStartTitle => 'आपका बॉट क्या करे?';
 
   @override
   String get newBotDescribeHint =>
-      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+      'एक वाक्य में बताएँ, जैसे “मेरे इनबॉक्स पर नज़र रखता है और जवाब का ड्राफ़्ट बनाता है”';
 
   @override
-  String get newBotOrPersona => 'Or start from a persona';
+  String get newBotOrPersona => 'या किसी पर्सोना से शुरू करें';
 
   @override
-  String get newBotImport => 'Import a bot';
+  String get newBotImport => 'बॉट आयात करें';
 
   @override
-  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+  String get newBotImportHelp =>
+      'फ़ाइल, एजेंट फ़ोल्डर या पेस्ट किए गए सेटअप से';
 
   @override
-  String get newBotStartBlank => 'Start blank';
+  String get newBotStartBlank => 'खाली से शुरू करें';
 
   @override
-  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+  String get newBotStartBlankHelp => 'इसे नाम दें और काम बाद में बताएँ';
 
   @override
-  String get newBotDrafting => 'Drafting your bot…';
+  String get newBotDrafting => 'आपका बॉट तैयार किया जा रहा है…';
 
   @override
   String get newBotDraftOffline =>
-      'Couldn\'t draft it just now, so your words became its instructions.';
+      'अभी ड्राफ़्ट नहीं बन सका, इसलिए आपके शब्द ही इसके निर्देश बन गए।';
 
   @override
-  String get newBotCustomize => 'Customize';
+  String get newBotCustomize => 'कस्टमाइज़ करें';
 
   @override
-  String get newBotCustomizeHelp => 'Instructions, model and key';
+  String get newBotCustomizeHelp => 'निर्देश, मॉडल और कुंजी';
 
   @override
-  String get newBotCustomizeHelpCloud => 'Instructions';
+  String get newBotCustomizeHelpCloud => 'निर्देश';
 
   @override
   String newBotCreateNamed(String name) {
-    return 'Create $name';
+    return '$name बनाएँ';
   }
 
   @override
-  String get newBotChangeLook => 'Change look';
+  String get newBotChangeLook => 'लुक बदलें';
 
   @override
-  String get newBotLookTitle => 'Pick a look';
+  String get newBotLookTitle => 'लुक चुनें';
 
   @override
-  String get newBotEditName => 'Edit name';
+  String get newBotEditName => 'नाम बदलें';
 
   @override
   String get newBotBlankSummary =>
-      'Tell it what to do in your first message, or add instructions under Customize.';
+      'पहले संदेश में बताएँ कि इसे क्या करना है, या “कस्टमाइज़ करें” में निर्देश जोड़ें।';
 
   @override
   String get newBotInstructionsHelp =>
-      'What it does, how it works and how it talks. You can change this any time.';
+      'यह क्या करता है, कैसे काम करता है और कैसे बात करता है। इसे कभी भी बदला जा सकता है।';
 
   @override
   String newBotMeetTitle(String name) {
-    return 'Meet $name';
+    return '$name से मिलें';
   }
 
   @override
@@ -10673,81 +10674,82 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatAppsRow => 'Telegram, ईमेल, SMS, Slack, WhatsApp और बहुत कुछ';
 
   @override
-  String get whatsappAgentTitle => 'WhatsApp (Personal Agent)';
+  String get whatsappAgentTitle => 'WhatsApp (पर्सनल एजेंट)';
 
   @override
   String whatsappAgentSubtitle(String bot) {
-    return 'Chat with $bot from your own WhatsApp using an agent API key';
+    return 'एजेंट API कुंजी से अपने WhatsApp में $bot से चैट करें';
   }
 
   @override
-  String get whatsappAgentConnect => 'Connect WhatsApp';
+  String get whatsappAgentConnect => 'WhatsApp कनेक्ट करें';
 
   @override
-  String get whatsappAgentConnectTitle => 'Connect WhatsApp';
+  String get whatsappAgentConnectTitle => 'WhatsApp कनेक्ट करें';
 
   @override
   String get whatsappAgentConnectHelp =>
-      'Create a personal agent in WhatsApp and paste its API key. Only you can message it.';
+      'WhatsApp में एक पर्सनल एजेंट बनाएँ और उसकी API कुंजी पेस्ट करें। इसे संदेश भेजने की अनुमति सिर्फ़ आपको है।';
 
   @override
   String get whatsappAgentStep1 =>
-      '1. Open WhatsApp → Settings → Agents → Add an agent, give it a name, and tap Add.';
+      '1. WhatsApp खोलें → सेटिंग्स → एजेंट → एजेंट जोड़ें, उसे नाम दें और “जोड़ें” पर टैप करें।';
 
   @override
   String get whatsappAgentStep2 =>
-      '2. Open the agent\'s chat, tap Chat info → API key, and copy the key.';
+      '2. एजेंट की चैट खोलें, चैट जानकारी → API कुंजी पर टैप करें और कुंजी कॉपी करें।';
 
   @override
   String get whatsappAgentStep3 =>
-      '3. Paste the API key below and tap Connect.';
+      '3. नीचे API कुंजी पेस्ट करें और “कनेक्ट करें” पर टैप करें।';
 
   @override
   String get whatsappAgentPrivacyNote =>
-      'Available in supported countries. Chats with third-party agents are managed by Meta and are not end-to-end encrypted.';
+      'समर्थित देशों में उपलब्ध। थर्ड-पार्टी एजेंट के साथ चैट Meta मैनेज करता है और वे एंड-टू-एंड एन्क्रिप्टेड नहीं हैं।';
 
   @override
-  String get whatsappAgentLearnMore => 'WhatsApp help';
+  String get whatsappAgentLearnMore => 'WhatsApp सहायता';
 
   @override
-  String get whatsappAgentModeAgent => 'Personal Agent (API key)';
+  String get whatsappAgentModeAgent => 'पर्सनल एजेंट (API कुंजी)';
 
   @override
   String get whatsappAgentModeCloud => 'Business Cloud API (webhook)';
 
   @override
-  String get whatsappAgentConnectedTitle => 'Almost done';
+  String get whatsappAgentConnectedTitle => 'लगभग हो गया';
 
   @override
   String whatsappAgentConnectedBody(String bot) {
-    return 'Send a message to your new agent in WhatsApp to start chatting with $bot.';
+    return 'WhatsApp में अपने नए एजेंट को संदेश भेजें और $bot से चैट शुरू करें।';
   }
 
   @override
-  String get whatsappAgentStatusConnected => 'Connected';
+  String get whatsappAgentStatusConnected => 'कनेक्ट किया गया';
 
   @override
   String get whatsappAgentStatusWaiting =>
-      'Waiting for your first message in WhatsApp';
+      'WhatsApp में आपके पहले संदेश का इंतज़ार';
 
   @override
-  String get whatsappAgentStatusInvalidKey => 'API key stopped working';
+  String get whatsappAgentStatusInvalidKey => 'API कुंजी काम नहीं कर रही';
 
   @override
-  String get whatsappAgentStatusConflict => 'Another app is using this API key';
+  String get whatsappAgentStatusConflict =>
+      'कोई दूसरा ऐप यह API कुंजी इस्तेमाल कर रहा है';
 
   @override
-  String get whatsappAgentStatusPaused => 'Paused';
+  String get whatsappAgentStatusPaused => 'रुका हुआ';
 
   @override
-  String get whatsappAgentUpdateKey => 'Update API key';
+  String get whatsappAgentUpdateKey => 'API कुंजी अपडेट करें';
 
   @override
   String get whatsappAgentUpdateKeyHelp =>
-      'If you generated a new key or reinstalled WhatsApp, paste the new API key from Chat info → API key.';
+      'अगर आपने नई कुंजी बनाई है या WhatsApp दोबारा इंस्टॉल किया है, तो चैट जानकारी → API कुंजी से नई API कुंजी पेस्ट करें।';
 
   @override
-  String get whatsappAgentKeyUpdated => 'WhatsApp API key updated';
+  String get whatsappAgentKeyUpdated => 'WhatsApp API कुंजी अपडेट हो गई';
 
   @override
   String get botEmail => 'ईमेल पता';
@@ -15194,105 +15196,104 @@ class AppLocalizationsHi extends AppLocalizations {
       'डेस्कटॉप और Android पर Firefox के लिए साइडबार';
 
   @override
-  String get webGetAppRailLabel => 'Get app';
+  String get webGetAppRailLabel => 'ऐप डाउनलोड करें';
 
   @override
-  String get webGetAppSidebarMac => 'Get Mac app';
+  String get webGetAppSidebarMac => 'Mac ऐप डाउनलोड करें';
 
   @override
-  String get webGetAppSidebarWindows => 'Get Windows app';
+  String get webGetAppSidebarWindows => 'Windows ऐप डाउनलोड करें';
 
   @override
-  String get webGetAppSidebarLinux => 'Get Linux app';
+  String get webGetAppSidebarLinux => 'Linux ऐप डाउनलोड करें';
 
   @override
   String webGetAppSheetTitle(String os) {
-    return 'Get Casama for $os';
+    return '$os के लिए Casama डाउनलोड करें';
   }
 
   @override
   String get webGetAppSheetSubtitle =>
-      'Same bots, chats, files and routines — faster and always one shortcut away.';
+      'वही बॉट, चैट, फ़ाइलें और रूटीन — ज़्यादा तेज़ और हमेशा बस एक शॉर्टकट दूर।';
 
   @override
   String get webGetAppPerkDock =>
-      'Stays in your dock with native notifications';
+      'नेटिव सूचनाओं के साथ आपके डॉक में बना रहता है';
 
   @override
-  String get webGetAppPerkBrowser =>
-      'Faster offline cache and built-in app browser';
+  String get webGetAppPerkBrowser => 'तेज़ ऑफ़लाइन कैश और बिल्ट-इन ऐप ब्राउज़र';
 
   @override
   String get webGetAppPerkComputer =>
-      'Pair your own computer or self-host in one click';
+      'अपना कंप्यूटर जोड़ें या एक क्लिक में सेल्फ़-होस्ट करें';
 
   @override
-  String get webGetAppDownloadMac => 'Download for Mac';
+  String get webGetAppDownloadMac => 'Mac के लिए डाउनलोड करें';
 
   @override
-  String get webGetAppDownloadWindows => 'Get from Microsoft Store';
+  String get webGetAppDownloadWindows => 'Microsoft Store से पाएँ';
 
   @override
-  String get webGetAppDownloadLinux => 'Download for Linux';
+  String get webGetAppDownloadLinux => 'Linux के लिए डाउनलोड करें';
 
   @override
-  String get webGetAppDownloadAndroid => 'Get on Google Play';
+  String get webGetAppDownloadAndroid => 'Google Play पर पाएँ';
 
   @override
-  String get webGetAppDownloadIosStore => 'Get on the App Store';
+  String get webGetAppDownloadIosStore => 'App Store पर पाएँ';
 
   @override
-  String get webGetAppDownloadIosBeta => 'Join iPhone Beta (TestFlight)';
+  String get webGetAppDownloadIosBeta => 'iPhone बीटा से जुड़ें (TestFlight)';
 
   @override
-  String get webGetAppSecondaryHomebrew => 'Or install via Homebrew';
+  String get webGetAppSecondaryHomebrew => 'या Homebrew से इंस्टॉल करें';
 
   @override
-  String get webGetAppSecondaryWindowsInstaller => 'Direct installer';
+  String get webGetAppSecondaryWindowsInstaller => 'सीधा इंस्टॉलर';
 
   @override
-  String get webGetAppSecondarySnap => 'Install from Snap Store';
+  String get webGetAppSecondarySnap => 'Snap Store से इंस्टॉल करें';
 
   @override
-  String get webGetAppPhoneQrTitle => 'Also on your phone';
+  String get webGetAppPhoneQrTitle => 'आपके फ़ोन पर भी';
 
   @override
   String get webGetAppPhoneQrBody =>
-      'Scan to get Android or iPhone & approve steps in 1 tap.';
+      'Android या iPhone पर ऐप पाने के लिए स्कैन करें और एक टैप में चरण मंज़ूर करें।';
 
   @override
-  String get webGetAppAllPlatforms => 'All devices & browser extensions';
+  String get webGetAppAllPlatforms => 'सभी डिवाइस और ब्राउज़र एक्सटेंशन';
 
   @override
-  String get webGetAppHideSidebar => 'Hide from sidebar';
+  String get webGetAppHideSidebar => 'साइडबार से छिपाएँ';
 
   @override
   String webNativeCardTitle(String os) {
-    return 'Get Casama for $os';
+    return '$os के लिए Casama डाउनलोड करें';
   }
 
   @override
   String get webNativeCardDesktopBody =>
-      'Native notifications, dock access, offline speed, and a built-in browser.';
+      'नेटिव सूचनाएँ, डॉक से एक्सेस, ऑफ़लाइन स्पीड और बिल्ट-इन ब्राउज़र।';
 
   @override
   String get webNativeCardMobileBody =>
-      'Push notifications for morning briefs, 1-tap approvals, and voice calls.';
+      'सुबह के सारांश के लिए पुश सूचनाएँ, एक टैप में मंज़ूरी और वॉइस कॉल।';
 
   @override
   String webNativeCardPrimary(String os) {
-    return 'Get $os app';
+    return '$os ऐप डाउनलोड करें';
   }
 
   @override
-  String get webNativeCardAllDevices => 'All devices';
+  String get webNativeCardAllDevices => 'सभी डिवाइस';
 
   @override
-  String get webOpenInAppLabel => 'Open in the Casama app';
+  String get webOpenInAppLabel => 'Casama ऐप में खोलें';
 
   @override
   String webNotificationsNativeFallback(String os) {
-    return 'Or get Casama for $os for reliable alerts';
+    return 'या भरोसेमंद अलर्ट के लिए $os पर Casama पाएँ';
   }
 
   @override
@@ -32369,7 +32370,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'साइटों को Casama से बाहर अन्य ऐप्स में रीडायरेक्ट करने से रोकता है';
 
   @override
-  String get appBrowserBlockPopups => 'पॉप-अप Windows ब्लॉक करें';
+  String get appBrowserBlockPopups => 'पॉप-अप ब्लॉक करें';
 
   @override
   String get appBrowserPopupsBlocked => 'पॉप-अप अवरुद्ध हैं';
@@ -32743,7 +32744,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String inviteCardPerkBonus(String amount) {
-    return 'Plus पहली चैट के बाद $amount का मुफ़्त उपयोग';
+    return 'और पहली चैट के बाद $amount का मुफ़्त उपयोग';
   }
 
   @override
@@ -33360,19 +33361,19 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get onboardingIntroChipApprovals => 'Asks before acting';
+  String get onboardingIntroChipApprovals => 'कुछ भी करने से पहले पूछता है';
 
   @override
-  String get onboardingWatchOverview => 'Watch 60s overview';
+  String get onboardingWatchOverview => '60 सेकंड का ओवरव्यू देखें';
 
   @override
   String onboardingWatchDemo(int seconds) {
-    return 'Watch ${seconds}s demo';
+    return '$seconds सेकंड का डेमो देखें';
   }
 
   @override
   String get notificationsPrimerContextualBody =>
-      'We\'ll ping you when your bot finishes a task, runs a routine or needs your OK.';
+      'जब आपका बॉट कोई काम पूरा करे, रूटीन चलाए या उसे आपकी मंज़ूरी चाहिए, तब हम आपको बताएँगे।';
 
   @override
   String get paywallContinueFree => 'फ़्री के साथ जारी रखें';
@@ -33394,41 +33395,41 @@ class AppLocalizationsHi extends AppLocalizations {
       'अपना पूरा सप्ताह सुचारू रूप से चलाएँ';
 
   @override
-  String get starterCapDailyRoutine => 'Routine';
+  String get starterCapDailyRoutine => 'रूटीन';
 
   @override
   String get starterCapConnectsGmail => 'Gmail';
 
   @override
-  String get starterCapGoogleCalendar => 'Calendar';
+  String get starterCapGoogleCalendar => 'कैलेंडर';
 
   @override
-  String get starterCapLiveBrowser => 'Live browser';
+  String get starterCapLiveBrowser => 'लाइव ब्राउज़र';
 
   @override
-  String get starterCapPriceWatch => 'Price watch';
+  String get starterCapPriceWatch => 'प्राइस वॉच';
 
   @override
-  String get starterCapDeepResearch => 'Research';
+  String get starterCapDeepResearch => 'शोध';
 
   @override
-  String get starterCapLiveWebsite => 'Website';
+  String get starterCapLiveWebsite => 'वेबसाइट';
 
   @override
-  String get starterCapSlidesPdf => 'Slides';
+  String get starterCapSlidesPdf => 'स्लाइड्स';
 
   @override
   String get starterCapConnectsGithub => 'GitHub';
 
   @override
-  String get starterCapSmartReminders => 'Schedule';
+  String get starterCapSmartReminders => 'शेड्यूल करें';
 
   @override
-  String get starterCrewsCardTitle => 'Explore starter crews';
+  String get starterCrewsCardTitle => 'तैयार टीमें खोजें';
 
   @override
   String get starterCrewsCardSubtitle =>
-      'Add ready-made bots for work, research or life';
+      'काम, रिसर्च या ज़िंदगी के लिए तैयार बॉट जोड़ें';
 
   @override
   String get paywallCoreBestValue => 'सबसे बेहतर मूल्य';
