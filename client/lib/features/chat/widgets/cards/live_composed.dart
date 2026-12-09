@@ -1065,36 +1065,12 @@ class _DataTableBodyState extends State<_DataTableBody> {
           ],
         );
         if (fitToWidth) return table;
-        return Stack(
-          children: [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minWidth: maxW.isFinite ? maxW : 280),
-                child: table,
-              ),
-            ),
-            PositionedDirectional(
-              top: 0,
-              bottom: 0,
-              end: 0,
-              width: 18,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: AlignmentDirectional.centerStart,
-                      end: AlignmentDirectional.centerEnd,
-                      colors: [
-                        scheme.surfaceContainerLow.withValues(alpha: 0),
-                        scheme.surfaceContainerLow.withValues(alpha: 0.9),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+        return _TableEdgeFade(
+          color: scheme.surfaceContainerLow,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: maxW.isFinite ? maxW : 280),
+            child: table,
+          ),
         );
       },
     );
@@ -1216,6 +1192,81 @@ class _DataTableBodyState extends State<_DataTableBody> {
         ],
       ),
       footer: widget.composedFooter,
+    );
+  }
+}
+
+/// Scrolls a wide table sideways and fades its trailing edge only while there is more to see, so a
+/// table that fits (or one scrolled to its end) never has its last column dimmed.
+class _TableEdgeFade extends StatefulWidget {
+  const _TableEdgeFade({required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
+
+  @override
+  State<_TableEdgeFade> createState() => _TableEdgeFadeState();
+}
+
+class _TableEdgeFadeState extends State<_TableEdgeFade> {
+  final _scroll = ScrollController();
+  bool _more = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_update);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
+
+  void _update() {
+    if (!mounted || !_scroll.hasClients) return;
+    final p = _scroll.position;
+    final more = p.maxScrollExtent - p.pixels > 1;
+    if (more != _more) setState(() => _more = more);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (_) {
+        _update();
+        return false;
+      },
+      child: Stack(
+        children: [
+          SingleChildScrollView(
+            controller: _scroll,
+            scrollDirection: Axis.horizontal,
+            child: widget.child,
+          ),
+          if (_more)
+            PositionedDirectional(
+              top: 0,
+              bottom: 0,
+              end: 0,
+              width: 18,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  key: const ValueKey('data-table-edge-fade'),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: AlignmentDirectional.centerStart,
+                      end: AlignmentDirectional.centerEnd,
+                      colors: [widget.color.withValues(alpha: 0), widget.color.withValues(alpha: 0.9)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

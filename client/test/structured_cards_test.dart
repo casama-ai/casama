@@ -208,6 +208,36 @@ void main() {
     expect(priceRect.right, lessThanOrEqualTo(390));
   });
 
+  testWidgets('DataTable that fits keeps its last column clear (no edge fade)', (tester) async {
+    // Six short columns: the scrolling layout, but everything fits.
+    await _showCard(tester, {
+      'component': 'DataTable',
+      'columns': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'rows': [
+        ['1', '2', '3', '4', '5', '6'],
+      ],
+    });
+    expect(find.text('F'), findsOneWidget);
+    expect(find.byKey(const ValueKey('data-table-edge-fade')), findsNothing);
+  });
+
+  testWidgets('DataTable wider than the card fades its edge until scrolled to the end', (
+    tester,
+  ) async {
+    final fade = find.byKey(const ValueKey('data-table-edge-fade'));
+    await _showCard(tester, {
+      'component': 'DataTable',
+      'columns': [for (var c = 0; c < 6; c++) 'A much longer column name $c'],
+      'rows': [
+        [for (var c = 0; c < 6; c++) 'A long cell value $c'],
+      ],
+    });
+    expect(fade, findsOneWidget);
+    await tester.drag(find.text('A long cell value 1'), const Offset(-3000, 0));
+    await tester.pumpAndSettle();
+    expect(fade, findsNothing);
+  });
+
   testWidgets('Details card renders Calm UI rows with source footer and Copy/Share menu', (
     tester,
   ) async {
