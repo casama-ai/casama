@@ -139,7 +139,7 @@ void main() {
       }
     });
 
-    test('Traditional Chinese normalizes to zh-hant, which has no cut yet', () {
+    test('Traditional Chinese normalizes to zh-hant and gets its own cut', () {
       expect(introFilmLocaleCode(const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')), 'zh-hant');
       expect(introFilmLocaleCode(const Locale('zh', 'TW')), 'zh-hant');
       expect(introFilmLocaleCode(const Locale('zh', 'HK')), 'zh-hant');
@@ -147,9 +147,12 @@ void main() {
       expect(introFilmLocaleCode(const Locale('zh', 'CN')), 'zh');
       expect(introFilmLocaleCode(const Locale('ES')), 'es');
       const hant = Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant');
-      expect(introFilmLocale(hant), isNull);
-      expect(film(desktop, hant), kIntroFilmUrl);
-      expect(introFilmLocale(hant, enabled: {'zh-hant'}), 'zh-hant');
+      expect(introFilmLocale(hant), 'zh-hant');
+      expect(film(desktop, hant), 'https://media.casama.ai/film/zh-hant/casama-film-v10-16x9.mp4');
+      expect(introFilmLocale(hant, enabled: {'es'}), isNull);
+      // A language with no cut plays the English film.
+      expect(introFilmLocale(const Locale('sv')), isNull);
+      expect(film(desktop, const Locale('sv')), kIntroFilmUrl);
     });
 
     test('a localized cut wins over the English remote links', () {
@@ -162,7 +165,8 @@ void main() {
       expect(introBrowserUri(desktop, locale: es).toString(), 'https://casama.ai/es/#film');
       expect(introBrowserUri(phone, locale: ptBr).toString(), 'https://casama.ai/pt/#film');
       expect(introBrowserUri(desktop, locale: en).toString(), kIntroYoutubeUrl);
-      expect(introBrowserUri(desktop, locale: const Locale('zh', 'TW')).toString(), kIntroYoutubeUrl);
+      expect(introBrowserUri(desktop, locale: const Locale('zh', 'TW')).toString(), 'https://casama.ai/zh-hant/#film');
+      expect(introBrowserUri(desktop, locale: const Locale('sv')).toString(), kIntroYoutubeUrl);
     });
   });
 

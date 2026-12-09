@@ -43,7 +43,9 @@ const kIntroFilmMediaBase = 'https://media.casama.ai/film';
 const kIntroFilmVersion = 'v10';
 
 /// Keep in sync with the film block in packages/formats/src/reels.json (a test checks it).
-const kIntroFilmLocales = {'es', 'pt', 'ja', 'ko', 'zh', 'de'};
+const kIntroFilmLocales = {
+  'es', 'pt', 'ja', 'ko', 'zh', 'de', 'fr', 'it', 'nl', 'pl', 'ru', 'tr', 'id', 'vi', 'zh-hant', 'ar', 'hi', 'th',
+};
 const kIntroFilmWideFile = 'casama-film-v10-16x9.mp4';
 const kIntroFilmTallFile = 'casama-film-v10-9x16.mp4';
 
