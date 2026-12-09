@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/analytics.dart';
 import '../../core/backend.dart';
 import '../../core/distribution.dart' show isStoreBuild;
 import '../../core/number_format.dart';
@@ -105,7 +106,33 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
       _busy = false;
       if (ok == true) _loaded = next;
     });
+    if (ok == true) _logReplyStyleChanges(v.replyStyle, next.replyStyle);
     if (ok == true && learn == null) showSuccess(context, context.l10n.saved);
+  }
+
+  /// Sends `reply_style_changed` for each preset chip that turned on or off, and once for the
+  /// person's own wording (SHORT-REPLIES-PLAN §7). Only what was saved counts; never the words.
+  void _logReplyStyleChanges(String before, String after) {
+    final l10n = context.l10n;
+    final presets = {
+      'short': l10n.replyStylePresetShort.toLowerCase(),
+      'warm': l10n.replyStylePresetWarm.toLowerCase(),
+      'detailed': l10n.replyStylePresetDetailed.toLowerCase(),
+      'plain': l10n.replyStylePresetPlain.toLowerCase(),
+    };
+    Set<String> parts(String s) => s.split(',').map((p) => p.trim().toLowerCase()).where((p) => p.isNotEmpty).toSet();
+    final was = parts(before);
+    final now = parts(after);
+    for (final MapEntry(key: id, value: label) in presets.entries) {
+      if (was.contains(label) != now.contains(label)) {
+        Analytics.log('reply_style_changed', {'preset': id, 'on': now.contains(label)});
+      }
+    }
+    final ownWas = was.difference(presets.values.toSet());
+    final ownNow = now.difference(presets.values.toSet());
+    if (ownWas.length != ownNow.length || !ownWas.containsAll(ownNow)) {
+      Analytics.log('reply_style_changed', {'preset': 'custom', 'on': ownNow.isNotEmpty});
+    }
   }
 
   void _toggleStylePreset(String phrase) {
@@ -244,6 +271,11 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               _ReplyStylePresets(
                 current: _style.text,
                 onToggle: _toggleStylePreset,
+              ),
+              Text(
+                l10n.replyStyleDefaultNote,
+                key: const Key('aboutStyleDefaultNote'),
+                style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
               ),
               TextField(
                 key: const Key('aboutMe'),

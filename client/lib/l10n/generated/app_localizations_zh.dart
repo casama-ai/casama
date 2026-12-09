@@ -12465,6 +12465,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get replyStylePresetPlain => '不用列表符号';
 
   @override
+  String get replyStyleDefaultNote => '机器人的回复会很简短。想要更多？选择「详细具体」，或自己写。';
+
+  @override
   String get learnAboutMe => '从聊天中了解我';
 
   @override
@@ -22745,6 +22748,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardShowLess => '收起';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 个来源',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => '来源';
 
   @override
   String get cardViewFullTable => '查看完整表格';
@@ -43024,6 +43040,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get replyStylePresetPlain => '不用項目符號';
 
   @override
+  String get replyStyleDefaultNote => '機器人的回覆會很簡短。想要更多？選擇「詳細具體」，或自己寫。';
+
+  @override
   String get learnAboutMe => '從對話中認識我';
 
   @override
@@ -52081,6 +52100,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cardShowLess => '顯示較少';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 個來源',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => '來源';
 
   @override
   String get cardViewFullTable => '檢視完整表格';

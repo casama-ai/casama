@@ -12835,6 +12835,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get replyStylePresetPlain => 'ไม่ใช้หัวข้อย่อย';
 
   @override
+  String get replyStyleDefaultNote =>
+      'บอตตอบสั้น ๆ อยากได้มากกว่านี้ไหม เลือก ละเอียด หรือเขียนเองได้เลย';
+
+  @override
   String get learnAboutMe => 'เรียนรู้เกี่ยวกับฉันจากแชท';
 
   @override
@@ -23429,6 +23433,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get cardShowLess => 'แสดงน้อยลง';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n แหล่งที่มา',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'แหล่งที่มา';
 
   @override
   String get cardViewFullTable => 'ดูตารางเต็ม';

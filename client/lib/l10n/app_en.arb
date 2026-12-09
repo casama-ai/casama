@@ -7794,6 +7794,7 @@
   "replyStylePresetWarm": "Warm & casual",
   "replyStylePresetDetailed": "Detailed",
   "replyStylePresetPlain": "No bullet points",
+  "replyStyleDefaultNote": "Bots keep replies short. Want more? Pick Detailed, or write your own.",
   "learnAboutMe": "Learn About Me from Chats",
   "learnAboutMeHelp": "Bots save facts about you. Edit them any time.",
   "adultSites": "Adult sites",
@@ -15227,6 +15228,15 @@
     }
   },
   "cardShowLess": "Show less",
+  "cardSourcesCount": "{n, plural, =1{1 source} other{{n} sources}}",
+  "@cardSourcesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cardSourcesTitle": "Sources",
   "cardViewFullTable": "View full table",
   "cardCopyTable": "Copy table",
   "cardStandings": "Standings",

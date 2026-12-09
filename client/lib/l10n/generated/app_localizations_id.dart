@@ -12935,6 +12935,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get replyStylePresetPlain => 'Tanpa poin';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Bot menjawab dengan singkat. Mau lebih? Pilih Mendetail, atau tulis sendiri.';
+
+  @override
   String get learnAboutMe => 'Pelajari tentang saya dari chat';
 
   @override
@@ -23668,6 +23672,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Tampilkan lebih sedikit';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sumber',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Sumber';
 
   @override
   String get cardViewFullTable => 'Lihat tabel penuh';

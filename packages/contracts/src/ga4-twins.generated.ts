@@ -726,7 +726,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "card_interacted": [
     "card",
     "action",
-    "surface"
+    "surface",
+    "layout"
   ],
   "product_link_opened": [
     "from"
@@ -788,6 +789,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "admin_provider_card_viewed": [
     "provider",
     "level"
+  ],
+  "reply_style_changed": [
+    "preset",
+    "on"
   ],
   "admin_user_detail_opened": [
     "source"

@@ -1,3 +1,4 @@
+import 'package:casama/core/analytics.dart';
 import 'package:casama/core/backend.dart';
 import 'package:casama/features/chat/chat_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,7 +52,7 @@ Future<void> _showCard(WidgetTester tester, Map<String, Object?> card) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('Results card renders group headers, link arrows, source footer, and 6-row collapse', (
+  testWidgets('Results card renders group headers, link arrows, source footer, and 3-row collapse', (
     tester,
   ) async {
     final items = [
@@ -73,12 +74,13 @@ void main() {
       'source': {'name': 'Jobstreet & Indeed'},
     });
 
+    // Compact rows (SHORT-REPLIES-PLAN §5): three show, the rest wait behind "Show N more".
     expect(find.text('BEST FOR PAY · ₱25K+'), findsOneWidget);
-    expect(find.text('SOLID MID-RANGE'), findsOneWidget);
+    expect(find.text('SOLID MID-RANGE'), findsNothing);
     expect(find.text('Plumber Role 1'), findsOneWidget);
-    expect(find.text('Plumber Role 6'), findsOneWidget);
-    expect(find.text('Plumber Role 7'), findsNothing);
-    expect(find.text('Show 2 more'), findsOneWidget);
+    expect(find.text('Plumber Role 3'), findsOneWidget);
+    expect(find.text('Plumber Role 4'), findsNothing);
+    expect(find.text('Show 5 more'), findsOneWidget);
     expect(find.text('ph.jobstreet.com'), findsWidgets);
     expect(find.byIcon(LucideIcons.arrowUpRight), findsWidgets);
     expect(find.text('Jobstreet & Indeed'), findsOneWidget);
@@ -86,12 +88,40 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('results-toggle-more')));
     await tester.tap(find.byKey(const Key('results-toggle-more')));
     await tester.pumpAndSettle();
+    expect(find.text('SOLID MID-RANGE'), findsOneWidget);
     expect(find.text('Plumber Role 7'), findsOneWidget);
     expect(find.text('Plumber Role 8'), findsOneWidget);
     expect(find.text('Show less'), findsOneWidget);
   });
 
-  testWidgets('DataTable card renders columns, rows, and 8-row collapse with full table sheet', (
+  testWidgets('Results with layout "sources" is a small strip that opens the list in a sheet', (
+    tester,
+  ) async {
+    final events = <(String, Map<String, Object?>?)>[];
+    Analytics.onCaptureForTest = (e, p) => events.add((e, p));
+    addTearDown(() => Analytics.onCaptureForTest = null);
+    await _showCard(tester, {
+      'component': 'Results',
+      'layout': 'sources',
+      'items': [
+        for (var i = 0; i < 6; i++)
+          {'title': 'Forecast page ${i + 1}', 'url': 'https://site$i.example.com/weather'},
+      ],
+    });
+
+    expect(find.byKey(const Key('results-sources')), findsOneWidget);
+    expect(find.text('6 sources'), findsOneWidget);
+    expect(find.text('Forecast page 1'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('results-sources')));
+    await tester.pumpAndSettle();
+    expect(find.text('Sources'), findsOneWidget);
+    expect(find.text('Forecast page 1'), findsOneWidget);
+    expect(find.text('site0.example.com'), findsOneWidget);
+    expect(events.map((e) => e.$2?['action']), contains('open_sources'));
+  });
+
+  testWidgets('DataTable card renders columns, rows, and 5-row collapse with full table sheet', (
     tester,
   ) async {
     final rows = [
@@ -109,9 +139,9 @@ void main() {
 
     expect(find.text('Monthly Budget'), findsOneWidget);
     expect(find.text('Category 1'), findsOneWidget);
-    expect(find.text('Category 8'), findsOneWidget);
-    expect(find.text('Category 9'), findsNothing);
-    expect(find.text('Show 2 more'), findsOneWidget);
+    expect(find.text('Category 5'), findsOneWidget);
+    expect(find.text('Category 6'), findsNothing);
+    expect(find.text('Show 5 more'), findsOneWidget);
     expect(find.text('View full table'), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(const Key('datatable-toggle-more')));

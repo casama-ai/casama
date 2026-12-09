@@ -12958,6 +12958,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get replyStylePresetPlain => 'Geen opsommingstekens';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Bots houden antwoorden kort. Meer nodig? Kies Uitgebreid of schrijf je eigen stijl.';
+
+  @override
   String get learnAboutMe => 'Over mij leren uit chats';
 
   @override
@@ -23688,6 +23692,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Minder tonen';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bronnen',
+      one: '1 bron',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Bronnen';
 
   @override
   String get cardViewFullTable => 'Volledige tabel bekijken';

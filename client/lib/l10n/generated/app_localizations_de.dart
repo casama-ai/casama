@@ -12981,6 +12981,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get replyStylePresetPlain => 'Ohne Aufzählungspunkte';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Bots halten Antworten kurz. Mehr gewünscht? Wähle Ausführlich oder schreib deine eigene Vorgabe.';
+
+  @override
   String get learnAboutMe => 'Aus Chats über mich lernen';
 
   @override
@@ -23738,6 +23742,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Weniger anzeigen';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Quellen',
+      one: '1 Quelle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Quellen';
 
   @override
   String get cardViewFullTable => 'Vollständige Tabelle ansehen';

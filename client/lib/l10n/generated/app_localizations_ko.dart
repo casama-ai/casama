@@ -12670,6 +12670,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get replyStylePresetPlain => '글머리 기호 없이';
 
   @override
+  String get replyStyleDefaultNote =>
+      '봇은 답을 짧게 줄여요. 더 원하나요? 자세하게를 고르거나 직접 써 보세요.';
+
+  @override
   String get learnAboutMe => '채팅에서 내 정보 배우기';
 
   @override
@@ -23139,6 +23143,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardShowLess => '접기';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '출처 $n개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => '출처';
 
   @override
   String get cardViewFullTable => '전체 표 보기';

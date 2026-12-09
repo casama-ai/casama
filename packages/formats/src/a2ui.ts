@@ -837,6 +837,12 @@ export function normalizeUiComponents(input: Array<Record<string, unknown>>): No
           delete row.url;
           mark();
         }
+        // A sources strip (SHORT-REPLIES-PLAN §5) has no pictures: apps without the layout draw a
+        // Results card with pictures as a carousel, and without them as today's plain list.
+        if (name === "Results" && c.layout === "sources" && "imageUrl" in row) {
+          delete row.imageUrl;
+          mark();
+        }
         if (name === "Comparison" && Array.isArray(row.values)) {
           row.values = row.values.map((cell) => {
             if (cell === null || cell === undefined) {

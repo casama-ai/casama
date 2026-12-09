@@ -200,6 +200,7 @@ const analyticsClientEvents = <String>{
   'workspace_suspended_banner_shown',
   'workspace_suspended_banner_action',
   'admin_provider_card_viewed',
+  'reply_style_changed',
   'admin_user_detail_opened',
   'admin_workspace_detail_opened',
   'admin_omnibox_selected',

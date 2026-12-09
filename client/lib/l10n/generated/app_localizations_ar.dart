@@ -13144,6 +13144,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get replyStylePresetPlain => 'بلا نقاط تعداد';
 
   @override
+  String get replyStyleDefaultNote =>
+      'تحتفظ البوتات بالردود قصيرة. تريد المزيد؟ اختر مفصلة، أو اكتب أسلوبك بنفسك.';
+
+  @override
   String get learnAboutMe => 'التعرف علي من الدردشات';
 
   @override
@@ -24063,6 +24067,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardShowLess => 'عرض أقل';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مصدر',
+      many: '$n مصدرًا',
+      few: '$n مصادر',
+      two: 'مصدران',
+      one: 'مصدر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'المصادر';
 
   @override
   String get cardViewFullTable => 'عرض الجدول كاملًا';

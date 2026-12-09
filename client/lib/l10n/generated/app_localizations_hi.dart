@@ -12980,6 +12980,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get replyStylePresetPlain => 'कोई बुलेट पॉइंट नहीं';
 
   @override
+  String get replyStyleDefaultNote =>
+      'बॉट जवाब छोटे रखते हैं। और चाहिए? विस्तृत चुनें या अपना खुद लिखें।';
+
+  @override
   String get learnAboutMe => 'चैट से मेरे बारे में सीखें';
 
   @override
@@ -23735,6 +23739,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cardShowLess => 'कम दिखाएँ';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n स्रोत',
+      one: '1 स्रोत',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'स्रोत';
 
   @override
   String get cardViewFullTable => 'पूरी तालिका देखें';

@@ -20254,6 +20254,12 @@ abstract class AppLocalizations {
   /// **'No bullet points'**
   String get replyStylePresetPlain;
 
+  /// No description provided for @replyStyleDefaultNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots keep replies short. Want more? Pick Detailed, or write your own.'**
+  String get replyStyleDefaultNote;
+
   /// No description provided for @learnAboutMe.
   ///
   /// In en, this message translates to:
@@ -37736,6 +37742,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show less'**
   String get cardShowLess;
+
+  /// No description provided for @cardSourcesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 source} other{{n} sources}}'**
+  String cardSourcesCount(int n);
+
+  /// No description provided for @cardSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get cardSourcesTitle;
 
   /// No description provided for @cardViewFullTable.
   ///

@@ -5909,6 +5909,10 @@
           "type": "string",
           "values": ["1_3", "4_6", "7_12", "13_plus"]
         },
+        "layout": {
+          "type": "string",
+          "values": ["list", "carousel", "sources"]
+        },
         "trigger": {
           "type": "string",
           "values": ["chat", "routine", "task"]
@@ -5966,12 +5970,17 @@
             "collapse",
             "tab_switch",
             "copy",
-            "share_image"
+            "share_image",
+            "open_sources"
           ]
         },
         "surface": {
           "type": "string",
           "values": ["chat", "group"]
+        },
+        "layout": {
+          "type": "string",
+          "values": ["list", "carousel", "sources"]
         }
       },
       "funnels": []
@@ -6808,7 +6817,51 @@
         "browser_steps": { "type": "number" },
         "browser_step_ms": { "type": "number" },
         "browser_device_ms": { "type": "number" },
-        "browser_page_ms": { "type": "number" }
+        "browser_page_ms": { "type": "number" },
+        "reply_chars": {
+          "type": "string",
+          "values": ["0", "<200", "200-600", "600-1500", "1500+"]
+        },
+        "reply_shape": {
+          "type": "string",
+          "values": [
+            "none",
+            "plain_short",
+            "code_heavy",
+            "plain_prose",
+            "structured_list",
+            "structured_table",
+            "structured_steps",
+            "structured_comparison"
+          ]
+        },
+        "display_cards": { "type": "number" },
+        "interactive_cards": { "type": "number" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "reply_style_changed",
+      "by": ["client"],
+      "description": "The person changed how they like replies in About you (SHORT-REPLIES-PLAN §7): a preset chip turned on or off, or their own wording saved (custom). Bots reply short by default, so many picking detailed means the default is too short. Never the wording itself.",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "values": ["short", "warm", "detailed", "plain", "custom"]
+        },
+        "on": { "type": "boolean" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "reply_style_learned",
+      "by": ["server"],
+      "description": "A bot saved a lasting reply wish into the person's \"How I like replies\" setting with memory.write (about: replies), after they asked for it in chat (SHORT-REPLIES-PLAN §6). change says which way; never the wording.",
+      "properties": {
+        "change": {
+          "type": "string",
+          "values": ["shorter", "longer", "tone", "format", "language", "other"]
+        }
       },
       "funnels": []
     },

@@ -1,3 +1,4 @@
+import 'package:casama/core/analytics.dart';
 import 'package:casama/core/backend.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/features/chat/chat_controller.dart';
@@ -70,9 +71,14 @@ void main() {
 
   testWidgets('About you style preset chips toggle cleanly and save', (tester) async {
     await setSize(tester, const Size(900, 2600));
+    final events = <(String, Map<String, Object?>?)>[];
+    Analytics.onCaptureForTest = (e, p) => events.add((e, p));
+    addTearDown(() => Analytics.onCaptureForTest = null);
     final backend = FakeBackend()..about = const AboutYouView(displayName: 'Robin Park');
     await tester.pumpWidget(harness(backend, const AboutYouScreen()));
     await tester.pumpAndSettle();
+    // Bots reply short by default (SHORT-REPLIES-PLAN §6): the setting says so.
+    expect(find.text('Bots keep replies short. Want more? Pick Detailed, or write your own.'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('aboutStylePreset_short')));
     await tester.pump();
@@ -91,9 +97,27 @@ void main() {
       'No bullet points',
     );
 
+    expect(events.where((e) => e.$1 == 'reply_style_changed'), isEmpty, reason: 'only saved changes count');
+
     await tester.tap(find.byKey(const Key('aboutSave')));
     await tester.pumpAndSettle();
     expect(backend.about.replyStyle, 'No bullet points');
+    expect(
+      [for (final e in events) if (e.$1 == 'reply_style_changed') e.$2],
+      [
+        {'preset': 'plain', 'on': true},
+      ],
+    );
+
+    // Their own wording counts once, as custom, never with the words.
+    await tester.enterText(find.byKey(const Key('aboutStyle')), 'No bullet points, explain like I am new');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('aboutSave')));
+    await tester.tap(find.byKey(const Key('aboutSave')));
+    await tester.pumpAndSettle();
+    expect(backend.about.replyStyle, 'No bullet points, explain like I am new');
+    expect(events.last.$1, 'reply_style_changed');
+    expect(events.last.$2, {'preset': 'custom', 'on': true});
   });
 
   testWidgets('adult sites: asks for 18+ before turning on, and stays out of store builds', (tester) async {

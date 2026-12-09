@@ -12884,6 +12884,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replyStylePresetPlain => 'No bullet points';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Bots keep replies short. Want more? Pick Detailed, or write your own.';
+
+  @override
   String get learnAboutMe => 'Learn About Me from Chats';
 
   @override
@@ -23553,6 +23557,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Show less';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sources',
+      one: '1 source',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Sources';
 
   @override
   String get cardViewFullTable => 'View full table';

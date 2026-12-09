@@ -49,6 +49,19 @@ Map<String, Map<String, Map<String, Object?>>> loadDemoCardFixtures() {
       },
     ],
   };
+  // SHORT-REPLIES-PLAN §5: the pages an answer came from, as a small strip.
+  composed['results_sources'] = {
+    'component': 'Results',
+    'layout': 'sources',
+    'items': [
+      {'title': 'Rain chances this week', 'url': 'https://www.pagasa.dost.gov.ph/weather'},
+      {'title': '10-day forecast', 'url': 'https://www.accuweather.com/en/ph/manila/264885/daily-weather-forecast/264885'},
+      {'title': 'Typhoon tracker', 'url': 'https://www.rappler.com/weather'},
+      {'title': 'Hourly forecast', 'url': 'https://weather.com/weather/hourbyhour/l/Manila'},
+      {'title': 'Flood advisories', 'url': 'https://www.gmanetwork.com/news/weather'},
+      {'title': 'Satellite view', 'url': 'https://zoom.earth/places/philippines/manila'},
+    ],
+  };
   composed['data_table'] = {
     'component': 'DataTable',
     'title': 'Monthly Cloud Budget',

@@ -13095,6 +13095,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get replyStylePresetPlain => 'Без списков';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Боты отвечают коротко. Нужно больше? Выберите «Подробно» или напишите свой вариант.';
+
+  @override
   String get learnAboutMe => 'Запоминать факты обо мне из чатов';
 
   @override
@@ -23981,6 +23985,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Свернуть';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n источника',
+      many: '$n источников',
+      few: '$n источника',
+      one: '1 источник',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Источники';
 
   @override
   String get cardViewFullTable => 'Открыть всю таблицу';

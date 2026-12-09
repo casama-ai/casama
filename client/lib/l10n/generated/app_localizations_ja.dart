@@ -12653,6 +12653,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get replyStylePresetPlain => '箇条書きなし';
 
   @override
+  String get replyStyleDefaultNote =>
+      'ボットは返信を短くまとめます。もっと知りたいときは「詳しく」を選ぶか、自分で書いてください。';
+
+  @override
   String get learnAboutMe => 'チャットから私について学ぶ';
 
   @override
@@ -23101,6 +23105,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardShowLess => '折りたたむ';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n件のソース',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'ソース';
 
   @override
   String get cardViewFullTable => '表全体を表示';

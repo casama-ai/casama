@@ -916,7 +916,8 @@ class _QuizState extends State<_Quiz> {
 // DataTable (general 2–6 column structured table, STRUCTURED-REPLIES-PLAN §5.4)
 // ---------------------------------------------------------------------------------------------
 
-const _dataTableInitialRows = 8;
+/// Rows a DataTable shows before "Show N more" (SHORT-REPLIES-PLAN §5: 8 → 5).
+const _dataTableInitialRows = 5;
 
 final dataTableComponent = liveCard(
   'DataTable',

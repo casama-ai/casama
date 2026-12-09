@@ -12913,6 +12913,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get replyStylePresetPlain => 'Không gạch đầu dòng';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Bot trả lời ngắn gọn. Muốn nhiều hơn? Chọn Chi tiết, hoặc tự viết nhé.';
+
+  @override
   String get learnAboutMe => 'Học về tôi từ trò chuyện';
 
   @override
@@ -23635,6 +23639,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Thu gọn';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nguồn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Nguồn';
 
   @override
   String get cardViewFullTable => 'Xem toàn bộ bảng';

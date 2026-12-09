@@ -7,6 +7,7 @@ import '../../../core/number_format.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
+import '../../../ui/adaptive_modal.dart';
 import '../../../ui/decode_size.dart';
 import 'bot_ui_kit.dart';
 
@@ -321,7 +322,8 @@ typedef ResultItem = ({
   String? group,
 });
 
-const _resultsInitialVisible = 6;
+/// Rows a Results list shows before "Show N more" (SHORT-REPLIES-PLAN §5: 6 → 3, compact rows).
+const _resultsInitialVisible = 3;
 
 String _resultsFallbackCopy(String? title, List<ResultItem> items) {
   final buf = StringBuffer();
@@ -372,11 +374,19 @@ final resultsComponent = casamaCard(
     final copyText =
         cardText(props['summary']) ?? _resultsFallbackCopy(title, items);
     final l10n = context.l10n;
+    // The pages an answer came from, as a small strip that opens the list (SHORT-REPLIES-PLAN §5).
+    if (props['layout'] == 'sources') {
+      return _ResultsSourcesStrip(title: title, items: items);
+    }
+    final carousel =
+        props['layout'] != 'list' && items.any((r) => r.image != null);
+    final layout = carousel ? 'carousel' : 'list';
     void pick(ResultItem r) {
       Analytics.log('card_interacted', {
         'card': 'Results',
         'action': 'choose',
         'surface': 'chat',
+        'layout': layout,
       });
       act('result.choose', {
         'id': ?r.id,
@@ -384,8 +394,6 @@ final resultsComponent = casamaCard(
       }, l10n.botCardChose(r.title));
     }
 
-    final carousel =
-        props['layout'] != 'list' && items.any((r) => r.image != null);
     return DisplayCardShell(
       cardName: 'Results',
       copyText: copyText,
@@ -502,6 +510,7 @@ class _ResultsListBodyState extends State<_ResultsListBody> {
                 'card': 'Results',
                 'action': _expanded ? 'expand_more' : 'collapse',
                 'surface': 'chat',
+                'layout': 'list',
               });
             },
             child: Padding(
@@ -532,6 +541,113 @@ class _ResultsListBodyState extends State<_ResultsListBody> {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// A Results card with `layout: "sources"`: the pages an answer came from, as one small strip
+/// ("6 sources" after the sites' initials) that opens the list in a sheet (SHORT-REPLIES-PLAN §5).
+/// Apps without it draw these items as an ordinary list.
+class _ResultsSourcesStrip extends StatelessWidget {
+  const _ResultsSourcesStrip({required this.title, required this.items});
+  final String? title;
+  final List<ResultItem> items;
+
+  void _open(BuildContext context) {
+    Haptic.tap();
+    Analytics.log('card_interacted', {
+      'card': 'Results',
+      'action': 'open_sources',
+      'surface': 'chat',
+      'layout': 'sources',
+    });
+    showAdaptiveSheet<void>(
+      context: context,
+      builder: (ctx) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SheetTitle(title ?? ctx.l10n.cardSourcesTitle),
+          Flexible(
+            child: ListView.separated(
+              shrinkWrap: true,
+              padding: const EdgeInsets.fromLTRB(AppSpace.lg, 0, AppSpace.lg, AppSpace.md),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: ctx.appColors.hairline),
+              itemBuilder: (ctx, i) => _ResultRow(key: Key('source-$i'), item: items[i], layout: 'sources'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final hosts = <String>{
+      for (final r in items) ?cardHostOf(r.url),
+    }.take(4).toList(growable: false);
+    const dot = 20.0;
+    const step = 14.0;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Material(
+        color: scheme.surface,
+        shape: StadiumBorder(side: BorderSide(color: context.appColors.hairline)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: const Key('results-sources'),
+          onTap: () => _open(context),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 5, 10, 5),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (hosts.isNotEmpty) ...[
+                  SizedBox(
+                    width: dot + step * (hosts.length - 1),
+                    height: dot,
+                    child: Stack(
+                      children: [
+                        for (final (i, h) in hosts.indexed)
+                          PositionedDirectional(
+                            start: step * i,
+                            child: Container(
+                              width: dot,
+                              height: dot,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: scheme.secondaryContainer,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: scheme.surface, width: 1.5),
+                              ),
+                              child: Text(
+                                h.characters.first.toUpperCase(),
+                                style: context.textTheme.labelSmall?.copyWith(
+                                  color: scheme.onSecondaryContainer,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  context.l10n.cardSourcesCount(items.length),
+                  style: context.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(width: 2),
+                Icon(LucideIcons.chevronRight, size: 14, color: scheme.onSurfaceVariant),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -624,7 +740,17 @@ class _ResultTile extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: item.url == null ? null : () => cardOpenUrl(item.url),
+        onTap: item.url == null
+            ? null
+            : () {
+                Analytics.log('card_interacted', {
+                  'card': 'Results',
+                  'action': 'open_link',
+                  'surface': 'chat',
+                  'layout': 'carousel',
+                });
+                cardOpenUrl(item.url);
+              },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -687,9 +813,12 @@ class _ResultTile extends StatelessWidget {
 }
 
 class _ResultRow extends StatelessWidget {
-  const _ResultRow({super.key, required this.item, this.onChoose});
+  const _ResultRow({super.key, required this.item, this.onChoose, this.layout = 'list'});
   final ResultItem item;
   final VoidCallback? onChoose;
+
+  /// Which card the row sits in, for `card_interacted`: the list, or the sources sheet.
+  final String layout;
 
   @override
   Widget build(BuildContext context) {
@@ -704,18 +833,19 @@ class _ResultRow extends StatelessWidget {
                 'card': 'Results',
                 'action': 'open_link',
                 'surface': 'chat',
+                'layout': layout,
               });
               cardOpenUrl(item.url);
             },
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (item.image != null) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(AppRadius.icon),
-                child: _ResultImage(url: item.image, width: 56, height: 56),
+                child: _ResultImage(url: item.image, width: 40, height: 40),
               ),
               const SizedBox(width: AppSpace.sm),
             ],
@@ -729,7 +859,7 @@ class _ResultRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           item.title,
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: tt.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w600,
@@ -748,7 +878,7 @@ class _ResultRow extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
                         item.subtitle!,
-                        maxLines: 2,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: tt.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,

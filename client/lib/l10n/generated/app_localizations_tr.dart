@@ -12947,6 +12947,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get replyStylePresetPlain => 'Madde işaretsiz';
 
   @override
+  String get replyStyleDefaultNote =>
+      'Botlar yanıtları kısa tutar. Daha fazlası mı? Ayrıntılı seçeneğini seçin ya da kendiniz yazın.';
+
+  @override
   String get learnAboutMe => 'Sohbetlerden beni tanı';
 
   @override
@@ -23684,6 +23688,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cardShowLess => 'Daha az göster';
+
+  @override
+  String cardSourcesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kaynak',
+      one: '1 kaynak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardSourcesTitle => 'Kaynaklar';
 
   @override
   String get cardViewFullTable => 'Tam tabloyu görüntüle';
