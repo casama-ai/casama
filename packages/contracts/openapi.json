@@ -6661,12 +6661,29 @@
             "type": "string",
             "maxLength": 64,
             "description": "Start from a starter template (persona, skills, routines)"
+          },
+          "create_path": {
+            "$ref": "#/components/schemas/CreateBotPath"
           }
         },
         "required": [
           "org_id",
           "name"
         ]
+      },
+      "CreateBotPath": {
+        "type": "string",
+        "enum": [
+          "persona_quick",
+          "persona_gallery",
+          "describe",
+          "blank",
+          "import_file",
+          "import_agent",
+          "import_paste",
+          "onboarding"
+        ],
+        "description": "How the person started this bot in the New bot sheet (analytics only)"
       },
       "Conversation": {
         "type": "object",
@@ -6965,6 +6982,102 @@
         },
         "required": [
           "deleted"
+        ]
+      },
+      "DraftBotResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "description": "A short person's name for the bot; null when none was drafted"
+          },
+          "persona_md": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "The bot's instructions"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "One line saying what it does, for the preview"
+          },
+          "mascot": {
+            "$ref": "#/components/schemas/BotMascot"
+          },
+          "starters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 3
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "rules"
+            ],
+            "description": "`ai` when a model wrote it; `rules` when the description was used as written"
+          }
+        },
+        "required": [
+          "name",
+          "persona_md",
+          "summary",
+          "mascot",
+          "starters",
+          "source"
+        ]
+      },
+      "BotMascot": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "winky",
+          "sleepy",
+          "starry",
+          "lovey",
+          "cool",
+          "thinker",
+          "giggly",
+          "shy",
+          "focused",
+          "wow",
+          null
+        ]
+      },
+      "DraftBotRequest": {
+        "type": "object",
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500,
+            "description": "What the person wants the bot to do, in their own words"
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "The app's language, e.g. `es`"
+          }
+        },
+        "required": [
+          "org_id",
+          "description"
         ]
       },
       "SendMessageResponse": {
@@ -35393,6 +35506,17 @@
               "null"
             ]
           },
+          "source_locale": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TestimonialTranslation"
+            }
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -35457,6 +35581,29 @@
           "live",
           "hidden",
           "withdrawn"
+        ]
+      },
+      "TestimonialTranslation": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "role_shown": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "incentive_note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "quote"
         ]
       },
       "CreateAdminTestimonialRequest": {
@@ -35547,6 +35694,17 @@
               "null"
             ],
             "maxLength": 2000
+          },
+          "source_locale": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TestimonialTranslation"
+            }
           }
         },
         "required": [
@@ -35638,6 +35796,14 @@
               "string",
               "null"
             ]
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
+          },
+          "translated": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -35697,6 +35863,11 @@
           "platform": {
             "type": "string",
             "maxLength": 40
+          },
+          "source_locale": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
           }
         },
         "required": [
@@ -35792,6 +35963,17 @@
               "null"
             ],
             "maxLength": 2000
+          },
+          "source_locale": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TestimonialTranslation"
+            }
           }
         }
       },
@@ -48548,6 +48730,73 @@
           },
           "409": {
             "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/draft": {
+      "post": {
+        "operationId": "draftBot",
+        "tags": [
+          "bots"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Draft a new bot from a sentence",
+        "description": "Turns what the person wants into a name, instructions, mascot and starter requests for the New bot sheet, on the workspace's background model. Creates nothing. Falls back to the description as written (`source: rules`) when no model can run.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftBotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftBotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -88703,6 +88952,16 @@
             },
             "required": false,
             "name": "place",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 35,
+              "pattern": "^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$"
+            },
+            "required": false,
+            "name": "locale",
             "in": "query"
           }
         ],

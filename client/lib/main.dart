@@ -34,7 +34,9 @@ import 'features/app_lock/session_store.dart';
 import 'features/community/community.dart';
 import 'features/app_functions/app_functions_headless.dart';
 import 'features/devices/device_events.dart' show connectBackgroundBackend;
-import 'features/link/keep_awake.dart';
+import 'package:casama_sdk/casama_link.dart' show RemoteAccessSettings;
+import 'features/desktop/stay_awake.dart';
+import 'features/selfhost/local_server.dart' show localServerSupported;
 import 'features/selfhost/guided_setup.dart';
 import 'theme/appearance.dart';
 import 'theme/bundled_font_loader.dart';
@@ -101,8 +103,12 @@ Future<(Widget, SupabaseBackend)> bootstrap(AppConfig config, {VoidCallback? onS
   // Bot pictures are served by this server; avatars everywhere ask it for them.
   BotAvatar.imageUrl = backend.botImageUrl;
   if (saved != null) unawaited(_refreshServerConfig(config.apiUrl, api, backend, saved, onServerMoved));
-  // A Mac that serves a phone stays awake while plugged in, if its owner chose so (D-296).
-  unawaited(KeepAwake.restore());
+  // Keep this computer awake while bots or phones need it, if its owner chose so (D-296, D-675).
+  // A server on this computer is one need; companion mode adds the other when it starts.
+  if (localServerSupported && RemoteAccessSettings.isLoopback(Uri.tryParse(config.apiUrl)?.host ?? '')) {
+    StayAwake.instance.setNeed('server', true);
+  }
+  unawaited(StayAwake.instance.restore());
   final appearance = await look;
   await selectedOrg;
   await setup;

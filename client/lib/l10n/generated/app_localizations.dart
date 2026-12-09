@@ -7858,6 +7858,120 @@ abstract class AppLocalizations {
   /// **'A teammate with its own computer and memory.'**
   String get newBotSubtitle;
 
+  /// No description provided for @newBotStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should your bot do?'**
+  String get newBotStartTitle;
+
+  /// No description provided for @newBotDescribeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe it in a sentence, like “Watches my inbox and drafts replies”'**
+  String get newBotDescribeHint;
+
+  /// No description provided for @newBotOrPersona.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start from a persona'**
+  String get newBotOrPersona;
+
+  /// No description provided for @newBotImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a bot'**
+  String get newBotImport;
+
+  /// No description provided for @newBotImportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From a file, an agent folder or pasted setup'**
+  String get newBotImportHelp;
+
+  /// No description provided for @newBotStartBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Start blank'**
+  String get newBotStartBlank;
+
+  /// No description provided for @newBotStartBlankHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Name it and tell it what to do later'**
+  String get newBotStartBlankHelp;
+
+  /// No description provided for @newBotDrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting your bot…'**
+  String get newBotDrafting;
+
+  /// No description provided for @newBotDraftOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t draft it just now, so your words became its instructions.'**
+  String get newBotDraftOffline;
+
+  /// No description provided for @newBotCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize'**
+  String get newBotCustomize;
+
+  /// No description provided for @newBotCustomizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions, model and key'**
+  String get newBotCustomizeHelp;
+
+  /// No description provided for @newBotCustomizeHelpCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get newBotCustomizeHelpCloud;
+
+  /// No description provided for @newBotCreateNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Create {name}'**
+  String newBotCreateNamed(String name);
+
+  /// No description provided for @newBotChangeLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Change look'**
+  String get newBotChangeLook;
+
+  /// No description provided for @newBotLookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look'**
+  String get newBotLookTitle;
+
+  /// No description provided for @newBotEditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get newBotEditName;
+
+  /// No description provided for @newBotBlankSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell it what to do in your first message, or add instructions under Customize.'**
+  String get newBotBlankSummary;
+
+  /// No description provided for @newBotInstructionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does, how it works and how it talks. You can change this any time.'**
+  String get newBotInstructionsHelp;
+
+  /// No description provided for @newBotMeetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet {name}'**
+  String newBotMeetTitle(String name);
+
   /// No description provided for @appearance.
   ///
   /// In en, this message translates to:
@@ -23992,17 +24106,83 @@ abstract class AppLocalizations {
   /// **'Off: nobody can make a new account. On: people you invite by email can. Changing it restarts the server.'**
   String get linkInvitesHelp;
 
-  /// No description provided for @linkKeepAwake.
+  /// No description provided for @stayAwakeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Keep This Mac Awake While Plugged In'**
-  String get linkKeepAwake;
+  /// **'Keep This Computer Awake'**
+  String get stayAwakeTitle;
 
-  /// No description provided for @linkKeepAwakeHelp.
+  /// No description provided for @stayAwakeOff.
   ///
   /// In en, this message translates to:
-  /// **'Phones can only reach this server while this computer is awake and Casama is open.'**
-  String get linkKeepAwakeHelp;
+  /// **'Off'**
+  String get stayAwakeOff;
+
+  /// No description provided for @stayAwakePluggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugged In'**
+  String get stayAwakePluggedIn;
+
+  /// No description provided for @stayAwakeLidClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lid Closed'**
+  String get stayAwakeLidClosed;
+
+  /// No description provided for @stayAwakeHelpOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots and your phone can only reach this computer while it\'s awake. Plugged In stops it sleeping on its own; Lid Closed also keeps it working with the lid shut.'**
+  String get stayAwakeHelpOff;
+
+  /// No description provided for @stayAwakeNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts when Use this computer for bots or your Casama server is on.'**
+  String get stayAwakeNotNeeded;
+
+  /// No description provided for @stayAwakeHoldingPlugged.
+  ///
+  /// In en, this message translates to:
+  /// **'On: this computer won\'t sleep while it\'s plugged in. The screen can still turn off.'**
+  String get stayAwakeHoldingPlugged;
+
+  /// No description provided for @stayAwakeHoldingLid.
+  ///
+  /// In en, this message translates to:
+  /// **'On: this computer keeps working with the lid closed while it\'s plugged in. Unplug it and it sleeps as usual. Keep it somewhere it can stay cool.'**
+  String get stayAwakeHoldingLid;
+
+  /// No description provided for @stayAwakePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while on battery. It picks up again when you plug in.'**
+  String get stayAwakePaused;
+
+  /// No description provided for @stayAwakeNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep working with the lid closed, allow Casama in System Settings → General → Login Items. Until then it stays awake only with the lid open.'**
+  String get stayAwakeNeedsApproval;
+
+  /// No description provided for @stayAwakeOpenLoginItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Login Items'**
+  String get stayAwakeOpenLoginItems;
+
+  /// No description provided for @stayAwakeHelperMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This copy of Casama can\'t keep working with the lid closed. Use the download from casama.ai for that. It stays awake with the lid open.'**
+  String get stayAwakeHelperMissing;
+
+  /// No description provided for @stayAwakeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change this computer\'s sleep settings, so it may still sleep.'**
+  String get stayAwakeFailed;
 
   /// No description provided for @linkLiveView.
   ///

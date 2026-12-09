@@ -1077,6 +1077,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/bots/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft a new bot from a sentence
+         * @description Turns what the person wants into a name, instructions, mascot and starter requests for the New bot sheet, on the workspace's background model. Creates nothing. Falls back to the description as written (`source: rules`) when no model can run.
+         */
+        post: operations["draftBot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/conversations/{id}/messages/{message_id}/edit": {
         parameters: {
             query?: never;
@@ -12740,7 +12760,13 @@ export interface components {
             budget?: components["schemas"]["BotBudget"];
             /** @description Start from a starter template (persona, skills, routines) */
             template_id?: string;
+            create_path?: components["schemas"]["CreateBotPath"];
         };
+        /**
+         * @description How the person started this bot in the New bot sheet (analytics only)
+         * @enum {string}
+         */
+        CreateBotPath: "persona_quick" | "persona_gallery" | "describe" | "blank" | "import_file" | "import_agent" | "import_paste" | "onboarding";
         Conversation: {
             /** Format: uuid */
             id: string;
@@ -12843,6 +12869,31 @@ export interface components {
         DeletedMessage: {
             /** Format: uuid */
             deleted: string;
+        };
+        DraftBotResponse: {
+            /** @description A short person's name for the bot; null when none was drafted */
+            name: string | null;
+            /** @description The bot's instructions */
+            persona_md: string;
+            /** @description One line saying what it does, for the preview */
+            summary: string | null;
+            mascot: components["schemas"]["BotMascot"];
+            starters: string[];
+            /**
+             * @description `ai` when a model wrote it; `rules` when the description was used as written
+             * @enum {string}
+             */
+            source: "ai" | "rules";
+        };
+        /** @enum {string|null} */
+        BotMascot: "winky" | "sleepy" | "starry" | "lovey" | "cool" | "thinker" | "giggly" | "shy" | "focused" | "wow" | null;
+        DraftBotRequest: {
+            /** Format: uuid */
+            org_id: string;
+            /** @description What the person wants the bot to do, in their own words */
+            description: string;
+            /** @description The app's language, e.g. `es` */
+            locale?: string;
         };
         SendMessageResponse: {
             /** Format: uuid */
@@ -20517,6 +20568,10 @@ export interface components {
             sort: number;
             state: components["schemas"]["TestimonialState"];
             notes: string | null;
+            source_locale?: string;
+            translations?: {
+                [key: string]: components["schemas"]["TestimonialTranslation"];
+            };
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -20530,6 +20585,11 @@ export interface components {
         TestimonialPlace: "site_home" | "site_pricing" | "app_paywall" | "app_signin";
         /** @enum {string} */
         TestimonialState: "draft" | "live" | "hidden" | "withdrawn";
+        TestimonialTranslation: {
+            quote: string;
+            role_shown?: string;
+            incentive_note?: string;
+        };
         CreateAdminTestimonialRequest: {
             quote: string;
             name_shown: string;
@@ -20546,6 +20606,10 @@ export interface components {
             sort?: number;
             state?: components["schemas"]["TestimonialState"];
             notes?: string | null;
+            source_locale?: string;
+            translations?: {
+                [key: string]: components["schemas"]["TestimonialTranslation"];
+            };
         };
         TestimonialAsk: {
             can_send: boolean;
@@ -20565,6 +20629,8 @@ export interface components {
             source: components["schemas"]["TestimonialSource"];
             source_url: string | null;
             incentive_note: string | null;
+            locale?: string;
+            translated?: boolean;
         };
         /** @description Every id in the new order; sort becomes its position */
         ReorderAdminTestimonialsRequest: {
@@ -20579,6 +20645,7 @@ export interface components {
             /** Format: uuid */
             org_id?: string;
             platform?: string;
+            source_locale?: string;
         };
         UpdateAdminTestimonialRequest: {
             quote?: string;
@@ -20596,6 +20663,10 @@ export interface components {
             sort?: number;
             state?: components["schemas"]["TestimonialState"];
             notes?: string | null;
+            source_locale?: string;
+            translations?: {
+                [key: string]: components["schemas"]["TestimonialTranslation"];
+            };
         };
         AttributionStatus: {
             offered: boolean;
@@ -26202,6 +26273,57 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    draftBot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftBotRequest"];
+            };
+        };
+        responses: {
+            /** @description A draft */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DraftBotResponse"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -54614,6 +54736,7 @@ export interface operations {
         parameters: {
             query?: {
                 place?: components["schemas"]["TestimonialPlace"];
+                locale?: string;
             };
             header?: never;
             path?: never;

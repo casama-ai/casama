@@ -4,8 +4,6 @@ import '../notifications/newsletter.dart';
 import '../devices/web_native_prompt.dart';
 import '../welcome/gallery_picks_step.dart' show StarterCrewsCard;
 import 'bot_history_screen.dart';
-import 'agent_import.dart';
-import 'bot_template.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +13,6 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/providers.dart';
-import '../../core/review_prompt.dart';
 import '../../core/plain_text.dart';
 import '../../core/date_format.dart';
 import '../groups/group_chats.dart';
@@ -26,32 +23,24 @@ import '../../core/widgets.dart';
 import '../../core/haptics.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
-import '../../ui/bottom_padding.dart';
 import '../../ui/adaptive_modal.dart';
-import '../../ui/advanced_section.dart';
-import '../../ui/app_card.dart';
 import '../../ui/bot_avatar.dart';
 import '../../ui/calm_surface.dart';
-import '../../ui/ambient_motion.dart';
 import '../../ui/mascot.dart';
 import '../../ui/tab_reselect.dart';
 import '../../ui/shell_header.dart';
 import '../../ui/shell_layout.dart';
 import '../settings/me_avatar.dart';
-import 'bot_picture.dart';
-import '../settings/model_keys_screen.dart';
 import '../billing/upgrade_prompt.dart';
-import 'model_picker.dart';
-import 'template_picker.dart';
+import 'create_bot/create_bot_sheet.dart';
+
+export 'create_bot/create_bot_sheet.dart' show CreateBotSheet, CreateBotSource;
 import '../../ui/glow_button.dart';
 import '../search/search_view.dart';
 import '../workspaces/spaces.dart';
-import '../../ui/celebration.dart';
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
-import '../billing/paywall.dart';
 import '../siri/focus_filter.dart';
-import '../../core/distribution.dart' show upsellsAllowed;
 
 String botStatusLabel(BuildContext context, BotStatusEnum s) => switch (s) {
   BotStatusEnum.working => context.l10n.botStatusWorking,
@@ -273,7 +262,7 @@ class BotsList extends ConsumerWidget {
                     spacing: AppSpace.sm,
                     children: [
                       GlowButton.icon(
-                        onPressed: () => showCreateBot(context, ref),
+                        onPressed: () => showCreateBot(context, ref, source: CreateBotSource.emptyChats),
                         icon: const Icon(LucideIcons.plus),
                         label: Text(l10n.newBot),
                       ),
@@ -284,36 +273,6 @@ class BotsList extends ConsumerWidget {
                           label: Text('${l10n.archivedBots} (${archived.length})'),
                           onPressed: () => showArchivedBots(context),
                         ),
-                      AdvancedSection(
-                        id: 'chats.empty',
-                        compact: true,
-                        children: [
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            spacing: AppSpace.xs,
-                            children: [
-                              TextButton.icon(
-                                key: const Key('importBotFile'),
-                                icon: const Icon(LucideIcons.fileDown, size: 18),
-                                label: Text(l10n.importBot),
-                                onPressed: () => importBotFromFile(context),
-                              ),
-                              TextButton.icon(
-                                key: const Key('importAgent'),
-                                icon: const Icon(LucideIcons.folderInput, size: 18),
-                                label: Text(l10n.importAgent),
-                                onPressed: () => importAgentFolder(context, ref),
-                              ),
-                              TextButton.icon(
-                                key: const Key('importPaste'),
-                                icon: const Icon(LucideIcons.clipboardPaste, size: 18),
-                                label: Text(l10n.importPasteChoice),
-                                onPressed: () => importPastedBot(context, ref),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
                     ],
                   ),
                 ),
@@ -816,7 +775,7 @@ class BotsScreen extends ConsumerWidget {
               title: Text(l10n.newBot),
               onTap: () {
                 Navigator.pop(c);
-                unawaited(showCreateBot(context, ref));
+                unawaited(showCreateBot(context, ref, source: CreateBotSource.plusMenu));
               },
             ),
             if (bots.length >= 2)
@@ -904,7 +863,7 @@ class BotsScreen extends ConsumerWidget {
   }
 }
 
-Future<void> showCreateBot(BuildContext context, WidgetRef ref) async {
+Future<void> showCreateBot(BuildContext context, WidgetRef ref, {CreateBotSource source = CreateBotSource.other}) async {
   final billing = ref.read(billingProvider).value;
   if (billing != null && billing.enabled && !billing.unlimited) {
     final maxBots = billing.limits['max_bots']?.toInt();
@@ -927,550 +886,9 @@ Future<void> showCreateBot(BuildContext context, WidgetRef ref) async {
   await showAdaptiveSheet<void>(
     context: context,
     contentPadsBottom: true,
-    builder: (_) => const CreateBotSheet(),
+    // Wide enough for three persona cards a row and, on step 2, the bot beside Customize.
+    dialogMaxWidth: 760,
+    dialogMaxHeight: 820,
+    builder: (_) => CreateBotSheet(source: source),
   );
-}
-
-class CreateBotSheet extends ConsumerStatefulWidget {
-  const CreateBotSheet({super.key, this.embedded = false});
-
-  /// Shown inside a page (onboarding) instead of a sheet: no header, nothing to close.
-  final bool embedded;
-
-  @override
-  ConsumerState<CreateBotSheet> createState() => _CreateBotSheetState();
-}
-
-class _CreateBotSheetState extends ConsumerState<CreateBotSheet> {
-  final _name = TextEditingController();
-  final _persona = TextEditingController();
-  String _model = '';
-  var _modelPicked = false;
-  // Whether the person changed the key from the one preselected for them.
-  var _keyPicked = false;
-  String? _autoName;
-  String? _credentialId;
-  String? _templateId;
-  String? _autoPersona;
-
-  /// New bots start as a random cloud bot; the picker can change it or go back to initials.
-  String? _avatar = Mascot.random().avatarValue;
-
-  /// A picture of its own, cropped and waiting for the bot to exist; [_usePicture] while it's the
-  /// choice (a mascot tapped after keeps it, one tap away).
-  NewBotPicture? _picture;
-  var _usePicture = false;
-
-  Future<void> _pickPicture() async {
-    final picked = await pickNewBotPicture(context, name: _finalName(context), current: _picture);
-    if (picked == null || !mounted) return;
-    HapticsHelper.success();
-    setState(() {
-      _picture = picked;
-      _usePicture = true;
-    });
-  }
-  var _busy = false;
-
-  /// The key and model sit under Advanced (D-182) because one is picked for you. When the key it
-  /// picks has no default model, choosing one is a required step, so they stay in sight instead.
-  var _modelInSight = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Retry cached load errors from an earlier temporary outage when the sheet opens.
-    scheduleMicrotask(() {
-      if (!mounted) return;
-      if (ref.read(templatesProvider).hasError) ref.invalidate(templatesProvider);
-      if (ref.read(credentialsProvider).hasError) ref.invalidate(credentialsProvider);
-    });
-  }
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _persona.dispose();
-    super.dispose();
-  }
-
-  /// A template fills in its bot's name until the user types their own; a blank bot starts empty and
-  /// is named Chief (shown as the placeholder) if the field is left empty.
-  void _setAutoName(String? name) {
-    if (_name.text.trim().isEmpty || _name.text == _autoName) {
-      _name.text = name ?? '';
-    }
-    _autoName = name;
-  }
-
-  /// Something the person entered or chose that closing would lose.
-  bool get _dirty =>
-      (_name.text.trim().isNotEmpty && _name.text != _autoName) ||
-      (_persona.text.trim().isNotEmpty && _persona.text != _autoPersona) ||
-      _templateId != null ||
-      _picture != null;
-
-  String _finalName(BuildContext context) => _name.text.trim().isEmpty
-      ? context.l10n.defaultBotName
-      : _name.text.trim();
-
-  /// Suggests the server's default model for the chosen key until the user picks one.
-  void _fillDefaultModel(List<Credential> keys) {
-    if (_modelPicked) return;
-    for (final k in keys) {
-      if (k.id == _credentialId) {
-        _model =
-            ref.read(backendProvider).defaultModelFor(k.provider.value) ?? '';
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final keysAsync = ref.watch(credentialsProvider);
-    final keys = (keysAsync.value ?? const <Credential>[])
-        .where((k) => chatKeyProviders(ref).contains(k.provider))
-        .toList();
-    if (_credentialId == null || !keys.any((k) => k.id == _credentialId)) {
-      _credentialId = preferredKeyId(ref, keys);
-      _fillDefaultModel(keys);
-      if (_credentialId != null && _model.isEmpty) _modelInSight = true;
-    }
-    final needsKey = keysAsync.hasValue && keys.isEmpty;
-    // Casama Cloud picks the key and the model (D-188): neither is shown.
-    final fixedModel = casamaModelFixed(ref);
-    // The key failed its last check: its models can't be picked and Create says why.
-    final rejected = keys.any((k) => k.id == _credentialId && keyRejected(k));
-    // No default model for this key: the first recommended one from its list, so Create works
-    // without a trip to the picker. Still shown and changeable.
-    if (!fixedModel && !rejected && !_modelPicked && _model.isEmpty && _credentialId != null) {
-      final options = ref.watch(modelOptionsProvider(_credentialId!)).value?.items ?? const <ModelOption>[];
-      final first = options.where((m) => m.featured == true).firstOrNull ?? options.firstOrNull;
-      if (first != null) _model = first.id;
-    }
-    final keyFields = [
-      DropdownButtonFormField<String>(
-        isExpanded: true,
-        key: ValueKey('key-$_credentialId-${keys.length}'),
-        initialValue: _credentialId,
-        decoration: InputDecoration(labelText: l10n.modelKey),
-        items: [
-          for (final k in keys)
-            DropdownMenuItem(
-              value: k.id,
-              child: Text(
-                [k.label, providerLabel(k.provider), if (keyRejected(k)) l10n.keyFailing].join(' · '),
-              ),
-            ),
-        ],
-        onChanged: hapticOnChanged(
-          (v) => setState(() {
-            _credentialId = v;
-            _keyPicked = true;
-            _modelPicked = false;
-            _fillDefaultModel(keys);
-          }),
-        ),
-      ),
-      const SizedBox(height: 8),
-      ModelPickerField(
-        credentialId: _credentialId,
-        value: _model,
-        onChanged: (m) => setState(() {
-          _model = m;
-          _modelPicked = true;
-        }),
-      ),
-    ];
-    // Why Create can't be used yet, said under it instead of a silently grey button.
-    final String? missing = needsKey || _credentialId == null
-        ? null
-        : rejected
-        ? l10n.createBotKeyRejected
-        : (_model.isEmpty && !fixedModel)
-        ? l10n.createBotNeedsModel
-        : null;
-    final create = GlowButton(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(50),
-      ),
-      onPressed: _busy || _credentialId == null || missing != null
-          ? null
-          : () async {
-              setState(() => _busy = true);
-              final org = ref.read(currentOrgProvider)!;
-              final picture = _usePicture ? _picture : null;
-              var bot = await runGuarded(
-                context,
-                () => ref
-                    .read(backendProvider)
-                    .createBot(
-                      org.id,
-                      name: _finalName(context),
-                      credentialId: _credentialId!,
-                      model:
-                          casamaLockedModel(ref, _credentialId, listen: false) ??
-                          _model,
-                      persona: _persona.text.trim(),
-                      templateId: _templateId,
-                      // With a picture, the mascot picked is what it goes back to without one.
-                      avatarUrl: _avatar,
-                      // On Cloud with own providers, an untouched key means "follow the
-                      // workspace", not a pin to whichever key happened to be first (D-465).
-                      followWorkspace: !fixedModel &&
-                          !_keyPicked &&
-                          !_modelPicked &&
-                          ref.read(billingProvider).value?.enabled == true &&
-                          ref.read(backendProvider).ownProviders,
-                    ),
-              );
-              if (!context.mounted) return;
-              if (bot != null && picture != null) {
-                // The bot exists either way; a picture that didn't save can be set on its profile.
-                bot = await runGuarded(context, () => picture.save(ref, bot!.id)) ?? bot;
-                if (!context.mounted) return;
-              }
-              setState(() => _busy = false);
-              if (bot != null) {
-                ref.invalidate(botsProvider);
-                // The manual wizard ends with the first bot (the Welcome chat reports its own end).
-                if (widget.embedded) {
-                  Analytics.log('onboarding_complete', {'path': 'manual'});
-                  // Their first finished reply with this bot can ask for a store rating (D-460).
-                  unawaited(ref.read(reviewPromptProvider).markFirstRun());
-                }
-                // The new bot itself pops up to say hi.
-                showCelebration(context, l10n.celebrateNewBot(bot.name), mascot: Mascot.fromAvatar(bot.avatarUrl));
-                final router = GoRouter.of(context);
-                if (!widget.embedded) Navigator.of(context).pop();
-                router.go('/bots/${bot.id}/chat');
-              }
-            },
-      child: Text(l10n.create),
-    );
-    final actions = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        create,
-        if (missing != null)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpace.xs),
-            child: Text(
-              missing,
-              key: const Key('createBotMissing'),
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
-            ),
-          ),
-      ],
-    );
-    final form = SingleChildScrollView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: widget.embedded
-          ? EdgeInsets.zero
-          : const EdgeInsets.fromLTRB(AppSpace.lg, 0, AppSpace.lg, AppSpace.md),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (!widget.embedded) ...[
-            // The bot being made, in its own cloud: it changes with the persona and the icon picked
-            // below (the dozing blank bot while it has initials).
-            // One row like every other sheet: the bot being made beside the title.
-            Row(
-              children: [
-                AnimatedSwitcher(
-                  duration: AppMotion.of(context, const Duration(milliseconds: 260)),
-                  switchInCurve: Curves.easeOutBack,
-                  transitionBuilder: (child, a) => FadeTransition(
-                    opacity: a,
-                    child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(a), child: child),
-                  ),
-                  child: KeyedSubtree(
-                    key: ValueKey(_usePicture ? _picture : _avatar),
-                    child: _usePicture && _picture != null
-                        ? BotAvatar(name: _finalName(context), preview: _picture!.cropped.png, size: 60)
-                        : switch (Mascot.fromAvatar(_avatar)) {
-                            final m? => MascotHero([m], size: 60),
-                            null => BlankBotImage(size: 60, animate: ambientMotionOn(context)),
-                          },
-                  ),
-                ),
-                const SizedBox(width: AppSpace.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.newBot,
-                        style: context.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        l10n.newBotSubtitle,
-                        style: context.textTheme.bodyMedium?.copyWith(
-                          color: context.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  key: const Key('closeCreateBot'),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: const Icon(LucideIcons.x),
-                  onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpace.lg),
-          ],
-          // 1. What it does: a persona fills in the instructions, name and icon below.
-          TemplatePicker(
-            selected: _templateId,
-            onChanged: (t) => setState(() {
-              _templateId = t?.id;
-              // A person's name ("Rome"), not the job; servers before it only send the job.
-              _setAutoName(t?.botName ?? t?.name);
-              // The persona's instructions and mascot fill in, unless the user wrote their own.
-              if (_persona.text.trim().isEmpty || _persona.text == _autoPersona) {
-                _persona.text = t?.persona ?? '';
-              }
-              _autoPersona = t?.persona;
-              if (t?.mascot != null) _avatar = 'mascot:${t!.mascot}';
-            }),
-            instructions: _InstructionsField(controller: _persona),
-          ),
-          const SizedBox(height: AppSpace.lg),
-          // 2. Who it is: name and icon, with a live preview.
-          _FormLabel(l10n.botIdentity),
-          const SizedBox(height: AppSpace.xs),
-          AppCard(
-            padding: const EdgeInsets.all(AppSpace.md),
-            color: context.isDark
-                ? context.colorScheme.surfaceContainer
-                : context.colorScheme.surfaceContainerLowest,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    AnimatedSwitcher(
-                      duration: AppMotion.of(context, AppMotion.fast),
-                      child: BotAvatar(
-                        key: ValueKey('${_finalName(context)}|$_avatar|$_usePicture'),
-                        name: _finalName(context),
-                        avatar: _avatar,
-                        preview: _usePicture ? _picture?.cropped.png : null,
-                        size: 52,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpace.sm),
-                    Expanded(
-                      child: TextField(
-                        controller: _name,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: l10n.botName,
-                          hintText: l10n.defaultBotName,
-                        ),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpace.sm),
-                MascotPicker(
-                  value: _usePicture ? null : _avatar,
-                  scrollable: true,
-                  initials: botInitials(_finalName(context)),
-                  initialsLabel: l10n.botIconInitials,
-                  onChanged: (v) => setState(() {
-                    _avatar = v;
-                    _usePicture = false;
-                  }),
-                  name: _finalName(context),
-                  pictureLabel: l10n.botPicture,
-                  picturePreview: _picture?.cropped.png,
-                  pictureSelected: _usePicture,
-                  onPicture: () {
-                    if (_picture != null && !_usePicture) {
-                      setState(() => _usePicture = true);
-                    } else {
-                      unawaited(_pickPicture());
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-          // A missing key is a required step, so it's asked for in plain sight.
-          if (needsKey) ...[
-            const SizedBox(height: AppSpace.lg),
-            Builder(
-              builder: (context) {
-                final billing = ref.watch(billingProvider).value;
-                final casamaOff = billing?.casamaModels == BillingSummaryCasamaModelsEnum.off;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
-                  children: [
-                    Text(
-                      casamaOff
-                          ? ((billing?.casamaModelsNote?.trim().isNotEmpty ?? false)
-                              ? billing!.casamaModelsNote!
-                              : l10n.ownProviderRequiredBody)
-                          : l10n.addModelKeyFirst,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    if (casamaOff && upsellsAllowed)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TextButton.icon(
-                          key: const Key('createBotSeePlans'),
-                          onPressed: () {
-                            Analytics.log('own_provider_required_shown', {'surface': 'create_bot', 'outcome': 'upgrade'});
-                            openPaywall(context, source: 'own_provider_required');
-                          },
-                          icon: const Icon(LucideIcons.gem, size: 16),
-                          label: Text(l10n.seePlans),
-                        ),
-                      ),
-                    AddKeyForm(onAdded: () => ref.invalidate(credentialsProvider)),
-                  ],
-                );
-              },
-            ),
-          ] else if (_modelInSight && !fixedModel) ...[
-            const SizedBox(height: AppSpace.lg),
-            ...keyFields,
-          ],
-          // The key and model already picked for you, folded until asked for (D-182). Casama
-          // Cloud has none to show (D-188).
-          if (!needsKey && !_modelInSight && !fixedModel) ...[
-            const SizedBox(height: AppSpace.xs),
-            AdvancedSection(
-              id: 'bot.create',
-              summary: l10n.createBotAdvancedSummary,
-              children: [
-                const SizedBox(height: AppSpace.xs),
-                ...keyFields,
-              ],
-            ),
-          ],
-          if (widget.embedded) ...[const SizedBox(height: AppSpace.lg), actions],
-        ],
-      ),
-    );
-    if (widget.embedded) return form;
-    // Create and its hint stay in sight below the form at any window height; the form scrolls
-    // (the customer's build 117 report: at 1470×868 Create was cut off below the dialog).
-    return PopScope(
-      canPop: _busy || !_dirty,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop || _busy) return;
-        // A click outside the dialog or the X with something entered asks first.
-        final navigator = Navigator.of(context);
-        final discard = await showConfirm(
-          context: context,
-          title: l10n.createBotDiscardTitle,
-          message: l10n.createBotDiscardBody,
-          confirmLabel: l10n.discard,
-          confirmKey: const Key('createBotDiscard'),
-          destructive: true,
-        );
-        if (discard && mounted) navigator.pop();
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Flexible(child: form),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              AppSpace.lg,
-              AppSpace.sm,
-              AppSpace.lg,
-              BottomPadding.of(context, minimum: AppSpace.md),
-            ),
-            child: actions,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A small heading over a part of the new-bot form.
-class _FormLabel extends StatelessWidget {
-  const _FormLabel(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(start: AppSpace.xxs),
-    child: Text(
-      text,
-      style: context.textTheme.labelLarge?.copyWith(
-        color: context.colorScheme.onSurfaceVariant,
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-  );
-}
-
-/// The bot's instructions, written inside the persona card: a plain text area under a small
-/// heading, with no box of its own.
-class _InstructionsField extends StatelessWidget {
-  const _InstructionsField({required this.controller});
-  final TextEditingController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Icon(LucideIcons.scrollText, size: 14, color: scheme.onSurfaceVariant),
-            const SizedBox(width: AppSpace.xxs + 2),
-            Text(
-              context.l10n.persona,
-              style: context.textTheme.labelMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-        TextField(
-          key: const Key('botInstructions'),
-          controller: controller,
-          minLines: 3,
-          maxLines: 8,
-          keyboardType: TextInputType.multiline,
-          textCapitalization: TextCapitalization.sentences,
-          textInputAction: TextInputAction.newline,
-          style: context.textTheme.bodyMedium?.copyWith(height: 1.45),
-          decoration: InputDecoration(
-            hintText: context.l10n.personaHint,
-            hintMaxLines: 3,
-            filled: false,
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            isDense: true,
-            contentPadding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
-          ),
-        ),
-      ],
-    );
-  }
 }

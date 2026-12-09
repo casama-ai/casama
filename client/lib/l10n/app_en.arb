@@ -2945,6 +2945,39 @@
   "signInTagline5": "Hand it off. Come back to it done.",
   "noBotsHelp": "A bot is a teammate with its own computer. Create one to start chatting.",
   "newBotSubtitle": "A teammate with its own computer and memory.",
+  "newBotStartTitle": "What should your bot do?",
+  "newBotDescribeHint": "Describe it in a sentence, like “Watches my inbox and drafts replies”",
+  "newBotOrPersona": "Or start from a persona",
+  "newBotImport": "Import a bot",
+  "newBotImportHelp": "From a file, an agent folder or pasted setup",
+  "newBotStartBlank": "Start blank",
+  "newBotStartBlankHelp": "Name it and tell it what to do later",
+  "newBotDrafting": "Drafting your bot…",
+  "newBotDraftOffline": "Couldn't draft it just now, so your words became its instructions.",
+  "newBotCustomize": "Customize",
+  "newBotCustomizeHelp": "Instructions, model and key",
+  "newBotCustomizeHelpCloud": "Instructions",
+  "newBotCreateNamed": "Create {name}",
+  "@newBotCreateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newBotChangeLook": "Change look",
+  "newBotLookTitle": "Pick a look",
+  "newBotEditName": "Edit name",
+  "newBotBlankSummary": "Tell it what to do in your first message, or add instructions under Customize.",
+  "newBotInstructionsHelp": "What it does, how it works and how it talks. You can change this any time.",
+  "newBotMeetTitle": "Meet {name}",
+  "@newBotMeetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appearance": "Appearance",
   "modelKeysHelp": "OpenRouter, OpenAI, Anthropic, Google, xAI or another compatible provider",
   "signOutConfirm": "You can sign back in any time; your bots keep working.",
@@ -9205,8 +9238,19 @@
   "linkPrivateNotificationsHelp": "Notifications reach your phone through Casama Cloud. With this on they carry no text and say only \"New activity\"; the app loads the rest from this server.",
   "linkInvites": "Let Invited People Sign Up",
   "linkInvitesHelp": "Off: nobody can make a new account. On: people you invite by email can. Changing it restarts the server.",
-  "linkKeepAwake": "Keep This Mac Awake While Plugged In",
-  "linkKeepAwakeHelp": "Phones can only reach this server while this computer is awake and Casama is open.",
+  "stayAwakeTitle": "Keep This Computer Awake",
+  "stayAwakeOff": "Off",
+  "stayAwakePluggedIn": "Plugged In",
+  "stayAwakeLidClosed": "Lid Closed",
+  "stayAwakeHelpOff": "Bots and your phone can only reach this computer while it's awake. Plugged In stops it sleeping on its own; Lid Closed also keeps it working with the lid shut.",
+  "stayAwakeNotNeeded": "Starts when Use this computer for bots or your Casama server is on.",
+  "stayAwakeHoldingPlugged": "On: this computer won't sleep while it's plugged in. The screen can still turn off.",
+  "stayAwakeHoldingLid": "On: this computer keeps working with the lid closed while it's plugged in. Unplug it and it sleeps as usual. Keep it somewhere it can stay cool.",
+  "stayAwakePaused": "Paused while on battery. It picks up again when you plug in.",
+  "stayAwakeNeedsApproval": "To keep working with the lid closed, allow Casama in System Settings → General → Login Items. Until then it stays awake only with the lid open.",
+  "stayAwakeOpenLoginItems": "Open Login Items",
+  "stayAwakeHelperMissing": "This copy of Casama can't keep working with the lid closed. Use the download from casama.ai for that. It stays awake with the lid open.",
+  "stayAwakeFailed": "Couldn't change this computer's sleep settings, so it may still sleep.",
   "linkLiveView": "Live View Away From Here",
   "linkLiveViewIncluded": "Included in your plan. Away from this computer, a bot's screen plays live through Casama Cloud's relay.",
   "linkLiveViewPlan": "Comes with Plus and up on Casama Cloud. Away from this computer you see a bot's screen about once a second. On this computer it is always live.",

@@ -4992,6 +4992,71 @@ class AppLocalizationsVi extends AppLocalizations {
   String get newBotSubtitle => 'Đồng đội có máy tính và trí nhớ riêng.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Giao diện';
 
   @override
@@ -15328,11 +15393,51 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tắt: không ai tạo được tài khoản mới. Bật: những người bạn mời qua email có thể tạo. Thay đổi mục này sẽ khởi động lại máy chủ.';
 
   @override
-  String get linkKeepAwake => 'Giữ máy Mac này thức khi cắm sạc';
+  String get stayAwakeTitle => 'Giữ máy tính này luôn thức';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Điện thoại chỉ truy cập được máy chủ này khi máy tính này đang thức và Casama đang mở.';
+  String get stayAwakeOff => 'Tắt';
+
+  @override
+  String get stayAwakePluggedIn => 'Đang cắm sạc';
+
+  @override
+  String get stayAwakeLidClosed => 'Đóng nắp';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Bot và điện thoại của bạn chỉ truy cập được máy tính này khi nó đang thức. «Đang cắm sạc» ngăn máy tự ngủ; «Đóng nắp» còn giữ máy hoạt động khi đã đóng nắp.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Bắt đầu khi «Dùng máy tính này cho bot» hoặc máy chủ Casama của bạn đang bật.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Bật: máy tính này sẽ không ngủ khi đang cắm sạc. Màn hình vẫn có thể tắt.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Bật: máy tính này tiếp tục hoạt động khi đóng nắp, miễn là đang cắm sạc. Rút sạc ra thì máy sẽ ngủ như bình thường. Hãy đặt máy ở nơi thoáng mát.';
+
+  @override
+  String get stayAwakePaused =>
+      'Tạm dừng khi dùng pin. Sẽ tiếp tục khi bạn cắm sạc.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Để tiếp tục hoạt động khi đóng nắp, hãy cho phép Casama trong Cài đặt hệ thống → Cài đặt chung → Mục đăng nhập. Cho đến lúc đó, máy chỉ thức khi mở nắp.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Mở Mục đăng nhập';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Bản Casama này không thể tiếp tục hoạt động khi đóng nắp. Hãy dùng bản tải về từ casama.ai cho việc đó. Máy vẫn thức khi mở nắp.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Không thể thay đổi cài đặt ngủ của máy tính này, nên máy vẫn có thể ngủ.';
 
   @override
   String get linkLiveView => 'Xem trực tiếp từ xa';

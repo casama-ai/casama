@@ -5013,6 +5013,71 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Teamkollege mit eigenem Computer und Gedächtnis.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Erscheinungsbild';
 
   @override
@@ -15397,12 +15462,51 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aus: Niemand kann ein neues Konto erstellen. Ein: Personen, die du per E-Mail einlädst, schon. Eine Änderung startet den Server neu.';
 
   @override
-  String get linkKeepAwake =>
-      'Diesen Mac wach halten, solange er am Strom hängt';
+  String get stayAwakeTitle => 'Diesen Computer wach halten';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Telefone können diesen Server nur erreichen, solange dieser Computer wach und Casama geöffnet ist.';
+  String get stayAwakeOff => 'Aus';
+
+  @override
+  String get stayAwakePluggedIn => 'Am Strom';
+
+  @override
+  String get stayAwakeLidClosed => 'Deckel zu';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Bots und dein Telefon erreichen diesen Computer nur, solange er wach ist. „Am Strom“ verhindert, dass er von selbst einschläft; „Deckel zu“ hält ihn auch bei geschlossenem Deckel in Betrieb.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Startet, sobald „Diesen Computer für Bots nutzen“ oder dein Casama-Server aktiv ist.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'An: Dieser Computer schläft nicht ein, solange er am Strom hängt. Der Bildschirm kann trotzdem ausgehen.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'An: Dieser Computer arbeitet bei geschlossenem Deckel weiter, solange er am Strom hängt. Ziehst du den Stecker, schläft er wie gewohnt ein. Stell ihn so auf, dass er kühl bleibt.';
+
+  @override
+  String get stayAwakePaused =>
+      'Pausiert, solange er im Akkubetrieb läuft. Es geht weiter, sobald du ihn ansteckst.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Damit er bei geschlossenem Deckel weiterarbeitet, erlaube Casama unter Systemeinstellungen → Allgemein → Anmeldeobjekte. Bis dahin bleibt er nur bei geöffnetem Deckel wach.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Anmeldeobjekte öffnen';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Diese Version von Casama kann bei geschlossenem Deckel nicht weiterarbeiten. Nutze dafür den Download von casama.ai. Bei geöffnetem Deckel bleibt er wach.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Die Ruhezustand-Einstellungen dieses Computers konnten nicht geändert werden, er schläft möglicherweise trotzdem ein.';
 
   @override
   String get linkLiveView => 'Live-Ansicht von unterwegs';

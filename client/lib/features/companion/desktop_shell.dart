@@ -17,6 +17,7 @@ import '../../core/nav.dart';
 import '../../core/router.dart';
 import '../../core/telemetry.dart';
 import '../desktop/desktop_context.dart';
+import '../desktop/stay_awake.dart';
 import '../island/island_bridge.dart';
 import '../island/island_feed.dart';
 import '../island/island_tray.dart';
@@ -75,6 +76,8 @@ class DesktopShell {
       _exitListener = AppLifecycleListener(
         onExitRequested: () async {
           _freeTray();
+          // Windows keeps power plan values after the app is gone: put the person's back (D-675).
+          await StayAwake.instance.releaseForExit();
           return AppExitResponse.exit;
         },
       );

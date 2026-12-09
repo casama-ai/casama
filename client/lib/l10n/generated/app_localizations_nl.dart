@@ -5009,6 +5009,71 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een collega met een eigen computer en geheugen.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Weergave';
 
   @override
@@ -15373,12 +15438,51 @@ class AppLocalizationsNl extends AppLocalizations {
       'Uit: niemand kan een nieuw account aanmaken. Aan: mensen die je per e-mail uitnodigt kunnen dat wel. Wijzigen start de server opnieuw op.';
 
   @override
-  String get linkKeepAwake =>
-      'Houd deze Mac wakker zolang hij aan de stroom hangt';
+  String get stayAwakeTitle => 'Houd deze computer wakker';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Telefoons kunnen deze server alleen bereiken terwijl deze computer wakker is en Casama open staat.';
+  String get stayAwakeOff => 'Uit';
+
+  @override
+  String get stayAwakePluggedIn => 'Aan de stroom';
+
+  @override
+  String get stayAwakeLidClosed => 'Klep dicht';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Bots en je telefoon kunnen deze computer alleen bereiken terwijl hij wakker is. \'Aan de stroom\' voorkomt dat hij zelf in slaap valt; \'Klep dicht\' houdt hem ook aan het werk met gesloten klep.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Start zodra \'Deze computer voor bots gebruiken\' of je Casama-server aan staat.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Aan: deze computer valt niet in slaap zolang hij aan de stroom hangt. Het scherm kan wel uitgaan.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Aan: deze computer blijft werken met gesloten klep zolang hij aan de stroom hangt. Haal de stekker eruit en hij gaat gewoon slapen. Zet hem ergens neer waar hij koel kan blijven.';
+
+  @override
+  String get stayAwakePaused =>
+      'Gepauzeerd op batterij. Gaat verder zodra je de stekker erin doet.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Om met gesloten klep te blijven werken, geef je Casama toestemming in Systeeminstellingen → Algemeen → Inloggen. Tot die tijd blijft hij alleen wakker met open klep.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Open Inloggen';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Deze versie van Casama kan niet met gesloten klep blijven werken. Gebruik daarvoor de download van casama.ai. Met open klep blijft hij wakker.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Kon de slaapinstellingen van deze computer niet wijzigen, dus hij kan toch in slaap vallen.';
 
   @override
   String get linkLiveView => 'Liveweergave buitenshuis';

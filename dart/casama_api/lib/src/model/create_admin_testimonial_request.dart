@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/testimonial_translation.dart';
 import 'package:casama_api/src/model/testimonial_source.dart';
 import 'package:casama_api/src/model/testimonial_place.dart';
 import 'package:casama_api/src/model/testimonial_state.dart';
@@ -50,6 +51,10 @@ class CreateAdminTestimonialRequest {
      this.state,
 
      this.notes,
+
+     this.sourceLocale,
+
+     this.translations,
   });
 
   @JsonKey(
@@ -224,6 +229,30 @@ class CreateAdminTestimonialRequest {
 
 
 
+  @JsonKey(
+
+    name: r'source_locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? sourceLocale;
+
+
+
+  @JsonKey(
+
+    name: r'translations',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, TestimonialTranslation>? translations;
+
+
+
 
 
     @override
@@ -241,7 +270,9 @@ class CreateAdminTestimonialRequest {
       other.places == places &&
       other.sort == sort &&
       other.state == state &&
-      other.notes == notes;
+      other.notes == notes &&
+      other.sourceLocale == sourceLocale &&
+      other.translations == translations;
 
     @override
     int get hashCode =>
@@ -258,7 +289,9 @@ class CreateAdminTestimonialRequest {
         places.hashCode +
         sort.hashCode +
         state.hashCode +
-        (notes == null ? 0 : notes.hashCode);
+        (notes == null ? 0 : notes.hashCode) +
+        sourceLocale.hashCode +
+        translations.hashCode;
 
   factory CreateAdminTestimonialRequest.fromJson(Map<String, dynamic> json) => _$CreateAdminTestimonialRequestFromJson(json);
 

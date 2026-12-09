@@ -92,7 +92,7 @@ WebHostPlatformSpec? webHostPlatformSpec({
   return switch (platform) {
     TargetPlatform.macOS => WebHostPlatformSpec(
       hostOs: 'macos',
-      osLabel: 'Mac',
+      osLabel: 'Mac', // l10n-ok: platform name
       isDesktop: true,
       icon: LucideIcons.laptop,
       primaryUrl: _webUtmUri('/get/mac-dmg', 'mac'),
@@ -128,7 +128,7 @@ WebHostPlatformSpec? webHostPlatformSpec({
     ),
     TargetPlatform.android => WebHostPlatformSpec(
       hostOs: 'android',
-      osLabel: 'Android',
+      osLabel: 'Android', // l10n-ok: platform name
       isDesktop: false,
       icon: LucideIcons.smartphone,
       primaryUrl: _webUtmUri('/get/android', 'android'),
@@ -137,7 +137,7 @@ WebHostPlatformSpec? webHostPlatformSpec({
     ),
     TargetPlatform.iOS => WebHostPlatformSpec(
       hostOs: 'ios',
-      osLabel: 'iPhone',
+      osLabel: 'iPhone', // l10n-ok: platform name
       isDesktop: false,
       icon: LucideIcons.smartphone,
       primaryUrl: _webUtmUri('/get/ios', 'ios'),

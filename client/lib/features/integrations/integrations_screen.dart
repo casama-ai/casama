@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/analytics.dart';
 import '../../core/display_text.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -215,7 +216,20 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
     if (added == true) ref.invalidate(integrationsProvider);
   }
 
-  Future<void> _connect(CatalogApp app) async {
+  /// Opens the connect sheet from Browse. [section] and [target] say which part of the screen was
+  /// tapped, so we can see whether people use the Connect button or the row itself.
+  Future<void> _connect(
+    CatalogApp app, {
+    required String section,
+    required String target,
+    bool connected = false,
+  }) async {
+    Analytics.log('app_connect_opened', {
+      'app_id': app.id,
+      'section': section,
+      'target': target,
+      'connected': connected,
+    });
     final i = await showConnectApp(context, app);
     if (!mounted) return;
     // However the sheet closed, the list catches up (a sign-in may have finished in the browser).
@@ -462,7 +476,14 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
                   ),
                   title: app.name,
                   subtitle: app.description,
-                  onTap: () => _connect(app),
+                  onTap: () =>
+                      _connect(app, section: 'popular', target: 'row'),
+                  trailing: _ConnectButton(
+                    key: Key('popularConnect-${app.id}'),
+                    app: app,
+                    onPressed: () =>
+                        _connect(app, section: 'popular', target: 'button'),
+                  ),
                 ),
             ],
           ),
@@ -496,12 +517,26 @@ class _IntegrationsScreenState extends ConsumerState<IntegrationsScreen> {
               mainAxisExtent: 100,
             ),
             itemCount: shown.length,
-            itemBuilder: (_, i) => _AppTile(
-              app: shown[i],
-              connected: connectedIds.contains(shown[i].id),
-              connectedCount: connectedCounts[shown[i].id] ?? 1,
-              onTap: () => _connect(shown[i]),
-            ),
+            itemBuilder: (_, i) {
+              final app = shown[i];
+              final connected = connectedIds.contains(app.id);
+              return _AppTile(
+                app: app,
+                connected: connected,
+                connectedCount: connectedCounts[app.id] ?? 1,
+                onTap: () => _connect(
+                  app,
+                  section: 'all_apps',
+                  target: 'row',
+                  connected: connected,
+                ),
+                onConnect: () => _connect(
+                  app,
+                  section: 'all_apps',
+                  target: 'button',
+                ),
+              );
+            },
           ),
         ),
     ];
@@ -545,6 +580,48 @@ class _ConnectedBadge extends StatelessWidget {
   );
 }
 
+/// The compact Connect button at the end of an app row in Browse. The whole row opens the same
+/// sheet; the button is there so it's plain at a glance that one tap connects the app.
+/// [compact] shows a round + for tiles too narrow for the word.
+class _ConnectButton extends StatelessWidget {
+  const _ConnectButton({
+    super.key,
+    required this.app,
+    required this.onPressed,
+    this.compact = false,
+  });
+  final CatalogApp app;
+  final VoidCallback onPressed;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => compact
+      ? IconButton.filledTonal(
+          tooltip: context.l10n.connectAppTile(app.name),
+          visualDensity: VisualDensity.compact,
+          onPressed: onPressed,
+          icon: const Icon(LucideIcons.plus, size: 18),
+        )
+      : Semantics(
+    // "Connect Gmail", not a row of identical "Connect" buttons for a screen reader.
+    label: context.l10n.connectAppTile(app.name),
+    button: true,
+    excludeSemantics: true,
+    child: FilledButton.tonal(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.md),
+        textStyle: context.textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      child: Text(context.l10n.connect),
+    ),
+  );
+}
+
 /// An app row in the Browse tab.
 class _AppTile extends StatelessWidget {
   const _AppTile({
@@ -552,15 +629,23 @@ class _AppTile extends StatelessWidget {
     required this.connected,
     this.connectedCount = 1,
     required this.onTap,
+    required this.onConnect,
   });
   final CatalogApp app;
   final bool connected;
   final int connectedCount;
   final VoidCallback onTap;
+  final VoidCallback onConnect;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
+    return LayoutBuilder(
+      builder: (context, box) => _tile(context, scheme, box.maxWidth < 300),
+    );
+  }
+
+  Widget _tile(BuildContext context, ColorScheme scheme, bool narrow) {
     return Material(
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
@@ -608,6 +693,8 @@ class _AppTile extends StatelessWidget {
                         ? _ConnectedBadge(count: connectedCount)
                         : Text(
                             _authLabel(context, app),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: context.textTheme.labelSmall?.copyWith(
                               color: scheme.primary,
                               fontWeight: FontWeight.w700,
@@ -616,11 +703,22 @@ class _AppTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                LucideIcons.chevronRightDir,
-                size: 18,
-                color: scheme.onSurfaceVariant,
-              ),
+              const SizedBox(width: AppSpace.sm),
+              // Not connected yet: say what the tap does. Connected: the badge says so, and the
+              // chevron leads on to add another account.
+              if (connected)
+                Icon(
+                  LucideIcons.chevronRightDir,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                )
+              else
+                _ConnectButton(
+                  key: Key('appConnect-${app.id}'),
+                  app: app,
+                  compact: narrow,
+                  onPressed: onConnect,
+                ),
             ],
           ),
         ),

@@ -34,6 +34,10 @@ class PublicTestimonial {
     required  this.sourceUrl,
 
     required  this.incentiveNote,
+
+     this.locale,
+
+     this.translated,
   });
 
   @JsonKey(
@@ -122,6 +126,30 @@ class PublicTestimonial {
 
 
 
+  @JsonKey(
+
+    name: r'locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? locale;
+
+
+
+  @JsonKey(
+
+    name: r'translated',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? translated;
+
+
+
 
 
     @override
@@ -132,7 +160,9 @@ class PublicTestimonial {
       other.rating == rating &&
       other.source_ == source_ &&
       other.sourceUrl == sourceUrl &&
-      other.incentiveNote == incentiveNote;
+      other.incentiveNote == incentiveNote &&
+      other.locale == locale &&
+      other.translated == translated;
 
     @override
     int get hashCode =>
@@ -142,7 +172,9 @@ class PublicTestimonial {
         (rating == null ? 0 : rating.hashCode) +
         source_.hashCode +
         (sourceUrl == null ? 0 : sourceUrl.hashCode) +
-        (incentiveNote == null ? 0 : incentiveNote.hashCode);
+        (incentiveNote == null ? 0 : incentiveNote.hashCode) +
+        locale.hashCode +
+        translated.hashCode;
 
   factory PublicTestimonial.fromJson(Map<String, dynamic> json) => _$PublicTestimonialFromJson(json);
 

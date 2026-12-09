@@ -5012,6 +5012,71 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kendi bilgisayarına ve hafızasına sahip bir ekip arkadaşı.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Görünüm';
 
   @override
@@ -15365,11 +15430,51 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kapalı: kimse yeni hesap açamaz. Açık: e-posta ile davet ettiğiniz kişiler açabilir. Bunu değiştirmek sunucuyu yeniden başlatır.';
 
   @override
-  String get linkKeepAwake => 'Prize takılıyken bu Mac\'i uyanık tut';
+  String get stayAwakeTitle => 'Bu Bilgisayarı Uyanık Tut';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Telefonlar bu sunucuya yalnızca bu bilgisayar uyanıkken ve Casama açıkken ulaşabilir.';
+  String get stayAwakeOff => 'Kapalı';
+
+  @override
+  String get stayAwakePluggedIn => 'Prize Takılı';
+
+  @override
+  String get stayAwakeLidClosed => 'Kapak Kapalı';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Botlar ve telefonun bu bilgisayara yalnızca uyanıkken ulaşabilir. «Prize Takılı» kendiliğinden uykuya geçmesini engeller; «Kapak Kapalı» ise kapak kapalıyken de çalışmasını sürdürür.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      '«Botlar için bu bilgisayarı kullan» veya Casama sunucun açıldığında başlar.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Açık: bu bilgisayar prize takılıyken uykuya geçmez. Ekran yine de kapanabilir.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Açık: bu bilgisayar prize takılıyken kapak kapalıyken de çalışmaya devam eder. Fişi çekersen her zamanki gibi uykuya geçer. Serin kalabileceği bir yere koy.';
+
+  @override
+  String get stayAwakePaused =>
+      'Pilde çalışırken duraklatıldı. Prize taktığında devam eder.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Kapak kapalıyken çalışmayı sürdürmesi için Sistem Ayarları → Genel → Oturum Açma Öğeleri bölümünde Casama\'ya izin ver. O zamana kadar yalnızca kapak açıkken uyanık kalır.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Oturum Açma Öğeleri\'ni Aç';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Casama\'nın bu kopyası kapak kapalıyken çalışmayı sürdüremez. Bunun için casama.ai\'den indirdiğin sürümü kullan. Kapak açıkken uyanık kalır.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Bu bilgisayarın uyku ayarları değiştirilemedi, bu yüzden hâlâ uykuya geçebilir.';
 
   @override
   String get linkLiveView => 'Buradan uzaktayken canlı görünüm';

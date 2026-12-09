@@ -6,7 +6,7 @@ import 'dart:io';
 import 'package:casama/core/providers.dart';
 import 'package:casama/core/server_address.dart';
 import 'package:casama/features/link/link_screen.dart';
-import 'package:casama/features/link/keep_awake.dart';
+import 'package:casama/features/desktop/stay_awake.dart';
 import 'package:casama/features/link/link_server_screen.dart';
 import 'package:casama/features/link/pair_device_sheet.dart';
 import 'package:casama/features/link/pairing.dart';
@@ -24,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_test.dart' show setSize;
+import 'stay_awake_test.dart' show FakeStayAwakePlatform;
 import 'fake_backend.dart';
 import 'package:casama/l10n/delegates.dart';
 
@@ -81,28 +82,6 @@ RemoteAccessStatus status(
 );
 
 /// The process that holds the Mac awake, as far as the switch can tell.
-class _Held implements Process {
-  var killed = false;
-  final _exit = Completer<int>();
-  @override
-  Future<int> get exitCode => _exit.future;
-  @override
-  bool kill([ProcessSignal signal = ProcessSignal.sigterm]) {
-    killed = true;
-    if (!_exit.isCompleted) _exit.complete(-15);
-    return true;
-  }
-
-  @override
-  int get pid => 4242;
-  @override
-  Stream<List<int>> get stdout => const Stream.empty();
-  @override
-  Stream<List<int>> get stderr => const Stream.empty();
-  @override
-  IOSink get stdin => throw UnimplementedError();
-}
-
 /// A page inside a router (sub-pages and their links need one).
 Widget routed(
   FakeBackend backend,
@@ -866,53 +845,67 @@ void main() {
     );
 
     testWidgets(
-      'keeping the Mac awake: offered on a Mac, remembered, and let go when turned off',
+      'keeping this computer awake (D-675): offered with a server here, picked in a sheet, held and let go',
       (tester) async {
-        // A server on this Mac is hidden while Cloud-only (ENGINE-SPLIT-PLAN §7.3); its code stays.
+        // A server on this computer is hidden while Cloud-only (ENGINE-SPLIT-PLAN §7.3); its code stays.
         debugLocalServerOn = true;
         addTearDown(() => debugLocalServerOn = null);
-        debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+        debugDefaultTargetPlatformOverride = TargetPlatform.windows;
         await setSize(tester, const Size(500, 1400));
-        var started = 0;
-        final holder = _Held();
-        KeepAwake.start = () async {
-          started++;
-          return holder;
-        };
-        addTearDown(KeepAwake.release);
+        final os = FakeStayAwakePlatform();
+        StayAwake.debugPlatform = os;
+        StayAwake.debugSupported = true;
+        addTearDown(() async {
+          await StayAwake.instance.debugReset();
+          StayAwake.debugPlatform = null;
+          StayAwake.debugSupported = null;
+        });
+        // A fresh preferences store: an earlier test can leave the shared instance half-loaded.
+        SharedPreferences.setMockInitialValues({});
+        await tester.runAsync(() async {
+          await StayAwake.instance.debugReset();
+          StayAwake.instance.setNeed('server', true);
+          await StayAwake.instance.restore();
+        });
         final backend = FakeBackend()..remoteAccessStatus = status('online');
         await tester.pumpWidget(
           routed(backend, const LinkScreen(), setup: FakeSetup()),
         );
         await tester.pumpAndSettle();
-        final toggle = find.byKey(const Key('linkKeepAwake'));
-        expect(tester.widget<Switch>(toggle).value, isFalse);
-        await tester.ensureVisible(toggle);
-        await tester.tap(toggle);
+        final tile = find.byKey(const Key('linkKeepAwake'));
+        await tester.ensureVisible(tile);
+        expect(find.descendant(of: tile, matching: find.text('Off')), findsOneWidget);
+        await tester.tap(tile);
         await tester.pumpAndSettle();
-        expect(started, 1);
-        expect(KeepAwake.holding, isTrue);
-        expect(await KeepAwake.enabled(), isTrue);
-        expect(
-          tester
-              .widget<Switch>(find.byKey(const Key('linkKeepAwake')))
-              .value,
-          isTrue,
-        );
+        expect(find.byKey(const Key('stayAwakeCard')), findsOneWidget);
 
-        await tester.tap(find.byKey(const Key('linkKeepAwake')));
+        await tester.runAsync(() async {
+          await tester.tap(find.text('Lid Closed'));
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        });
         await tester.pumpAndSettle();
-        expect(holder.killed, isTrue);
-        expect(KeepAwake.holding, isFalse);
-        expect(await KeepAwake.enabled(), isFalse);
+        expect(os.holds, [StayAwakeMode.lidClosed]);
+        expect(find.textContaining("lid closed while it's plugged in"), findsOneWidget);
+        expect((await SharedPreferences.getInstance()).getString('casama.stay_awake.mode'), 'lid_closed');
+
+        await tester.runAsync(() async {
+          await tester.tap(find.descendant(of: find.byKey(const Key('stayAwakeMode')), matching: find.text('Off')));
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        });
+        await tester.pumpAndSettle();
+        expect(os.releases, 1);
+        expect(os.forgets, 1);
+        expect(StayAwake.instance.state, StayAwakeState.off);
         debugDefaultTargetPlatformOverride = null;
       },
     );
 
     testWidgets(
-      'keeping awake is a Mac thing: other computers are not offered it',
+      'keeping awake is not offered where it cannot work (Mac App Store, strict snap)',
       (tester) async {
-        debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+        StayAwake.debugSupported = false;
+        addTearDown(() => StayAwake.debugSupported = null);
+        debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
         await setSize(tester, const Size(500, 1400));
         final backend = FakeBackend()..remoteAccessStatus = status('online');
         await tester.pumpWidget(

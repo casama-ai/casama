@@ -690,7 +690,7 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('personaPicker')));
+    await tester.tap(find.byKey(const Key('browsePersonas')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('template-daily-briefing')));
     await tester.pumpAndSettle();
@@ -698,7 +698,9 @@ void main() {
       find.textContaining('Includes routines: Morning summary.'),
       findsOneWidget,
     );
-    // The persona's instructions fill in, ready to edit.
+    // The persona's instructions fill in under Customize, ready to edit.
+    await tester.tap(find.byKey(const Key('newBotCustomize')));
+    await tester.pumpAndSettle();
     expect(
       tester
           .widget<TextField>(find.byKey(const Key('botInstructions')))
@@ -706,7 +708,9 @@ void main() {
           .text,
       'You prepare short briefings.',
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+    await tester.ensureVisible(find.byKey(const Key('createBotButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('createBotButton')));
     await tester.pumpAndSettle();
     expect(backend.createdBotTemplate, 'daily-briefing');
     expect(find.text('chat opened'), findsOneWidget);
@@ -931,20 +935,22 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('newBotBlank')));
+      await tester.pumpAndSettle();
       // Blank starts empty, with Chief as the placeholder.
       expect(
         tester
-            .widget<TextField>(find.widgetWithText(TextField, 'Bot name'))
+            .widget<TextField>(find.byKey(const Key('newBotName')))
             .controller!
             .text,
         '',
       );
       expect(find.text('Chief'), findsOneWidget);
-      // The key and model are picked for you and folded under Advanced until asked for.
+      // The key and model are picked for you and folded under Customize until asked for.
       expect(find.byKey(const Key('modelPicker')), findsNothing);
       expect(find.text('Model key'), findsNothing);
-      expect(find.text('Model key and model'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('advanced-bot.create')));
+      expect(find.text('Instructions, model and key'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('newBotCustomize')));
       await tester.pumpAndSettle();
       expect(find.text('Model key'), findsOneWidget);
       // The picker shows the model's name only, not its raw id (D-182).
@@ -952,24 +958,28 @@ void main() {
       expect(find.text('deepseek/deepseek-v4.1-flash-1017'), findsNothing);
 
       // A template fills in its name; going back to Blank empties the field again.
-      await tester.tap(find.byKey(const Key('personaPicker')));
+      await tester.tap(find.byKey(const Key('newBotBack')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('browsePersonas')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('template-daily-briefing')));
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<TextField>(find.widgetWithText(TextField, 'Bot name'))
+            .widget<TextField>(find.byKey(const Key('newBotName')))
             .controller!
             .text,
         isNotEmpty,
       );
-      await tester.tap(find.byKey(const Key('personaPicker')));
+      await tester.tap(find.byKey(const Key('newBotBack')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('browsePersonas')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('template-blank')));
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<TextField>(find.widgetWithText(TextField, 'Bot name'))
+            .widget<TextField>(find.byKey(const Key('newBotName')))
             .controller!
             .text,
         '',
@@ -1005,7 +1015,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('acme/brand-new'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+      await tester.ensureVisible(find.byKey(const Key('createBotButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('createBotButton')));
       await tester.pumpAndSettle();
       expect(backend.createdBot, (name: 'Chief', model: 'acme/brand-new'));
       expect(find.text('chat opened'), findsOneWidget);
@@ -1048,11 +1060,17 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('newBotBlank')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('newBotCustomize')));
+      await tester.pumpAndSettle();
+      // Customize holds only the instructions: no key or model on Cloud.
       expect(find.text('Model key'), findsNothing);
       expect(find.byKey(const Key('modelPicker')), findsNothing);
-      expect(find.byKey(const Key('advanced-bot.create')), findsNothing);
-      final create = find.widgetWithText(FilledButton, 'Create');
+      final create = find.byKey(const Key('createBotButton'));
       expect(tester.widget<FilledButton>(create).onPressed, isNotNull);
+      await tester.ensureVisible(create);
+      await tester.pumpAndSettle();
       await tester.tap(create);
       await tester.pumpAndSettle();
       expect(backend.createdBot?.model, 'deepseek/deepseek-v4.1-flash-1017');
@@ -1060,7 +1078,7 @@ void main() {
     },
   );
 
-  testWidgets('a quick-pick persona chip fills in the instructions, name and icon', (
+  testWidgets('a persona card fills in the instructions, name and icon', (
     tester,
   ) async {
     await setSize(tester, const Size(600, 1000));
@@ -1069,8 +1087,9 @@ void main() {
       harness(backend, const Scaffold(body: CreateBotSheet())),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('personaChip-blank')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('personaChip-daily-briefing')));
+    await tester.tap(find.byKey(const Key('personaCard-daily-briefing')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('newBotCustomize')));
     await tester.pumpAndSettle();
     expect(
       tester
@@ -1081,14 +1100,16 @@ void main() {
     );
     expect(
       tester
-          .widget<TextField>(find.widgetWithText(TextField, 'Bot name'))
+          .widget<TextField>(find.byKey(const Key('newBotName')))
           .controller!
           .text,
       'Daily briefing',
     );
     expect(find.textContaining('Includes routines: Morning summary.'), findsOneWidget);
-    // Back to Blank clears what the persona filled in.
-    await tester.tap(find.byKey(const Key('personaChip-blank')));
+    // Back, then Start blank, clears what the persona filled in.
+    await tester.tap(find.byKey(const Key('newBotBack')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('newBotBlank')));
     await tester.pumpAndSettle();
     expect(
       tester
@@ -1108,14 +1129,15 @@ void main() {
       harness(backend, const Scaffold(body: CreateBotSheet())),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('newBotBlank')));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Add a model key first'), findsOneWidget);
     expect(find.byKey(const Key('apiKey')), findsOneWidget);
     expect(find.byKey(const Key('modelPicker')), findsNothing);
     // Nothing required is folded away.
-    expect(find.byKey(const Key('advanced-bot.create')), findsNothing);
+    expect(find.text('Instructions, model and key'), findsNothing);
     expect(
-      tester
-          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Create'))
+      tester.widget<FilledButton>(find.byKey(const Key('createBotButton')))
           .onPressed,
       isNull,
     );
@@ -1130,15 +1152,16 @@ void main() {
         harness(backend, const Scaffold(body: CreateBotSheet())),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('advanced-bot.create')), findsNothing);
+      await tester.tap(find.byKey(const Key('newBotBlank')));
+      await tester.pumpAndSettle();
+      expect(find.text('Instructions, model and key'), findsNothing);
       expect(find.text('Model key'), findsOneWidget);
       expect(find.byKey(const Key('modelPicker')), findsOneWidget);
       // The first recommended model from the key's list is filled in, so Create works (the
       // customer's build 117 report: it stayed grey with no hint until a model was picked).
       expect(find.text('DeepSeek: DeepSeek V4.1 Flash 1017'), findsOneWidget);
       expect(
-        tester
-            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Create'))
+        tester.widget<FilledButton>(find.byKey(const Key('createBotButton')))
             .onPressed,
         isNotNull,
       );
@@ -1150,10 +1173,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('modelPicker')), findsOneWidget);
-      expect(find.byKey(const Key('advanced-bot.create')), findsNothing);
+      expect(find.text('Instructions, model and key'), findsNothing);
       expect(
-        tester
-            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Create'))
+        tester.widget<FilledButton>(find.byKey(const Key('createBotButton')))
             .onPressed,
         isNotNull,
       );

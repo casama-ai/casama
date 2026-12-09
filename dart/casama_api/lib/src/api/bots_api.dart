@@ -20,6 +20,8 @@ import 'package:casama_api/src/model/bot_template_file.dart';
 import 'package:casama_api/src/model/chat_starters.dart';
 import 'package:casama_api/src/model/create_bot_request.dart';
 import 'package:casama_api/src/model/create_bot_share_request.dart';
+import 'package:casama_api/src/model/draft_bot_request.dart';
+import 'package:casama_api/src/model/draft_bot_response.dart';
 import 'package:casama_api/src/model/generate_bot_pictures_request.dart';
 import 'package:casama_api/src/model/import_bot_request.dart';
 import 'package:casama_api/src/model/import_bot_response.dart';
@@ -225,6 +227,102 @@ _responseData = rawData == null ? null : deserialize<BotShareLink, BotShareLink>
     }
 
     return Response<BotShareLink>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Draft a new bot from a sentence
+  /// Turns what the person wants into a name, instructions, mascot and starter requests for the New bot sheet, on the workspace&#39;s background model. Creates nothing. Falls back to the description as written (&#x60;source: rules&#x60;) when no model can run.
+  ///
+  /// Parameters:
+  /// * [draftBotRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [DraftBotResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<DraftBotResponse>> draftBot({ 
+    required DraftBotRequest draftBotRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/bots/draft';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(draftBotRequest);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    DraftBotResponse? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<DraftBotResponse, DraftBotResponse>(rawData, 'DraftBotResponse', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<DraftBotResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

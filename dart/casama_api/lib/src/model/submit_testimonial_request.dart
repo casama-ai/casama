@@ -27,6 +27,8 @@ class SubmitTestimonialRequest {
      this.orgId,
 
      this.platform,
+
+     this.sourceLocale,
   });
 
   @JsonKey(
@@ -77,6 +79,18 @@ class SubmitTestimonialRequest {
 
 
 
+  @JsonKey(
+
+    name: r'source_locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? sourceLocale;
+
+
+
 
 
     @override
@@ -84,14 +98,16 @@ class SubmitTestimonialRequest {
       other.quote == quote &&
       other.consent == consent &&
       other.orgId == orgId &&
-      other.platform == platform;
+      other.platform == platform &&
+      other.sourceLocale == sourceLocale;
 
     @override
     int get hashCode =>
         quote.hashCode +
         consent.hashCode +
         orgId.hashCode +
-        platform.hashCode;
+        platform.hashCode +
+        sourceLocale.hashCode;
 
   factory SubmitTestimonialRequest.fromJson(Map<String, dynamic> json) => _$SubmitTestimonialRequestFromJson(json);
 

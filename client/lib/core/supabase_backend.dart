@@ -1310,6 +1310,7 @@ class SupabaseBackend implements Backend {
     String? templateId,
     String? avatarUrl,
     bool followWorkspace = false,
+    CreateBotPath? createPath,
   }) async => (await api.bots.createBot(
     createBotRequest: CreateBotRequest(
       orgId: orgId,
@@ -1322,8 +1323,15 @@ class SupabaseBackend implements Backend {
             ),
       templateId: templateId,
       avatarUrl: avatarUrl,
+      createPath: createPath,
     ),
   )).data!;
+
+  @override
+  Future<DraftBotResponse> draftBot(String orgId, {required String description, String? locale}) async =>
+      (await api.bots.draftBot(
+        draftBotRequest: DraftBotRequest(orgId: orgId, description: description, locale: locale),
+      )).data!;
 
   @override
   Future<List<Template>> templates() async =>
@@ -1750,17 +1758,17 @@ class SupabaseBackend implements Backend {
   @override
   Future<AdminPartnerSync> adminSyncPartners() async => (await api.partners.syncAdminPartners()).data!;
   @override
-  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place}) async =>
-      (await api.testimonials.listTestimonials(place: place)).data!.items;
+  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place, String? locale}) async =>
+      (await api.testimonials.listTestimonials(place: place, locale: locale)).data!.items;
   @override
   Future<TestimonialAsk> testimonialAsk() async => (await api.testimonials.getTestimonialAsk()).data!;
 
   @override
   Future<StarAsk> starAsk() async => (await api.community.getStarAsk()).data!;
   @override
-  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform}) async {
+  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform, String? sourceLocale}) async {
     await api.testimonials.submitTestimonial(
-      submitTestimonialRequest: SubmitTestimonialRequest(quote: quote, consent: consent, orgId: orgId, platform: platform),
+      submitTestimonialRequest: SubmitTestimonialRequest(quote: quote, consent: consent, orgId: orgId, platform: platform, sourceLocale: sourceLocale),
     );
   }
   @override

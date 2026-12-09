@@ -15,8 +15,8 @@ void main() {
     final form = find.descendant(of: find.byType(CreateBotSheet), matching: find.byType(SingleChildScrollView)).first;
     expect(tester.widget<SingleChildScrollView>(form).keyboardDismissBehavior, ScrollViewKeyboardDismissBehavior.onDrag);
 
-    final instructions = find.descendant(of: find.byKey(const Key('botInstructions')), matching: find.byType(EditableText));
-    await tester.showKeyboard(find.byKey(const Key('botInstructions')));
+    final instructions = find.descendant(of: find.byKey(const Key('newBotDescribe')), matching: find.byType(EditableText));
+    await tester.showKeyboard(find.byKey(const Key('newBotDescribe')));
     expect(tester.widget<EditableText>(instructions).focusNode.hasFocus, isTrue);
 
     // Drag in the form's left margin, so the gesture starts on the scroll view itself.

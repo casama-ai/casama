@@ -502,6 +502,8 @@ import 'package:casama_api/src/model/domain_order.dart';
 import 'package:casama_api/src/model/domain_record.dart';
 import 'package:casama_api/src/model/domain_search_list.dart';
 import 'package:casama_api/src/model/domain_search_result.dart';
+import 'package:casama_api/src/model/draft_bot_request.dart';
+import 'package:casama_api/src/model/draft_bot_response.dart';
 import 'package:casama_api/src/model/edit_message_request.dart';
 import 'package:casama_api/src/model/email_copy_settings.dart';
 import 'package:casama_api/src/model/email_preferences.dart';
@@ -1157,6 +1159,7 @@ import 'package:casama_api/src/model/test_own_coding_agent_request.dart';
 import 'package:casama_api/src/model/test_routine_trigger_request.dart';
 import 'package:casama_api/src/model/test_routine_trigger_response.dart';
 import 'package:casama_api/src/model/testimonial_ask.dart';
+import 'package:casama_api/src/model/testimonial_translation.dart';
 import 'package:casama_api/src/model/text_starter.dart';
 import 'package:casama_api/src/model/tool_completed_event.dart';
 import 'package:casama_api/src/model/tool_completed_event_payload.dart';
@@ -1766,6 +1769,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BotLinkList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BotList':
           return BotList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BotMascot':
+          
+          
         case 'BotModelPrivacy':
           return BotModelPrivacy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BotOutcome':
@@ -2108,6 +2114,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CreateAdminTestimonialRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreateBotLinkRequest':
           return CreateBotLinkRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CreateBotPath':
+          
+          
         case 'CreateBotRequest':
           return CreateBotRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CreateBotShareRequest':
@@ -2390,6 +2399,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return DomainSearchList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'DomainSearchResult':
           return DomainSearchResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'DraftBotRequest':
+          return DraftBotRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'DraftBotResponse':
+          return DraftBotResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EditMessageRequest':
           return EditMessageRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EmailCopySettings':
@@ -3823,6 +3836,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'TestimonialState':
           
           
+        case 'TestimonialTranslation':
+          return TestimonialTranslation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TextStarter':
           return TextStarter.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ToolCompletedEvent':

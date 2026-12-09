@@ -21,7 +21,8 @@ import '../../ui/form_sheet.dart';
 import '../../ui/page.dart';
 import '../selfhost/local_server.dart';
 import '../selfhost/guided_setup.dart';
-import 'keep_awake.dart';
+import '../desktop/stay_awake.dart';
+import '../desktop/stay_awake_section.dart';
 import 'pair_device_sheet.dart';
 
 /// This server's own address through Casama Link, as its owner sees it; null for everyone else
@@ -161,12 +162,7 @@ class _ConnectScreenState extends ConsumerState<LinkScreen> {
     ref.invalidate(remoteAccessProvider);
   }
 
-  Future<void> _setKeepAwake(bool on) async {
-    await KeepAwake.set(on);
-    ref.invalidate(keepAwakeProvider);
-  }
-
-  /// The owner's switches: what the notifications carry, who may sign up, and keeping the Mac awake.
+  /// The owner's switches: what the notifications carry, who may sign up, and keeping this computer awake.
   Widget? _options(
     RemoteAccessStatus s,
     RemoteAccessSetup? setup, {
@@ -208,17 +204,9 @@ class _ConnectScreenState extends ConsumerState<LinkScreen> {
             onChanged: (v) => _turnOn(setup, invites: v),
           ),
         ),
-      if (on && setup != null && KeepAwake.supported)
-        GroupedTile(
-          icon: LucideIcons.coffee,
-          title: l10n.linkKeepAwake,
-          subtitle: l10n.linkKeepAwakeHelp,
-          trailing: Switch(
-            key: const Key('linkKeepAwake'),
-            value: ref.watch(keepAwakeProvider).value ?? false,
-            onChanged: _setKeepAwake,
-          ),
-        ),
+      // A server on this computer: keep the computer awake so phones can reach it (D-675).
+      if (on && setup != null && StayAwake.supported)
+        const StayAwakeTile(key: Key('linkKeepAwake'), source: 'link_sheet'),
     ];
     return tiles.isEmpty ? null : GroupedCard(children: tiles);
   }

@@ -1033,12 +1033,160 @@
             "messenger"
           ]
         },
-        "template_id": {
-          "type": "string"
-        },
-        "autonomy": {
+        "template_id": { "type": "string" },
+        "autonomy": { "type": "string", "values": ["ask_always", "ask_risky", "autonomous"] },
+        "create_path": {
           "type": "string",
-          "values": ["ask_always", "ask_risky", "autonomous"]
+          "values": [
+            "persona_quick",
+            "persona_gallery",
+            "describe",
+            "blank",
+            "import_file",
+            "import_agent",
+            "import_paste",
+            "onboarding"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_opened",
+      "by": ["client"],
+      "description": "The New bot sheet opened.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": [
+            "plus_menu",
+            "empty_chats",
+            "sidebar",
+            "rail",
+            "mac_menu",
+            "onboarding",
+            "other"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_path_chosen",
+      "by": ["client"],
+      "description": "In the New bot sheet the person chose how to start: a persona, a sentence, blank or an import.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "values": [
+            "persona_quick",
+            "persona_gallery",
+            "describe",
+            "blank",
+            "import_file",
+            "import_agent",
+            "import_paste",
+            "onboarding"
+          ]
+        },
+        "template_id": { "type": "string" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_drafted",
+      "by": ["client"],
+      "description": "A sentence typed in the New bot sheet came back as a draft bot.",
+      "properties": {
+        "draft_source": { "type": "string", "values": ["ai", "rules", "offline"] },
+        "duration_ms": { "type": "number" }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_customize_opened",
+      "by": ["client"],
+      "description": "The Customize fold on the New bot sheet's second step was opened.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "values": [
+            "persona_quick",
+            "persona_gallery",
+            "describe",
+            "blank",
+            "import_file",
+            "import_agent",
+            "import_paste",
+            "onboarding"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_identity_changed",
+      "by": ["client"],
+      "description": "The bot's look or name was changed on the New bot sheet.",
+      "properties": {
+        "kind": { "type": "string", "values": ["mascot", "initials", "picture", "name"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_abandoned",
+      "by": ["client"],
+      "description": "The New bot sheet closed without a bot.",
+      "properties": {
+        "step": { "type": "string", "values": ["start", "meet"] },
+        "reason": { "type": "string", "values": ["closed", "discarded", "no_key"] },
+        "path": {
+          "type": "string",
+          "values": [
+            "persona_quick",
+            "persona_gallery",
+            "describe",
+            "blank",
+            "import_file",
+            "import_agent",
+            "import_paste",
+            "onboarding"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "create_bot_failed",
+      "by": ["client"],
+      "description": "Create on the New bot sheet failed or was blocked.",
+      "properties": {
+        "reason": { "type": "string", "values": ["key_rejected", "needs_model", "request_failed"] },
+        "path": {
+          "type": "string",
+          "values": [
+            "persona_quick",
+            "persona_gallery",
+            "describe",
+            "blank",
+            "import_file",
+            "import_agent",
+            "import_paste",
+            "onboarding"
+          ]
+        }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "bot_draft_written",
+      "by": ["server"],
+      "description": "The server drafted a bot from a sentence for the New bot sheet.",
+      "properties": {
+        "draft_source": { "type": "string", "values": ["ai", "rules"] },
+        "reason": {
+          "type": "string",
+          "values": ["ok", "no_model", "refused", "bad_output", "error"]
         }
       },
       "funnels": ["F3"]
@@ -1733,6 +1881,28 @@
       "funnels": []
     },
     {
+      "name": "app_connect_opened",
+      "by": ["client"],
+      "description": "Apps → Browse: a Connect button or an app row opened the connect sheet.",
+      "properties": {
+        "app_id": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "values": ["popular", "all_apps"]
+        },
+        "target": {
+          "type": "string",
+          "values": ["button", "row"]
+        },
+        "connected": {
+          "type": "boolean"
+        }
+      },
+      "funnels": ["F4"]
+    },
+    {
       "name": "connection_started",
       "by": ["client"],
       "description": "The connect sheet started.",
@@ -2116,6 +2286,74 @@
         "os": {
           "type": "string"
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_offer_shown",
+      "by": ["client"],
+      "description": "Keep this computer awake (D-675) was shown: the card on This Computer, or the row in the Link sheet or server setup.",
+      "properties": {
+        "source": { "type": "string", "values": ["companion", "link_sheet", "link_setup"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_mode_set",
+      "by": ["client"],
+      "description": "The person picked how awake this computer stays (D-675).",
+      "properties": {
+        "mode": { "type": "string", "values": ["off", "plugged_in", "lid_closed"] },
+        "previous": { "type": "string", "values": ["off", "plugged_in", "lid_closed"] },
+        "source": { "type": "string", "values": ["companion", "link_sheet", "link_setup"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_helper_prompted",
+      "by": ["client"],
+      "description": "Mac: the person opened Login Items to allow the lid helper (D-675).",
+      "properties": {},
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_helper_result",
+      "by": ["client"],
+      "description": "Mac: the lid helper started working after the person allowed it (D-675).",
+      "properties": { "result": { "type": "string", "values": ["approved"] } },
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_hold_failed",
+      "by": ["client"],
+      "description": "Keeping this computer awake didn't (fully) work, once per reason and choice (D-675).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": [
+            "needs_approval",
+            "helper_missing",
+            "helper_failed",
+            "no_caffeinate",
+            "powercfg_failed",
+            "inhibit_missing",
+            "inhibit_denied"
+          ]
+        },
+        "mode": { "type": "string", "values": ["plugged_in", "lid_closed"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "keep_awake_released",
+      "by": ["client"],
+      "description": "This computer was let sleep again after being kept awake, with why and for how long (D-675).",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": ["turned_off", "not_needed", "unplugged", "app_quit"]
+        },
+        "minutes": { "type": "number" }
       },
       "funnels": []
     },
@@ -3932,6 +4170,35 @@
         "kind": {
           "type": "string",
           "values": ["idea", "like", "dislike", "confusing"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "localized_testimonials_loaded",
+      "by": ["client"],
+      "description": "The sign-in or paywall review list resolved in the requested language. Contains no review text or authors.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["app_signin", "app_paywall"]
+        },
+        "locale": { "type": "string" },
+        "result": {
+          "type": "string",
+          "values": ["available", "empty", "request_failed"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "testimonial_translations_saved",
+      "by": ["server"],
+      "description": "An owner tried saving translations for a review.",
+      "properties": {
+        "result": {
+          "type": "string",
+          "values": ["draft", "published", "missing_translations", "invalid_locale"]
         }
       },
       "funnels": []

@@ -5021,6 +5021,71 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un collègue avec son propre ordinateur et sa mémoire.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Apparence';
 
   @override
@@ -15432,11 +15497,51 @@ class AppLocalizationsFr extends AppLocalizations {
       'Désactivé : personne ne peut créer de nouveau compte. Activé : les personnes que vous invitez par e-mail le peuvent. Changer ce réglage redémarre le serveur.';
 
   @override
-  String get linkKeepAwake => 'Garder ce Mac éveillé sur secteur';
+  String get stayAwakeTitle => 'Garder cet ordinateur éveillé';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Les téléphones ne peuvent joindre ce serveur que lorsque cet ordinateur est éveillé et Casama ouvert.';
+  String get stayAwakeOff => 'Désactivé';
+
+  @override
+  String get stayAwakePluggedIn => 'Sur secteur';
+
+  @override
+  String get stayAwakeLidClosed => 'Écran fermé';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Les bots et votre téléphone ne peuvent joindre cet ordinateur que lorsqu\'il est éveillé. « Sur secteur » l\'empêche de se mettre en veille tout seul ; « Écran fermé » le garde aussi en marche écran fermé.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Démarre quand « Utiliser cet ordinateur pour les bots » ou votre serveur Casama est activé.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Activé : cet ordinateur ne se met pas en veille tant qu\'il est sur secteur. L\'écran peut quand même s\'éteindre.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Activé : cet ordinateur continue de fonctionner écran fermé tant qu\'il est sur secteur. Débranchez-le et il se met en veille comme d\'habitude. Placez-le dans un endroit où il reste au frais.';
+
+  @override
+  String get stayAwakePaused =>
+      'En pause sur batterie. Reprend dès que vous le branchez.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Pour continuer à fonctionner écran fermé, autorisez Casama dans Réglages Système → Général → Ouverture. D\'ici là, il ne reste éveillé que l\'écran ouvert.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Ouvrir Ouverture';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Cette copie de Casama ne peut pas continuer à fonctionner écran fermé. Pour cela, utilisez le téléchargement depuis casama.ai. Elle reste éveillée écran ouvert.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Impossible de modifier les réglages de veille de cet ordinateur ; il risque donc de se mettre en veille.';
 
   @override
   String get linkLiveView => 'Vue en direct à distance';

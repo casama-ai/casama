@@ -21,6 +21,10 @@ abstract class _$PublicTestimonialCWProxy {
 
   PublicTestimonial incentiveNote(String? incentiveNote);
 
+  PublicTestimonial locale(String? locale);
+
+  PublicTestimonial translated(bool? translated);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicTestimonial(...).copyWith.fieldName(value)`.
@@ -37,6 +41,8 @@ abstract class _$PublicTestimonialCWProxy {
     TestimonialSource source_,
     String? sourceUrl,
     String? incentiveNote,
+    String? locale,
+    bool? translated,
   });
 }
 
@@ -70,6 +76,13 @@ class _$PublicTestimonialCWProxyImpl implements _$PublicTestimonialCWProxy {
   PublicTestimonial incentiveNote(String? incentiveNote) =>
       call(incentiveNote: incentiveNote);
 
+  @override
+  PublicTestimonial locale(String? locale) => call(locale: locale);
+
+  @override
+  PublicTestimonial translated(bool? translated) =>
+      call(translated: translated);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicTestimonial(...).copyWith.fieldName(value)`.
@@ -87,6 +100,8 @@ class _$PublicTestimonialCWProxyImpl implements _$PublicTestimonialCWProxy {
     Object? source_ = const $CopyWithPlaceholder(),
     Object? sourceUrl = const $CopyWithPlaceholder(),
     Object? incentiveNote = const $CopyWithPlaceholder(),
+    Object? locale = const $CopyWithPlaceholder(),
+    Object? translated = const $CopyWithPlaceholder(),
   }) {
     return PublicTestimonial(
       quote: quote == const $CopyWithPlaceholder() || quote == null
@@ -117,6 +132,14 @@ class _$PublicTestimonialCWProxyImpl implements _$PublicTestimonialCWProxy {
           ? _value.incentiveNote
           // ignore: cast_nullable_to_non_nullable
           : incentiveNote as String?,
+      locale: locale == const $CopyWithPlaceholder()
+          ? _value.locale
+          // ignore: cast_nullable_to_non_nullable
+          : locale as String?,
+      translated: translated == const $CopyWithPlaceholder()
+          ? _value.translated
+          // ignore: cast_nullable_to_non_nullable
+          : translated as bool?,
     );
   }
 }
@@ -161,6 +184,8 @@ PublicTestimonial _$PublicTestimonialFromJson(Map<String, dynamic> json) =>
           ),
           sourceUrl: $checkedConvert('source_url', (v) => v as String?),
           incentiveNote: $checkedConvert('incentive_note', (v) => v as String?),
+          locale: $checkedConvert('locale', (v) => v as String?),
+          translated: $checkedConvert('translated', (v) => v as bool?),
         );
         return val;
       },
@@ -182,6 +207,8 @@ Map<String, dynamic> _$PublicTestimonialToJson(PublicTestimonial instance) =>
       'source': _$TestimonialSourceEnumMap[instance.source_]!,
       'source_url': instance.sourceUrl,
       'incentive_note': instance.incentiveNote,
+      'locale': ?instance.locale,
+      'translated': ?instance.translated,
     };
 
 const _$TestimonialSourceEnumMap = {

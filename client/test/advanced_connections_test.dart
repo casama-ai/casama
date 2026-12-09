@@ -108,6 +108,38 @@ void main() {
     final gmail = find.ancestor(of: find.text('Gmail'), matching: find.byType(InkWell)).first;
     await tester.scrollUntilVisible(gmail, 300, scrollable: _page);
     expect(find.descendant(of: gmail, matching: find.text('Connected')), findsOneWidget);
+    // A connected app has no Connect button; the badge says it's in.
+    expect(find.byKey(const Key('appConnect-gmail')), findsNothing);
+  });
+
+  testWidgets('apps: every app in Browse has a Connect button that opens the connect sheet', (tester) async {
+    // Phone width: one app per row, so the button says "Connect".
+    await setSize(tester, const Size(400, 1400));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const IntegrationsScreen()));
+    await tester.pumpAndSettle();
+    final popular = find.byKey(const Key('popularConnect-stripe'));
+    expect(popular, findsOneWidget);
+    expect(find.descendant(of: popular, matching: find.text('Connect')), findsOneWidget);
+    // A screen reader hears "Connect Stripe", not a list of identical "Connect" buttons.
+    expect(find.descendant(of: popular, matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Connect Stripe')), findsOneWidget);
+    final tile = find.byKey(const Key('appConnect-cloudflare'));
+    await tester.scrollUntilVisible(tile, 300, scrollable: _page);
+    expect(find.descendant(of: tile, matching: find.text('Connect')), findsOneWidget);
+    await tester.tap(popular);
+    await tester.pumpAndSettle();
+    expect(find.text('Continue with Stripe'), findsOneWidget);
+  });
+
+  testWidgets('apps: narrow tiles in a wide grid get a round + with a "Connect {app}" tooltip', (tester) async {
+    await setSize(tester, const Size(600, 1400));
+    await tester.pumpWidget(harness(FakeBackend(), const IntegrationsScreen()));
+    await tester.pumpAndSettle();
+    final tile = find.byKey(const Key('appConnect-cloudflare'));
+    await tester.scrollUntilVisible(tile, 300, scrollable: _page);
+    expect(find.descendant(of: tile, matching: find.text('Connect')), findsNothing);
+    expect(find.byTooltip('Connect Cloudflare Docs'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test("apps: a hub's page shows one row per app, a finished sign-in over earlier waiting ones", () {

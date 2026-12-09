@@ -4989,6 +4989,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newBotSubtitle => 'A teammate with its own computer and memory.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Appearance';
 
   @override
@@ -15289,11 +15354,51 @@ class AppLocalizationsEn extends AppLocalizations {
       'Off: nobody can make a new account. On: people you invite by email can. Changing it restarts the server.';
 
   @override
-  String get linkKeepAwake => 'Keep This Mac Awake While Plugged In';
+  String get stayAwakeTitle => 'Keep This Computer Awake';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Phones can only reach this server while this computer is awake and Casama is open.';
+  String get stayAwakeOff => 'Off';
+
+  @override
+  String get stayAwakePluggedIn => 'Plugged In';
+
+  @override
+  String get stayAwakeLidClosed => 'Lid Closed';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Bots and your phone can only reach this computer while it\'s awake. Plugged In stops it sleeping on its own; Lid Closed also keeps it working with the lid shut.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Starts when Use this computer for bots or your Casama server is on.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'On: this computer won\'t sleep while it\'s plugged in. The screen can still turn off.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'On: this computer keeps working with the lid closed while it\'s plugged in. Unplug it and it sleeps as usual. Keep it somewhere it can stay cool.';
+
+  @override
+  String get stayAwakePaused =>
+      'Paused while on battery. It picks up again when you plug in.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'To keep working with the lid closed, allow Casama in System Settings → General → Login Items. Until then it stays awake only with the lid open.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Open Login Items';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'This copy of Casama can\'t keep working with the lid closed. Use the download from casama.ai for that. It stays awake with the lid open.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Couldn\'t change this computer\'s sleep settings, so it may still sleep.';
 
   @override
   String get linkLiveView => 'Live View Away From Here';

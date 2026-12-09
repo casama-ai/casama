@@ -65,7 +65,9 @@ void main() {
 
       SharedPreferences.setMockInitialValues({});
       final empty = FakeBackend()..testimonialsState = [];
-      await tester.pumpWidget(KeyedSubtree(key: const ValueKey('empty'), child: _quote(empty)));
+      await tester.pumpWidget(
+        KeyedSubtree(key: const ValueKey('empty'), child: _quote(empty)),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(Text), findsNothing);
     });
@@ -109,6 +111,50 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(Text), findsNothing);
+    });
+
+    test('localized review lists keep offline copies separate', () async {
+      final backend = FakeBackend()
+        ..testimonialsState = [_q('English fixture.', 'Reviewer')];
+      final container = ProviderContainer(
+        overrides: [backendProvider.overrideWithValue(backend)],
+      );
+      addTearDown(container.dispose);
+      const place = TestimonialPlace.appPaywall;
+      final english = testimonialsProvider((place: place, locale: 'en'));
+      final spanish = testimonialsProvider((place: place, locale: 'es'));
+      final french = testimonialsProvider((place: place, locale: 'fr'));
+      container.listen(english, (_, _) {});
+      final englishItems = await container.read(english.future);
+      expect(englishItems.single.quote, 'English fixture.');
+
+      backend.testimonialsState = [
+        PublicTestimonial(
+          quote: 'Texto de prueba.',
+          nameShown: 'Reviewer',
+          roleShown: null,
+          rating: 5,
+          source_: TestimonialSource.email,
+          sourceUrl: null,
+          incentiveNote: null,
+          locale: 'es',
+          translated: true,
+        ),
+        ...englishItems,
+      ];
+      container.listen(spanish, (_, _) {});
+      final spanishItems = await container.read(spanish.future);
+      expect(spanishItems.single.quote, 'Texto de prueba.');
+      expect(spanishItems.single.translated, isTrue);
+
+      backend.testimonialsFail = true;
+      container.invalidate(spanish);
+      expect(
+        (await container.read(spanish.future)).single.quote,
+        'Texto de prueba.',
+      );
+      container.listen(french, (_, _) {});
+      expect(await container.read(french.future), isEmpty);
     });
 
     testWidgets('a list fetched today is kept and not asked for again', (

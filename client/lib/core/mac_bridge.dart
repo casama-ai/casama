@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../features/bots/bots_screen.dart' show CreateBotSheet;
+import '../features/bots/bots_screen.dart' show CreateBotSheet, CreateBotSource;
 import '../features/chat/chat_controller.dart';
 import '../features/companion/desktop_shell.dart';
 import '../features/groups/group_chats.dart' show groupChatsProvider;
@@ -92,7 +92,7 @@ Future<void> desktopAction(T Function<T>(ProviderListenable<T>) read, String act
         router.go(target);
       }
     case 'newBot':
-      if (context != null && context.mounted) await showAdaptiveSheet<void>(context: context, contentPadsBottom: true, builder: (_) => const CreateBotSheet());
+      if (context != null && context.mounted) await showAdaptiveSheet<void>(context: context, contentPadsBottom: true, dialogMaxWidth: 760, dialogMaxHeight: 820, builder: (_) => const CreateBotSheet(source: CreateBotSource.macMenu));
     case 'search':
       if (context != null && context.mounted) await showWorkspaceSearch(context);
     case 'quickAsk':

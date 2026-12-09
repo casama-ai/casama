@@ -5005,6 +5005,71 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um colega com seu próprio computador e memória.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Aparência';
 
   @override
@@ -15376,12 +15441,51 @@ class AppLocalizationsPt extends AppLocalizations {
       'Desativado: ninguém pode criar uma conta nova. Ativado: quem você convidar por e-mail pode. Mudar essa opção reinicia o servidor.';
 
   @override
-  String get linkKeepAwake =>
-      'Manter este Mac ativo enquanto estiver na tomada';
+  String get stayAwakeTitle => 'Manter este computador ativo';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Os celulares só alcançam este servidor enquanto este computador estiver ativo e o Casama aberto.';
+  String get stayAwakeOff => 'Desligado';
+
+  @override
+  String get stayAwakePluggedIn => 'Na tomada';
+
+  @override
+  String get stayAwakeLidClosed => 'Tampa fechada';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Os bots e seu celular só alcançam este computador enquanto ele estiver ativo. «Na tomada» impede que ele suspenda sozinho; «Tampa fechada» também o mantém funcionando com a tampa fechada.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Começa quando «Usar este computador para bots» ou seu servidor Casama está ligado.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Ligado: este computador não suspende enquanto estiver na tomada. A tela ainda pode apagar.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Ligado: este computador continua funcionando com a tampa fechada enquanto estiver na tomada. Se você o desconectar, ele suspende como de costume. Deixe-o em um lugar onde possa ficar fresco.';
+
+  @override
+  String get stayAwakePaused =>
+      'Pausado enquanto está na bateria. Volta a funcionar quando você conecta na tomada.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Para continuar funcionando com a tampa fechada, permita o Casama em Configurações do Sistema → Geral → Itens de Login. Até lá, ele só fica ativo com a tampa aberta.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Abrir Itens de Login';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Esta cópia do Casama não consegue continuar funcionando com a tampa fechada. Para isso, use o download de casama.ai. Ele fica ativo com a tampa aberta.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Não foi possível alterar os ajustes de suspensão deste computador, então ele ainda pode suspender.';
 
   @override
   String get linkLiveView => 'Visualização ao vivo fora daqui';

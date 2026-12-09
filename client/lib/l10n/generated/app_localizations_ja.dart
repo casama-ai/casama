@@ -4912,6 +4912,71 @@ class AppLocalizationsJa extends AppLocalizations {
   String get newBotSubtitle => '専用コンピューターとメモリーを持つチームメイト。';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => '外観';
 
   @override
@@ -15006,11 +15071,49 @@ class AppLocalizationsJa extends AppLocalizations {
       'オフ：誰も新しいアカウントを作成できません。オン：メールで招待した人は作成できます。変更するとサーバーが再起動します。';
 
   @override
-  String get linkKeepAwake => '電源接続中はこのMacをスリープさせない';
+  String get stayAwakeTitle => 'このコンピューターをスリープさせない';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'このコンピューターが起きていてCasamaが開いている間だけ、スマートフォンからこのサーバーに接続できます。';
+  String get stayAwakeOff => 'オフ';
+
+  @override
+  String get stayAwakePluggedIn => '電源接続中';
+
+  @override
+  String get stayAwakeLidClosed => '画面を閉じた状態';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'ボットやスマートフォンは、このコンピューターが起きている間だけ接続できます。「電源接続中」は自動でスリープしないようにし、「画面を閉じた状態」はディスプレイを閉じても動作し続けます。';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      '「このコンピューターをボットに使う」またはCasamaサーバーがオンのときに開始します。';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'オン：電源に接続されている間、このコンピューターはスリープしません。画面は消えることがあります。';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'オン：電源に接続されている間、ディスプレイを閉じてもこのコンピューターは動作し続けます。電源を外すと通常どおりスリープします。熱がこもらない場所に置いてください。';
+
+  @override
+  String get stayAwakePaused => 'バッテリー駆動中は一時停止します。電源をつなぐと再開します。';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'ディスプレイを閉じたまま動作させるには、システム設定 → 一般 → ログイン項目でCasamaを許可してください。それまでは、ディスプレイを開いているときだけ起きています。';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'ログイン項目を開く';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'このCasamaでは、ディスプレイを閉じたまま動作し続けることはできません。その場合はcasama.aiからダウンロードしたものを使ってください。ディスプレイを開いていれば起きたままです。';
+
+  @override
+  String get stayAwakeFailed => 'このコンピューターのスリープ設定を変更できなかったため、スリープする場合があります。';
 
   @override
   String get linkLiveView => '離れた場所からのライブ表示';

@@ -5011,6 +5011,71 @@ class AppLocalizationsId extends AppLocalizations {
       'Rekan tim dengan komputer dan memorinya sendiri.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Tampilan';
 
   @override
@@ -15352,11 +15417,51 @@ class AppLocalizationsId extends AppLocalizations {
       'Nonaktif: tidak ada yang bisa membuat akun baru. Aktif: orang yang kamu undang lewat email bisa. Mengubah ini akan memulai ulang server.';
 
   @override
-  String get linkKeepAwake => 'Jaga Mac ini tetap aktif saat tersambung daya';
+  String get stayAwakeTitle => 'Jaga Komputer Ini Tetap Aktif';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Ponsel hanya bisa menjangkau server ini saat komputer ini aktif dan Casama terbuka.';
+  String get stayAwakeOff => 'Mati';
+
+  @override
+  String get stayAwakePluggedIn => 'Tersambung Daya';
+
+  @override
+  String get stayAwakeLidClosed => 'Layar Ditutup';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Bot dan ponselmu hanya bisa menjangkau komputer ini saat komputer aktif. «Tersambung Daya» mencegahnya tidur sendiri; «Layar Ditutup» juga membuatnya tetap bekerja saat layar ditutup.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Mulai saat «Pakai komputer ini untuk bot» atau server Casama-mu aktif.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Aktif: komputer ini tidak akan tidur selama tersambung daya. Layar tetap bisa mati.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Aktif: komputer ini tetap bekerja saat layar ditutup selama tersambung daya. Cabut daya dan komputer akan tidur seperti biasa. Letakkan di tempat yang tetap sejuk.';
+
+  @override
+  String get stayAwakePaused =>
+      'Dijeda saat memakai baterai. Berlanjut lagi saat kamu menyambungkan daya.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Agar tetap bekerja saat layar ditutup, izinkan Casama di Pengaturan Sistem → Umum → Item Login. Sampai saat itu, komputer hanya tetap aktif saat layar terbuka.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Buka Item Login';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Salinan Casama ini tidak bisa tetap bekerja saat layar ditutup. Untuk itu, pakai unduhan dari casama.ai. Komputer tetap aktif saat layar terbuka.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Tidak bisa mengubah pengaturan tidur komputer ini, jadi komputer mungkin tetap tidur.';
 
   @override
   String get linkLiveView => 'Tampilan langsung dari jarak jauh';

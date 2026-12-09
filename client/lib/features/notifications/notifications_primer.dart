@@ -149,7 +149,7 @@ class _NotificationsPrimerState extends State<NotificationsPrimer> {
                     onPressed: _handleLater,
                     child: Text(l10n.notNow, style: TextStyle(color: scheme.onSurfaceVariant)),
                   ),
-                  if (widget.blocked) const WebNotificationsNativeFallback(),
+                  if (widget.blocked && kIsWeb) const WebNotificationsNativeFallback(),
                 ],
               ),
             ),

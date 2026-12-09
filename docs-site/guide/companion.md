@@ -68,6 +68,29 @@ On **Automatic**, the bot carries on with its own computer and tells you what ha
 shows as broken. On **Only my computer** you get the "your computer is offline" notice. Your own
 computer never uses your plan's computer hours.
 
+### Keep it awake, lid closed included
+
+A computer that's asleep is off as far as bots are concerned. Under **Settings → Use this
+computer for bots → Keep this computer awake**, pick:
+
+- **Off** (the default): your computer sleeps as it always does.
+- **Plugged in**: it doesn't fall asleep on its own while it's plugged in. The screen can still turn
+  off. Closing the lid still puts it to sleep.
+- **Lid closed** (laptops): it also keeps working with the lid closed while it's plugged in.
+
+It only holds while **Use this computer** (or a Casama server on this computer) is on, and only on
+mains power: unplug it and it sleeps as usual. Quit Casama and everything goes back to normal.
+
+- **Mac:** the first time you pick **Lid closed**, macOS asks you to allow Casama's helper in
+  **System Settings → General → Login Items**. The helper only switches sleep off while Casama is
+  running, the Mac is plugged in and it isn't running hot. The Mac App Store version can't use your
+  Mac for bots, so it doesn't have this setting.
+- **Windows:** Casama changes the plugged-in values of your power plan (sleep after, hibernate
+  after, lid close action) and puts your own values back when it lets go.
+- **Linux:** Casama asks systemd not to sleep, including on lid close, as long as it's running.
+
+Keep a closed laptop somewhere it can stay cool, not in a bag.
+
 ### Bots that were on your computer before
 
 Bots that were moved onto your computer before this update are back on their own computer, on

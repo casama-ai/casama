@@ -118,6 +118,20 @@ export const StartSetupResponse = z
   .object({ conversation_id: Uuid, run_id: Uuid })
   .openapi("StartSetupResponse");
 
+/** How a bot was started in the New bot sheet (docs/NEW-BOT-SHEET-PLAN.md §6). */
+export const CreateBotPath = z
+  .enum([
+    "persona_quick",
+    "persona_gallery",
+    "describe",
+    "blank",
+    "import_file",
+    "import_agent",
+    "import_paste",
+    "onboarding",
+  ])
+  .openapi("CreateBotPath");
+
 export const CreateBotRequest = z
   .object({
     org_id: Uuid,
@@ -140,8 +154,54 @@ export const CreateBotRequest = z
       .max(64)
       .optional()
       .openapi({ description: "Start from a starter template (persona, skills, routines)" }),
+    create_path: CreateBotPath.optional().openapi({
+      description: "How the person started this bot in the New bot sheet (analytics only)",
+    }),
   })
   .openapi("CreateBotRequest");
+
+/** A mascot a drafted bot can wear (the same names as `avatar_url`'s `mascot:<name>`). */
+export const BotMascot = z
+  .enum([
+    "winky",
+    "sleepy",
+    "starry",
+    "lovey",
+    "cool",
+    "thinker",
+    "giggly",
+    "shy",
+    "focused",
+    "wow",
+  ])
+  .openapi("BotMascot");
+
+export const DraftBotRequest = z
+  .object({
+    org_id: Uuid,
+    description: z.string().trim().min(3).max(500).openapi({
+      description: "What the person wants the bot to do, in their own words",
+    }),
+    locale: z.string().max(20).optional().openapi({ description: "The app's language, e.g. `es`" }),
+  })
+  .openapi("DraftBotRequest");
+
+export const DraftBotResponse = z
+  .object({
+    name: z.string().max(80).nullable().openapi({
+      description: "A short person's name for the bot; null when none was drafted",
+    }),
+    persona_md: z.string().max(20000).openapi({ description: "The bot's instructions" }),
+    summary: z.string().max(200).nullable().openapi({
+      description: "One line saying what it does, for the preview",
+    }),
+    mascot: BotMascot.nullable(),
+    starters: z.array(z.string().max(200)).max(3),
+    source: z.enum(["ai", "rules"]).openapi({
+      description: "`ai` when a model wrote it; `rules` when the description was used as written",
+    }),
+  })
+  .openapi("DraftBotResponse");
 
 export const Conversation = z
   .object({

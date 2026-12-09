@@ -37,6 +37,12 @@ abstract class _$AdminTestimonialCWProxy {
 
   AdminTestimonial notes(String? notes);
 
+  AdminTestimonial sourceLocale(String? sourceLocale);
+
+  AdminTestimonial translations(
+    Map<String, TestimonialTranslation>? translations,
+  );
+
   AdminTestimonial createdAt(DateTime createdAt);
 
   AdminTestimonial updatedAt(DateTime updatedAt);
@@ -67,6 +73,8 @@ abstract class _$AdminTestimonialCWProxy {
     int sort,
     TestimonialState state,
     String? notes,
+    String? sourceLocale,
+    Map<String, TestimonialTranslation>? translations,
     DateTime createdAt,
     DateTime updatedAt,
     DateTime? withdrawnAt,
@@ -129,6 +137,15 @@ class _$AdminTestimonialCWProxyImpl implements _$AdminTestimonialCWProxy {
   AdminTestimonial notes(String? notes) => call(notes: notes);
 
   @override
+  AdminTestimonial sourceLocale(String? sourceLocale) =>
+      call(sourceLocale: sourceLocale);
+
+  @override
+  AdminTestimonial translations(
+    Map<String, TestimonialTranslation>? translations,
+  ) => call(translations: translations);
+
+  @override
   AdminTestimonial createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   @override
@@ -163,6 +180,8 @@ class _$AdminTestimonialCWProxyImpl implements _$AdminTestimonialCWProxy {
     Object? sort = const $CopyWithPlaceholder(),
     Object? state = const $CopyWithPlaceholder(),
     Object? notes = const $CopyWithPlaceholder(),
+    Object? sourceLocale = const $CopyWithPlaceholder(),
+    Object? translations = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? updatedAt = const $CopyWithPlaceholder(),
     Object? withdrawnAt = const $CopyWithPlaceholder(),
@@ -228,6 +247,14 @@ class _$AdminTestimonialCWProxyImpl implements _$AdminTestimonialCWProxy {
           ? _value.notes
           // ignore: cast_nullable_to_non_nullable
           : notes as String?,
+      sourceLocale: sourceLocale == const $CopyWithPlaceholder()
+          ? _value.sourceLocale
+          // ignore: cast_nullable_to_non_nullable
+          : sourceLocale as String?,
+      translations: translations == const $CopyWithPlaceholder()
+          ? _value.translations
+          // ignore: cast_nullable_to_non_nullable
+          : translations as Map<String, TestimonialTranslation>?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -313,6 +340,16 @@ AdminTestimonial _$AdminTestimonialFromJson(Map<String, dynamic> json) =>
             (v) => $enumDecode(_$TestimonialStateEnumMap, v),
           ),
           notes: $checkedConvert('notes', (v) => v as String?),
+          sourceLocale: $checkedConvert('source_locale', (v) => v as String?),
+          translations: $checkedConvert(
+            'translations',
+            (v) => (v as Map<String, dynamic>?)?.map(
+              (k, e) => MapEntry(
+                k,
+                TestimonialTranslation.fromJson(e as Map<String, dynamic>),
+              ),
+            ),
+          ),
           createdAt: $checkedConvert(
             'created_at',
             (v) => DateTime.parse(v as String),
@@ -337,6 +374,7 @@ AdminTestimonial _$AdminTestimonialFromJson(Map<String, dynamic> json) =>
         'consentAt': 'consent_at',
         'userEmail': 'user_email',
         'incentiveNote': 'incentive_note',
+        'sourceLocale': 'source_locale',
         'createdAt': 'created_at',
         'updatedAt': 'updated_at',
         'withdrawnAt': 'withdrawn_at',
@@ -361,6 +399,10 @@ Map<String, dynamic> _$AdminTestimonialToJson(
   'sort': instance.sort,
   'state': _$TestimonialStateEnumMap[instance.state]!,
   'notes': instance.notes,
+  'source_locale': ?instance.sourceLocale,
+  'translations': ?instance.translations?.map(
+    (k, e) => MapEntry(k, e.toJson()),
+  ),
   'created_at': instance.createdAt.toIso8601String(),
   'updated_at': instance.updatedAt.toIso8601String(),
   'withdrawn_at': instance.withdrawnAt?.toIso8601String(),

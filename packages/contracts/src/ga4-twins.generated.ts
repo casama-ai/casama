@@ -117,6 +117,32 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "status",
     "via"
   ],
+  "create_bot_opened": [
+    "source"
+  ],
+  "create_bot_path_chosen": [
+    "path",
+    "template_id"
+  ],
+  "create_bot_drafted": [
+    "draft_source",
+    "duration_ms"
+  ],
+  "create_bot_customize_opened": [
+    "path"
+  ],
+  "create_bot_identity_changed": [
+    "kind"
+  ],
+  "create_bot_abandoned": [
+    "step",
+    "reason",
+    "path"
+  ],
+  "create_bot_failed": [
+    "reason",
+    "path"
+  ],
   "bot_picture_set": [
     "source",
     "transparent",
@@ -158,6 +184,12 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "via",
     "channel",
     "mode"
+  ],
+  "app_connect_opened": [
+    "app_id",
+    "section",
+    "target",
+    "connected"
   ],
   "connection_started": [
     "app_id",
@@ -219,6 +251,26 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "companion_paired": [
     "os"
+  ],
+  "keep_awake_offer_shown": [
+    "source"
+  ],
+  "keep_awake_mode_set": [
+    "mode",
+    "previous",
+    "source"
+  ],
+  "keep_awake_helper_prompted": [],
+  "keep_awake_helper_result": [
+    "result"
+  ],
+  "keep_awake_hold_failed": [
+    "reason",
+    "mode"
+  ],
+  "keep_awake_released": [
+    "reason",
+    "minutes"
   ],
   "ai_consent_prompt": [
     "surface",
@@ -476,6 +528,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "feedback_sent": [
     "kind"
+  ],
+  "localized_testimonials_loaded": [
+    "source",
+    "locale",
+    "result"
   ],
   "app_mention_connect_started": [
     "app_id"

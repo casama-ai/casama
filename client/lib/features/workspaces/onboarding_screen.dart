@@ -162,7 +162,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         art: const BlankBotImage(size: 84),
         title: l10n.createFirstBot,
         body: l10n.createFirstBotBody,
-        child: const CreateBotSheet(embedded: true),
+        child: const CreateBotSheet(embedded: true, source: CreateBotSource.onboarding),
       ),
     };
 

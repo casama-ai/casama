@@ -261,6 +261,47 @@ final class MacBridge: NSObject {
   static let shared = MacBridge()
   private var channel: FlutterMethodChannel?
 
+  /// Casama's lid helper daemon (client/macos/AwakeHelper, added by scripts/macos-awake-helper.sh;
+  /// not in the Mac App Store build or a `flutter run` build, which answer "missing").
+  /// "register" registers it only when it isn't yet: calling register() again while it waits for
+  /// approval would post macOS's "background item added" notice every time. "status" only reads.
+  @available(macOS 13.0, *)
+  static func awakeHelper(_ action: String) -> String {
+    let id = Bundle.main.bundleIdentifier ?? "ai.casama.app"
+    let plist = Bundle.main.bundleURL.appendingPathComponent("Contents/Library/LaunchDaemons/\(id).awake-helper.plist")
+    guard FileManager.default.fileExists(atPath: plist.path) else { return "missing" }
+    let service = SMAppService.daemon(plistName: "\(id).awake-helper.plist")
+    let fresh = service.status == .notRegistered || service.status == .notFound
+    do {
+      if action == "register", fresh {
+        try service.register()
+      } else if action == "unregister", !fresh {
+        try service.unregister()
+      }
+    } catch {
+      // Waiting for the person's approval also throws; the status below says so.
+      if service.status != .requiresApproval && action == "register" { return "error" }
+    }
+    switch service.status {
+    case .enabled: return "enabled"
+    case .requiresApproval: return "requiresApproval"
+    default: return "notRegistered"
+    }
+  }
+
+  /// No App Nap while lid-closed mode holds: a napping app's timers stretch past the helper's
+  /// 90-second heartbeat limit, and the helper would then let the Mac sleep.
+  private static var awakeActivity: NSObjectProtocol?
+
+  static func setNoAppNap(_ on: Bool) {
+    if on, awakeActivity == nil {
+      awakeActivity = ProcessInfo.processInfo.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep], reason: "Keeping this computer awake for bots")
+    } else if !on, let a = awakeActivity {
+      ProcessInfo.processInfo.endActivity(a)
+      awakeActivity = nil
+    }
+  }
+
   func attach(_ messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "casama/mac", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
@@ -287,6 +328,16 @@ final class MacBridge: NSObject {
         } catch {
           result(FlutterError(code: "launch_at_login", message: error.localizedDescription, details: nil))
         }
+      case "awakeHelper":
+        // The lid helper (D-675): "register" (idempotent) or "unregister"; answers its status.
+        guard #available(macOS 13.0, *) else { return result("missing") }
+        result(Self.awakeHelper(call.arguments as? String ?? "status"))
+      case "noAppNap":
+        Self.setNoAppNap(call.arguments as? Bool ?? false)
+        result(nil)
+      case "openLoginItems":
+        if #available(macOS 13.0, *) { SMAppService.openSystemSettingsLoginItems() }
+        result(nil)
       case "autoUpdateChecks":
         result(UserDefaults.standard.object(forKey: "SUEnableAutomaticChecks") as? Bool ?? true)
       case "setAutoUpdateChecks":

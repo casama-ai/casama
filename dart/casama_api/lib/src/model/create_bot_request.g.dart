@@ -25,6 +25,8 @@ abstract class _$CreateBotRequestCWProxy {
 
   CreateBotRequest templateId(String? templateId);
 
+  CreateBotRequest createPath(CreateBotPath? createPath);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateBotRequest(...).copyWith.fieldName(value)`.
@@ -43,6 +45,7 @@ abstract class _$CreateBotRequestCWProxy {
     Visibility? visibility,
     BotBudget? budget,
     String? templateId,
+    CreateBotPath? createPath,
   });
 }
 
@@ -83,6 +86,10 @@ class _$CreateBotRequestCWProxyImpl implements _$CreateBotRequestCWProxy {
   CreateBotRequest templateId(String? templateId) =>
       call(templateId: templateId);
 
+  @override
+  CreateBotRequest createPath(CreateBotPath? createPath) =>
+      call(createPath: createPath);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateBotRequest(...).copyWith.fieldName(value)`.
@@ -102,6 +109,7 @@ class _$CreateBotRequestCWProxyImpl implements _$CreateBotRequestCWProxy {
     Object? visibility = const $CopyWithPlaceholder(),
     Object? budget = const $CopyWithPlaceholder(),
     Object? templateId = const $CopyWithPlaceholder(),
+    Object? createPath = const $CopyWithPlaceholder(),
   }) {
     return CreateBotRequest(
       orgId: orgId == const $CopyWithPlaceholder() || orgId == null
@@ -140,6 +148,10 @@ class _$CreateBotRequestCWProxyImpl implements _$CreateBotRequestCWProxy {
           ? _value.templateId
           // ignore: cast_nullable_to_non_nullable
           : templateId as String?,
+      createPath: createPath == const $CopyWithPlaceholder()
+          ? _value.createPath
+          // ignore: cast_nullable_to_non_nullable
+          : createPath as CreateBotPath?,
     );
   }
 }
@@ -185,6 +197,10 @@ CreateBotRequest _$CreateBotRequestFromJson(
         (v) => v == null ? null : BotBudget.fromJson(v as Map<String, dynamic>),
       ),
       templateId: $checkedConvert('template_id', (v) => v as String?),
+      createPath: $checkedConvert(
+        'create_path',
+        (v) => $enumDecodeNullable(_$CreateBotPathEnumMap, v),
+      ),
     );
     return val;
   },
@@ -194,6 +210,7 @@ CreateBotRequest _$CreateBotRequestFromJson(
     'avatarUrl': 'avatar_url',
     'modelPolicy': 'model_policy',
     'templateId': 'template_id',
+    'createPath': 'create_path',
   },
 );
 
@@ -208,6 +225,7 @@ Map<String, dynamic> _$CreateBotRequestToJson(CreateBotRequest instance) =>
       'visibility': ?_$VisibilityEnumMap[instance.visibility],
       'budget': ?instance.budget?.toJson(),
       'template_id': ?instance.templateId,
+      'create_path': ?_$CreateBotPathEnumMap[instance.createPath],
     };
 
 const _$AutonomyEnumMap = {
@@ -219,4 +237,15 @@ const _$AutonomyEnumMap = {
 const _$VisibilityEnumMap = {
   Visibility.private: 'private',
   Visibility.team: 'team',
+};
+
+const _$CreateBotPathEnumMap = {
+  CreateBotPath.personaQuick: 'persona_quick',
+  CreateBotPath.personaGallery: 'persona_gallery',
+  CreateBotPath.describe: 'describe',
+  CreateBotPath.blank: 'blank',
+  CreateBotPath.importFile: 'import_file',
+  CreateBotPath.importAgent: 'import_agent',
+  CreateBotPath.importPaste: 'import_paste',
+  CreateBotPath.onboarding: 'onboarding',
 };

@@ -4864,6 +4864,71 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newBotSubtitle => '拥有自己电脑和记忆的队友。';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => '外观';
 
   @override
@@ -14768,10 +14833,47 @@ class AppLocalizationsZh extends AppLocalizations {
       '关闭时任何人都无法注册新账号；开启后你通过电子邮件邀请的人可以注册。更改此设置会重启服务器。';
 
   @override
-  String get linkKeepAwake => '接通电源时保持此 Mac 唤醒';
+  String get stayAwakeTitle => '保持这台电脑唤醒';
 
   @override
-  String get linkKeepAwakeHelp => '只有当这台电脑处于唤醒状态且 Casama 保持打开时，手机才能连接到这台服务器。';
+  String get stayAwakeOff => '关闭';
+
+  @override
+  String get stayAwakePluggedIn => '接通电源';
+
+  @override
+  String get stayAwakeLidClosed => '合盖';
+
+  @override
+  String get stayAwakeHelpOff =>
+      '只有在这台电脑处于唤醒状态时，机器人和你的手机才能连接到它。“接通电源”可防止它自行睡眠；“合盖”则让它在合上盖子后也继续工作。';
+
+  @override
+  String get stayAwakeNotNeeded => '在“让机器人使用这台电脑”或你的 Casama 服务器开启时启动。';
+
+  @override
+  String get stayAwakeHoldingPlugged => '已开启：接通电源时，这台电脑不会睡眠。屏幕仍可能关闭。';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      '已开启：接通电源时，这台电脑在合盖后仍继续工作。拔掉电源后会照常睡眠。请把它放在能保持凉爽的地方。';
+
+  @override
+  String get stayAwakePaused => '使用电池时已暂停。接上电源后会恢复。';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      '要在合盖后继续工作，请在“系统设置 → 通用 → 登录项”中允许 Casama。在此之前，它只在开盖时保持唤醒。';
+
+  @override
+  String get stayAwakeOpenLoginItems => '打开登录项';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      '这个版本的 Casama 无法在合盖后继续工作。请使用从 casama.ai 下载的版本。开盖时它会保持唤醒。';
+
+  @override
+  String get stayAwakeFailed => '无法更改这台电脑的睡眠设置，因此它仍可能睡眠。';
 
   @override
   String get linkLiveView => '异地实时画面';
@@ -44842,10 +44944,47 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '關閉時，沒有人可以建立新帳號；開啟時，只有你透過電子郵件邀請的人可以註冊。變更此設定會重新啟動伺服器。';
 
   @override
-  String get linkKeepAwake => '插電時保持這台 Mac 喚醒';
+  String get stayAwakeTitle => '保持這台電腦喚醒';
 
   @override
-  String get linkKeepAwakeHelp => '手機只有在電腦處於喚醒狀態且 Casama 開啟時，才能連線至這台伺服器。';
+  String get stayAwakeOff => '關閉';
+
+  @override
+  String get stayAwakePluggedIn => '插電';
+
+  @override
+  String get stayAwakeLidClosed => '蓋上螢幕';
+
+  @override
+  String get stayAwakeHelpOff =>
+      '只有在這台電腦處於喚醒狀態時，機器人和你的手機才能連線到它。「插電」可避免它自行睡眠；「蓋上螢幕」則讓它在闔上螢幕後也繼續運作。';
+
+  @override
+  String get stayAwakeNotNeeded => '在「讓機器人使用這台電腦」或你的 Casama 伺服器開啟時啟動。';
+
+  @override
+  String get stayAwakeHoldingPlugged => '已開啟：插電時，這台電腦不會睡眠。螢幕仍可能關閉。';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      '已開啟：插電時，這台電腦在闔上螢幕後仍繼續運作。拔掉電源後會照常睡眠。請放在能保持涼爽的地方。';
+
+  @override
+  String get stayAwakePaused => '使用電池時已暫停。接上電源後會恢復。';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      '要在闔上螢幕後繼續運作，請在「系統設定 → 一般 → 登入項目」中允許 Casama。在此之前，它只在打開螢幕時保持喚醒。';
+
+  @override
+  String get stayAwakeOpenLoginItems => '打開登入項目';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      '這個版本的 Casama 無法在闔上螢幕後繼續運作。請使用從 casama.ai 下載的版本。打開螢幕時它會保持喚醒。';
+
+  @override
+  String get stayAwakeFailed => '無法更改這台電腦的睡眠設定，因此它仍可能睡眠。';
 
   @override
   String get linkLiveView => '遠端即時畫面';

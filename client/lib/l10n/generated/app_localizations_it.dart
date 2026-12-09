@@ -5017,6 +5017,71 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un collega con il proprio computer e la propria memoria.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Aspetto';
 
   @override
@@ -15378,12 +15443,51 @@ class AppLocalizationsIt extends AppLocalizations {
       'Disattivo: nessuno può creare un nuovo account. Attivo: possono farlo le persone che inviti via email. La modifica riavvia il server.';
 
   @override
-  String get linkKeepAwake =>
-      'Mantieni attivo questo Mac quando è collegato alla corrente';
+  String get stayAwakeTitle => 'Mantieni attivo questo computer';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'I telefoni possono raggiungere questo server solo mentre questo computer è attivo e Casama è aperto.';
+  String get stayAwakeOff => 'No';
+
+  @override
+  String get stayAwakePluggedIn => 'Alimentato';
+
+  @override
+  String get stayAwakeLidClosed => 'Coperchio chiuso';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'I bot e il tuo telefono possono raggiungere questo computer solo mentre è attivo. «Alimentato» gli impedisce di andare in stop da solo; «Coperchio chiuso» lo tiene al lavoro anche a coperchio chiuso.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Si avvia quando «Usa questo computer per i bot» o il tuo server Casama è attivo.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Sì: questo computer non va in stop finché è collegato alla corrente. Lo schermo può comunque spegnersi.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Sì: questo computer continua a lavorare a coperchio chiuso finché è collegato alla corrente. Scollegalo e va in stop come al solito. Tienilo in un posto dove possa restare fresco.';
+
+  @override
+  String get stayAwakePaused =>
+      'In pausa a batteria. Riprende quando lo colleghi alla corrente.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Per continuare a lavorare a coperchio chiuso, consenti Casama in Impostazioni di Sistema → Generali → Elementi login. Fino ad allora resta attivo solo a coperchio aperto.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Apri Elementi login';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Questa copia di Casama non può continuare a lavorare a coperchio chiuso. Per farlo usa il download da casama.ai. Resta attivo a coperchio aperto.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Impossibile cambiare le impostazioni di stop di questo computer, quindi potrebbe andare comunque in stop.';
 
   @override
   String get linkLiveView => 'Vista in diretta da remoto';

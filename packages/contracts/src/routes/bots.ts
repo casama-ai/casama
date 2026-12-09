@@ -14,6 +14,8 @@ import {
   DeletedConversation,
   DeletedConversations,
   DeletedMessage,
+  DraftBotRequest,
+  DraftBotResponse,
   EditMessageRequest,
   Memory,
   MemoryBackend,
@@ -53,6 +55,19 @@ export const createBot = createRoute({
   security,
   request: { headers: IdempotencyKeyHeader, body: jsonBody(CreateBotRequest) },
   responses: { 201: jsonResponse("Created", Bot), 400: e400, 401: e401, 403: e403, 404: e404 },
+});
+
+export const draftBot = createRoute({
+  operationId: "draftBot",
+  method: "post",
+  path: "/v1/bots/draft",
+  tags: ["bots"],
+  security,
+  summary: "Draft a new bot from a sentence",
+  description:
+    "Turns what the person wants into a name, instructions, mascot and starter requests for the New bot sheet, on the workspace's background model. Creates nothing. Falls back to the description as written (`source: rules`) when no model can run.",
+  request: { body: jsonBody(DraftBotRequest) },
+  responses: { 200: jsonResponse("A draft", DraftBotResponse), 400: e400, 401: e401, 403: e403 },
 });
 
 export const listBots = createRoute({

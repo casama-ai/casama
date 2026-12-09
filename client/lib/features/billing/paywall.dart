@@ -2549,9 +2549,10 @@ class _CoreReviewCarouselState extends ConsumerState<_CoreReviewCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    final items =
-        ref.watch(testimonialsProvider(TestimonialPlace.appPaywall)).value ??
-        const <PublicTestimonial>[];
+    final locale = testimonialLocaleTag(Localizations.localeOf(context));
+    final items = ref.watch(
+      testimonialsProvider((place: TestimonialPlace.appPaywall, locale: locale)),
+    ).value ?? const <PublicTestimonial>[];
     if (items.length < kMinTestimonials) {
       _timer?.cancel();
       _timer = null;
@@ -2578,7 +2579,12 @@ class _CoreReviewCarouselState extends ConsumerState<_CoreReviewCarousel> {
           final initial = review.nameShown.trim().isEmpty
               ? '•'
               : review.nameShown.trim().substring(0, 1).toUpperCase();
-          final subtitle = (review.roleShown ?? '').trim();
+          final incentive = (review.incentiveNote ?? '').trim();
+          final subtitle = [
+            if (incentive.isNotEmpty) incentive,
+            if ((review.roleShown ?? '').trim().isNotEmpty) review.roleShown!.trim(),
+            if (review.translated == true) context.l10n.cardTranslation,
+          ].join(' · ');
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

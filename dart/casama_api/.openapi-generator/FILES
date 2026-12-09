@@ -298,6 +298,7 @@ lib/src/model/bot_last_message.dart
 lib/src/model/bot_link.dart
 lib/src/model/bot_link_list.dart
 lib/src/model/bot_list.dart
+lib/src/model/bot_mascot.dart
 lib/src/model/bot_model_privacy.dart
 lib/src/model/bot_outcome.dart
 lib/src/model/bot_page.dart
@@ -465,6 +466,7 @@ lib/src/model/create_admin_partner_code_request.dart
 lib/src/model/create_admin_partner_request.dart
 lib/src/model/create_admin_testimonial_request.dart
 lib/src/model/create_bot_link_request.dart
+lib/src/model/create_bot_path.dart
 lib/src/model/create_bot_request.dart
 lib/src/model/create_bot_share_request.dart
 lib/src/model/create_business_license_request.dart
@@ -604,6 +606,8 @@ lib/src/model/domain_order.dart
 lib/src/model/domain_record.dart
 lib/src/model/domain_search_list.dart
 lib/src/model/domain_search_result.dart
+lib/src/model/draft_bot_request.dart
+lib/src/model/draft_bot_response.dart
 lib/src/model/edit_message_request.dart
 lib/src/model/email_copy_settings.dart
 lib/src/model/email_preferences.dart
@@ -1300,6 +1304,7 @@ lib/src/model/testimonial_ask.dart
 lib/src/model/testimonial_place.dart
 lib/src/model/testimonial_source.dart
 lib/src/model/testimonial_state.dart
+lib/src/model/testimonial_translation.dart
 lib/src/model/text_starter.dart
 lib/src/model/tool_completed_event.dart
 lib/src/model/tool_completed_event_payload.dart

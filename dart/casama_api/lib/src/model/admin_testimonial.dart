@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/testimonial_translation.dart';
 import 'package:casama_api/src/model/testimonial_source.dart';
 import 'package:casama_api/src/model/testimonial_place.dart';
 import 'package:casama_api/src/model/testimonial_state.dart';
@@ -52,6 +53,10 @@ class AdminTestimonial {
     required  this.state,
 
     required  this.notes,
+
+     this.sourceLocale,
+
+     this.translations,
 
     required  this.createdAt,
 
@@ -244,6 +249,30 @@ class AdminTestimonial {
 
   @JsonKey(
     
+    name: r'source_locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? sourceLocale;
+
+
+
+  @JsonKey(
+
+    name: r'translations',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, TestimonialTranslation>? translations;
+
+
+
+  @JsonKey(
+
     name: r'created_at',
     required: true,
     includeIfNull: false,
@@ -297,6 +326,8 @@ class AdminTestimonial {
       other.sort == sort &&
       other.state == state &&
       other.notes == notes &&
+      other.sourceLocale == sourceLocale &&
+      other.translations == translations &&
       other.createdAt == createdAt &&
       other.updatedAt == updatedAt &&
       other.withdrawnAt == withdrawnAt;
@@ -318,6 +349,8 @@ class AdminTestimonial {
         sort.hashCode +
         state.hashCode +
         (notes == null ? 0 : notes.hashCode) +
+        sourceLocale.hashCode +
+        translations.hashCode +
         createdAt.hashCode +
         updatedAt.hashCode +
         (withdrawnAt == null ? 0 : withdrawnAt.hashCode);

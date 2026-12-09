@@ -5059,6 +5059,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newBotSubtitle => 'زميل فريق لديه كمبيوتر وذاكرة خاصان به.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'المظهر';
 
   @override
@@ -15607,12 +15672,51 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند الإيقاف: لا يمكن لأحد إنشاء حساب جديد. عند التفعيل: يمكن لمن تدعوهم عبر البريد الإلكتروني ذلك. يؤدي تغييره إلى إعادة تشغيل الخادم.';
 
   @override
-  String get linkKeepAwake =>
-      'إبقاء جهاز Mac هذا مستيقظًا أثناء توصيله بالشاحن';
+  String get stayAwakeTitle => 'إبقاء هذا الكمبيوتر مستيقظًا';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'لا تصل الهواتف إلى هذا الخادم إلا عندما يكون هذا الكمبيوتر مستيقظًا وCasama مفتوحًا.';
+  String get stayAwakeOff => 'إيقاف';
+
+  @override
+  String get stayAwakePluggedIn => 'موصول بالكهرباء';
+
+  @override
+  String get stayAwakeLidClosed => 'الغطاء مغلق';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'لا تصل البوتات وهاتفك إلى هذا الكمبيوتر إلا عندما يكون مستيقظًا. «موصول بالكهرباء» يمنعه من السكون تلقائيًا، و«الغطاء مغلق» يبقيه يعمل أيضًا مع إغلاق الغطاء.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'يبدأ عند تشغيل «استخدام هذا الكمبيوتر للبوتات» أو خادم Casama الخاص بك.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'قيد التشغيل: لن ينام هذا الكمبيوتر وهو موصول بالكهرباء. ويمكن للشاشة أن تنطفئ مع ذلك.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'قيد التشغيل: يواصل هذا الكمبيوتر العمل مع إغلاق الغطاء ما دام موصولًا بالكهرباء. افصله عن الكهرباء وسينام كالمعتاد. ضعه في مكان يبقى فيه باردًا.';
+
+  @override
+  String get stayAwakePaused =>
+      'متوقف مؤقتًا أثناء العمل على البطارية. يستأنف عند توصيله بالكهرباء.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'لمواصلة العمل مع إغلاق الغطاء، اسمح لـ Casama في إعدادات النظام → عام → عناصر تسجيل الدخول. إلى ذلك الحين يبقى مستيقظًا فقط والغطاء مفتوح.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'فتح عناصر تسجيل الدخول';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'لا تستطيع هذه النسخة من Casama مواصلة العمل مع إغلاق الغطاء. استخدم النسخة المنزّلة من casama.ai لذلك. يبقى مستيقظًا والغطاء مفتوح.';
+
+  @override
+  String get stayAwakeFailed =>
+      'تعذّر تغيير إعدادات السكون لهذا الكمبيوتر، لذا قد ينام.';
 
   @override
   String get linkLiveView => 'العرض المباشر بعيدًا عن هنا';

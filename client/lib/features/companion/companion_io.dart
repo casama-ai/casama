@@ -8,6 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:casama_computerd/computerd.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../desktop/stay_awake.dart';
 import '../permissions/companion_hook.dart';
 import 'companion.dart';
 import 'mcp_import.dart';
@@ -237,6 +238,8 @@ class IoCompanion implements Companion {
   Future<void> start({required String apiUrl, required String deviceToken, required CompanionSettings settings}) async {
     await stop();
     _running = true;
+    // Bots may use this computer now: keep it awake if the person chose so (D-675).
+    StayAwake.instance.setNeed('companion', true);
     final generation = ++_generation;
     _status.value = CompanionStatus.connecting;
     _token = _secret();
@@ -409,6 +412,7 @@ class IoCompanion implements Companion {
   @override
   Future<void> stop() async {
     _running = false;
+    StayAwake.instance.setNeed('companion', false);
     for (final r in _inflight.values) {
       r.abort();
     }

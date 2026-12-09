@@ -4917,6 +4917,71 @@ class AppLocalizationsKo extends AppLocalizations {
   String get newBotSubtitle => '전용 컴퓨터와 기억을 가진 팀원이에요.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => '화면 모드';
 
   @override
@@ -15023,11 +15088,49 @@ class AppLocalizationsKo extends AppLocalizations {
       '끄면 아무도 새 계정을 만들 수 없어요. 켜면 이메일로 초대한 사람은 만들 수 있어요. 바꾸면 서버가 다시 시작돼요.';
 
   @override
-  String get linkKeepAwake => '전원 연결 시 이 Mac 깨어 있음 유지';
+  String get stayAwakeTitle => '이 컴퓨터 깨어 있게 유지';
 
   @override
-  String get linkKeepAwakeHelp =>
-      '이 컴퓨터가 깨어 있고 Casama가 열려 있는 동안에만 휴대폰에서 이 서버에 연결할 수 있어요.';
+  String get stayAwakeOff => '끔';
+
+  @override
+  String get stayAwakePluggedIn => '전원 연결';
+
+  @override
+  String get stayAwakeLidClosed => '덮개 닫음';
+
+  @override
+  String get stayAwakeHelpOff =>
+      '봇과 휴대폰은 이 컴퓨터가 깨어 있는 동안에만 연결할 수 있어요. \'전원 연결\'은 저절로 잠자기에 들어가지 않게 하고, \'덮개 닫음\'은 덮개를 닫아도 계속 작동하게 해요.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      '\'이 컴퓨터를 봇에 사용\' 또는 Casama 서버가 켜져 있을 때 시작돼요.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      '켜짐: 전원이 연결된 동안에는 이 컴퓨터가 잠자기에 들어가지 않아요. 화면은 꺼질 수 있어요.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      '켜짐: 전원이 연결된 동안에는 덮개를 닫아도 이 컴퓨터가 계속 작동해요. 전원을 빼면 평소처럼 잠자기에 들어가요. 열이 잘 식는 곳에 두세요.';
+
+  @override
+  String get stayAwakePaused => '배터리로 작동하는 동안 일시 중지돼요. 전원을 연결하면 다시 시작돼요.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      '덮개를 닫은 채 계속 작동하려면 시스템 설정 → 일반 → 로그인 항목에서 Casama를 허용하세요. 그전에는 덮개가 열려 있을 때만 깨어 있어요.';
+
+  @override
+  String get stayAwakeOpenLoginItems => '로그인 항목 열기';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      '이 Casama로는 덮개를 닫은 채 계속 작동할 수 없어요. 그렇게 하려면 casama.ai에서 받은 버전을 사용하세요. 덮개가 열려 있으면 깨어 있어요.';
+
+  @override
+  String get stayAwakeFailed => '이 컴퓨터의 잠자기 설정을 바꾸지 못해서 잠자기에 들어갈 수 있어요.';
 
   @override
   String get linkLiveView => '외부에서 실시간 보기';

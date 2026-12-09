@@ -35,6 +35,12 @@ abstract class _$CreateAdminTestimonialRequestCWProxy {
 
   CreateAdminTestimonialRequest notes(String? notes);
 
+  CreateAdminTestimonialRequest sourceLocale(String? sourceLocale);
+
+  CreateAdminTestimonialRequest translations(
+    Map<String, TestimonialTranslation>? translations,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateAdminTestimonialRequest(...).copyWith.fieldName(value)`.
@@ -58,6 +64,8 @@ abstract class _$CreateAdminTestimonialRequestCWProxy {
     int? sort,
     TestimonialState? state,
     String? notes,
+    String? sourceLocale,
+    Map<String, TestimonialTranslation>? translations,
   });
 }
 
@@ -121,6 +129,15 @@ class _$CreateAdminTestimonialRequestCWProxyImpl
   @override
   CreateAdminTestimonialRequest notes(String? notes) => call(notes: notes);
 
+  @override
+  CreateAdminTestimonialRequest sourceLocale(String? sourceLocale) =>
+      call(sourceLocale: sourceLocale);
+
+  @override
+  CreateAdminTestimonialRequest translations(
+    Map<String, TestimonialTranslation>? translations,
+  ) => call(translations: translations);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateAdminTestimonialRequest(...).copyWith.fieldName(value)`.
@@ -145,6 +162,8 @@ class _$CreateAdminTestimonialRequestCWProxyImpl
     Object? sort = const $CopyWithPlaceholder(),
     Object? state = const $CopyWithPlaceholder(),
     Object? notes = const $CopyWithPlaceholder(),
+    Object? sourceLocale = const $CopyWithPlaceholder(),
+    Object? translations = const $CopyWithPlaceholder(),
   }) {
     return CreateAdminTestimonialRequest(
       quote: quote == const $CopyWithPlaceholder() || quote == null
@@ -203,6 +222,14 @@ class _$CreateAdminTestimonialRequestCWProxyImpl
           ? _value.notes
           // ignore: cast_nullable_to_non_nullable
           : notes as String?,
+      sourceLocale: sourceLocale == const $CopyWithPlaceholder()
+          ? _value.sourceLocale
+          // ignore: cast_nullable_to_non_nullable
+          : sourceLocale as String?,
+      translations: translations == const $CopyWithPlaceholder()
+          ? _value.translations
+          // ignore: cast_nullable_to_non_nullable
+          : translations as Map<String, TestimonialTranslation>?,
     );
   }
 }
@@ -256,6 +283,16 @@ CreateAdminTestimonialRequest _$CreateAdminTestimonialRequestFromJson(
         (v) => $enumDecodeNullable(_$TestimonialStateEnumMap, v),
       ),
       notes: $checkedConvert('notes', (v) => v as String?),
+      sourceLocale: $checkedConvert('source_locale', (v) => v as String?),
+      translations: $checkedConvert(
+        'translations',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(
+            k,
+            TestimonialTranslation.fromJson(e as Map<String, dynamic>),
+          ),
+        ),
+      ),
     );
     return val;
   },
@@ -268,6 +305,7 @@ CreateAdminTestimonialRequest _$CreateAdminTestimonialRequestFromJson(
     'consentAt': 'consent_at',
     'userEmail': 'user_email',
     'incentiveNote': 'incentive_note',
+    'sourceLocale': 'source_locale',
   },
 );
 
@@ -290,6 +328,10 @@ Map<String, dynamic> _$CreateAdminTestimonialRequestToJson(
   'sort': ?instance.sort,
   'state': ?_$TestimonialStateEnumMap[instance.state],
   'notes': ?instance.notes,
+  'source_locale': ?instance.sourceLocale,
+  'translations': ?instance.translations?.map(
+    (k, e) => MapEntry(k, e.toJson()),
+  ),
 };
 
 const _$TestimonialSourceEnumMap = {

@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/bot_budget.dart';
 import 'package:casama_api/src/model/visibility.dart';
+import 'package:casama_api/src/model/create_bot_path.dart';
 import 'package:casama_api/src/model/model_policy.dart';
 import 'package:casama_api/src/model/autonomy.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -41,6 +42,8 @@ class CreateBotRequest {
      this.budget,
 
      this.templateId,
+
+     this.createPath,
   });
 
   @JsonKey(
@@ -153,6 +156,18 @@ class CreateBotRequest {
 
 
 
+  @JsonKey(
+    
+    name: r'create_path',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final CreateBotPath? createPath;
+
+
+
 
 
     @override
@@ -165,7 +180,8 @@ class CreateBotRequest {
       other.autonomy == autonomy &&
       other.visibility == visibility &&
       other.budget == budget &&
-      other.templateId == templateId;
+      other.templateId == templateId &&
+      other.createPath == createPath;
 
     @override
     int get hashCode =>
@@ -177,7 +193,8 @@ class CreateBotRequest {
         autonomy.hashCode +
         visibility.hashCode +
         budget.hashCode +
-        templateId.hashCode;
+        templateId.hashCode +
+        createPath.hashCode;
 
   factory CreateBotRequest.fromJson(Map<String, dynamic> json) => _$CreateBotRequestFromJson(json);
 

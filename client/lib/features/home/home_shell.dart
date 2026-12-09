@@ -581,7 +581,7 @@ class HomeShell extends ConsumerWidget {
         _botId == null &&
         (location == '/bots' || location == '/')) {
       content = _SelectBotPlaceholder(
-        onCreate: () => showCreateBot(context, ref),
+        onCreate: () => showCreateBot(context, ref, source: CreateBotSource.emptyChats),
       );
     } else if (location.startsWith('/settings/') &&
         MediaQuery.sizeOf(context).width - _Sidebar.width >=
@@ -986,7 +986,7 @@ class ChatsTabPage extends ConsumerWidget {
     // it must not open anything.
     if (shell.size != LayoutSize.split || (shell.location != '/bots' && shell.location != '/')) return const SizedBox.shrink();
     return _SelectBotPlaceholder(
-      onCreate: () => showCreateBot(context, ref),
+      onCreate: () => showCreateBot(context, ref, source: CreateBotSource.emptyChats),
       onOpened: ref.read(splitRestProvider.notifier).opened,
       quiet: true,
     );
@@ -1502,7 +1502,7 @@ class _SidebarBody extends ConsumerWidget {
                     visualDensity: VisualDensity.compact,
                     iconSize: 20,
                     icon: LucideIcons.plus,
-                    onPressed: () => showCreateBot(context, ref),
+                    onPressed: () => showCreateBot(context, ref, source: CreateBotSource.sidebar),
                   ),
                 ],
               ),

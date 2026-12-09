@@ -119,11 +119,18 @@ void main() {
     ));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('newBotBlank')));
+    await tester.pumpAndSettle();
+    // Tapping the big preview opens the looks.
+    await tester.tap(find.byKey(const Key('newBotLook')));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Starry'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
     // The sheet's hero is the bot being made.
     expect(find.byWidgetPredicate((w) => w is MascotHero && w.mascots.single == Mascot.starry), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+    await tester.tap(find.byKey(const Key('createBotButton')));
     await tester.pumpAndSettle();
     expect(backend.createdBotAvatar, 'mascot:starry');
   });
@@ -155,7 +162,9 @@ void main() {
     ));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Create'));
+    await tester.tap(find.byKey(const Key('newBotBlank')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('createBotButton')));
     await tester.pumpAndSettle();
     expect(backend.createdBotFollowsWorkspace, isTrue);
   });

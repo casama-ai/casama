@@ -29,7 +29,7 @@ void main() {
   });
 
   testWidgets(
-    'empty Chats tab hides Import a bot and Import an agent under Advanced',
+    'empty Chats tab has no import fold: imports live in the New bot sheet',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       await setSize(tester, const Size(400, 900));
@@ -37,21 +37,7 @@ void main() {
       await tester.pumpWidget(harness(backend, const BotsScreen()));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('archivedBots')), findsOneWidget);
-      expect(find.byKey(const Key('importBotFile')), findsNothing);
-      expect(find.byKey(const Key('importAgent')), findsNothing);
-
-      final advancedText = tester.widget<Text>(
-        find.descendant(
-          of: find.byKey(const Key('advanced-chats.empty')),
-          matching: find.text('Advanced'),
-        ),
-      );
-      expect(advancedText.style?.decoration, TextDecoration.underline);
-
-      await tester.tap(find.byKey(const Key('advanced-chats.empty')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('importBotFile')), findsOneWidget);
-      expect(find.byKey(const Key('importAgent')), findsOneWidget);
+      expect(find.byKey(const Key('advanced-chats.empty')), findsNothing);
     },
   );
 }

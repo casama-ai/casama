@@ -1742,7 +1742,7 @@ class FakeBackend implements Backend {
   List<AdminTestimonial> adminTestimonialsState = [];
   final adminTestimonialUpdates = <({String id, UpdateAdminTestimonialRequest request})>[];
   @override
-  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place}) async {
+  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place, String? locale}) async {
     testimonialPlacesAsked.add(place);
     if (testimonialsFail) throw Exception('offline');
     return testimonialsState;
@@ -1758,7 +1758,7 @@ class FakeBackend implements Backend {
     return starAskState;
   }
   @override
-  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform}) async {
+  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform, String? sourceLocale}) async {
     submittedTestimonials.add((quote: quote, consent: consent));
     testimonialAskState = TestimonialAsk(canSend: false, nameShown: testimonialAskState.nameShown);
   }
@@ -3200,7 +3200,10 @@ class FakeBackend implements Backend {
     String? templateId,
     String? avatarUrl,
     bool followWorkspace = false,
+    CreateBotPath? createPath,
   }) async {
+    createdBotPath = createPath;
+    createdBotPersona = persona;
     createdBotFollowsWorkspace = followWorkspace;
     createdBotTemplate = templateId;
     createdBotAvatar = avatarUrl;
@@ -3209,6 +3212,27 @@ class FakeBackend implements Backend {
   }
 
   String? createdBotTemplate;
+  CreateBotPath? createdBotPath;
+  String? createdBotPersona;
+
+  /// What draftBot returns; null throws (offline).
+  DraftBotResponse? draft = DraftBotResponse(
+    name: 'Ivy',
+    personaMd: 'You watch the inbox and draft replies.',
+    summary: 'Watches your inbox and drafts replies',
+    mascot: BotMascot.winky,
+    starters: const ['What needs a reply today?'],
+    source_: DraftBotResponseSource_Enum.ai,
+  );
+  String? draftedFrom;
+
+  @override
+  Future<DraftBotResponse> draftBot(String orgId, {required String description, String? locale}) async {
+    draftedFrom = description;
+    final d = draft;
+    if (d == null) throw Exception('offline');
+    return d;
+  }
 
   /// Whether the last createBot asked to follow the workspace default.
   bool createdBotFollowsWorkspace = false;

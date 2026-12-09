@@ -28,7 +28,8 @@ import '../../ui/bottom_padding.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/glow_button.dart';
 import '../../ui/revealable.dart';
-import '../link/keep_awake.dart';
+import '../desktop/stay_awake.dart';
+import '../desktop/stay_awake_section.dart';
 import '../link/link_screen.dart';
 import '../settings/about_you_screen.dart';
 import '../settings/model_keys_screen.dart';
@@ -1443,18 +1444,7 @@ class _PhoneStepState extends ConsumerState<PhoneStep> {
       children = [
         _Heading(_paired ? l10n.setupPhoneTitle : l10n.setupPhoneScanTitle, _paired ? null : l10n.setupPhoneScanBody, icon: LucideIcons.smartphone),
         Center(child: _code(context)),
-        if (KeepAwake.supported)
-          FormSwitch(
-            key: const Key('setupKeepAwake'),
-            icon: LucideIcons.coffee,
-            title: l10n.linkKeepAwake,
-            subtitle: l10n.linkKeepAwakeHelp,
-            value: ref.watch(keepAwakeProvider).value ?? false,
-            onChanged: (v) async {
-              await KeepAwake.set(v);
-              ref.invalidate(keepAwakeProvider);
-            },
-          ),
+        if (StayAwake.supported) const GroupedCard(children: [StayAwakeTile(key: Key('setupKeepAwake'), source: 'link_setup')]),
         _primary(key: const Key('setupFinish'), onPressed: widget.onFinish, label: l10n.setupFinish),
       ];
     } else {

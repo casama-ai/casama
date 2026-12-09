@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -352,6 +353,17 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
     text: widget.existing?.incentiveNote,
   );
   late final _notes = TextEditingController(text: widget.existing?.notes);
+  late final _sourceLocale = TextEditingController(
+    text: widget.existing?.sourceLocale ?? 'en',
+  );
+  late final _initialTranslations = const JsonEncoder.withIndent('  ').convert({
+    for (final entry
+        in (widget.existing?.translations ?? <String, TestimonialTranslation>{})
+            .entries)
+      entry.key: entry.value.toJson(),
+  });
+  late final _translations = TextEditingController(text: _initialTranslations);
+
   late var _source = widget.existing?.source_ ?? TestimonialSource.email;
   late var _state = widget.existing?.state ?? TestimonialState.draft;
   late var _rating = widget.existing?.rating ?? 0;
@@ -369,6 +381,8 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
       _email,
       _incentive,
       _notes,
+      _sourceLocale,
+      _translations,
     ]) {
       c.dispose();
     }
@@ -379,13 +393,32 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
     final quote = _quote.text.trim();
     final name = _name.text.trim();
     if (quote.isEmpty || name.isEmpty) return;
+    Map<String, TestimonialTranslation>? translations;
+    if (_translations.text.trim() != _initialTranslations) {
+      try {
+        final json = jsonDecode(_translations.text) as Map<String, dynamic>;
+        translations = json.map(
+          (locale, value) => MapEntry(
+            locale,
+            TestimonialTranslation.fromJson(value as Map<String, dynamic>),
+          ),
+        );
+      } catch (_) {
+        showFailure(context, context.l10n.adminAppSettingsBadJson);
+        return;
+      }
+    }
+    final existing = widget.existing;
+    if (_state == TestimonialState.live &&
+        existing?.state != TestimonialState.live) {
+      translations ??= existing?.translations ?? {};
+    }
     setState(() => _busy = true);
     final backend = ref.read(backendProvider);
     final places = [
       for (final p in TestimonialPlace.values)
         if (_places.contains(p)) p,
     ];
-    final existing = widget.existing;
     final saved = await runGuarded(context, () async {
       if (existing == null) {
         return backend.adminCreateTestimonial(
@@ -402,6 +435,8 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
             places: places,
             state: _state,
             notes: _notes.text.trim(),
+            sourceLocale: _sourceLocale.text.trim(),
+            translations: translations,
           ),
         );
       }
@@ -420,6 +455,8 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
           places: places,
           state: _state,
           notes: _notes.text.trim(),
+          sourceLocale: _sourceLocale.text.trim(),
+          translations: translations,
         ),
       );
     });
@@ -489,6 +526,24 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
             labelText: l10n.adminTestimonialQuote,
             helperText: l10n.adminTestimonialQuoteHelp,
             helperMaxLines: 2,
+          ),
+        ),
+        TextField(
+          controller: _sourceLocale,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(labelText: l10n.language),
+        ),
+        TextField(
+          key: const Key('adminTestimonialTranslations'),
+          controller: _translations,
+          minLines: 2,
+          maxLines: 8,
+          keyboardType: TextInputType.multiline,
+          smartQuotesType: SmartQuotesType.disabled,
+          smartDashesType: SmartDashesType.disabled,
+          decoration: InputDecoration(
+            labelText: '${l10n.cardTranslation} (${l10n.adminModeJson})',
+            hintText: '{"es":{"quote":"…"}}',
           ),
         ),
         TextField(
@@ -588,13 +643,13 @@ class _TestimonialEditSheetState extends ConsumerState<TestimonialEditSheet> {
             // there before keeps the chip so it can be taken off.
             for (final p in TestimonialPlace.values)
               if (p != TestimonialPlace.appSignin || _places.contains(p))
-              FilterChip(
-                key: Key('adminTestimonialPlace-${p.value}'),
-                label: Text(testimonialPlaceLabel(context, p)),
-                selected: _places.contains(p),
-                onSelected: (on) =>
-                    setState(() => on ? _places.add(p) : _places.remove(p)),
-              ),
+                FilterChip(
+                  key: Key('adminTestimonialPlace-${p.value}'),
+                  label: Text(testimonialPlaceLabel(context, p)),
+                  selected: _places.contains(p),
+                  onSelected: (on) =>
+                      setState(() => on ? _places.add(p) : _places.remove(p)),
+                ),
           ],
         ),
         DropdownButtonFormField<TestimonialState>(

@@ -9,6 +9,7 @@ import {
   SubmitTestimonialRequest,
   SubmittedTestimonial,
   TestimonialAsk,
+  TestimonialLocaleQuery,
   TestimonialPlace,
   UpdateAdminTestimonialRequest,
 } from "../testimonials.ts";
@@ -28,7 +29,12 @@ export const listTestimonials = createRoute({
   path: "/v1/testimonials",
   tags,
   summary: "Live quotes about Casama (no sign-in; cached for an hour)",
-  request: { query: z.object({ place: TestimonialPlace.optional() }) },
+  request: {
+    query: z.object({
+      place: TestimonialPlace.optional(),
+      locale: TestimonialLocaleQuery.optional(),
+    }),
+  },
   responses: { ...errors, 200: jsonResponse("Testimonials", PublicTestimonials) },
 });
 

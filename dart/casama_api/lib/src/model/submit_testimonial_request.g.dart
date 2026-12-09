@@ -15,6 +15,8 @@ abstract class _$SubmitTestimonialRequestCWProxy {
 
   SubmitTestimonialRequest platform(String? platform);
 
+  SubmitTestimonialRequest sourceLocale(String? sourceLocale);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SubmitTestimonialRequest(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$SubmitTestimonialRequestCWProxy {
     bool consent,
     String? orgId,
     String? platform,
+    String? sourceLocale,
   });
 }
 
@@ -52,6 +55,10 @@ class _$SubmitTestimonialRequestCWProxyImpl
   SubmitTestimonialRequest platform(String? platform) =>
       call(platform: platform);
 
+  @override
+  SubmitTestimonialRequest sourceLocale(String? sourceLocale) =>
+      call(sourceLocale: sourceLocale);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SubmitTestimonialRequest(...).copyWith.fieldName(value)`.
@@ -66,6 +73,7 @@ class _$SubmitTestimonialRequestCWProxyImpl
     Object? consent = const $CopyWithPlaceholder(),
     Object? orgId = const $CopyWithPlaceholder(),
     Object? platform = const $CopyWithPlaceholder(),
+    Object? sourceLocale = const $CopyWithPlaceholder(),
   }) {
     return SubmitTestimonialRequest(
       quote: quote == const $CopyWithPlaceholder() || quote == null
@@ -84,6 +92,10 @@ class _$SubmitTestimonialRequestCWProxyImpl
           ? _value.platform
           // ignore: cast_nullable_to_non_nullable
           : platform as String?,
+      sourceLocale: sourceLocale == const $CopyWithPlaceholder()
+          ? _value.sourceLocale
+          // ignore: cast_nullable_to_non_nullable
+          : sourceLocale as String?,
     );
   }
 }
@@ -109,9 +121,10 @@ SubmitTestimonialRequest _$SubmitTestimonialRequestFromJson(
     consent: $checkedConvert('consent', (v) => v as bool),
     orgId: $checkedConvert('org_id', (v) => v as String?),
     platform: $checkedConvert('platform', (v) => v as String?),
+    sourceLocale: $checkedConvert('source_locale', (v) => v as String?),
   );
   return val;
-}, fieldKeyMap: const {'orgId': 'org_id'});
+}, fieldKeyMap: const {'orgId': 'org_id', 'sourceLocale': 'source_locale'});
 
 Map<String, dynamic> _$SubmitTestimonialRequestToJson(
   SubmitTestimonialRequest instance,
@@ -120,4 +133,5 @@ Map<String, dynamic> _$SubmitTestimonialRequestToJson(
   'consent': instance.consent,
   'org_id': ?instance.orgId,
   'platform': ?instance.platform,
+  'source_locale': ?instance.sourceLocale,
 };

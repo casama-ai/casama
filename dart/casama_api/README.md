@@ -250,6 +250,7 @@ Class | Method | HTTP request | Description
 [*BillingApi*](doc/BillingApi.md) | [**verifyPurchase**](doc/BillingApi.md#verifypurchase) | **POST** /v1/orgs/{id}/billing/purchases | Verify an App Store or Google Play purchase (also used by Restore Purchases)
 [*BotsApi*](doc/BotsApi.md) | [**createBot**](doc/BotsApi.md#createbot) | **POST** /v1/bots | 
 [*BotsApi*](doc/BotsApi.md) | [**createBotShare**](doc/BotsApi.md#createbotshare) | **POST** /v1/bots/{id}/share | Make a share link for a bot template (a snapshot; anyone signed in with the link can import it)
+[*BotsApi*](doc/BotsApi.md) | [**draftBot**](doc/BotsApi.md#draftbot) | **POST** /v1/bots/draft | Draft a new bot from a sentence
 [*BotsApi*](doc/BotsApi.md) | [**exportBot**](doc/BotsApi.md#exportbot) | **GET** /v1/bots/{id}/export | A bot as a shareable template file (no secrets; memories only when asked)
 [*BotsApi*](doc/BotsApi.md) | [**generateBotPictures**](doc/BotsApi.md#generatebotpictures) | **POST** /v1/bots/{id}/images/generate | Draw pictures for a bot with AI
 [*BotsApi*](doc/BotsApi.md) | [**getBotAccess**](doc/BotsApi.md#getbotaccess) | **GET** /v1/bots/{id}/access | Who can chat with, edit or administer this bot
@@ -1062,6 +1063,7 @@ Class | Method | HTTP request | Description
  - [BotLink](doc/BotLink.md)
  - [BotLinkList](doc/BotLinkList.md)
  - [BotList](doc/BotList.md)
+ - [BotMascot](doc/BotMascot.md)
  - [BotModelPrivacy](doc/BotModelPrivacy.md)
  - [BotOutcome](doc/BotOutcome.md)
  - [BotPage](doc/BotPage.md)
@@ -1229,6 +1231,7 @@ Class | Method | HTTP request | Description
  - [CreateAdminPartnerRequest](doc/CreateAdminPartnerRequest.md)
  - [CreateAdminTestimonialRequest](doc/CreateAdminTestimonialRequest.md)
  - [CreateBotLinkRequest](doc/CreateBotLinkRequest.md)
+ - [CreateBotPath](doc/CreateBotPath.md)
  - [CreateBotRequest](doc/CreateBotRequest.md)
  - [CreateBotShareRequest](doc/CreateBotShareRequest.md)
  - [CreateBusinessLicenseRequest](doc/CreateBusinessLicenseRequest.md)
@@ -1368,6 +1371,8 @@ Class | Method | HTTP request | Description
  - [DomainRecord](doc/DomainRecord.md)
  - [DomainSearchList](doc/DomainSearchList.md)
  - [DomainSearchResult](doc/DomainSearchResult.md)
+ - [DraftBotRequest](doc/DraftBotRequest.md)
+ - [DraftBotResponse](doc/DraftBotResponse.md)
  - [EditMessageRequest](doc/EditMessageRequest.md)
  - [EmailCopySettings](doc/EmailCopySettings.md)
  - [EmailPreferences](doc/EmailPreferences.md)
@@ -2064,6 +2069,7 @@ Class | Method | HTTP request | Description
  - [TestimonialPlace](doc/TestimonialPlace.md)
  - [TestimonialSource](doc/TestimonialSource.md)
  - [TestimonialState](doc/TestimonialState.md)
+ - [TestimonialTranslation](doc/TestimonialTranslation.md)
  - [TextStarter](doc/TextStarter.md)
  - [ToolCompletedEvent](doc/ToolCompletedEvent.md)
  - [ToolCompletedEventPayload](doc/ToolCompletedEventPayload.md)

@@ -1763,7 +1763,11 @@ abstract class Backend {
     String? templateId,
     String? avatarUrl,
     bool followWorkspace,
+    CreateBotPath? createPath,
   });
+
+  /// Drafts a new bot from a sentence (name, instructions, mascot, starters); creates nothing.
+  Future<DraftBotResponse> draftBot(String orgId, {required String description, String? locale});
   Future<List<Template>> templates();
 
   /// [avatarUrl]: `mascot:<name>` for a cloud bot, '' to go back to initials, null to leave it.
@@ -1903,11 +1907,11 @@ abstract class Backend {
   Future<AdminPartnerSync> adminSyncPartners();
   // Testimonials (D-545): live quotes (no sign-in), the app's "Tell us in a sentence" ask, and
   // Admin → Testimonials (owner only).
-  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place});
+  Future<List<PublicTestimonial>> testimonials({TestimonialPlace? place, String? locale});
   Future<TestimonialAsk> testimonialAsk();
   // The one-time GitHub star ask on Casama Cloud (D-577): allowed, and whether you're a developer.
   Future<StarAsk> starAsk();
-  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform});
+  Future<void> submitTestimonial({required String quote, required bool consent, String? orgId, String? platform, String? sourceLocale});
   Future<List<AdminTestimonial>> adminTestimonials();
   Future<AdminTestimonial> adminCreateTestimonial(CreateAdminTestimonialRequest request);
   Future<AdminTestimonial> adminUpdateTestimonial(String id, UpdateAdminTestimonialRequest request);

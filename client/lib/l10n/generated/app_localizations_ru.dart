@@ -5047,6 +5047,71 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newBotSubtitle => 'Коллега с собственным компьютером и памятью.';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'Оформление';
 
   @override
@@ -15547,11 +15612,51 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выкл.: никто не может создать новый аккаунт. Вкл.: могут те, кого вы пригласили по эл. почте. Изменение перезапустит сервер.';
 
   @override
-  String get linkKeepAwake => 'Не давать Mac засыпать при питании от сети';
+  String get stayAwakeTitle => 'Не давать компьютеру засыпать';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'Телефоны могут подключиться к этому серверу только пока этот компьютер не спит и Casama открыта.';
+  String get stayAwakeOff => 'Выкл.';
+
+  @override
+  String get stayAwakePluggedIn => 'От сети';
+
+  @override
+  String get stayAwakeLidClosed => 'Крышка закрыта';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'Боты и ваш телефон могут подключаться к этому компьютеру, только пока он не спит. «От сети» не даёт ему засыпать самому, а «Крышка закрыта» оставляет его в работе и при закрытой крышке.';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'Запускается, когда включено «Использовать этот компьютер для ботов» или ваш сервер Casama.';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'Вкл.: компьютер не уснёт, пока подключён к питанию. Экран всё равно может погаснуть.';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'Вкл.: компьютер продолжает работать при закрытой крышке, пока подключён к питанию. Отключите питание, и он уснёт как обычно. Поставьте его туда, где он будет охлаждаться.';
+
+  @override
+  String get stayAwakePaused =>
+      'Приостановлено при работе от батареи. Продолжится, когда вы подключите питание.';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'Чтобы компьютер работал при закрытой крышке, разрешите Casama в разделе «Системные настройки» → «Основные» → «Объекты входа». До тех пор он не спит только при открытой крышке.';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'Открыть «Объекты входа»';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Эта копия Casama не может работать при закрытой крышке. Для этого используйте версию, скачанную с casama.ai. При открытой крышке компьютер не спит.';
+
+  @override
+  String get stayAwakeFailed =>
+      'Не удалось изменить настройки сна этого компьютера, поэтому он всё равно может уснуть.';
 
   @override
   String get linkLiveView => 'Живой экран вне дома';

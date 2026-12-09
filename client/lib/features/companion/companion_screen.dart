@@ -19,6 +19,8 @@ import '../../ui/bot_avatar.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/page.dart';
 import '../computer/bot_places.dart';
+import '../desktop/stay_awake.dart';
+import '../desktop/stay_awake_section.dart';
 import 'coding_agents_section.dart';
 import 'companion.dart';
 import 'companion_controller.dart';
@@ -136,6 +138,11 @@ class CompanionScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
+                        // Keep working with the lid closed (D-675): only while bots may use this computer.
+                        if (device.enabled && StayAwake.supported) ...[
+                          const SizedBox(height: AppSpace.md),
+                          const StayAwakeCard(source: 'companion'),
+                        ],
                         SectionHeader(title: l10n.companionCapabilities),
                         GroupedCard(
                           children: [

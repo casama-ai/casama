@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics.dart';
 import '../../core/client_tuning.dart';
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
@@ -30,63 +31,102 @@ const kMinTestimonials = 1;
 /// How long a fetched list is kept before it's asked for again.
 const kTestimonialsCacheFor = Duration(days: 1);
 
+String testimonialLocaleTag(Locale locale) => switch (locale.languageCode) {
+  'pt' => 'pt-BR',
+  'zh' => locale.scriptCode == 'Hant' ? 'zh-Hant' : 'zh-Hans',
+  final language => language,
+};
+
 /// One copy per server and place, so switching servers never shows the last server's quotes.
 @visibleForTesting
-String testimonialsCacheKey(String server, TestimonialPlace place) {
+String testimonialsCacheKey(
+  String server,
+  TestimonialPlace place, {
+  String locale = 'en',
+}) {
   // A short stable fingerprint of the address (FNV-1a), not the address itself.
   var h = 0x811c9dc5;
   for (final c in server.codeUnits) {
     h = ((h ^ c) * 0x01000193) & 0xffffffff;
   }
-  return 'casama.testimonials.${h.toRadixString(36)}.${place.value}';
+  return 'casama.testimonials.${h.toRadixString(36)}.${place.value}.$locale';
 }
 
 /// The live quotes for [place]: cached on the device for a day, empty when the server has none, is
 /// offline with nothing fresh kept, or answers with an error.
 final testimonialsProvider = FutureProvider.autoDispose
-    .family<List<PublicTestimonial>, TestimonialPlace>((ref, place) async {
-      final backend = ref.watch(backendProvider);
-      String server;
-      try {
-        server = backend.apiUrl;
-      } catch (_) {
-        server = '';
-      }
-      final key = testimonialsCacheKey(server, place);
-      SharedPreferences? prefs;
-      try {
-        prefs = await SharedPreferences.getInstance();
-        final raw = prefs.getString(key);
-        if (raw != null) {
-          final saved = jsonDecode(raw) as Map<String, dynamic>;
-          final at = DateTime.tryParse(saved['at'] as String? ?? '');
-          if (at != null &&
-              DateTime.now().difference(at) < kTestimonialsCacheFor) {
-            return [
-              for (final item in saved['items'] as List<dynamic>)
-                PublicTestimonial.fromJson(item as Map<String, dynamic>),
-            ];
-          }
-        }
-      } catch (_) {
-        // A broken saved copy is fetched again.
-      }
-      try {
-        final items = await backend.testimonials(place: place);
+    .family<List<PublicTestimonial>, ({TestimonialPlace place, String locale})>(
+      (ref, request) async {
+        final (:place, :locale) = request;
+        final backend = ref.watch(backendProvider);
+        String server;
         try {
-          await prefs?.setString(
-            key,
-            jsonEncode({
-              'at': DateTime.now().toIso8601String(),
-              'items': [for (final t in items) t.toJson()],
-            }),
+          server = backend.apiUrl;
+        } catch (_) {
+          server = '';
+        }
+        final key = testimonialsCacheKey(server, place, locale: locale);
+        void recordResult(String result) {
+          unawaited(
+            Analytics.capture(
+              'localized_testimonials_loaded',
+              properties: {
+                'source': place.value,
+                'locale': locale,
+                'result': result,
+              },
+            ),
           );
-        } catch (_) {}
-        return items;
-      } catch (_) {
-        return const [];
-      }
-    });
+        }
+
+        SharedPreferences? prefs;
+        try {
+          prefs = await SharedPreferences.getInstance();
+          final raw = prefs.getString(key);
+          if (raw != null) {
+            final saved = jsonDecode(raw) as Map<String, dynamic>;
+            final at = DateTime.tryParse(saved['at'] as String? ?? '');
+            if (at != null &&
+                DateTime.now().difference(at) < kTestimonialsCacheFor) {
+              final items = [
+                for (final item in saved['items'] as List<dynamic>)
+                  PublicTestimonial.fromJson(item as Map<String, dynamic>),
+              ];
+              recordResult(items.isEmpty ? "empty" : "available");
+              return items;
+            }
+          }
+        } catch (_) {
+          // A broken saved copy is fetched again.
+        }
+        try {
+          final response = await backend.testimonials(
+            place: place,
+            locale: locale,
+          );
+          final items = [
+            for (final item in response)
+              if (item.locale == locale ||
+                  (item.locale == null && locale == 'en'))
+                item,
+          ];
+          try {
+            await prefs?.setString(
+              key,
+              jsonEncode({
+                'at': DateTime.now().toIso8601String(),
+                'items': [for (final t in items) t.toJson()],
+              }),
+            );
+          } catch (_) {}
+          recordResult(items.isEmpty ? "empty" : "available");
+          return items;
+        } catch (_) {
+          recordResult("request_failed");
+          return const [];
+        }
+      },
+    );
 
 /// "Matt W., Max plan, UK"
 String testimonialByline(PublicTestimonial t) => [
@@ -138,7 +178,14 @@ class _TestimonialQuoteState extends ConsumerState<TestimonialQuote> {
   @override
   Widget build(BuildContext context) {
     final items =
-        ref.watch(testimonialsProvider(widget.place)).value ??
+        ref
+            .watch(
+              testimonialsProvider((
+                place: widget.place,
+                locale: testimonialLocaleTag(Localizations.localeOf(context)),
+              )),
+            )
+            .value ??
         const <PublicTestimonial>[];
     if (items.length < kMinTestimonials) {
       _schedule(0, true);
@@ -189,6 +236,7 @@ class _TestimonialQuoteState extends ConsumerState<TestimonialQuote> {
             fontWeight: FontWeight.w600,
           ),
         ),
+        if (t.translated == true) Text(context.l10n.cardTranslation),
         if (incentive.isNotEmpty)
           Text(
             incentive,
@@ -367,6 +415,7 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
             consent: _consent,
             orgId: ref.read(currentOrgIdProvider),
             platform: remotePlatform(),
+            sourceLocale: testimonialLocaleTag(Localizations.localeOf(context)),
           );
       return true;
     });
@@ -386,7 +435,11 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
     return AskSheet(
       key: const Key('testimonialAskSheet'),
       colors: const [Color(0xFFFF6FAE), Color(0xFFFFB443)],
-      hero: const MascotHero([Mascot.giggly, Mascot.lovey, Mascot.shy], size: 98),
+      hero: const MascotHero([
+        Mascot.giggly,
+        Mascot.lovey,
+        Mascot.shy,
+      ], size: 98),
       title: l10n.testimonialAskTitle,
       body: l10n.testimonialAskSubtitle,
       primaryLabel: l10n.testimonialAskSend,
@@ -410,10 +463,17 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
           decoration: InputDecoration(
             hintText: l10n.testimonialAskHint,
             prefixIcon: const Padding(
-              padding: EdgeInsetsDirectional.only(start: 12, end: 6, bottom: 40),
+              padding: EdgeInsetsDirectional.only(
+                start: 12,
+                end: 6,
+                bottom: 40,
+              ),
               child: Icon(LucideIcons.quote, size: 18),
             ),
-            prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+            prefixIconConstraints: const BoxConstraints(
+              minWidth: 0,
+              minHeight: 0,
+            ),
           ),
         ),
         CheckboxListTile(
@@ -425,8 +485,12 @@ class _TestimonialAskSheetState extends ConsumerState<TestimonialAskSheet> {
           visualDensity: VisualDensity.compact,
           onChanged: (v) => setState(() => _consent = v ?? false),
           title: Text(
-            name == null ? l10n.testimonialAskConsentAnonymous : l10n.testimonialAskConsent(name),
-            style: context.textTheme.bodyMedium?.copyWith(color: context.colorScheme.onSurfaceVariant),
+            name == null
+                ? l10n.testimonialAskConsentAnonymous
+                : l10n.testimonialAskConsent(name),
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
       ],

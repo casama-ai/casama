@@ -5013,6 +5013,71 @@ class AppLocalizationsHi extends AppLocalizations {
   String get newBotSubtitle => 'अपने कंप्यूटर और मेमोरी के साथ एक साथी।';
 
   @override
+  String get newBotStartTitle => 'What should your bot do?';
+
+  @override
+  String get newBotDescribeHint =>
+      'Describe it in a sentence, like “Watches my inbox and drafts replies”';
+
+  @override
+  String get newBotOrPersona => 'Or start from a persona';
+
+  @override
+  String get newBotImport => 'Import a bot';
+
+  @override
+  String get newBotImportHelp => 'From a file, an agent folder or pasted setup';
+
+  @override
+  String get newBotStartBlank => 'Start blank';
+
+  @override
+  String get newBotStartBlankHelp => 'Name it and tell it what to do later';
+
+  @override
+  String get newBotDrafting => 'Drafting your bot…';
+
+  @override
+  String get newBotDraftOffline =>
+      'Couldn\'t draft it just now, so your words became its instructions.';
+
+  @override
+  String get newBotCustomize => 'Customize';
+
+  @override
+  String get newBotCustomizeHelp => 'Instructions, model and key';
+
+  @override
+  String get newBotCustomizeHelpCloud => 'Instructions';
+
+  @override
+  String newBotCreateNamed(String name) {
+    return 'Create $name';
+  }
+
+  @override
+  String get newBotChangeLook => 'Change look';
+
+  @override
+  String get newBotLookTitle => 'Pick a look';
+
+  @override
+  String get newBotEditName => 'Edit name';
+
+  @override
+  String get newBotBlankSummary =>
+      'Tell it what to do in your first message, or add instructions under Customize.';
+
+  @override
+  String get newBotInstructionsHelp =>
+      'What it does, how it works and how it talks. You can change this any time.';
+
+  @override
+  String newBotMeetTitle(String name) {
+    return 'Meet $name';
+  }
+
+  @override
   String get appearance => 'दिखावट';
 
   @override
@@ -15399,11 +15464,51 @@ class AppLocalizationsHi extends AppLocalizations {
       'बंद: कोई नया खाता नहीं बना सकता। चालू: जिन्हें ईमेल से इनवाइट भेजा जाता है वे बना सकते हैं। इसे बदलने से सर्वर रीस्टार्ट होता है।';
 
   @override
-  String get linkKeepAwake => 'चार्ज होने के दौरान इस Mac को सक्रिय रखें';
+  String get stayAwakeTitle => 'इस कंप्यूटर को चालू रखें';
 
   @override
-  String get linkKeepAwakeHelp =>
-      'फ़ोन इस सर्वर तक तभी पहुँच सकते हैं जब यह कंप्यूटर चालू हो, स्लीप मोड में न हो और Casama खुला हो।';
+  String get stayAwakeOff => 'बंद';
+
+  @override
+  String get stayAwakePluggedIn => 'चार्जिंग में';
+
+  @override
+  String get stayAwakeLidClosed => 'ढक्कन बंद';
+
+  @override
+  String get stayAwakeHelpOff =>
+      'बॉट और आपका फ़ोन इस कंप्यूटर तक तभी पहुँच सकते हैं जब यह चालू हो। «चार्जिंग में» इसे अपने आप स्लीप होने से रोकता है; «ढक्कन बंद» इसे ढक्कन बंद होने पर भी काम करता रखता है।';
+
+  @override
+  String get stayAwakeNotNeeded =>
+      'जब «बॉट के लिए इस कंप्यूटर का उपयोग करें» या आपका Casama सर्वर चालू होता है, तब यह शुरू होता है।';
+
+  @override
+  String get stayAwakeHoldingPlugged =>
+      'चालू: यह कंप्यूटर चार्जिंग में रहने तक स्लीप नहीं होगा। स्क्रीन फिर भी बंद हो सकती है।';
+
+  @override
+  String get stayAwakeHoldingLid =>
+      'चालू: चार्जिंग में रहने तक यह कंप्यूटर ढक्कन बंद होने पर भी काम करता रहता है। चार्जर हटाते ही यह सामान्य रूप से स्लीप हो जाता है। इसे ऐसी जगह रखें जहाँ यह ठंडा रह सके।';
+
+  @override
+  String get stayAwakePaused =>
+      'बैटरी पर चलने के दौरान रुका हुआ है। चार्जर लगाते ही फिर शुरू हो जाएगा।';
+
+  @override
+  String get stayAwakeNeedsApproval =>
+      'ढक्कन बंद होने पर भी काम जारी रखने के लिए सिस्टम सेटिंग्ज़ → सामान्य → लॉग इन आइटम में Casama को अनुमति दें। तब तक यह केवल ढक्कन खुला होने पर ही चालू रहता है।';
+
+  @override
+  String get stayAwakeOpenLoginItems => 'लॉग इन आइटम खोलें';
+
+  @override
+  String get stayAwakeHelperMissing =>
+      'Casama की यह कॉपी ढक्कन बंद होने पर काम जारी नहीं रख सकती। इसके लिए casama.ai से डाउनलोड किया गया संस्करण इस्तेमाल करें। ढक्कन खुला होने पर यह चालू रहता है।';
+
+  @override
+  String get stayAwakeFailed =>
+      'इस कंप्यूटर की स्लीप सेटिंग नहीं बदली जा सकीं, इसलिए यह फिर भी स्लीप हो सकता है।';
 
   @override
   String get linkLiveView => 'यहाँ से दूर रहने पर लाइव व्यू';

@@ -16,6 +16,20 @@ export const TestimonialState = z
   .enum(["draft", "live", "hidden", "withdrawn"])
   .openapi("TestimonialState");
 
+const LocaleTag = z
+  .string()
+  .max(35)
+  .regex(/^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$/);
+export const TestimonialLocaleQuery = LocaleTag;
+const TestimonialTranslation = z
+  .object({
+    quote: z.string().trim().min(1).max(500),
+    role_shown: z.string().trim().min(1).max(160).optional(),
+    incentive_note: z.string().trim().min(1).max(160).optional(),
+  })
+  .openapi("TestimonialTranslation");
+const TestimonialTranslations = z.record(LocaleTag, TestimonialTranslation);
+
 /** One quote as everyone may see it. Never ids, emails, accounts or the consent record. */
 export const PublicTestimonial = z
   .object({
@@ -27,6 +41,8 @@ export const PublicTestimonial = z
     source_url: z.string().nullable(),
     /** Set when the person was given something for it ("Received a discount"); shown as a label. */
     incentive_note: z.string().nullable(),
+    locale: LocaleTag.optional(),
+    translated: z.boolean().optional(),
   })
   .openapi("PublicTestimonial");
 
@@ -52,6 +68,8 @@ export const AdminTestimonial = z
     sort: z.number().int(),
     state: TestimonialState,
     notes: z.string().nullable(),
+    source_locale: LocaleTag.optional(),
+    translations: TestimonialTranslations.optional(),
     created_at: z.iso.datetime(),
     updated_at: z.iso.datetime(),
     withdrawn_at: z.iso.datetime().nullable(),
@@ -88,6 +106,8 @@ export const CreateAdminTestimonialRequest = z
     sort: z.number().int().min(-100000).max(100000).optional(),
     state: TestimonialState.optional(),
     notes: z.string().max(2000).nullable().optional(),
+    source_locale: LocaleTag.optional(),
+    translations: TestimonialTranslations.optional(),
   })
   .openapi("CreateAdminTestimonialRequest");
 
@@ -109,6 +129,7 @@ export const SubmitTestimonialRequest = z
     consent: z.boolean(),
     org_id: Uuid.optional(),
     platform: z.string().max(40).optional(),
+    source_locale: LocaleTag.optional(),
   })
   .openapi("SubmitTestimonialRequest");
 
