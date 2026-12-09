@@ -12,6 +12,17 @@
 (function () {
   'use strict';
 
+  // The cache-busting mark a stale-build reload adds (below) comes out of the address first, so
+  // neither the route nor analytics ever see it.
+  (function () {
+    try {
+      var u = new URL(window.location.href);
+      if (!u.searchParams.has('casama_reload')) return;
+      u.searchParams.delete('casama_reload');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (_) {}
+  })();
+
   // Links to a screen (…/settings/billing, …/open/join/…, D-326) open it. The app reads its route
   // from the part after #, so a path is moved there before the app starts.
   (function () {
@@ -48,6 +59,13 @@
   var STUCK_AFTER_MS = 30000; // no progress for this long: offer Reload (loading keeps going)
   var RETRIES = [1000, 3000]; // waits before trying a failed download again
   var BUST_KEY = 'casama-boot-nocache';
+  // A tab left open across a web deploy asks for renderer or app files the server no longer has
+  // (ERROR-CLEANUP-PLAN 4.7). It reloads once, past the cache, instead of failing. The app reads
+  // this key on its next start to report it (client/lib/core/web_page.dart): 'reloading' while it
+  // reloads, 'failed' when the reloaded page failed the same way, 'done:<ms>' once reported.
+  var STALE_KEY = 'casama-stale-reload';
+  var STALE_AGAIN_MS = 10 * 60 * 1000;
+  var STALE_RE = /dynamically imported module|Importing a module script failed|WebAssembly\.Exception|wasm exception/i;
 
   // The files Flutter picks between. One of each group loads; sizes come from the build.
   var GROUPS = {
@@ -286,6 +304,7 @@
   window.addEventListener('unhandledrejection', function (e) {
     if (state.finished) return;
     var r = e.reason;
+    if (staleReload(String((r && (r.message || r)) || ''))) { e.preventDefault(); return; }
     state.lastError = String((r && (r.message || r)) || 'unknown').slice(0, 120);
   });
 
@@ -418,8 +437,9 @@
   // Reload: the browser revalidates the page. Reload without cache also removes Flutter's old
   // service worker and its caches, and makes the next start fetch the large files fresh. Sign-in
   // (local storage, IndexedDB) and the push-notification worker are left alone.
-  function reload(clean) {
+  function reload(clean, to) {
     if (!clean) return location.reload();
+    var go = to ? function () { location.replace(to); } : function () { location.reload(); };
     try { sessionStorage.setItem(BUST_KEY, '1'); } catch (_) {}
     var jobs = [];
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
@@ -436,7 +456,29 @@
           .map(function (k) { return caches.delete(k); }));
       }));
     }
-    Promise.race([Promise.all(jobs), sleep(3000)]).catch(function () {}).then(function () { location.reload(); });
+    Promise.race([Promise.all(jobs), sleep(3000)]).catch(function () {}).then(go);
+  }
+
+  // Reloads once for a stale build when [msg] looks like one. Returns whether it did. Never in a
+  // loop: a second failure right after the reload is marked 'failed' and shows the error screen.
+  function staleReload(msg) {
+    if (!STALE_RE.test(msg)) return false;
+    var flag;
+    try { flag = sessionStorage.getItem(STALE_KEY); } catch (_) { return false; }
+    if (flag !== null) {
+      var at = /^done:(\d+)$/.exec(flag);
+      if (!at || Date.now() - Number(at[1]) < STALE_AGAIN_MS) {
+        if (flag === 'reloading') { try { sessionStorage.setItem(STALE_KEY, 'failed'); } catch (_) {} }
+        return false;
+      }
+    }
+    try { sessionStorage.setItem(STALE_KEY, 'reloading'); } catch (_) { return false; }
+    state.finished = true; // no error screen while it reloads
+    try { console.warn('[casama] stale build, reloading once'); } catch (_) {}
+    var u = new URL(window.location.href);
+    u.searchParams.set('casama_reload', String(Date.now()));
+    reload(true, u.toString());
+    return true;
   }
 
   var ticker = setInterval(render, 1000);
@@ -520,6 +562,7 @@
     fail: function (err) {
       var msg = String((err && (err.message || err)) || 'unknown');
       if (/compatible/i.test(msg)) return fail('browser');
+      if (staleReload(msg + ' ' + String((err && err.name) || ''))) return;
       fail('crash', msg.slice(0, 120));
     },
   };

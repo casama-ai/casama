@@ -14,6 +14,7 @@ import 'analytics.dart';
 import 'analytics_events.g.dart';
 import 'analytics_sinks.dart';
 import 'push.dart' show PushConfig;
+import 'web_page.dart';
 
 /// Error reporting and product analytics (D-063, D-206). Off unless a key is given at build time:
 ///   --dart-define=SENTRY_DSN=...          Sentry, self-hosted Sentry or GlitchTip
@@ -249,6 +250,16 @@ class Telemetry {
 
   /// Starts error reporting (if configured) and runs the app.
   static Future<void> run(Widget app) async {
+    // A tab left open across a web deploy can't load parts of the old build any more: it reloads
+    // once for the new one instead of crashing (ERROR-CLEANUP-PLAN 4.7). The reporters below
+    // chain to this handler and drop the error while the reload runs.
+    if (kIsWeb) {
+      final previous = PlatformDispatcher.instance.onError;
+      PlatformDispatcher.instance.onError = (error, stack) {
+        if (reloadIfStale(error)) return true;
+        return previous?.call(error, stack) ?? false;
+      };
+    }
     // First: which one crash reporter runs (D-417). Everything below starts only that one.
     await chooseCrashReporter();
     if (posthogOn) {
@@ -286,7 +297,16 @@ class Telemetry {
           // Offline session refreshes aren't crashes (isCrashNoise).
           final thrown = event.throwable;
           if (thrown != null && isCrashNoise(thrown)) return null;
+          // A stale tab after a web deploy: reloads once instead (reported only if that fails).
+          if (kIsWeb && thrown != null && reloadIfStale(thrown)) return null;
           if ((event.exceptions ?? const <SentryException>[]).any((e) => crashNoiseTypes.contains(e.type))) return null;
+          // Flutter's skwasm renderer posting to a worker that's already gone (CASAMA-APP-H): not our code.
+          if (kIsWeb &&
+              (event.exceptions ?? const <SentryException>[]).any((e) =>
+                  (e.value ?? '').contains('postMessage') &&
+                  (e.stackTrace?.frames ?? const <SentryStackFrame>[]).any((f) => (f.absPath ?? f.fileName ?? '').contains('skwasm')))) {
+            return null;
+          }
           for (final e in event.exceptions ?? const <SentryException>[]) {
             if (e.value != null) e.value = scrub(e.value!);
           }
@@ -320,6 +340,7 @@ class Telemetry {
           if (eventName == r'$exception') {
             // Offline session refreshes aren't crashes (isCrashNoise).
             if (isCrashNoiseEvent(event.properties)) return null;
+            if (kIsWeb && _staleBuildEvent(event.properties)) return null;
             event.properties = (_deep(event.properties) as Map?)?.cast<String, Object>();
             event.userProperties = null;
             event.userPropertiesSetOnce = null;
@@ -360,6 +381,18 @@ class Telemetry {
     await Posthog().register('server_kind', 'unknown');
     await Posthog().register('crash_reporter', CrashReporters.active.name);
     await Posthog().register('ui_version', 'calm');
+  }
+
+  /// A PostHog `$exception` from a tab running a build that's gone since a web deploy: reloads
+  /// once and drops the report (ERROR-CLEANUP-PLAN 4.7).
+  static bool _staleBuildEvent(Map<String, Object?>? properties) {
+    if (properties == null) return false;
+    final list = properties[r'$exception_list'];
+    final first = list is List && list.isNotEmpty && list.first is Map ? list.first as Map : null;
+    final text = '${properties[r'$exception_message'] ?? ''} ${first?['value'] ?? ''}';
+    final error = StateError(text);
+    if (!isStaleBuildError(error)) return false;
+    return reloadIfStale(error) || staleReloadUnderway();
   }
 
   // Rate-limiting for reported exceptions (ANALYTICS-PLAN §8.2):

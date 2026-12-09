@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'safe_uri.dart';
+
 /// A creator's code (Casama Partners, D-543) waiting for the person to be signed in, and how it
 /// arrived: `link_web` (a casama.ai/c/ link or `?partner=`) or `play_referrer` (Google Play's
 /// install referrer).
@@ -47,7 +49,7 @@ String? partnerCodeFromReferrer(String? referrer) {
     var params = Uri.splitQueryString(referrer);
     // Some links encode the whole referrer once more ("utm_source%3Dsite%26partner%3DMAYA").
     if (!params.containsKey('partner') && referrer.contains('%3D')) {
-      params = Uri.splitQueryString(Uri.decodeComponent(referrer));
+      params = Uri.splitQueryString(safeDecodeComponent(referrer));
     }
     return normalizePartnerCode(params['partner']);
   } catch (_) {
@@ -72,7 +74,7 @@ String? inviteCodeFromReferrer(String? referrer) {
   try {
     var params = Uri.splitQueryString(referrer);
     if (!params.containsKey('invite') && referrer.contains('%3D')) {
-      params = Uri.splitQueryString(Uri.decodeComponent(referrer));
+      params = Uri.splitQueryString(safeDecodeComponent(referrer));
     }
     final raw = params['invite']?.trim() ?? '';
     // Letters and digits only: anything else in it wasn't put there by the invite page.

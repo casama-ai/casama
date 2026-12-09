@@ -256,10 +256,12 @@ class Analytics {
 
   /// A failure the person saw. Only a stable code, the HTTP status, a coarse kind and the screen's route
   /// template: never the message, which can carry names or text.
+  /// Every event carries a code (ERROR-CLEANUP-PLAN 6.3): with none given, `unknown_<kind>`.
   static void errorShown({String? code, int? status, required String kind}) {
     final screen = Telemetry.currentScreen;
-    if (!_errorsShown.add('${code ?? kind}|$status|$screen')) return;
-    log('app_error_shown', {'error_code': code, 'http_status': status, 'kind': kind, 'screen': screen});
+    final errorCode = code == null || code.isEmpty ? 'unknown_$kind' : code;
+    if (!_errorsShown.add('$errorCode|$status|$screen')) return;
+    log('app_error_shown', {'error_code': errorCode, 'http_status': status, 'kind': kind, 'screen': screen});
   }
 
   /// Once a day on a server that is not Casama Cloud: that the app was used, and which kind of server. This

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:biometric_signature/biometric_signature.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -42,11 +45,33 @@ class AdminDeviceKeys {
         platform == TargetPlatform.android ||
         (platform == TargetPlatform.macOS && signedMacBuild);
     if (!supported) return false;
+    // The plugin asks the system on the main thread, which has hung the Mac and iPhone apps for
+    // seconds (ERROR-CLEANUP-PLAN 4.5): asked once a while, and never before the first frame.
+    final cached = _lockSet;
+    if (cached != null && DateTime.now().difference(cached.at) < _lockSetFor) return cached.value;
+    await _afterFirstFrame();
     try {
-      return await _plugin.isDeviceLockSet();
+      final value = await _plugin.isDeviceLockSet();
+      _lockSet = (value: value, at: DateTime.now());
+      return value;
     } catch (_) {
       return false;
     }
+  }
+
+  /// Whether the device has a screen lock, as last asked, and when.
+  ({bool value, DateTime at})? _lockSet;
+  static const _lockSetFor = Duration(minutes: 5);
+
+  /// Waits for the app's first frame (and a moment after it), so start-up never waits on the
+  /// screen-lock check.
+  static Future<void> _afterFirstFrame() async {
+    final binding = WidgetsBinding.instance;
+    if (binding.firstFrameRasterized) return;
+    final drawn = Completer<void>();
+    binding.addPostFrameCallback((_) => drawn.complete());
+    binding.ensureVisualUpdate();
+    await drawn.future;
   }
 
   /// The server's id for this device's key, when this device is set up for [userId].

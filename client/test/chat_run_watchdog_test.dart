@@ -85,6 +85,30 @@ void main() {
     },
   );
 
+  testWidgets(
+    'back in front, a run that fell behind is followed again at once',
+    (tester) async {
+      final fake = running()..runLastSeq = 5;
+      final (container, c) = await openChat(tester, fake);
+      await c.refresh();
+      await tester.pump();
+      expect(fake.watchRunCalls, hasLength(2));
+      expect(fake.watchRunCalls.last.afterSeq, 3);
+      container.dispose();
+    },
+  );
+
+  testWidgets('back in front, a run that is up to date is left alone', (
+    tester,
+  ) async {
+    final fake = running()..runLastSeq = 3;
+    final (container, c) = await openChat(tester, fake);
+    await c.refresh();
+    await tester.pump();
+    expect(fake.watchRunCalls, hasLength(1));
+    container.dispose();
+  });
+
   testWidgets('a run that is only quiet is left alone', (tester) async {
     final fake = running()..runLastSeq = 3;
     final (container, _) = await openChat(tester, fake);

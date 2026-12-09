@@ -26,13 +26,14 @@ import '../chat/media/preview_body.dart';
 import '../chat/media/preview_chrome.dart';
 import '../../ui/glow_button.dart';
 import '../bots/bot_picture.dart';
+import '../../core/safe_uri.dart';
 
 /// Turns a file reference a bot wrote into a path for the files API (relative to the computer's
 /// workspace, `~/` for the rest of home, or absolute). Returns null for web links and anything
 /// that isn't a file. Handles `sandbox:/home/casama/workspace/x`, `file:///home/casama/x`,
 /// `/home/casama/workspace/x`, `~/x`, `workspace/x` and plain `x.md`.
 String? computerPathFromLink(String link) {
-  var s = Uri.decodeFull(link.trim());
+  var s = safeDecodeFull(link.trim());
   if (s.isEmpty || s.startsWith('#')) return null;
   final lower = s.toLowerCase();
   if (lower.startsWith('http://') ||

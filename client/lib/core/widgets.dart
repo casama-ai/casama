@@ -218,6 +218,15 @@ String _safeErrorToken(String raw) {
 
 /// The usage-data side of an error the person saw (the `app_error_shown` event).
 void _reportShown(Object error) {
+  final f = errorShownFields(error);
+  Analytics.errorShown(code: f.code, status: f.status, kind: f.kind);
+}
+
+/// The `app_error_shown` fields for [error]. Always a stable code (ERROR-CLEANUP-PLAN 6.3): the
+/// server's problem code, else the HTTP status class (a gateway page has no problem body), else
+/// how the request failed or the exception's type. Never the message.
+@visibleForTesting
+({String code, int? status, String kind}) errorShownFields(Object error) {
   if (error is DioException) {
     final status = error.response?.statusCode;
     final kind = status == null
@@ -229,25 +238,32 @@ void _reportShown(Object error) {
                 : status >= 500
                     ? 'server'
                     : 'unknown';
-    final code = problemOf(error)?.code ?? (status == null ? _safeErrorToken(error.type.name) : null);
-    Analytics.errorShown(code: code, status: status, kind: kind);
-  } else if (error is sb.AuthException) {
-    Analytics.errorShown(code: error.code, status: null, kind: 'auth');
-  } else if (error is TimeoutException) {
-    Analytics.errorShown(code: 'timeout', status: null, kind: 'network');
-  } else if (error is PlatformException) {
-    Analytics.errorShown(code: _safeErrorToken('platform_${error.code}'), status: null, kind: 'unknown');
-  } else if (error is String) {
-    Analytics.errorShown(code: 'message_error', status: null, kind: 'unknown');
-  } else {
-    final typeName = error.runtimeType.toString();
-    final isSocket = typeName == 'SocketException' || typeName == 'HttpException';
-    Analytics.errorShown(
-      code: _safeErrorToken(typeName),
-      status: null,
-      kind: isSocket ? 'network' : 'unknown',
+    final problem = problemOf(error)?.code;
+    final code = problem != null && problem.isNotEmpty
+        ? _safeErrorToken(problem)
+        : status != null
+            ? 'http_${status ~/ 100}xx'
+            : _safeErrorToken(error.type.name);
+    return (code: code, status: status, kind: kind);
+  }
+  if (error is sb.AuthException) {
+    final code = error.code;
+    return (
+      code: code != null && code.isNotEmpty
+          ? _safeErrorToken(code)
+          : error.statusCode != null
+              ? _safeErrorToken('auth_http_${error.statusCode}')
+              : _safeErrorToken(error.runtimeType.toString()),
+      status: int.tryParse(error.statusCode ?? ''),
+      kind: 'auth',
     );
   }
+  if (error is TimeoutException) return (code: 'timeout', status: null, kind: 'network');
+  if (error is PlatformException) return (code: _safeErrorToken('platform_${error.code}'), status: null, kind: 'unknown');
+  if (error is String) return (code: 'message_error', status: null, kind: 'unknown');
+  final typeName = error.runtimeType.toString();
+  final isSocket = typeName == 'SocketException' || typeName == 'HttpException';
+  return (code: _safeErrorToken(typeName), status: null, kind: isSocket ? 'network' : 'unknown');
 }
 
 /// The text an error message's Copy button copies: what the person saw, then the technical detail

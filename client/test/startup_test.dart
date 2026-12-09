@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:casama/core/config.dart';
@@ -35,6 +36,41 @@ void main() {
     }
     expect(find.text('app ready'), findsOneWidget);
     expect(find.byKey(const Key('startupSplash')), findsNothing);
+    expect(attempts, 2);
+  });
+
+  testWidgets('a start that gets no answer tries once more by itself before the error screen', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    StartupGate.connectRetryWait = const Duration(milliseconds: 100);
+    addTearDown(() => StartupGate.connectRetryWait = const Duration(seconds: 2));
+    var attempts = 0;
+    Future<Widget> connect(AppConfig _) async {
+      attempts++;
+      if (attempts == 1) {
+        throw DioException(requestOptions: RequestOptions(path: '/v1/config'), type: DioExceptionType.connectionError);
+      }
+      return const MaterialApp(home: Text('app ready'));
+    }
+
+    await tester.pumpWidget(StartupGate(config: const AppConfig(apiUrl: 'http://casama.invalid'), connect: connect));
+    await pumpUntil(tester, find.text('app ready'));
+    expect(find.text("Can't reach your Casama server"), findsNothing);
+    expect(attempts, 2);
+  });
+
+  testWidgets('a start that keeps getting no answer shows the error screen with Try again', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    StartupGate.connectRetryWait = const Duration(milliseconds: 100);
+    addTearDown(() => StartupGate.connectRetryWait = const Duration(seconds: 2));
+    var attempts = 0;
+    Future<Widget> connect(AppConfig _) async {
+      attempts++;
+      throw DioException(requestOptions: RequestOptions(path: '/v1/config'), type: DioExceptionType.connectionError);
+    }
+
+    await tester.pumpWidget(StartupGate(config: const AppConfig(apiUrl: 'http://casama.invalid'), connect: connect));
+    await pumpUntil(tester, find.text("Can't reach your Casama server"));
+    expect(find.byKey(const Key('startupRetry')), findsOneWidget);
     expect(attempts, 2);
   });
 }

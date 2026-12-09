@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:web/web.dart' as web;
 
 import 'landing_labels.dart';
+import 'safe_uri.dart';
 
 const _storageKey = 'casama.first_attribution';
 
@@ -78,7 +79,7 @@ String? readInitialWebPartner() {
       final i = part.indexOf('=');
       if (i < 0) continue;
       if (part.substring(0, i).trim() == 'casama_partner') {
-        final v = Uri.decodeComponent(part.substring(i + 1).trim());
+        final v = safeDecodeComponent(part.substring(i + 1).trim());
         if (v.isNotEmpty) return v;
       }
     }

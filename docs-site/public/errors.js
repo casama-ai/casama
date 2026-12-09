@@ -108,6 +108,11 @@
             event.user = undefined;
             if (event.message) event.message = scrub(event.message);
             var ex = (event.exception && event.exception.values) || [];
+            for (var k = 0; k < ex.length; k++) {
+              var fr = (ex[k].stacktrace && ex[k].stacktrace.frames) || [];
+              var top = fr.length ? fr[fr.length - 1].filename : "";
+              if (foreign(top, ex[k].value)) return null;
+            }
             for (var i = 0; i < ex.length; i++) {
               ex[i].value = scrub(ex[i].value);
               var frames = (ex[i].stacktrace && ex[i].stacktrace.frames) || [];
@@ -131,6 +136,34 @@
     (document.head || document.documentElement).appendChild(s);
   }
 
+  // A failed load is worth a report only for our own files: the page's own origin or *.casama.ai.
+  // Third-party scripts and stylesheets (CDNs, fonts, analytics) fail when an ad blocker, a
+  // firewall or a flaky network stops them, which isn't a bug of ours. Our own optional files that
+  // ad blockers block by name stay quiet too: the gallery's view counter and the Lottie player
+  // (CASAMA-APP-W, CASAMA-APP-1J).
+  var optional = [/\/count\.js$/, /\/lottie[^\/]*\.js$/];
+  function ownFile(src) {
+    var u;
+    try {
+      u = new URL(src, location.href);
+    } catch (e) {
+      return false;
+    }
+    var h = u.hostname;
+    if (u.origin !== location.origin && h !== "casama.ai" && !/\.casama\.ai$/.test(h)) return false;
+    for (var i = 0; i < optional.length; i++) if (optional[i].test(u.pathname)) return false;
+    return true;
+  }
+  // Errors that aren't ours to fix: browser extensions' injected scripts, and Flutter's skwasm
+  // renderer posting to a render worker that is already gone (canvaskit/skwasm.js, CASAMA-APP-H and
+  // 2D). The web app's Dart reporter still sends that one once with its own release.
+  var extension = /^(chrome|moz|safari|safari-web|ms-browser)-extension:\/\//;
+  function foreign(file, message) {
+    file = String(file || "");
+    if (extension.test(file)) return true;
+    return /\/canvaskit\/skwasm[^\/]*\.js$/.test(bare(file)) && /postMessage/.test(String(message || ""));
+  }
+
   // Scripts and stylesheets that fail to load (capture phase: these events don't bubble).
   window.addEventListener(
     "error",
@@ -138,10 +171,11 @@
       var t = e.target;
       if (t && t !== window && (t.tagName === "SCRIPT" || t.tagName === "LINK")) {
         var src = bare(t.src || t.href || "");
-        if (src && src.indexOf("sentry-cdn.com") < 0) report({ message: "Failed to load " + src });
+        if (src && src.indexOf("sentry-cdn.com") < 0 && ownFile(src)) report({ message: "Failed to load " + src });
         return;
       }
       if (state === "ready") return; // Sentry's own handler has it
+      if (foreign(e.filename, e.message)) return;
       report({ error: e.error || new Error(scrub(String(e.message || "Script error"))) });
     },
     true

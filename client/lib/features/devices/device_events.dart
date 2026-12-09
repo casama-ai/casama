@@ -51,8 +51,11 @@ class DeviceEventQueue {
   static Future<int> flush(Backend backend) async {
     final prefs = await SharedPreferences.getInstance();
     final key = prefs.getString(_keyPref);
+    // No device key, nothing to send: skip the reload, a full read of the platform's preferences
+    // on its main thread (an app hang on Mac and iPhone start-up, ERROR-CLEANUP-PLAN 4.5).
+    if (key == null) return 0;
     final list = await pending();
-    if (key == null || list.isEmpty) return 0;
+    if (list.isEmpty) return 0;
     final events = [
       for (final e in list)
         DeviceEventInput(

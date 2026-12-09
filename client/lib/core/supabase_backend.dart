@@ -2883,8 +2883,9 @@ class SupabaseBackend implements Backend {
         // The run is gone (its chat was deleted): nothing left to follow.
         if (e.response?.statusCode == 404) unawaited(close());
       } catch (error, stack) {
-        // Next poll retries.
-        if (++failures == 5) {
+        // Next poll retries. A request that timed out is a slow or lost connection (a tab in the
+        // background, a phone between networks), not a bug: not reported (ERROR-CLEANUP-PLAN 4.3).
+        if (++failures == 5 && error is! TimeoutException) {
           unawaited(Telemetry.captureException(error, stack, warning: true, context: {
             'run_stream': {'stage': 'catch_up', 'failures': failures},
           }));

@@ -15,6 +15,7 @@ import '../../ui/form_sheet.dart';
 import '../referrals/invite_friends.dart' show pendingReferralProvider;
 import 'have_invite_sheet.dart';
 import 'join_waitlist_sheet.dart';
+import '../../core/safe_uri.dart';
 
 /// Casama Cloud's invite gate in the app (D-427, WAITLIST-PLAN §2.3, §7.3): the line on the sign-in
 /// screen, the sheet a refused sign-up gets, and the way to the waitlist and invite screens.
@@ -69,7 +70,7 @@ String inviteCodeFrom(String input) {
     r'(?:^|/)(?:invite|i)/([^/?#\s]+)',
     caseSensitive: false,
   ).firstMatch(text);
-  final code = link != null ? Uri.decodeComponent(link.group(1)!) : text;
+  final code = link != null ? safeDecodeComponent(link.group(1)!) : text;
   return code.trim();
 }
 

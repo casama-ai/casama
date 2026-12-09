@@ -3650,7 +3650,21 @@
         "reason": {
           "type": "string",
           "values": ["timeout", "unreachable", "error"]
-        }
+        },
+        "step": {
+          "type": "string",
+          "values": ["config", "connect", "session", "unknown"]
+        },
+        "online": { "type": "boolean" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "web_stale_reload",
+      "by": ["client"],
+      "description": "The web app failed to load part of itself after a new web deploy and reloaded once to pick up the new version (ERROR-CLEANUP-PLAN 4.7).",
+      "properties": {
+        "outcome": { "type": "string", "values": ["reloading", "failed"] }
       },
       "funnels": []
     },
@@ -6675,6 +6689,27 @@
       "properties": {
         "provider": { "type": "string" },
         "reaped_count": { "type": "integer" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "computer_home_lost",
+      "by": ["server"],
+      "description": "A sleeping computer's kept home was gone from the host when it went cold, so it falls back to its last archive (ERROR-CLEANUP-PLAN 3.3).",
+      "properties": {
+        "provider": { "type": "string" },
+        "reason": { "type": "string", "values": ["not_found"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "model_key_invalid",
+      "by": ["server"],
+      "description": "A workspace's own model key was refused by its provider (401/403), so Casama paused it and told the owner once (ERROR-CLEANUP-PLAN 3.4).",
+      "properties": {
+        "provider": { "type": "string" },
+        "http_status": { "type": "number" },
+        "source": { "type": "string" }
       },
       "funnels": []
     },

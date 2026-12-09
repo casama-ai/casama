@@ -109,6 +109,7 @@ const analyticsClientEvents = <String>{
   'chat_header_action',
   'push_opened',
   'app_startup_failed',
+  'web_stale_reload',
   'app_active_daily',
   'app_error_shown',
   'starter_tapped',

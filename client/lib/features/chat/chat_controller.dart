@@ -550,6 +550,12 @@ class ChatController extends Notifier<ChatState> {
   bool _opening = false;
   static const _watchdogTick = Duration(seconds: 10);
 
+  /// [_appliedSeq] when the chat last followed its run again on its own, or null while it hasn't
+  /// had to. A second resync from the same place means the first brought nothing: only then is
+  /// the lost stream reported (ERROR-CLEANUP-PLAN 4.2), once per run.
+  int? _resyncedFrom;
+  bool _stallReported = false;
+
   /// Ticks of silence before the server is asked: 20 s, then 40 s, 80 s and at most 160 s while
   /// the run is only quiet (a long step, waiting on a person).
   static const _stallTicks = 2;
@@ -774,6 +780,9 @@ class ChatController extends Notifier<ChatState> {
     // A run is on screen: its steps come on their own stream, and a reload would drop them.
     // What else was added goes in around it.
     if (state.running) {
+      // Back in front, the live stream has often gone with the connection it rode on (a tab in
+      // the background, a phone that slept or changed networks): ask about the run right away.
+      resyncRun();
       await _catchUp(id);
       return;
     }
@@ -1806,7 +1815,10 @@ class ChatController extends Notifier<ChatState> {
   /// Only those that failed less than [autoResendWindow] ago; older ones keep Try Again, so a
   /// stale message doesn't fire an hour later. Ones the server refused never go by themselves.
   void _onReachability() {
-    if (serverReachability.value != Reachability.ok || _autoResending || !ref.mounted) return;
+    if (serverReachability.value != Reachability.ok || !ref.mounted) return;
+    // The run on screen may have gone on without this chat while the server was out of reach.
+    resyncRun();
+    if (_autoResending) return;
     unawaited(_resendUnsent());
   }
 
@@ -2070,6 +2082,10 @@ class ChatController extends Notifier<ChatState> {
     _appliedSeq = afterSeq;
     _silentTicks = 0;
     _quietChecks = 0;
+    if (fresh) {
+      _resyncedFrom = null;
+      _stallReported = false;
+    }
     _startWatchdog(runId);
     _followedRun = runId;
     if (fresh) {
@@ -2177,10 +2193,20 @@ class ChatController extends Notifier<ChatState> {
     _watchdog = Timer.periodic(_watchdogTick, (_) => unawaited(_checkRun(runId)));
   }
 
+  /// Asks the server how far the run on screen is right away, instead of at the watchdog's next
+  /// check, and follows it again if this chat fell behind. For moments the stream is likely gone:
+  /// the app back in front, the server answering again.
+  void resyncRun() {
+    final run = state.activeRunId;
+    if (run == null || !ref.mounted) return;
+    unawaited(_checkRun(run, now: true));
+  }
+
   /// The safety net under the live stream: while a run is on screen and nothing has come in for a
   /// while, ask the server how far the run is. Behind it (or nothing follows the run any more):
   /// follow it again from the last event shown. Whatever stopped the stream, the chat catches up.
-  Future<void> _checkRun(String runId) async {
+  /// [now]: ask whatever the silence ([resyncRun]).
+  Future<void> _checkRun(String runId, {bool now = false}) async {
     if (state.activeRunId != runId) {
       _watchdog?.cancel();
       _watchdog = null;
@@ -2190,19 +2216,25 @@ class ChatController extends Notifier<ChatState> {
     final lost = _sub == null;
     _silentTicks++;
     // A run that is just quiet is asked less and less often.
-    if (!lost && _silentTicks < _stallTicks * (1 << _quietChecks.clamp(0, 3))) return;
+    if (!now && !lost && _silentTicks < _stallTicks * (1 << _quietChecks.clamp(0, 3))) return;
     _checkingRun = true;
     try {
       final run = await _backend.run(runId);
       if (state.activeRunId != runId || _opening) return;
       if (!lost && run.lastSeq <= _appliedSeq) {
-        _quietChecks++;
+        if (!now) _quietChecks++;
         _silentTicks = 0;
         return;
       }
-      unawaited(Telemetry.captureException(StateError('chat stopped hearing its run'), null, warning: true, context: {
-        'run_stream': {'stage': lost ? 'unfollowed' : 'stalled', 'behind': run.lastSeq - _appliedSeq},
-      }));
+      // Following again usually fixes it (the stream died with its connection). Reported only
+      // when an earlier resync from this same event brought nothing.
+      if (_resyncedFrom == _appliedSeq && !_stallReported) {
+        _stallReported = true;
+        unawaited(Telemetry.captureException(StateError('chat stopped hearing its run'), null, warning: true, context: {
+          'run_stream': {'stage': lost ? 'unfollowed' : 'stalled', 'behind': run.lastSeq - _appliedSeq, 'resynced': true},
+        }));
+      }
+      _resyncedFrom = _appliedSeq;
       _attach(runId, afterSeq: _appliedSeq);
     } catch (_) {
       // The server couldn't be reached: the next tick tries again.

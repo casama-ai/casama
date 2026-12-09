@@ -53,6 +53,7 @@ import 'core/analytics.dart';
 import 'core/app_language.dart';
 import 'core/attribution.dart';
 import 'core/install_tracker.dart';
+import 'core/web_page.dart';
 import 'core/provider_retry.dart';
 
 /// Connects to the API and Supabase and returns the app widget with its backend.
@@ -61,6 +62,11 @@ import 'core/provider_retry.dart';
 /// later launch starts from the saved ones at once (no network wait, and it opens offline with the
 /// offline cache) while the server's are fetched in the background (D-158). If the server has
 /// moved to another Supabase project since, [onServerMoved] reconnects.
+/// Which part of start-up runs now, for `app_startup_failed.step` (ERROR-CLEANUP-PLAN 6.1):
+/// `config` (the server's address and settings), `session` (the saved sign-in), `connect` (the
+/// API), or `unknown`.
+var _bootStep = 'unknown';
+
 Future<(Widget, SupabaseBackend)> bootstrap(AppConfig config, {VoidCallback? onServerMoved}) async {
   // Capture first-touch web UTMs/referrer before GoRouter changes the address bar (D-533).
   Attribution.captureInitial();
@@ -77,11 +83,13 @@ Future<(Widget, SupabaseBackend)> bootstrap(AppConfig config, {VoidCallback? onS
   final appLock = AppLockSettingsNotifier.preload();
   // Whether this device agreed to AI providers, so an app that agreed never flashes the step.
   final aiConsentDevice = AiConsentDevice.preload();
+  _bootStep = 'config';
   final saved = await ServerConfigCache.read(config.apiUrl);
   final server = saved ?? (await CasamaClient.connect(config.apiUrl)).config;
   if (saved == null) unawaited(ServerConfigCache.write(config.apiUrl, server));
   unawaited(Telemetry.updateServerKind(apiUrl: config.apiUrl, billingEnabled: server.billingEnabled));
   unawaited(Analytics.dailyPing());
+  _bootStep = 'session';
   await Supabase.initialize(
     url: server.supabaseUrl,
     publishableKey: server.supabaseAnonKey,
@@ -90,6 +98,7 @@ Future<(Widget, SupabaseBackend)> bootstrap(AppConfig config, {VoidCallback? onS
     authOptions: FlutterAuthClientOptions(localStorage: AuthSessionStore.create(server.supabaseUrl)),
   );
   final supabase = Supabase.instance.client;
+  _bootStep = 'connect';
   final api = await SupabaseBackend.connectApi(config.apiUrl, supabase, config: server);
   final backend = SupabaseBackend(supabase, api, config: server);
   final cloud = Telemetry.resolveServerKind(apiUrl: config.apiUrl, billingEnabled: server.billingEnabled) == 'cloud';
@@ -218,6 +227,10 @@ class StartupGate extends StatefulWidget {
   /// Builds the connected app (tests pass their own); defaults to [bootstrap].
   final Future<Widget> Function(AppConfig)? connect;
 
+  /// The wait before a start that got no answer tries once more (see `_connectTries`).
+  @visibleForTesting
+  static Duration connectRetryWait = const Duration(seconds: 2);
+
   @override
   State<StartupGate> createState() => _StartupGateState();
 }
@@ -252,6 +265,10 @@ class _StartupGateState extends State<StartupGate> {
 
   /// Waits between automatic tries, longest last.
   static const _retryDelays = [5, 10, 20, 30, 60];
+
+  /// Tries of one start before the error screen shows, and the wait between them: a phone whose
+  /// connection is just back often fails its first request at once.
+  static const _connectTries = 2;
 
   @override
   void initState() {
@@ -306,12 +323,28 @@ class _StartupGateState extends State<StartupGate> {
     _autoRetry?.cancel();
     if (!keepError) setState(() => _error = null);
     try {
+      _bootStep = 'config';
       _config = await ServerAddress.load(fallback: widget.config);
       final connect = widget.connect ?? (c) async => (await bootstrap(c, onServerMoved: _reconnect)).$1;
-      final app = await connect(_config).timeout(const Duration(seconds: 20));
+      Widget app;
+      for (var attempt = 1; ; attempt++) {
+        _bootStep = 'connect';
+        try {
+          app = await connect(_config).timeout(const Duration(seconds: 20));
+          break;
+        } catch (e) {
+          // No answer at all came back quickly: one more try after a short wait. A timeout has
+          // waited long enough already; the error screen's own retries take over.
+          if (attempt >= _connectTries || !_unreachable(e)) rethrow;
+          await Future<void>.delayed(StartupGate.connectRetryWait);
+          if (!mounted) return;
+        }
+      }
       // The first screen opens with its pictures decoded; never more than half a second's wait.
       await (_assets ?? Future<void>.value()).timeout(const Duration(milliseconds: 500), onTimeout: () {});
       _failures = 0;
+      // A reload for a stale web build that got here: say so (ERROR-CLEANUP-PLAN 4.7).
+      reportStaleReload();
       // Code's mono face isn't a launch font (see lazyBundledFonts): fetch it once the app shows.
       WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(loadBundledFont(AppFonts.mono)));
       if (mounted) {
@@ -322,8 +355,12 @@ class _StartupGateState extends State<StartupGate> {
         });
       }
     } catch (e) {
+      // Analytics only: an offline device or an unreachable server is not a crash to report.
+      final online = browserOnline();
       Analytics.log('app_startup_failed', {
-        'reason': e is TimeoutException ? 'timeout' : (e is DioException && e.response == null ? 'unreachable' : 'error'),
+        'reason': e is TimeoutException ? 'timeout' : (_unreachable(e) ? 'unreachable' : 'error'),
+        'step': _bootStep,
+        'online': ?online,
       });
       _failures++;
       if (mounted) {
@@ -334,6 +371,8 @@ class _StartupGateState extends State<StartupGate> {
       }
     }
   }
+
+  static bool _unreachable(Object e) => e is DioException && e.response == null;
 
   Future<void> _switchServer(String url) async {
     await ServerAddress.save(url);

@@ -449,7 +449,12 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "kind"
   ],
   "app_startup_failed": [
-    "reason"
+    "reason",
+    "step",
+    "online"
+  ],
+  "web_stale_reload": [
+    "outcome"
   ],
   "app_active_daily": [
     "server_kind"
