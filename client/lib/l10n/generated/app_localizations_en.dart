@@ -2029,6 +2029,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'start_task': 'Starting this in the chat',
       'adult_sites_turn_on': 'Asking to turn on adult sites',
       'connections_attach': 'Starting to use an app',
+      'mail_send': 'Sending an email',
+      'mail_claim': 'Getting an email address',
       'other': 'Working on it',
     });
     return '$_temp0';
@@ -2118,6 +2120,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'start_task': 'Started in the chat',
       'adult_sites_turn_on': 'Asked to turn on adult sites',
       'connections_attach': 'Started using an app',
+      'mail_send': 'Sent an email',
+      'mail_claim': 'Got an email address',
       'other': 'Done',
     });
     return '$_temp0';
@@ -2178,6 +2182,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'No answer in time: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Allowed, but it didn\'t work: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Allowed, but it didn\'t work: $what. $reason';
   }
 
   @override

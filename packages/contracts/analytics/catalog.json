@@ -1472,6 +1472,20 @@
       "funnels": []
     },
     {
+      "name": "approval_step_failed",
+      "by": ["client"],
+      "description": "A step the person allowed on an approval card in the chat then failed, and the chat showed the failure under the approval instead of only \"Allowed\". tool_kind: the tool's words id (mail_send, shell, ...) or app for a connected app's tool. error_code: the tool's error code (no_address, ...). Counted once per approval.",
+      "properties": {
+        "tool_kind": { "type": "string" },
+        "error_code": { "type": "string" },
+        "risk": {
+          "type": "string",
+          "values": ["low", "medium", "high"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "canvas_allowed",
       "by": ["client"],
       "description": "The person answered a bot's first canvas preview: Show on my widgets or Not now.",
@@ -2088,7 +2102,7 @@
     {
       "name": "computer_start_failed",
       "by": ["server"],
-      "description": "A computer did not start.",
+      "description": "A computer did not start. error_code (reason provider_error only): the provider's error code, such as instabox_timeout or instabox_bootstrap_failed, or unknown. http_status: the provider's HTTP status when it answered with an error.",
       "properties": {
         "kind": {
           "type": "string"
@@ -2102,6 +2116,12 @@
         },
         "reason": {
           "type": "string"
+        },
+        "error_code": {
+          "type": "string"
+        },
+        "http_status": {
+          "type": "number"
         }
       },
       "funnels": ["F5"]

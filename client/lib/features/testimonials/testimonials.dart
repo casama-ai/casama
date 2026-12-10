@@ -28,8 +28,14 @@ import '../../ui/mascot.dart';
 /// Fewer live quotes than this and the app shows none (CONVERSION-FUNNEL-PLAN §5.2).
 const kMinTestimonials = 1;
 
-/// How long a fetched list is kept before it's asked for again.
+/// How long a kept list may still be shown while a fresh one is fetched. Past this the app waits
+/// for the server instead.
 const kTestimonialsCacheFor = Duration(days: 1);
+
+/// A kept list younger than this is shown without asking the server again. Older ones are shown
+/// at once and refreshed behind them, so quotes made live (or withdrawn) reach the app within
+/// minutes instead of a day.
+const kTestimonialsFreshFor = Duration(minutes: 10);
 
 String testimonialLocaleTag(Locale locale) => switch (locale.languageCode) {
   'pt' => 'pt-BR',
@@ -52,7 +58,8 @@ String testimonialsCacheKey(
   return 'casama.testimonials.${h.toRadixString(36)}.${place.value}.$locale';
 }
 
-/// The live quotes for [place]: cached on the device for a day, empty when the server has none, is
+/// The live quotes for [place]: kept on the device (refreshed behind the kept copy after ten minutes,
+/// trusted offline for a day), empty when the server has none, is
 /// offline with nothing fresh kept, or answers with an error.
 final testimonialsProvider = FutureProvider.autoDispose
     .family<List<PublicTestimonial>, ({TestimonialPlace place, String locale})>(
@@ -79,27 +86,15 @@ final testimonialsProvider = FutureProvider.autoDispose
           );
         }
 
+        var disposed = false;
+        ref.onDispose(() => disposed = true);
+
         SharedPreferences? prefs;
         try {
           prefs = await SharedPreferences.getInstance();
-          final raw = prefs.getString(key);
-          if (raw != null) {
-            final saved = jsonDecode(raw) as Map<String, dynamic>;
-            final at = DateTime.tryParse(saved['at'] as String? ?? '');
-            if (at != null &&
-                DateTime.now().difference(at) < kTestimonialsCacheFor) {
-              final items = [
-                for (final item in saved['items'] as List<dynamic>)
-                  PublicTestimonial.fromJson(item as Map<String, dynamic>),
-              ];
-              recordResult(items.isEmpty ? "empty" : "available");
-              return items;
-            }
-          }
-        } catch (_) {
-          // A broken saved copy is fetched again.
-        }
-        try {
+        } catch (_) {}
+
+        Future<List<PublicTestimonial>> fetchAndKeep() async {
           final response = await backend.testimonials(
             place: place,
             locale: locale,
@@ -119,6 +114,43 @@ final testimonialsProvider = FutureProvider.autoDispose
               }),
             );
           } catch (_) {}
+          return items;
+        }
+
+        try {
+          final raw = prefs?.getString(key);
+          if (raw != null) {
+            final saved = jsonDecode(raw) as Map<String, dynamic>;
+            final at = DateTime.tryParse(saved['at'] as String? ?? '');
+            final age = at == null ? null : DateTime.now().difference(at);
+            if (age != null && age < kTestimonialsCacheFor) {
+              final items = [
+                for (final item in saved['items'] as List<dynamic>)
+                  PublicTestimonial.fromJson(item as Map<String, dynamic>),
+              ];
+              if (age >= kTestimonialsFreshFor) {
+                // Show the kept list now; swap in the server's list when it differs.
+                unawaited(() async {
+                  try {
+                    final fresh = await fetchAndKeep();
+                    final changed =
+                        jsonEncode([for (final t in fresh) t.toJson()]) !=
+                        jsonEncode([for (final t in items) t.toJson()]);
+                    if (changed && !disposed) ref.invalidateSelf();
+                  } catch (_) {
+                    // Offline: the kept list stays until it's a day old.
+                  }
+                }());
+              }
+              recordResult(items.isEmpty ? "empty" : "available");
+              return items;
+            }
+          }
+        } catch (_) {
+          // A broken saved copy is fetched again.
+        }
+        try {
+          final items = await fetchAndKeep();
           recordResult(items.isEmpty ? "empty" : "available");
           return items;
         } catch (_) {

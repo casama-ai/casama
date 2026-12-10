@@ -2042,6 +2042,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'adult_sites_turn_on':
           'Yetişkinlere yönelik siteleri açmak için izin istiyor',
       'connections_attach': 'Bir uygulamayı kullanmaya başlıyor',
+      'mail_send': 'Bir e-posta gönderiyor',
+      'mail_claim': 'Bir e-posta adresi alıyor',
       'other': 'Üzerinde çalışıyor',
     });
     return '$_temp0';
@@ -2132,6 +2134,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'adult_sites_turn_on':
           'Yetişkinlere yönelik siteleri açmak için izin istedi',
       'connections_attach': 'Bir uygulamayı kullanmaya başladı',
+      'mail_send': 'Bir e-posta gönderdi',
+      'mail_claim': 'Bir e-posta adresi aldı',
       'other': 'Tamamlandı',
     });
     return '$_temp0';
@@ -2192,6 +2196,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Süresi doldu, yanıt verilmedi: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'İzin verildi, ama işe yaramadı: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'İzin verildi, ama işe yaramadı: $what. $reason';
   }
 
   @override

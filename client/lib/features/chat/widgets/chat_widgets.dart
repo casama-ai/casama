@@ -1791,6 +1791,21 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
     final words = toolWords(l10n, e.tool, e.args);
     // Once decided, the card folds into one quiet line: what it was and what you said.
     if (decision != null) {
+      // Allowed, and then how the step went (a send that failed after Allow must say so, not sit
+      // on "Allowed" while the bot moves on).
+      if (decision == 'approved' && e.callStatus == ToolStatus.failed) {
+        final reason = approvalFailureReason(e.callError);
+        return _Folded(
+          key: const Key('chatApproval'),
+          text: reason == null ? l10n.approvalStepFailed(words.doing) : l10n.approvalStepFailedWhy(words.doing, reason),
+          color: colors.negative,
+          icon: LucideIcons.circleAlert,
+          maxLines: 4,
+        );
+      }
+      if (decision == 'approved' && e.callStatus == ToolStatus.done) {
+        return _Folded(key: const Key('chatApproval'), text: words.done, color: colors.positive, icon: LucideIcons.circleCheck);
+      }
       final (color, icon, line) = switch (decision) {
         'approved' => (
           colors.positive,
@@ -3239,23 +3254,25 @@ class _BrowserChoicePromptState extends ConsumerState<BrowserChoicePrompt> {
 
 /// An answered request (approval, key, takeover, device access) folded into one quiet line.
 class _Folded extends StatelessWidget {
-  const _Folded({super.key, required this.text, required this.color, required this.icon});
+  const _Folded({super.key, required this.text, required this.color, required this.icon, this.maxLines = 2});
   final String text;
   final Color color;
   final IconData icon;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 4),
-    child: _Outcome(text: text, color: color, icon: icon),
+    child: _Outcome(text: text, color: color, icon: icon, maxLines: maxLines),
   );
 }
 
 class _Outcome extends StatelessWidget {
-  const _Outcome({required this.text, required this.color, required this.icon});
+  const _Outcome({required this.text, required this.color, required this.icon, this.maxLines = 2});
   final String text;
   final Color color;
   final IconData icon;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -3265,7 +3282,7 @@ class _Outcome extends StatelessWidget {
       Flexible(
         child: Text(
           text,
-          maxLines: 2,
+          maxLines: maxLines,
           overflow: TextOverflow.ellipsis,
           style: context.textTheme.labelLarge?.copyWith(
             color: color,

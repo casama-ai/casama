@@ -2065,6 +2065,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'start_task': 'يبدأ هذا في الدردشة',
       'adult_sites_turn_on': 'يطلب تفعيل مواقع البالغين',
       'connections_attach': 'يبدأ استخدام تطبيق',
+      'mail_send': 'يرسل بريدًا إلكترونيًا',
+      'mail_claim': 'يحصل على عنوان بريد إلكتروني',
       'other': 'يعمل على ذلك',
     });
     return '$_temp0';
@@ -2154,6 +2156,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'start_task': 'بدأ في الدردشة',
       'adult_sites_turn_on': 'طلب تفعيل مواقع البالغين',
       'connections_attach': 'بدأ استخدام تطبيق',
+      'mail_send': 'أرسل بريدًا إلكترونيًا',
+      'mail_claim': 'حصل على عنوان بريد إلكتروني',
       'other': 'تم',
     });
     return '$_temp0';
@@ -2212,6 +2216,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'لم يصل رد في الوقت المحدد: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'تم السماح، لكن لم ينجح الأمر: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'تم السماح، لكن لم ينجح الأمر: $what. $reason';
   }
 
   @override

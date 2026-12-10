@@ -2043,6 +2043,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'start_task': 'चैट में शुरू कर रहा है',
       'adult_sites_turn_on': 'वयस्क साइटें चालू करने के लिए कह रहा है',
       'connections_attach': 'ऐप का उपयोग शुरू कर रहा है',
+      'mail_send': 'ईमेल भेज रहा है',
+      'mail_claim': 'ईमेल पता ले रहा है',
       'other': 'इस पर काम कर रहा है',
     });
     return '$_temp0';
@@ -2132,6 +2134,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'start_task': 'चैट में शुरू किया',
       'adult_sites_turn_on': 'वयस्क साइटें चालू करने के लिए कहा',
       'connections_attach': 'ऐप का उपयोग शुरू किया',
+      'mail_send': 'ईमेल भेजा',
+      'mail_claim': 'ईमेल पता मिल गया',
       'other': 'हो गया',
     });
     return '$_temp0';
@@ -2190,6 +2194,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'समय पर जवाब नहीं मिला: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'अनुमति दी गई, लेकिन यह काम नहीं किया: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'अनुमति दी गई, लेकिन यह काम नहीं किया: $what. $reason';
   }
 
   @override

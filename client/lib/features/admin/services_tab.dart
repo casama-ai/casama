@@ -15,6 +15,7 @@ import '../../ui/segmented.dart';
 import 'admin_nav.dart';
 import 'admin_search.dart';
 import 'app_settings_card.dart';
+import 'card_gallery_tile.dart';
 import 'haptics_lab.dart';
 import 'remote_settings_cards.dart';
 import 'ui/admin_ui.dart';
@@ -107,6 +108,7 @@ class ServicesTab extends ConsumerWidget {
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.computerSleep),
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.clientTuning),
                   HapticsLabAdminTile(),
+                  CardGalleryAdminTile(),
                 ],
               ),
             ),

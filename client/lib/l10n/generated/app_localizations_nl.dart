@@ -2042,6 +2042,8 @@ class AppLocalizationsNl extends AppLocalizations {
       'start_task': 'Dit starten in de chat',
       'adult_sites_turn_on': 'Vragen om volwassen sites aan te zetten',
       'connections_attach': 'App gaan gebruiken',
+      'mail_send': 'E-mail versturen',
+      'mail_claim': 'E-mailadres ophalen',
       'other': 'Bezig',
     });
     return '$_temp0';
@@ -2131,6 +2133,8 @@ class AppLocalizationsNl extends AppLocalizations {
       'start_task': 'Gestart in de chat',
       'adult_sites_turn_on': 'Gevraagd om volwassen sites aan te zetten',
       'connections_attach': 'App in gebruik genomen',
+      'mail_send': 'E-mail verstuurd',
+      'mail_claim': 'E-mailadres opgehaald',
       'other': 'Klaar',
     });
     return '$_temp0';
@@ -2190,6 +2194,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Niet op tijd beantwoord: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Toegestaan, maar het is niet gelukt: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Toegestaan, maar het is niet gelukt: $what. $reason';
   }
 
   @override

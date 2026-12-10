@@ -5,6 +5,8 @@ import 'package:casama_sdk/casama_sdk.dart';
 import 'package:go_router/go_router.dart';
 import 'package:casama/core/providers.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
+import 'package:casama/l10n/generated/app_localizations_en.dart';
+import 'package:casama/ui/tool_words.dart' show approvalFailureReason, approvalPlainAction;
 import 'package:casama/core/backend.dart';
 import 'package:casama/features/bots/bots_screen.dart';
 import 'package:casama/features/chat/chat_screen.dart';
@@ -770,6 +772,99 @@ void main() {
     // Decided: the card folds into one line.
     expect(find.textContaining('Allowed: '), findsOneWidget);
     expect(find.byKey(const Key('chatApprove')), findsNothing);
+  });
+
+  testWidgets('an allowed send that fails says why, and the next request shows as its own card', (tester) async {
+    await setSize(tester, const Size(500, 1400));
+    final backend = FakeBackend();
+    await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('messageInput')), 'email my landlord');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('sendButton')));
+    await tester.pump();
+    const mail = {
+      'to': ['landlord@example.com'],
+      'subject': 'Rent for December',
+      'text': 'Hi, the rent is on its way.',
+    };
+    backend.runEventsController
+      ..add(ev(1, 'tool.started', {'call_id': 'c1', 'tool': 'mail.send', 'args_redacted': mail}))
+      ..add(
+        ev(2, 'approval.requested', {
+          'approval_id': 'apprSend',
+          'tool': 'mail.send',
+          'args_redacted': mail,
+          'risk': 'high',
+          'expires_at': '2026-11-11T09:00:00.000Z',
+        }),
+      );
+    await tester.pump(const Duration(milliseconds: 100));
+    // Plain words on the card, never the tool's id.
+    expect(find.text('Sending an email'), findsOneWidget);
+    expect(find.textContaining('mail.send'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('chatApprove')));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('chatApprove')));
+    await tester.pump(const Duration(milliseconds: 100));
+    backend.runEventsController
+      ..add(ev(3, 'approval.resolved', {'approval_id': 'apprSend', 'decision': 'approved', 'decided_by': null}))
+      ..add(
+        ev(4, 'tool.failed', {
+          'call_id': 'c1',
+          'error_code': 'no_address',
+          'message': 'You have no email address yet, so nothing was sent. Call mail.claim first (the person approves it), then send again.',
+        }),
+      );
+    await tester.pump(const Duration(milliseconds: 100));
+    // Not just "Allowed": what happened, in the tool's first sentence (the rest is for the bot).
+    expect(find.text("Allowed, but it didn't work: Sending an email. You have no email address yet, so nothing was sent."), findsOneWidget);
+    expect(find.textContaining('Allowed: '), findsNothing);
+    expect(find.textContaining('mail.claim'), findsNothing);
+    // The bot then asks for an address: a full card of its own, with the address to approve.
+    backend.runEventsController
+      ..add(ev(5, 'tool.started', {'call_id': 'c2', 'tool': 'mail.claim', 'args_redacted': {'name': 'ada'}}))
+      ..add(
+        ev(6, 'approval.requested', {
+          'approval_id': 'apprClaim',
+          'tool': 'mail.claim',
+          'args_redacted': {'name': 'ada', 'address': 'ada@casama.email'},
+          'risk': 'medium',
+          'expires_at': '2026-11-11T09:00:00.000Z',
+        }),
+      );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Getting an email address'), findsOneWidget);
+    expect(find.text('ada@casama.email'), findsOneWidget);
+    expect(find.byKey(const Key('chatApprove')), findsOneWidget);
+    // The failure line stays above it.
+    expect(find.textContaining("Allowed, but it didn't work"), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('chatApprove')));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byKey(const Key('chatApprove')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(backend.decisions['apprClaim'], 'approved');
+    backend.runEventsController
+      ..add(ev(7, 'approval.resolved', {'approval_id': 'apprClaim', 'decision': 'approved', 'decided_by': null}))
+      ..add(ev(8, 'tool.completed', {'call_id': 'c2', 'result_preview': 'ok', 'artifact_path': null, 'duration_ms': 40}));
+    await tester.pump(const Duration(milliseconds: 100));
+    // Allowed and done: the line says it happened.
+    expect(find.text('Got an email address'), findsOneWidget);
+    // The intro film's manifest read waits up to 2 s; let it finish before the test ends.
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  test('an approval summary that names only the raw tool reads as plain words', () {
+    final l10n = AppLocalizationsEn();
+    expect(approvalPlainAction(l10n, 'Ada wants to run mail.send', 'mail.send', {'subject': 'Rent'}), 'Sending an email · “Rent”');
+    expect(
+      approvalPlainAction(l10n, 'Ada asks to run mail.claim: so people can write to me', 'mail.claim', {'name': 'ada', 'address': 'ada@casama.email'}),
+      'Getting an email address · ada@casama.email',
+    );
+    // A summary that says what it runs stays as it is.
+    expect(approvalPlainAction(l10n, 'Ada wants to run shell.exec: ls -la', 'shell.exec'), isNull);
+    expect(approvalFailureReason('  '), isNull);
+    expect(approvalFailureReason('No address. Call mail.claim first.'), 'No address.');
   });
 
   testWidgets('an approval leads with the bot\'s reason; the full command is under Details (D-541)', (tester) async {

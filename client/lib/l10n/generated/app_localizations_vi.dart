@@ -2035,6 +2035,8 @@ class AppLocalizationsVi extends AppLocalizations {
       'start_task': 'Đang bắt đầu trong chat',
       'adult_sites_turn_on': 'Đang xin bật trang người lớn',
       'connections_attach': 'Đang bắt đầu kết nối ứng dụng',
+      'mail_send': 'Đang gửi email',
+      'mail_claim': 'Đang lấy địa chỉ email',
       'other': 'Đang xử lý',
     });
     return '$_temp0';
@@ -2124,6 +2126,8 @@ class AppLocalizationsVi extends AppLocalizations {
       'start_task': 'Đã bắt đầu trong chat',
       'adult_sites_turn_on': 'Đã xin bật trang người lớn',
       'connections_attach': 'Đã bắt đầu kết nối ứng dụng',
+      'mail_send': 'Đã gửi email',
+      'mail_claim': 'Đã lấy địa chỉ email',
       'other': 'Xong',
     });
     return '$_temp0';
@@ -2183,6 +2187,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Hết giờ trả lời: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Đã cho phép, nhưng không thành công: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Đã cho phép, nhưng không thành công: $what. $reason';
   }
 
   @override

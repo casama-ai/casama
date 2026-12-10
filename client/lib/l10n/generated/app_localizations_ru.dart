@@ -2061,6 +2061,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'start_task': 'Запускает это в чате',
       'adult_sites_turn_on': 'Просит включить сайты 18+',
       'connections_attach': 'Начинает использовать приложение',
+      'mail_send': 'Отправляет письмо',
+      'mail_claim': 'Получает адрес электронной почты',
       'other': 'Работает над этим',
     });
     return '$_temp0';
@@ -2150,6 +2152,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'start_task': 'Запустил в чате',
       'adult_sites_turn_on': 'Попросил включить сайты 18+',
       'connections_attach': 'Начал использовать приложение',
+      'mail_send': 'Отправил письмо',
+      'mail_claim': 'Получил адрес электронной почты',
       'other': 'Готово',
     });
     return '$_temp0';
@@ -2210,6 +2214,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Время ответа истекло: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Разрешено, но не получилось: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Разрешено, но не получилось: $what. $reason';
   }
 
   @override

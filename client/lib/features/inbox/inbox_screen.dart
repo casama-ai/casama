@@ -919,6 +919,9 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
         },
       );
     }
+    // "Ada wants to run mail.send" names the raw tool: plain words instead, the id stays in the
+    // request below.
+    final plain = approvalPlainAction(l10n, a.summary, a.toolName, a.argsRedacted);
     final riskColor = switch (a.risk) {
       Risk.high => colors.negative,
       Risk.medium => colors.warning,
@@ -941,7 +944,9 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
             badge: LucideIcons.shieldAlert,
             badgeColor: riskColor,
             // Summaries already name the bot ("Ada wants to run …", "Ada asks to run …", D-541).
-            title: approvalSummaryNamesBot(a.summary)
+            title: plain != null
+                ? l10n.botWantsTo(bot?.name ?? l10n.aBot, plain)
+                : approvalSummaryNamesBot(a.summary)
                 ? a.summary
                 : l10n.botWantsTo(bot?.name ?? l10n.aBot, a.summary),
             details: [
@@ -962,7 +967,9 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
                   pill: true,
                 ),
               Text(
-                '${toolLabel(a.toolName)} · ${l10n.requestedAgo(relativeTime(a.createdAt, context))}',
+                plain != null
+                    ? l10n.requestedAgo(relativeTime(a.createdAt, context))
+                    : '${toolLabel(a.toolName)} · ${l10n.requestedAgo(relativeTime(a.createdAt, context))}',
                 style: context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],

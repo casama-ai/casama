@@ -1962,6 +1962,8 @@ class AppLocalizationsZh extends AppLocalizations {
       'start_task': '正在聊天中启动任务',
       'adult_sites_turn_on': '正在请求开启成人网站',
       'connections_attach': '正在启用连接的应用',
+      'mail_send': '正在发送邮件',
+      'mail_claim': '正在获取邮箱地址',
       'other': '正在处理',
     });
     return '$_temp0';
@@ -2051,6 +2053,8 @@ class AppLocalizationsZh extends AppLocalizations {
       'start_task': '已在聊天中启动',
       'adult_sites_turn_on': '已请求开启成人网站',
       'connections_attach': '已开始使用连接的应用',
+      'mail_send': '已发送邮件',
+      'mail_claim': '已获取邮箱地址',
       'other': '已完成',
     });
     return '$_temp0';
@@ -2109,6 +2113,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return '未及时回复：$what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return '已允许，但没有成功: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return '已允许，但没有成功: $what。$reason';
   }
 
   @override
@@ -34124,6 +34138,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'start_task': '正在對話中開始處理',
       'adult_sites_turn_on': '正在請求開啟成人網站權限',
       'connections_attach': '正在開始使用應用程式',
+      'mail_send': '正在傳送郵件',
+      'mail_claim': '正在取得電子郵件地址',
       'other': '正在處理',
     });
     return '$_temp0';
@@ -34213,6 +34229,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'start_task': '已在對話中開始處理',
       'adult_sites_turn_on': '已請求開啟成人網站權限',
       'connections_attach': '已開始使用應用程式',
+      'mail_send': '已傳送郵件',
+      'mail_claim': '已取得電子郵件地址',
       'other': '已完成',
     });
     return '$_temp0';
@@ -34271,6 +34289,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String approvalExpiredLine(String what) {
     return '未及時回應：$what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return '已允許，但沒有成功: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return '已允許，但沒有成功: $what。$reason';
   }
 
   @override

@@ -157,7 +157,7 @@ void main() {
       expect(await container.read(french.future), isEmpty);
     });
 
-    testWidgets('a list fetched today is kept and not asked for again', (
+    testWidgets('a list fetched minutes ago is kept and not asked for again', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({
@@ -166,7 +166,7 @@ void main() {
           TestimonialPlace.appPaywall,
         ): jsonEncode({
           'at': DateTime.now()
-              .subtract(const Duration(hours: 3))
+              .subtract(const Duration(minutes: 5))
               .toIso8601String(),
           'items': [
             _q('Kept one.', 'Kim L.').toJson(),
@@ -181,6 +181,43 @@ void main() {
       expect(backend.testimonialPlacesAsked, isEmpty);
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets(
+      'an hours-old list shows at once, then the server list replaces it',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({
+          testimonialsCacheKey(
+            'http://localhost:8787',
+            TestimonialPlace.appPaywall,
+          ): jsonEncode({
+            'at': DateTime.now()
+                .subtract(const Duration(hours: 3))
+                .toIso8601String(),
+            'items': [_q('Kept one.', 'Kim L.').toJson()],
+          }),
+        });
+        final backend = FakeBackend()
+          ..testimonialsState = [
+            _q('Fresh one.', 'Ana R.'),
+            _q('Fresh two.', 'Ben T.'),
+          ];
+        await tester.pumpWidget(_quote(backend));
+        await tester.pumpAndSettle();
+        expect(backend.testimonialPlacesAsked, [TestimonialPlace.appPaywall]);
+        expect(find.text('“Kept one.”'), findsNothing);
+        expect(find.text('“Fresh one.”'), findsOneWidget);
+        final saved = jsonDecode(
+          (await SharedPreferences.getInstance()).getString(
+            testimonialsCacheKey(
+              'http://localhost:8787',
+              TestimonialPlace.appPaywall,
+            ),
+          )!,
+        );
+        expect(saved['items'], hasLength(2));
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
 
     testWidgets('a list older than a day is fetched again, and saved', (
       tester,

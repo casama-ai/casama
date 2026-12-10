@@ -257,8 +257,10 @@ List<IslandItem> buildIslandFeed({
       } else {
         link = '/approvals/${approval.id}';
         final words = toolWords(l10n, approval.toolName, approval.argsRedacted);
-        step = approval.summary.isNotEmpty ? approval.summary : words.doing;
-        if (approval.summary.isEmpty) detail = words.detail;
+        // A summary that names only the raw tool ("… wants to run mail.send") reads as words.
+        final plain = approval.summary.isEmpty ? null : approvalPlainAction(l10n, approval.summary, approval.toolName, approval.argsRedacted);
+        step = approval.summary.isNotEmpty && plain == null ? approval.summary : words.doing;
+        if (approval.summary.isEmpty || plain != null) detail = words.detail;
         publicStep = words.doing;
       }
     } else if (takeover != null || r.status == 'waiting_takeover') {

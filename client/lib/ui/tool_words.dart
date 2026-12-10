@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../core/remote_content.dart';
+import '../core/tool_label.dart';
 import '../features/app_browser/app_browser_flag.dart';
 
 /// The kind of thing a tool does, which picks its colour.
@@ -124,6 +125,8 @@ const _known = {
   'start_task',
   'adult_sites_turn_on',
   'connections_attach',
+  'mail_send',
+  'mail_claim',
 };
 
 /// Which words a tool uses (an id from [_known]), or null for a connected app's tool.
@@ -229,6 +232,8 @@ String? toolWordsId(String tool) {
   'start_task' => (LucideIcons.messageSquareShare, ToolTone.people),
   'adult_sites_turn_on' => (LucideIcons.shieldAlert, ToolTone.people),
   'connections_attach' => (LucideIcons.plug, ToolTone.apps),
+  'mail_send' => (LucideIcons.mail, ToolTone.people),
+  'mail_claim' => (LucideIcons.atSign, ToolTone.people),
   'tools_load' => (LucideIcons.packageOpen, ToolTone.other),
   'ui_show' => (LucideIcons.layoutDashboard, ToolTone.other),
   _ => (LucideIcons.plug, ToolTone.apps),
@@ -357,6 +362,10 @@ String? _detailFor(AppLocalizations l10n, String? id, String tool, Map<String, O
       'adult_sites_turn_on' => l10n.adultSitesApprovalDetail,
       // Which app, by the name people know it by (D-541), not the connection's internal name.
       'connections_attach' => _str(a, ['name']).map((n) => l10n.approvalAttachConnection(_connectionName(n))),
+      // The email's subject; the card shows the whole email as itself (D-337).
+      'mail_send' => _str(a, ['subject']).map(_quote),
+      // The full address the person approves (the server adds it), else the name asked for.
+      'mail_claim' => _str(a, ['address', 'name']),
       _ => _str(a, [
         'query',
         'q',
@@ -387,6 +396,18 @@ String? approvalReason(Map<String, Object?> args) => switch (args['_casama']) {
 /// Whether an approval's summary already names its bot ("Ada wants to run …", "Ada asks to run
 /// …", D-541), so a title doesn't say the name twice.
 bool approvalSummaryNamesBot(String summary) => RegExp(r'^\S.*? (wants|asks) to run ').hasMatch(summary);
+
+/// An approval's summary in plain words when the server's names only the raw tool ("Ada wants to
+/// run mail.send", from a call with nothing else to show): what it does, and what it's about
+/// ("Sending an email · “Rent for December”"). Null when the summary says more than the tool's
+/// name (a command, a query, a site), so it stays as it is.
+String? approvalPlainAction(AppLocalizations l10n, String summary, String tool, [Map<String, Object?> args = const {}]) {
+  final label = RegExp.escape(toolLabel(tool));
+  final rawOnly = RegExp('(wants to run $label( on | for |\$))|(asks to run $label( on | for |: ))');
+  if (!rawOnly.hasMatch(summary.trim())) return null;
+  final words = toolWords(l10n, tool, args);
+  return words.detail == null ? words.doing : '${words.doing} · ${words.detail}';
+}
 
 /// The command someone is being asked to allow, when the everyday line doesn't already
 /// name what it's about. Shortened, and only from redacted arguments.
@@ -443,4 +464,14 @@ Color toolTint(BuildContext context, ToolTone tone) {
     ToolTone.apps => scheme.secondary,
     ToolTone.other => scheme.onSurfaceVariant,
   };
+}
+
+/// Why an allowed step failed, short enough for one line under its approval: the first sentence
+/// of the tool's message ("You have no email address yet, so nothing was sent."), at most 140
+/// characters. The rest is often addressed to the bot. Null when there's nothing to say.
+String? approvalFailureReason(String? message) {
+  final text = message?.trim().replaceAll(RegExp(r'\s+'), ' ') ?? '';
+  if (text.isEmpty) return null;
+  final first = text.split(RegExp(r'(?<=[.!?])\s')).first.trim();
+  return first.length > 140 ? '${first.substring(0, 139)}…' : first;
 }

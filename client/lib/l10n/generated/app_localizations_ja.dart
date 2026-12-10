@@ -1982,6 +1982,8 @@ class AppLocalizationsJa extends AppLocalizations {
       'start_task': 'チャットで開始中',
       'adult_sites_turn_on': 'アダルトサイトの有効化を依頼中',
       'connections_attach': 'アプリの利用を開始中',
+      'mail_send': 'メールを送信中',
+      'mail_claim': 'メールアドレスを取得中',
       'other': '作業中',
     });
     return '$_temp0';
@@ -2071,6 +2073,8 @@ class AppLocalizationsJa extends AppLocalizations {
       'start_task': 'チャットで開始しました',
       'adult_sites_turn_on': 'アダルトサイトの有効化を依頼しました',
       'connections_attach': 'アプリの利用を開始しました',
+      'mail_send': 'メールを送信しました',
+      'mail_claim': 'メールアドレスを取得しました',
       'other': '完了',
     });
     return '$_temp0';
@@ -2129,6 +2133,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return '時間切れ：$what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return '許可済み、ただしうまくいきませんでした: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return '許可済み、ただしうまくいきませんでした: $what。$reason';
   }
 
   @override

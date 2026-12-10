@@ -22,7 +22,8 @@ class _DemoCardEntry {
   final List<Map<String, Object?>> components;
 }
 
-/// Dev-only grid showcase of every A2UI and rich live card in Casama (`/debug/cards`).
+/// Grid showcase of every A2UI and rich live card in Casama: `/debug/cards` in debug builds, and
+/// Admin → Services → Advanced → Card Gallery for the instance owner.
 class CardsDemoScreen extends ConsumerStatefulWidget {
   const CardsDemoScreen({super.key});
 

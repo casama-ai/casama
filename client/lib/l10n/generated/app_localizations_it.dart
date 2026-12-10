@@ -2047,6 +2047,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'start_task': 'Avvia questa attività in chat',
       'adult_sites_turn_on': 'Chiede di attivare i siti per adulti',
       'connections_attach': 'Inizia a usare un’app',
+      'mail_send': 'Invia un\'email',
+      'mail_claim': 'Ottiene un indirizzo email',
       'other': 'Ci sta lavorando',
     });
     return '$_temp0';
@@ -2136,6 +2138,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'start_task': 'Avviato in chat',
       'adult_sites_turn_on': 'Ha chiesto di attivare i siti per adulti',
       'connections_attach': 'Ha iniziato a usare un’app',
+      'mail_send': 'Email inviata',
+      'mail_claim': 'Indirizzo email ottenuto',
       'other': 'Fatto',
     });
     return '$_temp0';
@@ -2195,6 +2199,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Nessuna risposta in tempo: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Consentito, ma non ha funzionato: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Consentito, ma non ha funzionato: $what. $reason';
   }
 
   @override

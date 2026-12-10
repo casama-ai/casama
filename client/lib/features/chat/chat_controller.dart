@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:casama_sdk/casama_sdk.dart';
 
+import '../../core/analytics.dart';
 import '../../core/backend.dart';
 import '../../core/chat_focus.dart';
 import '../../core/haptics.dart';
@@ -16,6 +17,7 @@ import '../../core/review_prompt.dart';
 import '../../core/router.dart' show routerProvider;
 import '../../core/server_reachability.dart';
 import '../../core/telemetry.dart';
+import '../../ui/tool_words.dart' show toolWordsId;
 import '../computer/bot_cursors.dart';
 import '../island/run_tracker.dart';
 import '../permissions/permissions_request.dart';
@@ -158,7 +160,18 @@ String? personalPlaceName(ToolStartedEventPayloadPlace? place) => place?.kind ==
 
 /// A tool call waiting for someone's decision; [decision] is set once resolved.
 class ApprovalEntry extends ChatEntry {
-  const ApprovalEntry({required this.approvalId, required this.tool, required this.args, required this.risk, this.decision, this.botId, this.onComputer});
+  const ApprovalEntry({
+    required this.approvalId,
+    required this.tool,
+    required this.args,
+    required this.risk,
+    this.decision,
+    this.botId,
+    this.onComputer,
+    this.callId,
+    this.callStatus,
+    this.callError,
+  });
   final String approvalId;
   final String tool;
   final Map<String, Object?> args;
@@ -170,6 +183,30 @@ class ApprovalEntry extends ChatEntry {
 
   /// In a group chat, the bot that's asking (D-118).
   final String? botId;
+
+  /// The tool step this request paused (its `tool.started` comes just before), so the folded
+  /// line can say how the step went after Allow instead of only "Allowed" (a tester waited on
+  /// "Allowed: Using Mail" for a send that had already failed).
+  final String? callId;
+
+  /// How that step ended once allowed: done or failed; null while it hasn't ended.
+  final ToolStatus? callStatus;
+
+  /// Why it failed, in the tool's words.
+  final String? callError;
+
+  ApprovalEntry copyWith({String? decision, String? botId, String? callId, ToolStatus? callStatus, String? callError}) => ApprovalEntry(
+    approvalId: approvalId,
+    tool: tool,
+    args: args,
+    risk: risk,
+    decision: decision ?? this.decision,
+    botId: botId ?? this.botId,
+    onComputer: onComputer,
+    callId: callId ?? this.callId,
+    callStatus: callStatus ?? this.callStatus,
+    callError: callError ?? this.callError,
+  );
 }
 
 /// A bot asking a person to take over its screen; [outcome] is set once resolved.
@@ -668,6 +705,9 @@ class ChatController extends Notifier<ChatState> {
 
   /// The last run this chat started from the composer (not a check-in or a run picked up later).
   String? _sentRun;
+
+  /// Approvals whose allowed step failed and were counted already (a replayed event counts once).
+  final _failedAfterAllow = <String>{};
 
   /// When the person sent their message on this device in this chat, for the >= 1.5 s wait check
   /// before playing `Haptic.arrive` (§6).
@@ -2115,7 +2155,7 @@ class ChatController extends Notifier<ChatState> {
                 else if (e is ToolEntry && e.botId == null)
                   e.copyWith(botId: r.botId)
                 else if (e is ApprovalEntry && e.botId == null)
-                  ApprovalEntry(approvalId: e.approvalId, tool: e.tool, args: e.args, risk: e.risk, decision: e.decision, botId: r.botId, onComputer: e.onComputer)
+                  e.copyWith(botId: r.botId)
                 else
                   e,
             ],
@@ -2381,15 +2421,36 @@ class ChatController extends Notifier<ChatState> {
             ref.read(onboardingMilestonesProvider.notifier).recordRoutineCreated();
           }
         }
+        final ai = indexWhere((x) => x is ApprovalEntry && x.callId == event.payload.callId);
+        if (ai >= 0) entries[ai] = (entries[ai] as ApprovalEntry).copyWith(callStatus: ToolStatus.done);
       case ToolFailedItem(:final event):
         final i = indexWhere((x) => x is ToolEntry && x.callId == event.payload.callId);
         if (i >= 0) {
           entries[i] = (entries[i] as ToolEntry).copyWith(status: ToolStatus.failed, error: event.payload.message);
         }
+        // An allowed step that then failed says so under its approval (not only "Allowed").
+        final ai = indexWhere((x) => x is ApprovalEntry && x.callId == event.payload.callId);
+        if (ai >= 0) {
+          final a = entries[ai] as ApprovalEntry;
+          entries[ai] = a.copyWith(callStatus: ToolStatus.failed, callError: event.payload.message);
+          if (a.decision == 'approved' && a.callStatus == null && _failedAfterAllow.add(a.approvalId)) {
+            Analytics.log('approval_step_failed', {
+              'tool_kind': toolWordsId(a.tool) ?? 'app',
+              'error_code': event.payload.errorCode,
+              'risk': a.risk,
+            });
+          }
+        }
       case ApprovalRequestedItem(:final event):
         final run = state.activeRunId;
         if (run != null) _runs.chatStatus(run, 'waiting_approval');
         Haptic.attention(visible: _isChatVisible);
+        // The step it pauses: the newest running one of that tool no other request has taken.
+        final linked = {for (final x in entries) if (x is ApprovalEntry) ?x.callId};
+        final step = entries
+            .whereType<ToolEntry>()
+            .where((x) => x.tool == event.payload.tool && x.status == ToolStatus.running && !linked.contains(x.callId))
+            .lastOrNull;
         entries.add(
           ApprovalEntry(
             approvalId: event.payload.approvalId,
@@ -2398,6 +2459,7 @@ class ChatController extends Notifier<ChatState> {
             risk: event.payload.risk.value,
             botId: state.activeBotId,
             onComputer: personalPlaceName(event.payload.place),
+            callId: step?.callId,
           ),
         );
       case BundleSummaryItem(:final event, :final runId):
@@ -2412,8 +2474,7 @@ class ChatController extends Notifier<ChatState> {
       case ApprovalResolvedItem(:final event):
         final i = indexWhere((x) => x is ApprovalEntry && x.approvalId == event.payload.approvalId);
         if (i >= 0) {
-          final a = entries[i] as ApprovalEntry;
-          entries[i] = ApprovalEntry(approvalId: a.approvalId, tool: a.tool, args: a.args, risk: a.risk, decision: event.payload.decision.value, botId: a.botId, onComputer: a.onComputer);
+          entries[i] = (entries[i] as ApprovalEntry).copyWith(decision: event.payload.decision.value);
         }
         final run = state.activeRunId;
         if (run != null) _runs.chatStatus(run, 'running');

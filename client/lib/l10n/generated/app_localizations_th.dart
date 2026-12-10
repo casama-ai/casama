@@ -2020,6 +2020,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'start_task': 'กำลังเริ่มเรื่องนี้ในแชท',
       'adult_sites_turn_on': 'กำลังขอเปิดเว็บไซต์สำหรับผู้ใหญ่',
       'connections_attach': 'กำลังเริ่มใช้งานแอป',
+      'mail_send': 'กำลังส่งอีเมล',
+      'mail_claim': 'กำลังขอที่อยู่อีเมล',
       'other': 'กำลังจัดการให้',
     });
     return '$_temp0';
@@ -2109,6 +2111,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'start_task': 'เริ่มในแชทแล้ว',
       'adult_sites_turn_on': 'ขอเปิดเว็บไซต์สำหรับผู้ใหญ่แล้ว',
       'connections_attach': 'เริ่มใช้งานแอปแล้ว',
+      'mail_send': 'ส่งอีเมลแล้ว',
+      'mail_claim': 'ได้ที่อยู่อีเมลแล้ว',
       'other': 'เสร็จแล้ว',
     });
     return '$_temp0';
@@ -2167,6 +2171,16 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'ไม่ได้ตอบทันเวลา: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'อนุมัติแล้ว แต่ไม่สำเร็จ: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'อนุมัติแล้ว แต่ไม่สำเร็จ: $what. $reason';
   }
 
   @override

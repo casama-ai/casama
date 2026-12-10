@@ -172,6 +172,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "rotated",
     "zoomed"
   ],
+  "approval_step_failed": [
+    "tool_kind",
+    "error_code",
+    "risk"
+  ],
   "canvas_allowed": [
     "choice"
   ],

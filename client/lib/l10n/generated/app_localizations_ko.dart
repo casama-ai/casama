@@ -1985,6 +1985,8 @@ class AppLocalizationsKo extends AppLocalizations {
       'start_task': '채팅에서 작업 시작 중',
       'adult_sites_turn_on': '성인 사이트 허용 요청 중',
       'connections_attach': '앱 사용 시작 중',
+      'mail_send': '이메일 보내는 중',
+      'mail_claim': '이메일 주소 받는 중',
       'other': '작업 중',
     });
     return '$_temp0';
@@ -2074,6 +2076,8 @@ class AppLocalizationsKo extends AppLocalizations {
       'start_task': '채팅에서 시작 완료',
       'adult_sites_turn_on': '성인 사이트 허용 요청 완료',
       'connections_attach': '앱 사용 시작 완료',
+      'mail_send': '이메일 전송 완료',
+      'mail_claim': '이메일 주소 받기 완료',
       'other': '완료',
     });
     return '$_temp0';
@@ -2132,6 +2136,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return '시간 내 응답 없음: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return '허용됨, 하지만 작동하지 않았어요: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return '허용됨, 하지만 작동하지 않았어요: $what. $reason';
   }
 
   @override

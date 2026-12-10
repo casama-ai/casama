@@ -40,6 +40,7 @@ const analyticsClientEvents = <String>{
   'workspace_picture_removed',
   'workspace_picture_undone',
   'profile_photo_set',
+  'approval_step_failed',
   'canvas_allowed',
   'skill_installed',
   'chat_app_connect_started',

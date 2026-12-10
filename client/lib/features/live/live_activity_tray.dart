@@ -765,7 +765,7 @@ class _InlineApprovalStrip extends StatelessWidget {
     final text = context.textTheme;
     final accent = context.appColors.warning;
     final label = approval.summary.trim().isNotEmpty
-        ? approval.summary.trim()
+        ? approvalPlainAction(l10n, approval.summary, approval.toolName, approval.argsRedacted) ?? approval.summary.trim()
         : toolLabel(approval.toolName);
 
     return Container(
@@ -988,7 +988,8 @@ class LiveActivityImmersivePill extends ConsumerWidget {
 
     final label = approvals.isNotEmpty
         ? (approvals.first.summary.trim().isNotEmpty
-              ? approvals.first.summary.trim()
+              ? approvalPlainAction(l10n, approvals.first.summary, approvals.first.toolName, approvals.first.argsRedacted) ??
+                    approvals.first.summary.trim()
               : toolLabel(approvals.first.toolName))
         : activeTool != null
         ? describeLiveToolStep(l10n, activeTool)

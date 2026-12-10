@@ -2041,6 +2041,8 @@ class AppLocalizationsId extends AppLocalizations {
       'start_task': 'Memulai ini di chat',
       'adult_sites_turn_on': 'Meminta mengaktifkan situs dewasa',
       'connections_attach': 'Mulai memakai aplikasi',
+      'mail_send': 'Mengirim email',
+      'mail_claim': 'Mendapatkan alamat email',
       'other': 'Sedang dikerjakan',
     });
     return '$_temp0';
@@ -2130,6 +2132,8 @@ class AppLocalizationsId extends AppLocalizations {
       'start_task': 'Dimulai di chat',
       'adult_sites_turn_on': 'Pengaktifan situs dewasa diminta',
       'connections_attach': 'Aplikasi mulai dipakai',
+      'mail_send': 'Email dikirim',
+      'mail_claim': 'Alamat email didapat',
       'other': 'Selesai',
     });
     return '$_temp0';
@@ -2191,6 +2195,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String approvalExpiredLine(String what) {
     return 'Tidak dijawab tepat waktu: $what';
+  }
+
+  @override
+  String approvalStepFailed(String what) {
+    return 'Diizinkan, tetapi tidak berhasil: $what';
+  }
+
+  @override
+  String approvalStepFailedWhy(String what, String reason) {
+    return 'Diizinkan, tetapi tidak berhasil: $what. $reason';
   }
 
   @override
