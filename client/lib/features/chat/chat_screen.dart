@@ -2096,7 +2096,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   child: Stack(
                     children: [
                       Positioned.fill(
-                        child: NotificationListener<ScrollMetricsNotification>(onNotification: _onThreadMetrics, child: _withMentions(thread)),
+                        // The top edge fades out instead of cutting a row in half: a pinned question
+                        // leaves the day divider above it half out of view. The fade is as tall as
+                        // the thread's top padding, so nothing at rest is touched. A mask, not a
+                        // colour: the chat sits on the wallpaper, which has no one colour.
+                        child: ShaderMask(
+                          key: const Key('chatThreadTopFade'),
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (bounds) => LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: const [Color(0x00000000), Color(0xFF000000)],
+                            stops: [0, bounds.height <= 0 ? 1 : (AppSpace.md / bounds.height).clamp(0.0, 1.0)],
+                          ).createShader(bounds),
+                          child: NotificationListener<ScrollMetricsNotification>(onNotification: _onThreadMetrics, child: _withMentions(thread)),
+                        ),
                       ),
                       // The thread fades out above the composer instead of being cut.
                       Positioned(
