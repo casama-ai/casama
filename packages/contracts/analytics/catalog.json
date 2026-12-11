@@ -3203,6 +3203,18 @@
       "funnels": []
     },
     {
+      "name": "card_claim_caught",
+      "by": ["server"],
+      "description": "A bot's reply sent the person to a card for a login, password or key, but no card was shown in that task and none was waiting in the chat (2026-12-11). The reply was held back once and the bot told to show the card (secrets.request) or say it plainly. source: chat.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "values": ["chat"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "app_browser_done_answered",
       "by": ["client"],
       "description": "What the person did with the in-app browser's done card. choice: back_to_chat (the card's button), stay (kept the page open) or closed (closed the browser with the card still showing).",
