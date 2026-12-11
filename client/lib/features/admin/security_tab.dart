@@ -12,9 +12,11 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../app_lock/confirm_identity.dart' show showPinSetup;
+import 'activity_log.dart';
 import 'admin_nav.dart';
 import 'admin_search.dart';
 import 'admin_security_gate.dart';
+import 'admin_bot_card.dart';
 import 'agent_access.dart';
 import 'ui/admin_ui.dart';
 
@@ -180,7 +182,12 @@ class AdminSecurityTab extends ConsumerWidget {
             key: const Key('adminPinSet'),
             icon: LucideIcons.grid3x3,
             title: state.set_ ? l10n.adminPinChange : l10n.adminPinSet,
-            subtitle: state.disabled ? l10n.adminPinOffHelp : l10n.adminPinHelp,
+            // Tries left only matter once a wrong PIN has used some.
+            subtitle: state.disabled
+                ? l10n.adminPinOffHelp
+                : state.set_
+                ? '${l10n.adminPinHelp} · ${l10n.adminPinTriesLeft(state.triesLeft)}'
+                : l10n.adminPinHelp,
             trailing: AdminStatusPill(
               status,
               key: const Key('adminPinStatus'),
@@ -210,6 +217,8 @@ class AdminSecurityTab extends ConsumerWidget {
         ref.invalidate(adminPinProvider);
         ref.invalidate(adminDevicesProvider);
         ref.invalidate(adminAgentRequestsProvider);
+        ref.invalidate(adminAuditProvider);
+        ref.invalidate(adminBotProvider);
         try {
           await ref.read(adminPinProvider.future);
         } catch (_) {
@@ -220,6 +229,8 @@ class AdminSecurityTab extends ConsumerWidget {
         const AdminSectionHeader(section: AdminSection.security),
         ..._devices(context, ref),
         ...adminAgentSection(context, ref),
+        ...adminActivitySection(context, ref),
+        const AdminBotCard(),
         if (pin.value case final state?)
           ..._pin(context, ref, state)
         else if (pin.hasError)

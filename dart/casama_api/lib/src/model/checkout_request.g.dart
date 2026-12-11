@@ -19,6 +19,8 @@ abstract class _$CheckoutRequestCWProxy {
 
   CheckoutRequest expectedCurrency(String? expectedCurrency);
 
+  CheckoutRequest locale(String? locale);
+
   CheckoutRequest newSubscriptionOnly(bool? newSubscriptionOnly);
 
   /// Creates a new instance with the provided field values.
@@ -36,6 +38,7 @@ abstract class _$CheckoutRequestCWProxy {
     String? discountCode,
     int? expectedTotal,
     String? expectedCurrency,
+    String? locale,
     bool? newSubscriptionOnly,
   });
 }
@@ -69,6 +72,9 @@ class _$CheckoutRequestCWProxyImpl implements _$CheckoutRequestCWProxy {
       call(expectedCurrency: expectedCurrency);
 
   @override
+  CheckoutRequest locale(String? locale) => call(locale: locale);
+
+  @override
   CheckoutRequest newSubscriptionOnly(bool? newSubscriptionOnly) =>
       call(newSubscriptionOnly: newSubscriptionOnly);
 
@@ -88,6 +94,7 @@ class _$CheckoutRequestCWProxyImpl implements _$CheckoutRequestCWProxy {
     Object? discountCode = const $CopyWithPlaceholder(),
     Object? expectedTotal = const $CopyWithPlaceholder(),
     Object? expectedCurrency = const $CopyWithPlaceholder(),
+    Object? locale = const $CopyWithPlaceholder(),
     Object? newSubscriptionOnly = const $CopyWithPlaceholder(),
   }) {
     return CheckoutRequest(
@@ -115,6 +122,10 @@ class _$CheckoutRequestCWProxyImpl implements _$CheckoutRequestCWProxy {
           ? _value.expectedCurrency
           // ignore: cast_nullable_to_non_nullable
           : expectedCurrency as String?,
+      locale: locale == const $CopyWithPlaceholder()
+          ? _value.locale
+          // ignore: cast_nullable_to_non_nullable
+          : locale as String?,
       newSubscriptionOnly: newSubscriptionOnly == const $CopyWithPlaceholder()
           ? _value.newSubscriptionOnly
           // ignore: cast_nullable_to_non_nullable
@@ -152,6 +163,7 @@ CheckoutRequest _$CheckoutRequestFromJson(Map<String, dynamic> json) =>
             'expected_currency',
             (v) => v as String?,
           ),
+          locale: $checkedConvert('locale', (v) => v as String?),
           newSubscriptionOnly: $checkedConvert(
             'new_subscription_only',
             (v) => v as bool?,
@@ -178,5 +190,6 @@ Map<String, dynamic> _$CheckoutRequestToJson(CheckoutRequest instance) =>
       'discount_code': ?instance.discountCode,
       'expected_total': ?instance.expectedTotal,
       'expected_currency': ?instance.expectedCurrency,
+      'locale': ?instance.locale,
       'new_subscription_only': ?instance.newSubscriptionOnly,
     };

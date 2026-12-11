@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -12,6 +13,7 @@ enum AdminSection {
   overview('overview', AdminGroup.home, LucideIcons.layoutDashboard),
   growth('growth', AdminGroup.home, LucideIcons.trendingUp),
   health('health', AdminGroup.home, LucideIcons.heartPulse),
+  revenue('revenue', AdminGroup.money, LucideIcons.badgeDollarSign),
   costs('costs', AdminGroup.money, LucideIcons.chartColumn),
   pricing('pricing', AdminGroup.money, LucideIcons.tag),
   vendors('vendors', AdminGroup.money, LucideIcons.gauge),
@@ -68,6 +70,7 @@ enum AdminSection {
       overview => l10n.adminOverview,
       growth => l10n.adminGrowth,
       health => 'Health & Speed',
+      revenue => 'Revenue',
       costs => l10n.adminCosts,
       pricing => l10n.adminPricing,
       vendors => l10n.adminVendors,
@@ -94,6 +97,7 @@ enum AdminSection {
       overview => l10n.adminAboutOverview,
       growth => l10n.adminAboutGrowth,
       health => 'Service health, server and provider capacity, reply speed, and recent failed runs.',
+      revenue => 'MRR, new and ended subscribers, refunds, and money in by plan, store and country.',
       costs => l10n.adminAboutCosts,
       pricing => l10n.adminAboutPricing,
       vendors => l10n.adminAboutVendors,
@@ -152,6 +156,39 @@ class AdminNav extends InheritedWidget {
   static void openUser(BuildContext context, String userId, {String source = 'users_list'}) =>
       maybeOf(context)?.onOpenUser?.call(userId, source: source);
 
+  /// Opens Users showing the people behind a number (ADMIN-VISIBILITY-PLAN §4 item 8): a filter
+  /// (`paid`, `trial`, `active_7d`, …), a search, and narrowing to customers or a join range.
+  static void openUsers(
+    BuildContext context, {
+    String? filter,
+    String? query,
+    String? sort,
+    String? platform,
+    String? source,
+    String? country,
+    DateTime? joinedFrom,
+    DateTime? joinedTo,
+    bool excludeTeam = false,
+  }) {
+    if (maybeOf(context) == null) return;
+    ProviderScope.containerOf(context, listen: false)
+        .read(adminUsersJumpProvider.notifier)
+        .set(
+          AdminUsersView(
+            filter: filter,
+            query: query,
+            sort: sort,
+            platform: platform,
+            source: source,
+            country: country,
+            joinedFrom: joinedFrom,
+            joinedTo: joinedTo,
+            excludeTeam: excludeTeam,
+          ),
+        );
+    open(context, AdminSection.users);
+  }
+
   /// Opens the unified workspace detail view inside the console.
   static void openWorkspace(BuildContext context, String orgId, {String source = 'workspaces_list'}) =>
       maybeOf(context)?.onOpenWorkspace?.call(orgId, source: source);
@@ -164,6 +201,49 @@ class AdminNav extends InheritedWidget {
       old.onOpenWorkspace != onOpenWorkspace ||
       old.target != target;
 }
+
+/// A Users list view handed over by another section: Users applies it once when it opens,
+/// in place of its saved view.
+@immutable
+class AdminUsersView {
+  const AdminUsersView({
+    this.filter,
+    this.query,
+    this.sort,
+    this.platform,
+    this.source,
+    this.country,
+    this.joinedFrom,
+    this.joinedTo,
+    this.excludeTeam = false,
+  });
+  final String? filter;
+  final String? query;
+  final String? sort;
+  final String? platform;
+  final String? source;
+  final String? country;
+  final DateTime? joinedFrom;
+  final DateTime? joinedTo;
+  final bool excludeTeam;
+}
+
+/// One-shot Users view handed off when another section (Growth, Overview, Who's online) jumps to
+/// the people behind a number or to one person.
+class AdminUsersJump extends Notifier<AdminUsersView?> {
+  @override
+  AdminUsersView? build() => null;
+
+  void set(AdminUsersView? view) => state = view;
+
+  AdminUsersView? take() {
+    final v = state;
+    if (v != null) state = null;
+    return v;
+  }
+}
+
+final adminUsersJumpProvider = NotifierProvider<AdminUsersJump, AdminUsersView?>(AdminUsersJump.new);
 
 /// Whether the shell already shows the section's name in the app bar (phones). Then
 /// [AdminSectionHeader] leaves the title out and keeps the description and actions.

@@ -402,7 +402,7 @@ class HttpCloudApi implements CloudApi {
 
   @override
   Future<CloudCatalog> plans() async {
-    final c = (await _api.getBillingApi().listPlans(periods: 'week')).data!;
+    final c = (await _api.getBillingApi().listPlans(periods: 'week', prices: 'local')).data!;
     return CloudCatalog(
       plans: [
         for (final p in c.plans)

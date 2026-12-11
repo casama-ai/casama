@@ -361,6 +361,21 @@ export const AdminDomains = z
     balance_usd: z.number().nullable(),
     /** Orders waiting for approval, stuck, or whose refund failed. */
     orders: z.array(AdminDomainOrder),
+    /** Orders that finished or failed in the last 30 days, newest first (at most 50). */
+    recent_orders: z.array(AdminDomainOrder).optional(),
+    /** The page of `domains` matching `q` and `filter`. */
     domains: z.array(AdminDomain),
+    /** Domains matching `q` and `filter`, past this page too. */
+    total: z.number().int().optional(),
+    has_more: z.boolean().optional(),
+    /** Domains matching `q` by filter (before `filter` and paging), for the filter chips. */
+    domain_counts: z
+      .object({
+        all: z.number().int(),
+        live: z.number().int(),
+        suspended: z.number().int(),
+        expiring: z.number().int(),
+      })
+      .optional(),
   })
   .openapi("AdminDomains");

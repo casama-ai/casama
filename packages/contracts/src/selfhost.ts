@@ -97,7 +97,24 @@ export const SelfhostLicenseRow = z
   .openapi("SelfhostLicenseRow");
 
 export const SelfhostLicenseList = z
-  .object({ items: z.array(SelfhostLicenseRow) })
+  .object({
+    items: z.array(SelfhostLicenseRow),
+    /** Licenses matching `q` and `edition`, past this page too. */
+    total: z.number().int().optional(),
+    has_more: z.boolean().optional(),
+    /** Licenses matching `q` (before `edition` and paging), for the cards and chips. */
+    counts: z
+      .object({
+        all: z.number().int(),
+        personal: z.number().int(),
+        trial: z.number().int(),
+        business: z.number().int(),
+        revoked: z.number().int(),
+        /** Business licenses, not revoked, whose paid term ends within 30 days. */
+        renewals_due_30d: z.number().int(),
+      })
+      .optional(),
+  })
   .openapi("SelfhostLicenseList");
 
 export const SelfhostLicenseQuery = z.object({

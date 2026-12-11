@@ -5146,6 +5146,12 @@ abstract class AppLocalizations {
   /// **'Not used yet'**
   String get adminDeviceNeverUsed;
 
+  /// No description provided for @adminPinTriesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 try left} other{{count} tries left}}'**
+  String adminPinTriesLeft(int count);
+
   /// No description provided for @adminPinIsSet.
   ///
   /// In en, this message translates to:
@@ -5355,6 +5361,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve agent access'**
   String get adminAgentConfirm;
+
+  /// No description provided for @adminAgentLogShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String adminAgentLogShowAll(int count);
 
   /// No description provided for @adminAgentLogTitle.
   ///
@@ -9069,6 +9081,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Down'**
   String get serviceDown;
+
+  /// No description provided for @serviceNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get serviceNotChecked;
 
   /// No description provided for @serviceOk.
   ///
@@ -17133,6 +17151,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bots reply to you by email'**
   String get botEmailPerkRepliesOnly;
+
+  /// No description provided for @adminMailSending24h.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent in the last 24 hours'**
+  String get adminMailSending24h;
+
+  /// No description provided for @adminMailSent24h.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 24 hours: {sent} of {ceiling}'**
+  String adminMailSent24h(int sent, int ceiling);
+
+  /// No description provided for @adminMailSent24hNoCeiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 24 hours: {sent}'**
+  String adminMailSent24hNoCeiling(int sent);
+
+  /// No description provided for @adminMailWorkspacePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace paused'**
+  String get adminMailWorkspacePaused;
+
+  /// No description provided for @adminMailWorkspacePausedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole workspace has bot email paused: {reason}'**
+  String adminMailWorkspacePausedWhy(String reason);
+
+  /// No description provided for @adminMailResumeWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume workspace mail'**
+  String get adminMailResumeWorkspace;
+
+  /// No description provided for @adminMailResumedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace mail resumed'**
+  String get adminMailResumedDone;
+
+  /// No description provided for @adminMailAlreadyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Mail was already active'**
+  String get adminMailAlreadyActive;
+
+  /// No description provided for @adminMailRates.
+  ///
+  /// In en, this message translates to:
+  /// **'{bounce} bounced · {complaint} complained'**
+  String adminMailRates(String bounce, String complaint);
+
+  /// No description provided for @adminMailVolumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mail per day, last 30 days'**
+  String get adminMailVolumeTitle;
+
+  /// No description provided for @adminMailVolumeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every workspace, by UTC day'**
+  String get adminMailVolumeHelp;
+
+  /// No description provided for @adminMailSeriesSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get adminMailSeriesSent;
+
+  /// No description provided for @adminMailSeriesBounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounced'**
+  String get adminMailSeriesBounced;
+
+  /// No description provided for @adminMailSeriesComplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam reports'**
+  String get adminMailSeriesComplained;
+
+  /// No description provided for @adminMailLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more addresses'**
+  String get adminMailLoadMore;
 
   /// No description provided for @adminMailSentToday.
   ///
@@ -28402,6 +28510,48 @@ abstract class AppLocalizations {
   /// **'Its site comes back and the domain works again.'**
   String get adminDomainsUnsuspendBody;
 
+  /// No description provided for @adminDomRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck or retrying'**
+  String get adminDomRetrying;
+
+  /// No description provided for @adminDomRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished in the last 30 days'**
+  String get adminDomRecent;
+
+  /// No description provided for @adminDomPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date}'**
+  String adminDomPaidOn(String date);
+
+  /// No description provided for @adminDomRefundedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded {date}'**
+  String adminDomRefundedOn(String date);
+
+  /// No description provided for @adminDomAddedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String adminDomAddedOn(String date);
+
+  /// No description provided for @adminDomOpenWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workspace'**
+  String get adminDomOpenWorkspace;
+
+  /// No description provided for @adminDomLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more domains'**
+  String get adminDomLoadMore;
+
   /// No description provided for @adminDomainsAttempts.
   ///
   /// In en, this message translates to:
@@ -34724,6 +34874,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expires'**
   String get vendorExpiry;
+
+  /// No description provided for @vendorMonthlyRenewals.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewals: {amount} a month'**
+  String vendorMonthlyRenewals(String amount);
+
+  /// No description provided for @vendorRunsOutIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Runs out today at this pace} =1{Runs out in about 1 day at this pace} other{Runs out in about {days} days at this pace}}'**
+  String vendorRunsOutIn(int days);
+
+  /// No description provided for @vendorHistoryShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String vendorHistoryShowAll(int count);
 
   /// No description provided for @vendorHistory.
   ///
@@ -43581,6 +43749,54 @@ abstract class AppLocalizations {
   /// **'Approve'**
   String get adminPartnersApprove;
 
+  /// No description provided for @adminPartnersRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue brought in'**
+  String get adminPartnersRevenue;
+
+  /// No description provided for @adminPartnersNextPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Next payout'**
+  String get adminPartnersNextPayout;
+
+  /// No description provided for @adminPartnersNoPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'None waiting'**
+  String get adminPartnersNoPayout;
+
+  /// No description provided for @adminPartnersPayableOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payable {date}'**
+  String adminPartnersPayableOn(String date);
+
+  /// No description provided for @adminPartnersKindSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get adminPartnersKindSale;
+
+  /// No description provided for @adminPartnersKindReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get adminPartnersKindReversal;
+
+  /// No description provided for @adminPartnersKindManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get adminPartnersKindManual;
+
+  /// No description provided for @adminPartnersLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more commissions'**
+  String get adminPartnersLoadMore;
+
   /// No description provided for @adminPartnersResume.
   ///
   /// In en, this message translates to:
@@ -44694,6 +44910,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy it now: it isn\'t shown again (it was also emailed).'**
   String get adminSelfhostCreatedOnce;
+
+  /// No description provided for @adminSelfhostIssuedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued {date}'**
+  String adminSelfhostIssuedOn(String date);
+
+  /// No description provided for @adminSelfhostPaidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid until {date}'**
+  String adminSelfhostPaidUntil(String date);
+
+  /// No description provided for @adminSelfhostKeyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Key valid until {date}'**
+  String adminSelfhostKeyUntil(String date);
+
+  /// No description provided for @adminSelfhostRenewedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewed {when}'**
+  String adminSelfhostRenewedAgo(String when);
+
+  /// No description provided for @adminSelfhostRevokedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked {date}'**
+  String adminSelfhostRevokedOn(String date);
+
+  /// No description provided for @adminSelfhostSeatsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {seats} seats'**
+  String adminSelfhostSeatsUsed(int used, int seats);
+
+  /// No description provided for @adminSelfhostLicensesStat.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get adminSelfhostLicensesStat;
+
+  /// No description provided for @adminSelfhostRenewalsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewals due in 30 days'**
+  String get adminSelfhostRenewalsDue;
+
+  /// No description provided for @adminSelfhostLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more licenses'**
+  String get adminSelfhostLoadMore;
 
   /// No description provided for @adminSelfhostRevoke.
   ///

@@ -9,6 +9,8 @@ part of 'admin_search_response.dart';
 abstract class _$AdminSearchResponseCWProxy {
   AdminSearchResponse items(List<AdminSearchHit> items);
 
+  AdminSearchResponse more(Map<String, bool>? more);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSearchResponse(...).copyWith.fieldName(value)`.
@@ -17,7 +19,10 @@ abstract class _$AdminSearchResponseCWProxy {
   /// ```dart
   /// AdminSearchResponse(...).copyWith(id: 12, name: "My name")
   /// ```
-  AdminSearchResponse call({List<AdminSearchHit> items});
+  AdminSearchResponse call({
+    List<AdminSearchHit> items,
+    Map<String, bool>? more,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -30,6 +35,9 @@ class _$AdminSearchResponseCWProxyImpl implements _$AdminSearchResponseCWProxy {
   @override
   AdminSearchResponse items(List<AdminSearchHit> items) => call(items: items);
 
+  @override
+  AdminSearchResponse more(Map<String, bool>? more) => call(more: more);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSearchResponse(...).copyWith.fieldName(value)`.
@@ -39,12 +47,19 @@ class _$AdminSearchResponseCWProxyImpl implements _$AdminSearchResponseCWProxy {
   /// AdminSearchResponse(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  AdminSearchResponse call({Object? items = const $CopyWithPlaceholder()}) {
+  AdminSearchResponse call({
+    Object? items = const $CopyWithPlaceholder(),
+    Object? more = const $CopyWithPlaceholder(),
+  }) {
     return AdminSearchResponse(
       items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminSearchHit>,
+      more: more == const $CopyWithPlaceholder()
+          ? _value.more
+          // ignore: cast_nullable_to_non_nullable
+          : more as Map<String, bool>?,
     );
   }
 }
@@ -71,10 +86,19 @@ AdminSearchResponse _$AdminSearchResponseFromJson(Map<String, dynamic> json) =>
               .map((e) => AdminSearchHit.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        more: $checkedConvert(
+          'more',
+          (v) => (v as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as bool),
+          ),
+        ),
       );
       return val;
     });
 
 Map<String, dynamic> _$AdminSearchResponseToJson(
   AdminSearchResponse instance,
-) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'more': ?instance.more,
+};

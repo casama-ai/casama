@@ -20,6 +20,7 @@ import 'package:casama_api/src/model/record_funnel_event_request.dart';
 import 'package:casama_api/src/model/relay_analytics_request.dart';
 import 'package:casama_api/src/model/rename_two_step_factor_request.dart';
 import 'package:casama_api/src/model/set_age_band_request.dart';
+import 'package:casama_api/src/model/set_analytics_instance_request.dart';
 import 'package:casama_api/src/model/set_analytics_opt_out_request.dart';
 import 'package:casama_api/src/model/set_attribution_request.dart';
 import 'package:casama_api/src/model/update_org_settings_request.dart';
@@ -590,6 +591,77 @@ _responseData = rawData == null ? null : deserialize<AppleSignInTokenResult, App
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// Record this app install&#39;s GA4 app instance id
+  /// The iOS, Android and Mac apps send it after sign-in and at start while \&quot;Share usage data\&quot; is on, so the server sends the person&#39;s key events (sign_up, onboarding_complete, first_value, store purchases) to the app&#39;s GA4 stream instead of the server&#39;s web stream (D-684). The install belongs to whoever signed in on it last. Skipped for opted-out people and on servers without GA4 app streams. Always 204.
+  ///
+  /// Parameters:
+  /// * [setAnalyticsInstanceRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> setAnalyticsInstance({ 
+    required SetAnalyticsInstanceRequest setAnalyticsInstanceRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/me/analytics-instance';
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(setAnalyticsInstanceRequest);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 
   /// Update the user&#39;s analytics opt-out preference

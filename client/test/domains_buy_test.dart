@@ -1101,9 +1101,43 @@ void main() {
       await tester.tap(find.byKey(const Key('adminFilter-all')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('adminDomainsSearch')), 'shady');
+      // The search goes to the server after a short pause in typing.
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
+      expect(backend.adminDomainQueries.last.query, 'shady');
       expect(find.byKey(const Key('adminDomain-dom-1')), findsNothing);
       expect(find.byKey(const Key('adminDomain-dom-2')), findsOneWidget);
+    });
+
+    testWidgets('counts every domain, pages with Load more, and lists finished orders apart', (tester) async {
+      await setSize(tester, const Size(1000, 2400));
+      final backend = withData([order('retrying', status: 'registering')], [
+        for (var i = 0; i < 120; i++) domain('dom-$i', 'shop$i.com', suspended: i < 3),
+      ]);
+      backend.adminDomainsData = backend.adminDomainsData.copyWith(
+        recentOrders: [order('done', status: 'refunded').copyWith(refundedAt: DateTime(2026, 11, 20))],
+      );
+      await tester.pumpWidget(harness(backend, const Scaffold(body: AdminDomainsTab())));
+      await tester.pumpAndSettle();
+      expect(find.text('Showing 100 of 120'), findsOneWidget);
+      // Chip counts come from the server, not the 100 loaded rows.
+      expect(find.descendant(of: find.byKey(const Key('adminFilter-all')), matching: find.text('120')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('adminFilter-suspended')), matching: find.text('3')), findsOneWidget);
+      // An order still being worked on is "Stuck or retrying"; a finished one has no button.
+      expect(find.byKey(const Key('adminDomainOrder-retrying')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('adminDomainsRetrying')), matching: find.byKey(const Key('adminDomainRetry-retrying'))), findsOneWidget);
+      expect(find.byKey(const Key('adminDomainsRecent')), findsOneWidget);
+      expect(find.byKey(const Key('adminDomainRetry-done')), findsNothing);
+      expect(find.textContaining('Refunded'), findsWidgets);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('adminDomainsLoadMore')),
+        800,
+        scrollable: find.descendant(of: find.byType(AdminDomainsTab), matching: find.byType(Scrollable)).first,
+      );
+      await tester.tap(find.byKey(const Key('adminDomainsLoadMore')));
+      await tester.pumpAndSettle();
+      expect(backend.adminDomainQueries.last.limit, 200);
+      expect(find.byKey(const Key('adminDomainsLoadMore')), findsNothing);
     });
 
     for (final size in const [Size(360, 2400), Size(1300, 2400)]) {

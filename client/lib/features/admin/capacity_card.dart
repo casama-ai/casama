@@ -34,6 +34,47 @@ bool _hasComputerMetrics(ServerCapacityComputerMetrics m) =>
     m.shellPrograms7d.isNotEmpty ||
     m.jobBoxes7d.count > 0;
 
+/// A list cut to its first [limit] rows with a "Show all (N)" / "Show less" toggle under it.
+class CapacityShowAll extends StatefulWidget {
+  const CapacityShowAll({super.key, required this.count, required this.limit, required this.builder, this.toggleKey});
+  final int count;
+  final int limit;
+
+  /// Builds the rows: [shown] is how many to draw.
+  final Widget Function(BuildContext context, int shown) builder;
+  final Key? toggleKey;
+
+  @override
+  State<CapacityShowAll> createState() => _CapacityShowAllState();
+}
+
+class _CapacityShowAllState extends State<CapacityShowAll> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final cut = widget.count > widget.limit;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        widget.builder(context, _all || !cut ? widget.count : widget.limit),
+        if (cut)
+          TextButton(
+            key: widget.toggleKey,
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 28),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: () => setState(() => _all = !_all),
+            child: Text(_all ? 'Show less' : 'Show all (${widget.count})'),
+          ),
+      ],
+    );
+  }
+}
+
 class _ComputerMetricsSection extends StatelessWidget {
   const _ComputerMetricsSection({required this.metrics});
   final ServerCapacityComputerMetrics metrics;
@@ -89,20 +130,30 @@ class _ComputerMetricsSection extends StatelessWidget {
         ],
         if (metrics.wakesByCaller7d.isNotEmpty) ...[
           const SizedBox(height: AppSpace.xs),
-          Text(
-            l10n.adminCapacityWakesByCaller(
-              metrics.wakesByCaller7d.take(5).map((w) => '${w.caller} (${w.count})').join(', '),
+          CapacityShowAll(
+            toggleKey: const Key('capacityWakesAll'),
+            count: metrics.wakesByCaller7d.length,
+            limit: 5,
+            builder: (context, shown) => Text(
+              l10n.adminCapacityWakesByCaller(
+                metrics.wakesByCaller7d.take(shown).map((w) => '${w.caller} (${w.count})').join(', '),
+              ),
+              style: muted,
             ),
-            style: muted,
           ),
         ],
         if (metrics.shellPrograms7d.isNotEmpty) ...[
           const SizedBox(height: AppSpace.xs),
-          Text(
-            l10n.adminCapacityShellPrograms(
-              metrics.shellPrograms7d.take(8).map((p) => '${p.program} (${p.count})').join(', '),
+          CapacityShowAll(
+            toggleKey: const Key('capacityShellAll'),
+            count: metrics.shellPrograms7d.length,
+            limit: 8,
+            builder: (context, shown) => Text(
+              l10n.adminCapacityShellPrograms(
+                metrics.shellPrograms7d.take(shown).map((p) => '${p.program} (${p.count})').join(', '),
+              ),
+              style: muted,
             ),
-            style: muted,
           ),
         ],
       ],
@@ -243,6 +294,20 @@ class CapacityCard extends ConsumerWidget {
                   height: 140,
                   child: _PeakChart(days: c.days.toList(), budgetMb: budget),
                 ),
+                const SizedBox(height: AppSpace.xs),
+                // The 30 days' extremes: most computers at once, least free memory, highest load.
+                Builder(
+                  builder: (context) {
+                    final peakN = c.days.fold<int>(0, (m, d) => d.peakComputers > m ? d.peakComputers : m);
+                    final minFree = c.days.map((d) => d.minAvailableMb).reduce((a, b) => a < b ? a : b);
+                    final peakLoad = c.days.fold<num>(0, (m, d) => d.peakLoad1 > m ? d.peakLoad1 : m);
+                    return Text(
+                      '30 days: up to $peakN computers at once · lowest free memory ${_gb(minFree)} · peak load ${peakLoad.toStringAsFixed(1)}',
+                      key: const Key('capacityPeaks'),
+                      style: muted,
+                    );
+                  },
+                ),
               ],
               const SizedBox(height: AppSpace.sm),
               Row(
@@ -271,9 +336,26 @@ class CapacityCard extends ConsumerWidget {
                   color: c.refusals30d > 0 ? colors.negative : null,
                 ),
               ),
-              for (final a in c.alerts.take(3)) ...[
-                const SizedBox(height: AppSpace.xs),
-                Text('${a.day}: ${a.body}', style: muted),
+              if (c.alerts.isNotEmpty)
+                CapacityShowAll(
+                  toggleKey: const Key('capacityAlertsAll'),
+                  count: c.alerts.length,
+                  limit: 3,
+                  builder: (context, shown) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final a in c.alerts.take(shown)) ...[
+                        const SizedBox(height: AppSpace.xs),
+                        Text('${a.day}: ${a.body}', style: muted),
+                      ],
+                    ],
+                  ),
+                ),
+              if (c.queues != null) ...[
+                const SizedBox(height: AppSpace.md),
+                Divider(height: 1, color: colors.hairline),
+                const SizedBox(height: AppSpace.md),
+                _QueuesSection(queues: c.queues!.toList()),
               ],
               if (c.computerMetrics != null &&
                   _hasComputerMetrics(c.computerMetrics!)) ...[
@@ -288,6 +370,60 @@ class CapacityCard extends ConsumerWidget {
         const SizedBox(height: AppSpace.lg),
         for (final p in c.providers ?? const <ProviderCapacity>[])
           ProviderCapacityCard(provider: p),
+      ],
+    );
+  }
+}
+
+/// The worker's backlog (ADMIN-VISIBILITY-PLAN §4.7): jobs waiting and running per queue, and how
+/// long the oldest waiting one has waited. A wait over a minute turns amber, over five red.
+class _QueuesSection extends StatelessWidget {
+  const _QueuesSection({required this.queues});
+  final List<WorkerQueue> queues;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final muted = context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular);
+    String wait(int s) => s >= 3600 ? '${s ~/ 3600}h ${(s % 3600) ~/ 60}m' : (s >= 60 ? '${s ~/ 60}m ${s % 60}s' : '${s}s');
+    final waiting = queues.fold<int>(0, (n, q) => n + q.enqueued);
+    return Column(
+      key: const Key('capacityQueues'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Worker queue',
+          style: context.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: AppSpace.xs),
+        if (queues.isEmpty)
+          Text('Nothing waiting or running.', style: muted)
+        else ...[
+          Text('$waiting job${waiting == 1 ? '' : 's'} waiting for a worker', style: context.textTheme.bodyMedium),
+          for (final q in queues)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(
+                children: [
+                  Expanded(child: Text(q.queue, style: muted)),
+                  Text(
+                    [
+                      '${q.enqueued} waiting',
+                      '${q.running} running',
+                      if (q.oldestWaitS != null) 'oldest ${wait(q.oldestWaitS!)}',
+                    ].join(' · '),
+                    style: muted?.copyWith(
+                      color: (q.oldestWaitS ?? 0) >= 300
+                          ? context.appColors.negative
+                          : (q.oldestWaitS ?? 0) >= 60
+                          ? context.appColors.warning
+                          : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ],
     );
   }
@@ -468,7 +604,13 @@ class _PeakChart extends StatelessWidget {
             getTooltipItems: (spots) => [
               for (final s in spots)
                 LineTooltipItem(
-                  '${days[s.x.toInt()].day}\n${_gb(s.y)}',
+                  [
+                    days[s.x.toInt()].day,
+                    _gb(s.y),
+                    '${days[s.x.toInt()].peakComputers} computers',
+                    '${_gb(days[s.x.toInt()].minAvailableMb)} free at lowest',
+                    'load ${days[s.x.toInt()].peakLoad1.toStringAsFixed(1)}',
+                  ].join('\n'),
                   context.textTheme.labelMedium!.copyWith(
                     color: scheme.onInverseSurface,
                   ),

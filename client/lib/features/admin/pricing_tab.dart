@@ -183,6 +183,7 @@ class PricingTab extends ConsumerWidget {
                     price: plan.priceLabel.isUsable ? plan.priceLabel! : null,
                     active: plan.active,
                     stat: l10n.adminPlanWorkspaces(plan.workspaces),
+                    split: planSplitLine(plan, l10n.localeName),
                     onTap: () => _editPlan(context, ref, plan),
                   ),
               ],
@@ -233,6 +234,21 @@ class PricingTab extends ConsumerWidget {
   }
 }
 
+/// A plan's live subscriptions split into paying, trial, free (comped) and test, with the paying
+/// ones' MRR (ADMIN-VISIBILITY-PLAN §4 item 1). Null from an older server or with none at all.
+String? planSplitLine(AdminPlan plan, String locale) {
+  final paying = plan.paying;
+  if (paying == null) return null;
+  final parts = [
+    if (paying > 0) '$paying paying',
+    if ((plan.trialing ?? 0) > 0) '${plan.trialing} on trial',
+    if ((plan.comped ?? 0) > 0) '${plan.comped} free',
+    if ((plan.test ?? 0) > 0) '${plan.test} test',
+    if (plan.mrrUsd != null && plan.mrrUsd! > 0) '${formatUsd(plan.mrrUsd!, locale)} MRR',
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
 /// One plan or pack: the name in bold over its code and sale state, and the price on the right
 /// over a small number (workspaces on the plan, credits in the pack).
 class _PriceRow extends StatelessWidget {
@@ -245,6 +261,7 @@ class _PriceRow extends StatelessWidget {
     required this.active,
     required this.stat,
     required this.onTap,
+    this.split,
   });
 
   final IconData icon;
@@ -256,6 +273,9 @@ class _PriceRow extends StatelessWidget {
   final bool active;
   final String stat;
   final VoidCallback onTap;
+
+  /// Plans: who is on it, paying or not ([planSplitLine]).
+  final String? split;
 
   @override
   Widget build(BuildContext context) {
@@ -307,6 +327,10 @@ class _PriceRow extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (split != null) ...[
+                      const SizedBox(height: 3),
+                      Text(split!, key: Key('adminPlanSplit-$code'), style: muted),
+                    ],
                   ],
                 ),
               ),

@@ -171,6 +171,7 @@ class CasamaApp extends ConsumerWidget {
           unawaited(Analytics.syncInternal(userId, ref.read(backendProvider).isInternalAccount));
           unawaited(Analytics.syncOptOut(ref.read(backendProvider).setAnalyticsOptOut));
           unawaited(Attribution.sync(userId, ref.read(backendProvider).setAttribution));
+          unawaited(Analytics.syncAppInstance(userId, ref.read(backendProvider).setAnalyticsInstance));
           Analytics.relaySend = ref.read(backendProvider).relayAnalytics;
         }
       }

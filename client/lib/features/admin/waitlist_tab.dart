@@ -25,15 +25,26 @@ import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
+import 'admin_jumps.dart';
 import 'admin_nav.dart';
 import 'admin_search.dart';
+import 'ui/admin_day_bars.dart';
+import 'ui/admin_more_button.dart';
 import 'ui/admin_ui.dart';
 
-/// One page of the list: the search text, the status filter (null for all) and how many rows.
-typedef AdminWaitlistQuery = ({String query, String? status, int limit});
+/// One page of the list: the search text, the status filter (null for all), how many rows, the
+/// server-side sort (batch, newest, oldest) and the source and ref filters.
+typedef AdminWaitlistQuery = ({String query, String? status, int limit, String sort, String? source, String? ref});
 
 final adminWaitlistProvider = FutureProvider.autoDispose.family<AdminWaitlist, AdminWaitlistQuery>(
-  (r, q) => r.watch(backendProvider).adminWaitlist(query: q.query, status: q.status, limit: q.limit),
+  (r, q) => r.watch(backendProvider).adminWaitlist(
+    query: q.query,
+    status: q.status,
+    limit: q.limit,
+    sort: q.sort,
+    source: q.source,
+    ref: q.ref,
+  ),
 );
 
 final adminInviteCampaignsProvider = FutureProvider.autoDispose<List<InviteCampaign>>(
@@ -102,13 +113,31 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
   var _typed = '';
   var _query = '';
   var _status = 'all';
-  var _newest = true;
+  // Sorted on the server, so Oldest is the oldest of everyone, not of the loaded rows.
+  var _sort = 'newest';
+  String? _source;
+  String? _ref;
   var _limit = _page;
 
   /// The last page that loaded, shown while a new search or filter loads.
   AdminWaitlist? _last;
 
-  AdminWaitlistQuery get _key => (query: _query, status: _status == 'all' ? null : _status, limit: _limit);
+  AdminWaitlistQuery get _key =>
+      (query: _query, status: _status == 'all' ? null : _status, limit: _limit, sort: _sort, source: _source, ref: _ref);
+
+  @override
+  void initState() {
+    super.initState();
+    final jump = ref.read(adminWaitlistJumpProvider);
+    if (jump != null && jump.isNotEmpty) {
+      _search.text = jump;
+      _typed = jump;
+      _query = jump;
+      Future.microtask(() {
+        if (mounted) ref.read(adminWaitlistJumpProvider.notifier).set(null);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -338,15 +367,18 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
     WaitlistEntryStatusEnum.joined => AdminTone.positive,
   };
 
-  List<WaitlistEntry> _visible(List<WaitlistEntry> items) {
+  List<WaitlistEntry> _visible(AdminWaitlist w) {
     final q = _typed.trim().toLowerCase();
     final list = [
-      for (final e in items)
+      for (final e in w.items)
         if ((_status == 'all' || e.status.value == _status) &&
             (q.isEmpty || e.email.toLowerCase().contains(q) || (e.note ?? '').toLowerCase().contains(q)))
           e,
     ];
-    list.sort((a, b) => _newest ? b.createdAt.compareTo(a.createdAt) : a.createdAt.compareTo(b.createdAt));
+    // A newer server sorts the whole list (it sends a total); an older one only the loaded rows.
+    if (w.total == null && _sort != 'batch') {
+      list.sort((a, b) => _sort == 'newest' ? b.createdAt.compareTo(a.createdAt) : a.createdAt.compareTo(b.createdAt));
+    }
     return list;
   }
 
@@ -379,7 +411,7 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
     final l10n = context.l10n;
     final s = w.stats;
     final gate = w.gate.gate;
-    final visible = _visible(w.items);
+    final visible = _visible(w);
     final emailsFull = gate.dailyEmailsMax > 0 && s.emailsToday >= gate.dailyEmailsMax;
     return AdminSectionList(
       onRefresh: _refresh,
@@ -429,6 +461,7 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
           ],
         ),
         _Funnel(stats: s, lastBatch: w.lastBatch, queuedLabel: l10n.adminWaitlistStatusQueued),
+        _WaitlistTrend(stats: s),
         // The gate.
         SectionHeader(title: l10n.adminGate),
         AdminAnchor(
@@ -502,6 +535,10 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
           SectionHeader(title: l10n.adminWaitlistBySource),
           _bySource(s.bySource),
         ],
+        if (s.byVia.isNotEmpty) ...[
+          const SectionHeader(title: 'How people got in'),
+          _byVia(s.byVia),
+        ],
         // Campaign codes.
         SectionHeader(
           title: l10n.adminCampaigns,
@@ -554,22 +591,55 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
               _limit = _page;
             }),
           ),
-          sort: AdminSortMenu<bool>(
-            values: const [true, false],
-            labels: {true: l10n.adminWlSortNewest, false: l10n.adminWlSortOldest},
-            selected: _newest,
-            onSelected: (v) => setState(() => _newest = v),
+          sort: AdminSortMenu<String>(
+            values: const ['newest', 'oldest', 'batch'],
+            labels: {'newest': l10n.adminWlSortNewest, 'oldest': l10n.adminWlSortOldest, 'batch': 'Batch order'},
+            selected: _sort,
+            onSelected: (v) => setState(() {
+              _sort = v;
+              _limit = _page;
+            }),
           ),
         ),
         ),
+        if (_source != null || _ref != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpace.xs),
+            child: Wrap(
+              spacing: AppSpace.xs,
+              runSpacing: AppSpace.xs,
+              children: [
+                if (_source case final String src)
+                  InputChip(
+                    key: const Key('waitlistSourceFilter'),
+                    label: Text('Source: ${waitlistSourceLabel(context, src)}'),
+                    onDeleted: () => setState(() {
+                      _source = null;
+                      _limit = _page;
+                    }),
+                  ),
+                if (_ref case final String r)
+                  InputChip(
+                    key: const Key('waitlistRefFilter'),
+                    label: Text('Ref: $r'),
+                    onDeleted: () => setState(() {
+                      _ref = null;
+                      _limit = _page;
+                    }),
+                  ),
+              ],
+            ),
+          ),
+        if (adminShowingSummary(visible.length, w.total) case final summary?)
+          Padding(padding: const EdgeInsets.only(bottom: AppSpace.xs), child: Text(summary, style: context.textTheme.bodySmall)),
         if (loading) const Padding(padding: EdgeInsets.only(bottom: AppSpace.xs), child: LinearProgressIndicator(minHeight: 2)),
-        if (w.items.isEmpty && _typed.trim().isEmpty && _status == 'all')
+        if (w.items.isEmpty && _typed.trim().isEmpty && _status == 'all' && _source == null && _ref == null)
           AdminEmptyCard(icon: LucideIcons.users, message: l10n.adminWaitlistNone)
         else if (visible.isEmpty)
           AdminEmptyCard(key: const Key('waitlistNoMatch'), icon: LucideIcons.searchX, message: l10n.adminWlNoMatch)
         else
           _entries(visible),
-        if (w.items.length >= _limit)
+        if (w.hasMore ?? w.items.length >= _limit)
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.md),
             child: Column(
@@ -601,12 +671,39 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
     return days < 0 ? when : '$when, ${l10n.adminWlInDays(days)}';
   }
 
+  void _filterSource(String key) => setState(() {
+    _source = key == 'unknown' ? null : key;
+    _limit = _page;
+  });
+
+  /// How people got in (`by_via`): a batch, by hand, a campaign code, a member's invite, or still waiting.
+  Widget _byVia(List<WaitlistStatsBySourceInner> rows) {
+    final l10n = context.l10n;
+    Widget n(int v) => Text('$v');
+    String label(BuildContext c, String key) =>
+        key == 'waiting' ? l10n.adminWaitlistStatusWaiting : key == 'invite' ? l10n.adminWlViaInvite : waitlistViaLabel(c, key) ?? key;
+    return AdminDataList<WaitlistStatsBySourceInner>(
+      items: rows,
+      itemKey: (f) => Key('waitlistVia-${f.key}'),
+      title: (f) => label(context, f.key),
+      subtitle: (c, f) => l10n.adminWaitlistSourceRow(f.listed, f.admitted, f.joined, f.firstChat),
+      columns: [
+        AdminColumn(label: 'How', flex: 2, cell: (c, f) => Text(label(c, f.key), style: const TextStyle(fontWeight: FontWeight.w600))),
+        AdminColumn(label: l10n.adminWlColListed, numeric: true, cell: (c, f) => n(f.listed)),
+        AdminColumn(label: l10n.adminWaitlistStatusAdmitted, numeric: true, cell: (c, f) => n(f.admitted)),
+        AdminColumn(label: l10n.adminWaitlistJoined, numeric: true, cell: (c, f) => n(f.joined)),
+        AdminColumn(label: l10n.adminWaitlistFirstChat, numeric: true, cell: (c, f) => n(f.firstChat)),
+      ],
+    );
+  }
+
   Widget _bySource(List<WaitlistStatsBySourceInner> rows) {
     final l10n = context.l10n;
     Widget n(int v) => Text('$v');
     return AdminDataList<WaitlistStatsBySourceInner>(
       items: rows,
       itemKey: (f) => Key('waitlistSource-${f.key}'),
+      onTap: (f) => _filterSource(f.key),
       title: (f) => waitlistSourceLabel(context, f.key),
       subtitle: (c, f) => l10n.adminWaitlistSourceRow(f.listed, f.admitted, f.joined, f.firstChat),
       columns: [
@@ -658,6 +755,14 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
     );
     bool hasNote(WaitlistEntry e) => e.note != null && e.note!.trim().isNotEmpty;
     Widget selfHosts() => AdminStatusPill(l10n.adminWaitlistSelfHosts, tone: AdminTone.info, icon: LucideIcons.server);
+    // When they were let in and made an account.
+    String? dates(WaitlistEntry e) {
+      final parts = [
+        if (e.admittedAt case final DateTime at) 'Let in ${at.toLocal().formattedDate(context)}',
+        if (e.joinedAt case final DateTime at) 'Joined ${at.toLocal().formattedDate(context)}',
+      ];
+      return parts.isEmpty ? null : parts.join(' · ');
+    }
     // Waiting on a member's invite (D-592): whose, and how many that member can give right now.
     Widget? invited(WaitlistEntry e) {
       final by = e.invitedBy;
@@ -681,7 +786,10 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
         if (waitlistViaLabel(c, e.admittedVia) case final via?) AdminStatusPill(via, icon: LucideIcons.keyRound),
         if (e.selfHosting) selfHosts(),
         ?invited(e),
+        if (e.priority > 0) AdminStatusPill('Priority ${e.priority}', tone: AdminTone.warning),
+        if (e.ref case final String r) AdminStatusPill('Ref $r', icon: LucideIcons.link),
         Padding(padding: const EdgeInsets.only(top: 2), child: TimeAgo(e.createdAt, style: muted)),
+        if (dates(e) case final String d) SizedBox(width: double.infinity, child: Text(d, style: muted)),
         if (hasNote(e)) SizedBox(width: double.infinity, child: note(e)),
       ],
       trailing: (c, e) => _actions(e),
@@ -719,11 +827,24 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(waitlistSourceLabel(c, e.source_), maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (e.ref case final String r) Text('Ref $r', maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
               if (waitlistViaLabel(c, e.admittedVia) case final via?) Text(via, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+              if (e.priority > 0) Text('Priority ${e.priority}', maxLines: 1, style: muted),
             ],
           ),
         ),
-        AdminColumn(label: l10n.adminWlColJoined, flex: 2, cell: (c, e) => TimeAgo(e.createdAt, style: muted)),
+        AdminColumn(
+          label: l10n.adminWlColJoined,
+          flex: 2,
+          cell: (c, e) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TimeAgo(e.createdAt, style: muted),
+              if (dates(e) case final String d) Text(d, maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -741,6 +862,23 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
             icon: LucideIcons.userCheck,
             onSelected: () => _admitOne(e),
           ),
+        if (e.source_ case final String src when src != _source)
+          AdminMenuAction(
+            key: Key('waitlistSameSource-${e.id}'),
+            label: 'Everyone from ${waitlistSourceLabel(context, src)}',
+            icon: LucideIcons.filter,
+            onSelected: () => _filterSource(src),
+          ),
+        if (e.ref case final String r when r != _ref)
+          AdminMenuAction(
+            key: Key('waitlistSameRef-${e.id}'),
+            label: 'Everyone with ref $r',
+            icon: LucideIcons.link,
+            onSelected: () => setState(() {
+              _ref = r;
+              _limit = _page;
+            }),
+          ),
         AdminMenuAction(
           key: Key('waitlistCopy-${e.id}'),
           label: l10n.adminWlCopyEmail,
@@ -754,6 +892,58 @@ class _AdminWaitlistTabState extends ConsumerState<AdminWaitlistTab> {
           destructive: true,
           onSelected: () => _remove(e),
         ),
+      ],
+    );
+  }
+}
+
+/// Sign-ups, let-ins and new accounts per day over the last 30 days, and how long people wait to be
+/// let in and then to make an account (ADMIN-VISIBILITY-PLAN §4.7). Nothing on an older server.
+class _WaitlistTrend extends StatelessWidget {
+  const _WaitlistTrend({required this.stats});
+  final WaitlistStats stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = stats.days;
+    if (days == null) return const SizedBox.shrink();
+    String hours(num? h) => h == null ? '–' : adminMinutesLabel(h * 60);
+    return Column(
+      key: const Key('waitlistTrend'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: AppSpace.sm),
+        AdminStatStrip(
+          maxColumns: 2,
+          stats: [
+            AdminStat(
+              key: const Key('waitlistToInvite'),
+              label: 'Median wait to be let in (90 days)',
+              value: hours(stats.medianHoursToInvite),
+              icon: LucideIcons.hourglass,
+            ),
+            AdminStat(
+              key: const Key('waitlistToJoin'),
+              label: 'Median let in → account (90 days)',
+              value: hours(stats.medianHoursToJoin),
+              icon: LucideIcons.userCheck,
+            ),
+          ],
+        ),
+        if (days.any((d) => d.listed > 0 || d.admitted > 0 || d.joined > 0)) ...[
+          const SizedBox(height: AppSpace.sm),
+          AppCard(
+            padding: const EdgeInsets.all(AppSpace.md),
+            child: AdminDayBars(
+              days: [for (final d in days) d.day],
+              series: [
+                AdminDaySeries('Signed up', adminToneColor(context, AdminTone.info), [for (final d in days) d.listed]),
+                AdminDaySeries('Let in', adminToneColor(context, AdminTone.primary), [for (final d in days) d.admitted]),
+                AdminDaySeries('Made an account', adminToneColor(context, AdminTone.positive), [for (final d in days) d.joined]),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

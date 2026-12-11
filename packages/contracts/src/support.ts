@@ -103,8 +103,57 @@ export const SupportTicketRow = z
     org_name: z.string().nullable(),
     created_at: z.iso.datetime({ offset: true }),
     closed_at: z.iso.datetime({ offset: true }).nullable(),
+    /** The sender's account, for opening them in Admin → Users. */
+    user_id: Uuid.nullable().optional(),
+    /** When an owner first replied from the admin console; null until then. */
+    first_reply_at: z.iso.datetime({ offset: true }).nullable().optional(),
+    reply_count: z.number().int().optional(),
   })
   .openapi("SupportTicketRow");
+
+/** One owner reply on a support ticket, written in the admin console. */
+export const SupportTicketReply = z
+  .object({
+    id: Uuid,
+    body: z.string(),
+    /** False when the owner only logged a reply they sent from the support inbox. */
+    emailed: z.boolean(),
+    author_email: z.string().nullable(),
+    created_at: z.iso.datetime({ offset: true }),
+  })
+  .openapi("SupportTicketReply");
+
+/** A ticket with its message and the owners' replies. */
+export const SupportTicketDetail = SupportTicketRow.extend({
+  /** The message as sent; null for tickets sent before messages were kept, or after the sender's
+   * account was deleted. */
+  message: z.string().nullable(),
+  replies: z.array(SupportTicketReply),
+}).openapi("SupportTicketDetail");
+
+export const SupportTicketReplyRequest = z
+  .object({
+    body: z.string().trim().min(1).max(20000),
+    /** Email it to the sender (default). False only logs a reply already sent from the inbox. */
+    send_email: z.boolean().default(true),
+    /** Close the ticket after replying. */
+    close: z.boolean().default(false),
+  })
+  .openapi("SupportTicketReplyRequest");
+
+/** Support numbers over every ticket, for the admin console. */
+export const SupportTicketStats = z
+  .object({
+    /** Median minutes from a ticket to its first owner reply, tickets of the last 30 days. */
+    median_first_reply_minutes: z.number().nullable(),
+    /** Median minutes from a ticket to closing it, tickets of the last 30 days. */
+    median_resolution_minutes: z.number().nullable(),
+    /** Tickets opened and closed each day, the last 30 days (UTC), oldest first. */
+    days: z.array(
+      z.object({ day: z.string(), opened: z.number().int(), closed: z.number().int() }),
+    ),
+  })
+  .openapi("SupportTicketStats");
 
 /** Feedback from the app (D-536): an idea, something liked or disliked, or something confusing. */
 export const FeedbackKind = z

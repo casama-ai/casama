@@ -260,7 +260,7 @@ class AdminTestimonial {
 
 
   @JsonKey(
-
+    
     name: r'translations',
     required: false,
     includeIfNull: false,
@@ -272,7 +272,7 @@ class AdminTestimonial {
 
 
   @JsonKey(
-
+    
     name: r'created_at',
     required: true,
     includeIfNull: false,

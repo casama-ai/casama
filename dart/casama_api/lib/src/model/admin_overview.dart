@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/admin_overview_with_team.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -37,6 +38,8 @@ class AdminOverview {
     required  this.computersRunning,
 
     required  this.devicesOnline,
+
+     this.withTeam,
   });
 
   @JsonKey(
@@ -147,6 +150,18 @@ class AdminOverview {
 
 
 
+  @JsonKey(
+    
+    name: r'with_team',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminOverviewWithTeam? withTeam;
+
+
+
 
 
     @override
@@ -159,7 +174,8 @@ class AdminOverview {
       other.failedRuns24h == failedRuns24h &&
       other.cost24hUsd == cost24hUsd &&
       other.computersRunning == computersRunning &&
-      other.devicesOnline == devicesOnline;
+      other.devicesOnline == devicesOnline &&
+      other.withTeam == withTeam;
 
     @override
     int get hashCode =>
@@ -171,7 +187,8 @@ class AdminOverview {
         failedRuns24h.hashCode +
         cost24hUsd.hashCode +
         computersRunning.hashCode +
-        devicesOnline.hashCode;
+        devicesOnline.hashCode +
+        withTeam.hashCode;
 
   factory AdminOverview.fromJson(Map<String, dynamic> json) => _$AdminOverviewFromJson(json);
 

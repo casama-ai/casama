@@ -13,6 +13,10 @@ abstract class _$AdminUserListCWProxy {
 
   AdminUserList hasMore(bool? hasMore);
 
+  AdminUserList counts(AdminUserListCounts? counts);
+
+  AdminUserList facets(AdminUserListFacets? facets);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminUserList(...).copyWith.fieldName(value)`.
@@ -21,7 +25,13 @@ abstract class _$AdminUserListCWProxy {
   /// ```dart
   /// AdminUserList(...).copyWith(id: 12, name: "My name")
   /// ```
-  AdminUserList call({List<AdminUser> items, int? total, bool? hasMore});
+  AdminUserList call({
+    List<AdminUser> items,
+    int? total,
+    bool? hasMore,
+    AdminUserListCounts? counts,
+    AdminUserListFacets? facets,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +50,12 @@ class _$AdminUserListCWProxyImpl implements _$AdminUserListCWProxy {
   @override
   AdminUserList hasMore(bool? hasMore) => call(hasMore: hasMore);
 
+  @override
+  AdminUserList counts(AdminUserListCounts? counts) => call(counts: counts);
+
+  @override
+  AdminUserList facets(AdminUserListFacets? facets) => call(facets: facets);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminUserList(...).copyWith.fieldName(value)`.
@@ -53,6 +69,8 @@ class _$AdminUserListCWProxyImpl implements _$AdminUserListCWProxy {
     Object? items = const $CopyWithPlaceholder(),
     Object? total = const $CopyWithPlaceholder(),
     Object? hasMore = const $CopyWithPlaceholder(),
+    Object? counts = const $CopyWithPlaceholder(),
+    Object? facets = const $CopyWithPlaceholder(),
   }) {
     return AdminUserList(
       items: items == const $CopyWithPlaceholder() || items == null
@@ -67,6 +85,14 @@ class _$AdminUserListCWProxyImpl implements _$AdminUserListCWProxy {
           ? _value.hasMore
           // ignore: cast_nullable_to_non_nullable
           : hasMore as bool?,
+      counts: counts == const $CopyWithPlaceholder()
+          ? _value.counts
+          // ignore: cast_nullable_to_non_nullable
+          : counts as AdminUserListCounts?,
+      facets: facets == const $CopyWithPlaceholder()
+          ? _value.facets
+          // ignore: cast_nullable_to_non_nullable
+          : facets as AdminUserListFacets?,
     );
   }
 }
@@ -94,6 +120,18 @@ AdminUserList _$AdminUserListFromJson(Map<String, dynamic> json) =>
         ),
         total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
         hasMore: $checkedConvert('has_more', (v) => v as bool?),
+        counts: $checkedConvert(
+          'counts',
+          (v) => v == null
+              ? null
+              : AdminUserListCounts.fromJson(v as Map<String, dynamic>),
+        ),
+        facets: $checkedConvert(
+          'facets',
+          (v) => v == null
+              ? null
+              : AdminUserListFacets.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     }, fieldKeyMap: const {'hasMore': 'has_more'});
@@ -103,4 +141,6 @@ Map<String, dynamic> _$AdminUserListToJson(AdminUserList instance) =>
       'items': instance.items.map((e) => e.toJson()).toList(),
       'total': ?instance.total,
       'has_more': ?instance.hasMore,
+      'counts': ?instance.counts?.toJson(),
+      'facets': ?instance.facets?.toJson(),
     };

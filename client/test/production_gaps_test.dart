@@ -246,15 +246,49 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('ticket-C-XYZ789')), findsOneWidget);
     await tester.enterText(find.byKey(const Key('ticketSearch')), 'ana@');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('ticket-C-ABC234')), findsOneWidget);
     expect(find.byKey(const Key('ticket-C-XYZ789')), findsNothing);
     await tester.enterText(find.byKey(const Key('ticketSearch')), 'xyz7');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('ticket-C-ABC234')), findsNothing);
     expect(find.byKey(const Key('ticket-C-XYZ789')), findsOneWidget);
     // Topics show as words.
     expect(find.textContaining('billing'), findsNothing);
+  });
+
+  testWidgets('a support ticket opens with its message and takes a reply by email', (tester) async {
+    await setSize(tester, const Size(900, 1400));
+    final backend = FakeBackend()
+      ..tickets = [
+        SupportTicketRow(
+          reference: 'C-ABC234',
+          topic: 'billing',
+          subject: 'Charged twice',
+          status: SupportTicketRowStatusEnum.open,
+          userEmail: 'ana@example.com',
+          orgId: null,
+          orgName: null,
+          createdAt: DateTime.utc(2026, 11, 15),
+          closedAt: null,
+        ),
+      ];
+    await tester.pumpWidget(_app(backend, const Scaffold(body: SupportTicketsTab())));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ticket-C-ABC234')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ticketMessage')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('ticketReplyField')), 'We refunded it.');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('ticketReplyClose')));
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('ticketReplySend')));
+    await tester.tap(find.byKey(const Key('ticketReplySend')));
+    await tester.pumpAndSettle();
+    expect(backend.ticketReplies, [('C-ABC234', 'We refunded it.', true, true)]);
+    expect(find.text('We refunded it.'), findsOneWidget);
   });
 
   testWidgets('tips and news emails can be turned off (D-302)', (tester) async {

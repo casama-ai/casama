@@ -18,7 +18,9 @@ enum CostGroup {
       @JsonValue(r'model')
       model(r'model'),
       @JsonValue(r'workspace')
-      workspace(r'workspace');
+      workspace(r'workspace'),
+      @JsonValue(r'user')
+      user(r'user');
 
   const CostGroup(this.value);
 

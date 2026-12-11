@@ -6,6 +6,7 @@ import 'package:casama_api/src/model/abuse_cluster_action_request.dart';
 import 'package:casama_api/src/model/abuse_cluster_list.dart';
 import 'package:casama_api/src/model/abuse_event.dart';
 import 'package:casama_api/src/model/abuse_event_list.dart';
+import 'package:casama_api/src/model/abuse_event_list_days_inner.dart';
 import 'package:casama_api/src/model/abuse_override.dart';
 import 'package:casama_api/src/model/abuse_override_list.dart';
 import 'package:casama_api/src/model/accept_bot_link_request.dart';
@@ -32,14 +33,19 @@ import 'package:casama_api/src/model/admin_agent_request.dart';
 import 'package:casama_api/src/model/admin_agent_request_list.dart';
 import 'package:casama_api/src/model/admin_app_browser.dart';
 import 'package:casama_api/src/model/admin_attention.dart';
+import 'package:casama_api/src/model/admin_audit_entry.dart';
+import 'package:casama_api/src/model/admin_audit_list.dart';
+import 'package:casama_api/src/model/admin_audit_list_counts.dart';
 import 'package:casama_api/src/model/admin_bot_setting.dart';
 import 'package:casama_api/src/model/admin_browser_guard.dart';
 import 'package:casama_api/src/model/admin_call_limits.dart';
 import 'package:casama_api/src/model/admin_check.dart';
 import 'package:casama_api/src/model/admin_client_tuning.dart';
 import 'package:casama_api/src/model/admin_computer_sleep.dart';
+import 'package:casama_api/src/model/admin_cost_insights.dart';
 import 'package:casama_api/src/model/admin_cost_key.dart';
 import 'package:casama_api/src/model/admin_cost_key_list.dart';
+import 'package:casama_api/src/model/admin_cost_plan_margin.dart';
 import 'package:casama_api/src/model/admin_cost_row.dart';
 import 'package:casama_api/src/model/admin_cost_totals.dart';
 import 'package:casama_api/src/model/admin_costs.dart';
@@ -59,7 +65,9 @@ import 'package:casama_api/src/model/admin_domain.dart';
 import 'package:casama_api/src/model/admin_domain_order.dart';
 import 'package:casama_api/src/model/admin_domains.dart';
 import 'package:casama_api/src/model/admin_domains_counts.dart';
+import 'package:casama_api/src/model/admin_domains_domain_counts.dart';
 import 'package:casama_api/src/model/admin_failed_run.dart';
+import 'package:casama_api/src/model/admin_failed_run_code.dart';
 import 'package:casama_api/src/model/admin_failed_run_list.dart';
 import 'package:casama_api/src/model/admin_growth.dart';
 import 'package:casama_api/src/model/admin_growth_cohort.dart';
@@ -71,6 +79,7 @@ import 'package:casama_api/src/model/admin_growth_failure.dart';
 import 'package:casama_api/src/model/admin_growth_first_steps.dart';
 import 'package:casama_api/src/model/admin_growth_language.dart';
 import 'package:casama_api/src/model/admin_growth_money.dart';
+import 'package:casama_api/src/model/admin_growth_paywall_other.dart';
 import 'package:casama_api/src/model/admin_growth_paywall_source.dart';
 import 'package:casama_api/src/model/admin_growth_plan.dart';
 import 'package:casama_api/src/model/admin_growth_platform.dart';
@@ -90,6 +99,8 @@ import 'package:casama_api/src/model/admin_live_person.dart';
 import 'package:casama_api/src/model/admin_live_platform.dart';
 import 'package:casama_api/src/model/admin_mail_address.dart';
 import 'package:casama_api/src/model/admin_mail_addresses200_response.dart';
+import 'package:casama_api/src/model/admin_mail_addresses200_response_counts.dart';
+import 'package:casama_api/src/model/admin_mail_addresses200_response_daily_inner.dart';
 import 'package:casama_api/src/model/admin_mail_reserved_names.dart';
 import 'package:casama_api/src/model/admin_margin.dart';
 import 'package:casama_api/src/model/admin_margin_by_day_inner.dart';
@@ -100,13 +111,20 @@ import 'package:casama_api/src/model/admin_model_access_casama_models.dart';
 import 'package:casama_api/src/model/admin_model_catalog.dart';
 import 'package:casama_api/src/model/admin_org.dart';
 import 'package:casama_api/src/model/admin_org_bot_summary.dart';
+import 'package:casama_api/src/model/admin_org_channel_summary.dart';
+import 'package:casama_api/src/model/admin_org_computer_summary.dart';
+import 'package:casama_api/src/model/admin_org_daily_runs.dart';
 import 'package:casama_api/src/model/admin_org_detail.dart';
+import 'package:casama_api/src/model/admin_org_detail_totals.dart';
 import 'package:casama_api/src/model/admin_org_detail_usage.dart';
 import 'package:casama_api/src/model/admin_org_domain_summary.dart';
 import 'package:casama_api/src/model/admin_org_list.dart';
+import 'package:casama_api/src/model/admin_org_list_counts.dart';
+import 'package:casama_api/src/model/admin_org_list_totals.dart';
 import 'package:casama_api/src/model/admin_org_mail_summary.dart';
 import 'package:casama_api/src/model/admin_org_member_summary.dart';
 import 'package:casama_api/src/model/admin_overview.dart';
+import 'package:casama_api/src/model/admin_overview_with_team.dart';
 import 'package:casama_api/src/model/admin_partner.dart';
 import 'package:casama_api/src/model/admin_partner_code.dart';
 import 'package:casama_api/src/model/admin_partner_commission.dart';
@@ -119,6 +137,16 @@ import 'package:casama_api/src/model/admin_pin_state.dart';
 import 'package:casama_api/src/model/admin_plan.dart';
 import 'package:casama_api/src/model/admin_price_tables.dart';
 import 'package:casama_api/src/model/admin_pricing.dart';
+import 'package:casama_api/src/model/admin_revenue.dart';
+import 'package:casama_api/src/model/admin_revenue_code.dart';
+import 'package:casama_api/src/model/admin_revenue_country.dart';
+import 'package:casama_api/src/model/admin_revenue_day.dart';
+import 'package:casama_api/src/model/admin_revenue_kind.dart';
+import 'package:casama_api/src/model/admin_revenue_period.dart';
+import 'package:casama_api/src/model/admin_revenue_plan.dart';
+import 'package:casama_api/src/model/admin_revenue_promotions.dart';
+import 'package:casama_api/src/model/admin_revenue_reset.dart';
+import 'package:casama_api/src/model/admin_revenue_source.dart';
 import 'package:casama_api/src/model/admin_search_hit.dart';
 import 'package:casama_api/src/model/admin_search_response.dart';
 import 'package:casama_api/src/model/admin_service.dart';
@@ -135,10 +163,17 @@ import 'package:casama_api/src/model/admin_user_detail_online.dart';
 import 'package:casama_api/src/model/admin_user_detail_usage.dart';
 import 'package:casama_api/src/model/admin_user_device_summary.dart';
 import 'package:casama_api/src/model/admin_user_journey_event.dart';
+import 'package:casama_api/src/model/admin_user_journey_page.dart';
 import 'package:casama_api/src/model/admin_user_journey_summary.dart';
 import 'package:casama_api/src/model/admin_user_journey_summary_steps.dart';
 import 'package:casama_api/src/model/admin_user_list.dart';
+import 'package:casama_api/src/model/admin_user_list_counts.dart';
+import 'package:casama_api/src/model/admin_user_list_facets.dart';
+import 'package:casama_api/src/model/admin_user_list_facets_platforms_inner.dart';
+import 'package:casama_api/src/model/admin_user_payment.dart';
 import 'package:casama_api/src/model/admin_user_reset_summary.dart';
+import 'package:casama_api/src/model/admin_user_run.dart';
+import 'package:casama_api/src/model/admin_user_run_list.dart';
 import 'package:casama_api/src/model/admin_user_ticket_summary.dart';
 import 'package:casama_api/src/model/admin_user_workspace_summary.dart';
 import 'package:casama_api/src/model/admin_vendor.dart';
@@ -356,6 +391,7 @@ import 'package:casama_api/src/model/connection_settings.dart';
 import 'package:casama_api/src/model/content_author.dart';
 import 'package:casama_api/src/model/content_report.dart';
 import 'package:casama_api/src/model/content_report_list.dart';
+import 'package:casama_api/src/model/content_report_list_counts.dart';
 import 'package:casama_api/src/model/conversation.dart';
 import 'package:casama_api/src/model/conversation_list.dart';
 import 'package:casama_api/src/model/conversation_outcome.dart';
@@ -515,6 +551,7 @@ import 'package:casama_api/src/model/export_pack_request_look.dart';
 import 'package:casama_api/src/model/fare_watch.dart';
 import 'package:casama_api/src/model/fare_watch_list.dart';
 import 'package:casama_api/src/model/feedback_list.dart';
+import 'package:casama_api/src/model/feedback_list_counts.dart';
 import 'package:casama_api/src/model/feedback_request.dart';
 import 'package:casama_api/src/model/feedback_row.dart';
 import 'package:casama_api/src/model/feedback_sent.dart';
@@ -723,6 +760,7 @@ import 'package:casama_api/src/model/model_option.dart';
 import 'package:casama_api/src/model/model_option_list.dart';
 import 'package:casama_api/src/model/model_policy.dart';
 import 'package:casama_api/src/model/model_speed.dart';
+import 'package:casama_api/src/model/model_speed_day.dart';
 import 'package:casama_api/src/model/model_speed_ignored_inner.dart';
 import 'package:casama_api/src/model/model_speed_providers_inner.dart';
 import 'package:casama_api/src/model/model_speed_window.dart';
@@ -997,6 +1035,7 @@ import 'package:casama_api/src/model/secret_resolved_event.dart';
 import 'package:casama_api/src/model/secret_resolved_event_payload.dart';
 import 'package:casama_api/src/model/secret_store_settings.dart';
 import 'package:casama_api/src/model/selfhost_license_list.dart';
+import 'package:casama_api/src/model/selfhost_license_list_counts.dart';
 import 'package:casama_api/src/model/selfhost_license_row.dart';
 import 'package:casama_api/src/model/selfhost_stats.dart';
 import 'package:casama_api/src/model/selfhost_stats_by_edition_inner.dart';
@@ -1019,6 +1058,7 @@ import 'package:casama_api/src/model/set_admin_bot_request.dart';
 import 'package:casama_api/src/model/set_admin_pin_request.dart';
 import 'package:casama_api/src/model/set_ads_measurement_request.dart';
 import 'package:casama_api/src/model/set_age_band_request.dart';
+import 'package:casama_api/src/model/set_analytics_instance_request.dart';
 import 'package:casama_api/src/model/set_analytics_opt_out_request.dart';
 import 'package:casama_api/src/model/set_attribution_request.dart';
 import 'package:casama_api/src/model/set_bot_a2a_request.dart';
@@ -1115,9 +1155,15 @@ import 'package:casama_api/src/model/support_message.dart';
 import 'package:casama_api/src/model/support_place.dart';
 import 'package:casama_api/src/model/support_source.dart';
 import 'package:casama_api/src/model/support_ticket.dart';
+import 'package:casama_api/src/model/support_ticket_detail.dart';
 import 'package:casama_api/src/model/support_ticket_list.dart';
+import 'package:casama_api/src/model/support_ticket_list_counts.dart';
+import 'package:casama_api/src/model/support_ticket_reply.dart';
+import 'package:casama_api/src/model/support_ticket_reply_request.dart';
 import 'package:casama_api/src/model/support_ticket_request.dart';
 import 'package:casama_api/src/model/support_ticket_row.dart';
+import 'package:casama_api/src/model/support_ticket_stats.dart';
+import 'package:casama_api/src/model/support_ticket_stats_days_inner.dart';
 import 'package:casama_api/src/model/support_web_chat_reply.dart';
 import 'package:casama_api/src/model/support_web_chat_request.dart';
 import 'package:casama_api/src/model/support_web_chat_request_messages_inner.dart';
@@ -1260,6 +1306,7 @@ import 'package:casama_api/src/model/waitlist_page.dart';
 import 'package:casama_api/src/model/waitlist_proof.dart';
 import 'package:casama_api/src/model/waitlist_stats.dart';
 import 'package:casama_api/src/model/waitlist_stats_by_source_inner.dart';
+import 'package:casama_api/src/model/waitlist_stats_days_inner.dart';
 import 'package:casama_api/src/model/wallpaper_download_request.dart';
 import 'package:casama_api/src/model/wallpaper_photo.dart';
 import 'package:casama_api/src/model/wallpaper_photo_list.dart';
@@ -1305,6 +1352,7 @@ import 'package:casama_api/src/model/widget_push_token_saved.dart';
 import 'package:casama_api/src/model/wipe_user_request.dart';
 import 'package:casama_api/src/model/wipe_user_result.dart';
 import 'package:casama_api/src/model/wipe_user_result_store_plans_inner.dart';
+import 'package:casama_api/src/model/worker_queue.dart';
 import 'package:casama_api/src/model/workspace_badge.dart';
 import 'package:casama_api/src/model/workspace_badge_list.dart';
 import 'package:casama_api/src/model/workspace_files_export.dart';
@@ -1350,6 +1398,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AbuseEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseEventList':
           return AbuseEventList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AbuseEventListDaysInner':
+          return AbuseEventListDaysInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseOverride':
           return AbuseOverride.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AbuseOverrideList':
@@ -1405,6 +1455,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminAppBrowser.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminAttention':
           return AdminAttention.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAuditEntry':
+          return AdminAuditEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAuditList':
+          return AdminAuditList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAuditListCounts':
+          return AdminAuditListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBotSetting':
           return AdminBotSetting.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrowserGuard':
@@ -1417,10 +1473,14 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminClientTuning.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminComputerSleep':
           return AdminComputerSleep.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminCostInsights':
+          return AdminCostInsights.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostKey':
           return AdminCostKey.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostKeyList':
           return AdminCostKeyList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminCostPlanMargin':
+          return AdminCostPlanMargin.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostRow':
           return AdminCostRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCostTotals':
@@ -1462,8 +1522,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminDomains.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminDomainsCounts':
           return AdminDomainsCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminDomainsDomainCounts':
+          return AdminDomainsDomainCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminFailedRun':
           return AdminFailedRun.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminFailedRunCode':
+          return AdminFailedRunCode.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminFailedRunList':
           return AdminFailedRunList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowth':
@@ -1486,6 +1550,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminGrowthLanguage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthMoney':
           return AdminGrowthMoney.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminGrowthPaywallOther':
+          return AdminGrowthPaywallOther.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthPaywallSource':
           return AdminGrowthPaywallSource.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthPlan':
@@ -1524,6 +1590,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminMailAddress.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminMailAddresses200Response':
           return AdminMailAddresses200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminMailAddresses200ResponseCounts':
+          return AdminMailAddresses200ResponseCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminMailAddresses200ResponseDailyInner':
+          return AdminMailAddresses200ResponseDailyInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminMailReservedNames':
           return AdminMailReservedNames.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminMargin':
@@ -1544,20 +1614,34 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminOrg.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgBotSummary':
           return AdminOrgBotSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgChannelSummary':
+          return AdminOrgChannelSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgComputerSummary':
+          return AdminOrgComputerSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgDailyRuns':
+          return AdminOrgDailyRuns.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgDetail':
           return AdminOrgDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgDetailTotals':
+          return AdminOrgDetailTotals.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgDetailUsage':
           return AdminOrgDetailUsage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgDomainSummary':
           return AdminOrgDomainSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgList':
           return AdminOrgList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgListCounts':
+          return AdminOrgListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOrgListTotals':
+          return AdminOrgListTotals.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgMailSummary':
           return AdminOrgMailSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOrgMemberSummary':
           return AdminOrgMemberSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminOverview':
           return AdminOverview.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminOverviewWithTeam':
+          return AdminOverviewWithTeam.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPartner':
           return AdminPartner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPartnerCode':
@@ -1582,6 +1666,26 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminPriceTables.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminPricing':
           return AdminPricing.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenue':
+          return AdminRevenue.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueCode':
+          return AdminRevenueCode.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueCountry':
+          return AdminRevenueCountry.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueDay':
+          return AdminRevenueDay.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueKind':
+          return AdminRevenueKind.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenuePeriod':
+          return AdminRevenuePeriod.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenuePlan':
+          return AdminRevenuePlan.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenuePromotions':
+          return AdminRevenuePromotions.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueReset':
+          return AdminRevenueReset.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminRevenueSource':
+          return AdminRevenueSource.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminSearchHit':
           return AdminSearchHit.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminSearchResponse':
@@ -1614,14 +1718,28 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminUserDeviceSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserJourneyEvent':
           return AdminUserJourneyEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserJourneyPage':
+          return AdminUserJourneyPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserJourneySummary':
           return AdminUserJourneySummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserJourneySummarySteps':
           return AdminUserJourneySummarySteps.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserList':
           return AdminUserList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserListCounts':
+          return AdminUserListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserListFacets':
+          return AdminUserListFacets.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserListFacetsPlatformsInner':
+          return AdminUserListFacetsPlatformsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserPayment':
+          return AdminUserPayment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserResetSummary':
           return AdminUserResetSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserRun':
+          return AdminUserRun.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUserRunList':
+          return AdminUserRunList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserTicketSummary':
           return AdminUserTicketSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUserWorkspaceSummary':
@@ -2083,6 +2201,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ContentReport.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ContentReportList':
           return ContentReportList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ContentReportListCounts':
+          return ContentReportListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Conversation':
           return Conversation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConversationList':
@@ -2428,6 +2548,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'FeedbackList':
           return FeedbackList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'FeedbackListCounts':
+          return FeedbackListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FeedbackRequest':
           return FeedbackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FeedbackRow':
@@ -2877,6 +2999,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ModelPolicy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ModelSpeed':
           return ModelSpeed.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ModelSpeedDay':
+          return ModelSpeedDay.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ModelSpeedIgnoredInner':
           return ModelSpeedIgnoredInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ModelSpeedProvidersInner':
@@ -3485,6 +3609,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SecretStoreSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SelfhostLicenseList':
           return SelfhostLicenseList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SelfhostLicenseListCounts':
+          return SelfhostLicenseListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SelfhostLicenseRow':
           return SelfhostLicenseRow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SelfhostStats':
@@ -3529,6 +3655,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SetAdsMeasurementRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetAgeBandRequest':
           return SetAgeBandRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SetAnalyticsInstanceRequest':
+          return SetAnalyticsInstanceRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetAnalyticsOptOutRequest':
           return SetAnalyticsOptOutRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SetAttributionRequest':
@@ -3730,12 +3858,24 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return SupportSource.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTicket':
           return SupportTicket.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketDetail':
+          return SupportTicketDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTicketList':
           return SupportTicketList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketListCounts':
+          return SupportTicketListCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketReply':
+          return SupportTicketReply.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketReplyRequest':
+          return SupportTicketReplyRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTicketRequest':
           return SupportTicketRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTicketRow':
           return SupportTicketRow.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketStats':
+          return SupportTicketStats.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SupportTicketStatsDaysInner':
+          return SupportTicketStatsDaysInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SupportTopic':
           
           
@@ -4047,6 +4187,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return WaitlistStats.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WaitlistStatsBySourceInner':
           return WaitlistStatsBySourceInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WaitlistStatsDaysInner':
+          return WaitlistStatsDaysInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WallpaperDownloadRequest':
           return WallpaperDownloadRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WallpaperPhoto':
@@ -4152,6 +4294,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return WipeUserResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WipeUserResultStorePlansInner':
           return WipeUserResultStorePlansInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WorkerQueue':
+          return WorkerQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WorkspaceBadge':
           return WorkspaceBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WorkspaceBadgeList':

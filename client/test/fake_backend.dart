@@ -1449,7 +1449,30 @@ class FakeBackend implements Backend {
   List<ContentReport> contentReports = [];
   final reviewed = <(String, bool, bool)>[];
   @override
-  Future<List<ContentReport>> adminContentReports({String status = 'open'}) async => contentReports;
+  Future<ContentReportList> adminContentReports({String status = 'open', String? targetKind, int limit = 100, int offset = 0}) async {
+    bool inStatus(ContentReport r) =>
+        status == 'all' ||
+        r.status.value == status ||
+        (status == 'done' && r.status != ContentReportStatusEnum.open);
+    final matching = [for (final r in contentReports) if (inStatus(r) && (targetKind == null || r.targetKind.value == targetKind)) r];
+    int count(bool Function(ContentReport) f) => contentReports.where(f).length;
+    final page = matching.skip(offset).take(limit).toList();
+    return ContentReportList(
+      items: page,
+      total: matching.length,
+      hasMore: offset + page.length < matching.length,
+      counts: ContentReportListCounts(
+        open: count((r) => r.status == ContentReportStatusEnum.open),
+        actioned: count((r) => r.status == ContentReportStatusEnum.actioned),
+        dismissed: count((r) => r.status == ContentReportStatusEnum.dismissed),
+        done: count((r) => r.status != ContentReportStatusEnum.open),
+        all: contentReports.length,
+      ),
+      countsByKind: {
+        for (final r in contentReports.where(inStatus)) r.targetKind.value: count((x) => inStatus(x) && x.targetKind == r.targetKind),
+      },
+    );
+  }
 
   AdminDomains adminDomainsData = AdminDomains(
     counts: AdminDomainsCounts(connected: 0, registered: 0, liveHosts: 0, suspended: 0),
@@ -1458,8 +1481,38 @@ class FakeBackend implements Backend {
     domains: const [],
   );
   final adminDomainActions = <String>[];
+  final adminDomainQueries = <({String query, String filter, int? limit})>[];
   @override
-  Future<AdminDomains> adminDomains() async => adminDomainsData;
+  Future<AdminDomains> adminDomains({String query = '', String filter = 'all', int? limit}) async {
+    adminDomainQueries.add((query: query, filter: filter, limit: limit));
+    final q = query.trim().toLowerCase();
+    final soon = DateTime.now().add(const Duration(days: 31));
+    bool live(AdminDomain d) => !d.suspended && (d.registrarStatus == null || d.registrarStatus == 'active');
+    bool expiring(AdminDomain d) => d.expiresAt != null && d.expiresAt!.isBefore(soon);
+    final matching = [
+      for (final d in adminDomainsData.domains)
+        if (q.isEmpty || d.name.toLowerCase().contains(q) || (d.orgName ?? '').toLowerCase().contains(q)) d,
+    ];
+    bool inFilter(AdminDomain d) => switch (filter) {
+      'live' => live(d),
+      'suspended' => d.suspended,
+      'expiring' => expiring(d),
+      _ => true,
+    };
+    final shown = matching.where(inFilter).toList();
+    final page = shown.take(limit ?? 500).toList();
+    return adminDomainsData.copyWith(
+      domains: page,
+      total: shown.length,
+      hasMore: page.length < shown.length,
+      domainCounts: AdminDomainsDomainCounts(
+        all: matching.length,
+        live: matching.where(live).length,
+        suspended: matching.where((d) => d.suspended).length,
+        expiring: matching.where(expiring).length,
+      ),
+    );
+  }
   @override
   Future<void> adminSuspendDomain(String id) async => adminDomainActions.add('suspend:$id');
   @override
@@ -1469,11 +1522,38 @@ class FakeBackend implements Backend {
   var adminMailList = <AdminMailAddress>[];
   final adminMailActions = <String>[];
   var adminMailReserved = <String>[];
-  @override
-  Future<List<AdminMailAddress>> adminMailAddresses() async => List.of(adminMailList);
   var adminMailSent = (sent: 0, ceiling: null as int?);
+  var adminMailDaily = <AdminMailAddresses200ResponseDailyInner>[];
   @override
-  Future<({int sent, int? ceiling})> adminMailSending() async => adminMailSent;
+  Future<AdminMailAddresses200Response> adminMailPage({String query = '', String filter = 'all', int limit = 50}) async {
+    final q = query.trim().toLowerCase();
+    final matching = [
+      for (final a in adminMailList)
+        if (q.isEmpty || a.address.toLowerCase().contains(q) || a.botName.toLowerCase().contains(q) || a.orgName.toLowerCase().contains(q)) a,
+    ];
+    int count(AdminMailAddressStatusEnum s) => matching.where((a) => a.status == s).length;
+    final shown = [
+      for (final a in matching)
+        if (filter == 'all' || a.status.name == filter) a,
+    ];
+    final page = shown.take(limit).toList();
+    return AdminMailAddresses200Response(
+      items: page,
+      sentToday: adminMailSent.sent,
+      sendCeiling: adminMailSent.ceiling,
+      total: shown.length,
+      hasMore: page.length < shown.length,
+      counts: AdminMailAddresses200ResponseCounts(
+        all: matching.length,
+        active: count(AdminMailAddressStatusEnum.active),
+        paused: count(AdminMailAddressStatusEnum.paused),
+        retired: count(AdminMailAddressStatusEnum.retired),
+        autoPaused: matching.where((a) => a.autoPaused).length,
+        workspacePaused: matching.where((a) => a.workspacePaused == true).length,
+      ),
+      daily: adminMailDaily,
+    );
+  }
   @override
   Future<AdminMailAddress> setMailAddressStatus(String id, String status) async {
     adminMailActions.add('status:$id:$status');
@@ -1528,7 +1608,56 @@ class FakeBackend implements Backend {
   List<SupportTicketRow> tickets = [];
   final closedTickets = <String>[];
   @override
-  Future<List<SupportTicketRow>> adminSupportTickets({String status = 'open'}) async => tickets;
+  Future<SupportTicketList> adminSupportTickets({String status = 'open', String? query, int limit = 100, int offset = 0}) async {
+    final q = query?.trim().toLowerCase() ?? '';
+    bool matches(SupportTicketRow t) =>
+        q.isEmpty ||
+        t.reference.toLowerCase().contains(q) ||
+        t.subject.toLowerCase().contains(q) ||
+        (t.userEmail ?? '').toLowerCase().contains(q);
+    final found = tickets.where(matches).toList();
+    final open = found.where((t) => t.status == SupportTicketRowStatusEnum.open).length;
+    final inStatus = status == 'all' ? found : [for (final t in found) if (t.status.value == status) t];
+    final page = inStatus.skip(offset).take(limit).toList();
+    return SupportTicketList(
+      items: page,
+      total: inStatus.length,
+      hasMore: offset + page.length < inStatus.length,
+      counts: SupportTicketListCounts(open: open, closed: found.length - open, all: found.length),
+      stats: ticketStats,
+    );
+  }
+  SupportTicketStats? ticketStats;
+  final ticketReplies = <(String, String, bool, bool)>[];
+  @override
+  Future<SupportTicketDetail> adminSupportTicket(String reference) async {
+    final t = tickets.firstWhere((t) => t.reference == reference);
+    return SupportTicketDetail(
+      reference: t.reference,
+      topic: t.topic,
+      subject: t.subject,
+      status: SupportTicketDetailStatusEnum.values.firstWhere((s) => s.value == t.status.value),
+      userEmail: t.userEmail,
+      orgId: t.orgId,
+      orgName: t.orgName,
+      createdAt: t.createdAt,
+      closedAt: t.closedAt,
+      userId: t.userId,
+      firstReplyAt: null,
+      replyCount: 0,
+      message: '${t.subject}\n\nThe rest of the message.',
+      replies: [
+        for (final r in ticketReplies.where((r) => r.$1 == reference))
+          SupportTicketReply(id: 'reply-${r.$2.hashCode}', body: r.$2, emailed: r.$3, authorEmail: 'owner@example.com', createdAt: DateTime.utc(2026, 11, 20)),
+      ],
+    );
+  }
+  @override
+  Future<SupportTicketDetail> adminReplySupportTicket(String reference, String body, {bool sendEmail = true, bool close = false}) async {
+    ticketReplies.add((reference, body, sendEmail, close));
+    if (close) closedTickets.add(reference);
+    return adminSupportTicket(reference);
+  }
   @override
   Future<SupportWebStats> adminSupportWebStats() async => throw UnimplementedError();
   @override
@@ -1536,8 +1665,22 @@ class FakeBackend implements Backend {
   List<FeedbackRow> feedbackRows = [];
   final feedbackStatusChanges = <String, FeedbackStatus>{};
   @override
-  Future<List<FeedbackRow>> adminFeedback({String status = 'all'}) async =>
-      [for (final f in feedbackRows) if (status == 'all' || f.status.value == status) f];
+  Future<FeedbackList> adminFeedback({String status = 'all', String? query, int limit = 100, int offset = 0}) async {
+    final q = query?.trim().toLowerCase() ?? '';
+    final found = [
+      for (final f in feedbackRows)
+        if (q.isEmpty || f.message.toLowerCase().contains(q) || (f.userEmail ?? '').toLowerCase().contains(q)) f,
+    ];
+    final inStatus = [for (final f in found) if (status == 'all' || f.status.value == status) f];
+    final page = inStatus.skip(offset).take(limit).toList();
+    int count(FeedbackStatus s) => found.where((f) => f.status == s).length;
+    return FeedbackList(
+      items: page,
+      total: inStatus.length,
+      hasMore: offset + page.length < inStatus.length,
+      counts: FeedbackListCounts(new_: count(FeedbackStatus.new_), read: count(FeedbackStatus.read), done: count(FeedbackStatus.done), all: found.length),
+    );
+  }
   @override
   Future<FeedbackRow> setFeedbackStatus(String id, FeedbackStatus status) async {
     feedbackStatusChanges[id] = status;
@@ -1958,8 +2101,12 @@ class FakeBackend implements Backend {
     return fakePartnerCode(code);
   }
   @override
-  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit}) async =>
-      adminPartnerCommissionsState.where((c) => partnerId == null || c.partnerId == partnerId).toList();
+  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit, int? offset}) async =>
+      adminPartnerCommissionsState
+          .where((c) => partnerId == null || c.partnerId == partnerId)
+          .skip(offset ?? 0)
+          .take(limit ?? 200)
+          .toList();
   @override
   Future<AdminPartnerCommission> adminUpdatePartnerCommission(
     String id,
@@ -2103,8 +2250,8 @@ class FakeBackend implements Backend {
     return next;
   }
   @override
-  Future<List<Comp>> adminComps({bool running = true, int? limit}) async =>
-      [for (final c in adminCompList) if (!running || c.endedAt == null) c];
+  Future<List<Comp>> adminComps({bool running = true, int? limit, int? offset}) async =>
+      [for (final c in adminCompList) if (!running || c.endedAt == null) c].skip(offset ?? 0).take(limit ?? 100).toList();
   @override
   Future<Comp> adminGrantComp(GrantCompRequest request) async {
     lastGrantRequest = request;
@@ -6750,8 +6897,12 @@ class FakeBackend implements Backend {
           cost24hUsd: 0.42,
           computersRunning: 1,
           devicesOnline: 1,
+          withTeam: overviewWithTeam,
         )
       : null;
+
+  /// The overview's with-team counts; null = an older server without them.
+  AdminOverviewWithTeam? overviewWithTeam;
 
   /// The admin console's badge counts; zeros unless a test sets them.
   AdminAttention attention = AdminAttention(
@@ -6870,6 +7021,12 @@ class FakeBackend implements Backend {
         ),
       ),
       failures: [AdminGrowthFailure(code: 'cloud_daily_cap', runs: 12, message: "This workspace used today's limit.")],
+      failuresOther: 3,
+      activeInRange: 25,
+      byPlatform: [AdminGrowthPlatform(platform: 'ios', signups: 8), AdminGrowthPlatform(platform: 'web', signups: 5)],
+      byPlatformOther: 2,
+      bySource: [AdminGrowthSource(source_: 'google', signups: 9)],
+      bySourceOther: 0,
     );
   }
 
@@ -7205,6 +7362,9 @@ class FakeBackend implements Backend {
     return true;
   }
 
+  /// Every Users page asked for, newest last (filters, narrowing and paging as sent).
+  final usersPageCalls = <Map<String, Object?>>[];
+
   @override
   Future<AdminUserList> adminUsersPage({
     String? query,
@@ -7212,20 +7372,114 @@ class FakeBackend implements Backend {
     String? sort,
     int limit = 200,
     int offset = 0,
+    String? platform,
+    String? source,
+    String? country,
+    DateTime? joinedFrom,
+    DateTime? joinedTo,
+    bool excludeTeam = false,
   }) async {
+    usersPageCalls.add({
+      'query': query,
+      'filter': filter,
+      'sort': sort,
+      'limit': limit,
+      'offset': offset,
+      'platform': platform,
+      'source': source,
+      'country': country,
+      'joinedFrom': joinedFrom,
+      'joinedTo': joinedTo,
+      'excludeTeam': excludeTeam,
+    });
     final all = await adminUsers();
     final q = (query ?? '').trim().toLowerCase();
+    bool same(String? a, String? b) => b == null || (a ?? '').toLowerCase() == b.toLowerCase();
     final filtered = [
       for (final u in all)
-        if (q.isEmpty || (u.email ?? '').toLowerCase().contains(q) || u.id.toLowerCase().contains(q)) u,
+        if ((q.isEmpty || (u.email ?? '').toLowerCase().contains(q) || u.id.toLowerCase().contains(q)) &&
+            same(u.platform, platform) &&
+            same(u.source_, source) &&
+            same(u.country, country) &&
+            (joinedFrom == null || !u.createdAt.isBefore(joinedFrom)) &&
+            (joinedTo == null || u.createdAt.isBefore(joinedTo)) &&
+            !(excludeTeam && u.team == true))
+          u,
     ];
-    final page = filtered.skip(offset).take(limit).toList();
+    bool inFilter(AdminUser u) => switch (filter) {
+      'active' => u.keep != true && (u.inactivityState == null || u.inactivityState == AdminUserInactivityStateEnum.active),
+      'resting' => u.keep != true && (u.inactivityState == AdminUserInactivityStateEnum.resting || u.inactivityState == AdminUserInactivityStateEnum.filesSoon),
+      'removal_soon' => u.keep != true && (u.inactivityState == AdminUserInactivityStateEnum.removalSoon || u.inactivityState == AdminUserInactivityStateEnum.removing),
+      'kept' => u.keep == true,
+      'paid' => u.paid == true,
+      'trial' => u.paid != true && u.trial == true,
+      'free' => u.paid != true && u.trial != true,
+      'team' => u.team == true,
+      _ => true,
+    };
+    final shown = filtered.where(inFilter).toList();
+    final page = shown.skip(offset).take(limit).toList();
+    final weekAgo = DateTime.now().subtract(const Duration(days: 7));
+    bool kept(AdminUser u) => u.keep == true;
+    int count(bool Function(AdminUser) f) => filtered.where(f).length;
     return AdminUserList(
       items: page,
-      total: filtered.length,
-      hasMore: offset + page.length < filtered.length,
+      total: shown.length,
+      hasMore: offset + page.length < shown.length,
+      counts: AdminUserListCounts(
+        all: filtered.length,
+        active: count((u) => !kept(u) && (u.inactivityState == null || u.inactivityState == AdminUserInactivityStateEnum.active)),
+        resting: count((u) => !kept(u) && (u.inactivityState == AdminUserInactivityStateEnum.resting || u.inactivityState == AdminUserInactivityStateEnum.filesSoon)),
+        removalSoon: count((u) => !kept(u) && (u.inactivityState == AdminUserInactivityStateEnum.removalSoon || u.inactivityState == AdminUserInactivityStateEnum.removing)),
+        kept: count(kept),
+        active7d: count((u) => u.lastActiveAt?.isAfter(weekAgo) ?? false),
+        paid: count((u) => u.paid == true),
+        trial: count((u) => u.paid != true && u.trial == true),
+        free: count((u) => u.paid != true && u.trial != true),
+        team: count((u) => u.team == true),
+        cameBack: count((u) => (u.lastActiveAt?.isAfter(weekAgo) ?? false) && u.createdAt.isBefore(weekAgo)),
+        joinedToday: count((u) => DateTime.now().difference(u.createdAt).inHours < 24),
+        joined7d: count((u) => u.createdAt.isAfter(weekAgo)),
+      ),
+      facets: AdminUserListFacets(
+        platforms: _facet(all.map((u) => u.platform)),
+        sources: _facet(all.map((u) => u.source_)),
+        countries: _facet(all.map((u) => u.country)),
+      ),
     );
   }
+
+  List<AdminUserListFacetsPlatformsInner> _facet(Iterable<String?> values) {
+    final by = <String, int>{};
+    for (final v in values) {
+      if (v != null && v.isNotEmpty) by[v] = (by[v] ?? 0) + 1;
+    }
+    return [for (final e in by.entries) AdminUserListFacetsPlatformsInner(key: e.key, count: e.value)];
+  }
+
+  @override
+  Future<AdminUserRunList> adminUserRuns(String userId, {int limit = 25, int offset = 0}) async {
+    final runs = [
+      AdminUserRun(
+        id: '00000000-0000-0000-0000-0000000000r1',
+        createdAt: DateTime.now().subtract(const Duration(hours: 2)),
+        orgId: 'o1',
+        botId: null,
+        botName: 'Helper',
+        status: 'failed',
+        trigger: 'chat',
+        costUsd: 0.12,
+        errorCode: 'model_error',
+        errorMessage: 'The model did not answer',
+      ),
+    ];
+    final page = runs.skip(offset).take(limit).toList();
+    return AdminUserRunList(items: page, total: runs.length, hasMore: offset + page.length < runs.length);
+  }
+
+  @override
+  Future<AdminUserJourneyPage> adminUserJourney(String userId, {int limit = 50, int offset = 0}) async =>
+      AdminUserJourneyPage(items: const [], total: 0, hasMore: false);
 
   @override
   Future<AdminUserDetail> adminUserDetail(String userId) async {
@@ -7274,6 +7528,18 @@ class FakeBackend implements Backend {
       journey: null,
       tickets: const [],
       abuseEvents: const [],
+      payments: [
+        AdminUserPayment(
+          kind: AdminUserPaymentKindEnum.checkout,
+          at: DateTime.now().subtract(const Duration(days: 1)),
+          orgId: null,
+          store: 'paywall',
+          product: 'plus',
+          amountUsd: null,
+          detail: 'hit_limit',
+          sandbox: false,
+        ),
+      ],
     );
   }
 
@@ -7291,16 +7557,51 @@ class FakeBackend implements Backend {
       for (final o in all)
         if (q.isEmpty || o.name.toLowerCase().contains(q) || o.id.toLowerCase().contains(q)) o,
     ];
-    final page = filtered.skip(offset).take(limit).toList();
+    bool quotas(AdminOrg o) => o.limits.isNotEmpty;
+    bool suspended(AdminOrg o) => o.suspendedAt != null;
+    bool nearCap(AdminOrg o) {
+      final cap = o.limits['monthly_usd'];
+      return cap != null && cap > 0 && o.cost30dUsd / cap >= 0.8;
+    }
+    final shown = [
+      for (final o in filtered)
+        if (switch (filter) {
+          'quotas' => quotas(o),
+          'near_cap' => nearCap(o),
+          'suspended' => suspended(o),
+          _ => true,
+        })
+          o,
+    ];
+    int byName(AdminOrg a, AdminOrg b) => a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    shown.sort((a, b) {
+      final c = switch (sort) {
+        'members' => b.members.compareTo(a.members),
+        'bots' => b.bots.compareTo(a.bots),
+        'name' => 0,
+        'created_at' => (b.createdAt ?? '').compareTo(a.createdAt ?? ''),
+        _ => b.cost30dUsd.compareTo(a.cost30dUsd),
+      };
+      return c != 0 ? c : byName(a, b);
+    });
+    final page = shown.skip(offset).take(limit).toList();
+    num cost(bool team) => filtered.where((o) => (o.team == true) == team).fold<num>(0, (s, o) => s + o.cost30dUsd);
     return AdminOrgList(
       items: page,
-      total: filtered.length,
-      hasMore: offset + page.length < filtered.length,
+      total: shown.length,
+      hasMore: offset + page.length < shown.length,
+      counts: AdminOrgListCounts(
+        all: filtered.length,
+        quotas: filtered.where(quotas).length,
+        nearCap: filtered.where(nearCap).length,
+        suspended: filtered.where(suspended).length,
+      ),
+      totals: AdminOrgListTotals(cost30dUsd: cost(false), teamCost30dUsd: cost(true)),
     );
   }
 
   @override
-  Future<AdminOrgDetail> adminOrgDetail(String orgId) async {
+  Future<AdminOrgDetail> adminOrgDetail(String orgId, {String? full}) async {
     final orgs = await adminOrgs();
     final o = orgs.where((x) => x.id == orgId).firstOrNull ?? orgs.first;
     final users = await adminUsers();
@@ -7317,8 +7618,19 @@ class FakeBackend implements Backend {
         runs30d: 12,
         failedRuns30d: 0,
         byKind30d: [AdminUsageSlice(key: 'chat', costUsd: o.cost30dUsd, calls: 12)],
-        topModels30d: const [],
+        topModels30d: [AdminUsageSlice(key: 'openai/gpt-4o', costUsd: o.cost30dUsd, calls: 12)],
+        messages30d: 30,
+        computerHours30d: 2.5,
+        byDay14d: [
+          for (var i = 13; i >= 0; i--)
+            AdminOrgDailyRuns(
+              date: DateTime.now().toUtc().subtract(Duration(days: i)).toIso8601String().substring(0, 10),
+              runs: i.isEven ? 1 : 0,
+              failed: 0,
+            ),
+        ],
       ),
+      createdAt: DateTime.utc(2026, 11, 1),
       members: [
         for (final u in users)
           AdminOrgMemberSummary(
@@ -7327,34 +7639,158 @@ class FakeBackend implements Backend {
             displayName: u.email?.split('@').first,
             role: 'owner',
             lastActiveAt: u.lastActiveAt,
+            joinedAt: DateTime.utc(2026, 11, 2),
           ),
       ],
-      bots: const [],
+      bots: [
+        for (var i = 0; i < (full == 'bots' ? orgDetailBots : orgDetailBots.clamp(0, 50)); i++)
+          AdminOrgBotSummary(
+            id: '00000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
+            name: 'Bot $i',
+            createdAt: DateTime.utc(2026, 11, 3),
+            runs30d: 12,
+            failedRuns30d: 1,
+            messages30d: 30,
+            lastRunAt: DateTime.now().toUtc().subtract(const Duration(hours: 2)),
+            model: 'openai/gpt-4o',
+            channels: const ['telegram'],
+            archived: false,
+          ),
+      ],
       domains: const [],
       mailAddresses: const [],
       comps: const [],
       abuseEvents: const [],
+      channels: [
+        if (orgDetailBots > 0)
+          AdminOrgChannelSummary(
+            id: '00000000-0000-4000-9000-000000000001',
+            botId: '00000000-0000-4000-8000-000000000000',
+            kind: 'telegram',
+            name: 'Support line',
+            enabled: true,
+            lastInboundAt: null,
+            hasError: false,
+          ),
+      ],
+      computers: [
+        AdminOrgComputerSummary(
+          id: '00000000-0000-4000-a000-000000000001',
+          name: 'Team computer',
+          kind: 'team',
+          state: 'stopped',
+          lastActiveAt: null,
+          hours30d: 2.5,
+        ),
+      ],
+      totals: AdminOrgDetailTotals(
+        members: users.length,
+        bots: orgDetailBots,
+        domains: 0,
+        mailAddresses: 0,
+        comps: 0,
+        abuseEvents: 0,
+        channels: orgDetailBots > 0 ? 1 : 0,
+        computers: 1,
+      ),
     );
   }
 
+  /// How many bots [adminOrgDetail] reports; past 50 the list caps unless `full: 'bots'`.
+  int orgDetailBots = 1;
+
+  Map<String, bool> searchMore = {};
   @override
-  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15}) async {
+  Future<AdminSearchResponse> adminSearch(String query, {int limit = 15}) async {
     final q = query.trim().toLowerCase();
-    if (q.isEmpty) return const [];
+    if (q.isEmpty) return AdminSearchResponse(items: const []);
     final users = await adminUsers();
     final orgs = await adminOrgs();
-    return [
+    final hits = [
       for (final u in users)
         if ((u.email ?? '').toLowerCase().contains(q) || u.id.toLowerCase().contains(q))
           AdminSearchHit(kind: AdminSearchHitKindEnum.user, id: u.id, title: u.email ?? u.id, subtitle: null, meta: null),
       for (final o in orgs)
         if (o.name.toLowerCase().contains(q) || o.id.toLowerCase().contains(q))
           AdminSearchHit(kind: AdminSearchHitKindEnum.workspace, id: o.id, title: o.name, subtitle: o.planCode, meta: null),
-    ].take(limit).toList();
+      for (final e in waitlistEntries)
+        if (e.email.toLowerCase().contains(q))
+          AdminSearchHit(kind: AdminSearchHitKindEnum.waitlist, id: e.id, title: e.email, subtitle: e.status.value, meta: e.source_),
+    ];
+    return AdminSearchResponse(items: hits.take(limit).toList(), more: searchMore);
   }
 
   @override
   Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50}) async => fakeFailedRuns;
+
+  /// The failed-runs pages asked for, as `hours:offset:includeTeam:code`.
+  final List<String> failedRunsPageCalls = [];
+  @override
+  Future<AdminFailedRunList> adminFailedRunsPage({
+    int hours = 24,
+    int limit = 100,
+    int offset = 0,
+    bool includeTeam = false,
+    String? code,
+  }) async {
+    failedRunsPageCalls.add('$hours:$offset:$includeTeam:${code ?? ''}');
+    final byCode = <String, int>{};
+    for (final r in fakeFailedRuns) {
+      byCode.update(r.errorCode ?? 'unknown', (n) => n + 1, ifAbsent: () => 1);
+    }
+    final matched = code == null ? fakeFailedRuns : fakeFailedRuns.where((r) => (r.errorCode ?? 'unknown') == code).toList();
+    final page = matched.skip(offset).take(limit).toList();
+    return AdminFailedRunList(
+      items: page,
+      total: matched.length,
+      hasMore: offset + page.length < matched.length,
+      byCode: [
+        for (final e in byCode.entries.toList()..sort((a, b) => b.value.compareTo(a.value))) AdminFailedRunCode(code: e.key, runs: e.value),
+      ],
+    );
+  }
+
+  /// Decision models (D-454) as the Admin decisions card sees them.
+  DecisionSettings decisionSettings = DecisionSettings.fromJson({
+    'model': 'typesafe/jev-1.14',
+    'shadow_models': <String>[],
+    'timeout_ms': 1500,
+    'uses': {
+      'scan_gate': {'mode': 'shadow', 'skip_below': 0.2, 'max_skips_in_row': 3},
+      'reply_check': {'mode': 'off', 'flag_above': 0.8, 'memory_skip_below': 0.2, 'correction_above': 0.8},
+      'push_score': {'mode': 'off', 'hold_below': 0.3},
+      'tool_gate': {'mode': 'off', 'ask_below': 0.3},
+      'long_run': {'mode': 'off', 'repeating_above': 0.8, 'first_step': 10, 'every': 5},
+      'effort': {'mode': 'off', 'quick_above': 0.8},
+      'watcher_gate': {'mode': 'off', 'skip_below': 0.2},
+    },
+  });
+  DecisionResults decisionResults = DecisionResults(days: 14, items: const []);
+  @override
+  Future<DecisionSettings> adminDecisions() async => decisionSettings;
+  @override
+  Future<DecisionSettings> setAdminDecisions(DecisionSettings settings) async => decisionSettings = settings;
+  @override
+  Future<DecisionResults> adminDecisionResults({int days = 14, String? use}) async => decisionResults;
+
+  /// The admin bot setting (D-435).
+  AdminBotSetting adminBotSetting = AdminBotSetting(enabled: false, botId: null, available: true);
+  @override
+  Future<AdminBotSetting> adminBot() async => adminBotSetting;
+  @override
+  Future<AdminBotSetting> setAdminBot({required bool enabled, String? botId}) async =>
+      adminBotSetting = AdminBotSetting(enabled: enabled, botId: botId ?? adminBotSetting.botId, available: adminBotSetting.available);
+
+  AbuseEventList? abusePage;
+  final abuseKindQueries = <List<String>?>[];
+  @override
+  Future<AbuseEventList> adminAbusePage({List<String>? kinds, int limit = 100, int offset = 0}) async {
+    abuseKindQueries.add(kinds);
+    if (abusePage != null) return abusePage!;
+    final all = await adminAbuseEvents();
+    final items = [for (final e in all) if (kinds == null || kinds.contains(e.kind)) e];
+    return AbuseEventList(items: items.skip(offset).take(limit).toList(), total: items.length, hasMore: offset + limit < items.length);
+  }
 
   @override
   Future<List<AbuseEvent>> adminAbuseEvents() async => [
@@ -7428,6 +7864,17 @@ class FakeBackend implements Backend {
   Future<String> adminCostsCsv(CostQuery query) async {
     if (costsError case final e?) throw e;
     return costsCsv;
+  }
+
+  /// What [adminRevenue] answers (ADMIN-VISIBILITY-PLAN §4); an empty report when null. The
+  /// ranges asked for are kept, newest last.
+  AdminRevenue? revenue;
+  final revenueQueries = <({int days, String? from, String? to})>[];
+
+  @override
+  Future<AdminRevenue> adminRevenue({int days = 30, String? from, String? to}) async {
+    revenueQueries.add((days: days, from: from, to: to));
+    return revenue ?? fakeAdminRevenue(days: days);
   }
   @override
   Future<List<AdminService>> adminServices() async => [
@@ -7733,6 +8180,12 @@ class FakeBackend implements Backend {
   Future<void> relayAnalytics(String platform, List<({String name, Map<String, Object> properties})> events) async =>
       relayedAnalytics.add((platform: platform, events: events));
 
+  final analyticsInstances = <({String platform, String appInstanceId})>[];
+
+  @override
+  Future<void> setAnalyticsInstance(String platform, String appInstanceId) async =>
+      analyticsInstances.add((platform: platform, appInstanceId: appInstanceId));
+
   @override
   Future<void> setAttribution({
     String? platform,
@@ -7954,12 +8407,94 @@ class FakeBackend implements Backend {
   final adminAgentLog = <AdminAgentLogEntry>[];
   final adminAgentAnswers = <String>[];
   @override
-  Future<AdminAgentRequestList> adminAgentRequests() async => AdminAgentRequestList(
-    items: adminAgentRequestMap.values.toList(),
-    log: List.of(adminAgentLog),
+  Future<AdminAgentRequestList> adminAgentRequests({int? limit, int? logLimit}) async => AdminAgentRequestList(
+    items: adminAgentRequestMap.values.take(limit ?? 20).toList(),
+    log: adminAgentLog.take(logLimit ?? 20).toList(),
+    total: adminAgentRequestMap.length,
+    logTotal: adminAgentLog.length,
   );
   @override
   Future<AdminAgentRequest> adminAgentRequest(String id) async => adminAgentRequestMap[id]!;
+  /// The owner action log (ADMIN-VISIBILITY-PLAN §4.5), newest first; filtered like the server.
+  final adminAuditEntries = <AdminAuditEntry>[];
+  List<AdminAuditEntry> _auditMatches({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+    String? operation,
+  }) {
+    final q = query?.trim().toLowerCase() ?? '';
+    return adminAuditEntries.where((e) {
+      final ok = e.status >= 200 && e.status < 300;
+      return (kind == null || e.kind == kind) &&
+          (outcome == null || (outcome == 'done') == ok) &&
+          (targetType == null || e.targetType == targetType) &&
+          (targetId == null || e.targetId == targetId) &&
+          (operation == null || e.operation == operation) &&
+          (q.isEmpty ||
+              e.summary.toLowerCase().contains(q) ||
+              e.operation.toLowerCase().contains(q) ||
+              (e.actorEmail ?? '').toLowerCase().contains(q));
+    }).toList();
+  }
+
+  @override
+  Future<AdminAuditList> adminAuditLog({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+    String? operation,
+    DateTime? from,
+    DateTime? to,
+    int limit = 50,
+    int offset = 0,
+  }) async {
+    final all = _auditMatches(
+      query: query,
+      kind: kind,
+      outcome: outcome,
+      targetType: targetType,
+      targetId: targetId,
+      operation: operation,
+    );
+    final page = all.skip(offset).take(limit).toList();
+    return AdminAuditList(
+      items: page,
+      total: all.length,
+      hasMore: offset + page.length < all.length,
+      counts: AdminAuditListCounts(
+        owner: all.where((e) => e.kind == 'owner').length,
+        agent: all.where((e) => e.kind == 'agent').length,
+        refused: all.where((e) => e.status < 200 || e.status >= 300).length,
+      ),
+    );
+  }
+
+  @override
+  Future<String> adminAuditLogCsv({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+  }) async {
+    final rows = _auditMatches(
+      query: query,
+      kind: kind,
+      outcome: outcome,
+      targetType: targetType,
+      targetId: targetId,
+    );
+    return [
+      'at,kind,actor_email,operation,summary,status',
+      for (final e in rows)
+        '${e.at.toIso8601String()},${e.kind},${e.actorEmail ?? ''},${e.operation},${e.summary},${e.status}',
+    ].join('\n');
+  }
   AdminAgentRequest _agentAnswer(
     String id,
     String answer,
@@ -8661,16 +9196,29 @@ class FakeBackend implements Backend {
   }
 
   @override
-  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0}) async {
+  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0, String? sort, String? source, String? ref}) async {
     waitlistQueries.add(query);
+    waitlistSorts.add(sort);
+    waitlistSourceRef.add((source, ref));
     final q = query?.trim().toLowerCase() ?? '';
+    final items = [
+      for (final e in waitlistEntries)
+        if ((q.isEmpty || e.email.contains(q)) && (source == null || e.source_ == source) && (ref == null || e.ref == ref)) e,
+    ];
+    if (sort == 'newest') items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    if (sort == 'oldest') items.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    final page = items.skip(offset).take(limit).toList();
     return AdminWaitlist(
       stats: waitlistStats,
       gate: _adminGate,
-      items: [for (final e in waitlistEntries) if (q.isEmpty || e.email.contains(q)) e],
+      items: page,
       lastBatch: lastBatch,
+      total: items.length,
+      hasMore: offset + page.length < items.length,
     );
   }
+  final waitlistSorts = <String?>[];
+  final waitlistSourceRef = <(String?, String?)>[];
 
   final waitlistAdmits = <int?>[];
   @override
@@ -10397,4 +10945,54 @@ class _RunActivity {
   _RunActivity(this._out);
   final StreamController<ConversationActivity> _out;
   void add(String? runId) => _out.add(ConversationActivity.run(runId));
+}
+
+/// An Admin → Revenue report with every figure zero unless given.
+AdminRevenue fakeAdminRevenue({
+  int days = 30,
+  num mrrUsd = 0,
+  int paying = 0,
+  AdminRevenuePeriod? current,
+  List<AdminRevenuePlan> byPlan = const [],
+  List<AdminRevenueCountry> byCountry = const [],
+  AdminRevenuePromotions? promotions,
+}) {
+  AdminRevenuePeriod empty() => AdminRevenuePeriod(
+    charges: 0,
+    grossUsd: 0,
+    netUsd: 0,
+    refundedUsd: 0,
+    refunds: 0,
+    unpricedCharges: 0,
+    payingUsers: 0,
+    arpuUsd: null,
+    newSubscribers: 0,
+    reactivated: 0,
+    churned: 0,
+    trialsStarted: 0,
+    trialsConverted: 0,
+    mrrEndUsd: mrrUsd,
+  );
+  return AdminRevenue(
+    from: '2026-11-12',
+    to: '2026-12-11',
+    days: days,
+    mrrUsd: mrrUsd,
+    arrUsd: mrrUsd * 12,
+    payingSubscribers: paying,
+    trialing: 0,
+    compActive: 0,
+    testActive: 0,
+    current: current ?? empty(),
+    previous: empty(),
+    byDay: [
+      for (var i = 0; i < 3; i++)
+        AdminRevenueDay(date: '2026-12-${9 + i}', mrrUsd: mrrUsd, subscribers: paying, grossUsd: 0, netUsd: 0, refundedUsd: 0),
+    ],
+    byPlan: byPlan,
+    bySource: const [],
+    byKind: const [],
+    byCountry: byCountry,
+    promotions: promotions ?? AdminRevenuePromotions(codes: const [], compsStarted: 0, compsPaid: 0, resets: const []),
+  );
 }

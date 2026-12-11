@@ -629,6 +629,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     if (mounted) setState(() => _busy = false);
   }
 
+  /// The currency a plan's price shows in: the store's, else the web's (USD or Dodo's local one).
+  static String _priceCurrency(Plan p, String? source, Map<String, StoreProduct> products) {
+    final product = source == null ? null : products[p.storeProductIds[source]];
+    return product?.currencyCode ?? (product == null ? p.priceCurrency : null) ?? 'USD';
+  }
+
   void _close() {
     if (_busy) return;
     Navigator.of(context).pop(false);
@@ -644,11 +650,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         planName: p.name,
       );
       if (outcome == PlanChangeOutcome.cancelled) return;
-      _trackPurchaseStarted(store: 'dodo', productId: p.code);
+      _trackPurchaseStarted(store: 'dodo', productId: p.code, currency: p.priceCurrency ?? 'USD');
       if (outcome == PlanChangeOutcome.changed) ref.invalidate(billingProvider);
       return;
     }
-    _trackPurchaseStarted(store: 'dodo', productId: p.code);
+    _trackPurchaseStarted(store: 'dodo', productId: p.code, currency: p.priceCurrency ?? 'USD');
     final url = await ref.read(backendProvider).checkoutUrl(_orgId, planCode: p.code);
     if (url != null) {
       await ref.read(openUrlProvider)(url);
@@ -657,7 +663,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     }
   });
 
-  void _trackPurchaseStarted({required String store, required String productId}) {
+  void _trackPurchaseStarted({
+    required String store,
+    required String productId,
+    String currency = 'USD',
+  }) {
     unawaited(
       Analytics.capture(
         'purchase_started',
@@ -666,6 +676,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           'kind': 'subscription',
           'product_id': productId,
           'source': widget.source,
+          'price_currency': currency,
+          'localized': currency != 'USD',
         },
       ),
     );
@@ -865,11 +877,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     final trialsKnown = !storeChannel || !waiting(ref.watch(storeTrialsProvider));
     if (!_viewLogged && empty == null && selected != null && trialsKnown) {
       _viewLogged = true;
+      final viewCurrency = _priceCurrency(selected, storeChannel ? source : null, products);
       Analytics.log('paywall_view', {
         'source': widget.source,
         'paywall_kind': 'regular',
         'default_plan': selected.code,
         'default_period': (selectedPeriod ?? period).name,
+        'price_currency': viewCurrency,
+        'localized': viewCurrency != 'USD',
         'trial_days':
             offeredTrialDays(
               billing: billing,
@@ -908,13 +923,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       if (p == null) return null;
       final product = productFor(p);
       if (product != null) return product.amount;
+      // Web: Dodo's price in the buyer's currency when the server has one (DODO-LOCALIZATION-PLAN).
+      if (p.priceAmount != null) return p.priceAmount!.toDouble();
       final m = RegExp(r'[0-9][0-9,]*(\.[0-9]+)?').firstMatch(p.priceLabel ?? '');
       return m == null ? null : double.tryParse(m.group(0)!.replaceAll(',', ''));
     }
 
     String currencyOf(Plan? p) {
       final product = p == null ? null : productFor(p);
-      return product == null ? 'USD' : product.currencyCode ?? 'USD';
+      if (product == null) return p?.priceCurrency ?? 'USD';
+      return product.currencyCode ?? 'USD';
     }
 
     String money(double v, String code, {int? decimalDigits}) => v.humanizedCurrency(

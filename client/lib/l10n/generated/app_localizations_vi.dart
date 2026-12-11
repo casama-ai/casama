@@ -3287,6 +3287,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get adminDeviceNeverUsed => 'Not used yet';
 
   @override
+  String adminPinTriesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tries left',
+      one: '1 try left',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get adminPinIsSet => 'On';
 
   @override
@@ -3412,6 +3423,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get adminAgentConfirm => 'Approve agent access';
+
+  @override
+  String adminAgentLogShowAll(int count) {
+    return 'Show all $count';
+  }
 
   @override
   String get adminAgentLogTitle => 'Recent agent activity';
@@ -5802,6 +5818,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get serviceDown => 'Ngừng hoạt động';
+
+  @override
+  String get serviceNotChecked => 'Not checked';
 
   @override
   String get serviceOk => 'Bình thường';
@@ -11015,6 +11034,59 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get botEmailPerkRepliesOnly => 'Bot trả lời bạn qua email';
+
+  @override
+  String get adminMailSending24h => 'Sent in the last 24 hours';
+
+  @override
+  String adminMailSent24h(int sent, int ceiling) {
+    return 'Last 24 hours: $sent of $ceiling';
+  }
+
+  @override
+  String adminMailSent24hNoCeiling(int sent) {
+    return 'Last 24 hours: $sent';
+  }
+
+  @override
+  String get adminMailWorkspacePaused => 'Workspace paused';
+
+  @override
+  String adminMailWorkspacePausedWhy(String reason) {
+    return 'The whole workspace has bot email paused: $reason';
+  }
+
+  @override
+  String get adminMailResumeWorkspace => 'Resume workspace mail';
+
+  @override
+  String get adminMailResumedDone => 'Workspace mail resumed';
+
+  @override
+  String get adminMailAlreadyActive => 'Mail was already active';
+
+  @override
+  String adminMailRates(String bounce, String complaint) {
+    return '$bounce bounced · $complaint complained';
+  }
+
+  @override
+  String get adminMailVolumeTitle => 'Mail per day, last 30 days';
+
+  @override
+  String get adminMailVolumeHelp => 'Every workspace, by UTC day';
+
+  @override
+  String get adminMailSeriesSent => 'Sent';
+
+  @override
+  String get adminMailSeriesBounced => 'Bounced';
+
+  @override
+  String get adminMailSeriesComplained => 'Spam reports';
+
+  @override
+  String get adminMailLoadMore => 'Load more addresses';
 
   @override
   String adminMailSentToday(int sent, int ceiling) {
@@ -18006,6 +18078,33 @@ class AppLocalizationsVi extends AppLocalizations {
       'Its site comes back and the domain works again.';
 
   @override
+  String get adminDomRetrying => 'Stuck or retrying';
+
+  @override
+  String get adminDomRecent => 'Finished in the last 30 days';
+
+  @override
+  String adminDomPaidOn(String date) {
+    return 'Paid $date';
+  }
+
+  @override
+  String adminDomRefundedOn(String date) {
+    return 'Refunded $date';
+  }
+
+  @override
+  String adminDomAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get adminDomOpenWorkspace => 'Open workspace';
+
+  @override
+  String get adminDomLoadMore => 'Load more domains';
+
+  @override
   String adminDomainsAttempts(int count) {
     return '$count tries';
   }
@@ -21829,6 +21928,28 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get vendorExpiry => 'Hết hạn';
+
+  @override
+  String vendorMonthlyRenewals(String amount) {
+    return 'Renewals: $amount a month';
+  }
+
+  @override
+  String vendorRunsOutIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Runs out in about $days days at this pace',
+      one: 'Runs out in about 1 day at this pace',
+      zero: 'Runs out today at this pace',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vendorHistoryShowAll(int count) {
+    return 'Show all $count';
+  }
 
   @override
   String get vendorHistory => 'Các lần đọc gần đây';
@@ -27357,6 +27478,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get adminPartnersApprove => 'Approve';
 
   @override
+  String get adminPartnersRevenue => 'Revenue brought in';
+
+  @override
+  String get adminPartnersNextPayout => 'Next payout';
+
+  @override
+  String get adminPartnersNoPayout => 'None waiting';
+
+  @override
+  String adminPartnersPayableOn(String date) {
+    return 'Payable $date';
+  }
+
+  @override
+  String get adminPartnersKindSale => 'Sale';
+
+  @override
+  String get adminPartnersKindReversal => 'Reversal';
+
+  @override
+  String get adminPartnersKindManual => 'Manual';
+
+  @override
+  String get adminPartnersLoadMore => 'Load more commissions';
+
+  @override
   String get adminPartnersResume => 'Resume';
 
   @override
@@ -28009,6 +28156,45 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get adminSelfhostCreatedOnce =>
       'Copy it now: it isn\'t shown again (it was also emailed).';
+
+  @override
+  String adminSelfhostIssuedOn(String date) {
+    return 'Issued $date';
+  }
+
+  @override
+  String adminSelfhostPaidUntil(String date) {
+    return 'Paid until $date';
+  }
+
+  @override
+  String adminSelfhostKeyUntil(String date) {
+    return 'Key valid until $date';
+  }
+
+  @override
+  String adminSelfhostRenewedAgo(String when) {
+    return 'Renewed $when';
+  }
+
+  @override
+  String adminSelfhostRevokedOn(String date) {
+    return 'Revoked $date';
+  }
+
+  @override
+  String adminSelfhostSeatsUsed(int used, int seats) {
+    return '$used of $seats seats';
+  }
+
+  @override
+  String get adminSelfhostLicensesStat => 'Licenses';
+
+  @override
+  String get adminSelfhostRenewalsDue => 'Renewals due in 30 days';
+
+  @override
+  String get adminSelfhostLoadMore => 'Load more licenses';
 
   @override
   String get adminSelfhostRevoke => 'Revoke';

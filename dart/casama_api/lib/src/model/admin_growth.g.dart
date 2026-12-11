@@ -27,6 +27,8 @@ abstract class _$AdminGrowthCWProxy {
 
   AdminGrowth openedApp7d(int openedApp7d);
 
+  AdminGrowth activeInRange(int? activeInRange);
+
   AdminGrowth byDay(List<AdminGrowthDay> byDay);
 
   AdminGrowth firstSteps(AdminGrowthFirstSteps firstSteps);
@@ -37,9 +39,15 @@ abstract class _$AdminGrowthCWProxy {
 
   AdminGrowth failures(List<AdminGrowthFailure> failures);
 
+  AdminGrowth failuresOther(int? failuresOther);
+
   AdminGrowth byPlatform(List<AdminGrowthPlatform>? byPlatform);
 
+  AdminGrowth byPlatformOther(int? byPlatformOther);
+
   AdminGrowth bySource(List<AdminGrowthSource>? bySource);
+
+  AdminGrowth bySourceOther(int? bySourceOther);
 
   AdminGrowth byLanguage(List<AdminGrowthLanguage>? byLanguage);
 
@@ -68,13 +76,17 @@ abstract class _$AdminGrowthCWProxy {
     int active7d,
     int active30d,
     int openedApp7d,
+    int? activeInRange,
     List<AdminGrowthDay> byDay,
     AdminGrowthFirstSteps firstSteps,
     List<AdminGrowthCohort> comingBack,
     AdminGrowthMoney money,
     List<AdminGrowthFailure> failures,
+    int? failuresOther,
     List<AdminGrowthPlatform>? byPlatform,
+    int? byPlatformOther,
     List<AdminGrowthSource>? bySource,
+    int? bySourceOther,
     List<AdminGrowthLanguage>? byLanguage,
     List<AdminGrowthUnservedLanguage>? unservedLanguages,
     AdminGrowthConversion? conversion,
@@ -119,6 +131,10 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
   AdminGrowth openedApp7d(int openedApp7d) => call(openedApp7d: openedApp7d);
 
   @override
+  AdminGrowth activeInRange(int? activeInRange) =>
+      call(activeInRange: activeInRange);
+
+  @override
   AdminGrowth byDay(List<AdminGrowthDay> byDay) => call(byDay: byDay);
 
   @override
@@ -137,12 +153,24 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
       call(failures: failures);
 
   @override
+  AdminGrowth failuresOther(int? failuresOther) =>
+      call(failuresOther: failuresOther);
+
+  @override
   AdminGrowth byPlatform(List<AdminGrowthPlatform>? byPlatform) =>
       call(byPlatform: byPlatform);
 
   @override
+  AdminGrowth byPlatformOther(int? byPlatformOther) =>
+      call(byPlatformOther: byPlatformOther);
+
+  @override
   AdminGrowth bySource(List<AdminGrowthSource>? bySource) =>
       call(bySource: bySource);
+
+  @override
+  AdminGrowth bySourceOther(int? bySourceOther) =>
+      call(bySourceOther: bySourceOther);
 
   @override
   AdminGrowth byLanguage(List<AdminGrowthLanguage>? byLanguage) =>
@@ -177,13 +205,17 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
     Object? active7d = const $CopyWithPlaceholder(),
     Object? active30d = const $CopyWithPlaceholder(),
     Object? openedApp7d = const $CopyWithPlaceholder(),
+    Object? activeInRange = const $CopyWithPlaceholder(),
     Object? byDay = const $CopyWithPlaceholder(),
     Object? firstSteps = const $CopyWithPlaceholder(),
     Object? comingBack = const $CopyWithPlaceholder(),
     Object? money = const $CopyWithPlaceholder(),
     Object? failures = const $CopyWithPlaceholder(),
+    Object? failuresOther = const $CopyWithPlaceholder(),
     Object? byPlatform = const $CopyWithPlaceholder(),
+    Object? byPlatformOther = const $CopyWithPlaceholder(),
     Object? bySource = const $CopyWithPlaceholder(),
+    Object? bySourceOther = const $CopyWithPlaceholder(),
     Object? byLanguage = const $CopyWithPlaceholder(),
     Object? unservedLanguages = const $CopyWithPlaceholder(),
     Object? conversion = const $CopyWithPlaceholder(),
@@ -230,6 +262,10 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
           ? _value.openedApp7d
           // ignore: cast_nullable_to_non_nullable
           : openedApp7d as int,
+      activeInRange: activeInRange == const $CopyWithPlaceholder()
+          ? _value.activeInRange
+          // ignore: cast_nullable_to_non_nullable
+          : activeInRange as int?,
       byDay: byDay == const $CopyWithPlaceholder() || byDay == null
           ? _value.byDay
           // ignore: cast_nullable_to_non_nullable
@@ -252,14 +288,26 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
           ? _value.failures
           // ignore: cast_nullable_to_non_nullable
           : failures as List<AdminGrowthFailure>,
+      failuresOther: failuresOther == const $CopyWithPlaceholder()
+          ? _value.failuresOther
+          // ignore: cast_nullable_to_non_nullable
+          : failuresOther as int?,
       byPlatform: byPlatform == const $CopyWithPlaceholder()
           ? _value.byPlatform
           // ignore: cast_nullable_to_non_nullable
           : byPlatform as List<AdminGrowthPlatform>?,
+      byPlatformOther: byPlatformOther == const $CopyWithPlaceholder()
+          ? _value.byPlatformOther
+          // ignore: cast_nullable_to_non_nullable
+          : byPlatformOther as int?,
       bySource: bySource == const $CopyWithPlaceholder()
           ? _value.bySource
           // ignore: cast_nullable_to_non_nullable
           : bySource as List<AdminGrowthSource>?,
+      bySourceOther: bySourceOther == const $CopyWithPlaceholder()
+          ? _value.bySourceOther
+          // ignore: cast_nullable_to_non_nullable
+          : bySourceOther as int?,
       byLanguage: byLanguage == const $CopyWithPlaceholder()
           ? _value.byLanguage
           // ignore: cast_nullable_to_non_nullable
@@ -322,6 +370,10 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
       active7d: $checkedConvert('active_7d', (v) => (v as num).toInt()),
       active30d: $checkedConvert('active_30d', (v) => (v as num).toInt()),
       openedApp7d: $checkedConvert('opened_app_7d', (v) => (v as num).toInt()),
+      activeInRange: $checkedConvert(
+        'active_in_range',
+        (v) => (v as num?)?.toInt(),
+      ),
       byDay: $checkedConvert(
         'by_day',
         (v) => (v as List<dynamic>)
@@ -348,6 +400,10 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
             .map((e) => AdminGrowthFailure.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      failuresOther: $checkedConvert(
+        'failures_other',
+        (v) => (v as num?)?.toInt(),
+      ),
       byPlatform: $checkedConvert(
         'by_platform',
         (v) => (v as List<dynamic>?)
@@ -356,11 +412,19 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
             )
             .toList(),
       ),
+      byPlatformOther: $checkedConvert(
+        'by_platform_other',
+        (v) => (v as num?)?.toInt(),
+      ),
       bySource: $checkedConvert(
         'by_source',
         (v) => (v as List<dynamic>?)
             ?.map((e) => AdminGrowthSource.fromJson(e as Map<String, dynamic>))
             .toList(),
+      ),
+      bySourceOther: $checkedConvert(
+        'by_source_other',
+        (v) => (v as num?)?.toInt(),
       ),
       byLanguage: $checkedConvert(
         'by_language',
@@ -395,11 +459,15 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
     'active7d': 'active_7d',
     'active30d': 'active_30d',
     'openedApp7d': 'opened_app_7d',
+    'activeInRange': 'active_in_range',
     'byDay': 'by_day',
     'firstSteps': 'first_steps',
     'comingBack': 'coming_back',
+    'failuresOther': 'failures_other',
     'byPlatform': 'by_platform',
+    'byPlatformOther': 'by_platform_other',
     'bySource': 'by_source',
+    'bySourceOther': 'by_source_other',
     'byLanguage': 'by_language',
     'unservedLanguages': 'unserved_languages',
   },
@@ -417,13 +485,17 @@ Map<String, dynamic> _$AdminGrowthToJson(AdminGrowth instance) =>
       'active_7d': instance.active7d,
       'active_30d': instance.active30d,
       'opened_app_7d': instance.openedApp7d,
+      'active_in_range': ?instance.activeInRange,
       'by_day': instance.byDay.map((e) => e.toJson()).toList(),
       'first_steps': instance.firstSteps.toJson(),
       'coming_back': instance.comingBack.map((e) => e.toJson()).toList(),
       'money': instance.money.toJson(),
       'failures': instance.failures.map((e) => e.toJson()).toList(),
+      'failures_other': ?instance.failuresOther,
       'by_platform': ?instance.byPlatform?.map((e) => e.toJson()).toList(),
+      'by_platform_other': ?instance.byPlatformOther,
       'by_source': ?instance.bySource?.map((e) => e.toJson()).toList(),
+      'by_source_other': ?instance.bySourceOther,
       'by_language': ?instance.byLanguage?.map((e) => e.toJson()).toList(),
       'unserved_languages': ?instance.unservedLanguages
           ?.map((e) => e.toJson())

@@ -252,7 +252,7 @@ void main() {
       tester,
     ) async {
       final backend = FakeBackend()..registeredPlatforms = {'web', 'android'};
-      final opened = <Uri>[];
+      final opened = <(Uri, Uri)>[];
 
       await tester.pumpWidget(
         ProviderScope(
@@ -261,7 +261,9 @@ void main() {
             signedInProvider.overrideWith((_) => Stream.value(true)),
             webNativeIsWebProvider.overrideWithValue(true),
             webNativePlatformProvider.overrideWithValue(TargetPlatform.android),
-            webNativeUrlOpenerProvider.overrideWithValue((u) async => opened.add(u)),
+            webOpenAppOrStoreProvider.overrideWithValue(
+              ({required appUrl, required storeUrl}) => opened.add((appUrl, storeUrl)),
+            ),
             onboardingMilestonesProvider.overrideWith(
               () => _FixedMilestones(
                 const OnboardingMilestonesState(
@@ -288,7 +290,20 @@ void main() {
 
       await tester.tap(find.byKey(const Key('webOpenInAppAction')));
       await tester.pump();
-      expect(opened.single.toString(), 'casama://');
+      final (appUrl, storeUrl) = opened.single;
+      expect(storeUrl.path, '/get/android');
+      expect(storeUrl.queryParameters['utm_content'], 'open_in_app');
+      expect(appUrl.scheme, 'intent');
+      expect(appUrl.toString(), contains('scheme=casama;package=ai.casama.app;'));
+      expect(
+        appUrl.toString(),
+        contains('S.browser_fallback_url=${Uri.encodeComponent(storeUrl.toString())};end'),
+      );
+    });
+
+    test('iOS opens the app with casama://app/', () {
+      final store = Uri.parse('https://casama.ai/get/ios');
+      expect(webOpenInAppUri(TargetPlatform.iOS, store).toString(), 'casama://app/');
     });
 
     testWidgets('activates iOS web card when ios_app_store_live Remote Config flag is true', (

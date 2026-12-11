@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/date_format.dart';
 import '../../core/link_browser.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -23,9 +24,11 @@ final adminPartnersProvider = FutureProvider.autoDispose<AdminPartners>(
   (r) => r.watch(backendProvider).adminPartners(),
 );
 
-/// Commissions, newest first; for one partner when [partnerId] is set.
-final adminPartnerCommissionsProvider = FutureProvider.autoDispose.family<List<AdminPartnerCommission>, String?>(
-  (r, partnerId) => r.watch(backendProvider).adminPartnerCommissions(partnerId: partnerId, limit: 100),
+typedef PartnerCommissionsQuery = ({String? partnerId, int limit});
+
+/// The newest [PartnerCommissionsQuery.limit] commissions; for one partner when its id is set.
+final adminPartnerCommissionsProvider = FutureProvider.autoDispose.family<List<AdminPartnerCommission>, PartnerCommissionsQuery>(
+  (r, q) => r.watch(backendProvider).adminPartnerCommissions(partnerId: q.partnerId, limit: q.limit),
 );
 
 String _usd(BuildContext context, num v) => formatUsd(v, context.l10n.localeName);
@@ -196,6 +199,20 @@ class _PartnersTabState extends ConsumerState<PartnersTab> {
                 icon: LucideIcons.cloudAlert,
                 tone: t.syncFailed > 0 ? AdminTone.negative : null,
               ),
+              if (t.revenueUsd != null)
+                AdminStat(
+                  key: const Key('adminPartnersRevenue'),
+                  label: l10n.adminPartnersRevenue,
+                  value: _usd(context, t.revenueUsd!),
+                  icon: LucideIcons.trendingUp,
+                ),
+              if (t.commissions != null)
+                AdminStat(
+                  key: const Key('adminPartnersNextPayout'),
+                  label: l10n.adminPartnersNextPayout,
+                  value: t.nextPayoutAt == null ? l10n.adminPartnersNoPayout : t.nextPayoutAt!.toLocal().formattedDate(context),
+                  icon: LucideIcons.calendarClock,
+                ),
             ],
           ),
           SectionHeader(title: l10n.adminPartnersList, count: '${a.partners.length}'),
@@ -203,8 +220,8 @@ class _PartnersTabState extends ConsumerState<PartnersTab> {
             AdminEmptyCard(icon: LucideIcons.handshake, message: l10n.adminPartnersNone)
           else
             _partnerList(a),
-          SectionHeader(title: l10n.adminPartnersCommissions),
-          const PartnerCommissionList(partnerId: null),
+          SectionHeader(title: l10n.adminPartnersCommissions, count: t.commissions == null ? null : '${t.commissions}'),
+          PartnerCommissionList(partnerId: null, total: t.commissions),
         ],
       ],
     );
@@ -267,6 +284,13 @@ class _PartnersTabState extends ConsumerState<PartnersTab> {
           numeric: true,
           cell: (c, p) => Text(_usd(context, p.paidUsd)),
         ),
+        if (a.partners.any((p) => p.revenueUsd != null))
+          AdminColumn(
+            label: l10n.adminPartnersRevenue,
+            flex: 3,
+            numeric: true,
+            cell: (c, p) => Text(p.revenueUsd == null ? '—' : _usd(context, p.revenueUsd!)),
+          ),
       ],
     );
   }
@@ -281,10 +305,23 @@ Future<void> openPartnerDetail(BuildContext context, String id) => showAdaptiveS
   builder: (_) => PartnerDetail(partnerId: id),
 );
 
-/// Commissions with hold, release and void.
-class PartnerCommissionList extends ConsumerWidget {
-  const PartnerCommissionList({super.key, required this.partnerId});
+/// Commissions with hold, release and void, newest first, a page at a time.
+class PartnerCommissionList extends ConsumerStatefulWidget {
+  const PartnerCommissionList({super.key, required this.partnerId, this.total});
   final String? partnerId;
+
+  /// How many there are in all (from the server's totals); null from an older server.
+  final int? total;
+
+  @override
+  ConsumerState<PartnerCommissionList> createState() => _PartnerCommissionListState();
+}
+
+class _PartnerCommissionListState extends ConsumerState<PartnerCommissionList> {
+  static const _pageSize = 100;
+  var _limit = _pageSize;
+  // The last page shown, kept on screen while the next one loads.
+  List<AdminPartnerCommission>? _last;
 
   Future<void> _act(
     BuildContext context,
@@ -320,11 +357,20 @@ class PartnerCommissionList extends ConsumerWidget {
     ref.invalidate(adminPartnersProvider);
   }
 
+  String _kind(AdminPartnerCommissionKindEnum k) => switch (k) {
+    AdminPartnerCommissionKindEnum.sale => context.l10n.adminPartnersKindSale,
+    AdminPartnerCommissionKindEnum.reversal => context.l10n.adminPartnersKindReversal,
+    AdminPartnerCommissionKindEnum.manual => context.l10n.adminPartnersKindManual,
+  };
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final partnerId = widget.partnerId;
     final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
-    final value = ref.watch(adminPartnerCommissionsProvider(partnerId));
+    final raw = ref.watch(adminPartnerCommissionsProvider((partnerId: partnerId, limit: _limit)));
+    if (raw.hasValue) _last = raw.value;
+    final value = raw.isLoading && _last != null ? AsyncValue.data(_last!) : raw;
     return value.when(
       loading: () => const SkeletonGroupedCard(count: 2, row: SkeletonRow(trailing: SkeletonTrailing.meta)),
       error: (e, _) => AdminEmptyCard(icon: LucideIcons.circleAlert, message: errorText(context, e)),
@@ -335,7 +381,16 @@ class PartnerCommissionList extends ConsumerWidget {
           return AdminStatusPill(text, tone: tone);
         }
 
-        return AdminDataList<AdminPartnerCommission>(
+        // Kind, where the sale came from, when a pending one becomes payable, and the note.
+        String details(AdminPartnerCommission x) => [
+          _kind(x.kind),
+          if (x.source_?.isNotEmpty ?? false) x.source_!,
+          if (x.status == AdminPartnerCommissionStatusEnum.pending) l10n.adminPartnersPayableOn(x.holdUntil.toLocal().formattedDate(context)),
+          if (x.note?.isNotEmpty ?? false) x.note!,
+        ].join(' · ');
+        final total = widget.total;
+        final more = total != null ? items.length < total : items.length >= _limit;
+        final list = AdminDataList<AdminPartnerCommission>(
           items: items,
           itemKey: (c) => Key('adminPartnerCommission-${c.id}'),
           title: (c) => '${_usd(context, c.amountUsd)} · ${c.partnerName}',
@@ -343,6 +398,7 @@ class PartnerCommissionList extends ConsumerWidget {
           badges: (c, x) => [
             status(x),
             TimeAgo(x.createdAt, style: muted),
+            Text(details(x), key: Key('adminPartnerCommissionDetails-${x.id}'), style: muted),
             if (x.syncError?.isNotEmpty ?? false)
               Text(x.syncError!, style: muted?.copyWith(color: context.colorScheme.error)),
           ],
@@ -390,6 +446,7 @@ class PartnerCommissionList extends ConsumerWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   TimeAgo(x.createdAt, style: muted),
+                  Text(details(x), style: muted, maxLines: 2, overflow: TextOverflow.ellipsis),
                 ],
               ),
             ),
@@ -410,6 +467,28 @@ class PartnerCommissionList extends ConsumerWidget {
               ),
             ),
             AdminColumn(label: l10n.adminPartnersColStatus, flex: 2, cell: (c, x) => status(x)),
+          ],
+        );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (total != null && total > items.length)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                child: Text(l10n.adminLiveShowingFirst(items.length, total), key: const Key('adminPartnerCommissionsShowing'), style: muted),
+              ),
+            list,
+            if (more)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('adminPartnerCommissionsLoadMore'),
+                    onPressed: () => setState(() => _limit += _pageSize),
+                    child: Text(l10n.adminPartnersLoadMore),
+                  ),
+                ),
+              ),
           ],
         );
       },
@@ -617,6 +696,13 @@ class _PartnerDetailState extends ConsumerState<PartnerDetail> {
               AdminKeyValue(label: l10n.adminPartnersComPending, value: Text(_usd(context, p.pendingUsd))),
               AdminKeyValue(label: l10n.adminPartnersComPayable, value: Text(_usd(context, p.payableUsd))),
               AdminKeyValue(label: l10n.adminPartnersComPaid, value: Text(_usd(context, p.paidUsd))),
+              if (p.revenueUsd != null)
+                AdminKeyValue(label: l10n.adminPartnersRevenue, value: Text(_usd(context, p.revenueUsd!), key: const Key('adminPartnerRevenue'))),
+              if (p.commissions != null)
+                AdminKeyValue(
+                  label: l10n.adminPartnersNextPayout,
+                  value: Text(p.nextPayoutAt == null ? l10n.adminPartnersNoPayout : p.nextPayoutAt!.toLocal().formattedDate(context)),
+                ),
               if (p.email?.isNotEmpty ?? false)
                 AdminKeyValue(label: l10n.adminPartnersEmail, value: Text(adminMaskEmail(p.email))),
               if (p.country?.isNotEmpty ?? false)
@@ -707,7 +793,7 @@ class _PartnerDetailState extends ConsumerState<PartnerDetail> {
             ],
           ),
         SectionHeader(title: l10n.adminPartnersCommissions),
-        PartnerCommissionList(partnerId: p.id),
+        PartnerCommissionList(partnerId: p.id, total: p.commissions),
       ],
     );
   }

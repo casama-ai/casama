@@ -54,6 +54,8 @@ export const ContentReport = z
     same_target: z.number().int(),
     status: z.enum(["open", "actioned", "dismissed"]),
     created_at: ts,
+    /** When an owner acted on or dismissed it. */
+    reviewed_at: ts.nullable().optional(),
   })
   .openapi("ContentReport");
 

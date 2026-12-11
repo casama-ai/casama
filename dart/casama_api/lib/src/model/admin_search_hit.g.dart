@@ -143,4 +143,6 @@ const _$AdminSearchHitKindEnumEnumMap = {
   AdminSearchHitKindEnum.ticket: 'ticket',
   AdminSearchHitKindEnum.discount: 'discount',
   AdminSearchHitKindEnum.license: 'license',
+  AdminSearchHitKindEnum.waitlist: 'waitlist',
+  AdminSearchHitKindEnum.feedback: 'feedback',
 };

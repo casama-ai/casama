@@ -9,6 +9,12 @@ part of 'selfhost_license_list.dart';
 abstract class _$SelfhostLicenseListCWProxy {
   SelfhostLicenseList items(List<SelfhostLicenseRow> items);
 
+  SelfhostLicenseList total(int? total);
+
+  SelfhostLicenseList hasMore(bool? hasMore);
+
+  SelfhostLicenseList counts(SelfhostLicenseListCounts? counts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SelfhostLicenseList(...).copyWith.fieldName(value)`.
@@ -17,7 +23,12 @@ abstract class _$SelfhostLicenseListCWProxy {
   /// ```dart
   /// SelfhostLicenseList(...).copyWith(id: 12, name: "My name")
   /// ```
-  SelfhostLicenseList call({List<SelfhostLicenseRow> items});
+  SelfhostLicenseList call({
+    List<SelfhostLicenseRow> items,
+    int? total,
+    bool? hasMore,
+    SelfhostLicenseListCounts? counts,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -31,6 +42,16 @@ class _$SelfhostLicenseListCWProxyImpl implements _$SelfhostLicenseListCWProxy {
   SelfhostLicenseList items(List<SelfhostLicenseRow> items) =>
       call(items: items);
 
+  @override
+  SelfhostLicenseList total(int? total) => call(total: total);
+
+  @override
+  SelfhostLicenseList hasMore(bool? hasMore) => call(hasMore: hasMore);
+
+  @override
+  SelfhostLicenseList counts(SelfhostLicenseListCounts? counts) =>
+      call(counts: counts);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SelfhostLicenseList(...).copyWith.fieldName(value)`.
@@ -40,12 +61,29 @@ class _$SelfhostLicenseListCWProxyImpl implements _$SelfhostLicenseListCWProxy {
   /// SelfhostLicenseList(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  SelfhostLicenseList call({Object? items = const $CopyWithPlaceholder()}) {
+  SelfhostLicenseList call({
+    Object? items = const $CopyWithPlaceholder(),
+    Object? total = const $CopyWithPlaceholder(),
+    Object? hasMore = const $CopyWithPlaceholder(),
+    Object? counts = const $CopyWithPlaceholder(),
+  }) {
     return SelfhostLicenseList(
       items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<SelfhostLicenseRow>,
+      total: total == const $CopyWithPlaceholder()
+          ? _value.total
+          // ignore: cast_nullable_to_non_nullable
+          : total as int?,
+      hasMore: hasMore == const $CopyWithPlaceholder()
+          ? _value.hasMore
+          // ignore: cast_nullable_to_non_nullable
+          : hasMore as bool?,
+      counts: counts == const $CopyWithPlaceholder()
+          ? _value.counts
+          // ignore: cast_nullable_to_non_nullable
+          : counts as SelfhostLicenseListCounts?,
     );
   }
 }
@@ -74,10 +112,23 @@ SelfhostLicenseList _$SelfhostLicenseListFromJson(Map<String, dynamic> json) =>
               )
               .toList(),
         ),
+        total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
+        hasMore: $checkedConvert('has_more', (v) => v as bool?),
+        counts: $checkedConvert(
+          'counts',
+          (v) => v == null
+              ? null
+              : SelfhostLicenseListCounts.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
-    });
+    }, fieldKeyMap: const {'hasMore': 'has_more'});
 
 Map<String, dynamic> _$SelfhostLicenseListToJson(
   SelfhostLicenseList instance,
-) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'total': ?instance.total,
+  'has_more': ?instance.hasMore,
+  'counts': ?instance.counts?.toJson(),
+};

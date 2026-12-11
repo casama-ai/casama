@@ -1,4 +1,5 @@
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -136,6 +137,27 @@ class ModelSpeedCard extends ConsumerWidget {
                   key: const Key('modelSpeedDay'),
                   style: muted,
                 ),
+                // The day's whole model call and cache share, beside the hour's above.
+                Text(
+                  [
+                    '24h: ${l10n.adminSpeedModel(_ms(day.modelP50Ms), _ms(day.modelP90Ms))}',
+                    if (day.cacheHitRate != null) l10n.adminSpeedCache((day.cacheHitRate! * 100).round()),
+                  ].join(' · '),
+                  key: const Key('modelSpeedDayModel'),
+                  style: muted,
+                ),
+              ],
+              if ((s.byDay?.length ?? 0) > 1) ...[
+                const SizedBox(height: AppSpace.md),
+                Text('First word, last 30 days', style: label),
+                const SizedBox(height: AppSpace.xs),
+                SizedBox(
+                  key: const Key('modelSpeedHistory'),
+                  height: 140,
+                  child: _HistoryChart(days: s.byDay!.toList(), slowMs: s.slowMs),
+                ),
+                const SizedBox(height: AppSpace.xxs),
+                Text('Median and slowest tenth of chat replies per UTC day; the dashed line is slow.', style: muted),
               ],
               if (s.providers.isNotEmpty) ...[
                 const SizedBox(height: AppSpace.md),
@@ -190,6 +212,78 @@ class ModelSpeedCard extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpace.lg),
       ],
+    );
+  }
+}
+
+/// Time to first token per day over 30 days: the median and the slowest tenth, with the slow line.
+class _HistoryChart extends StatelessWidget {
+  const _HistoryChart({required this.days, required this.slowMs});
+  final List<ModelSpeedDay> days;
+  final int slowMs;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final p50 = adminToneColor(context, AdminTone.info);
+    final p90 = adminToneColor(context, AdminTone.warning);
+    final top = days.fold<int>(slowMs, (m, d) => (d.ttftP90Ms ?? 0) > m ? d.ttftP90Ms! : m) * 1.1;
+    LineChartBarData line(Color color, int? Function(ModelSpeedDay) value) => LineChartBarData(
+      color: color,
+      barWidth: 2,
+      dotData: const FlDotData(show: false),
+      spots: [
+        for (final (i, d) in days.indexed)
+          if (value(d) != null) FlSpot(i.toDouble(), value(d)!.toDouble()),
+      ],
+    );
+    return LineChart(
+      LineChartData(
+        minY: 0,
+        maxY: top.toDouble(),
+        borderData: FlBorderData(show: false),
+        gridData: FlGridData(
+          drawVerticalLine: false,
+          getDrawingHorizontalLine: (_) => FlLine(color: context.appColors.hairline, strokeWidth: 1),
+        ),
+        titlesData: FlTitlesData(
+          topTitles: const AxisTitles(),
+          rightTitles: const AxisTitles(),
+          bottomTitles: const AxisTitles(),
+          leftTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              reservedSize: 44,
+              getTitlesWidget: (v, meta) => v == meta.max
+                  ? const SizedBox.shrink()
+                  : Text(
+                      _ms(v.round()),
+                      style: context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular),
+                    ),
+            ),
+          ),
+        ),
+        extraLinesData: ExtraLinesData(
+          horizontalLines: [
+            HorizontalLine(y: slowMs.toDouble(), color: context.appColors.negative, strokeWidth: 1.5, dashArray: [6, 4]),
+          ],
+        ),
+        lineTouchData: LineTouchData(
+          touchTooltipData: LineTouchTooltipData(
+            getTooltipColor: (_) => scheme.inverseSurface,
+            getTooltipItems: (spots) => [
+              for (final (i, s) in spots.indexed)
+                LineTooltipItem(
+                  i == 0
+                      ? '${days[s.x.toInt()].day} · ${days[s.x.toInt()].calls} calls\n${_ms(s.y.round())}'
+                      : _ms(s.y.round()),
+                  context.textTheme.labelMedium!.copyWith(color: scheme.onInverseSurface),
+                ),
+            ],
+          ),
+        ),
+        lineBarsData: [line(p50, (d) => d.ttftP50Ms), line(p90, (d) => d.ttftP90Ms)],
+      ),
     );
   }
 }

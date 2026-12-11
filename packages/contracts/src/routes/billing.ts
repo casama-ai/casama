@@ -36,6 +36,15 @@ export const listPlans = createRoute({
        * out unless this includes `week`, because older apps can't read that interval.
        */
       periods: z.string().max(64).optional(),
+      /**
+       * ISO country for web prices (QA and tests); otherwise Cloudflare's `CF-IPCountry` decides.
+       */
+      country: z.string().length(2).optional(),
+      /**
+       * `local`: web prices in the buyer's currency (`price_amount`, `price_currency`, and a local
+       * `price_label`). Older apps read the label's number as dollars, so they get USD.
+       */
+      prices: z.enum(["local"]).optional(),
     }),
   },
   responses: { 200: jsonResponse("Catalog", PlanCatalog), 401: e401 },

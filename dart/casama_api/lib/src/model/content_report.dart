@@ -45,6 +45,8 @@ class ContentReport {
     required  this.status,
 
     required  this.createdAt,
+
+     this.reviewedAt,
   });
 
   @JsonKey(
@@ -191,6 +193,18 @@ class ContentReport {
 
 
 
+  @JsonKey(
+    
+    name: r'reviewed_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? reviewedAt;
+
+
+
 
 
     @override
@@ -206,7 +220,8 @@ class ContentReport {
       other.reporterEmail == reporterEmail &&
       other.sameTarget == sameTarget &&
       other.status == status &&
-      other.createdAt == createdAt;
+      other.createdAt == createdAt &&
+      other.reviewedAt == reviewedAt;
 
     @override
     int get hashCode =>
@@ -221,7 +236,8 @@ class ContentReport {
         (reporterEmail == null ? 0 : reporterEmail.hashCode) +
         sameTarget.hashCode +
         status.hashCode +
-        createdAt.hashCode;
+        createdAt.hashCode +
+        (reviewedAt == null ? 0 : reviewedAt.hashCode);
 
   factory ContentReport.fromJson(Map<String, dynamic> json) => _$ContentReportFromJson(json);
 

@@ -331,6 +331,13 @@ void main() {
     await tester.enterText(find.byKey(const Key('adminPassword')), 'pw');
     await tester.tap(find.byKey(const Key('adminUnlockPassword')));
     await tester.pumpAndSettle();
+    // The activity log and admin bot cards sit above the PIN: scroll down to it.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('adminPinSet')),
+      300,
+      scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('adminPinSet')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('appLockPinNew')), '482913');
@@ -342,6 +349,8 @@ void main() {
     expect(find.byKey(const Key('adminPinRemove')), findsOneWidget);
     // Verified by the PIN: changing it asks for the password.
     AdminSecurity.verified(backend.userId, method: 'pin');
+    await tester.ensureVisible(find.byKey(const Key('adminPinRemove')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('adminPinRemove')));
     await tester.pumpAndSettle();
     // Removing asks first, then for a check that isn't the PIN.

@@ -335,6 +335,15 @@ export const adminDomains = createRoute({
   tags: ["admin"],
   security,
   summary: "Every domain, the registrar balance and orders that need attention (instance owners)",
+  request: {
+    query: z.object({
+      /** Matches the domain or its workspace's name. */
+      q: z.string().max(200).optional(),
+      filter: z.enum(["all", "live", "suspended", "expiring"]).optional(),
+      limit: z.coerce.number().int().min(1).max(500).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
   responses: { 200: jsonResponse("Domains", AdminDomains), 401: e401, 403: e403 },
 });
 

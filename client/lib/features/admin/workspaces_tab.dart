@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,11 +20,43 @@ import 'admin_nav.dart';
 import 'resets_tab.dart' show showGiveWorkspaceReset;
 import 'ui/admin_ui.dart';
 
+/// The server's first 200 workspaces. Only kept for callers that refresh it; the list loads page
+/// by page through [adminOrgsPageProvider].
 final adminOrgsProvider = FutureProvider.autoDispose<List<AdminOrg>>((r) => r.watch(backendProvider).adminOrgs());
 
-enum _WsFilter { all, quotas, nearCap, suspended }
+typedef AdminOrgsQuery = ({String query, int limit, String filter, String sort});
 
-enum _WsSort { cost, members, bots, name }
+final adminOrgsPageProvider = FutureProvider.autoDispose.family<AdminOrgList, AdminOrgsQuery>(
+  (r, q) => r.watch(backendProvider).adminOrgsPage(query: q.query, limit: q.limit, filter: q.filter, sort: q.sort),
+);
+
+/// A workspace's name by id, through the server's search (which matches ids), for lists that hold
+/// ids of workspaces that may not be loaded.
+final adminOrgNameProvider = FutureProvider.autoDispose.family<String?, String>((r, id) async {
+  final page = await r.watch(backendProvider).adminOrgsPage(query: id, limit: 1);
+  return page.items.where((o) => o.id == id).firstOrNull?.name;
+});
+
+enum _WsFilter {
+  all('all'),
+  quotas('quotas'),
+  nearCap('near_cap'),
+  suspended('suspended');
+
+  const _WsFilter(this.api);
+  final String api;
+}
+
+enum _WsSort {
+  cost('cost'),
+  members('members'),
+  bots('bots'),
+  name('name'),
+  newest('created_at');
+
+  const _WsSort(this.api);
+  final String api;
+}
 
 enum _WsAction { quotas, reset, suspend }
 
@@ -76,14 +110,49 @@ class WorkspacesTab extends ConsumerStatefulWidget {
 
 class _OrgsState extends ConsumerState<WorkspacesTab> {
   static const _pageSize = 50;
+  Timer? _debounce;
   String _query = '';
+  String _serverQuery = '';
   int _limit = _pageSize;
   _WsFilter _filter = _WsFilter.all;
   _WsSort _sort = _WsSort.cost;
+  // The last page shown, kept on screen while a new search, filter, sort or page loads.
+  AdminOrgList? _lastPage;
+  // Whether this server returns `counts`. An older one doesn't, so the filter stays on the loaded
+  // rows there; sending it would leave every other chip counting only the filtered page.
+  // Null until the first answer; the filter goes to the server unless an answer had no counts.
+  bool? _serverCounts;
+
+  // Search, filter and sort go to the server so they cover every workspace, not just loaded rows.
+  AdminOrgsQuery get _pageKey =>
+      (query: _serverQuery, limit: _limit, filter: _serverCounts == false ? _WsFilter.all.api : _filter.api, sort: _sort.api);
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String v) {
+    setState(() => _query = v);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _serverQuery = v.trim();
+        _limit = _pageSize;
+      });
+    });
+  }
+
+  void _reload() {
+    ref.invalidate(adminOrgsProvider);
+    ref.invalidate(adminOrgsPageProvider);
+  }
 
   Future<void> _refresh() async {
-    ref.invalidate(adminOrgsProvider);
-    await ref.read(adminOrgsProvider.future).catchError((_) => <AdminOrg>[]);
+    _reload();
+    await ref.read(adminOrgsPageProvider(_pageKey).future).then<void>((_) {}, onError: (_) {});
   }
 
   Future<void> _edit(AdminOrg o) async {
@@ -95,7 +164,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
     final saved = await runGuarded(context, () => ref.read(backendProvider).setOrgLimits(o.id, limits));
     if (!mounted) return;
     if (saved != null) showSuccess(context, context.l10n.adminWsQuotasSaved);
-    ref.invalidate(adminOrgsProvider);
+    _reload();
   }
 
   Future<void> _toggleSuspend(AdminOrg o) async {
@@ -154,7 +223,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
       if (done != null && mounted) showSuccess(context, l10n.adminWsSuspendedDone(o.name));
     }
     if (!mounted) return;
-    ref.invalidate(adminOrgsProvider);
+    _reload();
   }
 
   Future<void> _giveReset(AdminOrg o) => showGiveWorkspaceReset(context, workspaceId: o.id, workspaceName: o.name);
@@ -190,6 +259,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
         _WsSort.cost => b.cost30dUsd.compareTo(a.cost30dUsd),
         _WsSort.members => b.members.compareTo(a.members),
         _WsSort.bots => b.bots.compareTo(a.bots),
+        _WsSort.newest => (b.createdAt ?? '').compareTo(a.createdAt ?? ''),
         _WsSort.name => 0,
       };
       return c != 0 ? c : byName(a, b);
@@ -227,13 +297,29 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final billing = ref.watch(billingProvider).value?.enabled ?? false;
-    return AsyncView<List<AdminOrg>>(
-      value: ref.watch(adminOrgsProvider),
-      onRetry: () => ref.invalidate(adminOrgsProvider),
+    final value = ref.watch(adminOrgsPageProvider(_pageKey));
+    if (value.hasValue) {
+      _lastPage = value.value;
+      final hasCounts = value.value!.counts != null;
+      if (_serverCounts != hasCounts) {
+        // Learn once whether this server counts; without counts the next fetch drops the filter.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _serverCounts = hasCounts);
+        });
+      }
+    }
+    return AsyncView<AdminOrgList>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
+      onRetry: () => ref.invalidate(adminOrgsPageProvider(_pageKey)),
       loading: const AdminPeopleSkeleton(),
-      data: (orgs) {
-        final header = AdminSectionHeader(section: AdminSection.workspaces, onRefresh: _refresh);
-        if (orgs.isEmpty) {
+      data: (page) {
+        final orgs = page.items;
+        final header = AdminSectionHeader(
+          section: AdminSection.workspaces,
+          summary: page.total != null && page.total! > orgs.length ? 'Showing ${orgs.length} of ${page.total}' : null,
+          onRefresh: _refresh,
+        );
+        if (orgs.isEmpty && _serverQuery.isEmpty && _filter == _WsFilter.all) {
           return AdminSectionList(
             onRefresh: _refresh,
             children: [
@@ -242,10 +328,21 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
             ],
           );
         }
-        final suspended = orgs.where(_suspended).length;
-        final counts = {for (final f in _WsFilter.values) f: orgs.where((o) => _matches(o, f)).length};
-        final visible = _visible(orgs);
-        final shown = visible.length > _limit ? visible.sublist(0, _limit) : visible;
+        // The server counts and totals every matching workspace; only an older server leaves this
+        // to the loaded rows, which undercounts until more are loaded.
+        final c = page.counts;
+        final counts = c != null
+            ? {
+                _WsFilter.all: c.all,
+                _WsFilter.quotas: c.quotas,
+                _WsFilter.nearCap: c.nearCap,
+                _WsFilter.suspended: c.suspended,
+              }
+            : {for (final f in _WsFilter.values) f: orgs.where((o) => _matches(o, f)).length};
+        final suspended = counts[_WsFilter.suspended]!;
+        // Team workspaces' spend isn't a customer's, so the total leaves it out.
+        final cost30d = page.totals?.cost30dUsd ?? orgs.where((o) => o.team != true).fold<num>(0, (s, o) => s + o.cost30dUsd);
+        final shown = _visible(orgs);
         final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
         return AdminSectionList(
           onRefresh: _refresh,
@@ -253,10 +350,10 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
             header,
             AdminStatStrip(
               stats: [
-                AdminStat(label: l10n.adminWorkspaces, value: '${orgs.length}', icon: LucideIcons.boxes),
+                AdminStat(label: l10n.adminWorkspaces, value: '${c?.all ?? page.total ?? orgs.length}', icon: LucideIcons.boxes),
                 AdminStat(
                   label: l10n.adminWsCost30d,
-                  value: formatUsd(orgs.fold<num>(0, (s, o) => s + o.cost30dUsd), l10n.localeName),
+                  value: formatUsd(cost30d, l10n.localeName),
                   icon: LucideIcons.circleDollarSign,
                 ),
                 AdminStat(label: l10n.adminWsWithQuotas, value: '${counts[_WsFilter.quotas]}', icon: LucideIcons.slidersHorizontal),
@@ -269,7 +366,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
               ],
             ),
             AdminListToolbar(
-              search: AdminSearchField(key: const Key('adminWsSearch'), hint: l10n.adminWsSearch, onChanged: (v) => setState(() => _query = v)),
+              search: AdminSearchField(key: const Key('adminWsSearch'), hint: l10n.adminWsSearch, onChanged: _onSearchChanged),
               filters: AdminFilterChips<_WsFilter>(
                 values: _WsFilter.values,
                 labels: {
@@ -280,7 +377,10 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
                 },
                 counts: counts,
                 selected: _filter,
-                onSelected: (f) => setState(() => _filter = f),
+                onSelected: (f) => setState(() {
+                  _filter = f;
+                  _limit = _pageSize;
+                }),
               ),
               sort: AdminSortMenu<_WsSort>(
                 values: _WsSort.values,
@@ -289,12 +389,16 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
                   _WsSort.members: l10n.adminWsSortMembers,
                   _WsSort.bots: l10n.adminWsSortBots,
                   _WsSort.name: l10n.adminWsSortName,
+                  _WsSort.newest: l10n.librarySortNewest,
                 },
                 selected: _sort,
-                onSelected: (s) => setState(() => _sort = s),
+                onSelected: (s) => setState(() {
+                  _sort = s;
+                  _limit = _pageSize;
+                }),
               ),
             ),
-            if (visible.isEmpty)
+            if (shown.isEmpty)
               AdminEmptyCard(icon: LucideIcons.searchX, message: l10n.adminWsNoMatch)
             else ...[
               AdminDataList<AdminOrg>(
@@ -310,6 +414,7 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
                 ].join(' · '),
                 badges: (context, o) => [
                   _statusPill(context, o),
+                  if (o.team == true) AdminStatusPill(l10n.adminUsersTeam, tone: AdminTone.neutral, icon: LucideIcons.badgeCheck),
                   if (_quotaNote(context, o) case final String note)
                     Padding(padding: const EdgeInsets.only(top: 3), child: Text(note, style: muted)),
                 ],
@@ -348,17 +453,28 @@ class _OrgsState extends ConsumerState<WorkspacesTab> {
                     numeric: true,
                     cell: (context, o) => Text(formatUsd(o.cost30dUsd, l10n.localeName), maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
-                  AdminColumn(label: l10n.adminPeopleStatus, flex: 2, cell: _statusPill),
+                  AdminColumn(
+                    label: l10n.adminPeopleStatus,
+                    flex: 2,
+                    cell: (context, o) => Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        _statusPill(context, o),
+                        if (o.team == true) AdminStatusPill(l10n.adminUsersTeam, tone: AdminTone.neutral, icon: LucideIcons.badgeCheck),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              if (visible.length > shown.length)
+              if (page.hasMore == true)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpace.md),
                   child: Center(
                     child: OutlinedButton(
                       key: const Key('adminWorkspacesLoadMore'),
                       onPressed: () => setState(() => _limit += _pageSize),
-                      child: Text('Show more (${shown.length} of ${visible.length})'),
+                      child: Text('Load more (${orgs.length} of ${page.total ?? orgs.length})'),
                     ),
                   ),
                 ),

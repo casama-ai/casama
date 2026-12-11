@@ -8,7 +8,7 @@ import 'fake_backend.dart';
 
 // The admin console's Growth section (D-530, docs/ADMIN-GROWTH-PLAN.md).
 void main() {
-  for (final size in [const Size(1200, 2400), const Size(390, 2400)]) {
+  for (final size in [const Size(1200, 4400), const Size(390, 5200)]) {
     testWidgets(
       'Growth shows tiles, charts, first steps, coming back, money and failures at ${size.width.toInt()} wide',
       (tester) async {
@@ -29,6 +29,14 @@ void main() {
         expect(find.text('Got a first useful result'), findsOneWidget);
         // 30 days of 94 runs with 6 failed each.
         expect(find.text('2,820 runs · 180 failed (6%)'), findsOneWidget);
+        // Tiles with a fixed window say it; Active in range follows the chips.
+        expect(find.text('People, all time'), findsOneWidget);
+        expect(find.byKey(const Key('growthActiveInRange')), findsOneWidget);
+        // Why runs fail, messages by day and reply speed (ADMIN-VISIBILITY-PLAN §3).
+        for (final key in ['growthMessages', 'growthFailures', 'growthReplySpeed']) {
+          expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+        }
+        expect(find.text('cloud_daily_cap'), findsOneWidget);
 
         // Retention & Sources sub-tab
         await tester.tap(find.text('Retention & Sources'));
@@ -37,6 +45,9 @@ void main() {
           find.text('90%'),
           findsOneWidget,
         ); // 18 of 20 in their first week
+        // Platforms past the top ten sum into Other; a zero Other is left off.
+        expect(find.byKey(const Key('growthAcquisition')), findsOneWidget);
+        expect(find.text('Other'), findsOneWidget);
         // People by language (LOCALIZATION-PLAN §6), and the device languages we don't speak yet.
         expect(find.byKey(const Key('growthLanguages')), findsOneWidget);
         expect(find.text('Arabic'), findsOneWidget);
@@ -52,9 +63,10 @@ void main() {
         expect(find.text('Kept, ever'), findsOneWidget);
         // Revenue (D-552): every platform's real charges in one place.
         expect(find.byKey(const Key('growthRevenue')), findsOneWidget);
-        expect(find.text(r'$49.00 · 1 charge'), findsOneWidget);
-        expect(find.text(r'$29.98 · 2 charges'), findsOneWidget);
-        expect(find.text(r'$0.00 · 0 charges'), findsOneWidget);
+        expect(find.text(r'$49.00 · $46.40 kept · 1 charge'), findsOneWidget);
+        expect(find.text(r'$29.98 · $20.50 kept · 2 charges'), findsOneWidget);
+        expect(find.text(r'$0.00 · $0.00 kept · 0 charges'), findsOneWidget);
+        expect(find.text('Revenue · 30 days'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

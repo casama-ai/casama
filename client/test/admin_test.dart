@@ -144,9 +144,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('App Connections'), findsOneWidget);
     expect(find.text("Casama's Composio Account"), findsOneWidget);
+    // The decision models card above pushes this below the fold.
+    await tester.ensureVisible(find.byKey(const Key('connectionsOwn')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('connectionsOwn')));
     await tester.pumpAndSettle();
     expect(backend.connectionSettings.composio.value, 'own');
+    await tester.ensureVisible(find.byKey(const Key('connectionsServer')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('connectionsServer')));
     await tester.pumpAndSettle();
     expect(backend.connectionSettings.composio.value, 'server');
@@ -203,6 +208,62 @@ void main() {
     expect(find.textContaining('xmr.nanopool.org:443'), findsOneWidget);
   });
 
+  testWidgets('services: a configured service the server did not check is "Not checked", not OK', (tester) async {
+    await setSize(tester, const Size(900, 1400));
+    final backend = _UncheckedServicesBackend();
+    await tester.pumpWidget(harness(backend, const AdminScreen()));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    await openAdminSection(tester, 'services');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const Key('service-Live view relay')), matching: find.text('Not checked')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('service-Live view relay')), matching: find.text('OK')), findsNothing);
+    expect(find.descendant(of: find.byKey(const Key('servicesUnchecked')), matching: find.text('1')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('servicesOk')), matching: find.text('1')), findsOneWidget);
+  });
+
+  testWidgets('the mail tab shows a workspace pause with Resume, bounce rates and 30 days of volume', (tester) async {
+    await setSize(tester, const Size(1100, 1600));
+    final backend = FakeBackend()
+      ..adminMailList = [
+        AdminMailAddress(
+          id: 'ma-1',
+          address: 'bulk@mail.test',
+          orgId: orgId,
+          orgName: 'Acme',
+          botId: botId,
+          botName: 'Bulk',
+          status: AdminMailAddressStatusEnum.paused,
+          autoPaused: true,
+          workspacePaused: true,
+          workspacePauseReason: 'bounces',
+          sent30d: 20,
+          bounced30d: 5,
+          complained30d: 1,
+          createdAt: '2026-11-01T00:00:00.000Z',
+        ),
+      ]
+      ..adminMailDaily = [
+        for (var i = 0; i < 30; i++)
+          AdminMailAddresses200ResponseDailyInner(day: '2026-11-${(i + 1).toString().padLeft(2, '0')}', sent: i, bounced: i ~/ 10, complained: 0),
+      ];
+    await tester.pumpWidget(harness(backend, const AdminScreen(tab: 'mail')));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    expect(find.byKey(const Key('adminMailVolume')), findsOneWidget);
+    expect(find.byKey(const Key('adminMailWorkspacePaused-ma-1')), findsOneWidget);
+    expect(find.text('25% bounced · 5% complained'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('adminMailWorkspacePaused')), matching: find.text('1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('adminMailMenu-ma-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('adminMailResumeWorkspace-ma-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('confirmMailResumeWorkspace')));
+    await tester.pumpAndSettle();
+    expect(backend.resumedWorkspaceMailCount, 1);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('everyone else sees that the console is owner-only', (tester) async {
     final backend = FakeBackend()..isOwner = false;
     await tester.pumpWidget(harness(backend, const AdminScreen()));
@@ -235,7 +296,7 @@ void main() {
     await tester.pumpAndSettle();
     await unlockAdmin(tester);
     expect(find.text('ada@mail.test'), findsOneWidget);
-    expect(find.text('Sent today: 412 of 900'), findsOneWidget);
+    expect(find.text('Last 24 hours: 412 of 900'), findsOneWidget);
     expect(find.textContaining('12 sent · 3 bounced · 0 complained'), findsOneWidget);
     // Pause sits in the row's menu and asks first.
     await tester.tap(find.byKey(const Key('adminMailMenu-ma-1')));
@@ -278,11 +339,14 @@ void main() {
     expect(find.byKey(const Key('adminMail-ma-1')), findsOneWidget);
     expect(find.byKey(const Key('adminMail-ma-2')), findsOneWidget);
     // By workspace name.
+    // The search goes to the server after a short pause in typing.
     await tester.enterText(find.byKey(const Key('adminMailSearch')), 'globex');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('adminMail-ma-1')), findsNothing);
     expect(find.byKey(const Key('adminMail-ma-2')), findsOneWidget);
     await tester.enterText(find.byKey(const Key('adminMailSearch')), 'nobody');
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('adminMailNoMatch')), findsOneWidget);
 
@@ -292,6 +356,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('adminMailEmpty')), findsOneWidget);
   });
+}
+
+/// A configured service the server didn't check.
+class _UncheckedServicesBackend extends FakeBackend {
+  @override
+  Future<List<AdminService>> adminServices() async => [
+    AdminService(name: 'Database', configured: true, healthy: true, detail: 'Postgres (Supabase)'),
+    AdminService(name: 'Live view relay', configured: true, healthy: null, detail: 'Set up'),
+  ];
 }
 
 /// Three services sent OK, down and off in a mixed order.

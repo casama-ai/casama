@@ -17,6 +17,10 @@ abstract class _$PlanCWProxy {
 
   Plan priceLabel(String? priceLabel);
 
+  Plan priceAmount(num? priceAmount);
+
+  Plan priceCurrency(String? priceCurrency);
+
   Plan web(bool web);
 
   Plan storeProductIds(Map<String, String> storeProductIds);
@@ -39,6 +43,8 @@ abstract class _$PlanCWProxy {
     PlanIntervalEnum interval,
     Map<String, num> limits,
     String? priceLabel,
+    num? priceAmount,
+    String? priceCurrency,
     bool web,
     Map<String, String> storeProductIds,
     bool? paywallDefault,
@@ -67,6 +73,13 @@ class _$PlanCWProxyImpl implements _$PlanCWProxy {
 
   @override
   Plan priceLabel(String? priceLabel) => call(priceLabel: priceLabel);
+
+  @override
+  Plan priceAmount(num? priceAmount) => call(priceAmount: priceAmount);
+
+  @override
+  Plan priceCurrency(String? priceCurrency) =>
+      call(priceCurrency: priceCurrency);
 
   @override
   Plan web(bool web) => call(web: web);
@@ -98,6 +111,8 @@ class _$PlanCWProxyImpl implements _$PlanCWProxy {
     Object? interval = const $CopyWithPlaceholder(),
     Object? limits = const $CopyWithPlaceholder(),
     Object? priceLabel = const $CopyWithPlaceholder(),
+    Object? priceAmount = const $CopyWithPlaceholder(),
+    Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? web = const $CopyWithPlaceholder(),
     Object? storeProductIds = const $CopyWithPlaceholder(),
     Object? paywallDefault = const $CopyWithPlaceholder(),
@@ -124,6 +139,14 @@ class _$PlanCWProxyImpl implements _$PlanCWProxy {
           ? _value.priceLabel
           // ignore: cast_nullable_to_non_nullable
           : priceLabel as String?,
+      priceAmount: priceAmount == const $CopyWithPlaceholder()
+          ? _value.priceAmount
+          // ignore: cast_nullable_to_non_nullable
+          : priceAmount as num?,
+      priceCurrency: priceCurrency == const $CopyWithPlaceholder()
+          ? _value.priceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : priceCurrency as String?,
       web: web == const $CopyWithPlaceholder() || web == null
           ? _value.web
           // ignore: cast_nullable_to_non_nullable
@@ -182,6 +205,8 @@ Plan _$PlanFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       limits: $checkedConvert('limits', (v) => Map<String, num>.from(v as Map)),
       priceLabel: $checkedConvert('price_label', (v) => v as String?),
+      priceAmount: $checkedConvert('price_amount', (v) => v as num?),
+      priceCurrency: $checkedConvert('price_currency', (v) => v as String?),
       web: $checkedConvert('web', (v) => v as bool),
       storeProductIds: $checkedConvert(
         'store_product_ids',
@@ -194,6 +219,8 @@ Plan _$PlanFromJson(Map<String, dynamic> json) => $checkedCreate(
   },
   fieldKeyMap: const {
     'priceLabel': 'price_label',
+    'priceAmount': 'price_amount',
+    'priceCurrency': 'price_currency',
     'storeProductIds': 'store_product_ids',
     'paywallDefault': 'paywall_default',
     'paywallPopular': 'paywall_popular',
@@ -206,6 +233,8 @@ Map<String, dynamic> _$PlanToJson(Plan instance) => <String, dynamic>{
   'interval': _$PlanIntervalEnumEnumMap[instance.interval]!,
   'limits': instance.limits,
   'price_label': instance.priceLabel,
+  'price_amount': ?instance.priceAmount,
+  'price_currency': ?instance.priceCurrency,
   'web': instance.web,
   'store_product_ids': instance.storeProductIds,
   'paywall_default': ?instance.paywallDefault,

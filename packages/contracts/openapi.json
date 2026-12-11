@@ -4120,6 +4120,145 @@
           "docs_url"
         ]
       },
+      "SupportTicketDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SupportTicketRow"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "replies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SupportTicketReply"
+                }
+              }
+            },
+            "required": [
+              "message",
+              "replies"
+            ]
+          }
+        ]
+      },
+      "SupportTicketReply": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string"
+          },
+          "emailed": {
+            "type": "boolean"
+          },
+          "author_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "emailed",
+          "author_email",
+          "created_at"
+        ]
+      },
+      "SupportTicketRow": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "user_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "org_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "org_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "first_reply_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reply_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reference",
+          "topic",
+          "subject",
+          "status",
+          "user_email",
+          "org_id",
+          "org_name",
+          "created_at",
+          "closed_at"
+        ]
+      },
       "SupportWebConfig": {
         "type": "object",
         "properties": {
@@ -4208,6 +4347,35 @@
             "items": {
               "$ref": "#/components/schemas/FeedbackRow"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "new": {
+                "type": "integer"
+              },
+              "read": {
+                "type": "integer"
+              },
+              "done": {
+                "type": "integer"
+              },
+              "all": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "new",
+              "read",
+              "done",
+              "all"
+            ]
           }
         },
         "required": [
@@ -4322,72 +4490,82 @@
             "items": {
               "$ref": "#/components/schemas/SupportTicketRow"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "open": {
+                "type": "integer"
+              },
+              "closed": {
+                "type": "integer"
+              },
+              "all": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "open",
+              "closed",
+              "all"
+            ]
+          },
+          "stats": {
+            "$ref": "#/components/schemas/SupportTicketStats"
           }
         },
         "required": [
           "items"
         ]
       },
-      "SupportTicketRow": {
+      "SupportTicketStats": {
         "type": "object",
         "properties": {
-          "reference": {
-            "type": "string"
-          },
-          "topic": {
-            "type": "string"
-          },
-          "subject": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "open",
-              "closed"
-            ]
-          },
-          "user_email": {
+          "median_first_reply_minutes": {
             "type": [
-              "string",
+              "number",
               "null"
             ]
           },
-          "org_id": {
+          "median_resolution_minutes": {
             "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "org_name": {
-            "type": [
-              "string",
+              "number",
               "null"
             ]
           },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "closed_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "opened": {
+                  "type": "integer"
+                },
+                "closed": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "opened",
+                "closed"
+              ]
+            }
           }
         },
         "required": [
-          "reference",
-          "topic",
-          "subject",
-          "status",
-          "user_email",
-          "org_id",
-          "org_name",
-          "created_at",
-          "closed_at"
+          "median_first_reply_minutes",
+          "median_resolution_minutes",
+          "days"
         ]
       },
       "PublishFeedbackRequest": {
@@ -4410,6 +4588,27 @@
         },
         "required": [
           "title"
+        ]
+      },
+      "SupportTicketReplyRequest": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "send_email": {
+            "type": "boolean",
+            "default": true
+          },
+          "close": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "body"
         ]
       },
       "FeedbackSent": {
@@ -4816,6 +5015,45 @@
             "items": {
               "$ref": "#/components/schemas/ContentReport"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "open": {
+                "type": "integer"
+              },
+              "actioned": {
+                "type": "integer"
+              },
+              "dismissed": {
+                "type": "integer"
+              },
+              "done": {
+                "type": "integer"
+              },
+              "all": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "open",
+              "actioned",
+              "dismissed",
+              "done",
+              "all"
+            ]
+          },
+          "counts_by_kind": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
           }
         },
         "required": [
@@ -4882,6 +5120,13 @@
           },
           "created_at": {
             "type": "string",
+            "format": "date-time"
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date-time"
           }
         },
@@ -14654,6 +14899,40 @@
             "items": {
               "$ref": "#/components/schemas/AbuseEvent"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts_by_kind": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "kind",
+                "count"
+              ]
+            }
           }
         },
         "required": [
@@ -14977,6 +15256,12 @@
             "items": {
               "$ref": "#/components/schemas/AdminAgentLogEntry"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "log_total": {
+            "type": "integer"
           }
         },
         "required": [
@@ -15342,6 +15627,13 @@
               "$ref": "#/components/schemas/ProviderCapacity"
             },
             "description": "Cloud computer providers in use (InstaBox); missing on older servers"
+          },
+          "queues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkerQueue"
+            },
+            "description": "Worker job backlog by queue; missing on older servers"
           }
         },
         "required": [
@@ -15633,6 +15925,36 @@
           "last_push_at",
           "snoozed_until",
           "ended_at"
+        ]
+      },
+      "WorkerQueue": {
+        "type": "object",
+        "properties": {
+          "queue": {
+            "type": "string",
+            "description": "Worker queue name (runs, …); none = not queued"
+          },
+          "enqueued": {
+            "type": "integer",
+            "description": "Waiting for a worker"
+          },
+          "running": {
+            "type": "integer",
+            "description": "Started and not finished"
+          },
+          "oldest_wait_s": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How long the oldest waiting job has waited, in seconds"
+          }
+        },
+        "required": [
+          "queue",
+          "enqueued",
+          "running",
+          "oldest_wait_s"
         ]
       },
       "CloudModels": {
@@ -15946,6 +16268,12 @@
               "string",
               "null"
             ]
+          },
+          "exclude_team": {
+            "type": "boolean"
+          },
+          "insights": {
+            "$ref": "#/components/schemas/AdminCostInsights"
           }
         },
         "required": [
@@ -15969,7 +16297,8 @@
           "app",
           "feature",
           "model",
-          "workspace"
+          "workspace",
+          "user"
         ]
       },
       "AdminCostTotals": {
@@ -16158,6 +16487,66 @@
           "counted",
           "fixed",
           "estimated"
+        ]
+      },
+      "AdminCostInsights": {
+        "type": "object",
+        "properties": {
+          "active_users": {
+            "type": "integer",
+            "description": "People who typed a message in the period"
+          },
+          "cost_per_active_user_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminCostPlanMargin"
+            }
+          }
+        },
+        "required": [
+          "active_users",
+          "cost_per_active_user_usd",
+          "plans"
+        ]
+      },
+      "AdminCostPlanMargin": {
+        "type": "object",
+        "properties": {
+          "plan_code": {
+            "type": "string"
+          },
+          "workspaces": {
+            "type": "integer",
+            "description": "Workspaces with cost"
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "revenue_usd": {
+            "type": "number",
+            "description": "Charged in the period, refunds off"
+          },
+          "net_revenue_usd": {
+            "type": "number"
+          },
+          "margin_usd": {
+            "type": "number",
+            "description": "net_revenue_usd minus cost_usd"
+          }
+        },
+        "required": [
+          "plan_code",
+          "workspaces",
+          "cost_usd",
+          "revenue_usd",
+          "net_revenue_usd",
+          "margin_usd"
         ]
       },
       "DecisionResults": {
@@ -16594,6 +16983,18 @@
             "items": {
               "$ref": "#/components/schemas/AdminFailedRun"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "by_code": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminFailedRunCode"
+            }
           }
         },
         "required": [
@@ -16687,6 +17088,21 @@
           "error_message"
         ]
       },
+      "AdminFailedRunCode": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "runs"
+        ]
+      },
       "AdminGrowth": {
         "type": "object",
         "properties": {
@@ -16720,6 +17136,9 @@
           "opened_app_7d": {
             "type": "integer"
           },
+          "active_in_range": {
+            "type": "integer"
+          },
           "by_day": {
             "type": "array",
             "items": {
@@ -16744,17 +17163,26 @@
               "$ref": "#/components/schemas/AdminGrowthFailure"
             }
           },
+          "failures_other": {
+            "type": "integer"
+          },
           "by_platform": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdminGrowthPlatform"
             }
           },
+          "by_platform_other": {
+            "type": "integer"
+          },
           "by_source": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdminGrowthSource"
             }
+          },
+          "by_source_other": {
+            "type": "integer"
           },
           "by_language": {
             "type": "array",
@@ -17234,6 +17662,12 @@
             "items": {
               "$ref": "#/components/schemas/AdminGrowthConnectionFailure"
             }
+          },
+          "by_source_other": {
+            "$ref": "#/components/schemas/AdminGrowthPaywallOther"
+          },
+          "connection_failures_other": {
+            "type": "integer"
           }
         },
         "required": [
@@ -17279,6 +17713,21 @@
         "required": [
           "detail",
           "count"
+        ]
+      },
+      "AdminGrowthPaywallOther": {
+        "type": "object",
+        "properties": {
+          "views": {
+            "type": "integer"
+          },
+          "checkouts": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "views",
+          "checkouts"
         ]
       },
       "AdminInactivity": {
@@ -17940,6 +18389,13 @@
               ]
             }
           },
+          "by_day": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelSpeedDay"
+            },
+            "description": "The last 30 UTC days, oldest first; missing on older servers"
+          },
           "ignored": {
             "type": "array",
             "items": {
@@ -18034,6 +18490,56 @@
           "cache_hit_rate"
         ]
       },
+      "ModelSpeedDay": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "calls": {
+            "type": "integer"
+          },
+          "ttft_p50_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ttft_p90_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model_p50_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model_p90_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cache_hit_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "calls",
+          "ttft_p50_ms",
+          "ttft_p90_ms",
+          "model_p50_ms",
+          "model_p90_ms",
+          "cache_hit_rate"
+        ]
+      },
       "AdminOrgDetail": {
         "type": "object",
         "properties": {
@@ -18084,6 +18590,18 @@
                 "items": {
                   "$ref": "#/components/schemas/AdminUsageSlice"
                 }
+              },
+              "messages_30d": {
+                "type": "integer"
+              },
+              "computer_hours_30d": {
+                "type": "number"
+              },
+              "by_day_14d": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminOrgDailyRuns"
+                }
               }
             },
             "required": [
@@ -18096,6 +18614,13 @@
               "by_kind_30d",
               "top_models_30d"
             ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           },
           "members": {
             "type": "array",
@@ -18132,6 +18657,57 @@
             "items": {
               "$ref": "#/components/schemas/AdminUserAbuseSummary"
             }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgChannelSummary"
+            }
+          },
+          "computers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgComputerSummary"
+            }
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "members": {
+                "type": "integer"
+              },
+              "bots": {
+                "type": "integer"
+              },
+              "domains": {
+                "type": "integer"
+              },
+              "mail_addresses": {
+                "type": "integer"
+              },
+              "comps": {
+                "type": "integer"
+              },
+              "abuse_events": {
+                "type": "integer"
+              },
+              "channels": {
+                "type": "integer"
+              },
+              "computers": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "members",
+              "bots",
+              "domains",
+              "mail_addresses",
+              "comps",
+              "abuse_events",
+              "channels",
+              "computers"
+            ]
           }
         },
         "required": [
@@ -18190,6 +18766,12 @@
               "string",
               "null"
             ]
+          },
+          "team": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
           }
         },
         "required": [
@@ -18221,6 +18803,25 @@
           "calls"
         ]
       },
+      "AdminOrgDailyRuns": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "integer"
+          },
+          "failed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "runs",
+          "failed"
+        ]
+      },
       "AdminOrgMemberSummary": {
         "type": "object",
         "properties": {
@@ -18249,6 +18850,13 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "joined_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           }
         },
         "required": [
@@ -18272,6 +18880,37 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "runs_30d": {
+            "type": "integer"
+          },
+          "failed_runs_30d": {
+            "type": "integer"
+          },
+          "messages_30d": {
+            "type": "integer"
+          },
+          "last_run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "archived": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -18397,6 +19036,83 @@
           "created_at"
         ]
       },
+      "AdminOrgChannelSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "last_inbound_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "has_error": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "bot_id",
+          "kind",
+          "name",
+          "enabled",
+          "last_inbound_at",
+          "has_error"
+        ]
+      },
+      "AdminOrgComputerSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "last_active_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "hours_30d": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "state",
+          "last_active_at",
+          "hours_30d"
+        ]
+      },
       "AdminOrgList": {
         "type": "object",
         "properties": {
@@ -18411,6 +19127,44 @@
           },
           "has_more": {
             "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "all": {
+                "type": "integer"
+              },
+              "quotas": {
+                "type": "integer"
+              },
+              "near_cap": {
+                "type": "integer"
+              },
+              "suspended": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "all",
+              "quotas",
+              "near_cap",
+              "suspended"
+            ]
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "cost_30d_usd": {
+                "type": "number"
+              },
+              "team_cost_30d_usd": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "cost_30d_usd",
+              "team_cost_30d_usd"
+            ]
           }
         },
         "required": [
@@ -18446,6 +19200,9 @@
           },
           "devices_online": {
             "type": "integer"
+          },
+          "with_team": {
+            "$ref": "#/components/schemas/AdminOverviewWithTeam"
           }
         },
         "required": [
@@ -18458,6 +19215,37 @@
           "cost_24h_usd",
           "computers_running",
           "devices_online"
+        ]
+      },
+      "AdminOverviewWithTeam": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "integer"
+          },
+          "orgs": {
+            "type": "integer"
+          },
+          "bots": {
+            "type": "integer"
+          },
+          "runs_24h": {
+            "type": "integer"
+          },
+          "failed_runs_24h": {
+            "type": "integer"
+          },
+          "cost_24h_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "users",
+          "orgs",
+          "bots",
+          "runs_24h",
+          "failed_runs_24h",
+          "cost_24h_usd"
         ]
       },
       "AdminPasskeyCheckRequest": {
@@ -18597,6 +19385,26 @@
           "workspaces": {
             "type": "integer",
             "description": "Workspaces on this plan now"
+          },
+          "paying": {
+            "type": "integer"
+          },
+          "trialing": {
+            "type": "integer"
+          },
+          "comped": {
+            "type": "integer",
+            "description": "Free plans given by the owner"
+          },
+          "test": {
+            "type": "integer",
+            "description": "Test purchases"
+          },
+          "mrr_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -18672,6 +19480,431 @@
           "markup"
         ]
       },
+      "AdminRevenue": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "mrr_usd": {
+            "type": "number",
+            "description": "Monthly recurring revenue of live paid plans now"
+          },
+          "arr_usd": {
+            "type": "number"
+          },
+          "paying_subscribers": {
+            "type": "integer"
+          },
+          "trialing": {
+            "type": "integer"
+          },
+          "comp_active": {
+            "type": "integer"
+          },
+          "test_active": {
+            "type": "integer"
+          },
+          "current": {
+            "$ref": "#/components/schemas/AdminRevenuePeriod"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/AdminRevenuePeriod"
+          },
+          "by_day": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueDay"
+            }
+          },
+          "by_plan": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenuePlan"
+            }
+          },
+          "by_source": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueSource"
+            }
+          },
+          "by_kind": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueKind"
+            }
+          },
+          "by_country": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueCountry"
+            }
+          },
+          "promotions": {
+            "$ref": "#/components/schemas/AdminRevenuePromotions"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "days",
+          "mrr_usd",
+          "arr_usd",
+          "paying_subscribers",
+          "trialing",
+          "comp_active",
+          "test_active",
+          "current",
+          "previous",
+          "by_day",
+          "by_plan",
+          "by_source",
+          "by_kind",
+          "by_country",
+          "promotions"
+        ]
+      },
+      "AdminRevenuePeriod": {
+        "type": "object",
+        "properties": {
+          "charges": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number",
+            "description": "Charged, refunds taken off"
+          },
+          "net_usd": {
+            "type": "number",
+            "description": "After tax and store fees, refunds taken off"
+          },
+          "refunded_usd": {
+            "type": "number"
+          },
+          "refunds": {
+            "type": "integer",
+            "description": "Charges in the period refunded in part or whole"
+          },
+          "unpriced_charges": {
+            "type": "integer",
+            "description": "Charges whose net isn't known yet"
+          },
+          "paying_users": {
+            "type": "integer",
+            "description": "Workspace owners with a paid charge"
+          },
+          "arpu_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "gross_usd per paying user"
+          },
+          "new_subscribers": {
+            "type": "integer",
+            "description": "First paid subscription"
+          },
+          "reactivated": {
+            "type": "integer",
+            "description": "Paid again after an earlier plan ended"
+          },
+          "churned": {
+            "type": "integer",
+            "description": "Paid subscriptions that ended"
+          },
+          "trials_started": {
+            "type": "integer"
+          },
+          "trials_converted": {
+            "type": "integer",
+            "description": "Of trials_started, people who have paid since"
+          },
+          "mrr_end_usd": {
+            "type": "number",
+            "description": "MRR at the end of the period (estimated)"
+          }
+        },
+        "required": [
+          "charges",
+          "gross_usd",
+          "net_usd",
+          "refunded_usd",
+          "refunds",
+          "unpriced_charges",
+          "paying_users",
+          "arpu_usd",
+          "new_subscribers",
+          "reactivated",
+          "churned",
+          "trials_started",
+          "trials_converted",
+          "mrr_end_usd"
+        ]
+      },
+      "AdminRevenueDay": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "mrr_usd": {
+            "type": "number",
+            "description": "Estimated from plan start and end"
+          },
+          "subscribers": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "refunded_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "mrr_usd",
+          "subscribers",
+          "gross_usd",
+          "net_usd",
+          "refunded_usd"
+        ]
+      },
+      "AdminRevenuePlan": {
+        "type": "object",
+        "properties": {
+          "plan_code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subscribers": {
+            "type": "integer"
+          },
+          "mrr_usd": {
+            "type": "number"
+          },
+          "charges": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "previous_gross_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "plan_code",
+          "name",
+          "subscribers",
+          "mrr_usd",
+          "charges",
+          "gross_usd",
+          "net_usd",
+          "previous_gross_usd"
+        ]
+      },
+      "AdminRevenueSource": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "refunded_usd": {
+            "type": "number"
+          },
+          "charges": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "previous_gross_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "source",
+          "refunded_usd",
+          "charges",
+          "gross_usd",
+          "net_usd",
+          "previous_gross_usd"
+        ]
+      },
+      "AdminRevenueKind": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "charges": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "previous_gross_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "charges",
+          "gross_usd",
+          "net_usd",
+          "previous_gross_usd"
+        ]
+      },
+      "AdminRevenueCountry": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO code, or 'unknown'"
+          },
+          "paying_users": {
+            "type": "integer"
+          },
+          "charges": {
+            "type": "integer"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "previous_gross_usd": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "country",
+          "paying_users",
+          "charges",
+          "gross_usd",
+          "net_usd",
+          "previous_gross_usd"
+        ]
+      },
+      "AdminRevenuePromotions": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueCode"
+            }
+          },
+          "comps_started": {
+            "type": "integer",
+            "description": "Free plans given in the period"
+          },
+          "comps_paid": {
+            "type": "integer",
+            "description": "Of them, workspaces with a paid charge after the free plan"
+          },
+          "resets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminRevenueReset"
+            }
+          }
+        },
+        "required": [
+          "codes",
+          "comps_started",
+          "comps_paid",
+          "resets"
+        ]
+      },
+      "AdminRevenueCode": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "charges": {
+            "type": "integer"
+          },
+          "redeemers": {
+            "type": "integer",
+            "description": "Workspaces that paid with it"
+          },
+          "gross_usd": {
+            "type": "number"
+          },
+          "net_usd": {
+            "type": "number"
+          },
+          "discount_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "List price minus what was charged; null when no list price is known"
+          },
+          "retained": {
+            "type": "integer",
+            "description": "Redeemers on a live paid plan now"
+          }
+        },
+        "required": [
+          "code",
+          "charges",
+          "redeemers",
+          "gross_usd",
+          "net_usd",
+          "discount_usd",
+          "retained"
+        ]
+      },
+      "AdminRevenueReset": {
+        "type": "object",
+        "properties": {
+          "campaign_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "used": {
+            "type": "integer"
+          },
+          "upgraded": {
+            "type": "integer",
+            "description": "Started a plan within 14 days of using the reset"
+          }
+        },
+        "required": [
+          "campaign_id",
+          "name",
+          "used",
+          "upgraded"
+        ]
+      },
       "AdminSearchResponse": {
         "type": "object",
         "properties": {
@@ -18679,6 +19912,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdminSearchHit"
+            }
+          },
+          "more": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
             }
           }
         },
@@ -18697,7 +19936,9 @@
               "domain",
               "ticket",
               "discount",
-              "license"
+              "license",
+              "waitlist",
+              "feedback"
             ]
           },
           "id": {
@@ -18943,6 +20184,12 @@
             "items": {
               "$ref": "#/components/schemas/AdminUserAbuseSummary"
             }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserPayment"
+            }
           }
         },
         "required": [
@@ -19011,6 +20258,54 @@
           },
           "owner": {
             "type": "boolean"
+          },
+          "plan_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paid": {
+            "type": "boolean"
+          },
+          "trial": {
+            "type": "boolean"
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "app_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cost_30d_usd": {
+            "type": "number"
+          },
+          "messages_30d": {
+            "type": "integer"
           }
         },
         "required": [
@@ -19334,6 +20629,181 @@
           "created_at"
         ]
       },
+      "AdminUserPayment": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "purchase",
+              "renewal",
+              "refund",
+              "clawback",
+              "cancel",
+              "checkout",
+              "trial"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "org_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "store": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "at",
+          "org_id",
+          "store",
+          "product",
+          "amount_usd",
+          "detail",
+          "sandbox"
+        ]
+      },
+      "AdminUserJourneyPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserJourneyEvent"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "has_more"
+        ]
+      },
+      "AdminUserRunList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUserRun"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "has_more"
+        ]
+      },
+      "AdminUserRun": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "org_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bot_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "bot_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cost_usd": {
+            "type": "number"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "org_id",
+          "bot_id",
+          "bot_name",
+          "status",
+          "trigger",
+          "cost_usd",
+          "error_code",
+          "error_message"
+        ]
+      },
       "AdminUserList": {
         "type": "object",
         "properties": {
@@ -19348,6 +20818,122 @@
           },
           "has_more": {
             "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "all": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "integer"
+              },
+              "resting": {
+                "type": "integer"
+              },
+              "removal_soon": {
+                "type": "integer"
+              },
+              "kept": {
+                "type": "integer"
+              },
+              "active_7d": {
+                "type": "integer"
+              },
+              "paid": {
+                "type": "integer"
+              },
+              "free": {
+                "type": "integer"
+              },
+              "trial": {
+                "type": "integer"
+              },
+              "team": {
+                "type": "integer"
+              },
+              "came_back": {
+                "type": "integer"
+              },
+              "joined_today": {
+                "type": "integer"
+              },
+              "joined_7d": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "all",
+              "active",
+              "resting",
+              "removal_soon",
+              "kept",
+              "active_7d"
+            ]
+          },
+          "facets": {
+            "type": "object",
+            "properties": {
+              "platforms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "count"
+                  ]
+                }
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "count"
+                  ]
+                }
+              },
+              "countries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "platforms",
+              "sources",
+              "countries"
+            ]
           }
         },
         "required": [
@@ -20114,6 +21700,135 @@
           "confirm_email"
         ]
       },
+      "AdminAuditList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminAuditEntry"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "integer"
+              },
+              "agent": {
+                "type": "integer"
+              },
+              "refused": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "owner",
+              "agent",
+              "refused"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "has_more",
+          "counts"
+        ]
+      },
+      "AdminAuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "target_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "ip_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_agent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "actor_id",
+          "actor_email",
+          "kind",
+          "method",
+          "route",
+          "operation",
+          "target_type",
+          "target_id",
+          "summary",
+          "status",
+          "details",
+          "ip_country",
+          "user_agent"
+        ]
+      },
       "AdminDiscount": {
         "type": "object",
         "properties": {
@@ -20609,6 +22324,11 @@
             "maxLength": 3,
             "description": "ISO 4217 currency code matching expected_total (e.g. USD)"
           },
+          "locale": {
+            "type": "string",
+            "maxLength": 35,
+            "description": "The app's language (BCP 47). Dodo's checkout shows in it when supported; else Accept-Language decides"
+          },
           "new_subscription_only": {
             "type": "boolean",
             "description": "Only start a new subscription. When the workspace already has one, answer 409 subscription_exists instead of changing it (the app previews first)"
@@ -21075,6 +22795,20 @@
               "null"
             ]
           },
+          "price_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 3,
+            "maxLength": 3
+          },
           "web": {
             "type": "boolean"
           },
@@ -21121,6 +22855,20 @@
               "string",
               "null"
             ]
+          },
+          "price_amount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 3,
+            "maxLength": 3
           },
           "store_product_ids": {
             "type": "object",
@@ -21492,6 +23240,12 @@
             ],
             "format": "uuid"
           },
+          "org_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "actor_id": {
             "type": [
               "string",
@@ -21699,6 +23453,14 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 100000
+          },
+          "running_count": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "total_count": {
+            "type": "integer",
+            "readOnly": true
           }
         },
         "required": [
@@ -22734,6 +24496,27 @@
             "description": "Apple's refresh token from the browser sign-in (Supabase Auth's provider_refresh_token)"
           }
         }
+      },
+      "SetAnalyticsInstanceRequest": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "ios",
+              "macos"
+            ]
+          },
+          "app_instance_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          }
+        },
+        "required": [
+          "platform",
+          "app_instance_id"
+        ]
       },
       "SetAttributionRequest": {
         "type": "object",
@@ -34992,6 +36775,19 @@
           "paid_usd": {
             "type": "number"
           },
+          "commissions": {
+            "type": "integer"
+          },
+          "revenue_usd": {
+            "type": "number"
+          },
+          "next_payout_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -35250,6 +37046,19 @@
               },
               "sync_failed": {
                 "type": "integer"
+              },
+              "commissions": {
+                "type": "integer"
+              },
+              "revenue_usd": {
+                "type": "number"
+              },
+              "next_payout_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
               }
             },
             "required": [
@@ -36787,6 +38596,12 @@
             "items": {
               "$ref": "#/components/schemas/WaitlistEntry"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -36884,6 +38699,44 @@
           },
           "last_batch": {
             "$ref": "#/components/schemas/WaitlistBatch"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "listed": {
+                  "type": "integer"
+                },
+                "admitted": {
+                  "type": "integer"
+                },
+                "joined": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "listed",
+                "admitted",
+                "joined"
+              ]
+            }
+          },
+          "median_hours_to_invite": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "median_hours_to_join": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
@@ -37439,6 +39292,43 @@
             "items": {
               "$ref": "#/components/schemas/SelfhostLicenseRow"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "all": {
+                "type": "integer"
+              },
+              "personal": {
+                "type": "integer"
+              },
+              "trial": {
+                "type": "integer"
+              },
+              "business": {
+                "type": "integer"
+              },
+              "revoked": {
+                "type": "integer"
+              },
+              "renewals_due_30d": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "all",
+              "personal",
+              "trial",
+              "business",
+              "revoked",
+              "renewals_due_30d"
+            ]
           }
         },
         "required": [
@@ -40211,11 +42101,46 @@
               "$ref": "#/components/schemas/AdminDomainOrder"
             }
           },
+          "recent_orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminDomainOrder"
+            }
+          },
           "domains": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AdminDomain"
             }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "domain_counts": {
+            "type": "object",
+            "properties": {
+              "all": {
+                "type": "integer"
+              },
+              "live": {
+                "type": "integer"
+              },
+              "suspended": {
+                "type": "integer"
+              },
+              "expiring": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "all",
+              "live",
+              "suspended",
+              "expiring"
+            ]
           }
         },
         "required": [
@@ -43805,6 +45730,148 @@
         }
       }
     },
+    "/v1/admin/support-tickets/{reference}": {
+      "get": {
+        "operationId": "getSupportTicket",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One support message with its text and the owners' replies (instance owners)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "required": true,
+            "name": "reference",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportTicketDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "setSupportTicketStatus",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Mark a support message closed or open again",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "required": true,
+            "name": "reference",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSupportTicketStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportTicketRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/support/web/config": {
       "get": {
         "operationId": "getSupportWebConfig",
@@ -43912,6 +45979,37 @@
             "required": false,
             "name": "kind",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
           }
         ],
         "responses": {
@@ -43972,6 +46070,37 @@
             },
             "required": false,
             "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
             "in": "query"
           }
         ],
@@ -44049,6 +46178,103 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FeedbackRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/support-tickets/{reference}/replies": {
+      "post": {
+        "operationId": "replySupportTicket",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Reply to a support message by email, or log a reply sent from the inbox",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "required": true,
+            "name": "reference",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportTicketReplyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportTicketDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -44212,83 +46438,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FeedbackRow"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Not authenticated",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/admin/support-tickets/{reference}": {
-      "post": {
-        "operationId": "setSupportTicketStatus",
-        "tags": [
-          "admin"
-        ],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "summary": "Mark a support message closed or open again",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "maxLength": 20
-            },
-            "required": true,
-            "name": "reference",
-            "in": "path"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetSupportTicketStatus"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Ticket",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SupportTicketRow"
                 }
               }
             }
@@ -44857,11 +47006,43 @@
                 "open",
                 "actioned",
                 "dismissed",
+                "done",
                 "all"
               ]
             },
             "required": false,
             "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "required": false,
+            "name": "target_kind",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
             "in": "query"
           }
         ],
@@ -60515,6 +62696,39 @@
           }
         ],
         "summary": "Recent abuse signals and actions (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "required": false,
+            "name": "kinds",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Recent abuse signals and actions (owner only)",
@@ -60976,6 +63190,28 @@
           }
         ],
         "summary": "Recent agent requests and what agents did (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "required": false,
+            "name": "log_limit",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Requests",
@@ -61720,6 +63956,15 @@
           {
             "schema": {
               "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "user_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
               "maxLength": 200
             },
             "required": false,
@@ -61736,6 +63981,18 @@
             },
             "required": false,
             "name": "include_fixed",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "exclude_team",
             "in": "query"
           }
         ],
@@ -61910,6 +64167,15 @@
           {
             "schema": {
               "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "user_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
               "maxLength": 200
             },
             "required": false,
@@ -61926,6 +64192,18 @@
             },
             "required": false,
             "name": "include_fixed",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "exclude_team",
             "in": "query"
           }
         ],
@@ -62403,6 +64681,44 @@
             "required": false,
             "name": "limit",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Include runs by team accounts (admin_team_users); default false"
+            },
+            "required": false,
+            "description": "Include runs by team accounts (admin_team_users); default false",
+            "name": "include_team",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Only this error code"
+            },
+            "required": false,
+            "description": "Only this error code",
+            "name": "code",
+            "in": "query"
           }
         ],
         "responses": {
@@ -62715,6 +65031,53 @@
           }
         ],
         "summary": "Hosted bot addresses with recent sending health (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "active",
+                "paused",
+                "retired"
+              ]
+            },
+            "required": false,
+            "name": "filter",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Mail addresses",
@@ -62737,6 +65100,69 @@
                         "integer",
                         "null"
                       ]
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "all": {
+                          "type": "integer"
+                        },
+                        "active": {
+                          "type": "integer"
+                        },
+                        "paused": {
+                          "type": "integer"
+                        },
+                        "retired": {
+                          "type": "integer"
+                        },
+                        "auto_paused": {
+                          "type": "integer"
+                        },
+                        "workspace_paused": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "active",
+                        "paused",
+                        "retired",
+                        "auto_paused",
+                        "workspace_paused"
+                      ]
+                    },
+                    "daily": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "string"
+                          },
+                          "sent": {
+                            "type": "integer"
+                          },
+                          "bounced": {
+                            "type": "integer"
+                          },
+                          "complained": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "sent",
+                          "bounced",
+                          "complained"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -63104,6 +65530,22 @@
             "required": true,
             "name": "id",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "members",
+                "bots",
+                "domains",
+                "mail_addresses",
+                "comps",
+                "abuse_events"
+              ]
+            },
+            "required": false,
+            "name": "full",
+            "in": "query"
           }
         ],
         "responses": {
@@ -63766,6 +66208,122 @@
         }
       }
     },
+    "/v1/admin/revenue": {
+      "get": {
+        "operationId": "adminRevenue",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Money in: MRR, new and churned subscribers, refunds, by plan, store and country (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "required": false,
+            "name": "days",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revenue for the period",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminRevenue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/search": {
       "get": {
         "operationId": "adminSearch",
@@ -63797,6 +66355,15 @@
             },
             "required": false,
             "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "required": false,
+            "name": "include",
             "in": "query"
           }
         ],
@@ -63993,6 +66560,184 @@
         }
       }
     },
+    "/v1/admin/users/{id}/journey": {
+      "get": {
+        "operationId": "adminUserJourney",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One person's whole journey, newest first, in pages",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Journey",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserJourneyPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/users/{id}/runs": {
+      "get": {
+        "operationId": "adminUserRuns",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One person's runs in their workspaces, newest first (status, cost, error)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Runs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserRunList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/users": {
       "get": {
         "operationId": "adminUsers",
@@ -64023,7 +66768,13 @@
                 "active",
                 "resting",
                 "removal_soon",
-                "kept"
+                "kept",
+                "paid",
+                "free",
+                "trial",
+                "team",
+                "active_7d",
+                "came_back"
               ]
             },
             "required": false,
@@ -64036,8 +66787,11 @@
               "enum": [
                 "last_active",
                 "created_at",
+                "newest",
                 "email",
-                "workspaces"
+                "workspaces",
+                "cost_30d",
+                "messages_30d"
               ]
             },
             "required": false,
@@ -64046,9 +66800,66 @@
           },
           {
             "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "required": false,
+            "name": "platform",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "source",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 10
+            },
+            "required": false,
+            "name": "country",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "required": false,
+            "name": "joined_from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "required": false,
+            "name": "joined_to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false,
+            "name": "exclude_team",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 1000
+              "maximum": 5000
             },
             "required": false,
             "name": "limit",
@@ -66118,6 +68929,378 @@
         }
       }
     },
+    "/v1/admin/audit-log": {
+      "get": {
+        "operationId": "adminAuditLog",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Owner actions, console sign-ins, admin checks and agent use (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "actor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "owner",
+                "agent"
+              ]
+            },
+            "required": false,
+            "name": "kind",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "required": false,
+            "name": "target_type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "target_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "required": false,
+            "name": "operation",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "done",
+                "refused"
+              ]
+            },
+            "required": false,
+            "name": "outcome",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Activity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAuditList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/audit-log/export": {
+      "get": {
+        "operationId": "adminAuditLogExport",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "The same list as CSV, up to 10,000 rows (owner only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "actor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "owner",
+                "agent"
+              ]
+            },
+            "required": false,
+            "name": "kind",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "required": false,
+            "name": "target_type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "target_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "required": false,
+            "name": "operation",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "done",
+                "refused"
+              ]
+            },
+            "required": false,
+            "name": "outcome",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "to",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admin/discounts": {
       "post": {
         "operationId": "createAdminDiscount",
@@ -66939,6 +70122,27 @@
             },
             "required": false,
             "name": "periods",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "required": false,
+            "name": "country",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "local"
+              ]
+            },
+            "required": false,
+            "name": "prices",
             "in": "query"
           }
         ],
@@ -69258,6 +72462,18 @@
             "required": false,
             "name": "limit",
             "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
           }
         ],
         "responses": {
@@ -70884,6 +74100,56 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/analytics-instance": {
+      "put": {
+        "operationId": "setAnalyticsInstance",
+        "tags": [
+          "privacy"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Record this app install's GA4 app instance id",
+        "description": "The iOS, Android and Mac apps send it after sign-in and at start while \"Share usage data\" is on, so the server sends the person's key events (sign_up, onboarding_complete, first_value, store purchases) to the app's GA4 stream instead of the server's web stream (D-684). The install belongs to whoever signed in on it last. Skipped for opted-out people and on servers without GA4 app streams. Always 204.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAnalyticsInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Recorded or skipped"
           },
           "400": {
             "description": "Validation failed",
@@ -87795,10 +91061,22 @@
             "schema": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 500
+              "maximum": 5000
             },
             "required": false,
             "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
             "in": "query"
           }
         ],
@@ -90290,6 +93568,19 @@
             },
             "required": false,
             "name": "offset",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "batch",
+                "newest",
+                "oldest"
+              ]
+            },
+            "required": false,
+            "name": "sort",
             "in": "query"
           }
         ],
@@ -94249,6 +97540,53 @@
           }
         ],
         "summary": "Every domain, the registrar balance and orders that need attention (instance owners)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "live",
+                "suspended",
+                "expiring"
+              ]
+            },
+            "required": false,
+            "name": "filter",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Domains",

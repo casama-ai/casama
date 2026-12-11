@@ -2,7 +2,7 @@ import { z } from "@hono/zod-openapi";
 
 /** The ways the instance admin's Costs tab can cut the spend (docs/COST-BREAKDOWN-PLAN.md). */
 export const CostGroup = z
-  .enum(["service", "key", "app", "feature", "model", "workspace"])
+  .enum(["service", "key", "app", "feature", "model", "workspace", "user"])
   .openapi("CostGroup");
 /**
  * Where a number comes from. metered: a real cost recorded per call. counted: the server's own
@@ -98,6 +98,33 @@ export const AdminCosts = z
     rows: z.array(AdminCostRow),
     /** When the daily tables were last rebuilt. */
     updated_at: z.string().nullable(),
+    /** Team accounts' workspaces were left out of totals and rows. */
+    exclude_team: z.boolean().optional(),
+    /** Who costs what (docs/ADMIN-VISIBILITY-PLAN.md §4 item 2); absent under a filter. */
+    insights: z
+      .object({
+        active_users: z
+          .number()
+          .int()
+          .openapi({ description: "People who typed a message in the period" }),
+        cost_per_active_user_usd: z.number().nullable(),
+        plans: z.array(
+          z
+            .object({
+              plan_code: z.string(),
+              workspaces: z.number().int().openapi({ description: "Workspaces with cost" }),
+              cost_usd: z.number(),
+              revenue_usd: z
+                .number()
+                .openapi({ description: "Charged in the period, refunds off" }),
+              net_revenue_usd: z.number(),
+              margin_usd: z.number().openapi({ description: "net_revenue_usd minus cost_usd" }),
+            })
+            .openapi("AdminCostPlanMargin"),
+        ),
+      })
+      .optional()
+      .openapi("AdminCostInsights"),
   })
   .openapi("AdminCosts");
 
@@ -139,6 +166,10 @@ export const AdminCostsQuery = z.object({
   feature: z.string().max(80).optional(),
   model: z.string().max(200).optional(),
   org_id: z.string().uuid().optional(),
+  /** The workspaces this person made. */
+  user_id: z.string().uuid().optional(),
   app: z.string().max(200).optional(),
   include_fixed: z.enum(["true", "false"]).optional(),
+  /** Leave team accounts' workspaces out of totals and rows. */
+  exclude_team: z.enum(["true", "false"]).optional(),
 });

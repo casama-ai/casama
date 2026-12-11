@@ -41,6 +41,12 @@ abstract class _$AdminPartnerCWProxy {
 
   AdminPartner paidUsd(num paidUsd);
 
+  AdminPartner commissions(int? commissions);
+
+  AdminPartner revenueUsd(num? revenueUsd);
+
+  AdminPartner nextPayoutAt(DateTime? nextPayoutAt);
+
   AdminPartner createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -69,6 +75,9 @@ abstract class _$AdminPartnerCWProxy {
     num pendingUsd,
     num payableUsd,
     num paidUsd,
+    int? commissions,
+    num? revenueUsd,
+    DateTime? nextPayoutAt,
     DateTime createdAt,
   });
 }
@@ -134,6 +143,16 @@ class _$AdminPartnerCWProxyImpl implements _$AdminPartnerCWProxy {
   AdminPartner paidUsd(num paidUsd) => call(paidUsd: paidUsd);
 
   @override
+  AdminPartner commissions(int? commissions) => call(commissions: commissions);
+
+  @override
+  AdminPartner revenueUsd(num? revenueUsd) => call(revenueUsd: revenueUsd);
+
+  @override
+  AdminPartner nextPayoutAt(DateTime? nextPayoutAt) =>
+      call(nextPayoutAt: nextPayoutAt);
+
+  @override
   AdminPartner createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -163,6 +182,9 @@ class _$AdminPartnerCWProxyImpl implements _$AdminPartnerCWProxy {
     Object? pendingUsd = const $CopyWithPlaceholder(),
     Object? payableUsd = const $CopyWithPlaceholder(),
     Object? paidUsd = const $CopyWithPlaceholder(),
+    Object? commissions = const $CopyWithPlaceholder(),
+    Object? revenueUsd = const $CopyWithPlaceholder(),
+    Object? nextPayoutAt = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return AdminPartner(
@@ -237,6 +259,18 @@ class _$AdminPartnerCWProxyImpl implements _$AdminPartnerCWProxy {
           ? _value.paidUsd
           // ignore: cast_nullable_to_non_nullable
           : paidUsd as num,
+      commissions: commissions == const $CopyWithPlaceholder()
+          ? _value.commissions
+          // ignore: cast_nullable_to_non_nullable
+          : commissions as int?,
+      revenueUsd: revenueUsd == const $CopyWithPlaceholder()
+          ? _value.revenueUsd
+          // ignore: cast_nullable_to_non_nullable
+          : revenueUsd as num?,
+      nextPayoutAt: nextPayoutAt == const $CopyWithPlaceholder()
+          ? _value.nextPayoutAt
+          // ignore: cast_nullable_to_non_nullable
+          : nextPayoutAt as DateTime?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -311,6 +345,12 @@ AdminPartner _$AdminPartnerFromJson(
       pendingUsd: $checkedConvert('pending_usd', (v) => v as num),
       payableUsd: $checkedConvert('payable_usd', (v) => v as num),
       paidUsd: $checkedConvert('paid_usd', (v) => v as num),
+      commissions: $checkedConvert('commissions', (v) => (v as num?)?.toInt()),
+      revenueUsd: $checkedConvert('revenue_usd', (v) => v as num?),
+      nextPayoutAt: $checkedConvert(
+        'next_payout_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       createdAt: $checkedConvert(
         'created_at',
         (v) => DateTime.parse(v as String),
@@ -327,6 +367,8 @@ AdminPartner _$AdminPartnerFromJson(
     'pendingUsd': 'pending_usd',
     'payableUsd': 'payable_usd',
     'paidUsd': 'paid_usd',
+    'revenueUsd': 'revenue_usd',
+    'nextPayoutAt': 'next_payout_at',
     'createdAt': 'created_at',
   },
 );
@@ -350,6 +392,9 @@ Map<String, dynamic> _$AdminPartnerToJson(AdminPartner instance) =>
       'pending_usd': instance.pendingUsd,
       'payable_usd': instance.payableUsd,
       'paid_usd': instance.paidUsd,
+      'commissions': ?instance.commissions,
+      'revenue_usd': ?instance.revenueUsd,
+      'next_payout_at': ?instance.nextPayoutAt?.toIso8601String(),
       'created_at': instance.createdAt.toIso8601String(),
     };
 

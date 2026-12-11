@@ -30,6 +30,10 @@ class Plan {
 
     required  this.priceLabel,
 
+     this.priceAmount,
+
+     this.priceCurrency,
+
     required  this.web,
 
     required  this.storeProductIds,
@@ -101,6 +105,30 @@ class Plan {
 
   @JsonKey(
     
+    name: r'price_amount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? priceAmount;
+
+
+
+  @JsonKey(
+    
+    name: r'price_currency',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? priceCurrency;
+
+
+
+  @JsonKey(
+    
     name: r'web',
     required: true,
     includeIfNull: false,
@@ -156,6 +184,8 @@ class Plan {
       other.interval == interval &&
       other.limits == limits &&
       other.priceLabel == priceLabel &&
+      other.priceAmount == priceAmount &&
+      other.priceCurrency == priceCurrency &&
       other.web == web &&
       other.storeProductIds == storeProductIds &&
       other.paywallDefault == paywallDefault &&
@@ -168,6 +198,8 @@ class Plan {
         interval.hashCode +
         limits.hashCode +
         (priceLabel == null ? 0 : priceLabel.hashCode) +
+        (priceAmount == null ? 0 : priceAmount.hashCode) +
+        (priceCurrency == null ? 0 : priceCurrency.hashCode) +
         web.hashCode +
         storeProductIds.hashCode +
         paywallDefault.hashCode +

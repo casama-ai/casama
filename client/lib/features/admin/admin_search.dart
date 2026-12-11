@@ -392,6 +392,7 @@ List<AdminPlace> adminPlaces(BuildContext context, List<AdminSection> sections) 
     AdminSection.overview: 'home dashboard attention stats version update',
     AdminSection.growth: 'charts signups retention revenue live online users analytics funnel',
     AdminSection.health: 'health capacity speed latency failed runs errors instabox server',
+    AdminSection.revenue: 'mrr arr money subscribers churn refunds trials arpu country plan store promotions discount',
     AdminSection.costs: 'spend spending money usage ledger margin charts vendors period filters revenue',
     AdminSection.pricing: 'prices billing',
     AdminSection.vendors: 'balance alerts limits openrouter providers keys',

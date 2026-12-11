@@ -86,6 +86,8 @@ export const LimitResetEvent = z
     campaign_id: Uuid.nullable(),
     reset_id: Uuid.nullable(),
     org_id: Uuid.nullable(),
+    // The workspace's name, so a list can show it without loading every workspace.
+    org_name: z.string().nullable().optional(),
     actor_id: Uuid.nullable(),
     action: z.string(),
     before: z.record(z.string(), z.unknown()).nullable(),

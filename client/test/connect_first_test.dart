@@ -265,4 +265,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(openedIntegrations, isTrue);
   });
+
+  testWidgets('empty-chat app pills stay horizontally centered inside the hero column', (tester) async {
+    await setSize(tester, const Size(390, 844));
+    final backend = FakeBackend();
+    Widget hero(Key key) => Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ConnectAppTiles(key: key, botId: botId, botName: 'Kelly'),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    // Solo connect pill (0 workspace apps) is centered.
+    await tester.pumpWidget(harness(backend, hero(const ValueKey('solo'))));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(find.byKey(const Key('connectAppTiles'))).dx, closeTo(195, 1.0));
+
+    // With 2 unattached workspace apps, every row in the wrap stays horizontally centered.
+    await backend.connectApp(orgId, appId: 'cloudflare', method: 'none');
+    await backend.connectApp(orgId, appId: 'notion', method: 'none');
+    await tester.pumpWidget(harness(backend, hero(const ValueKey('wrapped'))));
+    await tester.pumpAndSettle();
+    final rects = [
+      tester.getRect(find.byKey(const Key('quickAttachApp-cloudflare'))),
+      tester.getRect(find.byKey(const Key('quickAttachApp-notion'))),
+      tester.getRect(find.byKey(const Key('connectAppTiles'))),
+    ];
+    final rows = <List<Rect>>[];
+    for (final rect in rects) {
+      final row = rows.where((r) => (r.first.center.dy - rect.center.dy).abs() < 4).firstOrNull;
+      if (row != null) {
+        row.add(rect);
+      } else {
+        rows.add([rect]);
+      }
+    }
+    expect(rows.length, greaterThanOrEqualTo(2));
+    for (final row in rows) {
+      final left = row.map((r) => r.left).reduce((a, b) => a < b ? a : b);
+      final right = row.map((r) => r.right).reduce((a, b) => a > b ? a : b);
+      expect((left + right) / 2, closeTo(195, 1.0));
+    }
+  });
 }

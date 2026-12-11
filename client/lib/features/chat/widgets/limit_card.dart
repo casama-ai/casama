@@ -48,8 +48,9 @@ class LimitCard extends ConsumerWidget {
   final bool canRetry;
   final VoidCallback? onRetry;
 
-  String _title(String code) => switch (code) {
+  String _title(String code, {required bool testPurchase}) => switch (code) {
     'max_steps' || 'max_steps_exceeded' => 'Paused at this run\'s step limit',
+    'cloud_daily_cap' when testPurchase => 'Reached today\'s tester limit',
     'cloud_daily_cap' => 'Reached today\'s free limit',
     'out_of_credits' || 'budget_exceeded' => 'Out of credits for now',
     'computer_hours_exceeded' => 'Reached this month\'s computer hours',
@@ -93,16 +94,21 @@ class LimitCard extends ConsumerWidget {
     // The next plan, named on the card (docs/LIMIT-MOMENT-PLAN.md §2A).
     final offer = limitOfferFor(ref, code);
     final runKey = '${entry.refId ?? entry.text}|$code';
+    final billing = ref.watch(billingProvider).value;
+    // A store test purchase's daily cap (D-512): buying any plan with that account is another test
+    // purchase with the same cap, so the card offers no upgrade, only what resets and when.
+    final testPurchase = billing?.sandbox == true;
+    final testerCap = testPurchase && code == 'cloud_daily_cap';
     if (!limitOfferPending(ref, code) && _shownLimitCards.add(runKey)) {
       Analytics.log('limit_card_shown', {
         'code': code,
         'surface': 'chat',
         'offer': offer?.planCode ?? 'none',
         'trial_days': offer?.trialDays ?? 0,
+        'test_purchase': testPurchase,
       });
     }
     final scheme = context.colorScheme;
-    final billing = ref.watch(billingProvider).value;
     final reset = _resetLine(context, code, billing?.daily?.resetsAt);
     final showKeepGoing = canKeepGoing && onKeepGoing != null;
     final showRetry = canRetry && onRetry != null;
@@ -146,7 +152,7 @@ class LimitCard extends ConsumerWidget {
               const SizedBox(width: AppSpace.xs),
               Expanded(
                 child: Text(
-                  _title(code),
+                  _title(code, testPurchase: testPurchase),
                   style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -219,7 +225,9 @@ class LimitCard extends ConsumerWidget {
                   onPressed: seePlans,
                   child: Text(context.l10n.limitOfferSeeAll),
                 ),
-              ] else if (showKeepGoing)
+              ] else if (testerCap)
+                ...const <Widget>[]
+              else if (showKeepGoing)
                 OutlinedButton.icon(
                   key: const Key('noticeFix'),
                   onPressed: seePlans,

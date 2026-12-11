@@ -50,6 +50,8 @@ class AdminGrowth {
 
     required  this.openedApp7d,
 
+     this.activeInRange,
+
     required  this.byDay,
 
     required  this.firstSteps,
@@ -60,9 +62,15 @@ class AdminGrowth {
 
     required  this.failures,
 
+     this.failuresOther,
+
      this.byPlatform,
 
+     this.byPlatformOther,
+
      this.bySource,
+
+     this.bySourceOther,
 
      this.byLanguage,
 
@@ -193,6 +201,18 @@ class AdminGrowth {
 
   @JsonKey(
     
+    name: r'active_in_range',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? activeInRange;
+
+
+
+  @JsonKey(
+    
     name: r'by_day',
     required: true,
     includeIfNull: false,
@@ -253,6 +273,18 @@ class AdminGrowth {
 
   @JsonKey(
     
+    name: r'failures_other',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? failuresOther;
+
+
+
+  @JsonKey(
+    
     name: r'by_platform',
     required: false,
     includeIfNull: false,
@@ -265,6 +297,18 @@ class AdminGrowth {
 
   @JsonKey(
     
+    name: r'by_platform_other',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? byPlatformOther;
+
+
+
+  @JsonKey(
+    
     name: r'by_source',
     required: false,
     includeIfNull: false,
@@ -272,6 +316,18 @@ class AdminGrowth {
 
 
   final List<AdminGrowthSource>? bySource;
+
+
+
+  @JsonKey(
+    
+    name: r'by_source_other',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? bySourceOther;
 
 
 
@@ -325,13 +381,17 @@ class AdminGrowth {
       other.active7d == active7d &&
       other.active30d == active30d &&
       other.openedApp7d == openedApp7d &&
+      other.activeInRange == activeInRange &&
       other.byDay == byDay &&
       other.firstSteps == firstSteps &&
       other.comingBack == comingBack &&
       other.money == money &&
       other.failures == failures &&
+      other.failuresOther == failuresOther &&
       other.byPlatform == byPlatform &&
+      other.byPlatformOther == byPlatformOther &&
       other.bySource == bySource &&
+      other.bySourceOther == bySourceOther &&
       other.byLanguage == byLanguage &&
       other.unservedLanguages == unservedLanguages &&
       other.conversion == conversion;
@@ -348,13 +408,17 @@ class AdminGrowth {
         active7d.hashCode +
         active30d.hashCode +
         openedApp7d.hashCode +
+        activeInRange.hashCode +
         byDay.hashCode +
         firstSteps.hashCode +
         comingBack.hashCode +
         money.hashCode +
         failures.hashCode +
+        failuresOther.hashCode +
         byPlatform.hashCode +
+        byPlatformOther.hashCode +
         bySource.hashCode +
+        bySourceOther.hashCode +
         byLanguage.hashCode +
         unservedLanguages.hashCode +
         conversion.hashCode;

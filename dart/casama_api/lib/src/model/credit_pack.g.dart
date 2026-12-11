@@ -17,6 +17,10 @@ abstract class _$CreditPackCWProxy {
 
   CreditPack priceLabel(String? priceLabel);
 
+  CreditPack priceAmount(num? priceAmount);
+
+  CreditPack priceCurrency(String? priceCurrency);
+
   CreditPack storeProductIds(Map<String, String>? storeProductIds);
 
   /// Creates a new instance with the provided field values.
@@ -33,6 +37,8 @@ abstract class _$CreditPackCWProxy {
     num creditsUsd,
     bool web,
     String? priceLabel,
+    num? priceAmount,
+    String? priceCurrency,
     Map<String, String>? storeProductIds,
   });
 }
@@ -60,6 +66,13 @@ class _$CreditPackCWProxyImpl implements _$CreditPackCWProxy {
   CreditPack priceLabel(String? priceLabel) => call(priceLabel: priceLabel);
 
   @override
+  CreditPack priceAmount(num? priceAmount) => call(priceAmount: priceAmount);
+
+  @override
+  CreditPack priceCurrency(String? priceCurrency) =>
+      call(priceCurrency: priceCurrency);
+
+  @override
   CreditPack storeProductIds(Map<String, String>? storeProductIds) =>
       call(storeProductIds: storeProductIds);
 
@@ -78,6 +91,8 @@ class _$CreditPackCWProxyImpl implements _$CreditPackCWProxy {
     Object? creditsUsd = const $CopyWithPlaceholder(),
     Object? web = const $CopyWithPlaceholder(),
     Object? priceLabel = const $CopyWithPlaceholder(),
+    Object? priceAmount = const $CopyWithPlaceholder(),
+    Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? storeProductIds = const $CopyWithPlaceholder(),
   }) {
     return CreditPack(
@@ -102,6 +117,14 @@ class _$CreditPackCWProxyImpl implements _$CreditPackCWProxy {
           ? _value.priceLabel
           // ignore: cast_nullable_to_non_nullable
           : priceLabel as String?,
+      priceAmount: priceAmount == const $CopyWithPlaceholder()
+          ? _value.priceAmount
+          // ignore: cast_nullable_to_non_nullable
+          : priceAmount as num?,
+      priceCurrency: priceCurrency == const $CopyWithPlaceholder()
+          ? _value.priceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : priceCurrency as String?,
       storeProductIds: storeProductIds == const $CopyWithPlaceholder()
           ? _value.storeProductIds
           // ignore: cast_nullable_to_non_nullable
@@ -135,6 +158,8 @@ CreditPack _$CreditPackFromJson(Map<String, dynamic> json) => $checkedCreate(
       creditsUsd: $checkedConvert('credits_usd', (v) => v as num),
       web: $checkedConvert('web', (v) => v as bool),
       priceLabel: $checkedConvert('price_label', (v) => v as String?),
+      priceAmount: $checkedConvert('price_amount', (v) => v as num?),
+      priceCurrency: $checkedConvert('price_currency', (v) => v as String?),
       storeProductIds: $checkedConvert(
         'store_product_ids',
         (v) => (v as Map<String, dynamic>?)?.map(
@@ -147,6 +172,8 @@ CreditPack _$CreditPackFromJson(Map<String, dynamic> json) => $checkedCreate(
   fieldKeyMap: const {
     'creditsUsd': 'credits_usd',
     'priceLabel': 'price_label',
+    'priceAmount': 'price_amount',
+    'priceCurrency': 'price_currency',
     'storeProductIds': 'store_product_ids',
   },
 );
@@ -158,5 +185,7 @@ Map<String, dynamic> _$CreditPackToJson(CreditPack instance) =>
       'credits_usd': instance.creditsUsd,
       'web': instance.web,
       'price_label': ?instance.priceLabel,
+      'price_amount': ?instance.priceAmount,
+      'price_currency': ?instance.priceCurrency,
       'store_product_ids': ?instance.storeProductIds,
     };

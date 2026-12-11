@@ -25,6 +25,10 @@ class AdminAgentRequestList {
     required  this.items,
 
     required  this.log,
+
+     this.total,
+
+     this.logTotal,
   });
 
   @JsonKey(
@@ -51,17 +55,45 @@ class AdminAgentRequestList {
 
 
 
+  @JsonKey(
+    
+    name: r'total',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? total;
+
+
+
+  @JsonKey(
+    
+    name: r'log_total',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? logTotal;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminAgentRequestList &&
       other.items == items &&
-      other.log == log;
+      other.log == log &&
+      other.total == total &&
+      other.logTotal == logTotal;
 
     @override
     int get hashCode =>
         items.hashCode +
-        log.hashCode;
+        log.hashCode +
+        total.hashCode +
+        logTotal.hashCode;
 
   factory AdminAgentRequestList.fromJson(Map<String, dynamic> json) => _$AdminAgentRequestListFromJson(json);
 

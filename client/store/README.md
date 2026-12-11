@@ -163,7 +163,7 @@ about that person goes to Meta by any route. The Mac app has no Meta code and no
 ## Still open
 
 - Screenshots (Play phone 1080x1920, tablets 1440x2560) and the review screenshots for the
-  subscriptions: made in `~/Desktop/Projects/Marketing/casama`. Play's store listing is complete
+  subscriptions: made in `~/Projects/Others/marketing/casama`. Play's store listing is complete
   apart from its phone screenshots (2 to 8 needed).
 - A build attached to each App Store version. TestFlight builds are 0.1.0 and the store versions
   say 1.0, so one of the two has to change first.

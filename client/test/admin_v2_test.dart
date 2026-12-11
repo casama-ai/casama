@@ -80,6 +80,22 @@ void main() {
     expect(find.byKey(Key('adminUserDetail-${u.id}')), findsOneWidget);
   });
 
+  testWidgets('omnibox finds waitlist entries and opens a kind with more results with the query filled', (tester) async {
+    await setSize(tester, const Size(1300, 900));
+    final backend = FakeBackend()..searchMore = {'waitlist': true};
+    await tester.pumpWidget(harness(backend, const AdminScreen()));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    await tester.enterText(find.byKey(const Key('adminConsoleSearch')), 'ben@ex');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('adminEntityFind-waitlist-e2')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('adminSeeAll-waitlist')));
+    await tester.pumpAndSettle();
+    // The Waitlist section opened and asked the server for the query.
+    expect(backend.waitlistQueries.last, 'ben@ex');
+  });
+
   testWidgets('TrustSafetyTab switches between Reports, Abuse, and Rules & Overrides', (tester) async {
     await setSize(tester, const Size(1000, 900));
     final backend = FakeBackend();
@@ -122,7 +138,49 @@ void main() {
     await tester.pumpWidget(harness(backend, const Scaffold(body: HealthTab(initialSubTab: 'failures'))));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('adminFailedRunsList')), findsOneWidget);
-    expect(find.text('upstream_timeout'), findsOneWidget);
+    // Once as the error-code chip at the top, once on the run.
+    expect(find.text('upstream_timeout'), findsNWidgets(2));
+    expect(find.byKey(const Key('failedRunsByCode')), findsOneWidget);
+    expect(find.text('1 failed run'), findsOneWidget);
+    // Team runs are left out until asked for.
+    expect(backend.failedRunsPageCalls.last, '24:0:false:');
+    await tester.tap(find.byKey(const Key('failedRunsIncludeTeam')));
+    await tester.pumpAndSettle();
+    expect(backend.failedRunsPageCalls.last, '24:0:true:');
+  });
+
+  testWidgets('HealthTab failed runs page past 200 and filter by error code', (tester) async {
+    await setSize(tester, const Size(1000, 900));
+    AdminFailedRun run(int i, String code) => AdminFailedRun(
+      id: '11111111-1111-4111-8111-${i.toString().padLeft(12, '0')}',
+      createdAt: DateTime.now().toUtc(),
+      orgId: '00000000-0000-4000-8000-000000000001',
+      orgName: 'Test Org',
+      userId: null,
+      userEmail: null,
+      botId: null,
+      botName: null,
+      trigger: null,
+      model: null,
+      errorCode: code,
+      errorMessage: null,
+    );
+    final backend = FakeBackend()..fakeFailedRuns = [for (var i = 0; i < 230; i++) run(i, i < 210 ? 'boom' : 'slow')];
+    await tester.pumpWidget(harness(backend, const Scaffold(body: HealthTab(initialSubTab: 'failures'))));
+    await tester.pumpAndSettle();
+    expect(find.text('Showing 200 of 230'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('failedRunsLoadMore')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('failedRunsLoadMore')));
+    await tester.pumpAndSettle();
+    expect(backend.failedRunsPageCalls, contains('24:200:false:'));
+    expect(find.byKey(const Key('failedRunsLoadMore')), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('failedRunsCode-slow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('failedRunsCode-slow')));
+    await tester.pumpAndSettle();
+    expect(backend.failedRunsPageCalls.last, '24:0:false:slow');
+    expect(find.text('20 failed runs'), findsOneWidget);
   });
 
   testWidgets('LiveJourneySheet displays enriched usage stats and Full profile button', (tester) async {

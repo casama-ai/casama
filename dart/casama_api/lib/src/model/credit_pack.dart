@@ -30,6 +30,10 @@ class CreditPack {
 
      this.priceLabel,
 
+     this.priceAmount,
+
+     this.priceCurrency,
+
      this.storeProductIds,
   });
 
@@ -95,6 +99,30 @@ class CreditPack {
 
   @JsonKey(
     
+    name: r'price_amount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? priceAmount;
+
+
+
+  @JsonKey(
+    
+    name: r'price_currency',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? priceCurrency;
+
+
+
+  @JsonKey(
+    
     name: r'store_product_ids',
     required: false,
     includeIfNull: false,
@@ -114,6 +142,8 @@ class CreditPack {
       other.creditsUsd == creditsUsd &&
       other.web == web &&
       other.priceLabel == priceLabel &&
+      other.priceAmount == priceAmount &&
+      other.priceCurrency == priceCurrency &&
       other.storeProductIds == storeProductIds;
 
     @override
@@ -123,6 +153,8 @@ class CreditPack {
         creditsUsd.hashCode +
         web.hashCode +
         (priceLabel == null ? 0 : priceLabel.hashCode) +
+        (priceAmount == null ? 0 : priceAmount.hashCode) +
+        (priceCurrency == null ? 0 : priceCurrency.hashCode) +
         storeProductIds.hashCode;
 
   factory CreditPack.fromJson(Map<String, dynamic> json) => _$CreditPackFromJson(json);

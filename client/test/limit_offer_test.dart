@@ -66,6 +66,7 @@ BillingSummary _billing(
   String plan,
   Map<String, num> limits, {
   bool? trialAvailable,
+  bool? sandbox,
 }) => BillingSummary(
   enabled: true,
   planCode: plan,
@@ -85,6 +86,7 @@ BillingSummary _billing(
   subscriptions: const [],
   providers: const [BillingSource.dodo],
   trialAvailable: trialAvailable,
+  sandbox: sandbox,
 );
 
 OrganizationWithRole _org(OrgRole role) => OrganizationWithRole(
@@ -193,6 +195,29 @@ void main() {
     expect(find.text(r'Pro: $10 a day instead of $5'), findsOneWidget);
     expect(find.text(r'$49 / month'), findsOneWidget);
   });
+
+  testWidgets(
+    'test purchase (D-512): no upgrade offer and no plans button, titled as a tester limit',
+    (tester) async {
+      await _pump(
+        tester,
+        code: 'cloud_daily_cap',
+        billing: _billing(
+          'pro',
+          const {'cloud_daily_usd': 1, 'max_steps': 100},
+          sandbox: true,
+        ),
+        run: '-sandbox',
+      );
+      expect(find.byKey(const Key('limitOffer')), findsNothing);
+      expect(find.byKey(const Key('limitOfferGet')), findsNothing);
+      expect(find.byKey(const Key('noticeFix')), findsNothing);
+      expect(find.text("Reached today's tester limit"), findsOneWidget);
+      final shown = events.firstWhere((e) => e.$1 == 'limit_card_shown').$2!;
+      expect(shown['offer'], 'none');
+      expect(shown['test_purchase'], true);
+    },
+  );
 
   testWidgets('no offer for members', (tester) async {
     await _pump(tester, code: 'cloud_daily_cap', role: OrgRole.member);

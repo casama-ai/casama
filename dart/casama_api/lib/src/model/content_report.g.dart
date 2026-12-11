@@ -31,6 +31,8 @@ abstract class _$ContentReportCWProxy {
 
   ContentReport createdAt(DateTime createdAt);
 
+  ContentReport reviewedAt(DateTime? reviewedAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ContentReport(...).copyWith.fieldName(value)`.
@@ -52,6 +54,7 @@ abstract class _$ContentReportCWProxy {
     int sameTarget,
     ContentReportStatusEnum status,
     DateTime createdAt,
+    DateTime? reviewedAt,
   });
 }
 
@@ -102,6 +105,10 @@ class _$ContentReportCWProxyImpl implements _$ContentReportCWProxy {
   @override
   ContentReport createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
+  @override
+  ContentReport reviewedAt(DateTime? reviewedAt) =>
+      call(reviewedAt: reviewedAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ContentReport(...).copyWith.fieldName(value)`.
@@ -124,6 +131,7 @@ class _$ContentReportCWProxyImpl implements _$ContentReportCWProxy {
     Object? sameTarget = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? reviewedAt = const $CopyWithPlaceholder(),
   }) {
     return ContentReport(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -176,6 +184,10 @@ class _$ContentReportCWProxyImpl implements _$ContentReportCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime,
+      reviewedAt: reviewedAt == const $CopyWithPlaceholder()
+          ? _value.reviewedAt
+          // ignore: cast_nullable_to_non_nullable
+          : reviewedAt as DateTime?,
     );
   }
 }
@@ -241,6 +253,10 @@ ContentReport _$ContentReportFromJson(Map<String, dynamic> json) =>
             'created_at',
             (v) => DateTime.parse(v as String),
           ),
+          reviewedAt: $checkedConvert(
+            'reviewed_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -252,6 +268,7 @@ ContentReport _$ContentReportFromJson(Map<String, dynamic> json) =>
         'reporterEmail': 'reporter_email',
         'sameTarget': 'same_target',
         'createdAt': 'created_at',
+        'reviewedAt': 'reviewed_at',
       },
     );
 
@@ -269,6 +286,7 @@ Map<String, dynamic> _$ContentReportToJson(ContentReport instance) =>
       'same_target': instance.sameTarget,
       'status': _$ContentReportStatusEnumEnumMap[instance.status]!,
       'created_at': instance.createdAt.toIso8601String(),
+      'reviewed_at': ?instance.reviewedAt?.toIso8601String(),
     };
 
 const _$ReportTargetKindEnumMap = {

@@ -15,6 +15,8 @@ abstract class _$ModelSpeedCWProxy {
 
   ModelSpeed providers(List<ModelSpeedProvidersInner> providers);
 
+  ModelSpeed byDay(List<ModelSpeedDay>? byDay);
+
   ModelSpeed ignored(List<ModelSpeedIgnoredInner> ignored);
 
   /// Creates a new instance with the provided field values.
@@ -30,6 +32,7 @@ abstract class _$ModelSpeedCWProxy {
     ModelSpeedWindow hour,
     ModelSpeedWindow day,
     List<ModelSpeedProvidersInner> providers,
+    List<ModelSpeedDay>? byDay,
     List<ModelSpeedIgnoredInner> ignored,
   });
 }
@@ -55,6 +58,9 @@ class _$ModelSpeedCWProxyImpl implements _$ModelSpeedCWProxy {
       call(providers: providers);
 
   @override
+  ModelSpeed byDay(List<ModelSpeedDay>? byDay) => call(byDay: byDay);
+
+  @override
   ModelSpeed ignored(List<ModelSpeedIgnoredInner> ignored) =>
       call(ignored: ignored);
 
@@ -72,6 +78,7 @@ class _$ModelSpeedCWProxyImpl implements _$ModelSpeedCWProxy {
     Object? hour = const $CopyWithPlaceholder(),
     Object? day = const $CopyWithPlaceholder(),
     Object? providers = const $CopyWithPlaceholder(),
+    Object? byDay = const $CopyWithPlaceholder(),
     Object? ignored = const $CopyWithPlaceholder(),
   }) {
     return ModelSpeed(
@@ -91,6 +98,10 @@ class _$ModelSpeedCWProxyImpl implements _$ModelSpeedCWProxy {
           ? _value.providers
           // ignore: cast_nullable_to_non_nullable
           : providers as List<ModelSpeedProvidersInner>,
+      byDay: byDay == const $CopyWithPlaceholder()
+          ? _value.byDay
+          // ignore: cast_nullable_to_non_nullable
+          : byDay as List<ModelSpeedDay>?,
       ignored: ignored == const $CopyWithPlaceholder() || ignored == null
           ? _value.ignored
           // ignore: cast_nullable_to_non_nullable
@@ -137,6 +148,12 @@ ModelSpeed _$ModelSpeedFromJson(Map<String, dynamic> json) => $checkedCreate(
             )
             .toList(),
       ),
+      byDay: $checkedConvert(
+        'by_day',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => ModelSpeedDay.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
       ignored: $checkedConvert(
         'ignored',
         (v) => (v as List<dynamic>)
@@ -148,7 +165,7 @@ ModelSpeed _$ModelSpeedFromJson(Map<String, dynamic> json) => $checkedCreate(
     );
     return val;
   },
-  fieldKeyMap: const {'slowMs': 'slow_ms'},
+  fieldKeyMap: const {'slowMs': 'slow_ms', 'byDay': 'by_day'},
 );
 
 Map<String, dynamic> _$ModelSpeedToJson(ModelSpeed instance) =>
@@ -157,5 +174,6 @@ Map<String, dynamic> _$ModelSpeedToJson(ModelSpeed instance) =>
       'hour': instance.hour.toJson(),
       'day': instance.day.toJson(),
       'providers': instance.providers.map((e) => e.toJson()).toList(),
+      'by_day': ?instance.byDay?.map((e) => e.toJson()).toList(),
       'ignored': instance.ignored.map((e) => e.toJson()).toList(),
     };

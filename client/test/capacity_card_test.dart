@@ -221,4 +221,47 @@ void main() {
     expect(find.text('Wakes by caller: browser.open (9)'), findsOneWidget);
     expect(find.text('Top shell programs: ffmpeg (6), qpdf (3)'), findsOneWidget);
   });
+
+  testWidgets('capacity shows every alert on Show all, the 30-day extremes and the worker queue', (tester) async {
+    await setSize(tester, const Size(900, 2400));
+    final backend = FakeBackend()
+      ..capacity = ServerCapacity(
+        budgetMb: 9216,
+        latest: ServerCapacityLatest(
+          at: '2026-11-13T10:00:00Z',
+          memTotalMb: 11960,
+          memAvailableMb: 5000,
+          load1: 1.2,
+          cpus: 6,
+          diskUsedPct: 41,
+          computersRunning: 2,
+          computersMemMb: 2048,
+        ),
+        days: [
+          for (var i = 0; i < 3; i++)
+            ServerCapacityDaysInner(day: '2026-11-0${i + 1}', peakComputersMemMb: 2048, peakComputers: 2 + i, minAvailableMb: 3072 - i * 1024, peakLoad1: 1.5 + i),
+        ],
+        refusals30d: 0,
+        fullInWeeks: null,
+        alerts: [
+          for (var i = 0; i < 5; i++) ServerCapacityAlertsInner(kind: ServerCapacityAlertsInnerKindEnum.values.first, day: '2026-11-0${i + 1}', body: 'Alert $i'),
+        ],
+        queues: [WorkerQueue(queue: 'runs', enqueued: 3, running: 2, oldestWaitS: 90)],
+      );
+    await tester.pumpWidget(harness(backend, const AdminScreen()));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    await openAdminSection(tester, 'health');
+    await tester.ensureVisible(find.byKey(const Key('capacityCard')));
+    await tester.pumpAndSettle();
+    expect(find.text('30 days: up to 4 computers at once · lowest free memory 1.0 GB · peak load 3.5'), findsOneWidget);
+    expect(find.text('2026-11-04: Alert 3'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('capacityAlertsAll')));
+    await tester.tap(find.byKey(const Key('capacityAlertsAll')));
+    await tester.pumpAndSettle();
+    expect(find.text('2026-11-04: Alert 3'), findsOneWidget);
+    expect(find.byKey(const Key('capacityQueues')), findsOneWidget);
+    expect(find.text('3 waiting · 2 running · oldest 1m 30s'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

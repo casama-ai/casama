@@ -80,6 +80,12 @@ export const AdminPartner = z
     pending_usd: z.number(),
     payable_usd: z.number(),
     paid_usd: z.number(),
+    /** Every commission row of this partner, any status. */
+    commissions: z.number().int().optional(),
+    /** Revenue they brought in: the sum of every non-void commission's base (net of reversals). */
+    revenue_usd: z.number().optional(),
+    /** When the next pending commission leaves its hold and becomes payable; null: none waiting. */
+    next_payout_at: z.iso.datetime().nullable().optional(),
     created_at: z.iso.datetime(),
   })
   .openapi("AdminPartner");
@@ -99,6 +105,12 @@ export const AdminPartners = z
       unread_charges: z.number().int(),
       /** Rows Tolt refused; see the commission list. */
       sync_failed: z.number().int(),
+      /** Every commission row, any status. */
+      commissions: z.number().int().optional(),
+      /** Revenue partners brought in: the sum of every non-void commission's base. */
+      revenue_usd: z.number().optional(),
+      /** When the next pending commission becomes payable; null: none waiting. */
+      next_payout_at: z.iso.datetime().nullable().optional(),
     }),
     partners: z.array(AdminPartner),
   })

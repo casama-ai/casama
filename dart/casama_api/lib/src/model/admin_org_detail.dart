@@ -4,12 +4,15 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/admin_org_member_summary.dart';
+import 'package:casama_api/src/model/admin_org_computer_summary.dart';
 import 'package:casama_api/src/model/admin_org_mail_summary.dart';
 import 'package:casama_api/src/model/admin_user_comp_summary.dart';
 import 'package:casama_api/src/model/admin_org.dart';
+import 'package:casama_api/src/model/admin_org_channel_summary.dart';
 import 'package:casama_api/src/model/admin_org_detail_usage.dart';
 import 'package:casama_api/src/model/admin_org_bot_summary.dart';
 import 'package:casama_api/src/model/admin_org_domain_summary.dart';
+import 'package:casama_api/src/model/admin_org_detail_totals.dart';
 import 'package:casama_api/src/model/admin_user_abuse_summary.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -38,6 +41,8 @@ class AdminOrgDetail {
 
     required  this.usage,
 
+     this.createdAt,
+
     required  this.members,
 
     required  this.bots,
@@ -49,6 +54,12 @@ class AdminOrgDetail {
     required  this.comps,
 
     required  this.abuseEvents,
+
+     this.channels,
+
+     this.computers,
+
+     this.totals,
   });
 
   @JsonKey(
@@ -108,6 +119,18 @@ class AdminOrgDetail {
 
 
   final AdminOrgDetailUsage usage;
+
+
+
+  @JsonKey(
+    
+    name: r'created_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? createdAt;
 
 
 
@@ -183,6 +206,42 @@ class AdminOrgDetail {
 
 
 
+  @JsonKey(
+    
+    name: r'channels',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminOrgChannelSummary>? channels;
+
+
+
+  @JsonKey(
+    
+    name: r'computers',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminOrgComputerSummary>? computers;
+
+
+
+  @JsonKey(
+    
+    name: r'totals',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminOrgDetailTotals? totals;
+
+
+
 
 
     @override
@@ -192,12 +251,16 @@ class AdminOrgDetail {
       other.creditBalanceUsd == creditBalanceUsd &&
       other.freeCreditsWithheld == freeCreditsWithheld &&
       other.usage == usage &&
+      other.createdAt == createdAt &&
       other.members == members &&
       other.bots == bots &&
       other.domains == domains &&
       other.mailAddresses == mailAddresses &&
       other.comps == comps &&
-      other.abuseEvents == abuseEvents;
+      other.abuseEvents == abuseEvents &&
+      other.channels == channels &&
+      other.computers == computers &&
+      other.totals == totals;
 
     @override
     int get hashCode =>
@@ -206,12 +269,16 @@ class AdminOrgDetail {
         creditBalanceUsd.hashCode +
         freeCreditsWithheld.hashCode +
         usage.hashCode +
+        (createdAt == null ? 0 : createdAt.hashCode) +
         members.hashCode +
         bots.hashCode +
         domains.hashCode +
         mailAddresses.hashCode +
         comps.hashCode +
-        abuseEvents.hashCode;
+        abuseEvents.hashCode +
+        channels.hashCode +
+        computers.hashCode +
+        totals.hashCode;
 
   factory AdminOrgDetail.fromJson(Map<String, dynamic> json) => _$AdminOrgDetailFromJson(json);
 

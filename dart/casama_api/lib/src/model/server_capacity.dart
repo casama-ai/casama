@@ -9,6 +9,7 @@ import 'package:casama_api/src/model/server_capacity_computer_metrics.dart';
 import 'package:casama_api/src/model/server_capacity_days_inner.dart';
 import 'package:casama_api/src/model/capacity_alarm.dart';
 import 'package:casama_api/src/model/server_capacity_alerts_inner.dart';
+import 'package:casama_api/src/model/worker_queue.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -43,6 +44,8 @@ class ServerCapacity {
      this.computerMetrics,
 
      this.providers,
+
+     this.queues,
   });
 
       /// Memory hosted computers may use (COMPUTER_HOST_MEMORY_GB); 0 = none set
@@ -156,6 +159,19 @@ class ServerCapacity {
 
 
 
+      /// Worker job backlog by queue; missing on older servers
+  @JsonKey(
+    
+    name: r'queues',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<WorkerQueue>? queues;
+
+
+
 
 
     @override
@@ -168,7 +184,8 @@ class ServerCapacity {
       other.alerts == alerts &&
       other.alarm == alarm &&
       other.computerMetrics == computerMetrics &&
-      other.providers == providers;
+      other.providers == providers &&
+      other.queues == queues;
 
     @override
     int get hashCode =>
@@ -180,7 +197,8 @@ class ServerCapacity {
         alerts.hashCode +
         alarm.hashCode +
         computerMetrics.hashCode +
-        providers.hashCode;
+        providers.hashCode +
+        queues.hashCode;
 
   factory ServerCapacity.fromJson(Map<String, dynamic> json) => _$ServerCapacityFromJson(json);
 

@@ -29,6 +29,12 @@ abstract class _$WaitlistStatsCWProxy {
 
   WaitlistStats lastBatch(WaitlistBatch? lastBatch);
 
+  WaitlistStats days(List<WaitlistStatsDaysInner>? days);
+
+  WaitlistStats medianHoursToInvite(num? medianHoursToInvite);
+
+  WaitlistStats medianHoursToJoin(num? medianHoursToJoin);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistStats(...).copyWith.fieldName(value)`.
@@ -49,6 +55,9 @@ abstract class _$WaitlistStatsCWProxy {
     List<WaitlistStatsBySourceInner> bySource,
     List<WaitlistStatsBySourceInner> byVia,
     WaitlistBatch? lastBatch,
+    List<WaitlistStatsDaysInner>? days,
+    num? medianHoursToInvite,
+    num? medianHoursToJoin,
   });
 }
 
@@ -96,6 +105,17 @@ class _$WaitlistStatsCWProxyImpl implements _$WaitlistStatsCWProxy {
   WaitlistStats lastBatch(WaitlistBatch? lastBatch) =>
       call(lastBatch: lastBatch);
 
+  @override
+  WaitlistStats days(List<WaitlistStatsDaysInner>? days) => call(days: days);
+
+  @override
+  WaitlistStats medianHoursToInvite(num? medianHoursToInvite) =>
+      call(medianHoursToInvite: medianHoursToInvite);
+
+  @override
+  WaitlistStats medianHoursToJoin(num? medianHoursToJoin) =>
+      call(medianHoursToJoin: medianHoursToJoin);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistStats(...).copyWith.fieldName(value)`.
@@ -117,6 +137,9 @@ class _$WaitlistStatsCWProxyImpl implements _$WaitlistStatsCWProxy {
     Object? bySource = const $CopyWithPlaceholder(),
     Object? byVia = const $CopyWithPlaceholder(),
     Object? lastBatch = const $CopyWithPlaceholder(),
+    Object? days = const $CopyWithPlaceholder(),
+    Object? medianHoursToInvite = const $CopyWithPlaceholder(),
+    Object? medianHoursToJoin = const $CopyWithPlaceholder(),
   }) {
     return WaitlistStats(
       waiting: waiting == const $CopyWithPlaceholder() || waiting == null
@@ -166,6 +189,18 @@ class _$WaitlistStatsCWProxyImpl implements _$WaitlistStatsCWProxy {
           ? _value.lastBatch
           // ignore: cast_nullable_to_non_nullable
           : lastBatch as WaitlistBatch?,
+      days: days == const $CopyWithPlaceholder()
+          ? _value.days
+          // ignore: cast_nullable_to_non_nullable
+          : days as List<WaitlistStatsDaysInner>?,
+      medianHoursToInvite: medianHoursToInvite == const $CopyWithPlaceholder()
+          ? _value.medianHoursToInvite
+          // ignore: cast_nullable_to_non_nullable
+          : medianHoursToInvite as num?,
+      medianHoursToJoin: medianHoursToJoin == const $CopyWithPlaceholder()
+          ? _value.medianHoursToJoin
+          // ignore: cast_nullable_to_non_nullable
+          : medianHoursToJoin as num?,
     );
   }
 }
@@ -240,6 +275,22 @@ WaitlistStats _$WaitlistStatsFromJson(
             ? null
             : WaitlistBatch.fromJson(v as Map<String, dynamic>),
       ),
+      days: $checkedConvert(
+        'days',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => WaitlistStatsDaysInner.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      ),
+      medianHoursToInvite: $checkedConvert(
+        'median_hours_to_invite',
+        (v) => v as num?,
+      ),
+      medianHoursToJoin: $checkedConvert(
+        'median_hours_to_join',
+        (v) => v as num?,
+      ),
     );
     return val;
   },
@@ -251,6 +302,8 @@ WaitlistStats _$WaitlistStatsFromJson(
     'bySource': 'by_source',
     'byVia': 'by_via',
     'lastBatch': 'last_batch',
+    'medianHoursToInvite': 'median_hours_to_invite',
+    'medianHoursToJoin': 'median_hours_to_join',
   },
 );
 
@@ -267,4 +320,7 @@ Map<String, dynamic> _$WaitlistStatsToJson(WaitlistStats instance) =>
       'by_source': instance.bySource.map((e) => e.toJson()).toList(),
       'by_via': instance.byVia.map((e) => e.toJson()).toList(),
       'last_batch': ?instance.lastBatch?.toJson(),
+      'days': ?instance.days?.map((e) => e.toJson()).toList(),
+      'median_hours_to_invite': ?instance.medianHoursToInvite,
+      'median_hours_to_join': ?instance.medianHoursToJoin,
     };

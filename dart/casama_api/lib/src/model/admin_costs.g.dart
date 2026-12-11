@@ -27,6 +27,10 @@ abstract class _$AdminCostsCWProxy {
 
   AdminCosts updatedAt(String? updatedAt);
 
+  AdminCosts excludeTeam(bool? excludeTeam);
+
+  AdminCosts insights(AdminCostInsights? insights);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCosts(...).copyWith.fieldName(value)`.
@@ -46,6 +50,8 @@ abstract class _$AdminCostsCWProxy {
     List<AdminCostsByDayInner> byDay,
     List<AdminCostRow> rows,
     String? updatedAt,
+    bool? excludeTeam,
+    AdminCostInsights? insights,
   });
 }
 
@@ -87,6 +93,12 @@ class _$AdminCostsCWProxyImpl implements _$AdminCostsCWProxy {
   @override
   AdminCosts updatedAt(String? updatedAt) => call(updatedAt: updatedAt);
 
+  @override
+  AdminCosts excludeTeam(bool? excludeTeam) => call(excludeTeam: excludeTeam);
+
+  @override
+  AdminCosts insights(AdminCostInsights? insights) => call(insights: insights);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCosts(...).copyWith.fieldName(value)`.
@@ -107,6 +119,8 @@ class _$AdminCostsCWProxyImpl implements _$AdminCostsCWProxy {
     Object? byDay = const $CopyWithPlaceholder(),
     Object? rows = const $CopyWithPlaceholder(),
     Object? updatedAt = const $CopyWithPlaceholder(),
+    Object? excludeTeam = const $CopyWithPlaceholder(),
+    Object? insights = const $CopyWithPlaceholder(),
   }) {
     return AdminCosts(
       from: from == const $CopyWithPlaceholder() || from == null
@@ -150,6 +164,14 @@ class _$AdminCostsCWProxyImpl implements _$AdminCostsCWProxy {
           ? _value.updatedAt
           // ignore: cast_nullable_to_non_nullable
           : updatedAt as String?,
+      excludeTeam: excludeTeam == const $CopyWithPlaceholder()
+          ? _value.excludeTeam
+          // ignore: cast_nullable_to_non_nullable
+          : excludeTeam as bool?,
+      insights: insights == const $CopyWithPlaceholder()
+          ? _value.insights
+          // ignore: cast_nullable_to_non_nullable
+          : insights as AdminCostInsights?,
     );
   }
 }
@@ -225,6 +247,13 @@ AdminCosts _$AdminCostsFromJson(Map<String, dynamic> json) => $checkedCreate(
             .toList(),
       ),
       updatedAt: $checkedConvert('updated_at', (v) => v as String?),
+      excludeTeam: $checkedConvert('exclude_team', (v) => v as bool?),
+      insights: $checkedConvert(
+        'insights',
+        (v) => v == null
+            ? null
+            : AdminCostInsights.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -232,6 +261,7 @@ AdminCosts _$AdminCostsFromJson(Map<String, dynamic> json) => $checkedCreate(
     'includeFixed': 'include_fixed',
     'byDay': 'by_day',
     'updatedAt': 'updated_at',
+    'excludeTeam': 'exclude_team',
   },
 );
 
@@ -247,6 +277,8 @@ Map<String, dynamic> _$AdminCostsToJson(AdminCosts instance) =>
       'by_day': instance.byDay.map((e) => e.toJson()).toList(),
       'rows': instance.rows.map((e) => e.toJson()).toList(),
       'updated_at': instance.updatedAt,
+      'exclude_team': ?instance.excludeTeam,
+      'insights': ?instance.insights?.toJson(),
     };
 
 const _$CostGroupEnumMap = {
@@ -256,4 +288,5 @@ const _$CostGroupEnumMap = {
   CostGroup.feature: 'feature',
   CostGroup.model: 'model',
   CostGroup.workspace: 'workspace',
+  CostGroup.user: 'user',
 };

@@ -17,6 +17,12 @@ abstract class _$AdminPartnersTotalsCWProxy {
 
   AdminPartnersTotals syncFailed(int syncFailed);
 
+  AdminPartnersTotals commissions(int? commissions);
+
+  AdminPartnersTotals revenueUsd(num? revenueUsd);
+
+  AdminPartnersTotals nextPayoutAt(DateTime? nextPayoutAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPartnersTotals(...).copyWith.fieldName(value)`.
@@ -31,6 +37,9 @@ abstract class _$AdminPartnersTotalsCWProxy {
     num paidUsd,
     int unreadCharges,
     int syncFailed,
+    int? commissions,
+    num? revenueUsd,
+    DateTime? nextPayoutAt,
   });
 }
 
@@ -60,6 +69,18 @@ class _$AdminPartnersTotalsCWProxyImpl implements _$AdminPartnersTotalsCWProxy {
   AdminPartnersTotals syncFailed(int syncFailed) =>
       call(syncFailed: syncFailed);
 
+  @override
+  AdminPartnersTotals commissions(int? commissions) =>
+      call(commissions: commissions);
+
+  @override
+  AdminPartnersTotals revenueUsd(num? revenueUsd) =>
+      call(revenueUsd: revenueUsd);
+
+  @override
+  AdminPartnersTotals nextPayoutAt(DateTime? nextPayoutAt) =>
+      call(nextPayoutAt: nextPayoutAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPartnersTotals(...).copyWith.fieldName(value)`.
@@ -75,6 +96,9 @@ class _$AdminPartnersTotalsCWProxyImpl implements _$AdminPartnersTotalsCWProxy {
     Object? paidUsd = const $CopyWithPlaceholder(),
     Object? unreadCharges = const $CopyWithPlaceholder(),
     Object? syncFailed = const $CopyWithPlaceholder(),
+    Object? commissions = const $CopyWithPlaceholder(),
+    Object? revenueUsd = const $CopyWithPlaceholder(),
+    Object? nextPayoutAt = const $CopyWithPlaceholder(),
   }) {
     return AdminPartnersTotals(
       pendingUsd:
@@ -101,6 +125,18 @@ class _$AdminPartnersTotalsCWProxyImpl implements _$AdminPartnersTotalsCWProxy {
           ? _value.syncFailed
           // ignore: cast_nullable_to_non_nullable
           : syncFailed as int,
+      commissions: commissions == const $CopyWithPlaceholder()
+          ? _value.commissions
+          // ignore: cast_nullable_to_non_nullable
+          : commissions as int?,
+      revenueUsd: revenueUsd == const $CopyWithPlaceholder()
+          ? _value.revenueUsd
+          // ignore: cast_nullable_to_non_nullable
+          : revenueUsd as num?,
+      nextPayoutAt: nextPayoutAt == const $CopyWithPlaceholder()
+          ? _value.nextPayoutAt
+          // ignore: cast_nullable_to_non_nullable
+          : nextPayoutAt as DateTime?,
     );
   }
 }
@@ -141,6 +177,15 @@ AdminPartnersTotals _$AdminPartnersTotalsFromJson(Map<String, dynamic> json) =>
             (v) => (v as num).toInt(),
           ),
           syncFailed: $checkedConvert('sync_failed', (v) => (v as num).toInt()),
+          commissions: $checkedConvert(
+            'commissions',
+            (v) => (v as num?)?.toInt(),
+          ),
+          revenueUsd: $checkedConvert('revenue_usd', (v) => v as num?),
+          nextPayoutAt: $checkedConvert(
+            'next_payout_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -150,6 +195,8 @@ AdminPartnersTotals _$AdminPartnersTotalsFromJson(Map<String, dynamic> json) =>
         'paidUsd': 'paid_usd',
         'unreadCharges': 'unread_charges',
         'syncFailed': 'sync_failed',
+        'revenueUsd': 'revenue_usd',
+        'nextPayoutAt': 'next_payout_at',
       },
     );
 
@@ -161,4 +208,7 @@ Map<String, dynamic> _$AdminPartnersTotalsToJson(
   'paid_usd': instance.paidUsd,
   'unread_charges': instance.unreadCharges,
   'sync_failed': instance.syncFailed,
+  'commissions': ?instance.commissions,
+  'revenue_usd': ?instance.revenueUsd,
+  'next_payout_at': ?instance.nextPayoutAt?.toIso8601String(),
 };

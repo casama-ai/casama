@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/admin_user_list_facets.dart';
+import 'package:casama_api/src/model/admin_user_list_counts.dart';
 import 'package:casama_api/src/model/admin_user.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -26,6 +28,10 @@ class AdminUserList {
      this.total,
 
      this.hasMore,
+
+     this.counts,
+
+     this.facets,
   });
 
   @JsonKey(
@@ -64,19 +70,47 @@ class AdminUserList {
 
 
 
+  @JsonKey(
+    
+    name: r'counts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminUserListCounts? counts;
+
+
+
+  @JsonKey(
+    
+    name: r'facets',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminUserListFacets? facets;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminUserList &&
       other.items == items &&
       other.total == total &&
-      other.hasMore == hasMore;
+      other.hasMore == hasMore &&
+      other.counts == counts &&
+      other.facets == facets;
 
     @override
     int get hashCode =>
         items.hashCode +
         total.hashCode +
-        hasMore.hashCode;
+        hasMore.hashCode +
+        counts.hashCode +
+        facets.hashCode;
 
   factory AdminUserList.fromJson(Map<String, dynamic> json) => _$AdminUserListFromJson(json);
 

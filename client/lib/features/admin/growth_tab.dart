@@ -121,7 +121,10 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
             const LiveUsersCard(),
             _Tiles(growth: g),
             _PeopleCard(growth: g),
+            _MessagesCard(growth: g),
             _RunsCard(growth: g),
+            _FailuresCard(growth: g),
+            _ReplySpeedCard(growth: g),
             _FirstStepsCard(steps: g.firstSteps),
             if (g.conversion case final conv?)
               _ConversionCard(conversion: conv, signedUp: g.firstSteps.signedUp),
@@ -129,15 +132,17 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
             _AcquisitionCard(
               byPlatform: g.byPlatform ?? const [],
               bySource: g.bySource ?? const [],
+              platformOther: g.byPlatformOther ?? 0,
+              sourceOther: g.bySourceOther ?? 0,
             ),
             _LanguagesCard(
               languages: g.byLanguage ?? const [],
               unserved: g.unservedLanguages ?? const [],
             ),
-            _ComingBackCard(cohorts: g.comingBack),
+            _ComingBackCard(cohorts: g.comingBack, days: g.days),
           ] else ...[
             _MoneyCard(money: g.money),
-            _RevenueCard(revenue: g.money.revenue),
+            _RevenueCard(revenue: g.money.revenue, days: g.days),
           ],
         ],
       ),
@@ -203,18 +208,28 @@ class _Tiles extends StatelessWidget {
     return AdminStatStrip(
       key: const Key('growthTiles'),
       stats: [
+        // Tiles with their own fixed window say it; "New" and "Active in range" follow the chips.
         AdminStat(
           icon: LucideIcons.users,
-          label: l10n.adminGrowthPeople,
+          label: '${l10n.adminGrowthPeople}, all time',
           value: n(g.people),
-          onTap: () => AdminNav.open(context, AdminSection.users),
+          onTap: () => AdminNav.openUsers(context, excludeTeam: true),
         ),
         AdminStat(
           icon: LucideIcons.userPlus,
           label: l10n.adminGrowthNew,
           value: n(g.newPeople),
           tone: AdminTone.info,
+          onTap: () => AdminNav.openUsers(context, sort: 'newest', excludeTeam: true, joinedFrom: DateTime.now().subtract(Duration(days: g.days))),
         ),
+        if (g.activeInRange != null)
+          AdminStat(
+            key: const Key('growthActiveInRange'),
+            icon: LucideIcons.messageCircle,
+            label: 'Active in range',
+            value: n(g.activeInRange!),
+            tone: AdminTone.info,
+          ),
         AdminStat(
           icon: LucideIcons.activity,
           label: l10n.adminGrowthActive1d,
@@ -224,6 +239,7 @@ class _Tiles extends StatelessWidget {
           icon: LucideIcons.calendarDays,
           label: l10n.adminGrowthActive7d,
           value: n(g.active7d),
+          onTap: () => AdminNav.openUsers(context, filter: 'active_7d', excludeTeam: true),
         ),
         AdminStat(
           icon: LucideIcons.calendarRange,
@@ -237,13 +253,14 @@ class _Tiles extends StatelessWidget {
         ),
         AdminStat(
           icon: LucideIcons.creditCard,
-          label: l10n.adminGrowthPaid,
+          label: '${l10n.adminGrowthPaid} now',
           value: n(g.money.paidSubscribers),
           tone: g.money.paidSubscribers > 0 ? AdminTone.positive : null,
+          onTap: () => AdminNav.openUsers(context, filter: 'paid', excludeTeam: true),
         ),
         AdminStat(
           icon: LucideIcons.banknote,
-          label: l10n.adminGrowthMonthly,
+          label: '${l10n.adminGrowthMonthly}, now',
           value: formatUsd(g.money.monthlyUsd, locale),
         ),
       ],
@@ -668,6 +685,137 @@ class _RunsCard extends StatelessWidget {
   }
 }
 
+/// Messages people typed and how many people typed them, by day (ADMIN-VISIBILITY-PLAN §3).
+class _MessagesCard extends StatelessWidget {
+  const _MessagesCard({required this.growth});
+  final AdminGrowth growth;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final days = growth.byDay;
+    final total = days.fold<int>(0, (n, d) => n + d.messages);
+    return _Card(
+      key: const Key('growthMessages'),
+      title: 'Messages by day',
+      help: 'Messages people typed to a bot (never routines), and how many people typed them.',
+      child: total == 0
+          ? Text(l10n.adminGrowthNoData)
+          : _DailyChart(
+              lines: true,
+              dates: [for (final d in days) d.date],
+              series: [
+                (
+                  label: 'Messages',
+                  color: adminToneColor(context, AdminTone.info),
+                  values: [for (final d in days) d.messages.toDouble()],
+                ),
+                (
+                  label: 'People typing',
+                  color: adminToneColor(context, AdminTone.positive),
+                  values: [for (final d in days) (d.typers ?? d.activePeople).toDouble()],
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// The top error codes of failed runs in the range, with a way into Health's list of them.
+class _FailuresCard extends StatelessWidget {
+  const _FailuresCard({required this.growth});
+  final AdminGrowth growth;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.l10n.localeName;
+    final rows = growth.failures;
+    if (rows.isEmpty) return const SizedBox.shrink();
+    final other = growth.failuresOther ?? 0;
+    final top = math.max(1, rows.map((f) => f.runs).fold<int>(0, math.max));
+    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
+    return _Card(
+      key: const Key('growthFailures'),
+      title: 'Why runs fail',
+      help: 'Failed runs in the range by error code, team accounts left out.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final f in rows) ...[
+            Row(
+              children: [
+                Expanded(child: Text(f.code, style: context.textTheme.bodyMedium, overflow: TextOverflow.ellipsis)),
+                Text(
+                  f.runs.humanizedCount(locale),
+                  style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular),
+                ),
+              ],
+            ),
+            if (f.message != null && f.message!.isNotEmpty) Text(f.message!, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+            const SizedBox(height: 4),
+            AdminMeter(fraction: f.runs / top, tone: AdminTone.negative, warnAt: 2),
+            const SizedBox(height: AppSpace.sm),
+          ],
+          if (other > 0)
+            Row(
+              children: [
+                Expanded(child: Text('Other', style: context.textTheme.bodyMedium)),
+                Text(other.humanizedCount(locale), style: context.textTheme.bodyMedium?.copyWith(fontFeatures: AppText.tabular)),
+              ],
+            ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('growthFailuresOpen'),
+              onPressed: () => AdminNav.open(context, AdminSection.health, subTab: 'failures'),
+              icon: const Icon(LucideIcons.arrowRight, size: 16),
+              label: const Text('See failed runs'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// How long chat replies took to start, by day: the median and the slowest tenth.
+class _ReplySpeedCard extends StatelessWidget {
+  const _ReplySpeedCard({required this.growth});
+  final AdminGrowth growth;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final days = growth.byDay;
+    if (!days.any((d) => d.ttftP50Ms != null)) return const SizedBox.shrink();
+    String secs(double ms) => '${(ms / 1000).toStringAsFixed(1)} s';
+    return _Card(
+      key: const Key('growthReplySpeed'),
+      title: 'Reply speed by day',
+      help: 'Time from a chat run starting to its first word, team accounts left out.',
+      child: days.isEmpty
+          ? Text(l10n.adminGrowthNoData)
+          : _DailyChart(
+              lines: true,
+              format: secs,
+              dates: [for (final d in days) d.date],
+              series: [
+                (
+                  label: 'Median',
+                  color: adminToneColor(context, AdminTone.info),
+                  values: [for (final d in days) (d.ttftP50Ms ?? 0).toDouble()],
+                ),
+                (
+                  label: 'Slowest 10%',
+                  color: adminToneColor(context, AdminTone.warning),
+                  values: [for (final d in days) (d.ttftP90Ms ?? 0).toDouble()],
+                ),
+              ],
+            ),
+    );
+  }
+}
+
 class _FirstStepsCard extends StatelessWidget {
   const _FirstStepsCard({required this.steps});
   final AdminGrowthFirstSteps steps;
@@ -809,7 +957,11 @@ class _ConversionCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpace.xs),
-            for (final s in conversion.bySource)
+            for (final s in [
+              ...conversion.bySource,
+              if (conversion.bySourceOther case final o? when o.views + o.checkouts > 0)
+                AdminGrowthPaywallSource(source_: 'Other', views: o.views, checkouts: o.checkouts),
+            ])
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
@@ -836,7 +988,11 @@ class _ConversionCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpace.xs),
-            for (final f in conversion.connectionFailures)
+            for (final f in [
+              ...conversion.connectionFailures,
+              if ((conversion.connectionFailuresOther ?? 0) > 0)
+                AdminGrowthConnectionFailure(detail: 'Other', count: conversion.connectionFailuresOther!),
+            ])
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
@@ -862,8 +1018,11 @@ class _ConversionCard extends StatelessWidget {
 }
 
 class _ComingBackCard extends StatelessWidget {
-  const _ComingBackCard({required this.cohorts});
+  const _ComingBackCard({required this.cohorts, required this.days});
   final List<AdminGrowthCohort> cohorts;
+
+  /// The range: the grid shows the signup weeks it covers.
+  final int days;
 
   @override
   Widget build(BuildContext context) {
@@ -911,7 +1070,7 @@ class _ComingBackCard extends StatelessWidget {
 
     return _Card(
       key: const Key('growthComingBack'),
-      title: l10n.adminGrowthComingBack,
+      title: '${l10n.adminGrowthComingBack} · signups in ${l10n.adminGrowthLastDays(days)}',
       help: l10n.adminGrowthComingBackHelp,
       child: cohorts.isEmpty
           ? Text(l10n.adminGrowthNoCohorts)
@@ -996,7 +1155,7 @@ class _MoneyCard extends StatelessWidget {
     final m = money;
     return _Card(
       key: const Key('growthMoney'),
-      title: l10n.adminGrowthMoney,
+      title: '${l10n.adminGrowthMoney} · now and all time',
       help: l10n.adminGrowthMoneyHelp,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1055,8 +1214,9 @@ class _MoneyCard extends StatelessWidget {
 
 /// Real charges in the range on every platform (D-552): totals, each platform, and by day.
 class _RevenueCard extends StatelessWidget {
-  const _RevenueCard({required this.revenue});
+  const _RevenueCard({required this.revenue, required this.days});
   final AdminGrowthRevenue revenue;
+  final int days;
 
   @override
   Widget build(BuildContext context) {
@@ -1077,7 +1237,7 @@ class _RevenueCard extends StatelessWidget {
     };
     return _Card(
       key: const Key('growthRevenue'),
-      title: l10n.adminGrowthRevenue,
+      title: '${l10n.adminGrowthRevenue} · ${l10n.adminGrowthLastDays(days)}',
       help: l10n.adminGrowthRevenueHelp,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1103,7 +1263,13 @@ class _RevenueCard extends StatelessWidget {
             AdminKeyValue(
               label: name(s.source_),
               value: Text(
-                '${formatUsd(s.grossUsd, locale)} · ${l10n.adminGrowthChargeCount(s.charges)}',
+                [
+                  formatUsd(s.grossUsd, locale),
+                  '${formatUsd(s.netUsd, locale)} ${l10n.adminGrowthKept.toLowerCase()}',
+                  if (s.refundedUsd > 0) '${formatUsd(s.refundedUsd, locale)} ${l10n.adminGrowthRefunded.toLowerCase()}',
+                  l10n.adminGrowthChargeCount(s.charges),
+                ].join(' · '),
+                key: Key('growthRevenueSource-${s.source_}'),
               ),
             ),
           if (r.unpricedCharges > 0) ...[
@@ -1142,9 +1308,13 @@ class _RevenueCard extends StatelessWidget {
 }
 
 class _AcquisitionCard extends StatelessWidget {
-  const _AcquisitionCard({required this.byPlatform, required this.bySource});
+  const _AcquisitionCard({required this.byPlatform, required this.bySource, this.platformOther = 0, this.sourceOther = 0});
   final List<AdminGrowthPlatform> byPlatform;
   final List<AdminGrowthSource> bySource;
+
+  /// Signups past the top rows, as an "Other" row so each list sums.
+  final int platformOther;
+  final int sourceOther;
 
   @override
   Widget build(BuildContext context) {
@@ -1199,6 +1369,7 @@ class _AcquisitionCard extends StatelessWidget {
             Expanded(
               child: list(l10n.adminGrowthByPlatform, [
                 for (final p in byPlatform) (p.platform, p.signups),
+                if (platformOther > 0) ('Other', platformOther),
               ]),
             ),
           if (byPlatform.isNotEmpty && bySource.isNotEmpty)
@@ -1207,6 +1378,7 @@ class _AcquisitionCard extends StatelessWidget {
             Expanded(
               child: list(l10n.adminGrowthBySource, [
                 for (final s in bySource) (s.source_, s.signups),
+                if (sourceOther > 0) ('Other', sourceOther),
               ]),
             ),
         ],

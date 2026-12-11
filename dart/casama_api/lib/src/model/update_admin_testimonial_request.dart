@@ -230,7 +230,7 @@ class UpdateAdminTestimonialRequest {
 
 
   @JsonKey(
-
+    
     name: r'source_locale',
     required: false,
     includeIfNull: false,
@@ -242,7 +242,7 @@ class UpdateAdminTestimonialRequest {
 
 
   @JsonKey(
-
+    
     name: r'translations',
     required: false,
     includeIfNull: false,

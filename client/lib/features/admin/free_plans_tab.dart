@@ -25,6 +25,7 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
 import 'admin_nav.dart';
+import 'ui/admin_more_button.dart';
 import 'ui/admin_ui.dart';
 
 final adminCompSettingsProvider = FutureProvider.autoDispose<CompSettings>(
@@ -35,10 +36,23 @@ final adminCompCodesProvider = FutureProvider.autoDispose<List<CompCode>>(
   (r) => r.watch(backendProvider).adminCompCodes(),
 );
 
-/// Free plans, running ones only when the argument is true.
-final adminCompsProvider = FutureProvider.autoDispose.family<List<Comp>, bool>(
-  (r, running) => r.watch(backendProvider).adminComps(running: running, limit: 200),
-);
+typedef AdminCompsQuery = ({bool running, int limit});
+
+const _compsPageSize = 100;
+
+/// Free plans, running ones only when `running` is true: the first `limit` of them, fetched in
+/// pages the server allows (500 at most per call).
+final adminCompsProvider = FutureProvider.autoDispose.family<List<Comp>, AdminCompsQuery>((r, q) async {
+  final backend = r.watch(backendProvider);
+  final out = <Comp>[];
+  while (out.length < q.limit) {
+    final want = (q.limit - out.length).clamp(1, 500);
+    final page = await backend.adminComps(running: q.running, limit: want, offset: out.length);
+    out.addAll(page);
+    if (page.length < want) break;
+  }
+  return out;
+});
 
 /// "plus" → "Plus": plan codes are lowercase words.
 String compPlanName(String code) => code.isEmpty ? code : code[0].toUpperCase() + code.substring(1);
@@ -64,6 +78,9 @@ class FreePlansTab extends ConsumerStatefulWidget {
 
 class _FreePlansTabState extends ConsumerState<FreePlansTab> {
   var _running = true;
+  var _limit = _compsPageSize;
+  // The last list shown, kept on screen while the next page loads.
+  List<Comp>? _lastList;
 
   Future<void> _refresh() async {
     ref.invalidate(adminCompSettingsProvider);
@@ -106,6 +123,7 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
     if (made == null || !mounted) return;
     showSuccess(context, context.l10n.adminFreeGiven(compPlanName(made.planCode), made.endsAt.toLocal().formattedDate(context)));
     ref.invalidate(adminCompsProvider);
+    ref.invalidate(adminCompSettingsProvider);
   }
 
   Future<void> _extend(Comp c, CompSettings s) async {
@@ -141,6 +159,7 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
     if (done == null || !mounted) return;
     showSuccess(context, l10n.adminFreeEndedDone);
     ref.invalidate(adminCompsProvider);
+    ref.invalidate(adminCompSettingsProvider);
   }
 
   @override
@@ -165,8 +184,13 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
   Widget _content(CompSettings s) {
     final l10n = context.l10n;
     final codes = ref.watch(adminCompCodesProvider);
-    final running = ref.watch(adminCompsProvider(true));
-    final list = ref.watch(adminCompsProvider(_running));
+    // The server counts every comp; an older server leaves the running count to a loaded list.
+    final running = s.runningCount != null ? null : ref.watch(adminCompsProvider((running: true, limit: 500)));
+    final runningCount = s.runningCount ?? running?.value?.length;
+    final listValue = ref.watch(adminCompsProvider((running: _running, limit: _limit)));
+    if (listValue.hasValue) _lastList = listValue.value;
+    final list = listValue.isLoading && _lastList != null ? AsyncValue.data(_lastList!) : listValue;
+    final total = _running ? s.runningCount : s.totalCount;
     final live = codes.value?.where((c) => compCodeStatus(context, c).$2 == AdminTone.positive).length;
     final redeemed = codes.value?.fold<int>(0, (n, c) => n + c.redeemedCount);
     return AdminSectionList(
@@ -197,7 +221,7 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
             AdminStat(
               key: const Key('freeStatRunning'),
               label: l10n.adminFreeStatRunning,
-              value: running.value == null ? '…' : l10n.adminFreeStatRunningValue(running.value!.length, s.maxActive),
+              value: runningCount == null ? '…' : l10n.adminFreeStatRunningValue(runningCount, s.maxActive),
               icon: LucideIcons.sparkles,
             ),
             AdminStat(
@@ -221,14 +245,18 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
           AsyncError(:final error) => AdminEmptyCard(icon: LucideIcons.circleAlert, message: errorText(context, error)),
           _ => const SkeletonCard(height: 120),
         },
-        SectionHeader(title: l10n.adminFreeWho),
+        SectionHeader(title: l10n.adminFreeWho, count: total == null ? null : '$total'),
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpace.sm),
           child: AdminFilterChips<bool>(
             values: const [true, false],
             labels: {true: l10n.adminFreeFilterRunning, false: l10n.adminFreeFilterAll},
             selected: _running,
-            onSelected: (v) => setState(() => _running = v),
+            onSelected: (v) => setState(() {
+              _running = v;
+              _limit = _compsPageSize;
+              _lastList = null;
+            }),
           ),
         ),
         switch (list) {
@@ -237,7 +265,22 @@ class _FreePlansTabState extends ConsumerState<FreePlansTab> {
             icon: LucideIcons.sparkles,
             message: _running ? l10n.adminFreeNoneRunning : l10n.adminFreeNone,
           ),
-          AsyncData(:final value) => _comps(value, s),
+          AsyncData(:final value) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (adminShowingSummary(value.length, total) case final summary?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                  child: Text(summary, style: context.textTheme.bodySmall),
+                ),
+              _comps(value, s),
+              if (total != null ? value.length < total : value.length >= _limit)
+                AdminMoreButton(
+                  key: const Key('freeLoadMore'),
+                  onPressed: () => setState(() => _limit += _compsPageSize),
+                ),
+            ],
+          ),
           AsyncError(:final error) => AdminEmptyCard(icon: LucideIcons.circleAlert, message: errorText(context, error)),
           _ => const SkeletonGroupedCard(count: 3, row: SkeletonRow(trailing: SkeletonTrailing.none)),
         },

@@ -181,6 +181,10 @@ class AppBrowserPrefs {
       (host != null ? sites[host]?.javascriptEnabled : null) ?? javascriptEnabled;
 
   String? effectiveUserAgent(String? host) {
+    // Google's sign-in compares the agent with the engine behind it: a Chrome agent on WebKit (or
+    // any made-up agent) gets "This browser or app may not be secure". Its pages always get the
+    // engine's own agent, whatever preset the person picked.
+    if (host == 'accounts.google.com') return null;
     final site = host != null ? sites[host] : null;
     final preset = site?.userAgentPreset ?? userAgentPreset;
     final custom = site?.customUserAgent ?? customUserAgent;

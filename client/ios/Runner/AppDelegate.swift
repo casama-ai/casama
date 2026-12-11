@@ -1373,6 +1373,14 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
   static let shared = AppBrowser()
   /// A fixed id for the bots' own cookie jar.
   private static let store = UUID(uuidString: "6B0F4C1E-5C0A-4A7E-9C2B-CA5A3A0B0751")!
+  /// Appended to WebKit's own iPhone agent so sites see Mobile Safari, as every iOS browser does.
+  /// WebKit's bare agent ends at "Mobile/15E148" with no Safari token, which Google reads as an
+  /// embedded app and refuses with "This browser or app may not be secure". The Mac does the same
+  /// (`safariAppName` in MainFlutterWindow.swift). Safari's version follows the iOS major version.
+  private static var safariAppName: String {
+    let major = UIDevice.current.systemVersion.split(separator: ".").first.map(String.init) ?? "26"
+    return "Version/\(major).0 Mobile/15E148 Safari/604.1"
+  }
   private var channel: FlutterMethodChannel?
   private var registrar: FlutterPluginRegistrar?
   private var web: WKWebView?
@@ -1586,6 +1594,7 @@ final class AppBrowser: NSObject, WKNavigationDelegate, WKUIDelegate, FlutterPla
     guard #available(iOS 17.0, *), let registrar = registrar else { return nil }
     let config = WKWebViewConfiguration()
     config.websiteDataStore = WKWebsiteDataStore(forIdentifier: AppBrowser.store)
+    config.applicationNameForUserAgent = AppBrowser.safariAppName
     config.mediaTypesRequiringUserActionForPlayback = .all
     config.preferences.javaScriptCanOpenWindowsAutomatically = false
     let key = registrar.lookupKey(forAsset: "assets/app_browser/page_agent.js")

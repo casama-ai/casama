@@ -126,10 +126,12 @@ void main() {
       expect(find.textContaining("Don't contact"), findsWidgets);
 
       await tester.enterText(find.byKey(const Key('feedbackSearch')), 'ben@');
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('feedback-f1')), findsNothing);
       expect(find.byKey(const Key('feedback-f2')), findsOneWidget);
       await tester.enterText(find.byKey(const Key('feedbackSearch')), '');
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
 
       // Opening new feedback marks it read; Mark as done from the dialog.

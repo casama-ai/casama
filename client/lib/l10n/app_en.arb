@@ -1898,6 +1898,14 @@
     }
   },
   "adminDeviceNeverUsed": "Not used yet",
+  "adminPinTriesLeft": "{count, plural, =1{1 try left} other{{count} tries left}}",
+  "@adminPinTriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adminPinIsSet": "On",
   "adminPinIsOff": "Turned off",
   "adminPinNotSet": "Not set",
@@ -1968,6 +1976,14 @@
     }
   },
   "adminAgentConfirm": "Approve agent access",
+  "adminAgentLogShowAll": "Show all {count}",
+  "@adminAgentLogShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adminAgentLogTitle": "Recent agent activity",
   "adminAgentAction": "{action, select, read{Read} change{Changed} asked{Asked for changes} approved{Approved} denied{Denied} ended{Ended} other{{action}}}",
   "@adminAgentAction": {
@@ -3440,6 +3456,7 @@
   "quotasHelp": "Leave a field empty for no limit.",
   "serviceOff": "Off",
   "serviceDown": "Down",
+  "serviceNotChecked": "Not checked",
   "serviceOk": "OK",
   "sendInvite": "Send Invite",
   "thinking0": "Model",
@@ -6816,6 +6833,55 @@
   },
   "botEmailPerkWritesNew": "Bots write to new people by email",
   "botEmailPerkRepliesOnly": "Bots reply to you by email",
+  "adminMailSending24h": "Sent in the last 24 hours",
+  "adminMailSent24h": "Last 24 hours: {sent} of {ceiling}",
+  "@adminMailSent24h": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "ceiling": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMailSent24hNoCeiling": "Last 24 hours: {sent}",
+  "@adminMailSent24hNoCeiling": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMailWorkspacePaused": "Workspace paused",
+  "adminMailWorkspacePausedWhy": "The whole workspace has bot email paused: {reason}",
+  "@adminMailWorkspacePausedWhy": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMailResumeWorkspace": "Resume workspace mail",
+  "adminMailResumedDone": "Workspace mail resumed",
+  "adminMailAlreadyActive": "Mail was already active",
+  "adminMailRates": "{bounce} bounced · {complaint} complained",
+  "@adminMailRates": {
+    "placeholders": {
+      "bounce": {
+        "type": "String"
+      },
+      "complaint": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMailVolumeTitle": "Mail per day, last 30 days",
+  "adminMailVolumeHelp": "Every workspace, by UTC day",
+  "adminMailSeriesSent": "Sent",
+  "adminMailSeriesBounced": "Bounced",
+  "adminMailSeriesComplained": "Spam reports",
+  "adminMailLoadMore": "Load more addresses",
   "adminMailSentToday": "Sent today: {sent} of {ceiling}",
   "@adminMailSentToday": {
     "placeholders": {
@@ -10792,6 +10858,34 @@
     }
   },
   "adminDomainsUnsuspendBody": "Its site comes back and the domain works again.",
+  "adminDomRetrying": "Stuck or retrying",
+  "adminDomRecent": "Finished in the last 30 days",
+  "adminDomPaidOn": "Paid {date}",
+  "@adminDomPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDomRefundedOn": "Refunded {date}",
+  "@adminDomRefundedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDomAddedOn": "Added {date}",
+  "@adminDomAddedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDomOpenWorkspace": "Open workspace",
+  "adminDomLoadMore": "Load more domains",
   "adminDomainsAttempts": "{count} tries",
   "@adminDomainsAttempts": {
     "placeholders": {
@@ -14011,6 +14105,30 @@
   "vendorLimit": "Limit or prepaid amount",
   "vendorWarnAt": "Warn at",
   "vendorExpiry": "Expires",
+  "vendorMonthlyRenewals": "Renewals: {amount} a month",
+  "@vendorMonthlyRenewals": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "vendorRunsOutIn": "{days, plural, =0{Runs out today at this pace} =1{Runs out in about 1 day at this pace} other{Runs out in about {days} days at this pace}}",
+  "@vendorRunsOutIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vendorHistoryShowAll": "Show all {count}",
+  "@vendorHistoryShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "vendorHistory": "Recent readings",
   "vendorSave": "Save",
   "vendorEnabled": "Monitoring enabled",
@@ -17827,6 +17945,21 @@
   "adminPartnersSaved": "Saved",
   "adminPartnersSave": "Save",
   "adminPartnersApprove": "Approve",
+  "adminPartnersRevenue": "Revenue brought in",
+  "adminPartnersNextPayout": "Next payout",
+  "adminPartnersNoPayout": "None waiting",
+  "adminPartnersPayableOn": "Payable {date}",
+  "@adminPartnersPayableOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPartnersKindSale": "Sale",
+  "adminPartnersKindReversal": "Reversal",
+  "adminPartnersKindManual": "Manual",
+  "adminPartnersLoadMore": "Load more commissions",
   "adminPartnersResume": "Resume",
   "adminPartnersPause": "Pause",
   "adminPartnersBan": "Ban",
@@ -18206,6 +18339,60 @@
   "adminSelfhostOfflineHelp": "Never renews and isn't tied to one server. For annual contracts.",
   "adminSelfhostCreated": "Business key created",
   "adminSelfhostCreatedOnce": "Copy it now: it isn't shown again (it was also emailed).",
+  "adminSelfhostIssuedOn": "Issued {date}",
+  "@adminSelfhostIssuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSelfhostPaidUntil": "Paid until {date}",
+  "@adminSelfhostPaidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSelfhostKeyUntil": "Key valid until {date}",
+  "@adminSelfhostKeyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSelfhostRenewedAgo": "Renewed {when}",
+  "@adminSelfhostRenewedAgo": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSelfhostRevokedOn": "Revoked {date}",
+  "@adminSelfhostRevokedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSelfhostSeatsUsed": "{used} of {seats} seats",
+  "@adminSelfhostSeatsUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "seats": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSelfhostLicensesStat": "Licenses",
+  "adminSelfhostRenewalsDue": "Renewals due in 30 days",
+  "adminSelfhostLoadMore": "Load more licenses",
   "adminSelfhostRevoke": "Revoke",
   "adminSelfhostRevokeQuestion": "Revoke the license for {who}?",
   "@adminSelfhostRevokeQuestion": {

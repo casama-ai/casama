@@ -27,6 +27,8 @@ abstract class _$ServerCapacityCWProxy {
 
   ServerCapacity providers(List<ProviderCapacity>? providers);
 
+  ServerCapacity queues(List<WorkerQueue>? queues);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ServerCapacity(...).copyWith.fieldName(value)`.
@@ -45,6 +47,7 @@ abstract class _$ServerCapacityCWProxy {
     CapacityAlarm? alarm,
     ServerCapacityComputerMetrics? computerMetrics,
     List<ProviderCapacity>? providers,
+    List<WorkerQueue>? queues,
   });
 }
 
@@ -87,6 +90,9 @@ class _$ServerCapacityCWProxyImpl implements _$ServerCapacityCWProxy {
   ServerCapacity providers(List<ProviderCapacity>? providers) =>
       call(providers: providers);
 
+  @override
+  ServerCapacity queues(List<WorkerQueue>? queues) => call(queues: queues);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ServerCapacity(...).copyWith.fieldName(value)`.
@@ -106,6 +112,7 @@ class _$ServerCapacityCWProxyImpl implements _$ServerCapacityCWProxy {
     Object? alarm = const $CopyWithPlaceholder(),
     Object? computerMetrics = const $CopyWithPlaceholder(),
     Object? providers = const $CopyWithPlaceholder(),
+    Object? queues = const $CopyWithPlaceholder(),
   }) {
     return ServerCapacity(
       budgetMb: budgetMb == const $CopyWithPlaceholder() || budgetMb == null
@@ -145,6 +152,10 @@ class _$ServerCapacityCWProxyImpl implements _$ServerCapacityCWProxy {
           ? _value.providers
           // ignore: cast_nullable_to_non_nullable
           : providers as List<ProviderCapacity>?,
+      queues: queues == const $CopyWithPlaceholder()
+          ? _value.queues
+          // ignore: cast_nullable_to_non_nullable
+          : queues as List<WorkerQueue>?,
     );
   }
 }
@@ -223,6 +234,12 @@ ServerCapacity _$ServerCapacityFromJson(
             ?.map((e) => ProviderCapacity.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      queues: $checkedConvert(
+        'queues',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => WorkerQueue.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
     );
     return val;
   },
@@ -245,4 +262,5 @@ Map<String, dynamic> _$ServerCapacityToJson(ServerCapacity instance) =>
       'alarm': ?instance.alarm?.toJson(),
       'computer_metrics': ?instance.computerMetrics?.toJson(),
       'providers': ?instance.providers?.map((e) => e.toJson()).toList(),
+      'queues': ?instance.queues?.map((e) => e.toJson()).toList(),
     };

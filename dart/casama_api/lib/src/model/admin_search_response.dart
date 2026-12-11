@@ -22,6 +22,8 @@ class AdminSearchResponse {
   AdminSearchResponse({
 
     required  this.items,
+
+     this.more,
   });
 
   @JsonKey(
@@ -36,15 +38,29 @@ class AdminSearchResponse {
 
 
 
+  @JsonKey(
+    
+    name: r'more',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, bool>? more;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminSearchResponse &&
-      other.items == items;
+      other.items == items &&
+      other.more == more;
 
     @override
     int get hashCode =>
-        items.hashCode;
+        items.hashCode +
+        more.hashCode;
 
   factory AdminSearchResponse.fromJson(Map<String, dynamic> json) => _$AdminSearchResponseFromJson(json);
 

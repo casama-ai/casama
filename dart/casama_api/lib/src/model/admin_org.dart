@@ -37,6 +37,10 @@ class AdminOrg {
      this.suspendedAt,
 
      this.suspendedReason,
+
+     this.team,
+
+     this.createdAt,
   });
 
   @JsonKey(
@@ -147,6 +151,30 @@ class AdminOrg {
 
 
 
+  @JsonKey(
+    
+    name: r'team',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? team;
+
+
+
+  @JsonKey(
+    
+    name: r'created_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? createdAt;
+
+
+
 
 
     @override
@@ -159,7 +187,9 @@ class AdminOrg {
       other.bots == bots &&
       other.cost30dUsd == cost30dUsd &&
       other.suspendedAt == suspendedAt &&
-      other.suspendedReason == suspendedReason;
+      other.suspendedReason == suspendedReason &&
+      other.team == team &&
+      other.createdAt == createdAt;
 
     @override
     int get hashCode =>
@@ -171,7 +201,9 @@ class AdminOrg {
         bots.hashCode +
         cost30dUsd.hashCode +
         (suspendedAt == null ? 0 : suspendedAt.hashCode) +
-        (suspendedReason == null ? 0 : suspendedReason.hashCode);
+        (suspendedReason == null ? 0 : suspendedReason.hashCode) +
+        team.hashCode +
+        createdAt.hashCode;
 
   factory AdminOrg.fromJson(Map<String, dynamic> json) => _$AdminOrgFromJson(json);
 

@@ -45,6 +45,16 @@ class AdminPlan {
     required  this.paywallPopular,
 
     required  this.workspaces,
+
+     this.paying,
+
+     this.trialing,
+
+     this.comped,
+
+     this.test,
+
+     this.mrrUsd,
   });
 
   @JsonKey(
@@ -207,6 +217,68 @@ class AdminPlan {
 
 
 
+  @JsonKey(
+    
+    name: r'paying',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? paying;
+
+
+
+  @JsonKey(
+    
+    name: r'trialing',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? trialing;
+
+
+
+      /// Free plans given by the owner
+  @JsonKey(
+    
+    name: r'comped',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? comped;
+
+
+
+      /// Test purchases
+  @JsonKey(
+    
+    name: r'test',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? test;
+
+
+
+  @JsonKey(
+    
+    name: r'mrr_usd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? mrrUsd;
+
+
+
 
 
     @override
@@ -223,7 +295,12 @@ class AdminPlan {
       other.dodoProductId == dodoProductId &&
       other.paywallDefault == paywallDefault &&
       other.paywallPopular == paywallPopular &&
-      other.workspaces == workspaces;
+      other.workspaces == workspaces &&
+      other.paying == paying &&
+      other.trialing == trialing &&
+      other.comped == comped &&
+      other.test == test &&
+      other.mrrUsd == mrrUsd;
 
     @override
     int get hashCode =>
@@ -239,7 +316,12 @@ class AdminPlan {
         (dodoProductId == null ? 0 : dodoProductId.hashCode) +
         paywallDefault.hashCode +
         paywallPopular.hashCode +
-        workspaces.hashCode;
+        workspaces.hashCode +
+        paying.hashCode +
+        trialing.hashCode +
+        comped.hashCode +
+        test.hashCode +
+        (mrrUsd == null ? 0 : mrrUsd.hashCode);
 
   factory AdminPlan.fromJson(Map<String, dynamic> json) => _$AdminPlanFromJson(json);
 

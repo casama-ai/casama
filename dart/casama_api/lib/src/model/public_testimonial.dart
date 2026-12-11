@@ -127,7 +127,7 @@ class PublicTestimonial {
 
 
   @JsonKey(
-
+    
     name: r'locale',
     required: false,
     includeIfNull: false,
@@ -139,7 +139,7 @@ class PublicTestimonial {
 
 
   @JsonKey(
-
+    
     name: r'translated',
     required: false,
     includeIfNull: false,

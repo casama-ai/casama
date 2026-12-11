@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:casama_sdk/casama_sdk.dart' show AdminVendor;
+import 'package:casama_sdk/casama_sdk.dart' show AdminAttention, AdminVendor;
 
 import '../../core/providers.dart';
 import '../../theme/app_colors.dart';
@@ -18,9 +18,15 @@ class AdminBadge {
 
 /// Counts from the server's one small attention call (docs/ADMIN-CONSOLE-V2-PLAN.md), so
 /// the badges don't load every section's data. Empty until it answers, or on an older server.
+/// The server's attention counts as sent, null on an older server without the call.
+final adminAttentionProvider = FutureProvider.autoDispose<AdminAttention?>(
+  (ref) => ref.watch(backendProvider).adminAttention().then<AdminAttention?>((a) => a, onError: (_) => null),
+);
+
 final adminAttentionCountsProvider = FutureProvider.autoDispose<Map<AdminSection, AdminBadge>>((ref) async {
   try {
-    final a = await ref.watch(backendProvider).adminAttention();
+    final a = await ref.watch(adminAttentionProvider.future);
+    if (a == null) return const {};
     final supportCount = a.openTickets + (a.newFeedback ?? 0);
     final safetyCount = a.newReports + a.abuse24h;
     return {

@@ -1757,20 +1757,29 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
     // Allowing a high-risk request asks to unlock again (D-375).
     if (approve && widget.entry.risk == 'high' && (!await confirmIdentity(context, ref, approval: true) || !mounted)) return;
     setState(() => _busy = true);
+    // Decided already (elsewhere, or a card the run stopped waiting for): fold to what it is
+    // instead of an error under a card that still offers buttons.
+    String? already;
     final ok = await runGuarded(context, () async {
-      await ref
-          .read(backendProvider)
-          .decideApproval(
-            widget.entry.approvalId,
-            approve: approve,
-            alwaysAllow: always,
-          );
+      try {
+        await ref
+            .read(backendProvider)
+            .decideApproval(
+              widget.entry.approvalId,
+              approve: approve,
+              alwaysAllow: always,
+            );
+      } catch (e) {
+        if (problemOf(e)?.code != 'approval_already_decided') rethrow;
+        already = await _decidedStatus() ?? 'expired';
+        Analytics.log('approval_already_decided', {'tool_kind': toolWordsId(widget.entry.tool) ?? 'app'});
+      }
       return true;
     });
     if (!mounted) return;
     setState(() {
       _busy = false;
-      if (ok == true) _localDecision = approve ? 'approved' : 'denied';
+      if (ok == true) _localDecision = already ?? (approve ? 'approved' : 'denied');
     });
     if (ok == true) {
       if (approve) Haptic.confirm();
@@ -1778,6 +1787,18 @@ class _ApprovalPromptState extends ConsumerState<ApprovalPrompt> {
       // The server marked its notification read; the inbox list catches up.
       ref.invalidate(notificationsProvider);
       unawaited(nudgeAfterAnswer(context, ref));
+    }
+  }
+
+  /// What an approval was decided as, from the workspace's recent approvals.
+  Future<String?> _decidedStatus() async {
+    final orgId = ref.read(currentOrgIdProvider);
+    if (orgId == null) return null;
+    try {
+      final all = await ref.read(backendProvider).approvals(orgId, pendingOnly: false);
+      return all.where((a) => a.id == widget.entry.approvalId).firstOrNull?.status.value;
+    } catch (_) {
+      return null;
     }
   }
 

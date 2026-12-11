@@ -10,7 +10,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
-import 'capacity_card.dart' show adminCapacityProvider;
+import 'capacity_card.dart' show adminCapacityProvider, CapacityShowAll;
 import 'ui/admin_ui.dart';
 
 String _ms(int ms) =>
@@ -151,11 +151,63 @@ class _ProviderCapacityCardState extends ConsumerState<ProviderCapacityCard> {
                   color: p.refusals7d > 0 ? colors.negative : null,
                 ),
               ),
-              for (final r in p.refusals24h.take(5))
-                Text(
-                  l10n.adminProviderRefusalRow(r.reason, r.result, r.count),
-                  style: muted,
+              CapacityShowAll(
+                toggleKey: const Key('providerRefusalsAll'),
+                count: p.refusals24h.length,
+                limit: 5,
+                builder: (context, shown) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final r in p.refusals24h.take(shown))
+                      Text(
+                        l10n.adminProviderRefusalRow(r.reason, r.result, r.count),
+                        style: muted,
+                      ),
+                  ],
                 ),
+              ),
+              if (p.days.any((d) => d.peakHourPct != null || d.peakDayPct != null)) ...[
+                const SizedBox(height: AppSpace.sm),
+                Text(
+                  'Busiest share of the start quota, by day',
+                  style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+                ),
+                // Newest first; the hourly and daily quota's highest share that day.
+                CapacityShowAll(
+                  key: const Key('providerPeaks'),
+                  toggleKey: const Key('providerPeaksAll'),
+                  count: p.days.length,
+                  limit: 7,
+                  builder: (context, shown) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final d in p.days.reversed.take(shown))
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Row(
+                            children: [
+                              SizedBox(width: 92, child: Text(d.day, style: muted)),
+                              Expanded(
+                                child: AdminMeter(
+                                  fraction: ((d.peakHourPct ?? d.peakDayPct ?? 0) / 100).clamp(0.0, 1.0),
+                                  height: 6,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpace.sm),
+                              Text(
+                                [
+                                  if (d.peakHourPct != null) 'hour ${d.peakHourPct}%',
+                                  if (d.peakDayPct != null) 'day ${d.peakDayPct}%',
+                                ].join(' · '),
+                                style: muted?.copyWith(fontFeatures: AppText.tabular),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
               if (p.startTimes7d.isNotEmpty) ...[
                 const SizedBox(height: AppSpace.sm),
                 for (final t in p.startTimes7d)

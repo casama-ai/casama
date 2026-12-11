@@ -2,7 +2,7 @@ name: casama
 description: "Casama: persistent AI teammates."
 publish_to: none
 # The build number (+N) is shared by every platform and only goes up: raise it for each release.
-version: 0.1.0+155
+version: 0.1.0+160
 
 environment:
   sdk: ^3.13.0
@@ -110,7 +110,10 @@ dependencies:
   # The admin console's screen-lock check (D-453): a Secure Enclave / Keystore key signs a challenge.
   biometric_signature: ^13.3.0
   haptic_feedback: 0.9.0+2
-  stupid_simple_sheet: 0.9.1+1
+  # 1.0.0-dev.11 is the first version on motor 2, which turns needs (D-686).
+  stupid_simple_sheet: 1.0.0-dev.11
+  # Chat thread scrolling with the question pinned (D-686).
+  turns: ^0.1.1
   phone_numbers_parser: ^9.0.29
   video_player: ^2.14.1
   pdfrx: ^3.2.0

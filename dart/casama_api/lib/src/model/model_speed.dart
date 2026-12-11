@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/model_speed_window.dart';
+import 'package:casama_api/src/model/model_speed_day.dart';
 import 'package:casama_api/src/model/model_speed_ignored_inner.dart';
 import 'package:casama_api/src/model/model_speed_providers_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -30,6 +31,8 @@ class ModelSpeed {
     required  this.day,
 
     required  this.providers,
+
+     this.byDay,
 
     required  this.ignored,
   });
@@ -83,6 +86,19 @@ class ModelSpeed {
 
 
 
+      /// The last 30 UTC days, oldest first; missing on older servers
+  @JsonKey(
+    
+    name: r'by_day',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<ModelSpeedDay>? byDay;
+
+
+
   @JsonKey(
     
     name: r'ignored',
@@ -103,6 +119,7 @@ class ModelSpeed {
       other.hour == hour &&
       other.day == day &&
       other.providers == providers &&
+      other.byDay == byDay &&
       other.ignored == ignored;
 
     @override
@@ -111,6 +128,7 @@ class ModelSpeed {
         hour.hashCode +
         day.hashCode +
         providers.hashCode +
+        byDay.hashCode +
         ignored.hashCode;
 
   factory ModelSpeed.fromJson(Map<String, dynamic> json) => _$ModelSpeedFromJson(json);

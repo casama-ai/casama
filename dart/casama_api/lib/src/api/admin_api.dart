@@ -22,6 +22,7 @@ import 'package:casama_api/src/model/admin_agent_request.dart';
 import 'package:casama_api/src/model/admin_agent_request_list.dart';
 import 'package:casama_api/src/model/admin_app_browser.dart';
 import 'package:casama_api/src/model/admin_attention.dart';
+import 'package:casama_api/src/model/admin_audit_list.dart';
 import 'package:casama_api/src/model/admin_bot_setting.dart';
 import 'package:casama_api/src/model/admin_browser_guard.dart';
 import 'package:casama_api/src/model/admin_call_limits.dart';
@@ -61,11 +62,14 @@ import 'package:casama_api/src/model/admin_pin_state.dart';
 import 'package:casama_api/src/model/admin_plan.dart';
 import 'package:casama_api/src/model/admin_price_tables.dart';
 import 'package:casama_api/src/model/admin_pricing.dart';
+import 'package:casama_api/src/model/admin_revenue.dart';
 import 'package:casama_api/src/model/admin_search_response.dart';
 import 'package:casama_api/src/model/admin_service_list.dart';
 import 'package:casama_api/src/model/admin_user.dart';
 import 'package:casama_api/src/model/admin_user_detail.dart';
+import 'package:casama_api/src/model/admin_user_journey_page.dart';
 import 'package:casama_api/src/model/admin_user_list.dart';
+import 'package:casama_api/src/model/admin_user_run_list.dart';
 import 'package:casama_api/src/model/admin_vendor.dart';
 import 'package:casama_api/src/model/admin_vendor_list.dart';
 import 'package:casama_api/src/model/admit_waitlist_request.dart';
@@ -130,7 +134,9 @@ import 'package:casama_api/src/model/set_user_keep_request.dart';
 import 'package:casama_api/src/model/set_user_team_request.dart';
 import 'package:casama_api/src/model/signup_gate_state.dart';
 import 'package:casama_api/src/model/snooze_capacity_alarm_request.dart';
+import 'package:casama_api/src/model/support_ticket_detail.dart';
 import 'package:casama_api/src/model/support_ticket_list.dart';
+import 'package:casama_api/src/model/support_ticket_reply_request.dart';
 import 'package:casama_api/src/model/support_ticket_row.dart';
 import 'package:casama_api/src/model/support_web_stats.dart';
 import 'package:casama_api/src/model/suspend_link_server_request.dart';
@@ -503,6 +509,9 @@ _responseData = rawData == null ? null : deserialize<AbuseClusterList, AbuseClus
   /// 
   ///
   /// Parameters:
+  /// * [kinds] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -513,6 +522,9 @@ _responseData = rawData == null ? null : deserialize<AbuseClusterList, AbuseClus
   /// Returns a [Future] containing a [Response] with a [AbuseEventList] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AbuseEventList>> adminAbuseEvents({ 
+    String? kinds,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -539,9 +551,16 @@ _responseData = rawData == null ? null : deserialize<AbuseClusterList, AbuseClus
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (kinds != null) r'kinds': kinds,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -1001,6 +1020,8 @@ _responseData = rawData == null ? null : deserialize<AdminAgentRequest, AdminAge
   /// 
   ///
   /// Parameters:
+  /// * [limit] 
+  /// * [logLimit] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1011,6 +1032,8 @@ _responseData = rawData == null ? null : deserialize<AdminAgentRequest, AdminAge
   /// Returns a [Future] containing a [Response] with a [AdminAgentRequestList] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AdminAgentRequestList>> adminAgentRequests({ 
+    int? limit,
+    int? logLimit,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1037,9 +1060,15 @@ _responseData = rawData == null ? null : deserialize<AdminAgentRequest, AdminAge
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (limit != null) r'limit': limit,
+      if (logLimit != null) r'log_limit': logLimit,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -1375,6 +1404,226 @@ _responseData = rawData == null ? null : deserialize<AdminAttention, AdminAttent
     }
 
     return Response<AdminAttention>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Owner actions, console sign-ins, admin checks and agent use (owner only)
+  /// 
+  ///
+  /// Parameters:
+  /// * [q] 
+  /// * [actor] 
+  /// * [kind] 
+  /// * [targetType] 
+  /// * [targetId] 
+  /// * [operation] 
+  /// * [outcome] 
+  /// * [from] 
+  /// * [to] 
+  /// * [limit] 
+  /// * [offset] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminAuditList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminAuditList>> adminAuditLog({ 
+    String? q,
+    String? actor,
+    String? kind,
+    String? targetType,
+    String? targetId,
+    String? operation,
+    String? outcome,
+    DateTime? from,
+    DateTime? to,
+    int? limit,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/audit-log';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (q != null) r'q': q,
+      if (actor != null) r'actor': actor,
+      if (kind != null) r'kind': kind,
+      if (targetType != null) r'target_type': targetType,
+      if (targetId != null) r'target_id': targetId,
+      if (operation != null) r'operation': operation,
+      if (outcome != null) r'outcome': outcome,
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminAuditList? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AdminAuditList, AdminAuditList>(rawData, 'AdminAuditList', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminAuditList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// The same list as CSV, up to 10,000 rows (owner only)
+  /// 
+  ///
+  /// Parameters:
+  /// * [q] 
+  /// * [actor] 
+  /// * [kind] 
+  /// * [targetType] 
+  /// * [targetId] 
+  /// * [operation] 
+  /// * [outcome] 
+  /// * [from] 
+  /// * [to] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [String] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<String>> adminAuditLogExport({ 
+    String? q,
+    String? actor,
+    String? kind,
+    String? targetType,
+    String? targetId,
+    String? operation,
+    String? outcome,
+    DateTime? from,
+    DateTime? to,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/audit-log/export';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (q != null) r'q': q,
+      if (actor != null) r'actor': actor,
+      if (kind != null) r'kind': kind,
+      if (targetType != null) r'target_type': targetType,
+      if (targetId != null) r'target_id': targetId,
+      if (operation != null) r'operation': operation,
+      if (outcome != null) r'outcome': outcome,
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    String? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<String, String>(rawData, 'String', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<String>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2096,8 +2345,10 @@ _responseData = rawData == null ? null : deserialize<AdminCostKeyList, AdminCost
   /// * [feature] 
   /// * [model] 
   /// * [orgId] 
+  /// * [userId] 
   /// * [app] 
   /// * [includeFixed] 
+  /// * [excludeTeam] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2117,8 +2368,10 @@ _responseData = rawData == null ? null : deserialize<AdminCostKeyList, AdminCost
     String? feature,
     String? model,
     String? orgId,
+    String? userId,
     String? app,
     String? includeFixed,
+    String? excludeTeam,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2155,8 +2408,10 @@ _responseData = rawData == null ? null : deserialize<AdminCostKeyList, AdminCost
       if (feature != null) r'feature': feature,
       if (model != null) r'model': model,
       if (orgId != null) r'org_id': orgId,
+      if (userId != null) r'user_id': userId,
       if (app != null) r'app': app,
       if (includeFixed != null) r'include_fixed': includeFixed,
+      if (excludeTeam != null) r'exclude_team': excludeTeam,
     };
 
     final _response = await _dio.request<Object>(
@@ -2209,8 +2464,10 @@ _responseData = rawData == null ? null : deserialize<AdminCosts, AdminCosts>(raw
   /// * [feature] 
   /// * [model] 
   /// * [orgId] 
+  /// * [userId] 
   /// * [app] 
   /// * [includeFixed] 
+  /// * [excludeTeam] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2230,8 +2487,10 @@ _responseData = rawData == null ? null : deserialize<AdminCosts, AdminCosts>(raw
     String? feature,
     String? model,
     String? orgId,
+    String? userId,
     String? app,
     String? includeFixed,
+    String? excludeTeam,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2268,8 +2527,10 @@ _responseData = rawData == null ? null : deserialize<AdminCosts, AdminCosts>(raw
       if (feature != null) r'feature': feature,
       if (model != null) r'model': model,
       if (orgId != null) r'org_id': orgId,
+      if (userId != null) r'user_id': userId,
       if (app != null) r'app': app,
       if (includeFixed != null) r'include_fixed': includeFixed,
+      if (excludeTeam != null) r'exclude_team': excludeTeam,
     };
 
     final _response = await _dio.request<Object>(
@@ -2839,6 +3100,10 @@ _responseData = rawData == null ? null : deserialize<AdminDeviceKeyList, AdminDe
   /// 
   ///
   /// Parameters:
+  /// * [q] 
+  /// * [filter] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2849,6 +3114,10 @@ _responseData = rawData == null ? null : deserialize<AdminDeviceKeyList, AdminDe
   /// Returns a [Future] containing a [Response] with a [AdminDomains] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AdminDomains>> adminDomains({ 
+    String? q,
+    String? filter,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2875,9 +3144,17 @@ _responseData = rawData == null ? null : deserialize<AdminDeviceKeyList, AdminDe
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (q != null) r'q': q,
+      if (filter != null) r'filter': filter,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -2993,6 +3270,9 @@ _responseData = rawData == null ? null : deserialize<EmailCopySettings, EmailCop
   /// Parameters:
   /// * [hours] 
   /// * [limit] 
+  /// * [offset] 
+  /// * [includeTeam] - Include runs by team accounts (admin_team_users); default false
+  /// * [code] - Only this error code
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -3005,6 +3285,9 @@ _responseData = rawData == null ? null : deserialize<EmailCopySettings, EmailCop
   Future<Response<AdminFailedRunList>> adminFailedRuns({ 
     int? hours,
     int? limit,
+    int? offset,
+    String? includeTeam,
+    String? code,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -3034,6 +3317,9 @@ _responseData = rawData == null ? null : deserialize<EmailCopySettings, EmailCop
     final _queryParameters = <String, dynamic>{
       if (hours != null) r'hours': hours,
       if (limit != null) r'limit': limit,
+      r'offset': offset,
+      if (includeTeam != null) r'include_team': includeTeam,
+      if (code != null) r'code': code,
     };
 
     final _response = await _dio.request<Object>(
@@ -3547,6 +3833,10 @@ _responseData = rawData == null ? null : deserialize<AdminLiveOnline, AdminLiveO
   /// 
   ///
   /// Parameters:
+  /// * [q] 
+  /// * [filter] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -3557,6 +3847,10 @@ _responseData = rawData == null ? null : deserialize<AdminLiveOnline, AdminLiveO
   /// Returns a [Future] containing a [Response] with a [AdminMailAddresses200Response] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AdminMailAddresses200Response>> adminMailAddresses({ 
+    String? q,
+    String? filter,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -3583,9 +3877,17 @@ _responseData = rawData == null ? null : deserialize<AdminLiveOnline, AdminLiveO
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (q != null) r'q': q,
+      if (filter != null) r'filter': filter,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -4011,6 +4313,7 @@ _responseData = rawData == null ? null : deserialize<ModelSpeed, ModelSpeed>(raw
   ///
   /// Parameters:
   /// * [id] 
+  /// * [full] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -4022,6 +4325,7 @@ _responseData = rawData == null ? null : deserialize<ModelSpeed, ModelSpeed>(raw
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AdminOrgDetail>> adminOrgDetail({ 
     required String id,
+    String? full,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -4048,9 +4352,14 @@ _responseData = rawData == null ? null : deserialize<ModelSpeed, ModelSpeed>(raw
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (full != null) r'full': full,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -4958,12 +5267,102 @@ _responseData = rawData == null ? null : deserialize<DomainOrder, DomainOrder>(r
     );
   }
 
+  /// Money in: MRR, new and churned subscribers, refunds, by plan, store and country (owner only)
+  /// 
+  ///
+  /// Parameters:
+  /// * [days] 
+  /// * [from] 
+  /// * [to] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminRevenue] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminRevenue>> adminRevenue({ 
+    int? days,
+    String? from,
+    String? to,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/revenue';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (days != null) r'days': days,
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminRevenue? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AdminRevenue, AdminRevenue>(rawData, 'AdminRevenue', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminRevenue>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Search users, workspaces, domains, support tickets, discount codes and self-host licenses
   /// 
   ///
   /// Parameters:
   /// * [q] 
   /// * [limit] 
+  /// * [include] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -4976,6 +5375,7 @@ _responseData = rawData == null ? null : deserialize<DomainOrder, DomainOrder>(r
   Future<Response<AdminSearchResponse>> adminSearch({ 
     required String q,
     int? limit,
+    String? include,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -5005,6 +5405,7 @@ _responseData = rawData == null ? null : deserialize<DomainOrder, DomainOrder>(r
     final _queryParameters = <String, dynamic>{
       r'q': q,
       if (limit != null) r'limit': limit,
+      if (include != null) r'include': include,
     };
 
     final _response = await _dio.request<Object>(
@@ -5842,6 +6243,182 @@ _responseData = rawData == null ? null : deserialize<AdminUserDetail, AdminUserD
     );
   }
 
+  /// One person&#39;s whole journey, newest first, in pages
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [limit] 
+  /// * [offset] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminUserJourneyPage] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminUserJourneyPage>> adminUserJourney({ 
+    required String id,
+    int? limit,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/users/{id}/journey'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminUserJourneyPage? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AdminUserJourneyPage, AdminUserJourneyPage>(rawData, 'AdminUserJourneyPage', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminUserJourneyPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// One person&#39;s runs in their workspaces, newest first (status, cost, error)
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [limit] 
+  /// * [offset] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminUserRunList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminUserRunList>> adminUserRuns({ 
+    required String id,
+    int? limit,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/users/{id}/runs'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminUserRunList? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<AdminUserRunList, AdminUserRunList>(rawData, 'AdminUserRunList', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminUserRunList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Everyone on this instance (supports search, filter, sort and paging)
   /// 
   ///
@@ -5849,6 +6426,12 @@ _responseData = rawData == null ? null : deserialize<AdminUserDetail, AdminUserD
   /// * [q] 
   /// * [filter] 
   /// * [sort] 
+  /// * [platform] 
+  /// * [source_] 
+  /// * [country] 
+  /// * [joinedFrom] 
+  /// * [joinedTo] 
+  /// * [excludeTeam] 
   /// * [limit] 
   /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -5864,6 +6447,12 @@ _responseData = rawData == null ? null : deserialize<AdminUserDetail, AdminUserD
     String? q,
     String? filter,
     String? sort,
+    String? platform,
+    String? source_,
+    String? country,
+    String? joinedFrom,
+    String? joinedTo,
+    String? excludeTeam,
     int? limit,
     int? offset,
     CancelToken? cancelToken,
@@ -5896,6 +6485,12 @@ _responseData = rawData == null ? null : deserialize<AdminUserDetail, AdminUserD
       if (q != null) r'q': q,
       if (filter != null) r'filter': filter,
       if (sort != null) r'sort': sort,
+      if (platform != null) r'platform': platform,
+      if (source_ != null) r'source': source_,
+      if (country != null) r'country': country,
+      if (joinedFrom != null) r'joined_from': joinedFrom,
+      if (joinedTo != null) r'joined_to': joinedTo,
+      if (excludeTeam != null) r'exclude_team': excludeTeam,
       if (limit != null) r'limit': limit,
       r'offset': offset,
     };
@@ -6024,6 +6619,7 @@ _responseData = rawData == null ? null : deserialize<AdminVendorList, AdminVendo
   /// * [q] 
   /// * [limit] 
   /// * [offset] 
+  /// * [sort] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -6041,6 +6637,7 @@ _responseData = rawData == null ? null : deserialize<AdminVendorList, AdminVendo
     String? q,
     int? limit,
     int? offset,
+    String? sort,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -6075,6 +6672,7 @@ _responseData = rawData == null ? null : deserialize<AdminVendorList, AdminVendo
       if (q != null) r'q': q,
       if (limit != null) r'limit': limit,
       r'offset': offset,
+      if (sort != null) r'sort': sort,
     };
 
     final _response = await _dio.request<Object>(
@@ -6997,6 +7595,84 @@ _responseData = rawData == null ? null : deserialize<AdminAgentRequest, AdminAge
     );
   }
 
+  /// One support message with its text and the owners&#39; replies (instance owners)
+  /// 
+  ///
+  /// Parameters:
+  /// * [reference] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SupportTicketDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SupportTicketDetail>> getSupportTicket({ 
+    required String reference,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/support-tickets/{reference}'.replaceAll('{' r'reference' '}', reference.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SupportTicketDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<SupportTicketDetail, SupportTicketDetail>(rawData, 'SupportTicketDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SupportTicketDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Today&#39;s use of the website assistant and the questions it couldn&#39;t answer (instance owners)
   /// 
   ///
@@ -7156,6 +7832,9 @@ _responseData = rawData == null ? null : deserialize<GrantOrgFreeCredits200Respo
   ///
   /// Parameters:
   /// * [status] 
+  /// * [targetKind] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -7167,6 +7846,9 @@ _responseData = rawData == null ? null : deserialize<GrantOrgFreeCredits200Respo
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ContentReportList>> listContentReports({ 
     String? status,
+    String? targetKind,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -7195,6 +7877,9 @@ _responseData = rawData == null ? null : deserialize<GrantOrgFreeCredits200Respo
 
     final _queryParameters = <String, dynamic>{
       if (status != null) r'status': status,
+      if (targetKind != null) r'target_kind': targetKind,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
     };
 
     final _response = await _dio.request<Object>(
@@ -7240,6 +7925,9 @@ _responseData = rawData == null ? null : deserialize<ContentReportList, ContentR
   /// Parameters:
   /// * [status] 
   /// * [kind] 
+  /// * [q] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -7252,6 +7940,9 @@ _responseData = rawData == null ? null : deserialize<ContentReportList, ContentR
   Future<Response<FeedbackList>> listFeedback({ 
     String? status,
     String? kind,
+    String? q,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -7281,6 +7972,9 @@ _responseData = rawData == null ? null : deserialize<ContentReportList, ContentR
     final _queryParameters = <String, dynamic>{
       if (status != null) r'status': status,
       if (kind != null) r'kind': kind,
+      if (q != null) r'q': q,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
     };
 
     final _response = await _dio.request<Object>(
@@ -7493,6 +8187,9 @@ _responseData = rawData == null ? null : deserialize<SelfhostLicenseList, Selfho
   ///
   /// Parameters:
   /// * [status] 
+  /// * [q] 
+  /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -7504,6 +8201,9 @@ _responseData = rawData == null ? null : deserialize<SelfhostLicenseList, Selfho
   /// Throws [DioException] if API call or serialization fails
   Future<Response<SupportTicketList>> listSupportTickets({ 
     String? status,
+    String? q,
+    int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -7532,6 +8232,9 @@ _responseData = rawData == null ? null : deserialize<SelfhostLicenseList, Selfho
 
     final _queryParameters = <String, dynamic>{
       if (status != null) r'status': status,
+      if (q != null) r'q': q,
+      if (limit != null) r'limit': limit,
+      r'offset': offset,
     };
 
     final _response = await _dio.request<Object>(
@@ -7890,6 +8593,104 @@ _responseData = rawData == null ? null : deserialize<AdminPinState, AdminPinStat
     }
 
     return Response<AdminPinState>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Reply to a support message by email, or log a reply sent from the inbox
+  /// 
+  ///
+  /// Parameters:
+  /// * [reference] 
+  /// * [supportTicketReplyRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SupportTicketDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SupportTicketDetail>> replySupportTicket({ 
+    required String reference,
+    required SupportTicketReplyRequest supportTicketReplyRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/admin/support-tickets/{reference}/replies'.replaceAll('{' r'reference' '}', reference.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'bearerAuth',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(supportTicketReplyRequest);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SupportTicketDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<SupportTicketDetail, SupportTicketDetail>(rawData, 'SupportTicketDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SupportTicketDetail>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

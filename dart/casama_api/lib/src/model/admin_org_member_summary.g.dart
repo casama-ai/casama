@@ -17,6 +17,8 @@ abstract class _$AdminOrgMemberSummaryCWProxy {
 
   AdminOrgMemberSummary lastActiveAt(DateTime? lastActiveAt);
 
+  AdminOrgMemberSummary joinedAt(DateTime? joinedAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgMemberSummary(...).copyWith.fieldName(value)`.
@@ -31,6 +33,7 @@ abstract class _$AdminOrgMemberSummaryCWProxy {
     String? displayName,
     String role,
     DateTime? lastActiveAt,
+    DateTime? joinedAt,
   });
 }
 
@@ -59,6 +62,10 @@ class _$AdminOrgMemberSummaryCWProxyImpl
   AdminOrgMemberSummary lastActiveAt(DateTime? lastActiveAt) =>
       call(lastActiveAt: lastActiveAt);
 
+  @override
+  AdminOrgMemberSummary joinedAt(DateTime? joinedAt) =>
+      call(joinedAt: joinedAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgMemberSummary(...).copyWith.fieldName(value)`.
@@ -74,6 +81,7 @@ class _$AdminOrgMemberSummaryCWProxyImpl
     Object? displayName = const $CopyWithPlaceholder(),
     Object? role = const $CopyWithPlaceholder(),
     Object? lastActiveAt = const $CopyWithPlaceholder(),
+    Object? joinedAt = const $CopyWithPlaceholder(),
   }) {
     return AdminOrgMemberSummary(
       userId: userId == const $CopyWithPlaceholder() || userId == null
@@ -96,6 +104,10 @@ class _$AdminOrgMemberSummaryCWProxyImpl
           ? _value.lastActiveAt
           // ignore: cast_nullable_to_non_nullable
           : lastActiveAt as DateTime?,
+      joinedAt: joinedAt == const $CopyWithPlaceholder()
+          ? _value.joinedAt
+          // ignore: cast_nullable_to_non_nullable
+          : joinedAt as DateTime?,
     );
   }
 }
@@ -137,6 +149,10 @@ AdminOrgMemberSummary _$AdminOrgMemberSummaryFromJson(
         'last_active_at',
         (v) => v == null ? null : DateTime.parse(v as String),
       ),
+      joinedAt: $checkedConvert(
+        'joined_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
     );
     return val;
   },
@@ -144,6 +160,7 @@ AdminOrgMemberSummary _$AdminOrgMemberSummaryFromJson(
     'userId': 'user_id',
     'displayName': 'display_name',
     'lastActiveAt': 'last_active_at',
+    'joinedAt': 'joined_at',
   },
 );
 
@@ -155,4 +172,5 @@ Map<String, dynamic> _$AdminOrgMemberSummaryToJson(
   'display_name': instance.displayName,
   'role': instance.role,
   'last_active_at': instance.lastActiveAt?.toIso8601String(),
+  'joined_at': ?instance.joinedAt?.toIso8601String(),
 };

@@ -564,6 +564,8 @@ _responseData = rawData == null ? null : deserialize<LinkKeyList, LinkKeyList>(r
   ///
   /// Parameters:
   /// * [periods] 
+  /// * [country] 
+  /// * [prices] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -575,6 +577,8 @@ _responseData = rawData == null ? null : deserialize<LinkKeyList, LinkKeyList>(r
   /// Throws [DioException] if API call or serialization fails
   Future<Response<PlanCatalog>> listPlans({ 
     String? periods,
+    String? country,
+    String? prices,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -603,6 +607,8 @@ _responseData = rawData == null ? null : deserialize<LinkKeyList, LinkKeyList>(r
 
     final _queryParameters = <String, dynamic>{
       if (periods != null) r'periods': periods,
+      if (country != null) r'country': country,
+      if (prices != null) r'prices': prices,
     };
 
     final _response = await _dio.request<Object>(

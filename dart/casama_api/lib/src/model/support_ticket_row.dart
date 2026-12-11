@@ -37,6 +37,12 @@ class SupportTicketRow {
     required  this.createdAt,
 
     required  this.closedAt,
+
+     this.userId,
+
+     this.firstReplyAt,
+
+     this.replyCount,
   });
 
   @JsonKey(
@@ -147,6 +153,42 @@ class SupportTicketRow {
 
 
 
+  @JsonKey(
+    
+    name: r'user_id',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? userId;
+
+
+
+  @JsonKey(
+    
+    name: r'first_reply_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? firstReplyAt;
+
+
+
+  @JsonKey(
+    
+    name: r'reply_count',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? replyCount;
+
+
+
 
 
     @override
@@ -159,7 +201,10 @@ class SupportTicketRow {
       other.orgId == orgId &&
       other.orgName == orgName &&
       other.createdAt == createdAt &&
-      other.closedAt == closedAt;
+      other.closedAt == closedAt &&
+      other.userId == userId &&
+      other.firstReplyAt == firstReplyAt &&
+      other.replyCount == replyCount;
 
     @override
     int get hashCode =>
@@ -171,7 +216,10 @@ class SupportTicketRow {
         (orgId == null ? 0 : orgId.hashCode) +
         (orgName == null ? 0 : orgName.hashCode) +
         createdAt.hashCode +
-        (closedAt == null ? 0 : closedAt.hashCode);
+        (closedAt == null ? 0 : closedAt.hashCode) +
+        (userId == null ? 0 : userId.hashCode) +
+        (firstReplyAt == null ? 0 : firstReplyAt.hashCode) +
+        replyCount.hashCode;
 
   factory SupportTicketRow.fromJson(Map<String, dynamic> json) => _$SupportTicketRowFromJson(json);
 

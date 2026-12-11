@@ -25,6 +25,8 @@ abstract class _$AdminOverviewCWProxy {
 
   AdminOverview devicesOnline(int devicesOnline);
 
+  AdminOverview withTeam(AdminOverviewWithTeam? withTeam);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverview(...).copyWith.fieldName(value)`.
@@ -43,6 +45,7 @@ abstract class _$AdminOverviewCWProxy {
     num cost24hUsd,
     int computersRunning,
     int devicesOnline,
+    AdminOverviewWithTeam? withTeam,
   });
 }
 
@@ -83,6 +86,10 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
   AdminOverview devicesOnline(int devicesOnline) =>
       call(devicesOnline: devicesOnline);
 
+  @override
+  AdminOverview withTeam(AdminOverviewWithTeam? withTeam) =>
+      call(withTeam: withTeam);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverview(...).copyWith.fieldName(value)`.
@@ -102,6 +109,7 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
     Object? cost24hUsd = const $CopyWithPlaceholder(),
     Object? computersRunning = const $CopyWithPlaceholder(),
     Object? devicesOnline = const $CopyWithPlaceholder(),
+    Object? withTeam = const $CopyWithPlaceholder(),
   }) {
     return AdminOverview(
       version: version == const $CopyWithPlaceholder() || version == null
@@ -145,6 +153,10 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
           ? _value.devicesOnline
           // ignore: cast_nullable_to_non_nullable
           : devicesOnline as int,
+      withTeam: withTeam == const $CopyWithPlaceholder()
+          ? _value.withTeam
+          // ignore: cast_nullable_to_non_nullable
+          : withTeam as AdminOverviewWithTeam?,
     );
   }
 }
@@ -198,6 +210,12 @@ AdminOverview _$AdminOverviewFromJson(Map<String, dynamic> json) =>
             'devices_online',
             (v) => (v as num).toInt(),
           ),
+          withTeam: $checkedConvert(
+            'with_team',
+            (v) => v == null
+                ? null
+                : AdminOverviewWithTeam.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
@@ -207,6 +225,7 @@ AdminOverview _$AdminOverviewFromJson(Map<String, dynamic> json) =>
         'cost24hUsd': 'cost_24h_usd',
         'computersRunning': 'computers_running',
         'devicesOnline': 'devices_online',
+        'withTeam': 'with_team',
       },
     );
 
@@ -221,4 +240,5 @@ Map<String, dynamic> _$AdminOverviewToJson(AdminOverview instance) =>
       'cost_24h_usd': instance.cost24hUsd,
       'computers_running': instance.computersRunning,
       'devices_online': instance.devicesOnline,
+      'with_team': ?instance.withTeam?.toJson(),
     };

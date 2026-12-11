@@ -13,6 +13,18 @@ abstract class _$AdminMailAddresses200ResponseCWProxy {
 
   AdminMailAddresses200Response sendCeiling(int? sendCeiling);
 
+  AdminMailAddresses200Response total(int? total);
+
+  AdminMailAddresses200Response hasMore(bool? hasMore);
+
+  AdminMailAddresses200Response counts(
+    AdminMailAddresses200ResponseCounts? counts,
+  );
+
+  AdminMailAddresses200Response daily(
+    List<AdminMailAddresses200ResponseDailyInner>? daily,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminMailAddresses200Response(...).copyWith.fieldName(value)`.
@@ -25,6 +37,10 @@ abstract class _$AdminMailAddresses200ResponseCWProxy {
     List<AdminMailAddress> items,
     int? sentToday,
     int? sendCeiling,
+    int? total,
+    bool? hasMore,
+    AdminMailAddresses200ResponseCounts? counts,
+    List<AdminMailAddresses200ResponseDailyInner>? daily,
   });
 }
 
@@ -48,6 +64,23 @@ class _$AdminMailAddresses200ResponseCWProxyImpl
   AdminMailAddresses200Response sendCeiling(int? sendCeiling) =>
       call(sendCeiling: sendCeiling);
 
+  @override
+  AdminMailAddresses200Response total(int? total) => call(total: total);
+
+  @override
+  AdminMailAddresses200Response hasMore(bool? hasMore) =>
+      call(hasMore: hasMore);
+
+  @override
+  AdminMailAddresses200Response counts(
+    AdminMailAddresses200ResponseCounts? counts,
+  ) => call(counts: counts);
+
+  @override
+  AdminMailAddresses200Response daily(
+    List<AdminMailAddresses200ResponseDailyInner>? daily,
+  ) => call(daily: daily);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminMailAddresses200Response(...).copyWith.fieldName(value)`.
@@ -61,6 +94,10 @@ class _$AdminMailAddresses200ResponseCWProxyImpl
     Object? items = const $CopyWithPlaceholder(),
     Object? sentToday = const $CopyWithPlaceholder(),
     Object? sendCeiling = const $CopyWithPlaceholder(),
+    Object? total = const $CopyWithPlaceholder(),
+    Object? hasMore = const $CopyWithPlaceholder(),
+    Object? counts = const $CopyWithPlaceholder(),
+    Object? daily = const $CopyWithPlaceholder(),
   }) {
     return AdminMailAddresses200Response(
       items: items == const $CopyWithPlaceholder() || items == null
@@ -75,6 +112,22 @@ class _$AdminMailAddresses200ResponseCWProxyImpl
           ? _value.sendCeiling
           // ignore: cast_nullable_to_non_nullable
           : sendCeiling as int?,
+      total: total == const $CopyWithPlaceholder()
+          ? _value.total
+          // ignore: cast_nullable_to_non_nullable
+          : total as int?,
+      hasMore: hasMore == const $CopyWithPlaceholder()
+          ? _value.hasMore
+          // ignore: cast_nullable_to_non_nullable
+          : hasMore as bool?,
+      counts: counts == const $CopyWithPlaceholder()
+          ? _value.counts
+          // ignore: cast_nullable_to_non_nullable
+          : counts as AdminMailAddresses200ResponseCounts?,
+      daily: daily == const $CopyWithPlaceholder()
+          ? _value.daily
+          // ignore: cast_nullable_to_non_nullable
+          : daily as List<AdminMailAddresses200ResponseDailyInner>?,
     );
   }
 }
@@ -108,10 +161,34 @@ AdminMailAddresses200Response _$AdminMailAddresses200ResponseFromJson(
       ),
       sentToday: $checkedConvert('sent_today', (v) => (v as num?)?.toInt()),
       sendCeiling: $checkedConvert('send_ceiling', (v) => (v as num?)?.toInt()),
+      total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
+      hasMore: $checkedConvert('has_more', (v) => v as bool?),
+      counts: $checkedConvert(
+        'counts',
+        (v) => v == null
+            ? null
+            : AdminMailAddresses200ResponseCounts.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      daily: $checkedConvert(
+        'daily',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => AdminMailAddresses200ResponseDailyInner.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
     );
     return val;
   },
-  fieldKeyMap: const {'sentToday': 'sent_today', 'sendCeiling': 'send_ceiling'},
+  fieldKeyMap: const {
+    'sentToday': 'sent_today',
+    'sendCeiling': 'send_ceiling',
+    'hasMore': 'has_more',
+  },
 );
 
 Map<String, dynamic> _$AdminMailAddresses200ResponseToJson(
@@ -120,4 +197,8 @@ Map<String, dynamic> _$AdminMailAddresses200ResponseToJson(
   'items': instance.items.map((e) => e.toJson()).toList(),
   'sent_today': ?instance.sentToday,
   'send_ceiling': ?instance.sendCeiling,
+  'total': ?instance.total,
+  'has_more': ?instance.hasMore,
+  'counts': ?instance.counts?.toJson(),
+  'daily': ?instance.daily?.map((e) => e.toJson()).toList(),
 };

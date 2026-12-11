@@ -17,6 +17,10 @@ abstract class _$CompSettingsCWProxy {
 
   CompSettings maxActive(int maxActive);
 
+  CompSettings runningCount(int? runningCount);
+
+  CompSettings totalCount(int? totalCount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CompSettings(...).copyWith.fieldName(value)`.
@@ -31,6 +35,8 @@ abstract class _$CompSettingsCWProxy {
     List<String> codePlans,
     int maxMonths,
     int maxActive,
+    int? runningCount,
+    int? totalCount,
   });
 }
 
@@ -57,6 +63,13 @@ class _$CompSettingsCWProxyImpl implements _$CompSettingsCWProxy {
   @override
   CompSettings maxActive(int maxActive) => call(maxActive: maxActive);
 
+  @override
+  CompSettings runningCount(int? runningCount) =>
+      call(runningCount: runningCount);
+
+  @override
+  CompSettings totalCount(int? totalCount) => call(totalCount: totalCount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CompSettings(...).copyWith.fieldName(value)`.
@@ -72,6 +85,8 @@ class _$CompSettingsCWProxyImpl implements _$CompSettingsCWProxy {
     Object? codePlans = const $CopyWithPlaceholder(),
     Object? maxMonths = const $CopyWithPlaceholder(),
     Object? maxActive = const $CopyWithPlaceholder(),
+    Object? runningCount = const $CopyWithPlaceholder(),
+    Object? totalCount = const $CopyWithPlaceholder(),
   }) {
     return CompSettings(
       enabled: enabled == const $CopyWithPlaceholder() || enabled == null
@@ -95,6 +110,14 @@ class _$CompSettingsCWProxyImpl implements _$CompSettingsCWProxy {
           ? _value.maxActive
           // ignore: cast_nullable_to_non_nullable
           : maxActive as int,
+      runningCount: runningCount == const $CopyWithPlaceholder()
+          ? _value.runningCount
+          // ignore: cast_nullable_to_non_nullable
+          : runningCount as int?,
+      totalCount: totalCount == const $CopyWithPlaceholder()
+          ? _value.totalCount
+          // ignore: cast_nullable_to_non_nullable
+          : totalCount as int?,
     );
   }
 }
@@ -137,6 +160,14 @@ CompSettings _$CompSettingsFromJson(Map<String, dynamic> json) =>
           ),
           maxMonths: $checkedConvert('max_months', (v) => (v as num).toInt()),
           maxActive: $checkedConvert('max_active', (v) => (v as num).toInt()),
+          runningCount: $checkedConvert(
+            'running_count',
+            (v) => (v as num?)?.toInt(),
+          ),
+          totalCount: $checkedConvert(
+            'total_count',
+            (v) => (v as num?)?.toInt(),
+          ),
         );
         return val;
       },
@@ -145,6 +176,8 @@ CompSettings _$CompSettingsFromJson(Map<String, dynamic> json) =>
         'codePlans': 'code_plans',
         'maxMonths': 'max_months',
         'maxActive': 'max_active',
+        'runningCount': 'running_count',
+        'totalCount': 'total_count',
       },
     );
 
@@ -155,4 +188,6 @@ Map<String, dynamic> _$CompSettingsToJson(CompSettings instance) =>
       'code_plans': instance.codePlans,
       'max_months': instance.maxMonths,
       'max_active': instance.maxActive,
+      'running_count': ?instance.runningCount,
+      'total_count': ?instance.totalCount,
     };

@@ -13,6 +13,10 @@ abstract class _$WaitlistPageCWProxy {
 
   WaitlistPage items(List<WaitlistEntry> items);
 
+  WaitlistPage total(int? total);
+
+  WaitlistPage hasMore(bool? hasMore);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistPage(...).copyWith.fieldName(value)`.
@@ -25,6 +29,8 @@ abstract class _$WaitlistPageCWProxy {
     WaitlistStats stats,
     SignupGateState gate,
     List<WaitlistEntry> items,
+    int? total,
+    bool? hasMore,
   });
 }
 
@@ -44,6 +50,12 @@ class _$WaitlistPageCWProxyImpl implements _$WaitlistPageCWProxy {
   @override
   WaitlistPage items(List<WaitlistEntry> items) => call(items: items);
 
+  @override
+  WaitlistPage total(int? total) => call(total: total);
+
+  @override
+  WaitlistPage hasMore(bool? hasMore) => call(hasMore: hasMore);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistPage(...).copyWith.fieldName(value)`.
@@ -57,6 +69,8 @@ class _$WaitlistPageCWProxyImpl implements _$WaitlistPageCWProxy {
     Object? stats = const $CopyWithPlaceholder(),
     Object? gate = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
+    Object? total = const $CopyWithPlaceholder(),
+    Object? hasMore = const $CopyWithPlaceholder(),
   }) {
     return WaitlistPage(
       stats: stats == const $CopyWithPlaceholder() || stats == null
@@ -71,6 +85,14 @@ class _$WaitlistPageCWProxyImpl implements _$WaitlistPageCWProxy {
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<WaitlistEntry>,
+      total: total == const $CopyWithPlaceholder()
+          ? _value.total
+          // ignore: cast_nullable_to_non_nullable
+          : total as int?,
+      hasMore: hasMore == const $CopyWithPlaceholder()
+          ? _value.hasMore
+          // ignore: cast_nullable_to_non_nullable
+          : hasMore as bool?,
     );
   }
 }
@@ -104,13 +126,17 @@ WaitlistPage _$WaitlistPageFromJson(Map<String, dynamic> json) =>
               .map((e) => WaitlistEntry.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
+        hasMore: $checkedConvert('has_more', (v) => v as bool?),
       );
       return val;
-    });
+    }, fieldKeyMap: const {'hasMore': 'has_more'});
 
 Map<String, dynamic> _$WaitlistPageToJson(WaitlistPage instance) =>
     <String, dynamic>{
       'stats': instance.stats.toJson(),
       'gate': instance.gate.toJson(),
       'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': ?instance.total,
+      'has_more': ?instance.hasMore,
     };

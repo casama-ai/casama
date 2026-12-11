@@ -10,6 +10,7 @@ import {
   RecordFunnelEventRequest,
   RelayAnalyticsRequest,
   SetAgeBandRequest,
+  SetAnalyticsInstanceRequest,
   SetAttributionRequest,
   UpdateOrgSettingsRequest,
 } from "../privacy.ts";
@@ -135,6 +136,19 @@ export const setAttribution = createRoute({
     "Written once per account (COALESCE when null) right after sign-in, respecting analytics_opt_out (D-533). Never stores personal details or query strings beyond utm_source, utm_medium, utm_campaign and path.",
   request: { body: jsonBody(SetAttributionRequest) },
   responses: { 204: { description: "Recorded or already set" }, 400: e400, 401: e401 },
+});
+
+export const setAnalyticsInstance = createRoute({
+  operationId: "setAnalyticsInstance",
+  method: "put",
+  path: "/v1/me/analytics-instance",
+  tags,
+  security,
+  summary: "Record this app install's GA4 app instance id",
+  description:
+    "The iOS, Android and Mac apps send it after sign-in and at start while \"Share usage data\" is on, so the server sends the person's key events (sign_up, onboarding_complete, first_value, store purchases) to the app's GA4 stream instead of the server's web stream (D-684). The install belongs to whoever signed in on it last. Skipped for opted-out people and on servers without GA4 app streams. Always 204.",
+  request: { body: jsonBody(SetAnalyticsInstanceRequest) },
+  responses: { 204: { description: "Recorded or skipped" }, 400: e400, 401: e401 },
 });
 
 export const recordFunnelEvent = createRoute({

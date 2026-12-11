@@ -3,7 +3,9 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/admin_org_list_totals.dart';
 import 'package:casama_api/src/model/admin_org.dart';
+import 'package:casama_api/src/model/admin_org_list_counts.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -26,6 +28,10 @@ class AdminOrgList {
      this.total,
 
      this.hasMore,
+
+     this.counts,
+
+     this.totals,
   });
 
   @JsonKey(
@@ -64,19 +70,47 @@ class AdminOrgList {
 
 
 
+  @JsonKey(
+    
+    name: r'counts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminOrgListCounts? counts;
+
+
+
+  @JsonKey(
+    
+    name: r'totals',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminOrgListTotals? totals;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminOrgList &&
       other.items == items &&
       other.total == total &&
-      other.hasMore == hasMore;
+      other.hasMore == hasMore &&
+      other.counts == counts &&
+      other.totals == totals;
 
     @override
     int get hashCode =>
         items.hashCode +
         total.hashCode +
-        hasMore.hashCode;
+        hasMore.hashCode +
+        counts.hashCode +
+        totals.hashCode;
 
   factory AdminOrgList.fromJson(Map<String, dynamic> json) => _$AdminOrgListFromJson(json);
 

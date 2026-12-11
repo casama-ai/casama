@@ -80,15 +80,20 @@ void main() {
       harness(_withCounts(), const Scaffold(body: OverviewTab())),
     );
     await tester.pumpAndSettle();
-    for (final key in ['support', 'safety', 'waitlist', 'runs']) {
+    // Reports and abuse each get their own row instead of one Trust & Safety line.
+    for (final key in ['support', 'reports', 'abuse', 'waitlist', 'runs']) {
       expect(
         find.byKey(Key('adminAttention-$key')),
         findsOneWidget,
         reason: key,
       );
     }
+    expect(find.byKey(const Key('adminAttention-safety')), findsNothing);
+    expect(find.byKey(const Key('adminAttention-feedback')), findsNothing);
     expect(find.byKey(const Key('adminAttention-domains')), findsNothing);
     expect(find.text('2 open help requests'), findsOneWidget);
+    expect(find.text('3 open content reports'), findsOneWidget);
+    expect(find.text('1 abuse signal in 24h'), findsOneWidget);
     expect(find.text('40 people waiting to get in'), findsOneWidget);
   });
 
@@ -103,10 +108,32 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final key in ['support', 'safety', 'waitlist', 'domains']) {
+    for (final key in ['support', 'safety', 'reports', 'abuse', 'waitlist', 'domains']) {
       expect(find.byKey(Key('adminAttention-$key')), findsNothing, reason: key);
     }
     // The overview's own failed-run count still shows.
     expect(find.byKey(const Key('adminAttention-runs')), findsOneWidget);
+  });
+
+  testWidgets('overview tiles leave team out and show the count with team under it', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1200, 1600));
+    final backend = FakeBackend()
+      ..overviewWithTeam = AdminOverviewWithTeam(
+        users: 5,
+        orgs: 2,
+        bots: 6,
+        runs24h: 12,
+        failedRuns24h: 1,
+        cost24hUsd: 0.42,
+      );
+    await tester.pumpWidget(harness(backend, const Scaffold(body: OverviewTab())));
+    await tester.pumpAndSettle();
+    expect(find.text('5 with team'), findsOneWidget);
+    expect(find.text('6 with team'), findsOneWidget);
+    // Equal counts need no second line.
+    expect(find.text('2 with team'), findsNothing);
+    expect(find.text('12 with team'), findsNothing);
   });
 }

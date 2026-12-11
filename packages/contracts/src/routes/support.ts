@@ -10,8 +10,11 @@ import {
   SupportChatRequest,
   SupportConfig,
   SupportTicket,
+  SupportTicketDetail,
+  SupportTicketReplyRequest,
   SupportTicketRequest,
   SupportTicketRow,
+  SupportTicketStats,
   SupportWebChatReply,
   SupportWebChatRequest,
   SupportWebConfig,
@@ -78,11 +81,30 @@ export const listSupportTickets = createRoute({
   tags: ["admin"],
   security,
   summary: "Messages sent to support from the app, newest first (instance owners)",
-  request: { query: z.object({ status: z.enum(["open", "closed", "all"]).optional() }) },
+  request: {
+    query: z.object({
+      status: z.enum(["open", "closed", "all"]).optional(),
+      /** Matches the reference, the first line, the message or the sender's email. */
+      q: z.string().max(200).optional(),
+      limit: z.coerce.number().int().min(1).max(300).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
   responses: {
     200: jsonResponse(
       "Tickets",
-      z.object({ items: z.array(SupportTicketRow) }).openapi("SupportTicketList"),
+      z
+        .object({
+          items: z.array(SupportTicketRow),
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+          /** Every ticket matching `q`, by status, before paging. */
+          counts: z
+            .object({ open: z.number().int(), closed: z.number().int(), all: z.number().int() })
+            .optional(),
+          stats: SupportTicketStats.optional(),
+        })
+        .openapi("SupportTicketList"),
     ),
     401: e401,
     403: e403,
@@ -103,6 +125,38 @@ export const setSupportTicketStatus = createRoute({
     ),
   },
   responses: { 200: jsonResponse("Ticket", SupportTicketRow), 401: e401, 403: e403, 404: e404 },
+});
+
+export const getSupportTicket = createRoute({
+  operationId: "getSupportTicket",
+  method: "get",
+  path: "/v1/admin/support-tickets/{reference}",
+  tags: ["admin"],
+  security,
+  summary: "One support message with its text and the owners' replies (instance owners)",
+  request: { params: z.object({ reference: z.string().max(20) }) },
+  responses: { 200: jsonResponse("Ticket", SupportTicketDetail), 401: e401, 403: e403, 404: e404 },
+});
+
+export const replySupportTicket = createRoute({
+  operationId: "replySupportTicket",
+  method: "post",
+  path: "/v1/admin/support-tickets/{reference}/replies",
+  tags: ["admin"],
+  security,
+  summary: "Reply to a support message by email, or log a reply sent from the inbox",
+  request: {
+    params: z.object({ reference: z.string().max(20) }),
+    body: jsonBody(SupportTicketReplyRequest),
+  },
+  responses: {
+    200: jsonResponse("Ticket", SupportTicketDetail),
+    400: e400,
+    401: e401,
+    403: e403,
+    404: e404,
+    409: problemResponses[409],
+  },
 });
 
 export const sendFeedback = createRoute({
@@ -133,12 +187,31 @@ export const listFeedback = createRoute({
     query: z.object({
       status: z.enum(["new", "read", "done", "all"]).optional(),
       kind: z.enum(["idea", "like", "dislike", "confusing"]).optional(),
+      /** Matches the message or the sender's email. */
+      q: z.string().max(200).optional(),
+      limit: z.coerce.number().int().min(1).max(300).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
     }),
   },
   responses: {
     200: jsonResponse(
       "Feedback",
-      z.object({ items: z.array(FeedbackRow) }).openapi("FeedbackList"),
+      z
+        .object({
+          items: z.array(FeedbackRow),
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+          /** Every item matching `kind` and `q`, by status, before paging. */
+          counts: z
+            .object({
+              new: z.number().int(),
+              read: z.number().int(),
+              done: z.number().int(),
+              all: z.number().int(),
+            })
+            .optional(),
+        })
+        .openapi("FeedbackList"),
     ),
     401: e401,
     403: e403,

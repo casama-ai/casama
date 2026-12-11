@@ -48,10 +48,17 @@ Future<void>? _loading;
 /// The film's languages right now: the manifest's once read this run, else the built-in list.
 Set<String> get introFilmLocales => effectiveIntroFilmLocales(_loaded);
 
+/// Off in widget tests (test/flutter_test_config.dart): there the real request and the saved
+/// list never answer under the fake clock, and their timeouts outlived every chat test that drew
+/// the film row. Tests of the manifest itself pass a client and still load.
+bool introFilmManifestLoadingEnabled = true;
+
 /// Reads the saved list, then the manifest, at most once per run. Never throws; any failure
 /// keeps what was there. Called lazily from the film row and when the film opens, not at start.
-Future<void> loadIntroFilmManifest({http.Client? client}) =>
-    _loading ??= _load(client);
+Future<void> loadIntroFilmManifest({http.Client? client}) {
+  if (client == null && !introFilmManifestLoadingEnabled) return Future.value();
+  return _loading ??= _load(client);
+}
 
 Future<void> _load(http.Client? client) async {
   SharedPreferences? prefs;

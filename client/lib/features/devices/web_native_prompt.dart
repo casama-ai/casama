@@ -23,6 +23,7 @@ import '../../ui/calm_surface.dart';
 import '../../ui/form_sheet.dart';
 import '../../ui/labeled_icon_button.dart';
 import '../../ui/motion.dart';
+import '../../ui/open_app_or_store.dart';
 import '../welcome/first_value_gate.dart';
 import 'other_devices_sheet.dart';
 
@@ -45,6 +46,34 @@ final webNativeUrlOpenerProvider = Provider<Future<void> Function(Uri url)>(
         await launchUrl(url, mode: LaunchMode.externalApplication);
       },
 );
+
+/// Opens the phone app from the mobile web app, or its download page when it isn't installed.
+/// Gets the app link and the download link; testable override.
+final webOpenAppOrStoreProvider =
+    Provider<void Function({required Uri appUrl, required Uri storeUrl})>(
+      (ref) =>
+          ({required appUrl, required storeUrl}) {
+            if (!openAppOrStore(
+              appUrl: appUrl.toString(),
+              storeUrl: storeUrl.toString(),
+            )) {
+              unawaited(
+                launchUrl(storeUrl, mode: LaunchMode.externalApplication),
+              );
+            }
+          },
+    );
+
+/// The link that opens the installed phone app at its home, from a mobile browser. Android gets an
+/// `intent:` link so Chrome opens the app, or goes to [storeUrl] by itself when it isn't installed;
+/// iOS gets `casama://app/`, and [openAppOrStore] goes to [storeUrl] when nothing opened.
+Uri webOpenInAppUri(TargetPlatform platform, Uri storeUrl) =>
+    platform == TargetPlatform.android
+    ? Uri.parse(
+        'intent://app/#Intent;scheme=casama;package=ai.casama.app;'
+        'S.browser_fallback_url=${Uri.encodeComponent(storeUrl.toString())};end',
+      )
+    : Uri.parse('casama://app/');
 
 /// Platform-specific metadata for the current web host OS (WEB-TO-NATIVE-AND-EMAILS-PLAN §5.1).
 class WebHostPlatformSpec {
@@ -909,7 +938,8 @@ class _WebOpenInAppBarState extends ConsumerState<WebOpenInAppBar> {
       );
     }
     final scheme = context.colorScheme;
-    final opener = ref.read(webNativeUrlOpenerProvider);
+    final openAppOrStore = ref.read(webOpenAppOrStoreProvider);
+    final storeUrl = _webUtmUri('/get/$hostOs', 'open_in_app');
     return ShowHide(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -944,7 +974,10 @@ class _WebOpenInAppBarState extends ConsumerState<WebOpenInAppBar> {
                         },
                       ),
                     );
-                    unawaited(opener(Uri.parse('casama://')));
+                    openAppOrStore(
+                      appUrl: webOpenInAppUri(platform, storeUrl),
+                      storeUrl: storeUrl,
+                    );
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),

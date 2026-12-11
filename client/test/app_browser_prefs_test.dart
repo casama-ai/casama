@@ -77,6 +77,27 @@ void main() {
       expect(config['userAgent'], contains('Macintosh'));
     });
 
+    test("Google's sign-in always gets the engine's own agent, whatever the preset", () {
+      const prefs = AppBrowserPrefs(
+        userAgentPreset: AppBrowserUaPreset.desktopChrome,
+        sites: {
+          'accounts.google.com': SiteBrowserPrefs(
+            userAgentPreset: AppBrowserUaPreset.custom,
+            customUserAgent: 'x',
+          ),
+        },
+      );
+      expect(prefs.effectiveUserAgent('accounts.google.com'), isNull);
+      expect(
+        prefs.toNativeConfig(
+          host: 'accounts.google.com',
+          desktopApp: false,
+        )['userAgent'],
+        isNull,
+      );
+      expect(prefs.effectiveUserAgent('mail.google.com'), contains('Chrome'));
+    });
+
     test('mobileMode survives a save and load', () {
       final loaded = AppBrowserPrefs.fromJson(
         const AppBrowserPrefs(mobileMode: true).toJson(),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -176,6 +178,12 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                       onChanged: (val) async {
                         await Analytics.setConsentEnabled(val);
                         await Analytics.syncOptOut(ref.read(backendProvider).setAnalyticsOptOut);
+                        final userId = ref.read(backendProvider).userId;
+                        if (val && userId != null) {
+                          unawaited(
+                            Analytics.syncAppInstance(userId, ref.read(backendProvider).setAnalyticsInstance),
+                          );
+                        }
                         // "Help measure our ads" follows this switch (the server turns it off too).
                         ref.invalidate(attributionStatusProvider);
                         if (mounted) setState(() {});

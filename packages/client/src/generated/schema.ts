@@ -121,6 +121,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/support-tickets/{reference}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One support message with its text and the owners' replies (instance owners) */
+        get: operations["getSupportTicket"];
+        put?: never;
+        /** Mark a support message closed or open again */
+        post: operations["setSupportTicketStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/support/web/config": {
         parameters: {
             query?: never;
@@ -206,6 +224,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/support-tickets/{reference}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reply to a support message by email, or log a reply sent from the inbox */
+        post: operations["replySupportTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/support/feedback": {
         parameters: {
             query?: never;
@@ -234,23 +269,6 @@ export interface paths {
         put?: never;
         /** Mark feedback new, read or done */
         post: operations["setFeedbackStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/support-tickets/{reference}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Mark a support message closed or open again */
-        post: operations["setSupportTicketStatus"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3966,6 +3984,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/revenue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Money in: MRR, new and churned subscribers, refunds, by plan, store and country (owner only) */
+        get: operations["adminRevenue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/search": {
         parameters: {
             query?: never;
@@ -4026,6 +4061,40 @@ export interface paths {
         };
         /** Unified profile, usage, billing, workspaces, journey and safety metadata for one user */
         get: operations["adminUserDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/journey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One person's whole journey, newest first, in pages */
+        get: operations["adminUserJourney"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One person's runs in their workspaces, newest first (status, cost, error) */
+        get: operations["adminUserRuns"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4486,6 +4555,40 @@ export interface paths {
         put?: never;
         /** Permanently wipe a user account immediately (owner only) */
         post: operations["wipeUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Owner actions, console sign-ins, admin checks and agent use (owner only) */
+        get: operations["adminAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/audit-log/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same list as CSV, up to 10,000 rows (owner only) */
+        get: operations["adminAuditLogExport"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5324,6 +5427,26 @@ export interface paths {
          * @description App Store 5.1.1(v) (D-420): deleting an account revokes its Sign in with Apple tokens. The app sends the system sheet's authorization code, or the browser sign-in's refresh token, right after signing in with Apple. The server checks it with Apple against the person's Apple identity and keeps the refresh token in Vault until the account is deleted.
          */
         post: operations["saveAppleSignInToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/analytics-instance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Record this app install's GA4 app instance id
+         * @description The iOS, Android and Mac apps send it after sign-in and at start while "Share usage data" is on, so the server sends the person's key events (sign_up, onboarding_complete, first_value, store purchases) to the app's GA4 stream instead of the server's web stream (D-684). The install belongs to whoever signed in on it last. Skipped for opted-out people and on servers without GA4 app streams. Always 204.
+         */
+        put: operations["setAnalyticsInstance"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -12079,6 +12202,39 @@ export interface components {
             email: string;
             docs_url: string;
         };
+        SupportTicketDetail: components["schemas"]["SupportTicketRow"] & {
+            message: string | null;
+            replies: components["schemas"]["SupportTicketReply"][];
+        };
+        SupportTicketReply: {
+            /** Format: uuid */
+            id: string;
+            body: string;
+            emailed: boolean;
+            author_email: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        SupportTicketRow: {
+            reference: string;
+            topic: string;
+            subject: string;
+            /** @enum {string} */
+            status: "open" | "closed";
+            user_email: string | null;
+            /** Format: uuid */
+            org_id: string | null;
+            org_name: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            closed_at: string | null;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: date-time */
+            first_reply_at?: string | null;
+            reply_count?: number;
+        };
         SupportWebConfig: {
             assistant: boolean;
             turnstile_site_key: string | null;
@@ -12100,6 +12256,14 @@ export interface components {
         };
         FeedbackList: {
             items: components["schemas"]["FeedbackRow"][];
+            total?: number;
+            has_more?: boolean;
+            counts?: {
+                new: number;
+                read: number;
+                done: number;
+                all: number;
+            };
         };
         FeedbackRow: {
             /** Format: uuid */
@@ -12125,27 +12289,36 @@ export interface components {
         FeedbackStatus: "new" | "read" | "done";
         SupportTicketList: {
             items: components["schemas"]["SupportTicketRow"][];
+            total?: number;
+            has_more?: boolean;
+            counts?: {
+                open: number;
+                closed: number;
+                all: number;
+            };
+            stats?: components["schemas"]["SupportTicketStats"];
         };
-        SupportTicketRow: {
-            reference: string;
-            topic: string;
-            subject: string;
-            /** @enum {string} */
-            status: "open" | "closed";
-            user_email: string | null;
-            /** Format: uuid */
-            org_id: string | null;
-            org_name: string | null;
-            /** Format: date-time */
-            created_at: string;
-            /** Format: date-time */
-            closed_at: string | null;
+        SupportTicketStats: {
+            median_first_reply_minutes: number | null;
+            median_resolution_minutes: number | null;
+            days: {
+                day: string;
+                opened: number;
+                closed: number;
+            }[];
         };
         PublishFeedbackRequest: {
             title: string;
             /** @default  */
             description: string;
             tag?: string;
+        };
+        SupportTicketReplyRequest: {
+            body: string;
+            /** @default true */
+            send_email: boolean;
+            /** @default false */
+            close: boolean;
         };
         FeedbackSent: {
             /** Format: uuid */
@@ -12249,6 +12422,18 @@ export interface components {
         };
         ContentReportList: {
             items: components["schemas"]["ContentReport"][];
+            total?: number;
+            has_more?: boolean;
+            counts?: {
+                open: number;
+                actioned: number;
+                dismissed: number;
+                done: number;
+                all: number;
+            };
+            counts_by_kind?: {
+                [key: string]: number;
+            };
         };
         ContentReport: {
             /** Format: uuid */
@@ -12267,6 +12452,8 @@ export interface components {
             status: "open" | "actioned" | "dismissed";
             /** Format: date-time */
             created_at: string;
+            /** Format: date-time */
+            reviewed_at?: string | null;
         };
         /** @enum {string} */
         ReportTargetKind: "gallery_item" | "bot" | "message" | "user" | "workspace";
@@ -15096,6 +15283,16 @@ export interface components {
         };
         AbuseEventList: {
             items: components["schemas"]["AbuseEvent"][];
+            total?: number;
+            has_more?: boolean;
+            counts_by_kind?: {
+                [key: string]: number;
+            };
+            days?: {
+                day: string;
+                kind: string;
+                count: number;
+            }[];
         };
         AbuseEvent: {
             /** Format: uuid */
@@ -15175,6 +15372,8 @@ export interface components {
         AdminAgentRequestList: {
             items: components["schemas"]["AdminAgentRequest"][];
             log: components["schemas"]["AdminAgentLogEntry"][];
+            total?: number;
+            log_total?: number;
         };
         AdminAgentLogEntry: {
             /** Format: date-time */
@@ -15274,6 +15473,8 @@ export interface components {
             };
             /** @description Cloud computer providers in use (InstaBox); missing on older servers */
             providers?: components["schemas"]["ProviderCapacity"][];
+            /** @description Worker job backlog by queue; missing on older servers */
+            queues?: components["schemas"]["WorkerQueue"][];
         };
         /** @description Missing on servers before D-601 */
         CapacityAlarm: {
@@ -15328,6 +15529,16 @@ export interface components {
             last_push_at: string | null;
             snoozed_until: string | null;
             ended_at: string | null;
+        };
+        WorkerQueue: {
+            /** @description Worker queue name (runs, …); none = not queued */
+            queue: string;
+            /** @description Waiting for a worker */
+            enqueued: number;
+            /** @description Started and not finished */
+            running: number;
+            /** @description How long the oldest waiting job has waited, in seconds */
+            oldest_wait_s: number | null;
         };
         CloudModels: {
             /** @description OpenRouter model for chat on Casama's key. */
@@ -15411,9 +15622,11 @@ export interface components {
             }[];
             rows: components["schemas"]["AdminCostRow"][];
             updated_at: string | null;
+            exclude_team?: boolean;
+            insights?: components["schemas"]["AdminCostInsights"];
         };
         /** @enum {string} */
-        CostGroup: "service" | "key" | "app" | "feature" | "model" | "workspace";
+        CostGroup: "service" | "key" | "app" | "feature" | "model" | "workspace" | "user";
         AdminCostTotals: {
             /** @description Estimated usage cost at list prices, plus fixed bills when asked */
             spent_usd: number;
@@ -15460,6 +15673,23 @@ export interface components {
         };
         /** @enum {string} */
         CostSource: "metered" | "counted" | "fixed" | "estimated";
+        AdminCostInsights: {
+            /** @description People who typed a message in the period */
+            active_users: number;
+            cost_per_active_user_usd: number | null;
+            plans: components["schemas"]["AdminCostPlanMargin"][];
+        };
+        AdminCostPlanMargin: {
+            plan_code: string;
+            /** @description Workspaces with cost */
+            workspaces: number;
+            cost_usd: number;
+            /** @description Charged in the period, refunds off */
+            revenue_usd: number;
+            net_revenue_usd: number;
+            /** @description net_revenue_usd minus cost_usd */
+            margin_usd: number;
+        };
         DecisionResults: {
             days: number;
             items: components["schemas"]["DecisionSignalResult"][];
@@ -15564,6 +15794,9 @@ export interface components {
         };
         AdminFailedRunList: {
             items: components["schemas"]["AdminFailedRun"][];
+            total?: number;
+            has_more?: boolean;
+            by_code?: components["schemas"]["AdminFailedRunCode"][];
         };
         AdminFailedRun: {
             /** Format: uuid */
@@ -15584,6 +15817,10 @@ export interface components {
             error_code: string | null;
             error_message: string | null;
         };
+        AdminFailedRunCode: {
+            code: string;
+            runs: number;
+        };
         AdminGrowth: {
             days: number;
             from: string;
@@ -15595,13 +15832,17 @@ export interface components {
             active_7d: number;
             active_30d: number;
             opened_app_7d: number;
+            active_in_range?: number;
             by_day: components["schemas"]["AdminGrowthDay"][];
             first_steps: components["schemas"]["AdminGrowthFirstSteps"];
             coming_back: components["schemas"]["AdminGrowthCohort"][];
             money: components["schemas"]["AdminGrowthMoney"];
             failures: components["schemas"]["AdminGrowthFailure"][];
+            failures_other?: number;
             by_platform?: components["schemas"]["AdminGrowthPlatform"][];
+            by_platform_other?: number;
             by_source?: components["schemas"]["AdminGrowthSource"][];
+            by_source_other?: number;
             by_language?: components["schemas"]["AdminGrowthLanguage"][];
             unserved_languages?: components["schemas"]["AdminGrowthUnservedLanguage"][];
             conversion?: components["schemas"]["AdminGrowthConversion"];
@@ -15717,6 +15958,8 @@ export interface components {
             paid: number;
             by_source: components["schemas"]["AdminGrowthPaywallSource"][];
             connection_failures: components["schemas"]["AdminGrowthConnectionFailure"][];
+            by_source_other?: components["schemas"]["AdminGrowthPaywallOther"];
+            connection_failures_other?: number;
         };
         AdminGrowthPaywallSource: {
             source: string;
@@ -15726,6 +15969,10 @@ export interface components {
         AdminGrowthConnectionFailure: {
             detail: string;
             count: number;
+        };
+        AdminGrowthPaywallOther: {
+            views: number;
+            checkouts: number;
         };
         AdminInactivity: {
             settings: components["schemas"]["InactivitySettings"];
@@ -15903,6 +16150,8 @@ export interface components {
                 calls_1d: number;
                 ttft_p50_1d_ms: number | null;
             }[];
+            /** @description The last 30 UTC days, oldest first; missing on older servers */
+            by_day?: components["schemas"]["ModelSpeedDay"][];
             ignored: {
                 /** @description OpenRouter slug */
                 provider: string;
@@ -15925,6 +16174,15 @@ export interface components {
             /** @description Cached share of the prompt tokens, 0-1; null without calls */
             cache_hit_rate: number | null;
         };
+        ModelSpeedDay: {
+            day: string;
+            calls: number;
+            ttft_p50_ms: number | null;
+            ttft_p90_ms: number | null;
+            model_p50_ms: number | null;
+            model_p90_ms: number | null;
+            cache_hit_rate: number | null;
+        };
         AdminOrgDetail: {
             org: components["schemas"]["AdminOrg"];
             plan_status: string | null;
@@ -15939,13 +16197,30 @@ export interface components {
                 failed_runs_30d: number;
                 by_kind_30d: components["schemas"]["AdminUsageSlice"][];
                 top_models_30d: components["schemas"]["AdminUsageSlice"][];
+                messages_30d?: number;
+                computer_hours_30d?: number;
+                by_day_14d?: components["schemas"]["AdminOrgDailyRuns"][];
             };
+            /** Format: date-time */
+            created_at?: string | null;
             members: components["schemas"]["AdminOrgMemberSummary"][];
             bots: components["schemas"]["AdminOrgBotSummary"][];
             domains: components["schemas"]["AdminOrgDomainSummary"][];
             mail_addresses: components["schemas"]["AdminOrgMailSummary"][];
             comps: components["schemas"]["AdminUserCompSummary"][];
             abuse_events: components["schemas"]["AdminUserAbuseSummary"][];
+            channels?: components["schemas"]["AdminOrgChannelSummary"][];
+            computers?: components["schemas"]["AdminOrgComputerSummary"][];
+            totals?: {
+                members: number;
+                bots: number;
+                domains: number;
+                mail_addresses: number;
+                comps: number;
+                abuse_events: number;
+                channels: number;
+                computers: number;
+            };
         };
         AdminOrg: {
             /** Format: uuid */
@@ -15960,11 +16235,18 @@ export interface components {
             cost_30d_usd: number;
             suspended_at?: string | null;
             suspended_reason?: string | null;
+            team?: boolean;
+            created_at?: string;
         };
         AdminUsageSlice: {
             key: string;
             cost_usd: number;
             calls: number;
+        };
+        AdminOrgDailyRuns: {
+            date: string;
+            runs: number;
+            failed: number;
         };
         AdminOrgMemberSummary: {
             /** Format: uuid */
@@ -15974,6 +16256,8 @@ export interface components {
             role: string;
             /** Format: date-time */
             last_active_at: string | null;
+            /** Format: date-time */
+            joined_at?: string | null;
         };
         AdminOrgBotSummary: {
             /** Format: uuid */
@@ -15981,6 +16265,14 @@ export interface components {
             name: string;
             /** Format: date-time */
             created_at: string;
+            runs_30d?: number;
+            failed_runs_30d?: number;
+            messages_30d?: number;
+            /** Format: date-time */
+            last_run_at?: string | null;
+            model?: string | null;
+            channels?: string[];
+            archived?: boolean;
         };
         AdminOrgDomainSummary: {
             /** Format: uuid */
@@ -16016,10 +16308,42 @@ export interface components {
             /** Format: date-time */
             created_at: string;
         };
+        AdminOrgChannelSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            bot_id: string;
+            kind: string;
+            name: string;
+            enabled: boolean;
+            /** Format: date-time */
+            last_inbound_at: string | null;
+            has_error: boolean;
+        };
+        AdminOrgComputerSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            kind: string;
+            state: string;
+            /** Format: date-time */
+            last_active_at: string | null;
+            hours_30d: number;
+        };
         AdminOrgList: {
             items: components["schemas"]["AdminOrg"][];
             total?: number;
             has_more?: boolean;
+            counts?: {
+                all: number;
+                quotas: number;
+                near_cap: number;
+                suspended: number;
+            };
+            totals?: {
+                cost_30d_usd: number;
+                team_cost_30d_usd: number;
+            };
         };
         AdminOverview: {
             version: string;
@@ -16031,6 +16355,15 @@ export interface components {
             cost_24h_usd: number;
             computers_running: number;
             devices_online: number;
+            with_team?: components["schemas"]["AdminOverviewWithTeam"];
+        };
+        AdminOverviewWithTeam: {
+            users: number;
+            orgs: number;
+            bots: number;
+            runs_24h: number;
+            failed_runs_24h: number;
+            cost_24h_usd: number;
         };
         AdminPasskeyCheckRequest: {
             token: string;
@@ -16072,6 +16405,13 @@ export interface components {
             paywall_popular: boolean;
             /** @description Workspaces on this plan now */
             workspaces: number;
+            paying?: number;
+            trialing?: number;
+            /** @description Free plans given by the owner */
+            comped?: number;
+            /** @description Test purchases */
+            test?: number;
+            mrr_usd?: number | null;
         };
         AdminCreditPack: {
             code: string;
@@ -16088,12 +16428,132 @@ export interface components {
             /** @description Multiplier on what Casama pays for usage on its own keys (1.3 = 30% over cost) */
             markup: number;
         };
+        AdminRevenue: {
+            from: string;
+            to: string;
+            days: number;
+            /** @description Monthly recurring revenue of live paid plans now */
+            mrr_usd: number;
+            arr_usd: number;
+            paying_subscribers: number;
+            trialing: number;
+            comp_active: number;
+            test_active: number;
+            current: components["schemas"]["AdminRevenuePeriod"];
+            previous: components["schemas"]["AdminRevenuePeriod"];
+            by_day: components["schemas"]["AdminRevenueDay"][];
+            by_plan: components["schemas"]["AdminRevenuePlan"][];
+            by_source: components["schemas"]["AdminRevenueSource"][];
+            by_kind: components["schemas"]["AdminRevenueKind"][];
+            by_country: components["schemas"]["AdminRevenueCountry"][];
+            promotions: components["schemas"]["AdminRevenuePromotions"];
+        };
+        AdminRevenuePeriod: {
+            charges: number;
+            /** @description Charged, refunds taken off */
+            gross_usd: number;
+            /** @description After tax and store fees, refunds taken off */
+            net_usd: number;
+            refunded_usd: number;
+            /** @description Charges in the period refunded in part or whole */
+            refunds: number;
+            /** @description Charges whose net isn't known yet */
+            unpriced_charges: number;
+            /** @description Workspace owners with a paid charge */
+            paying_users: number;
+            /** @description gross_usd per paying user */
+            arpu_usd: number | null;
+            /** @description First paid subscription */
+            new_subscribers: number;
+            /** @description Paid again after an earlier plan ended */
+            reactivated: number;
+            /** @description Paid subscriptions that ended */
+            churned: number;
+            trials_started: number;
+            /** @description Of trials_started, people who have paid since */
+            trials_converted: number;
+            /** @description MRR at the end of the period (estimated) */
+            mrr_end_usd: number;
+        };
+        AdminRevenueDay: {
+            date: string;
+            /** @description Estimated from plan start and end */
+            mrr_usd: number;
+            subscribers: number;
+            gross_usd: number;
+            net_usd: number;
+            refunded_usd: number;
+        };
+        AdminRevenuePlan: {
+            plan_code: string;
+            name: string;
+            subscribers: number;
+            mrr_usd: number;
+            charges: number;
+            gross_usd: number;
+            net_usd: number;
+            previous_gross_usd: number;
+        };
+        AdminRevenueSource: {
+            source: string;
+            refunded_usd: number;
+            charges: number;
+            gross_usd: number;
+            net_usd: number;
+            previous_gross_usd: number;
+        };
+        AdminRevenueKind: {
+            kind: string;
+            charges: number;
+            gross_usd: number;
+            net_usd: number;
+            previous_gross_usd: number;
+        };
+        AdminRevenueCountry: {
+            /** @description ISO code, or 'unknown' */
+            country: string;
+            paying_users: number;
+            charges: number;
+            gross_usd: number;
+            net_usd: number;
+            previous_gross_usd: number;
+        };
+        AdminRevenuePromotions: {
+            codes: components["schemas"]["AdminRevenueCode"][];
+            /** @description Free plans given in the period */
+            comps_started: number;
+            /** @description Of them, workspaces with a paid charge after the free plan */
+            comps_paid: number;
+            resets: components["schemas"]["AdminRevenueReset"][];
+        };
+        AdminRevenueCode: {
+            code: string;
+            charges: number;
+            /** @description Workspaces that paid with it */
+            redeemers: number;
+            gross_usd: number;
+            net_usd: number;
+            /** @description List price minus what was charged; null when no list price is known */
+            discount_usd: number | null;
+            /** @description Redeemers on a live paid plan now */
+            retained: number;
+        };
+        AdminRevenueReset: {
+            campaign_id: string;
+            name: string;
+            used: number;
+            /** @description Started a plan within 14 days of using the reset */
+            upgraded: number;
+        };
         AdminSearchResponse: {
             items: components["schemas"]["AdminSearchHit"][];
+            more?: {
+                [key: string]: boolean;
+            };
         };
         AdminSearchHit: {
             /** @enum {string} */
-            kind: "user" | "workspace" | "domain" | "ticket" | "discount" | "license";
+            kind: "user" | "workspace" | "domain" | "ticket" | "discount" | "license" | "waitlist" | "feedback";
             id: string;
             title: string;
             subtitle: string | null;
@@ -16145,6 +16605,7 @@ export interface components {
             journey: components["schemas"]["AdminUserJourneySummary"];
             tickets: components["schemas"]["AdminUserTicketSummary"][];
             abuse_events: components["schemas"]["AdminUserAbuseSummary"][];
+            payments?: components["schemas"]["AdminUserPayment"][];
         };
         AdminUser: {
             /** Format: uuid */
@@ -16162,6 +16623,16 @@ export interface components {
             keep?: boolean;
             team?: boolean;
             owner?: boolean;
+            plan_code?: string | null;
+            plan_status?: string | null;
+            paid?: boolean;
+            trial?: boolean;
+            country?: string | null;
+            platform?: string | null;
+            source?: string | null;
+            app_version?: string | null;
+            cost_30d_usd?: number;
+            messages_30d?: number;
         };
         AdminUserDailyActivity: {
             date: string;
@@ -16237,10 +16708,78 @@ export interface components {
             /** Format: date-time */
             created_at: string;
         };
+        AdminUserPayment: {
+            /** @enum {string} */
+            kind: "purchase" | "renewal" | "refund" | "clawback" | "cancel" | "checkout" | "trial";
+            /** Format: date-time */
+            at: string;
+            /** Format: uuid */
+            org_id: string | null;
+            store: string | null;
+            product: string | null;
+            amount_usd: number | null;
+            detail: string | null;
+            sandbox: boolean;
+        };
+        AdminUserJourneyPage: {
+            items: components["schemas"]["AdminUserJourneyEvent"][];
+            total: number;
+            has_more: boolean;
+        };
+        AdminUserRunList: {
+            items: components["schemas"]["AdminUserRun"][];
+            total: number;
+            has_more: boolean;
+        };
+        AdminUserRun: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            org_id: string;
+            /** Format: uuid */
+            bot_id: string | null;
+            bot_name: string | null;
+            status: string;
+            trigger: string | null;
+            cost_usd: number;
+            error_code: string | null;
+            error_message: string | null;
+        };
         AdminUserList: {
             items: components["schemas"]["AdminUser"][];
             total?: number;
             has_more?: boolean;
+            counts?: {
+                all: number;
+                active: number;
+                resting: number;
+                removal_soon: number;
+                kept: number;
+                active_7d: number;
+                paid?: number;
+                free?: number;
+                trial?: number;
+                team?: number;
+                came_back?: number;
+                joined_today?: number;
+                joined_7d?: number;
+            };
+            facets?: {
+                platforms: {
+                    key: string;
+                    count: number;
+                }[];
+                sources: {
+                    key: string;
+                    count: number;
+                }[];
+                countries: {
+                    key: string;
+                    count: number;
+                }[];
+            };
         };
         AdminVendorList: {
             items: components["schemas"]["AdminVendor"][];
@@ -16429,6 +16968,36 @@ export interface components {
             reset_eligibility?: boolean;
             allow_paid?: boolean;
         };
+        AdminAuditList: {
+            items: components["schemas"]["AdminAuditEntry"][];
+            total: number;
+            has_more: boolean;
+            counts: {
+                owner: number;
+                agent: number;
+                refused: number;
+            };
+        };
+        AdminAuditEntry: {
+            id: string;
+            /** Format: date-time */
+            at: string;
+            actor_id: string | null;
+            actor_email: string | null;
+            kind: string;
+            method: string;
+            route: string;
+            operation: string;
+            target_type: string | null;
+            target_id: string | null;
+            summary: string;
+            status: number;
+            details: {
+                [key: string]: unknown;
+            };
+            ip_country: string | null;
+            user_agent: string | null;
+        };
         AdminDiscount: {
             id: string;
             code: string;
@@ -16548,6 +17117,8 @@ export interface components {
             expected_total?: number;
             /** @description ISO 4217 currency code matching expected_total (e.g. USD) */
             expected_currency?: string;
+            /** @description The app's language (BCP 47). Dodo's checkout shows in it when supported; else Accept-Language decides */
+            locale?: string;
             /** @description Only start a new subscription. When the workspace already has one, answer 409 subscription_exists instead of changing it (the app previews first) */
             new_subscription_only?: boolean;
         };
@@ -16688,6 +17259,8 @@ export interface components {
                 [key: string]: number;
             };
             price_label: string | null;
+            price_amount?: number | null;
+            price_currency?: string | null;
             web: boolean;
             store_product_ids: {
                 [key: string]: string;
@@ -16701,6 +17274,8 @@ export interface components {
             credits_usd: number;
             web: boolean;
             price_label?: string | null;
+            price_amount?: number | null;
+            price_currency?: string | null;
             store_product_ids?: {
                 [key: string]: string;
             };
@@ -16815,6 +17390,7 @@ export interface components {
             reset_id: string | null;
             /** Format: uuid */
             org_id: string | null;
+            org_name?: string | null;
             /** Format: uuid */
             actor_id: string | null;
             action: string;
@@ -16872,6 +17448,8 @@ export interface components {
             code_plans: string[];
             max_months: number;
             max_active: number;
+            readonly running_count?: number;
+            readonly total_count?: number;
         };
         CreatedCompCode: {
             /** Format: uuid */
@@ -17190,6 +17768,11 @@ export interface components {
             authorization_code?: string;
             /** @description Apple's refresh token from the browser sign-in (Supabase Auth's provider_refresh_token) */
             refresh_token?: string;
+        };
+        SetAnalyticsInstanceRequest: {
+            /** @enum {string} */
+            platform: "android" | "ios" | "macos";
+            app_instance_id: string;
         };
         SetAttributionRequest: {
             /** @enum {string} */
@@ -20453,6 +21036,10 @@ export interface components {
             pending_usd: number;
             payable_usd: number;
             paid_usd: number;
+            commissions?: number;
+            revenue_usd?: number;
+            /** Format: date-time */
+            next_payout_at?: string | null;
             /** Format: date-time */
             created_at: string;
         };
@@ -20514,6 +21101,10 @@ export interface components {
                 paid_usd: number;
                 unread_charges: number;
                 sync_failed: number;
+                commissions?: number;
+                revenue_usd?: number;
+                /** Format: date-time */
+                next_payout_at?: string | null;
             };
             partners: components["schemas"]["AdminPartner"][];
         };
@@ -20859,6 +21450,8 @@ export interface components {
             stats: components["schemas"]["WaitlistStats"];
             gate: components["schemas"]["SignupGateState"];
             items: components["schemas"]["WaitlistEntry"][];
+            total?: number;
+            has_more?: boolean;
         };
         WaitlistStats: {
             waiting: number;
@@ -20884,6 +21477,14 @@ export interface components {
                 first_chat: number;
             }[];
             last_batch?: components["schemas"]["WaitlistBatch"];
+            days?: {
+                day: string;
+                listed: number;
+                admitted: number;
+                joined: number;
+            }[];
+            median_hours_to_invite?: number | null;
+            median_hours_to_join?: number | null;
         };
         WaitlistBatch: {
             day: string;
@@ -21015,6 +21616,16 @@ export interface components {
         };
         SelfhostLicenseList: {
             items: components["schemas"]["SelfhostLicenseRow"][];
+            total?: number;
+            has_more?: boolean;
+            counts?: {
+                all: number;
+                personal: number;
+                trial: number;
+                business: number;
+                revoked: number;
+                renewals_due_30d: number;
+            };
         };
         SelfhostLicenseRow: {
             /** Format: uuid */
@@ -21732,7 +22343,16 @@ export interface components {
             };
             balance_usd: number | null;
             orders: components["schemas"]["AdminDomainOrder"][];
+            recent_orders?: components["schemas"]["AdminDomainOrder"][];
             domains: components["schemas"]["AdminDomain"][];
+            total?: number;
+            has_more?: boolean;
+            domain_counts?: {
+                all: number;
+                live: number;
+                suspended: number;
+                expiring: number;
+            };
         };
         AdminDomainOrder: components["schemas"]["DomainOrder"] & {
             /** Format: uuid */
@@ -22776,6 +23396,108 @@ export interface operations {
             };
         };
     };
+    getSupportTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ticket */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportTicketDetail"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSupportTicketStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetSupportTicketStatus"];
+            };
+        };
+        responses: {
+            /** @description Ticket */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportTicketRow"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSupportWebConfig: {
         parameters: {
             query?: never;
@@ -22839,6 +23561,9 @@ export interface operations {
             query?: {
                 status?: "new" | "read" | "done" | "all";
                 kind?: "idea" | "like" | "dislike" | "confusing";
+                q?: string;
+                limit?: number;
+                offset?: number | null;
             };
             header?: never;
             path?: never;
@@ -22879,6 +23604,9 @@ export interface operations {
         parameters: {
             query?: {
                 status?: "open" | "closed" | "all";
+                q?: string;
+                limit?: number;
+                offset?: number | null;
             };
             header?: never;
             path?: never;
@@ -22937,6 +23665,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeedbackRow"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    replySupportTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportTicketReplyRequest"];
+            };
+        };
+        responses: {
+            /** @description Ticket */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportTicketDetail"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description Not authenticated */
@@ -23059,59 +23858,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeedbackRow"];
-                };
-            };
-            /** @description Not authenticated */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    setSupportTicketStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                reference: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetSupportTicketStatus"];
-            };
-        };
-        responses: {
-            /** @description Ticket */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SupportTicketRow"];
                 };
             };
             /** @description Not authenticated */
@@ -23557,7 +24303,10 @@ export interface operations {
     listContentReports: {
         parameters: {
             query?: {
-                status?: "open" | "actioned" | "dismissed" | "all";
+                status?: "open" | "actioned" | "dismissed" | "done" | "all";
+                target_kind?: string;
+                limit?: number;
+                offset?: number | null;
             };
             header?: never;
             path?: never;
@@ -34166,7 +34915,11 @@ export interface operations {
     };
     adminAbuseEvents: {
         parameters: {
-            query?: never;
+            query?: {
+                kinds?: string;
+                limit?: number;
+                offset?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -34482,7 +35235,10 @@ export interface operations {
     };
     adminAgentRequests: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number;
+                log_limit?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -35011,8 +35767,10 @@ export interface operations {
                 feature?: string;
                 model?: string;
                 org_id?: string;
+                user_id?: string;
                 app?: string;
                 include_fixed?: "true" | "false";
+                exclude_team?: "true" | "false";
             };
             header?: never;
             path?: never;
@@ -35097,8 +35855,10 @@ export interface operations {
                 feature?: string;
                 model?: string;
                 org_id?: string;
+                user_id?: string;
                 app?: string;
                 include_fixed?: "true" | "false";
+                exclude_team?: "true" | "false";
             };
             header?: never;
             path?: never;
@@ -35453,6 +36213,11 @@ export interface operations {
             query?: {
                 hours?: number;
                 limit?: number;
+                offset?: number | null;
+                /** @description Include runs by team accounts (admin_team_users); default false */
+                include_team?: "true" | "false";
+                /** @description Only this error code */
+                code?: string;
             };
             header?: never;
             path?: never;
@@ -35689,7 +36454,12 @@ export interface operations {
     };
     adminMailAddresses: {
         parameters: {
-            query?: never;
+            query?: {
+                q?: string;
+                filter?: "all" | "active" | "paused" | "retired";
+                limit?: number;
+                offset?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -35706,6 +36476,22 @@ export interface operations {
                         items: components["schemas"]["AdminMailAddress"][];
                         sent_today?: number;
                         send_ceiling?: number | null;
+                        total?: number;
+                        has_more?: boolean;
+                        counts?: {
+                            all: number;
+                            active: number;
+                            paused: number;
+                            retired: number;
+                            auto_paused: number;
+                            workspace_paused: number;
+                        };
+                        daily?: {
+                            day: string;
+                            sent: number;
+                            bounced: number;
+                            complained: number;
+                        }[];
                     };
                 };
             };
@@ -35978,7 +36764,9 @@ export interface operations {
     };
     adminOrgDetail: {
         parameters: {
-            query?: never;
+            query?: {
+                full?: "members" | "bots" | "domains" | "mail_addresses" | "comps" | "abuse_events";
+            };
             header?: never;
             path: {
                 id: string;
@@ -36491,11 +37279,90 @@ export interface operations {
             };
         };
     };
+    adminRevenue: {
+        parameters: {
+            query?: {
+                days?: number;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Revenue for the period */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminRevenue"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     adminSearch: {
         parameters: {
             query: {
                 q: string;
                 limit?: number;
+                include?: string;
             };
             header?: never;
             path?: never;
@@ -36657,12 +37524,122 @@ export interface operations {
             };
         };
     };
+    adminUserJourney: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Journey */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserJourneyPage"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminUserRuns: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Runs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminUserRunList"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     adminUsers: {
         parameters: {
             query?: {
                 q?: string;
-                filter?: "all" | "active" | "resting" | "removal_soon" | "kept";
-                sort?: "last_active" | "created_at" | "email" | "workspaces";
+                filter?: "all" | "active" | "resting" | "removal_soon" | "kept" | "paid" | "free" | "trial" | "team" | "active_7d" | "came_back";
+                sort?: "last_active" | "created_at" | "newest" | "email" | "workspaces" | "cost_30d" | "messages_30d";
+                platform?: string;
+                source?: string;
+                country?: string;
+                joined_from?: string;
+                joined_to?: string;
+                exclude_team?: "true" | "false";
                 limit?: number;
                 offset?: number | null;
             };
@@ -38184,6 +39161,176 @@ export interface operations {
             };
         };
     };
+    adminAuditLog: {
+        parameters: {
+            query?: {
+                q?: string;
+                actor?: string;
+                kind?: "owner" | "agent";
+                target_type?: string;
+                target_id?: string;
+                operation?: string;
+                outcome?: "done" | "refused";
+                from?: string;
+                to?: string;
+                limit?: number;
+                offset?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Activity */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAuditList"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminAuditLogExport: {
+        parameters: {
+            query?: {
+                q?: string;
+                actor?: string;
+                kind?: "owner" | "agent";
+                target_type?: string;
+                target_id?: string;
+                operation?: string;
+                outcome?: "done" | "refused";
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listAdminDiscounts: {
         parameters: {
             query?: never;
@@ -38791,6 +39938,8 @@ export interface operations {
         parameters: {
             query?: {
                 periods?: string;
+                country?: string;
+                prices?: "local";
             };
             header?: never;
             path?: never;
@@ -40462,6 +41611,7 @@ export interface operations {
             query?: {
                 running?: "true" | "false";
                 limit?: number;
+                offset?: number | null;
             };
             header?: never;
             path?: never;
@@ -41777,6 +42927,46 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AppleSignInTokenResult"];
                 };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAnalyticsInstance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAnalyticsInstanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Recorded or skipped */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation failed */
             400: {
@@ -53812,6 +55002,7 @@ export interface operations {
                 partner_id?: string;
                 status?: "pending" | "payable" | "paid" | "held_for_review" | "void";
                 limit?: number;
+                offset?: number | null;
             };
             header?: never;
             path?: never;
@@ -55736,6 +56927,7 @@ export interface operations {
                 q?: string;
                 limit?: number;
                 offset?: number | null;
+                sort?: "batch" | "newest" | "oldest";
             };
             header?: never;
             path?: never;
@@ -58731,7 +59923,12 @@ export interface operations {
     };
     adminDomains: {
         parameters: {
-            query?: never;
+            query?: {
+                q?: string;
+                filter?: "all" | "live" | "suspended" | "expiring";
+                limit?: number;
+                offset?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;

@@ -14,6 +14,22 @@ export const AdminOverview = z
     cost_24h_usd: z.number(),
     computers_running: z.number().int(),
     devices_online: z.number().int(),
+    /**
+     * The same counts with team accounts (admin_team_users) included. The top-level users, orgs,
+     * bots, runs, failed runs and cost leave team accounts out, as Growth does; missing on older
+     * servers, whose top-level numbers include them.
+     */
+    with_team: z
+      .object({
+        users: z.number().int(),
+        orgs: z.number().int(),
+        bots: z.number().int(),
+        runs_24h: z.number().int(),
+        failed_runs_24h: z.number().int(),
+        cost_24h_usd: z.number(),
+      })
+      .optional()
+      .openapi("AdminOverviewWithTeam"),
   })
   .openapi("AdminOverview");
 
@@ -115,6 +131,22 @@ export const AdminUser = z
     team: z.boolean().optional(),
     /** An instance owner: always counted as team. */
     owner: z.boolean().optional(),
+    /** Their best plan across their workspaces (a live one first), and its state. */
+    plan_code: z.string().nullable().optional(),
+    plan_status: z.string().nullable().optional(),
+    /** A live, paid plan in one of their workspaces (not a test purchase, not a comp). */
+    paid: z.boolean().optional(),
+    /** A plan on trial in one of their workspaces. */
+    trial: z.boolean().optional(),
+    /** First-touch country, platform and source, and the app version they first opened. */
+    country: z.string().nullable().optional(),
+    platform: z.string().nullable().optional(),
+    source: z.string().nullable().optional(),
+    app_version: z.string().nullable().optional(),
+    /** What their workspaces' usage cost in the last 30 days. */
+    cost_30d_usd: z.number().optional(),
+    /** Messages they typed in the last 30 days. */
+    messages_30d: z.number().int().optional(),
   })
   .openapi("AdminUser");
 
@@ -137,6 +169,8 @@ export const AdminGrowth = z
     active_30d: z.number().int(),
     /** People who opened the app in the last 7 days. */
     opened_app_7d: z.number().int(),
+    /** People who sent a bot a message in the range. Missing on older servers. */
+    active_in_range: z.number().int().optional(),
     by_day: z.array(
       z
         .object({
@@ -248,6 +282,8 @@ export const AdminGrowth = z
         .object({ code: z.string(), runs: z.number().int(), message: z.string().nullable() })
         .openapi("AdminGrowthFailure"),
     ),
+    /** Failed runs in the range past the top codes in `failures`. Missing on older servers. */
+    failures_other: z.number().int().optional(),
     /** Signups in the range by first-touch platform (web, ios, android, macos, …). */
     by_platform: z
       .array(
@@ -256,12 +292,16 @@ export const AdminGrowth = z
           .openapi("AdminGrowthPlatform"),
       )
       .optional(),
+    /** Signups on platforms past the top 10 in `by_platform`, so the list sums. */
+    by_platform_other: z.number().int().optional(),
     /** Signups in the range by first-touch acquisition source (google, casama.ai, direct, …). */
     by_source: z
       .array(
         z.object({ source: z.string(), signups: z.number().int() }).openapi("AdminGrowthSource"),
       )
       .optional(),
+    /** Signups from sources past the top 10 in `by_source`, so the list sums. */
+    by_source_other: z.number().int().optional(),
     /**
      * People by the language Casama speaks to them in: the one they picked, else their device's,
      * else English (LOCALIZATION-PLAN §6). Team accounts excluded.
@@ -313,6 +353,13 @@ export const AdminGrowth = z
             .object({ detail: z.string(), count: z.number().int() })
             .openapi("AdminGrowthConnectionFailure"),
         ),
+        /** Paywall sources past the top 20 in `by_source`, summed. Missing on older servers. */
+        by_source_other: z
+          .object({ views: z.number().int(), checkouts: z.number().int() })
+          .optional()
+          .openapi("AdminGrowthPaywallOther"),
+        /** Connection failures past the top 8 in `connection_failures`. */
+        connection_failures_other: z.number().int().optional(),
       })
       .openapi("AdminGrowthConversion")
       .optional(),
@@ -471,6 +518,9 @@ export const AdminOrg = z
     cost_30d_usd: z.number(),
     suspended_at: z.string().nullable().optional(),
     suspended_reason: z.string().nullable().optional(),
+    // Made by a team account (`admin_team_users`), so its spend isn't a customer's.
+    team: z.boolean().optional(),
+    created_at: z.string().optional(),
   })
   .openapi("AdminOrg");
 
@@ -745,7 +795,13 @@ export const AdminAgentLogEntry = z
   .openapi("AdminAgentLogEntry");
 
 export const AdminAgentRequestList = z
-  .object({ items: z.array(AdminAgentRequest), log: z.array(AdminAgentLogEntry) })
+  .object({
+    items: z.array(AdminAgentRequest),
+    log: z.array(AdminAgentLogEntry),
+    /** Every agent request and log line kept, past the ones returned. */
+    total: z.number().int().optional(),
+    log_total: z.number().int().optional(),
+  })
   .openapi("AdminAgentRequestList");
 
 /** A passkey or PIN check recorded on this sign-in session (D-452). */
@@ -927,6 +983,12 @@ export const AdminPlan = z
     }),
     paywall_popular: z.boolean().openapi({ description: 'Marked "Most popular" on the paywall' }),
     workspaces: z.number().int().openapi({ description: "Workspaces on this plan now" }),
+    /** Live subscriptions on this plan, split (docs/ADMIN-VISIBILITY-PLAN.md §4 item 1). */
+    paying: z.number().int().optional(),
+    trialing: z.number().int().optional(),
+    comped: z.number().int().optional().openapi({ description: "Free plans given by the owner" }),
+    test: z.number().int().optional().openapi({ description: "Test purchases" }),
+    mrr_usd: z.number().nullable().optional(),
   })
   .openapi("AdminPlan");
 
@@ -1133,6 +1195,25 @@ export const ServerCapacity = z
     providers: z.array(ProviderCapacity).optional().openapi({
       description: "Cloud computer providers in use (InstaBox); missing on older servers",
     }),
+    queues: z
+      .array(
+        z
+          .object({
+            queue: z
+              .string()
+              .openapi({ description: "Worker queue name (runs, …); none = not queued" }),
+            enqueued: z.number().int().openapi({ description: "Waiting for a worker" }),
+            running: z.number().int().openapi({ description: "Started and not finished" }),
+            oldest_wait_s: z
+              .number()
+              .int()
+              .nullable()
+              .openapi({ description: "How long the oldest waiting job has waited, in seconds" }),
+          })
+          .openapi("WorkerQueue"),
+      )
+      .optional()
+      .openapi({ description: "Worker job backlog by queue; missing on older servers" }),
   })
   .openapi("ServerCapacity");
 
@@ -1175,6 +1256,22 @@ export const ModelSpeed = z
         ttft_p50_1d_ms: z.number().int().nullable(),
       }),
     ),
+    by_day: z
+      .array(
+        z
+          .object({
+            day: z.string(),
+            calls: z.number().int(),
+            ttft_p50_ms: z.number().int().nullable(),
+            ttft_p90_ms: z.number().int().nullable(),
+            model_p50_ms: z.number().int().nullable(),
+            model_p90_ms: z.number().int().nullable(),
+            cache_hit_rate: z.number().nullable(),
+          })
+          .openapi("ModelSpeedDay"),
+      )
+      .optional()
+      .openapi({ description: "The last 30 UTC days, oldest first; missing on older servers" }),
     ignored: z.array(
       z.object({
         provider: z.string().openapi({ description: "OpenRouter slug" }),
@@ -1369,6 +1466,22 @@ export const AdminUserAbuseSummary = z
   })
   .openapi("AdminUserAbuseSummary");
 
+/** One money event for a person: a charge, renewal, refund, cancel or checkout attempt. */
+export const AdminUserPayment = z
+  .object({
+    kind: z.enum(["purchase", "renewal", "refund", "clawback", "cancel", "checkout", "trial"]),
+    at: ts,
+    org_id: Uuid.nullable(),
+    /** dodo, app_store, google_play, or the paywall for a checkout attempt. */
+    store: z.string().nullable(),
+    product: z.string().nullable(),
+    amount_usd: z.number().nullable(),
+    /** Paywall source for a checkout, offer code for a charge, status for a cancel. */
+    detail: z.string().nullable(),
+    sandbox: z.boolean(),
+  })
+  .openapi("AdminUserPayment");
+
 /** Unified user profile for Admin Console v2 (metadata, usage, billing, journey — never chat text). */
 export const AdminUserDetail = z
   .object({
@@ -1403,8 +1516,38 @@ export const AdminUserDetail = z
     journey: AdminUserJourneySummary.nullable(),
     tickets: z.array(AdminUserTicketSummary),
     abuse_events: z.array(AdminUserAbuseSummary),
+    /** Purchases, renewals, refunds, cancels and checkout attempts, newest first (at most 100). */
+    payments: z.array(AdminUserPayment).optional(),
   })
   .openapi("AdminUserDetail");
+
+/** One of a person's runs (metadata only, never chat text). */
+export const AdminUserRun = z
+  .object({
+    id: Uuid,
+    created_at: ts,
+    org_id: Uuid,
+    bot_id: Uuid.nullable(),
+    bot_name: z.string().nullable(),
+    status: z.string(),
+    trigger: z.string().nullable(),
+    cost_usd: z.number(),
+    error_code: z.string().nullable(),
+    error_message: z.string().nullable(),
+  })
+  .openapi("AdminUserRun");
+
+export const AdminUserRunList = z
+  .object({ items: z.array(AdminUserRun), total: z.number().int(), has_more: z.boolean() })
+  .openapi("AdminUserRunList");
+
+export const AdminUserJourneyPage = z
+  .object({
+    items: z.array(AdminUserJourneyEvent),
+    total: z.number().int(),
+    has_more: z.boolean(),
+  })
+  .openapi("AdminUserJourneyPage");
 
 export const AdminOrgMemberSummary = z
   .object({
@@ -1413,6 +1556,7 @@ export const AdminOrgMemberSummary = z
     display_name: z.string().nullable(),
     role: z.string(),
     last_active_at: ts.nullable(),
+    joined_at: ts.nullable().optional(),
   })
   .openapi("AdminOrgMemberSummary");
 
@@ -1421,8 +1565,48 @@ export const AdminOrgBotSummary = z
     id: Uuid,
     name: z.string(),
     created_at: ts,
+    // Activity in the last 30 days (ADMIN-VISIBILITY-PLAN §4.3).
+    runs_30d: z.number().int().optional(),
+    failed_runs_30d: z.number().int().optional(),
+    messages_30d: z.number().int().optional(),
+    last_run_at: ts.nullable().optional(),
+    // The model it used most in 30 days, else the one its settings pick.
+    model: z.string().nullable().optional(),
+    channels: z.array(z.string()).optional(),
+    archived: z.boolean().optional(),
   })
   .openapi("AdminOrgBotSummary");
+
+export const AdminOrgChannelSummary = z
+  .object({
+    id: Uuid,
+    bot_id: Uuid,
+    kind: z.string(),
+    name: z.string(),
+    enabled: z.boolean(),
+    last_inbound_at: ts.nullable(),
+    has_error: z.boolean(),
+  })
+  .openapi("AdminOrgChannelSummary");
+
+export const AdminOrgComputerSummary = z
+  .object({
+    id: Uuid,
+    name: z.string(),
+    kind: z.string(),
+    state: z.string(),
+    last_active_at: ts.nullable(),
+    hours_30d: z.number(),
+  })
+  .openapi("AdminOrgComputerSummary");
+
+export const AdminOrgDailyRuns = z
+  .object({
+    date: z.string(),
+    runs: z.number().int(),
+    failed: z.number().int(),
+  })
+  .openapi("AdminOrgDailyRuns");
 
 export const AdminOrgDomainSummary = z
   .object({
@@ -1458,19 +1642,49 @@ export const AdminOrgDetail = z
       failed_runs_30d: z.number().int(),
       by_kind_30d: z.array(AdminUsageSlice),
       top_models_30d: z.array(AdminUsageSlice),
+      messages_30d: z.number().int().optional(),
+      computer_hours_30d: z.number().optional(),
+      by_day_14d: z.array(AdminOrgDailyRuns).optional(),
     }),
+    created_at: ts.nullable().optional(),
     members: z.array(AdminOrgMemberSummary),
     bots: z.array(AdminOrgBotSummary),
     domains: z.array(AdminOrgDomainSummary),
     mail_addresses: z.array(AdminOrgMailSummary),
     comps: z.array(AdminUserCompSummary),
     abuse_events: z.array(AdminUserAbuseSummary),
+    channels: z.array(AdminOrgChannelSummary).optional(),
+    computers: z.array(AdminOrgComputerSummary).optional(),
+    // Full sizes of the lists above, which are capped unless `full` asks for one in whole.
+    totals: z
+      .object({
+        members: z.number().int(),
+        bots: z.number().int(),
+        domains: z.number().int(),
+        mail_addresses: z.number().int(),
+        comps: z.number().int(),
+        abuse_events: z.number().int(),
+        channels: z.number().int(),
+        computers: z.number().int(),
+      })
+      .optional(),
   })
   .openapi("AdminOrgDetail");
 
 export const AdminSearchHit = z
   .object({
-    kind: z.enum(["user", "workspace", "domain", "ticket", "discount", "license"]),
+    // waitlist and feedback come back only when the request asks for them (`include`), so
+    // older apps with a closed enum never see them.
+    kind: z.enum([
+      "user",
+      "workspace",
+      "domain",
+      "ticket",
+      "discount",
+      "license",
+      "waitlist",
+      "feedback",
+    ]),
     id: z.string(),
     title: z.string(),
     subtitle: z.string().nullable(),
@@ -1481,6 +1695,8 @@ export const AdminSearchHit = z
 export const AdminSearchResponse = z
   .object({
     items: z.array(AdminSearchHit),
+    /** Kinds with more matches than came back, for "See all in <section>". */
+    more: z.record(z.string(), z.boolean()).optional(),
   })
   .openapi("AdminSearchResponse");
 
@@ -1504,5 +1720,12 @@ export const AdminFailedRun = z
 export const AdminFailedRunList = z
   .object({
     items: z.array(AdminFailedRun),
+    /** Every failed run in the window that matches (team runs per include_team). */
+    total: z.number().int().optional(),
+    has_more: z.boolean().optional(),
+    /** Failed runs in the window by error code, most first, over every match. */
+    by_code: z
+      .array(z.object({ code: z.string(), runs: z.number().int() }).openapi("AdminFailedRunCode"))
+      .optional(),
   })
   .openapi("AdminFailedRunList");

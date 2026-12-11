@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/admin_org_daily_runs.dart';
 import 'package:casama_api/src/model/admin_usage_slice.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -36,6 +37,12 @@ class AdminOrgDetailUsage {
     required  this.byKind30d,
 
     required  this.topModels30d,
+
+     this.messages30d,
+
+     this.computerHours30d,
+
+     this.byDay14d,
   });
 
   @JsonKey(
@@ -134,6 +141,42 @@ class AdminOrgDetailUsage {
 
 
 
+  @JsonKey(
+    
+    name: r'messages_30d',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? messages30d;
+
+
+
+  @JsonKey(
+    
+    name: r'computer_hours_30d',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? computerHours30d;
+
+
+
+  @JsonKey(
+    
+    name: r'by_day_14d',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminOrgDailyRuns>? byDay14d;
+
+
+
 
 
     @override
@@ -145,7 +188,10 @@ class AdminOrgDetailUsage {
       other.runs30d == runs30d &&
       other.failedRuns30d == failedRuns30d &&
       other.byKind30d == byKind30d &&
-      other.topModels30d == topModels30d;
+      other.topModels30d == topModels30d &&
+      other.messages30d == messages30d &&
+      other.computerHours30d == computerHours30d &&
+      other.byDay14d == byDay14d;
 
     @override
     int get hashCode =>
@@ -156,7 +202,10 @@ class AdminOrgDetailUsage {
         runs30d.hashCode +
         failedRuns30d.hashCode +
         byKind30d.hashCode +
-        topModels30d.hashCode;
+        topModels30d.hashCode +
+        messages30d.hashCode +
+        computerHours30d.hashCode +
+        byDay14d.hashCode;
 
   factory AdminOrgDetailUsage.fromJson(Map<String, dynamic> json) => _$AdminOrgDetailUsageFromJson(json);
 

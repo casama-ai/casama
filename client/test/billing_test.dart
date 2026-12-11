@@ -948,6 +948,8 @@ void main() {
             'paywall_kind': 'regular',
             'default_plan': 'pro',
             'default_period': 'month',
+            'price_currency': 'USD',
+            'localized': false,
             'trial_days': 0,
           },
         },

@@ -101,6 +101,45 @@ void main() {
     );
   });
 
+  testWidgets('web prices show in Dodo\'s local currency (DODO-LOCALIZATION-PLAN)', (tester) async {
+    await setSize(tester, const Size(430, 932));
+    final events = <(String, Map<String, Object?>?)>[];
+    Analytics.onCaptureForTest = (event, props) => events.add((event, props));
+    addTearDown(() => Analytics.onCaptureForTest = null);
+
+    const php = {
+      'plus_weekly': 449,
+      'plus': 899,
+      'plus_yearly': 8999,
+      'pro_weekly': 1149,
+      'pro': 2299,
+      'pro_yearly': 22999,
+    };
+    final plans = [
+      for (final p in _threePeriodPlans())
+        php[p.code] == null
+            ? p
+            : p.copyWith(
+                priceLabel: '₱${php[p.code]}',
+                priceAmount: php[p.code],
+                priceCurrency: 'PHP',
+              ),
+    ];
+    final backend = FakeBackend()
+      ..billingEnabled = true
+      ..trialAvailable = true
+      ..catalogPlans = plans;
+    await pumpPaywall(tester, backend, platform: TargetPlatform.linux, weeklyFirst: true);
+
+    final view = events.firstWhere((e) => e.$1 == 'paywall_view').$2!;
+    expect(view['price_currency'], 'PHP');
+    expect(view['localized'], true);
+    final texts = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data ?? '').join('\n');
+    expect(texts, contains('₱'));
+    expect(texts, isNot(contains(r'$8,999')));
+    expect(texts, isNot(contains(r'$899')));
+  });
+
   testWidgets('trial toggle shows on Android/desktop, hides on iOS/macOS, and switches to trial plan', (tester) async {
     final events = <(String, Map<String, Object?>?)>[];
     Analytics.onCaptureForTest = (event, props) => events.add((event, props));

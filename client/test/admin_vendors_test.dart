@@ -87,6 +87,36 @@ List<Map<String, Object?>> _mixed() => [
 ];
 
 void main() {
+  test('a balance runs out at its recent pace, counted from the last top-up', () {
+    final now = DateTime.utc(2026, 11, 20, 12);
+    Map<String, Object?> reading(int daysAgo, num remaining) => {
+      'checked_at': now.subtract(Duration(days: daysAgo)).toIso8601String(),
+      'used': null,
+      'remaining': remaining,
+      'limit_value': null,
+      'resets_at': null,
+      'status': 'ok',
+      'source': 'api',
+      'error': null,
+    };
+    AdminVendor balance(List<Map<String, Object?>> history) =>
+        AdminVendor.fromJson(_vendorJson(vendor: 'openrouter', label: 'OpenRouter', kind: 'balance', unit: 'usd', history: history));
+    // Newest first: 40 left, falling 2 a day since a top-up 5 days ago.
+    final v = balance([reading(0, 40), reading(2, 44), reading(5, 50), reading(6, 5)]);
+    expect(vendorDaysLeft(v, now: now), 20);
+    // Not falling, or one reading: no estimate.
+    expect(vendorDaysLeft(balance([reading(0, 40), reading(3, 40)]), now: now), isNull);
+    expect(vendorDaysLeft(balance([reading(0, 40)]), now: now), isNull);
+    // A quota is never a balance.
+    expect(vendorDaysLeft(AdminVendor.fromJson(_vendorJson(vendor: 'q', label: 'Q')), now: now), isNull);
+  });
+
+  test('monthly renewals spread each enabled plan over its months', () {
+    AdminVendor plan(String id, num usd, int months, {bool enabled = true}) =>
+        AdminVendor.fromJson({..._vendorJson(vendor: id, label: id, kind: 'renewal', enabled: enabled), 'renewal_usd': usd, 'renewal_months': months});
+    expect(vendorMonthlyRenewals([plan('a', 120, 12), plan('b', 20, 1), plan('c', 99, 1, enabled: false)]), 30);
+  });
+
   testWidgets('a low vendor gets a badge for the side list and the overview', (tester) async {
     late Map<AdminSection, AdminBadge> badges;
     await tester.pumpWidget(

@@ -26,7 +26,9 @@ abstract class SelfhostApi {
   /// comes from. Fails with 400 `bad_email` or `disposable_email`.
   Future<void> admit(String email);
 
-  Future<List<LicenseRecord>> adminLicenses({String? query, String? edition});
+  /// The newest [limit] licenses matching [query] and [edition], with a total and counts over
+  /// every match (null from an older Cloud).
+  Future<LicenseListPage> adminLicenses({String? query, String? edition, int limit = 50});
   Future<CreatedBusinessLicense> adminCreateLicense(NewBusinessLicense request);
   Future<LicenseRecord> adminRevoke(String id);
   Future<SelfhostServerStats> adminStats();
@@ -82,14 +84,14 @@ class HttpSelfhostApi implements SelfhostApi {
   }
 
   @override
-  Future<List<LicenseRecord>> adminLicenses({String? query, String? edition}) async {
+  Future<LicenseListPage> adminLicenses({String? query, String? edition, int limit = 50}) async {
     final q = query?.trim();
     final r = await dio.get<Map<String, dynamic>>(
       '/v1/admin/selfhost/licenses',
-      queryParameters: {if (q != null && q.isNotEmpty) 'q': q, 'edition': ?edition, 'limit': 500},
+      queryParameters: {if (q != null && q.isNotEmpty) 'q': q, 'edition': ?edition, 'limit': limit},
       options: _authed,
     );
-    return [for (final row in (r.data?['items'] as List? ?? const [])) LicenseRecord.fromJson(row as Map<String, dynamic>)];
+    return LicenseListPage.fromJson(r.data ?? const {});
   }
 
   @override
@@ -209,6 +211,63 @@ class CreatedBusinessLicense {
 }
 
 /// One license Casama Cloud issued (`LicenseRecord`); the key itself is never listed.
+/// One page of the admin license list: its rows, how many match in all, and counts by edition.
+class LicenseListPage {
+  const LicenseListPage({required this.items, this.total, this.hasMore, this.counts});
+
+  factory LicenseListPage.fromJson(Map<String, dynamic> j) {
+    final c = j['counts'];
+    return LicenseListPage(
+      items: [for (final row in (j['items'] as List? ?? const [])) LicenseRecord.fromJson(row as Map<String, dynamic>)],
+      total: _int(j['total']),
+      hasMore: j['has_more'] is bool ? j['has_more'] as bool : null,
+      counts: c is Map<String, dynamic> ? LicenseCounts.fromJson(c) : null,
+    );
+  }
+
+  final List<LicenseRecord> items;
+  final int? total;
+  final bool? hasMore;
+  final LicenseCounts? counts;
+}
+
+/// Licenses matching the search (before the edition filter).
+class LicenseCounts {
+  const LicenseCounts({
+    required this.all,
+    this.personal = 0,
+    this.trial = 0,
+    this.business = 0,
+    this.revoked = 0,
+    this.renewalsDue30d = 0,
+  });
+
+  factory LicenseCounts.fromJson(Map<String, dynamic> j) => LicenseCounts(
+    all: _int(j['all']) ?? 0,
+    personal: _int(j['personal']) ?? 0,
+    trial: _int(j['trial']) ?? 0,
+    business: _int(j['business']) ?? 0,
+    revoked: _int(j['revoked']) ?? 0,
+    renewalsDue30d: _int(j['renewals_due_30d']) ?? 0,
+  );
+
+  final int all;
+  final int personal;
+  final int trial;
+  final int business;
+  final int revoked;
+
+  /// Business licenses, not revoked, whose paid term ends within 30 days.
+  final int renewalsDue30d;
+
+  int of(String? edition) => switch (edition) {
+    'personal' => personal,
+    'trial' => trial,
+    'business' => business,
+    _ => all,
+  };
+}
+
 class LicenseRecord {
   const LicenseRecord({
     required this.id,
@@ -222,6 +281,8 @@ class LicenseRecord {
     this.offline = false,
     this.issuedAt,
     this.expiresAt,
+    this.validUntil,
+    this.lastRenewedAt,
     this.engineVersion,
     this.lastCheckinAt,
     this.members,
@@ -242,6 +303,8 @@ class LicenseRecord {
     offline: j['offline'] == true,
     issuedAt: _date(j['issued_at']),
     expiresAt: _date(j['expires_at']),
+    validUntil: _date(j['valid_until']),
+    lastRenewedAt: _date(j['last_renewed_at']),
     engineVersion: j['engine_version'] as String?,
     lastCheckinAt: _date(j['last_checkin_at']),
     members: _int(j['members']),
@@ -260,7 +323,12 @@ class LicenseRecord {
   final List<String> features;
   final bool offline;
   final DateTime? issuedAt;
+  /// When the signed key runs out (online keys renew it every few weeks).
   final DateTime? expiresAt;
+
+  /// The end of the paid term: renewals stop past it. Null for personal keys.
+  final DateTime? validUntil;
+  final DateTime? lastRenewedAt;
   final String? engineVersion;
   final DateTime? lastCheckinAt;
   final int? members;

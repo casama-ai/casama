@@ -29,6 +29,8 @@ abstract class _$AdminUserDetailCWProxy {
 
   AdminUserDetail abuseEvents(List<AdminUserAbuseSummary> abuseEvents);
 
+  AdminUserDetail payments(List<AdminUserPayment>? payments);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminUserDetail(...).copyWith.fieldName(value)`.
@@ -49,6 +51,7 @@ abstract class _$AdminUserDetailCWProxy {
     AdminUserJourneySummary? journey,
     List<AdminUserTicketSummary> tickets,
     List<AdminUserAbuseSummary> abuseEvents,
+    List<AdminUserPayment>? payments,
   });
 }
 
@@ -99,6 +102,10 @@ class _$AdminUserDetailCWProxyImpl implements _$AdminUserDetailCWProxy {
   AdminUserDetail abuseEvents(List<AdminUserAbuseSummary> abuseEvents) =>
       call(abuseEvents: abuseEvents);
 
+  @override
+  AdminUserDetail payments(List<AdminUserPayment>? payments) =>
+      call(payments: payments);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminUserDetail(...).copyWith.fieldName(value)`.
@@ -120,6 +127,7 @@ class _$AdminUserDetailCWProxyImpl implements _$AdminUserDetailCWProxy {
     Object? journey = const $CopyWithPlaceholder(),
     Object? tickets = const $CopyWithPlaceholder(),
     Object? abuseEvents = const $CopyWithPlaceholder(),
+    Object? payments = const $CopyWithPlaceholder(),
   }) {
     return AdminUserDetail(
       user: user == const $CopyWithPlaceholder() || user == null
@@ -169,6 +177,10 @@ class _$AdminUserDetailCWProxyImpl implements _$AdminUserDetailCWProxy {
           ? _value.abuseEvents
           // ignore: cast_nullable_to_non_nullable
           : abuseEvents as List<AdminUserAbuseSummary>,
+      payments: payments == const $CopyWithPlaceholder()
+          ? _value.payments
+          // ignore: cast_nullable_to_non_nullable
+          : payments as List<AdminUserPayment>?,
     );
   }
 }
@@ -277,6 +289,12 @@ AdminUserDetail _$AdminUserDetailFromJson(
             )
             .toList(),
       ),
+      payments: $checkedConvert(
+        'payments',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => AdminUserPayment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
     );
     return val;
   },
@@ -300,4 +318,5 @@ Map<String, dynamic> _$AdminUserDetailToJson(AdminUserDetail instance) =>
       'journey': instance.journey?.toJson(),
       'tickets': instance.tickets.map((e) => e.toJson()).toList(),
       'abuse_events': instance.abuseEvents.map((e) => e.toJson()).toList(),
+      'payments': ?instance.payments?.map((e) => e.toJson()).toList(),
     };

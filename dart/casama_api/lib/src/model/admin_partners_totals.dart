@@ -29,6 +29,12 @@ class AdminPartnersTotals {
     required  this.unreadCharges,
 
     required  this.syncFailed,
+
+     this.commissions,
+
+     this.revenueUsd,
+
+     this.nextPayoutAt,
   });
 
   @JsonKey(
@@ -91,6 +97,42 @@ class AdminPartnersTotals {
 
 
 
+  @JsonKey(
+    
+    name: r'commissions',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? commissions;
+
+
+
+  @JsonKey(
+    
+    name: r'revenue_usd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? revenueUsd;
+
+
+
+  @JsonKey(
+    
+    name: r'next_payout_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? nextPayoutAt;
+
+
+
 
 
     @override
@@ -99,7 +141,10 @@ class AdminPartnersTotals {
       other.payableUsd == payableUsd &&
       other.paidUsd == paidUsd &&
       other.unreadCharges == unreadCharges &&
-      other.syncFailed == syncFailed;
+      other.syncFailed == syncFailed &&
+      other.commissions == commissions &&
+      other.revenueUsd == revenueUsd &&
+      other.nextPayoutAt == nextPayoutAt;
 
     @override
     int get hashCode =>
@@ -107,7 +152,10 @@ class AdminPartnersTotals {
         payableUsd.hashCode +
         paidUsd.hashCode +
         unreadCharges.hashCode +
-        syncFailed.hashCode;
+        syncFailed.hashCode +
+        commissions.hashCode +
+        revenueUsd.hashCode +
+        (nextPayoutAt == null ? 0 : nextPayoutAt.hashCode);
 
   factory AdminPartnersTotals.fromJson(Map<String, dynamic> json) => _$AdminPartnersTotalsFromJson(json);
 

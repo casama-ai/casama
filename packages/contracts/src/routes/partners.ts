@@ -129,7 +129,8 @@ export const listAdminPartnerCommissions = createRoute({
     query: z.object({
       partner_id: Uuid.optional(),
       status: z.enum(["pending", "payable", "paid", "held_for_review", "void"]).optional(),
-      limit: z.coerce.number().int().min(1).max(500).optional(),
+      limit: z.coerce.number().int().min(1).max(5000).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
     }),
   },
   responses: { ...errors, 200: jsonResponse("Commissions", z.array(AdminPartnerCommission)) },

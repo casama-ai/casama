@@ -575,18 +575,11 @@ class _Ga4Panel extends StatelessWidget {
                 ),
                 const SizedBox(width: 5),
                 Expanded(
-                  child: Text(
-                    data.byCountry
-                        .take(5)
-                        .map(
-                          (c) =>
-                              '${c.country} ${c.users.humanizedCount(locale)}',
-                        )
-                        .join(' · '),
-                    style: context.textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      fontFeatures: AppText.tabular,
-                    ),
+                  child: _CountryList(
+                    countries: [
+                      for (final c in data.byCountry)
+                        '${c.country} ${c.users.humanizedCount(locale)}',
+                    ],
                   ),
                 ),
               ],
@@ -594,6 +587,54 @@ class _Ga4Panel extends StatelessWidget {
           ],
         ],
       ],
+    );
+  }
+}
+
+/// Countries online now: the top five, then "+N more" that opens the rest in place.
+class _CountryList extends StatefulWidget {
+  const _CountryList({required this.countries});
+  final List<String> countries;
+
+  @override
+  State<_CountryList> createState() => _CountryListState();
+}
+
+class _CountryListState extends State<_CountryList> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final style = context.textTheme.bodySmall?.copyWith(
+      color: scheme.onSurfaceVariant,
+      fontFeatures: AppText.tabular,
+    );
+    final shown = _all ? widget.countries : widget.countries.take(5).toList();
+    final more = widget.countries.length - shown.length;
+    return Text.rich(
+      key: const Key('liveCountries'),
+      TextSpan(
+        style: style,
+        children: [
+          TextSpan(text: shown.join(' · ')),
+          if (more > 0 || _all && widget.countries.length > 5)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: InkWell(
+                key: const Key('liveCountriesMore'),
+                onTap: () => setState(() => _all = !_all),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Text(
+                    _all ? 'Show less' : '+$more more',
+                    style: style?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

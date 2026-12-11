@@ -55,6 +55,7 @@ export const listAdminComps = createRoute({
     query: z.object({
       running: z.enum(["true", "false"]).optional(),
       limit: z.coerce.number().int().min(1).max(500).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
     }),
   },
   responses: { ...errors, 200: jsonResponse("Free plans", z.array(Comp)) },

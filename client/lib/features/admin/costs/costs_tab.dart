@@ -21,6 +21,7 @@ import 'cost_currency.dart';
 import 'cost_detail.dart';
 import 'cost_fixed_view.dart';
 import 'cost_format.dart';
+import 'cost_insights.dart';
 import 'cost_skeleton.dart';
 import 'cost_table.dart';
 import 'cost_tiles.dart';
@@ -388,6 +389,17 @@ class _CostsBody extends ConsumerWidget {
                   width: wide ? 132 : double.infinity,
                   child: const CostCurrencyControl(),
                 ),
+                // Shrinks rather than overflows with very large text on a small phone.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: AdminChip(
+                    key: const Key('costExcludeTeam'),
+                    label: 'Exclude team',
+                    icon: LucideIcons.userX,
+                    selected: view.excludeTeam,
+                    onTap: () => notifier.setExcludeTeam(!view.excludeTeam),
+                  ),
+                ),
               ],
             ),
           ),
@@ -432,6 +444,7 @@ class _CostsBody extends ConsumerWidget {
               ),
             ),
           ),
+          if (costs.insights case final insights?) pad(stale(CostInsightsCard(insights: insights))),
           pad(SectionHeader(title: l10n.costDailySpend)),
           pad(
             stale(

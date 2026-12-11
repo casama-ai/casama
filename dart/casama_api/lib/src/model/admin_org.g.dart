@@ -25,6 +25,10 @@ abstract class _$AdminOrgCWProxy {
 
   AdminOrg suspendedReason(String? suspendedReason);
 
+  AdminOrg team(bool? team);
+
+  AdminOrg createdAt(String? createdAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrg(...).copyWith.fieldName(value)`.
@@ -43,6 +47,8 @@ abstract class _$AdminOrgCWProxy {
     num cost30dUsd,
     String? suspendedAt,
     String? suspendedReason,
+    bool? team,
+    String? createdAt,
   });
 }
 
@@ -81,6 +87,12 @@ class _$AdminOrgCWProxyImpl implements _$AdminOrgCWProxy {
   AdminOrg suspendedReason(String? suspendedReason) =>
       call(suspendedReason: suspendedReason);
 
+  @override
+  AdminOrg team(bool? team) => call(team: team);
+
+  @override
+  AdminOrg createdAt(String? createdAt) => call(createdAt: createdAt);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrg(...).copyWith.fieldName(value)`.
@@ -100,6 +112,8 @@ class _$AdminOrgCWProxyImpl implements _$AdminOrgCWProxy {
     Object? cost30dUsd = const $CopyWithPlaceholder(),
     Object? suspendedAt = const $CopyWithPlaceholder(),
     Object? suspendedReason = const $CopyWithPlaceholder(),
+    Object? team = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return AdminOrg(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -139,6 +153,14 @@ class _$AdminOrgCWProxyImpl implements _$AdminOrgCWProxy {
           ? _value.suspendedReason
           // ignore: cast_nullable_to_non_nullable
           : suspendedReason as String?,
+      team: team == const $CopyWithPlaceholder()
+          ? _value.team
+          // ignore: cast_nullable_to_non_nullable
+          : team as bool?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as String?,
     );
   }
 }
@@ -180,6 +202,8 @@ AdminOrg _$AdminOrgFromJson(Map<String, dynamic> json) => $checkedCreate(
       cost30dUsd: $checkedConvert('cost_30d_usd', (v) => v as num),
       suspendedAt: $checkedConvert('suspended_at', (v) => v as String?),
       suspendedReason: $checkedConvert('suspended_reason', (v) => v as String?),
+      team: $checkedConvert('team', (v) => v as bool?),
+      createdAt: $checkedConvert('created_at', (v) => v as String?),
     );
     return val;
   },
@@ -188,6 +212,7 @@ AdminOrg _$AdminOrgFromJson(Map<String, dynamic> json) => $checkedCreate(
     'cost30dUsd': 'cost_30d_usd',
     'suspendedAt': 'suspended_at',
     'suspendedReason': 'suspended_reason',
+    'createdAt': 'created_at',
   },
 );
 
@@ -201,4 +226,6 @@ Map<String, dynamic> _$AdminOrgToJson(AdminOrg instance) => <String, dynamic>{
   'cost_30d_usd': instance.cost30dUsd,
   'suspended_at': ?instance.suspendedAt,
   'suspended_reason': ?instance.suspendedReason,
+  'team': ?instance.team,
+  'created_at': ?instance.createdAt,
 };

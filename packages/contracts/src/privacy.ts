@@ -150,6 +150,17 @@ export const SetAttributionRequest = z
   })
   .openapi("SetAttributionRequest");
 
+/**
+ * This install's GA4 app instance id (D-684, docs/GA4-APP-STREAM-PLAN.md): the random id the Firebase
+ * SDK made, so the server can send the person's key events to the app's GA4 stream.
+ */
+export const SetAnalyticsInstanceRequest = z
+  .object({
+    platform: z.enum(["android", "ios", "macos"]),
+    app_instance_id: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
+  })
+  .openapi("SetAnalyticsInstanceRequest");
+
 /** First-party client conversion funnel event (docs/CONVERSION-FUNNEL-PLAN.md §2.1). */
 export const RecordFunnelEventRequest = z
   .object({

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/date_format.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
@@ -298,6 +299,21 @@ class _Row extends StatelessWidget {
                           tone: AdminTone.warning,
                           icon: LucideIcons.pencil,
                         ),
+                      if ((t.rating ?? 0) > 0)
+                        AdminStatusPill(
+                          '${t.rating}/5',
+                          key: Key('adminTestimonialRating-${t.id}'),
+                          icon: LucideIcons.star,
+                        ),
+                      if (t.consentText != null)
+                        AdminStatusPill(
+                          t.consentAt == null ? 'Consent on record' : 'Consent ${t.consentAt!.toLocal().formattedDate(context)}',
+                          key: Key('adminTestimonialConsent-${t.id}'),
+                          tone: AdminTone.positive,
+                          icon: LucideIcons.shieldCheck,
+                        ),
+                      if ((t.sourceUrl ?? '').isNotEmpty)
+                        AdminStatusPill(Uri.tryParse(t.sourceUrl!)?.host ?? t.sourceUrl!, icon: LucideIcons.link),
                       for (final p in t.places)
                         AdminStatusPill(testimonialPlaceLabel(context, p)),
                     ],

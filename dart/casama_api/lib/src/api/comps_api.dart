@@ -377,6 +377,7 @@ _responseData = rawData == null ? null : deserialize<List<CompCode>, CompCode>(r
   /// Parameters:
   /// * [running] 
   /// * [limit] 
+  /// * [offset] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -389,6 +390,7 @@ _responseData = rawData == null ? null : deserialize<List<CompCode>, CompCode>(r
   Future<Response<List<Comp>>> listAdminComps({ 
     String? running,
     int? limit,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -418,6 +420,7 @@ _responseData = rawData == null ? null : deserialize<List<CompCode>, CompCode>(r
     final _queryParameters = <String, dynamic>{
       if (running != null) r'running': running,
       if (limit != null) r'limit': limit,
+      r'offset': offset,
     };
 
     final _response = await _dio.request<Object>(

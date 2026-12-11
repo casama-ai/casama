@@ -25,6 +25,10 @@ abstract class _$AdminGrowthConversionCWProxy {
     List<AdminGrowthConnectionFailure> connectionFailures,
   );
 
+  AdminGrowthConversion bySourceOther(AdminGrowthPaywallOther? bySourceOther);
+
+  AdminGrowthConversion connectionFailuresOther(int? connectionFailuresOther);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminGrowthConversion(...).copyWith.fieldName(value)`.
@@ -42,6 +46,8 @@ abstract class _$AdminGrowthConversionCWProxy {
     int paid,
     List<AdminGrowthPaywallSource> bySource,
     List<AdminGrowthConnectionFailure> connectionFailures,
+    AdminGrowthPaywallOther? bySourceOther,
+    int? connectionFailuresOther,
   });
 }
 
@@ -84,6 +90,14 @@ class _$AdminGrowthConversionCWProxyImpl
     List<AdminGrowthConnectionFailure> connectionFailures,
   ) => call(connectionFailures: connectionFailures);
 
+  @override
+  AdminGrowthConversion bySourceOther(AdminGrowthPaywallOther? bySourceOther) =>
+      call(bySourceOther: bySourceOther);
+
+  @override
+  AdminGrowthConversion connectionFailuresOther(int? connectionFailuresOther) =>
+      call(connectionFailuresOther: connectionFailuresOther);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminGrowthConversion(...).copyWith.fieldName(value)`.
@@ -102,6 +116,8 @@ class _$AdminGrowthConversionCWProxyImpl
     Object? paid = const $CopyWithPlaceholder(),
     Object? bySource = const $CopyWithPlaceholder(),
     Object? connectionFailures = const $CopyWithPlaceholder(),
+    Object? bySourceOther = const $CopyWithPlaceholder(),
+    Object? connectionFailuresOther = const $CopyWithPlaceholder(),
   }) {
     return AdminGrowthConversion(
       hitLimit: hitLimit == const $CopyWithPlaceholder() || hitLimit == null
@@ -143,6 +159,15 @@ class _$AdminGrowthConversionCWProxyImpl
           ? _value.connectionFailures
           // ignore: cast_nullable_to_non_nullable
           : connectionFailures as List<AdminGrowthConnectionFailure>,
+      bySourceOther: bySourceOther == const $CopyWithPlaceholder()
+          ? _value.bySourceOther
+          // ignore: cast_nullable_to_non_nullable
+          : bySourceOther as AdminGrowthPaywallOther?,
+      connectionFailuresOther:
+          connectionFailuresOther == const $CopyWithPlaceholder()
+          ? _value.connectionFailuresOther
+          // ignore: cast_nullable_to_non_nullable
+          : connectionFailuresOther as int?,
     );
   }
 }
@@ -207,6 +232,16 @@ AdminGrowthConversion _$AdminGrowthConversionFromJson(
             )
             .toList(),
       ),
+      bySourceOther: $checkedConvert(
+        'by_source_other',
+        (v) => v == null
+            ? null
+            : AdminGrowthPaywallOther.fromJson(v as Map<String, dynamic>),
+      ),
+      connectionFailuresOther: $checkedConvert(
+        'connection_failures_other',
+        (v) => (v as num?)?.toInt(),
+      ),
     );
     return val;
   },
@@ -218,6 +253,8 @@ AdminGrowthConversion _$AdminGrowthConversionFromJson(
     'startedTrial': 'started_trial',
     'bySource': 'by_source',
     'connectionFailures': 'connection_failures',
+    'bySourceOther': 'by_source_other',
+    'connectionFailuresOther': 'connection_failures_other',
   },
 );
 
@@ -234,4 +271,6 @@ Map<String, dynamic> _$AdminGrowthConversionToJson(
   'connection_failures': instance.connectionFailures
       .map((e) => e.toJson())
       .toList(),
+  'by_source_other': ?instance.bySourceOther?.toJson(),
+  'connection_failures_other': ?instance.connectionFailuresOther,
 };

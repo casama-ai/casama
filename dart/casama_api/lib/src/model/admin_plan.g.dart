@@ -33,6 +33,16 @@ abstract class _$AdminPlanCWProxy {
 
   AdminPlan workspaces(int workspaces);
 
+  AdminPlan paying(int? paying);
+
+  AdminPlan trialing(int? trialing);
+
+  AdminPlan comped(int? comped);
+
+  AdminPlan test(int? test);
+
+  AdminPlan mrrUsd(num? mrrUsd);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlan(...).copyWith.fieldName(value)`.
@@ -55,6 +65,11 @@ abstract class _$AdminPlanCWProxy {
     bool paywallDefault,
     bool paywallPopular,
     int workspaces,
+    int? paying,
+    int? trialing,
+    int? comped,
+    int? test,
+    num? mrrUsd,
   });
 }
 
@@ -109,6 +124,21 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
   @override
   AdminPlan workspaces(int workspaces) => call(workspaces: workspaces);
 
+  @override
+  AdminPlan paying(int? paying) => call(paying: paying);
+
+  @override
+  AdminPlan trialing(int? trialing) => call(trialing: trialing);
+
+  @override
+  AdminPlan comped(int? comped) => call(comped: comped);
+
+  @override
+  AdminPlan test(int? test) => call(test: test);
+
+  @override
+  AdminPlan mrrUsd(num? mrrUsd) => call(mrrUsd: mrrUsd);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlan(...).copyWith.fieldName(value)`.
@@ -132,6 +162,11 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
     Object? paywallDefault = const $CopyWithPlaceholder(),
     Object? paywallPopular = const $CopyWithPlaceholder(),
     Object? workspaces = const $CopyWithPlaceholder(),
+    Object? paying = const $CopyWithPlaceholder(),
+    Object? trialing = const $CopyWithPlaceholder(),
+    Object? comped = const $CopyWithPlaceholder(),
+    Object? test = const $CopyWithPlaceholder(),
+    Object? mrrUsd = const $CopyWithPlaceholder(),
   }) {
     return AdminPlan(
       code: code == const $CopyWithPlaceholder() || code == null
@@ -194,6 +229,26 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
           ? _value.workspaces
           // ignore: cast_nullable_to_non_nullable
           : workspaces as int,
+      paying: paying == const $CopyWithPlaceholder()
+          ? _value.paying
+          // ignore: cast_nullable_to_non_nullable
+          : paying as int?,
+      trialing: trialing == const $CopyWithPlaceholder()
+          ? _value.trialing
+          // ignore: cast_nullable_to_non_nullable
+          : trialing as int?,
+      comped: comped == const $CopyWithPlaceholder()
+          ? _value.comped
+          // ignore: cast_nullable_to_non_nullable
+          : comped as int?,
+      test: test == const $CopyWithPlaceholder()
+          ? _value.test
+          // ignore: cast_nullable_to_non_nullable
+          : test as int?,
+      mrrUsd: mrrUsd == const $CopyWithPlaceholder()
+          ? _value.mrrUsd
+          // ignore: cast_nullable_to_non_nullable
+          : mrrUsd as num?,
     );
   }
 }
@@ -251,6 +306,11 @@ AdminPlan _$AdminPlanFromJson(Map<String, dynamic> json) => $checkedCreate(
       paywallDefault: $checkedConvert('paywall_default', (v) => v as bool),
       paywallPopular: $checkedConvert('paywall_popular', (v) => v as bool),
       workspaces: $checkedConvert('workspaces', (v) => (v as num).toInt()),
+      paying: $checkedConvert('paying', (v) => (v as num?)?.toInt()),
+      trialing: $checkedConvert('trialing', (v) => (v as num?)?.toInt()),
+      comped: $checkedConvert('comped', (v) => (v as num?)?.toInt()),
+      test: $checkedConvert('test', (v) => (v as num?)?.toInt()),
+      mrrUsd: $checkedConvert('mrr_usd', (v) => v as num?),
     );
     return val;
   },
@@ -261,6 +321,7 @@ AdminPlan _$AdminPlanFromJson(Map<String, dynamic> json) => $checkedCreate(
     'dodoProductId': 'dodo_product_id',
     'paywallDefault': 'paywall_default',
     'paywallPopular': 'paywall_popular',
+    'mrrUsd': 'mrr_usd',
   },
 );
 
@@ -278,6 +339,11 @@ Map<String, dynamic> _$AdminPlanToJson(AdminPlan instance) => <String, dynamic>{
   'paywall_default': instance.paywallDefault,
   'paywall_popular': instance.paywallPopular,
   'workspaces': instance.workspaces,
+  'paying': ?instance.paying,
+  'trialing': ?instance.trialing,
+  'comped': ?instance.comped,
+  'test': ?instance.test,
+  'mrr_usd': ?instance.mrrUsd,
 };
 
 const _$AdminPlanIntervalEnumEnumMap = {

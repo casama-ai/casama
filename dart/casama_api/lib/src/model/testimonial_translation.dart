@@ -28,7 +28,7 @@ class TestimonialTranslation {
   });
 
   @JsonKey(
-
+    
     name: r'quote',
     required: true,
     includeIfNull: false,
@@ -40,7 +40,7 @@ class TestimonialTranslation {
 
 
   @JsonKey(
-
+    
     name: r'role_shown',
     required: false,
     includeIfNull: false,
@@ -52,7 +52,7 @@ class TestimonialTranslation {
 
 
   @JsonKey(
-
+    
     name: r'incentive_note',
     required: false,
     includeIfNull: false,
@@ -87,3 +87,4 @@ class TestimonialTranslation {
   }
 
 }
+

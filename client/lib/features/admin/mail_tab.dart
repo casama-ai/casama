@@ -1,8 +1,15 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/date_format.dart';
+import '../../core/number_format.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
@@ -14,13 +21,12 @@ import 'admin_nav.dart';
 import 'admin_search.dart';
 import 'ui/admin_ui.dart';
 
-final _adminMailProvider = FutureProvider.autoDispose<List<AdminMailAddress>>(
-  (r) => r.watch(backendProvider).adminMailAddresses(),
-);
+typedef _MailQuery = ({String query, String filter, int limit});
 
-/// Mails every workspace sent today and the day's ceiling (BOT-EMAIL-NEXT-PLAN §4).
-final _adminMailSendingProvider = FutureProvider.autoDispose<({int sent, int? ceiling})>(
-  (r) => r.watch(backendProvider).adminMailSending(),
+/// One page of addresses (search, filter and paging run on the server), with counts over every
+/// match, the last 24 hours against the day's ceiling (BOT-EMAIL-NEXT-PLAN §4) and daily volume.
+final _adminMailProvider = FutureProvider.autoDispose.family<AdminMailAddresses200Response, _MailQuery>(
+  (r, q) => r.watch(backendProvider).adminMailPage(query: q.query, filter: q.filter, limit: q.limit),
 );
 
 final _adminMailReservedProvider = FutureProvider.autoDispose<List<String>>(
@@ -38,18 +44,66 @@ class AdminMailTab extends ConsumerStatefulWidget {
 }
 
 class _AdminMailTabState extends ConsumerState<AdminMailTab> {
+  static const _pageSize = 100;
   var _query = '';
   var _filter = 'all';
+  var _limit = _pageSize;
+  Timer? _debounce;
+  // The last page shown, kept on screen while a new search, filter or page loads.
+  AdminMailAddresses200Response? _lastPage;
+
+  _MailQuery get _key => (query: _query.trim(), filter: _filter, limit: _limit);
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearch(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _query = v;
+        _limit = _pageSize;
+      });
+    });
+  }
+
+  void _setFilter(String f) => setState(() {
+    _filter = f;
+    _limit = _pageSize;
+  });
 
   Future<void> _refresh() async {
-    ref.invalidate(_adminMailSendingProvider);
     ref.invalidate(_adminMailReservedProvider);
     ref.invalidate(_adminMailProvider);
     try {
-      await ref.read(_adminMailProvider.future);
+      await ref.read(_adminMailProvider(_key).future);
     } catch (_) {
       // The page shows the error.
     }
+  }
+
+  /// Lifts a workspace-wide mail pause (D-551) and its addresses' automatic pauses.
+  Future<void> _resumeWorkspace(AdminMailAddress a) async {
+    final l10n = context.l10n;
+    final orgId = a.orgId;
+    if (orgId == null) return;
+    final ok = await showConfirm(
+      context: context,
+      icon: LucideIcons.play,
+      title: l10n.adminMailResumeWorkspace,
+      message: a.workspacePauseReason == null ? a.orgName : '${a.orgName}: ${a.workspacePauseReason}',
+      confirmLabel: l10n.adminMailResumeWorkspace,
+      confirmKey: const Key('confirmMailResumeWorkspace'),
+    );
+    if (!ok || !mounted) return;
+    final resumed = await runGuarded(context, () => ref.read(backendProvider).resumeWorkspaceMail(orgId));
+    if (resumed == null || !mounted) return;
+    showSuccess(context, resumed ? l10n.adminMailResumedDone : l10n.adminMailAlreadyActive);
+    ref.invalidate(_adminMailProvider);
   }
 
   Future<void> _setStatus(AdminMailAddress a, String status) async {
@@ -117,8 +171,10 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
 
   @override
   Widget build(BuildContext context) {
-    return AsyncView<List<AdminMailAddress>>(
-      value: ref.watch(_adminMailProvider),
+    final value = ref.watch(_adminMailProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    return AsyncView<AdminMailAddresses200Response>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
       onRetry: _refresh,
       loading: const SkeletonPage(
         maxWidth: kAdminContentMaxWidth,
@@ -134,49 +190,73 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
     );
   }
 
-  Widget _content(List<AdminMailAddress> items) {
+  Widget _content(AdminMailAddresses200Response page) {
     final l10n = context.l10n;
+    final items = page.items;
     final reserved = ref.watch(_adminMailReservedProvider).value ?? const <String>[];
-    final sending = ref.watch(_adminMailSendingProvider).value;
+    // The server counts and searches every address; only an older server leaves it to the
+    // loaded rows.
+    final c = page.counts;
     final q = _query.trim().toLowerCase();
-    final shown = [
-      for (final a in items)
-        if (_matches(a, _filter) &&
-            (q.isEmpty ||
-                a.address.toLowerCase().contains(q) ||
-                a.botName.toLowerCase().contains(q) ||
-                a.orgName.toLowerCase().contains(q)))
-          a,
-    ];
-    final paused = items.where((a) => a.status == AdminMailAddressStatusEnum.paused).length;
-    final autoPaused = items.where((a) => a.autoPaused).length;
+    final shown = c != null
+        ? items
+        : [
+            for (final a in items)
+              if (_matches(a, _filter) &&
+                  (q.isEmpty ||
+                      a.address.toLowerCase().contains(q) ||
+                      a.botName.toLowerCase().contains(q) ||
+                      a.orgName.toLowerCase().contains(q)))
+                a,
+          ];
     const filters = ['all', 'active', 'paused', 'retired'];
+    final counts = c != null
+        ? {'all': c.all, 'active': c.active, 'paused': c.paused, 'retired': c.retired}
+        : {for (final f in filters) f: items.where((a) => _matches(a, f)).length};
+    final paused = counts['paused']!;
+    final autoPaused = c?.autoPaused ?? items.where((a) => a.autoPaused).length;
+    final workspacePaused = c?.workspacePaused ?? items.where((a) => a.workspacePaused == true).length;
+    final total = page.total ?? shown.length;
+    final searching = _query.trim().isNotEmpty || _filter != 'all';
+    final daily = page.daily ?? const <AdminMailAddresses200ResponseDailyInner>[];
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
         AdminSectionHeader(section: AdminSection.mail, onRefresh: _refresh),
         AdminStatStrip(
+          maxColumns: 4,
           stats: [
-            AdminStat(label: l10n.adminMailAddressesStat, value: '${items.length}', icon: LucideIcons.mail),
+            AdminStat(label: l10n.adminMailAddressesStat, value: '${counts['all']}', icon: LucideIcons.mail),
             AdminStat(
               label: l10n.adminMailPausedStat,
               value: '$paused',
               icon: LucideIcons.pause,
               tone: autoPaused > 0 ? AdminTone.negative : (paused > 0 ? AdminTone.warning : null),
-              onTap: paused > 0 ? () => setState(() => _filter = 'paused') : null,
+              onTap: paused > 0 ? () => _setFilter('paused') : null,
+            ),
+            AdminStat(
+              key: const Key('adminMailWorkspacePaused'),
+              label: l10n.adminMailWorkspacePaused,
+              value: '$workspacePaused',
+              icon: LucideIcons.octagonPause,
+              tone: workspacePaused > 0 ? AdminTone.negative : null,
             ),
             AdminStat(label: l10n.adminMailReserved, value: '${reserved.length}', icon: LucideIcons.shieldAlert),
           ],
         ),
-        if (sending != null) _SendingCard(sent: sending.sent, ceiling: sending.ceiling),
+        _SendingCard(sent: page.sentToday ?? 0, ceiling: page.sendCeiling),
+        if (daily.isNotEmpty) ...[
+          const SizedBox(height: AppSpace.sm),
+          _VolumeCard(days: daily),
+        ],
         const SizedBox(height: AppSpace.sm),
         AdminAnchor(id: AdminAnchors.reservedNames, child: _ReservedCard(names: reserved, onEdit: () => _reserved(reserved))),
-        SectionHeader(title: l10n.adminMailAddressesStat, count: '${items.length}'),
-        if (items.isEmpty)
+        SectionHeader(title: l10n.adminMailAddressesStat, count: '${counts['all']}'),
+        if (items.isEmpty && !searching)
           AdminEmptyCard(key: const Key('adminMailEmpty'), icon: LucideIcons.mailbox, message: l10n.adminMailNone)
         else ...[
           AdminListToolbar(
-            search: AdminSearchField(key: const Key('adminMailSearch'), hint: l10n.adminMailSearch, onChanged: (v) => setState(() => _query = v)),
+            search: AdminSearchField(key: const Key('adminMailSearch'), hint: l10n.adminMailSearch, onChanged: _onSearch),
             filters: AdminFilterChips<String>(
               values: filters,
               labels: {
@@ -185,15 +265,36 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
                 'paused': l10n.adminMailStatusPaused,
                 'retired': l10n.adminMailStatusRetired,
               },
-              counts: {for (final f in filters) f: items.where((a) => _matches(a, f)).length},
+              counts: counts,
               selected: _filter,
-              onSelected: (v) => setState(() => _filter = v),
+              onSelected: _setFilter,
             ),
           ),
           if (shown.isEmpty)
             AdminEmptyCard(key: const Key('adminMailNoMatch'), icon: LucideIcons.searchX, message: l10n.adminMailNoMatch)
-          else
+          else ...[
+            if (total > shown.length)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                child: Text(
+                  l10n.adminLiveShowingFirst(shown.length, total),
+                  key: const Key('adminMailShowing'),
+                  style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+                ),
+              ),
             _list(shown),
+            if (page.hasMore == true)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('adminMailLoadMore'),
+                    onPressed: () => setState(() => _limit += _pageSize),
+                    child: Text(l10n.adminMailLoadMore),
+                  ),
+                ),
+              ),
+          ],
         ],
       ],
     );
@@ -216,14 +317,44 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
       return [
         if (!a.autoPaused) AdminStatusPill(text, tone: tone),
         if (a.autoPaused) AdminStatusPill(l10n.adminMailAutoPaused, tone: AdminTone.negative, icon: LucideIcons.octagonPause),
+        if (a.workspacePaused == true)
+          Tooltip(
+            message: a.workspacePauseReason == null ? l10n.adminMailWorkspacePaused : l10n.adminMailWorkspacePausedWhy(a.workspacePauseReason!),
+            child: AdminStatusPill(
+              l10n.adminMailWorkspacePaused,
+              key: Key('adminMailWorkspacePaused-${a.id}'),
+              tone: AdminTone.negative,
+              icon: LucideIcons.building2,
+            ),
+          ),
       ];
+    }
+
+    String percent(int part, int of) {
+      if (of <= 0) return '0%';
+      final p = part / of * 100;
+      return '${p >= 10 || p == p.roundToDouble() ? p.round() : p.toStringAsFixed(1)}%';
     }
 
     Widget health(AdminMailAddress a) {
       final bad = a.bounced30d > 0 || a.complained30d > 0;
-      return Text(
-        l10n.adminMailHealth(a.sent30d, a.bounced30d, a.complained30d),
-        style: bad && a.complained30d > 0 ? muted?.copyWith(color: context.appColors.negative) : muted,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.adminMailHealth(a.sent30d, a.bounced30d, a.complained30d),
+            style: bad && a.complained30d > 0 ? muted?.copyWith(color: context.appColors.negative) : muted,
+          ),
+          if (a.sent30d > 0 && bad)
+            Text(
+              l10n.adminMailRates(percent(a.bounced30d, a.sent30d), percent(a.complained30d, a.sent30d)),
+              key: Key('adminMailRates-${a.id}'),
+              style: muted?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          if (a.workspacePaused == true && a.workspacePauseReason != null)
+            Text(l10n.adminMailWorkspacePausedWhy(a.workspacePauseReason!), style: muted?.copyWith(color: context.appColors.negative)),
+        ],
       );
     }
 
@@ -234,11 +365,18 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
       leading: (c, a) => AdminAvatar(a.botName, tone: a.autoPaused ? AdminTone.negative : null),
       subtitle: (c, a) => l10n.adminMailBotIn(a.botName, a.orgName),
       badges: (c, a) => [...pills(a), SizedBox(width: double.infinity, child: health(a))],
-      trailing: (c, a) => a.status == AdminMailAddressStatusEnum.retired
+      trailing: (c, a) => a.status == AdminMailAddressStatusEnum.retired && a.workspacePaused != true
           ? const SizedBox(width: 40)
           : AdminActionsMenu(
               key: Key('adminMailMenu-${a.id}'),
               actions: [
+                if (a.workspacePaused == true && a.orgId != null)
+                  AdminMenuAction(
+                    key: Key('adminMailResumeWorkspace-${a.id}'),
+                    label: l10n.adminMailResumeWorkspace,
+                    icon: LucideIcons.play,
+                    onSelected: () => _resumeWorkspace(a),
+                  ),
                 if (a.status == AdminMailAddressStatusEnum.active)
                   AdminMenuAction(
                     key: Key('adminMailStatus-${a.id}'),
@@ -247,7 +385,7 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
                     destructive: true,
                     onSelected: () => _setStatus(a, 'paused'),
                   )
-                else
+                else if (a.status == AdminMailAddressStatusEnum.paused)
                   AdminMenuAction(
                     key: Key('adminMailStatus-${a.id}'),
                     label: l10n.adminMailLift,
@@ -280,7 +418,7 @@ class _AdminMailTabState extends ConsumerState<AdminMailTab> {
   }
 }
 
-/// Today's sending across every workspace, against the day's ceiling.
+/// The last 24 hours of sending across every workspace, against the day's ceiling.
 class _SendingCard extends StatelessWidget {
   const _SendingCard({required this.sent, required this.ceiling});
   final int sent;
@@ -301,15 +439,172 @@ class _SendingCard extends StatelessWidget {
             children: [
               Icon(LucideIcons.sendDir, size: 16, color: context.colorScheme.onSurfaceVariant),
               const SizedBox(width: AppSpace.xs),
-              Expanded(child: Text(l10n.adminMailSendingTitle, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+              Expanded(child: Text(l10n.adminMailSending24h, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
               if (max == null) AdminStatusPill(l10n.adminMailNoCeiling),
             ],
           ),
           const SizedBox(height: AppSpace.sm),
           AdminMeter(
             fraction: fraction,
-            start: max == null ? l10n.adminMailSentTodayNoCeiling(sent) : l10n.adminMailSentToday(sent, max),
+            start: max == null ? l10n.adminMailSent24hNoCeiling(sent) : l10n.adminMailSent24h(sent, max),
             end: fraction == null ? null : l10n.adminMailPercentUsed((fraction * 100).round()),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Mail sent by every workspace per UTC day for 30 days, with bounces and spam reports.
+class _VolumeCard extends StatelessWidget {
+  const _VolumeCard({required this.days});
+  final List<AdminMailAddresses200ResponseDailyInner> days;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    final scheme = context.colorScheme;
+    final colors = context.appColors;
+    final series = [
+      (l10n.adminMailSeriesSent, scheme.primary, [for (final d in days) d.sent.toDouble()]),
+      (l10n.adminMailSeriesBounced, colors.warning, [for (final d in days) d.bounced.toDouble()]),
+      (l10n.adminMailSeriesComplained, colors.negative, [for (final d in days) d.complained.toDouble()]),
+    ];
+    final peak = series.expand((s) => s.$3).fold<double>(0, math.max);
+    final top = peak <= 0 ? 1.0 : (peak * 1.15).ceilToDouble();
+    final axis = context.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: AppText.tabular);
+    final muted = context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    final tipStyle = context.textTheme.labelMedium!.copyWith(color: scheme.onInverseSurface, fontFeatures: AppText.tabular, height: 1.45);
+    DateTime? day(int i) => i < 0 || i >= days.length ? null : DateTime.tryParse(days[i].day);
+    final every = (days.length / 6).ceil().clamp(1, 31);
+    final chart = LineChart(
+      LineChartData(
+        minX: 0,
+        maxX: math.max(days.length - 1, 1).toDouble(),
+        minY: 0,
+        maxY: top,
+        borderData: FlBorderData(show: false),
+        gridData: FlGridData(
+          drawVerticalLine: false,
+          horizontalInterval: top / 3,
+          getDrawingHorizontalLine: (_) => FlLine(color: colors.hairline, strokeWidth: 1),
+        ),
+        titlesData: FlTitlesData(
+          topTitles: const AxisTitles(),
+          rightTitles: const AxisTitles(),
+          leftTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              reservedSize: 40,
+              interval: top / 3,
+              getTitlesWidget: (v, _) => Padding(
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(v.round().humanizedCount(locale), maxLines: 1, style: axis),
+                ),
+              ),
+            ),
+          ),
+          bottomTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              reservedSize: 24,
+              interval: 1,
+              getTitlesWidget: (v, _) {
+                final i = v.round();
+                final d = day(i);
+                if (i != v || d == null || (days.length - 1 - i) % every != 0) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(DateFormat.MMMd(locale).format(d), maxLines: 1, softWrap: false, style: axis),
+                );
+              },
+            ),
+          ),
+        ),
+        lineTouchData: LineTouchData(
+          touchTooltipData: LineTouchTooltipData(
+            getTooltipColor: (_) => scheme.inverseSurface,
+            fitInsideHorizontally: true,
+            fitInsideVertically: true,
+            getTooltipItems: (spots) => [
+              for (final (k, spot) in spots.indexed)
+                k == 0
+                    ? LineTooltipItem(
+                        day(spot.x.toInt())?.formattedWeekdayDate(context) ?? '',
+                        tipStyle.copyWith(fontWeight: FontWeight.w700),
+                        textAlign: TextAlign.start,
+                        children: [
+                          for (final s in series) ...[
+                            TextSpan(text: '\n● ', style: tipStyle.copyWith(color: s.$2)),
+                            TextSpan(text: '${s.$1}  ', style: tipStyle),
+                            TextSpan(
+                              text: s.$3[spot.x.toInt()].round().humanizedCount(locale),
+                              style: tipStyle.copyWith(fontWeight: FontWeight.w600),
+                            ),
+                          ],
+                        ],
+                      )
+                    : null,
+            ],
+          ),
+        ),
+        lineBarsData: [
+          for (final s in series)
+            LineChartBarData(
+              spots: [for (final (i, v) in s.$3.indexed) FlSpot(i.toDouble(), v)],
+              color: s.$2,
+              barWidth: 2.5,
+              dotData: const FlDotData(show: false),
+            ),
+        ],
+      ),
+    );
+    int sum(int Function(AdminMailAddresses200ResponseDailyInner) f) => days.fold(0, (t, d) => t + f(d));
+    final sent = sum((d) => d.sent);
+    return AppCard(
+      key: const Key('adminMailVolume'),
+      padding: const EdgeInsets.all(AppSpace.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.chartLine, size: 16, color: scheme.onSurfaceVariant),
+              const SizedBox(width: AppSpace.xs),
+              Expanded(child: Text(l10n.adminMailVolumeTitle, style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '${l10n.adminMailVolumeHelp} · ${l10n.adminMailHealth(sent, sum((d) => d.bounced), sum((d) => d.complained))}',
+            style: muted,
+          ),
+          const SizedBox(height: AppSpace.sm),
+          Semantics(
+            container: true,
+            image: true,
+            label: l10n.adminMailVolumeTitle,
+            child: ExcludeSemantics(child: SizedBox(height: 180, child: chart)),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          Wrap(
+            spacing: AppSpace.md,
+            runSpacing: AppSpace.xxs,
+            children: [
+              for (final s in series)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(width: 10, height: 10, decoration: BoxDecoration(color: s.$2, shape: BoxShape.circle)),
+                    const SizedBox(width: 6),
+                    Text(s.$1, style: context.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+            ],
           ),
         ],
       ),

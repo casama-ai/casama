@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
@@ -16,18 +17,40 @@ import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
+import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
+import 'activity_log.dart';
 import 'admin_nav.dart';
 import 'growth_tab.dart' show adminGrowthProvider;
 import 'live_users_card.dart' show adminLiveOnlineProvider;
 import 'resets_tab.dart' show showGiveWorkspaceReset;
 import 'ui/admin_ui.dart';
 import 'users_tab.dart' show adminUsersPageProvider, adminUsersProvider;
-import 'workspaces_tab.dart' show adminOrgsProvider;
+import 'workspaces_tab.dart' show adminOrgsPageProvider, adminOrgsProvider;
 
 final adminUserDetailProvider = FutureProvider.autoDispose.family<AdminUserDetail, String>(
   (ref, userId) => ref.watch(backendProvider).adminUserDetail(userId),
 );
+
+/// Casama's PostHog project (US cloud, as `POSTHOG_HOST` in client/config/telemetry.json) and
+/// Sentry organization (scripts/crash-summary.sh): a person's page and their errors, by user id.
+const _posthogProject = '750357';
+const _sentryOrg = 'stackwares-founder';
+
+Uri adminPosthogPersonUrl(String userId) =>
+    Uri.parse('https://us.posthog.com/project/$_posthogProject/person/${Uri.encodeComponent(userId)}');
+
+/// Issues for this user id in every project (casama-app and casama-server among them).
+Uri adminSentryUserUrl(String userId) => Uri.https('$_sentryOrg.sentry.io', '/issues/', {
+  'query': 'user.id:$userId',
+  'project': '-1',
+  'statsPeriod': '90d',
+});
+
+Future<void> _openExternal(BuildContext context, Uri url) async {
+  final ok = await launchUrl(url, mode: LaunchMode.externalApplication).catchError((_) => false);
+  if (!ok && context.mounted) showMessage(context, 'Could not open $url');
+}
 
 /// Unified user profile inside the unlocked Admin Console (ADMIN-CONSOLE-V2-PLAN):
 /// identity, live presence, 7d/30d/all spend, 14-day activity sparkline, top models & kinds,
@@ -108,6 +131,7 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
     showSuccess(context, 'Granted ${formatUsd(usd, context.l10n.localeName)} in free credits');
     ref.invalidate(adminUserDetailProvider(widget.userId));
     ref.invalidate(adminOrgsProvider);
+    ref.invalidate(adminOrgsPageProvider);
   }
 
   Future<void> _giveReset(AdminUserWorkspaceSummary ws) async {
@@ -154,6 +178,7 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
     ref.invalidate(adminUsersProvider);
     ref.invalidate(adminUsersPageProvider);
     ref.invalidate(adminOrgsProvider);
+    ref.invalidate(adminOrgsPageProvider);
     ref.invalidate(adminGrowthProvider);
     ref.invalidate(adminLiveOnlineProvider);
     widget.onClose();
@@ -338,6 +363,18 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 icon: const Icon(LucideIcons.copy, size: 15),
                 label: const Text('Copy ID'),
               ),
+              OutlinedButton.icon(
+                key: const Key('userDetailPosthog'),
+                onPressed: () => _openExternal(context, adminPosthogPersonUrl(u.id)),
+                icon: const Icon(LucideIcons.chartLine, size: 15),
+                label: const Text('PostHog'),
+              ),
+              OutlinedButton.icon(
+                key: const Key('userDetailSentry'),
+                onPressed: () => _openExternal(context, adminSentryUserUrl(u.id)),
+                icon: const Icon(LucideIcons.bug, size: 15),
+                label: const Text('Sentry'),
+              ),
               if (u.owner != true)
                 OutlinedButton.icon(
                   key: const Key('userDetailWipeBtn'),
@@ -366,6 +403,12 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 icon: LucideIcons.messageSquare,
                 label: 'Messages',
                 value: d.usage.messagesTotal.humanizedCount(locale),
+              ),
+              AdminStat(
+                key: const Key('userDetailMessages30d'),
+                icon: LucideIcons.messagesSquare,
+                label: 'Messages (30d)',
+                value: d.usage.messages30d.humanizedCount(locale),
               ),
               AdminStat(
                 icon: LucideIcons.calendarCheck,
@@ -440,6 +483,21 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
               ],
             ),
           ),
+
+          // Recent runs (ADMIN-VISIBILITY-PLAN §4 item 4)
+          _RunsCard(userId: u.id),
+
+          // Payment history
+          if (d.payments case final payments?) ...[
+            SectionHeader(title: 'Payments', count: '${payments.length}'),
+            if (payments.isEmpty)
+              const AdminEmptyCard(icon: LucideIcons.creditCard, message: 'No purchases, refunds or checkouts')
+            else
+              GroupedCard(
+                key: const Key('userDetailPayments'),
+                children: [for (final p in payments) _paymentRow(context, p, locale)],
+              ),
+          ],
 
           // Workspaces
           SectionHeader(title: l10n.adminWorkspaces, count: '${d.workspaces.length}'),
@@ -573,28 +631,32 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
                 if (j.campaign != null) _kv(context, 'Campaign', j.campaign!),
                 if (j.country != null) _kv(context, 'Country', j.country!),
                 if (j.platform != null) _kv(context, 'Platform', [j.platform, j.distribution, j.appVersion].whereType<String>().join(' · ')),
-                for (final ev in j.events.reversed.take(10))
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(ev.title, style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                              if (ev.body.isNotEmpty) Text(ev.body, style: muted),
-                            ],
-                          ),
+                Padding(
+                  key: const Key('userDetailJourneySteps'),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 10),
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final (label, done) in [
+                        ('Clicked', j.steps.click),
+                        ('Opened', j.steps.open),
+                        ('Signed up', j.steps.signup),
+                        ('Chatted', j.steps.chat),
+                        ('Paid', j.steps.paying),
+                      ])
+                        AdminStatusPill(
+                          label,
+                          tone: done ? AdminTone.positive : AdminTone.neutral,
+                          icon: done ? LucideIcons.check : LucideIcons.minus,
                         ),
-                        const SizedBox(width: AppSpace.xs),
-                        TimeAgo(ev.createdAt, style: muted),
-                      ],
-                    ),
+                    ],
                   ),
+                ),
               ],
             ),
           ],
+          _JourneyCard(userId: u.id, fallback: d.journey?.events.reversed.toList() ?? const []),
 
           // Support & Safety
           if (d.tickets.isNotEmpty || d.abuseEvents.isNotEmpty) ...[
@@ -608,6 +670,54 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
               ],
             ),
           ],
+
+          // History: admin actions that targeted this account (ADMIN-VISIBILITY-PLAN §4.5).
+          AdminTargetHistory(targetType: 'user', targetId: widget.userId),
+        ],
+      ),
+    );
+  }
+
+  Widget _paymentRow(BuildContext context, AdminUserPayment p, String locale) {
+    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
+    final (label, tone) = switch (p.kind) {
+      AdminUserPaymentKindEnum.purchase => ('Purchase', AdminTone.positive),
+      AdminUserPaymentKindEnum.renewal => ('Renewal', AdminTone.positive),
+      AdminUserPaymentKindEnum.refund => ('Refund', AdminTone.negative),
+      AdminUserPaymentKindEnum.clawback => ('Store refund', AdminTone.negative),
+      AdminUserPaymentKindEnum.cancel => ('Cancelled', AdminTone.warning),
+      AdminUserPaymentKindEnum.checkout => ('Checkout started', AdminTone.info),
+      AdminUserPaymentKindEnum.trial => ('Trial started', AdminTone.info),
+    };
+    final store = switch (p.store) {
+      'app_store' => 'App Store',
+      'google_play' => 'Google Play',
+      'dodo' => 'Web',
+      final s => s,
+    };
+    final detail = switch (p.kind) {
+      AdminUserPaymentKindEnum.checkout || AdminUserPaymentKindEnum.trial when p.detail != null => 'from ${p.detail}',
+      _ => p.detail,
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 9),
+      child: Row(
+        children: [
+          AdminStatusPill(label, tone: tone),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Text(
+              [?p.product, ?store, ?detail, if (p.sandbox) 'test purchase'].join(' · '),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: muted,
+            ),
+          ),
+          if (p.amountUsd != null) ...[
+            Text(formatUsd(p.amountUsd!, locale), style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700, fontFeatures: AppText.tabular)),
+            const SizedBox(width: AppSpace.xs),
+          ],
+          TimeAgo(p.at, style: muted),
         ],
       ),
     );
@@ -664,6 +774,252 @@ class _AdminUserDetailViewState extends ConsumerState<AdminUserDetailView> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A person's runs, newest first, 10 at a time; a tap shows the run's details.
+class _RunsCard extends ConsumerStatefulWidget {
+  const _RunsCard({required this.userId});
+  final String userId;
+
+  @override
+  ConsumerState<_RunsCard> createState() => _RunsCardState();
+}
+
+class _RunsCardState extends ConsumerState<_RunsCard> {
+  static const _page = 10;
+  final _runs = <AdminUserRun>[];
+  int? _total;
+  bool _loading = false;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _more();
+  }
+
+  Future<void> _more() async {
+    if (_loading) return;
+    setState(() => _loading = true);
+    try {
+      final page = await ref.read(backendProvider).adminUserRuns(widget.userId, limit: _page, offset: _runs.length);
+      if (!mounted) return;
+      setState(() {
+        _runs.addAll(page.items);
+        _total = page.total;
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  void _show(AdminUserRun r) {
+    final locale = context.l10n.localeName;
+    showAdaptiveSheet<void>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpace.md),
+          child: Column(
+            key: Key('userRunSheet-${r.id}'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(r.botName ?? 'Run', style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: AppSpace.sm),
+              AdminKeyValue(label: 'Run ID', value: SelectableText(r.id)),
+              AdminKeyValue(label: 'Status', value: Text(r.status)),
+              if (r.trigger != null) AdminKeyValue(label: 'Started by', value: Text(r.trigger!)),
+              AdminKeyValue(label: 'Cost', value: Text(formatUsdFine(r.costUsd, locale))),
+              AdminKeyValue(label: 'When', value: Text(r.createdAt.toLocal().formattedExact(context))),
+              if (r.errorCode != null) AdminKeyValue(label: 'Error', value: SelectableText(r.errorCode!)),
+              if (r.errorMessage != null) ...[
+                const SizedBox(height: AppSpace.xs),
+                SelectableText(r.errorMessage!, style: context.textTheme.bodySmall),
+              ],
+              const SizedBox(height: AppSpace.md),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(context);
+                  AdminNav.openWorkspace(this.context, r.orgId, source: 'user_runs');
+                },
+                icon: const Icon(LucideIcons.boxes, size: 16),
+                label: const Text('Open workspace'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.l10n.localeName;
+    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
+    // An older server has no runs list: say nothing rather than show an error.
+    if (_error != null && _runs.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: const Key('userDetailRuns'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: 'Recent runs', count: _total == null ? null : '$_total'),
+        if (_total == null && _loading)
+          const Padding(padding: EdgeInsets.all(AppSpace.md), child: Center(child: CircularProgressIndicator()))
+        else if (_runs.isEmpty)
+          const AdminEmptyCard(icon: LucideIcons.play, message: 'No runs yet')
+        else
+          GroupedCard(
+            children: [
+              for (final r in _runs)
+                InkWell(
+                  key: Key('userRun-${r.id}'),
+                  onTap: () => _show(r),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 9),
+                    child: Row(
+                      children: [
+                        AdminStatusPill(
+                          r.status,
+                          tone: switch (r.status) {
+                            'failed' => AdminTone.negative,
+                            'completed' => AdminTone.positive,
+                            'cancelled' => AdminTone.neutral,
+                            _ => AdminTone.info,
+                          },
+                        ),
+                        const SizedBox(width: AppSpace.xs),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(r.botName ?? 'Bot', maxLines: 1, overflow: TextOverflow.ellipsis),
+                              if (r.errorCode != null)
+                                Text(
+                                  [r.errorCode!, ?r.errorMessage].join(': '),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: muted?.copyWith(color: adminToneColor(context, AdminTone.negative)),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Text(formatUsdFine(r.costUsd, locale), style: muted?.copyWith(fontFeatures: AppText.tabular)),
+                        const SizedBox(width: AppSpace.xs),
+                        TimeAgo(r.createdAt, style: muted),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        if (_total != null && _runs.length < _total!)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpace.xs),
+            child: Center(
+              child: TextButton(
+                key: const Key('userRunsMore'),
+                onPressed: _loading ? null : _more,
+                child: Text('Show more runs (${_runs.length} of $_total)'),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A person's whole journey, newest first, 20 at a time. An older server without the paged
+/// list shows the events the detail carried.
+class _JourneyCard extends ConsumerStatefulWidget {
+  const _JourneyCard({required this.userId, required this.fallback});
+  final String userId;
+  final List<AdminUserJourneyEvent> fallback;
+
+  @override
+  ConsumerState<_JourneyCard> createState() => _JourneyCardState();
+}
+
+class _JourneyCardState extends ConsumerState<_JourneyCard> {
+  static const _page = 20;
+  final _events = <AdminUserJourneyEvent>[];
+  int? _total;
+  bool _loading = false;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _more();
+  }
+
+  Future<void> _more() async {
+    if (_loading) return;
+    setState(() => _loading = true);
+    try {
+      final page = await ref.read(backendProvider).adminUserJourney(widget.userId, limit: _page, offset: _events.length);
+      if (!mounted) return;
+      setState(() {
+        _events.addAll(page.items);
+        _total = page.total;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
+    final events = _failed && _events.isEmpty ? widget.fallback.take(10).toList() : _events;
+    if (events.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: const Key('userDetailJourney'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: 'Journey', count: _total == null ? null : '$_total'),
+        GroupedCard(
+          children: [
+            for (final ev in events)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(ev.title, style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                          if (ev.body.isNotEmpty) Text(ev.body, style: muted),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpace.xs),
+                    TimeAgo(ev.createdAt, style: muted),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        if (_total != null && _events.length < _total!)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpace.xs),
+            child: Center(
+              child: TextButton(
+                key: const Key('userJourneyMore'),
+                onPressed: _loading ? null : _more,
+                child: Text('Show more (${_events.length} of $_total)'),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

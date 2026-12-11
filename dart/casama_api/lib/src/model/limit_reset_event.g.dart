@@ -15,6 +15,8 @@ abstract class _$LimitResetEventCWProxy {
 
   LimitResetEvent orgId(String? orgId);
 
+  LimitResetEvent orgName(String? orgName);
+
   LimitResetEvent actorId(String? actorId);
 
   LimitResetEvent action(String action);
@@ -38,6 +40,7 @@ abstract class _$LimitResetEventCWProxy {
     String? campaignId,
     String? resetId,
     String? orgId,
+    String? orgName,
     String? actorId,
     String action,
     Map<String, Object?>? before,
@@ -65,6 +68,9 @@ class _$LimitResetEventCWProxyImpl implements _$LimitResetEventCWProxy {
 
   @override
   LimitResetEvent orgId(String? orgId) => call(orgId: orgId);
+
+  @override
+  LimitResetEvent orgName(String? orgName) => call(orgName: orgName);
 
   @override
   LimitResetEvent actorId(String? actorId) => call(actorId: actorId);
@@ -95,6 +101,7 @@ class _$LimitResetEventCWProxyImpl implements _$LimitResetEventCWProxy {
     Object? campaignId = const $CopyWithPlaceholder(),
     Object? resetId = const $CopyWithPlaceholder(),
     Object? orgId = const $CopyWithPlaceholder(),
+    Object? orgName = const $CopyWithPlaceholder(),
     Object? actorId = const $CopyWithPlaceholder(),
     Object? action = const $CopyWithPlaceholder(),
     Object? before = const $CopyWithPlaceholder(),
@@ -118,6 +125,10 @@ class _$LimitResetEventCWProxyImpl implements _$LimitResetEventCWProxy {
           ? _value.orgId
           // ignore: cast_nullable_to_non_nullable
           : orgId as String?,
+      orgName: orgName == const $CopyWithPlaceholder()
+          ? _value.orgName
+          // ignore: cast_nullable_to_non_nullable
+          : orgName as String?,
       actorId: actorId == const $CopyWithPlaceholder()
           ? _value.actorId
           // ignore: cast_nullable_to_non_nullable
@@ -177,6 +188,7 @@ LimitResetEvent _$LimitResetEventFromJson(Map<String, dynamic> json) =>
           campaignId: $checkedConvert('campaign_id', (v) => v as String?),
           resetId: $checkedConvert('reset_id', (v) => v as String?),
           orgId: $checkedConvert('org_id', (v) => v as String?),
+          orgName: $checkedConvert('org_name', (v) => v as String?),
           actorId: $checkedConvert('actor_id', (v) => v as String?),
           action: $checkedConvert('action', (v) => v as String),
           before: $checkedConvert('before', (v) => v as Map<String, dynamic>?),
@@ -192,6 +204,7 @@ LimitResetEvent _$LimitResetEventFromJson(Map<String, dynamic> json) =>
         'campaignId': 'campaign_id',
         'resetId': 'reset_id',
         'orgId': 'org_id',
+        'orgName': 'org_name',
         'actorId': 'actor_id',
         'createdAt': 'created_at',
       },
@@ -203,6 +216,7 @@ Map<String, dynamic> _$LimitResetEventToJson(LimitResetEvent instance) =>
       'campaign_id': instance.campaignId,
       'reset_id': instance.resetId,
       'org_id': instance.orgId,
+      'org_name': ?instance.orgName,
       'actor_id': instance.actorId,
       'action': instance.action,
       'before': instance.before,

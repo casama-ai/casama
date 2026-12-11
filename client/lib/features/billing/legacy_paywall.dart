@@ -333,6 +333,8 @@ class _LegacyPaywallScreenState extends ConsumerState<LegacyPaywallScreen>
       if (p == null) return null;
       final product = productFor(p);
       if (product != null) return product.amount;
+      // Web: Dodo's price in the buyer's currency when the server has one (DODO-LOCALIZATION-PLAN).
+      if (p.priceAmount != null) return p.priceAmount!.toDouble();
       final m = RegExp(r'[0-9][0-9,]*(\.[0-9]+)?').firstMatch(p.priceLabel ?? '');
       return m == null ? null : double.tryParse(m.group(0)!.replaceAll(',', ''));
     }
@@ -340,7 +342,8 @@ class _LegacyPaywallScreenState extends ConsumerState<LegacyPaywallScreen>
     // The currency prices are in: the store's own, else the web's dollars.
     String currencyOf(Plan? p) {
       final product = p == null ? null : productFor(p);
-      return product == null ? 'USD' : product.currencyCode ?? 'USD';
+      if (product == null) return p?.priceCurrency ?? 'USD';
+      return product.currencyCode ?? 'USD';
     }
 
     String money(double v, String code) =>

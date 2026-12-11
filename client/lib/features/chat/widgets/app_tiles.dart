@@ -171,73 +171,78 @@ class ConnectAppTiles extends ConsumerWidget {
     final l10n = context.l10n;
     if (botApps.isEmpty) {
       final previewApps = _previewAppsForGoal(goalId);
+      final hasQuickAttach = unattachedWorkspace.isNotEmpty;
       return Padding(
         padding: const EdgeInsets.only(top: AppSpace.md),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: AppSpace.xs,
-          runSpacing: AppSpace.xs,
-          children: [
-            for (final item in unattachedWorkspace.take(2))
+        child: Center(
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            runAlignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpace.xs,
+            runSpacing: AppSpace.xs,
+            children: [
+              for (final item in unattachedWorkspace.take(2))
+                _HeroAppsPill(
+                  key: Key('quickAttachApp-${item.appId ?? item.name}'),
+                  onTap: () => unawaited(quickAttach(item)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppLogo(appId: item.appId, name: item.name, color: item.color, size: 17),
+                      const SizedBox(width: 6),
+                      Text(
+                        '+ ${_shortName(item.name)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: context.colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               _HeroAppsPill(
-                key: Key('quickAttachApp-${item.appId ?? item.name}'),
-                onTap: () => unawaited(quickAttach(item)),
+                key: const Key('connectAppTiles'),
+                onTap: () => openBotApps(
+                  context,
+                  ref,
+                  botId: botId,
+                  botName: botName,
+                  source: 'empty_chat',
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AppLogo(appId: item.appId, name: item.name, color: item.color, size: 17),
-                    const SizedBox(width: 6),
-                    Text(
-                      '+ ${_shortName(item.name)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: context.colorScheme.onSurface,
+                    if (!hasQuickAttach) ...[
+                      for (var i = 0; i < previewApps.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 4),
+                        AppLogo(appId: previewApps[i].$1, name: previewApps[i].$2, size: 17),
+                      ],
+                      const SizedBox(width: 8),
+                    ] else ...[
+                      Icon(LucideIcons.puzzle, size: 15, color: context.colorScheme.onSurfaceVariant),
+                      const SizedBox(width: 6),
+                    ],
+                    Flexible(
+                      child: Text(
+                        l10n.connectAppsTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: (hasQuickAttach ? context.textTheme.labelMedium : context.textTheme.labelLarge)?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: context.colorScheme.onSurface,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 4),
+                    Icon(LucideIcons.chevronRight, size: 15, color: context.colorScheme.onSurfaceVariant),
                   ],
                 ),
               ),
-            _HeroAppsPill(
-              key: const Key('connectAppTiles'),
-              onTap: () => openBotApps(
-                context,
-                ref,
-                botId: botId,
-                botName: botName,
-                source: 'empty_chat',
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (unattachedWorkspace.isEmpty) ...[
-                    for (var i = 0; i < previewApps.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 4),
-                      AppLogo(appId: previewApps[i].$1, name: previewApps[i].$2, size: 17),
-                    ],
-                    const SizedBox(width: 8),
-                  ] else ...[
-                    Icon(LucideIcons.puzzle, size: 15, color: context.colorScheme.onSurfaceVariant),
-                    const SizedBox(width: 7),
-                  ],
-                  Flexible(
-                    child: Text(
-                      l10n.connectAppsTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: context.colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(LucideIcons.chevronRight, size: 15, color: context.colorScheme.onSurfaceVariant),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }

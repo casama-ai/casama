@@ -13,6 +13,10 @@ abstract class _$AdminOrgListCWProxy {
 
   AdminOrgList hasMore(bool? hasMore);
 
+  AdminOrgList counts(AdminOrgListCounts? counts);
+
+  AdminOrgList totals(AdminOrgListTotals? totals);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgList(...).copyWith.fieldName(value)`.
@@ -21,7 +25,13 @@ abstract class _$AdminOrgListCWProxy {
   /// ```dart
   /// AdminOrgList(...).copyWith(id: 12, name: "My name")
   /// ```
-  AdminOrgList call({List<AdminOrg> items, int? total, bool? hasMore});
+  AdminOrgList call({
+    List<AdminOrg> items,
+    int? total,
+    bool? hasMore,
+    AdminOrgListCounts? counts,
+    AdminOrgListTotals? totals,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +50,12 @@ class _$AdminOrgListCWProxyImpl implements _$AdminOrgListCWProxy {
   @override
   AdminOrgList hasMore(bool? hasMore) => call(hasMore: hasMore);
 
+  @override
+  AdminOrgList counts(AdminOrgListCounts? counts) => call(counts: counts);
+
+  @override
+  AdminOrgList totals(AdminOrgListTotals? totals) => call(totals: totals);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgList(...).copyWith.fieldName(value)`.
@@ -53,6 +69,8 @@ class _$AdminOrgListCWProxyImpl implements _$AdminOrgListCWProxy {
     Object? items = const $CopyWithPlaceholder(),
     Object? total = const $CopyWithPlaceholder(),
     Object? hasMore = const $CopyWithPlaceholder(),
+    Object? counts = const $CopyWithPlaceholder(),
+    Object? totals = const $CopyWithPlaceholder(),
   }) {
     return AdminOrgList(
       items: items == const $CopyWithPlaceholder() || items == null
@@ -67,6 +85,14 @@ class _$AdminOrgListCWProxyImpl implements _$AdminOrgListCWProxy {
           ? _value.hasMore
           // ignore: cast_nullable_to_non_nullable
           : hasMore as bool?,
+      counts: counts == const $CopyWithPlaceholder()
+          ? _value.counts
+          // ignore: cast_nullable_to_non_nullable
+          : counts as AdminOrgListCounts?,
+      totals: totals == const $CopyWithPlaceholder()
+          ? _value.totals
+          // ignore: cast_nullable_to_non_nullable
+          : totals as AdminOrgListTotals?,
     );
   }
 }
@@ -94,6 +120,18 @@ AdminOrgList _$AdminOrgListFromJson(Map<String, dynamic> json) =>
         ),
         total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
         hasMore: $checkedConvert('has_more', (v) => v as bool?),
+        counts: $checkedConvert(
+          'counts',
+          (v) => v == null
+              ? null
+              : AdminOrgListCounts.fromJson(v as Map<String, dynamic>),
+        ),
+        totals: $checkedConvert(
+          'totals',
+          (v) => v == null
+              ? null
+              : AdminOrgListTotals.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     }, fieldKeyMap: const {'hasMore': 'has_more'});
@@ -103,4 +141,6 @@ Map<String, dynamic> _$AdminOrgListToJson(AdminOrgList instance) =>
       'items': instance.items.map((e) => e.toJson()).toList(),
       'total': ?instance.total,
       'has_more': ?instance.hasMore,
+      'counts': ?instance.counts?.toJson(),
+      'totals': ?instance.totals?.toJson(),
     };

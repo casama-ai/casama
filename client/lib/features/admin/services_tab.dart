@@ -16,6 +16,8 @@ import 'admin_nav.dart';
 import 'admin_search.dart';
 import 'app_settings_card.dart';
 import 'card_gallery_tile.dart';
+import 'chat_scroll_admin_tile.dart';
+import 'decisions_card.dart';
 import 'haptics_lab.dart';
 import 'remote_settings_cards.dart';
 import 'ui/admin_ui.dart';
@@ -46,10 +48,17 @@ class ServiceHealthCard extends ConsumerWidget {
   }
 }
 
-/// How a service is doing, worst first: the order the health list sorts by.
-enum _Health { down, ok, off }
+/// How a service is doing, worst first: the order the health list sorts by. A configured service
+/// the server didn't check (`healthy: null`) is "not checked", never shown as OK.
+enum _Health { down, ok, unchecked, off }
 
-_Health _healthOf(AdminService s) => !s.configured ? _Health.off : (s.healthy == false ? _Health.down : _Health.ok);
+_Health _healthOf(AdminService s) => !s.configured
+    ? _Health.off
+    : switch (s.healthy) {
+        false => _Health.down,
+        true => _Health.ok,
+        null => _Health.unchecked,
+      };
 
 /// Services: health first (what the owner checks most), then models, connections, app settings
 /// and the JSON settings under Advanced (docs/ADMIN-CONSOLE-REDESIGN-PLAN.md §6).
@@ -68,6 +77,8 @@ class ServicesTab extends ConsumerWidget {
       ref.invalidate(_connectionSettingsProvider);
       ref.invalidate(_cloudModelsProvider);
       ref.invalidate(_modelAccessProvider);
+      ref.invalidate(adminDecisionsProvider);
+      ref.invalidate(adminDecisionResultsProvider);
       await ref.read(adminServicesProvider.future).then<void>((_) {}, onError: (_) {});
     }
 
@@ -90,6 +101,8 @@ class ServicesTab extends ConsumerWidget {
             AdminAnchor(id: AdminAnchors.health, child: _ServiceHealth(items: sorted)),
             SectionHeader(title: l10n.adminServicesModels),
             const AdminAnchor(id: AdminAnchors.models, child: _ModelsGroup()),
+            // Decision models next to the Cloud's own (D-454).
+            const DecisionModelsCard(),
             const AdminAnchor(id: AdminAnchors.connections, child: _ConnectionSettingsCard()),
             const AdminSandboxProviderCard(),
             SectionHeader(title: l10n.adminAppSettings),
@@ -109,6 +122,7 @@ class ServicesTab extends ConsumerWidget {
                   AdminJsonSettingTile(kind: AdminJsonSettingKind.clientTuning),
                   HapticsLabAdminTile(),
                   CardGalleryAdminTile(),
+                  ChatScrollAdminTile(),
                 ],
               ),
             ),
@@ -131,6 +145,7 @@ class _ServiceHealth extends StatelessWidget {
     final ok = count(_Health.ok);
     final down = count(_Health.down);
     final off = count(_Health.off);
+    final unchecked = count(_Health.unchecked);
     return Column(
       key: const Key('servicesHealth'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -140,10 +155,12 @@ class _ServiceHealth extends StatelessWidget {
           AdminEmptyCard(icon: LucideIcons.serverCog, message: l10n.adminServicesEmpty)
         else ...[
           AdminStatStrip(
-            maxColumns: 3,
+            maxColumns: unchecked > 0 ? 4 : 3,
             stats: [
               AdminStat(key: const Key('servicesOk'), label: l10n.serviceOk, value: '$ok', icon: LucideIcons.circleCheck, tone: ok > 0 ? AdminTone.positive : null),
               AdminStat(key: const Key('servicesDown'), label: l10n.serviceDown, value: '$down', icon: LucideIcons.circleAlert, tone: down > 0 ? AdminTone.negative : null),
+              if (unchecked > 0)
+                AdminStat(key: const Key('servicesUnchecked'), label: l10n.serviceNotChecked, value: '$unchecked', icon: LucideIcons.circleDashed),
               AdminStat(key: const Key('servicesOff'), label: l10n.serviceOff, value: '$off', icon: LucideIcons.circleMinus),
             ],
           ),
@@ -168,6 +185,7 @@ class _ServiceRow extends StatelessWidget {
     final (icon, tone, label) = switch (_healthOf(service)) {
       _Health.down => (LucideIcons.circleAlert, AdminTone.negative, l10n.serviceDown),
       _Health.ok => (LucideIcons.circleCheck, AdminTone.positive, l10n.serviceOk),
+      _Health.unchecked => (LucideIcons.circleDashed, AdminTone.neutral, l10n.serviceNotChecked),
       _Health.off => (LucideIcons.circleMinus, AdminTone.neutral, l10n.serviceOff),
     };
     return GroupedTile(

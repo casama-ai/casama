@@ -17,11 +17,12 @@ import 'admin_nav.dart';
 import 'growth_tab.dart' show SelfhostGrowthSection, adminSelfhostStatsProvider;
 import 'ui/admin_ui.dart';
 
-/// What the list asks Casama Cloud for: a search (email, customer or account id) and an edition.
-typedef LicenseListQuery = ({String query, String? edition});
+/// What the list asks Casama Cloud for: a search (email, customer or account id), an edition and
+/// how many rows.
+typedef LicenseListQuery = ({String query, String? edition, int limit});
 
-final adminSelfhostLicensesProvider = FutureProvider.autoDispose.family<List<LicenseRecord>, LicenseListQuery>(
-  (ref, q) => ref.watch(backendProvider).selfhost.adminLicenses(query: q.query, edition: q.edition),
+final adminSelfhostLicensesProvider = FutureProvider.autoDispose.family<LicenseListPage, LicenseListQuery>(
+  (ref, q) => ref.watch(backendProvider).selfhost.adminLicenses(query: q.query, edition: q.edition, limit: q.limit),
 );
 
 const _editions = ['personal', 'trial', 'business'];
@@ -49,12 +50,16 @@ class SelfhostLicensesTab extends ConsumerStatefulWidget {
 }
 
 class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
+  static const _pageSize = 100;
   final _search = TextEditingController();
   String _query = '';
   String? _edition;
+  int _limit = _pageSize;
   Timer? _debounce;
+  // The last page shown, kept on screen while a new search, edition or page loads.
+  LicenseListPage? _lastPage;
 
-  LicenseListQuery get _key => (query: _query.trim(), edition: _edition);
+  LicenseListQuery get _key => (query: _query.trim(), edition: _edition, limit: _limit);
 
   @override
   void dispose() {
@@ -66,14 +71,19 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
   void _typed(String v) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () {
-      if (mounted) setState(() => _query = v);
+      if (mounted) {
+        setState(() {
+          _query = v;
+          _limit = _pageSize;
+        });
+      }
     });
   }
 
   Future<void> _refresh() async {
     ref.invalidate(adminSelfhostStatsProvider);
     ref.invalidate(adminSelfhostLicensesProvider(_key));
-    await ref.read(adminSelfhostLicensesProvider(_key).future).catchError((_) => <LicenseRecord>[]);
+    await ref.read(adminSelfhostLicensesProvider(_key).future).catchError((_) => const LicenseListPage(items: []));
   }
 
   Future<void> _create() async {
@@ -115,14 +125,53 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
     ],
   );
 
+  /// Issued, paid-until (or the key's own end), last renewed and revoked dates, in one line.
+  String _dates(BuildContext context, LicenseRecord r) {
+    final l10n = context.l10n;
+    String day(DateTime d) => d.toLocal().formattedDate(context);
+    return [
+      if (r.issuedAt != null) l10n.adminSelfhostIssuedOn(day(r.issuedAt!)),
+      if (r.validUntil != null)
+        l10n.adminSelfhostPaidUntil(day(r.validUntil!))
+      else if (r.expiresAt != null)
+        l10n.adminSelfhostKeyUntil(day(r.expiresAt!)),
+      if (r.lastRenewedAt != null) l10n.adminSelfhostRenewedAgo(relativeTime(r.lastRenewedAt!, context)),
+      if (r.revokedAt != null) l10n.adminSelfhostRevokedOn(day(r.revokedAt!)),
+    ].join(' · ');
+  }
+
+  /// "8 of 10 seats", amber when the server has more members than the license allows.
+  Widget _seats(BuildContext context, LicenseRecord r, {TextStyle? style}) {
+    final used = r.members;
+    if (used == null) return Text('${r.seats}', style: style);
+    final over = used > r.seats;
+    return Text(
+      context.l10n.adminSelfhostSeatsUsed(used, r.seats),
+      key: Key('adminLicenseSeats-${r.id}'),
+      style: over ? style?.copyWith(color: context.appColors.warning, fontWeight: FontWeight.w600) : style,
+    );
+  }
+
   Widget _checkin(BuildContext context, LicenseRecord r, {TextStyle? style}) =>
       r.lastCheckinAt == null ? Text(context.l10n.adminSelfhostNever, style: style) : TimeAgo(r.lastCheckinAt!, style: style);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final value = ref.watch(adminSelfhostLicensesProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    // Counts over every license matching the search, from the server.
+    final counts = _lastPage?.counts;
     final header = AdminSectionHeader(
       section: AdminSection.selfhost,
+      summary: counts == null
+          ? null
+          : [
+              '${l10n.adminSelfhostLicensesStat}: ${counts.all}',
+              '${editionLabel(context, 'business')}: ${counts.business}',
+              '${l10n.adminSelfhostRenewalsDue}: ${counts.renewalsDue30d}',
+              '${l10n.adminSelfhostRevoked}: ${counts.revoked}',
+            ].join(' · '),
       onRefresh: _refresh,
       actions: [
         FilledButton.icon(
@@ -139,13 +188,17 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
         key: const Key('adminSelfhostEdition'),
         values: const [null, ..._editions],
         labels: {null: l10n.adminPeopleAll, for (final e in _editions) e: editionLabel(context, e)},
+        counts: counts == null ? null : {null: counts.all, for (final e in _editions) e: counts.of(e)},
         selected: _edition,
-        onSelected: (e) => setState(() => _edition = e),
+        onSelected: (e) => setState(() {
+          _edition = e;
+          _limit = _pageSize;
+        }),
       ),
     );
     final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
-    return AsyncView<List<LicenseRecord>>(
-      value: ref.watch(adminSelfhostLicensesProvider(_key)),
+    return AsyncView<LicenseListPage>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
       onRetry: () => ref.invalidate(adminSelfhostLicensesProvider(_key)),
       loading: AdminSectionList(
         children: [
@@ -156,69 +209,94 @@ class _SelfhostLicensesTabState extends ConsumerState<SelfhostLicensesTab> {
           ),
         ],
       ),
-      data: (rows) => AdminSectionList(
-        onRefresh: _refresh,
-        children: [
-          header,
-          const SelfhostGrowthSection(),
-          const SizedBox(height: AppSpace.md),
-          toolbar,
-          if (rows.isEmpty)
-            AdminEmptyCard(icon: LucideIcons.keyRound, message: _query.isEmpty && _edition == null ? l10n.adminSelfhostNone : l10n.adminUsersNoMatch)
-          else
-            AdminDataList<LicenseRecord>(
-              key: const Key('adminSelfhostList'),
-              items: rows,
-              itemKey: (r) => Key('adminLicense-${r.id}'),
-              title: _who,
-              leading: (context, r) => AdminAvatar(_who(r)),
-              subtitle: (context, r) => [
-                if (r.instanceId != null) l10n.adminSelfhostInstance(r.instanceId!.substring(0, r.instanceId!.length.clamp(0, 8))),
-                ?r.engineVersion,
-                l10n.adminSelfhostCounts(r.members ?? 0, r.bots ?? 0),
-                r.lastCheckinAt == null ? l10n.adminSelfhostNeverCheckedIn : l10n.adminSelfhostCheckedIn(relativeTime(r.lastCheckinAt!, context)),
-              ].join(' · '),
-              badges: (context, r) => [_pills(context, r)],
-              trailing: (context, r) => AdminActionsMenu(
-                actions: [
-                  if (!r.revoked)
-                    AdminMenuAction(key: Key('revokeLicense-${r.id}'), label: l10n.adminSelfhostRevoke, icon: LucideIcons.ban, onSelected: () => _revoke(r)),
+      data: (page) {
+        final rows = page.items;
+        final total = page.total ?? rows.length;
+        return AdminSectionList(
+          onRefresh: _refresh,
+          children: [
+            header,
+            const SelfhostGrowthSection(),
+            const SizedBox(height: AppSpace.md),
+            toolbar,
+            if (total > rows.length)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                child: Text(l10n.adminLiveShowingFirst(rows.length, total), key: const Key('adminSelfhostShowing'), style: muted),
+              ),
+            if (rows.isEmpty)
+              AdminEmptyCard(icon: LucideIcons.keyRound, message: _query.isEmpty && _edition == null ? l10n.adminSelfhostNone : l10n.adminUsersNoMatch)
+            else
+              AdminDataList<LicenseRecord>(
+                key: const Key('adminSelfhostList'),
+                items: rows,
+                itemKey: (r) => Key('adminLicense-${r.id}'),
+                title: _who,
+                leading: (context, r) => AdminAvatar(_who(r)),
+                subtitle: (context, r) => [
+                  if (r.instanceId != null) l10n.adminSelfhostInstance(r.instanceId!.substring(0, r.instanceId!.length.clamp(0, 8))),
+                  ?r.engineVersion,
+                  l10n.adminSelfhostCounts(r.members ?? 0, r.bots ?? 0),
+                  r.lastCheckinAt == null ? l10n.adminSelfhostNeverCheckedIn : l10n.adminSelfhostCheckedIn(relativeTime(r.lastCheckinAt!, context)),
+                ].join(' · '),
+                badges: (context, r) => [
+                  _pills(context, r),
+                  _seats(context, r, style: muted),
+                  Text(_dates(context, r), key: Key('adminLicenseDates-${r.id}'), style: muted),
+                ],
+                trailing: (context, r) => AdminActionsMenu(
+                  actions: [
+                    if (!r.revoked)
+                      AdminMenuAction(key: Key('revokeLicense-${r.id}'), label: l10n.adminSelfhostRevoke, icon: LucideIcons.ban, onSelected: () => _revoke(r)),
+                  ],
+                ),
+                columns: [
+                  AdminColumn(
+                    label: l10n.adminSelfhostAccount,
+                    flex: 4,
+                    cell: (context, r) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _who(r),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        if (r.instanceId != null) Text(r.instanceId!, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+                        Text(_dates(context, r), maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
+                      ],
+                    ),
+                  ),
+                  AdminColumn(label: l10n.adminSelfhostEditionColumn, flex: 2, cell: _pills),
+                  AdminColumn(
+                    label: l10n.adminSelfhostVersion,
+                    flex: 2,
+                    cell: (context, r) => Text(r.engineVersion ?? '—', style: muted),
+                  ),
+                  AdminColumn(
+                    label: l10n.adminSelfhostCheckin,
+                    flex: 2,
+                    cell: (context, r) => _checkin(context, r, style: muted),
+                  ),
+                  AdminColumn(label: l10n.adminSelfhostMembers, flex: 2, numeric: true, cell: (context, r) => _seats(context, r)),
+                  AdminColumn(label: l10n.adminSelfhostBots, flex: 1, numeric: true, cell: (context, r) => Text('${r.bots ?? '—'}')),
                 ],
               ),
-              columns: [
-                AdminColumn(
-                  label: l10n.adminSelfhostAccount,
-                  flex: 4,
-                  cell: (context, r) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _who(r),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                      if (r.instanceId != null) Text(r.instanceId!, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
-                    ],
+            if (page.hasMore ?? false)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('adminSelfhostLoadMore'),
+                    onPressed: () => setState(() => _limit += _pageSize),
+                    child: Text(l10n.adminSelfhostLoadMore),
                   ),
                 ),
-                AdminColumn(label: l10n.adminSelfhostEditionColumn, flex: 2, cell: _pills),
-                AdminColumn(
-                  label: l10n.adminSelfhostVersion,
-                  flex: 2,
-                  cell: (context, r) => Text(r.engineVersion ?? '—', style: muted),
-                ),
-                AdminColumn(
-                  label: l10n.adminSelfhostCheckin,
-                  flex: 2,
-                  cell: (context, r) => _checkin(context, r, style: muted),
-                ),
-                AdminColumn(label: l10n.adminSelfhostMembers, flex: 1, numeric: true, cell: (context, r) => Text('${r.members ?? '—'}')),
-                AdminColumn(label: l10n.adminSelfhostBots, flex: 1, numeric: true, cell: (context, r) => Text('${r.bots ?? '—'}')),
-              ],
-            ),
-        ],
-      ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

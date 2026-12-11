@@ -25,6 +25,12 @@ abstract class _$SupportTicketRowCWProxy {
 
   SupportTicketRow closedAt(DateTime? closedAt);
 
+  SupportTicketRow userId(String? userId);
+
+  SupportTicketRow firstReplyAt(DateTime? firstReplyAt);
+
+  SupportTicketRow replyCount(int? replyCount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SupportTicketRow(...).copyWith.fieldName(value)`.
@@ -43,6 +49,9 @@ abstract class _$SupportTicketRowCWProxy {
     String? orgName,
     DateTime createdAt,
     DateTime? closedAt,
+    String? userId,
+    DateTime? firstReplyAt,
+    int? replyCount,
   });
 }
 
@@ -81,6 +90,16 @@ class _$SupportTicketRowCWProxyImpl implements _$SupportTicketRowCWProxy {
   @override
   SupportTicketRow closedAt(DateTime? closedAt) => call(closedAt: closedAt);
 
+  @override
+  SupportTicketRow userId(String? userId) => call(userId: userId);
+
+  @override
+  SupportTicketRow firstReplyAt(DateTime? firstReplyAt) =>
+      call(firstReplyAt: firstReplyAt);
+
+  @override
+  SupportTicketRow replyCount(int? replyCount) => call(replyCount: replyCount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SupportTicketRow(...).copyWith.fieldName(value)`.
@@ -100,6 +119,9 @@ class _$SupportTicketRowCWProxyImpl implements _$SupportTicketRowCWProxy {
     Object? orgName = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? closedAt = const $CopyWithPlaceholder(),
+    Object? userId = const $CopyWithPlaceholder(),
+    Object? firstReplyAt = const $CopyWithPlaceholder(),
+    Object? replyCount = const $CopyWithPlaceholder(),
   }) {
     return SupportTicketRow(
       reference: reference == const $CopyWithPlaceholder() || reference == null
@@ -138,6 +160,18 @@ class _$SupportTicketRowCWProxyImpl implements _$SupportTicketRowCWProxy {
           ? _value.closedAt
           // ignore: cast_nullable_to_non_nullable
           : closedAt as DateTime?,
+      userId: userId == const $CopyWithPlaceholder()
+          ? _value.userId
+          // ignore: cast_nullable_to_non_nullable
+          : userId as String?,
+      firstReplyAt: firstReplyAt == const $CopyWithPlaceholder()
+          ? _value.firstReplyAt
+          // ignore: cast_nullable_to_non_nullable
+          : firstReplyAt as DateTime?,
+      replyCount: replyCount == const $CopyWithPlaceholder()
+          ? _value.replyCount
+          // ignore: cast_nullable_to_non_nullable
+          : replyCount as int?,
     );
   }
 }
@@ -191,6 +225,15 @@ SupportTicketRow _$SupportTicketRowFromJson(Map<String, dynamic> json) =>
             'closed_at',
             (v) => v == null ? null : DateTime.parse(v as String),
           ),
+          userId: $checkedConvert('user_id', (v) => v as String?),
+          firstReplyAt: $checkedConvert(
+            'first_reply_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
+          replyCount: $checkedConvert(
+            'reply_count',
+            (v) => (v as num?)?.toInt(),
+          ),
         );
         return val;
       },
@@ -200,6 +243,9 @@ SupportTicketRow _$SupportTicketRowFromJson(Map<String, dynamic> json) =>
         'orgName': 'org_name',
         'createdAt': 'created_at',
         'closedAt': 'closed_at',
+        'userId': 'user_id',
+        'firstReplyAt': 'first_reply_at',
+        'replyCount': 'reply_count',
       },
     );
 
@@ -214,6 +260,9 @@ Map<String, dynamic> _$SupportTicketRowToJson(SupportTicketRow instance) =>
       'org_name': instance.orgName,
       'created_at': instance.createdAt.toIso8601String(),
       'closed_at': instance.closedAt?.toIso8601String(),
+      'user_id': ?instance.userId,
+      'first_reply_at': ?instance.firstReplyAt?.toIso8601String(),
+      'reply_count': ?instance.replyCount,
     };
 
 const _$SupportTicketRowStatusEnumEnumMap = {

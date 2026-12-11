@@ -156,4 +156,29 @@ void main() {
     expect(find.byKey(const Key('capacityCard')), findsOneWidget);
     expect(find.byKey(const Key('modelSpeedCard')), findsNothing);
   });
+
+  testWidgets('the speed card shows the day\'s model time and cache, and 30 days of first words', (tester) async {
+    await setSize(tester, const Size(900, 2400));
+    final backend = FakeBackend()
+      ..modelSpeed = ModelSpeed(
+        slowMs: 4000,
+        hour: _window(calls: 6, ttft50: 1300, ttft90: 6200, model50: 1700, model90: 7100),
+        day: _window(calls: 8, ttft50: 2100, ttft90: 9000, model50: 2500, model90: 9500, cache: 0.5),
+        providers: const [],
+        ignored: const [],
+        byDay: [
+          for (var i = 0; i < 5; i++)
+            ModelSpeedDay(day: '2026-12-0${i + 1}', calls: 10, ttftP50Ms: 1000 + i * 100, ttftP90Ms: 3000, modelP50Ms: 2000, modelP90Ms: 5000, cacheHitRate: 0.4),
+        ],
+      );
+    await tester.pumpWidget(harness(backend, const AdminScreen()));
+    await tester.pumpAndSettle();
+    await unlockAdmin(tester);
+    await openAdminSection(tester, 'health');
+    await tester.ensureVisible(find.byKey(const Key('modelSpeedCard')));
+    await tester.pumpAndSettle();
+    expect(find.text('24h: Model step: 2.5s p50 / 9.5s p90 · Prompt cache: 50% of prompt tokens'), findsOneWidget);
+    expect(find.byKey(const Key('modelSpeedHistory')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

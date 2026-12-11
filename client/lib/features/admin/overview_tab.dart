@@ -46,17 +46,22 @@ class OverviewTab extends ConsumerWidget {
         if (o == null) return EmptyState(icon: LucideIcons.lock, message: l10n.notInstanceOwner);
         final u = updates.value;
         void open(AdminSection s) => AdminNav.open(context, s);
+        // Team accounts are left out of the numbers, as on Growth; the count with them is the
+        // small line under each (missing on an older server, whose numbers include them).
+        final team = o.withTeam;
+        String? withTeam(num all, num shown, String text) => team == null || all == shown ? null : '$text with team';
         return AdminSectionList(
           onRefresh: () async {
             ref.invalidate(adminOverviewProvider);
             ref.invalidate(adminLiveOnlineProvider);
             ref.invalidate(adminUpdatesProvider);
             ref.invalidate(adminVendorsProvider);
-            ref.invalidate(adminAttentionCountsProvider);
+            ref.invalidate(adminAttentionProvider);
             await ref.read(adminOverviewProvider.future);
           },
           children: [
-            AdminSectionHeader(section: AdminSection.overview, summary: l10n.casamaVersion(o.version)),
+            AdminSectionHeader(section: AdminSection.overview, summary: l10n.casamaVersion(o.version), updatedAt: adminFetchedAt(o)),
+            AdminAutoRefresh(onTick: () => ref.invalidate(adminOverviewProvider)),
             // The update check answers after the overview: the notice slides in above the rest.
             ShowHide(
               child: u == null || !u.updateAvailable
@@ -95,20 +100,56 @@ class OverviewTab extends ConsumerWidget {
                   tone: (liveOnline?.onlineNow ?? 0) > 0 ? AdminTone.positive : null,
                   onTap: () => open(AdminSection.growth),
                 ),
-                AdminStat(icon: LucideIcons.user, label: l10n.adminUsers, value: o.users.humanizedCount(locale), onTap: () => open(AdminSection.users)),
-                AdminStat(icon: LucideIcons.boxes, label: l10n.adminWorkspaces, value: o.orgs.humanizedCount(locale), onTap: () => open(AdminSection.workspaces)),
-                AdminStat(icon: LucideIcons.bot, label: l10n.bots, value: o.bots.humanizedCount(locale), onTap: () => open(AdminSection.workspaces)),
-                AdminStat(icon: LucideIcons.banknote, label: l10n.cost24h, value: formatUsd(o.cost24hUsd, locale), onTap: () => open(AdminSection.costs)),
-                AdminStat(icon: LucideIcons.circlePlay, label: l10n.runs24h, value: o.runs24h.humanizedCount(locale), tone: AdminTone.info, onTap: () => open(AdminSection.growth)),
                 AdminStat(
+                  key: const Key('overviewUsers'),
+                  icon: LucideIcons.user,
+                  label: l10n.adminUsers,
+                  value: o.users.humanizedCount(locale),
+                  detail: team == null ? null : withTeam(team.users, o.users, team.users.humanizedCount(locale)),
+                  onTap: () => AdminNav.openUsers(context, excludeTeam: true),
+                ),
+                AdminStat(
+                  icon: LucideIcons.boxes,
+                  label: l10n.adminWorkspaces,
+                  value: o.orgs.humanizedCount(locale),
+                  detail: team == null ? null : withTeam(team.orgs, o.orgs, team.orgs.humanizedCount(locale)),
+                  onTap: () => open(AdminSection.workspaces),
+                ),
+                AdminStat(
+                  icon: LucideIcons.bot,
+                  label: l10n.bots,
+                  value: o.bots.humanizedCount(locale),
+                  detail: team == null ? null : withTeam(team.bots, o.bots, team.bots.humanizedCount(locale)),
+                  onTap: () => open(AdminSection.workspaces),
+                ),
+                AdminStat(
+                  icon: LucideIcons.banknote,
+                  label: l10n.cost24h,
+                  value: formatUsd(o.cost24hUsd, locale),
+                  detail: team == null ? null : withTeam(team.cost24hUsd, o.cost24hUsd, formatUsd(team.cost24hUsd, locale)),
+                  onTap: () => open(AdminSection.costs),
+                ),
+                // Growth → Live & Funnel draws runs by day.
+                AdminStat(
+                  icon: LucideIcons.circlePlay,
+                  label: l10n.runs24h,
+                  value: o.runs24h.humanizedCount(locale),
+                  detail: team == null ? null : withTeam(team.runs24h, o.runs24h, team.runs24h.humanizedCount(locale)),
+                  tone: AdminTone.info,
+                  onTap: () => AdminNav.open(context, AdminSection.growth, subTab: 'funnel'),
+                ),
+                AdminStat(
+                  key: const Key('overviewFailedRuns'),
                   icon: LucideIcons.circleAlert,
                   label: l10n.failedRuns24h,
                   value: o.failedRuns24h.humanizedCount(locale),
+                  detail: team == null ? null : withTeam(team.failedRuns24h, o.failedRuns24h, team.failedRuns24h.humanizedCount(locale)),
                   tone: o.failedRuns24h > 0 ? AdminTone.negative : AdminTone.positive,
                   onTap: () => AdminNav.open(context, AdminSection.health, subTab: 'failures'),
                 ),
                 AdminStat(icon: LucideIcons.monitor, label: l10n.computersRunning, value: o.computersRunning.humanizedCount(locale), onTap: () => open(AdminSection.health)),
-                AdminStat(icon: LucideIcons.monitorSmartphone, label: l10n.devicesOnline, value: o.devicesOnline.humanizedCount(locale), onTap: () => open(AdminSection.growth)),
+                // No section lists connected devices: the count stands on its own.
+                AdminStat(icon: LucideIcons.monitorSmartphone, label: l10n.devicesOnline, value: o.devicesOnline.humanizedCount(locale)),
               ],
             ),
             if (sectionList != null) ...[sectionList!, const SizedBox(height: AppSpace.md)],
@@ -143,6 +184,9 @@ class _Attention extends ConsumerWidget {
     final l10n = context.l10n;
     final badges = ref.watch(adminBadgesProvider);
     int count(AdminSection s) => badges[s]!.count;
+    // Support and Trust & Safety each merge two kinds; split them so each row says what it is.
+    final raw = ref.watch(adminAttentionProvider).value;
+    String plural(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     final items = [
       if (badges[AdminSection.vendors] != null)
         _Item(key: 'vendors', icon: LucideIcons.gauge, title: l10n.adminAttentionVendors(badges[AdminSection.vendors]!.count), tone: badges[AdminSection.vendors]!.tone, section: AdminSection.vendors),
@@ -155,16 +199,27 @@ class _Attention extends ConsumerWidget {
           section: AdminSection.health,
           subTab: 'failures',
         ),
-      if (badges[AdminSection.support] != null)
-        _Item(key: 'support', icon: LucideIcons.lifeBuoy, title: l10n.adminAttentionTickets(count(AdminSection.support)), tone: badges[AdminSection.support]!.tone, section: AdminSection.support),
-      if (badges[AdminSection.trustSafety] != null)
-        _Item(
-          key: 'safety',
-          icon: LucideIcons.shieldAlert,
-          title: '${count(AdminSection.trustSafety)} Trust & Safety item${count(AdminSection.trustSafety) == 1 ? '' : 's'}',
-          tone: badges[AdminSection.trustSafety]!.tone,
-          section: AdminSection.trustSafety,
-        ),
+      if (raw != null) ...[
+        if (raw.openTickets > 0)
+          _Item(key: 'support', icon: LucideIcons.lifeBuoy, title: l10n.adminAttentionTickets(raw.openTickets), tone: AdminTone.warning, section: AdminSection.support),
+        if ((raw.newFeedback ?? 0) > 0)
+          _Item(key: 'feedback', icon: LucideIcons.messageSquareHeart, title: plural(raw.newFeedback!, 'new feedback item', 'new feedback items'), tone: AdminTone.warning, section: AdminSection.support),
+        if (raw.newReports > 0)
+          _Item(key: 'reports', icon: LucideIcons.flag, title: plural(raw.newReports, 'open content report', 'open content reports'), tone: AdminTone.warning, section: AdminSection.trustSafety, subTab: 'reports'),
+        if (raw.abuse24h > 0)
+          _Item(key: 'abuse', icon: LucideIcons.shieldAlert, title: plural(raw.abuse24h, 'abuse signal in 24h', 'abuse signals in 24h'), tone: AdminTone.negative, section: AdminSection.trustSafety, subTab: 'abuse'),
+      ] else ...[
+        if (badges[AdminSection.support] != null)
+          _Item(key: 'support', icon: LucideIcons.lifeBuoy, title: l10n.adminAttentionTickets(count(AdminSection.support)), tone: badges[AdminSection.support]!.tone, section: AdminSection.support),
+        if (badges[AdminSection.trustSafety] != null)
+          _Item(
+            key: 'safety',
+            icon: LucideIcons.shieldAlert,
+            title: '${count(AdminSection.trustSafety)} Trust & Safety item${count(AdminSection.trustSafety) == 1 ? '' : 's'}',
+            tone: badges[AdminSection.trustSafety]!.tone,
+            section: AdminSection.trustSafety,
+          ),
+      ],
       if (badges[AdminSection.waitlist] != null)
         _Item(key: 'waitlist', icon: LucideIcons.listOrdered, title: l10n.adminAttentionWaitlist(count(AdminSection.waitlist)), tone: badges[AdminSection.waitlist]!.tone, section: AdminSection.waitlist),
       if (badges[AdminSection.domains] != null)

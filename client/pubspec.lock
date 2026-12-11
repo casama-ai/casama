@@ -653,6 +653,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.4.0"
+  fixed_ticker:
+    dependency: transitive
+    description:
+      name: fixed_ticker
+      sha256: "9811644dd4a04d1a2a8da22e72ae69d7e5b2b7e763f67d90c78ab1fba72f830a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.1"
   fixnum:
     dependency: transitive
     description:
@@ -1505,10 +1513,18 @@ packages:
     dependency: transitive
     description:
       name: motor
-      sha256: cbd49f21b00e568c2b1a55f134ed803614a107782f4fea7769693bca32940c58
+      sha256: "73add75d2e418b5edb1e6638703974524be1e262445aa88904ab4455e1db6dbf"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "2.0.0"
+  motor_widgets:
+    dependency: transitive
+    description:
+      name: motor_widgets
+      sha256: c81f30e832fd5e3d5e36fe48d68e485990f05517c096cd02f2c654688b428963
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0+1"
   msix:
     dependency: "direct dev"
     description:
@@ -2097,10 +2113,10 @@ packages:
     dependency: transitive
     description:
       name: scroll_drag_detector
-      sha256: "287f56dd01c96aeb083b7619cc17eaae9a94df2066f9f4a921d09537dbb2b876"
+      sha256: "7cc551750829e3c604921dbabf029d9d77d956bccbd7d6e90420a31fca2877a7"
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.0+2"
+    version: "1.0.0-dev.5"
   scroll_to_index:
     dependency: transitive
     description:
@@ -2461,10 +2477,10 @@ packages:
     dependency: "direct main"
     description:
       name: stupid_simple_sheet
-      sha256: "418a2b5531d7f015f8b2161ad296760049516407dbcb08f91ac4b9062a7938f0"
+      sha256: "2236104fa1e6f2266d60e8e3aa51e9406ca13743f4164c5a450490a131a96e27"
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.1+1"
+    version: "1.0.0-dev.11"
   supabase:
     dependency: transitive
     description:
@@ -2537,6 +2553,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.9.2"
+  turns:
+    dependency: "direct main"
+    description:
+      name: turns
+      sha256: a58f55c9152fe76555f540cfef86bfecd918f1fe2c487a63baf40d0e43182419
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
   typed_data:
     dependency: transitive
     description:

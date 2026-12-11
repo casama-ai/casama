@@ -379,6 +379,8 @@ x-casama: &casama
     LIVE_FARES_ORDER: ${LIVE_FARES_ORDER:-}
     LIVE_KIWI_MCP_URL: ${LIVE_KIWI_MCP_URL:-https://mcp.kiwi.com}
     LIVE_SERPAPI_KEY: ${LIVE_SERPAPI_KEY:-}
+    # Month calendars fall back to Aviasales' cached prices: a free Travelpayouts token (optional).
+    LIVE_TRAVELPAYOUTS_TOKEN: ${LIVE_TRAVELPAYOUTS_TOKEN:-}
     LIVE_SERPAPI_MONTHLY_CAP: ${LIVE_SERPAPI_MONTHLY_CAP:-225}
     LIVE_SERPAPI_COST_USD: ${LIVE_SERPAPI_COST_USD:-0.025}
     LIVE_FARES_GOOGLE_PRICE_USD: ${LIVE_FARES_GOOGLE_PRICE_USD:-0.05}

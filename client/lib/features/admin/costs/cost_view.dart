@@ -102,6 +102,7 @@ class CostView {
     this.group = CostGroup.service,
     this.filters = const {},
     this.includeFixed = false,
+    this.excludeTeam = false,
     this.sort = CostColumn.spent,
     this.ascending = false,
     this.selectedId,
@@ -115,6 +116,9 @@ class CostView {
   final CostGroup group;
   final Map<CostGroup, CostFilter> filters;
   final bool includeFixed;
+
+  /// Team accounts' workspaces left out of totals and rows (ADMIN-VISIBILITY-PLAN §4 item 2).
+  final bool excludeTeam;
   final CostColumn sort;
   final bool ascending;
 
@@ -134,6 +138,7 @@ class CostView {
     to: periodQuery.to,
     filters: {for (final e in filters.entries) e.key: e.value.id},
     includeFixed: includeFixed,
+    excludeTeam: excludeTeam,
   );
 
   CostView _with({
@@ -143,6 +148,7 @@ class CostView {
     CostGroup? group,
     Map<CostGroup, CostFilter>? filters,
     bool? includeFixed,
+    bool? excludeTeam,
     CostColumn? sort,
     bool? ascending,
     String? Function()? selectedId,
@@ -153,6 +159,7 @@ class CostView {
     group: group ?? this.group,
     filters: filters ?? this.filters,
     includeFixed: includeFixed ?? this.includeFixed,
+    excludeTeam: excludeTeam ?? this.excludeTeam,
     sort: sort ?? this.sort,
     ascending: ascending ?? this.ascending,
     selectedId: selectedId == null ? this.selectedId : selectedId(),
@@ -198,6 +205,8 @@ List<CostGroup> costSplits(CostGroup group) => switch (group) {
     CostGroup.model,
     CostGroup.app,
   ],
+  // A person's spend is their workspaces' spend.
+  CostGroup.user => const [CostGroup.workspace],
 };
 
 class CostViewNotifier extends Notifier<CostView> {
@@ -243,6 +252,8 @@ class CostViewNotifier extends Notifier<CostView> {
 
   void setIncludeFixed(bool value) => state = state._with(includeFixed: value);
 
+  void setExcludeTeam(bool value) => state = state._with(excludeTeam: value, selectedId: () => null);
+
   /// A second tap on the sorted column turns it around; names start A to Z, numbers biggest first.
   void sortBy(CostColumn column) => state = state.sort == column
       ? state._with(ascending: !state.ascending)
@@ -272,6 +283,7 @@ class CostViewNotifier extends Notifier<CostView> {
     from: state.from,
     to: state.to,
     includeFixed: state.includeFixed,
+    excludeTeam: state.excludeTeam,
     group: CostGroup.key,
     filters: {CostGroup.service: CostFilter(id, label)},
   );

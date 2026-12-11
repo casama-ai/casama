@@ -13,7 +13,15 @@ abstract class _$AdminDomainsCWProxy {
 
   AdminDomains orders(List<AdminDomainOrder> orders);
 
+  AdminDomains recentOrders(List<AdminDomainOrder>? recentOrders);
+
   AdminDomains domains(List<AdminDomain> domains);
+
+  AdminDomains total(int? total);
+
+  AdminDomains hasMore(bool? hasMore);
+
+  AdminDomains domainCounts(AdminDomainsDomainCounts? domainCounts);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -27,7 +35,11 @@ abstract class _$AdminDomainsCWProxy {
     AdminDomainsCounts counts,
     num? balanceUsd,
     List<AdminDomainOrder> orders,
+    List<AdminDomainOrder>? recentOrders,
     List<AdminDomain> domains,
+    int? total,
+    bool? hasMore,
+    AdminDomainsDomainCounts? domainCounts,
   });
 }
 
@@ -48,7 +60,21 @@ class _$AdminDomainsCWProxyImpl implements _$AdminDomainsCWProxy {
   AdminDomains orders(List<AdminDomainOrder> orders) => call(orders: orders);
 
   @override
+  AdminDomains recentOrders(List<AdminDomainOrder>? recentOrders) =>
+      call(recentOrders: recentOrders);
+
+  @override
   AdminDomains domains(List<AdminDomain> domains) => call(domains: domains);
+
+  @override
+  AdminDomains total(int? total) => call(total: total);
+
+  @override
+  AdminDomains hasMore(bool? hasMore) => call(hasMore: hasMore);
+
+  @override
+  AdminDomains domainCounts(AdminDomainsDomainCounts? domainCounts) =>
+      call(domainCounts: domainCounts);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -63,7 +89,11 @@ class _$AdminDomainsCWProxyImpl implements _$AdminDomainsCWProxy {
     Object? counts = const $CopyWithPlaceholder(),
     Object? balanceUsd = const $CopyWithPlaceholder(),
     Object? orders = const $CopyWithPlaceholder(),
+    Object? recentOrders = const $CopyWithPlaceholder(),
     Object? domains = const $CopyWithPlaceholder(),
+    Object? total = const $CopyWithPlaceholder(),
+    Object? hasMore = const $CopyWithPlaceholder(),
+    Object? domainCounts = const $CopyWithPlaceholder(),
   }) {
     return AdminDomains(
       counts: counts == const $CopyWithPlaceholder() || counts == null
@@ -78,10 +108,26 @@ class _$AdminDomainsCWProxyImpl implements _$AdminDomainsCWProxy {
           ? _value.orders
           // ignore: cast_nullable_to_non_nullable
           : orders as List<AdminDomainOrder>,
+      recentOrders: recentOrders == const $CopyWithPlaceholder()
+          ? _value.recentOrders
+          // ignore: cast_nullable_to_non_nullable
+          : recentOrders as List<AdminDomainOrder>?,
       domains: domains == const $CopyWithPlaceholder() || domains == null
           ? _value.domains
           // ignore: cast_nullable_to_non_nullable
           : domains as List<AdminDomain>,
+      total: total == const $CopyWithPlaceholder()
+          ? _value.total
+          // ignore: cast_nullable_to_non_nullable
+          : total as int?,
+      hasMore: hasMore == const $CopyWithPlaceholder()
+          ? _value.hasMore
+          // ignore: cast_nullable_to_non_nullable
+          : hasMore as bool?,
+      domainCounts: domainCounts == const $CopyWithPlaceholder()
+          ? _value.domainCounts
+          // ignore: cast_nullable_to_non_nullable
+          : domainCounts as AdminDomainsDomainCounts?,
     );
   }
 }
@@ -97,38 +143,67 @@ extension $AdminDomainsCopyWith on AdminDomains {
 // JsonSerializableGenerator
 // **************************************************************************
 
-AdminDomains _$AdminDomainsFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('AdminDomains', json, ($checkedConvert) {
-      $checkKeys(
-        json,
-        requiredKeys: const ['counts', 'balance_usd', 'orders', 'domains'],
-      );
-      final val = AdminDomains(
-        counts: $checkedConvert(
-          'counts',
-          (v) => AdminDomainsCounts.fromJson(v as Map<String, dynamic>),
-        ),
-        balanceUsd: $checkedConvert('balance_usd', (v) => v as num?),
-        orders: $checkedConvert(
-          'orders',
-          (v) => (v as List<dynamic>)
-              .map((e) => AdminDomainOrder.fromJson(e as Map<String, dynamic>))
-              .toList(),
-        ),
-        domains: $checkedConvert(
-          'domains',
-          (v) => (v as List<dynamic>)
-              .map((e) => AdminDomain.fromJson(e as Map<String, dynamic>))
-              .toList(),
-        ),
-      );
-      return val;
-    }, fieldKeyMap: const {'balanceUsd': 'balance_usd'});
+AdminDomains _$AdminDomainsFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'AdminDomains',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      requiredKeys: const ['counts', 'balance_usd', 'orders', 'domains'],
+    );
+    final val = AdminDomains(
+      counts: $checkedConvert(
+        'counts',
+        (v) => AdminDomainsCounts.fromJson(v as Map<String, dynamic>),
+      ),
+      balanceUsd: $checkedConvert('balance_usd', (v) => v as num?),
+      orders: $checkedConvert(
+        'orders',
+        (v) => (v as List<dynamic>)
+            .map((e) => AdminDomainOrder.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      recentOrders: $checkedConvert(
+        'recent_orders',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => AdminDomainOrder.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      domains: $checkedConvert(
+        'domains',
+        (v) => (v as List<dynamic>)
+            .map((e) => AdminDomain.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      total: $checkedConvert('total', (v) => (v as num?)?.toInt()),
+      hasMore: $checkedConvert('has_more', (v) => v as bool?),
+      domainCounts: $checkedConvert(
+        'domain_counts',
+        (v) => v == null
+            ? null
+            : AdminDomainsDomainCounts.fromJson(v as Map<String, dynamic>),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'balanceUsd': 'balance_usd',
+    'recentOrders': 'recent_orders',
+    'hasMore': 'has_more',
+    'domainCounts': 'domain_counts',
+  },
+);
 
 Map<String, dynamic> _$AdminDomainsToJson(AdminDomains instance) =>
     <String, dynamic>{
       'counts': instance.counts.toJson(),
       'balance_usd': instance.balanceUsd,
       'orders': instance.orders.map((e) => e.toJson()).toList(),
+      'recent_orders': ?instance.recentOrders?.map((e) => e.toJson()).toList(),
       'domains': instance.domains.map((e) => e.toJson()).toList(),
+      'total': ?instance.total,
+      'has_more': ?instance.hasMore,
+      'domain_counts': ?instance.domainCounts?.toJson(),
     };

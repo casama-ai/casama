@@ -458,6 +458,9 @@ void main() {
       expect(find.text('Acme'), findsWidgets);
       expect(find.text('2026.11.26-c20edba'), findsOneWidget);
       expect(find.text('Revoked'), findsWidgets);
+      // Seats used against seats bought, and counts from the server in the header.
+      expect(find.text('12 of 25 seats'), findsWidgets);
+      expect(find.textContaining('Licenses: 3'), findsOneWidget);
 
       final search = find.descendant(of: find.byKey(const Key('adminSelfhostSearch')), matching: find.byType(TextField));
       await tester.enterText(search, 'acme');

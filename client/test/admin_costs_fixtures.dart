@@ -296,6 +296,10 @@ List<AdminCostRow> everydayRows(CostGroup group) => switch (group) {
     ),
     costRow('', '', 0.54, calls: 386, previous: 0.36),
   ],
+  CostGroup.user => [
+    costRow('aaaaaaaa-1111-4111-8111-111111111111', 'ada@example.com', 3.10, calls: 5400, previous: 2.50),
+    costRow('', '', 0.54, calls: 386, previous: 0.36),
+  ],
 };
 
 /// Rows of the everyday month as the server would narrow them: a service's keys are its own;

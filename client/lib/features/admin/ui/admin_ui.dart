@@ -1,7 +1,16 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/haptics.dart';
+import '../../../core/share.dart';
 import '../../../core/widgets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_tokens.dart';
@@ -79,9 +88,13 @@ class AdminSectionHeader extends StatelessWidget {
     this.summary,
     this.actions = const [],
     this.onRefresh,
+    this.updatedAt,
   });
 
   final AdminSection section;
+
+  /// When the section's data was fetched: shows "Updated 2 minutes ago" (see [adminFetchedAt]).
+  final DateTime? updatedAt;
 
   /// Replaces the section's description (e.g. "2 need attention · 9 OK").
   final String? summary;
@@ -110,6 +123,7 @@ class AdminSectionHeader extends StatelessWidget {
           summary ?? section.description(context),
           style: context.textTheme.bodyMedium?.copyWith(color: context.colorScheme.onSurfaceVariant),
         ),
+        if (updatedAt != null) AdminUpdatedStamp(updatedAt!),
       ],
     );
     final buttons = [
@@ -168,10 +182,13 @@ class AdminStatusPill extends StatelessWidget {
 
 /// One number on a stat strip.
 class AdminStat {
-  const AdminStat({required this.label, required this.value, this.icon, this.tone, this.onTap, this.key});
+  const AdminStat({required this.label, required this.value, this.icon, this.tone, this.onTap, this.key, this.detail});
   final String label;
   final String value;
   final IconData? icon;
+
+  /// A small second line under the number (the count with team accounts in); null = none.
+  final String? detail;
 
   /// Colors the number (a red count of failures); null keeps it plain.
   final AdminTone? tone;
@@ -253,6 +270,15 @@ class AdminStatTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppText.tabular, height: 1.1, color: color),
           ),
+          if (stat.detail != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              stat.detail!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.labelSmall?.copyWith(color: context.colorScheme.onSurfaceVariant, fontFeatures: AppText.tabular),
+            ),
+          ],
         ],
       ),
     );
@@ -505,14 +531,17 @@ class AdminListToolbar extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth >= 960) {
+            // With chips beside it the search box has a set width and the chips take the rest,
+            // wrapping onto a second line when they don't fit (big counts such as "All 556" made
+            // a fixed-width chip row overflow). Without chips the box takes the whole row.
             return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (search != null) Expanded(child: search!),
-                // Beside a search box the chips keep their width and the box takes the rest; on
-                // their own they get the whole row and wrap onto a second line when they don't fit.
+                if (search != null)
+                  filters != null ? SizedBox(width: 340, child: search!) : Expanded(child: search!),
                 if (filters != null) ...[
                   if (search != null) const SizedBox(width: AppSpace.sm),
-                  Flexible(flex: search != null ? 0 : 1, child: filters!),
+                  Expanded(child: filters!),
                 ],
                 if (sort != null) ...[const SizedBox(width: AppSpace.xs), sort!],
               ],
@@ -832,3 +861,220 @@ String adminMaskEmail(String? email) {
   final first = name.isEmpty ? '' : name.characters.first;
   return '$first•••${email.substring(at)}';
 }
+
+// ---------------------------------------------------------------------------------------------
+// Across the console (docs/ADMIN-VISIBILITY-PLAN.md §5): last refreshed, auto-refresh, CSV export
+// and saved views.
+
+final _fetchedAt = Expando<DateTime>('adminFetchedAt');
+
+/// When [value] (a provider's result) first reached the screen: close enough to its fetch time
+/// for "Updated 2 minutes ago". A refetch brings a new object, so the time moves on its own.
+DateTime? adminFetchedAt(Object? value) {
+  if (value == null || value is num || value is String || value is bool) return null;
+  return _fetchedAt[value] ??= DateTime.now();
+}
+
+/// "Updated 2 minutes ago", kept current while it's on screen.
+class AdminUpdatedStamp extends StatefulWidget {
+  const AdminUpdatedStamp(this.at, {super.key});
+  final DateTime at;
+
+  @override
+  State<AdminUpdatedStamp> createState() => _AdminUpdatedStampState();
+}
+
+class _AdminUpdatedStampState extends State<AdminUpdatedStamp> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: TimeAgo(
+        widget.at,
+        key: const Key('adminUpdatedAt'),
+        label: (when) => 'Updated $when',
+        style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+      ),
+    );
+  }
+}
+
+/// Calls [onTick] every [every] while the section is on screen and the app is in front. Put it
+/// anywhere in the section's tree; it draws nothing.
+class AdminAutoRefresh extends StatefulWidget {
+  const AdminAutoRefresh({super.key, required this.onTick, this.every = const Duration(seconds: 60)});
+  final VoidCallback onTick;
+  final Duration every;
+
+  @override
+  State<AdminAutoRefresh> createState() => _AdminAutoRefreshState();
+}
+
+class _AdminAutoRefreshState extends State<AdminAutoRefresh> with WidgetsBindingObserver {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _timer = Timer.periodic(widget.every, (_) => _tick());
+  }
+
+  void _tick() {
+    if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+    final life = WidgetsBinding.instance.lifecycleState;
+    if (life != null && life != AppLifecycleState.resumed) return;
+    widget.onTick();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Back in front after a while away: catch up straight away.
+    if (state == AppLifecycleState.resumed && mounted) _tick();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// One CSV document from a header and rows (RFC 4180 quoting).
+String adminCsv(List<String> header, Iterable<List<Object?>> rows) {
+  String cell(Object? v) {
+    final s = switch (v) {
+      null => '',
+      DateTime d => d.toUtc().toIso8601String(),
+      _ => '$v',
+    };
+    return s.contains(RegExp(r'[",\r\n]')) ? '"${s.replaceAll('"', '""')}"' : s;
+  }
+
+  return [
+    header.map(cell).join(','),
+    for (final r in rows) r.map(cell).join(','),
+  ].join('\r\n');
+}
+
+/// Tests take the file here instead of the share sheet or the clipboard.
+@visibleForTesting
+Future<void> Function(String name, String csv)? debugAdminCsvShare;
+
+/// An "Export CSV" button: [load] gathers the header and every row (from the server when the
+/// list is capped), then the file goes to the share sheet (Save to Files, AirDrop, mail). Where
+/// files can't be shared (Linux, or the sheet fails) the CSV is copied to the clipboard instead.
+class AdminCsvAction extends StatefulWidget {
+  const AdminCsvAction({super.key, required this.fileName, required this.load, this.label = 'Export CSV'});
+
+  /// Without ".csv".
+  final String fileName;
+  final Future<(List<String>, List<List<Object?>>)> Function() load;
+  final String label;
+
+  @override
+  State<AdminCsvAction> createState() => _AdminCsvActionState();
+}
+
+class _AdminCsvActionState extends State<AdminCsvAction> {
+  var _busy = false;
+
+  Future<void> _export() async {
+    setState(() => _busy = true);
+    final origin = shareOrigin(context);
+    final data = await runGuarded(context, widget.load);
+    if (mounted) setState(() => _busy = false);
+    if (data == null || !mounted) return;
+    final csv = adminCsv(data.$1, data.$2);
+    final name = '${widget.fileName}.csv';
+    if (debugAdminCsvShare case final share?) return share(name, csv);
+    final canShareFiles = kIsWeb || defaultTargetPlatform != TargetPlatform.linux;
+    if (canShareFiles) {
+      try {
+        await shareFiles([XFile.fromData(utf8.encode(csv), name: name, mimeType: 'text/csv')], names: [name], origin: origin);
+        return;
+      } catch (_) {
+        // Fall through to the clipboard.
+      }
+    }
+    await Clipboard.setData(ClipboardData(text: csv));
+    if (mounted) showSuccess(context, 'Copied ${data.$2.length} rows as CSV');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      key: Key('adminCsv-${widget.fileName}'),
+      tooltip: widget.label,
+      onPressed: _busy ? null : _export,
+      icon: _busy
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(LucideIcons.sheet, size: 18),
+    );
+  }
+}
+
+/// Whether saved views also go to the app's preferences (tests keep them in memory only, so one
+/// test's filters never leak into the next through the shared preferences mock).
+bool adminSavedViewsOnDisk = true;
+
+/// Saved views: a section's filters, search and sort, kept in memory for this run and in the
+/// app's preferences across restarts, keyed by section id.
+class AdminSavedViews {
+  AdminSavedViews();
+
+  final _views = <String, Map<String, Object?>>{};
+  static String _key(String section) => 'admin_view_$section';
+
+  /// What this run already has, without waiting.
+  Map<String, Object?>? peek(String section) => _views[section];
+
+  /// The saved view, from memory or the app's preferences. Null when there is none.
+  Future<Map<String, Object?>?> load(String section) async {
+    final mem = _views[section];
+    if (mem != null || !adminSavedViewsOnDisk) return mem;
+    try {
+      final raw = (await SharedPreferences.getInstance()).getString(_key(section));
+      if (raw == null) return null;
+      final v = jsonDecode(raw);
+      if (v is! Map) return null;
+      return _views[section] ??= Map<String, Object?>.from(v);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void save(String section, Map<String, Object?> view) {
+    _views[section] = view;
+    if (!adminSavedViewsOnDisk) return;
+    unawaited(() async {
+      try {
+        await (await SharedPreferences.getInstance()).setString(_key(section), jsonEncode(view));
+      } catch (_) {
+        // Preferences unavailable: the view still lasts for this run.
+      }
+    }());
+  }
+}
+
+final adminSavedViewsProvider = Provider<AdminSavedViews>((ref) => AdminSavedViews());

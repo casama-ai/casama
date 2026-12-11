@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/admin_domains_counts.dart';
 import 'package:casama_api/src/model/admin_domain.dart';
+import 'package:casama_api/src/model/admin_domains_domain_counts.dart';
 import 'package:casama_api/src/model/admin_domain_order.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -29,7 +30,15 @@ class AdminDomains {
 
     required  this.orders,
 
+     this.recentOrders,
+
     required  this.domains,
+
+     this.total,
+
+     this.hasMore,
+
+     this.domainCounts,
   });
 
   @JsonKey(
@@ -70,6 +79,18 @@ class AdminDomains {
 
   @JsonKey(
     
+    name: r'recent_orders',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminDomainOrder>? recentOrders;
+
+
+
+  @JsonKey(
+    
     name: r'domains',
     required: true,
     includeIfNull: false,
@@ -80,6 +101,42 @@ class AdminDomains {
 
 
 
+  @JsonKey(
+    
+    name: r'total',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? total;
+
+
+
+  @JsonKey(
+    
+    name: r'has_more',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? hasMore;
+
+
+
+  @JsonKey(
+    
+    name: r'domain_counts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminDomainsDomainCounts? domainCounts;
+
+
+
 
 
     @override
@@ -87,14 +144,22 @@ class AdminDomains {
       other.counts == counts &&
       other.balanceUsd == balanceUsd &&
       other.orders == orders &&
-      other.domains == domains;
+      other.recentOrders == recentOrders &&
+      other.domains == domains &&
+      other.total == total &&
+      other.hasMore == hasMore &&
+      other.domainCounts == domainCounts;
 
     @override
     int get hashCode =>
         counts.hashCode +
         (balanceUsd == null ? 0 : balanceUsd.hashCode) +
         orders.hashCode +
-        domains.hashCode;
+        recentOrders.hashCode +
+        domains.hashCode +
+        total.hashCode +
+        hasMore.hashCode +
+        domainCounts.hashCode;
 
   factory AdminDomains.fromJson(Map<String, dynamic> json) => _$AdminDomainsFromJson(json);
 

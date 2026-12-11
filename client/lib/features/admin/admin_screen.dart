@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:casama_sdk/casama_sdk.dart' show AdminOverview, AdminSearchHit, AdminSearchHitKindEnum;
+import 'package:casama_sdk/casama_sdk.dart' show AdminOverview, AdminSearchHit, AdminSearchHitKindEnum, AdminSearchResponse;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +17,7 @@ import '../../ui/app_card.dart';
 import '../../ui/page.dart';
 import '../../ui/shell_header.dart';
 import 'admin_attention.dart';
+import 'admin_jumps.dart';
 import 'admin_lock_chip.dart';
 import 'admin_nav.dart';
 import 'admin_search.dart';
@@ -29,6 +30,7 @@ import 'mail_tab.dart';
 import 'overview_tab.dart';
 import 'partners_tab.dart';
 import 'pricing_tab.dart';
+import 'revenue_tab.dart';
 import 'promotions_tab.dart';
 import 'reports_tab.dart' show SupportTicketsTab;
 import 'security_tab.dart';
@@ -148,6 +150,7 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
 
   /// Sections that only mean something where billing is on (Casama Cloud).
   static const _billingOnly = {
+    AdminSection.revenue,
     AdminSection.promotions,
     AdminSection.partners,
     AdminSection.selfhost,
@@ -214,6 +217,43 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     _open(place.section);
   }
 
+  /// Remounts the open section, so a search jump handed to the section it's already on applies.
+  var _jumpGen = 0;
+
+  /// "See all in <section>": opens the kind's section with the query in its search box.
+  void _seeAll(AdminSearchHitKindEnum kind, String query) {
+    unawaited(Analytics.capture('admin_omnibox_selected', properties: {'kind': 'see_all_${kind.value}'}));
+    final (section, subTab) = _jump(kind, query);
+    setState(() => _jumpGen++);
+    _open(section, subTab: subTab);
+  }
+
+  /// Hands [query] to the section that lists [kind] and says which section that is.
+  (AdminSection, String?) _jump(AdminSearchHitKindEnum kind, String query) {
+    switch (kind) {
+      case AdminSearchHitKindEnum.user:
+        ref.read(adminUsersJumpProvider.notifier).set(AdminUsersView(query: query));
+        return (AdminSection.users, null);
+      case AdminSearchHitKindEnum.ticket:
+        ref.read(adminTicketsJumpProvider.notifier).set(query);
+        return (AdminSection.support, null);
+      case AdminSearchHitKindEnum.feedback:
+        ref.read(adminFeedbackJumpProvider.notifier).set(query);
+        return (AdminSection.support, null);
+      case AdminSearchHitKindEnum.waitlist:
+        ref.read(adminWaitlistJumpProvider.notifier).set(query);
+        return (AdminSection.waitlist, null);
+      case AdminSearchHitKindEnum.workspace:
+        return (AdminSection.workspaces, null);
+      case AdminSearchHitKindEnum.domain:
+        return (AdminSection.domains, null);
+      case AdminSearchHitKindEnum.discount:
+        return (AdminSection.promotions, 'discounts');
+      case AdminSearchHitKindEnum.license:
+        return (AdminSection.selfhost, null);
+    }
+  }
+
   void _goToEntity(AdminSearchHit hit) {
     unawaited(
       Analytics.capture('admin_omnibox_selected', properties: {'kind': hit.kind.value}),
@@ -228,12 +268,23 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
       case AdminSearchHitKindEnum.domain:
         _open(AdminSection.domains);
       case AdminSearchHitKindEnum.ticket:
-        _open(AdminSection.support);
+        // The ticket's reference finds just that one.
+        _seeAllQuiet(AdminSearchHitKindEnum.ticket, hit.subtitle ?? hit.title);
+      case AdminSearchHitKindEnum.waitlist:
+        _seeAllQuiet(AdminSearchHitKindEnum.waitlist, hit.title);
+      case AdminSearchHitKindEnum.feedback:
+        _seeAllQuiet(AdminSearchHitKindEnum.feedback, hit.title.replaceAll('…', '').trim());
       case AdminSearchHitKindEnum.discount:
         _open(AdminSection.promotions, subTab: 'discounts');
       case AdminSearchHitKindEnum.license:
         _open(AdminSection.selfhost);
     }
+  }
+
+  void _seeAllQuiet(AdminSearchHitKindEnum kind, String query) {
+    final (section, subTab) = _jump(kind, query);
+    setState(() => _jumpGen++);
+    _open(section, subTab: subTab);
   }
 
   Future<void> _pick(List<AdminSection> sections) async {
@@ -254,6 +305,7 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
     AdminSection.overview => const OverviewTab(),
     AdminSection.growth => GrowthTab(initialSubTab: _subTab),
     AdminSection.health => HealthTab(initialSubTab: _subTab),
+    AdminSection.revenue => const RevenueTab(),
     AdminSection.costs => const CostsTab(),
     AdminSection.pricing => const PricingTab(),
     AdminSection.vendors => const VendorsTab(),
@@ -284,7 +336,7 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
   Widget _content(AdminSection section) => AnimatedSwitcher(
     duration: AppMotion.of(context, AppMotion.fast),
     switchInCurve: AppMotion.curve,
-    child: KeyedSubtree(key: ValueKey(section), child: _body(section)),
+    child: KeyedSubtree(key: ValueKey('$section-$_jumpGen'), child: _body(section)),
   );
 
   Widget? _inspector({required bool isPanel}) {
@@ -335,6 +387,7 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
               searchFocus: _searchFocus,
               onFind: _goTo,
               onFindEntity: _goToEntity,
+              onSeeAll: _seeAll,
             ),
             VerticalDivider(width: 1, thickness: 1, color: context.appColors.hairline),
             if (inspector != null && !canSidePanel)
@@ -386,6 +439,7 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
           onSelect: (s) => _open(s),
           onFind: _goTo,
           onFindEntity: _goToEntity,
+          onSeeAll: _seeAll,
         ),
       );
     } else {
@@ -426,17 +480,44 @@ class _UnlockedAdminScreenState extends ConsumerState<_UnlockedAdminScreen> {
   }
 }
 
-final _adminEntitySearchProvider = FutureProvider.autoDispose.family<List<AdminSearchHit>, String>(
+final _adminEntitySearchProvider = FutureProvider.autoDispose.family<AdminSearchResponse, String>(
   (ref, query) async {
     final q = query.trim();
-    if (q.length < 2) return const [];
+    final none = AdminSearchResponse(items: const []);
+    if (q.length < 2) return none;
     try {
       return await ref.watch(backendProvider).adminSearch(q, limit: 12);
     } catch (_) {
-      return const [];
+      return none;
     }
   },
 );
+
+/// The section a "See all" row opens for a kind.
+AdminSection _seeAllSection(AdminSearchHitKindEnum kind) => switch (kind) {
+  AdminSearchHitKindEnum.user => AdminSection.users,
+  AdminSearchHitKindEnum.workspace => AdminSection.workspaces,
+  AdminSearchHitKindEnum.domain => AdminSection.domains,
+  AdminSearchHitKindEnum.ticket || AdminSearchHitKindEnum.feedback => AdminSection.support,
+  AdminSearchHitKindEnum.discount => AdminSection.promotions,
+  AdminSearchHitKindEnum.license => AdminSection.selfhost,
+  AdminSearchHitKindEnum.waitlist => AdminSection.waitlist,
+};
+
+/// Kinds the server says have more matches than it sent, in the order the hits came.
+List<AdminSearchHitKindEnum> _moreKinds(AdminSearchResponse r) => [
+  for (final k in AdminSearchHitKindEnum.values)
+    if (r.more?[k.value] == true) k,
+];
+
+String _seeAllLabel(BuildContext context, AdminSearchHitKindEnum kind) {
+  final section = _seeAllSection(kind).label(context);
+  return switch (kind) {
+    AdminSearchHitKindEnum.feedback => 'See all feedback in $section',
+    AdminSearchHitKindEnum.ticket => 'See all tickets in $section',
+    _ => 'See all in $section',
+  };
+}
 
 IconData _entityIcon(AdminSearchHitKindEnum kind) => switch (kind) {
   AdminSearchHitKindEnum.user => LucideIcons.user,
@@ -445,6 +526,8 @@ IconData _entityIcon(AdminSearchHitKindEnum kind) => switch (kind) {
   AdminSearchHitKindEnum.ticket => LucideIcons.lifeBuoy,
   AdminSearchHitKindEnum.discount => LucideIcons.percent,
   AdminSearchHitKindEnum.license => LucideIcons.keyRound,
+  AdminSearchHitKindEnum.waitlist => LucideIcons.hourglass,
+  AdminSearchHitKindEnum.feedback => LucideIcons.lightbulb,
 };
 
 String _entityKindLabel(AdminSearchHitKindEnum kind) => switch (kind) {
@@ -454,6 +537,8 @@ String _entityKindLabel(AdminSearchHitKindEnum kind) => switch (kind) {
   AdminSearchHitKindEnum.ticket => 'Ticket',
   AdminSearchHitKindEnum.discount => 'Discount',
   AdminSearchHitKindEnum.license => 'License',
+  AdminSearchHitKindEnum.waitlist => 'Waitlist',
+  AdminSearchHitKindEnum.feedback => 'Feedback',
 };
 
 /// The grouped section list beside the content on wide windows.
@@ -467,6 +552,7 @@ class AdminSideNav extends ConsumerStatefulWidget {
     this.searchFocus,
     required this.onFind,
     this.onFindEntity,
+    this.onSeeAll,
   });
   final List<AdminSection> sections;
   final AdminSection selected;
@@ -475,6 +561,7 @@ class AdminSideNav extends ConsumerStatefulWidget {
   final FocusNode? searchFocus;
   final ValueChanged<AdminPlace> onFind;
   final ValueChanged<AdminSearchHit>? onFindEntity;
+  final void Function(AdminSearchHitKindEnum kind, String query)? onSeeAll;
 
   @override
   ConsumerState<AdminSideNav> createState() => _AdminSideNavState();
@@ -505,9 +592,9 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
     final query = widget.search.text;
     final searching = query.trim().isNotEmpty;
     final matches = searching ? searchAdminPlaces(context, adminPlaces(context, sections), query) : const <AdminPlace>[];
-    final entities = searching && _debouncedQuery.length >= 2
-        ? (ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value ?? const <AdminSearchHit>[])
-        : const <AdminSearchHit>[];
+    final found = searching && _debouncedQuery.length >= 2 ? ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value : null;
+    final entities = found?.items ?? const <AdminSearchHit>[];
+    final more = found == null ? const <AdminSearchHitKindEnum>[] : _moreKinds(found);
     return SizedBox(
       width: 232,
       child: Column(
@@ -562,6 +649,20 @@ class _AdminSideNavState extends ConsumerState<AdminSideNav> {
                         ),
                         onTap: () => widget.onFindEntity!(e),
                       ),
+                    if (widget.onSeeAll != null)
+                      for (final k in more)
+                        ListTile(
+                          key: Key('adminSeeAll-${k.value}'),
+                          dense: true,
+                          visualDensity: VisualDensity.compact,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: AppSpace.sm),
+                          shape: RoundedRectangleBorder(borderRadius: AppRadius.rowAll),
+                          leading: const Icon(LucideIcons.arrowRight, size: 17),
+                          minLeadingWidth: 18,
+                          title: Text(_seeAllLabel(context, k), maxLines: 1, overflow: TextOverflow.ellipsis),
+                          subtitle: Text('More ${_entityKindLabel(k).toLowerCase()} results', maxLines: 1),
+                          onTap: () => widget.onSeeAll!(k, _debouncedQuery),
+                        ),
                   ],
                   if (matches.isNotEmpty || entities.isEmpty)
                     AdminSearchResults(matches: matches, query: query, onOpen: widget.onFind, dense: true),
@@ -610,6 +711,7 @@ class _PhoneHome extends ConsumerStatefulWidget {
     required this.onSelect,
     required this.onFind,
     this.onFindEntity,
+    this.onSeeAll,
   });
   final List<AdminSection> sections;
   final TextEditingController search;
@@ -617,6 +719,7 @@ class _PhoneHome extends ConsumerStatefulWidget {
   final ValueChanged<AdminSection> onSelect;
   final ValueChanged<AdminPlace> onFind;
   final ValueChanged<AdminSearchHit>? onFindEntity;
+  final void Function(AdminSearchHitKindEnum kind, String query)? onSeeAll;
 
   @override
   ConsumerState<_PhoneHome> createState() => _PhoneHomeState();
@@ -645,9 +748,9 @@ class _PhoneHomeState extends ConsumerState<_PhoneHome> {
     final query = widget.search.text;
     final searching = query.trim().isNotEmpty;
     final matches = searching ? searchAdminPlaces(context, adminPlaces(context, widget.sections), query) : const <AdminPlace>[];
-    final entities = searching && _debouncedQuery.length >= 2
-        ? (ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value ?? const <AdminSearchHit>[])
-        : const <AdminSearchHit>[];
+    final found = searching && _debouncedQuery.length >= 2 ? ref.watch(_adminEntitySearchProvider(_debouncedQuery)).value : null;
+    final entities = found?.items ?? const <AdminSearchHit>[];
+    final more = found == null ? const <AdminSearchHitKindEnum>[] : _moreKinds(found);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -689,6 +792,15 @@ class _PhoneHomeState extends ConsumerState<_PhoneHome> {
                               subtitle: [_entityKindLabel(e.kind), if (e.subtitle != null) e.subtitle!].join(' · '),
                               onTap: () => widget.onFindEntity!(e),
                             ),
+                          if (widget.onSeeAll != null)
+                            for (final k in more)
+                              GroupedTile(
+                                key: Key('adminSeeAll-${k.value}'),
+                                icon: LucideIcons.arrowRight,
+                                title: _seeAllLabel(context, k),
+                                subtitle: 'More ${_entityKindLabel(k).toLowerCase()} results',
+                                onTap: () => widget.onSeeAll!(k, _debouncedQuery),
+                              ),
                         ],
                       ),
                       const SizedBox(height: AppSpace.md),
@@ -840,7 +952,7 @@ class _SectionPickerState extends ConsumerState<_SectionPicker> {
   Widget build(BuildContext context) {
     final matches = _matches(context);
     final entities = _debounced.length >= 2
-        ? (ref.watch(_adminEntitySearchProvider(_debounced)).value ?? const <AdminSearchHit>[])
+        ? (ref.watch(_adminEntitySearchProvider(_debounced)).value?.items ?? const <AdminSearchHit>[])
         : const <AdminSearchHit>[];
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.xxl),

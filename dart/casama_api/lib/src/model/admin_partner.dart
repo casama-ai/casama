@@ -55,6 +55,12 @@ class AdminPartner {
 
     required  this.paidUsd,
 
+     this.commissions,
+
+     this.revenueUsd,
+
+     this.nextPayoutAt,
+
     required  this.createdAt,
   });
 
@@ -264,6 +270,42 @@ class AdminPartner {
 
   @JsonKey(
     
+    name: r'commissions',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? commissions;
+
+
+
+  @JsonKey(
+    
+    name: r'revenue_usd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? revenueUsd;
+
+
+
+  @JsonKey(
+    
+    name: r'next_payout_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? nextPayoutAt;
+
+
+
+  @JsonKey(
+    
     name: r'created_at',
     required: true,
     includeIfNull: false,
@@ -295,6 +337,9 @@ class AdminPartner {
       other.pendingUsd == pendingUsd &&
       other.payableUsd == payableUsd &&
       other.paidUsd == paidUsd &&
+      other.commissions == commissions &&
+      other.revenueUsd == revenueUsd &&
+      other.nextPayoutAt == nextPayoutAt &&
       other.createdAt == createdAt;
 
     @override
@@ -316,6 +361,9 @@ class AdminPartner {
         pendingUsd.hashCode +
         payableUsd.hashCode +
         paidUsd.hashCode +
+        commissions.hashCode +
+        revenueUsd.hashCode +
+        (nextPayoutAt == null ? 0 : nextPayoutAt.hashCode) +
         createdAt.hashCode;
 
   factory AdminPartner.fromJson(Map<String, dynamic> json) => _$AdminPartnerFromJson(json);

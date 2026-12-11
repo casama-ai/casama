@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/waitlist_stats_by_source_inner.dart';
+import 'package:casama_api/src/model/waitlist_stats_days_inner.dart';
 import 'package:casama_api/src/model/waitlist_batch.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -43,6 +44,12 @@ class WaitlistStats {
     required  this.byVia,
 
      this.lastBatch,
+
+     this.days,
+
+     this.medianHoursToInvite,
+
+     this.medianHoursToJoin,
   });
 
   @JsonKey(
@@ -177,6 +184,42 @@ class WaitlistStats {
 
 
 
+  @JsonKey(
+    
+    name: r'days',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<WaitlistStatsDaysInner>? days;
+
+
+
+  @JsonKey(
+    
+    name: r'median_hours_to_invite',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? medianHoursToInvite;
+
+
+
+  @JsonKey(
+    
+    name: r'median_hours_to_join',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final num? medianHoursToJoin;
+
+
+
 
 
     @override
@@ -191,7 +234,10 @@ class WaitlistStats {
       other.emailsToday == emailsToday &&
       other.bySource == bySource &&
       other.byVia == byVia &&
-      other.lastBatch == lastBatch;
+      other.lastBatch == lastBatch &&
+      other.days == days &&
+      other.medianHoursToInvite == medianHoursToInvite &&
+      other.medianHoursToJoin == medianHoursToJoin;
 
     @override
     int get hashCode =>
@@ -205,7 +251,10 @@ class WaitlistStats {
         emailsToday.hashCode +
         bySource.hashCode +
         byVia.hashCode +
-        (lastBatch == null ? 0 : lastBatch.hashCode);
+        (lastBatch == null ? 0 : lastBatch.hashCode) +
+        days.hashCode +
+        (medianHoursToInvite == null ? 0 : medianHoursToInvite.hashCode) +
+        (medianHoursToJoin == null ? 0 : medianHoursToJoin.hashCode);
 
   factory WaitlistStats.fromJson(Map<String, dynamic> json) => _$WaitlistStatsFromJson(json);
 

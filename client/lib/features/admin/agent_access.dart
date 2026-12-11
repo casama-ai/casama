@@ -18,8 +18,17 @@ import 'ui/admin_ui.dart';
 
 /// Agent admin access (D-598, docs/AGENT-ADMIN-ACCESS-PLAN.md): agents read the admin console with
 /// their own key and ask the owner before any change. Recent requests and what agents did.
+/// How many log lines Security shows: the newest 20 until Show all.
+class AdminAgentLogLimit extends Notifier<int> {
+  @override
+  int build() => 20;
+  void set(int v) => state = v;
+}
+
+final adminAgentLogLimitProvider = NotifierProvider.autoDispose<AdminAgentLogLimit, int>(AdminAgentLogLimit.new);
+
 final adminAgentRequestsProvider = FutureProvider.autoDispose(
-  (ref) => ref.watch(backendProvider).adminAgentRequests(),
+  (ref) => ref.watch(backendProvider).adminAgentRequests(logLimit: ref.watch(adminAgentLogLimitProvider)),
 );
 
 /// A grant still running: approved and not yet past its end.
@@ -123,10 +132,20 @@ List<Widget> adminAgentSection(BuildContext context, WidgetRef ref) {
       SectionHeader(title: l10n.adminAgentLogTitle),
       GroupedCard(
         children: [
-          for (final (i, e) in data.log.take(20).indexed)
+          for (final (i, e) in data.log.indexed)
             _LogRow(key: ValueKey('adminAgentLog-$i'), entry: e),
         ],
       ),
+      if ((data.logTotal ?? 0) > data.log.length)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            key: const Key('adminAgentLogShowAll'),
+            // The server keeps 30 days; 1000 lines is its page limit.
+            onPressed: () => ref.read(adminAgentLogLimitProvider.notifier).set(1000),
+            child: Text(l10n.adminAgentLogShowAll(data.logTotal!)),
+          ),
+        ),
     ],
     const SizedBox(height: AppSpace.lg),
   ];

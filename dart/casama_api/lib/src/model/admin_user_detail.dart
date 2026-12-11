@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:casama_api/src/model/admin_user_payment.dart';
 import 'package:casama_api/src/model/admin_user_detail_usage.dart';
 import 'package:casama_api/src/model/admin_user_comp_summary.dart';
 import 'package:casama_api/src/model/admin_user_ticket_summary.dart';
@@ -51,6 +52,8 @@ class AdminUserDetail {
     required  this.tickets,
 
     required  this.abuseEvents,
+
+     this.payments,
   });
 
   @JsonKey(
@@ -185,6 +188,18 @@ class AdminUserDetail {
 
 
 
+  @JsonKey(
+    
+    name: r'payments',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminUserPayment>? payments;
+
+
+
 
 
     @override
@@ -199,7 +214,8 @@ class AdminUserDetail {
       other.devices == devices &&
       other.journey == journey &&
       other.tickets == tickets &&
-      other.abuseEvents == abuseEvents;
+      other.abuseEvents == abuseEvents &&
+      other.payments == payments;
 
     @override
     int get hashCode =>
@@ -213,7 +229,8 @@ class AdminUserDetail {
         devices.hashCode +
         (journey == null ? 0 : journey.hashCode) +
         tickets.hashCode +
-        abuseEvents.hashCode;
+        abuseEvents.hashCode +
+        payments.hashCode;
 
   factory AdminUserDetail.fromJson(Map<String, dynamic> json) => _$AdminUserDetailFromJson(json);
 

@@ -172,6 +172,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "rotated",
     "zoomed"
   ],
+  "approval_already_decided": [
+    "tool_kind"
+  ],
   "approval_step_failed": [
     "tool_kind",
     "error_code",
@@ -297,6 +300,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "answer"
   ],
   "paywall_view": [
+    "price_currency",
+    "localized",
     "trial_days",
     "source",
     "paywall_kind",
@@ -322,6 +327,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "source"
   ],
   "purchase_started": [
+    "price_currency",
+    "localized",
     "store",
     "kind",
     "product_id",
@@ -445,6 +452,14 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "app_browser_menu_action": [
     "action",
     "system"
+  ],
+  "chat_jump_to_latest": [
+    "scroll_style",
+    "streaming"
+  ],
+  "chat_scroll_style_changed": [
+    "from",
+    "to"
   ],
   "chat_header_action": [
     "action",
@@ -634,6 +649,7 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "limit_card_shown": [
     "trial_days",
+    "test_purchase",
     "code",
     "surface",
     "offer"

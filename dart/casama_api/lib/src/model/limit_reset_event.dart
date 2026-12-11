@@ -28,6 +28,8 @@ class LimitResetEvent {
 
     required  this.orgId,
 
+     this.orgName,
+
     required  this.actorId,
 
     required  this.action,
@@ -84,6 +86,18 @@ class LimitResetEvent {
 
 
   final String? orgId;
+
+
+
+  @JsonKey(
+    
+    name: r'org_name',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? orgName;
 
 
 
@@ -155,6 +169,7 @@ class LimitResetEvent {
       other.campaignId == campaignId &&
       other.resetId == resetId &&
       other.orgId == orgId &&
+      other.orgName == orgName &&
       other.actorId == actorId &&
       other.action == action &&
       other.before == before &&
@@ -167,6 +182,7 @@ class LimitResetEvent {
         (campaignId == null ? 0 : campaignId.hashCode) +
         (resetId == null ? 0 : resetId.hashCode) +
         (orgId == null ? 0 : orgId.hashCode) +
+        (orgName == null ? 0 : orgName.hashCode) +
         (actorId == null ? 0 : actorId.hashCode) +
         action.hashCode +
         (before == null ? 0 : before.hashCode) +

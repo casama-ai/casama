@@ -17,6 +17,10 @@ export const CompSettings = z
     }),
     max_months: z.number().int().min(1).max(36),
     max_active: z.number().int().min(1).max(100000),
+    // Read-only counts over every comp (ignored when saving), so the admin screen doesn't count a
+    // capped list.
+    running_count: z.number().int().optional().openapi({ readOnly: true }),
+    total_count: z.number().int().optional().openapi({ readOnly: true }),
   })
   .openapi("CompSettings");
 

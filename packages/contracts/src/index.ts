@@ -1,6 +1,7 @@
 export * from "./about-you.ts";
 export * from "./action-rules.ts";
 export * from "./admin.ts";
+export * from "./admin-audit.ts";
 export * from "./admin-discounts.ts";
 export * from "./agent-import.ts";
 export * from "./appearance.ts";
@@ -59,6 +60,7 @@ export * from "./reactions.ts";
 export * from "./referrals.ts";
 export * from "./remote-settings.ts";
 export * from "./replays.ts";
+export * from "./revenue.ts";
 export { routes } from "./routes/index.ts";
 export * from "./search.ts";
 export * from "./secret-store.ts";

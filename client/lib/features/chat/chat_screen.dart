@@ -101,6 +101,8 @@ import 'widgets/intro_video.dart';
 import '../permissions/permissions_card.dart';
 import '../widgets/canvas_preview_card.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
+import 'package:turns/scroll.dart';
+import 'chat_scroll_style.dart';
 
 /// The computer a bot uses, picked as the server picks it (`Computers.forBot`): its default
 /// computer when it has one (and nothing else then), else its private computer, else the team
@@ -411,6 +413,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// Interactive UIs bots show in this chat (D-086); what the person does goes back as a message.
   late final _botUi = BotUiHost(onAction: _onUiAction);
   final _scroll = ScrollController();
+
+  /// The turns thread (D-686): its own controller; [_scroll] drives the classic list. [_turns]
+  /// says which is on screen (read each build). Every `if (_turns)` branch in this file is the
+  /// turns side; the code around it is the classic list, unchanged, kept until one is chosen.
+  final _turnsScroll = TurnScrollController();
+  var _turns = true;
+
+  /// The question the person just sent stays pinned at the top while its reply streams in
+  /// below (turns only). Off when a chat opens, so it starts at the newest message.
+  var _pinLatestQuestion = false;
+
+  /// Following new messages waits while the person reads a reply to their own question: it comes
+  /// back once that run has ended and they are at the bottom (turns only).
+  var _holdFollow = false;
   final _focus = FocusNode();
 
   /// Marks the chat's notifications read when the app comes back to the front (D-383).
@@ -603,6 +619,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _readAloud = ref.read(readAloudProvider.notifier);
     _chatFocus = ref.read(chatFocusProvider);
     _scroll.addListener(_onScroll);
+    _turnsScroll.isAwayFromBottom.addListener(_onTurnsAway);
+    _turnsScroll.isAutoScrolling.addListener(_onTurnsAway);
     // Change it (the Library): the request starts typed in, cursor at the end, ready to finish.
     final draft = widget.draft;
     if (draft != null && draft.isNotEmpty) {
@@ -733,6 +751,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final gen = _leaveDraft();
       _rowCache.clear();
       _stickToBottom = true;
+      _pinLatestQuestion = false;
+      _rowAlias.clear();
+      _holdFollow = false;
       _opening = true;
       _focusPending = widget.focusMessageId;
       Future.microtask(() async {
@@ -823,6 +844,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _mentions.dispose();
     _input.dispose();
     _scroll.dispose();
+    _turnsScroll.isAwayFromBottom.removeListener(_onTurnsAway);
+    _turnsScroll.isAutoScrolling.removeListener(_onTurnsAway);
+    _turnsScroll.dispose();
     _focus.dispose();
     _showJump.dispose();
     super.dispose();
@@ -840,11 +864,109 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  /// The turns thread moved away from (or back to) the newest message: the jump button and
+  /// following the bottom track it, as [_onScroll] does for the classic list.
+  void _onTurnsAway() {
+    if (!_turns) return;
+    final away = _turnsScroll.isAwayFromBottom.value;
+    _stickToBottom = !away;
+    _showJump.value = away && !_turnsScroll.isAutoScrolling.value;
+    if (!away) _releaseFollow();
+  }
+
+  /// Follows new messages again once the pinned question's run has ended and the reader is at
+  /// the bottom. Never moves the view itself.
+  void _releaseFollow() {
+    if (!_holdFollow || _turnsScroll.isAwayFromBottom.value) return;
+    if (ref.read(chatControllerProvider(widget.botId)).running) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _holdFollow && !_turnsScroll.isAwayFromBottom.value) setState(() => _holdFollow = false);
+    });
+  }
+
+  /// Near the top of what is loaded in the turns thread: fetch the page before it. turns adds
+  /// rows above without moving what is on screen.
+  bool _onTurnsScroll(TurnScrollNotification n) {
+    if (n.leadingExtent < 600) {
+      unawaited(ref.read(chatControllerProvider(widget.botId).notifier).loadEarlier().catchError((_) {}));
+    }
+    return false;
+  }
+
+  /// What the turns thread does when the chat changes. A question the person just sent pins at
+  /// the top (its reply streams in below it, nothing scrolls under the reader); a chat that just
+  /// opened shows its newest message. Everything else, such as a reply arriving from another
+  /// device, turns' own followBottom handles while no question is pinned.
+  void _followTurns(ChatState? prev, ChatState next, {required bool opened}) {
+    if (_focusPending != null) return;
+    final grew = next.entries.length > (prev?.entries.length ?? 0);
+    final last = next.entries.lastOrNull;
+    _aliasConfirmedMessage(prev, next);
+    if (opened || prev == null || prev.loading) {
+      // A chat that just opened: its last message being the person's is history, not a send.
+      if (opened) _settleTurnsOpen();
+    } else if (grew && last is MessageEntry && last.role == 'user') {
+      _pinLatestQuestion = true;
+      _holdFollow = true;
+    } else if (prev.running && !next.running) {
+      _releaseFollow();
+    }
+  }
+
+  /// The id a sent message had on this device, by the id the server gave it (turns only). turns
+  /// knows each row by its id; when the server confirms a message its id changes, which would
+  /// re-pin the question (pulling back someone who had scrolled away) and rebuild its bubble.
+  final _rowAlias = <Object, Object>{};
+
+  Object _turnsId(Object key) => _rowAlias[key] ?? key;
+
+  void _aliasConfirmedMessage(ChatState? prev, ChatState next) {
+    if (prev == null || prev.entries.length != next.entries.length) return;
+    for (var i = prev.entries.length - 1; i >= 0 && i >= prev.entries.length - 6; i--) {
+      final a = prev.entries[i], b = next.entries[i];
+      if (a is MessageEntry && b is MessageEntry && a.role == 'user' && b.role == 'user' && a.id != b.id && a.id.startsWith('local-')) {
+        _rowAlias[ValueKey(b.id)] = _rowAlias[ValueKey(a.id)] ?? ValueKey(a.id);
+      }
+    }
+  }
+
+  /// Whether the turns thread's rows fit on one screen ([build] sets it, like the classic list's
+  /// shrinkWrap), and its first row.
+  var _turnsShort = false;
+  Object? _turnsFirstRow;
+
+  /// A chat that just opened: a short one shows from its first row, a long one from its newest.
+  /// The first rows (the day divider, the first messages) can land after the view mounts, and
+  /// turns keeps rows added at the start above the screen (so paging never moves what's read);
+  /// without this a three-message chat opened scrolled past its first message.
+  void _settleTurnsOpen() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_turns || _focusPending != null) return;
+      final first = _turnsFirstRow;
+      if (_turnsShort && first != null) {
+        unawaited(_turnsScroll.scrollTo(first, alignment: 0, animate: false));
+      } else {
+        unawaited(_turnsScroll.scrollToBottom(animate: false));
+      }
+    });
+  }
+
   /// Scrolls to the searched message: exactly when its row is built, else a rough jump first so
   /// the lazy list builds it, then exactly. It stays highlighted for a moment.
   void _scrollToFocus(String id, int index, int count) {
     _focusPending = null;
     _highlight = id;
+    if (_turns) {
+      // turns lands on the row itself, however far back, without building the rows between.
+      _stickToBottom = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_turnsScroll.scrollTo(_turnsId(ValueKey(id)), alignment: 0.3));
+      });
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted && _highlight == id) setState(() => _highlight = null);
+      });
+      return;
+    }
     void exact([int tries = 3]) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -886,7 +1008,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// bottom in view instead of leaving it under the composer. Following the latest message stays
   /// pinned to the end; otherwise the list moves up by as much as it shrank.
   bool _onThreadMetrics(ScrollMetricsNotification n) {
-    if (n.depth != 0) return false;
+    // The turns thread moves with the keyboard itself (shiftWithBottomEdge).
+    if (_turns || n.depth != 0) return false;
     final viewport = n.metrics.viewportDimension;
     final before = _viewport;
     _viewport = viewport;
@@ -1003,6 +1126,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   void _jumpToLatest() {
+    Analytics.log('chat_jump_to_latest', {
+      'scroll_style': _turns ? ChatScrollStyle.turns.name : ChatScrollStyle.classic.name,
+      'streaming': ref.read(chatControllerProvider(widget.botId)).running,
+    });
+    if (_turns) {
+      unawaited(_turnsScroll.scrollToBottom());
+      return;
+    }
     if (!_scroll.hasClients) return;
     _scroll.animateTo(0, duration: AppMotion.of(context, const Duration(milliseconds: 380)), curve: AppMotion.curve);
   }
@@ -1111,7 +1242,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// Regenerate (Add 11): the reply is asked for again; the old one stays as another version.
   Future<void> _regenerate(String replyId) async {
     _stickToBottom = true;
+    _pinLatestQuestion = true;
+    _holdFollow = true;
     await runGuarded(context, () => controllerOf().regenerate(replyId));
+  }
+
+  /// Try Again on a failed run: the same question is asked again, so it pins like a new send.
+  Future<void> _retryRun() async {
+    _stickToBottom = true;
+    _pinLatestQuestion = true;
+    _holdFollow = true;
+    await runGuarded(context, controllerOf().retry);
   }
 
   /// Your reaction to a message (D-331): [emoji] sets or replaces it, null takes it back.
@@ -1214,6 +1355,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final text = await showAdaptiveSheet<String>(context: context, builder: (_) => _EditSheet(initial: e.text));
     if (text == null || text.trim().isEmpty || text.trim() == e.text.trim() || !mounted) return;
     _stickToBottom = true;
+    _pinLatestQuestion = true;
+    _holdFollow = true;
     Analytics.feature('edit_resend');
     final lower = text.toLowerCase();
     final keptApps = [
@@ -1596,12 +1739,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         if (prev != next) _scheduleConversationsRefresh();
       },
     );
+    _turns = ref.watch(chatScrollStyleProvider) == ChatScrollStyle.turns;
     ref.listen(chatControllerProvider(widget.botId), (prev, next) {
       // General and topics (D-253): the chips and statuses follow what happens here.
       if (prev?.conversationId != next.conversationId || (prev?.running ?? false) != next.running) {
         _scheduleConversationsRefresh();
       }
       final opened = (prev?.loading ?? false) && !next.loading;
+      if (_turns) {
+        _followTurns(prev, next, opened: opened);
+        return;
+      }
       _followIfAtBottom(
         force:
             opened ||
@@ -1816,6 +1964,59 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   final est = constraints.maxHeight.isFinite ? (constraints.maxHeight / 40).ceil() + 4 : 15;
                   final lazyThreshold = est > 15 ? est : 15;
                   final shortThread = !chat.hasEarlier && rows.length <= lazyThreshold;
+                  if (_turns) {
+                    // The turns thread (D-686): the newest question the person sent stays pinned
+                    // at the top while its reply streams in below it.
+                    Object? pinned;
+                    if (_pinLatestQuestion) {
+                      for (final e in chat.entries.reversed) {
+                        if (e is MessageEntry && e.role == 'user') {
+                          pinned = _turnsId(ValueKey(e.id));
+                          break;
+                        }
+                      }
+                    }
+                    _turnsShort = shortThread;
+                    _turnsFirstRow = rows.isEmpty ? null : _turnsId(rows.first.key);
+                    return NotificationListener<TurnScrollNotification>(
+                      onNotification: _onTurnsScroll,
+                      child: TurnScrollView<Object>(
+                        key: ValueKey('chatThreadTurns-${chat.conversationId}'),
+                        controller: _turnsScroll,
+                        itemCount: rows.length,
+                        itemId: (i) => _turnsId(rows[i].key),
+                        pinnedId: pinned,
+                        // While the reply to the pinned question streams, nothing moves under the
+                        // reader; once that run has ended and they are at the bottom, new messages
+                        // (a routine, another device, a group bot) are followed again.
+                        followBottom: !_holdFollow,
+                        shiftWithBottomEdge: true,
+                        applyBottomPadding: false,
+                        itemSpacing: 0,
+                        padding: EdgeInsets.fromLTRB(side, AppSpace.md, side, AppSpace.xl),
+                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                        itemBuilder: (context, i) {
+                          final row = _rowWidget(rows[i]);
+                          final child = rows[i].fresh ? row.appMessageEntrance() : row;
+                          final focused = i == focusIndex;
+                          return Padding(
+                            padding: EdgeInsets.only(top: i == 0 ? 0 : rows[i].gap),
+                            child: !focused
+                                ? child
+                                : AnimatedContainer(
+                                    key: const Key('focusedMessage'),
+                                    duration: const Duration(milliseconds: 400),
+                                    decoration: BoxDecoration(
+                                      color: _highlight == focusId ? context.colorScheme.primary.withValues(alpha: 0.10) : Colors.transparent,
+                                      borderRadius: AppRadius.cardAll,
+                                    ),
+                                    child: child,
+                                  ),
+                          );
+                        },
+                      ),
+                    );
+                  }
                   return Align(
                     alignment: Alignment.topCenter,
                     child: CustomScrollView(
@@ -2644,9 +2845,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         }
                       : null,
                   canRetry: canRetry,
-                  onRetry: canRetry
-                      ? () => runGuarded(context, ref.read(chatControllerProvider(widget.botId).notifier).retry)
-                      : null,
+                  onRetry: canRetry ? _retryRun : null,
                 );
               }
               if (fix == null && !canRetry && !keepGoing) return line;
@@ -2716,7 +2915,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       if (canRetry)
                         TextButton.icon(
                           key: const Key('noticeRetry'),
-                          onPressed: () => runGuarded(context, ref.read(chatControllerProvider(widget.botId).notifier).retry),
+                          onPressed: _retryRun,
                           icon: const Icon(LucideIcons.rotateCw, size: 18),
                           label: Text(keepGoing ? context.l10n.startOver : context.l10n.retry),
                         ),
@@ -2809,6 +3008,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final gen = _leaveDraft();
       _rowCache.clear();
       _stickToBottom = true;
+      _pinLatestQuestion = false;
+      _rowAlias.clear();
+      _holdFollow = false;
       setState(() => _opening = true);
       Future.microtask(() async {
         final c = ref.read(chatControllerProvider(widget.botId).notifier)..group = widget.group;

@@ -155,6 +155,21 @@ export const WaitlistStats = z
     by_via: z.array(Funnel),
     /** The daily automatic batch's latest day; null before it first ran. */
     last_batch: WaitlistBatch.nullable().optional(),
+    /** Joined the list, let in and made an account, each UTC day of the last 30, oldest first. */
+    days: z
+      .array(
+        z.object({
+          day: z.string(),
+          listed: z.number().int(),
+          admitted: z.number().int(),
+          joined: z.number().int(),
+        }),
+      )
+      .optional(),
+    /** Median hours from joining the list to being let in, people let in over the last 90 days. */
+    median_hours_to_invite: z.number().nullable().optional(),
+    /** Median hours from being let in to making an account, accounts of the last 90 days. */
+    median_hours_to_join: z.number().nullable().optional(),
   })
   .openapi("WaitlistStats");
 
@@ -190,7 +205,14 @@ export const WaitlistEntry = z
   .openapi("WaitlistEntry");
 
 export const WaitlistPage = z
-  .object({ stats: WaitlistStats, gate: SignupGateState, items: z.array(WaitlistEntry) })
+  .object({
+    stats: WaitlistStats,
+    gate: SignupGateState,
+    items: z.array(WaitlistEntry),
+    /** Entries matching the filter, before paging. */
+    total: z.number().int().optional(),
+    has_more: z.boolean().optional(),
+  })
   .openapi("WaitlistPage");
 
 export const WaitlistQuery = z.object({
@@ -201,6 +223,8 @@ export const WaitlistQuery = z.object({
   q: z.string().max(100).optional(),
   limit: z.coerce.number().int().min(1).max(200).optional(),
   offset: z.coerce.number().int().min(0).optional(),
+  /** batch: the order batches let people in (default for waiting); newest or oldest by sign-up. */
+  sort: z.enum(["batch", "newest", "oldest"]).optional(),
 });
 
 export const AdmitWaitlistRequest = z

@@ -124,4 +124,47 @@ void main() {
       Telemetry.serverKind = prevKind;
     }
   });
+
+  test('sends the GA4 app instance once a day, only on Cloud with consent on a phone or Mac (D-684)', () async {
+    SharedPreferences.setMockInitialValues({});
+    Analytics.testInstallForTest = false;
+    Analytics.appInstanceIdForTest = () async => 'inst123456';
+    final prevKind = Telemetry.serverKind;
+    addTearDown(() {
+      Analytics.appInstanceIdForTest = null;
+      Analytics.testInstallForTest = null;
+      Telemetry.serverKind = prevKind;
+      debugDefaultTargetPlatformOverride = null;
+    });
+    final sent = <String>[];
+    Future<void> send(String platform, String id) async => sent.add('$platform:$id');
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    Telemetry.serverKind = 'self_hosted';
+    await Analytics.syncAppInstance('u1', send);
+    expect(sent, isEmpty, reason: 'never on a self-hosted server');
+
+    Telemetry.serverKind = 'cloud';
+    await Analytics.setConsentEnabled(false);
+    await Analytics.syncAppInstance('u1', send);
+    expect(sent, isEmpty, reason: 'never without consent');
+
+    await Analytics.setConsentEnabled(true);
+    await Analytics.syncAppInstance('u1', send);
+    await Analytics.syncAppInstance('u1', send);
+    expect(sent, ['android:inst123456'], reason: 'once a day per account and install');
+
+    await Analytics.syncAppInstance('u2', send);
+    expect(sent.last, 'android:inst123456');
+    expect(sent, hasLength(2), reason: 'another account on the same install is told too');
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    await Analytics.syncAppInstance('u3', send);
+    expect(sent, hasLength(2), reason: 'Windows has no Firebase Analytics');
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    Analytics.testInstallForTest = true;
+    await Analytics.syncAppInstance('u4', send);
+    expect(sent, hasLength(2), reason: 'never from a TestFlight install');
+  });
 }

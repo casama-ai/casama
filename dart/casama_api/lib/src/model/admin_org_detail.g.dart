@@ -17,6 +17,8 @@ abstract class _$AdminOrgDetailCWProxy {
 
   AdminOrgDetail usage(AdminOrgDetailUsage usage);
 
+  AdminOrgDetail createdAt(DateTime? createdAt);
+
   AdminOrgDetail members(List<AdminOrgMemberSummary> members);
 
   AdminOrgDetail bots(List<AdminOrgBotSummary> bots);
@@ -28,6 +30,12 @@ abstract class _$AdminOrgDetailCWProxy {
   AdminOrgDetail comps(List<AdminUserCompSummary> comps);
 
   AdminOrgDetail abuseEvents(List<AdminUserAbuseSummary> abuseEvents);
+
+  AdminOrgDetail channels(List<AdminOrgChannelSummary>? channels);
+
+  AdminOrgDetail computers(List<AdminOrgComputerSummary>? computers);
+
+  AdminOrgDetail totals(AdminOrgDetailTotals? totals);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -43,12 +51,16 @@ abstract class _$AdminOrgDetailCWProxy {
     num creditBalanceUsd,
     bool freeCreditsWithheld,
     AdminOrgDetailUsage usage,
+    DateTime? createdAt,
     List<AdminOrgMemberSummary> members,
     List<AdminOrgBotSummary> bots,
     List<AdminOrgDomainSummary> domains,
     List<AdminOrgMailSummary> mailAddresses,
     List<AdminUserCompSummary> comps,
     List<AdminUserAbuseSummary> abuseEvents,
+    List<AdminOrgChannelSummary>? channels,
+    List<AdminOrgComputerSummary>? computers,
+    AdminOrgDetailTotals? totals,
   });
 }
 
@@ -77,6 +89,9 @@ class _$AdminOrgDetailCWProxyImpl implements _$AdminOrgDetailCWProxy {
   AdminOrgDetail usage(AdminOrgDetailUsage usage) => call(usage: usage);
 
   @override
+  AdminOrgDetail createdAt(DateTime? createdAt) => call(createdAt: createdAt);
+
+  @override
   AdminOrgDetail members(List<AdminOrgMemberSummary> members) =>
       call(members: members);
 
@@ -98,6 +113,17 @@ class _$AdminOrgDetailCWProxyImpl implements _$AdminOrgDetailCWProxy {
   AdminOrgDetail abuseEvents(List<AdminUserAbuseSummary> abuseEvents) =>
       call(abuseEvents: abuseEvents);
 
+  @override
+  AdminOrgDetail channels(List<AdminOrgChannelSummary>? channels) =>
+      call(channels: channels);
+
+  @override
+  AdminOrgDetail computers(List<AdminOrgComputerSummary>? computers) =>
+      call(computers: computers);
+
+  @override
+  AdminOrgDetail totals(AdminOrgDetailTotals? totals) => call(totals: totals);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOrgDetail(...).copyWith.fieldName(value)`.
@@ -113,12 +139,16 @@ class _$AdminOrgDetailCWProxyImpl implements _$AdminOrgDetailCWProxy {
     Object? creditBalanceUsd = const $CopyWithPlaceholder(),
     Object? freeCreditsWithheld = const $CopyWithPlaceholder(),
     Object? usage = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
     Object? members = const $CopyWithPlaceholder(),
     Object? bots = const $CopyWithPlaceholder(),
     Object? domains = const $CopyWithPlaceholder(),
     Object? mailAddresses = const $CopyWithPlaceholder(),
     Object? comps = const $CopyWithPlaceholder(),
     Object? abuseEvents = const $CopyWithPlaceholder(),
+    Object? channels = const $CopyWithPlaceholder(),
+    Object? computers = const $CopyWithPlaceholder(),
+    Object? totals = const $CopyWithPlaceholder(),
   }) {
     return AdminOrgDetail(
       org: org == const $CopyWithPlaceholder() || org == null
@@ -145,6 +175,10 @@ class _$AdminOrgDetailCWProxyImpl implements _$AdminOrgDetailCWProxy {
           ? _value.usage
           // ignore: cast_nullable_to_non_nullable
           : usage as AdminOrgDetailUsage,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
       members: members == const $CopyWithPlaceholder() || members == null
           ? _value.members
           // ignore: cast_nullable_to_non_nullable
@@ -171,6 +205,18 @@ class _$AdminOrgDetailCWProxyImpl implements _$AdminOrgDetailCWProxy {
           ? _value.abuseEvents
           // ignore: cast_nullable_to_non_nullable
           : abuseEvents as List<AdminUserAbuseSummary>,
+      channels: channels == const $CopyWithPlaceholder()
+          ? _value.channels
+          // ignore: cast_nullable_to_non_nullable
+          : channels as List<AdminOrgChannelSummary>?,
+      computers: computers == const $CopyWithPlaceholder()
+          ? _value.computers
+          // ignore: cast_nullable_to_non_nullable
+          : computers as List<AdminOrgComputerSummary>?,
+      totals: totals == const $CopyWithPlaceholder()
+          ? _value.totals
+          // ignore: cast_nullable_to_non_nullable
+          : totals as AdminOrgDetailTotals?,
     );
   }
 }
@@ -223,6 +269,10 @@ AdminOrgDetail _$AdminOrgDetailFromJson(
         'usage',
         (v) => AdminOrgDetailUsage.fromJson(v as Map<String, dynamic>),
       ),
+      createdAt: $checkedConvert(
+        'created_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       members: $checkedConvert(
         'members',
         (v) => (v as List<dynamic>)
@@ -267,6 +317,29 @@ AdminOrgDetail _$AdminOrgDetailFromJson(
             )
             .toList(),
       ),
+      channels: $checkedConvert(
+        'channels',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => AdminOrgChannelSummary.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      ),
+      computers: $checkedConvert(
+        'computers',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) =>
+                  AdminOrgComputerSummary.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
+      ),
+      totals: $checkedConvert(
+        'totals',
+        (v) => v == null
+            ? null
+            : AdminOrgDetailTotals.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -274,6 +347,7 @@ AdminOrgDetail _$AdminOrgDetailFromJson(
     'planStatus': 'plan_status',
     'creditBalanceUsd': 'credit_balance_usd',
     'freeCreditsWithheld': 'free_credits_withheld',
+    'createdAt': 'created_at',
     'mailAddresses': 'mail_addresses',
     'abuseEvents': 'abuse_events',
   },
@@ -286,10 +360,14 @@ Map<String, dynamic> _$AdminOrgDetailToJson(AdminOrgDetail instance) =>
       'credit_balance_usd': instance.creditBalanceUsd,
       'free_credits_withheld': instance.freeCreditsWithheld,
       'usage': instance.usage.toJson(),
+      'created_at': ?instance.createdAt?.toIso8601String(),
       'members': instance.members.map((e) => e.toJson()).toList(),
       'bots': instance.bots.map((e) => e.toJson()).toList(),
       'domains': instance.domains.map((e) => e.toJson()).toList(),
       'mail_addresses': instance.mailAddresses.map((e) => e.toJson()).toList(),
       'comps': instance.comps.map((e) => e.toJson()).toList(),
       'abuse_events': instance.abuseEvents.map((e) => e.toJson()).toList(),
+      'channels': ?instance.channels?.map((e) => e.toJson()).toList(),
+      'computers': ?instance.computers?.map((e) => e.toJson()).toList(),
+      'totals': ?instance.totals?.toJson(),
     };

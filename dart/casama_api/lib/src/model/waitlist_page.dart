@@ -28,6 +28,10 @@ class WaitlistPage {
     required  this.gate,
 
     required  this.items,
+
+     this.total,
+
+     this.hasMore,
   });
 
   @JsonKey(
@@ -66,19 +70,47 @@ class WaitlistPage {
 
 
 
+  @JsonKey(
+    
+    name: r'total',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? total;
+
+
+
+  @JsonKey(
+    
+    name: r'has_more',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? hasMore;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is WaitlistPage &&
       other.stats == stats &&
       other.gate == gate &&
-      other.items == items;
+      other.items == items &&
+      other.total == total &&
+      other.hasMore == hasMore;
 
     @override
     int get hashCode =>
         stats.hashCode +
         gate.hashCode +
-        items.hashCode;
+        items.hashCode +
+        total.hashCode +
+        hasMore.hashCode;
 
   factory WaitlistPage.fromJson(Map<String, dynamic> json) => _$WaitlistPageFromJson(json);
 

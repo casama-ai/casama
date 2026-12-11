@@ -11,11 +11,17 @@ import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import 'admin_nav.dart';
 import 'admin_security_gate.dart';
+import 'ui/admin_day_bars.dart';
+import 'ui/admin_more_button.dart';
 import 'ui/admin_ui.dart';
 import 'workspaces_tab.dart' show AdminPeopleSkeleton;
 
-final _adminAbuseProvider = FutureProvider.autoDispose<List<AbuseEvent>>(
-  (r) => r.watch(backendProvider).adminAbuseEvents(),
+typedef _AbuseQuery = ({_AbuseFilter filter, int limit});
+const _abusePageSize = 100;
+
+/// A page of abuse events for a filter; the server counts every event by kind (ADMIN-VISIBILITY-PLAN §2).
+final _adminAbuseProvider = FutureProvider.autoDispose.family<AbuseEventList, _AbuseQuery>(
+  (r, q) => r.watch(backendProvider).adminAbusePage(kinds: _kindsOf(q.filter), limit: q.limit),
 );
 
 final _abuseClustersProvider = FutureProvider.autoDispose<List<AbuseCluster>>(
@@ -64,6 +70,18 @@ _AbuseFilter? _group(String kind) => switch (kind) {
   _ => null,
 };
 
+/// The server kinds behind a filter; null for all.
+List<String>? _kindsOf(_AbuseFilter f) => switch (f) {
+  _AbuseFilter.all => null,
+  _AbuseFilter.mining => const ['mining_pool'],
+  _AbuseFilter.ports => const ['blocked_port'],
+  _AbuseFilter.floods => const ['egress_flood'],
+  _AbuseFilter.signups => const ['signup_blocked'],
+  _AbuseFilter.multiAccount => const ['multi_account_cluster'],
+  _AbuseFilter.withheld => const ['free_credits_withheld', 'trial_withheld', 'referral_withheld'],
+  _AbuseFilter.suspensions => const ['suspended', 'unsuspended'],
+};
+
 /// Recent abuse signals and actions (D-094).
 class AbuseTab extends ConsumerStatefulWidget {
   const AbuseTab({super.key});
@@ -74,13 +92,16 @@ class AbuseTab extends ConsumerStatefulWidget {
 
 class _AbuseTabState extends ConsumerState<AbuseTab> {
   _AbuseFilter _filter = _AbuseFilter.all;
+  var _limit = _abusePageSize;
+  // The last page shown, kept on screen while another filter or page loads.
+  AbuseEventList? _lastPage;
+
+  _AbuseQuery get _key => (filter: _filter, limit: _limit);
 
   Future<void> _refresh() async {
     ref.invalidate(_adminAbuseProvider);
     ref.invalidate(_abuseClustersProvider);
-    await ref
-        .read(_adminAbuseProvider.future)
-        .catchError((_) => <AbuseEvent>[]);
+    await ref.read(_adminAbuseProvider(_key).future).then<void>((_) {}, onError: (_) {});
   }
 
   Future<void> _act(
@@ -227,16 +248,20 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
             ),
             const SizedBox(height: AppSpace.md),
           ];
-    return AsyncView<List<AbuseEvent>>(
-      value: ref.watch(_adminAbuseProvider),
-      onRetry: () => ref.invalidate(_adminAbuseProvider),
+    final value = ref.watch(_adminAbuseProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    return AsyncView<AbuseEventList>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
+      onRetry: () => ref.invalidate(_adminAbuseProvider(_key)),
       loading: const AdminPeopleSkeleton(stats: 0),
-      data: (items) {
+      data: (page) {
+        final items = page.items;
         final header = AdminSectionHeader(
           section: AdminSection.trustSafety,
           onRefresh: _refresh,
         );
-        if (items.isEmpty) {
+        final byKind = page.countsByKind;
+        if (items.isEmpty && _filter == _AbuseFilter.all) {
           return AdminSectionList(
             onRefresh: _refresh,
             children: [
@@ -249,41 +274,51 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
             ],
           );
         }
-        final counts = {
-          for (final f in _AbuseFilter.values)
-            f: f == _AbuseFilter.all
-                ? items.length
-                : items.where((e) => _group(e.kind) == f).length,
+        // The server counts every event by kind; an older server leaves it to the loaded rows.
+        final counts = byKind != null
+            ? {
+                for (final f in _AbuseFilter.values)
+                  f: f == _AbuseFilter.all
+                      ? byKind.values.fold<int>(0, (n, v) => n + v)
+                      : _kindsOf(f)!.fold<int>(0, (n, k) => n + (byKind[k] ?? 0)),
+              }
+            : {
+                for (final f in _AbuseFilter.values)
+                  f: f == _AbuseFilter.all ? items.length : items.where((e) => _group(e.kind) == f).length,
+              };
+        // An older server ignores the kind filter, so filter the rows here as well.
+        final visible = _filter == _AbuseFilter.all ? items : [for (final e in items) if (_group(e.kind) == _filter) e];
+        final labels = {
+          _AbuseFilter.all: l10n.adminPeopleAll,
+          _AbuseFilter.mining: l10n.adminAbuseMining,
+          _AbuseFilter.ports: l10n.adminAbuseBlockedPorts,
+          _AbuseFilter.floods: l10n.adminAbuseFloods,
+          _AbuseFilter.signups: l10n.adminAbuseSignups,
+          _AbuseFilter.suspensions: l10n.adminAbuseSuspensions,
+          _AbuseFilter.multiAccount: 'Multi-account',
+          _AbuseFilter.withheld: 'Withheld',
         };
-        final visible = _filter == _AbuseFilter.all
-            ? items
-            : [
-                for (final e in items)
-                  if (_group(e.kind) == _filter) e,
-              ];
         return AdminSectionList(
           onRefresh: _refresh,
           children: [
             header,
             ...clusterSection,
+            if (page.days case final List<AbuseEventListDaysInner> days when days.isNotEmpty)
+              _AbuseDaysChart(days: days, labels: labels),
             AdminListToolbar(
               filters: AdminFilterChips<_AbuseFilter>(
                 values: _AbuseFilter.values,
-                labels: {
-                  _AbuseFilter.all: l10n.adminPeopleAll,
-                  _AbuseFilter.mining: l10n.adminAbuseMining,
-                  _AbuseFilter.ports: l10n.adminAbuseBlockedPorts,
-                  _AbuseFilter.floods: l10n.adminAbuseFloods,
-                  _AbuseFilter.signups: l10n.adminAbuseSignups,
-                  _AbuseFilter.suspensions: l10n.adminAbuseSuspensions,
-                  _AbuseFilter.multiAccount: 'Multi-account',
-                  _AbuseFilter.withheld: 'Withheld',
-                },
+                labels: labels,
                 counts: counts,
                 selected: _filter,
-                onSelected: (f) => setState(() => _filter = f),
+                onSelected: (f) => setState(() {
+                  _filter = f;
+                  _limit = _abusePageSize;
+                }),
               ),
             ),
+            if (adminShowingSummary(visible.length, page.total) case final summary?)
+              Padding(padding: const EdgeInsets.only(bottom: AppSpace.xs), child: Text(summary, style: context.textTheme.bodySmall)),
             if (visible.isEmpty)
               AdminEmptyCard(
                 icon: LucideIcons.searchX,
@@ -295,9 +330,56 @@ class _AbuseTabState extends ConsumerState<AbuseTab> {
                 dividerIndent: 60,
                 children: [for (final e in visible) _AbuseRow(event: e)],
               ),
+            if (page.hasMore == true)
+              AdminMoreButton(key: const Key('adminAbuseLoadMore'), onPressed: () => setState(() => _limit += _abusePageSize)),
           ],
         );
       },
+    );
+  }
+}
+
+/// Abuse events per day over the last 30 days, stacked by filter group (ADMIN-VISIBILITY-PLAN §4.7).
+class _AbuseDaysChart extends StatelessWidget {
+  const _AbuseDaysChart({required this.days, required this.labels});
+  final List<AbuseEventListDaysInner> days;
+  final Map<_AbuseFilter, String> labels;
+
+  @override
+  Widget build(BuildContext context) {
+    final today = DateTime.now().toUtc();
+    String key(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final dates = [for (var i = 29; i >= 0; i--) key(DateTime.utc(today.year, today.month, today.day).subtract(Duration(days: i)))];
+    final index = {for (final (i, d) in dates.indexed) d: i};
+    final groups = <_AbuseFilter, List<int>>{};
+    for (final d in days) {
+      final i = index[d.day];
+      if (i == null) continue;
+      final g = _group(d.kind) ?? _AbuseFilter.all;
+      (groups[g] ??= List.filled(dates.length, 0))[i] += d.count;
+    }
+    final colors = adminSeriesColors(context);
+    final order = [for (final f in _AbuseFilter.values) if (groups.containsKey(f)) f];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.sm),
+      child: AppCard(
+        key: const Key('adminAbuseDays'),
+        padding: const EdgeInsets.all(AppSpace.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Last 30 days', style: context.textTheme.titleSmall),
+            const SizedBox(height: AppSpace.xs),
+            AdminDayBars(
+              days: dates,
+              series: [
+                for (final (i, f) in order.indexed)
+                  AdminDaySeries(f == _AbuseFilter.all ? 'Other' : labels[f]!, colors[i % colors.length], groups[f]!),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

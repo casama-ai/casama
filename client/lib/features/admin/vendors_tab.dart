@@ -137,6 +137,37 @@ IconData _sourceIcon(VendorReading r) => switch (r.source_.value) {
   _ => LucideIcons.pencil,
 };
 
+/// Days until a prepaid balance runs out at its recent pace: the drop over the last 14 days of
+/// readings since the last top-up. Null when it isn't a balance, isn't falling, or has too few
+/// readings.
+int? vendorDaysLeft(AdminVendor v, {DateTime? now}) {
+  if (v.kind.value != 'balance') return null;
+  final at = now ?? DateTime.now();
+  // Newest first; stop at a top-up (an older reading lower than a newer one).
+  final run = <(DateTime, num)>[];
+  for (final r in v.history) {
+    final when = DateTime.tryParse(r.checkedAt);
+    final left = r.remaining;
+    if (when == null || left == null) continue;
+    if (at.difference(when).inDays > 14) break;
+    if (run.isNotEmpty && left < run.last.$2) break;
+    run.add((when, left));
+  }
+  if (run.length < 2) return null;
+  final (newestAt, newest) = run.first;
+  final (oldestAt, oldest) = run.last;
+  final days = newestAt.difference(oldestAt).inMinutes / (60 * 24);
+  if (days < 0.5) return null;
+  final perDay = (oldest - newest) / days;
+  if (perDay <= 0) return null;
+  return math.max(0, (newest / perDay).floor());
+}
+
+/// What every enabled paid plan costs a month: each renewal spread over the months it covers.
+num vendorMonthlyRenewals(Iterable<AdminVendor> vendors) => vendors
+    .where((v) => v.enabled && v.renewalUsd != null && v.renewalUsd! > 0)
+    .fold<num>(0, (t, v) => t + v.renewalUsd! / math.max(1, v.renewalMonths ?? 1));
+
 /// What a vendor's meter shows: how full, its two captions, and the big number for the detail.
 class _Gauge {
   const _Gauge({this.fraction, this.start, this.end, this.headline});
@@ -325,10 +356,12 @@ class _VendorsTabState extends ConsumerState<VendorsTab> {
     final attention = groups[_Group.attention]!;
     final healthy = groups[_Group.healthy]!;
     final idle = groups[_Group.idle]!;
+    final monthly = vendorMonthlyRenewals(vendors);
     final summary = [
       if (attention.isNotEmpty) words.vendorSummaryAttention(attention.length),
       if (healthy.isNotEmpty) words.vendorSummaryOk(healthy.length),
       if (idle.isNotEmpty) words.vendorSummaryIdle(idle.length),
+      if (monthly > 0) words.vendorMonthlyRenewals(monthly.humanizedCurrency(words.localeName, 'USD', decimalDigits: 2)),
     ].join(' · ');
     final progress = _progress;
     Widget card(AdminVendor v) => Padding(
@@ -483,12 +516,40 @@ class _VendorCard extends StatelessWidget {
             const SizedBox(height: AppSpace.xs),
             Text(words.vendorReadingError(failed), maxLines: 2, overflow: TextOverflow.ellipsis, style: muted?.copyWith(color: context.appColors.negative)),
           ],
+          if (v.enabled && vendorDaysLeft(v) != null) ...[
+            const SizedBox(height: AppSpace.xs),
+            _RunsOut(days: vendorDaysLeft(v)!, key: Key('vendorRunsOut-${v.vendor}')),
+          ],
           if (r != null && !notSetUp) ...[
             const SizedBox(height: AppSpace.xs),
             _ReadingFooter(reading: r),
           ],
         ],
       ),
+    );
+  }
+}
+
+/// "Runs out in about 9 days at this pace", amber within two weeks, red within three days.
+class _RunsOut extends StatelessWidget {
+  const _RunsOut({super.key, required this.days});
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant);
+    final color = days <= 3 ? context.appColors.negative : (days <= 14 ? context.appColors.warning : null);
+    return Row(
+      children: [
+        Icon(LucideIcons.hourglass, size: 13, color: color ?? muted?.color),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            context.l10n.vendorRunsOutIn(days),
+            style: color == null ? muted : muted?.copyWith(color: color, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -551,6 +612,8 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
   // A renewal: what one costs and how long it lasts, so its bill can be spread over its months.
   late final renewalUsd = TextEditingController(text: vendor.renewalUsd?.toString() ?? '');
   late final renewalMonths = TextEditingController(text: vendor.renewalMonths?.toString() ?? '');
+  // The history shows the newest 30 readings until Show all.
+  var _allHistory = false;
   // How its usage is paid for (REAL-COSTS-PLAN): a free plan costs $0 and stops at its cap; a
   // metered one is paid as recorded, less any monthly credit the plan includes.
   late bool freePlan = vendor.billing == VendorBilling.free;
@@ -714,6 +777,7 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                           const SizedBox(height: AppSpace.xs),
                           Text(words.vendorReadingError(failed), style: muted?.copyWith(color: context.appColors.negative)),
                         ],
+                        if (v.enabled && vendorDaysLeft(v) != null) ...[const SizedBox(height: AppSpace.xs), _RunsOut(days: vendorDaysLeft(v)!)],
                         if (notSetUp) ...[const SizedBox(height: AppSpace.xs), Text(words.vendorNotSetUpHint, style: muted)],
                         if (r != null && !notSetUp) ...[const SizedBox(height: AppSpace.sm), _ReadingFooter(reading: r)],
                         if (v.impact != null) ...[
@@ -926,9 +990,23 @@ class _VendorDetailState extends ConsumerState<VendorDetail> {
                   title: words.vendorHistory,
                   child: v.history.isEmpty
                       ? Text(words.vendorHistoryEmpty, style: muted)
-                      : GroupedCard(
-                          dividerIndent: AppSpace.md,
-                          children: [for (final reading in v.history.take(30)) _HistoryRow(vendor: v, reading: reading)],
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            GroupedCard(
+                              dividerIndent: AppSpace.md,
+                              children: [for (final reading in v.history.take(_allHistory ? v.history.length : 30)) _HistoryRow(vendor: v, reading: reading)],
+                            ),
+                            if (!_allHistory && v.history.length > 30)
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: TextButton(
+                                  key: const Key('vendorHistoryShowAll'),
+                                  onPressed: () => setState(() => _allHistory = true),
+                                  child: Text(words.vendorHistoryShowAll(v.history.length)),
+                                ),
+                              ),
+                          ],
                         ),
                 ),
               ],

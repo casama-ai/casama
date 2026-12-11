@@ -38,6 +38,8 @@ import {
   AdminService,
   AdminUser,
   AdminUserDetail,
+  AdminUserJourneyPage,
+  AdminUserRunList,
   AntiAbuseSettings,
   AskAdminAgentRequest,
   BillingSettings,
@@ -70,6 +72,7 @@ import {
 } from "../admin.ts";
 import { jsonBody, jsonResponse, problemResponses, Uuid } from "../common.ts";
 import { AdminCostKey, AdminCosts, AdminCostsQuery } from "../costs.ts";
+import { AdminRevenue, AdminRevenueQuery } from "../revenue.ts";
 import { AdminVendor, VendorSettings } from "../vendors.ts";
 
 const security = [{ bearerAuth: [] }];
@@ -123,9 +126,43 @@ export const adminUsers = createRoute({
   request: {
     query: z.object({
       q: z.string().max(200).optional(),
-      filter: z.enum(["all", "active", "resting", "removal_soon", "kept"]).optional(),
-      sort: z.enum(["last_active", "created_at", "email", "workspaces"]).optional(),
-      limit: z.coerce.number().int().min(1).max(1000).optional(),
+      filter: z
+        .enum([
+          "all",
+          "active",
+          "resting",
+          "removal_soon",
+          "kept",
+          "paid",
+          "free",
+          "trial",
+          "team",
+          "active_7d",
+          "came_back",
+        ])
+        .optional(),
+      sort: z
+        .enum([
+          "last_active",
+          "created_at",
+          "newest",
+          "email",
+          "workspaces",
+          "cost_30d",
+          "messages_30d",
+        ])
+        .optional(),
+      // Narrow the whole list (counts included) to one first-touch platform, source or country,
+      // to people who joined in a range, or to customers only (team accounts left out).
+      platform: z.string().max(40).optional(),
+      source: z.string().max(200).optional(),
+      country: z.string().max(10).optional(),
+      // ISO 8601 times (sent as plain strings so every client encodes them the same way).
+      joined_from: z.string().max(40).optional(),
+      joined_to: z.string().max(40).optional(),
+      exclude_team: z.enum(["true", "false"]).optional(),
+      // Up to 5000 for a full export.
+      limit: z.coerce.number().int().min(1).max(5000).optional(),
       offset: z.coerce.number().int().min(0).optional(),
     }),
   },
@@ -137,6 +174,34 @@ export const adminUsers = createRoute({
           items: z.array(AdminUser),
           total: z.number().int().optional(),
           has_more: z.boolean().optional(),
+          // Counts over every account matching `q` (before `filter` and paging), so the
+          // summary cards and filter chips don't depend on how many rows are loaded.
+          counts: z
+            .object({
+              all: z.number().int(),
+              active: z.number().int(),
+              resting: z.number().int(),
+              removal_soon: z.number().int(),
+              kept: z.number().int(),
+              active_7d: z.number().int(),
+              paid: z.number().int().optional(),
+              free: z.number().int().optional(),
+              trial: z.number().int().optional(),
+              team: z.number().int().optional(),
+              came_back: z.number().int().optional(),
+              joined_today: z.number().int().optional(),
+              joined_7d: z.number().int().optional(),
+            })
+            .optional(),
+          // The first-touch platforms, sources and countries among the accounts matching `q`,
+          // most first, for the list's pickers.
+          facets: z
+            .object({
+              platforms: z.array(z.object({ key: z.string(), count: z.number().int() })),
+              sources: z.array(z.object({ key: z.string(), count: z.number().int() })),
+              countries: z.array(z.object({ key: z.string(), count: z.number().int() })),
+            })
+            .optional(),
         })
         .openapi("AdminUserList"),
     ),
@@ -153,6 +218,35 @@ export const adminUserDetail = createRoute({
   summary: "Unified profile, usage, billing, workspaces, journey and safety metadata for one user",
   request: { params: z.object({ id: Uuid }) },
   responses: { 200: jsonResponse("User detail", AdminUserDetail), 401: e401, 403: e403, 404: e404 },
+});
+const adminUserPaging = z.object({
+  limit: z.coerce.number().int().min(1).max(200).optional(),
+  offset: z.coerce.number().int().min(0).optional(),
+});
+export const adminUserRuns = createRoute({
+  operationId: "adminUserRuns",
+  method: "get",
+  path: "/v1/admin/users/{id}/runs",
+  tags: ["admin"],
+  security,
+  summary: "One person's runs in their workspaces, newest first (status, cost, error)",
+  request: { params: z.object({ id: Uuid }), query: adminUserPaging },
+  responses: { 200: jsonResponse("Runs", AdminUserRunList), 401: e401, 403: e403, 404: e404 },
+});
+export const adminUserJourney = createRoute({
+  operationId: "adminUserJourney",
+  method: "get",
+  path: "/v1/admin/users/{id}/journey",
+  tags: ["admin"],
+  security,
+  summary: "One person's whole journey, newest first, in pages",
+  request: { params: z.object({ id: Uuid }), query: adminUserPaging },
+  responses: {
+    200: jsonResponse("Journey", AdminUserJourneyPage),
+    401: e401,
+    403: e403,
+    404: e404,
+  },
 });
 // Inactive accounts (docs/INACTIVE-ACCOUNTS-PLAN.md): the steps' modes, the last run, the
 // announcement, and keeping one account whatever happens.
@@ -285,6 +379,22 @@ export const adminOrgs = createRoute({
           items: z.array(AdminOrg),
           total: z.number().int().optional(),
           has_more: z.boolean().optional(),
+          // Counts over every workspace matching `q` (before `filter` and paging).
+          counts: z
+            .object({
+              all: z.number().int(),
+              quotas: z.number().int(),
+              near_cap: z.number().int(),
+              suspended: z.number().int(),
+            })
+            .optional(),
+          // 30-day spend over every match; `cost_30d_usd` leaves out team workspaces.
+          totals: z
+            .object({
+              cost_30d_usd: z.number(),
+              team_cost_30d_usd: z.number(),
+            })
+            .optional(),
         })
         .openapi("AdminOrgList"),
     ),
@@ -300,7 +410,15 @@ export const adminOrgDetail = createRoute({
   security,
   summary:
     "Unified profile, usage, members, bots, domains, mail and billing metadata for one workspace",
-  request: { params: z.object({ id: Uuid }) },
+  request: {
+    params: z.object({ id: Uuid }),
+    query: z.object({
+      // Lift the cap on one list (members, bots, …) for "Show all".
+      full: z
+        .enum(["members", "bots", "domains", "mail_addresses", "comps", "abuse_events"])
+        .optional(),
+    }),
+  },
   responses: {
     200: jsonResponse("Workspace detail", AdminOrgDetail),
     401: e401,
@@ -320,6 +438,8 @@ export const adminSearch = createRoute({
     query: z.object({
       q: z.string().min(1).max(200),
       limit: z.coerce.number().int().min(1).max(30).optional(),
+      /** Comma-separated extra kinds to search: waitlist, feedback. */
+      include: z.string().max(100).optional(),
     }),
   },
   responses: { 200: jsonResponse("Search hits", AdminSearchResponse), 401: e401, 403: e403 },
@@ -335,6 +455,11 @@ export const adminFailedRuns = createRoute({
     query: z.object({
       hours: z.coerce.number().int().min(1).max(720).optional(),
       limit: z.coerce.number().int().min(1).max(200).optional(),
+      offset: z.coerce.number().int().min(0).max(100000).optional(),
+      include_team: z.enum(["true", "false"]).optional().openapi({
+        description: "Include runs by team accounts (admin_team_users); default false",
+      }),
+      code: z.string().max(100).optional().openapi({ description: "Only this error code" }),
     }),
   },
   responses: { 200: jsonResponse("Failed runs", AdminFailedRunList), 401: e401, 403: e403 },
@@ -492,12 +617,43 @@ export const setOrgLimits = createRoute({
   responses: { 200: jsonResponse("Updated", AdminOrg), 401: e401, 403: e403, 404: e404 },
 });
 
-export const adminAbuseEvents = get(
-  "adminAbuseEvents",
-  "/v1/admin/abuse",
-  "Recent abuse signals and actions (owner only)",
-  z.object({ items: z.array(AbuseEvent) }).openapi("AbuseEventList"),
-);
+export const adminAbuseEvents = createRoute({
+  operationId: "adminAbuseEvents",
+  method: "get",
+  path: "/v1/admin/abuse",
+  tags: ["admin"],
+  security,
+  summary: "Recent abuse signals and actions (owner only)",
+  request: {
+    query: z.object({
+      /** Comma-separated kinds to list, such as "mining_pool,blocked_port"; all when absent. */
+      kinds: z.string().max(500).optional(),
+      limit: z.coerce.number().int().min(1).max(500).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
+  responses: {
+    200: jsonResponse(
+      "Recent abuse signals and actions (owner only)",
+      z
+        .object({
+          items: z.array(AbuseEvent),
+          /** Events matching `kinds`, before paging. */
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+          /** Every event by kind, ignoring `kinds` and paging. */
+          counts_by_kind: z.record(z.string(), z.number().int()).optional(),
+          /** Events per UTC day and kind over the last 30 days, oldest first. */
+          days: z
+            .array(z.object({ day: z.string(), kind: z.string(), count: z.number().int() }))
+            .optional(),
+        })
+        .openapi("AbuseEventList"),
+    ),
+    401: e401,
+    403: e403,
+  },
+});
 
 export const adminAbuseClusters = get(
   "adminAbuseClusters",
@@ -822,6 +978,18 @@ export const adminCosts = createRoute({
   request: { query: AdminCostsQuery },
   responses: { 200: jsonResponse("Costs for the period", AdminCosts), ...problemResponses },
 });
+// Revenue (ADMIN-VISIBILITY-PLAN §4 items 1 and 9): MRR, subscriber moves, refunds, promotions.
+export const adminRevenue = createRoute({
+  operationId: "adminRevenue",
+  method: "get",
+  path: "/v1/admin/revenue",
+  tags: ["admin"],
+  security,
+  summary:
+    "Money in: MRR, new and churned subscribers, refunds, by plan, store and country (owner only)",
+  request: { query: AdminRevenueQuery },
+  responses: { 200: jsonResponse("Revenue for the period", AdminRevenue), ...problemResponses },
+});
 export const adminCostKeys = createRoute({
   operationId: "adminCostKeys",
   method: "get",
@@ -859,6 +1027,15 @@ export const adminMailAddresses = createRoute({
   tags: ["admin"],
   security,
   summary: "Hosted bot addresses with recent sending health (owner only)",
+  request: {
+    query: z.object({
+      /** Matches the address, its bot or its workspace. */
+      q: z.string().max(200).optional(),
+      filter: z.enum(["all", "active", "paused", "retired"]).optional(),
+      limit: z.coerce.number().int().min(1).max(500).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
+  },
   responses: {
     200: jsonResponse(
       "Mail addresses",
@@ -868,6 +1045,33 @@ export const adminMailAddresses = createRoute({
         sent_today: z.number().int().optional(),
         /** The day's ceiling across every workspace (MAIL_SEND_DAILY_MAX); null: none. */
         send_ceiling: z.number().int().nullable().optional(),
+        /** Addresses matching `q` and `filter`, past this page too. */
+        total: z.number().int().optional(),
+        has_more: z.boolean().optional(),
+        /** Addresses matching `q` (before `filter` and paging), for the cards and chips. */
+        counts: z
+          .object({
+            all: z.number().int(),
+            active: z.number().int(),
+            paused: z.number().int(),
+            retired: z.number().int(),
+            auto_paused: z.number().int(),
+            /** Addresses whose whole workspace has bot email paused (D-551). */
+            workspace_paused: z.number().int(),
+          })
+          .optional(),
+        /** Mail every workspace sent, and its bounces and spam reports, per UTC day for the
+         * last 30 days, oldest first. */
+        daily: z
+          .array(
+            z.object({
+              day: z.string(),
+              sent: z.number().int(),
+              bounced: z.number().int(),
+              complained: z.number().int(),
+            }),
+          )
+          .optional(),
       }),
     ),
     401: e401,
@@ -1059,6 +1263,14 @@ export const adminAgentRequests = createRoute({
   tags: ["admin"],
   security,
   summary: "Recent agent requests and what agents did (owner only)",
+  request: {
+    query: z.object({
+      /** Newest requests to return (default 20). */
+      limit: z.coerce.number().int().min(1).max(500).optional(),
+      /** Newest log lines to return (default 20). */
+      log_limit: z.coerce.number().int().min(1).max(1000).optional(),
+    }),
+  },
   responses: { 200: jsonResponse("Requests", AdminAgentRequestList), 401: e401, 403: e403 },
 });
 

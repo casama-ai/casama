@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/distribution.dart';
 import '../../core/providers.dart';
 
@@ -11,31 +12,67 @@ import '../../core/providers.dart';
 /// and a screenshot only when the person adds one. macOS uses Accessibility and Apple Events,
 /// Windows UI Automation, Linux X11 tools.
 class DesktopContext {
-  const DesktopContext({this.app, this.window, this.selection, this.url, this.tabTitle});
+  const DesktopContext({
+    this.app,
+    this.window,
+    this.selection,
+    this.url,
+    this.tabTitle,
+  });
   final String? app;
   final String? window;
   final String? selection;
   final String? url;
   final String? tabTitle;
-  bool get isEmpty => app == null && window == null && selection == null && url == null;
+  bool get isEmpty =>
+      app == null && window == null && selection == null && url == null;
 }
 
 typedef Run = Future<ProcessResult> Function(String exe, List<String> args);
-Future<ProcessResult> _run(String exe, List<String> args) => Process.run(exe, args);
+Future<ProcessResult> _run(String exe, List<String> args) =>
+    Process.run(exe, args);
 
-bool get desktopContextSupported => !kIsWeb && !isSandboxedDesktopBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+bool get desktopContextSupported =>
+    !kIsWeb &&
+    !isSandboxedDesktopBuild &&
+    (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
 /// Watching folders for new files (D-151): the strict snap keeps it, since its `home` plug reaches
 /// the person's folders (D-643); the Mac App Store sandbox can't.
-bool get folderWatchSupported => !kIsWeb && !isMacAppStoreBuild && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+bool get folderWatchSupported =>
+    !kIsWeb &&
+    !isMacAppStoreBuild &&
+    (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
 
-const _browsers = {'Google Chrome', 'Arc', 'Brave Browser', 'Microsoft Edge', 'Chromium', 'Vivaldi', 'Opera'};
+const _browsers = {
+  'Google Chrome',
+  'Arc',
+  'Brave Browser',
+  'Microsoft Edge',
+  'Chromium',
+  'Vivaldi',
+  'Opera',
+};
 
 /// Chromium browsers' process names on Windows and Linux, where Casama for Chrome can run.
-const _browserProcesses = {'chrome', 'google-chrome', 'chromium', 'chromium-browser', 'msedge', 'brave', 'vivaldi', 'vivaldi-bin', 'opera'};
+const _browserProcesses = {
+  'chrome',
+  'google-chrome',
+  'chromium',
+  'chromium-browser',
+  'msedge',
+  'brave',
+  'vivaldi',
+  'vivaldi-bin',
+  'opera',
+};
 
 /// Whether [app] (a process name) is a browser Casama for Chrome runs in.
-bool isChromiumProcess(String? app) => app != null && _browserProcesses.contains(app.toLowerCase().replaceAll(RegExp(r'\.exe$'), ''));
+bool isChromiumProcess(String? app) =>
+    app != null &&
+    _browserProcesses.contains(
+      app.toLowerCase().replaceAll(RegExp(r'\.exe$'), ''),
+    );
 
 /// The tab in front, from the person's paired Casama for Chrome (D-323 E3).
 typedef BrowserTabReader = Future<({String url, String? title})?> Function();
@@ -50,9 +87,14 @@ class DesktopContextReader {
 
   /// Windows and Linux can't read a browser's address themselves: when a browser is in front,
   /// Casama for Chrome tells the server which tab, if the person shares it (D-323 E3).
-  Future<(String?, String?)> _tabFromExtension(String? app, bool withTab) async {
+  Future<(String?, String?)> _tabFromExtension(
+    String? app,
+    bool withTab,
+  ) async {
     final read = browserTab;
-    if (!withTab || read == null || !isChromiumProcess(app)) return (null, null);
+    if (!withTab || read == null || !isChromiumProcess(app)) {
+      return (null, null);
+    }
     try {
       // Quick ask gives the whole capture 2.5 s: an answer later than this one would lose the
       // window title and selection too, so the tab is left out instead.
@@ -97,7 +139,9 @@ class DesktopContextReader {
         ]);
         final lines = front?.split('\n') ?? const [];
         final app = lines.isNotEmpty ? lines[0] : null;
-        final window = lines.length > 1 && lines[1].isNotEmpty ? lines[1] : null;
+        final window = lines.length > 1 && lines[1].isNotEmpty
+            ? lines[1]
+            : null;
         final selection = await _out('osascript', [
           '-l',
           'JavaScript',
@@ -106,20 +150,43 @@ class DesktopContextReader {
         ]);
         String? url, tab;
         if (app != null && _browsers.contains(app)) {
-          final t = await _out('osascript', ['-e', 'tell application "$app" to return (URL of active tab of front window) & linefeed & (title of active tab of front window)']);
+          final t = await _out('osascript', [
+            '-e',
+            'tell application "$app" to return (URL of active tab of front window) & linefeed & (title of active tab of front window)',
+          ]);
           (url, tab) = _pair(t);
         } else if (app == 'Safari') {
-          final t = await _out('osascript', ['-e', 'tell application "Safari" to return (URL of front document) & linefeed & (name of front document)']);
+          final t = await _out('osascript', [
+            '-e',
+            'tell application "Safari" to return (URL of front document) & linefeed & (name of front document)',
+          ]);
           (url, tab) = _pair(t);
         }
-        return DesktopContext(app: app, window: window, selection: selection, url: url, tabTitle: tab);
+        return DesktopContext(
+          app: app,
+          window: window,
+          selection: selection,
+          url: url,
+          tabTitle: tab,
+        );
       case 'linux':
-        final window = await _out('xdotool', ['getactivewindow', 'getwindowname']);
+        final window = await _out('xdotool', [
+          'getactivewindow',
+          'getwindowname',
+        ]);
         final pid = await _out('xdotool', ['getactivewindow', 'getwindowpid']);
         final app = pid == null ? null : await _out('cat', ['/proc/$pid/comm']);
-        final selection = await _out('xclip', ['-o', '-selection', 'primary']) ?? await _out('xsel', ['-o', '-p']);
+        final selection =
+            await _out('xclip', ['-o', '-selection', 'primary']) ??
+            await _out('xsel', ['-o', '-p']);
         final (url, tab) = await _tabFromExtension(app, withTab);
-        return DesktopContext(app: app, window: window, selection: selection, url: url, tabTitle: tab);
+        return DesktopContext(
+          app: app,
+          window: window,
+          selection: selection,
+          url: url,
+          tabTitle: tab,
+        );
       case 'windows':
         // The foreground window's title and process, and the focused element's selected text (UI Automation).
         final out = await _out('powershell', [
@@ -135,12 +202,18 @@ try{Add-Type -AssemblyName UIAutomationClient;$e=[System.Windows.Automation.Auto
 "$n`n$($s.ToString())`n$sel"''',
         ]);
         final parts = out?.split('\n') ?? const [];
-        String? at(int i) => parts.length > i && parts[i].trim().isNotEmpty ? parts[i].trim() : null;
+        String? at(int i) => parts.length > i && parts[i].trim().isNotEmpty
+            ? parts[i].trim()
+            : null;
         final (url, tab) = await _tabFromExtension(at(0), withTab);
         return DesktopContext(
           app: at(0),
           window: at(1),
-          selection: parts.length > 2 ? (parts.sublist(2).join('\n').trim().isEmpty ? null : parts.sublist(2).join('\n').trim()) : null,
+          selection: parts.length > 2
+              ? (parts.sublist(2).join('\n').trim().isEmpty
+                    ? null
+                    : parts.sublist(2).join('\n').trim())
+              : null,
           url: url,
           tabTitle: tab,
         );
@@ -176,10 +249,16 @@ try{Add-Type -AssemblyName UIAutomationClient;$e=[System.Windows.Automation.Auto
           'return n & linefeed & t',
         ]);
         final lines = front?.split('\n') ?? const [];
-        return DesktopContext(app: lines.isNotEmpty ? lines[0] : null, window: lines.length > 1 && lines[1].isNotEmpty ? lines[1] : null);
+        return DesktopContext(
+          app: lines.isNotEmpty ? lines[0] : null,
+          window: lines.length > 1 && lines[1].isNotEmpty ? lines[1] : null,
+        );
       case 'linux':
         final pid = await _out('xdotool', ['getactivewindow', 'getwindowpid']);
-        return DesktopContext(app: pid == null ? null : await _out('cat', ['/proc/$pid/comm']), window: await _out('xdotool', ['getactivewindow', 'getwindowname']));
+        return DesktopContext(
+          app: pid == null ? null : await _out('cat', ['/proc/$pid/comm']),
+          window: await _out('xdotool', ['getactivewindow', 'getwindowname']),
+        );
       default:
         final c = await capture(withTab: false);
         return DesktopContext(app: c.app, window: c.window);
@@ -188,11 +267,19 @@ try{Add-Type -AssemblyName UIAutomationClient;$e=[System.Windows.Automation.Auto
 
   /// A full-screen screenshot (only when the person asks for one).
   Future<Uint8List?> screenshot() async {
-    final f = File('${Directory.systemTemp.path}/casama-shot-${DateTime.now().microsecondsSinceEpoch}.png');
+    final f = File(
+      '${Directory.systemTemp.path}/casama-shot-${DateTime.now().microsecondsSinceEpoch}.png',
+    );
     try {
       final ok = switch (_platform) {
-        'macos' => await _out('screencapture', ['-x', '-t', 'png', f.path]) != null || f.existsSync(),
-        'linux' => await _out('gnome-screenshot', ['-f', f.path]) != null || f.existsSync() || await _out('import', ['-window', 'root', f.path]) != null || f.existsSync(),
+        'macos' =>
+          await _out('screencapture', ['-x', '-t', 'png', f.path]) != null ||
+              f.existsSync(),
+        'linux' =>
+          await _out('gnome-screenshot', ['-f', f.path]) != null ||
+              f.existsSync() ||
+              await _out('import', ['-window', 'root', f.path]) != null ||
+              f.existsSync(),
         'windows' =>
           await _out('powershell', [
                     '-NoProfile',
@@ -218,23 +305,38 @@ class PendingDesktopContext extends Notifier<DesktopContext?> {
   void set(DesktopContext? c) => state = c;
 }
 
-final pendingDesktopContextProvider = NotifierProvider<PendingDesktopContext, DesktopContext?>(PendingDesktopContext.new);
+final pendingDesktopContextProvider =
+    NotifierProvider<PendingDesktopContext, DesktopContext?>(
+      PendingDesktopContext.new,
+    );
 final desktopContextReaderProvider = Provider<DesktopContextReader>(
   (ref) => DesktopContextReader(
     browserTab: () async {
       final t = await ref.read(backendProvider).browserTab();
-      return t == null ? null : (url: t.url, title: t.title.isEmpty ? null : t.title);
+      return t == null
+          ? null
+          : (url: t.url, title: t.title.isEmpty ? null : t.title);
     },
   ),
 );
 
 /// The block added to the message: what was selected and where it came from (only the parts kept).
-String formatDesktopContext(DesktopContext c, {bool selection = true, bool window = true, bool tab = true}) {
-  final where = [if (window && c.app != null) c.app!, if (window && c.window != null && c.window != c.app) c.window!].join(' — ');
+String formatDesktopContext(
+  DesktopContext c, {
+  bool selection = true,
+  bool window = true,
+  bool tab = true,
+}) {
+  final where = [
+    if (window && c.app != null) c.app!,
+    if (window && c.window != null && c.window != c.app) c.window!,
+  ].join(' — ');
   final lines = <String>[
     if (where.isNotEmpty) 'From: $where',
-    if (tab && c.url != null) 'Browser tab: ${c.tabTitle != null ? '${c.tabTitle} ' : ''}(${c.url})',
-    if (selection && c.selection != null) 'Selected text:\n${c.selection!.length > 8000 ? '${c.selection!.substring(0, 8000)}…' : c.selection!}',
+    if (tab && c.url != null)
+      'Browser tab: ${c.tabTitle != null ? '${c.tabTitle} ' : ''}(${c.url})',
+    if (selection && c.selection != null)
+      'Selected text:\n${c.selection!.length > 8000 ? '${c.selection!.substring(0, 8000)}…' : c.selection!}',
   ];
   return lines.join('\n');
 }

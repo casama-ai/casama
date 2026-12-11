@@ -29,6 +29,8 @@ class AdminOrgMemberSummary {
     required  this.role,
 
     required  this.lastActiveAt,
+
+     this.joinedAt,
   });
 
   @JsonKey(
@@ -91,6 +93,18 @@ class AdminOrgMemberSummary {
 
 
 
+  @JsonKey(
+    
+    name: r'joined_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? joinedAt;
+
+
+
 
 
     @override
@@ -99,7 +113,8 @@ class AdminOrgMemberSummary {
       other.email == email &&
       other.displayName == displayName &&
       other.role == role &&
-      other.lastActiveAt == lastActiveAt;
+      other.lastActiveAt == lastActiveAt &&
+      other.joinedAt == joinedAt;
 
     @override
     int get hashCode =>
@@ -107,7 +122,8 @@ class AdminOrgMemberSummary {
         (email == null ? 0 : email.hashCode) +
         (displayName == null ? 0 : displayName.hashCode) +
         role.hashCode +
-        (lastActiveAt == null ? 0 : lastActiveAt.hashCode);
+        (lastActiveAt == null ? 0 : lastActiveAt.hashCode) +
+        (joinedAt == null ? 0 : joinedAt.hashCode);
 
   factory AdminOrgMemberSummary.fromJson(Map<String, dynamic> json) => _$AdminOrgMemberSummaryFromJson(json);
 

@@ -29,6 +29,10 @@ class CompSettings {
     required  this.maxMonths,
 
     required  this.maxActive,
+
+     this.runningCount,
+
+     this.totalCount,
   });
 
   @JsonKey(
@@ -97,6 +101,30 @@ class CompSettings {
 
 
 
+  @JsonKey(
+    
+    name: r'running_count',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? runningCount;
+
+
+
+  @JsonKey(
+    
+    name: r'total_count',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? totalCount;
+
+
+
 
 
     @override
@@ -105,7 +133,9 @@ class CompSettings {
       other.grantPlans == grantPlans &&
       other.codePlans == codePlans &&
       other.maxMonths == maxMonths &&
-      other.maxActive == maxActive;
+      other.maxActive == maxActive &&
+      other.runningCount == runningCount &&
+      other.totalCount == totalCount;
 
     @override
     int get hashCode =>
@@ -113,7 +143,9 @@ class CompSettings {
         grantPlans.hashCode +
         codePlans.hashCode +
         maxMonths.hashCode +
-        maxActive.hashCode;
+        maxActive.hashCode +
+        runningCount.hashCode +
+        totalCount.hashCode;
 
   factory CompSettings.fromJson(Map<String, dynamic> json) => _$CompSettingsFromJson(json);
 

@@ -20,7 +20,7 @@ import '../../ui/app_card.dart';
 import '../../ui/form_sheet.dart';
 import 'admin_nav.dart';
 import 'ui/admin_ui.dart';
-import 'workspaces_tab.dart' show adminOrgsProvider;
+import 'workspaces_tab.dart' show adminOrgNameProvider, adminOrgsPageProvider;
 
 /// Saved resets (D-443/D-445): the instance settings, the campaigns that hand resets out, and one
 /// workspace's history. docs/ADMIN-CONSOLE-REDESIGN-PLAN.md §6.
@@ -1169,8 +1169,12 @@ class _WorkspacePickerState extends ConsumerState<_WorkspacePicker> {
     super.dispose();
   }
 
-  void _pick(String id) {
-    widget.onChanged(widget.single ? [id] : [...widget.selected, id]);
+  // Names of workspaces picked here, so their chips don't wait for a lookup.
+  final _names = <String, String>{};
+
+  void _pick(AdminOrg o) {
+    _names[o.id] = o.name;
+    widget.onChanged(widget.single ? [o.id] : [...widget.selected, o.id]);
     _search.clear();
     setState(() => _query = '');
   }
@@ -1178,15 +1182,13 @@ class _WorkspacePickerState extends ConsumerState<_WorkspacePicker> {
   @override
   Widget build(BuildContext context) {
     final words = context.l10n;
-    final orgs = ref.watch(adminOrgsProvider);
-    final names = {for (final o in orgs.value ?? const <AdminOrg>[]) o.id: o.name};
-    final q = _query.trim().toLowerCase();
-    final matches = q.isEmpty
-        ? const <AdminOrg>[]
-        : (orgs.value ?? const <AdminOrg>[])
-              .where((o) => !widget.selected.contains(o.id) && (o.name.toLowerCase().contains(q) || o.id.startsWith(q)))
-              .take(6)
-              .toList();
+    final q = _query.trim();
+    // The server searches every workspace by name or id, not just a first page of them.
+    final orgs = q.isEmpty
+        ? const AsyncValue<AdminOrgList>.loading()
+        : ref.watch(adminOrgsPageProvider((query: q, limit: 6 + widget.selected.length, filter: 'all', sort: 'name')));
+    String? name(String id) => _names[id] ?? ref.watch(adminOrgNameProvider(id)).value;
+    final matches = (orgs.value?.items ?? const <AdminOrg>[]).where((o) => !widget.selected.contains(o.id)).take(6).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpace.xs,
@@ -1199,8 +1201,8 @@ class _WorkspacePickerState extends ConsumerState<_WorkspacePicker> {
               for (final id in widget.selected)
                 InputChip(
                   key: Key('resetsWorkspaceChip-$id'),
-                  avatar: AdminAvatar(names[id] ?? id, size: 22),
-                  label: Text(names[id] ?? '${id.substring(0, id.length.clamp(0, 8))}…'),
+                  avatar: AdminAvatar(name(id) ?? id, size: 22),
+                  label: Text(name(id) ?? '${id.substring(0, id.length.clamp(0, 8))}…'),
                   onDeleted: widget.enabled ? () => widget.onChanged([...widget.selected]..remove(id)) : null,
                 ),
             ],
@@ -1216,7 +1218,7 @@ class _WorkspacePickerState extends ConsumerState<_WorkspacePicker> {
           if (orgs.isLoading && !orgs.hasValue)
             const LinearProgressIndicator(minHeight: 2)
           else if (orgs.hasError && !orgs.hasValue)
-            InlineError(error: orgs.error!, onRetry: () => ref.invalidate(adminOrgsProvider))
+            InlineError(error: orgs.error!, onRetry: () => ref.invalidate(adminOrgsPageProvider))
           else if (matches.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.xs),
@@ -1229,7 +1231,7 @@ class _WorkspacePickerState extends ConsumerState<_WorkspacePicker> {
                 for (final o in matches)
                   InkWell(
                     key: Key('resetsWorkspaceOption-${o.id}'),
-                    onTap: () => _pick(o.id),
+                    onTap: () => _pick(o),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 10),
                       child: Row(
@@ -1418,9 +1420,9 @@ class _WorkspaceResetsState extends ConsumerState<_WorkspaceResets> {
   @override
   Widget build(BuildContext context) {
     final words = context.l10n;
-    final names = {for (final o in ref.watch(adminOrgsProvider).value ?? const <AdminOrg>[]) o.id: o.name};
     final events = _events;
     final workspace = _workspace;
+    final workspaceName = workspace == null ? null : ref.watch(adminOrgNameProvider(workspace)).value;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1449,7 +1451,7 @@ class _WorkspaceResetsState extends ConsumerState<_WorkspaceResets> {
                 FilledButton.tonalIcon(
                   key: const Key('resetsGiveOne'),
                   onPressed: () async {
-                    await showGiveWorkspaceReset(context, workspaceId: workspace, workspaceName: names[workspace] ?? workspace);
+                    await showGiveWorkspaceReset(context, workspaceId: workspace, workspaceName: workspaceName ?? workspace);
                     if (mounted) await _load();
                   },
                   icon: const Icon(LucideIcons.gift, size: 16),
@@ -1482,7 +1484,7 @@ class _WorkspaceResetsState extends ConsumerState<_WorkspaceResets> {
               for (final e in events)
                 _EventRow(
                   event: e,
-                  workspaceName: workspace != null ? null : (e.orgId == null ? null : names[e.orgId] ?? '${e.orgId!.substring(0, e.orgId!.length.clamp(0, 8))}…'),
+                  workspaceName: workspace != null ? null : (e.orgId == null ? null : e.orgName ?? '${e.orgId!.substring(0, e.orgId!.length.clamp(0, 8))}…'),
                   onAction: e.resetId != null && const {'given', 'used'}.contains(e.action) ? () => _resetAction(e) : null,
                 ),
           ],

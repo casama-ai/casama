@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/cost_group.dart';
+import 'package:casama_api/src/model/admin_cost_insights.dart';
 import 'package:casama_api/src/model/admin_costs_series_inner.dart';
 import 'package:casama_api/src/model/admin_costs_by_day_inner.dart';
 import 'package:casama_api/src/model/admin_cost_totals.dart';
@@ -44,6 +45,10 @@ class AdminCosts {
     required  this.rows,
 
     required  this.updatedAt,
+
+     this.excludeTeam,
+
+     this.insights,
   });
 
       /// First UTC day, YYYY-MM-DD
@@ -168,6 +173,30 @@ class AdminCosts {
 
 
 
+  @JsonKey(
+    
+    name: r'exclude_team',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? excludeTeam;
+
+
+
+  @JsonKey(
+    
+    name: r'insights',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminCostInsights? insights;
+
+
+
 
 
     @override
@@ -181,7 +210,9 @@ class AdminCosts {
       other.series == series &&
       other.byDay == byDay &&
       other.rows == rows &&
-      other.updatedAt == updatedAt;
+      other.updatedAt == updatedAt &&
+      other.excludeTeam == excludeTeam &&
+      other.insights == insights;
 
     @override
     int get hashCode =>
@@ -194,7 +225,9 @@ class AdminCosts {
         series.hashCode +
         byDay.hashCode +
         rows.hashCode +
-        (updatedAt == null ? 0 : updatedAt.hashCode);
+        (updatedAt == null ? 0 : updatedAt.hashCode) +
+        excludeTeam.hashCode +
+        insights.hashCode;
 
   factory AdminCosts.fromJson(Map<String, dynamic> json) => _$AdminCostsFromJson(json);
 

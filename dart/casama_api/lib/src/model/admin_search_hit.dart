@@ -133,7 +133,11 @@ ticket(r'ticket'),
 @JsonValue(r'discount')
 discount(r'discount'),
 @JsonValue(r'license')
-license(r'license');
+license(r'license'),
+@JsonValue(r'waitlist')
+waitlist(r'waitlist'),
+@JsonValue(r'feedback')
+feedback(r'feedback');
 
 const AdminSearchHitKindEnum(this.value);
 

@@ -21,13 +21,13 @@ extension AdaptiveSheetRouteX on Widget {
         child: this,
         blurBehindBarrier: false,
         backgroundColor: _sheetColor(Theme.of(context)),
-        motion: reduceMotion ? const Motion.none() : const CupertinoMotion.smooth(duration: Duration(milliseconds: 350), snapToEnd: true),
+        motion: reduceMotion ? const Motion.instant() : const CupertinoMotion.smooth(duration: Duration(milliseconds: 350), snapToEnd: true),
       );
     } else {
       return StupidSimpleSheetRoute<T>(
         child: this,
         barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        motion: reduceMotion ? const Motion.none() : const CupertinoMotion.smooth(snapToEnd: true),
+        motion: reduceMotion ? const Motion.instant() : const CupertinoMotion.smooth(snapToEnd: true),
       );
     }
   }

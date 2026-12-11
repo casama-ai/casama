@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:casama_api/src/model/admin_growth_connection_failure.dart';
 import 'package:casama_api/src/model/admin_growth_paywall_source.dart';
+import 'package:casama_api/src/model/admin_growth_paywall_other.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -37,6 +38,10 @@ class AdminGrowthConversion {
     required  this.bySource,
 
     required  this.connectionFailures,
+
+     this.bySourceOther,
+
+     this.connectionFailuresOther,
   });
 
   @JsonKey(
@@ -135,6 +140,30 @@ class AdminGrowthConversion {
 
 
 
+  @JsonKey(
+    
+    name: r'by_source_other',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminGrowthPaywallOther? bySourceOther;
+
+
+
+  @JsonKey(
+    
+    name: r'connection_failures_other',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? connectionFailuresOther;
+
+
+
 
 
     @override
@@ -146,7 +175,9 @@ class AdminGrowthConversion {
       other.startedTrial == startedTrial &&
       other.paid == paid &&
       other.bySource == bySource &&
-      other.connectionFailures == connectionFailures;
+      other.connectionFailures == connectionFailures &&
+      other.bySourceOther == bySourceOther &&
+      other.connectionFailuresOther == connectionFailuresOther;
 
     @override
     int get hashCode =>
@@ -157,7 +188,9 @@ class AdminGrowthConversion {
         startedTrial.hashCode +
         paid.hashCode +
         bySource.hashCode +
-        connectionFailures.hashCode;
+        connectionFailures.hashCode +
+        bySourceOther.hashCode +
+        connectionFailuresOther.hashCode;
 
   factory AdminGrowthConversion.fromJson(Map<String, dynamic> json) => _$AdminGrowthConversionFromJson(json);
 

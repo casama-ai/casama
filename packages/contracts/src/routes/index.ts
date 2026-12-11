@@ -1,6 +1,7 @@
 import * as aboutYou from "./about-you.ts";
 import * as actionRules from "./action-rules.ts";
 import * as admin from "./admin.ts";
+import * as adminAudit from "./admin-audit.ts";
 import * as adminDiscounts from "./admin-discounts.ts";
 import * as agentImport from "./agent-import.ts";
 import * as appearance from "./appearance.ts";
@@ -96,6 +97,7 @@ export const routes = {
   ...voice,
   ...local,
   ...admin,
+  ...adminAudit,
   ...adminDiscounts,
   ...billing,
   ...limitResets,
@@ -163,6 +165,7 @@ export {
   aboutYou,
   actionRules,
   admin,
+  adminAudit,
   adminDiscounts,
   agentImport,
   appearance,

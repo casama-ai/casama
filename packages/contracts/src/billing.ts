@@ -14,7 +14,12 @@ export const Plan = z
     /** `week` plans are only listed for apps that ask for them (`?periods=week`, D-432). */
     interval: z.enum(["none", "week", "month", "year"]),
     limits: Limits,
+    /** In the buyer's local currency on web checkout when Dodo has one, else USD. */
     price_label: z.string().nullable(),
+    /** The price in the buyer's currency when Dodo has one (major units, e.g. 1149). */
+    price_amount: z.number().nullable().optional(),
+    /** ISO 4217 code of `price_amount` and `price_label` (e.g. PHP); USD when absent. */
+    price_currency: z.string().length(3).nullable().optional(),
     /** Can be bought with web checkout (Dodo). */
     web: z.boolean(),
     store_product_ids: z.record(z.string(), z.string()),
@@ -33,6 +38,10 @@ export const CreditPack = z
     web: z.boolean(),
     /** The web price (D-244); store prices come from the store and are higher. */
     price_label: z.string().nullable().optional(),
+    /** The price in the buyer's currency when Dodo has one (major units, e.g. 1149). */
+    price_amount: z.number().nullable().optional(),
+    /** ISO 4217 code of `price_amount` and `price_label` (e.g. PHP); USD when absent. */
+    price_currency: z.string().length(3).nullable().optional(),
     store_product_ids: z.record(z.string(), z.string()).optional(),
   })
   .openapi("CreditPack");
@@ -163,6 +172,10 @@ export const CheckoutRequest = z
       .length(3)
       .optional()
       .openapi({ description: "ISO 4217 currency code matching expected_total (e.g. USD)" }),
+    locale: z.string().max(35).optional().openapi({
+      description:
+        "The app's language (BCP 47). Dodo's checkout shows in it when supported; else Accept-Language decides",
+    }),
     new_subscription_only: z.boolean().optional().openapi({
       description:
         "Only start a new subscription. When the workspace already has one, answer 409 subscription_exists instead of changing it (the app previews first)",

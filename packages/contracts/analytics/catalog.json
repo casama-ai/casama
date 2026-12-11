@@ -1472,6 +1472,13 @@
       "funnels": []
     },
     {
+      "name": "approval_already_decided",
+      "by": ["client"],
+      "description": "Someone tapped Allow or Not now on an approval card in the chat that was already decided (elsewhere, or a routine's card the run stopped waiting for); the card folded to its real decision instead of showing an error. tool_kind: the tool's words id or app.",
+      "properties": { "tool_kind": { "type": "string" } },
+      "funnels": []
+    },
+    {
       "name": "approval_step_failed",
       "by": ["client"],
       "description": "A step the person allowed on an approval card in the chat then failed, and the chat showed the failure under the approval instead of only \"Allowed\". tool_kind: the tool's words id (mail_send, shell, ...) or app for a connected app's tool. error_code: the tool's error code (no_address, ...). Counted once per approval.",
@@ -1964,6 +1971,15 @@
       "funnels": ["F4"]
     },
     {
+      "name": "connection_attach_skipped",
+      "by": ["server"],
+      "description": "connections.attach ran without an approval card because there was nothing to approve. reason: unknown_name (no workspace connection has that name; the bot is told the real names) or already_attached (the bot already has it).",
+      "properties": {
+        "reason": { "type": "string", "values": ["unknown_name", "already_attached"] }
+      },
+      "funnels": []
+    },
+    {
       "name": "connection_failed",
       "by": ["client", "server"],
       "description": "A connection did not come up.",
@@ -2227,6 +2243,18 @@
         "action": {
           "type": "string",
           "values": ["take_control", "hand_back", "stop", "nav_bar"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_sign_in_moved",
+      "by": ["server"],
+      "description": "While a person controlled Live View, the bot's DevTools-driven browser reached a strict sign-in page and it moved to the plain browser, which Google accepts (D-683).",
+      "properties": {
+        "site": {
+          "type": "string",
+          "values": ["google", "apple", "microsoft", "paypal", "social"]
         }
       },
       "funnels": []
@@ -2525,8 +2553,14 @@
     {
       "name": "paywall_view",
       "by": ["client"],
-      "description": "The paywall was opened: from a limit, from running out of credits, from a paid feature prompt, or from Billing. source blocked_action = it opened on its own because the server refused an action (402); limit_toast = Upgrade tapped on a 402 error toast. trial_days: free-trial days the opening plan gives this person, 0 for none (PLUS-TRIAL-PLAN).",
+      "description": "The paywall was opened: from a limit, from running out of credits, from a paid feature prompt, or from Billing. source blocked_action = it opened on its own because the server refused an action (402); limit_toast = Upgrade tapped on a 402 error toast. trial_days: free-trial days the opening plan gives this person, 0 for none (PLUS-TRIAL-PLAN). price_currency: ISO 4217 code of the prices shown (USD, PHP…); localized: true when that isn't USD (DODO-LOCALIZATION-PLAN).",
       "properties": {
+        "price_currency": {
+          "type": "string"
+        },
+        "localized": {
+          "type": "boolean"
+        },
         "trial_days": {
           "type": "integer"
         },
@@ -2675,8 +2709,14 @@
     {
       "name": "purchase_started",
       "by": ["client"],
-      "description": "Checkout or a store purchase started.",
+      "description": "Checkout or a store purchase started. price_currency: ISO 4217 code of the prices shown (USD, PHP…); localized: true when that isn't USD (DODO-LOCALIZATION-PLAN).",
       "properties": {
+        "price_currency": {
+          "type": "string"
+        },
+        "localized": {
+          "type": "boolean"
+        },
         "store": {
           "type": "string",
           "values": ["dodo", "app_store", "google_play", "store"]
@@ -2812,8 +2852,17 @@
     {
       "name": "checkout_created",
       "by": ["server"],
-      "description": "A web checkout was created.",
+      "description": "A web checkout was created. currency: the local currency the paywall showed for this product (cached Dodo preview), else USD; checkout_language: the language sent to Dodo, or auto; country_hint_sent: the buyer's country went with it (DODO-LOCALIZATION-PLAN).",
       "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "checkout_language": {
+          "type": "string"
+        },
+        "country_hint_sent": {
+          "type": "boolean"
+        },
         "store": {
           "type": "string",
           "values": ["dodo"]
@@ -3613,6 +3662,26 @@
         "explicit": {
           "type": "boolean"
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "chat_jump_to_latest",
+      "by": ["client"],
+      "description": "The person tapped the jump-to-latest button in a chat, having scrolled away from the newest message. scroll_style: which thread scrolling was on (classic, the reversed list; turns, the pinned-question view, D-686), so the two can be compared. streaming: a reply was still arriving.",
+      "properties": {
+        "scroll_style": {"type": "string", "values": ["classic", "turns"]},
+        "streaming": {"type": "boolean"}
+      },
+      "funnels": []
+    },
+    {
+      "name": "chat_scroll_style_changed",
+      "by": ["client"],
+      "description": "An admin switched this device's chat scrolling (Admin console, Services, Advanced; D-686). from and to: classic (the reversed list) or turns (the pinned-question view).",
+      "properties": {
+        "from": {"type": "string", "values": ["classic", "turns"]},
+        "to": {"type": "string", "values": ["classic", "turns"]}
       },
       "funnels": []
     },
@@ -5072,10 +5141,13 @@
     {
       "name": "limit_card_shown",
       "by": ["client"],
-      "description": "A clear limit explanation card was shown in chat or the browser extension instead of a raw failure (CONVERSION-FUNNEL-PLAN §5). offer: the plan code the card offered (LIMIT-MOMENT-PLAN), or none. trial_days: free-trial days the offered plan gives this person where they'd buy it, 0 for none (PLUS-TRIAL-PLAN).",
+      "description": "A clear limit explanation card was shown in chat or the browser extension instead of a raw failure (CONVERSION-FUNNEL-PLAN §5). offer: the plan code the card offered (LIMIT-MOMENT-PLAN), or none. trial_days: free-trial days the offered plan gives this person where they'd buy it, 0 for none (PLUS-TRIAL-PLAN). test_purchase: the plan came from a store test purchase (D-512), so the card offers no upgrade.",
       "properties": {
         "trial_days": {
           "type": "integer"
+        },
+        "test_purchase": {
+          "type": "boolean"
         },
         "code": {
           "type": "string"
@@ -5300,6 +5372,20 @@
           "values": ["chat", "routine", "project", "delegation"]
         }
       },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "waited_step_allow_reused",
+      "by": ["server"],
+      "description": "A follow-up run did a waited always-ask step without asking again, because the person had already allowed that exact step (D-682).",
+      "properties": { "risk": { "type": "string", "values": ["low", "medium", "high"] } },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "waited_step_allowed_mid_run",
+      "by": ["server"],
+      "description": "A step an unattended run stopped waiting for was allowed while that run was still working, and the run did the step then (OVERNIGHT-PERMISSIONS-PLAN §5.4).",
+      "properties": { "source": { "type": "string", "values": ["chat", "routine"] } },
       "funnels": ["F3"]
     },
     {
@@ -6017,6 +6103,20 @@
         "reason": {
           "type": "string",
           "values": ["max_steps_exceeded", "wall_time_exceeded", "budget_exceeded", "stuck_looping"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "live_data_failed",
+      "by": ["server"],
+      "description": "A live data tool (live.fares, live.stays, live.weather and the rest) failed instead of showing its answer (2026-12-10: Kiwi.com refusing a burst of flight searches went unseen). tool: which live tool; code: why (providers_down, upstream, rate_limited, no_fares, not_found, bad_date and the like). Never places, words or the error text.",
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
         }
       },
       "funnels": []
@@ -7124,6 +7224,17 @@
           "type": "string",
           "values": ["browser", "computer"]
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "app_attached_mid_run",
+      "by": ["server"],
+      "description": "A bot attached an app during a run (connections.attach or mcp.add) and its tools were added to that same run instead of waiting for the next message. tools_added: yes when new tools joined, none when the app brought none (no tools cached yet, or already loaded).",
+      "properties": {
+        "tool": { "type": "string", "values": ["connections.attach", "mcp.add"] },
+        "source": { "type": "string", "values": ["chat", "routine"] },
+        "tools_added": { "type": "string", "values": ["yes", "none"] }
       },
       "funnels": []
     },

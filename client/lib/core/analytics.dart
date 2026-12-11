@@ -85,6 +85,7 @@ class Analytics {
 
   static const _consentKey = 'casama.analytics_enabled';
   static const _syncedKey = 'casama.analytics_opt_out_synced';
+  static const _instanceSentKey = 'casama.ga4_instance_sent';
   static const _internalKeyPrefix = 'casama.analytics_internal.';
   static bool? _consentCache;
 
@@ -118,6 +119,42 @@ class Analytics {
       } catch (_) {}
     }
     await syncGa4();
+    // Turning the switch off drops the server's copy of the app instance; the next sync resends it.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_instanceSentKey);
+    } catch (_) {}
+  }
+
+  /// Stands in for GA4 and its app instance id in tests of [syncAppInstance].
+  @visibleForTesting
+  static Future<String?> Function()? appInstanceIdForTest;
+
+  /// Tells the server this install's GA4 app instance id (D-684), so the person's key events that the
+  /// server records (sign_up, onboarding_complete, first_value, store purchases) land on this app's
+  /// GA4 stream. Only where GA4 itself runs (iOS, Android, macOS on Casama Cloud, with consent, not a
+  /// test install), and at most once a day per account and install.
+  static Future<void> syncAppInstance(
+    String userId,
+    Future<void> Function(String platform, String appInstanceId) send,
+  ) async {
+    try {
+      final forTest = appInstanceIdForTest;
+      if ((forTest == null && !Telemetry.ga4On) || !Telemetry.isCloud) return;
+      final platform = Telemetry.platformName;
+      if (platform != 'android' && platform != 'ios' && platform != 'macos') return;
+      if (!await isConsentEnabled() || await isTestInstall()) return;
+      final id = forTest != null ? await forTest() : await ga4AppInstanceId();
+      if (id == null || id.isEmpty) return;
+      final prefs = await SharedPreferences.getInstance();
+      final day = DateTime.now().toUtc().toIso8601String().substring(0, 10);
+      final mark = '$userId|$id|$day';
+      if (prefs.getString(_instanceSentKey) == mark) return;
+      await send(platform, id);
+      await prefs.setString(_instanceSentKey, mark);
+    } catch (_) {
+      // Offline or signed out: tried again at the next start or sign-in.
+    }
   }
 
   /// Tells the server the current choice, once per change, so its events and rollups follow the switch.

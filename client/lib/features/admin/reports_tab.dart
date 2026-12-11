@@ -15,20 +15,29 @@ import '../../theme/app_tokens.dart';
 import '../../ui/app_card.dart';
 import '../moderation/report_sheet.dart';
 import '../settings/support_screen.dart' show feedbackKindIcon, feedbackKindLabel, supportTopicLabel;
+import '../../ui/adaptive_modal.dart';
+import 'admin_jumps.dart';
 import 'admin_nav.dart';
+import 'support_ticket_sheet.dart';
+import 'ui/admin_day_bars.dart';
+import 'ui/admin_more_button.dart';
 import 'ui/admin_ui.dart';
 
-final _contentReportsProvider = FutureProvider.autoDispose<List<ContentReport>>(
-  (r) => r.watch(backendProvider).adminContentReports(),
+typedef _ReportsQuery = ({String status, String? kind, int limit});
+final _contentReportsProvider = FutureProvider.autoDispose.family<ContentReportList, _ReportsQuery>(
+  (r, q) => r.watch(backendProvider).adminContentReports(status: q.status, targetKind: q.kind, limit: q.limit),
 );
 final _reportedLinksProvider = FutureProvider.autoDispose<List<ReportedCreation>>(
   (r) => r.watch(backendProvider).adminReportedLinks(),
 );
-final _ticketsProvider = FutureProvider.autoDispose.family<List<SupportTicketRow>, String>(
-  (r, status) => r.watch(backendProvider).adminSupportTickets(status: status),
+const _supportPageSize = 100;
+typedef _TicketsQuery = ({String status, String query, int limit});
+typedef _FeedbackQuery = ({String status, String query, int limit});
+final _ticketsProvider = FutureProvider.autoDispose.family<SupportTicketList, _TicketsQuery>(
+  (r, q) => r.watch(backendProvider).adminSupportTickets(status: q.status, query: q.query, limit: q.limit),
 );
-final _feedbackProvider = FutureProvider.autoDispose.family<List<FeedbackRow>, String>(
-  (r, status) => r.watch(backendProvider).adminFeedback(status: status),
+final _feedbackProvider = FutureProvider.autoDispose.family<FeedbackList, _FeedbackQuery>(
+  (r, q) => r.watch(backendProvider).adminFeedback(status: q.status, query: q.query, limit: q.limit),
 );
 final _supportWebProvider = FutureProvider.autoDispose<SupportWebStats>(
   (r) => r.watch(backendProvider).adminSupportWebStats(),
@@ -54,6 +63,15 @@ class ReportsTab extends ConsumerStatefulWidget {
 
 class _ReportsTabState extends ConsumerState<ReportsTab> {
   var _kind = 'all';
+  // open, or done (acted on and dismissed), newest decision first.
+  var _status = 'open';
+  var _limit = _supportPageSize;
+  ContentReportList? _lastPage;
+
+  _ReportsQuery get _key => (status: _status, kind: _kind == 'all' ? null : _apiKind(_kind), limit: _limit);
+
+  /// The server's name for a kind filter (`galleryItem` → `gallery_item`).
+  static String _apiKind(String name) => ReportTargetKind.values.firstWhere((k) => k.name == name).value;
 
   String _kindLabel(ReportTargetKind k) => switch (k) {
     ReportTargetKind.message => context.l10n.reportKindReply,
@@ -67,7 +85,7 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
     ref.invalidate(_reportedLinksProvider);
     ref.invalidate(_contentReportsProvider);
     try {
-      await ref.read(_contentReportsProvider.future);
+      await ref.read(_contentReportsProvider(_key).future);
     } catch (_) {
       // The page shows the error.
     }
@@ -143,9 +161,11 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
 
   @override
   Widget build(BuildContext context) {
-    return AsyncView<List<ContentReport>>(
-      value: ref.watch(_contentReportsProvider),
-      onRetry: () => ref.invalidate(_contentReportsProvider),
+    final value = ref.watch(_contentReportsProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    return AsyncView<ContentReportList>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
+      onRetry: () => ref.invalidate(_contentReportsProvider(_key)),
       loading: const SkeletonPage(
         maxWidth: kAdminContentMaxWidth,
         children: [
@@ -160,38 +180,63 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
     );
   }
 
-  Widget _content(List<ContentReport> items) {
+  Widget _content(ContentReportList page) {
     final l10n = context.l10n;
-    final kinds = [for (final k in ReportTargetKind.values) if (items.any((r) => r.targetKind == k)) k];
-    // A filter whose last report went away falls back to all.
-    final kind = _kind == 'all' || kinds.any((k) => k.name == _kind) ? _kind : 'all';
-    final shown = [for (final r in items) if (kind == 'all' || r.targetKind.name == kind) r];
+    final items = page.items;
+    // The server counts every report; an older server sends only the open page.
+    final byKind = page.countsByKind;
+    int kindCount(ReportTargetKind k) => byKind?[k.value] ?? items.where((r) => r.targetKind == k).length;
+    final kinds = [for (final k in ReportTargetKind.values) if (kindCount(k) > 0) k];
+    final all = byKind?.values.fold<int>(0, (n, v) => n + v) ?? items.length;
+    final counts = page.counts;
+    final total = page.total;
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
         AdminSectionHeader(section: AdminSection.trustSafety, onRefresh: _refresh),
-        SectionHeader(title: l10n.reportsInApp, count: '${items.length}'),
-        if (items.isEmpty)
-          AdminEmptyCard(icon: LucideIcons.shieldCheck, message: l10n.reportsNone)
+        SectionHeader(title: l10n.reportsInApp, count: '${counts?.open ?? (_status == 'open' ? items.length : '…')}'),
+        if (counts != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpace.sm),
+            child: AdminFilterChips<String>(
+              key: const Key('reportsStatus'),
+              values: const ['open', 'done'],
+              labels: const {'open': 'Open', 'done': 'Done'},
+              counts: {'open': counts.open, 'done': counts.done},
+              selected: _status,
+              onSelected: (v) => setState(() {
+                _status = v;
+                _kind = 'all';
+                _limit = _supportPageSize;
+              }),
+            ),
+          ),
+        if (items.isEmpty && _kind == 'all')
+          AdminEmptyCard(icon: LucideIcons.shieldCheck, message: _status == 'open' ? l10n.reportsNone : 'No handled reports yet.')
         else ...[
-          if (kinds.length > 1)
+          if (kinds.length > 1 || _kind != 'all')
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpace.sm),
               child: AdminFilterChips<String>(
                 values: ['all', for (final k in kinds) k.name],
                 labels: {'all': l10n.adminReportsAll, for (final k in kinds) k.name: _kindLabel(k)},
-                counts: {'all': items.length, for (final k in kinds) k.name: items.where((r) => r.targetKind == k).length},
-                selected: kind,
-                onSelected: (v) => setState(() => _kind = v),
+                counts: {'all': all, for (final k in kinds) k.name: kindCount(k)},
+                selected: _kind,
+                onSelected: (v) => setState(() {
+                  _kind = v;
+                  _limit = _supportPageSize;
+                }),
               ),
             ),
-          if (shown.isEmpty)
+          if (items.isEmpty)
             AdminEmptyCard(icon: LucideIcons.searchX, message: l10n.adminReportsNoMatch)
-          else
+          else ...[
+            if (adminShowingSummary(items.length, total) case final summary?)
+              Padding(padding: const EdgeInsets.only(bottom: AppSpace.xs), child: Text(summary, style: context.textTheme.bodySmall)),
             Column(
               spacing: AppSpace.sm,
               children: [
-                for (final r in shown)
+                for (final r in items)
                   _ReportCard(
                     key: Key('contentReport-${r.id}'),
                     report: r,
@@ -200,6 +245,9 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
                   ),
               ],
             ),
+            if (page.hasMore == true)
+              AdminMoreButton(key: const Key('reportsLoadMore'), onPressed: () => setState(() => _limit += _supportPageSize)),
+          ],
         ],
         SectionHeader(title: l10n.reportsPublicLinks),
         switch (ref.watch(_reportedLinksProvider)) {
@@ -421,6 +469,19 @@ class _ReportCardState extends State<_ReportCard> {
           ),
           const SizedBox(height: AppSpace.xs),
           Divider(height: AppSpace.md, color: context.appColors.hairline),
+          if (r.status != ContentReportStatusEnum.open)
+            Wrap(
+              key: Key('reportDecision-${r.id}'),
+              spacing: AppSpace.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                r.status == ContentReportStatusEnum.actioned
+                    ? const AdminStatusPill('Acted on', tone: AdminTone.positive)
+                    : const AdminStatusPill('Dismissed', tone: AdminTone.neutral),
+                if (r.reviewedAt case final DateTime at) TimeAgo(at, style: muted),
+              ],
+            )
+          else
           Wrap(
             spacing: AppSpace.xs,
             runSpacing: AppSpace.xs,
@@ -454,7 +515,8 @@ class _ReportCardState extends State<_ReportCard> {
 }
 
 /// Admin console > Support (D-303): messages people sent from Help & support, and the website
-/// helper's day. The messages themselves are in the support inbox; this is the list to keep track.
+/// helper's day. The server counts and searches every ticket; a ticket opens with its message,
+/// the owners' replies and a reply box (ADMIN-VISIBILITY-PLAN §4.6).
 class SupportTicketsTab extends ConsumerStatefulWidget {
   const SupportTicketsTab({super.key});
 
@@ -465,17 +527,56 @@ class SupportTicketsTab extends ConsumerStatefulWidget {
 class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
   var _status = 'open';
   var _query = '';
+  // What's typed: filters the loaded rows at once, before the server answers.
+  var _typed = '';
+  var _limit = _supportPageSize;
+  Timer? _debounce;
+  final _search = TextEditingController();
+  // The last page shown, kept on screen while a new filter, search or page loads.
+  SupportTicketList? _lastPage;
+
+  _TicketsQuery get _key => (status: _status, query: _query, limit: _limit);
+
+  @override
+  void initState() {
+    super.initState();
+    final jump = ref.read(adminTicketsJumpProvider);
+    if (jump != null && jump.isNotEmpty) {
+      _search.text = jump;
+      _query = jump;
+      _typed = jump;
+      _status = 'all';
+      Future.microtask(() {
+        if (mounted) ref.read(adminTicketsJumpProvider.notifier).set(null);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _onSearch(String v) {
+    setState(() => _typed = v);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _query = v.trim();
+        _limit = _supportPageSize;
+      });
+    });
+  }
 
   Future<void> _refresh() async {
     ref.invalidate(_supportWebProvider);
-    for (final s in const ['open', 'closed', 'all']) {
-      ref.invalidate(_ticketsProvider(s));
-    }
-    for (final s in _FeedbackSection.statuses) {
-      ref.invalidate(_feedbackProvider(s));
-    }
+    ref.invalidate(_ticketsProvider);
+    ref.invalidate(_feedbackProvider);
     try {
-      await ref.read(_ticketsProvider(_status).future);
+      await ref.read(_ticketsProvider(_key).future);
     } catch (_) {
       // The page shows the error.
     }
@@ -498,9 +599,21 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
     });
     if (done != true || !mounted) return;
     showSuccess(context, close ? l10n.adminTicketClosedDone : l10n.adminTicketReopenedDone);
-    for (final s in const ['open', 'closed', 'all']) {
-      ref.invalidate(_ticketsProvider(s));
-    }
+    ref.invalidate(_ticketsProvider);
+  }
+
+  Future<void> _open(SupportTicketRow t) async {
+    final nav = AdminNav.maybeOf(context);
+    await showAdaptiveSheet<void>(
+      context: context,
+      builder: (_) => SupportTicketSheet(
+        reference: t.reference,
+        topicLabel: _topic,
+        onOpenUser: nav?.onOpenUser == null ? null : (id) => nav!.onOpenUser!(id, source: 'support'),
+        onOpenWorkspace: nav?.onOpenWorkspace == null ? null : (id) => nav!.onOpenWorkspace!(id, source: 'support'),
+      ),
+    );
+    if (mounted) ref.invalidate(_ticketsProvider);
   }
 
   String _topic(String raw) {
@@ -512,9 +625,11 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
 
   @override
   Widget build(BuildContext context) {
-    return AsyncView<List<SupportTicketRow>>(
-      value: ref.watch(_ticketsProvider(_status)),
-      onRetry: () => ref.invalidate(_ticketsProvider(_status)),
+    final value = ref.watch(_ticketsProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    return AsyncView<SupportTicketList>(
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
+      onRetry: () => ref.invalidate(_ticketsProvider(_key)),
       loading: const SkeletonPage(
         maxWidth: kAdminContentMaxWidth,
         children: [
@@ -527,22 +642,25 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
     );
   }
 
-  Widget _content(List<SupportTicketRow> items) {
+  Widget _content(SupportTicketList page) {
     final l10n = context.l10n;
-    int? count(String s) => s == _status ? items.length : ref.watch(_ticketsProvider(s)).value?.length;
-    final q = _query.trim().toLowerCase();
-    final shown = [
-      for (final t in items)
-        if (q.isEmpty ||
-            t.reference.toLowerCase().contains(q) ||
-            t.subject.toLowerCase().contains(q) ||
-            (t.userEmail ?? '').toLowerCase().contains(q))
-          t,
+    final t = _typed.trim().toLowerCase();
+    final items = [
+      for (final r in page.items)
+        if (t.isEmpty ||
+            r.reference.toLowerCase().contains(t) ||
+            r.subject.toLowerCase().contains(t) ||
+            (r.userEmail ?? '').toLowerCase().contains(t) ||
+            // The server also matches the message text, which the list doesn't have.
+            t == _query.toLowerCase())
+          r,
     ];
+    // The server counts every ticket matching the search; an older server sends only the page.
+    final c = page.counts;
     final counts = <String, int>{
-      for (final s in const ['open', 'closed', 'all'])
-        if (count(s) case final int n) s: n,
+      if (c != null) ...{'open': c.open, 'closed': c.closed, 'all': c.all} else _status: items.length,
     };
+    final total = page.total;
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
@@ -551,23 +669,32 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
           _SupportWebCard(stats: w),
           const SizedBox(height: AppSpace.sm),
         ],
-        SectionHeader(title: l10n.tickets),
+        if (page.stats case final SupportTicketStats s) _TicketStatsCard(stats: s),
+        SectionHeader(title: l10n.tickets, count: total == null ? null : '$total'),
         AdminListToolbar(
-          search: AdminSearchField(key: const Key('ticketSearch'), hint: l10n.adminTicketsSearch, onChanged: (v) => setState(() => _query = v)),
+          search: AdminSearchField(key: const Key('ticketSearch'), controller: _search, hint: l10n.adminTicketsSearch, onChanged: _onSearch),
           filters: AdminFilterChips<String>(
             values: const ['open', 'closed', 'all'],
             labels: {'open': l10n.ticketsOpen, 'closed': l10n.ticketsClosed, 'all': l10n.ticketsAll},
             counts: counts,
             selected: _status,
-            onSelected: (v) => setState(() => _status = v),
+            onSelected: (v) => setState(() {
+              _status = v;
+              _limit = _supportPageSize;
+            }),
           ),
         ),
-        if (items.isEmpty)
+        if (items.isEmpty && _typed.trim().isEmpty)
           AdminEmptyCard(icon: LucideIcons.inbox, message: l10n.ticketsNone)
-        else if (shown.isEmpty)
+        else if (items.isEmpty)
           AdminEmptyCard(key: const Key('ticketNoMatch'), icon: LucideIcons.searchX, message: l10n.adminTicketsNoMatch)
-        else
-          _list(shown),
+        else ...[
+          if (adminShowingSummary(items.length, total) case final summary?)
+            Padding(padding: const EdgeInsets.only(bottom: AppSpace.xs), child: Text(summary, style: context.textTheme.bodySmall)),
+          _list(items),
+          if (page.hasMore == true)
+            AdminMoreButton(key: const Key('ticketLoadMore'), onPressed: () => setState(() => _limit += _supportPageSize)),
+        ],
         const _FeedbackSection(),
       ],
     );
@@ -579,22 +706,46 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
     Widget status(SupportTicketRow t) => t.status == SupportTicketRowStatusEnum.open
         ? AdminStatusPill(l10n.ticketsOpen, tone: AdminTone.info)
         : AdminStatusPill(l10n.ticketsClosed, tone: AdminTone.neutral);
+    Widget? replied(SupportTicketRow t) => (t.replyCount ?? 0) > 0
+        ? AdminStatusPill(t.replyCount == 1 ? '1 reply' : '${t.replyCount} replies', tone: AdminTone.positive)
+        : null;
     String from(SupportTicketRow t) => t.userEmail ?? l10n.adminTicketsNoEmail;
     return AdminDataList<SupportTicketRow>(
       items: items,
       itemKey: (t) => Key('ticket-${t.reference}'),
       title: (t) => t.subject,
       subtitle: (c, t) => [t.reference, _topic(t.topic), from(t), ?t.orgName].join(' · '),
-      badges: (c, t) => [status(t), Padding(padding: const EdgeInsets.only(top: 2), child: TimeAgo(t.createdAt, style: muted))],
+      badges: (c, t) => [status(t), ?replied(t), Padding(padding: const EdgeInsets.only(top: 2), child: TimeAgo(t.createdAt, style: muted))],
+      onTap: _open,
       trailing: (c, t) => AdminActionsMenu(
         key: Key('ticketMenu-${t.reference}'),
         actions: [
+          AdminMenuAction(
+            key: Key('ticketOpen-${t.reference}'),
+            label: 'Open and reply',
+            icon: LucideIcons.messageSquareReply,
+            onSelected: () => _open(t),
+          ),
           AdminMenuAction(
             key: Key('ticketToggle-${t.reference}'),
             label: t.status == SupportTicketRowStatusEnum.open ? l10n.ticketClose : l10n.ticketReopen,
             icon: t.status == SupportTicketRowStatusEnum.open ? LucideIcons.mailCheck : LucideIcons.mailOpen,
             onSelected: () => _toggle(t),
           ),
+          if (t.userId case final String id when AdminNav.maybeOf(context)?.onOpenUser != null)
+            AdminMenuAction(
+              key: Key('ticketUser-${t.reference}'),
+              label: 'Open the person',
+              icon: LucideIcons.user,
+              onSelected: () => AdminNav.openUser(context, id, source: 'support'),
+            ),
+          if (t.orgId case final String id when AdminNav.maybeOf(context)?.onOpenWorkspace != null)
+            AdminMenuAction(
+              key: Key('ticketWorkspace-${t.reference}'),
+              label: 'Open the workspace',
+              icon: LucideIcons.boxes,
+              onSelected: () => AdminNav.openWorkspace(context, id, source: 'support'),
+            ),
         ],
       ),
       columns: [
@@ -622,15 +773,68 @@ class _SupportTicketsTabState extends ConsumerState<SupportTicketsTab> {
             ],
           ),
         ),
-        AdminColumn(label: l10n.adminTicketsColStatus, flex: 2, cell: (c, t) => status(t)),
+        AdminColumn(
+          label: l10n.adminTicketsColStatus,
+          flex: 2,
+          cell: (c, t) => Wrap(spacing: 4, runSpacing: 4, children: [status(t), ?replied(t)]),
+        ),
         AdminColumn(label: l10n.adminTicketsColSent, flex: 2, cell: (c, t) => TimeAgo(t.createdAt, style: muted)),
       ],
     );
   }
 }
 
+/// Reply and resolution times, and tickets opened and closed each day, over the last 30 days.
+class _TicketStatsCard extends StatelessWidget {
+  const _TicketStatsCard({required this.stats});
+  final SupportTicketStats stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = [for (final d in stats.days) d.day];
+    return Column(
+      key: const Key('ticketStats'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AdminStatStrip(
+          maxColumns: 2,
+          stats: [
+            AdminStat(
+              key: const Key('ticketFirstReply'),
+              label: 'Median first reply (30 days)',
+              value: adminMinutesLabel(stats.medianFirstReplyMinutes),
+              icon: LucideIcons.messageSquareReply,
+            ),
+            AdminStat(
+              key: const Key('ticketResolution'),
+              label: 'Median time to close (30 days)',
+              value: adminMinutesLabel(stats.medianResolutionMinutes),
+              icon: LucideIcons.circleCheck,
+            ),
+          ],
+        ),
+        if (stats.days.any((d) => d.opened > 0 || d.closed > 0)) ...[
+          const SizedBox(height: AppSpace.sm),
+          AppCard(
+            padding: const EdgeInsets.all(AppSpace.md),
+            child: AdminDayBars(
+              days: days,
+              series: [
+                AdminDaySeries('Opened', adminToneColor(context, AdminTone.info), [for (final d in stats.days) d.opened]),
+                AdminDaySeries('Closed', adminToneColor(context, AdminTone.positive), [for (final d in stats.days) d.closed]),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: AppSpace.sm),
+      ],
+    );
+  }
+}
+
 /// Feedback sent from Help & support (D-536): the message itself is here, not in an inbox. New,
-/// read and done, with the sender, their workspace, plan and app version.
+/// read and done, with the sender, their workspace, plan and app version. The server counts and
+/// searches all of it.
 class _FeedbackSection extends ConsumerStatefulWidget {
   const _FeedbackSection();
   static const statuses = ['new', 'read', 'done', 'all'];
@@ -642,6 +846,48 @@ class _FeedbackSection extends ConsumerStatefulWidget {
 class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
   var _status = 'new';
   var _query = '';
+  // What's typed: filters the loaded rows at once, before the server answers.
+  var _typed = '';
+  var _limit = _supportPageSize;
+  Timer? _debounce;
+  final _search = TextEditingController();
+  FeedbackList? _lastPage;
+
+  _FeedbackQuery get _key => (status: _status, query: _query, limit: _limit);
+
+  @override
+  void initState() {
+    super.initState();
+    final jump = ref.read(adminFeedbackJumpProvider);
+    if (jump != null && jump.isNotEmpty) {
+      _search.text = jump;
+      _query = jump;
+      _typed = jump;
+      _status = 'all';
+      Future.microtask(() {
+        if (mounted) ref.read(adminFeedbackJumpProvider.notifier).set(null);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _onSearch(String v) {
+    setState(() => _typed = v);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _query = v.trim();
+        _limit = _supportPageSize;
+      });
+    });
+  }
 
   String _statusLabel(String s) {
     final l10n = context.l10n;
@@ -659,9 +905,7 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
       return true;
     });
     if (done != true || !mounted) return;
-    for (final s in _FeedbackSection.statuses) {
-      ref.invalidate(_feedbackProvider(s));
-    }
+    ref.invalidate(_feedbackProvider);
   }
 
   Future<void> _open(FeedbackRow f) async {
@@ -725,9 +969,7 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
     );
     if (done == null || !mounted) return;
     showSuccess(context, l10n.adminFeedbackPublished);
-    for (final s in _FeedbackSection.statuses) {
-      ref.invalidate(_feedbackProvider(s));
-    }
+    ref.invalidate(_feedbackProvider);
   }
 
   String _meta(FeedbackRow f) => [
@@ -742,45 +984,55 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final value = ref.watch(_feedbackProvider(_status));
-    final items = value.value;
-    int? count(String s) => ref.watch(_feedbackProvider(s)).value?.length;
-    final q = _query.trim().toLowerCase();
-    final shown = [
-      for (final f in items ?? const <FeedbackRow>[])
-        if (q.isEmpty ||
-            f.message.toLowerCase().contains(q) ||
-            (f.userEmail ?? '').toLowerCase().contains(q))
-          f,
-    ];
+    final value = ref.watch(_feedbackProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
+    final page = value.value ?? _lastPage;
+    final t = _typed.trim().toLowerCase();
+    final items = page == null
+        ? null
+        : [
+            for (final f in page.items)
+              if (t.isEmpty || f.message.toLowerCase().contains(t) || (f.userEmail ?? '').toLowerCase().contains(t)) f,
+          ];
+    // The server counts every item matching the search; an older server sends only the page.
+    final c = page?.counts;
+    final counts = <String, int>{
+      if (c != null) ...{'new': c.new_, 'read': c.read, 'done': c.done, 'all': c.all} else if (items != null) _status: items.length,
+    };
+    final total = page?.total;
     return Column(
       key: const Key('adminFeedback'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(title: l10n.adminFeedback),
+        SectionHeader(title: l10n.adminFeedback, count: total == null ? null : '$total'),
         AdminListToolbar(
-          search: AdminSearchField(key: const Key('feedbackSearch'), hint: l10n.adminFeedbackSearch, onChanged: (v) => setState(() => _query = v)),
+          search: AdminSearchField(key: const Key('feedbackSearch'), controller: _search, hint: l10n.adminFeedbackSearch, onChanged: _onSearch),
           filters: AdminFilterChips<String>(
             values: _FeedbackSection.statuses,
             labels: {for (final s in _FeedbackSection.statuses) s: _statusLabel(s)},
-            counts: {
-              for (final s in _FeedbackSection.statuses)
-                if (count(s) case final int n) s: n,
-            },
+            counts: counts,
             selected: _status,
-            onSelected: (v) => setState(() => _status = v),
+            onSelected: (v) => setState(() {
+              _status = v;
+              _limit = _supportPageSize;
+            }),
           ),
         ),
         if (value.hasError && items == null)
           AdminEmptyCard(icon: LucideIcons.triangleAlert, message: errorText(context, value.error!))
         else if (items == null)
           const SkeletonGroupedCard(count: 3, row: SkeletonRow(trailing: SkeletonTrailing.meta))
-        else if (items.isEmpty)
+        else if (items.isEmpty && _typed.trim().isEmpty)
           AdminEmptyCard(icon: LucideIcons.inbox, message: l10n.adminFeedbackNone)
-        else if (shown.isEmpty)
+        else if (items.isEmpty)
           AdminEmptyCard(icon: LucideIcons.searchX, message: l10n.adminFeedbackNoMatch)
-        else
-          _list(shown),
+        else ...[
+          if (adminShowingSummary(items.length, total) case final summary?)
+            Padding(padding: const EdgeInsets.only(bottom: AppSpace.xs), child: Text(summary, style: context.textTheme.bodySmall)),
+          _list(items),
+          if (page?.hasMore == true)
+            AdminMoreButton(key: const Key('feedbackLoadMore'), onPressed: () => setState(() => _limit += _supportPageSize)),
+        ],
       ],
     );
   }

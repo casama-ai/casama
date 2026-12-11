@@ -1480,11 +1480,15 @@ class WaitlistLastBatch {
 
 /// Admin → Waitlist: the numbers, the gate and a page of entries.
 class AdminWaitlist {
-  const AdminWaitlist({required this.stats, required this.gate, required this.items, this.lastBatch});
+  const AdminWaitlist({required this.stats, required this.gate, required this.items, this.lastBatch, this.total, this.hasMore});
   final WaitlistStats stats;
   final AdminSignupGate gate;
   final List<WaitlistEntry> items;
   final WaitlistLastBatch? lastBatch;
+
+  /// Entries matching the filter; null from an older server.
+  final int? total;
+  final bool? hasMore;
 }
 
 /// What [Backend.screenPicture] got.
@@ -1898,7 +1902,7 @@ abstract class Backend {
   Future<AdminPartner> adminUpdatePartner(String id, UpdateAdminPartnerRequest request);
   Future<AdminPartnerCode> adminCreatePartnerCode(String partnerId, CreateAdminPartnerCodeRequest request);
   Future<AdminPartnerCode> adminUpdatePartnerCode(String code, UpdateAdminPartnerCodeRequest request);
-  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit});
+  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit, int? offset});
   Future<AdminPartnerCommission> adminUpdatePartnerCommission(
     String id,
     UpdateAdminPartnerCommissionRequestActionEnum action, {
@@ -1926,7 +1930,7 @@ abstract class Backend {
   /// The new code is in the result once, never again.
   Future<CreatedCompCode> adminCreateCompCode(CreateCompCodeRequest request);
   Future<CompCode> adminUpdateCompCode(String id, UpdateCompCodeRequest request);
-  Future<List<Comp>> adminComps({bool running = true, int? limit});
+  Future<List<Comp>> adminComps({bool running = true, int? limit, int? offset});
   Future<Comp> adminGrantComp(GrantCompRequest request);
   Future<Comp> adminUpdateComp(String id, UpdateCompRequest request);
   // Dodo discount codes (Admin → Discount Codes, docs/DISCOUNT-ADMIN-PLAN.md).
@@ -1940,16 +1944,18 @@ abstract class Backend {
   Future<void> block(String userId);
   Future<void> unblock(String userId);
   // Admin console: what people reported, in the app and on public links (D-301, D-281)
-  Future<List<ContentReport>> adminContentReports({String status = 'open'});
+  /// Reports by status (`open`, `done`, `all`…), with counts over every report.
+  Future<ContentReportList> adminContentReports({String status = 'open', String? targetKind, int limit = 100, int offset = 0});
 
-  /// Admin → Domains (SITES-AND-DOMAINS-PLAN §7.16): counts, the registrar balance, orders and domains.
-  Future<AdminDomains> adminDomains();
+  /// Admin → Domains (SITES-AND-DOMAINS-PLAN §7.16): counts, the registrar balance, orders and a
+  /// page of domains matching [query] and [filter] (`all`, `live`, `suspended`, `expiring`).
+  Future<AdminDomains> adminDomains({String query = '', String filter = 'all', int? limit});
   Future<void> adminSuspendDomain(String id);
   // Hosted bot mail (BOT-EMAIL-PLAN)
-  Future<List<AdminMailAddress>> adminMailAddresses();
-
-  /// Mails every workspace sent in the last 24 hours, and the day's ceiling (null: none).
-  Future<({int sent, int? ceiling})> adminMailSending();
+  /// A page of addresses matching [query] and [filter] (`all`, `active`, `paused`, `retired`),
+  /// with counts over every match, mail sent in the last 24 hours, the day's ceiling (null: none)
+  /// and 30 days of daily volume.
+  Future<AdminMailAddresses200Response> adminMailPage({String query = '', String filter = 'all', int limit = 50});
   Future<AdminMailAddress> setMailAddressStatus(String id, String status);
   Future<List<String>> adminMailReservedNames();
   Future<List<String>> setMailReservedNames(List<String> names);
@@ -1968,7 +1974,29 @@ abstract class Backend {
   /// Sends the signed challenge; the API records the check on this sign-in session. When.
   Future<DateTime> adminDeviceCheck(String challengeId, String signature);
   /// Agent admin access (D-598): recent requests and what agents did.
-  Future<AdminAgentRequestList> adminAgentRequests();
+  Future<AdminAgentRequestList> adminAgentRequests({int? limit, int? logLimit});
+  /// The owner action log (ADMIN-VISIBILITY-PLAN §4.5): owner changes, console sign-ins, admin
+  /// checks and agent use, newest first, filtered on the server, with the total over every match.
+  Future<AdminAuditList> adminAuditLog({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+    String? operation,
+    DateTime? from,
+    DateTime? to,
+    int limit = 50,
+    int offset = 0,
+  });
+  /// The same list as a CSV file's text (up to 10,000 rows).
+  Future<String> adminAuditLogCsv({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+  });
   Future<AdminAgentRequest> adminAgentRequest(String id);
   /// Approving takes the owner's own Face ID, passkey or sign-in, never the PIN.
   Future<AdminAgentRequest> approveAdminAgentRequest(String id);
@@ -1986,11 +2014,15 @@ abstract class Backend {
   /// Short-lived preview URL on the sandboxed pages origin so an owner can inspect a reported link.
   Future<String> previewReportedLink(String creationId);
   // Support ticket log (D-303)
-  Future<List<SupportTicketRow>> adminSupportTickets({String status = 'open'});
+  /// A page of support tickets with counts over every ticket matching [query].
+  Future<SupportTicketList> adminSupportTickets({String status = 'open', String? query, int limit = 100, int offset = 0});
+  Future<SupportTicketDetail> adminSupportTicket(String reference);
+  /// Emails a reply (or only logs one sent from the inbox when [sendEmail] is false).
+  Future<SupportTicketDetail> adminReplySupportTicket(String reference, String body, {bool sendEmail = true, bool close = false});
   Future<SupportWebStats> adminSupportWebStats();
   Future<void> setSupportTicketClosed(String reference, bool closed);
   // Feedback from the app (D-536)
-  Future<List<FeedbackRow>> adminFeedback({String status = 'all'});
+  Future<FeedbackList> adminFeedback({String status = 'all', String? query, int limit = 100, int offset = 0});
   Future<FeedbackRow> setFeedbackStatus(String id, FeedbackStatus status);
   /// Posts feedback to the public ideas board in the owner's words, and marks it done.
   Future<FeedbackRow> publishFeedback(String id, {required String title, String description = ''});
@@ -3163,8 +3195,20 @@ abstract class Backend {
     String? sort,
     int limit = 200,
     int offset = 0,
+    String? platform,
+    String? source,
+    String? country,
+    DateTime? joinedFrom,
+    DateTime? joinedTo,
+    bool excludeTeam = false,
   });
   Future<AdminUserDetail> adminUserDetail(String userId);
+
+  /// One person's runs in their workspaces, newest first (ADMIN-VISIBILITY-PLAN §4 item 4).
+  Future<AdminUserRunList> adminUserRuns(String userId, {int limit = 25, int offset = 0});
+
+  /// One person's whole journey, newest first, in pages.
+  Future<AdminUserJourneyPage> adminUserJourney(String userId, {int limit = 50, int offset = 0});
   Future<List<AdminOrg>> adminOrgs();
   Future<AdminOrgList> adminOrgsPage({
     String? query,
@@ -3173,9 +3217,31 @@ abstract class Backend {
     int limit = 200,
     int offset = 0,
   });
-  Future<AdminOrgDetail> adminOrgDetail(String orgId);
-  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15});
+  /// [full] lifts the cap on one list (members, bots, domains, mail_addresses, comps, abuse_events).
+  Future<AdminOrgDetail> adminOrgDetail(String orgId, {String? full});
+  /// Record search; [AdminSearchResponse.more] names kinds with more matches than came back.
+  Future<AdminSearchResponse> adminSearch(String query, {int limit = 15});
   Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50});
+
+  /// A page of failed runs with the total and counts by error code over every match
+  /// (ADMIN-VISIBILITY-PLAN §2). Team runs are left out unless [includeTeam]; [code] narrows to one
+  /// error code. An older server sends no total or codes.
+  Future<AdminFailedRunList> adminFailedRunsPage({
+    int hours = 24,
+    int limit = 100,
+    int offset = 0,
+    bool includeTeam = false,
+    String? code,
+  });
+
+  /// Decision models (D-454): the settings, and how each use did against what really happened.
+  Future<DecisionSettings> adminDecisions();
+  Future<DecisionSettings> setAdminDecisions(DecisionSettings settings);
+  Future<DecisionResults> adminDecisionResults({int days = 14, String? use});
+
+  /// The admin bot (D-435): which of the owner's bots may propose admin actions in their chat.
+  Future<AdminBotSetting> adminBot();
+  Future<AdminBotSetting> setAdminBot({required bool enabled, String? botId});
   Future<num> grantOrgFreeCredits(String orgId);
   Future<bool> resumeWorkspaceMail(String orgId);
 
@@ -3216,6 +3282,8 @@ abstract class Backend {
   Future<AdminOrg> suspendOrg(String orgId, String reason, {bool notify = true});
   Future<AdminOrg> unsuspendOrg(String orgId);
   Future<List<AbuseEvent>> adminAbuseEvents();
+  /// A page of abuse events of [kinds] (all when null), with counts by kind and 30 days per kind.
+  Future<AbuseEventList> adminAbusePage({List<String>? kinds, int limit = 100, int offset = 0});
   Future<List<AbuseCluster>> adminAbuseClusters();
   Future<AbuseClusterAccountsResponse> adminAbuseClusterAccounts(String id);
   /// [notify] emails the affected people about a hold or suspension (D-659); off is a quiet action.
@@ -3241,6 +3309,10 @@ abstract class Backend {
 
   /// The same view as [adminCosts], as a CSV file's text.
   Future<String> adminCostsCsv(CostQuery query);
+
+  /// Money in over the last [days] days, or [from] to [to] (UTC days): MRR, subscriber moves,
+  /// refunds, by plan, store and country, and promotion outcomes (ADMIN-VISIBILITY-PLAN §4).
+  Future<AdminRevenue> adminRevenue({int days = 30, String? from, String? to});
   Future<UpdateNotice> adminUpdates();
 
   /// How apps without their own sign-in connect (D-173): the server's Composio account or people's own.
@@ -3366,6 +3438,10 @@ abstract class Backend {
   /// Windows and Linux: hands catalog events to the server, which forwards them to Google Analytics 4
   /// (D-399; there's no Firebase Analytics there and the GA4 secret can't ship in the app).
   Future<void> relayAnalytics(String platform, List<({String name, Map<String, Object> properties})> events);
+
+  /// This install's GA4 app instance id, so the server sends the person's key events to the app's
+  /// GA4 stream (D-684). [platform] is `android`, `ios` or `macos`.
+  Future<void> setAnalyticsInstance(String platform, String appInstanceId) async {}
 
   /// Records first-touch signup platform and acquisition source once per account (D-533), and
   /// joins this install's first open to the account (D-537).
@@ -3560,7 +3636,7 @@ abstract class Backend {
   Future<LiveJourneyDetail> ownerJourney(String id);
 
   // Admin → Waitlist (owner only)
-  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0});
+  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0, String? sort, String? source, String? ref});
 
   /// Lets in the next [count] in line, or the entries [ids]; returns how many.
   Future<int> adminAdmitWaitlist({int? count, List<String>? ids});
@@ -4045,7 +4121,15 @@ class UsageFilter {
 /// is the last [days] days, or [from] to [to] (UTC days, YYYY-MM-DD) when both are set. Each key
 /// of [filters] narrows the view to one value of that grouping.
 class CostQuery {
-  const CostQuery({this.group = CostGroup.service, this.days = 30, this.from, this.to, this.filters = const {}, this.includeFixed = false});
+  const CostQuery({
+    this.group = CostGroup.service,
+    this.days = 30,
+    this.from,
+    this.to,
+    this.filters = const {},
+    this.includeFixed = false,
+    this.excludeTeam = false,
+  });
 
   final CostGroup group;
   final int days;
@@ -4054,19 +4138,29 @@ class CostQuery {
   final Map<CostGroup, String> filters;
   final bool includeFixed;
 
+  /// Leave team accounts' workspaces out of totals and rows.
+  final bool excludeTeam;
+
   bool get isCustom => from != null && to != null;
 
-  CostQuery copyWith({CostGroup? group, Map<CostGroup, String>? filters, bool? includeFixed}) =>
-      CostQuery(group: group ?? this.group, days: days, from: from, to: to, filters: filters ?? this.filters, includeFixed: includeFixed ?? this.includeFixed);
+  CostQuery copyWith({CostGroup? group, Map<CostGroup, String>? filters, bool? includeFixed, bool? excludeTeam}) => CostQuery(
+    group: group ?? this.group,
+    days: days,
+    from: from,
+    to: to,
+    filters: filters ?? this.filters,
+    includeFixed: includeFixed ?? this.includeFixed,
+    excludeTeam: excludeTeam ?? this.excludeTeam,
+  );
 
   String get _filterKey => (filters.entries.map((e) => '${e.key.value}=${e.value}').toList()..sort()).join('&');
 
   @override
   bool operator ==(Object other) =>
-      other is CostQuery && other.group == group && other.days == days && other.from == from && other.to == to && other.includeFixed == includeFixed && other._filterKey == _filterKey;
+      other is CostQuery && other.group == group && other.days == days && other.from == from && other.to == to && other.includeFixed == includeFixed && other.excludeTeam == excludeTeam && other._filterKey == _filterKey;
 
   @override
-  int get hashCode => Object.hash(group, days, from, to, includeFixed, _filterKey);
+  int get hashCode => Object.hash(group, days, from, to, includeFixed, excludeTeam, _filterKey);
 
   @override
   String toString() => 'CostQuery(${group.value}, ${isCustom ? '$from..$to' : '$days days'}, $_filterKey, fixed: $includeFixed)';

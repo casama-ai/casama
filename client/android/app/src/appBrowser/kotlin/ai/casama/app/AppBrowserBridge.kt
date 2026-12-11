@@ -722,7 +722,11 @@ object AppBrowserBridge {
 
     private fun applyConfigToWebView(w: WebView) {
         val s = w.settings
-        if (defaultUserAgent == null) defaultUserAgent = s.userAgentString
+        // WebView's own agent carries "; wv" and "Version/4.0", which Google reads as an embedded
+        // app and refuses sign-in ("This browser or app may not be secure"). Send Chrome's agent.
+        if (defaultUserAgent == null) {
+            defaultUserAgent = s.userAgentString.replace("; wv)", ")").replace(" Version/4.0 ", " ")
+        }
         val desktopUa = DESKTOP_UA
         s.userAgentString = cfgUserAgent ?: if (cfgDesktopMode) desktopUa else defaultUserAgent
         s.useWideViewPort = cfgDesktopMode || s.useWideViewPort

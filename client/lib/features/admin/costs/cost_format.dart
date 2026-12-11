@@ -142,6 +142,7 @@ String costGroupLabel(AppLocalizations l10n, CostGroup group) =>
       CostGroup.feature => l10n.costGroupFeature,
       CostGroup.model => l10n.costGroupModel,
       CostGroup.workspace => l10n.costGroupWorkspace,
+      CostGroup.user => 'Person',
     };
 
 IconData costGroupIcon(CostGroup group) => switch (group) {
@@ -151,6 +152,7 @@ IconData costGroupIcon(CostGroup group) => switch (group) {
   CostGroup.feature => LucideIcons.layoutGrid,
   CostGroup.model => LucideIcons.sparkles,
   CostGroup.workspace => LucideIcons.boxes,
+  CostGroup.user => LucideIcons.user,
 };
 
 String costSourceLabel(AppLocalizations l10n, CostSource source) =>

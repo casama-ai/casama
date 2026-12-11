@@ -20,8 +20,17 @@ import 'model_speed_card.dart';
 import 'services_tab.dart' show adminServicesProvider, ServiceHealthCard;
 import 'ui/admin_ui.dart';
 
-final adminFailedRunsProvider = FutureProvider.autoDispose.family<List<AdminFailedRun>, int>(
-  (ref, hours) => ref.watch(backendProvider).adminFailedRuns(hours: hours, limit: 100),
+/// How many failed runs one page loads (the route's most).
+const kFailedRunsPage = 200;
+
+/// One page of failed runs: the window, whether team runs count, one error code or all, and where
+/// the page starts (ADMIN-VISIBILITY-PLAN §2).
+typedef FailedRunsKey = ({int hours, bool includeTeam, String? code, int offset});
+
+final adminFailedRunsProvider = FutureProvider.autoDispose.family<AdminFailedRunList, FailedRunsKey>(
+  (ref, k) => ref
+      .watch(backendProvider)
+      .adminFailedRunsPage(hours: k.hours, limit: kFailedRunsPage, offset: k.offset, includeTeam: k.includeTeam, code: k.code),
 );
 
 /// Admin → Health & Speed (ADMIN-CONSOLE-V2-PLAN):
@@ -50,13 +59,12 @@ class _HealthTabState extends ConsumerState<HealthTab> {
     ref.invalidate(adminServicesProvider);
     ref.invalidate(adminCapacityProvider);
     ref.invalidate(adminModelSpeedProvider);
-    ref.invalidate(adminFailedRunsProvider(_hours));
+    ref.invalidate(adminFailedRunsProvider);
     await ref.read(adminServicesProvider.future).then<void>((_) {}, onError: (_) {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
@@ -89,36 +97,149 @@ class _HealthTabState extends ConsumerState<HealthTab> {
               onSelected: (h) => setState(() => _hours = h),
             ),
           ),
-          _FailedRunsList(hours: _hours, l10n: l10n),
+          _FailedRunsList(key: ValueKey(_hours), hours: _hours),
         ],
       ],
     );
   }
 }
 
-class _FailedRunsList extends ConsumerWidget {
-  const _FailedRunsList({required this.hours, required this.l10n});
+class _FailedRunsList extends ConsumerStatefulWidget {
+  const _FailedRunsList({super.key, required this.hours});
   final int hours;
-  final dynamic l10n;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_FailedRunsList> createState() => _FailedRunsListState();
+}
+
+/// Failed runs in the window: how many, grouped by error code (tap one to see only it), team runs
+/// left out unless asked, a page at a time with "Load more".
+class _FailedRunsListState extends ConsumerState<_FailedRunsList> {
+  bool _includeTeam = false;
+  String? _code;
+  int _pages = 1;
+
+  FailedRunsKey _key(int page) => (hours: widget.hours, includeTeam: _includeTeam, code: _code, offset: page * kFailedRunsPage);
+
+  void _set({bool? includeTeam, String? code, bool clearCode = false}) => setState(() {
+    _includeTeam = includeTeam ?? _includeTeam;
+    _code = clearCode ? null : (code ?? _code);
+    _pages = 1;
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final muted = context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
-    return AsyncView<List<AdminFailedRun>>(
-      value: ref.watch(adminFailedRunsProvider(hours)),
-      onRetry: () => ref.invalidate(adminFailedRunsProvider(hours)),
+    final first = ref.watch(adminFailedRunsProvider(_key(0)));
+    // Codes and the total come from the unfiltered first page, so the chips keep every code.
+    final all = _code == null ? first : ref.watch(adminFailedRunsProvider((hours: widget.hours, includeTeam: _includeTeam, code: null, offset: 0)));
+    final pages = [for (var p = 0; p < _pages; p++) ref.watch(adminFailedRunsProvider(_key(p)))];
+    final loadingMore = pages.length > 1 && pages.last.isLoading;
+    final codes = all.value?.byCode ?? const <AdminFailedRunCode>[];
+    final teamToggle = Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.sm),
+      child: Wrap(
+        spacing: AppSpace.xs,
+        runSpacing: AppSpace.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          AdminChip(
+            key: const Key('failedRunsIncludeTeam'),
+            label: 'Include team runs',
+            icon: _includeTeam ? LucideIcons.check : LucideIcons.users,
+            selected: _includeTeam,
+            onTap: () => _set(includeTeam: !_includeTeam),
+          ),
+        ],
+      ),
+    );
+    return AsyncView<AdminFailedRunList>(
+      value: first,
+      onRetry: () => ref.invalidate(adminFailedRunsProvider),
       loading: const Center(
         child: Padding(padding: EdgeInsets.all(AppSpace.xl), child: CircularProgressIndicator()),
       ),
-      data: (items) {
-        if (items.isEmpty) {
-          return const AdminEmptyCard(
-            key: Key('failedRunsEmpty'),
-            icon: LucideIcons.circleCheck,
-            message: 'No failed runs in this window.',
+      data: (firstPage) {
+        final items = [for (final p in pages) ...?p.value?.items];
+        final total = firstPage.total;
+        final hasMore = (pages.last.value ?? firstPage).hasMore == true;
+        if (items.isEmpty && _code == null) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              teamToggle,
+              AdminEmptyCard(
+                key: const Key('failedRunsEmpty'),
+                icon: LucideIcons.circleCheck,
+                message: _includeTeam ? 'No failed runs in this window.' : 'No failed runs by customers in this window.',
+              ),
+            ],
           );
         }
+        final allTotal = all.value?.total;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            teamToggle,
+            if (codes.isNotEmpty) ...[
+              SectionHeader(
+                title: 'By error',
+                count: allTotal == null ? null : '$allTotal',
+                padding: const EdgeInsets.fromLTRB(AppSpace.xxs, 0, AppSpace.xxs, AppSpace.xs),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.md),
+                child: Wrap(
+                  key: const Key('failedRunsByCode'),
+                  spacing: AppSpace.xs,
+                  runSpacing: AppSpace.xs,
+                  children: [
+                    AdminChip(label: 'All', count: allTotal, selected: _code == null, onTap: () => _set(clearCode: true)),
+                    for (final c in codes)
+                      AdminChip(
+                        key: Key('failedRunsCode-${c.code}'),
+                        label: c.code,
+                        count: c.runs,
+                        selected: _code == c.code,
+                        onTap: () => _code == c.code ? _set(clearCode: true) : _set(code: c.code),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+            if (total != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpace.xxs, 0, AppSpace.xxs, AppSpace.xs),
+                child: Text(
+                  total > items.length ? 'Showing ${items.length} of $total' : '$total failed run${total == 1 ? '' : 's'}',
+                  key: const Key('failedRunsTotal'),
+                  style: muted,
+                ),
+              ),
+            _rows(context, items),
+            if (hasMore || loadingMore)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('failedRunsLoadMore'),
+                    onPressed: loadingMore ? null : () => setState(() => _pages++),
+                    child: Text(loadingMore ? 'Loading…' : 'Load more'),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _rows(BuildContext context, List<AdminFailedRun> items) {
+    final scheme = context.colorScheme;
+    final muted = context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    return Builder(
+      builder: (context) {
         return GroupedCard(
           key: const Key('adminFailedRunsList'),
           children: [

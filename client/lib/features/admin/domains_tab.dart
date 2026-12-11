@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -13,8 +15,12 @@ import '../../ui/app_card.dart';
 import 'admin_nav.dart';
 import 'ui/admin_ui.dart';
 
-final adminDomainsProvider = FutureProvider.autoDispose<AdminDomains>(
-  (r) => r.watch(backendProvider).adminDomains(),
+typedef AdminDomainsQuery = ({String query, String filter, int limit});
+
+/// One page of domains: search, filter and paging run on the server, so the counts and the list
+/// cover every domain, not just the loaded ones.
+final adminDomainsProvider = FutureProvider.autoDispose.family<AdminDomains, AdminDomainsQuery>(
+  (r, q) => r.watch(backendProvider).adminDomains(query: q.query, filter: q.filter, limit: q.limit),
 );
 
 /// Days from today to [at] in this device's time (negative once it's past).
@@ -38,13 +44,42 @@ class AdminDomainsTab extends ConsumerStatefulWidget {
 }
 
 class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
+  static const _pageSize = 100;
   var _query = '';
   var _filter = 'all';
+  var _limit = _pageSize;
+  Timer? _debounce;
+  // The last page shown, kept on screen while a new search, filter or page loads.
+  AdminDomains? _lastPage;
+
+  AdminDomainsQuery get _key => (query: _query.trim(), filter: _filter, limit: _limit);
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearch(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted) return;
+      setState(() {
+        _query = v;
+        _limit = _pageSize;
+      });
+    });
+  }
+
+  void _setFilter(String f) => setState(() {
+    _filter = f;
+    _limit = _pageSize;
+  });
 
   Future<void> _refresh() async {
     ref.invalidate(adminDomainsProvider);
     try {
-      await ref.read(adminDomainsProvider.future);
+      await ref.read(adminDomainsProvider(_key).future);
     } catch (_) {
       // The page shows the error.
     }
@@ -161,8 +196,10 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
 
   @override
   Widget build(BuildContext context) {
+    final value = ref.watch(adminDomainsProvider(_key));
+    if (value.hasValue) _lastPage = value.value;
     return AsyncView<AdminDomains>(
-      value: ref.watch(adminDomainsProvider),
+      value: value.isLoading && _lastPage != null ? AsyncValue.data(_lastPage!) : value,
       onRetry: () => ref.invalidate(adminDomainsProvider),
       loading: const SkeletonPage(
         maxWidth: kAdminContentMaxWidth,
@@ -185,12 +222,22 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
       // Approvals first: a new workspace is waiting on them.
       ..sort((x, y) => (y.needsApproval ? 1 : 0) - (x.needsApproval ? 1 : 0));
     final others = [for (final o in a.orders) if (!_needsYou(o)) o];
+    final recent = a.recentOrders ?? const <AdminDomainOrder>[];
+    // The server searches and filters; only an older server leaves both to the loaded rows.
+    final c = a.domainCounts;
     final q = _query.trim().toLowerCase();
-    final shown = [
-      for (final d in a.domains)
-        if (_matches(d, _filter) && (q.isEmpty || d.name.toLowerCase().contains(q) || (d.orgName ?? '').toLowerCase().contains(q))) d,
-    ];
+    final shown = c != null
+        ? a.domains
+        : [
+            for (final d in a.domains)
+              if (_matches(d, _filter) && (q.isEmpty || d.name.toLowerCase().contains(q) || (d.orgName ?? '').toLowerCase().contains(q))) d,
+          ];
     const filters = ['all', 'live', 'suspended', 'expiring'];
+    final counts = c != null
+        ? {'all': c.all, 'live': c.live, 'suspended': c.suspended, 'expiring': c.expiring}
+        : {for (final f in filters) f: a.domains.where((d) => _matches(d, f)).length};
+    final total = a.total ?? shown.length;
+    final searching = _query.trim().isNotEmpty || _filter != 'all';
     return AdminSectionList(
       onRefresh: _refresh,
       children: [
@@ -211,7 +258,7 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
               value: '${a.counts.suspended}',
               icon: LucideIcons.ban,
               tone: a.counts.suspended > 0 ? AdminTone.negative : null,
-              onTap: a.counts.suspended > 0 ? () => setState(() => _filter = 'suspended') : null,
+              onTap: a.counts.suspended > 0 ? () => _setFilter('suspended') : null,
             ),
             AdminStat(
               key: const Key('adminDomainsBalance'),
@@ -231,17 +278,22 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
             spacing: AppSpace.sm,
             children: [for (final o in needsYou) _orderCard(o, usd)],
           ),
+        // Orders the server is still working on: stuck past a first try, or refunding.
         if (others.isNotEmpty) ...[
-          SectionHeader(title: l10n.adminDomInProgress, count: '${others.length}'),
-          Column(spacing: AppSpace.sm, children: [for (final o in others) _orderCard(o, usd)]),
+          SectionHeader(title: l10n.adminDomRetrying, count: '${others.length}'),
+          Column(key: const Key('adminDomainsRetrying'), spacing: AppSpace.sm, children: [for (final o in others) _orderCard(o, usd)]),
+        ],
+        if (recent.isNotEmpty) ...[
+          SectionHeader(title: l10n.adminDomRecent, count: '${recent.length}'),
+          Column(key: const Key('adminDomainsRecent'), spacing: AppSpace.sm, children: [for (final o in recent) _orderCard(o, usd, action: false)]),
         ],
         // Domains.
-        SectionHeader(title: l10n.adminDomainsList, count: '${a.domains.length}'),
-        if (a.domains.isEmpty)
+        SectionHeader(title: l10n.adminDomainsList, count: '${counts['all']}'),
+        if (a.domains.isEmpty && !searching)
           AdminEmptyCard(icon: LucideIcons.globe, message: l10n.adminDomainsNone)
         else ...[
           AdminListToolbar(
-            search: AdminSearchField(key: const Key('adminDomainsSearch'), hint: l10n.adminDomSearch, onChanged: (v) => setState(() => _query = v)),
+            search: AdminSearchField(key: const Key('adminDomainsSearch'), hint: l10n.adminDomSearch, onChanged: _onSearch),
             filters: AdminFilterChips<String>(
               values: filters,
               labels: {
@@ -250,26 +302,49 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
                 'suspended': l10n.adminDomainsSuspended,
                 'expiring': l10n.adminDomFilterExpiring,
               },
-              counts: {for (final f in filters) f: a.domains.where((d) => _matches(d, f)).length},
+              counts: counts,
               selected: _filter,
-              onSelected: (v) => setState(() => _filter = v),
+              onSelected: _setFilter,
             ),
           ),
           if (shown.isEmpty)
             AdminEmptyCard(key: const Key('adminDomainsNoMatch'), icon: LucideIcons.searchX, message: l10n.adminDomNoMatch)
-          else
+          else ...[
+            if (total > shown.length)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.xs),
+                child: Text(
+                  l10n.adminLiveShowingFirst(shown.length, total),
+                  key: const Key('adminDomainsShowing'),
+                  style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.onSurfaceVariant),
+                ),
+              ),
             _domainList(shown),
+            if (a.hasMore == true)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpace.md),
+                child: Center(
+                  child: OutlinedButton(
+                    key: const Key('adminDomainsLoadMore'),
+                    onPressed: () => setState(() => _limit += _pageSize),
+                    child: Text(l10n.adminDomLoadMore),
+                  ),
+                ),
+              ),
+          ],
         ],
       ],
     );
   }
 
-  Widget _orderCard(AdminDomainOrder o, String Function(num) usd) {
+  Widget _orderCard(AdminDomainOrder o, String Function(num) usd, {bool action = true}) {
     final l10n = context.l10n;
     final scheme = context.colorScheme;
     final muted = context.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     final failure = o.failure?.trim() ?? '';
-    final button = o.needsApproval
+    final Widget? button = !action
+        ? null
+        : o.needsApproval
         ? FilledButton.icon(
             key: Key('adminDomainApprove-${o.id}'),
             onPressed: () => _order(o, approve: true),
@@ -287,9 +362,11 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _IconText(icon: LucideIcons.building2, text: o.orgName ?? l10n.adminDomainsNoWorkspace),
+        _WorkspaceLink(orgId: o.orgId, name: o.orgName ?? l10n.adminDomainsNoWorkspace),
         _IconText(icon: LucideIcons.tag, text: _orderKind(o.kind)),
         if (o.attempts > 0) _IconText(icon: LucideIcons.repeat, text: l10n.adminDomainsAttempts(o.attempts)),
+        if (o.paidAt != null) _IconText(icon: LucideIcons.creditCard, text: l10n.adminDomPaidOn(o.paidAt!.toLocal().formattedDate(context))),
+        if (o.refundedAt != null) _IconText(icon: LucideIcons.undo2, text: l10n.adminDomRefundedOn(o.refundedAt!.toLocal().formattedDate(context))),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -343,6 +420,7 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
               ],
             ],
           );
+          if (button == null) return body;
           if (wide) {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -381,10 +459,22 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
       title: (d) => d.name,
       leading: (c, d) => AdminAvatar(d.name, tone: d.suspended ? AdminTone.negative : null),
       subtitle: (c, d) => d.orgName ?? l10n.adminDomainsNoWorkspace,
-      badges: (c, d) => [status(d), AdminStatusPill(kind(d)), Padding(padding: const EdgeInsets.only(top: 2), child: expiry(d))],
+      badges: (c, d) => [
+        status(d),
+        AdminStatusPill(kind(d)),
+        Padding(padding: const EdgeInsets.only(top: 2), child: expiry(d)),
+        Padding(padding: const EdgeInsets.only(top: 2), child: Text(l10n.adminDomAddedOn(d.createdAt.toLocal().formattedDate(context)), style: muted)),
+      ],
       trailing: (c, d) => AdminActionsMenu(
         key: Key('adminDomainMenu-${d.id}'),
         actions: [
+          if (d.orgId != null && AdminNav.maybeOf(c)?.onOpenWorkspace != null)
+            AdminMenuAction(
+              key: Key('adminDomainWorkspace-${d.id}'),
+              label: l10n.adminDomOpenWorkspace,
+              icon: LucideIcons.building2,
+              onSelected: () => AdminNav.openWorkspace(c, d.orgId!, source: 'domains'),
+            ),
           AdminMenuAction(
             key: Key('adminDomainSuspend-${d.id}'),
             label: d.suspended ? l10n.adminDomainsUnsuspend : l10n.adminDomainsSuspend,
@@ -410,10 +500,21 @@ class _AdminDomainsTabState extends ConsumerState<AdminDomainsTab> {
         AdminColumn(
           label: l10n.adminDomColWorkspace,
           flex: 3,
-          cell: (c, d) => Text(d.orgName ?? l10n.adminDomainsNoWorkspace, maxLines: 1, overflow: TextOverflow.ellipsis),
+          cell: (c, d) => _WorkspaceLink(orgId: d.orgId, name: d.orgName ?? l10n.adminDomainsNoWorkspace, plain: true),
         ),
         AdminColumn(label: l10n.adminDomColStatus, flex: 2, cell: (c, d) => status(d)),
-        AdminColumn(label: l10n.adminDomColExpires, flex: 3, cell: (c, d) => expiry(d)),
+        AdminColumn(
+          label: l10n.adminDomColExpires,
+          flex: 3,
+          cell: (c, d) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              expiry(d),
+              Text(l10n.adminDomAddedOn(d.createdAt.toLocal().formattedDate(context)), style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -424,6 +525,37 @@ String _capitalised(String raw) {
   final words = raw.replaceAll(RegExp(r'[_\-]+'), ' ').trim();
   if (words.isEmpty) return raw;
   return words[0].toUpperCase() + words.substring(1);
+}
+
+/// A workspace's name; opens the workspace when the console can (a tap target, underlined).
+class _WorkspaceLink extends StatelessWidget {
+  const _WorkspaceLink({required this.orgId, required this.name, this.plain = false});
+  final String? orgId;
+  final String name;
+
+  /// No icon, body text: for a table cell.
+  final bool plain;
+
+  @override
+  Widget build(BuildContext context) {
+    final id = orgId;
+    final canOpen = id != null && AdminNav.maybeOf(context)?.onOpenWorkspace != null;
+    final Widget label = plain
+        ? Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: canOpen ? TextStyle(color: context.colorScheme.primary) : null,
+          )
+        : _IconText(icon: LucideIcons.building2, text: name);
+    if (!canOpen) return label;
+    return InkWell(
+      key: Key('adminDomainOpenWorkspace-$id'),
+      borderRadius: BorderRadius.circular(AppRadius.row),
+      onTap: () => AdminNav.openWorkspace(context, id, source: 'domains'),
+      child: label,
+    );
+  }
 }
 
 class _IconText extends StatelessWidget {

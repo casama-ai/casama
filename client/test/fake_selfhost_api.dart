@@ -55,14 +55,29 @@ class FakeSelfhostApi implements SelfhostApi {
   }
 
   @override
-  Future<List<LicenseRecord>> adminLicenses({String? query, String? edition}) async {
+  Future<LicenseListPage> adminLicenses({String? query, String? edition, int limit = 50}) async {
     queries.add((query: query, edition: edition));
-    return [
+    final matching = [
       for (final r in rows)
-        if ((edition == null || r.edition == edition) &&
-            (query == null || query.isEmpty || '${r.email} ${r.customer}'.toLowerCase().contains(query.toLowerCase())))
-          r,
+        if (query == null || query.isEmpty || '${r.email} ${r.customer}'.toLowerCase().contains(query.toLowerCase())) r,
     ];
+    final shown = [
+      for (final r in matching)
+        if (edition == null || r.edition == edition) r,
+    ];
+    int count(String e) => matching.where((r) => r.edition == e).length;
+    return LicenseListPage(
+      items: shown.take(limit).toList(),
+      total: shown.length,
+      hasMore: shown.length > limit,
+      counts: LicenseCounts(
+        all: matching.length,
+        personal: count('personal'),
+        trial: count('trial'),
+        business: count('business'),
+        revoked: matching.where((r) => r.revoked).length,
+      ),
+    );
   }
 
   @override

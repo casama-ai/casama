@@ -1744,8 +1744,8 @@ class SupabaseBackend implements Backend {
   Future<AdminPartnerCode> adminUpdatePartnerCode(String code, UpdateAdminPartnerCodeRequest request) async =>
       (await api.partners.updateAdminPartnerCode(code: code, updateAdminPartnerCodeRequest: request)).data!;
   @override
-  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit}) async =>
-      (await api.partners.listAdminPartnerCommissions(partnerId: partnerId, status: status, limit: limit)).data!;
+  Future<List<AdminPartnerCommission>> adminPartnerCommissions({String? partnerId, String? status, int? limit, int? offset}) async =>
+      (await api.partners.listAdminPartnerCommissions(partnerId: partnerId, status: status, limit: limit, offset: offset)).data!;
   @override
   Future<AdminPartnerCommission> adminUpdatePartnerCommission(
     String id,
@@ -1809,8 +1809,8 @@ class SupabaseBackend implements Backend {
   Future<CompCode> adminUpdateCompCode(String id, UpdateCompCodeRequest request) async =>
       (await api.comps.updateAdminCompCode(id: id, updateCompCodeRequest: request)).data!;
   @override
-  Future<List<Comp>> adminComps({bool running = true, int? limit}) async =>
-      (await api.comps.listAdminComps(running: running ? 'true' : 'false', limit: limit)).data!;
+  Future<List<Comp>> adminComps({bool running = true, int? limit, int? offset}) async =>
+      (await api.comps.listAdminComps(running: running ? 'true' : 'false', limit: limit, offset: offset)).data!;
   @override
   Future<Comp> adminGrantComp(GrantCompRequest request) async =>
       (await api.comps.grantAdminComp(grantCompRequest: request)).data!;
@@ -1852,11 +1852,15 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<List<ContentReport>> adminContentReports({String status = 'open'}) async =>
-      (await api.admin.listContentReports(status: status)).data!.items;
+  Future<ContentReportList> adminContentReports({String status = 'open', String? targetKind, int limit = 100, int offset = 0}) async =>
+      (await api.admin.listContentReports(status: status, targetKind: targetKind, limit: limit, offset: offset)).data!;
 
   @override
-  Future<AdminDomains> adminDomains() async => (await api.admin.adminDomains()).data!;
+  Future<AdminDomains> adminDomains({String query = '', String filter = 'all', int? limit}) async => (await api.admin.adminDomains(
+    q: query.trim().isEmpty ? null : query.trim(),
+    filter: filter == 'all' ? null : filter,
+    limit: limit,
+  )).data!;
 
   @override
   Future<void> adminSuspendDomain(String id) async => api.admin.adminSuspendDomain(id: id);
@@ -1865,14 +1869,12 @@ class SupabaseBackend implements Backend {
   Future<void> adminUnsuspendDomain(String id) async => api.admin.adminUnsuspendDomain(id: id);
 
   @override
-  Future<List<AdminMailAddress>> adminMailAddresses() async =>
-      (await api.admin.adminMailAddresses()).data!.items.toList();
-
-  @override
-  Future<({int sent, int? ceiling})> adminMailSending() async {
-    final r = (await api.admin.adminMailAddresses()).data!;
-    return (sent: r.sentToday ?? 0, ceiling: r.sendCeiling);
-  }
+  Future<AdminMailAddresses200Response> adminMailPage({String query = '', String filter = 'all', int limit = 50}) async =>
+      (await api.admin.adminMailAddresses(
+        q: query.trim().isEmpty ? null : query.trim(),
+        filter: filter == 'all' ? null : filter,
+        limit: limit,
+      )).data!;
 
   @override
   Future<AdminMailAddress> setMailAddressStatus(String id, String status) async =>
@@ -1935,8 +1937,50 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<AdminAgentRequestList> adminAgentRequests() async =>
-      (await api.admin.adminAgentRequests()).data!;
+  Future<AdminAgentRequestList> adminAgentRequests({int? limit, int? logLimit}) async =>
+      (await api.admin.adminAgentRequests(limit: limit, logLimit: logLimit)).data!;
+
+  @override
+  Future<AdminAuditList> adminAuditLog({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+    String? operation,
+    DateTime? from,
+    DateTime? to,
+    int limit = 50,
+    int offset = 0,
+  }) async =>
+      (await api.admin.adminAuditLog(
+        q: query?.trim().isEmpty == true ? null : query?.trim(),
+        kind: kind,
+        outcome: outcome,
+        targetType: targetType,
+        targetId: targetId,
+        operation: operation,
+        from: from?.toUtc(),
+        to: to?.toUtc(),
+        limit: limit,
+        offset: offset,
+      )).data!;
+
+  @override
+  Future<String> adminAuditLogCsv({
+    String? query,
+    String? kind,
+    String? outcome,
+    String? targetType,
+    String? targetId,
+  }) async =>
+      (await api.admin.adminAuditLogExport(
+        q: query?.trim().isEmpty == true ? null : query?.trim(),
+        kind: kind,
+        outcome: outcome,
+        targetType: targetType,
+        targetId: targetId,
+      )).data!;
 
   @override
   Future<AdminAgentRequest> adminAgentRequest(String id) async =>
@@ -1997,15 +2041,36 @@ class SupabaseBackend implements Backend {
       (await api.admin.previewReportedCreation(id: creationId)).data!.url;
 
   @override
-  Future<List<SupportTicketRow>> adminSupportTickets({String status = 'open'}) async =>
-      (await api.admin.listSupportTickets(status: status)).data!.items;
+  Future<SupportTicketList> adminSupportTickets({String status = 'open', String? query, int limit = 100, int offset = 0}) async =>
+      (await api.admin.listSupportTickets(
+        status: status,
+        q: (query?.trim().isEmpty ?? true) ? null : query!.trim(),
+        limit: limit,
+        offset: offset,
+      )).data!;
+
+  @override
+  Future<SupportTicketDetail> adminSupportTicket(String reference) async =>
+      (await api.admin.getSupportTicket(reference: reference)).data!;
+
+  @override
+  Future<SupportTicketDetail> adminReplySupportTicket(String reference, String body, {bool sendEmail = true, bool close = false}) async =>
+      (await api.admin.replySupportTicket(
+        reference: reference,
+        supportTicketReplyRequest: SupportTicketReplyRequest(body: body, sendEmail: sendEmail, close: close),
+      )).data!;
 
   @override
   Future<SupportWebStats> adminSupportWebStats() async => (await api.admin.getSupportWebStats()).data!;
 
   @override
-  Future<List<FeedbackRow>> adminFeedback({String status = 'all'}) async =>
-      (await api.admin.listFeedback(status: status)).data!.items.toList();
+  Future<FeedbackList> adminFeedback({String status = 'all', String? query, int limit = 100, int offset = 0}) async =>
+      (await api.admin.listFeedback(
+        status: status,
+        q: (query?.trim().isEmpty ?? true) ? null : query!.trim(),
+        limit: limit,
+        offset: offset,
+      )).data!;
 
   @override
   Future<FeedbackRow> setFeedbackStatus(String id, FeedbackStatus status) async =>
@@ -6148,6 +6213,12 @@ class SupabaseBackend implements Backend {
     String? sort,
     int limit = 200,
     int offset = 0,
+    String? platform,
+    String? source,
+    String? country,
+    DateTime? joinedFrom,
+    DateTime? joinedTo,
+    bool excludeTeam = false,
   }) async =>
       (await api.admin.adminUsers(
         q: query?.trim().isEmpty == true ? null : query?.trim(),
@@ -6155,10 +6226,22 @@ class SupabaseBackend implements Backend {
         sort: sort,
         limit: limit,
         offset: offset,
+        platform: platform,
+        source_: source,
+        country: country,
+        joinedFrom: joinedFrom?.toUtc().toIso8601String(),
+        joinedTo: joinedTo?.toUtc().toIso8601String(),
+        excludeTeam: excludeTeam ? 'true' : null,
       )).data!;
   @override
   Future<AdminUserDetail> adminUserDetail(String userId) async =>
       (await api.admin.adminUserDetail(id: userId)).data!;
+  @override
+  Future<AdminUserRunList> adminUserRuns(String userId, {int limit = 25, int offset = 0}) async =>
+      (await api.admin.adminUserRuns(id: userId, limit: limit, offset: offset)).data!;
+  @override
+  Future<AdminUserJourneyPage> adminUserJourney(String userId, {int limit = 50, int offset = 0}) async =>
+      (await api.admin.adminUserJourney(id: userId, limit: limit, offset: offset)).data!;
   @override
   Future<List<AdminOrg>> adminOrgs() async =>
       (await api.admin.adminOrgs()).data!.items;
@@ -6178,14 +6261,44 @@ class SupabaseBackend implements Backend {
         offset: offset,
       )).data!;
   @override
-  Future<AdminOrgDetail> adminOrgDetail(String orgId) async =>
-      (await api.admin.adminOrgDetail(id: orgId)).data!;
+  Future<AdminOrgDetail> adminOrgDetail(String orgId, {String? full}) async =>
+      (await api.admin.adminOrgDetail(id: orgId, full: full)).data!;
   @override
-  Future<List<AdminSearchHit>> adminSearch(String query, {int limit = 15}) async =>
-      (await api.admin.adminSearch(q: query, limit: limit)).data!.items;
+  Future<AdminSearchResponse> adminSearch(String query, {int limit = 15}) async =>
+      (await api.admin.adminSearch(q: query, limit: limit, include: 'waitlist,feedback')).data!;
   @override
   Future<List<AdminFailedRun>> adminFailedRuns({int hours = 24, int limit = 50}) async =>
       (await api.admin.adminFailedRuns(hours: hours, limit: limit)).data!.items;
+  @override
+  Future<AdminFailedRunList> adminFailedRunsPage({
+    int hours = 24,
+    int limit = 100,
+    int offset = 0,
+    bool includeTeam = false,
+    String? code,
+  }) async =>
+      (await api.admin.adminFailedRuns(
+        hours: hours,
+        limit: limit,
+        offset: offset,
+        includeTeam: includeTeam ? 'true' : 'false',
+        code: code,
+      )).data!;
+  @override
+  Future<DecisionSettings> adminDecisions() async => (await api.admin.adminDecisions()).data!;
+  @override
+  Future<DecisionSettings> setAdminDecisions(DecisionSettings settings) async =>
+      (await api.admin.setAdminDecisions(decisionSettings: settings)).data!;
+  @override
+  Future<DecisionResults> adminDecisionResults({int days = 14, String? use}) async =>
+      (await api.admin.adminDecisionResults(days: days, use: use)).data!;
+  @override
+  Future<AdminBotSetting> adminBot() async => (await api.admin.adminBot()).data!;
+  @override
+  Future<AdminBotSetting> setAdminBot({required bool enabled, String? botId}) async =>
+      (await api.admin.setAdminBot(
+        setAdminBotRequest: SetAdminBotRequest(enabled: enabled, botId: botId),
+      )).data!;
   @override
   Future<num> grantOrgFreeCredits(String orgId) async =>
       (await api.admin.grantOrgFreeCredits(id: orgId)).data!.grantedUsd;
@@ -6259,6 +6372,14 @@ class SupabaseBackend implements Backend {
       (await api.admin.adminAbuseEvents()).data!.items;
 
   @override
+  Future<AbuseEventList> adminAbusePage({List<String>? kinds, int limit = 100, int offset = 0}) async =>
+      (await api.admin.adminAbuseEvents(
+        kinds: kinds == null || kinds.isEmpty ? null : kinds.join(','),
+        limit: limit,
+        offset: offset,
+      )).data!;
+
+  @override
   Future<List<AbuseCluster>> adminAbuseClusters() async =>
       (await api.admin.adminAbuseClusters()).data!.items;
 
@@ -6314,10 +6435,15 @@ class SupabaseBackend implements Backend {
       feature: q.filters[CostGroup.feature],
       model: q.filters[CostGroup.model],
       orgId: q.filters[CostGroup.workspace],
+      userId: q.filters[CostGroup.user],
       app: q.filters[CostGroup.app],
       includeFixed: q.includeFixed ? 'true' : 'false',
+      excludeTeam: q.excludeTeam ? 'true' : null,
     )).data!,
   );
+  @override
+  Future<AdminRevenue> adminRevenue({int days = 30, String? from, String? to}) async =>
+      (await api.admin.adminRevenue(days: from != null && to != null ? null : days, from: from, to: to)).data!;
   @override
   Future<List<AdminCostKey>> adminCostKeys(CostQuery q) => _costs(
     () async => (await api.admin.adminCostKeys(
@@ -6338,8 +6464,10 @@ class SupabaseBackend implements Backend {
       feature: q.filters[CostGroup.feature],
       model: q.filters[CostGroup.model],
       orgId: q.filters[CostGroup.workspace],
+      userId: q.filters[CostGroup.user],
       app: q.filters[CostGroup.app],
       includeFixed: q.includeFixed ? 'true' : 'false',
+      excludeTeam: q.excludeTeam ? 'true' : null,
     )).data!,
   );
 
@@ -6560,6 +6688,20 @@ class SupabaseBackend implements Backend {
         platform: platform == 'linux' ? RelayAnalyticsRequestPlatformEnum.linux : RelayAnalyticsRequestPlatformEnum.windows,
         events: [for (final e in events) RelayedAnalyticsEvent(name: e.name, properties: e.properties)],
       ),
+    );
+  }
+
+  @override
+  Future<void> setAnalyticsInstance(String platform, String appInstanceId) async {
+    final p = switch (platform) {
+      'android' => SetAnalyticsInstanceRequestPlatformEnum.android,
+      'ios' => SetAnalyticsInstanceRequestPlatformEnum.ios,
+      'macos' => SetAnalyticsInstanceRequestPlatformEnum.macos,
+      _ => null,
+    };
+    if (p == null) return;
+    await api.privacy.setAnalyticsInstance(
+      setAnalyticsInstanceRequest: SetAnalyticsInstanceRequest(platform: p, appInstanceId: appInstanceId),
     );
   }
 
@@ -6822,7 +6964,8 @@ class SupabaseBackend implements Backend {
       (await api.billing.getBilling(id: orgId)).data!;
   // Weekly plans (D-432) are only sent to apps that can show them.
   @override
-  Future<PlanCatalog> plans() async => (await api.billing.listPlans(periods: 'week')).data!;
+  Future<PlanCatalog> plans() async =>
+      (await api.billing.listPlans(periods: 'week', prices: 'local')).data!;
   @override
   Future<PlanChangePreview> previewPlanChange(
     String orgId, {
@@ -7106,7 +7249,7 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0}) async {
+  Future<AdminWaitlist> adminWaitlist({String? status, String? query, int limit = 50, int offset = 0, String? sort, String? source, String? ref}) async {
     // Read as JSON, not the generated model alone: newer servers add the batch hour and the last
     // batch, which an app built before them shouldn't need.
     final json = (await api.api.dio.get<Map<String, dynamic>>(
@@ -7116,6 +7259,9 @@ class SupabaseBackend implements Backend {
         if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
         'limit': limit,
         'offset': offset,
+        'sort': ?sort,
+        'source': ?source,
+        'ref': ?ref,
       },
       options: Options(headers: authHeaders),
     )).data!;
@@ -7126,6 +7272,8 @@ class SupabaseBackend implements Backend {
       gate: _gateFrom(json['gate'], page.gate),
       items: page.items,
       lastBatch: stats is Map ? _lastBatch(stats) : null,
+      total: page.total,
+      hasMore: page.hasMore,
     );
   }
 

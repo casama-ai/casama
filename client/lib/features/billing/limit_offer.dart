@@ -63,6 +63,9 @@ LimitOffer? limitOfferFor(WidgetRef ref, String code) {
   if (key == null || !upsellsAllowed) return null;
   final billing = ref.watch(billingProvider).value;
   if (billing == null || !billing.enabled || billing.unlimited) return null;
+  // A store test purchase (D-512): any plan bought with that account is also a test purchase and
+  // keeps the same tester limits, so offering one would promise a limit it never gets.
+  if (billing.sandbox == true) return null;
   final org = ref.watch(currentOrgProvider);
   if (org == null || org.role == OrgRole.member) return null;
   final catalog = ref.watch(planCatalogProvider).value;

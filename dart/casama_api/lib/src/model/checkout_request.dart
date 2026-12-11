@@ -32,6 +32,8 @@ class CheckoutRequest {
 
      this.expectedCurrency,
 
+     this.locale,
+
      this.newSubscriptionOnly,
   });
 
@@ -110,6 +112,19 @@ class CheckoutRequest {
 
 
 
+      /// The app's language (BCP 47). Dodo's checkout shows in it when supported; else Accept-Language decides
+  @JsonKey(
+    
+    name: r'locale',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? locale;
+
+
+
       /// Only start a new subscription. When the workspace already has one, answer 409 subscription_exists instead of changing it (the app previews first)
   @JsonKey(
     
@@ -133,6 +148,7 @@ class CheckoutRequest {
       other.discountCode == discountCode &&
       other.expectedTotal == expectedTotal &&
       other.expectedCurrency == expectedCurrency &&
+      other.locale == locale &&
       other.newSubscriptionOnly == newSubscriptionOnly;
 
     @override
@@ -143,6 +159,7 @@ class CheckoutRequest {
         discountCode.hashCode +
         expectedTotal.hashCode +
         expectedCurrency.hashCode +
+        locale.hashCode +
         newSubscriptionOnly.hashCode;
 
   factory CheckoutRequest.fromJson(Map<String, dynamic> json) => _$CheckoutRequestFromJson(json);

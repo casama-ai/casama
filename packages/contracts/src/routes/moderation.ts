@@ -81,12 +81,38 @@ export const listContentReports = createRoute({
   security,
   summary: "Reports from inside the app, open first (instance owners)",
   request: {
-    query: z.object({ status: z.enum(["open", "actioned", "dismissed", "all"]).optional() }),
+    query: z.object({
+      /** `done` is actioned and dismissed together, newest decision first. */
+      status: z.enum(["open", "actioned", "dismissed", "done", "all"]).optional(),
+      /** Only this kind, as the list shows it (gallery requests and shared packs are gallery_item). */
+      target_kind: z.string().max(40).optional(),
+      limit: z.coerce.number().int().min(1).max(300).optional(),
+      offset: z.coerce.number().int().min(0).optional(),
+    }),
   },
   responses: {
     200: jsonResponse(
       "Reports",
-      z.object({ items: z.array(ContentReport) }).openapi("ContentReportList"),
+      z
+        .object({
+          items: z.array(ContentReport),
+          /** Reports matching `status` and `target_kind`, before paging. */
+          total: z.number().int().optional(),
+          has_more: z.boolean().optional(),
+          /** Every report by status. */
+          counts: z
+            .object({
+              open: z.number().int(),
+              actioned: z.number().int(),
+              dismissed: z.number().int(),
+              done: z.number().int(),
+              all: z.number().int(),
+            })
+            .optional(),
+          /** Reports matching `status`, by kind as the list shows it. */
+          counts_by_kind: z.record(z.string(), z.number().int()).optional(),
+        })
+        .openapi("ContentReportList"),
     ),
     401: e401,
     403: e403,
