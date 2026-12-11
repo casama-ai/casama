@@ -1,6 +1,8 @@
 import 'package:casama_sdk/casama_sdk.dart' show PublicConfigClientTuning;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'app_update/app_update.dart' show kCompiledBuild;
 import 'remote_config.dart' show remotePlatform;
 
 /// Remote client limits, polling intervals, and growth/review prompt cadences
@@ -95,7 +97,10 @@ Future<Map<String, dynamic>> clientTargetHeaders() async {
   final headers = <String, dynamic>{'X-Casama-Platform': remotePlatform()};
   try {
     final info = await PackageInfo.fromPlatform();
-    if (info.version.isNotEmpty) {
+    // The web's PackageInfo reads the deployed version.json; the running build is compiled in.
+    if (kIsWeb && kCompiledBuild > 0) {
+      headers['X-Casama-Version'] = '${info.version.isEmpty ? '0.0.0' : info.version}+$kCompiledBuild';
+    } else if (info.version.isNotEmpty) {
       headers['X-Casama-Version'] = info.buildNumber.isNotEmpty
           ? '${info.version}+${info.buildNumber}'
           : info.version;

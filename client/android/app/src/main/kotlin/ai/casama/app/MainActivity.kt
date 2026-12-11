@@ -79,6 +79,8 @@ class MainActivity : FlutterFragmentActivity() {
             }
         // Wear OS (D-410): signing a watch in, workspace switches and sign-out (WATCH-PROTOCOL §3).
         WearBridge.attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "casama/watch"), this)
+        // Google Play in-app updates (docs/UPDATE-PROMPTS-PLAN.md D7); a no-op in the foss flavor.
+        PlayUpdateBridge.attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "casama/play_update"), this)
         // Semantic haptics and signature patterns (docs/HAPTICS-PLAN.md §7.2).
         HapticsBridge.attach(flutterEngine, this)
         // The browser a bot can use on this phone (docs/PHONE-BROWSER-PLAN.md). A stub unless the
@@ -129,6 +131,7 @@ class MainActivity : FlutterFragmentActivity() {
         LiveRun.channel = null
         AppFunctionsBridge.detach(flutterEngine)
         WearBridge.detach()
+        PlayUpdateBridge.detach()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

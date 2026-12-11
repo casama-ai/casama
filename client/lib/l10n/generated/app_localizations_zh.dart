@@ -3985,6 +3985,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4838,6 +4841,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noReleasesToCheck => '这台电脑尚未发布任何版本，因此没有可与此版本比较的内容。';
 
   @override
+  String get updateBannerTitle => 'Casama 新版本已就绪';
+
+  @override
+  String get updateNewVersion => '有可用更新';
+
+  @override
+  String get updateDownloaded => 'Casama 新版本已下载';
+
+  @override
+  String get updateRestart => '重启';
+
+  @override
+  String get updateWebUpdated => 'Casama 已更新';
+
+  @override
+  String get updateReload => '重新加载';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version 现已推出';
   }
@@ -4857,6 +4878,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => '以下是自上次更新以来的变化。';
+
+  @override
+  String get whatsNew162Updates => '有新版本时 Casama 会通知你，网页版也会在你离开时自动更新。';
 
   @override
   String get whatsNew010Calls => '直接和你的机器人语音通话，它们会出声回答，并配有字幕。';
@@ -5655,7 +5679,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serviceDown => '不可用';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => '未检查';
 
   @override
   String get serviceOk => '正常';
@@ -21092,7 +21116,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return '续订：每月 $amount';
   }
 
   @override
@@ -21100,16 +21124,16 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: '按此速度，约 $days 天后用完',
+      one: '按此速度，约 1 天后用完',
+      zero: '按此速度，今天用完',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return '查看全部 $count 项';
   }
 
   @override
@@ -35851,6 +35875,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get noReleasesToCheck => '此電腦目前尚未發佈任何版本，因此沒有可比對的版本。';
 
   @override
+  String get updateBannerTitle => 'Casama 新版本已準備好';
+
+  @override
+  String get updateNewVersion => '有可用的更新';
+
+  @override
+  String get updateDownloaded => 'Casama 新版本已下載';
+
+  @override
+  String get updateRestart => '重新啟動';
+
+  @override
+  String get updateWebUpdated => 'Casama 已更新';
+
+  @override
+  String get updateReload => '重新載入';
+
+  @override
   String updateReady(String version) {
     return '已有 Casama $version 可供更新';
   }
@@ -35870,6 +35912,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get whatsNewSubtitle => '自上次更新以來的變更內容如下。';
+
+  @override
+  String get whatsNew162Updates => '有新版本時 Casama 會通知你，網頁版也會在你離開時自動更新。';
 
   @override
   String get whatsNew010Calls => '直接打電話給機器人討論大小事。它們會開口回答，並附上即時字幕。';
@@ -36664,6 +36709,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get serviceDown => '中斷';
+
+  @override
+  String get serviceNotChecked => '未檢查';
 
   @override
   String get serviceOk => '正常';
@@ -50548,6 +50596,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get vendorExpiry => '到期日';
+
+  @override
+  String vendorMonthlyRenewals(String amount) {
+    return '續訂：每月 $amount';
+  }
+
+  @override
+  String vendorRunsOutIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '依此速度，約 $days 天後用完',
+      one: '依此速度，約 1 天後用完',
+      zero: '依此速度，今天用完',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vendorHistoryShowAll(int count) {
+    return '顯示全部 $count 項';
+  }
 
   @override
   String get vendorHistory => '最近讀數';

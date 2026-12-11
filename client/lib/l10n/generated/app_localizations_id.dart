@@ -4095,6 +4095,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4977,6 +4980,24 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada rilis yang diterbitkan untuk komputer ini, jadi belum ada yang bisa dibandingkan dengan versi ini.';
 
   @override
+  String get updateBannerTitle => 'Versi baru Casama sudah siap';
+
+  @override
+  String get updateNewVersion => 'Pembaruan tersedia';
+
+  @override
+  String get updateDownloaded => 'Versi baru Casama sudah diunduh';
+
+  @override
+  String get updateRestart => 'Mulai ulang';
+
+  @override
+  String get updateWebUpdated => 'Casama sudah diperbarui';
+
+  @override
+  String get updateReload => 'Muat ulang';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version tersedia';
   }
@@ -4997,6 +5018,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get whatsNewSubtitle =>
       'Berikut perubahan sejak pembaruan terakhirmu.';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama memberi tahu kamu saat versi baru siap, dan aplikasi web memperbarui dirinya sendiri saat kamu tidak ada.';
 
   @override
   String get whatsNew010Calls =>
@@ -5846,7 +5871,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get serviceDown => 'Mati';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'Belum diperiksa';
 
   @override
   String get serviceOk => 'OK';
@@ -21969,7 +21994,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'Perpanjangan: $amount per bulan';
   }
 
   @override
@@ -21977,16 +22002,16 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'Habis sekitar $days hari lagi dengan laju ini',
+      one: 'Habis sekitar 1 hari lagi dengan laju ini',
+      zero: 'Habis hari ini dengan laju ini',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'Tampilkan semua ($count)';
   }
 
   @override

@@ -59,6 +59,25 @@ Hai già un account Casama? Scrivi dal suo indirizzo email. Casama risponde inve
 
 I server self-hosted con posta in hosting possono offrire lo stesso: imposta `EMAIL_SIGNUP_NAME` (ad esempio `get`) e, se vuoi, `EMAIL_SIGNUP_DAILY_MAX` (email di configurazione al giorno, 300 per impostazione predefinita).
 
+## WhatsApp (agente personale)
+
+Collega il tuo account WhatsApp a un bot con la funzione nativa **Agenti di terze parti** di WhatsApp ([Assistenza WhatsApp](https://faq.whatsapp.com/1022679690578731/)): non servono un account Meta Business, un ID del numero di telefono o un URL webhook pubblico:
+
+1. In WhatsApp vai su **Impostazioni** → **Agenti** → **Aggiungi un agente**, dagli un nome (e, se vuoi, una foto) e tocca **Aggiungi**. *(Disponibile nei paesi supportati; fino a 5 agenti per account WhatsApp.)*
+2. Apri la chat del nuovo agente, tocca **Info chat** → **Chiave API** e copia la chiave.
+3. In Casama apri il bot → **Profilo del bot** → **Avanzate** → **App di chat** → **Collega WhatsApp**, incolla la chiave API e tocca **Collega WhatsApp**.
+4. Scrivi un messaggio al tuo nuovo agente in WhatsApp.
+
+Poi:
+
+- Solo tu puoi scrivere al tuo agente (chat 1:1, niente gruppi). I tuoi messaggi arrivano nella chat **Generale** del bot, e le risposte tornano su WhatsApp solo per i messaggi che hai inviato da WhatsApp.
+- Foto, audio, video e documenti funzionano in entrambe le direzioni (fino a 5 MB per le immagini e 16 MB per gli altri file).
+- Quando un passaggio richiede la tua approvazione, Casama ti invia una notifica push e un breve messaggio su WhatsApp, così puoi controllarlo nell'app.
+- Se rigeneri la chiave in WhatsApp o reinstalli WhatsApp, apri il canale WhatsApp in **App di chat** e tocca **Aggiorna chiave API**.
+- **Nota sulla privacy:** le conversazioni con agenti di terze parti sono gestite da Meta per conto dell'agente e non sono protette dalla crittografia end-to-end.
+
+Ti serve invece un numero aziendale per più clienti? Tocca **+** in **App di chat**, scegli **WhatsApp** e passa a **Business Cloud API (webhook)**.
+
 ## Casama su Messenger
 
 Su Casama Cloud puoi anche scrivere alla Pagina Facebook di Casama su Messenger ([m.me/1539129842611601](https://m.me/1539129842611601)). Casama dice di essere un assistente IA e ti chiede il tuo indirizzo email.

@@ -215,6 +215,9 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.11.2")
     // The Wear OS link (WearBridge.kt, D-410): Data Layer messages with the watch app (standard only).
     "standardImplementation"("com.google.android.gms:play-services-wearable:20.0.1")
+    // Google Play in-app updates (PlayUpdateBridge.kt, docs/UPDATE-PROMPTS-PLAN.md D7). Standard only;
+    // foss bans com.google.android.play and has its own no-op bridge.
+    "standardImplementation"("com.google.android.play:app-update:2.1.0")
     // Meta's SDK app id and client token set at runtime (MetaBridge.kt,
     // docs/ADS-ATTRIBUTION-PLAN.md §6.5). Standard flavor only; foss has no Meta SDK.
     "standardImplementation"("com.facebook.android:facebook-core:[19.0,20.0)")

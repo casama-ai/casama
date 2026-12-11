@@ -31,7 +31,8 @@
     "distribution",
     "server_kind",
     "source",
-    "ui_version"
+    "ui_version",
+    "app_build"
   ],
   "events": [
     {
@@ -6252,6 +6253,126 @@
         "result": {
           "type": "string",
           "values": ["up_to_date", "available", "no_releases", "failed"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_available",
+      "by": ["client"],
+      "description": "The app learned that a newer build is available for this install, once per newer build (UPDATE-PROMPTS-PLAN §5). days_out is how long the newer build has been out, -1 when unknown; required when this build is below min_builds.",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "windows", "linux", "web"]
+        },
+        "distribution": {
+          "type": "string"
+        },
+        "current_build": {
+          "type": "integer"
+        },
+        "latest_build": {
+          "type": "integer"
+        },
+        "builds_behind": {
+          "type": "integer"
+        },
+        "days_out": {
+          "type": "integer"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "values": [
+            "web_version",
+            "play",
+            "apple_lookup",
+            "store_context",
+            "sparkle",
+            "latest_json"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_prompt_shown",
+      "by": ["client"],
+      "description": "An update prompt was shown: the nudge banner, the Settings row, the required cover, the web reload chip or the restart-to-update banner (UPDATE-PROMPTS-PLAN §5).",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["banner", "settings_row", "cover", "web_chip", "restart_banner"]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "builds_behind": {
+          "type": "integer"
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_prompt_action",
+      "by": ["client"],
+      "description": "Update, Later, Reload or Restart was tapped on an update prompt (UPDATE-PROMPTS-PLAN §5).",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["update", "later", "reload", "restart"]
+        },
+        "kind": {
+          "type": "string",
+          "values": ["banner", "settings_row", "cover", "web_chip", "restart_banner"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_failed",
+      "by": ["client"],
+      "description": "Something stopped an update: the Play flow failed or Play wasn't there, the Store install failed, the newest build couldn't be looked up or read, the web reload loop guard held it, or there was no link to update from (UPDATE-PROMPTS-PLAN §5). kind check is a background look for a newer build, sent once a run.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "values": [
+            "play_flow_failed",
+            "play_unavailable",
+            "store_install_failed",
+            "lookup_failed",
+            "feed_unreadable",
+            "reload_loop_guard",
+            "no_link"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "values": ["banner", "settings_row", "cover", "web_chip", "restart_banner", "check"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "update_installed",
+      "by": ["client"],
+      "description": "First launch on a newer build than the last launch, never on a fresh install (UPDATE-PROMPTS-PLAN §5). via says what brought it; days_behind is how long the newer build had been out, -1 when unknown.",
+      "properties": {
+        "from_build": {
+          "type": "integer"
+        },
+        "to_build": {
+          "type": "integer"
+        },
+        "via": {
+          "type": "string",
+          "values": ["prompt", "auto_reload", "silent", "unknown"]
+        },
+        "days_behind": {
+          "type": "integer"
         }
       },
       "funnels": []

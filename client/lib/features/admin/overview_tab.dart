@@ -13,6 +13,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/motion.dart';
 import '../../ui/app_card.dart';
+import 'builds_in_use_card.dart';
 import 'live_users_card.dart' show adminLiveOnlineProvider;
 import 'costs/spend_card.dart';
 import 'admin_nav.dart';
@@ -57,6 +58,7 @@ class OverviewTab extends ConsumerWidget {
             ref.invalidate(adminUpdatesProvider);
             ref.invalidate(adminVendorsProvider);
             ref.invalidate(adminAttentionProvider);
+            ref.invalidate(adminBuildsInUseProvider);
             await ref.read(adminOverviewProvider.future);
           },
           children: [
@@ -155,6 +157,8 @@ class OverviewTab extends ConsumerWidget {
             if (sectionList != null) ...[sectionList!, const SizedBox(height: AppSpace.md)],
             // Spent, charged and margin at a glance; the Costs section has the rest.
             CostSpendCard(onOpen: () => open(AdminSection.costs)),
+            // Who runs which build (docs/UPDATE-PROMPTS-PLAN.md §5).
+            const BuildsInUseCard(),
           ],
         );
       },

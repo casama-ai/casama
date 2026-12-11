@@ -3517,6 +3517,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/builds-in-use": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App installs active in the last 7 days by build, per platform (owner only) */
+        get: operations["adminBuildsInUse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/capacity": {
         parameters: {
             query?: never;
@@ -15418,6 +15435,31 @@ export interface components {
             /** @description False when INSTANCE_ADMIN_EMAILS isn't set: the admin bot can't be used. */
             available: boolean;
         };
+        BuildsInUse: {
+            platforms: components["schemas"]["BuildsInUsePlatform"][];
+        };
+        BuildsInUsePlatform: {
+            platform: string;
+            /** @description How the app was installed (play, app_store, download…), when the app says */
+            distribution: string | null;
+            /** @description Installs seen in the last 7 days */
+            active_7d: number;
+            /** @description The newest build seen in the last 24 hours; warn when min_build is above it */
+            newest_build_24h: number | null;
+            newest_build: number | null;
+            /** @description Installs on newest_build */
+            on_newest: number;
+            /** @description Installs below min_build */
+            below_min: number;
+            /** @description The platform's min_builds setting, if any */
+            min_build: number | null;
+            /** @description Installs per build, newest first, at most 10 */
+            builds: components["schemas"]["BuildsInUseBuild"][];
+        };
+        BuildsInUseBuild: {
+            build: number;
+            installs: number;
+        };
         ServerCapacity: {
             /** @description Memory hosted computers may use (COMPUTER_HOST_MEMORY_GB); 0 = none set */
             budget_mb: number;
@@ -15845,6 +15887,7 @@ export interface components {
             by_source_other?: number;
             by_language?: components["schemas"]["AdminGrowthLanguage"][];
             unserved_languages?: components["schemas"]["AdminGrowthUnservedLanguage"][];
+            chat_availability?: components["schemas"]["AdminGrowthChatAvailability"];
             conversion?: components["schemas"]["AdminGrowthConversion"];
         };
         AdminGrowthDay: {
@@ -15948,6 +15991,19 @@ export interface components {
             language: string;
             name: string;
             people: number;
+        };
+        AdminGrowthChatAvailability: {
+            uptime: number | null;
+            checked_minutes: number;
+            down_minutes: number;
+            days: components["schemas"]["AdminGrowthChatDay"][];
+        };
+        AdminGrowthChatDay: {
+            day: string;
+            checked_minutes: number;
+            down_minutes: number;
+            uptime: number | null;
+            worst_ms: number | null;
         };
         AdminGrowthConversion: {
             hit_limit: number;
@@ -19246,6 +19302,8 @@ export interface components {
                 /** @description sentry, crashlytics, posthog or none */
                 extension?: string;
             };
+            min_builds?: components["schemas"]["PerPlatformBuild"];
+            update_nudge?: components["schemas"]["UpdateNudge"];
         };
         Announcement: {
             id: string;
@@ -19259,6 +19317,27 @@ export interface components {
             platforms?: ("ios" | "android" | "macos" | "windows" | "linux" | "web")[];
             min_version?: string;
             max_version?: string;
+        };
+        /** @description Apps below this build (the pubspec +N) on a platform must update first; set only when an old build breaks or has a security hole */
+        PerPlatformBuild: {
+            ios?: number;
+            android?: number;
+            macos?: number;
+            windows?: number;
+            linux?: number;
+            web?: number;
+            chrome?: number;
+        };
+        /** @description How the apps nudge toward a newer build; the app's defaults for missing ones */
+        UpdateNudge: {
+            /** @description Days a newer build must be out before the banner shows (default 3) */
+            after_days?: number;
+            /** @description Days Later hides the banner (default 7) */
+            snooze_days?: number;
+            /** @description Minutes without input before a web tab may reload itself (default 10) */
+            web_idle_minutes?: number;
+            /** @description Minutes between web checks for a newer build while visible (default 15) */
+            web_check_minutes?: number;
         };
         EmailCopySettings: {
             /** @description The owner's words by email kind; a missing field uses the text in code */
@@ -35457,6 +35536,44 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    adminBuildsInUse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description App installs active in the last 7 days by build, per platform (owner only) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuildsInUse"];
                 };
             };
             /** @description Not authenticated */

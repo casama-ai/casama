@@ -40,6 +40,22 @@ Un bot puede copiar un archivo o una carpeta entre su computadora y la tuya, de 
 
 En **Automático**, el bot sigue con su propia computadora y te dice qué tuvo que esperar. Nada aparece como roto. En **Solo mi computadora** recibes el aviso de que tu computadora no tiene conexión. Tu propia computadora nunca usa las horas de computadora de tu plan.
 
+### Mantenla despierta, incluso con la tapa cerrada
+
+Para los bots, una computadora suspendida es una computadora apagada. En **Ajustes → Usar esta computadora para bots → Mantener despierta esta computadora**, elige:
+
+- **Desactivado** (predeterminado): tu computadora se suspende como siempre.
+- **Conectada a la corriente**: no se suspende sola mientras esté conectada a la corriente. La pantalla sí puede apagarse. Si cierras la tapa, se suspende igualmente.
+- **Tapa cerrada** (laptops): también sigue funcionando con la tapa cerrada mientras esté conectada a la corriente.
+
+Solo funciona mientras **Usar esta computadora** (o un servidor de Casama en esta computadora) esté activado, y solo con corriente eléctrica: si la desconectas, se suspende como de costumbre. Cierra Casama y todo vuelve a la normalidad.
+
+- **Mac:** la primera vez que eliges **Tapa cerrada**, macOS te pide que permitas el asistente de Casama en **Ajustes del Sistema → General → Ítems de inicio de sesión**. El asistente solo desactiva la suspensión mientras Casama está en ejecución, la Mac está conectada a la corriente y no se está calentando de más. La versión de la Mac App Store no puede usar tu Mac para bots, así que no tiene este ajuste.
+- **Windows:** Casama cambia los valores de tu plan de energía para cuando está conectada a la corriente (suspender después de, hibernar después de, acción al cerrar la tapa) y restaura tus propios valores cuando termina.
+- **Linux:** Casama le pide a systemd que no suspenda el equipo, ni siquiera al cerrar la tapa, mientras Casama esté en ejecución.
+
+Deja una laptop cerrada en un lugar donde se mantenga fresca, no dentro de una mochila.
+
 ### Bots que antes estaban en tu computadora
 
 Los bots que se habían movido a tu computadora antes de esta actualización vuelven a estar en su propia computadora, en **Automático**, y siguen permitidos en la tuya. El bot te lo dice una vez en su chat. Los archivos que creó en tu computadora siguen ahí, y los archivos de su propia computadora vuelven a estar accesibles.

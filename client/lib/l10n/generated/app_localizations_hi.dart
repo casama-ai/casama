@@ -4095,6 +4095,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4982,6 +4985,24 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस कंप्यूटर के लिए अभी तक कोई रिलीज़ प्रकाशित नहीं हुई है, इसलिए इस संस्करण की तुलना करने के लिए कुछ नहीं है।';
 
   @override
+  String get updateBannerTitle => 'Casama का नया वर्शन तैयार है';
+
+  @override
+  String get updateNewVersion => 'अपडेट उपलब्ध है';
+
+  @override
+  String get updateDownloaded => 'Casama का नया वर्शन डाउनलोड हो गया है';
+
+  @override
+  String get updateRestart => 'रीस्टार्ट करें';
+
+  @override
+  String get updateWebUpdated => 'Casama अपडेट हो गया';
+
+  @override
+  String get updateReload => 'रीलोड करें';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version उपलब्ध है';
   }
@@ -5002,6 +5023,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get whatsNewSubtitle =>
       'आपके पिछले अपडेट के बाद से यहाँ यह बदलाव हुए हैं।';
+
+  @override
+  String get whatsNew162Updates =>
+      'नया वर्शन तैयार होने पर Casama आपको बता देता है, और आपके दूर रहने पर वेब ऐप अपने-आप अपडेट हो जाता है।';
 
   @override
   String get whatsNew010Calls =>
@@ -5854,7 +5879,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get serviceDown => 'डाउन';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'जाँचा नहीं गया';
 
   @override
   String get serviceOk => 'ठीक';
@@ -22023,7 +22048,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'रिन्यूअल: प्रति माह $amount';
   }
 
   @override
@@ -22031,16 +22056,16 @@ class AppLocalizationsHi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'इस रफ़्तार से लगभग $days दिनों में खत्म हो जाएगा',
+      one: 'इस रफ़्तार से लगभग 1 दिन में खत्म हो जाएगा',
+      zero: 'इस रफ़्तार से आज ही खत्म हो जाएगा',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'सभी $count दिखाएँ';
   }
 
   @override

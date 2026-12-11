@@ -11,6 +11,7 @@ import 'widgets.dart';
 
 import '../features/bots/bot_history_screen.dart';
 import '../features/whats_new/whats_new.dart';
+import 'app_update/update_ui.dart';
 import '../features/bots/bot_profile_screen.dart';
 import '../features/bots/bot_template.dart';
 import '../features/mcp/mcp_screens.dart';
@@ -576,7 +577,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: PasskeySuggestion(
             child: WhatsNewGate(
-              child: HomeShell(location: state.uri.path, uri: state.uri, child: child),
+              // A newer build: the nudge or the web's Reload (docs/UPDATE-PROMPTS-PLAN.md).
+              child: UpdateNudgeGate(
+                child: HomeShell(location: state.uri.path, uri: state.uri, child: child),
+              ),
             ),
           ),
         ),

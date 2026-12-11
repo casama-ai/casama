@@ -4933,6 +4933,11 @@ class FakeBackend implements Backend {
   @override
   Future<RemoteAppConfig> adminAppConfig() async => remoteConfig;
 
+  BuildsInUse buildsInUse = BuildsInUse(platforms: const []);
+
+  @override
+  Future<BuildsInUse> adminBuildsInUse() async => buildsInUse;
+
   /// Admin's JSON settings (D-373, D-374), saved as given.
   final adminJsonSettings = <AdminJsonSettingKind, Map<String, dynamic>>{};
   @override
@@ -7022,6 +7027,15 @@ class FakeBackend implements Backend {
       ),
       failures: [AdminGrowthFailure(code: 'cloud_daily_cap', runs: 12, message: "This workspace used today's limit.")],
       failuresOther: 3,
+      chatAvailability: AdminGrowthChatAvailability(
+        uptime: 0.9958,
+        checkedMinutes: 2880,
+        downMinutes: 12,
+        days: [
+          AdminGrowthChatDay(day: '2026-12-10', checkedMinutes: 1440, downMinutes: 0, uptime: 1, worstMs: 900),
+          AdminGrowthChatDay(day: '2026-12-11', checkedMinutes: 1440, downMinutes: 12, uptime: 0.9917, worstMs: 20000),
+        ],
+      ),
       activeInRange: 25,
       byPlatform: [AdminGrowthPlatform(platform: 'ios', signups: 8), AdminGrowthPlatform(platform: 'web', signups: 5)],
       byPlatformOther: 2,

@@ -8,6 +8,7 @@ import 'package:casama_api/src/model/admin_growth_unserved_language.dart';
 import 'package:casama_api/src/model/admin_growth_money.dart';
 import 'package:casama_api/src/model/admin_growth_language.dart';
 import 'package:casama_api/src/model/admin_growth_first_steps.dart';
+import 'package:casama_api/src/model/admin_growth_chat_availability.dart';
 import 'package:casama_api/src/model/admin_growth_day.dart';
 import 'package:casama_api/src/model/admin_growth_failure.dart';
 import 'package:casama_api/src/model/admin_growth_source.dart';
@@ -75,6 +76,8 @@ class AdminGrowth {
      this.byLanguage,
 
      this.unservedLanguages,
+
+     this.chatAvailability,
 
      this.conversion,
   });
@@ -357,6 +360,18 @@ class AdminGrowth {
 
   @JsonKey(
     
+    name: r'chat_availability',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminGrowthChatAvailability? chatAvailability;
+
+
+
+  @JsonKey(
+    
     name: r'conversion',
     required: false,
     includeIfNull: false,
@@ -394,6 +409,7 @@ class AdminGrowth {
       other.bySourceOther == bySourceOther &&
       other.byLanguage == byLanguage &&
       other.unservedLanguages == unservedLanguages &&
+      other.chatAvailability == chatAvailability &&
       other.conversion == conversion;
 
     @override
@@ -421,6 +437,7 @@ class AdminGrowth {
         bySourceOther.hashCode +
         byLanguage.hashCode +
         unservedLanguages.hashCode +
+        chatAvailability.hashCode +
         conversion.hashCode;
 
   factory AdminGrowth.fromJson(Map<String, dynamic> json) => _$AdminGrowthFromJson(json);

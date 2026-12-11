@@ -59,6 +59,25 @@ Zaten bir Casama hesabınız mı var? Hesabın e-posta adresinden yazın. Casama
 
 Barındırılan postası olan kendi sunucunuzdaki sunucular da aynısını sunabilir: `EMAIL_SIGNUP_NAME` (örneğin `get`) ve isteğe bağlı olarak `EMAIL_SIGNUP_DAILY_MAX` (günlük kurulum e-postası, varsayılan 300) ayarlayın.
 
+## WhatsApp (Kişisel Ajan)
+
+WhatsApp'ın yerleşik **Üçüncü Taraf Ajanlar** özelliğini kullanarak kendi WhatsApp hesabınızı bir bota bağlayın ([WhatsApp Yardım](https://faq.whatsapp.com/1022679690578731/)). Meta Business hesabı, telefon numarası kimliği veya herkese açık webhook URL'si gerekmez:
+
+1. WhatsApp'ta **Ayarlar** → **Ajanlar** → **Ajan ekle** yolunu izleyin, ajana bir ad verin (isterseniz fotoğraf da ekleyin) ve **Ekle** düğmesine dokunun. *(Desteklenen ülkelerde kullanılabilir; WhatsApp hesabı başına en fazla 5 ajan.)*
+2. Yeni ajanın sohbetini açın, **Sohbet bilgisi** → **API anahtarı** seçeneğine dokunun ve anahtarı kopyalayın.
+3. Casama'da botu açın → **Bot profili** → **Gelişmiş** → **Sohbet uygulamaları** → **WhatsApp'a bağlan** yolunu izleyin, API anahtarını yapıştırın ve **WhatsApp'a bağlan** düğmesine dokunun.
+4. WhatsApp'ta yeni ajanınıza bir mesaj gönderin.
+
+Bundan sonra:
+
+- Ajanınıza yalnızca siz mesaj gönderebilirsiniz (birebir sohbet; grup yok). Mesajlarınız botun **Genel** sohbetine düşer; yanıtlar yalnızca WhatsApp'tan gönderdiğiniz mesajlar için WhatsApp'a döner.
+- Fotoğraflar, ses, videolar ve belgeler iki yönde de çalışır (görseller için en fazla 5 MB, diğer dosyalar için 16 MB).
+- Bir adım onayınızı gerektirdiğinde Casama size bir anlık bildirim ve WhatsApp'ta kısa bir not gönderir; böylece onayı uygulamada inceleyebilirsiniz.
+- Anahtarı WhatsApp'ta yeniden oluşturursanız veya WhatsApp'ı yeniden yüklerseniz, **Sohbet uygulamaları** bölümünde WhatsApp kanalını açın ve **API anahtarını güncelle** düğmesine dokunun.
+- **Gizlilik notu:** üçüncü taraf ajanlarla yapılan sohbetleri, ajan adına Meta yönetir ve bu sohbetler uçtan uca şifreli değildir.
+
+Bunun yerine birden çok müşteriye yönelik bir iş numarası mı gerekiyor? **Sohbet uygulamaları** bölümünde **+** simgesine dokunun, **WhatsApp** seçin ve **Business Cloud API (webhook)** seçeneğine geçin.
+
 ## Messenger'da Casama
 
 Casama Cloud'da Casama'nın Facebook Sayfasına Messenger'dan da mesaj atabilirsiniz ([m.me/1539129842611601](https://m.me/1539129842611601)). Casama bir yapay zeka asistanı olduğunu söyler ve e-posta adresinizi sorar.

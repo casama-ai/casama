@@ -4081,6 +4081,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4961,6 +4964,24 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chưa có bản phát hành nào cho máy tính này, nên chưa có gì để so sánh với phiên bản này.';
 
   @override
+  String get updateBannerTitle => 'Đã có phiên bản Casama mới';
+
+  @override
+  String get updateNewVersion => 'Có bản cập nhật mới';
+
+  @override
+  String get updateDownloaded => 'Đã tải xuống phiên bản Casama mới';
+
+  @override
+  String get updateRestart => 'Khởi động lại';
+
+  @override
+  String get updateWebUpdated => 'Casama đã được cập nhật';
+
+  @override
+  String get updateReload => 'Tải lại';
+
+  @override
   String updateReady(String version) {
     return 'Đã có Casama $version';
   }
@@ -4980,6 +5001,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => 'Những thay đổi từ lần cập nhật trước.';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama sẽ báo cho bạn khi có phiên bản mới, và ứng dụng web tự cập nhật khi bạn không có mặt.';
 
   @override
   String get whatsNew010Calls =>
@@ -5826,7 +5851,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get serviceDown => 'Ngừng hoạt động';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'Chưa kiểm tra';
 
   @override
   String get serviceOk => 'Bình thường';
@@ -21937,7 +21962,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'Gia hạn: $amount mỗi tháng';
   }
 
   @override
@@ -21945,16 +21970,16 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'Với tốc độ này, khoảng $days ngày nữa sẽ hết',
+      one: 'Với tốc độ này, khoảng 1 ngày nữa sẽ hết',
+      zero: 'Với tốc độ này, hôm nay sẽ hết',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'Hiện tất cả $count';
   }
 
   @override

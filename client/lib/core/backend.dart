@@ -2768,6 +2768,10 @@ abstract class Backend {
   Future<RemoteAppConfig> adminAppConfig();
   Future<RemoteAppConfig> setAdminAppConfig(Map<String, dynamic> settings);
 
+  /// Which builds installs ran in the last 7 days, per platform (owner only;
+  /// docs/UPDATE-PROMPTS-PLAN.md §5).
+  Future<BuildsInUse> adminBuildsInUse();
+
   /// The gallery's content lists: search words and empty-state starters (D-372).
   Future<GalleryLists> galleryLists();
 

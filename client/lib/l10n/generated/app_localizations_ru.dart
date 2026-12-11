@@ -4118,6 +4118,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -5016,6 +5019,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'Для этого компьютера ещё не выходило релизов, поэтому текущую версию не с чем сравнить.';
 
   @override
+  String get updateBannerTitle => 'Готова новая версия Casama';
+
+  @override
+  String get updateNewVersion => 'Доступно обновление';
+
+  @override
+  String get updateDownloaded => 'Новая версия Casama загружена';
+
+  @override
+  String get updateRestart => 'Перезапустить';
+
+  @override
+  String get updateWebUpdated => 'Casama обновилась';
+
+  @override
+  String get updateReload => 'Обновить';
+
+  @override
   String updateReady(String version) {
     return 'Доступна Casama $version';
   }
@@ -5035,6 +5056,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => 'Вот что изменилось с прошлого обновления.';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama сообщит, когда будет готова новая версия, а веб-приложение обновится само, пока вас нет.';
 
   @override
   String get whatsNew010Calls =>
@@ -5904,7 +5929,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get serviceDown => 'Не работает';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'Не проверено';
 
   @override
   String get serviceOk => 'ОК';
@@ -22248,7 +22273,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'Продления: $amount в месяц';
   }
 
   @override
@@ -22256,16 +22281,18 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'При таком темпе закончится примерно через $days дня',
+      many: 'При таком темпе закончится примерно через $days дней',
+      few: 'При таком темпе закончится примерно через $days дня',
+      one: 'При таком темпе закончится примерно через $days день',
+      zero: 'При таком темпе закончится сегодня',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'Показать все ($count)';
   }
 
   @override

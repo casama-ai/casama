@@ -34,6 +34,7 @@ import 'features/app_browser/app_browser_settings.dart'
 import 'core/open_links.dart';
 import 'core/push.dart';
 import 'core/review_prompt.dart';
+import 'core/app_update/app_update.dart';
 import 'core/updater.dart';
 import 'features/notifications/notifications_primer.dart';
 import 'features/settings/name_step.dart';
@@ -98,6 +99,8 @@ class CasamaApp extends ConsumerWidget {
     // casama:// and casama.ai links on macOS (D-326) and casama:// links on Linux.
     keep(macOpenLinksProvider);
     keep(updaterProvider);
+    // Newer builds: the nudge, the required cover and the web's own reload (UPDATE-PROMPTS-PLAN).
+    keep(appUpdateProvider);
     // Device connections (D-149): shared device data stays fresh and runs' requests get answers.
     keep(deviceSyncProvider);
     // System permissions (D-376): this device reports them and answers cards tapped elsewhere.

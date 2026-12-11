@@ -178,7 +178,7 @@ final Map<String, _Screen> _screens = {
   'onboarding workspace': _page(OnboardingScreen.new, backend: () => FakeBackend()..hasOrg = false),
   'onboarding model key': _page(OnboardingScreen.new, backend: () => FakeBackend()..noKeys = true),
   // The templates are the server's.
-  'onboarding first bot': _page(OnboardingScreen.new, data: ['Daily briefing', 'Writer']),
+  'onboarding first bot': _page(OnboardingScreen.new, data: ['Daily briefing', 'Writer', 'A morning summary of what changed.', 'Drafts and edits documents.']),
 
   // Settings.
   'settings': _page(SettingsScreen.new, data: ['Test']),
@@ -300,7 +300,10 @@ void _realLocaleSweep(String code) {
       sweep.look();
     });
     expect(language, locale.languageCode);
-    expect(save, (await lookupAppLocalizations(locale)).save);
+    // A language is a deferred library, and loadLibrary() always finishes on a zero-length timer:
+    // on the test's fake clock, outside a pump, that timer never fires and the test hangs.
+    final strings = await tester.runAsync(() => lookupAppLocalizations(locale));
+    expect(save, strings!.save);
     expect(cancel.toLowerCase(), isNot('cancel'));
   });
   for (final MapEntry(key: name, value: screen) in _screens.entries) {

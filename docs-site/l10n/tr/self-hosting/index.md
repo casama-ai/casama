@@ -1,67 +1,67 @@
 # Kendi sunucunuzda barındırma
 
-Casama, Casama Cloud'da ya da kendi bilgisayarınızda veya sunucunuzda çalışır. Kendi sunucunuzda barındırdığınızda Docker yüklü tek bir makine tüm yığını çalıştırır: Supabase (Postgres, Auth, REST ve Realtime), Casama API ve worker, bot bilgisayarları için sandbox supervisor ve çıkış proxy'si, canlı görünüm için TURN aktarıcısı ve HTTPS için Caddy. Kendi model anahtarlarınızı ya da kendiniz çalıştırdığınız bir modeli getirirsiniz.
+Casama, Casama Cloud'da ya da kendi bilgisayarınızda veya sunucunuzda çalışır. Kendi sunucunuzda barındırılan kurulumda, Docker yüklü tek bir bilgisayar tüm yığını çalıştırır: Supabase (Postgres, Auth, REST ve Realtime), Casama API'si ve worker, botların bilgisayarları için sandbox supervisor ve çıkış proxy'si, canlı görünüm için TURN aktarıcısı ve HTTPS için Caddy. Model anahtarlarını kendiniz getirirsiniz ya da kendi çalıştırdığınız bir modeli kullanırsınız.
 
-## Kişisel ve işletme
+## Personal ve Business
 
-| | Kişisel | İşletme |
+| | Personal | Business |
 | --- | --- | --- |
-| **Kimin için** | Tek kişi, kişisel kullanım. İş ya da işletme için değil | İş ve şirketler |
-| **Fiyat** | Ücretsiz | Aktif kullanıcı başına ayda $29 ya da yıllık faturalandırmayla ayda $24. [Bize ulaşın](mailto:partners@casama.ai) |
-| **Nasıl alınır** | Casama hesabınızla giriş yapın | Bir işletme anahtarı. 30 günlük deneme anahtarı [casama.ai/self-hosted](https://casama.ai/self-hosted) adresinden alınır |
-| **Kişiler** | Tek üye | Lisanstaki koltuk sayısına kadar aktif kullanıcı |
-| **Botlar** | Makinenizin çalıştırabildiği kadar | Makinenizin çalıştırabildiği kadar |
+| **Kimler için** | Tek kişi, kişisel kullanım. İş veya ticari amaçlı değil | İş ve şirketler |
+| **Fiyat** | Ücretsiz | Etkin kullanıcı başına aylık $29 veya yıllık faturalandırıldığında aylık $24. [Bize ulaşın](mailto:partners@casama.ai) |
+| **Nasıl edinirsiniz** | Casama hesabınızla oturum açın | Bir Business anahtarı. 30 günlük deneme anahtarını [casama.ai/self-hosted](https://casama.ai/self-hosted) adresinden isteyebilirsiniz |
+| **Kişiler** | Bir üye | Lisanstaki koltuk sayısına kadar aktif kullanıcı |
+| **Botlar** | Bilgisayarınızın kaldırabildiği kadar | Bilgisayarınızın kaldırabildiği kadar |
 | **Modeller** | Kendi sağlayıcı anahtarlarınız ve yereller dahil OpenAI uyumlu uç noktalar, ücretsiz. Ya da herhangi bir Cloud planıyla [Casama Cloud modelleri](/self-hosting/casama-link-cloud) | Kendi sağlayıcı anahtarlarınız ve OpenAI uyumlu uç noktalar, ücretsiz. Ya da herhangi bir Cloud planıyla [Casama Cloud modelleri](/self-hosting/casama-link-cloud) |
-| **Çalışma alanı paylaşımı, SSO, denetim dışa aktarma** | Hayır | İşletme. SSO ve denetim iletme yıllık lisanslarla gelir |
+| **Çalışma alanı paylaşımı, SSO, denetim dışa aktarımı** | Hayır | Business. SSO ve denetim iletimi yıllık lisanslarla birlikte gelir |
 
-Kişisel lisans, telefonunuz için bir [Casama Link](/self-hosting/remote-access) adresi içerir. Lisans kendini çevrimiçi yeniler. Süresi dolduğunda verileriniz okumanız ve dışa aktarmanız için sizde kalır. [Lisanslar](/self-hosting/licenses) sayfasına bakın.
+Personal lisansı, telefonunuz için bir [Casama Link](/self-hosting/remote-access) adresi içerir. Lisans çevrimiçi olarak kendini yeniler. Bir lisansın süresi dolduğunda verileriniz size ait kalır; okuyabilir ve dışa aktarabilirsiniz. Bkz. [Lisanslar](/self-hosting/licenses).
 
-## Neler açık, neler kapalı
+## Nelerin açık, nelerin kapalı olduğu
 
-Casama'nın uygulamaları, `computerd`, SDK'lar, CLI ve MCP sunucusu açık kaynaktır (AGPL-3.0 ve Apache-2.0); bir botun neler yapabileceğine karar veren her şey de öyle: güvenlik kuralları, botun bilgisayarı ve ağ koruması. Casama Cloud, açık kaynak olmayan Casama Engine üzerinde çalışır.
+Casama'nın uygulamaları, `computerd`, SDK'ları, CLI'si ve MCP sunucusu açık kaynaktır (AGPL-3.0 ve Apache-2.0); bir botun neler yapabileceğine karar veren her şey de öyle: güvenlik kuralları, botun bilgisayarı ve ağ koruması. Casama Cloud, açık kaynak olmayan Casama Engine üzerinde çalışır.
 
-Motoru kendiniz çalıştırmak için onu bir lisans altında imzalı konteyner imajları olarak kurarsınız. İmajlar registry girişi gerektirmez. Bilgisayar imajları ve çıkış proxy'si dahil açık kısımlar herkese açık kaynaktan oluşturulur. [LICENSING.md](https://github.com/casama-ai/casama/blob/main/LICENSING.md) dosyasına bakın.
+Motoru kendiniz çalıştırmak için onu, bir lisansla imzalı kapsayıcı imajları olarak kurarsınız. İmajlar için kayıt defterinde oturum açmanız gerekmez. Bilgisayar imajları ve çıkış proxy'si dahil açık kısımlar, herkese açık kaynaktan derlenir. Bkz. [LICENSING.md](https://github.com/casama-ai/casama/blob/main/LICENSING.md).
 
-## İki kurulum yolu
+## Kurulumun iki yolu
 
 <ReelStrip :ids="['k5', 'i3b', 'i3', 'i2']" />
 
-- **[Bilgisayarınızda](/self-hosting/desktop):** casama.ai'dan indirilen Mac uygulamasında ya da Windows veya Linux masaüstü uygulamasında tek tık.
-- **[Bir sunucuda](/self-hosting/server):** GitHub'daki self-host sürümü, `install.sh` ya da `casama selfhost install` ile kurulur.
+- **[Bilgisayarınızda](/self-hosting/desktop):** casama.ai'den indirdiğiniz Mac uygulamasında veya Windows ya da Linux masaüstü uygulamasında tek tık.
+- **[Bir sunucuda](/self-hosting/server):** GitHub'daki kendi sunucunuzda barındırma sürümü, `install.sh` veya `casama selfhost install` ile kurulur.
 
-Ardından [Güncellemeler ve geri alma](/self-hosting/updates), [Neler eve gider](/self-hosting/what-goes-home), [Yapılandırma](/self-hosting/configuration) ve [İşletim](/self-hosting/operations) sayfalarına bakın.
+Sonra bkz. [Güncellemeler ve geri alma](/self-hosting/updates), [Neler eve gider](/self-hosting/what-goes-home), [Yapılandırma](/self-hosting/configuration) ve [İşletim](/self-hosting/operations).
 
-## Neler elde edersiniz
+## Ne elde edersiniz
 
-Kurulum bu servisleri Docker Compose ile başlatır (`casama-selfhost` projesi, böylece aynı makinedeki başka bir Casama yığınıyla asla çakışmaz):
+Kurulum, şu hizmetleri Docker Compose ile başlatır (proje adı `casama-selfhost`, böylece aynı bilgisayardaki başka bir Casama yığınıyla asla çakışmaz):
 
-| Servis         | Ne yapar                                                                                                 |
+| Hizmet         | Ne yapar                                                                                                 |
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| `caddy`         | Tek herkese açık adres. TLS sertifikalarını otomatik olarak alır ve istekleri API'ye, Supabase'e ya da web uygulamasına yönlendirir. |
-| `api`           | Casama API (yığının içinde 8787 portu), ayrıca 8790 portunda Pages.                                         |
+| `caddy`         | Tek herkese açık adres. TLS sertifikalarını otomatik alır ve istekleri API'ye, Supabase'e veya web uygulamasına yönlendirir. |
+| `api`           | Casama API'si (yığın içinde 8787 portu) ve 8790 portunda sayfalar.                                         |
 | `worker`        | Botları çalıştırır: sohbetler, rutinler, hafıza, bağlantılar ve zamanlanmış işler.                                          |
-| `db`            | Supabase Postgres 17. Supabase Vault'taki şifrelenmiş gizli anahtarlar dahil tüm verileri tutar.                         |
-| `auth`          | Supabase Auth (hesaplar, giriş, iki adımlı giriş, SAML SSO).                                               |
-| `rest`          | Uygulamaların okuma için kullandığı PostgREST.                                                                       |
-| `realtime`      | Sohbet ve çalışma güncellemelerini uygulamalara akış olarak ileten Supabase Realtime.                                           |
+| `db`            | Supabase Postgres 17. Supabase Vault'ta şifrelenmiş sırlar dahil tüm verileri tutar.                         |
+| `auth`          | Supabase Auth (hesaplar, oturum açma, iki adımlı oturum açma, SAML SSO).                                               |
+| `rest`          | PostgREST, uygulamalar okuma için kullanır.                                                                       |
+| `realtime`      | Supabase Realtime, sohbet ve çalışma güncellemelerini uygulamalara aktarır.                                           |
 | `kong`          | Auth, REST ve Realtime'ın önündeki Supabase ağ geçidi.                                                    |
-| `migrate`       | Her başlangıçta bir kez çalışır. Auth ve Realtime'ı bekler, ardından Casama'nın veritabanı geçişlerini uygular.             |
-| `supervisor`    | Bot bilgisayarlarını oluşturur, uyutur ve uyandırır. Docker soketine erişimi olan tek servis.                   |
-| `egress`        | Bilgisayarlardan internete giden tek yol. Özel, loopback ve bulut meta verisi adreslerini engeller.        |
+| `migrate`       | Her başlangıçta bir kez çalışır. Auth ve Realtime'ı bekler, sonra Casama'nın veritabanı geçişlerini uygular.             |
+| `supervisor`    | Botların bilgisayarlarını oluşturur, uyutur ve uyandırır. Docker soketine erişimi olan tek hizmettir.                   |
+| `egress`        | Bilgisayarlardan internete giden tek yol. Özel, loopback ve bulut meta veri adreslerini engeller.        |
 | `turn`          | Masaüstü bilgisayarların canlı görünümü için bir coturn aktarıcısı.                                                           |
 
 İsteğe bağlı Compose profilleri daha fazlasını ekler:
 
-| Profil      | Servisler                                   | Nasıl açılır                                    |
+| Profil      | Hizmetler                                   | Şununla açın                                    |
 | ------------ | ------------------------------------------ | -------------------------------------------------- |
 | `monitoring` | Prometheus, node-exporter ve Grafana      | Yükleyicinin `--monitoring` seçeneği                |
 | `search`     | SearXNG, botlar için ücretsiz web araması          | Yükleyicinin `--search` seçeneği                            |
 | `backup`     | Günlük sunucu dışı yedeklemeler                     | Yükleyicinin `--backups` seçeneği                           |
-| `link`       | `connector`: Casama Link'in tüneli, alan adı gerektirmeyen herkese açık bir adres | `casama selfhost remote on`, [Sunucunuzu telefonunuzda kullanın](/self-hosting/remote-access) sayfasına bakın |
-| `pdf`        | Sayfalarda **PDF dışa aktar** için Gotenberg     | [Sayfa PDF'leri](/self-hosting/configuration#page-pdfs) bölümüne bakın |
-| `s3`         | SeaweedFS, S3 uyumlu nesne depolama    | [Nesne depolama](/self-hosting/configuration#object-storage) bölümüne bakın |
+| `link`       | `connector`: Casama Link'in tüneli, alan adı gerektirmeyen herkese açık bir adres | `casama selfhost remote on`, bkz. [Sunucunuzu telefonunuzda kullanın](/self-hosting/remote-access) |
+| `pdf`        | Gotenberg, sayfalardaki **PDF dışa aktar** için     | Bkz. [Sayfa PDF'leri](/self-hosting/configuration#page-pdfs) |
+| `s3`         | SeaweedFS, S3 uyumlu nesne depolama    | Bkz. [Nesne depolama](/self-hosting/configuration#object-storage) |
 
-Bir istek nasıl ilerler:
+Bir isteğin akışı:
 
 ```text
 Apps, CLI, browser
@@ -77,9 +77,9 @@ Apps, CLI, browser
                                    \-- live view media only through turn :3478
 ```
 
-Bot bilgisayarları `casama-c-<id>` adlı Docker konteynerleridir. Root olmayan bir kullanıcıyla, salt okunur bir kök dosya sistemiyle, Linux yetenekleri olmadan, CPU, bellek ve işlem sınırlarıyla ve tek çıkış yolu çıkış proxy'si olan özel bir ağla çalışırlar. Ayrıntılar ve bilgisayarları E2B, Daytona, Kubernetes ve diğerlerinde çalıştırmak için [Bilgisayar sağlayıcıları](/self-hosting/computers) sayfasına bakın.
+Botların bilgisayarları, `casama-c-<id>` adlı Docker kapsayıcılarıdır. Root olmayan bir kullanıcıyla çalışırlar; kök dosya sistemi salt okunurdur, Linux yetenekleri yoktur, CPU, bellek ve işlem sınırları vardır ve tek çıkış yolu çıkış proxy'si olan özel bir ağda dururlar. Ayrıntılar ve bilgisayarları E2B, Daytona, Kubernetes ve diğerlerinde çalıştırmak için [Bilgisayar sağlayıcıları](/self-hosting/computers) sayfasına bakın.
 
-## İlgili
+## İlgili sayfalar
 
 - [Bilgisayarınıza kurun](/self-hosting/desktop)
 - [Bir sunucuya kurun](/self-hosting/server)
@@ -95,4 +95,4 @@ Bot bilgisayarları `casama-c-<id>` adlı Docker konteynerleridir. Root olmayan 
 - [Sorun giderme](/self-hosting/troubleshooting)
 - [Hızlı başlangıç](/quick-start)
 - [CLI](/develop/cli)
-- [Docker ile kendi sunucunuzda yapay zeka botu barındırma, adım adım](https://casama.ai/learn/how-to-self-host-an-ai-agent) (casama.ai'da)
+- [Docker ile kendi sunucunuzda yapay zeka botu barındırma, adım adım](https://casama.ai/learn/how-to-self-host-an-ai-agent) (casama.ai'de)

@@ -40,6 +40,22 @@ Um bot pode copiar um arquivo ou pasta entre o computador dele e o seu, até 50 
 
 Em **Automático**, o bot continua com o próprio computador e conta a você o que teve que esperar. Nada aparece como quebrado. Em **Apenas meu computador**, você recebe o aviso “seu computador está offline”. O seu próprio computador nunca gasta as horas de computador do seu plano.
 
+### Mantenha-o ativo, até com a tampa fechada
+
+Para os bots, um computador em repouso é um computador desligado. Em **Configurações → Usar este computador para bots → Manter este computador ativo**, escolha:
+
+- **Desligado** (padrão): seu computador entra em repouso como sempre.
+- **Na tomada**: ele não entra em repouso sozinho enquanto estiver na tomada. A tela ainda pode apagar. Fechar a tampa ainda faz o computador entrar em repouso.
+- **Tampa fechada** (notebooks): ele também continua trabalhando com a tampa fechada enquanto estiver na tomada.
+
+Isso só vale enquanto **Usar este computador** (ou um servidor do Casama neste computador) estiver ativado, e só com o computador ligado na tomada: desligue-o da energia e ele entra em repouso como de costume. Saia do Casama e tudo volta ao normal.
+
+- **Mac:** na primeira vez que você escolher **Tampa fechada**, o macOS pede para você permitir o auxiliar do Casama em **Ajustes do Sistema → Geral → Itens de Início**. O auxiliar só desativa o repouso enquanto o Casama estiver em execução, o Mac estiver na tomada e não estiver superaquecendo. A versão da Mac App Store não pode usar seu Mac para os bots, então não tem esta configuração.
+- **Windows:** o Casama altera os valores do seu plano de energia para quando o computador está na tomada (suspender após, hibernar após, ação ao fechar a tampa) e restaura os seus valores quando termina.
+- **Linux:** o Casama pede ao systemd que não deixe o computador entrar em repouso, nem ao fechar a tampa, enquanto o Casama estiver em execução.
+
+Deixe um notebook fechado em um lugar onde ele se mantenha fresco, não dentro de uma bolsa.
+
 ### Bots que estavam no seu computador antes
 
 Os bots que foram movidos para o seu computador antes desta atualização voltaram para o próprio computador, em **Automático**, e continuam permitidos no seu. O bot avisa uma vez no chat dele. Os arquivos que ele criou no seu computador continuam lá, e os arquivos no computador dele voltam a ficar acessíveis.

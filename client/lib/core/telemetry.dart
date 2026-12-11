@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'app_update/app_update.dart' show readCurrentBuild;
 import 'config.dart';
 import 'crash_reporter.dart';
 import 'crashlytics.dart';
@@ -381,6 +382,9 @@ class Telemetry {
     await Posthog().register('server_kind', 'unknown');
     await Posthog().register('crash_reporter', CrashReporters.active.name);
     await Posthog().register('ui_version', 'calm');
+    // The build on every event, so any insight splits by it (docs/UPDATE-PROMPTS-PLAN.md §5).
+    final build = await readCurrentBuild();
+    if (build != null) await Posthog().register('app_build', build);
   }
 
   /// A PostHog `$exception` from a tab running a build that's gone since a web deploy: reloads

@@ -36,6 +36,10 @@ void Function(String value) writeStaleFlag = page.writeStaleFlag;
 @visibleForTesting
 void Function() reloadFresh = page.reloadFresh;
 
+/// Reloads the page past the browser's cache, keeping the address (the update reload,
+/// docs/UPDATE-PROMPTS-PLAN.md D4). Does nothing off the web.
+void reloadPageFresh() => reloadFresh();
+
 /// Whether this tab is reloading for a stale build right now.
 bool staleReloadUnderway() => readStaleFlag() == 'reloading';
 

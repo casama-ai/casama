@@ -4076,6 +4076,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4958,6 +4961,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'No release has been published for this computer yet, so there\'s nothing to compare this version with.';
 
   @override
+  String get updateBannerTitle => 'A new version of Casama is ready';
+
+  @override
+  String get updateNewVersion => 'Update Available';
+
+  @override
+  String get updateDownloaded => 'A new version of Casama is downloaded';
+
+  @override
+  String get updateRestart => 'Restart';
+
+  @override
+  String get updateWebUpdated => 'Casama was updated';
+
+  @override
+  String get updateReload => 'Reload';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version is available';
   }
@@ -4977,6 +4998,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => 'Here\'s what changed since your last update.';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama tells you when a new version is ready, and the web app updates itself while you\'re away.';
 
   @override
   String get whatsNew010Calls =>

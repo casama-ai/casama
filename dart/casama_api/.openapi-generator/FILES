@@ -157,6 +157,8 @@ lib/src/model/admin_failed_run.dart
 lib/src/model/admin_failed_run_code.dart
 lib/src/model/admin_failed_run_list.dart
 lib/src/model/admin_growth.dart
+lib/src/model/admin_growth_chat_availability.dart
+lib/src/model/admin_growth_chat_day.dart
 lib/src/model/admin_growth_cohort.dart
 lib/src/model/admin_growth_cohort_week.dart
 lib/src/model/admin_growth_connection_failure.dart
@@ -366,6 +368,9 @@ lib/src/model/browser_waiting_event.dart
 lib/src/model/browser_waiting_event_payload.dart
 lib/src/model/browser_waiting_resolved_event.dart
 lib/src/model/browser_waiting_resolved_event_payload.dart
+lib/src/model/builds_in_use.dart
+lib/src/model/builds_in_use_build.dart
+lib/src/model/builds_in_use_platform.dart
 lib/src/model/bundle_summary_event.dart
 lib/src/model/bundle_summary_event_payload.dart
 lib/src/model/bundle_summary_event_payload_waited_items_inner.dart
@@ -981,6 +986,7 @@ lib/src/model/payment_request_list.dart
 lib/src/model/payment_settings.dart
 lib/src/model/pending_invite.dart
 lib/src/model/pending_invite_list.dart
+lib/src/model/per_platform_build.dart
 lib/src/model/permission_bundle_item_decision.dart
 lib/src/model/personal_license_request.dart
 lib/src/model/phone_call.dart
@@ -1397,6 +1403,7 @@ lib/src/model/update_local_device_request.dart
 lib/src/model/update_mail_address_request.dart
 lib/src/model/update_memory_request.dart
 lib/src/model/update_notice.dart
+lib/src/model/update_nudge.dart
 lib/src/model/update_org_settings_request.dart
 lib/src/model/update_organization_request.dart
 lib/src/model/update_owner_alert_settings.dart

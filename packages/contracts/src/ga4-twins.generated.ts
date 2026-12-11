@@ -769,6 +769,35 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "update_check": [
     "result"
   ],
+  "update_available": [
+    "platform",
+    "distribution",
+    "current_build",
+    "latest_build",
+    "builds_behind",
+    "days_out",
+    "required",
+    "source"
+  ],
+  "update_prompt_shown": [
+    "kind",
+    "required",
+    "builds_behind"
+  ],
+  "update_prompt_action": [
+    "action",
+    "kind"
+  ],
+  "update_failed": [
+    "reason",
+    "kind"
+  ],
+  "update_installed": [
+    "from_build",
+    "to_build",
+    "via",
+    "days_behind"
+  ],
   "sidebar_click_dropped": [
     "reason"
   ],

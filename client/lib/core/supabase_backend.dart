@@ -29,6 +29,8 @@ import 'install_id.dart';
 import 'install_tracker.dart';
 import 'passkeys.dart';
 import 'server_reachability.dart';
+import 'analytics.dart' show Analytics;
+import 'app_update/install_kind.dart';
 import 'client_tuning.dart';
 import 'user_activity.dart';
 import 'web_auth_sheet.dart';
@@ -5162,10 +5164,31 @@ class SupabaseBackend implements Backend {
       (await api.routines.listRoutineIdeas()).data!.items;
 
   @override
-  Future<RemoteAppConfig> appConfig() async => (await api.system.getAppConfig()).data!;
+  Future<RemoteAppConfig> appConfig() async {
+    // The build this install runs, so Admin → Builds in use can count it (UPDATE-PROMPTS-PLAN §5).
+    final headers = <String, dynamic>{};
+    try {
+      headers.addAll(await clientTargetHeaders());
+      final id = await _abuseInstallId();
+      if (id != null) headers['X-Casama-Install-Id'] = id;
+      // Not on the web: its platform already says it, and a server from before this header would
+      // refuse the request's CORS check. TestFlight counts apart from the App Store.
+      if (!kIsWeb) {
+        final kind = installKind();
+        final apple = kind == InstallKind.appStore || kind == InstallKind.macAppStore;
+        headers['X-Casama-Distribution'] = apple && await Analytics.isTestInstall()
+            ? 'testflight'
+            : installDistribution(kind).replaceAll('_', '');
+      }
+    } catch (_) {}
+    return (await api.system.getAppConfig(headers: headers.isEmpty ? null : headers)).data!;
+  }
 
   @override
   Future<RemoteAppConfig> adminAppConfig() async => (await api.admin.adminAppConfig()).data!;
+
+  @override
+  Future<BuildsInUse> adminBuildsInUse() async => (await api.admin.adminBuildsInUse()).data!;
 
   @override
   Future<RemoteAppConfig> setAdminAppConfig(Map<String, dynamic> settings) async =>

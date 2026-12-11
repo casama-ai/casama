@@ -59,6 +59,25 @@ Sudah punya akun Casama? Tulis dari alamat email akun itu. Casama akan menjawab 
 
 Server host mandiri dengan email yang di-hosting bisa menawarkan hal yang sama: atur `EMAIL_SIGNUP_NAME` (misalnya `get`) dan, kalau mau, `EMAIL_SIGNUP_DAILY_MAX` (email penyiapan per hari, 300 secara default).
 
+## WhatsApp (agen pribadi)
+
+Hubungkan akun WhatsApp-mu sendiri ke bot lewat fitur bawaan WhatsApp **Agen Pihak Ketiga** ([Bantuan WhatsApp](https://faq.whatsapp.com/1022679690578731/)) – tanpa akun Meta Business, ID nomor telepon, atau URL webhook publik:
+
+1. Di WhatsApp, buka **Pengaturan** → **Agen** → **Tambahkan agen**, beri nama (dan foto jika mau), lalu ketuk **Tambahkan**. *(Tersedia di negara yang didukung; maksimal 5 agen per akun WhatsApp.)*
+2. Buka chat agen yang baru, ketuk **Info chat** → **Kunci API**, lalu salin kuncinya.
+3. Di Casama, buka bot → **Profil bot** → **Lanjutan** → **Aplikasi chat** → **Hubungkan WhatsApp**, tempel kunci API, lalu ketuk **Hubungkan WhatsApp**.
+4. Kirim pesan ke agen barumu di WhatsApp.
+
+Setelah itu:
+
+- Hanya kamu yang bisa mengirim pesan ke agenmu (chat 1:1, tanpa grup). Pesanmu masuk ke chat **Umum** milik bot, dan balasan dikirim kembali ke WhatsApp hanya untuk pesan yang kamu kirim dari WhatsApp.
+- Foto, audio, video, dan dokumen bisa dikirim dua arah (hingga 5 MB untuk gambar dan 16 MB untuk file lain).
+- Saat sebuah langkah membutuhkan persetujuanmu, Casama mengirimkan notifikasi push dan catatan singkat di WhatsApp supaya kamu bisa memeriksanya di aplikasi.
+- Kalau kamu membuat ulang kunci di WhatsApp atau memasang ulang WhatsApp, buka kanal WhatsApp di **Aplikasi chat** lalu ketuk **Perbarui kunci API**.
+- **Catatan privasi:** percakapan dengan agen pihak ketiga dikelola oleh Meta atas nama agen tersebut dan tidak dienkripsi end-to-end.
+
+Butuh nomor bisnis untuk banyak pelanggan? Ketuk **+** di **Aplikasi chat**, pilih **WhatsApp**, lalu beralih ke **Business Cloud API (webhook)**.
+
 ## Casama di Messenger
 
 Di Casama Cloud, kamu juga bisa mengirim pesan ke Halaman Facebook Casama di Messenger ([m.me/1539129842611601](https://m.me/1539129842611601)). Casama memberi tahu bahwa ia asisten AI dan meminta alamat emailmu.

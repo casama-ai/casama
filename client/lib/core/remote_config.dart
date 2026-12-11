@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../theme/app_tokens.dart';
+import 'app_update/app_update.dart';
 import 'providers.dart';
 import 'remote_content.dart';
 
@@ -137,6 +138,10 @@ bool announcementApplies(
   return true;
 }
 
+/// Whether an announcement banner is on screen: the update nudge waits for it (D-241,
+/// docs/UPDATE-PROMPTS-PLAN.md D3).
+final ValueNotifier<bool> announcementShowing = ValueNotifier(false);
+
 /// Puts the remote settings over the app: maintenance or a required update cover it; the newest
 /// announcement that applies shows as a banner at the top until it's dismissed.
 class RemoteConfigGate extends ConsumerStatefulWidget {
@@ -186,11 +191,30 @@ class _RemoteConfigGateState extends ConsumerState<RemoteConfigGate> {
   Widget build(BuildContext context) {
     final config = ref.watch(remoteConfigProvider).value;
     final version = ref.watch(appVersionProvider).value;
-    if (config == null) return widget.child;
+    if (config == null) {
+      _setAnnouncement(false);
+      return widget.child;
+    }
     final platform = widget.platform ?? remotePlatform();
     final min = _perPlatform(config.minVersions.toJson(), platform);
     final updateUrl = _perPlatform(config.updateUrls.toJson(), platform);
+    // The minimum build (docs/UPDATE-PROMPTS-PLAN.md D1, D3): the install updates in place where
+    // it can (Play, the Microsoft Store, Sparkle, a web reload), else through its own link.
+    final update = widget.platform == null ? ref.watch(appUpdateProvider) : null;
+    if (update != null && update.belowMin) {
+      _setAnnouncement(false);
+      final controller = ref.read(appUpdateProvider.notifier);
+      return _Cover(
+        key: const Key('remoteUpdate'),
+        icon: LucideIcons.download,
+        kind: _CoverKind.update,
+        // Without a way to update, the cover says to update from where Casama was installed.
+        onUpdate: controller.canUpdate ? () => controller.update(UpdatePromptKind.cover) : null,
+        onShown: () => ref.read(appUpdateProvider.notifier).promptShown(UpdatePromptKind.cover),
+      );
+    }
     if (version != null && min != null && compareVersions(version, min) < 0) {
+      _setAnnouncement(false);
       return _Cover(
         key: const Key('remoteUpdate'),
         icon: LucideIcons.download,
@@ -200,6 +224,7 @@ class _RemoteConfigGateState extends ConsumerState<RemoteConfigGate> {
     }
     final maintenance = config.maintenance?.message;
     if (maintenance != null && maintenance.isNotEmpty) {
+      _setAnnouncement(false);
       return _Cover(
         key: const Key('remoteMaintenance'),
         icon: LucideIcons.wrench,
@@ -215,6 +240,7 @@ class _RemoteConfigGateState extends ConsumerState<RemoteConfigGate> {
               announcementApplies(a, platform: platform, version: version),
         )
         .firstOrNull;
+    _setAnnouncement(shown != null);
     if (shown == null) return widget.child;
     return Stack(
       // The app fills the window; the banner floats over its top edge.
@@ -236,6 +262,10 @@ class _RemoteConfigGateState extends ConsumerState<RemoteConfigGate> {
       ],
     );
   }
+  void _setAnnouncement(bool showing) {
+    if (announcementShowing.value == showing) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => announcementShowing.value = showing);
+  }
 }
 
 enum _CoverKind { update, maintenance }
@@ -249,6 +279,8 @@ class _Cover extends StatelessWidget {
     this.url,
     this.message,
     this.onRetry,
+    this.onUpdate,
+    this.onShown,
   });
   final IconData icon;
   final _CoverKind kind;
@@ -256,8 +288,13 @@ class _Cover extends StatelessWidget {
   final String? message;
   final VoidCallback? onRetry;
 
+  /// Updates in place (docs/UPDATE-PROMPTS-PLAN.md); without it Update opens [url].
+  final VoidCallback? onUpdate;
+  final VoidCallback? onShown;
+
   @override
   Widget build(BuildContext context) {
+    if (onShown != null) WidgetsBinding.instance.addPostFrameCallback((_) => onShown!());
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
@@ -285,7 +322,7 @@ class _Cover extends StatelessWidget {
                   const SizedBox(height: AppSpace.sm),
                   Text(
                     update
-                        ? (url == null
+                        ? (url == null && onUpdate == null
                               ? l10n.remoteUpdateNoLink
                               : l10n.remoteUpdateBody)
                         : message!,
@@ -295,13 +332,14 @@ class _Cover extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpace.xl),
-                  if (update && url != null)
+                  if (update && (url != null || onUpdate != null))
                     FilledButton.icon(
                       key: const Key('remoteUpdateButton'),
-                      onPressed: () => launchUrl(
-                        Uri.parse(url!),
-                        mode: LaunchMode.externalApplication,
-                      ),
+                      onPressed: onUpdate ??
+                          () => launchUrl(
+                            Uri.parse(url!),
+                            mode: LaunchMode.externalApplication,
+                          ),
                       icon: const Icon(LucideIcons.download, size: 18),
                       label: Text(l10n.update),
                     ),

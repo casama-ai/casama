@@ -124,6 +124,7 @@ class _GrowthTabState extends ConsumerState<GrowthTab> {
             _MessagesCard(growth: g),
             _RunsCard(growth: g),
             _FailuresCard(growth: g),
+            if (g.chatAvailability case final chat?) _ChatAvailabilityCard(chat: chat),
             _ReplySpeedCard(growth: g),
             _FirstStepsCard(steps: g.firstSteps),
             if (g.conversion case final conv?)
@@ -772,6 +773,65 @@ class _FailuresCard extends StatelessWidget {
               label: const Text('See failed runs'),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Whether chats could run: the share of measured minutes the chat canary got an answer from the
+/// worker, and the minutes down per day (CHAT-RESILIENCE-PLAN §8). Hidden when nothing measured.
+class _ChatAvailabilityCard extends StatelessWidget {
+  const _ChatAvailabilityCard({required this.chat});
+  final AdminGrowthChatAvailability chat;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.l10n.localeName;
+    final uptime = chat.uptime;
+    if (uptime == null || chat.checkedMinutes == 0) return const SizedBox.shrink();
+    final pct = NumberFormat.decimalPercentPattern(locale: locale, decimalDigits: 2).format(uptime);
+    final down = chat.downMinutes;
+    final tone = down == 0 ? AdminTone.positive : (uptime >= 0.999 ? AdminTone.warning : AdminTone.negative);
+    final bold = context.textTheme.titleMedium?.copyWith(
+      fontWeight: FontWeight.w700,
+      fontFeatures: AppText.tabular,
+      color: adminToneColor(context, tone),
+    );
+    return _Card(
+      key: const Key('growthChatAvailability'),
+      title: 'Chat availability',
+      help:
+          'Minutes the chat check reached the worker within 20 s, of the minutes it ran (every minute, from the uptime monitor). Down minutes by day below.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Text(pct, key: const Key('growthChatUptime'), style: bold),
+              const SizedBox(width: AppSpace.sm),
+              Expanded(
+                child: Text(
+                  '${down.humanizedCount(locale)} min down of ${chat.checkedMinutes.humanizedCount(locale)} measured',
+                  style: context.textTheme.bodyMedium,
+                ),
+              ),
+            ],
+          ),
+          if (chat.days.length > 1) ...[
+            const SizedBox(height: AppSpace.sm),
+            _DailyChart(
+              dates: [for (final d in chat.days) d.day],
+              format: (v) => '${v.round().humanizedCount(locale)} min',
+              series: [
+                (
+                  label: 'Minutes down',
+                  color: adminToneColor(context, AdminTone.negative),
+                  values: [for (final d in chat.days) d.downMinutes.toDouble()],
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

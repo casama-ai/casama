@@ -40,6 +40,22 @@ Bot có thể sao chép một tệp hoặc thư mục giữa máy tính của bo
 
 Ở chế độ **Tự động**, bot tiếp tục với máy tính của mình và cho bạn biết những gì phải chờ. Không có gì hiển thị là bị hỏng. Ở chế độ **Chỉ máy tính của tôi**, bạn sẽ nhận thông báo "máy tính của bạn đang ngoại tuyến". Máy tính của bạn không bao giờ dùng giờ máy tính trong gói của bạn.
 
+### Giữ máy luôn bật, kể cả khi đóng nắp
+
+Máy tính đang ngủ coi như đã tắt đối với bot. Trong **Cài đặt → Dùng máy tính này cho bot → Giữ máy tính này luôn bật**, hãy chọn:
+
+- **Tắt** (mặc định): máy tính của bạn ngủ như bình thường.
+- **Khi cắm sạc**: máy không tự ngủ khi đang cắm sạc. Màn hình vẫn có thể tắt. Đóng nắp thì máy vẫn ngủ.
+- **Khi đóng nắp** (laptop): máy vẫn tiếp tục chạy khi đóng nắp, miễn là đang cắm sạc.
+
+Chế độ này chỉ có tác dụng khi **Dùng máy tính này** (hoặc một máy chủ Casama trên máy tính này) đang bật, và chỉ khi dùng điện lưới: rút sạc ra thì máy ngủ như bình thường. Thoát Casama là mọi thứ trở lại như cũ.
+
+- **Mac:** lần đầu bạn chọn **Khi đóng nắp**, macOS sẽ yêu cầu bạn cho phép trình hỗ trợ của Casama trong **Cài đặt hệ thống → Chung → Mục đăng nhập**. Trình hỗ trợ chỉ tắt chế độ ngủ khi Casama đang chạy, Mac đang cắm sạc và máy không quá nóng. Phiên bản Mac App Store không dùng được Mac của bạn cho bot, nên không có cài đặt này.
+- **Windows:** Casama đổi các giá trị khi cắm sạc trong gói nguồn của bạn (ngủ sau, ngủ đông sau, hành động khi đóng nắp) và trả lại giá trị của bạn khi dùng xong.
+- **Linux:** khi Casama đang chạy, Casama yêu cầu systemd không cho máy ngủ, kể cả khi đóng nắp.
+
+Hãy để laptop đang đóng ở nơi thoáng mát, đừng bỏ trong túi.
+
 ### Bot từng ở trên máy tính của bạn trước đây
 
 Các bot từng được chuyển sang máy tính của bạn trước bản cập nhật này đã quay về máy tính của mình, ở chế độ **Tự động**, và vẫn được phép dùng máy của bạn. Bot sẽ báo cho bạn một lần trong chat. Tệp bot đã tạo trên máy tính của bạn vẫn còn đó, và tệp trên máy tính của bot lại truy cập được.

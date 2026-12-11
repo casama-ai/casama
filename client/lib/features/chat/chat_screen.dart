@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart' show DioException, DioExceptionType;
 
 import '../share/share_moments.dart' show ChatShareRow;
+import '../../core/app_update/app_update.dart' show holdWebReload;
 import '../../core/backend.dart';
 import '../../core/billing.dart';
 import '../../core/license_errors.dart';
@@ -433,7 +434,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// Marks the chat's notifications read when the app comes back to the front (D-383).
   late final AppLifecycleListener _lifecycle;
   final _showJump = ValueNotifier(false);
-  var _recording = false;
+  var _recordingNow = false;
+  final _recordingHold = Object();
+
+  /// Recording a voice message. The web app doesn't reload itself for a new version meanwhile
+  /// (docs/UPDATE-PROMPTS-PLAN.md D4).
+  bool get _recording => _recordingNow;
+  set _recording(bool on) {
+    _recordingNow = on;
+    holdWebReload(_recordingHold, on);
+  }
+
   var _transcribing = false;
   /// The device's own recognizer is listening (words are typed live), not the recorder.
   DeviceDictation? _listening;
@@ -555,6 +566,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         return false;
       }
     }();
+    // The web app doesn't reload itself for a new version while a file uploads (UPDATE-PROMPTS-PLAN D4).
+    holdWebReload(item, true);
+    unawaited(item.upload!.whenComplete(() => holdWebReload(item, false)));
   }
 
   /// Crop, rotate or draw on a photo before sending; the edited one replaces it.
@@ -840,6 +854,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     unawaited(_readAloud.stop(chatKey: widget.botId));
     _listening?.cancel();
     if (_recording) _recorder?.cancel();
+    holdWebReload(_recordingHold, false);
     _saveDraft();
     _botUi.dispose();
     _mentions.dispose();

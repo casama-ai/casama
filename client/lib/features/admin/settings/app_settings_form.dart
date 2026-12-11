@@ -15,6 +15,7 @@ class AppSettingsForm extends StatefulWidget {
     required this.enabled,
     required this.onChanged,
     required this.onValidChanged,
+    this.newestBuilds = const {},
   });
 
   final Map<String, dynamic> value;
@@ -22,6 +23,10 @@ class AppSettingsForm extends StatefulWidget {
   final bool enabled;
   final ValueChanged<Map<String, dynamic>> onChanged;
   final ValueChanged<bool> onValidChanged;
+
+  /// The newest build seen from each platform in the last day (Admin → Builds in use): a minimum
+  /// above it would leave people with nothing to update to (docs/UPDATE-PROMPTS-PLAN.md D13).
+  final Map<String, int> newestBuilds;
 
   static const versionPlatforms = <String>[
     'ios',
@@ -60,6 +65,7 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
 
   final _maintenanceMsg = TextEditingController();
   final _minVersionCtrls = <String, TextEditingController>{};
+  final _minBuildCtrls = <String, TextEditingController>{};
   final _updateUrlCtrls = <String, TextEditingController>{};
   final _reactionInput = TextEditingController();
   final _flagInput = TextEditingController();
@@ -77,6 +83,7 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
     super.initState();
     for (final p in AppSettingsForm.versionPlatforms) {
       _minVersionCtrls[p] = TextEditingController();
+      _minBuildCtrls[p] = TextEditingController();
       _updateUrlCtrls[p] = TextEditingController();
     }
     _syncControllers();
@@ -99,6 +106,9 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
     for (final c in _updateUrlCtrls.values) {
       c.dispose();
     }
+    for (final c in _minBuildCtrls.values) {
+      c.dispose();
+    }
     _reactionInput.dispose();
     _flagInput.dispose();
     _linkKeyInput.dispose();
@@ -119,7 +129,9 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
         : '';
     final mins = _mapOf(widget.value['min_versions']);
     final urls = _mapOf(widget.value['update_urls']);
+    final builds = _mapOf(widget.value['min_builds']);
     for (final p in AppSettingsForm.versionPlatforms) {
+      _minBuildCtrls[p]!.text = builds[p] is num ? '${(builds[p] as num).toInt()}' : '';
       _minVersionCtrls[p]!.text = mins[p] is String ? mins[p] as String : '';
       _updateUrlCtrls[p]!.text = urls[p] is String ? urls[p] as String : '';
     }
@@ -183,6 +195,37 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
     next['min_versions'] = map;
     setState(() {});
     _emit(next);
+  }
+
+  void _onMinBuildChanged(String platform, String raw) {
+    final trimmed = raw.trim();
+    final errKey = 'min_builds.$platform';
+    final next = deepCopyJsonMap(widget.value);
+    final map = next['min_builds'] is Map
+        ? Map<String, dynamic>.from(next['min_builds'] as Map)
+        : <String, dynamic>{};
+    final build = int.tryParse(trimmed);
+    if (trimmed.isEmpty) {
+      map.remove(platform);
+      _errors.remove(errKey);
+    } else if (build == null || build < 1 || build > 10000000) {
+      _errors[errKey] = 'Use a build number (e.g. 160).';
+    } else {
+      _errors.remove(errKey);
+      map[platform] = build;
+    }
+    next['min_builds'] = map;
+    setState(() {});
+    _emit(next);
+  }
+
+  /// A minimum above every build seen from the platform: people couldn't update to it.
+  String? _minBuildWarning(String platform) {
+    final build = int.tryParse(_minBuildCtrls[platform]!.text.trim());
+    final newest = widget.newestBuilds[platform];
+    if (build == null || newest == null || build <= newest) return null;
+    return 'Not every store\'s installs have a build above $newest yet (TestFlight aside); '
+        'people there would be stuck.';
   }
 
   void _onUpdateUrlChanged(String platform, String raw) {
@@ -736,6 +779,29 @@ class _AppSettingsFormState extends State<AppSettingsForm> {
                                   fillColor: scheme.surface,
                                 ),
                                 onChanged: (v) => _onMinVersionChanged(p, v),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpace.xs),
+                            Expanded(
+                              flex: 2,
+                              child: TextField(
+                                key: Key('appSettingsMinBuild-$p'),
+                                controller: _minBuildCtrls[p],
+                                enabled: widget.enabled,
+                                keyboardType: TextInputType.number,
+                                autocorrect: false,
+                                enableSuggestions: false,
+                                textInputAction: TextInputAction.next,
+                                decoration: InputDecoration(
+                                  hintText: l10n.adminMinBuildHint,
+                                  errorText: _errors['min_builds.$p'],
+                                  helperText: _minBuildWarning(p),
+                                  helperMaxLines: 2,
+                                  isDense: true,
+                                  filled: true,
+                                  fillColor: scheme.surface,
+                                ),
+                                onChanged: (v) => _onMinBuildChanged(p, v),
                               ),
                             ),
                             const SizedBox(width: AppSpace.xs),

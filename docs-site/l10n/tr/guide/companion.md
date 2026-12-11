@@ -40,6 +40,22 @@ Bir bot, kendi bilgisayarı ile sizinki arasında 50 MB'a kadar (bir klasör iç
 
 **Otomatik** ayarında bot kendi bilgisayarıyla devam eder ve size neyin beklemesi gerektiğini söyler. Hiçbir şey bozuk görünmez. **Yalnızca benim bilgisayarım** ayarında "bilgisayarınız çevrimdışı" uyarısını alırsınız. Kendi bilgisayarınız planınızın bilgisayar saatlerini asla kullanmaz.
 
+### Kapak kapalıyken bile uyanık tutun
+
+Uykudaki bir bilgisayar, botlar açısından kapalı sayılır. **Ayarlar → Bu bilgisayarı botlar için kullan → Bu bilgisayarı uyanık tut** altında birini seçin:
+
+- **Kapalı** (varsayılan): bilgisayarınız her zamanki gibi uykuya geçer.
+- **Prize takılıyken**: prize takılı olduğu sürece kendiliğinden uykuya geçmez. Ekran yine de kapanabilir. Kapağı kapatmak bilgisayarı yine uykuya alır.
+- **Kapak kapalıyken** (dizüstü bilgisayarlar): prize takılı olduğu sürece kapak kapalıyken de çalışmaya devam eder.
+
+Bu yalnızca **Bu bilgisayarı kullan** (veya bu bilgisayardaki bir Casama sunucusu) açıkken ve yalnızca şebeke gücündeyken geçerlidir: fişi çekerseniz bilgisayar her zamanki gibi uykuya geçer. Casama'dan çıkın, her şey normale döner.
+
+- **Mac:** **Kapak kapalıyken** seçeneğini ilk kez seçtiğinizde macOS, Casama'nın yardımcısına **Sistem Ayarları → Genel → Giriş Öğeleri** altında izin vermenizi ister. Yardımcı, uykuyu yalnızca Casama çalışırken, Mac prize takılıyken ve aşırı ısınmamışken kapatır. Mac App Store sürümü Mac'inizi botlar için kullanamaz, bu yüzden bu ayar orada yok.
+- **Windows:** Casama, güç planınızın prize takılıyken geçerli değerlerini (uykuya geçme süresi, hazırda bekletme süresi, kapak kapatma eylemi) değiştirir ve işi bitince sizin değerlerinizi geri yükler.
+- **Linux:** Casama çalıştığı sürece, kapak kapatıldığında da dahil olmak üzere, systemd'den uykuya geçmemesini ister.
+
+Kapalı bir dizüstü bilgisayarı çantada değil, serin kalabileceği bir yerde tutun.
+
 ### Önceden bilgisayarınızda olan botlar
 
 Bu güncellemeden önce bilgisayarınıza taşınmış botlar, **Otomatik** ayarında kendi bilgisayarlarına geri döndü ve sizinkinde hâlâ izinliler. Bot bunu sohbetinde bir kez söyler. Bilgisayarınızda yaptığı dosyalar hâlâ orada ve kendi bilgisayarındaki dosyalara yeniden ulaşılabilir.

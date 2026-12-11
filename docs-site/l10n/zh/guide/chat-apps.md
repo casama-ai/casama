@@ -59,6 +59,25 @@
 
 使用托管邮件的自托管服务器也可以提供同样的功能：设置 `EMAIL_SIGNUP_NAME`（例如 `get`），还可以设置 `EMAIL_SIGNUP_DAILY_MAX`（每天的设置邮件数，默认 300）。
 
+## WhatsApp（个人代理）
+
+使用 WhatsApp 原生的**第三方代理**功能，将你自己的 WhatsApp 账号连接到机器人（[WhatsApp 帮助](https://faq.whatsapp.com/1022679690578731/)）。无需 Meta Business 账号、电话号码 ID 或公开的 webhook URL：
+
+1. 在 WhatsApp 中依次打开**设置** → **代理** → **添加代理**，为代理取个名字（也可以加一张照片），然后点按**添加**。*（支持的国家和地区可用；每个 WhatsApp 账号最多 5 个代理。）*
+2. 打开新代理的聊天，依次点按**聊天信息** → **API 密钥**，然后复制密钥。
+3. 在 Casama 中打开机器人 → **机器人资料** → **高级** → **聊天应用** → **连接 WhatsApp**，粘贴 API 密钥，然后点按**连接 WhatsApp**。
+4. 在 WhatsApp 中给你的新代理发一条消息。
+
+之后：
+
+- 只有你能给代理发消息（一对一聊天，不支持群组）。你的消息会发到机器人的**综合**聊天中，而只有从 WhatsApp 发送的消息，回复才会回到 WhatsApp。
+- 照片、音频、视频和文档都支持双向收发（图片最大 5 MB，其他文件最大 16 MB）。
+- 当某一步需要你批准时，Casama 会向你发送一条推送通知和一条 WhatsApp 短消息，方便你在应用中查看。
+- 如果你在 WhatsApp 中重新生成了密钥，或重新安装了 WhatsApp，请在**聊天应用**中打开 WhatsApp 渠道，然后点按**更新 API 密钥**。
+- **隐私提示**：与第三方代理的聊天由 Meta 代表该代理管理，没有端到端加密。
+
+想改用面向多位客户的商务号码？在**聊天应用**中点按 **+**，选择 **WhatsApp**，然后切换到 **Business Cloud API (webhook)**。
+
 ## 在 Messenger 中使用 Casama
 
 在 Casama Cloud 上，你也可以在 Messenger 中给 Casama 的 Facebook 公共主页发消息（[m.me/1539129842611601](https://m.me/1539129842611601)）。Casama 会说明自己是 AI 助手，并询问你的邮箱地址。

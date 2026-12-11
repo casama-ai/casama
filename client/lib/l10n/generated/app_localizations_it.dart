@@ -4101,6 +4101,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4984,6 +4987,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stata ancora pubblicata alcuna versione per questo computer, quindi non c\'è nulla con cui confrontare questa versione.';
 
   @override
+  String get updateBannerTitle => 'È pronta una nuova versione di Casama';
+
+  @override
+  String get updateNewVersion => 'Aggiornamento disponibile';
+
+  @override
+  String get updateDownloaded =>
+      'Una nuova versione di Casama è stata scaricata';
+
+  @override
+  String get updateRestart => 'Riavvia';
+
+  @override
+  String get updateWebUpdated => 'Casama è stato aggiornato';
+
+  @override
+  String get updateReload => 'Ricarica';
+
+  @override
   String updateReady(String version) {
     return 'È disponibile Casama $version';
   }
@@ -5004,6 +5026,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get whatsNewSubtitle =>
       'Ecco cosa è cambiato dall\'ultimo aggiornamento.';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama ti avvisa quando c’è una nuova versione pronta, e l’app web si aggiorna da sola mentre sei via.';
 
   @override
   String get whatsNew010Calls =>
@@ -5857,7 +5883,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get serviceDown => 'Guasto';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'Non verificato';
 
   @override
   String get serviceOk => 'OK';
@@ -22004,7 +22030,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'Rinnovi: $amount al mese';
   }
 
   @override
@@ -22012,16 +22038,16 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'A questo ritmo finisce tra circa $days giorni',
+      one: 'A questo ritmo finisce tra circa 1 giorno',
+      zero: 'A questo ritmo finisce oggi',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'Mostra tutti ($count)';
   }
 
   @override

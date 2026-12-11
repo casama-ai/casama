@@ -40,6 +40,22 @@ Ein Bot kann eine Datei oder einen Ordner zwischen seinem Computer und deinem ko
 
 Bei **Automatisch** macht der Bot mit seinem eigenen Computer weiter und sagt dir, was warten musste. Nichts erscheint als kaputt. Bei **Nur mein Computer** bekommst du den Hinweis „Dein Computer ist offline“. Dein eigener Computer verbraucht nie die Computerstunden deines Abos.
 
+### Wach halten – auch bei geschlossenem Deckel
+
+Ein Computer im Ruhezustand ist für Bots so gut wie aus. Wähle unter **Einstellungen → Diesen Computer für Bots nutzen → Diesen Computer wach halten** eine Option:
+
+- **Aus** (Standard): Dein Computer schläft wie gewohnt ein.
+- **Am Strom**: Er schläft nicht von selbst ein, solange er am Strom hängt. Der Bildschirm kann trotzdem ausgehen. Wenn du den Deckel schließt, schläft er weiterhin ein.
+- **Deckel zu** (Laptops): Er arbeitet auch bei geschlossenem Deckel weiter, solange er am Strom hängt.
+
+Das gilt nur, solange **Diesen Computer nutzen** (oder ein Casama-Server auf diesem Computer) eingeschaltet ist, und nur am Netzstrom: Ziehst du den Stecker, schläft er wie gewohnt ein. Beende Casama, und alles ist wieder wie vorher.
+
+- **Mac:** Wenn du zum ersten Mal **Deckel zu** wählst, bittet dich macOS, den Helfer von Casama unter **Systemeinstellungen → Allgemein → Anmeldeobjekte** zuzulassen. Der Helfer verhindert den Ruhezustand nur, solange Casama läuft, der Mac am Strom hängt und nicht heiß läuft. Die Version aus dem Mac App Store kann deinen Mac nicht für Bots nutzen und hat diese Einstellung deshalb nicht.
+- **Windows:** Casama ändert die Werte deines Energiesparplans für den Netzbetrieb (Standby nach, Ruhezustand nach, Aktion beim Schließen des Deckels) und stellt deine eigenen Werte wieder her, sobald es damit fertig ist.
+- **Linux:** Casama bittet systemd, nicht in den Ruhezustand zu gehen – auch nicht beim Schließen des Deckels –, solange Casama läuft.
+
+Lege einen zugeklappten Laptop an einen Ort, an dem er kühl bleibt, nicht in eine Tasche.
+
 ### Bots, die vorher auf deinem Computer waren
 
 Bots, die vor diesem Update auf deinen Computer verschoben wurden, sind wieder auf ihrem eigenen Computer, auf **Automatisch**, und weiterhin auf deinem erlaubt. Der Bot sagt dir das einmal in seinem Chat. Dateien, die er auf deinem Computer erstellt hat, sind noch da, und Dateien auf seinem eigenen Computer sind wieder erreichbar.

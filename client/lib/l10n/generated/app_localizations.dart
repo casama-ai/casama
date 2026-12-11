@@ -6445,6 +6445,12 @@ abstract class AppLocalizations {
   /// **'Minimum versions & update links'**
   String get adminMinVersions;
 
+  /// Admin: the oldest app build a platform still accepts (docs/UPDATE-PROMPTS-PLAN.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Min build (e.g. 160)'**
+  String get adminMinBuildHint;
+
   /// No description provided for @adminMinVersionHint.
   ///
   /// In en, this message translates to:
@@ -7783,6 +7789,42 @@ abstract class AppLocalizations {
   /// **'No release has been published for this computer yet, so there\'s nothing to compare this version with.'**
   String get noReleasesToCheck;
 
+  /// The update nudge banner at the top of the app (docs/UPDATE-PROMPTS-PLAN.md).
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Casama is ready'**
+  String get updateBannerTitle;
+
+  /// Settings row title while a newer version of the app waits to be installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Available'**
+  String get updateNewVersion;
+
+  /// The update was downloaded in the background; a restart puts it in.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Casama is downloaded'**
+  String get updateDownloaded;
+
+  /// Button: restart the app into the downloaded update.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get updateRestart;
+
+  /// Web app: a newer version was deployed while this tab was open.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama was updated'**
+  String get updateWebUpdated;
+
+  /// Button: reload the web page to get the newer version.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get updateReload;
+
   /// No description provided for @updateReady.
   ///
   /// In en, this message translates to:
@@ -7812,6 +7854,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Here\'s what changed since your last update.'**
   String get whatsNewSubtitle;
+
+  /// What's new line for the build that added update prompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Casama tells you when a new version is ready, and the web app updates itself while you\'re away.'**
+  String get whatsNew162Updates;
 
   /// No description provided for @whatsNew010Calls.
   ///

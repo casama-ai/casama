@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "msstore.h"
 
 #ifdef CASAMA_APP_BROWSER
 #include "app_browser.h"
@@ -129,6 +130,8 @@ bool FlutterWindow::OnCreate() {
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
   InstallUiaBridge(flutter_controller_->view()->GetNativeWindow());
   EnableAccessibilityTree(flutter_controller_->view()->GetNativeWindow());
+  // Microsoft Store updates from inside the app (D8, docs/UPDATE-PROMPTS-PLAN.md).
+  CasamaMsStoreAttach(flutter_controller_->engine()->messenger(), GetHandle());
 #ifdef CASAMA_APP_BROWSER
   // The in-app browser (docs/WINDOWS-BROWSER-PLAN.md): a WebView2 child window over the view.
   CasamaAppBrowserAttach(flutter_controller_->engine()->messenger(), GetHandle(),
@@ -148,6 +151,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  CasamaMsStoreDetach();
 #ifdef CASAMA_APP_BROWSER
   CasamaAppBrowserDetach();
 #endif
@@ -165,6 +169,10 @@ LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  // A Store operation finished (posted from the thread pool, msstore.cpp).
+  if (CasamaMsStoreTopLevelMessage(hwnd, message, wparam, lparam)) {
+    return 0;
+  }
 #ifdef CASAMA_APP_BROWSER
   // Minimize, hide and show park or bring back the page (it isn't part of Flutter's view).
   CasamaAppBrowserTopLevelMessage(hwnd, message, wparam, lparam);

@@ -25,6 +25,7 @@ import '../../core/distribution.dart' show isMicrosoftStoreBuild, isSnapBuild, k
 import '../desktop/full_app_row.dart';
 import '../../core/mac_bridge.dart';
 import '../island/island_settings.dart';
+import '../../core/app_update/update_ui.dart';
 import '../../core/updater.dart';
 import '../../core/display_text.dart';
 import '../../core/text_fold.dart';
@@ -243,6 +244,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // sign-in & security, and advanced/power-user options live in dedicated subpages while
           // remaining directly searchable from Settings Search.
           final left = <Widget>[
+              // A newer build waiting, Later or not (docs/UPDATE-PROMPTS-PLAN.md D3).
+              if (!searching) const UpdateSettingsRow(),
               ...section(l10n.workspace, [
                   GroupedTile(
                     icon: LucideIcons.boxes,

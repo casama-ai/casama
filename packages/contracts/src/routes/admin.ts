@@ -43,6 +43,7 @@ import {
   AntiAbuseSettings,
   AskAdminAgentRequest,
   BillingSettings,
+  BuildsInUse,
   CapacityAlarm,
   CloudModels,
   ConnectionSettings,
@@ -93,6 +94,12 @@ export const adminOverview = get(
   "/v1/admin/overview",
   "Instance totals (owner only)",
   AdminOverview,
+);
+export const adminBuildsInUse = get(
+  "adminBuildsInUse",
+  "/v1/admin/builds-in-use",
+  "App installs active in the last 7 days by build, per platform (owner only)",
+  BuildsInUse,
 );
 export const adminAttention = get(
   "adminAttention",

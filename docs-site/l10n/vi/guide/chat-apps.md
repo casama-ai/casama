@@ -59,6 +59,25 @@ Trên Casama Cloud, bạn cũng có thể bắt đầu bằng email. Viết tớ
 
 Máy chủ tự lưu trữ có dịch vụ thư lưu trữ sẵn có thể cung cấp điều tương tự: đặt `EMAIL_SIGNUP_NAME` (ví dụ `get`) và tùy chọn `EMAIL_SIGNUP_DAILY_MAX` (số email thiết lập mỗi ngày, mặc định 300).
 
+## WhatsApp (Agent cá nhân)
+
+Kết nối tài khoản WhatsApp của bạn với bot bằng tính năng **Agent bên thứ ba** có sẵn trong WhatsApp ([Trợ giúp WhatsApp](https://faq.whatsapp.com/1022679690578731/)). Bạn không cần tài khoản Meta Business, ID số điện thoại hay URL webhook công khai:
+
+1. Trong WhatsApp, vào **Cài đặt** → **Agent** → **Thêm agent**, đặt tên cho agent (và thêm ảnh nếu muốn), rồi chạm **Thêm**. *(Có ở các quốc gia được hỗ trợ; tối đa 5 agent cho mỗi tài khoản WhatsApp.)*
+2. Mở cuộc trò chuyện với agent mới, chạm **Thông tin cuộc trò chuyện** → **Khóa API**, rồi sao chép khóa.
+3. Trong Casama, mở bot → **Hồ sơ bot** → **Nâng cao** → **Ứng dụng chat** → **Kết nối WhatsApp**, dán khóa API, rồi chạm **Kết nối WhatsApp**.
+4. Nhắn tin cho agent mới trong WhatsApp.
+
+Sau đó:
+
+- Chỉ bạn mới nhắn tin được cho agent (trò chuyện 1:1, không có nhóm). Tin nhắn của bạn vào chat **Chung** của bot, và câu trả lời chỉ quay về WhatsApp với những tin nhắn bạn gửi từ WhatsApp.
+- Ảnh, âm thanh, video và tài liệu đều gửi được theo cả hai chiều (tối đa 5 MB cho ảnh, 16 MB cho các tệp khác).
+- Khi một bước cần bạn phê duyệt, Casama gửi cho bạn một thông báo đẩy và một ghi chú ngắn trong WhatsApp để bạn xem lại trong ứng dụng.
+- Nếu bạn tạo lại khóa trong WhatsApp hoặc cài lại WhatsApp, hãy mở kênh WhatsApp trong **Ứng dụng chat** và chạm **Cập nhật khóa API**.
+- **Lưu ý về quyền riêng tư:** Meta quản lý thay agent các cuộc trò chuyện với agent bên thứ ba, và những cuộc trò chuyện này không được mã hóa đầu cuối.
+
+Cần số doanh nghiệp cho nhiều khách hàng? Chạm **+** trong **Ứng dụng chat**, chọn **WhatsApp**, rồi chuyển sang **Business Cloud API (webhook)**.
+
 ## Casama trong Messenger
 
 Trên Casama Cloud, bạn cũng có thể nhắn tin cho Trang Facebook của Casama trong Messenger ([m.me/1539129842611601](https://m.me/1539129842611601)). Casama cho biết đây là trợ lý AI và hỏi địa chỉ email của bạn.

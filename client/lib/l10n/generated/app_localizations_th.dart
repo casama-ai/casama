@@ -4067,6 +4067,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4941,6 +4944,24 @@ class AppLocalizationsTh extends AppLocalizations {
       'ยังไม่มีการเผยแพร่เวอร์ชันสำหรับคอมพิวเตอร์เครื่องนี้ จึงยังไม่มีเวอร์ชันให้เปรียบเทียบ';
 
   @override
+  String get updateBannerTitle => 'Casama เวอร์ชันใหม่พร้อมแล้ว';
+
+  @override
+  String get updateNewVersion => 'มีอัปเดตพร้อมใช้งาน';
+
+  @override
+  String get updateDownloaded => 'ดาวน์โหลด Casama เวอร์ชันใหม่แล้ว';
+
+  @override
+  String get updateRestart => 'รีสตาร์ท';
+
+  @override
+  String get updateWebUpdated => 'อัปเดต Casama แล้ว';
+
+  @override
+  String get updateReload => 'โหลดซ้ำ';
+
+  @override
   String updateReady(String version) {
     return 'มี Casama $version พร้อมให้ใช้งานแล้ว';
   }
@@ -4961,6 +4982,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get whatsNewSubtitle =>
       'สิ่งที่เปลี่ยนแปลงตั้งแต่การอัปเดตครั้งล่าสุดของคุณ';
+
+  @override
+  String get whatsNew162Updates =>
+      'Casama จะแจ้งให้คุณทราบเมื่อเวอร์ชันใหม่พร้อมแล้ว และเว็บแอปจะอัปเดตเองตอนที่คุณไม่อยู่';
 
   @override
   String get whatsNew010Calls =>
@@ -5800,7 +5825,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get serviceDown => 'ล่ม';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'ยังไม่ได้ตรวจสอบ';
 
   @override
   String get serviceOk => 'ปกติ';
@@ -21754,7 +21779,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'ต่ออายุ: $amount ต่อเดือน';
   }
 
   @override
@@ -21762,16 +21787,15 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'ที่ความเร็วนี้จะหมดในอีกประมาณ $days วัน',
+      zero: 'ที่ความเร็วนี้จะหมดวันนี้',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'แสดงทั้งหมด $count รายการ';
   }
 
   @override

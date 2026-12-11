@@ -4096,6 +4096,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4979,6 +4982,24 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu bilgisayar için henüz bir sürüm yayınlanmadı, bu yüzden bu sürümle karşılaştırılacak bir şey yok.';
 
   @override
+  String get updateBannerTitle => 'Casama’nın yeni sürümü hazır';
+
+  @override
+  String get updateNewVersion => 'Güncelleme mevcut';
+
+  @override
+  String get updateDownloaded => 'Casama’nın yeni sürümü indirildi';
+
+  @override
+  String get updateRestart => 'Yeniden başlat';
+
+  @override
+  String get updateWebUpdated => 'Casama güncellendi';
+
+  @override
+  String get updateReload => 'Yenile';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version mevcut';
   }
@@ -4998,6 +5019,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => 'Son güncellemenizden bu yana değişenler:';
+
+  @override
+  String get whatsNew162Updates =>
+      'Yeni bir sürüm hazır olduğunda Casama size haber verir; web uygulaması siz yokken kendini günceller.';
 
   @override
   String get whatsNew010Calls =>
@@ -5847,7 +5872,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get serviceDown => 'Çalışmıyor';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'Denetlenmedi';
 
   @override
   String get serviceOk => 'Tamam';
@@ -21984,7 +22009,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'Yenilemeler: ayda $amount';
   }
 
   @override
@@ -21992,16 +22017,16 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'Bu hızla yaklaşık $days gün içinde tükenir',
+      one: 'Bu hızla yaklaşık 1 gün içinde tükenir',
+      zero: 'Bu hızla bugün tükenir',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'Tümünü göster ($count)';
   }
 
   @override

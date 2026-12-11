@@ -330,6 +330,29 @@ export const AdminGrowth = z
           .openapi("AdminGrowthUnservedLanguage"),
       )
       .optional(),
+    /**
+     * Chat availability in the range (CHAT-RESILIENCE-PLAN §8): minutes the chat canary measured
+     * and minutes it failed, per UTC day. Uptime is over measured minutes; null when none were.
+     */
+    chat_availability: z
+      .object({
+        uptime: z.number().nullable(),
+        checked_minutes: z.number().int(),
+        down_minutes: z.number().int(),
+        days: z.array(
+          z
+            .object({
+              day: z.string(),
+              checked_minutes: z.number().int(),
+              down_minutes: z.number().int(),
+              uptime: z.number().nullable(),
+              worst_ms: z.number().int().nullable(),
+            })
+            .openapi("AdminGrowthChatDay"),
+        ),
+      })
+      .openapi("AdminGrowthChatAvailability")
+      .optional(),
     /** First-party conversion funnel in the range, team accounts excluded (CONVERSION-FUNNEL-PLAN §2.1). */
     conversion: z
       .object({
@@ -1729,3 +1752,34 @@ export const AdminFailedRunList = z
       .optional(),
   })
   .openapi("AdminFailedRunList");
+
+// Builds in use (docs/UPDATE-PROMPTS-PLAN.md §5, D13): installs active in the last 7 days by build.
+export const BuildsInUseBuild = z
+  .object({ build: z.number().int(), installs: z.number().int() })
+  .openapi("BuildsInUseBuild");
+
+export const BuildsInUsePlatform = z
+  .object({
+    platform: z.string(),
+    distribution: z.string().nullable().openapi({
+      description: "How the app was installed (play, app_store, download…), when the app says",
+    }),
+    active_7d: z.number().int().openapi({ description: "Installs seen in the last 7 days" }),
+    newest_build_24h: z.number().int().nullable().openapi({
+      description: "The newest build seen in the last 24 hours; warn when min_build is above it",
+    }),
+    newest_build: z.number().int().nullable(),
+    on_newest: z.number().int().openapi({ description: "Installs on newest_build" }),
+    below_min: z.number().int().openapi({ description: "Installs below min_build" }),
+    min_build: z.number().int().nullable().openapi({
+      description: "The platform's min_builds setting, if any",
+    }),
+    builds: z.array(BuildsInUseBuild).openapi({
+      description: "Installs per build, newest first, at most 10",
+    }),
+  })
+  .openapi("BuildsInUsePlatform");
+
+export const BuildsInUse = z
+  .object({ platforms: z.array(BuildsInUsePlatform) })
+  .openapi("BuildsInUse");

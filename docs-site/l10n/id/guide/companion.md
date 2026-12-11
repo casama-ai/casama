@@ -40,6 +40,22 @@ Bot bisa menyalin satu file atau folder antara komputernya dan komputermu, hingg
 
 Di **Otomatis**, bot melanjutkan dengan komputernya sendiri dan memberitahumu apa yang harus menunggu. Tidak ada yang tampak rusak. Di **Hanya komputer saya**, kamu mendapat pemberitahuan "komputermu sedang offline". Komputermu sendiri tidak pernah memakai jam komputer paketmu.
 
+### Jaga tetap aktif, bahkan saat laptop ditutup
+
+Komputer yang sedang tidur sama saja dengan mati bagi bot. Di **Pengaturan → Gunakan komputer ini untuk bot → Jaga komputer ini tetap aktif**, pilih:
+
+- **Mati** (bawaan): komputermu tidur seperti biasa.
+- **Tersambung daya**: komputer tidak tidur sendiri selama tersambung daya. Layar tetap bisa mati. Menutup laptop tetap membuatnya tidur.
+- **Laptop ditutup** (laptop): komputer tetap bekerja walau laptop ditutup, selama tersambung daya.
+
+Ini hanya berlaku selama **Gunakan komputer ini** (atau server Casama di komputer ini) aktif, dan hanya saat memakai daya listrik: cabut kabelnya dan komputer tidur seperti biasa. Tutup Casama dan semuanya kembali normal.
+
+- **Mac:** saat pertama kali kamu memilih **Laptop ditutup**, macOS meminta kamu mengizinkan helper Casama di **Pengaturan Sistem → Umum → Item Login**. Helper hanya menonaktifkan mode tidur selama Casama berjalan, Mac tersambung daya, dan suhunya tidak terlalu panas. Versi Mac App Store tidak bisa memakai Mac-mu untuk bot, jadi pengaturan ini tidak ada di sana.
+- **Windows:** Casama mengubah nilai rencana daya saat tersambung daya (tidur setelah, hibernasi setelah, aksi saat laptop ditutup) dan mengembalikan nilai milikmu ketika selesai.
+- **Linux:** Casama meminta systemd agar tidak masuk mode tidur, termasuk saat laptop ditutup, selama Casama berjalan.
+
+Simpan laptop yang tertutup di tempat yang tetap sejuk, bukan di dalam tas.
+
 ### Bot yang sebelumnya ada di komputermu
 
 Bot yang dipindahkan ke komputermu sebelum pembaruan ini sudah kembali ke komputernya sendiri, di **Otomatis**, dan tetap diizinkan di komputermu. Bot memberitahumu sekali di chat-nya. File yang dibuatnya di komputermu tetap ada, dan file di komputernya sendiri bisa dijangkau lagi.

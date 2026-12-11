@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'builds_in_use_card.dart' show adminBuildsInUseProvider, newestBuildsByPlatform;
 import '../../core/providers.dart';
 import '../../core/remote_config.dart';
 import '../../core/widgets.dart';
@@ -389,6 +390,7 @@ class _AppSettingsSheetState extends ConsumerState<_AppSettingsSheet> {
             enabled: _loaded,
             onChanged: (v) => setState(() => _data = v),
             onValidChanged: (valid) => setState(() => _formValid = valid),
+            newestBuilds: newestBuildsByPlatform(ref.watch(adminBuildsInUseProvider).value),
           )
         else
           AdminJsonEditor(

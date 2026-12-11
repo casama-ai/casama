@@ -58,6 +58,11 @@ add_subdirectory(${FLUTTER_MANAGED_DIR})
 # Application build; see runner/CMakeLists.txt.
 add_subdirectory("runner")
 
+# Microsoft Store updates (D8, docs/UPDATE-PROMPTS-PLAN.md): the `casama/msstore` channel, in every
+# build (outside a Store MSIX it answers "not_packaged").
+add_subdirectory("msstore")
+target_link_libraries(${BINARY_NAME} PRIVATE casama_msstore)
+
 # In-app browser (docs/WINDOWS-BROWSER-PLAN.md): compiled into the runner only with the build switch
 # (scripts/app-browser-switch.sh writes app-browser.on; CI sets CASAMA_APP_BROWSER). Not cached, so
 # `app-browser-switch.sh off` always takes effect (the Linux lesson, linux/CMakeLists.txt).

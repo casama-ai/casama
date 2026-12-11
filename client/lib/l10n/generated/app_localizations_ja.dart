@@ -4015,6 +4015,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4886,6 +4889,24 @@ class AppLocalizationsJa extends AppLocalizations {
       'このコンピューター向けのリリースがまだ公開されていないため、比較できるバージョンがありません。';
 
   @override
+  String get updateBannerTitle => 'Casamaの新しいバージョンの準備ができました';
+
+  @override
+  String get updateNewVersion => 'アップデートがあります';
+
+  @override
+  String get updateDownloaded => 'Casamaの新しいバージョンをダウンロードしました';
+
+  @override
+  String get updateRestart => '再起動';
+
+  @override
+  String get updateWebUpdated => 'Casamaをアップデートしました';
+
+  @override
+  String get updateReload => '再読み込み';
+
+  @override
   String updateReady(String version) {
     return 'Casama $versionが利用可能です';
   }
@@ -4905,6 +4926,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => '前回のアップデートからの変更点です。';
+
+  @override
+  String get whatsNew162Updates =>
+      '新しいバージョンの準備ができるとCasamaがお知らせします。Webアプリは、お留守の間に自動でアップデートされます。';
 
   @override
   String get whatsNew010Calls => 'ボットに通話して相談できます。字幕付きで音声で答えてくれます。';
@@ -5723,7 +5748,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get serviceDown => '停止中';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => '未確認';
 
   @override
   String get serviceOk => '正常';
@@ -21421,7 +21446,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return '毎月の更新：$amount';
   }
 
   @override
@@ -21429,16 +21454,16 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'このペースだと約$days日でなくなります',
+      one: 'このペースだと約1日でなくなります',
+      zero: 'このペースだと今日なくなります',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return '全$count件を表示';
   }
 
   @override

@@ -4120,6 +4120,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -5030,6 +5033,24 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يُنشر أي إصدار لهذا الكمبيوتر بعد، لذا لا يوجد ما تُقارن به هذه النسخة.';
 
   @override
+  String get updateBannerTitle => 'إصدار جديد من Casama جاهز';
+
+  @override
+  String get updateNewVersion => 'يتوفر تحديث';
+
+  @override
+  String get updateDownloaded => 'تم تنزيل إصدار جديد من Casama';
+
+  @override
+  String get updateRestart => 'إعادة التشغيل';
+
+  @override
+  String get updateWebUpdated => 'تم تحديث Casama';
+
+  @override
+  String get updateReload => 'إعادة التحميل';
+
+  @override
   String updateReady(String version) {
     return 'يتوفر Casama $version';
   }
@@ -5049,6 +5070,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => 'إليك ما تغير منذ آخر تحديث.';
+
+  @override
+  String get whatsNew162Updates =>
+      'يخبرك Casama عندما يصبح إصدار جديد جاهزًا، ويحدّث تطبيق الويب نفسه أثناء غيابك.';
 
   @override
   String get whatsNew010Calls =>
@@ -5925,7 +5950,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get serviceDown => 'معطل';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => 'لم يتم التحقق بعد';
 
   @override
   String get serviceOk => 'يعمل';
@@ -22302,7 +22327,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return 'التجديدات: $amount شهريًا';
   }
 
   @override
@@ -22310,16 +22335,19 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: 'ينفد خلال $days يوم تقريبًا بهذا المعدّل',
+      many: 'ينفد خلال $days يومًا تقريبًا بهذا المعدّل',
+      few: 'ينفد خلال $days أيام تقريبًا بهذا المعدّل',
+      two: 'ينفد خلال يومين تقريبًا بهذا المعدّل',
+      one: 'ينفد خلال يوم واحد تقريبًا بهذا المعدّل',
+      zero: 'ينفد اليوم بهذا المعدّل',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return 'عرض الكل ($count)';
   }
 
   @override
@@ -24219,6 +24247,7 @@ class AppLocalizationsAr extends AppLocalizations {
       few: '$n مصادر',
       two: 'مصدران',
       one: 'مصدر واحد',
+      zero: 'لا مصادر',
     );
     return '$_temp0';
   }

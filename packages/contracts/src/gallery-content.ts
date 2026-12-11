@@ -97,6 +97,42 @@ const CrashReporterChoice = z.object({
   extension: CrashReporter.optional(),
 });
 
+// UPDATE-PROMPTS-PLAN D13: the oldest pubspec build (+N) each platform still accepts.
+const Build = z.number().int().min(1).max(10_000_000);
+export const PerPlatformBuild = z
+  .object({
+    ios: Build.optional(),
+    android: Build.optional(),
+    macos: Build.optional(),
+    windows: Build.optional(),
+    linux: Build.optional(),
+    web: Build.optional(),
+    chrome: Build.optional(),
+  })
+  .openapi("PerPlatformBuild", {
+    description: "A build number (the pubspec +N) per platform",
+  });
+
+// UPDATE-PROMPTS-PLAN D3, D4: the apps use 3, 7, 10 and 15 for any that are missing.
+export const UpdateNudge = z
+  .object({
+    after_days: z.number().int().min(0).max(60).optional().openapi({
+      description: "Days a newer build must be out before the banner shows (default 3)",
+    }),
+    snooze_days: z.number().int().min(1).max(90).optional().openapi({
+      description: "Days Later hides the banner (default 7)",
+    }),
+    web_idle_minutes: z.number().int().min(1).max(240).optional().openapi({
+      description: "Minutes without input before a web tab may reload itself (default 10)",
+    }),
+    web_check_minutes: z.number().int().min(5).max(240).optional().openapi({
+      description: "Minutes between web checks for a newer build while visible (default 15)",
+    }),
+  })
+  .openapi("UpdateNudge", {
+    description: "How the apps nudge toward a newer build; the app's defaults for missing ones",
+  });
+
 export const RemoteAppConfig = z
   .object({
     min_versions: PerPlatform.openapi({
@@ -129,6 +165,12 @@ export const RemoteAppConfig = z
       description:
         "The one crash reporter the apps run, per platform over default; taken on the next launch, and an app falls back to its build's own choice when the named one isn't in that build",
     }),
+    // UPDATE-PROMPTS-PLAN: optional, so older apps and servers ignore them.
+    min_builds: PerPlatformBuild.optional().openapi({
+      description:
+        "Apps below this build (the pubspec +N) on a platform must update first; set only when an old build breaks or has a security hole",
+    }),
+    update_nudge: UpdateNudge.optional(),
   })
   .openapi("RemoteAppConfig");
 

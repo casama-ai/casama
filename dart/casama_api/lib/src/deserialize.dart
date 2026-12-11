@@ -70,6 +70,8 @@ import 'package:casama_api/src/model/admin_failed_run.dart';
 import 'package:casama_api/src/model/admin_failed_run_code.dart';
 import 'package:casama_api/src/model/admin_failed_run_list.dart';
 import 'package:casama_api/src/model/admin_growth.dart';
+import 'package:casama_api/src/model/admin_growth_chat_availability.dart';
+import 'package:casama_api/src/model/admin_growth_chat_day.dart';
 import 'package:casama_api/src/model/admin_growth_cohort.dart';
 import 'package:casama_api/src/model/admin_growth_cohort_week.dart';
 import 'package:casama_api/src/model/admin_growth_connection_failure.dart';
@@ -274,6 +276,9 @@ import 'package:casama_api/src/model/browser_waiting_event.dart';
 import 'package:casama_api/src/model/browser_waiting_event_payload.dart';
 import 'package:casama_api/src/model/browser_waiting_resolved_event.dart';
 import 'package:casama_api/src/model/browser_waiting_resolved_event_payload.dart';
+import 'package:casama_api/src/model/builds_in_use.dart';
+import 'package:casama_api/src/model/builds_in_use_build.dart';
+import 'package:casama_api/src/model/builds_in_use_platform.dart';
 import 'package:casama_api/src/model/bundle_summary_event.dart';
 import 'package:casama_api/src/model/bundle_summary_event_payload.dart';
 import 'package:casama_api/src/model/bundle_summary_event_payload_waited_items_inner.dart';
@@ -859,6 +864,7 @@ import 'package:casama_api/src/model/payment_request_list.dart';
 import 'package:casama_api/src/model/payment_settings.dart';
 import 'package:casama_api/src/model/pending_invite.dart';
 import 'package:casama_api/src/model/pending_invite_list.dart';
+import 'package:casama_api/src/model/per_platform_build.dart';
 import 'package:casama_api/src/model/permission_bundle_item_decision.dart';
 import 'package:casama_api/src/model/personal_license_request.dart';
 import 'package:casama_api/src/model/phone_call.dart';
@@ -1252,6 +1258,7 @@ import 'package:casama_api/src/model/update_local_device_request.dart';
 import 'package:casama_api/src/model/update_mail_address_request.dart';
 import 'package:casama_api/src/model/update_memory_request.dart';
 import 'package:casama_api/src/model/update_notice.dart';
+import 'package:casama_api/src/model/update_nudge.dart';
 import 'package:casama_api/src/model/update_org_settings_request.dart';
 import 'package:casama_api/src/model/update_organization_request.dart';
 import 'package:casama_api/src/model/update_owner_alert_settings.dart';
@@ -1532,6 +1539,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminFailedRunList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowth':
           return AdminGrowth.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminGrowthChatAvailability':
+          return AdminGrowthChatAvailability.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminGrowthChatDay':
+          return AdminGrowthChatDay.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthCohort':
           return AdminGrowthCohort.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminGrowthCohortWeek':
@@ -1955,6 +1966,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BrowserWaitingResolvedEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrowserWaitingResolvedEventPayload':
           return BrowserWaitingResolvedEventPayload.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BuildsInUse':
+          return BuildsInUse.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BuildsInUseBuild':
+          return BuildsInUseBuild.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BuildsInUsePlatform':
+          return BuildsInUsePlatform.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BundleSummaryEvent':
           return BundleSummaryEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BundleSummaryEventPayload':
@@ -3215,6 +3232,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PendingInvite.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PendingInviteList':
           return PendingInviteList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PerPlatformBuild':
+          return PerPlatformBuild.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PermissionBundleItemDecision':
           return PermissionBundleItemDecision.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PersonalLicenseRequest':
@@ -4070,6 +4089,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return UpdateMemoryRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateNotice':
           return UpdateNotice.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UpdateNudge':
+          return UpdateNudge.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateOrgSettingsRequest':
           return UpdateOrgSettingsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UpdateOrganizationRequest':

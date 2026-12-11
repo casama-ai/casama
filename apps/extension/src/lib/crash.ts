@@ -90,7 +90,7 @@ export function parseStackFrames(stack?: string): StackFrame[] {
   for (const rawLine of stack.split("\n")) {
     const line = rawLine.trim();
     // V8: "at fn (url:line:col)" or "at url:line:col"
-    const v8 = line.match(/^at\s+(?:(.+?)\s+\()?(.+?):(\d+):(\d+)\)?$/);
+    const v8 = v8Frame(line);
     if (v8) {
       frames.push({
         function: v8[1] ? scrubCrashText(v8[1], 120) : "<anonymous>",
@@ -381,4 +381,26 @@ export function resetCrashForTest(): void {
   sentCount = 0;
   seenKeys.clear();
   installedContext = null;
+}
+
+/**
+ * "at fn (url:line:col)" or "at url:line:col" as [, fn, url, line, col], like the regex it replaces
+ * (`^at\s+(?:(.+?)\s+\()?(.+?):(\d+):(\d+)\)?$`, which backtracked on long lines).
+ */
+function v8Frame(line: string): (string | undefined)[] | null {
+  const at = /^at\s+/.exec(line);
+  if (!at) return null;
+  const body = line.slice(at[0].length);
+  const loc = (s: string) => {
+    const t = s.endsWith(")") ? s.slice(0, -1) : s;
+    const m = /:(\d+):(\d+)$/.exec(t);
+    return m && m.index > 0 ? [t.slice(0, m.index), m[1], m[2]] : null;
+  };
+  const paren = /\s+\(/.exec(body);
+  if (paren && paren.index > 0) {
+    const l = loc(body.slice(paren.index + paren[0].length));
+    if (l) return [line, body.slice(0, paren.index), ...l];
+  }
+  const l = loc(body);
+  return l ? [line, undefined, ...l] : null;
 }

@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:pub_semver/pub_semver.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/app_update/app_update.dart' show readCurrentBuild;
 import '../../core/push.dart';
 import '../../core/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -19,37 +19,28 @@ import '../settings/name_step.dart';
 import '../welcome/first_value_gate.dart' show FirstRunOverlayState;
 import '../welcome/heard_from_step.dart' show heardFromFirstRunProvider;
 
-/// What changed for people in each version, newest first, in plain words: what someone will notice,
-/// not how it was built (CHANGELOG.md is the developers' record). When pubspec.yaml's version goes
-/// up, add that version at the top with three to five lines, each a string in app_en.arb named
-/// `whatsNew<version><Topic>`. test/whats_new_test.dart fails until the current version has lines.
-Map<String, List<String>> whatsNewByVersion(AppLocalizations l10n) => {
-  '0.1.0': [l10n.whatsNew010Calls, l10n.whatsNew010Looks, l10n.whatsNew010AboutYou, l10n.whatsNew010SignIn, l10n.whatsNew010Sites],
+/// What changed for people, keyed by the first build that carries it, in plain words: what someone
+/// will notice, not how it was built (CHANGELOG.md is the developers' record). Builds are the key
+/// because every release keeps version 0.1.0 (docs/UPDATE-PROMPTS-PLAN.md D14). Not every build
+/// needs lines; add an entry when a build brings something worth telling, each line a string in
+/// app_en.arb named `whatsNew<build><Topic>`. The build-0 lines predate this and never show.
+Map<int, List<String>> whatsNewByBuild(AppLocalizations l10n) => {
+  162: [l10n.whatsNew162Updates],
+  0: [l10n.whatsNew010Calls, l10n.whatsNew010Looks, l10n.whatsNew010AboutYou, l10n.whatsNew010SignIn, l10n.whatsNew010Sites],
 };
 
-/// The version whose lines were shown last, or the version first opened.
-const whatsNewSeenKey = 'whatsNew.lastSeenVersion';
+/// The build whose lines were shown last, or the build first opened.
+const whatsNewSeenKey = 'whatsNew.lastSeenBuild';
 
-Version? _version(String value) {
-  try {
-    return Version.parse(value);
-  } on FormatException {
-    return null;
-  }
-}
+/// Where version-keyed installs (before builds were the key) start: they had seen up to here.
+const _legacySeenKey = 'whatsNew.lastSeenVersion';
+const _lastVersionKeyedBuild = 161;
 
-/// The lines of every version after [lastSeen] up to and including [current], newest first, so
-/// someone who skipped updates sees all they missed. Empty when a version can't be read.
-List<String> unseenChanges({required String lastSeen, required String current, required Map<String, List<String>> changelog}) {
-  final seen = _version(lastSeen);
-  final now = _version(current);
-  if (seen == null || now == null) return const <String>[];
-  final result = <String>[];
-  for (final entry in changelog.entries) {
-    final version = _version(entry.key);
-    if (version != null && version > seen && version <= now) result.addAll(entry.value);
-  }
-  return result;
+/// The lines of every build after [lastSeen] up to and including [current], newest first, so
+/// someone who skipped updates sees all they missed.
+List<String> unseenChanges({required int lastSeen, required int current, required Map<int, List<String>> changelog}) {
+  final builds = changelog.keys.where((b) => b > lastSeen && b <= current).toList()..sort((a, b) => b.compareTo(a));
+  return [for (final b in builds) ...changelog[b]!];
 }
 
 /// Shows what's new once, the first time the signed-in app opens after an update. Never on a fresh
@@ -84,13 +75,15 @@ class _WhatsNewGateState extends ConsumerState<WhatsNewGate> {
     if (!mounted) return;
     final l10n = context.l10n;
     try {
-      final current = (await PackageInfo.fromPlatform()).version;
+      final info = await PackageInfo.fromPlatform();
+      final current = await readCurrentBuild();
+      if (current == null) return;
       final prefs = await SharedPreferences.getInstance();
-      final lastSeen = prefs.getString(whatsNewSeenKey);
-      final lines = lastSeen == null ? const <String>[] : unseenChanges(lastSeen: lastSeen, current: current, changelog: whatsNewByVersion(l10n));
-      // A fresh install (nothing seen yet), the same version, or an update with no lines.
+      final lastSeen = prefs.getInt(whatsNewSeenKey) ?? (prefs.getString(_legacySeenKey) != null ? _lastVersionKeyedBuild : null);
+      final lines = lastSeen == null ? const <String>[] : unseenChanges(lastSeen: lastSeen, current: current, changelog: whatsNewByBuild(l10n));
+      // A fresh install (nothing seen yet), the same build, or an update with no lines.
       if (lines.isEmpty) {
-        if (lastSeen != current) await prefs.setString(whatsNewSeenKey, current);
+        if (lastSeen != current) await prefs.setInt(whatsNewSeenKey, current);
         return;
       }
       if (!mounted) return;
@@ -104,9 +97,9 @@ class _WhatsNewGateState extends ConsumerState<WhatsNewGate> {
       }
       if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
       // Seen the moment it shows, so it never comes back for this version.
-      await prefs.setString(whatsNewSeenKey, current);
+      await prefs.setInt(whatsNewSeenKey, current);
       if (!mounted) return;
-      await showWhatsNew(context, version: current, lines: lines);
+      await showWhatsNew(context, version: '${info.version} ($current)', lines: lines);
     } catch (_) {
       // No version or preferences (widget tests, a locked keychain): nothing to show.
     }

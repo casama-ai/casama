@@ -37,6 +37,10 @@ void main() {
           expect(find.byKey(Key(key)), findsOneWidget, reason: key);
         }
         expect(find.text('cloud_daily_cap'), findsOneWidget);
+        // Chat availability from the chat canary (CHAT-RESILIENCE-PLAN §8).
+        expect(find.byKey(const Key('growthChatAvailability')), findsOneWidget);
+        expect(find.text('99.58%'), findsOneWidget);
+        expect(find.text('12 min down of 2,880 measured'), findsOneWidget);
 
         // Retention & Sources sub-tab
         await tester.tap(find.text('Retention & Sources'));

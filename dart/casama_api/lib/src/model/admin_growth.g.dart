@@ -55,6 +55,8 @@ abstract class _$AdminGrowthCWProxy {
     List<AdminGrowthUnservedLanguage>? unservedLanguages,
   );
 
+  AdminGrowth chatAvailability(AdminGrowthChatAvailability? chatAvailability);
+
   AdminGrowth conversion(AdminGrowthConversion? conversion);
 
   /// Creates a new instance with the provided field values.
@@ -89,6 +91,7 @@ abstract class _$AdminGrowthCWProxy {
     int? bySourceOther,
     List<AdminGrowthLanguage>? byLanguage,
     List<AdminGrowthUnservedLanguage>? unservedLanguages,
+    AdminGrowthChatAvailability? chatAvailability,
     AdminGrowthConversion? conversion,
   });
 }
@@ -182,6 +185,10 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
   ) => call(unservedLanguages: unservedLanguages);
 
   @override
+  AdminGrowth chatAvailability(AdminGrowthChatAvailability? chatAvailability) =>
+      call(chatAvailability: chatAvailability);
+
+  @override
   AdminGrowth conversion(AdminGrowthConversion? conversion) =>
       call(conversion: conversion);
 
@@ -218,6 +225,7 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
     Object? bySourceOther = const $CopyWithPlaceholder(),
     Object? byLanguage = const $CopyWithPlaceholder(),
     Object? unservedLanguages = const $CopyWithPlaceholder(),
+    Object? chatAvailability = const $CopyWithPlaceholder(),
     Object? conversion = const $CopyWithPlaceholder(),
   }) {
     return AdminGrowth(
@@ -316,6 +324,10 @@ class _$AdminGrowthCWProxyImpl implements _$AdminGrowthCWProxy {
           ? _value.unservedLanguages
           // ignore: cast_nullable_to_non_nullable
           : unservedLanguages as List<AdminGrowthUnservedLanguage>?,
+      chatAvailability: chatAvailability == const $CopyWithPlaceholder()
+          ? _value.chatAvailability
+          // ignore: cast_nullable_to_non_nullable
+          : chatAvailability as AdminGrowthChatAvailability?,
       conversion: conversion == const $CopyWithPlaceholder()
           ? _value.conversion
           // ignore: cast_nullable_to_non_nullable
@@ -444,6 +456,12 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
             )
             .toList(),
       ),
+      chatAvailability: $checkedConvert(
+        'chat_availability',
+        (v) => v == null
+            ? null
+            : AdminGrowthChatAvailability.fromJson(v as Map<String, dynamic>),
+      ),
       conversion: $checkedConvert(
         'conversion',
         (v) => v == null
@@ -470,6 +488,7 @@ AdminGrowth _$AdminGrowthFromJson(Map<String, dynamic> json) => $checkedCreate(
     'bySourceOther': 'by_source_other',
     'byLanguage': 'by_language',
     'unservedLanguages': 'unserved_languages',
+    'chatAvailability': 'chat_availability',
   },
 );
 
@@ -500,5 +519,6 @@ Map<String, dynamic> _$AdminGrowthToJson(AdminGrowth instance) =>
       'unserved_languages': ?instance.unservedLanguages
           ?.map((e) => e.toJson())
           .toList(),
+      'chat_availability': ?instance.chatAvailability?.toJson(),
       'conversion': ?instance.conversion?.toJson(),
     };

@@ -40,6 +40,22 @@ Un bot può copiare un file o una cartella tra il suo computer e il tuo, fino a 
 
 Con **Automatico**, il bot continua con il proprio computer e ti dice cosa ha dovuto aspettare. Nulla appare come guasto. Con **Solo il mio computer** ricevi l’avviso “il tuo computer è offline”. Il tuo computer non consuma mai le ore di computer del tuo piano.
 
+### Tienilo sveglio, anche a coperchio chiuso
+
+Per i bot, un computer in sospensione è un computer spento. In **Impostazioni → Usa questo computer per i bot → Tieni sveglio questo computer** scegli:
+
+- **Disattivato** (predefinito): il tuo computer va in sospensione come sempre.
+- **Collegato alla corrente**: non va in sospensione da solo finché è collegato alla corrente. Lo schermo può comunque spegnersi. Chiudendo il coperchio, invece, va in sospensione.
+- **Coperchio chiuso** (portatili): continua a lavorare anche a coperchio chiuso, finché è collegato alla corrente.
+
+Vale solo finché **Usa questo computer** (o un server Casama su questo computer) è attivo, e solo con l'alimentazione di rete: scollegalo e va in sospensione come al solito. Chiudi Casama e tutto torna normale.
+
+- **Mac:** la prima volta che scegli **Coperchio chiuso**, macOS ti chiede di consentire l'helper di Casama in **Impostazioni di Sistema → Generali → Elementi login**. L'helper disattiva la sospensione solo mentre Casama è in esecuzione, il Mac è collegato alla corrente e non si surriscalda. La versione Mac App Store non può usare il tuo Mac per i bot, quindi non ha questa impostazione.
+- **Windows:** Casama modifica i valori del tuo piano di alimentazione con alimentazione collegata (sospensione dopo, ibernazione dopo, azione alla chiusura del coperchio) e ripristina i tuoi valori quando ha finito.
+- **Linux:** Casama chiede a systemd di non andare in sospensione, anche alla chiusura del coperchio, finché Casama è in esecuzione.
+
+Tieni un portatile chiuso in un posto dove possa restare fresco, non in una borsa.
+
 ### Bot che prima erano sul tuo computer
 
 I bot spostati sul tuo computer prima di questo aggiornamento sono tornati sul proprio computer, su **Automatico**, e sono ancora consentiti sul tuo. Il bot te lo dice una volta nella sua chat. I file che ha creato sul tuo computer sono ancora lì, e i file sul suo computer sono di nuovo raggiungibili.

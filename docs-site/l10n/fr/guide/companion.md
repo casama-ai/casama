@@ -40,6 +40,22 @@ Un bot peut copier un fichier ou un dossier entre son ordinateur et le vôtre, j
 
 Avec **Automatique**, le bot continue avec son propre ordinateur et vous dit ce qui a dû attendre. Rien n'apparaît comme cassé. Avec **Uniquement mon ordinateur**, vous recevez l'avis « votre ordinateur est hors ligne ». Votre propre ordinateur n'utilise jamais les heures d'ordinateur de votre forfait.
 
+### Le garder éveillé, même capot fermé
+
+Pour les bots, un ordinateur en veille est un ordinateur éteint. Dans **Réglages → Utiliser cet ordinateur pour les bots → Garder cet ordinateur éveillé**, choisissez :
+
+- **Désactivé** (par défaut) : votre ordinateur se met en veille comme d'habitude.
+- **Sur secteur** : il ne se met pas en veille tout seul tant qu'il est sur secteur. L'écran peut quand même s'éteindre. Fermer le capot le met toujours en veille.
+- **Capot fermé** (ordinateurs portables) : il continue aussi de travailler capot fermé tant qu'il est sur secteur.
+
+Cela ne vaut que lorsque **Utiliser cet ordinateur** (ou un serveur Casama sur cet ordinateur) est activé, et uniquement sur secteur : débranchez-le et il se met en veille comme d'habitude. Quittez Casama et tout redevient normal.
+
+- **Mac :** la première fois que vous choisissez **Capot fermé**, macOS vous demande d'autoriser l'assistant de Casama dans **Réglages Système → Général → Éléments de connexion**. L'assistant ne désactive la mise en veille que lorsque Casama est en cours d'exécution, que le Mac est sur secteur et qu'il ne chauffe pas trop. La version Mac App Store ne peut pas utiliser votre Mac pour les bots, elle n'a donc pas ce réglage.
+- **Windows :** Casama modifie les valeurs « sur secteur » de votre plan d'alimentation (mise en veille après, veille prolongée après, action de fermeture du capot) et rétablit vos propres valeurs quand il a terminé.
+- **Linux :** Casama demande à systemd de ne pas mettre l'ordinateur en veille, y compris à la fermeture du capot, tant que Casama est en cours d'exécution.
+
+Rangez un ordinateur portable fermé dans un endroit où il reste au frais, pas dans un sac.
+
 ### Les bots qui étaient sur votre ordinateur auparavant
 
 Les bots qui avaient été déplacés sur votre ordinateur avant cette mise à jour sont de retour sur leur propre ordinateur, en mode **Automatique**, et restent autorisés sur le vôtre. Le bot vous le dit une fois dans sa discussion. Les fichiers qu'il a créés sur votre ordinateur y sont toujours, et les fichiers de son propre ordinateur sont de nouveau accessibles.

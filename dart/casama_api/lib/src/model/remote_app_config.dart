@@ -6,8 +6,10 @@
 import 'package:casama_api/src/model/announcement.dart';
 import 'package:casama_api/src/model/remote_app_config_min_versions.dart';
 import 'package:casama_api/src/model/remote_app_config_update_urls.dart';
+import 'package:casama_api/src/model/per_platform_build.dart';
 import 'package:casama_api/src/model/remote_app_config_crash_reporter.dart';
 import 'package:casama_api/src/model/remote_app_config_maintenance.dart';
+import 'package:casama_api/src/model/update_nudge.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -44,6 +46,10 @@ class RemoteAppConfig {
      this.names,
 
      this.crashReporter,
+
+     this.minBuilds,
+
+     this.updateNudge,
   });
 
   @JsonKey(
@@ -171,6 +177,30 @@ class RemoteAppConfig {
 
 
 
+  @JsonKey(
+    
+    name: r'min_builds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final PerPlatformBuild? minBuilds;
+
+
+
+  @JsonKey(
+    
+    name: r'update_nudge',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final UpdateNudge? updateNudge;
+
+
+
 
 
     @override
@@ -184,7 +214,9 @@ class RemoteAppConfig {
       other.prompts == prompts &&
       other.quickReactions == quickReactions &&
       other.names == names &&
-      other.crashReporter == crashReporter;
+      other.crashReporter == crashReporter &&
+      other.minBuilds == minBuilds &&
+      other.updateNudge == updateNudge;
 
     @override
     int get hashCode =>
@@ -197,7 +229,9 @@ class RemoteAppConfig {
         prompts.hashCode +
         quickReactions.hashCode +
         names.hashCode +
-        crashReporter.hashCode;
+        crashReporter.hashCode +
+        minBuilds.hashCode +
+        updateNudge.hashCode;
 
   factory RemoteAppConfig.fromJson(Map<String, dynamic> json) => _$RemoteAppConfigFromJson(json);
 

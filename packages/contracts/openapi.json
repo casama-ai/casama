@@ -15395,6 +15395,100 @@
           "available"
         ]
       },
+      "BuildsInUse": {
+        "type": "object",
+        "properties": {
+          "platforms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildsInUsePlatform"
+            }
+          }
+        },
+        "required": [
+          "platforms"
+        ]
+      },
+      "BuildsInUsePlatform": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "distribution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the app was installed (play, app_store, download…), when the app says"
+          },
+          "active_7d": {
+            "type": "integer",
+            "description": "Installs seen in the last 7 days"
+          },
+          "newest_build_24h": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The newest build seen in the last 24 hours; warn when min_build is above it"
+          },
+          "newest_build": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "on_newest": {
+            "type": "integer",
+            "description": "Installs on newest_build"
+          },
+          "below_min": {
+            "type": "integer",
+            "description": "Installs below min_build"
+          },
+          "min_build": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The platform's min_builds setting, if any"
+          },
+          "builds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildsInUseBuild"
+            },
+            "description": "Installs per build, newest first, at most 10"
+          }
+        },
+        "required": [
+          "platform",
+          "distribution",
+          "active_7d",
+          "newest_build_24h",
+          "newest_build",
+          "on_newest",
+          "below_min",
+          "min_build",
+          "builds"
+        ]
+      },
+      "BuildsInUseBuild": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "integer"
+          },
+          "installs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "build",
+          "installs"
+        ]
+      },
       "ServerCapacity": {
         "type": "object",
         "properties": {
@@ -17196,6 +17290,9 @@
               "$ref": "#/components/schemas/AdminGrowthUnservedLanguage"
             }
           },
+          "chat_availability": {
+            "$ref": "#/components/schemas/AdminGrowthChatAvailability"
+          },
           "conversion": {
             "$ref": "#/components/schemas/AdminGrowthConversion"
           }
@@ -17628,6 +17725,68 @@
           "language",
           "name",
           "people"
+        ]
+      },
+      "AdminGrowthChatAvailability": {
+        "type": "object",
+        "properties": {
+          "uptime": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "checked_minutes": {
+            "type": "integer"
+          },
+          "down_minutes": {
+            "type": "integer"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminGrowthChatDay"
+            }
+          }
+        },
+        "required": [
+          "uptime",
+          "checked_minutes",
+          "down_minutes",
+          "days"
+        ]
+      },
+      "AdminGrowthChatDay": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "checked_minutes": {
+            "type": "integer"
+          },
+          "down_minutes": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "worst_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "day",
+          "checked_minutes",
+          "down_minutes",
+          "uptime",
+          "worst_ms"
         ]
       },
       "AdminGrowthConversion": {
@@ -29903,6 +30062,12 @@
               }
             },
             "description": "The one crash reporter the apps run, per platform over default; taken on the next launch, and an app falls back to its build's own choice when the named one isn't in that build"
+          },
+          "min_builds": {
+            "$ref": "#/components/schemas/PerPlatformBuild"
+          },
+          "update_nudge": {
+            "$ref": "#/components/schemas/UpdateNudge"
           }
         },
         "required": [
@@ -29968,6 +30133,77 @@
           "body",
           "level"
         ]
+      },
+      "PerPlatformBuild": {
+        "type": "object",
+        "properties": {
+          "ios": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "android": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "macos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "windows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "linux": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "web": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "chrome": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          }
+        },
+        "description": "Apps below this build (the pubspec +N) on a platform must update first; set only when an old build breaks or has a security hole"
+      },
+      "UpdateNudge": {
+        "type": "object",
+        "properties": {
+          "after_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60,
+            "description": "Days a newer build must be out before the banner shows (default 3)"
+          },
+          "snooze_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Days Later hides the banner (default 7)"
+          },
+          "web_idle_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240,
+            "description": "Minutes without input before a web tab may reload itself (default 10)"
+          },
+          "web_check_minutes": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 240,
+            "description": "Minutes between web checks for a newer build while visible (default 15)"
+          }
+        },
+        "description": "How the apps nudge toward a newer build; the app's defaults for missing ones"
       },
       "EmailCopySettings": {
         "type": "object",
@@ -63470,6 +63706,52 @@
               "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/builds-in-use": {
+      "get": {
+        "operationId": "adminBuildsInUse",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "App installs active in the last 7 days by build, per platform (owner only)",
+        "responses": {
+          "200": {
+            "description": "App installs active in the last 7 days by build, per platform (owner only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildsInUse"
                 }
               }
             }

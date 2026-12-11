@@ -4020,6 +4020,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adminMinVersions => 'Minimum versions & update links';
 
   @override
+  String get adminMinBuildHint => 'Min build (e.g. 160)';
+
+  @override
   String get adminMinVersionHint => 'Min version (x.y.z)';
 
   @override
@@ -4891,6 +4894,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noReleasesToCheck => '이 컴퓨터용으로 게시된 릴리스가 아직 없어 현재 버전과 비교할 수 없어요.';
 
   @override
+  String get updateBannerTitle => 'Casama 새 버전이 준비되었어요';
+
+  @override
+  String get updateNewVersion => '업데이트 가능';
+
+  @override
+  String get updateDownloaded => 'Casama 새 버전을 다운로드했어요';
+
+  @override
+  String get updateRestart => '재시작';
+
+  @override
+  String get updateWebUpdated => 'Casama가 업데이트되었어요';
+
+  @override
+  String get updateReload => '새로고침';
+
+  @override
   String updateReady(String version) {
     return 'Casama $version 버전을 사용할 수 있어요';
   }
@@ -4910,6 +4931,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get whatsNewSubtitle => '이전 업데이트 이후 달라진 점이에요.';
+
+  @override
+  String get whatsNew162Updates =>
+      '새 버전이 준비되면 Casama가 알려 드려요. 웹 앱은 자리를 비운 사이에 알아서 업데이트돼요.';
 
   @override
   String get whatsNew010Calls => '봇에게 통화를 걸어 대화해 보세요. 자막과 함께 소리 내어 답해 줘요.';
@@ -5729,7 +5754,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get serviceDown => '중단됨';
 
   @override
-  String get serviceNotChecked => 'Not checked';
+  String get serviceNotChecked => '확인 안 됨';
 
   @override
   String get serviceOk => '정상';
@@ -21455,7 +21480,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String vendorMonthlyRenewals(String amount) {
-    return 'Renewals: $amount a month';
+    return '갱신: 월 $amount';
   }
 
   @override
@@ -21463,16 +21488,16 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Runs out in about $days days at this pace',
-      one: 'Runs out in about 1 day at this pace',
-      zero: 'Runs out today at this pace',
+      other: '이 속도면 약 $days일 후 소진돼요',
+      one: '이 속도면 약 1일 후 소진돼요',
+      zero: '이 속도면 오늘 소진돼요',
     );
     return '$_temp0';
   }
 
   @override
   String vendorHistoryShowAll(int count) {
-    return 'Show all $count';
+    return '모두 보기 ($count)';
   }
 
   @override

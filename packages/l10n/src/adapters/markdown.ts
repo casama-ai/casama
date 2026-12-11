@@ -127,9 +127,16 @@ function frontMatterValue(
   next: Line | undefined,
   at: { key: number; column: number; field: string },
 ): Segment | null {
-  const m = /^([^\s:#][^:]*):([ \t]+)(.*?)[ \t]*$/.exec(line.text.slice(at.key));
-  if (!m) return null;
-  const [, name = "", gap = "", raw = ""] = m;
+  // Key and gap by regex, the value by slicing: `(.*?)[ \t]*$` backtracked on long lines.
+  const text = line.text.slice(at.key);
+  const head = /^([^\s:#][^:]*):([ \t]+)/.exec(text);
+  if (!head) return null;
+  const [, name = "", gap = ""] = head;
+  let rawEnd = text.length;
+  while (rawEnd > head[0].length && (text[rawEnd - 1] === " " || text[rawEnd - 1] === "\t"))
+    rawEnd--;
+  const raw = text.slice(head[0].length, rawEnd);
+  if (raw.includes("\n")) return null;
   const field = at.field;
   const start = line.start + at.key + name.length + 1 + gap.length;
 

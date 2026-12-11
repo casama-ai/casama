@@ -27,6 +27,10 @@ abstract class _$RemoteAppConfigCWProxy {
 
   RemoteAppConfig crashReporter(RemoteAppConfigCrashReporter? crashReporter);
 
+  RemoteAppConfig minBuilds(PerPlatformBuild? minBuilds);
+
+  RemoteAppConfig updateNudge(UpdateNudge? updateNudge);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteAppConfig(...).copyWith.fieldName(value)`.
@@ -46,6 +50,8 @@ abstract class _$RemoteAppConfigCWProxy {
     List<String>? quickReactions,
     Map<String, Map<String, String>>? names,
     RemoteAppConfigCrashReporter? crashReporter,
+    PerPlatformBuild? minBuilds,
+    UpdateNudge? updateNudge,
   });
 }
 
@@ -94,6 +100,14 @@ class _$RemoteAppConfigCWProxyImpl implements _$RemoteAppConfigCWProxy {
   RemoteAppConfig crashReporter(RemoteAppConfigCrashReporter? crashReporter) =>
       call(crashReporter: crashReporter);
 
+  @override
+  RemoteAppConfig minBuilds(PerPlatformBuild? minBuilds) =>
+      call(minBuilds: minBuilds);
+
+  @override
+  RemoteAppConfig updateNudge(UpdateNudge? updateNudge) =>
+      call(updateNudge: updateNudge);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `RemoteAppConfig(...).copyWith.fieldName(value)`.
@@ -114,6 +128,8 @@ class _$RemoteAppConfigCWProxyImpl implements _$RemoteAppConfigCWProxy {
     Object? quickReactions = const $CopyWithPlaceholder(),
     Object? names = const $CopyWithPlaceholder(),
     Object? crashReporter = const $CopyWithPlaceholder(),
+    Object? minBuilds = const $CopyWithPlaceholder(),
+    Object? updateNudge = const $CopyWithPlaceholder(),
   }) {
     return RemoteAppConfig(
       minVersions:
@@ -159,6 +175,14 @@ class _$RemoteAppConfigCWProxyImpl implements _$RemoteAppConfigCWProxy {
           ? _value.crashReporter
           // ignore: cast_nullable_to_non_nullable
           : crashReporter as RemoteAppConfigCrashReporter?,
+      minBuilds: minBuilds == const $CopyWithPlaceholder()
+          ? _value.minBuilds
+          // ignore: cast_nullable_to_non_nullable
+          : minBuilds as PerPlatformBuild?,
+      updateNudge: updateNudge == const $CopyWithPlaceholder()
+          ? _value.updateNudge
+          // ignore: cast_nullable_to_non_nullable
+          : updateNudge as UpdateNudge?,
     );
   }
 }
@@ -240,6 +264,17 @@ RemoteAppConfig _$RemoteAppConfigFromJson(
             ? null
             : RemoteAppConfigCrashReporter.fromJson(v as Map<String, dynamic>),
       ),
+      minBuilds: $checkedConvert(
+        'min_builds',
+        (v) => v == null
+            ? null
+            : PerPlatformBuild.fromJson(v as Map<String, dynamic>),
+      ),
+      updateNudge: $checkedConvert(
+        'update_nudge',
+        (v) =>
+            v == null ? null : UpdateNudge.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -248,6 +283,8 @@ RemoteAppConfig _$RemoteAppConfigFromJson(
     'updateUrls': 'update_urls',
     'quickReactions': 'quick_reactions',
     'crashReporter': 'crash_reporter',
+    'minBuilds': 'min_builds',
+    'updateNudge': 'update_nudge',
   },
 );
 
@@ -263,4 +300,6 @@ Map<String, dynamic> _$RemoteAppConfigToJson(RemoteAppConfig instance) =>
       'quick_reactions': ?instance.quickReactions,
       'names': ?instance.names,
       'crash_reporter': ?instance.crashReporter?.toJson(),
+      'min_builds': ?instance.minBuilds?.toJson(),
+      'update_nudge': ?instance.updateNudge?.toJson(),
     };

@@ -489,7 +489,7 @@ void main() {
   });
 
   testWidgets('WhatsNewGate yields while first-run onboarding covers the screen', (tester) async {
-    SharedPreferences.setMockInitialValues({whatsNewSeenKey: '0.0.1'});
+    SharedPreferences.setMockInitialValues({whatsNewSeenKey: 1});
     FirstRunOverlayState.covered = true;
     addTearDown(() => FirstRunOverlayState.covered = false);
     final backend = FakeBackend()..about = FakeBackend().about.copyWith(nameAsked: true);
