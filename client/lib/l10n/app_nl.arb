@@ -110,6 +110,8 @@
   "send": "Versturen",
   "stop": "Stoppen",
   "thinking": "Denken…",
+  "chatTakingLonger": "Duurt langer dan normaal…",
+  "chatDelayed": "Chats lopen vertraging op. Tik voor de status",
   "checkingItsWork": "Werk controleren…",
   "mapFullScreen": "Volledig scherm",
   "mapTitle": "Kaart",

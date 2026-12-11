@@ -110,6 +110,8 @@
   "send": "Gönder",
   "stop": "Durdur",
   "thinking": "Düşünüyor…",
+  "chatTakingLonger": "Normalden uzun sürüyor…",
+  "chatDelayed": "Sohbetler gecikiyor. Durum için dokun",
   "checkingItsWork": "Yaptığını kontrol ediyor…",
   "mapFullScreen": "Tam ekran",
   "mapTitle": "Harita",

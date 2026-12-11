@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart' deferred as app_localizations_ar;
@@ -93,8 +93,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -102,9 +101,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -789,6 +786,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thinking…'**
   String get thinking;
+
+  /// Working line in a chat when the bot hasn't started on the message after 30 seconds (the server is slow or busy). One short line.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking longer than usual…'**
+  String get chatTakingLonger;
+
+  /// Working line in a chat when the bot still hasn't started after 3 minutes (an outage). Tapping it opens Casama's status page. The message is kept and answered later. One short line.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats are delayed. Tap for status'**
+  String get chatDelayed;
 
   /// Working line while the bot looks over a reply it took back before you saw it finished
   ///

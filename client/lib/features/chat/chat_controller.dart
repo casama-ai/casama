@@ -471,7 +471,13 @@ class ChatState {
     this.rerunId,
     this.reactions = const {},
     this.rechecking = false,
+    this.waitingSince,
   });
+
+  /// The active run hasn't sent anything since this chat started following it: it's queued, or
+  /// the server that runs chats isn't answering. The working line turns into a delay notice after
+  /// a while (CHAT-RESILIENCE-PLAN §6), so a stalled chat doesn't just say Thinking forever.
+  final DateTime? waitingSince;
 
   /// The bot's finished reply was taken back for a second look (a check before it reaches you):
   /// the working line says so until the bot does something else, instead of the reply vanishing.
@@ -544,7 +550,10 @@ class ChatState {
     String? rerunId,
     Map<String, List<ReactionGroup>>? reactions,
     bool? rechecking,
+    DateTime? waitingSince,
+    bool clearWaiting = false,
   }) => ChatState(
+    waitingSince: clearActiveRun || clearWaiting ? null : (waitingSince ?? this.waitingSince),
     rechecking: clearActiveRun ? false : (rechecking ?? this.rechecking),
     reactions: reactions ?? this.reactions,
     rerunId: rerunId ?? this.rerunId,
@@ -2118,6 +2127,7 @@ class ChatController extends Notifier<ChatState> {
       tokens: fresh ? 0 : null,
       tokensOut: fresh ? 0 : null,
       generationMs: fresh ? 0 : null,
+      waitingSince: fresh ? Haptic.debugClock() : null,
     );
     _appliedSeq = afterSeq;
     _silentTicks = 0;
@@ -2170,6 +2180,8 @@ class ChatController extends Notifier<ChatState> {
             if (e.seq > _appliedSeq) _appliedSeq = e.seq;
             _silentTicks = 0;
             _quietChecks = 0;
+            // The run is moving (a notice the API adds on its own doesn't prove that).
+            if (state.waitingSince != null && e.type != 'notice') state = state.copyWith(clearWaiting: true);
             try {
               apply(e);
             } catch (error, stack) {

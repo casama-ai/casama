@@ -3191,6 +3191,18 @@
       "funnels": []
     },
     {
+      "name": "saved_login_replace",
+      "by": ["server"],
+      "description": "Correcting a wrong saved login from the chat (2026-12-11). step: asked (a bot showed the in-app browser's sign-in card again for a site whose login is saved, because the person said it's wrong or the site refused it) or replaced (the person shared a login on that card, replacing the saved one). asked without replaced: declined, signed in on the page, or no answer.",
+      "properties": {
+        "step": {
+          "type": "string",
+          "values": ["asked", "replaced"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "app_browser_done_answered",
       "by": ["client"],
       "description": "What the person did with the in-app browser's done card. choice: back_to_chat (the card's button), stay (kept the page open) or closed (closed the browser with the card still showing).",
@@ -3670,8 +3682,8 @@
       "by": ["client"],
       "description": "The person tapped the jump-to-latest button in a chat, having scrolled away from the newest message. scroll_style: which thread scrolling was on (classic, the reversed list; turns, the pinned-question view, D-686), so the two can be compared. streaming: a reply was still arriving.",
       "properties": {
-        "scroll_style": {"type": "string", "values": ["classic", "turns"]},
-        "streaming": {"type": "boolean"}
+        "scroll_style": { "type": "string", "values": ["classic", "turns"] },
+        "streaming": { "type": "boolean" }
       },
       "funnels": []
     },
@@ -3680,8 +3692,8 @@
       "by": ["client"],
       "description": "An admin switched this device's chat scrolling (Admin console, Services, Advanced; D-686). from and to: classic (the reversed list) or turns (the pinned-question view).",
       "properties": {
-        "from": {"type": "string", "values": ["classic", "turns"]},
-        "to": {"type": "string", "values": ["classic", "turns"]}
+        "from": { "type": "string", "values": ["classic", "turns"] },
+        "to": { "type": "string", "values": ["classic", "turns"] }
       },
       "funnels": []
     },
@@ -6104,6 +6116,26 @@
           "type": "string",
           "values": ["max_steps_exceeded", "wall_time_exceeded", "budget_exceeded", "stuck_looping"]
         }
+      },
+      "funnels": []
+    },
+    {
+      "name": "chat_delay_notice_shown",
+      "by": ["client"],
+      "description": "A chat's working line turned into a delay notice because the run sent nothing (CHAT-RESILIENCE-PLAN §6, after the 2026-12-11 six-hour worker freeze): slow after 30 s (Taking longer than usual), delayed after 3 minutes (Chats are delayed, tap for status). Once per stage per run. wait_s: seconds since the chat started following the run.",
+      "properties": {
+        "stage": { "type": "string", "values": ["slow", "delayed"] },
+        "wait_s": { "type": "number" },
+        "source": { "type": "string", "values": ["chat"] }
+      },
+      "funnels": []
+    },
+    {
+      "name": "chat_delay_status_opened",
+      "by": ["client"],
+      "description": "The person tapped a chat's delay notice and opened status.casama.ai (CHAT-RESILIENCE-PLAN §6).",
+      "properties": {
+        "source": { "type": "string", "values": ["chat"] }
       },
       "funnels": []
     },

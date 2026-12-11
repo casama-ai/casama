@@ -110,6 +110,8 @@
   "send": "Enviar",
   "stop": "Detener",
   "thinking": "Pensando…",
+  "chatTakingLonger": "Tardando más de lo normal…",
+  "chatDelayed": "Los chats van con retraso. Toca para ver el estado",
   "checkingItsWork": "Revisando su trabajo…",
   "mapFullScreen": "Pantalla completa",
   "mapTitle": "Mapa",

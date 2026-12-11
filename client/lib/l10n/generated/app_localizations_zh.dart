@@ -378,6 +378,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get thinking => '思考中…';
 
   @override
+  String get chatTakingLonger => '比平时耗时更长…';
+
+  @override
+  String get chatDelayed => '聊天延迟。点按查看状态';
+
+  @override
   String get checkingItsWork => '正在检查结果…';
 
   @override
@@ -32740,6 +32746,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get thinking => '思考中…';
+
+  @override
+  String get chatTakingLonger => '比平常耗時更久…';
+
+  @override
+  String get chatDelayed => '聊天延遲。點按查看狀態';
 
   @override
   String get checkingItsWork => '正在檢查工作結果…';

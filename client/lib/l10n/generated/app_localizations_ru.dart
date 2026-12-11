@@ -391,6 +391,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thinking => 'Думает…';
 
   @override
+  String get chatTakingLonger => 'Дольше обычного…';
+
+  @override
+  String get chatDelayed =>
+      'Чаты работают с задержкой. Нажмите, чтобы узнать статус';
+
+  @override
   String get checkingItsWork => 'Проверяет свою работу…';
 
   @override

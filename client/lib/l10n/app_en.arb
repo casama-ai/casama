@@ -220,6 +220,14 @@
   "send": "Send",
   "stop": "Stop",
   "thinking": "Thinking…",
+  "chatTakingLonger": "Taking longer than usual…",
+  "@chatTakingLonger": {
+    "description": "Working line in a chat when the bot hasn't started on the message after 30 seconds (the server is slow or busy). One short line."
+  },
+  "chatDelayed": "Chats are delayed. Tap for status",
+  "@chatDelayed": {
+    "description": "Working line in a chat when the bot still hasn't started after 3 minutes (an outage). Tapping it opens Casama's status page. The message is kept and answered later. One short line."
+  },
   "checkingItsWork": "Checking its work…",
   "@checkingItsWork": {
     "description": "Working line while the bot looks over a reply it took back before you saw it finished"

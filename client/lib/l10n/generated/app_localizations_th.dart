@@ -387,6 +387,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get thinking => 'กำลังคิด…';
 
   @override
+  String get chatTakingLonger => 'ใช้เวลานานกว่าปกติ…';
+
+  @override
+  String get chatDelayed => 'แชทล่าช้า แตะเพื่อดูสถานะ';
+
+  @override
   String get checkingItsWork => 'กำลังตรวจทานคำตอบ…';
 
   @override

@@ -382,6 +382,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get thinking => '考え中…';
 
   @override
+  String get chatTakingLonger => 'いつもより時間がかかっています…';
+
+  @override
+  String get chatDelayed => 'チャットが遅延中です。タップして状況を確認';
+
+  @override
   String get checkingItsWork => '内容を確認中…';
 
   @override

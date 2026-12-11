@@ -186,6 +186,8 @@ const analyticsClientEvents = <String>{
   'snap_plug_missing',
   'admin_setting_save_failed',
   'card_interacted',
+  'chat_delay_notice_shown',
+  'chat_delay_status_opened',
   'product_link_opened',
   'identity_check_result',
   'update_check',

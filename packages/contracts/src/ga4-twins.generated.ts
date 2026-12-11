@@ -750,6 +750,14 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "surface",
     "layout"
   ],
+  "chat_delay_notice_shown": [
+    "stage",
+    "wait_s",
+    "source"
+  ],
+  "chat_delay_status_opened": [
+    "source"
+  ],
   "product_link_opened": [
     "from"
   ],

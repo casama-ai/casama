@@ -382,6 +382,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get thinking => '생각 중…';
 
   @override
+  String get chatTakingLonger => '평소보다 오래 걸리는 중…';
+
+  @override
+  String get chatDelayed => '채팅이 지연되고 있어요. 탭해서 상태 확인';
+
+  @override
   String get checkingItsWork => '답변 확인 중…';
 
   @override

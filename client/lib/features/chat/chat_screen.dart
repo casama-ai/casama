@@ -78,6 +78,7 @@ import 'widgets/bot_ui.dart';
 import 'widgets/bundle_summary_card.dart';
 import 'widgets/app_tiles.dart';
 import 'widgets/gallery_cards.dart';
+import 'widgets/chat_delay.dart';
 import 'widgets/chat_widgets.dart';
 import 'widgets/mentions.dart';
 import 'read_aloud.dart';
@@ -930,25 +931,32 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
-  /// Whether the turns thread's rows fit on one screen ([build] sets it, like the classic list's
-  /// shrinkWrap), and its first row.
-  var _turnsShort = false;
+  /// The turns thread's first row ([build] sets it).
   Object? _turnsFirstRow;
 
-  /// A chat that just opened: a short one shows from its first row, a long one from its newest.
-  /// The first rows (the day divider, the first messages) can land after the view mounts, and
-  /// turns keeps rows added at the start above the screen (so paging never moves what's read);
-  /// without this a three-message chat opened scrolled past its first message.
+  /// A chat that just opened: one that fits on screen shows from its first row, a longer one from
+  /// its newest. The first rows (the day divider, the first messages) can land after the view
+  /// mounts, and turns keeps rows added at the start above the screen (so paging never moves
+  /// what's read); without this a three-message chat opened scrolled past its first message.
+  /// Whether it fits is measured, not counted: a few long replies fill several screens, and build
+  /// 161 opened those on their first message.
   void _settleTurnsOpen() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_turns || _focusPending != null) return;
       final first = _turnsFirstRow;
-      if (_turnsShort && first != null) {
+      if (first != null && _turnsFits()) {
         unawaited(_turnsScroll.scrollTo(first, alignment: 0, animate: false));
       } else {
         unawaited(_turnsScroll.scrollToBottom(animate: false));
       }
     });
+  }
+
+  /// Whether the whole turns thread fits on screen as last laid out (nothing to scroll).
+  bool _turnsFits() {
+    if (!_turnsScroll.hasClients) return false;
+    final p = _turnsScroll.position;
+    return p.hasContentDimensions && p.maxScrollExtent - p.minScrollExtent <= 0.5;
   }
 
   /// Scrolls to the searched message: exactly when its row is built, else a rough jump first so
@@ -1976,7 +1984,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         }
                       }
                     }
-                    _turnsShort = shortThread;
                     _turnsFirstRow = rows.isEmpty ? null : _turnsId(rows.first.key);
                     return NotificationListener<TurnScrollNotification>(
                       onNotification: _onTurnsScroll,
@@ -2972,6 +2979,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       botSide('working', chat.activeBotId);
       final (who, face) = workingBot();
       final status = workingStatus() ?? (chat.rechecking ? context.l10n.checkingItsWork : context.l10n.thinking);
+      final waiting = chat.running && workingStatus() == null && !chat.rechecking ? chat.waitingSince : null;
       // Right after a finished reply the run usually just wraps up (usage, memory): wait a moment
       // before saying Thinking, so it doesn't flash under the answer and vanish.
       final afterReply = last is MessageEntry && last.role == 'assistant' && !last.streaming;
@@ -2996,10 +3004,36 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       },
                       child: WorkingIndicator(status: status, botName: who, botAvatar: face, showIcon: !widget.group),
                     )
+                  : waiting != null
+                  // Nothing from the run yet: after a while say it's slow, then that chats are
+                  // delayed, with the status page a tap away (CHAT-RESILIENCE-PLAN §6).
+                  ? ChatDelayWatch(
+                      since: waiting,
+                      builder: (context, stage) {
+                        final line = WorkingIndicator(
+                          status: switch (stage) {
+                            0 => status,
+                            1 => context.l10n.chatTakingLonger,
+                            _ => context.l10n.chatDelayed,
+                          },
+                          botName: who,
+                          botAvatar: face,
+                          showIcon: !widget.group,
+                        );
+                        return stage < 2
+                            ? line
+                            : GestureDetector(
+                                key: const Key('chatDelayStatus'),
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => openChatStatus('chat'),
+                                child: line,
+                              );
+                      },
+                    )
                   : WorkingIndicator(status: status, botName: who, botAvatar: face, showIcon: !widget.group),
             ),
           ),
-          inputs: (status, who, face, afterReply, heldNotice),
+          inputs: (status, who, face, afterReply, heldNotice, waiting),
         ),
       );
     }

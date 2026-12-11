@@ -387,6 +387,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get thinking => 'Đang nghĩ…';
 
   @override
+  String get chatTakingLonger => 'Đang lâu hơn bình thường…';
+
+  @override
+  String get chatDelayed => 'Chat đang bị chậm. Chạm để xem trạng thái';
+
+  @override
   String get checkingItsWork => 'Đang kiểm tra lại…';
 
   @override

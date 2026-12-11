@@ -390,6 +390,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get thinking => 'Réflexion…';
 
   @override
+  String get chatTakingLonger => 'Plus long que d\'habitude…';
+
+  @override
+  String get chatDelayed => 'Les chats sont retardés. Touche pour voir l\'état';
+
+  @override
   String get checkingItsWork => 'Vérification de sa réponse…';
 
   @override

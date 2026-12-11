@@ -190,6 +190,25 @@ void main() {
   );
 
   testWidgets(
+    'a chat of a few long messages opens on its newest message, not its first',
+    (tester) async {
+      // Few rows, but taller than the screen: "short" is about height, not how many rows.
+      await setSize(tester, const Size(500, 900));
+      final long = 'A long reply that wraps across many lines of the thread. ' * 30;
+      final backend = FakeBackend()
+        ..storedMessages = [
+          for (final m in _thread(8))
+            ChatMessageView(id: m.id, role: m.role, text: '${m.text}. $long', createdAt: m.createdAt),
+        ];
+      await tester.pumpWidget(harness(backend, const ChatScreen(botId: botId, conversationId: convId)));
+      await tester.pumpAndSettle();
+      expect(onScreen(tester, find.textContaining('Message number 8.')), isTrue);
+      expect(onScreen(tester, find.textContaining('Message number 1.')), isFalse);
+      await close(tester);
+    },
+  );
+
+  testWidgets(
     'a long chat whose last message is the person\'s opens on it, not pinned at the top',
     (tester) async {
       await open(tester, 41);

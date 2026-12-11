@@ -110,6 +110,8 @@
   "send": "傳送",
   "stop": "停止",
   "thinking": "思考中…",
+  "chatTakingLonger": "比平常耗時更久…",
+  "chatDelayed": "聊天延遲。點按查看狀態",
   "checkingItsWork": "正在檢查工作結果…",
   "mapFullScreen": "全螢幕",
   "mapTitle": "地圖",

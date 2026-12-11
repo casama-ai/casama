@@ -110,6 +110,8 @@
   "send": "إرسال",
   "stop": "إيقاف",
   "thinking": "يفكر…",
+  "chatTakingLonger": "يستغرق وقتًا أطول من المعتاد…",
+  "chatDelayed": "المحادثات متأخرة. اضغط لعرض الحالة",
   "checkingItsWork": "يراجع عمله…",
   "mapFullScreen": "ملء الشاشة",
   "mapTitle": "الخريطة",

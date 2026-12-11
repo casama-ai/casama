@@ -110,6 +110,8 @@
   "send": "Kirim",
   "stop": "Hentikan",
   "thinking": "Berpikir…",
+  "chatTakingLonger": "Lebih lama dari biasanya…",
+  "chatDelayed": "Obrolan tertunda. Ketuk untuk melihat status",
   "checkingItsWork": "Memeriksa hasilnya…",
   "mapFullScreen": "Layar penuh",
   "mapTitle": "Peta",

@@ -110,6 +110,8 @@
   "send": "Gửi",
   "stop": "Dừng",
   "thinking": "Đang nghĩ…",
+  "chatTakingLonger": "Đang lâu hơn bình thường…",
+  "chatDelayed": "Chat đang bị chậm. Chạm để xem trạng thái",
   "checkingItsWork": "Đang kiểm tra lại…",
   "mapFullScreen": "Toàn màn hình",
   "mapTitle": "Bản đồ",

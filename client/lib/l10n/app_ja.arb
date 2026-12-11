@@ -110,6 +110,8 @@
   "send": "送信",
   "stop": "停止",
   "thinking": "考え中…",
+  "chatTakingLonger": "いつもより時間がかかっています…",
+  "chatDelayed": "チャットが遅延中です。タップして状況を確認",
   "checkingItsWork": "内容を確認中…",
   "mapFullScreen": "全画面表示",
   "mapTitle": "地図",

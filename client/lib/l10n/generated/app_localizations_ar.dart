@@ -393,6 +393,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thinking => 'يفكر…';
 
   @override
+  String get chatTakingLonger => 'يستغرق وقتًا أطول من المعتاد…';
+
+  @override
+  String get chatDelayed => 'المحادثات متأخرة. اضغط لعرض الحالة';
+
+  @override
   String get checkingItsWork => 'يراجع عمله…';
 
   @override

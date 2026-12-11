@@ -390,6 +390,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get thinking => 'Berpikir…';
 
   @override
+  String get chatTakingLonger => 'Lebih lama dari biasanya…';
+
+  @override
+  String get chatDelayed => 'Obrolan tertunda. Ketuk untuk melihat status';
+
+  @override
   String get checkingItsWork => 'Memeriksa hasilnya…';
 
   @override

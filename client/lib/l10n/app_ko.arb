@@ -110,6 +110,8 @@
   "send": "보내기",
   "stop": "중지",
   "thinking": "생각 중…",
+  "chatTakingLonger": "평소보다 오래 걸리는 중…",
+  "chatDelayed": "채팅이 지연되고 있어요. 탭해서 상태 확인",
   "checkingItsWork": "답변 확인 중…",
   "mapFullScreen": "전체 화면",
   "mapTitle": "지도",

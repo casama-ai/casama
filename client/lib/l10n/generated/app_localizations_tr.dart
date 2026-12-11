@@ -389,6 +389,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get thinking => 'Düşünüyor…';
 
   @override
+  String get chatTakingLonger => 'Normalden uzun sürüyor…';
+
+  @override
+  String get chatDelayed => 'Sohbetler gecikiyor. Durum için dokun';
+
+  @override
   String get checkingItsWork => 'Yaptığını kontrol ediyor…';
 
   @override
