@@ -95,6 +95,7 @@ const analyticsClientEvents = <String>{
   'app_browser_site_allowed',
   'app_browser_done_shown',
   'app_browser_done_answered',
+  'app_browser_chat_bar_action',
   'app_browser_left_mid_task',
   'app_browser_reminder_shown',
   'app_browser_reminder_opened',

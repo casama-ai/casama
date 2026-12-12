@@ -1352,6 +1352,92 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets(
+    'AppBrowserChatBar shows keep-open strip while browsing on iOS, transitions to Finished on host, and dismisses',
+    (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await setSize(tester, const Size(390, 844));
+      await backend.pairAppBrowser(
+        orgId,
+        name: 'iPhone',
+        system: 'ios',
+        clientId: 'client-1',
+      );
+      await tester.pumpWidget(
+        app(
+          Scaffold(
+            body: Column(
+              children: [
+                Consumer(
+                  builder: (_, ref, _) =>
+                      ref.watch(appBrowserPhoneHeaderVisibleProvider)
+                          ? const AppBrowserHeaderButton()
+                          : const SizedBox.shrink(),
+                ),
+                const AppBrowserChatBar(
+                  conversationId: 'conv1',
+                  layout: LayoutSize.phone,
+                ),
+                const Expanded(
+                  child: AppBrowserChatOverlay(
+                    conversationId: 'conv1',
+                    layout: LayoutSize.phone,
+                    running: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Idle with no page: neither bar nor contextual phone header globe shows.
+      expect(find.byKey(const Key('appBrowserBackgroundHint')), findsNothing);
+      expect(find.byKey(const Key('appBrowserDoneBar')), findsNothing);
+      expect(find.byKey(const Key('appBrowserHeaderButton')), findsNothing);
+      final c = containerOf(tester, AppBrowserChatBar);
+
+      // Bot opens shop.example in this chat: keep-open strip shows in-flow above the overlay.
+      final pending = c.read(appBrowserProvider.notifier).handle(
+        browserCall(
+          'open',
+          args: {'url': 'https://shop.example/cart'},
+          bot: 'Kelly',
+        ),
+      );
+      await tester.pump();
+      await pending;
+      await tester.pump();
+
+      expect(find.byKey(const Key('appBrowserBackgroundHint')), findsOneWidget);
+      expect(find.text('Keep Casama open while Kelly browses'), findsOneWidget);
+      expect(find.byKey(const Key('appBrowserDoneBar')), findsNothing);
+      expect(find.byKey(const Key('appBrowserHeaderButton')), findsOneWidget);
+
+      // Run ends: keep-open strip transitions into the quick reopen bar with the host.
+      c.read(appBrowserProvider.notifier).runOver('conv1');
+      await tester.pump();
+
+      expect(find.byKey(const Key('appBrowserBackgroundHint')), findsNothing);
+      expect(find.byKey(const Key('appBrowserDoneBar')), findsOneWidget);
+      expect(find.text('Finished on shop.example'), findsOneWidget);
+      // Page is still loaded, so the contextual phone globe stays available.
+      expect(find.byKey(const Key('appBrowserHeaderButton')), findsOneWidget);
+
+      // Dismissing the done bar hides the bar, while the contextual phone globe stays available
+      // because shop.example is still loaded.
+      await tester.tap(find.byKey(const Key('appBrowserDoneBarDismiss')));
+      await tester.pump();
+      expect(find.byKey(const Key('appBrowserDoneBar')), findsNothing);
+      expect(find.byKey(const Key('appBrowserHeaderButton')), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }
 
 class _ThrowingTokenStore implements AppBrowserTokenStore {

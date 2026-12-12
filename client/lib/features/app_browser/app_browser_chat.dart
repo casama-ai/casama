@@ -5,8 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/analytics.dart';
 import '../../core/background_tickers.dart' show desktopWindowShown;
+import '../../core/haptics.dart';
 import '../../core/widgets.dart';
+import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/screen_tile.dart';
 import '../../ui/shell_layout.dart';
@@ -101,32 +104,13 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
     }
     _controller ??= ref.read(appBrowserProvider.notifier);
     final s = ref.watch(appBrowserProvider);
-    final awaySummary = ref.watch(appBrowserAwaySummaryProvider);
-    final showAwaySummary =
-        awaySummary != null &&
-        widget.conversationId != null &&
-        awaySummary.conversationId == widget.conversationId;
     final here =
         widget.conversationId != null &&
         s.run?.conversationId == widget.conversationId;
     final showBrowser = here && (s.botActive || s.phase == AppBrowserPhase.away);
-    if (!showBrowser && !showAwaySummary) {
+    if (!showBrowser) {
       return const SizedBox.shrink();
     }
-    final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-    final isIos = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-    final keepGoingOn =
-        isAndroid && kAppBrowserBg && ref.watch(appBrowserKeepGoingProvider);
-    final notifOn =
-        _controller?.backgroundService?.background.notificationsEnabled ?? true;
-    final botLabel = (s.run?.botName.isNotEmpty == true) ? s.run!.botName : 'Casama';
-    final hintText = !showBrowser || !s.botActive || (!isAndroid && !isIos)
-        ? null
-        : keepGoingOn
-        ? (notifOn
-              ? 'You can leave the app. $botLabel keeps going, and you can stop it from the notification.'
-              : 'You can leave the app. $botLabel keeps going (notifications are off).')
-        : "Keep Casama open until $botLabel finishes. We'll remind you if you leave.";
     final ask = s.ask;
     final tileState = switch (s.phase) {
       AppBrowserPhase.working => ScreenTileState.watching,
@@ -144,26 +128,7 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
     final inPanel = ref.watch(appBrowserInPanelProvider) > 0;
     return Stack(
       children: [
-        if (showAwaySummary)
-          Positioned(
-            top: AppSpace.xs,
-            left: AppSpace.sm,
-            right: AppSpace.sm,
-            child: _AwaySummaryPill(
-              key: const Key('appBrowserAwaySummary'),
-              summary: awaySummary,
-              onTap: () {
-                ref
-                    .read(appBrowserAwaySummaryProvider.notifier)
-                    .clear(widget.conversationId);
-                openAppBrowserByHand(context, ref, botId: s.run?.botId);
-              },
-              onDismiss: () => ref
-                  .read(appBrowserAwaySummaryProvider.notifier)
-                  .clear(widget.conversationId),
-            ),
-          ),
-        if (showBrowser && _hiddenRun != s.run?.id && !inPanel)
+        if (_hiddenRun != s.run?.id && !inPanel)
           LayoutBuilder(
             builder: (context, box) => ScreenTileCorner(
               width: screenCardWidth(box.maxWidth, widget.layout),
@@ -185,17 +150,7 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
               ),
             ),
           ),
-        if (hintText != null && ask == null)
-          Positioned(
-            top: showAwaySummary ? 56 : AppSpace.xs,
-            left: AppSpace.sm,
-            right: (showBrowser && _hiddenRun != s.run?.id && !inPanel) ? 164 : AppSpace.sm,
-            child: _BrowserHintBanner(
-              key: const Key('appBrowserBackgroundHint'),
-              text: hintText,
-            ),
-          ),
-        if (showBrowser && ask != null && ask.conversationId == widget.conversationId)
+        if (ask != null && ask.conversationId == widget.conversationId)
           Positioned(
             left: AppSpace.sm,
             right: AppSpace.sm,
@@ -204,6 +159,154 @@ class _AppBrowserChatOverlayState extends ConsumerState<AppBrowserChatOverlay> {
           ),
       ],
     );
+  }
+}
+
+/// Thin in-flow status bar at the top of a chat (above the message list and PiP tile, matching
+/// [CallReturnBar]) for three in-app browser states:
+/// 1. Android away summary after background browsing finished.
+/// 2. Keep-open / keep-going notice while a bot actively browses on iOS or Android.
+/// 3. Quick "Finished on `<host>` · Open" bar after a bot finishes, so the person can reopen the
+///    page in one tap without the PiP covering the bot's reply.
+class AppBrowserChatBar extends ConsumerWidget {
+  const AppBrowserChatBar({
+    super.key,
+    required this.conversationId,
+    required this.layout,
+  });
+
+  final String? conversationId;
+  final LayoutSize layout;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final conv = conversationId;
+    if (!kAppBrowserCode || conv == null || !ref.watch(appBrowserOnProvider)) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    final s = ref.watch(appBrowserProvider);
+    final awaySummary = ref.watch(appBrowserAwaySummaryProvider);
+    final inPanel = ref.watch(appBrowserInPanelProvider) > 0;
+
+    if (awaySummary != null && awaySummary.conversationId == conv) {
+      return _BrowserStatusStrip(
+        key: const Key('appBrowserAwaySummary'),
+        icon: LucideIcons.globe,
+        text: l10n.appBrowserAwaySummary(awaySummary.botName, awaySummary.steps),
+        tone: _BrowserBarTone.accent,
+        actionLabel: l10n.appBrowserOpenAction,
+        onTap: () {
+          Haptic.select();
+          Analytics.log('app_browser_chat_bar_action', {
+            'state': 'away_summary',
+            'action': 'open',
+            'system': ?appBrowserSystem,
+          });
+          ref.read(appBrowserAwaySummaryProvider.notifier).clear(conv);
+          unawaited(
+            openAppBrowserByHand(
+              context,
+              ref,
+              botId: s.run?.botId ?? s.doneRun?.botId,
+              trigger: 'chat_bar',
+            ),
+          );
+        },
+        onDismiss: () {
+          Analytics.log('app_browser_chat_bar_action', {
+            'state': 'away_summary',
+            'action': 'dismiss',
+            'system': ?appBrowserSystem,
+          });
+          ref.read(appBrowserAwaySummaryProvider.notifier).clear(conv);
+        },
+      );
+    }
+
+    final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    final isIos = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    final activeHere = s.run?.conversationId == conv && s.botActive;
+
+    if (activeHere && (isAndroid || isIos)) {
+      final keepGoingOn =
+          isAndroid && kAppBrowserBg && ref.watch(appBrowserKeepGoingProvider);
+      final notifOn =
+          ref
+              .read(appBrowserProvider.notifier)
+              .backgroundService
+              ?.background
+              .notificationsEnabled ??
+          true;
+      final botLabel = (s.run?.botName.isNotEmpty == true)
+          ? s.run!.botName
+          : 'Casama';
+      final text = keepGoingOn
+          ? (notifOn
+                ? l10n.appBrowserKeepGoingHint(botLabel)
+                : l10n.appBrowserKeepGoingHintNoNotif(botLabel))
+          : l10n.appBrowserKeepOpen(botLabel);
+      return _BrowserStatusStrip(
+        key: const Key('appBrowserBackgroundHint'),
+        icon: LucideIcons.globe,
+        text: text,
+        tone: _BrowserBarTone.subtle,
+        actionLabel: l10n.appBrowserOpenAction,
+        onTap: () {
+          Haptic.select();
+          Analytics.log('app_browser_chat_bar_action', {
+            'state': 'working',
+            'action': 'open',
+            'system': ?appBrowserSystem,
+          });
+          unawaited(openAppBrowser(context, botId: s.run?.botId));
+        },
+      );
+    }
+
+    final doneRun = s.doneRun;
+    final host = s.host;
+    if (!s.botActive &&
+        !inPanel &&
+        doneRun != null &&
+        doneRun.conversationId == conv &&
+        host != null) {
+      return _BrowserStatusStrip(
+        key: const Key('appBrowserDoneBar'),
+        icon: LucideIcons.globe,
+        text: l10n.appBrowserDoneBar(host),
+        tone: _BrowserBarTone.positive,
+        actionLabel: l10n.appBrowserOpenAction,
+        dismissKey: const Key('appBrowserDoneBarDismiss'),
+        onTap: () {
+          Haptic.select();
+          Analytics.log('app_browser_chat_bar_action', {
+            'state': 'done',
+            'action': 'open',
+            'system': ?appBrowserSystem,
+          });
+          ref.read(appBrowserProvider.notifier).dismissDone();
+          unawaited(
+            openAppBrowserByHand(
+              context,
+              ref,
+              botId: doneRun.botId,
+              trigger: 'chat_bar',
+            ),
+          );
+        },
+        onDismiss: () {
+          Analytics.log('app_browser_chat_bar_action', {
+            'state': 'done',
+            'action': 'dismiss',
+            'system': ?appBrowserSystem,
+          });
+          ref.read(appBrowserProvider.notifier).dismissDone();
+        },
+      );
+    }
+
+    return const SizedBox.shrink();
   }
 }
 
@@ -271,97 +374,102 @@ class _LivePictureState extends ConsumerState<_LivePicture> {
   }
 }
 
-/// One-line note shown at the top of chat after Android kept going in the background (plan §3).
-class _AwaySummaryPill extends StatelessWidget {
-  const _AwaySummaryPill({
+enum _BrowserBarTone { subtle, accent, positive }
+
+/// Slim in-flow strip at the top of chat (matches [CallReturnBar]'s spacing and full-width feel)
+/// so browser notices and reopen actions never float over messages or the PiP tile.
+class _BrowserStatusStrip extends StatelessWidget {
+  const _BrowserStatusStrip({
     super.key,
-    required this.summary,
+    required this.icon,
+    required this.text,
+    required this.tone,
+    required this.actionLabel,
     required this.onTap,
-    required this.onDismiss,
+    this.onDismiss,
+    this.dismissKey,
   });
 
-  final AppBrowserAwaySummary summary;
+  final IconData icon;
+  final String text;
+  final _BrowserBarTone tone;
+  final String actionLabel;
   final VoidCallback onTap;
-  final VoidCallback onDismiss;
+  final VoidCallback? onDismiss;
+  final Key? dismissKey;
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final cs = context.colorScheme;
+    final colors = context.appColors;
+    final (bg, accent, fg) = switch (tone) {
+      _BrowserBarTone.subtle => (
+        cs.surfaceContainerHigh,
+        cs.onSurfaceVariant,
+        cs.onSurfaceVariant,
+      ),
+      _BrowserBarTone.accent => (
+        cs.secondaryContainer,
+        cs.onSecondaryContainer,
+        cs.onSecondaryContainer,
+      ),
+      _BrowserBarTone.positive => (
+        colors.positive.withValues(alpha: 0.14),
+        colors.positive,
+        cs.onSurface,
+      ),
+    };
     return Material(
-      color: cs.secondaryContainer,
-      borderRadius: BorderRadius.circular(AppRadius.row),
-      elevation: 1,
+      color: bg,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.row),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpace.sm,
-            vertical: AppSpace.xs,
+          padding: EdgeInsets.fromLTRB(
+            AppSpace.md,
+            8,
+            onDismiss != null ? AppSpace.xs : AppSpace.md,
+            8,
           ),
           child: Row(
             children: [
-              Icon(
-                LucideIcons.globe,
-                size: 16,
-                color: cs.onSecondaryContainer,
-              ),
-              const SizedBox(width: AppSpace.xs),
+              Icon(icon, size: 16, color: accent),
+              const SizedBox(width: AppSpace.sm),
               Expanded(
                 child: Text(
-                  context.l10n.appBrowserAwaySummary(summary.botName, summary.steps),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: cs.onSecondaryContainer,
-                    fontWeight: FontWeight.w500,
+                  text,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: fg,
+                    fontWeight: tone == _BrowserBarTone.subtle
+                        ? FontWeight.w500
+                        : FontWeight.w600,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              IconButton(
-                icon: Icon(
-                  LucideIcons.x,
-                  size: 14,
-                  color: cs.onSecondaryContainer,
+              const SizedBox(width: AppSpace.xs),
+              Text(
+                actionLabel,
+                style: context.textTheme.labelMedium?.copyWith(
+                  color: tone == _BrowserBarTone.subtle ? cs.primary : accent,
+                  fontWeight: FontWeight.w600,
                 ),
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                onPressed: onDismiss,
               ),
+              if (onDismiss != null) ...[
+                const SizedBox(width: 2),
+                IconButton(
+                  key: dismissKey,
+                  icon: Icon(LucideIcons.x, size: 14, color: fg),
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 28,
+                    minHeight: 28,
+                  ),
+                  onPressed: onDismiss,
+                ),
+              ],
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Quiet hint telling the person whether they can leave the app during a browser task (plan §3).
-class _BrowserHintBanner extends StatelessWidget {
-  const _BrowserHintBanner({super.key, required this.text});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return IgnorePointer(
-      child: Center(
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpace.sm,
-            vertical: AppSpace.xs,
-          ),
-          decoration: BoxDecoration(
-            color: cs.surfaceContainerHighest.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(AppRadius.row),
-          ),
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: cs.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
           ),
         ),
       ),

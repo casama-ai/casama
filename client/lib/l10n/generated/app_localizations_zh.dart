@@ -24189,6 +24189,29 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String appBrowserKeepOpen(String bot) {
+    return 'Keep Casama open while $bot browses';
+  }
+
+  @override
+  String appBrowserKeepGoingHint(String bot) {
+    return 'You can leave Casama — $bot keeps going';
+  }
+
+  @override
+  String appBrowserKeepGoingHintNoNotif(String bot) {
+    return 'You can leave Casama — $bot keeps going (notifications off)';
+  }
+
+  @override
+  String appBrowserDoneBar(String host) {
+    return 'Finished on $host';
+  }
+
+  @override
+  String get appBrowserOpenAction => 'Open';
+
+  @override
   String appBrowserNeedsYouTitle(String bot) {
     return '$bot 需要你处理';
   }

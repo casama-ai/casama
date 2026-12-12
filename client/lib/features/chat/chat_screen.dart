@@ -1902,8 +1902,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ),
           if (!widget.group && kAppBrowserCode && layout != LayoutSize.phone) const AppBrowserHeaderButton(),
           // Calm UI header: back, bot, call and more (New topic lives in the topic sheet).
+          // On phones, show the browser globe contextually once a page is active or loaded.
           if (phone)
-            HeaderButtonGroup(children: [?callButton, moreMenu])
+            HeaderButtonGroup(
+              children: [
+                if (!widget.group && kAppBrowserCode && ref.watch(appBrowserPhoneHeaderVisibleProvider))
+                  const AppBrowserHeaderButton(),
+                ?callButton,
+                moreMenu,
+              ],
+            )
           else ...[
             ?callButton,
             if (!widget.group)
@@ -2088,6 +2096,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               children: [
                 // This chat's call, minimised (D-327): tap to go back to it.
                 if (!widget.group) CallReturnBar(botId: widget.botId, conversationId: chat.conversationId),
+                // In-app browser status / reopen bar (keep-open notice while browsing, quick
+                // reopen after finishing, or Android away summary): in-flow so it never overlaps
+                // chat messages or the floating PiP tile.
+                if (!widget.group && kAppBrowserCode)
+                  AppBrowserChatBar(conversationId: chat.conversationId, layout: layout),
                 if (_findOpen)
                   _FindBar(
                     key: const Key('findBar'),

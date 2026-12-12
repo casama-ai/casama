@@ -12,6 +12,7 @@ import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/app_card.dart';
 import '../../ui/shell_header.dart';
+import 'app_browser_controller.dart';
 import 'app_browser_flag.dart';
 import 'app_browser_service.dart';
 import 'app_browser_settings.dart' show openAppBrowserByHand;
@@ -42,6 +43,17 @@ final appBrowserHereProvider = Provider<({String id, String mode})?>((ref) {
     return null;
   }
   return (id: d.id, mode: d.browserMode?.value ?? 'auto');
+});
+
+/// On phones, show the browser globe in the chat header only while the browser is active or has
+/// a loaded page, so chats that don't use the browser keep the minimal Calm UI header.
+final appBrowserPhoneHeaderVisibleProvider = Provider<bool>((ref) {
+  if (ref.watch(appBrowserHereProvider) == null) return false;
+  return ref.watch(
+    appBrowserProvider.select(
+      (s) => s.botActive || s.doneRun != null || s.host != null,
+    ),
+  );
 });
 
 class AppBrowserHeaderButton extends ConsumerWidget {

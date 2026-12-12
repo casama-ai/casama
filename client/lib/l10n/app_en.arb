@@ -16348,6 +16348,47 @@
       }
     }
   },
+  "appBrowserKeepOpen": "Keep Casama open while {bot} browses",
+  "@appBrowserKeepOpen": {
+    "description": "Top status bar in chat while a bot uses the phone browser and the app must stay in front",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Kelly"
+      }
+    }
+  },
+  "appBrowserKeepGoingHint": "You can leave Casama — {bot} keeps going",
+  "@appBrowserKeepGoingHint": {
+    "description": "Top status bar in chat while Android background browsing is enabled",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Kelly"
+      }
+    }
+  },
+  "appBrowserKeepGoingHintNoNotif": "You can leave Casama — {bot} keeps going (notifications off)",
+  "@appBrowserKeepGoingHintNoNotif": {
+    "description": "Top status bar in chat while Android background browsing is enabled but notifications are off",
+    "placeholders": {
+      "bot": {
+        "type": "String",
+        "example": "Kelly"
+      }
+    }
+  },
+  "appBrowserDoneBar": "Finished on {host}",
+  "@appBrowserDoneBar": {
+    "description": "Top status bar in chat after a bot finishes using the in-app browser, with a quick button to reopen the page",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "example.com"
+      }
+    }
+  },
+  "appBrowserOpenAction": "Open",
   "appBrowserNeedsYouTitle": "{bot} needs you",
   "@appBrowserNeedsYouTitle": {
     "description": "Notification title: a bot using the in-app browser in the background needs the person",

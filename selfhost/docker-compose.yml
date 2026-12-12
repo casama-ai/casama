@@ -482,6 +482,9 @@ services:
       # Per-caller sign-in limits need the caller's real address: behind Casama Link or another
       # Cloudflare tunnel that is cf-connecting-ip. Empty: Auth's own default.
       GOTRUE_RATE_LIMIT_HEADER: ${AUTH_RATE_LIMIT_HEADER:-}
+      # Emails Auth sends per hour for the whole server, shared by every address (Auth's default 30;
+      # AUTH-EMAIL-PROOF-PLAN Phase 0, D-691).
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: ${AUTH_RATE_LIMIT_EMAIL_SENT:-30}
       GOTRUE_HOOK_BEFORE_USER_CREATED_ENABLED: ${SIGNUP_HOOK_ENABLED:-false}
       GOTRUE_HOOK_BEFORE_USER_CREATED_URI: ${SIGNUP_HOOK_URI:-}
       GOTRUE_HOOK_BEFORE_USER_CREATED_SECRETS: ${AUTH_HOOK_SECRET:-}

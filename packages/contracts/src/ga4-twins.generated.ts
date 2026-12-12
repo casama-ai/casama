@@ -396,6 +396,11 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "choice",
     "system"
   ],
+  "app_browser_chat_bar_action": [
+    "state",
+    "action",
+    "system"
+  ],
   "app_browser_left_mid_task": [
     "platform",
     "mode",

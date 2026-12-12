@@ -40050,6 +40050,36 @@ abstract class AppLocalizations {
   /// **'{bot} kept going while you were away · {steps, plural, =1{1 step} other{{steps} steps}}'**
   String appBrowserAwaySummary(String bot, int steps);
 
+  /// Top status bar in chat while a bot uses the phone browser and the app must stay in front
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Casama open while {bot} browses'**
+  String appBrowserKeepOpen(String bot);
+
+  /// Top status bar in chat while Android background browsing is enabled
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave Casama — {bot} keeps going'**
+  String appBrowserKeepGoingHint(String bot);
+
+  /// Top status bar in chat while Android background browsing is enabled but notifications are off
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave Casama — {bot} keeps going (notifications off)'**
+  String appBrowserKeepGoingHintNoNotif(String bot);
+
+  /// Top status bar in chat after a bot finishes using the in-app browser, with a quick button to reopen the page
+  ///
+  /// In en, this message translates to:
+  /// **'Finished on {host}'**
+  String appBrowserDoneBar(String host);
+
+  /// No description provided for @appBrowserOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get appBrowserOpenAction;
+
   /// Notification title: a bot using the in-app browser in the background needs the person
   ///
   /// In en, this message translates to:

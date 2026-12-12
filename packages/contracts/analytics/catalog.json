@@ -3232,6 +3232,26 @@
       "funnels": []
     },
     {
+      "name": "app_browser_chat_bar_action",
+      "by": ["client"],
+      "description": "The person acted on the in-flow in-app browser status bar at the top of a chat. state: working (keep-open/keep-going strip during a run), done (finished-on-host strip after a run ended), or away_summary (summary strip after Android kept going in the background). action: open (opened the browser from the bar) or dismiss (closed the bar).",
+      "properties": {
+        "state": {
+          "type": "string",
+          "values": ["working", "done", "away_summary"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["open", "dismiss"]
+        },
+        "system": {
+          "type": "string",
+          "values": ["ios", "android", "macos", "linux", "windows"]
+        }
+      },
+      "funnels": []
+    },
+    {
       "name": "app_browser_left_mid_task",
       "by": ["client"],
       "description": "The person left the app while a bot was actively using the phone browser (PHONE-BROWSER-BACKGROUND-PLAN §9).",
