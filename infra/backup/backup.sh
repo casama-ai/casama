@@ -35,6 +35,11 @@
 #   BACKUP_KEEP_DAYS            remove backups older than this (default 30)
 #   BACKUP_AGE_RECIPIENTS       comma-separated age (age1…) or ssh public keys
 #   BACKUP_OBJECTS              true to include computer archives (/objects)
+#   BACKUP_OBJECTS_S3_BUCKET    the bucket the computer archives live in, when the supervisor keeps
+#                               them in S3/R2 (OBJECT_STORE=s3) instead of the objects volume; then
+#                               BACKUP_OBJECTS_S3_ENDPOINT, _REGION, _ACCESS_KEY_ID,
+#                               _SECRET_ACCESS_KEY and _PREFIX (the supervisor's S3_PREFIX) too.
+#                               Needs a backup bucket: only the incremental mirror reads from it.
 #   BACKUP_PING_URL             optional URL called after each success (healthchecks.io and similar),
 #                               with /fail appended after a failure
 set -euo pipefail
@@ -61,6 +66,22 @@ remote() {
   DEST="dest:$BACKUP_S3_BUCKET/$PREFIX"
 }
 
+# Sets SRC (rclone path of the computer archives) when they live in a bucket; returns 1 when they
+# are in the objects volume (/objects).
+SRC=""
+objects_remote() {
+  [[ -n "${BACKUP_OBJECTS_S3_BUCKET:-}" ]] || return 1
+  export RCLONE_CONFIG_SRC_TYPE=s3
+  export RCLONE_CONFIG_SRC_PROVIDER=$([[ "${BACKUP_OBJECTS_S3_ENDPOINT:-}" == *r2.cloudflarestorage.com* ]] && echo Cloudflare || echo Other)
+  export RCLONE_CONFIG_SRC_ACCESS_KEY_ID=${BACKUP_OBJECTS_S3_ACCESS_KEY_ID:?BACKUP_OBJECTS_S3_ACCESS_KEY_ID is required}
+  export RCLONE_CONFIG_SRC_SECRET_ACCESS_KEY=${BACKUP_OBJECTS_S3_SECRET_ACCESS_KEY:?BACKUP_OBJECTS_S3_SECRET_ACCESS_KEY is required}
+  export RCLONE_CONFIG_SRC_REGION=${BACKUP_OBJECTS_S3_REGION:-auto}
+  export RCLONE_CONFIG_SRC_ENDPOINT=${BACKUP_OBJECTS_S3_ENDPOINT:-}
+  export RCLONE_CONFIG_SRC_NO_CHECK_BUCKET=true
+  SRC="src:$BACKUP_OBJECTS_S3_BUCKET/${BACKUP_OBJECTS_S3_PREFIX:-}"
+  SRC=${SRC%/}
+}
+
 # Fills ENC with age's -r arguments, one pair per recipient.
 ENC=()
 recipients() {
@@ -74,8 +95,15 @@ recipients() {
   return 0
 }
 
-# The computer archives on disk now, one name per line, sorted; half-written files left out.
+# The computer archives stored now (volume or bucket), one name per line, sorted; half-written
+# files left out. Only snapshots/ and checkpoints/ are computer archives.
 object_names() {
+  if objects_remote; then
+    local out
+    out=$(rclone lsf -R --files-only --include '/snapshots/**' --include '/checkpoints/**' "$SRC") || return 1
+    printf '%s\n' "$out" | grep -v -e '\.part-' -e '^$' | LC_ALL=C sort
+    return 0
+  fi
   (cd /objects && find . -type f ! -name '*.part-*' | sed 's#^\./##' | LC_ALL=C sort)
 }
 
@@ -94,16 +122,27 @@ sync_objects() {
   fi
   sed "s/${suffix//./\\.}\$//" "$have.raw" | LC_ALL=C sort >"$have"
   rm -f "$have.raw" "$have.err"
+  objects_remote || SRC=""
+  # An empty listing against a full mirror means the source was misread (wrong bucket or prefix),
+  # not that every computer was deleted: stop rather than move the whole mirror aside.
+  if [[ ! -s "$manifest" && $(wc -l <"$have") -gt 20 ]]; then
+    rm -f "$have"; log "no computer archives found but the bucket mirror has some: check the source"; return 1
+  fi
   log "computer archives: $(wc -l <"$manifest") on disk, $(wc -l <"$have") already in the bucket"
   while IFS= read -r key; do
     [[ -n "$key" ]] || continue
     if [[ -n "$suffix" ]]; then
       tmp=$(mktemp -p "$LOCAL")
-      age "${ENC[@]}" -o "$tmp" "/objects/$key" || { rm -f "$tmp" "$have"; log "encrypting $key failed"; return 1; }
+      if [[ -n "$SRC" ]]; then
+        rclone cat "$SRC/$key" | age "${ENC[@]}" -o "$tmp" ||
+          { rm -f "$tmp" "$have"; log "encrypting $key failed"; return 1; }
+      else
+        age "${ENC[@]}" -o "$tmp" "/objects/$key" || { rm -f "$tmp" "$have"; log "encrypting $key failed"; return 1; }
+      fi
       rclone copyto "$tmp" "$DEST/objects/$key$suffix" || { rm -f "$tmp" "$have"; return 1; }
       rm -f "$tmp"
     else
-      rclone copyto "/objects/$key" "$DEST/objects/$key" || { rm -f "$have"; return 1; }
+      rclone copyto "${SRC:-/objects}/$key" "$DEST/objects/$key" || { rm -f "$have"; return 1; }
     fi
     added=$((added + 1))
   done < <(LC_ALL=C comm -13 "$have" "$manifest")
@@ -190,7 +229,9 @@ run_once() {
   log "dumping database $PGDATABASE on $PGHOST"
   pg_dump -Fc --no-owner -f "$dir/postgres.dump" "$PGDATABASE" || { rm -rf "$dir"; log "pg_dump failed"; return 1; }
   local incremental=0
-  if [[ "${BACKUP_OBJECTS:-false}" == true && -d /objects ]]; then
+  if [[ "${BACKUP_OBJECTS:-false}" == true ]] && objects_remote; then
+    if remote; then incremental=1; else log "computer archives are in a bucket: set BACKUP_S3_BUCKET to back them up"; fi
+  elif [[ "${BACKUP_OBJECTS:-false}" == true && -d /objects ]]; then
     if remote; then
       incremental=1
     else

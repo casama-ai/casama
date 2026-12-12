@@ -409,12 +409,14 @@ supervisor reads these settings:
 | `S3_PREFIX`             | (empty)                | Key prefix inside the bucket.                                        |
 | `S3_CREATE_BUCKET`      | (off)                  | `true` creates the bucket at start.                                  |
 
-::: warning The bundled compose file doesn't pass these to the supervisor
-Only `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` reach the `s3` service. To switch the supervisor
-to S3, add the settings to the `supervisor` service's `environment:` in
-the compose file, as shown in [Advanced settings](#advanced-settings). Switching
-stores doesn't move existing archives, so do it before computers have slept, or copy the
-`objects` volume's contents to the bucket yourself.
+::: tip In the bundled compose file
+The `supervisor` service reads these from `.env` with a `COMPUTER_` in front:
+`COMPUTER_OBJECT_STORE=s3`, `COMPUTER_S3_BUCKET`, `COMPUTER_S3_ENDPOINT`, `COMPUTER_S3_REGION`,
+`COMPUTER_S3_ACCESS_KEY_ID`, `COMPUTER_S3_SECRET_ACCESS_KEY` and `COMPUTER_S3_PREFIX`. The backup
+service reads the same ones, so `BACKUP_OBJECTS=true` keeps backing up the archives from the bucket.
+Switching stores doesn't move existing archives, so do it before computers have slept, or copy the
+`objects` volume's contents to the bucket yourself (for example with `rclone copy`) before you
+restart the supervisor.
 :::
 
 With SeaweedFS on the same host:
