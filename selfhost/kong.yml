@@ -27,6 +27,18 @@ services:
     url: http://auth:9999/authorize
     routes: [{ name: auth-v1-open-authorize, strip_path: true, paths: [/auth/v1/authorize] }]
     plugins: [{ name: cors }]
+  # Sign-up replies carry no two-step factors (D-690).
+  - name: auth-v1-signup
+    url: http://auth:9999/signup
+    routes: [{ name: auth-v1-signup, strip_path: true, paths: [/auth/v1/signup] }]
+    plugins:
+      - name: cors
+      - name: key-auth
+        config: { hide_credentials: false }
+      - name: acl
+        config: { hide_groups_header: true, allow: [admin, anon] }
+      - name: response-transformer
+        config: { remove: { json: [factors] } }
   - name: auth-v1
     url: http://auth:9999/
     routes: [{ name: auth-v1-all, strip_path: true, paths: [/auth/v1/] }]
@@ -36,6 +48,38 @@ services:
         config: { hide_credentials: false }
       - name: acl
         config: { hide_groups_header: true, allow: [admin, anon] }
+      # AUTH_EMAIL_LINKS_OFF_FOR (comma-separated addresses, empty by default): these accounts get
+      # no sign-in or reset links by email (D-690). A POST naming one, anywhere but the password
+      # sign-in at /auth/v1/token, gets the usual empty reply and nothing is sent. Any casing of the
+      # email key counts (Supabase Auth reads JSON keys case-blind), the key from the query string
+      # counts as from the header, and a body too big to read here is refused. The service key is
+      # exempt. Lua for Kong's sandbox; no double quotes, dollar signs or backslashes in it (the
+      # shell echo above would eat them).
+      - name: pre-function
+        config:
+          access:
+            - |
+              local off = {}
+              for a in string.gmatch(string.lower('${AUTH_EMAIL_LINKS_OFF_FOR}'), '[^,%s]+') do off[a] = true end
+              local service_key = '${SUPABASE_SERVICE_KEY}'
+              return function()
+                if next(off) == nil or kong.request.get_method() ~= 'POST' then return end
+                if kong.request.get_path() == '/auth/v1/token' then return end
+                local key = kong.request.get_header('apikey') or kong.request.get_query_arg('apikey')
+                if key == nil or key == service_key then return end
+                if kong.request.get_raw_body() == nil then
+                  return kong.response.exit(413, { code = 413, error_code = 'request_too_large', msg = 'Request body too large' })
+                end
+                local body = kong.request.get_body('application/json')
+                if type(body) ~= 'table' then return end
+                for k, v in pairs(body) do
+                  if type(k) == 'string' and string.lower(k) == 'email' and type(v) == 'string'
+                    and off[string.match(string.lower(v), '^%s*(%S+)')] then
+                    kong.log.notice('auth email link refused: address in AUTH_EMAIL_LINKS_OFF_FOR')
+                    return kong.response.exit(200, {}, { ['Access-Control-Allow-Origin'] = '*' })
+                  end
+                end
+              end
   - name: rest-v1
     url: http://rest:3000/
     routes: [{ name: rest-v1-all, strip_path: true, paths: [/rest/v1/] }]

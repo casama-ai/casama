@@ -97,6 +97,8 @@ x-casama: &casama
     METRICS_TOKEN: ${METRICS_TOKEN}
     TELEMETRY: ${TELEMETRY:-off}
     INSTANCE_ADMIN_EMAILS: ${INSTANCE_ADMIN_EMAILS:-}
+    # Optional QA allowlist for POST /v1/privacy/qa-wipe (unset = disabled).
+    QA_SELF_WIPE_EMAILS: ${QA_SELF_WIPE_EMAILS:-}
     # Casama Cloud only: the key casama.ai's Worker sends with download clicks (D-527).
     OWNER_EVENTS_KEY: ${OWNER_EVENTS_KEY:-}
     RESEND_API_KEY: ${RESEND_API_KEY:-}
@@ -146,6 +148,11 @@ x-casama: &casama
     INTERNAL_EMAIL_DOMAINS: ${INTERNAL_EMAIL_DOMAINS:-}
     GA4_MEASUREMENT_ID: ${GA4_MEASUREMENT_ID:-}
     GA4_API_SECRET: ${GA4_API_SECRET:-}
+    # The app streams (D-684): an app person's key events go to their app's GA4 stream.
+    GA4_ANDROID_FIREBASE_APP_ID: ${GA4_ANDROID_FIREBASE_APP_ID:-}
+    GA4_ANDROID_API_SECRET: ${GA4_ANDROID_API_SECRET:-}
+    GA4_IOS_FIREBASE_APP_ID: ${GA4_IOS_FIREBASE_APP_ID:-}
+    GA4_IOS_API_SECRET: ${GA4_IOS_API_SECRET:-}
     GA4_PROPERTY_ID: ${GA4_PROPERTY_ID:-}
     GA4_SERVICE_ACCOUNT_JSON: ${GA4_SERVICE_ACCOUNT_JSON:-}
     CASAMA_CLOUD_URL: ${CASAMA_CLOUD_URL:-}
@@ -265,6 +272,7 @@ x-casama: &casama
     # Reports (D-301) and account emails (D-302).
     ABUSE_INBOX: ${ABUSE_INBOX:-}
     ACCOUNT_EMAILS: ${ACCOUNT_EMAILS:-}
+    BILLING_EMAILS: ${BILLING_EMAILS:-}
     EMAIL_POSTAL_ADDRESS: ${EMAIL_POSTAL_ADDRESS:-}
     CLOUD_MODEL_MARKUP: ${CLOUD_MODEL_MARKUP:-}
     CLOUD_COMPUTER_USD_PER_HOUR: ${CLOUD_COMPUTER_USD_PER_HOUR:-}
@@ -320,6 +328,10 @@ x-casama: &casama
     # Casama's own Zoho sign-in (D-350): a Zoho "Server-based application" client.
     ZOHO_OAUTH_CLIENT_ID: ${ZOHO_OAUTH_CLIENT_ID:-}
     ZOHO_OAUTH_CLIENT_SECRET: ${ZOHO_OAUTH_CLIENT_SECRET:-}
+    # Sign in with Boat OAuth2 (SANDBOX-PHASE4-PLAN Phase 4A).
+    BOAT_OAUTH_CLIENT_ID: ${BOAT_OAUTH_CLIENT_ID:-}
+    BOAT_OAUTH_CLIENT_SECRET: ${BOAT_OAUTH_CLIENT_SECRET:-}
+    BOAT_OAUTH_REDIRECT_URL: ${BOAT_OAUTH_REDIRECT_URL:-}
     COMPOSIO_API_KEY: ${COMPOSIO_API_KEY:-}
     # Composio webhook signing secret: new mail and calendar changes start check-in scans (D-247).
     COMPOSIO_WEBHOOK_SECRET: ${COMPOSIO_WEBHOOK_SECRET:-}
@@ -580,11 +592,13 @@ services:
       KONG_DATABASE: "off"
       KONG_DECLARATIVE_CONFIG: /home/kong/kong.yml
       KONG_DNS_ORDER: LAST,A,CNAME
-      KONG_PLUGINS: request-transformer,cors,key-auth,acl
+      KONG_PLUGINS: request-transformer,response-transformer,pre-function,cors,key-auth,acl
       KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
       KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
       SUPABASE_ANON_KEY: ${ANON_KEY}
       SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      # Accounts that never get sign-in or reset links by email, comma-separated (kong.yml, D-690).
+      AUTH_EMAIL_LINKS_OFF_FOR: ${AUTH_EMAIL_LINKS_OFF_FOR:-}
     volumes:
       - ./kong.yml:/home/kong/temp.yml:ro
 
@@ -657,6 +671,13 @@ services:
     environment:
       <<: *casama-env
       MODE: worker
+      # Optional Cloudflare Browser Rendering API for public JS pages/screenshots/watchers (D-640).
+      CF_BROWSER_RENDERING_ACCOUNT_ID: ${CF_BROWSER_RENDERING_ACCOUNT_ID:-}
+      CF_BROWSER_RENDERING_TOKEN: ${CF_BROWSER_RENDERING_TOKEN:-}
+      CF_BROWSER_RENDERING_MONTHLY_CAP: ${CF_BROWSER_RENDERING_MONTHLY_CAP:-10000}
+      # Optional user-keyed cloud coding endpoints for coding.delegate (D-640).
+      OPENAI_CODEX_CLOUD_URL: ${OPENAI_CODEX_CLOUD_URL:-}
+      ANTHROPIC_CLOUD_AGENT_URL: ${ANTHROPIC_CLOUD_AGENT_URL:-}
       RUN_CONCURRENCY: ${RUN_CONCURRENCY:-20}
       # Least-privilege database role (D-095); empty falls back to DATABASE_URL.
       WORKER_DATABASE_URL: ${WORKER_DB_PASSWORD:+postgres://casama_worker:${WORKER_DB_PASSWORD}@db:5432/postgres}
@@ -737,6 +758,9 @@ services:
       # CPUs a computer may use while the machine has them free (its share stays at its size).
       COMPUTER_BURST_CPUS: ${COMPUTER_BURST_CPUS:-2}
       WARM_POOL_SIZE: ${WARM_POOL_SIZE:-0}
+      FILE_JOBS: ${FILE_JOBS:-on}
+      FILE_JOB_MAX_CONCURRENT: ${FILE_JOB_MAX_CONCURRENT:-2}
+      FILE_JOB_POOL_SIZE: ${FILE_JOB_POOL_SIZE:-2}
       OBJECT_STORE_DIR: /data/objects
       TURN_CONTAINER: ${CASAMA_CONTAINER_PREFIX:-casama-selfhost}-turn
       # Bot computers' containers, networks and volumes start with this too, so two stacks on one

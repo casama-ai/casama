@@ -29,6 +29,11 @@ export const DOCS_LOCALES: DocsLocale[] = [
   { code: "tr", folder: "tr", name: "Türkçe" },
   { code: "vi", folder: "vi", name: "Tiếng Việt" },
   { code: "ar", folder: "ar", name: "العربية", dir: "rtl" },
+  { code: "hi", folder: "hi", name: "हिन्दी" },
+  { code: "ru", folder: "ru", name: "Русский" },
+  { code: "pl", folder: "pl", name: "Polski" },
+  { code: "th", folder: "th", name: "ไทย" },
+  { code: "nl", folder: "nl", name: "Nederlands" },
 ];
 
 /** A page's path without its language folder: "de/guide/bots.md" → "guide/bots.md". */

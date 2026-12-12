@@ -915,8 +915,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// device, turns' own followBottom handles while no question is pinned.
   void _followTurns(ChatState? prev, ChatState next, {required bool opened}) {
     if (_focusPending != null) return;
-    final grew = next.entries.length > (prev?.entries.length ?? 0);
     final last = next.entries.lastOrNull;
+    final prevLast = prev?.entries.lastOrNull;
+    // A message added at the end. A page of older messages loaded at the start also makes the list
+    // longer, and when the person's own message is the newest one that must not read as a send.
+    final grew = next.entries.length > (prev?.entries.length ?? 0) && !(last is MessageEntry && prevLast is MessageEntry && last.id == prevLast.id);
     _aliasConfirmedMessage(prev, next);
     if (opened || prev == null || prev.loading) {
       // A chat that just opened: its last message being the person's is history, not a send.

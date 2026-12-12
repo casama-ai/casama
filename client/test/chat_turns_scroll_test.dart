@@ -223,6 +223,28 @@ void main() {
   );
 
   testWidgets(
+    'loading earlier messages does not pull the view back to a newest message that is the person\'s',
+    (tester) async {
+      // 151 messages: the newest one (m-151) is the person's. A page of older ones arriving at the
+      // start made the list longer, which read as a new send and pinned that question again.
+      final backend = await open(tester, 151);
+      for (
+        var i = 0;
+        i < 40 && backend.messageRequests.every((r) => r.before == null);
+        i++
+      ) {
+        await tester.drag(_thread_, const Offset(0, 800));
+        await tester.pumpAndSettle();
+      }
+      expect(backend.messageRequests.last.before, isNotNull);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Message number 151'), findsNothing);
+      await close(tester);
+    },
+  );
+
+  testWidgets(
     'a long reply keeps its question in place while it streams and when it ends',
     (tester) async {
       await open(tester, 40);

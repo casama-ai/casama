@@ -23,4 +23,9 @@ public/self-hosting/
 /tr/
 /vi/
 /ar/
+/hi/
+/ru/
+/pl/
+/th/
+/nl/
 .vitepress/i18n/built.json
