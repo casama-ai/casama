@@ -19,6 +19,7 @@ import 'admin_security.dart';
 import 'ai_consent_device.dart';
 import 'selfhost_api.dart';
 import 'ads_attribution.dart';
+import 'app_check.dart';
 import 'apple_sign_in.dart';
 import 'apple_token_handoff.dart';
 import 'desktop_sign_in.dart';
@@ -205,11 +206,20 @@ class SupabaseBackend implements Backend {
     return {'kind': 'turnstile', 'token': token};
   }
 
-  /// A sign-up proof when the server asks for one (D-094); on web prefers Cloudflare Turnstile
-  /// when configured, otherwise runs the puzzle off the UI thread.
+  /// The proof this device gives before the puzzle: Turnstile on the web, App Check in the
+  /// native apps (AUTH-EMAIL-PROOF-PLAN Phase 4), or null when neither applies or works.
+  Future<Map<String, Object?>?> _deviceProof(AppCheckUse use) async =>
+      await _turnstileProof() ??
+      await AppCheckProof.proof(
+        serverTakes: (config ?? api.config).signupProofs?.any((p) => p.value == 'app_check') ?? false,
+        use: use,
+      );
+
+  /// A sign-up proof when the server asks for one (D-094); prefers Cloudflare Turnstile on the web
+  /// and App Check in the native apps, otherwise runs the puzzle off the UI thread.
   Future<Map<String, Object?>?> _signupData() async {
-    final turnstile = await _turnstileProof();
-    if (turnstile != null) return {'signup_proof': turnstile};
+    final device = await _deviceProof(AppCheckUse.signup);
+    if (device != null) return {'signup_proof': device};
     final proof = await signupProof(
       api.api,
       config ?? api.config,
@@ -227,14 +237,16 @@ class SupabaseBackend implements Backend {
     EmailTicketRequestKindEnum kind,
     EmailTicketRequestSource_Enum source,
   ) async {
+    final cfg = config ?? api.config;
+    if (cfg.emailTickets != true) return null;
     try {
       return await emailTicket(
         api.api,
-        config ?? api.config,
+        cfg,
         email: email.trim(),
         kind: kind,
         source: source,
-        proof: await _turnstileProof(),
+        proof: await _deviceProof(AppCheckUse.emailTicket),
         solve: (c, d) => compute(_solvePuzzle, (c, d)),
       );
     } on EmailTicketRefused catch (e) {

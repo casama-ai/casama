@@ -2,6 +2,7 @@
 // Product events the app may send (ANALYTICS-PLAN §6); anything else is dropped before it leaves the device.
 const analyticsClientEvents = <String>{
   'sign_in_started',
+  'app_check_fallback',
   'sign_in_failed',
   'sign_in_completed',
   'two_step_completed',

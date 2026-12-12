@@ -2,7 +2,7 @@ name: casama
 description: "Casama: persistent AI teammates."
 publish_to: none
 # The build number (+N) is shared by every platform and only goes up: raise it for each release.
-version: 0.1.0+163
+version: 0.1.0+164
 
 environment:
   sdk: ^3.13.0
@@ -131,6 +131,7 @@ dependencies:
   json_schema_builder: ^0.1.7
   emoji_picker_flutter: ^4.5.4
   facebook_app_events: ^0.34.0
+  firebase_app_check: ^0.5.2
 dev_dependencies:
   integration_test:
     sdk: flutter

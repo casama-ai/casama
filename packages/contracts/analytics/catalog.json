@@ -64,6 +64,16 @@
       "funnels": ["F1"]
     },
     {
+      "name": "app_check_fallback",
+      "by": ["client"],
+      "description": "A native app couldn't get a Firebase App Check token for a sign-up or sign-in email proof and fell back to the puzzle (D-692, AUTH-EMAIL-PROOF-PLAN Phase 4). Shows whether Play Integrity and DeviceCheck work in the field.",
+      "properties": {
+        "reason": { "type": "string", "values": ["timeout", "no_token", "error"] },
+        "use": { "type": "string", "values": ["signup", "email_ticket"] }
+      },
+      "funnels": []
+    },
+    {
       "name": "sign_in_failed",
       "by": ["client"],
       "description": "A password, code or email-link sign-in, or a password reset request, did not work.",

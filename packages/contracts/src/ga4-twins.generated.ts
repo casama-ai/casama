@@ -39,6 +39,10 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "surface",
     "is_sign_up"
   ],
+  "app_check_fallback": [
+    "reason",
+    "use"
+  ],
   "sign_in_failed": [
     "method",
     "is_sign_up",
