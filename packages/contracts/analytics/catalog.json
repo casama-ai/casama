@@ -3221,11 +3221,11 @@
     {
       "name": "card_claim_caught",
       "by": ["server"],
-      "description": "A bot's reply sent the person to a card for a login, password or key, but no card was shown in that task and none was waiting in the chat (2026-12-11). The reply was held back once and the bot told to show the card (secrets.request) or say it plainly. source: chat.",
+      "description": "A bot's reply sent the person to a card for a login, password or key, but no card was shown in that task and none was waiting in the chat (2026-12-11). The reply was held back once and the bot told to show the card (secrets.request) or say it plainly. source: chat; card_failed when words sent with the card call (\"here's the card\") were taken back because the card couldn't be shown (2026-12-12).",
       "properties": {
         "source": {
           "type": "string",
-          "values": ["chat"]
+          "values": ["chat", "card_failed"]
         }
       },
       "funnels": []
