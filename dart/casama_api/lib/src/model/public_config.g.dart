@@ -37,6 +37,8 @@ abstract class _$PublicConfigCWProxy {
 
   PublicConfig turnstileSiteKey(String? turnstileSiteKey);
 
+  PublicConfig emailTickets(bool? emailTickets);
+
   PublicConfig traceUrlTemplate(String? traceUrlTemplate);
 
   PublicConfig googleClientIds(List<String>? googleClientIds);
@@ -88,6 +90,7 @@ abstract class _$PublicConfigCWProxy {
     bool? watch,
     List<PublicConfigSignupProofsEnum>? signupProofs,
     String? turnstileSiteKey,
+    bool? emailTickets,
     String? traceUrlTemplate,
     List<String>? googleClientIds,
     bool? newsletter,
@@ -168,6 +171,10 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
       call(turnstileSiteKey: turnstileSiteKey);
 
   @override
+  PublicConfig emailTickets(bool? emailTickets) =>
+      call(emailTickets: emailTickets);
+
+  @override
   PublicConfig traceUrlTemplate(String? traceUrlTemplate) =>
       call(traceUrlTemplate: traceUrlTemplate);
 
@@ -242,6 +249,7 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
     Object? watch = const $CopyWithPlaceholder(),
     Object? signupProofs = const $CopyWithPlaceholder(),
     Object? turnstileSiteKey = const $CopyWithPlaceholder(),
+    Object? emailTickets = const $CopyWithPlaceholder(),
     Object? traceUrlTemplate = const $CopyWithPlaceholder(),
     Object? googleClientIds = const $CopyWithPlaceholder(),
     Object? newsletter = const $CopyWithPlaceholder(),
@@ -324,6 +332,10 @@ class _$PublicConfigCWProxyImpl implements _$PublicConfigCWProxy {
           ? _value.turnstileSiteKey
           // ignore: cast_nullable_to_non_nullable
           : turnstileSiteKey as String?,
+      emailTickets: emailTickets == const $CopyWithPlaceholder()
+          ? _value.emailTickets
+          // ignore: cast_nullable_to_non_nullable
+          : emailTickets as bool?,
       traceUrlTemplate: traceUrlTemplate == const $CopyWithPlaceholder()
           ? _value.traceUrlTemplate
           // ignore: cast_nullable_to_non_nullable
@@ -450,6 +462,7 @@ PublicConfig _$PublicConfigFromJson(
         'turnstile_site_key',
         (v) => v as String?,
       ),
+      emailTickets: $checkedConvert('email_tickets', (v) => v as bool?),
       traceUrlTemplate: $checkedConvert(
         'trace_url_template',
         (v) => v as String?,
@@ -522,6 +535,7 @@ PublicConfig _$PublicConfigFromJson(
     'serverVoice': 'server_voice',
     'signupProofs': 'signup_proofs',
     'turnstileSiteKey': 'turnstile_site_key',
+    'emailTickets': 'email_tickets',
     'traceUrlTemplate': 'trace_url_template',
     'googleClientIds': 'google_client_ids',
     'signInCodes': 'sign_in_codes',
@@ -559,6 +573,7 @@ Map<String, dynamic> _$PublicConfigToJson(PublicConfig instance) =>
           ?.map((e) => _$PublicConfigSignupProofsEnumEnumMap[e]!)
           .toList(),
       'turnstile_site_key': ?instance.turnstileSiteKey,
+      'email_tickets': ?instance.emailTickets,
       'trace_url_template': ?instance.traceUrlTemplate,
       'google_client_ids': ?instance.googleClientIds,
       'newsletter': ?instance.newsletter,

@@ -163,6 +163,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authTooManyTries => '尝试次数过多。请稍等一分钟再重试。';
 
   @override
+  String get authEmailCheckFailed => '暂时无法发送该邮件。如有 Casama 更新，请先更新，然后再试一次。';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7393,6 +7396,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => '注册请求被拒绝';
+
+  @override
+  String get abuseKind_email_link_blocked => '登录邮件被拒绝';
 
   @override
   String get abuseKind_suspended => '工作区已停用';
@@ -32580,6 +32586,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get authTooManyTries => '嘗試次數過多。請稍候一分鐘後再試。';
 
   @override
+  String get authEmailCheckFailed => '目前無法寄出該郵件。若有 Casama 更新，請先更新，然後再試一次。';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -38213,6 +38222,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get abuseKind_signup_blocked => '拒絕註冊';
+
+  @override
+  String get abuseKind_email_link_blocked => '登入郵件已拒絕';
 
   @override
   String get abuseKind_suspended => '工作區已停權';

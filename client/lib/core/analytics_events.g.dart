@@ -244,6 +244,7 @@ const analyticsClientEvents = <String>{
   'passkey_prompt_shown',
   'passkey_prompt_action',
   'gallery_picks_card_action',
+  'password_reset_completed',
 };
 
 /// The closed list of `feature_used` features.

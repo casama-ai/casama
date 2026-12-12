@@ -548,6 +548,9 @@ import 'package:casama_api/src/model/draft_bot_response.dart';
 import 'package:casama_api/src/model/edit_message_request.dart';
 import 'package:casama_api/src/model/email_copy_settings.dart';
 import 'package:casama_api/src/model/email_preferences.dart';
+import 'package:casama_api/src/model/email_ticket.dart';
+import 'package:casama_api/src/model/email_ticket_proof.dart';
+import 'package:casama_api/src/model/email_ticket_request.dart';
 import 'package:casama_api/src/model/encryption_status.dart';
 import 'package:casama_api/src/model/ended_rule_bundle.dart';
 import 'package:casama_api/src/model/event_match_rule.dart';
@@ -2546,6 +2549,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return EmailCopySettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EmailPreferences':
           return EmailPreferences.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EmailTicket':
+          return EmailTicket.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EmailTicketProof':
+          return EmailTicketProof.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EmailTicketRequest':
+          return EmailTicketRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EncryptionStatus':
           return EncryptionStatus.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'EndedRuleBundle':

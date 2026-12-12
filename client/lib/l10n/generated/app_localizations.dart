@@ -409,6 +409,12 @@ abstract class AppLocalizations {
   /// **'Too many tries. Wait a minute and try again.'**
   String get authTooManyTries;
 
+  /// Sign-in: the server refused to send a sign-in or reset email because the app's check didn't pass or the app is too old (D-692).
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send that email right now. Update Casama if an update is waiting, then try again.'**
+  String get authEmailCheckFailed;
+
   /// No description provided for @tooManyRequestsWait.
   ///
   /// In en, this message translates to:
@@ -12054,6 +12060,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-up refused'**
   String get abuseKind_signup_blocked;
+
+  /// Admin → Abuse: a sign-in or password-reset email the server refused to allow (no app check, or too many for one address or network).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in email refused'**
+  String get abuseKind_email_link_blocked;
 
   /// No description provided for @abuseKind_suspended.
   ///

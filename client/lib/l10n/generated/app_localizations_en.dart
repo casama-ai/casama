@@ -167,6 +167,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authTooManyTries => 'Too many tries. Wait a minute and try again.';
 
   @override
+  String get authEmailCheckFailed =>
+      'We couldn\'t send that email right now. Update Casama if an update is waiting, then try again.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7614,6 +7618,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Sign-up refused';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Sign-in email refused';
 
   @override
   String get abuseKind_suspended => 'Workspace suspended';

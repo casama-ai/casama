@@ -169,6 +169,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.';
 
   @override
+  String get authEmailCheckFailed =>
+      'تعذّر إرسال هذا البريد الآن. حدّث Casama إن كان هناك تحديث متاح، ثم حاول مرة أخرى.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7737,6 +7741,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'تم رفض إنشاء الحساب';
+
+  @override
+  String get abuseKind_email_link_blocked => 'تم رفض بريد تسجيل الدخول';
 
   @override
   String get abuseKind_suspended => 'تم تعليق مساحة العمل';

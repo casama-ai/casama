@@ -113,6 +113,8 @@ describe("openapi", () => {
             "/v1/gallery/stats",
             // A scanned sign-in code is how a phone signs in, so it has no session yet (D-296).
             "/v1/auth/pairing-codes/redeem",
+            // A sign-in or reset email's ticket comes before the sign-in (D-692).
+            "/v1/auth/email-ticket",
             // Profile photos load in image views without a token; the random id is the secret (D-202).
             "/v1/photos/{id}",
             // Bot pictures load the same way, and native widgets fetch them without a session (D-456).

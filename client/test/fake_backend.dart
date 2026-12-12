@@ -75,7 +75,7 @@ class FakeBackend implements Backend {
   Future<bool> signUp(String email, String password) async => signUpSignsIn;
   String? magicLinkEmail;
   @override
-  Future<void> sendMagicLink(String email) async => magicLinkEmail = email;
+  Future<void> sendMagicLink(String email, {String surface = 'sign_in'}) async => magicLinkEmail = email;
   String? verifiedCode;
   Object? verifyCodeError;
   @override

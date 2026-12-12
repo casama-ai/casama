@@ -35,7 +35,7 @@ const _refusal =
 /// A server whose Auth refuses new accounts, as the gate's hook does.
 class _RefusingBackend extends FakeBackend {
   @override
-  Future<void> sendMagicLink(String email) async =>
+  Future<void> sendMagicLink(String email, {String surface = 'sign_in'}) async =>
       throw const sb.AuthException(_refusal, statusCode: '403');
 }
 

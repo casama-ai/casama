@@ -169,6 +169,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Troppi tentativi. Attendi un minuto e riprova.';
 
   @override
+  String get authEmailCheckFailed =>
+      'Non siamo riusciti a inviare quell\'email in questo momento. Aggiorna Casama se è disponibile un aggiornamento, poi riprova.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7657,6 +7661,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Registrazione rifiutata';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Email di accesso rifiutata';
 
   @override
   String get abuseKind_suspended => 'Spazio di lavoro sospeso';

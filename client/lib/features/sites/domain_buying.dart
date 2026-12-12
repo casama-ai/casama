@@ -542,7 +542,7 @@ class _FreshSignInSheetState extends ConsumerState<_FreshSignInSheet> {
   }
 
   Future<void> _send() => _run((email) async {
-    await ref.read(backendProvider).sendMagicLink(email);
+    await ref.read(backendProvider).sendMagicLink(email, surface: 'domain_buying');
     if (mounted) setState(() => _sent = true);
   });
 

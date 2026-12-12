@@ -7,6 +7,7 @@ export 'src/accept_language.dart';
 export 'src/auth.dart';
 export 'src/client.dart';
 export 'src/event_buffer.dart';
+export 'src/email_ticket.dart';
 export 'src/signup_proof.dart';
 export 'src/generated/run_events.dart';
 export 'src/run_stream.dart';

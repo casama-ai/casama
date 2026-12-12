@@ -61,7 +61,7 @@ _AbuseFilter? _group(String kind) => switch (kind) {
   'mining_pool' => _AbuseFilter.mining,
   'blocked_port' => _AbuseFilter.ports,
   'egress_flood' => _AbuseFilter.floods,
-  'signup_blocked' => _AbuseFilter.signups,
+  'signup_blocked' || 'email_link_blocked' => _AbuseFilter.signups,
   'multi_account_cluster' => _AbuseFilter.multiAccount,
   'free_credits_withheld' ||
   'trial_withheld' ||
@@ -76,7 +76,7 @@ List<String>? _kindsOf(_AbuseFilter f) => switch (f) {
   _AbuseFilter.mining => const ['mining_pool'],
   _AbuseFilter.ports => const ['blocked_port'],
   _AbuseFilter.floods => const ['egress_flood'],
-  _AbuseFilter.signups => const ['signup_blocked'],
+  _AbuseFilter.signups => const ['signup_blocked', 'email_link_blocked'],
   _AbuseFilter.multiAccount => const ['multi_account_cluster'],
   _AbuseFilter.withheld => const ['free_credits_withheld', 'trial_withheld', 'referral_withheld'],
   _AbuseFilter.suspensions => const ['suspended', 'unsuspended'],
@@ -395,6 +395,7 @@ class _AbuseRow extends StatelessWidget {
       'blocked_port' => l10n.abuseKind_blocked_port,
       'egress_flood' => l10n.abuseKind_egress_flood,
       'signup_blocked' => l10n.abuseKind_signup_blocked,
+      'email_link_blocked' => l10n.abuseKind_email_link_blocked,
       'suspended' => l10n.abuseKind_suspended,
       'unsuspended' => l10n.abuseKind_unsuspended,
       _ => kind,
@@ -406,6 +407,7 @@ class _AbuseRow extends StatelessWidget {
     'blocked_port' => LucideIcons.mailX,
     'egress_flood' => LucideIcons.waves,
     'signup_blocked' => LucideIcons.userX,
+    'email_link_blocked' => LucideIcons.mailWarning,
     'suspended' => LucideIcons.ban,
     'unsuspended' => LucideIcons.circlePlay,
     _ => LucideIcons.shieldAlert,

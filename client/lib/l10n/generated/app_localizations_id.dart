@@ -169,6 +169,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
 
   @override
+  String get authEmailCheckFailed =>
+      'Kami tidak bisa mengirim email itu sekarang. Perbarui Casama jika ada pembaruan, lalu coba lagi.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7644,6 +7648,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Pendaftaran ditolak';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Email masuk ditolak';
 
   @override
   String get abuseKind_suspended => 'Ruang kerja ditangguhkan';

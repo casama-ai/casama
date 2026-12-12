@@ -167,6 +167,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get authTooManyTries => 'ลองมากเกินไป รอสักครู่แล้วลองอีกครั้ง';
 
   @override
+  String get authEmailCheckFailed =>
+      'ตอนนี้ส่งอีเมลนั้นไม่ได้ หากมีอัปเดต Casama รออยู่ ให้อัปเดตก่อน แล้วลองอีกครั้ง';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7589,6 +7593,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'ปฏิเสธการสมัครใช้งาน';
+
+  @override
+  String get abuseKind_email_link_blocked => 'ปฏิเสธอีเมลเข้าสู่ระบบ';
 
   @override
   String get abuseKind_suspended => 'พื้นที่ทำงานถูกระงับ';

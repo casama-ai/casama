@@ -168,6 +168,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authTooManyTries => 'Thử quá nhiều lần. Đợi một phút rồi thử lại.';
 
   @override
+  String get authEmailCheckFailed =>
+      'Hiện chưa gửi được email đó. Hãy cập nhật Casama nếu có bản cập nhật, rồi thử lại.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7625,6 +7629,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Đã từ chối đăng ký';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Đã từ chối email đăng nhập';
 
   @override
   String get abuseKind_suspended => 'Không gian làm việc bị đình chỉ';

@@ -49,7 +49,8 @@
             "google",
             "passkey",
             "sso",
-            "desktop_browser"
+            "desktop_browser",
+            "password_reset"
           ]
         },
         "surface": {
@@ -65,18 +66,22 @@
     {
       "name": "sign_in_failed",
       "by": ["client"],
-      "description": "A password or code sign-in did not work.",
+      "description": "A password, code or email-link sign-in, or a password reset request, did not work.",
       "properties": {
         "method": {
           "type": "string",
-          "values": ["password", "email_code"]
+          "values": ["password", "email_code", "password_reset"]
         },
         "is_sign_up": {
           "type": "boolean"
         },
         "reason": {
           "type": "string",
-          "values": ["rejected", "invalid_code"]
+          "values": ["rejected", "invalid_code", "proof_failed", "rate_limited", "update_required"]
+        },
+        "surface": {
+          "type": "string",
+          "values": ["sign_in", "forgot_password", "invite", "admin_gate", "domain_buying"]
         }
       },
       "funnels": ["F1"]
@@ -7756,6 +7761,112 @@
             "account_held",
             "send_error"
           ]
+        }
+      },
+      "funnels": ["F1"]
+    },
+    {
+      "name": "auth_email_ticket_issued",
+      "by": ["server"],
+      "description": "POST /v1/auth/email-ticket signed a ticket for a sign-in code, link or reset email (AUTH-EMAIL-PROOF-PLAN, D-692). Personless.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["sign_in", "reset", "confirm"]
+        },
+        "proof": {
+          "type": "string",
+          "values": ["turnstile", "app_check", "pow", "none"]
+        },
+        "source": {
+          "type": "string",
+          "values": [
+            "sign_in",
+            "forgot_password",
+            "invite",
+            "admin_gate",
+            "domain_buying",
+            "extension",
+            "cli",
+            "sdk",
+            "selfhost_license",
+            "other"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "auth_email_ticket_refused",
+      "by": ["server"],
+      "description": "POST /v1/auth/email-ticket refused: a missing or failed proof, or this address's or IP's email limit (D-692). Personless.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "values": ["sign_in", "reset", "confirm"]
+        },
+        "reason": {
+          "type": "string",
+          "values": [
+            "missing_proof",
+            "turnstile_missing",
+            "turnstile_invalid",
+            "turnstile_unconfigured",
+            "pow_bad_challenge",
+            "pow_expired",
+            "pow_not_solved",
+            "pow_bad_nonce",
+            "pow_reused",
+            "app_check_invalid",
+            "app_check_unconfigured",
+            "address_limit",
+            "ip_limit"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "values": [
+            "sign_in",
+            "forgot_password",
+            "invite",
+            "admin_gate",
+            "domain_buying",
+            "extension",
+            "cli",
+            "sdk",
+            "selfhost_license",
+            "other"
+          ]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "auth_email_daily",
+      "by": ["server"],
+      "description": "Daily: email tickets signed and refused in the last 24 hours, and the gateway's mode (AUTH_EMAIL_LINKS_NEED_PROOF), D-692.",
+      "properties": {
+        "issued": {
+          "type": "integer"
+        },
+        "refused": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "values": ["off", "observe", "on"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "password_reset_completed",
+      "by": ["client"],
+      "description": "A new password was set after a reset email (D-692).",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "values": ["sign_in"]
         }
       },
       "funnels": ["F1"]

@@ -42,7 +42,8 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "sign_in_failed": [
     "method",
     "is_sign_up",
-    "reason"
+    "reason",
+    "surface"
   ],
   "sign_in_completed": [
     "method"
@@ -977,6 +978,9 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "gallery_picks_card_action": [
     "action"
+  ],
+  "password_reset_completed": [
+    "surface"
   ]
 };
 

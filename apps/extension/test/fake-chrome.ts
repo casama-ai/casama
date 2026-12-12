@@ -72,6 +72,9 @@ export function fakeBackend(opts: { server?: string; auth?: string } = {}) {
     emailCode: "123456",
     unreachable: new Set<string>(),
     signInCodes: true,
+    /** The server hands out email tickets (D-692) and sets this puzzle; ticketStatus answers instead. */
+    emailTickets: false,
+    ticketStatus: 200,
     /** Uploads received at POST /v1/media. */
     uploads: [] as { query: Record<string, string>; type: string; size: number }[],
     facts: [] as unknown[],
@@ -111,7 +114,23 @@ export function fakeBackend(opts: { server?: string; auth?: string } = {}) {
           supabase_url: auth,
           supabase_anon_key: "anon",
           sign_in_codes: state.signInCodes,
+          ...(state.emailTickets ? { email_tickets: true, signup_proofs: ["pow"] } : {}),
         });
+      if (url.pathname === "/v1/signup/challenge")
+        return json(200, {
+          challenge: "v1.8.1.x.y",
+          difficulty: 8,
+          expires_at: "2030-01-01T00:00:00Z",
+        });
+      if (url.pathname === "/v1/auth/email-ticket")
+        return state.ticketStatus === 200
+          ? json(200, { ticket: "v1.1.p.mac", expires_at: "2030-01-01T00:00:00Z" })
+          : json(state.ticketStatus, {
+              type: "about:blank",
+              title: "Refused",
+              status: state.ticketStatus,
+              code: state.ticketStatus === 429 ? "email_limit" : "proof_failed",
+            });
       if (url.pathname === "/v1/app-config")
         return json(200, {
           min_versions: {},

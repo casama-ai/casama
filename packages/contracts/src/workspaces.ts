@@ -215,6 +215,54 @@ export const SignupChallenge = z
   })
   .openapi("SignupChallenge");
 
+/**
+ * A proof that a person, not a script, asked for a sign-in code, link or reset email
+ * (AUTH-EMAIL-PROOF-PLAN, D-692): the same proofs as sign-up. Turnstile and App Check send `token`;
+ * a solved GET /v1/signup/challenge puzzle sends `challenge` and `nonce`.
+ */
+export const EmailTicketProof = z
+  .object({
+    kind: z.enum(["turnstile", "app_check", "pow"]),
+    token: z.string().max(4096).optional(),
+    challenge: z.string().max(300).optional(),
+    nonce: z.string().max(64).optional(),
+  })
+  .openapi("EmailTicketProof");
+
+export const EmailTicketRequest = z
+  .object({
+    email: z.string().min(3).max(254),
+    /** sign_in: a code or link (Auth's /otp); reset: a password reset (/recover); confirm: the sign-up email again (/resend). */
+    kind: z.enum(["sign_in", "reset", "confirm"]),
+    /** Needed when the server lists proofs in `signup_proofs`. */
+    proof: EmailTicketProof.optional(),
+    /** Where it was asked from, for analytics. */
+    source: z
+      .enum([
+        "sign_in",
+        "forgot_password",
+        "invite",
+        "admin_gate",
+        "domain_buying",
+        "extension",
+        "cli",
+        "sdk",
+        "selfhost_license",
+        "other",
+      ])
+      .optional(),
+  })
+  .openapi("EmailTicketRequest");
+
+/**
+ * Good for one address for a few minutes. Send it to Auth as the captcha token
+ * (`gotrue_meta_security.captcha_token`); for a sign-in that may create the account, also as the
+ * sign-up proof (`data.signup_proof = { kind: "email_ticket", token }`).
+ */
+export const EmailTicket = z
+  .object({ ticket: z.string(), expires_at: z.string() })
+  .openapi("EmailTicket");
+
 export const CreateOrganizationRequest = z
   .object({
     name: z.string().trim().min(1).max(120),
@@ -310,6 +358,11 @@ export const PublicConfig = z
      */
     signup_proofs: z.array(z.enum(["app_check", "turnstile", "pow"])).optional(),
     turnstile_site_key: z.string().nullable().optional(),
+    /**
+     * Whether a sign-in code, link or reset email needs a ticket from POST /v1/auth/email-ticket
+     * first (AUTH-EMAIL-PROOF-PLAN, D-692). Older servers leave it out: ask Auth directly.
+     */
+    email_tickets: z.boolean().optional(),
     /** Where a run's trace opens, with {trace_id} in it (Grafana, Jaeger, Honeycomb…; D-107). */
     trace_url_template: z.string().nullable().optional(),
     /**

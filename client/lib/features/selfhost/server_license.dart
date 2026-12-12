@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:casama_sdk/casama_sdk.dart' show AuthSession, CasamaClient, signupProof, solveSignupChallenge;
+import 'package:casama_sdk/casama_sdk.dart'
+    show AuthSession, CasamaClient, EmailTicketRequestKindEnum, EmailTicketRequestSource_Enum, emailTicket, signupProof, solveSignupChallenge;
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,8 +73,20 @@ class SdkCloudLicenseAuth implements CloudLicenseAuth {
   @override
   Future<void> sendCode(String email) async {
     final cloud = await _cloud;
-    final proof = await signupProof(cloud.api, cloud.config, solve: (c, d) => compute(_solveCloudPuzzle, (c, d)));
-    await cloud.auth.sendMagicLink(email: email.trim(), data: proof == null ? null : {'signup_proof': proof});
+    Future<String> solve(String c, int d) => compute(_solveCloudPuzzle, (c, d));
+    // Cloud checks sign-in emails with a ticket (D-692), which also stands as the sign-up proof.
+    final ticket = await emailTicket(
+      cloud.api,
+      cloud.config,
+      email: email.trim(),
+      kind: EmailTicketRequestKindEnum.signIn,
+      source: EmailTicketRequestSource_Enum.selfhostLicense,
+      solve: solve,
+    );
+    final proof = ticket != null
+        ? {'kind': 'email_ticket', 'token': ticket}
+        : await signupProof(cloud.api, cloud.config, solve: solve);
+    await cloud.auth.sendMagicLink(email: email.trim(), data: proof == null ? null : {'signup_proof': proof}, ticket: ticket);
   }
 
   @override

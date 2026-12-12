@@ -169,6 +169,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Za dużo prób. Odczekaj chwilę i spróbuj ponownie.';
 
   @override
+  String get authEmailCheckFailed =>
+      'Nie udało się teraz wysłać tej wiadomości. Zaktualizuj Casama, jeśli czeka aktualizacja, i spróbuj ponownie.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7726,6 +7730,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Odrzucono rejestrację';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Odrzucono e-mail logowania';
 
   @override
   String get abuseKind_suspended => 'Przestrzeń robocza zawieszona';

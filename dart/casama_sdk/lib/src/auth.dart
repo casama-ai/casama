@@ -102,10 +102,16 @@ class AuthClient {
     return AuthSession.fromAuthResponse(json);
   }
 
-  /// Sends a magic link email.
-  Future<void> sendMagicLink({required String email, String? redirectTo, Map<String, Object?>? data}) async {
-    await _post('/otp', {'email': email, 'create_user': true, 'data': ?data},
-        query: redirectTo == null ? null : {'redirect_to': redirectTo});
+  /// Sends a magic link email. [ticket] is an email ticket from `emailTicket` (D-692), which
+  /// servers that check them need before Auth sends the email.
+  Future<void> sendMagicLink(
+      {required String email, String? redirectTo, Map<String, Object?>? data, String? ticket}) async {
+    await _post('/otp', {
+      'email': email,
+      'create_user': true,
+      'data': ?data,
+      if (ticket != null) 'gotrue_meta_security': {'captcha_token': ticket},
+    }, query: redirectTo == null ? null : {'redirect_to': redirectTo});
   }
 
   /// Exchanges the one-time code from a magic link email for a session.

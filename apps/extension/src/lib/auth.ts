@@ -40,6 +40,9 @@ function messageFor(status: number, code: string | undefined, raw: string): stri
     case "over_email_send_rate_limit":
     case "over_request_rate_limit":
       return i18n("authTooManyTriesWait");
+    // Auth's gateway wanted an email ticket and got none (D-692).
+    case "update_required":
+      return i18n("authSignInIsntAvailable");
     case "refresh_token_not_found":
     case "refresh_token_already_used":
     case "session_not_found":
@@ -101,9 +104,20 @@ export async function verifyTokenHash(svc: AuthService, tokenHash: string, f?: t
   );
 }
 
-/** Emails a one-time code to an existing account. Never creates one. */
-export async function sendEmailCode(svc: AuthService, email: string, f?: typeof fetch) {
-  await call(svc, "/otp", { body: { email, create_user: false }, fetch: f });
+/**
+ * Emails a one-time code to an existing account. Never creates one. [ticket] is an email ticket
+ * from the server (D-692), which servers that check sign-in emails need first.
+ */
+export async function sendEmailCode(
+  svc: AuthService,
+  email: string,
+  f?: typeof fetch,
+  ticket?: string,
+) {
+  const body = ticket
+    ? { email, create_user: false, gotrue_meta_security: { captcha_token: ticket } }
+    : { email, create_user: false };
+  await call(svc, "/otp", { body, fetch: f });
 }
 
 export async function verifyEmailCode(

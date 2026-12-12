@@ -95,6 +95,8 @@ Future<int> runCli(List<String> args, {StringSink? out, StringSink? err, Directo
     return ctx.fail('network_error', e.message ?? e.type.name);
   } on CliError catch (e) {
     return ctx.fail(e.code, e.message);
+  } on EmailTicketRefused catch (e) {
+    return ctx.fail(e.code, e.message ?? 'The server would not send a sign-in email right now. Try again later.');
   }
 }
 
@@ -246,7 +248,17 @@ class LoginCommand extends _CredentialsCommand {
     if (magicCode != null || argResults!['magic-link'] as bool) {
       var code = magicCode ?? '';
       if (magicCode == null) {
-        await c.auth.sendMagicLink(email: email);
+        // Servers that check sign-in emails want a ticket first (D-692); it is also the sign-up proof.
+        final ticket = await emailTicket(c.api, c.config,
+            email: email, kind: EmailTicketRequestKindEnum.signIn, source: EmailTicketRequestSource_Enum.cli);
+        await c.auth.sendMagicLink(
+            email: email,
+            ticket: ticket,
+            data: ticket == null
+                ? null
+                : {
+                    'signup_proof': {'kind': 'email_ticket', 'token': ticket}
+                  });
         stderr.write('We emailed you a code. Code: ');
         code = stdin.readLineSync()?.trim() ?? '';
         // No code on stdin (a script, or input closed): the email is sent; sign in with --magic-code.

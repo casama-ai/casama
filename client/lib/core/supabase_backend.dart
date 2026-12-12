@@ -190,9 +190,8 @@ class SupabaseBackend implements Backend {
   Future<void> signIn(String email, String password) =>
       supabase.auth.signInWithPassword(email: email, password: password);
 
-  /// A sign-up proof when the server asks for one (D-094); on web prefers Cloudflare Turnstile
-  /// when configured (SIGNUP-HARDENING-PLAN §3), otherwise runs the puzzle off the UI thread.
-  Future<Map<String, Object?>?> _signupData() async {
+  /// A Cloudflare Turnstile proof on the web when this server takes one (SIGNUP-HARDENING-PLAN §3).
+  Future<Map<String, Object?>?> _turnstileProof() async {
     final cfg = config ?? api.config;
     final siteKey = cfg.turnstileSiteKey;
     final wantsTurnstile =
@@ -200,21 +199,81 @@ class SupabaseBackend implements Backend {
         siteKey != null &&
         siteKey.isNotEmpty &&
         (cfg.signupProofs?.any((p) => p.value == 'turnstile') ?? false);
-    if (wantsTurnstile) {
-      final token = await requestTurnstileToken(siteKey);
-      if (token != null && token.isNotEmpty) {
-        return {
-          'signup_proof': {'kind': 'turnstile', 'token': token},
-        };
-      }
-    }
+    if (!wantsTurnstile) return null;
+    final token = await requestTurnstileToken(siteKey);
+    if (token == null || token.isEmpty) return null;
+    return {'kind': 'turnstile', 'token': token};
+  }
+
+  /// A sign-up proof when the server asks for one (D-094); on web prefers Cloudflare Turnstile
+  /// when configured, otherwise runs the puzzle off the UI thread.
+  Future<Map<String, Object?>?> _signupData() async {
+    final turnstile = await _turnstileProof();
+    if (turnstile != null) return {'signup_proof': turnstile};
     final proof = await signupProof(
       api.api,
-      cfg,
+      config ?? api.config,
       solve: (c, d) => compute(_solvePuzzle, (c, d)),
     );
     return proof == null ? null : {'signup_proof': proof};
   }
+
+  /// A ticket for a sign-in or reset email (AUTH-EMAIL-PROOF-PLAN, D-692), or null where the server
+  /// hands none out. It is checked like a sign-up proof, so it also stands as the sign-up proof of
+  /// the account a sign-in email makes. A refusal, or Auth asking for a ticket it didn't get, is
+  /// counted in the sign-in funnel with its reason and rethrown for the screen to show.
+  Future<String?> _emailTicket(
+    String email,
+    EmailTicketRequestKindEnum kind,
+    EmailTicketRequestSource_Enum source,
+  ) async {
+    try {
+      return await emailTicket(
+        api.api,
+        config ?? api.config,
+        email: email.trim(),
+        kind: kind,
+        source: source,
+        proof: await _turnstileProof(),
+        solve: (c, d) => compute(_solvePuzzle, (c, d)),
+      );
+    } on EmailTicketRefused catch (e) {
+      _emailRefused(kind, source, e.code == 'email_limit' ? 'rate_limited' : 'proof_failed');
+      rethrow;
+    }
+  }
+
+  void _emailRefused(EmailTicketRequestKindEnum kind, EmailTicketRequestSource_Enum source, String reason) =>
+      Analytics.log('sign_in_failed', {
+        'method': kind == EmailTicketRequestKindEnum.reset ? 'password_reset' : 'email_code',
+        'reason': reason,
+        'surface': source.value,
+      });
+
+  /// Sends a sign-in or reset email with its ticket; Auth's gateway refusing it for want of one
+  /// (an app the server thinks is too old) is counted like a refused ticket.
+  Future<void> _sendEmail(
+    String email,
+    EmailTicketRequestKindEnum kind,
+    EmailTicketRequestSource_Enum source,
+    Future<void> Function(String? ticket) send,
+  ) async {
+    final ticket = await _emailTicket(email, kind, source);
+    try {
+      await send(ticket);
+    } on sb.AuthException catch (e) {
+      if (e.code == 'update_required') _emailRefused(kind, source, 'update_required');
+      rethrow;
+    }
+  }
+
+  /// What a sign-in email's account carries as its sign-up proof: the ticket when there is one
+  /// (its puzzle can't be used twice), else a proof of its own.
+  Future<Map<String, Object?>?> _signupDataFor(String? ticket) async => ticket == null
+      ? await _signupData()
+      : {
+          'signup_proof': {'kind': 'email_ticket', 'token': ticket},
+        };
 
   @override
   Future<bool> signUp(String email, String password) async {
@@ -228,10 +287,19 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<void> sendMagicLink(String email) async => supabase.auth.signInWithOtp(
-    email: email,
-    data: await _signupData(),
-    emailRedirectTo: _authRedirect,
+  Future<void> sendMagicLink(String email, {String surface = 'sign_in'}) => _sendEmail(
+    email,
+    EmailTicketRequestKindEnum.signIn,
+    EmailTicketRequestSource_Enum.values.firstWhere(
+      (s) => s.value == surface,
+      orElse: () => EmailTicketRequestSource_Enum.signIn,
+    ),
+    (ticket) async => supabase.auth.signInWithOtp(
+      email: email,
+      data: await _signupDataFor(ticket),
+      emailRedirectTo: _authRedirect,
+      captchaToken: ticket,
+    ),
   );
 
   @override
@@ -663,8 +731,16 @@ class SupabaseBackend implements Backend {
   // --- password and email ---------------------------------------------------
 
   @override
-  Future<void> sendPasswordReset(String email) =>
-      supabase.auth.resetPasswordForEmail(email, redirectTo: _authRedirect);
+  Future<void> sendPasswordReset(String email) => _sendEmail(
+    email,
+    EmailTicketRequestKindEnum.reset,
+    EmailTicketRequestSource_Enum.forgotPassword,
+    (ticket) => supabase.auth.resetPasswordForEmail(
+      email,
+      redirectTo: _authRedirect,
+      captchaToken: ticket,
+    ),
+  );
 
   @override
   Future<void> verifyPasswordResetCode(String email, String code) => supabase
@@ -688,6 +764,7 @@ class SupabaseBackend implements Backend {
 
   @override
   Future<void> setPassword(String password, {String? code}) async {
+    final afterReset = _newPasswordNeeded;
     try {
       await supabase.auth.updateUser(
         sb.UserAttributes(password: password, nonce: code?.trim()),
@@ -698,6 +775,8 @@ class SupabaseBackend implements Backend {
       }
       rethrow;
     }
+    // The end of a reset email's path in the sign-in funnel (D-692).
+    if (afterReset) Analytics.log('password_reset_completed', {'surface': 'sign_in'});
     _setNewPasswordNeeded(false);
   }
 
@@ -7219,12 +7298,17 @@ class SupabaseBackend implements Backend {
   }
 
   @override
-  Future<void> sendMagicLinkWithInvite(String email, String inviteCode) async =>
-      supabase.auth.signInWithOtp(
-        email: email,
-        data: {...?await _signupData(), 'invite_code': inviteCode},
-        emailRedirectTo: _authRedirect,
-      );
+  Future<void> sendMagicLinkWithInvite(String email, String inviteCode) => _sendEmail(
+    email,
+    EmailTicketRequestKindEnum.signIn,
+    EmailTicketRequestSource_Enum.invite,
+    (ticket) async => supabase.auth.signInWithOtp(
+      email: email,
+      data: {...?await _signupDataFor(ticket), 'invite_code': inviteCode},
+      emailRedirectTo: _authRedirect,
+      captchaToken: ticket,
+    ),
+  );
 
   @override
   Future<LiveActivity> ownerActivity({int? after, int? before, List<String>? kinds, int limit = 50}) async {

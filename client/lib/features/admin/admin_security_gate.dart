@@ -848,7 +848,7 @@ class _AdminAuthenticationState extends ConsumerState<AdminAuthentication>
   }
 
   Future<void> _sendCode() => _run((email) async {
-    await _backend.sendMagicLink(email);
+    await _backend.sendMagicLink(email, surface: 'admin_gate');
     AdminSecurity.codeSentTo = _identity;
     AdminSecurity.codeSentAt = DateTime.now();
     if (mounted) {

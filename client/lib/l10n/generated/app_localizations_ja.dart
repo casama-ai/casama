@@ -165,6 +165,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authTooManyTries => '試行回数が多すぎます。少し待ってからもう一度お試しください。';
 
   @override
+  String get authEmailCheckFailed =>
+      '今はそのメールを送信できませんでした。Casama のアップデートがある場合は更新してから、もう一度お試しください。';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7481,6 +7485,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => '登録を拒否';
+
+  @override
+  String get abuseKind_email_link_blocked => 'ログインメールを拒否';
 
   @override
   String get abuseKind_suspended => 'ワークスペースを停止';

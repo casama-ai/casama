@@ -50,21 +50,51 @@ services:
         config: { hide_groups_header: true, allow: [admin, anon] }
       # AUTH_EMAIL_LINKS_OFF_FOR (comma-separated addresses, empty by default): these accounts get
       # no sign-in or reset links by email (D-690). A POST naming one, anywhere but the password
-      # sign-in at /auth/v1/token, gets the usual empty reply and nothing is sent. Any casing of the
-      # email key counts (Supabase Auth reads JSON keys case-blind), the key from the query string
-      # counts as from the header, and a body too big to read here is refused. The service key is
-      # exempt. Lua for Kong's sandbox; no double quotes, dollar signs or backslashes in it (the
-      # shell echo above would eat them).
+      # sign-in at /auth/v1/token, gets the usual empty reply and nothing is sent.
+      # AUTH_EMAIL_LINKS_NEED_PROOF (off, observe or on; D-692): a POST that names an email (otp,
+      # magiclink, recover, resend), anywhere but the password sign-in, sign-up and code check
+      # (token, signup, verify, matched after decoding, lowercasing and folding slashes, so any other
+      # spelling of a path is checked), must carry an email ticket from POST /v1/auth/email-ticket as
+      # gotrue_meta_security.captcha_token (Supabase's captcha field; Auth's own captcha is off and
+      # ignores it). The ticket is v1.<expiry>.<proof>.<base64 HMAC-SHA1 under the service key of
+      # casama-email-ticket:v1:<expiry>:<proof>:<email>>. observe only logs a missing or bad ticket;
+      # on refuses with update_required (the pre-function hands its code ngx, so ngx.hmac_sha1 and
+      # ngx.encode_base64 are there; were they ever missing, nothing is refused and an error is
+      # logged). Any casing of the email key counts (Supabase Auth reads JSON keys case-blind), two
+      # different emails in one body count as no ticket, the key from the query string counts as
+      # from the header, and a body too big to read here is refused. The service key is exempt.
+      # Lua for Kong's sandbox; no double quotes, dollar signs or backslashes in it (the shell echo
+      # above would eat them).
       - name: pre-function
         config:
           access:
             - |
               local off = {}
               for a in string.gmatch(string.lower('${AUTH_EMAIL_LINKS_OFF_FOR}'), '[^,%s]+') do off[a] = true end
+              local mode = string.lower('${AUTH_EMAIL_LINKS_NEED_PROOF}')
+              if mode ~= 'observe' and mode ~= 'on' then mode = 'off' end
+              local exempt = { ['/auth/v1/token'] = true, ['/auth/v1/signup'] = true, ['/auth/v1/verify'] = true }
+              local function norm(p)
+                p = string.gsub(p, '%%(%x%x)', function(h) return string.char(tonumber(h, 16)) end)
+                p = string.gsub(string.lower(p), '/+', '/')
+                if #p > 1 and string.sub(p, -1) == '/' then p = string.sub(p, 1, -2) end
+                return p
+              end
               local service_key = '${SUPABASE_SERVICE_KEY}'
+              local function ticket_ok(email, t)
+                if type(t) ~= 'string' or #t > 200 then return false end
+                local exp, code, mac = string.match(t, '^v1%.(%d+)%.([tapn])%.([%w%+/=]+)')
+                if exp == nil or 'v1.' .. exp .. '.' .. code .. '.' .. mac ~= t then return false end
+                if tonumber(exp) < os.time() then return false end
+                local want = ngx.encode_base64(ngx.hmac_sha1(service_key, 'casama-email-ticket:v1:' .. exp .. ':' .. code .. ':' .. email))
+                return want == mac
+              end
               return function()
-                if next(off) == nil or kong.request.get_method() ~= 'POST' then return end
-                if kong.request.get_path() == '/auth/v1/token' then return end
+                if kong.request.get_method() ~= 'POST' then return end
+                local path = kong.request.get_path()
+                if path == '/auth/v1/token' then return end
+                local gate = mode ~= 'off' and not exempt[norm(path)]
+                if next(off) == nil and not gate then return end
                 local key = kong.request.get_header('apikey') or kong.request.get_query_arg('apikey')
                 if key == nil or key == service_key then return end
                 if kong.request.get_raw_body() == nil then
@@ -72,13 +102,32 @@ services:
                 end
                 local body = kong.request.get_body('application/json')
                 if type(body) ~= 'table' then return end
+                local email, mixed = nil, false
                 for k, v in pairs(body) do
-                  if type(k) == 'string' and string.lower(k) == 'email' and type(v) == 'string'
-                    and off[string.match(string.lower(v), '^%s*(%S+)')] then
-                    kong.log.notice('auth email link refused: address in AUTH_EMAIL_LINKS_OFF_FOR')
-                    return kong.response.exit(200, {}, { ['Access-Control-Allow-Origin'] = '*' })
+                  if type(k) == 'string' and string.lower(k) == 'email' and type(v) == 'string' then
+                    local e = string.match(string.lower(v), '^%s*(%S+)')
+                    if e ~= nil and off[e] then
+                      kong.log.notice('auth email link refused: address in AUTH_EMAIL_LINKS_OFF_FOR')
+                      return kong.response.exit(200, {}, { ['Access-Control-Allow-Origin'] = '*' })
+                    end
+                    if email ~= nil and e ~= email then mixed = true end
+                    email = e
                   end
                 end
+                if not gate or email == nil then return end
+                if type(ngx) ~= 'table' or ngx.hmac_sha1 == nil or ngx.encode_base64 == nil then
+                  kong.log.err('email tickets unchecked: ngx.hmac_sha1 or ngx.encode_base64 missing')
+                  return
+                end
+                local sec = body.gotrue_meta_security
+                local t = type(sec) == 'table' and sec.captcha_token or nil
+                if not mixed and ticket_ok(email, t) then return end
+                if mode == 'observe' then
+                  kong.log.notice('auth email link without a valid email ticket (observe): ' .. path)
+                  return
+                end
+                kong.log.notice('auth email link refused: no valid email ticket: ' .. path)
+                return kong.response.exit(400, { code = 400, error_code = 'update_required', msg = 'Update Casama to get a sign-in email.' }, { ['Access-Control-Allow-Origin'] = '*' })
               end
   - name: rest-v1
     url: http://rest:3000/

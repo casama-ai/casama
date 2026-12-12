@@ -652,6 +652,9 @@ lib/src/model/draft_bot_response.dart
 lib/src/model/edit_message_request.dart
 lib/src/model/email_copy_settings.dart
 lib/src/model/email_preferences.dart
+lib/src/model/email_ticket.dart
+lib/src/model/email_ticket_proof.dart
+lib/src/model/email_ticket_request.dart
 lib/src/model/encryption_status.dart
 lib/src/model/ended_rule_bundle.dart
 lib/src/model/event_match_rule.dart

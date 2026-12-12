@@ -1564,7 +1564,9 @@ abstract class Backend {
   Future<bool> signUp(String email, String password);
 
   /// Emails a sign-in link that also carries a 6-digit code, for another device or the desktop app.
-  Future<void> sendMagicLink(String email);
+  /// [surface] is the screen asking, for the sign-in funnel (`sign_in`, `admin_gate`,
+  /// `domain_buying`).
+  Future<void> sendMagicLink(String email, {String surface = 'sign_in'});
 
   /// Signs in with the 6-digit code from a sign-in email.
   Future<void> verifyEmailCode(String email, String code);

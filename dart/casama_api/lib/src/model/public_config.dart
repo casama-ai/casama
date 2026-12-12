@@ -55,6 +55,8 @@ class PublicConfig {
 
      this.turnstileSiteKey,
 
+     this.emailTickets,
+
      this.traceUrlTemplate,
 
      this.googleClientIds,
@@ -255,6 +257,18 @@ class PublicConfig {
 
   @JsonKey(
     
+    name: r'email_tickets',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? emailTickets;
+
+
+
+  @JsonKey(
+    
     name: r'trace_url_template',
     required: false,
     includeIfNull: false,
@@ -439,6 +453,7 @@ class PublicConfig {
       other.watch == watch &&
       other.signupProofs == signupProofs &&
       other.turnstileSiteKey == turnstileSiteKey &&
+      other.emailTickets == emailTickets &&
       other.traceUrlTemplate == traceUrlTemplate &&
       other.googleClientIds == googleClientIds &&
       other.newsletter == newsletter &&
@@ -470,6 +485,7 @@ class PublicConfig {
         watch.hashCode +
         signupProofs.hashCode +
         (turnstileSiteKey == null ? 0 : turnstileSiteKey.hashCode) +
+        emailTickets.hashCode +
         (traceUrlTemplate == null ? 0 : traceUrlTemplate.hashCode) +
         googleClientIds.hashCode +
         newsletter.hashCode +

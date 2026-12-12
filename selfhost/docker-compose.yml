@@ -296,6 +296,7 @@ x-casama: &casama
     # Abuse controls (D-094): sign-up proofs, App Check project, OAuth redirect for app connections.
     SIGNUP_PROOFS: ${SIGNUP_PROOFS:-}
     SIGNUP_POW_DIFFICULTY: ${SIGNUP_POW_DIFFICULTY:-}
+    AUTH_EMAIL_LINKS_NEED_PROOF: ${AUTH_EMAIL_LINKS_NEED_PROOF:-off}
     APP_CHECK_PROJECT_NUMBER: ${APP_CHECK_PROJECT_NUMBER:-}
     OAUTH_REDIRECT_URL: ${OAUTH_REDIRECT_URL:-}
     PHONE_CALLS: ${PHONE_CALLS:-}
@@ -602,6 +603,8 @@ services:
       SUPABASE_SERVICE_KEY: ${SERVICE_ROLE_KEY}
       # Accounts that never get sign-in or reset links by email, comma-separated (kong.yml, D-690).
       AUTH_EMAIL_LINKS_OFF_FOR: ${AUTH_EMAIL_LINKS_OFF_FOR:-}
+      # Sign-in and reset links need an email ticket: off, observe or on (kong.yml, D-692).
+      AUTH_EMAIL_LINKS_NEED_PROOF: ${AUTH_EMAIL_LINKS_NEED_PROOF:-off}
     volumes:
       - ./kong.yml:/home/kong/temp.yml:ro
 

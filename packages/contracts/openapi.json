@@ -3480,6 +3480,140 @@
           "payload"
         ]
       },
+      "EmailTicket": {
+        "type": "object",
+        "properties": {
+          "ticket": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "expires_at"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "https://casama.ai/problems/not_found"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable error code",
+            "example": "not_found"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "message"
+              ]
+            },
+            "description": "Field errors for validation_failed"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code"
+        ]
+      },
+      "EmailTicketRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 254
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sign_in",
+              "reset",
+              "confirm"
+            ]
+          },
+          "proof": {
+            "$ref": "#/components/schemas/EmailTicketProof"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "sign_in",
+              "forgot_password",
+              "invite",
+              "admin_gate",
+              "domain_buying",
+              "extension",
+              "cli",
+              "sdk",
+              "selfhost_license",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "kind"
+        ]
+      },
+      "EmailTicketProof": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "turnstile",
+              "app_check",
+              "pow"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "challenge": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "nonce": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
       "PublicConfig": {
         "type": "object",
         "properties": {
@@ -3555,6 +3689,9 @@
               "string",
               "null"
             ]
+          },
+          "email_tickets": {
+            "type": "boolean"
           },
           "trace_url_template": {
             "type": [
@@ -3940,57 +4077,6 @@
         "required": [
           "reference",
           "reply_to"
-        ]
-      },
-      "Problem": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "example": "https://casama.ai/problems/not_found"
-          },
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "integer"
-          },
-          "code": {
-            "type": "string",
-            "description": "Stable error code",
-            "example": "not_found"
-          },
-          "detail": {
-            "type": "string"
-          },
-          "instance": {
-            "type": "string"
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "path": {
-                  "type": "string"
-                },
-                "message": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "path",
-                "message"
-              ]
-            },
-            "description": "Field errors for validation_failed"
-          }
-        },
-        "required": [
-          "type",
-          "title",
-          "status",
-          "code"
         ]
       },
       "SupportTicketRequest": {
@@ -45701,6 +45787,68 @@
     "parameters": {}
   },
   "paths": {
+    "/v1/auth/email-ticket": {
+      "post": {
+        "operationId": "createEmailTicket",
+        "tags": [
+          "system"
+        ],
+        "summary": "A ticket for a sign-in code, link or reset email (no auth)",
+        "description": "Checks the same proof as sign-up and this address's and IP's limits, then signs a ticket Auth's gateway accepts for a few minutes (AUTH-EMAIL-PROOF-PLAN). Answers the same whether or not the address has an account. Errors: 400 proof_failed, 409 email_tickets_unavailable, 429 email_limit.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTicketRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailTicket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/config": {
       "get": {
         "operationId": "getConfig",

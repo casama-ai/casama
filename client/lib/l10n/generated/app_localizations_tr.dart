@@ -168,6 +168,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.';
 
   @override
+  String get authEmailCheckFailed =>
+      'Bu e-postayı şu anda gönderemedik. Bekleyen bir güncelleme varsa Casama\'yı güncelleyin, sonra tekrar deneyin.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7648,6 +7652,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Kayıt reddedildi';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Giriş e-postası reddedildi';
 
   @override
   String get abuseKind_suspended => 'Çalışma alanı askıya alındı';

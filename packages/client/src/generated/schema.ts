@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/v1/auth/email-ticket": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A ticket for a sign-in code, link or reset email (no auth)
+         * @description Checks the same proof as sign-up and this address's and IP's limits, then signs a ticket Auth's gateway accepts for a few minutes (AUTH-EMAIL-PROOF-PLAN). Answers the same whether or not the address has an account. Errors: 400 proof_failed, 409 email_tickets_unavailable, 429 email_limit.
+         */
+        post: operations["createEmailTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/config": {
         parameters: {
             query?: never;
@@ -12052,6 +12072,43 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        EmailTicket: {
+            ticket: string;
+            expires_at: string;
+        };
+        Problem: {
+            /** @example https://casama.ai/problems/not_found */
+            type: string;
+            title: string;
+            status: number;
+            /**
+             * @description Stable error code
+             * @example not_found
+             */
+            code: string;
+            detail?: string;
+            instance?: string;
+            /** @description Field errors for validation_failed */
+            errors?: {
+                path: string;
+                message: string;
+            }[];
+        };
+        EmailTicketRequest: {
+            email: string;
+            /** @enum {string} */
+            kind: "sign_in" | "reset" | "confirm";
+            proof?: components["schemas"]["EmailTicketProof"];
+            /** @enum {string} */
+            source?: "sign_in" | "forgot_password" | "invite" | "admin_gate" | "domain_buying" | "extension" | "cli" | "sdk" | "selfhost_license" | "other";
+        };
+        EmailTicketProof: {
+            /** @enum {string} */
+            kind: "turnstile" | "app_check" | "pow";
+            token?: string;
+            challenge?: string;
+            nonce?: string;
+        };
         PublicConfig: {
             product_name: string;
             api_version: string;
@@ -12071,6 +12128,7 @@ export interface components {
             watch?: boolean;
             signup_proofs?: ("app_check" | "turnstile" | "pow")[];
             turnstile_site_key?: string | null;
+            email_tickets?: boolean;
             trace_url_template?: string | null;
             google_client_ids?: string[];
             newsletter?: boolean;
@@ -12168,24 +12226,6 @@ export interface components {
         SupportTicket: {
             reference: string;
             reply_to: string;
-        };
-        Problem: {
-            /** @example https://casama.ai/problems/not_found */
-            type: string;
-            title: string;
-            status: number;
-            /**
-             * @description Stable error code
-             * @example not_found
-             */
-            code: string;
-            detail?: string;
-            instance?: string;
-            /** @description Field errors for validation_failed */
-            errors?: {
-                path: string;
-                message: string;
-            }[];
         };
         SupportTicketRequest: {
             /** Format: uuid */
@@ -23246,6 +23286,57 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    createEmailTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailTicketRequest"];
+            };
+        };
+        responses: {
+            /** @description Ticket */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailTicket"];
+                };
+            };
+            /** @description Validation failed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Rate limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getConfig: {
         parameters: {
             query?: never;

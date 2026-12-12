@@ -48,6 +48,9 @@ String _authErrorText(BuildContext context, sb.AuthException e) {
       return l10n.authAccountExists;
     case 'signup_disabled':
       return l10n.authSignupDisabled;
+    // Auth's gateway wanted an email ticket and got none (D-692).
+    case 'update_required':
+      return l10n.authEmailCheckFailed;
   }
   if (e.statusCode == '429') return l10n.authTooManyTries;
   if (e is sb.AuthRetryableFetchException) return l10n.connectionFailed;
@@ -57,6 +60,9 @@ String _authErrorText(BuildContext context, sb.AuthException e) {
 /// A readable message for an error from the API, Supabase or the network.
 String errorText(BuildContext context, Object error) {
   if (error is sb.AuthException) return _authErrorText(context, error);
+  if (error is EmailTicketRefused) {
+    return error.code == 'email_limit' ? context.l10n.authTooManyTries : context.l10n.authEmailCheckFailed;
+  }
   if (error is sb.PostgrestException && error.code == 'PT402') return error.message;
   final wait = retryAfterOf(error);
   if (wait != null) return context.l10n.tooManyRequestsWait(wait.inSeconds < 1 ? 1 : wait.inSeconds);
@@ -199,7 +205,7 @@ void _captureUnexpected(Object error, StackTrace? stackTrace) {
     } else if (error.response == null) {
       isExpected = true;
     }
-  } else if (error is sb.AuthException) {
+  } else if (error is sb.AuthException || error is EmailTicketRefused) {
     isExpected = true;
   }
 

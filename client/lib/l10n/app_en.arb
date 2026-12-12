@@ -94,6 +94,10 @@
   "authEmailNotConfirmed": "Confirm your email first: open the link we sent you.",
   "authCodeInvalid": "That code is wrong or has expired. Check the latest email, or send a new one.",
   "authTooManyTries": "Too many tries. Wait a minute and try again.",
+  "authEmailCheckFailed": "We couldn't send that email right now. Update Casama if an update is waiting, then try again.",
+  "@authEmailCheckFailed": {
+    "description": "Sign-in: the server refused to send a sign-in or reset email because the app's check didn't pass or the app is too old (D-692)."
+  },
   "tooManyRequestsWait": "Too many requests at once. Try again in {seconds, plural, =1{1 second} other{{seconds} seconds}}.",
   "@tooManyRequestsWait": {
     "placeholders": {
@@ -4671,6 +4675,10 @@
   "abuseKind_blocked_port": "Mail port blocked",
   "abuseKind_egress_flood": "Traffic flood",
   "abuseKind_signup_blocked": "Sign-up refused",
+  "abuseKind_email_link_blocked": "Sign-in email refused",
+  "@abuseKind_email_link_blocked": {
+    "description": "Admin \u2192 Abuse: a sign-in or password-reset email the server refused to allow (no app check, or too many for one address or network)."
+  },
   "abuseKind_suspended": "Workspace suspended",
   "abuseKind_unsuspended": "Suspension lifted",
   "kindLocalMcp": "On a computer",

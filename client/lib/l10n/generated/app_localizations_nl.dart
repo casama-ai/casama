@@ -169,6 +169,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Te veel pogingen. Wacht een minuut en probeer het opnieuw.';
 
   @override
+  String get authEmailCheckFailed =>
+      'We konden die e-mail nu niet versturen. Werk Casama bij als er een update klaarstaat en probeer het opnieuw.';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7648,6 +7652,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'Aanmelding geweigerd';
+
+  @override
+  String get abuseKind_email_link_blocked => 'Inlogmail geweigerd';
 
   @override
   String get abuseKind_suspended => 'Werkruimte geschorst';

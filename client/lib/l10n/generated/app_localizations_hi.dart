@@ -168,6 +168,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'बहुत बार कोशिश हो चुकी है। एक मिनट रुकें और फिर से कोशिश करें।';
 
   @override
+  String get authEmailCheckFailed =>
+      'हम अभी वह ईमेल नहीं भेज सके। अगर Casama का अपडेट उपलब्ध है तो उसे अपडेट करें, फिर दोबारा कोशिश करें।';
+
+  @override
   String tooManyRequestsWait(int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
@@ -7656,6 +7660,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get abuseKind_signup_blocked => 'साइन-अप अस्वीकार किया गया';
+
+  @override
+  String get abuseKind_email_link_blocked => 'साइन-इन ईमेल अस्वीकार किया गया';
 
   @override
   String get abuseKind_suspended => 'वर्कस्पेस निलंबित';

@@ -30,6 +30,7 @@ import {
 import { browserName, FEATURES } from "./browser.ts";
 import { i18n } from "./i18n.ts";
 import { setPictureServer } from "./look.ts";
+import { solvePuzzle } from "./pow.ts";
 import { InputError, normalizeServer, parseSignInLink, serverLabel } from "./servers.ts";
 import {
   type Account,
@@ -84,20 +85,64 @@ export function clientFor(account: Account) {
   });
 }
 
-/** The server's Auth address and key. Throws when it can't make sign-in codes and [needCodes]. */
-export async function serverAuth(server: string, needCodes = false): Promise<AuthService> {
+async function serverConfig(server: string): Promise<Schemas["PublicConfig"]> {
   const api = publicClient(server);
-  let config: Schemas["PublicConfig"];
   try {
-    config = await api.unwrap(api.GET("/v1/config"));
+    return await api.unwrap(api.GET("/v1/config"));
   } catch (e) {
     if (e instanceof CasamaError && e.status === 404)
       throw new InputError(i18n("sessionIsntCasamaServer", serverLabel(server)));
     throw e;
   }
+}
+
+const authOf = (config: Schemas["PublicConfig"]): AuthService => ({
+  authUrl: config.supabase_url,
+  anonKey: config.supabase_anon_key,
+});
+
+/** The server's Auth address and key. Throws when it can't make sign-in codes and [needCodes]. */
+export async function serverAuth(server: string, needCodes = false): Promise<AuthService> {
+  const config = await serverConfig(server);
   if (needCodes && config.sign_in_codes === false)
     throw new InputError(i18n("sessionCantMakeSignIn", serverLabel(server)));
-  return { authUrl: config.supabase_url, anonKey: config.supabase_anon_key };
+  return authOf(config);
+}
+
+/**
+ * A ticket for a sign-in code email (AUTH-EMAIL-PROOF-PLAN, D-692), after solving the server's
+ * puzzle; undefined when the server hands none out or can't give one (Auth then decides).
+ */
+async function emailTicket(
+  server: string,
+  config: Schemas["PublicConfig"],
+  email: string,
+): Promise<string | undefined> {
+  if (config.email_tickets !== true) return undefined;
+  const api = publicClient(server);
+  try {
+    let proof: Schemas["EmailTicketProof"] | undefined;
+    if (config.signup_proofs?.includes("pow")) {
+      const ch = await api.unwrap(api.GET("/v1/signup/challenge"));
+      proof = {
+        kind: "pow",
+        challenge: ch.challenge,
+        nonce: await solvePuzzle(ch.challenge, ch.difficulty),
+      };
+    }
+    const t = await api.unwrap(
+      api.POST("/v1/auth/email-ticket", {
+        body: { email, kind: "sign_in", source: "extension", proof },
+      }),
+    );
+    return t.ticket;
+  } catch (e) {
+    if (e instanceof CasamaError && e.status === 429)
+      throw new InputError(i18n("authTooManyTriesWait"));
+    if (e instanceof CasamaError && e.status === 400)
+      throw new InputError(i18n("authSignInIsntAvailable"));
+    return undefined;
+  }
 }
 
 const authReaching = (svc: AuthService) => reaching(svc.authUrl);
@@ -177,8 +222,9 @@ export async function sendEmailCode(serverInput: string, email: string): Promise
   const address = email.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))
     throw new InputError(i18n("sessionEnterYourEmailAddress"));
-  const svc = await serverAuth(server);
-  await sendCode(svc, address, authReaching(svc));
+  const config = await serverConfig(server);
+  const svc = authOf(config);
+  await sendCode(svc, address, authReaching(svc), await emailTicket(server, config, address));
   return server;
 }
 

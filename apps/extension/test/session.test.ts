@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   accessToken,
@@ -94,6 +95,31 @@ describe("signing in with an email code", () => {
     );
     const account = await signInWithEmailCode(server, "ada@example.test", "123 456");
     expect(account.email).toBe("ada@example.test");
+  });
+
+  it("solves the server's puzzle for an email ticket and sends it with the code request", async () => {
+    be.state.emailTickets = true;
+    await sendEmailCode(be.server, "ada@example.test");
+    const ticket = be.calls.find((c) => c.url.endsWith("/v1/auth/email-ticket"))!;
+    const body = ticket.body as { email: string; kind: string; source: string; proof: any };
+    expect(body).toMatchObject({ email: "ada@example.test", kind: "sign_in", source: "extension" });
+    expect(body.proof.kind).toBe("pow");
+    expect(body.proof.challenge).toBe("v1.8.1.x.y");
+    const digest = createHash("sha256").update(`v1.8.1.x.y:${body.proof.nonce}`).digest();
+    expect(digest[0]).toBe(0);
+    const otp = be.calls.find((c) => c.url.endsWith("/auth/v1/otp"))!;
+    expect(otp.body).toEqual({
+      email: "ada@example.test",
+      create_user: false,
+      gotrue_meta_security: { captcha_token: "v1.1.p.mac" },
+    });
+  });
+
+  it("says so when the server won't give a ticket, and sends no code", async () => {
+    be.state.emailTickets = true;
+    be.state.ticketStatus = 429;
+    await expect(sendEmailCode(be.server, "ada@example.test")).rejects.toThrow(/Too many tries/);
+    expect(be.calls.some((c) => c.url.endsWith("/auth/v1/otp"))).toBe(false);
   });
 
   it("checks the email and code before asking", async () => {

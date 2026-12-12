@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:casama/features/auth/sign_in_screen.dart';
+import 'package:casama_sdk/casama_sdk.dart' show EmailTicketRefused;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
@@ -29,7 +30,7 @@ class _AuthBackend extends FakeBackend {
   }
 
   @override
-  Future<void> sendMagicLink(String email) async {
+  Future<void> sendMagicLink(String email, {String surface = 'sign_in'}) async {
     final e = magicLinkError;
     if (e != null) throw e;
     await super.sendMagicLink(email);
@@ -133,6 +134,34 @@ void main() {
     expect(find.byKey(const Key('signInError')).hitTestable(), findsOneWidget);
     expect(find.byKey(const Key('checkInbox')), findsNothing);
   });
+
+  // D-692: the server refusing an email ticket, or Auth's gateway asking for one, reads plainly.
+  for (final (name, error, english) in [
+    ('a refused ticket (limit)', EmailTicketRefused('email_limit'), 'Too many tries. Wait a minute and try again.'),
+    ('a refused ticket (check)', EmailTicketRefused('proof_failed'), "We couldn't send that email right now."),
+    (
+      'a gateway asking for a ticket',
+      const sb.AuthApiException('Update Casama to get a sign-in email.', statusCode: '400', code: 'update_required'),
+      "We couldn't send that email right now.",
+    ),
+  ]) {
+    testWidgets('$name shows a readable error and no inbox step', (tester) async {
+      final backend = _AuthBackend()
+        ..signedIn = false
+        ..magicLinkError = error;
+      await setSize(tester, const Size(500, 1100));
+      await tester.pumpWidget(harness(backend, const SignInScreen()));
+      await tester.tap(find.byKey(const Key('openSignIn')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('continueWithEmail')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('email')), 'ana@example.com');
+      await tester.tap(find.byKey(const Key('sendMagicLink')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(english), findsOneWidget);
+      expect(find.byKey(const Key('checkInbox')), findsNothing);
+    });
+  }
 }
 
 class _SlowBackend extends FakeBackend {

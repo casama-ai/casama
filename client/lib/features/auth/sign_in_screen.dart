@@ -472,6 +472,7 @@ class _SignInOptionsState extends ConsumerState<SignInOptions> {
       setState(() => _error = context.l10n.invalidEmail);
       return;
     }
+    _started('password_reset');
     setState(() {
       _busy = true;
       _error = null;

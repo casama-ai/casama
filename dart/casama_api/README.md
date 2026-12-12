@@ -733,6 +733,7 @@ Class | Method | HTTP request | Description
 [*SupportApi*](doc/SupportApi.md) | [**sendFeedback**](doc/SupportApi.md#sendfeedback) | **POST** /v1/support/feedback | Send feedback about Casama (an idea, a like, a dislike, something confusing)
 [*SupportApi*](doc/SupportApi.md) | [**supportChat**](doc/SupportApi.md#supportchat) | **POST** /v1/support/chat | Ask the support assistant
 [*SupportApi*](doc/SupportApi.md) | [**supportWebChat**](doc/SupportApi.md#supportwebchat) | **POST** /v1/support/web/chat | Ask the website assistant (answers from the docs; sees no account)
+[*SystemApi*](doc/SystemApi.md) | [**createEmailTicket**](doc/SystemApi.md#createemailticket) | **POST** /v1/auth/email-ticket | A ticket for a sign-in code, link or reset email (no auth)
 [*SystemApi*](doc/SystemApi.md) | [**getAppConfig**](doc/SystemApi.md#getappconfig) | **GET** /v1/app-config | Remote app settings: minimum versions, maintenance, announcements, flags (no auth)
 [*SystemApi*](doc/SystemApi.md) | [**getBrowserGuardSites**](doc/SystemApi.md#getbrowserguardsites) | **GET** /v1/browser-guard | Sites the browser guard keeps out on top of its own lists (no auth; D-374)
 [*SystemApi*](doc/SystemApi.md) | [**getConfig**](doc/SystemApi.md#getconfig) | **GET** /v1/config | Public client configuration (no auth)
@@ -1426,6 +1427,9 @@ Class | Method | HTTP request | Description
  - [EditMessageRequest](doc/EditMessageRequest.md)
  - [EmailCopySettings](doc/EmailCopySettings.md)
  - [EmailPreferences](doc/EmailPreferences.md)
+ - [EmailTicket](doc/EmailTicket.md)
+ - [EmailTicketProof](doc/EmailTicketProof.md)
+ - [EmailTicketRequest](doc/EmailTicketRequest.md)
  - [EncryptionStatus](doc/EncryptionStatus.md)
  - [EndedRuleBundle](doc/EndedRuleBundle.md)
  - [EventMatchRule](doc/EventMatchRule.md)
