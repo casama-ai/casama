@@ -23,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/openid/AppAuth-iOS.git",
       "state" : {
-        "revision" : "a972daac82d449d58ab119e91c68153e29ddac33",
-        "version" : "3.0.0"
+        "revision" : "4f9e72bbebe597420d014e4a24ea154bc45adb77",
+        "version" : "3.1.0"
       }
     },
     {
@@ -131,8 +131,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/google/GTMAppAuth.git",
       "state" : {
-        "revision" : "57094cd46bc8700d3a887e2a429f42b6e8ea3f0b",
-        "version" : "6.0.0"
+        "revision" : "8e73d208591247772b86415553d59b16486775a6",
+        "version" : "6.1.0"
       }
     },
     {
@@ -167,8 +167,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/PostHog/posthog-ios",
       "state" : {
-        "revision" : "25822f8f7c82f49a1a1d0a862812a5191ae7360c",
-        "version" : "4.2.5"
+        "revision" : "0636edc3b7caccb3a1fb66b0f87fff90ffa3feac",
+        "version" : "4.5.5"
       }
     },
     {
@@ -185,8 +185,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RevenueCat/purchases-hybrid-common.git",
       "state" : {
-        "revision" : "fff485e09dce800de183bcd922979ec3ce66dc64",
-        "version" : "21.3.0"
+        "revision" : "b10d0f7d875f457cc52cde2814c7e92a16e30167",
+        "version" : "21.7.0"
       }
     },
     {
@@ -194,8 +194,17 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RevenueCat/purchases-ios-spm",
       "state" : {
-        "revision" : "f526476bcdbcb460a1948ccf25de8755406e357c",
-        "version" : "5.106.0"
+        "revision" : "66ea5896c43ba7faf282eaf42a3ebd8216d3e96a",
+        "version" : "5.107.0"
+      }
+    },
+    {
+      "identity" : "recaptcha-enterprise-mobile-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/GoogleCloudPlatform/recaptcha-enterprise-mobile-sdk.git",
+      "state" : {
+        "revision" : "85588690041e63784be7bcb4b631c32565127ba2",
+        "version" : "18.9.1"
       }
     },
     {
@@ -203,8 +212,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/getsentry/sentry-apple-binaries",
       "state" : {
-        "revision" : "9c878c9f292022e8f06890890e367572046216f6",
-        "version" : "9.36.0"
+        "revision" : "62e6723315039a7a7e210367befc3ab227d55d33",
+        "version" : "9.37.0"
       }
     }
   ],

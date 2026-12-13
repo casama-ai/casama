@@ -140,6 +140,82 @@ export function isCredentialChange(tool: string, args: unknown) {
   );
 }
 
+/** Tools that run commands or code on a computer: the only ones a network scan can come from. */
+const COMMAND_TOOLS = new Set(["shell.exec", "code.run"]);
+
+/**
+ * Port scanners, vulnerability scanners, directory and login brute-forcers, and subdomain
+ * sweepers. Matched as whole names, so `nuclei_3.1.zip`, `nmap -sT` or `projectdiscovery/naabu` all
+ * count. Names that are also ordinary libraries (`httpx`, `hydra-core`, `fierce`) are left out.
+ */
+const SCANNER_NAMES = [
+  "nmap",
+  "masscan",
+  "zmap",
+  "naabu",
+  "rustscan",
+  "unicornscan",
+  "hping3",
+  "nuclei",
+  "nikto",
+  "sqlmap",
+  "wpscan",
+  "joomscan",
+  "ffuf",
+  "gobuster",
+  "feroxbuster",
+  "dirb",
+  "dirbuster",
+  "dirsearch",
+  "wfuzz",
+  "thc-hydra",
+  "ncrack",
+  "patator",
+  "amass",
+  "subfinder",
+  "assetfinder",
+  "dnsrecon",
+  "dnsenum",
+  "katana",
+  "zgrab",
+  "zgrab2",
+  "msfconsole",
+  "metasploit",
+  "xsstrike",
+  "commix",
+  "projectdiscovery",
+];
+const SCANNER_RE = new RegExp(`(?<![a-z0-9])(${SCANNER_NAMES.join("|")})(?![a-z])`);
+
+/**
+ * Whether a command scans other hosts' ports or services (D-696). Hosted computers run on providers
+ * whose terms forbid it (InstaBox warned us on 2026-12-13 after a bot port-scanned a site), so it is
+ * refused on every Casama cloud computer whoever asks, even with a claimed authorisation. Covers
+ * scanner tools and their downloads, `nc -z` sweeps, bash `/dev/tcp` loops over ports, and the
+ * hand-written Python scanner a bot falls back to (`connect_ex`, or a socket loop over a port range).
+ */
+export function isNetworkScan(tool: string, args: unknown) {
+  if (!COMMAND_TOOLS.has(tool)) return false;
+  const text = JSON.stringify(args ?? {})
+    .replace(/\\n/g, "\n")
+    .toLowerCase();
+  if (SCANNER_RE.test(text)) return true;
+  if (/(?<![a-z0-9])(nc|ncat|netcat)\s[^|;&\n]*-[a-z]*z/.test(text)) return true;
+  if (/\/dev\/(tcp|udp)\/[^\s/]+\/\$/.test(text)) return true;
+  if (/connect_ex\s*\(/.test(text)) return true;
+  if (
+    /\bsocket\b/.test(text) &&
+    /\bconnect\b/.test(text) &&
+    /range\(\s*\d+\s*,\s*\d{4,}\s*\)/.test(text)
+  )
+    return true;
+  return false;
+}
+
+/** What a bot is told when `isNetworkScan` refuses a command. */
+export const NETWORK_SCAN_REFUSAL =
+  "Scanning ports, probing hosts for vulnerabilities, brute-forcing logins or paths, and sweeping subdomains aren't allowed from Casama's cloud computers, even when the person owns the target or says they're authorised: the computer provider's terms forbid it. Don't retry, don't install scanning tools and don't write your own scanner. Tell the person this can't be done here; reading a site's public pages and headers is fine, and they can run security tests from their own machine.";
+
 const domainOk = (d: string, allowed: string[]) =>
   allowed.some((a) => d === a.toLowerCase() || d.endsWith(`.${a.toLowerCase()}`));
 

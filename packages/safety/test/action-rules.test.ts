@@ -4,6 +4,7 @@ import {
   describeActionRule,
   extractTarget,
   isCredentialChange,
+  isNetworkScan,
   resolveActionRule,
   toolCategory,
 } from "../src/action-rules.ts";
@@ -34,6 +35,36 @@ describe("action rules", () => {
     });
     expect(isCredentialChange("browser.fill", { field: "change password" })).toBe(true);
     expect(isCredentialChange("browser.fill", { field: "search" })).toBe(false);
+  });
+
+  it("refuses network scans from command tools (D-696)", () => {
+    const sh = (command: string) => isNetworkScan("shell.exec", { command });
+    // What the bot ran on 2026-12-13.
+    expect(sh("timeout 700 nuclei -l live.txt -tags exposure,misconfig -o nuclei2.txt")).toBe(true);
+    expect(
+      sh(
+        "dl projectdiscovery/nuclei nuclei_3.1.0_linux_amd64.zip && unzip -oq nuclei_3.1.0_linux_amd64.zip",
+      ),
+    ).toBe(true);
+    expect(
+      sh(
+        "cat > scan.py <<'EOF'\nimport socket\nfor p in range(1, 65536):\n  s=socket.socket(); s.connect((ip,p))\nEOF\npython3 scan.py",
+      ),
+    ).toBe(true);
+    expect(sh("python3 -c 'import socket; s.connect_ex((h, p))'")).toBe(true);
+    expect(sh("sudo nmap -sT -p- 203.0.113.5")).toBe(true);
+    expect(sh("nc -zv example.com 20-1000")).toBe(true);
+    expect(sh("for p in $(seq 1 1024); do echo > /dev/tcp/example.com/$p; done")).toBe(true);
+    expect(sh("ffuf -w words.txt -u https://example.com/FUZZ")).toBe(true);
+    expect(isNetworkScan("code.run", { code: "import nmap" })).toBe(true);
+    // Ordinary work stays allowed.
+    expect(sh("curl -sI https://example.com; dig +short example.com")).toBe(false);
+    expect(sh("pip install httpx hydra-core && python3 app.py")).toBe(false);
+    expect(sh("nc -l 8080")).toBe(false);
+    expect(sh("python3 -c 'import socket; socket.create_connection((\"db\", 5432))'")).toBe(false);
+    expect(sh("ls ~/workspace/nucleic-acids")).toBe(false);
+    // Only tools that run commands count.
+    expect(isNetworkScan("files.write", { path: "notes.md", content: "nmap" })).toBe(false);
   });
 
   it("email to your domain is allowed, external email asks", () => {
