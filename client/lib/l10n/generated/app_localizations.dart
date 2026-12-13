@@ -53199,6 +53199,222 @@ abstract class AppLocalizations {
   /// **'Add ready-made bots for work, research or life'**
   String get starterCrewsCardSubtitle;
 
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize unread Gmail'**
+  String get goalStarterGmailTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight key emails & draft quick replies'**
+  String get goalStarterGmailSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my week from Calendar'**
+  String get goalStarterCalendarTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review upcoming events & block focus time'**
+  String get goalStarterCalendarSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Triage GitHub issues & PRs'**
+  String get goalStarterGithubTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize open issues & review pull requests'**
+  String get goalStarterGithubSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Catch up on Slack'**
+  String get goalStarterSlackTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize key messages & action items'**
+  String get goalStarterSlackSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize my Notion notes'**
+  String get goalStarterNotionTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull out open tasks & recent page updates'**
+  String get goalStarterNotionSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Review recent Drive docs'**
+  String get goalStarterDriveTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Find recent files & summarize key points'**
+  String get goalStarterDriveSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily 8 AM morning brief'**
+  String get goalStarterMorningBriefTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, top priorities & what to prep'**
+  String get goalStarterMorningBriefSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my week ahead'**
+  String get goalStarterPlanWeekTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your top priorities into a focused schedule'**
+  String get goalStarterPlanWeekSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Brief me on today’s news'**
+  String get goalStarterNewsBriefTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse live headlines & summarize in 5 bullets'**
+  String get goalStarterNewsBriefSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Compare top headphones live'**
+  String get goalStarterCompareHeadphonesTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse real stores for prices under \$300'**
+  String get goalStarterCompareHeadphonesSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Track a price drop'**
+  String get goalStarterPriceDropTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me daily when a product or flight drops'**
+  String get goalStarterPriceDropSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Research local AI models'**
+  String get goalStarterLocalAiTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean summary of this month’s top releases'**
+  String get goalStarterLocalAiSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Build a portfolio site'**
+  String get goalStarterPortfolioSiteTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create & publish a one-page site on its computer'**
+  String get goalStarterPortfolioSiteSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a 5-slide launch deck'**
+  String get goalStarterLaunchDeckTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'90-day product launch plan ready to share'**
+  String get goalStarterLaunchDeckSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a site for daily changes'**
+  String get goalStarterWatchSiteTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor a changelog or page & alert me'**
+  String get goalStarterWatchSiteSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Sort today’s top 3 priorities'**
+  String get goalStarterTopPrioritiesTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus my day & set reminders so nothing slips'**
+  String get goalStarterTopPrioritiesSubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a weekend getaway'**
+  String get goalStarterWeekendGetawayTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare live flights & hotels for next month'**
+  String get goalStarterWeekendGetawaySubtitle;
+
+  /// Empty-chat starter card title (goal picker / connected app).
+  ///
+  /// In en, this message translates to:
+  /// **'Track bills & deliveries'**
+  String get goalStarterBillsDeliveriesTitle;
+
+  /// One-line subtitle under the starter card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a routine so nothing sneaks up on me'**
+  String get goalStarterBillsDeliveriesSubtitle;
+
   /// No description provided for @paywallCoreBestValue.
   ///
   /// In en, this message translates to:

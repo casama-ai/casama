@@ -23899,6 +23899,150 @@
   "starterCapSmartReminders": "Schedule",
   "starterCrewsCardTitle": "Explore starter crews",
   "starterCrewsCardSubtitle": "Add ready-made bots for work, research or life",
+  "goalStarterGmailTitle": "Summarize unread Gmail",
+  "@goalStarterGmailTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterGmailSubtitle": "Highlight key emails & draft quick replies",
+  "@goalStarterGmailSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterCalendarTitle": "Plan my week from Calendar",
+  "@goalStarterCalendarTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterCalendarSubtitle": "Review upcoming events & block focus time",
+  "@goalStarterCalendarSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterGithubTitle": "Triage GitHub issues & PRs",
+  "@goalStarterGithubTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterGithubSubtitle": "Summarize open issues & review pull requests",
+  "@goalStarterGithubSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterSlackTitle": "Catch up on Slack",
+  "@goalStarterSlackTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterSlackSubtitle": "Summarize key messages & action items",
+  "@goalStarterSlackSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterNotionTitle": "Summarize my Notion notes",
+  "@goalStarterNotionTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterNotionSubtitle": "Pull out open tasks & recent page updates",
+  "@goalStarterNotionSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterDriveTitle": "Review recent Drive docs",
+  "@goalStarterDriveTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterDriveSubtitle": "Find recent files & summarize key points",
+  "@goalStarterDriveSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterMorningBriefTitle": "Daily 8 AM morning brief",
+  "@goalStarterMorningBriefTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterMorningBriefSubtitle": "Weather, top priorities & what to prep",
+  "@goalStarterMorningBriefSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterPlanWeekTitle": "Plan my week ahead",
+  "@goalStarterPlanWeekTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterPlanWeekSubtitle": "Turn your top priorities into a focused schedule",
+  "@goalStarterPlanWeekSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterNewsBriefTitle": "Brief me on today’s news",
+  "@goalStarterNewsBriefTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterNewsBriefSubtitle": "Browse live headlines & summarize in 5 bullets",
+  "@goalStarterNewsBriefSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterCompareHeadphonesTitle": "Compare top headphones live",
+  "@goalStarterCompareHeadphonesTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterCompareHeadphonesSubtitle": "Browse real stores for prices under $300",
+  "@goalStarterCompareHeadphonesSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterPriceDropTitle": "Track a price drop",
+  "@goalStarterPriceDropTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterPriceDropSubtitle": "Alert me daily when a product or flight drops",
+  "@goalStarterPriceDropSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterLocalAiTitle": "Research local AI models",
+  "@goalStarterLocalAiTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterLocalAiSubtitle": "Clean summary of this month’s top releases",
+  "@goalStarterLocalAiSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterPortfolioSiteTitle": "Build a portfolio site",
+  "@goalStarterPortfolioSiteTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterPortfolioSiteSubtitle": "Create & publish a one-page site on its computer",
+  "@goalStarterPortfolioSiteSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterLaunchDeckTitle": "Draft a 5-slide launch deck",
+  "@goalStarterLaunchDeckTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterLaunchDeckSubtitle": "90-day product launch plan ready to share",
+  "@goalStarterLaunchDeckSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterWatchSiteTitle": "Watch a site for daily changes",
+  "@goalStarterWatchSiteTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterWatchSiteSubtitle": "Monitor a changelog or page & alert me",
+  "@goalStarterWatchSiteSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterTopPrioritiesTitle": "Sort today’s top 3 priorities",
+  "@goalStarterTopPrioritiesTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterTopPrioritiesSubtitle": "Focus my day & set reminders so nothing slips",
+  "@goalStarterTopPrioritiesSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterWeekendGetawayTitle": "Plan a weekend getaway",
+  "@goalStarterWeekendGetawayTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterWeekendGetawaySubtitle": "Compare live flights & hotels for next month",
+  "@goalStarterWeekendGetawaySubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
+  "goalStarterBillsDeliveriesTitle": "Track bills & deliveries",
+  "@goalStarterBillsDeliveriesTitle": {
+    "description": "Empty-chat starter card title (goal picker / connected app)."
+  },
+  "goalStarterBillsDeliveriesSubtitle": "Set up a routine so nothing sneaks up on me",
+  "@goalStarterBillsDeliveriesSubtitle": {
+    "description": "One-line subtitle under the starter card title."
+  },
   "paywallCoreBestValue": "Best Value",
   "paywallCoreSavePercent": "Save {percent}%",
   "@paywallCoreSavePercent": {

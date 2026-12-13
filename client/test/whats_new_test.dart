@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:casama/core/app_update/app_update.dart' show debugCurrentBuild;
+import 'package:casama/features/welcome/first_value_gate.dart' show FirstRunOverlayState;
 import 'package:casama/features/whats_new/whats_new.dart';
 import 'package:casama/l10n/generated/app_localizations_en.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +26,9 @@ void main() {
   final newest = whatsNewByBuild(l10n).keys.reduce((a, b) => a > b ? a : b);
 
   setUp(() {
+    // The gate stays quiet while a first-run page covers the app or a paywall is up; both are
+    // statics an earlier test in a shared worker may leave set (app.dart writes `covered`).
+    FirstRunOverlayState.resetAll();
     debugCurrentBuild = newest;
     PackageInfo.setMockInitialValues(
       appName: 'Casama',

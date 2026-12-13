@@ -226,7 +226,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(backend.slackInstallAsks, [botId]);
       expect(find.byKey(const Key('slackInstall')), findsNothing);
-      expect(find.text('No chat apps yet'), findsOneWidget);
+      // No chat apps yet: the page still leads with WhatsApp's Personal Agent (67a862633) and offers
+      // the inline add button instead of the old empty state.
+      expect(find.byKey(const Key('whatsappAgentConnectTile')), findsOneWidget);
+      expect(find.byKey(const Key('addChannelInline')), findsOneWidget);
     });
 
     testWidgets('Add to Slack opens a fresh sign-in address', (tester) async {

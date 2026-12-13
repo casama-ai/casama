@@ -33688,6 +33688,132 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fertige Bots für Arbeit, Recherche oder Alltag hinzufügen';
 
   @override
+  String get goalStarterGmailTitle => 'Summarize unread Gmail';
+
+  @override
+  String get goalStarterGmailSubtitle =>
+      'Highlight key emails & draft quick replies';
+
+  @override
+  String get goalStarterCalendarTitle => 'Plan my week from Calendar';
+
+  @override
+  String get goalStarterCalendarSubtitle =>
+      'Review upcoming events & block focus time';
+
+  @override
+  String get goalStarterGithubTitle => 'Triage GitHub issues & PRs';
+
+  @override
+  String get goalStarterGithubSubtitle =>
+      'Summarize open issues & review pull requests';
+
+  @override
+  String get goalStarterSlackTitle => 'Catch up on Slack';
+
+  @override
+  String get goalStarterSlackSubtitle =>
+      'Summarize key messages & action items';
+
+  @override
+  String get goalStarterNotionTitle => 'Summarize my Notion notes';
+
+  @override
+  String get goalStarterNotionSubtitle =>
+      'Pull out open tasks & recent page updates';
+
+  @override
+  String get goalStarterDriveTitle => 'Review recent Drive docs';
+
+  @override
+  String get goalStarterDriveSubtitle =>
+      'Find recent files & summarize key points';
+
+  @override
+  String get goalStarterMorningBriefTitle => 'Daily 8 AM morning brief';
+
+  @override
+  String get goalStarterMorningBriefSubtitle =>
+      'Weather, top priorities & what to prep';
+
+  @override
+  String get goalStarterPlanWeekTitle => 'Plan my week ahead';
+
+  @override
+  String get goalStarterPlanWeekSubtitle =>
+      'Turn your top priorities into a focused schedule';
+
+  @override
+  String get goalStarterNewsBriefTitle => 'Brief me on today’s news';
+
+  @override
+  String get goalStarterNewsBriefSubtitle =>
+      'Browse live headlines & summarize in 5 bullets';
+
+  @override
+  String get goalStarterCompareHeadphonesTitle => 'Compare top headphones live';
+
+  @override
+  String get goalStarterCompareHeadphonesSubtitle =>
+      'Browse real stores for prices under \$300';
+
+  @override
+  String get goalStarterPriceDropTitle => 'Track a price drop';
+
+  @override
+  String get goalStarterPriceDropSubtitle =>
+      'Alert me daily when a product or flight drops';
+
+  @override
+  String get goalStarterLocalAiTitle => 'Research local AI models';
+
+  @override
+  String get goalStarterLocalAiSubtitle =>
+      'Clean summary of this month’s top releases';
+
+  @override
+  String get goalStarterPortfolioSiteTitle => 'Build a portfolio site';
+
+  @override
+  String get goalStarterPortfolioSiteSubtitle =>
+      'Create & publish a one-page site on its computer';
+
+  @override
+  String get goalStarterLaunchDeckTitle => 'Draft a 5-slide launch deck';
+
+  @override
+  String get goalStarterLaunchDeckSubtitle =>
+      '90-day product launch plan ready to share';
+
+  @override
+  String get goalStarterWatchSiteTitle => 'Watch a site for daily changes';
+
+  @override
+  String get goalStarterWatchSiteSubtitle =>
+      'Monitor a changelog or page & alert me';
+
+  @override
+  String get goalStarterTopPrioritiesTitle => 'Sort today’s top 3 priorities';
+
+  @override
+  String get goalStarterTopPrioritiesSubtitle =>
+      'Focus my day & set reminders so nothing slips';
+
+  @override
+  String get goalStarterWeekendGetawayTitle => 'Plan a weekend getaway';
+
+  @override
+  String get goalStarterWeekendGetawaySubtitle =>
+      'Compare live flights & hotels for next month';
+
+  @override
+  String get goalStarterBillsDeliveriesTitle => 'Track bills & deliveries';
+
+  @override
+  String get goalStarterBillsDeliveriesSubtitle =>
+      'Set up a routine so nothing sneaks up on me';
+
+  @override
   String get paywallCoreBestValue => 'Bestes Angebot';
 
   @override

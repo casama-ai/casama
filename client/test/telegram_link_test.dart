@@ -26,7 +26,10 @@ void main() {
     await tester.pumpWidget(harness(backend, const ChannelsScreen(botId: botId)));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('telegramConnect')), findsNothing);
-    expect(find.text('No chat apps yet'), findsOneWidget);
+    // No chat apps yet: the page still leads with WhatsApp's Personal Agent (67a862633) and offers
+    // the inline add button instead of the old empty state.
+    expect(find.byKey(const Key('whatsappAgentConnectTile')), findsOneWidget);
+    expect(find.byKey(const Key('addChannelInline')), findsOneWidget);
   });
 
   testWidgets('connects in one tap: opens Telegram, waits, then says connected', (tester) async {

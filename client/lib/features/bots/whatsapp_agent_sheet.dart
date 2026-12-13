@@ -50,37 +50,43 @@ class WhatsAppAgentTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (hasWhatsAppAgent) return const SizedBox.shrink();
     final l10n = context.l10n;
+    Future<void> connect() async {
+      Analytics.log(
+        'chat_app_connect_started',
+        const {'channel': 'whatsapp', 'mode': 'agent'},
+      );
+      final created = await showAdaptiveSheet<Channel>(
+        context: context,
+        builder: (_) => WhatsAppAgentConnectSheet(botId: botId, botName: botName),
+      );
+      if (created != null) {
+        ref.invalidate(channelsProvider(botId));
+        if (context.mounted) {
+          await showAdaptiveSheet<void>(
+            context: context,
+            builder: (_) => _WhatsAppAgentDoneSheet(botName: botName),
+          );
+        }
+      }
+    }
+
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: GroupedCard(
         children: [
+          // The whole row connects, like the Telegram, Discord and Slack rows above it. A worded
+          // button beside the subtitle overflowed a 375pt phone, worse at large text sizes.
           GroupedTile(
             key: const Key('whatsappAgentConnectTile'),
             icon: LucideIcons.messageCircle,
             title: l10n.whatsappAgentTitle,
             subtitle: l10n.whatsappAgentSubtitle(botName),
-            trailing: FilledButton.tonal(
+            onTap: connect,
+            trailing: IconButton.filledTonal(
               key: const Key('whatsappAgentConnectButton'),
-              onPressed: () async {
-                Analytics.log(
-                  'chat_app_connect_started',
-                  const {'channel': 'whatsapp', 'mode': 'agent'},
-                );
-                final created = await showAdaptiveSheet<Channel>(
-                  context: context,
-                  builder: (_) => WhatsAppAgentConnectSheet(botId: botId, botName: botName),
-                );
-                if (created != null) {
-                  ref.invalidate(channelsProvider(botId));
-                  if (context.mounted) {
-                    await showAdaptiveSheet<void>(
-                      context: context,
-                      builder: (_) => _WhatsAppAgentDoneSheet(botName: botName),
-                    );
-                  }
-                }
-              },
-              child: Text(l10n.whatsappAgentConnect),
+              tooltip: l10n.whatsappAgentConnect,
+              onPressed: connect,
+              icon: const Icon(LucideIcons.plus, size: 18),
             ),
           ),
         ],
@@ -106,7 +112,7 @@ class WhatsAppAgentConnectSheet extends ConsumerStatefulWidget {
 
 class _WhatsAppAgentConnectSheetState extends ConsumerState<WhatsAppAgentConnectSheet> {
   final _apiKey = TextEditingController();
-  late final _name = TextEditingController(text: 'WhatsApp');
+  late final _name = TextEditingController(text: 'WhatsApp'); // l10n-ok: brand name, the default channel name
   var _busy = false;
 
   @override

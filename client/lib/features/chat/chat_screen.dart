@@ -3729,7 +3729,7 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                                                 children: [
                                                   Flexible(
                                                     child: Text(
-                                                      goalCards[i].title,
+                                                      goalCards[i].title(context.l10n),
                                                       maxLines: 1,
                                                       overflow: TextOverflow.ellipsis,
                                                       style: context.textTheme.titleSmall?.copyWith(
@@ -3763,7 +3763,7 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                                               ),
                                               const SizedBox(height: 2),
                                               Text(
-                                                goalCards[i].subtitle,
+                                                goalCards[i].subtitle(context.l10n),
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: context.textTheme.bodySmall?.copyWith(

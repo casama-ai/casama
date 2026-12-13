@@ -9,6 +9,7 @@ import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/motion.dart';
@@ -139,8 +140,7 @@ class GoalStarter {
   const GoalStarter({
     required this.icon,
     required this.emoji,
-    required this.title,
-    required this.subtitle,
+    required this.id,
     required this.prompt,
     required this.capabilityKey,
     this.requiresConnection = false,
@@ -148,11 +148,56 @@ class GoalStarter {
 
   final IconData icon;
   final String emoji;
-  final String title;
-  final String subtitle;
+
+  /// Stable id of this card's copy (its title and subtitle live in app_en.arb).
+  final String id;
   final String prompt;
   final String capabilityKey;
   final bool requiresConnection;
+
+  String title(AppLocalizations l10n) => switch (id) {
+    'gmail' => l10n.goalStarterGmailTitle,
+    'calendar' => l10n.goalStarterCalendarTitle,
+    'github' => l10n.goalStarterGithubTitle,
+    'slack' => l10n.goalStarterSlackTitle,
+    'notion' => l10n.goalStarterNotionTitle,
+    'drive' => l10n.goalStarterDriveTitle,
+    'morningBrief' => l10n.goalStarterMorningBriefTitle,
+    'planWeek' => l10n.goalStarterPlanWeekTitle,
+    'newsBrief' => l10n.goalStarterNewsBriefTitle,
+    'compareHeadphones' => l10n.goalStarterCompareHeadphonesTitle,
+    'priceDrop' => l10n.goalStarterPriceDropTitle,
+    'localAi' => l10n.goalStarterLocalAiTitle,
+    'portfolioSite' => l10n.goalStarterPortfolioSiteTitle,
+    'launchDeck' => l10n.goalStarterLaunchDeckTitle,
+    'watchSite' => l10n.goalStarterWatchSiteTitle,
+    'topPriorities' => l10n.goalStarterTopPrioritiesTitle,
+    'weekendGetaway' => l10n.goalStarterWeekendGetawayTitle,
+    'billsDeliveries' => l10n.goalStarterBillsDeliveriesTitle,
+    _ => '',
+  };
+
+  String subtitle(AppLocalizations l10n) => switch (id) {
+    'gmail' => l10n.goalStarterGmailSubtitle,
+    'calendar' => l10n.goalStarterCalendarSubtitle,
+    'github' => l10n.goalStarterGithubSubtitle,
+    'slack' => l10n.goalStarterSlackSubtitle,
+    'notion' => l10n.goalStarterNotionSubtitle,
+    'drive' => l10n.goalStarterDriveSubtitle,
+    'morningBrief' => l10n.goalStarterMorningBriefSubtitle,
+    'planWeek' => l10n.goalStarterPlanWeekSubtitle,
+    'newsBrief' => l10n.goalStarterNewsBriefSubtitle,
+    'compareHeadphones' => l10n.goalStarterCompareHeadphonesSubtitle,
+    'priceDrop' => l10n.goalStarterPriceDropSubtitle,
+    'localAi' => l10n.goalStarterLocalAiSubtitle,
+    'portfolioSite' => l10n.goalStarterPortfolioSiteSubtitle,
+    'launchDeck' => l10n.goalStarterLaunchDeckSubtitle,
+    'watchSite' => l10n.goalStarterWatchSiteSubtitle,
+    'topPriorities' => l10n.goalStarterTopPrioritiesSubtitle,
+    'weekendGetaway' => l10n.goalStarterWeekendGetawaySubtitle,
+    'billsDeliveries' => l10n.goalStarterBillsDeliveriesSubtitle,
+    _ => '',
+  };
 }
 
 /// Connected-app starter cards unlocked dynamically when the bot actually has those apps attached.
@@ -163,8 +208,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.mail,
         emoji: '📧',
-        title: 'Summarize unread Gmail',
-        subtitle: 'Highlight key emails & draft quick replies',
+        id: 'gmail',
         prompt:
             'Check my important unread emails in Gmail, summarize what needs attention, and draft quick replies for me.',
         capabilityKey: 'connects_gmail',
@@ -177,8 +221,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.calendar,
         emoji: '📅',
-        title: 'Plan my week from Calendar',
-        subtitle: 'Review upcoming events & block focus time',
+        id: 'calendar',
         prompt:
             'Check my Google Calendar for this week, summarize what is coming up, and suggest how to block focus time.',
         capabilityKey: 'google_calendar',
@@ -191,8 +234,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.gitBranch,
         emoji: '💻',
-        title: 'Triage GitHub issues & PRs',
-        subtitle: 'Summarize open issues & review pull requests',
+        id: 'github',
         prompt:
             'Check my open GitHub issues and pull requests, summarize what needs my attention, and suggest next steps.',
         capabilityKey: 'connects_github',
@@ -205,8 +247,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.messageSquare,
         emoji: '💬',
-        title: 'Catch up on Slack',
-        subtitle: 'Summarize key messages & action items',
+        id: 'slack',
         prompt:
             'Check my recent Slack messages, summarize what I missed, and list any action items for me.',
         capabilityKey: 'daily_routine',
@@ -219,8 +260,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.fileText,
         emoji: '📝',
-        title: 'Summarize my Notion notes',
-        subtitle: 'Pull out open tasks & recent page updates',
+        id: 'notion',
         prompt:
             'Search my recent Notion pages and summarize my open tasks and key notes.',
         capabilityKey: 'deep_research',
@@ -233,8 +273,7 @@ List<GoalStarter> connectedAppStartersFor(Set<String> connectedAppIds) {
       const GoalStarter(
         icon: LucideIcons.folderOpen,
         emoji: '📁',
-        title: 'Review recent Drive docs',
-        subtitle: 'Find recent files & summarize key points',
+        id: 'drive',
         prompt:
             'Check my recent Google Drive files and summarize the most important updates.',
         capabilityKey: 'deep_research',
@@ -251,8 +290,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.sun,
       emoji: '☀️',
-      title: 'Daily 8 AM morning brief',
-      subtitle: 'Weather, top priorities & what to prep',
+      id: 'morningBrief',
       prompt:
           'Set up a daily 8 AM morning brief for me with weather, top priorities, and anything I should prep for.',
       capabilityKey: 'daily_routine',
@@ -260,8 +298,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.calendarCheck,
       emoji: '📅',
-      title: 'Plan my week ahead',
-      subtitle: 'Turn your top priorities into a focused schedule',
+      id: 'planWeek',
       prompt:
           'Build a clear, realistic plan for my week — ask me my top 3 priorities and time-block my days.',
       capabilityKey: 'smart_reminders',
@@ -269,8 +306,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.globe,
       emoji: '🌐',
-      title: 'Brief me on today’s news',
-      subtitle: 'Browse live headlines & summarize in 5 bullets',
+      id: 'newsBrief',
       prompt:
           'Open a live browser and brief me on today’s top tech and world headlines in 5 quick bullets.',
       capabilityKey: 'live_browser',
@@ -280,8 +316,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.globe,
       emoji: '🌐',
-      title: 'Compare top headphones live',
-      subtitle: 'Browse real stores for prices under \$300',
+      id: 'compareHeadphones',
       prompt:
           'Open a real browser and compare the top 3 noise-cancelling headphones under \$300 with current prices.',
       capabilityKey: 'live_browser',
@@ -289,8 +324,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.tag,
       emoji: '🏷️',
-      title: 'Track a price drop',
-      subtitle: 'Alert me daily when a product or flight drops',
+      id: 'priceDrop',
       prompt:
           'Help me set up a daily price watch on a product or flight so you alert me when it drops.',
       capabilityKey: 'price_watch',
@@ -298,8 +332,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.search,
       emoji: '🔍',
-      title: 'Research local AI models',
-      subtitle: 'Clean summary of this month’s top releases',
+      id: 'localAi',
       prompt:
           'Research the latest developments in local AI models this month and give me a clean executive summary.',
       capabilityKey: 'deep_research',
@@ -309,8 +342,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.rocket,
       emoji: '🚀',
-      title: 'Build a portfolio site',
-      subtitle: 'Create & publish a one-page site on its computer',
+      id: 'portfolioSite',
       prompt:
           'Build and publish a clean one-page portfolio website for me on your cloud computer.',
       capabilityKey: 'live_website',
@@ -318,8 +350,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.presentation,
       emoji: '📊',
-      title: 'Draft a 5-slide launch deck',
-      subtitle: '90-day product launch plan ready to share',
+      id: 'launchDeck',
       prompt:
           'Create a 5-slide presentation outlining a 90-day product launch plan and share it with me.',
       capabilityKey: 'slides_pdf',
@@ -327,8 +358,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.clock,
       emoji: '⏰',
-      title: 'Watch a site for daily changes',
-      subtitle: 'Monitor a changelog or page & alert me',
+      id: 'watchSite',
       prompt:
           'Set up a daily routine to check a webpage or changelog and message me whenever something important changes.',
       capabilityKey: 'daily_routine',
@@ -338,8 +368,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.listChecks,
       emoji: '✅',
-      title: 'Sort today’s top 3 priorities',
-      subtitle: 'Focus my day & set reminders so nothing slips',
+      id: 'topPriorities',
       prompt:
           'Help me sort out my top 3 priorities for today and set reminders so nothing slips.',
       capabilityKey: 'smart_reminders',
@@ -347,8 +376,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.plane,
       emoji: '✈️',
-      title: 'Plan a weekend getaway',
-      subtitle: 'Compare live flights & hotels for next month',
+      id: 'weekendGetaway',
       prompt:
           'Find live flight and hotel options for a 3-day weekend getaway next month and compare them.',
       capabilityKey: 'live_browser',
@@ -356,8 +384,7 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
     GoalStarter(
       icon: LucideIcons.package,
       emoji: '📦',
-      title: 'Track bills & deliveries',
-      subtitle: 'Set up a routine so nothing sneaks up on me',
+      id: 'billsDeliveries',
       prompt:
           'Set up a routine to remind me of upcoming bills and track my deliveries.',
       capabilityKey: 'daily_routine',

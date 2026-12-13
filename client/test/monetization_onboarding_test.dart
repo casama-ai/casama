@@ -59,14 +59,15 @@ void main() {
   });
 
   test('goalStartersFor is 100% zero-setup with 0 apps and upgrades live when apps connect', () {
+    final l10n = AppLocalizationsEn();
     for (final goal in OnboardingGoal.values) {
       final tasks = starterTasksForGoal(goal.id);
       final cards = goalStartersFor(goal.id);
       expect(tasks, hasLength(3), reason: 'goal ${goal.id} should have 3 starters');
       expect(cards, hasLength(3), reason: 'goal ${goal.id} should have 3 rich cards');
       for (final card in cards) {
-        expect(card.title.trim(), isNotEmpty);
-        expect(card.subtitle.trim(), isNotEmpty);
+        expect(card.title(l10n).trim(), isNotEmpty, reason: card.id);
+        expect(card.subtitle(l10n).trim(), isNotEmpty, reason: card.id);
         expect(card.prompt.trim(), isNotEmpty);
         expect(card.capabilityKey.trim(), isNotEmpty);
         expect(
@@ -85,6 +86,7 @@ void main() {
     expect(withGmail, hasLength(3));
     expect(withGmail.first.capabilityKey, 'connects_gmail');
     expect(withGmail.first.requiresConnection, isTrue);
+    expect(withGmail.first.title(l10n), 'Summarize unread Gmail');
 
     // Works even for a returning user with no onboarding goal who attaches GitHub to a new bot.
     final newBotWithGithub = goalStartersFor(null, connectedAppIds: const {'github'});

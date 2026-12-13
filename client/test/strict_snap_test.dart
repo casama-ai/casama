@@ -8,6 +8,7 @@ import 'package:casama/core/snap_env_io.dart';
 import 'package:casama/core/snap_plugs.dart';
 import 'package:casama/features/desktop/full_app_row.dart';
 import 'package:casama/features/selfhost/local_server.dart';
+import 'package:casama/l10n/delegates.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -101,7 +102,9 @@ void main() {
         events.add('$e ${p?['feature']} ${p?['source']}');
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        // The app's delegate answers at once; gen-l10n's waits on a deferred library, which a
+        // fake-async test frame can't always see finish (flaky in a shared worker).
+        localizationsDelegates: testLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(
           body: FullAppTile(

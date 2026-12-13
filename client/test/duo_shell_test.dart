@@ -264,8 +264,11 @@ void main() {
       // Touched, it is the person's own: closing stays in the chat.
       setPose(tester, DuoPose.openWide);
       await _settle(tester);
-      await tester.tapAt(tester.getCenter(find.byType(ChatScreen)));
+      // A short scroll counts as touching it. Not a tap: the middle of an empty chat holds the
+      // connection-aware starter cards and app strip (7bd20a702), and a tap there opens Settings.
+      await tester.dragFrom(tester.getCenter(find.byType(ChatScreen)), const Offset(0, 40));
       await _settle(tester);
+      expect(_location(tester), '/bots/$botId/chat');
       setPose(tester, DuoPose.closed);
       await _settle(tester);
       expect(_location(tester), '/bots/$botId/chat');

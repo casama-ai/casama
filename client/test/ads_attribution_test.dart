@@ -543,7 +543,32 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       first.dispose();
 
-      // Second session (fresh ProviderContainer, simulating an app restart) still shows it.
+      // Restarted before Reply #1: the first run resumes (66ae920da), so onboarding picks up
+      // where it stopped and the question still waits for first value.
+      final resumed = ProviderContainer(
+        overrides: [backendProvider.overrideWithValue(backend)],
+      );
+      resumed.listen(heardFromNeededProvider, (_, _) {});
+      resumed.listen(attributionStatusProvider, (_, _) {});
+      for (var i = 0; i < 50 && !resumed.read(heardFromFirstRunProvider); i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      for (
+        var i = 0;
+        i < 50 && resumed.read(attributionStatusProvider).value == null;
+        i++
+      ) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(resumed.read(heardFromFirstRunProvider), isTrue);
+      expect(resumed.read(heardFromNeededProvider), isFalse);
+      // Reply #1 lands: the persisted first run ends, the pending question stays.
+      await resumed
+          .read(heardFromFirstRunProvider.notifier)
+          .clearPersistedActive();
+      resumed.dispose();
+
+      // Next session (fresh ProviderContainer, simulating an app restart) is Session 2: it shows.
       final second = ProviderContainer(
         overrides: [backendProvider.overrideWithValue(backend)],
       );
