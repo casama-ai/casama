@@ -976,7 +976,7 @@
     {
       "name": "signup_refused",
       "by": ["server"],
-      "description": "Auth's sign-up hook turned a new account away (D-427 waitlist, D-145 allowlist, D-296 invited only). Personless.",
+      "description": "Auth's sign-up hook turned a new account away (D-427 waitlist, D-145 allowlist, D-296 invited only, D-695 puzzle flood). Personless.",
       "properties": {
         "reason": {
           "type": "string",
@@ -987,7 +987,8 @@
             "invited_only",
             "code_not_found",
             "code_used_up",
-            "disposable_domain"
+            "disposable_domain",
+            "pow_flood"
           ]
         }
       },

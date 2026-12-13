@@ -58,7 +58,10 @@ services:
       # gotrue_meta_security.captcha_token (Supabase's captcha field; Auth's own captcha is off and
       # ignores it). The ticket is v1.<expiry>.<proof>.<base64 HMAC-SHA1 under the service key of
       # casama-email-ticket:v1:<expiry>:<proof>:<email>>. observe only logs a missing or bad ticket;
-      # on refuses with update_required (the pre-function hands its code ngx, so ngx.hmac_sha1 and
+      # on refuses with update_required. AUTH_EMAIL_LINKS_NEED_PROOF_FROM (comma-separated web
+      # origins, empty by default; D-695): while observe, a request whose Origin, or the scheme and
+      # host of its Referer, is listed is held to on, for web apps that already send tickets
+      # (the pre-function hands its code ngx, so ngx.hmac_sha1 and
       # ngx.encode_base64 are there; were they ever missing, nothing is refused and an error is
       # logged). Any casing of the email key counts (Supabase Auth reads JSON keys case-blind), two
       # different emails in one body count as no ticket, the key from the query string counts as
@@ -73,6 +76,22 @@ services:
               for a in string.gmatch(string.lower('${AUTH_EMAIL_LINKS_OFF_FOR}'), '[^,%s]+') do off[a] = true end
               local mode = string.lower('${AUTH_EMAIL_LINKS_NEED_PROOF}')
               if mode ~= 'observe' and mode ~= 'on' then mode = 'off' end
+              local from = {}
+              for o in string.gmatch(string.lower('${AUTH_EMAIL_LINKS_NEED_PROOF_FROM}'), '[^,%s]+') do from[o] = true end
+              local function listed(v, whole)
+                if type(v) == 'table' then
+                  for _, x in ipairs(v) do if listed(x, whole) then return true end end
+                  return false
+                end
+                if type(v) ~= 'string' then return false end
+                v = string.lower(v)
+                if not whole then v = string.match(v, '^(https?://[^/?#]+)') end
+                return v ~= nil and from[v] == true
+              end
+              local function from_web()
+                if next(from) == nil then return false end
+                return listed(kong.request.get_headers()['origin'], true) or listed(kong.request.get_headers()['referer'], false)
+              end
               local exempt = { ['/auth/v1/token'] = true, ['/auth/v1/signup'] = true, ['/auth/v1/verify'] = true }
               local function norm(p)
                 p = string.gsub(p, '%%(%x%x)', function(h) return string.char(tonumber(h, 16)) end)
@@ -122,7 +141,7 @@ services:
                 local sec = body.gotrue_meta_security
                 local t = type(sec) == 'table' and sec.captcha_token or nil
                 if not mixed and ticket_ok(email, t) then return end
-                if mode == 'observe' then
+                if mode == 'observe' and not from_web() then
                   kong.log.notice('auth email link without a valid email ticket (observe): ' .. path)
                   return
                 end

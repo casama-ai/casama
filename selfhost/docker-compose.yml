@@ -605,6 +605,8 @@ services:
       AUTH_EMAIL_LINKS_OFF_FOR: ${AUTH_EMAIL_LINKS_OFF_FOR:-}
       # Sign-in and reset links need an email ticket: off, observe or on (kong.yml, D-692).
       AUTH_EMAIL_LINKS_NEED_PROOF: ${AUTH_EMAIL_LINKS_NEED_PROOF:-off}
+      # While observe, these web origins (comma-separated) need the ticket anyway (kong.yml, D-695).
+      AUTH_EMAIL_LINKS_NEED_PROOF_FROM: ${AUTH_EMAIL_LINKS_NEED_PROOF_FROM:-}
     volumes:
       - ./kong.yml:/home/kong/temp.yml:ro
 
