@@ -1,6 +1,6 @@
-# flutter_webrtc 1.6.3 (patched)
+# flutter_webrtc 1.7.0 (patched)
 
-`flutter_webrtc` 1.6.3 from pub.dev (MIT, see LICENSE), without `example/`, `test/` and
+`flutter_webrtc` 1.7.0 from pub.dev (MIT, see LICENSE), without `example/`, `test/` and
 `Documentation/`, with one change in `common/cpp/src/flutter_webrtc_base.cc` (Windows and Linux):
 `ParseRTCConfiguration` reads `tcpCandidatePolicy` and `candidateNetworkPolicy` from the Dart
 configuration, as the Android and Apple code already does.

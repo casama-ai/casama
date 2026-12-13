@@ -539,9 +539,9 @@ class PairCommand extends KCommand {
 /// [data] as a QR code drawn with half-height blocks, dark on a white background whatever the
 /// terminal's colours (most phone cameras don't read a light-on-dark code).
 String terminalQr(String data) {
-  final qr = QrCode.fromData(
-    data: data,
-    errorCorrectLevel: QrErrorCorrectLevel.L,
+  final qr = QrCode(
+    payload: QrPayload.fromString(data),
+    errorCorrectLevel: QrErrorCorrectLevel.low,
   );
   final image = QrImage(qr);
   const quiet = 2;

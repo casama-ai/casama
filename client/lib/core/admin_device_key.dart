@@ -102,7 +102,7 @@ class AdminDeviceKeys {
     final made = await _plugin.createKeys(
       keyAlias: _alias(userId),
       config: CreateKeysConfig(
-        signatureType: SignatureType.ecdsa,
+        keyTypes: const [KeyType.ecdsaP256],
         enforceBiometric: true,
         useDeviceCredentials: true,
         // Adding a face or a finger keeps the key; the passcode works anyway.
