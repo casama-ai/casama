@@ -61,7 +61,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.50.1, cache: true }
+        with: { channel: stable, cache: true }
       - run: flutter pub get --enforce-lockfile
       - run: flutter gen-l10n
       - run: flutter analyze --no-pub
@@ -80,7 +80,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, flutter-version: 3.50.1, cache: true }
+        with: { channel: stable, cache: true }
       - name: Native build packages
         working-directory: .
         run: |
