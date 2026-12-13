@@ -464,7 +464,10 @@ in `.env`; Compose passes them to the API and worker:
 | `LIBRARY_S3_SECRET_ACCESS_KEY`  | (empty)         | Secret key.                                        |
 | `LIBRARY_S3_PREFIX`             | `library/`      | Key prefix inside the bucket.                      |
 
-The scheduled `backup` container includes the `library` volume (`library.tar.gz`).
+The scheduled `backup` container includes the Library's files (`library.tar.gz`): from the
+`library` volume, or with `LIBRARY_OBJECT_STORE=s3` from the bucket, using the same settings.
+Switching stores doesn't move files already kept: copy the volume's contents to the bucket under
+the prefix first (for example `rclone copy`), then restart the API and worker.
 `casama selfhost backup` doesn't; see [Back up your server](/self-hosting/operations#back-up-your-server).
 
 ## Computers and sandbox

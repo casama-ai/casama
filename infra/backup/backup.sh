@@ -35,6 +35,12 @@
 #   BACKUP_KEEP_DAYS            remove backups older than this (default 30)
 #   BACKUP_AGE_RECIPIENTS       comma-separated age (age1…) or ssh public keys
 #   BACKUP_OBJECTS              true to include computer archives (/objects)
+#   BACKUP_LIBRARY_S3_BUCKET    the bucket the Library's kept files live in, when the API keeps them
+#                               in S3/R2 (BACKUP_LIBRARY_STORE=s3, the API's OBJECT_STORE) instead of the library volume; then
+#                               BACKUP_LIBRARY_S3_ENDPOINT, _REGION, _ACCESS_KEY_ID,
+#                               _SECRET_ACCESS_KEY and _PREFIX (the API's S3_PREFIX) too. Each night
+#                               copies them down and archives them as library.tar.gz, as from the
+#                               volume, then removes the copy.
 #   BACKUP_OBJECTS_S3_BUCKET    the bucket the computer archives live in, when the supervisor keeps
 #                               them in S3/R2 (OBJECT_STORE=s3) instead of the objects volume; then
 #                               BACKUP_OBJECTS_S3_ENDPOINT, _REGION, _ACCESS_KEY_ID,
@@ -80,6 +86,22 @@ objects_remote() {
   export RCLONE_CONFIG_SRC_NO_CHECK_BUCKET=true
   SRC="src:$BACKUP_OBJECTS_S3_BUCKET/${BACKUP_OBJECTS_S3_PREFIX:-}"
   SRC=${SRC%/}
+}
+
+# Sets LIB (rclone path of the Library's kept files) when they live in a bucket; returns 1 when
+# they are in the library volume (/library).
+LIB=""
+library_remote() {
+  [[ "${BACKUP_LIBRARY_STORE:-}" == s3 && -n "${BACKUP_LIBRARY_S3_BUCKET:-}" ]] || return 1
+  export RCLONE_CONFIG_LIB_TYPE=s3
+  export RCLONE_CONFIG_LIB_PROVIDER=$([[ "${BACKUP_LIBRARY_S3_ENDPOINT:-}" == *r2.cloudflarestorage.com* ]] && echo Cloudflare || echo Other)
+  export RCLONE_CONFIG_LIB_ACCESS_KEY_ID=${BACKUP_LIBRARY_S3_ACCESS_KEY_ID:?BACKUP_LIBRARY_S3_ACCESS_KEY_ID is required}
+  export RCLONE_CONFIG_LIB_SECRET_ACCESS_KEY=${BACKUP_LIBRARY_S3_SECRET_ACCESS_KEY:?BACKUP_LIBRARY_S3_SECRET_ACCESS_KEY is required}
+  export RCLONE_CONFIG_LIB_REGION=${BACKUP_LIBRARY_S3_REGION:-auto}
+  export RCLONE_CONFIG_LIB_ENDPOINT=${BACKUP_LIBRARY_S3_ENDPOINT:-}
+  export RCLONE_CONFIG_LIB_NO_CHECK_BUCKET=true
+  LIB="lib:$BACKUP_LIBRARY_S3_BUCKET/${BACKUP_LIBRARY_S3_PREFIX:-}"
+  LIB=${LIB%/}
 }
 
 # Fills ENC with age's -r arguments, one pair per recipient.
@@ -240,7 +262,16 @@ run_once() {
     fi
   fi
   # The Library's kept files (D-276) are what people made: always backed up when present.
-  if [[ -d /library ]] && [[ -n "$(ls -A /library 2>/dev/null)" ]]; then
+  if library_remote; then
+    log "archiving the Library's files from the bucket"
+    if ! rclone copy "$LIB" "$dir/library-files" --transfers 8; then
+      rm -rf "$dir"; log "copying the Library from the bucket failed"; return 1
+    fi
+    if [[ -n "$(ls -A "$dir/library-files" 2>/dev/null)" ]]; then
+      tar czf "$dir/library.tar.gz" -C "$dir/library-files" . || { rm -rf "$dir"; log "archiving the Library failed"; return 1; }
+    fi
+    rm -rf "$dir/library-files"
+  elif [[ -d /library ]] && [[ -n "$(ls -A /library 2>/dev/null)" ]]; then
     log "archiving the Library's files"
     tar czf "$dir/library.tar.gz" -C /library . || { rm -rf "$dir"; log "archiving the Library failed"; return 1; }
   fi
