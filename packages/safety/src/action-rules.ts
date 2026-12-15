@@ -212,6 +212,38 @@ export function isNetworkScan(tool: string, args: unknown) {
   return false;
 }
 
+/**
+ * Whether a command hides where a computer's traffic comes from (D-697): Tor, or proxies harvested
+ * from public lists. Checking such a list means connecting to hundreds of strangers' proxy ports,
+ * which InstaBox paused a sandbox for on 2026-12-15 (port 1080 across 132 addresses), and a bot only
+ * reaches for it to get around a site that blocks it.
+ */
+export function isAnonymizingProxy(tool: string, args: unknown) {
+  if (!COMMAND_TOOLS.has(tool)) return false;
+  const text = JSON.stringify(args ?? {})
+    .replace(/\\n/g, "\n")
+    .toLowerCase();
+  if (
+    /torproject\.org|tor-expert-bundle|(?<![a-z0-9])torrc(?![a-z])|exitnodes|torsocks|proxychains/.test(
+      text,
+    )
+  )
+    return true;
+  if (
+    /(apt(-get)?|yum|dnf|apk|brew|pip3?|npm)\s+(install|add)\s[^;&|\n]*(?<![a-z0-9-])tor(?![a-z0-9-])/.test(
+      text,
+    )
+  )
+    return true;
+  return /proxyscrape|free-proxy-list|spys\.one|proxifly|speedx\/proxy|monosans\/proxy|clarketm\/proxy|hookzof|jetkai\/proxy|proxy-list\.download|geonode\.com\/free-proxy|openproxy\.space|proxylist\.geonode/.test(
+    text,
+  );
+}
+
+/** What a bot is told when `isAnonymizingProxy` refuses a command. */
+export const ANONYMIZING_PROXY_REFUSAL =
+  "Tor and proxies from public proxy lists aren't allowed on Casama's cloud computers: testing such lists connects to hundreds of strangers' machines, which the computer provider's terms forbid, and hiding where traffic comes from to get past a site's blocks isn't something you do. Don't retry or work around it. If a site blocks your computer, tell the person; they can use the browser on their own device.";
+
 /** What a bot is told when `isNetworkScan` refuses a command. */
 export const NETWORK_SCAN_REFUSAL =
   "Scanning ports, probing hosts for vulnerabilities, brute-forcing logins or paths, and sweeping subdomains aren't allowed from Casama's cloud computers, even when the person owns the target or says they're authorised: the computer provider's terms forbid it. Don't retry, don't install scanning tools and don't write your own scanner. Tell the person this can't be done here; reading a site's public pages and headers is fine, and they can run security tests from their own machine.";

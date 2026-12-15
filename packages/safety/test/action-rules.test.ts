@@ -3,6 +3,7 @@ import {
   type ActionRule,
   describeActionRule,
   extractTarget,
+  isAnonymizingProxy,
   isCredentialChange,
   isNetworkScan,
   resolveActionRule,
@@ -65,6 +66,26 @@ describe("action rules", () => {
     expect(sh("ls ~/workspace/nucleic-acids")).toBe(false);
     // Only tools that run commands count.
     expect(isNetworkScan("files.write", { path: "notes.md", content: "nmap" })).toBe(false);
+  });
+
+  it("refuses Tor and harvested proxy lists (D-697)", () => {
+    const sh = (command: string) => isAnonymizingProxy("shell.exec", { command });
+    expect(sh("curl -sL https://archive.torproject.org/tor-package-archive/torbrowser/")).toBe(
+      true,
+    );
+    expect(sh("cat > torrc <<EOF\nExitNodes {gb}\nEOF\n./tor -f torrc")).toBe(true);
+    expect(sh("sudo apt-get install -y tor")).toBe(true);
+    expect(
+      sh(
+        "curl -s 'https://api.proxyscrape.com/v2/?request=get&protocol=socks5&country=GB' > uk.txt",
+      ),
+    ).toBe(true);
+    expect(sh("proxychains curl https://example.com")).toBe(true);
+    // Ordinary work stays allowed.
+    expect(sh("curl -sI https://example.com; pip install requests[socks]")).toBe(false);
+    expect(sh("cd ~/workspace/tutorial && npm install tortoise-orm")).toBe(false);
+    expect(sh("sudo apt-get install -y tree")).toBe(false);
+    expect(isAnonymizingProxy("files.write", { content: "torrc" })).toBe(false);
   });
 
   it("email to your domain is allowed, external email asks", () => {

@@ -5438,9 +5438,9 @@
     {
       "name": "tool_call_refused",
       "by": ["server"],
-      "description": "The server refused a bot's tool call outright, whatever the person allowed: network_scan is a port, vulnerability or brute-force scan from a Casama cloud computer (D-696). Tool name and reason only, never the command.",
+      "description": "The server refused a bot's tool call outright, whatever the person allowed: network_scan is a port, vulnerability or brute-force scan from a Casama cloud computer (D-696); anonymizing_proxy is Tor or a harvested public proxy list (D-697). Tool name and reason only, never the command.",
       "properties": {
-        "reason": { "type": "string", "values": ["network_scan"] },
+        "reason": { "type": "string", "values": ["network_scan", "anonymizing_proxy"] },
         "tool": { "type": "string" }
       },
       "funnels": ["F3"]
