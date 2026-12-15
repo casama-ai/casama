@@ -199,6 +199,15 @@ describe("proxy", () => {
     expect(status).toBe(407);
   });
 
+  it("tells a CONNECT without a password to reconnect (git asks without one first, D-698)", async () => {
+    const sock = connect(proxyPort, "127.0.0.1");
+    sock.write(`CONNECT public.test:${targetPort} HTTP/1.1\r\nHost: public.test\r\n\r\n`);
+    let text = "";
+    for await (const chunk of sock) text += chunk.toString();
+    expect(text).toMatch(/^HTTP\/1\.1 407/);
+    expect(text).toMatch(/\r\nConnection: close\r\n/);
+  });
+
   it("forwards allowed HTTP requests to the vetted address", async () => {
     const r = await viaProxy(`http://public.test:${targetPort}/x`, good());
     expect(r.status).toBe(200);

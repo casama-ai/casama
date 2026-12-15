@@ -396,8 +396,10 @@ export class EgressProxy {
     const c = this.authenticate(req);
     const target = req.url ?? "";
     if (!c) {
+      // The socket closes after this, so say so: libcurl (git) asks first without a password and
+      // retries on the same connection unless told to reconnect (D-698).
       socket.end(
-        'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="casama"\r\n\r\n',
+        'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="casama"\r\nContent-Length: 0\r\nConnection: close\r\nProxy-Connection: close\r\n\r\n',
       );
       return this.deny(null, target, "unauthenticated");
     }
