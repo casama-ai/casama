@@ -8,7 +8,8 @@
  * visitor ID, no session tracking, no breadcrumbs of what was typed or clicked.
  *
  * Off when: the script tag has no data-dsn (self-hosted web app builds), on localhost, when the
- * browser sends Do Not Track or Global Privacy Control, and in the web app when its "Share usage
+ * browser sends Do Not Track or Global Privacy Control, for crawlers (search engine renderers,
+ * headless browsers), and in the web app when its "Share usage
  * data and crash reports" switch is off or its chosen crash reporter isn't Sentry (D-417). At most
  * 10 reports per page load.
  *
@@ -28,6 +29,10 @@
     var host = location.hostname;
     if (!host || /^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(host) || /\.local$/.test(host)) return;
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    // Search engine and preview crawlers render pages on a request budget and drop scripts and
+    // prefetches they don't want (Baiduspider-render was most of CASAMA-APP-W and 1J; the files
+    // were all there). Nothing a crawler hits is a bug a person sees, so they send nothing.
+    if (crawler(navigator.userAgent)) return;
     // The web app's switch, as shared_preferences stores it on the web.
     try {
       if (window.localStorage && localStorage.getItem("flutter.casama.analytics_enabled") === "false") return;
@@ -37,6 +42,12 @@
     } catch (e) { /* storage blocked: the app's own Dart reporter still follows the switch */ }
   } catch (e) {
     return;
+  }
+
+  function crawler(ua) {
+    return /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|bingpreview|yandex(bot|images)|baidu|mediapartners|google-inspectiontool|chrome-lighthouse|ptst|phantomjs/i.test(
+      String(ua || "")
+    );
   }
 
   var queue = [];
@@ -170,6 +181,10 @@
     function (e) {
       var t = e.target;
       if (t && t !== window && (t.tagName === "SCRIPT" || t.tagName === "LINK")) {
+        // Hints, not loads: a prefetch or preload that fails (VitePress prefetches the page chunk of
+        // every link in view, other languages included) breaks nothing; if the page later needs
+        // that file, the real load reports its own failure.
+        if (t.tagName === "LINK" && /(^|\s)(prefetch|preload|modulepreload|dns-prefetch|preconnect)(\s|$)/i.test(t.rel || "")) return;
         var src = bare(t.src || t.href || "");
         if (src && src.indexOf("sentry-cdn.com") < 0 && ownFile(src)) report({ message: "Failed to load " + src });
         return;

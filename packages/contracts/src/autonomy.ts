@@ -281,7 +281,10 @@ export const EventMatchRule = z
       .string()
       .min(1)
       .max(120)
-      .regex(/^[a-zA-Z0-9_.[\]-]+$/)
+      // The escaped [ is needed: OpenAI checks tool schemas with a regex engine that reads a bare [
+      // in a class as a nested class and rejects the whole tool list ("is not a 'regex'").
+      // biome-ignore lint/complexity/noUselessEscapeInRegex: see above
+      .regex(/^[a-zA-Z0-9_.\[\]-]+$/)
       .openapi({
         description: "Dot-path into the event payload (e.g. action, repository.full_name)",
       }),

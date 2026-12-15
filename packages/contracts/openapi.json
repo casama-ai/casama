@@ -11320,7 +11320,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 120,
-            "pattern": "^[a-zA-Z0-9_.[\\]-]+$",
+            "pattern": "^[a-zA-Z0-9_.\\[\\]-]+$",
             "description": "Dot-path into the event payload (e.g. action, repository.full_name)"
           },
           "op": {
