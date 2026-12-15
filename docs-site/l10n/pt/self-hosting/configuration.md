@@ -307,7 +307,7 @@ As pessoas adicionam as próprias chaves de modelo no app (Configurações → C
 
 | Nome                        | Padrão            | O que faz                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | Modelo padrão para bots novos no OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | Modelo padrão para bots novos no OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | Modelo padrão para bots novos na OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` ou `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Bots com mais ferramentas que isso carregam o restante sob demanda. `0` desativa.                                                       |

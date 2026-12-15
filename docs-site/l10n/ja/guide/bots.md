@@ -116,7 +116,7 @@ Casamaがモデルを提案する場面では、次のモデルを使います�
 
 | キー | 初期設定のモデル | モデルID |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 ほかのプロバイダーには初期設定がないので、自分でモデルを選びます。Casamaがあなたの選んだモデルを置き換えることはありません。サーバーの管理者は、`DEFAULT_MODEL_OPENROUTER`と`DEFAULT_MODEL_OPENAI`で提案を変更できます。
@@ -128,7 +128,7 @@ Casamaがモデルを提案する場面では、次のモデルを使います�
 各ボットには、メインのモデル、順番付きで最大5つのフォールバックモデル、任意の安価なモデルがあります。
 
 - **フォールバック**は、返信が始まる前に、再試行する価値のあるエラー（レート制限、プロバイダーのエラー、60秒以内に応答がない）でモデルの呼び出しが失敗したときに引き継ぎます。
-- **安価なモデル**は、メモリーの抽出、会話の要約、タイトルといった内部処理を担当します。設定しない場合、Casamaは同じプロバイダーの小さなモデルを使い、メインのモデルをそのフォールバックにします。OpenRouterではDeepSeek V4.1 Flash 1017、OpenAIではGPT-6 Luna、AnthropicではClaude Haiku 5.5、GoogleではGemini 3.5 Flash-Liteです。ほかのプロバイダーではメインのモデルを使います。
+- **安価なモデル**は、メモリーの抽出、会話の要約、タイトルといった内部処理を担当します。設定しない場合、Casamaは同じプロバイダーの小さなモデルを使い、メインのモデルをそのフォールバックにします。OpenRouterではDeepSeek V4.1 Flash 1214、OpenAIではGPT-6 Luna、AnthropicではClaude Haiku 5.5、GoogleではGemini 3.5 Flash-Liteです。ほかのプロバイダーではメインのモデルを使います。
 
 フォールバックと安価なモデルは、`casama bot create`またはAPI（`model_policy`）で設定します。
 

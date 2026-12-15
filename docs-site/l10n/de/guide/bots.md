@@ -116,7 +116,7 @@ Um das Modell eines Bots später zu ändern, öffne sein Profil, ändere **Model
 
 | Schlüssel | Standardmodell | Modell-ID |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Andere Anbieter haben kein Standardmodell, du wählst also eines aus. Casama ersetzt nie ein Modell, das du gewählt hast. Ein Server-Admin kann die Vorschläge mit `DEFAULT_MODEL_OPENROUTER` und `DEFAULT_MODEL_OPENAI` ändern.
@@ -128,7 +128,7 @@ Diese eingebauten Standards laufen mit **mittlerem** Denkaufwand, außer der Bot
 Jeder Bot hat ein Hauptmodell, bis zu fünf Ausweichmodelle in fester Reihenfolge und optional ein günstiges Modell.
 
 - **Ausweichmodelle** übernehmen, wenn ein Modellaufruf mit einem Fehler scheitert, bei dem sich ein neuer Versuch lohnt (Ratenlimits, Anbieterfehler oder keine Antwort innerhalb von 60 Sekunden), bevor eine Antwort begonnen hat.
-- **Das günstige Modell** übernimmt interne Schritte: Erinnerungen herausziehen, Unterhaltungen zusammenfassen und Titel vergeben. Ohne eines nutzt Casama das kleine Modell desselben Anbieters, mit dem Hauptmodell als Ausweichmodell: DeepSeek V4.1 Flash 1017 bei OpenRouter, GPT-6 Luna bei OpenAI, Claude Haiku 5.5 bei Anthropic und Gemini 3.5 Flash-Lite bei Google. Andere Anbieter nutzen das Hauptmodell.
+- **Das günstige Modell** übernimmt interne Schritte: Erinnerungen herausziehen, Unterhaltungen zusammenfassen und Titel vergeben. Ohne eines nutzt Casama das kleine Modell desselben Anbieters, mit dem Hauptmodell als Ausweichmodell: DeepSeek V4.1 Flash 1214 bei OpenRouter, GPT-6 Luna bei OpenAI, Claude Haiku 5.5 bei Anthropic und Gemini 3.5 Flash-Lite bei Google. Andere Anbieter nutzen das Hauptmodell.
 
 Ausweichmodelle und das günstige Modell legst du mit `casama bot create` oder über die API (`model_policy`) fest.
 

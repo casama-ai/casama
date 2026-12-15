@@ -116,7 +116,7 @@ Casama bir model önerdiği her yerde şunu kullanır:
 
 | Anahtar | Varsayılan model | Model kimliği |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Diğer sağlayıcıların varsayılanı yoktur, bu yüzden bir model seçersiniz. Casama seçtiğiniz bir modeli asla değiştirmez. Bir sunucu yöneticisi önerileri `DEFAULT_MODEL_OPENROUTER` ve `DEFAULT_MODEL_OPENAI` ile değiştirebilir.
@@ -128,7 +128,7 @@ Bu yerleşik varsayılanlar, bot başka bir değer belirlemedikçe **orta** akı
 Her botun bir birincil modeli, sırayla en fazla beş yedek modeli ve isteğe bağlı bir ucuz modeli vardır.
 
 - **Yedekler**, bir model çağrısı herhangi bir yanıt başlamadan önce yeniden denemeye değer bir hatayla (hız sınırları, sağlayıcı hataları veya 60 saniye içinde yanıt gelmemesi) başarısız olduğunda devreye girer.
-- **Ucuz model** iç adımları üstlenir: hafıza çıkarma, konuşma özetleri ve başlıklar. Bu olmadan Casama, aynı sağlayıcının küçük modelini birincil modeli yedek olarak kullanır: OpenRouter'da DeepSeek V4.1 Flash 1017, OpenAI'da GPT-6 Luna, Anthropic'te Claude Haiku 5.5 ve Google'da Gemini 3.5 Flash-Lite. Diğer sağlayıcılar birincil modeli kullanır.
+- **Ucuz model** iç adımları üstlenir: hafıza çıkarma, konuşma özetleri ve başlıklar. Bu olmadan Casama, aynı sağlayıcının küçük modelini birincil modeli yedek olarak kullanır: OpenRouter'da DeepSeek V4.1 Flash 1214, OpenAI'da GPT-6 Luna, Anthropic'te Claude Haiku 5.5 ve Google'da Gemini 3.5 Flash-Lite. Diğer sağlayıcılar birincil modeli kullanır.
 
 Yedekleri ve ucuz modeli `casama bot create` veya API (`model_policy`) ile ayarlayın.
 

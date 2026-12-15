@@ -116,7 +116,7 @@ Trên máy chủ tự lưu trữ, trường **Mô hình** mở **Chọn mô hìn
 
 | Khóa | Mô hình mặc định | Mã mô hình |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Các nhà cung cấp khác không có mặc định, nên bạn tự chọn mô hình. Casama không bao giờ thay thế mô hình bạn đã chọn. Quản trị viên máy chủ có thể đổi các gợi ý bằng `DEFAULT_MODEL_OPENROUTER` và `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Các mặc định có sẵn này chạy ở mức suy luận **medium** trừ k
 Mỗi bot có một mô hình chính, tối đa năm mô hình dự phòng theo thứ tự, và một mô hình rẻ tùy chọn.
 
 - **Mô hình dự phòng** tiếp quản khi lệnh gọi mô hình thất bại với lỗi đáng thử lại (giới hạn tốc độ, lỗi nhà cung cấp, hoặc không có phản hồi trong 60 giây) trước khi câu trả lời bắt đầu.
-- **Mô hình rẻ** xử lý các bước nội bộ: trích xuất trí nhớ, tóm tắt cuộc trò chuyện và đặt tiêu đề. Nếu không có, Casama dùng mô hình nhỏ của cùng nhà cung cấp, với mô hình chính làm dự phòng: DeepSeek V4.1 Flash 1017 trên OpenRouter, GPT-6 Luna trên OpenAI, Claude Haiku 5.5 trên Anthropic và Gemini 3.5 Flash-Lite trên Google. Các nhà cung cấp khác dùng mô hình chính.
+- **Mô hình rẻ** xử lý các bước nội bộ: trích xuất trí nhớ, tóm tắt cuộc trò chuyện và đặt tiêu đề. Nếu không có, Casama dùng mô hình nhỏ của cùng nhà cung cấp, với mô hình chính làm dự phòng: DeepSeek V4.1 Flash 1214 trên OpenRouter, GPT-6 Luna trên OpenAI, Claude Haiku 5.5 trên Anthropic và Gemini 3.5 Flash-Lite trên Google. Các nhà cung cấp khác dùng mô hình chính.
 
 Đặt mô hình dự phòng và mô hình rẻ bằng `casama bot create` hoặc API (`model_policy`).
 

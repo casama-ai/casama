@@ -307,7 +307,7 @@ Kişiler kendi model anahtarlarını uygulamada (Ayarlar → Model anahtarları)
 
 | Ad                        | Varsayılan            | Ne yapar                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter'daki yeni botlar için varsayılan model.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouter'daki yeni botlar için varsayılan model.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAI'daki yeni botlar için varsayılan model.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` ya da `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Bundan fazla aracı olan botlar geri kalanını ihtiyaç anında yükler. `0` bunu kapatır.                                                       |

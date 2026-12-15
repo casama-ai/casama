@@ -116,7 +116,7 @@ Siempre que Casama sugiere un modelo, usa:
 
 | Clave | Modelo predeterminado | Id del modelo |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Los demás proveedores no tienen un modelo predeterminado, así que tú eliges uno. Casama nunca reemplaza un modelo que elegiste. Un administrador del servidor puede cambiar las sugerencias con `DEFAULT_MODEL_OPENROUTER` y `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Estos valores predeterminados integrados usan un esfuerzo de razonamiento **medi
 Cada bot tiene un modelo principal, hasta cinco modelos de respaldo en orden y un modelo barato opcional.
 
 - **Los modelos de respaldo** toman el relevo cuando una llamada al modelo falla con un error que vale la pena reintentar (límites de frecuencia, errores del proveedor o ninguna respuesta en 60 segundos) antes de que empiece cualquier respuesta.
-- **El modelo barato** se encarga de los pasos internos: extracción de recuerdos, resúmenes de conversaciones y títulos. Sin uno, Casama usa el modelo pequeño del mismo proveedor, con el modelo principal como respaldo: DeepSeek V4.1 Flash 1017 en OpenRouter, GPT-6 Luna en OpenAI, Claude Haiku 5.5 en Anthropic y Gemini 3.5 Flash-Lite en Google. Los demás proveedores usan el modelo principal.
+- **El modelo barato** se encarga de los pasos internos: extracción de recuerdos, resúmenes de conversaciones y títulos. Sin uno, Casama usa el modelo pequeño del mismo proveedor, con el modelo principal como respaldo: DeepSeek V4.1 Flash 1214 en OpenRouter, GPT-6 Luna en OpenAI, Claude Haiku 5.5 en Anthropic y Gemini 3.5 Flash-Lite en Google. Los demás proveedores usan el modelo principal.
 
 Configura los modelos de respaldo y el modelo barato con `casama bot create` o con la API (`model_policy`).
 

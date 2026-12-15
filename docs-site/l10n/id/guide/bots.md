@@ -116,7 +116,7 @@ Di mana pun Casama menyarankan model, Casama memakai:
 
 | Kunci | Model default | ID model |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Penyedia lain tidak punya default, jadi kamu yang memilih model. Casama tidak pernah mengganti model yang kamu pilih. Admin server bisa mengubah saran dengan `DEFAULT_MODEL_OPENROUTER` dan `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Default bawaan ini berjalan dengan upaya penalaran **sedang** kecuali bot meneta
 Setiap bot punya model utama, hingga lima model cadangan secara berurutan, dan model murah opsional.
 
 - **Model cadangan** mengambil alih saat panggilan model gagal dengan error yang layak dicoba ulang (batas laju, error penyedia, atau tidak ada jawaban dalam 60 detik) sebelum balasan apa pun dimulai.
-- **Model murah** menangani langkah internal: ekstraksi memori, ringkasan percakapan, dan judul. Tanpa model murah, Casama memakai model kecil dari penyedia yang sama, dengan model utama sebagai cadangannya: DeepSeek V4.1 Flash 1017 di OpenRouter, GPT-6 Luna di OpenAI, Claude Haiku 5.5 di Anthropic, dan Gemini 3.5 Flash-Lite di Google. Penyedia lain memakai model utama.
+- **Model murah** menangani langkah internal: ekstraksi memori, ringkasan percakapan, dan judul. Tanpa model murah, Casama memakai model kecil dari penyedia yang sama, dengan model utama sebagai cadangannya: DeepSeek V4.1 Flash 1214 di OpenRouter, GPT-6 Luna di OpenAI, Claude Haiku 5.5 di Anthropic, dan Gemini 3.5 Flash-Lite di Google. Penyedia lain memakai model utama.
 
 Atur model cadangan dan model murah dengan `casama bot create` atau API (`model_policy`).
 

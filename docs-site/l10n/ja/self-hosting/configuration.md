@@ -307,7 +307,7 @@ iPhoneとMacはAppleのシステムシートを使うため、クライアント
 
 | 名前                        | 既定値            | 内容                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouterでの新しいボットの既定モデル。                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouterでの新しいボットの既定モデル。                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAIでの新しいボットの既定モデル。                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`、`low`、`medium`、`high`、`xhigh`、`max`のいずれか。                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | ツールがこの数より多いボットは、残りを必要に応じて読み込みます。`0`でオフになります。                                                       |

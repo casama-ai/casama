@@ -307,7 +307,7 @@ Orang menambahkan kunci model mereka sendiri di aplikasi (Pengaturan → Kunci m
 
 | Nama                        | Bawaan            | Fungsinya                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | Model bawaan untuk bot baru di OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | Model bawaan untuk bot baru di OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | Model bawaan untuk bot baru di OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh`, atau `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Bot dengan alat lebih banyak dari angka ini memuat sisanya saat diperlukan. `0` mematikannya.                                                       |

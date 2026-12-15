@@ -172,7 +172,7 @@ Owners and admins can change plans and buy credits. Members see the plan and usa
 
 | Plan | Price | Credits a month | Bots | Computers (running at once) | Computer hours a month | People | Library storage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Free** | $0 | $1 | 3 | 1 (1) | 5 | 1 | 1 GB |
+| **Free** | $0 | $0.50 | 3 | 1 (1) | 5 | 1 | 1 GB |
 | **Plus** | $15 a month or $150 a year | $5 | 10 | 2 (1) | 30 | 1 | 10 GB |
 | **Pro** | $49 a month or $490 a year | $15 | Unlimited | 5 (2) | 100 | 3 | 50 GB |
 | **Max** | $99 a month or $899 a year | $30 | Unlimited | 10 (2) | 300 | 10 | 200 GB |
@@ -207,7 +207,7 @@ the trial the workspace gets $2 of credits and 10 computer hours; the first paym
 up to $15.
 
 **Once per person** means once per email inbox: accounts on the same inbox (such as
-`you+work@gmail.com`, or Gmail with dots) share Free's $1 a month, the trial and invite rewards, and
+`you+work@gmail.com`, or Gmail with dots) share Free's $0.50 a month, the trial and invite rewards, and
 deleting an account and signing up again doesn't start them over. Free's credits go to the first
 free workspace of the inbox's first account.
 

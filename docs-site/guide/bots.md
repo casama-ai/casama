@@ -166,7 +166,7 @@ Wherever Casama suggests a model, it uses:
 
 | Key | Default model | Model id |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Other providers have no default, so you pick a model. Casama never replaces a model you chose. A
@@ -184,7 +184,7 @@ Each bot has a primary model, up to five fallback models in order, and an option
   provider errors, or no answer within 60 seconds) before any reply has started.
 - **The cheap model** handles internal steps: memory extraction, conversation summaries and titles.
   Without one, Casama uses the same provider's small model, with the primary model as its fallback:
-  DeepSeek V4.1 Flash 1017 on OpenRouter, GPT-6 Luna on OpenAI, Claude Haiku 5.5 on Anthropic and
+  DeepSeek V4.1 Flash 1214 on OpenRouter, GPT-6 Luna on OpenAI, Claude Haiku 5.5 on Anthropic and
   Gemini 3.5 Flash-Lite on Google. Other providers use the primary model.
 
 Set fallbacks and the cheap model with `casama bot create` or the API (`model_policy`).

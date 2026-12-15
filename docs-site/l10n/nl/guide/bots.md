@@ -116,7 +116,7 @@ Overal waar Casama een model voorstelt, gebruikt het:
 
 | Sleutel | Standaardmodel | Model-id |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Andere aanbieders hebben geen standaard, dus je kiest zelf een model. Casama vervangt nooit een model dat je hebt gekozen. Een serverbeheerder kan de suggesties wijzigen met `DEFAULT_MODEL_OPENROUTER` en `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Deze ingebouwde standaardmodellen draaien met **gemiddelde** redeneerinspanning,
 Elke bot heeft een hoofdmodel, tot vijf terugvalmodellen op volgorde en een optioneel goedkoop model.
 
 - **Terugvalmodellen** nemen het over als een modelaanroep mislukt met een fout die het opnieuw proberen waard is (snelheidslimieten, fouten van de aanbieder, of geen antwoord binnen 60 seconden) voordat een antwoord is begonnen.
-- **Het goedkope model** doet interne stappen: geheugen uitlezen, gespreksamenvattingen en titels. Zonder zo'n model gebruikt Casama het kleine model van dezelfde aanbieder, met het hoofdmodel als terugval: DeepSeek V4.1 Flash 1017 op OpenRouter, GPT-6 Luna op OpenAI, Claude Haiku 5.5 op Anthropic en Gemini 3.5 Flash-Lite op Google. Andere aanbieders gebruiken het hoofdmodel.
+- **Het goedkope model** doet interne stappen: geheugen uitlezen, gespreksamenvattingen en titels. Zonder zo'n model gebruikt Casama het kleine model van dezelfde aanbieder, met het hoofdmodel als terugval: DeepSeek V4.1 Flash 1214 op OpenRouter, GPT-6 Luna op OpenAI, Claude Haiku 5.5 op Anthropic en Gemini 3.5 Flash-Lite op Google. Andere aanbieders gebruiken het hoofdmodel.
 
 Stel terugvalmodellen en het goedkope model in met `casama bot create` of de API (`model_policy`).
 

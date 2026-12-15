@@ -307,7 +307,7 @@ EMAIL_AUTOCONFIRM=false
 
 | الاسم                        | القيمة الافتراضية            | الوظيفة                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | النموذج الافتراضي للبوتات الجديدة على OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | النموذج الافتراضي للبوتات الجديدة على OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | النموذج الافتراضي للبوتات الجديدة على OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none` أو `low` أو `medium` أو `high` أو `xhigh` أو `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | البوتات التي لديها أدوات أكثر من هذا العدد تحمّل البقية عند الحاجة. القيمة `0` توقف ذلك.                                                       |

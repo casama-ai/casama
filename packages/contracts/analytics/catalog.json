@@ -2133,6 +2133,59 @@
       "funnels": ["F5"]
     },
     {
+      "name": "computer_wake_recovered",
+      "by": ["server"],
+      "description": "A cloud computer didn't come back when woken and was rescued (D-700). outcome: repaired (restarted in place, nothing lost), saved (its home was saved and a new computer started from it), rolled_back (nothing could be saved; it started from the last sleep's snapshot and lost what changed since).",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string",
+          "values": ["headless", "desktop"]
+        },
+        "outcome": {
+          "type": "string",
+          "values": ["repaired", "saved", "rolled_back"]
+        }
+      }
+    },
+    {
+      "name": "computer_restarted_in_place",
+      "by": ["server"],
+      "description": "A cloud computer restarted its programs in place, keeping its files, instead of a sleep and a wake (D-700).",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string",
+          "values": ["headless", "desktop"]
+        },
+        "start_ms": {
+          "type": "number"
+        }
+      }
+    },
+    {
+      "name": "computer_restart_in_place_failed",
+      "by": ["server"],
+      "description": "A restart in place didn't work, so the computer slept and woke instead (D-700). reason: unsupported (the provider or supervisor can't) or error.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string",
+          "values": ["headless", "desktop"]
+        },
+        "reason": {
+          "type": "string",
+          "values": ["unsupported", "error"]
+        }
+      }
+    },
+    {
       "name": "computer_start_failed",
       "by": ["server"],
       "description": "A computer did not start. error_code (reason provider_error only): the provider's error code, such as instabox_timeout or instabox_bootstrap_failed, or unknown. http_status: the provider's HTTP status when it answered with an error.",
@@ -5450,8 +5503,14 @@
       "by": ["server"],
       "description": "The egress proxy reported a computer's traffic (D-094, D-698): kind scan, mining_pool, blocked_port or egress_flood, and what the server did. Never the target address.",
       "properties": {
-        "kind": { "type": "string", "values": ["scan", "mining_pool", "blocked_port", "egress_flood"] },
-        "action": { "type": "string", "values": ["recorded", "computers_blocked", "workspace_suspended"] }
+        "kind": {
+          "type": "string",
+          "values": ["scan", "mining_pool", "blocked_port", "egress_flood"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["recorded", "computers_blocked", "workspace_suspended"]
+        }
       },
       "funnels": ["F3"]
     },

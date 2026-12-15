@@ -116,7 +116,7 @@ Partout où Casama suggère un modèle, il utilise :
 
 | Clé | Modèle par défaut | Identifiant du modèle |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Les autres fournisseurs n'ont pas de modèle par défaut : vous en choisissez un. Casama ne remplace jamais un modèle que vous avez choisi. Un administrateur du serveur peut changer les suggestions avec `DEFAULT_MODEL_OPENROUTER` et `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Ces modèles par défaut intégrés fonctionnent avec un effort de raisonnement 
 Chaque bot a un modèle principal, jusqu'à cinq modèles de secours dans l'ordre, et un modèle économique facultatif.
 
 - **Les modèles de secours** prennent le relais quand un appel de modèle échoue avec une erreur qui vaut la peine de réessayer (limites de débit, erreurs du fournisseur, ou pas de réponse en 60 secondes) avant qu'une réponse ait commencé.
-- **Le modèle économique** gère les étapes internes : l'extraction de souvenirs, les résumés de conversation et les titres. Sans lui, Casama utilise le petit modèle du même fournisseur, avec le modèle principal comme modèle de secours : DeepSeek V4.1 Flash 1017 sur OpenRouter, GPT-6 Luna sur OpenAI, Claude Haiku 5.5 sur Anthropic et Gemini 3.5 Flash-Lite sur Google. Les autres fournisseurs utilisent le modèle principal.
+- **Le modèle économique** gère les étapes internes : l'extraction de souvenirs, les résumés de conversation et les titres. Sans lui, Casama utilise le petit modèle du même fournisseur, avec le modèle principal comme modèle de secours : DeepSeek V4.1 Flash 1214 sur OpenRouter, GPT-6 Luna sur OpenAI, Claude Haiku 5.5 sur Anthropic et Gemini 3.5 Flash-Lite sur Google. Les autres fournisseurs utilisent le modèle principal.
 
 Définissez les modèles de secours et le modèle économique avec `casama bot create` ou l'API (`model_policy`).
 

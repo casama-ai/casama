@@ -116,7 +116,7 @@ Casama가 모델을 제안하는 곳에서는 다음을 써요:
 
 | 키 | 기본 모델 | 모델 ID |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 다른 제공업체에는 기본값이 없으니 직접 모델을 고르세요. Casama는 내가 고른 모델을 절대 바꾸지 않아요. 서버 관리자는 `DEFAULT_MODEL_OPENROUTER`와 `DEFAULT_MODEL_OPENAI`로 제안을 바꿀 수 있어요.
@@ -128,7 +128,7 @@ Casama가 모델을 제안하는 곳에서는 다음을 써요:
 각 봇에는 기본 모델 하나, 순서대로 최대 5개의 대체 모델, 그리고 선택 사항인 저렴한 모델이 있어요.
 
 - **대체 모델**은 답장이 시작되기 전에 모델 호출이 재시도할 만한 오류(속도 제한, 제공업체 오류, 60초 안에 응답 없음)로 실패하면 이어받아요.
-- **저렴한 모델**은 내부 단계를 맡아요: 기억 추출, 대화 요약, 제목이에요. 저렴한 모델이 없으면 Casama는 같은 제공업체의 작은 모델을 쓰고, 기본 모델을 대체 모델로 둬요: OpenRouter는 DeepSeek V4.1 Flash 1017, OpenAI는 GPT-6 Luna, Anthropic은 Claude Haiku 5.5, Google은 Gemini 3.5 Flash-Lite예요. 다른 제공업체는 기본 모델을 써요.
+- **저렴한 모델**은 내부 단계를 맡아요: 기억 추출, 대화 요약, 제목이에요. 저렴한 모델이 없으면 Casama는 같은 제공업체의 작은 모델을 쓰고, 기본 모델을 대체 모델로 둬요: OpenRouter는 DeepSeek V4.1 Flash 1214, OpenAI는 GPT-6 Luna, Anthropic은 Claude Haiku 5.5, Google은 Gemini 3.5 Flash-Lite예요. 다른 제공업체는 기본 모델을 써요.
 
 대체 모델과 저렴한 모델은 `casama bot create`나 API(`model_policy`)로 설정하세요.
 

@@ -307,7 +307,7 @@ iPhone และ Mac ใช้แผ่นระบบของ Apple จึง�
 
 | ชื่อ                        | ค่าเริ่มต้น            | หน้าที่                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | โมเดลเริ่มต้นของบอตใหม่บน OpenRouter                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | โมเดลเริ่มต้นของบอตใหม่บน OpenRouter                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | โมเดลเริ่มต้นของบอตใหม่บน OpenAI                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` หรือ `max`                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | บอตที่มีเครื่องมือมากกว่าค่านี้จะโหลดส่วนที่เหลือเมื่อต้องใช้ `0` คือปิด                                                       |

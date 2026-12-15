@@ -116,7 +116,7 @@ Self-hosting is free for one person's personal use; a business needs a paid
 model bill. [Casama Link](/self-hosting/remote-access), which puts a server
 on your own computer on your phone, is free too.
 
-Casama Cloud, the hosted service, has a Free plan that doesn't end: $1 of credits every month, 3
+Casama Cloud, the hosted service, has a Free plan that doesn't end: $0.50 of credits every month, 3
 bots and one cloud computer with 5 hours of computer time. Three paid plans add more. See
 [Usage, budgets and plans](/guide/usage).
 
@@ -124,7 +124,7 @@ bots and one cloud computer with 5 hours of computer time. Three paid plans add 
 
 Casama Cloud has four plans:
 
-- **Free**: $0. $1 of credits a month, 3 bots, 1 computer, 5 computer hours a month, 1 person,
+- **Free**: $0. $0.50 of credits a month, 3 bots, 1 computer, 5 computer hours a month, 1 person,
   1 GB of Library storage.
 - **Plus**: $15 a month or $150 a year. $5 of credits a month, 10 bots, 2 computers, 30 computer
   hours, 1 person, 10 GB.

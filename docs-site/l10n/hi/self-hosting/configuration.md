@@ -307,7 +307,7 @@ iPhone और Mac Apple की सिस्टम शीट इस्तेम�
 
 | नाम                        | डिफ़ॉल्ट            | यह क्या करता है                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter पर नए बॉट का डिफ़ॉल्ट मॉडल।                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouter पर नए बॉट का डिफ़ॉल्ट मॉडल।                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAI पर नए बॉट का डिफ़ॉल्ट मॉडल।                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` या `max`।                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | जिन बॉट के पास इससे ज़्यादा टूल हैं, वे बाकी टूल ज़रूरत पड़ने पर लोड करते हैं। `0` इसे बंद कर देता है।                                                       |

@@ -307,7 +307,7 @@ iPhone 和 Mac 使用 Apple 的系统面板，所以客户端 ID 列表中需要
 
 | 名称                        | 默认值            | 作用                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter 上新机器人的默认模型。                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouter 上新机器人的默认模型。                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAI 上新机器人的默认模型。                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`、`low`、`medium`、`high`、`xhigh` 或 `max`。                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | 工具数量超过此值的机器人会按需加载其余工具。设为 `0` 则关闭。                                                       |

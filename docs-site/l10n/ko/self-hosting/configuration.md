@@ -307,7 +307,7 @@ iPhone과 Mac은 Apple 시스템 시트를 쓰므로 클라이언트 id 목록�
 
 | 이름                        | 기본값            | 설명                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter를 쓰는 새 봇의 기본 모델.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouter를 쓰는 새 봇의 기본 모델.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAI를 쓰는 새 봇의 기본 모델.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh`, `max` 중 하나.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | 도구가 이 수보다 많은 봇은 나머지 도구를 필요할 때 불러와요. `0`이면 꺼져요.                                                       |

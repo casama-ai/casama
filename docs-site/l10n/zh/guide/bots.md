@@ -116,7 +116,7 @@ ChatGPT 方案在 Casama 中的工作方式：
 
 | 密钥 | 默认模型 | 模型 ID |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 其他提供商没有默认模型，需要你自己选择。Casama 永远不会替换你选择的模型。服务器管理员可以通过 `DEFAULT_MODEL_OPENROUTER` 和 `DEFAULT_MODEL_OPENAI` 更改建议的模型。
@@ -128,7 +128,7 @@ ChatGPT 方案在 Casama 中的工作方式：
 每个机器人都有一个主模型、最多五个按顺序排列的备用模型，以及一个可选的低成本模型。
 
 - **备用模型**会在模型调用因值得重试的错误（速率限制、提供商错误，或 60 秒内无响应）而失败、且回复尚未开始时接手。
-- **低成本模型**负责内部步骤：提取记忆、生成对话摘要和标题。如果没有设置，Casama 会使用同一提供商的小模型，并以主模型作为其备用：OpenRouter 上为 DeepSeek V4.1 Flash 1017，OpenAI 上为 GPT-6 Luna，Anthropic 上为 Claude Haiku 5.5，Google 上为 Gemini 3.5 Flash-Lite。其他提供商使用主模型。
+- **低成本模型**负责内部步骤：提取记忆、生成对话摘要和标题。如果没有设置，Casama 会使用同一提供商的小模型，并以主模型作为其备用：OpenRouter 上为 DeepSeek V4.1 Flash 1214，OpenAI 上为 GPT-6 Luna，Anthropic 上为 Claude Haiku 5.5，Google 上为 Gemini 3.5 Flash-Lite。其他提供商使用主模型。
 
 可以通过 `casama bot create` 或 API（`model_policy`）设置备用模型和低成本模型。
 

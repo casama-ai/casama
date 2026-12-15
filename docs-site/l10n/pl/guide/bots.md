@@ -116,7 +116,7 @@ Wszędzie, gdzie Casama sugeruje model, używa:
 
 | Klucz | Model domyślny | Identyfikator modelu |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Inni dostawcy nie mają domyślnego modelu, więc wybierasz go sam. Casama nigdy nie zastępuje wybranego przez ciebie modelu. Administrator serwera może zmienić sugestie przez `DEFAULT_MODEL_OPENROUTER` i `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Te wbudowane ustawienia domyślne działają ze **średnim** wysiłkiem rozumowa
 Każdy bot ma model główny, do pięciu modeli zapasowych w kolejności i opcjonalny tani model.
 
 - **Modele zapasowe** przejmują pracę, gdy wywołanie modelu kończy się błędem wartym ponowienia (limity zapytań, błędy dostawcy albo brak odpowiedzi w ciągu 60 sekund), zanim zacznie się jakakolwiek odpowiedź.
-- **Tani model** obsługuje wewnętrzne kroki: wyciąganie pamięci, podsumowania rozmów i tytuły. Bez niego Casama używa małego modelu tego samego dostawcy, z modelem głównym jako zapasowym: DeepSeek V4.1 Flash 1017 w OpenRouter, GPT-6 Luna w OpenAI, Claude Haiku 5.5 w Anthropic i Gemini 3.5 Flash-Lite w Google. Inni dostawcy używają modelu głównego.
+- **Tani model** obsługuje wewnętrzne kroki: wyciąganie pamięci, podsumowania rozmów i tytuły. Bez niego Casama używa małego modelu tego samego dostawcy, z modelem głównym jako zapasowym: DeepSeek V4.1 Flash 1214 w OpenRouter, GPT-6 Luna w OpenAI, Claude Haiku 5.5 w Anthropic i Gemini 3.5 Flash-Lite w Google. Inni dostawcy używają modelu głównego.
 
 Ustaw modele zapasowe i tani model przez `casama bot create` lub API (`model_policy`).
 

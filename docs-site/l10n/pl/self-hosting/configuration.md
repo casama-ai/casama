@@ -307,7 +307,7 @@ Ludzie dodają własne klucze modeli w aplikacji (Ustawienia → Klucze modeli) 
 
 | Nazwa                        | Domyślnie            | Co robi                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | Model domyślny dla nowych botów w OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | Model domyślny dla nowych botów w OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | Model domyślny dla nowych botów w OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` albo `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Boty z większą liczbą narzędzi niż ta ładują resztę na żądanie. `0` to wyłącza.                                                       |

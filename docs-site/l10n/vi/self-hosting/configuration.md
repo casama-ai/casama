@@ -307,7 +307,7 @@ Mọi người thêm khóa mô hình của riêng mình trong ứng dụng (Cài
 
 | Tên                        | Mặc định            | Tác dụng                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | Mô hình mặc định cho bot mới trên OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | Mô hình mặc định cho bot mới trên OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | Mô hình mặc định cho bot mới trên OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` hoặc `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Bot có nhiều công cụ hơn ngưỡng này sẽ tải phần còn lại khi cần. `0` tắt tính năng này.                                                       |

@@ -307,7 +307,7 @@ Las personas añaden sus propias claves de modelos en la app (Ajustes → Claves
 
 | Nombre                        | Predeterminado            | Qué hace                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | Modelo predeterminado para los bots nuevos en OpenRouter.                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | Modelo predeterminado para los bots nuevos en OpenRouter.                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | Modelo predeterminado para los bots nuevos en OpenAI.                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`, `low`, `medium`, `high`, `xhigh` o `max`.                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | Los bots con más herramientas que esta cantidad cargan el resto cuando las necesitan. `0` lo desactiva.                                                       |

@@ -307,7 +307,7 @@ iPhone 和 Mac 使用 Apple 的系統面板，所以用戶端 ID 清單中需要
 
 | 名稱                        | 預設值            | 作用                                                                                                                     |
 | --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter 上新機器人的預設模型。                                                                                        |
+| `DEFAULT_MODEL_OPENROUTER`  | `deepseek/deepseek-v4.1-flash-1214` | OpenRouter 上新機器人的預設模型。                                                                                        |
 | `DEFAULT_MODEL_OPENAI`      | `gpt-6-luna`       | OpenAI 上新機器人的預設模型。                                                                                            |
 | `DEFAULT_REASONING_EFFORT`  | `medium`           | `none`、`low`、`medium`、`high`、`xhigh` 或 `max`。                                                                               |
 | `LAZY_TOOLS_THRESHOLD`      | `30`               | 工具數量超過此值的機器人，會在需要時才載入其餘工具。`0` 表示關閉。                                                       |

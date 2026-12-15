@@ -116,7 +116,7 @@ Ovunque Casama suggerisca un modello, usa:
 
 | Chiave | Modello predefinito | ID modello |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 Gli altri provider non hanno un modello predefinito, quindi lo scegli tu. Casama non sostituisce mai un modello che hai scelto. Un amministratore del server può cambiare i suggerimenti con `DEFAULT_MODEL_OPENROUTER` e `DEFAULT_MODEL_OPENAI`.
@@ -128,7 +128,7 @@ Questi modelli predefiniti integrati usano un impegno di ragionamento **medio**,
 Ogni bot ha un modello principale, fino a cinque modelli di riserva in ordine e un modello economico facoltativo.
 
 - **I modelli di riserva** subentrano quando una chiamata al modello fallisce con un errore per cui vale la pena riprovare (limiti di frequenza, errori del provider o nessuna risposta entro 60 secondi) prima che sia iniziata una risposta.
-- **Il modello economico** gestisce i passaggi interni: estrazione dei ricordi, riassunti e titoli delle conversazioni. Senza, Casama usa il modello piccolo dello stesso provider, con il modello principale come riserva: DeepSeek V4.1 Flash 1017 su OpenRouter, GPT-6 Luna su OpenAI, Claude Haiku 5.5 su Anthropic e Gemini 3.5 Flash-Lite su Google. Gli altri provider usano il modello principale.
+- **Il modello economico** gestisce i passaggi interni: estrazione dei ricordi, riassunti e titoli delle conversazioni. Senza, Casama usa il modello piccolo dello stesso provider, con il modello principale come riserva: DeepSeek V4.1 Flash 1214 su OpenRouter, GPT-6 Luna su OpenAI, Claude Haiku 5.5 su Anthropic e Gemini 3.5 Flash-Lite su Google. Gli altri provider usano il modello principale.
 
 Imposta i modelli di riserva e quello economico con `casama bot create` o con l’API (`model_policy`).
 

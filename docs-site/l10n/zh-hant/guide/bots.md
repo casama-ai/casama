@@ -116,7 +116,7 @@ Casama 建議模型時，會使用：
 
 | 金鑰 | 預設模型 | 模型 ID |
 | --- | --- | --- |
-| OpenRouter | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` |
+| OpenRouter | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` |
 | OpenAI | GPT-6 Luna | `gpt-6-luna` |
 
 其他供應商沒有預設模型，所以需要你自己選擇。Casama 絕不會替換你選擇的模型。伺服器管理員可以用 `DEFAULT_MODEL_OPENROUTER` 和 `DEFAULT_MODEL_OPENAI` 更改建議。
@@ -128,7 +128,7 @@ Casama 建議模型時，會使用：
 每個機器人都有一個主要模型、最多五個依序排列的備用模型，以及一個選填的便宜模型。
 
 - 當模型呼叫在任何回覆開始之前，因值得重試的錯誤（速率限制、供應商錯誤，或 60 秒內沒有回應）而失敗時，**備用模型** 就會接手。
-- **便宜模型** 負責內部步驟：擷取記憶、對話摘要和標題。如果沒有設定，Casama 會使用同一供應商的小型模型，並以主要模型作為其備用：OpenRouter 上為 DeepSeek V4.1 Flash 1017、OpenAI 上為 GPT-6 Luna、Anthropic 上為 Claude Haiku 5.5、Google 上為 Gemini 3.5 Flash-Lite。其他供應商則使用主要模型。
+- **便宜模型** 負責內部步驟：擷取記憶、對話摘要和標題。如果沒有設定，Casama 會使用同一供應商的小型模型，並以主要模型作為其備用：OpenRouter 上為 DeepSeek V4.1 Flash 1214、OpenAI 上為 GPT-6 Luna、Anthropic 上為 Claude Haiku 5.5、Google 上為 Gemini 3.5 Flash-Lite。其他供應商則使用主要模型。
 
 使用 `casama bot create` 或 API（`model_policy`）設定備用模型和便宜模型。
 
