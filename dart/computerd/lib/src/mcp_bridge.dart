@@ -277,7 +277,8 @@ class _HttpUpstream implements _Upstream {
   _HttpUpstream(this.url, this.auth);
   final Uri url;
   final _Auth auth;
-  final _http = HttpClient();
+  // Through the egress proxy when the computer has one (hosted computers, D-698).
+  final _http = HttpClient()..findProxy = HttpClient.findProxyFromEnvironment;
   String? sessionId;
   var _alive = true;
 
@@ -367,7 +368,7 @@ class _LegacySseUpstream implements _Upstream {
   bool get perRequest => false;
 
   static Future<_LegacySseUpstream> connect(Uri url, _Auth auth) async {
-    final http = HttpClient();
+    final http = HttpClient()..findProxy = HttpClient.findProxyFromEnvironment;
     final HttpClientResponse res;
     try {
       res = await _authorized(auth, (headers) async {

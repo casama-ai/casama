@@ -18,6 +18,9 @@ const proxy = new EgressProxy({
   // upload cap in Mbit/s. 0 turns either off.
   floodPerHostPerMinute: num("EGRESS_FLOOD_PER_HOST_PER_MINUTE"),
   uploadBitsPerSecond: uploadMbps === undefined ? undefined : uploadMbps * 1_000_000,
+  // Hosted computers (D-698) sign in with a password derived from this; the supervisor derives
+  // the same one from its EGRESS_CONTROL_TOKEN.
+  hostedSecret: process.env.EGRESS_HOSTED === "on" ? controlToken : undefined,
   blockedCidrs: (process.env.EGRESS_BLOCKED_CIDRS ?? "")
     .split(",")
     .map((s) => s.trim())

@@ -5436,6 +5436,26 @@
       "funnels": ["F3"]
     },
     {
+      "name": "computer_abuse_action",
+      "by": ["server"],
+      "description": "A workspace lost cloud computers for abuse (D-698): blocked_computers after a network scan reported by the egress proxy or after 3 refused scan/proxy commands in a day; suspended after a second scan in 7 days. Never the target or command.",
+      "properties": {
+        "action": { "type": "string", "values": ["blocked_computers", "suspended"] },
+        "source": { "type": "string", "values": ["proxy", "refusals", "admin"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
+      "name": "egress_abuse_reported",
+      "by": ["server"],
+      "description": "The egress proxy reported a computer's traffic (D-094, D-698): kind scan, mining_pool, blocked_port or egress_flood, and what the server did. Never the target address.",
+      "properties": {
+        "kind": { "type": "string", "values": ["scan", "mining_pool", "blocked_port", "egress_flood"] },
+        "action": { "type": "string", "values": ["recorded", "computers_blocked", "workspace_suspended"] }
+      },
+      "funnels": ["F3"]
+    },
+    {
       "name": "tool_call_refused",
       "by": ["server"],
       "description": "The server refused a bot's tool call outright, whatever the person allowed: network_scan is a port, vulnerability or brute-force scan from a Casama cloud computer (D-696); anonymizing_proxy is Tor or a harvested public proxy list (D-697). Tool name and reason only, never the command.",

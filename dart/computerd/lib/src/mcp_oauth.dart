@@ -140,7 +140,7 @@ String pkceChallenge(String verifier) => base64Url
 
 class McpOAuth {
   McpOAuth({HttpClient? client, this.timeout = const Duration(seconds: 15)})
-    : _http = client ?? HttpClient();
+    : _http = client ?? (HttpClient()..findProxy = HttpClient.findProxyFromEnvironment);
 
   final HttpClient _http;
   final Duration timeout;

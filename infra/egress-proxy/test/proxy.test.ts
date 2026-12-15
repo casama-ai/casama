@@ -7,6 +7,7 @@ import { domainAllowed, isBlocked, isGitSsh, makeBlockList, portBlocked } from "
 import {
   EgressProxy,
   FLOOD_PER_HOST_PER_MINUTE,
+  hostedEgressToken,
   NONWEB_DISTINCT_PER_HOUR,
   SCAN_BLOCKED_PER_MINUTE,
   SSH_PER_MINUTE,
@@ -66,6 +67,7 @@ describe("proxy", () => {
   };
   const proxy = new EgressProxy({
     controlToken: "control-token-0123456789",
+    hostedSecret: "control-token-0123456789",
     exemptCidrs: ["127.0.0.1/32"],
     resolve: async (h) => {
       const r = DNS[h];
@@ -155,6 +157,46 @@ describe("proxy", () => {
       (await viaProxy(`http://public.test:${targetPort}/`, auth("c1", "wrong-token-xxxxxxxxxx")))
         .status,
     ).toBe(407);
+  });
+
+  it("lets a hosted computer in with its derived password, unregistered (D-698)", async () => {
+    const ref = "957c2508-5e22-444b-b38c-d869b782c8e3";
+    const pass = hostedEgressToken("control-token-0123456789", ref);
+    const ok = await viaProxy(`http://public.test:${targetPort}/`, auth(ref, pass));
+    expect(ok.status).toBe(200);
+    // Another computer's password, a wrong one, or a name that isn't a computer id: refused.
+    const other = hostedEgressToken(
+      "control-token-0123456789",
+      "00000000-0000-0000-0000-000000000000",
+    );
+    expect((await viaProxy(`http://public.test:${targetPort}/`, auth(ref, other))).status).toBe(
+      407,
+    );
+    expect(
+      (await viaProxy(`http://public.test:${targetPort}/`, auth(ref, "x".repeat(pass.length))))
+        .status,
+    ).toBe(407);
+    expect(
+      (await viaProxy(`http://public.test:${targetPort}/`, auth("not-an-id", pass))).status,
+    ).toBe(407);
+    // A proxy with hosted sign-ins off refuses it.
+    const off = new EgressProxy({ controlToken: "control-token-0123456789" });
+    const srv = off.createProxyServer().listen(0, "127.0.0.1");
+    await once(srv, "listening");
+    const port = (srv.address() as AddressInfo).port;
+    const status = await new Promise<number>((resolve) => {
+      request(
+        {
+          host: "127.0.0.1",
+          port,
+          path: `http://public.test:${targetPort}/`,
+          headers: { "proxy-authorization": auth(ref, pass) },
+        },
+        (res) => resolve(res.statusCode ?? 0),
+      ).end();
+    });
+    srv.close();
+    expect(status).toBe(407);
   });
 
   it("forwards allowed HTTP requests to the vetted address", async () => {

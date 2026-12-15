@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import {
   createServer,
@@ -91,6 +92,17 @@ export interface ProxyOptions {
   uploadBitsPerSecond?: number;
   /** Seconds of upload at full speed before the cap applies (default 10). */
   uploadBurstSeconds?: number;
+  /**
+   * Computers on a hosted provider (InstaBox, D-698) reach the proxy over the internet and aren't
+   * registered: their password is `hostedEgressToken(hostedSecret, ref)`, so a proxy restart loses
+   * nothing. Unset turns hosted sign-ins off.
+   */
+  hostedSecret?: string;
+}
+
+/** The proxy password of a hosted computer (D-698): the supervisor and the proxy both derive it. */
+export function hostedEgressToken(secret: string, ref: string): string {
+  return createHmac("sha256", secret).update(`hosted-egress:${ref}`).digest("base64url");
 }
 
 interface Usage {
@@ -134,7 +146,10 @@ export class EgressProxy {
   private readonly uploadBurst: number;
   private readonly uploads = new Map<string, { tokens: number; at: number }>();
 
+  private readonly hostedSecret: string | undefined;
+
   constructor(opts: ProxyOptions) {
+    this.hostedSecret = opts.hostedSecret || undefined;
     this.abuse = opts.abuse;
     this.scanDistinct = opts.scanDistinctPerMinute ?? SCAN_DISTINCT_PER_MINUTE;
     this.floodPerHost = opts.floodPerHostPerMinute ?? FLOOD_PER_HOST_PER_MINUTE;
@@ -157,7 +172,15 @@ export class EgressProxy {
     if (!header?.startsWith("Basic ")) return null;
     const [ref, token] = Buffer.from(header.slice(6), "base64").toString().split(":");
     const c = ref ? this.computers.get(ref) : undefined;
-    return c && token && c.token === token ? c : null;
+    if (c) return token && c.token === token ? c : null;
+    // A hosted computer (D-698): a computer id and the password derived from it.
+    if (!this.hostedSecret || !ref || !token || !/^[0-9a-f-]{36}$/i.test(ref)) return null;
+    const want = Buffer.from(hostedEgressToken(this.hostedSecret, ref));
+    const got = Buffer.from(token);
+    if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
+    const hosted: ComputerRegistration = { ref, token };
+    this.computers.set(ref, hosted);
+    return hosted;
   }
 
   private meter(c: ComputerRegistration, connections: number, bytes: number) {
