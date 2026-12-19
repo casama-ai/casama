@@ -247,11 +247,19 @@ abstract class PcmAudio {
 /// and playback through SoLoud's buffer stream, on every platform.
 class DevicePcmAudio implements PcmAudio {
   /// On the web, starts fetching the audio module while the call connects (see [ensureSoloudLoaded]).
-  DevicePcmAudio() {
-    unawaited(ensureSoloudLoaded().catchError((Object _) {}));
+  DevicePcmAudio({
+    @visibleForTesting SoLoud? soloud,
+    @visibleForTesting AudioRecorder? recorder,
+    @visibleForTesting Future<void> Function()? loadSoloud,
+  })  : _soloud = soloud ?? SoLoud.instance,
+        _recorder = recorder ?? AudioRecorder(),
+        _loadSoloud = loadSoloud ?? ensureSoloudLoaded {
+    unawaited(_loadSoloud().catchError((Object _) {}));
   }
 
-  final _recorder = AudioRecorder();
+  final SoLoud _soloud;
+  final AudioRecorder _recorder;
+  final Future<void> Function() _loadSoloud;
   StreamSubscription<Uint8List>? _mic;
   Future<AudioSource>? _stream;
   SoundHandle? _handle;
@@ -306,30 +314,35 @@ class DevicePcmAudio implements PcmAudio {
 
   /// One player and one buffer stream for the whole call, made once.
   Future<AudioSource> _player() => _stream ??= () async {
-    final soloud = SoLoud.instance;
-    // Android: the bot's voice is a call's far end (voice communication), not media. Only call
-    // audio follows the earpiece/headset the call screen picks, and the echo canceller then
-    // knows what to remove from the mic. Those attributes need the non-low-latency profile.
-    if (!soloud.isInitialized) {
-      await ensureSoloudLoaded();
-      await soloud.init(lowLatency: false, androidAAudioAttributes: AndroidAAudioAttributes.voiceCommunication);
-    } else {
-      await soloud.setAndroidAAudioAttributes(AndroidAAudioAttributes.voiceCommunication);
+    try {
+      final soloud = _soloud;
+      // Android: the bot's voice is a call's far end (voice communication), not media. Only call
+      // audio follows the earpiece/headset the call screen picks, and the echo canceller then
+      // knows what to remove from the mic. Those attributes need the non-low-latency profile.
+      if (!soloud.isInitialized) {
+        await _loadSoloud();
+        await soloud.init(lowLatency: false, androidAAudioAttributes: AndroidAAudioAttributes.voiceCommunication);
+      } else {
+        await soloud.setAndroidAAudioAttributes(AndroidAAudioAttributes.voiceCommunication);
+      }
+      return soloud.setBufferStream(
+        bufferingType: BufferingType.released,
+        // Start as soon as a little audio is in: replies should feel instant.
+        bufferingTimeNeeds: 0.1,
+        sampleRate: geminiOutputRate,
+        channels: Channels.mono,
+        format: BufferType.s16le,
+      );
+    } catch (_) {
+      _stream = null;
+      rethrow;
     }
-    return soloud.setBufferStream(
-      bufferingType: BufferingType.released,
-      // Start as soon as a little audio is in: replies should feel instant.
-      bufferingTimeNeeds: 0.1,
-      sampleRate: geminiOutputRate,
-      channels: Channels.mono,
-      format: BufferType.s16le,
-    );
   }();
 
   @override
   void play(Uint8List pcm24k) {
     _queue = _queue.then((_) async {
-      final soloud = SoLoud.instance;
+      final soloud = _soloud;
       final stream = await _player();
       soloud.addAudioDataStream(stream, pcm24k);
       // (Re)start the voice if it isn't playing (first piece, or it ended after a long pause).
@@ -342,9 +355,9 @@ class DevicePcmAudio implements PcmAudio {
   void flush() {
     _queue = _queue.then((_) async {
       final s = _stream;
-      if (s == null) return;
+      if (s == null || !_soloud.isInitialized) return;
       try {
-        SoLoud.instance.resetBufferStream(await s);
+        _soloud.resetBufferStream(await s);
       } catch (_) {
         // Already ended: nothing queued to drop.
       }
@@ -357,11 +370,25 @@ class DevicePcmAudio implements PcmAudio {
     await _recorder.dispose();
     await _queue;
     final h = _handle;
-    if (h != null && SoLoud.instance.getIsValidVoiceHandle(h)) await SoLoud.instance.stop(h);
     final s = _stream;
-    if (s != null) await SoLoud.instance.disposeSource(await s);
     _handle = null;
     _stream = null;
+    final soloud = _soloud;
+    if (!soloud.isInitialized) return;
+    if (h != null) {
+      try {
+        if (soloud.getIsValidVoiceHandle(h)) await soloud.stop(h);
+      } catch (e) {
+        debugPrint('call audio: stop failed: $e');
+      }
+    }
+    if (s != null) {
+      try {
+        await soloud.disposeSource(await s);
+      } catch (e) {
+        debugPrint('call audio: dispose source failed: $e');
+      }
+    }
   }
 }
 

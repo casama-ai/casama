@@ -365,24 +365,28 @@ class _ManageTabState extends ConsumerState<ManageTab> {
   void _loadAll() {
     final b = ref.read(backendProvider);
     final id = _c.id;
-    _usage = b.computerUsage(id);
-    _history = b.computerHistory(id);
-    _bots = b.computerBots(id);
-    _points = b.checkpoints(id);
+    // ignore() prevents unhandled zone errors if a future rejects before its FutureBuilder mounts
+    // or after _loadAll() replaces it, while preserving snapshot.hasError for mounted builders.
+    _usage = b.computerUsage(id)..ignore();
+    _history = b.computerHistory(id)..ignore();
+    _bots = b.computerBots(id)..ignore();
+    _points = b.checkpoints(id)..ignore();
     _loadLive();
   }
 
   void _loadLive() {
-    _storage = _running
+    _storage = (_running
         ? ref.read(backendProvider).computerStorage(_c.id)
-        : Future.value(null);
+        : Future.value(null))
+      ..ignore();
     _loadProcesses();
   }
 
   void _loadProcesses() {
-    _processes = _running
+    _processes = (_running
         ? ref.read(backendProvider).computerProcesses(_c.id)
-        : Future.value(null);
+        : Future.value(null))
+      ..ignore();
   }
 
   Future<void> _refresh() async {
@@ -392,6 +396,8 @@ class _ManageTabState extends ConsumerState<ManageTab> {
       [
         _usage!,
         _history!,
+        _bots!,
+        _points!,
         _storage!,
         _processes!,
       ].map((f) => f.catchError((Object _) => null)),
@@ -1089,7 +1095,8 @@ class _ResetSheetState extends ConsumerState<_ResetSheet> {
   final _name = TextEditingController();
   late final Future<List<ComputerBotUse>> _bots = ref
       .read(backendProvider)
-      .computerBots(widget.computer.id);
+      .computerBots(widget.computer.id)
+    ..ignore();
 
   @override
   void dispose() {

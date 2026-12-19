@@ -89,4 +89,59 @@ void main() {
       expect(scale(), 1);
     },
   );
+
+  testWidgets(
+    'Select text sheet stays valid after MessageActions unmounts (CASAMA-APP-5J)',
+    (tester) async {
+      final showMessage = ValueNotifier(true);
+      final sheetBump = ValueNotifier(0);
+      addTearDown(() {
+        showMessage.dispose();
+        sheetBump.dispose();
+      });
+      await tester.pumpWidget(
+        harness(
+          FakeBackend(),
+          ValueListenableBuilder<int>(
+            valueListenable: sheetBump,
+            builder: (_, bump, _) => MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(1.0 + bump * 0.1)),
+              child: Scaffold(
+                body: Center(
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: showMessage,
+                    builder: (_, visible, _) => visible
+                        ? MessageActions(
+                            text: 'Pack the snow boots',
+                            child: const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Text('Pack the snow boots', key: Key('bubble')),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.byKey(const Key('bubble')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('msgSelect')));
+      await tester.pumpAndSettle();
+      expect(find.text('Select text'), findsOneWidget);
+
+      // Unmount MessageActions while the sheet stays open, then trigger a sheet rebuild.
+      showMessage.value = false;
+      await tester.pump();
+      sheetBump.value = 1;
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Select text'), findsOneWidget);
+    },
+  );
 }

@@ -484,7 +484,10 @@ class _AppBrowserScreenState extends ConsumerState<AppBrowserScreen> {
                   Haptic.press();
                   _controller.stopBot();
                   unawaited(
-                    ref.read(chatControllerProvider(trayBotId).notifier).cancel(),
+                    runGuarded(
+                      context,
+                      () => ref.read(chatControllerProvider(trayBotId).notifier).cancel(),
+                    ),
                   );
                 },
               ),

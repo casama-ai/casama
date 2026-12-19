@@ -87,6 +87,17 @@ class PasskeyCeremony {
       throw const PasskeyProblem("This device can't use passkeys.");
     } on DomainNotAssociatedException {
       throw const PasskeyProblem("Passkeys aren't set up for this app yet. Sign in another way.");
+    } on UnhandledAuthenticatorException catch (e) {
+      if (_isCancelled(e)) return null;
+      rethrow;
     }
+  }
+
+  static bool _isCancelled(UnhandledAuthenticatorException e) {
+    final text = '${e.message ?? ''} ${e.details ?? ''}'.toLowerCase();
+    if (text.contains('user canceled') || text.contains('user cancelled')) return true;
+    final combined = '${e.code} ${e.message ?? ''} ${e.details ?? ''}';
+    return combined.contains('TYPE_NOT_ALLOWED_ERROR') &&
+        (text.contains('canceled') || text.contains('cancelled'));
   }
 }

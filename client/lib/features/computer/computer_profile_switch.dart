@@ -35,8 +35,9 @@ Future<bool> switchComputerProfile(
       .read(backendProvider)
       .updateComputer(computer.id, profile: toDesktop ? 'desktop' : 'headless');
   final done = run != null ? await run(call) : await runGuarded(context, call);
+  if (!context.mounted) return false;
   ref.invalidate(computersProvider);
-  if (done == null || !context.mounted) return false;
+  if (done == null) return false;
   HapticsHelper.success();
   showToast(
     context,

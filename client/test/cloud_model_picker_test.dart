@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +9,7 @@ import 'package:casama/features/bots/model_picker.dart';
 import 'package:casama/features/settings/model_keys_screen.dart';
 import 'package:casama/l10n/generated/app_localizations.dart';
 
-import 'package:casama_sdk/casama_sdk.dart' show Credential, CredentialStatus, ProviderId;
+import 'package:casama_sdk/casama_sdk.dart' show Credential, CredentialStatus, Organization, ProviderId, WorkspaceModelDefault;
 
 import 'app_test.dart' show harness;
 import 'fake_backend.dart';
@@ -241,6 +243,60 @@ void main() {
     expect(find.byKey(const Key('workspaceDefaultModel-anthropic')), findsOneWidget);
     expect(backend.orgModelDefault, isNull);
   });
+
+  testWidgets('unmounting Models while saving workspace default does not throw (CASAMA-APP-7K)',
+      (tester) async {
+    final gate = Completer<void>();
+    final backend = _SlowUpdateOrgBackend(gate)
+      ..billingEnabled = true
+      ..ownProvidersValue = true
+      ..extraCredentials = [_key(casamaCloudCredentialId, ProviderId.openrouter)];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backendProvider.overrideWithValue(backend),
+          billingProvider.overrideWith((ref) async => backend.billing('org')),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ModelKeysScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('workspaceDefaultOwn')));
+    await tester.pump();
+    // Leave the screen while updateOrg is still in flight.
+    await tester.pumpWidget(const SizedBox.shrink());
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+}
+
+class _SlowUpdateOrgBackend extends FakeBackend {
+  _SlowUpdateOrgBackend(this.gate);
+  final Completer<void> gate;
+  @override
+  Future<Organization> updateOrg(
+    String orgId, {
+    String? name,
+    String? icon,
+    String? color,
+    WorkspaceModelDefault? modelDefault,
+    bool clearModelDefault = false,
+  }) async {
+    await gate.future;
+    return super.updateOrg(
+      orgId,
+      name: name,
+      icon: icon,
+      color: color,
+      modelDefault: modelDefault,
+      clearModelDefault: clearModelDefault,
+    );
+  }
 }
 
 class _AnthropicOnlyBackend extends FakeBackend {

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:passkeys/authenticator.dart';
+import 'package:passkeys/types.dart';
 import 'package:casama/core/backend.dart';
 import 'package:casama/core/passkeys.dart';
 import 'package:casama/features/auth/passkeys_screen.dart';
@@ -120,4 +122,66 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     expect(passkeysSupportedHere, isFalse);
   });
+
+  group('PasskeyCeremony Android cancellation handling (CASAMA-APP-4D)', () {
+    final getOptions = <String, dynamic>{
+      'challenge': 'Y2hhbGxlbmdl',
+      'rpId': 'casama.ai',
+    };
+
+    test('returns null for TYPE_NOT_ALLOWED_ERROR with canceled message', () async {
+      final ceremony = PasskeyCeremony(
+        _ThrowingAuthenticator(
+          UnhandledAuthenticatorException(
+            'android-unhandled: androidx.credentials.TYPE_NOT_ALLOWED_ERROR',
+            'The operation was canceled by the user',
+            null,
+          ),
+        ),
+      );
+      expect(await ceremony.get(getOptions), isNull);
+    });
+
+    test('returns null when message says User canceled', () async {
+      final ceremony = PasskeyCeremony(
+        _ThrowingAuthenticator(
+          UnhandledAuthenticatorException(
+            'android-unhandled',
+            'User canceled the credential request',
+            null,
+          ),
+        ),
+      );
+      expect(await ceremony.get(getOptions), isNull);
+    });
+
+    test('rethrows non-cancellation UnhandledAuthenticatorException', () async {
+      final ceremony = PasskeyCeremony(
+        _ThrowingAuthenticator(
+          UnhandledAuthenticatorException(
+            'android-unhandled: androidx.credentials.TYPE_UNKNOWN_ERROR',
+            'Hardware keystore failed',
+            null,
+          ),
+        ),
+      );
+      await expectLater(
+        () => ceremony.get(getOptions),
+        throwsA(isA<UnhandledAuthenticatorException>()),
+      );
+    });
+  });
+}
+
+class _ThrowingAuthenticator extends PasskeyAuthenticator {
+  _ThrowingAuthenticator(this.error);
+  final Object error;
+
+  @override
+  Future<AuthenticateResponseType> authenticate(AuthenticateRequestType request) =>
+      Future<AuthenticateResponseType>.error(error);
+
+  @override
+  Future<RegisterResponseType> register(RegisterRequestType request) =>
+      Future<RegisterResponseType>.error(error);
 }

@@ -168,8 +168,25 @@ abstract class LiveConnector {
 
 /// flutter_webrtc on every platform; TURN relay only (the streamer is never reachable directly).
 class WebRtcLiveConnector implements LiveConnector {
+  WebRtcLiveConnector({
+    @visibleForTesting WebSocketChannel Function(Uri url)? connect,
+    @visibleForTesting Future<void> Function(RTCVideoRenderer renderer)? initRenderer,
+    @visibleForTesting Future<RTCPeerConnection> Function(Map<String, dynamic> config)? createPeer,
+  })  : _connect = connect ?? WebSocketChannel.connect,
+        _initRenderer = initRenderer ?? ((r) => r.initialize()),
+        _createPeer = createPeer ?? createPeerConnection;
+
+  final WebSocketChannel Function(Uri url) _connect;
+  final Future<void> Function(RTCVideoRenderer renderer) _initRenderer;
+  final Future<RTCPeerConnection> Function(Map<String, dynamic> config) _createPeer;
+
   @override
-  Future<LiveConnection> connect(StreamSession session) => _WebRtcConnection.open(session);
+  Future<LiveConnection> connect(StreamSession session) => _WebRtcConnection.open(
+        session,
+        connect: _connect,
+        initRenderer: _initRenderer,
+        createPeer: _createPeer,
+      );
 }
 
 class _WebRtcConnection implements LiveConnection {
@@ -199,19 +216,32 @@ class _WebRtcConnection implements LiveConnection {
     _state.value = LiveState.fallback;
   }
 
-  static Future<_WebRtcConnection> open(StreamSession session) async {
-    final ws = WebSocketChannel.connect(Uri.parse(session.signalingUrl));
+  static Future<_WebRtcConnection> open(
+    StreamSession session, {
+    WebSocketChannel Function(Uri url) connect = WebSocketChannel.connect,
+    Future<void> Function(RTCVideoRenderer renderer)? initRenderer,
+    Future<RTCPeerConnection> Function(Map<String, dynamic> config) createPeer = createPeerConnection,
+  }) async {
+    final ws = connect(Uri.parse(session.signalingUrl));
     final c = _WebRtcConnection(ws);
-    await c._renderer.initialize();
-    await c._start(session);
+    // In web_socket_channel v3+, ready rejects asynchronously with WebSocketChannelException
+    // (containing the stream URL/token). Handle it right away so it falls back quietly.
+    unawaited(ws.ready.catchError((Object _) {
+      c._end();
+    }));
+    await (initRenderer != null ? initRenderer(c._renderer) : c._renderer.initialize());
+    await c._start(session, createPeer: createPeer);
     return c;
   }
 
   void _sendJson(String event, [Map<String, Object?>? payload]) =>
       _channel.sink.add(jsonEncode({'event': event, 'payload': ?payload}));
 
-  Future<void> _start(StreamSession session) async {
-    _pc = await createPeerConnection(liveRtcConfig(session));
+  Future<void> _start(
+    StreamSession session, {
+    Future<RTCPeerConnection> Function(Map<String, dynamic> config) createPeer = createPeerConnection,
+  }) async {
+    _pc = await createPeer(liveRtcConfig(session));
     final pc = _pc!;
     pc.onTrack = (e) {
       if (e.track.kind == 'video' && e.streams.isNotEmpty) {
@@ -367,7 +397,7 @@ class _WebRtcConnection implements LiveConnection {
   Future<void> close() async {
     _state.value = LiveState.closed;
     await _sub?.cancel();
-    await _channel.sink.close();
+    await _channel.sink.close().catchError((Object _) {});
     await _data?.close();
     await _pc?.close();
     await _pc?.dispose();

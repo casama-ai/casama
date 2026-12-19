@@ -592,17 +592,47 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     await _addFiles([for (final f in picked) (f.name, await f.readAsBytes(), null)]);
   }
 
+  var _pickingImage = false;
+
   Future<void> _pickPhotos() async {
-    // 2048 px is more than vision models look at, and keeps a phone photo well under 1 MB.
-    final images = await ImagePicker().pickMultiImage(imageQuality: 85, maxWidth: 2048, maxHeight: 2048);
-    if (images.isEmpty) return;
-    await _addFiles([for (final x in images) (x.name, await x.readAsBytes(), x.mimeType)]);
+    if (_pickingImage) return;
+    _pickingImage = true;
+    try {
+      // 2048 px is more than vision models look at, and keeps a phone photo well under 1 MB.
+      final images = await ImagePicker().pickMultiImage(imageQuality: 85, maxWidth: 2048, maxHeight: 2048);
+      if (images.isEmpty || !mounted) return;
+      await _addFiles([for (final x in images) (x.name, await x.readAsBytes(), x.mimeType)]);
+    } on PlatformException catch (e) {
+      if (e.code == 'already_active') return;
+      if (!mounted) return;
+      if (e.code == 'photo_access_denied') {
+        showFailure(context, context.l10n.devicePermissionDenied);
+      } else {
+        showError(context, e);
+      }
+    } finally {
+      _pickingImage = false;
+    }
   }
 
   Future<void> _takePhoto() async {
-    final x = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 85, maxWidth: 2048, maxHeight: 2048);
-    if (x == null) return;
-    await _addFiles([(x.name, await x.readAsBytes(), x.mimeType)]);
+    if (_pickingImage) return;
+    _pickingImage = true;
+    try {
+      final x = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 85, maxWidth: 2048, maxHeight: 2048);
+      if (x == null || !mounted) return;
+      await _addFiles([(x.name, await x.readAsBytes(), x.mimeType)]);
+    } on PlatformException catch (e) {
+      if (e.code == 'already_active') return;
+      if (!mounted) return;
+      if (e.code == 'camera_access_denied') {
+        showFailure(context, context.l10n.devicePermissionDenied);
+      } else {
+        showError(context, e);
+      }
+    } finally {
+      _pickingImage = false;
+    }
   }
 
   Future<void> _dropped(DropDoneDetails detail) async {
@@ -666,7 +696,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       for (final n in next.value ?? const <NotificationView>[]) {
         if (n.isRequest && n.readAt == null && open != null && n.conversationId == open && n.runId != null) {
           final run = n.runId!;
-          Future.microtask(() => ref.read(chatControllerProvider(botId).notifier).followWaiting(open, run));
+          Future.microtask(() {
+            if (mounted) ref.read(chatControllerProvider(botId).notifier).followWaiting(open, run);
+          });
         }
       }
       final fresh = [
@@ -679,11 +711,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final chat = ref.read(chatControllerProvider(botId));
       final conv = chat.conversationId;
       if (conv != null && !chat.running && fresh.any((n) => n.link!.contains('c=$conv'))) {
-        Future.microtask(() => controller.open(conv));
+        Future.microtask(() {
+          if (!mounted) return;
+          unawaited(controller.open(conv).catchError((Object e) => debugPrint('chat refresh failed: $e')));
+        });
       }
       // Read means seen: not while the window is behind others or the tab is hidden (D-383).
       // Coming back to the front marks them.
-      if (_appInFront) Future.microtask(() => ref.read(notificationsProvider.notifier).markBotChatRead(botId, conversationId: ref.read(chatControllerProvider(botId)).conversationId));
+      if (_appInFront) Future.microtask(_markShownRead);
     }, fireImmediately: true);
     final gen = _chatGen;
     Future.microtask(() async {
@@ -1161,7 +1196,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       return;
     }
     if (!_scroll.hasClients) return;
-    _scroll.animateTo(0, duration: AppMotion.of(context, const Duration(milliseconds: 380)), curve: AppMotion.curve);
+    final duration = AppMotion.of(context, const Duration(milliseconds: 380));
+    if (duration == Duration.zero) {
+      _scroll.jumpTo(0);
+    } else {
+      unawaited(_scroll.animateTo(0, duration: duration, curve: AppMotion.curve));
+    }
   }
 
   Future<void> _send([String? text]) async {

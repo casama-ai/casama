@@ -302,7 +302,11 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
     super.dispose();
   }
 
+  static final _namePattern = RegExp(r'^[a-z0-9][a-z0-9_-]{0,62}$');
+  static const _maxSkillNameLength = 63;
+
   Future<void> _save() async {
+    if (!_namePattern.hasMatch(_name.text.trim())) return;
     setState(() => _busy = true);
     final org = ref.read(currentOrgProvider)!;
     final ok = await runGuarded(context, () async {
@@ -343,8 +347,10 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final trimmedName = _name.text.trim();
+    final nameValid = _namePattern.hasMatch(trimmedName);
     final valid =
-        _name.text.trim().isNotEmpty &&
+        nameValid &&
         _description.text.trim().isNotEmpty &&
         _body.text.trim().isNotEmpty;
     return FormSheet(
@@ -370,12 +376,15 @@ class _SkillEditorState extends ConsumerState<_SkillEditor> {
       children: [
         TextField(
           controller: _name,
+          maxLength: _maxSkillNameLength,
           autocorrect: false,
           enableSuggestions: false,
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: l10n.skillName,
             hintText: 'weekly-report',
+            counterText: '',
+            errorText: trimmedName.isNotEmpty && !nameValid ? l10n.skillName : null,
             prefixIcon: const Icon(LucideIcons.hash, size: 20),
           ),
           onChanged: (_) => setState(() {}),

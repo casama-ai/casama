@@ -508,7 +508,12 @@ class _AppBrowserPanelState extends ConsumerState<AppBrowserPanel> {
             controller.stopBot();
             final bid = widget.botId ?? s.run?.botId;
             if (bid != null && bid.isNotEmpty) {
-              unawaited(ref.read(chatControllerProvider(bid).notifier).cancel());
+              unawaited(
+                runGuarded(
+                  context,
+                  () => ref.read(chatControllerProvider(bid).notifier).cancel(),
+                ),
+              );
             }
           },
         ),

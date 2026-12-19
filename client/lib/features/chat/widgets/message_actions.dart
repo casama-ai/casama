@@ -133,7 +133,7 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
       builder: (sheet) => Padding(
         padding: const EdgeInsets.fromLTRB(AppSpace.xl, 0, AppSpace.xl, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(context.l10n.selectText, style: sheet.textTheme.titleLarge),
+          Text(sheet.l10n.selectText, style: sheet.textTheme.titleLarge),
           const SizedBox(height: AppSpace.md),
           Expanded(
             child: SingleChildScrollView(
@@ -234,6 +234,7 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
                 label: l10n.reactToMessage,
                 onPressed: () {
                   ContextMenuController.removeAny();
+                  if (!mounted) return;
                   _reactAt(context, state.contextMenuAnchors.primaryAnchor, ReactionSurface.menu);
                 },
               ),
@@ -241,6 +242,7 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
               label: l10n.copyMessage,
               onPressed: () {
                 ContextMenuController.removeAny();
+                if (!mounted) return;
                 _copy(context);
               },
             ),
@@ -264,6 +266,7 @@ class _MessageActionsState extends State<MessageActions> with SingleTickerProvid
               label: l10n.shareMessage,
               onPressed: () {
                 ContextMenuController.removeAny();
+                if (!mounted) return;
                 shareText(text, origin: shareOrigin(context));
               },
             ),

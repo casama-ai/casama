@@ -2,8 +2,8 @@
  * Phase 5 (plan §13): Edge takes the Chrome package as it is; Firefox gets its own manifest from
  * the same code, without Act or the browser as a device.
  */
-import { describe, expect, it } from "vitest";
-import { browserName, FEATURES, productName, shortcutsUrl } from "../src/lib/browser.ts";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { browserName, FEATURES, openSettings, productName, shortcutsUrl } from "../src/lib/browser.ts";
 import {
   buildManifest,
   FIREFOX_ANDROID_MIN_VERSION,
@@ -167,5 +167,35 @@ describe("Safari's manifest", () => {
 describe("Edge and Opera", () => {
   it("take the Chromium store manifest as it is", () => {
     expect(buildManifest("store", "0.1.0", "chromium")).toEqual(buildManifest("store", "0.1.0"));
+  });
+});
+
+describe("openSettings", () => {
+  const originalChrome = (globalThis as { chrome?: unknown }).chrome;
+  afterEach(() => {
+    (globalThis as { chrome?: unknown }).chrome = originalChrome;
+  });
+
+  it("does not throw when chrome.windows.update is unavailable", async () => {
+    const query = vi.fn().mockResolvedValue([{ id: 7, windowId: 3 }]);
+    const update = vi.fn().mockResolvedValue({});
+    const create = vi.fn().mockResolvedValue({ id: 9, windowId: 4 });
+    (globalThis as { chrome?: unknown }).chrome = {
+      runtime: { getURL: (p: string) => `safari-web-extension://test/${p}` },
+      tabs: { query, update, create },
+      windows: {},
+    };
+
+    await expect(openSettings("microphone")).resolves.toBeUndefined();
+    expect(update).toHaveBeenCalledWith(7, {
+      active: true,
+      url: "safari-web-extension://test/options/options.html#microphone",
+    });
+
+    query.mockResolvedValueOnce([]);
+    await expect(openSettings()).resolves.toBeUndefined();
+    expect(create).toHaveBeenCalledWith({
+      url: "safari-web-extension://test/options/options.html",
+    });
   });
 });

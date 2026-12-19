@@ -120,7 +120,15 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
           _chosenModel(listen: true) != bot.modelPolicy.primary?.model) ||
       _avatar != bot.avatarUrl;
 
+  static const _maxBotNameLength = 80;
+
+  bool _nameValid() {
+    final trimmed = _name!.text.trim();
+    return trimmed.isNotEmpty && trimmed.runes.length <= _maxBotNameLength;
+  }
+
   Future<void> _save(Bot bot) async {
+    if (!_nameValid()) return;
     final l10n = context.l10n;
     setState(() => _busy = true);
     final model = _chosenModel(listen: false);
@@ -230,6 +238,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
     // Teen mode has no computers, so not the person's own either (the server refuses it too).
     final places = teen ? null : ref.watch(botPlacesProvider(bot.id)).value;
     final dirty = _dirty(bot);
+    final nameValid = _nameValid();
     final name = _name!.text.trim().isEmpty ? bot.name : _name!.text.trim();
     // Casama Cloud chooses the model (D-188), so its name isn't shown there.
     final model = !casamaModelKnown(ref) || casamaModelFixed(ref) ? '' : _modelLabel(bot);
@@ -283,7 +292,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
               padding: const EdgeInsetsDirectional.only(end: 4),
               child: GlowButton(
                 key: const Key('botProfileSave'),
-                onPressed: _busy ? null : () => _save(bot),
+                onPressed: _busy || !nameValid ? null : () => _save(bot),
                 child: Text(l10n.save),
               ),
             ),
@@ -353,9 +362,10 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
             children: [
               TextField(
                 controller: _name,
+                maxLength: _maxBotNameLength,
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: l10n.botName),
+                decoration: InputDecoration(labelText: l10n.botName, counterText: ''),
                 onChanged: (_) => setState(() {}),
               ),
               Column(
@@ -757,7 +767,7 @@ class _BotProfileScreenState extends ConsumerState<BotProfileScreen> {
         const SizedBox(height: AppSpace.lg),
         GlowButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-          onPressed: _busy || !dirty ? null : () => _save(bot),
+          onPressed: _busy || !dirty || !nameValid ? null : () => _save(bot),
           icon: const Icon(LucideIcons.check, size: 20),
           label: Text(l10n.saveChanges),
         ),

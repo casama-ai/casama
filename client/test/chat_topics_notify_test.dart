@@ -1,5 +1,7 @@
 // A bot's chats share one screen and one path (D-253). What happens in another topic of the bot
 // on screen, or in the bot that was on screen before, is somewhere else (D-413).
+import 'dart:async';
+
 import 'package:casama/core/backend.dart';
 import 'package:casama/core/chat_focus.dart';
 import 'package:casama/core/providers.dart';
@@ -158,4 +160,36 @@ void main() {
       expect(container.read(chatFocusProvider).conversation, _otherConv);
     },
   );
+
+  testWidgets(
+    'failing markNotificationRead on a live notification does not leak an uncaught error (CASAMA-APP-2H/2G)',
+    (tester) async {
+      await setSize(tester, const Size(500, 900));
+      final backend = _FailingReadBackend();
+      await tester.pumpWidget(
+        harness(backend, const ChatScreen(botId: botId, conversationId: convId)),
+      );
+      await tester.pumpAndSettle();
+
+      final errors = <Object>[];
+      await runZonedGuarded(() async {
+        backend.notificationsController.add(_reply('net-err', convId));
+        await tester.pump();
+        await tester.pumpAndSettle();
+      }, (e, _) => errors.add(e));
+
+      expect(errors, isEmpty);
+      expect(tester.takeException(), isNull);
+      expect(backend.readAttempts, greaterThan(0));
+    },
+  );
+}
+
+class _FailingReadBackend extends FakeBackend {
+  var readAttempts = 0;
+  @override
+  Future<void> markNotificationRead(String id) async {
+    readAttempts++;
+    throw Exception('HandshakeException: Connection terminated during handshake');
+  }
 }

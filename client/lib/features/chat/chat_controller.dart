@@ -2206,7 +2206,14 @@ class ChatController extends Notifier<ChatState> {
             // Settings shows this month's spend; without this it keeps the figure from app start.
             ref.invalidate(usageMonthProvider);
             final conv = state.conversationId;
-            if (group && conv != null) unawaited(Future<void>.delayed(const Duration(milliseconds: 300), () => open(conv)));
+            if (group && conv != null) {
+              unawaited(
+                Future<void>.delayed(const Duration(milliseconds: 300), () {
+                  if (!ref.mounted) return Future<void>.value();
+                  return open(conv);
+                }).catchError((Object e) => debugPrint('chat refresh failed: $e')),
+              );
+            }
             if (!group && conv != null) {
               // No ending shown: the saved thread says how it ended (a failure gets its notice).
               if (unsaid) {

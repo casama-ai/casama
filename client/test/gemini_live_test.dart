@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:casama/core/gemini_live.dart';
 import 'package:casama/core/voice.dart';
 import 'package:casama_sdk/casama_sdk.dart';
+import 'package:record/record.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'support/until.dart';
@@ -597,6 +599,83 @@ void main() {
       await call.hangUp();
     });
   });
+
+  group('DevicePcmAudio', () {
+    test('SoLoud init failure clears cached stream and dispose succeeds cleanly (CASAMA-APP-7J)', () async {
+      final soloud = _FailingSoLoud();
+      final recorder = _StubRecorder();
+      final audio = DevicePcmAudio(
+        soloud: soloud,
+        recorder: recorder,
+        loadSoloud: () async {},
+      );
+
+      audio.play(Uint8List(32));
+      audio.flush();
+      // A second play retries init instead of sticking on a cached rejected Future.
+      audio.play(Uint8List(32));
+      await audio.dispose();
+
+      expect(soloud.initAttempts, 2);
+      expect(soloud.disposedSources, 0);
+      expect(soloud.stoppedHandles, 0);
+      expect(recorder.disposed, isTrue);
+    });
+  });
+}
+
+class _FailingSoLoud implements SoLoud {
+  var initAttempts = 0;
+  var disposedSources = 0;
+  var stoppedHandles = 0;
+
+  @override
+  bool get isInitialized => false;
+
+  @override
+  Future<void> init({
+    PlaybackDevice? device,
+    bool automaticCleanup = false,
+    int sampleRate = 44100,
+    int bufferSize = 2048,
+    Channels channels = Channels.stereo,
+    bool lowLatency = false,
+    int? devicePeriodFrames,
+    int? renderAheadFrames,
+    LinuxAudioBackend linuxAudioBackend = LinuxAudioBackend.auto,
+    AndroidAAudioAttributes androidAAudioAttributes = AndroidAAudioAttributes.mediaMusic,
+  }) async {
+    initAttempts++;
+    throw const SoLoudBackendNotInitedException();
+  }
+
+  @override
+  Future<void> disposeSource(AudioSource sound) async {
+    disposedSources++;
+    throw const SoLoudBackendNotInitedException();
+  }
+
+  @override
+  Future<void> stop(SoundHandle handle) async {
+    stoppedHandles++;
+    throw const SoLoudBackendNotInitedException();
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _StubRecorder implements AudioRecorder {
+  var disposed = false;
+
+  @override
+  Future<bool> isRecording() async => false;
+
+  @override
+  Future<void> dispose() async => disposed = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _ConnectFailed implements Exception {

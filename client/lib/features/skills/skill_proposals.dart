@@ -120,6 +120,7 @@ class SkillProposalCard extends ConsumerWidget {
                 key: Key('dismissProposal-${p.id}'),
                 onPressed: () async {
                   await runGuarded(context, () => backend.dismissSkillProposal(p.id));
+                  if (!context.mounted) return;
                   ref.invalidate(skillProposalsProvider);
                 },
                 child: Text(l10n.dismiss),
@@ -128,8 +129,9 @@ class SkillProposalCard extends ConsumerWidget {
                 key: Key('acceptProposal-${p.id}'),
                 onPressed: () async {
                   await runGuarded(context, () => backend.acceptSkillProposal(p.id));
+                  if (!context.mounted) return;
                   ref.invalidate(skillProposalsProvider);
-                  if (context.mounted) showSuccess(context, isEdit ? l10n.skillUpdated(p.name) : l10n.skillSaved(p.name));
+                  showSuccess(context, isEdit ? l10n.skillUpdated(p.name) : l10n.skillSaved(p.name));
                 },
                 child: Text(isEdit ? l10n.applyEdit : l10n.saveSkill),
               ),

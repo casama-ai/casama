@@ -205,13 +205,18 @@ class _ValueIntroStepState extends ConsumerState<_ValueIntroPage> {
       if (index + 1 > _maxSeen) _maxSeen = index + 1;
     });
     if (_pages.hasClients) {
-      unawaited(
-        _pages.animateToPage(
-          index,
-          duration: AppMotion.of(context, AppMotion.duration),
-          curve: AppMotion.curve,
-        ),
-      );
+      final duration = AppMotion.of(context, AppMotion.duration);
+      if (duration == Duration.zero) {
+        _pages.jumpToPage(index);
+      } else {
+        unawaited(
+          _pages.animateToPage(
+            index,
+            duration: duration,
+            curve: AppMotion.curve,
+          ),
+        );
+      }
     }
   }
 

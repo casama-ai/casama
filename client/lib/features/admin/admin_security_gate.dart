@@ -151,12 +151,15 @@ class _AdminSessionLifecycleState extends State<AdminSessionLifecycle>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // When AdminSecurityGate is mounted, its own observer handles lifecycle transitions with
+    // the exact reason; only clear the shared session here while away from the console.
+    if (AdminSecurity.lock != null) return;
     if (_leftApp(state) && AdminSecurity.systemSheets == 0) {
-      AdminSecurity.lockSession();
+      AdminSecurity.clearSession();
     } else if (state == AppLifecycleState.resumed) {
       final at = AdminSecurity.lockAt.value;
       if (at != null && !AdminSecurity.now().isBefore(at)) {
-        AdminSecurity.lockSession();
+        AdminSecurity.clearSession();
       }
     }
   }
@@ -235,9 +238,14 @@ class _AdminSecurityGateState extends ConsumerState<AdminSecurityGate>
   DateTime? _unlockedAt;
 
   void _lock([String reason = 'lock now']) {
-    // A lock right after an unlock is the loop Oliver saw (D-453): report why, to find it.
+    // A lock right after an unlock is the loop Oliver saw (D-453): report unexpected reasons,
+    // excluding explicit user locks ('lock now') and normal app backgrounding ('left app ...').
     final since = _unlockedAt;
-    if (_unlocked && since != null && DateTime.now().difference(since) < const Duration(seconds: 5)) {
+    final expected = reason == 'lock now' || reason.startsWith('left app');
+    if (!expected &&
+        _unlocked &&
+        since != null &&
+        DateTime.now().difference(since) < const Duration(seconds: 5)) {
       unawaited(
         Telemetry.captureException(
           StateError('Admin console locked right after unlocking: $reason'),

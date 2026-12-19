@@ -1,6 +1,7 @@
 // Managing a computer (D-240): the Manage tab (fixes, usage, sleep timer, storage, programs,
 // bots, restore points, history), the reset sheet and its progress, vitals in the header, and
 // fixing a broken computer from the chat.
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:casama/features/chat/chat_controller.dart';
@@ -428,4 +429,43 @@ void main() {
     expect(cleanComputerName('192.168.1.4'), isNull);
     expect(cleanComputerName('  '), isNull);
   });
+
+  testWidgets('failing manage futures do not leak uncaught errors on unmount or reload (CASAMA-APP-6E)', (tester) async {
+    await setSize(tester, const Size(500, 1800));
+    final errors = <Object>[];
+    await runZonedGuarded(() async {
+      final botsGate = Completer<List<ComputerBotUse>>();
+      final pointsGate = Completer<List<Checkpoint>>();
+      final backend = _FailingManageBackend(botsGate, pointsGate);
+      await tester.pumpWidget(
+        harness(
+          backend,
+          const Scaffold(
+            body: ComputerScreen(embedded: true, initialTab: 'manage'),
+          ),
+        ),
+      );
+      // Do not pumpAndSettle while the futures are pending (progress indicators keep animating).
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      // Unmount before the pending computerBots / checkpoints futures reject.
+      await tester.pumpWidget(const SizedBox.shrink());
+      botsGate.completeError(Exception('DioException: receive timeout'));
+      pointsGate.completeError(Exception('DioException: receive timeout'));
+      await tester.pump();
+    }, (e, _) => errors.add(e));
+
+    expect(errors, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+class _FailingManageBackend extends FakeBackend {
+  _FailingManageBackend(this.botsGate, this.pointsGate);
+  final Completer<List<ComputerBotUse>> botsGate;
+  final Completer<List<Checkpoint>> pointsGate;
+  @override
+  Future<List<ComputerBotUse>> computerBots(String id) => botsGate.future;
+  @override
+  Future<List<Checkpoint>> checkpoints(String computerId) => pointsGate.future;
 }

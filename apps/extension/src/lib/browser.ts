@@ -101,16 +101,16 @@ export async function openSettings(hash = ""): Promise<void> {
     const [open] = await chrome.tabs.query({ url: `${base}*` });
     if (open?.id !== undefined) {
       await chrome.tabs.update(open.id, { active: true, ...(hash ? { url } : {}) });
-      if (open.windowId !== undefined)
-        await chrome.windows?.update(open.windowId, { focused: true }).catch(() => {});
+      if (open.windowId !== undefined && typeof chrome.windows?.update === "function")
+        await chrome.windows.update(open.windowId, { focused: true }).catch(() => {});
       return;
     }
   } catch {
     // Can't look for it; open a new one.
   }
   const tab = await chrome.tabs.create({ url });
-  if (tab.windowId !== undefined)
-    await chrome.windows?.update(tab.windowId, { focused: true }).catch(() => {});
+  if (tab.windowId !== undefined && typeof chrome.windows?.update === "function")
+    await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
 }
 
 /** Firefox's sidebar, where Chrome and Edge have the side panel. */

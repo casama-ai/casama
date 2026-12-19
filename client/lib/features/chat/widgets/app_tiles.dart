@@ -388,6 +388,7 @@ class _BotAppsSheet extends ConsumerWidget {
     final items = ref.watch(integrationsProvider).value ?? const <Integration>[];
 
     void invalidate() {
+      if (!context.mounted) return;
       ref
         ..invalidate(botIntegrationIdsProvider(botId))
         ..invalidate(integrationsProvider)

@@ -44,7 +44,11 @@ abstract interface class AppBrowserTokenStore {
 }
 
 class SecureAppBrowserTokenStore implements AppBrowserTokenStore {
-  static const _secure = FlutterSecureStorage();
+  static const _secure = FlutterSecureStorage(
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
+  );
   String _key(String deviceId) => 'casama.app_browser.$deviceId';
 
   @override
@@ -428,9 +432,20 @@ class AppBrowserService with WidgetsBindingObserver {
     final controller = _ref.read(appBrowserProvider.notifier);
     controller.device = device;
     controller.backgroundService = this;
-    final token = device == null
-        ? null
-        : await _ref.read(appBrowserTokenStoreProvider).read(device.id);
+    String? token;
+    if (device != null) {
+      try {
+        token = await _ref.read(appBrowserTokenStoreProvider).read(device.id);
+      } catch (e) {
+        // Keychain can be temporarily locked on iOS/macOS (errSecInteractionNotAllowed, -25308)
+        // when waking in the background or while the screen is locked. Wait for the next resume
+        // rather than crashing or treating the token as lost and re-pairing.
+        debugPrint('app browser: token store unavailable: $e');
+        await _stop();
+        return;
+      }
+      if (_disposed) return;
+    }
 
     // Automatic pairing (§1.3): when available, active, supported and not manually unpaired, pair
     // in the background without asking (or re-pair if a reinstall lost the Keychain token).

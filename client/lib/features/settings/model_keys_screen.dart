@@ -438,14 +438,13 @@ class _WhoRunsYourBotsSectionState extends ConsumerState<_WhoRunsYourBotsSection
         context,
         () => ref.read(backendProvider).updateOrg(org.id, modelDefault: next),
       );
+      if (!mounted) return;
       ref.invalidate(organizationsProvider);
       ref.invalidate(botsProvider);
-      if (mounted) {
-        setState(() {
-          _pickingOwn = false;
-          _pendingKeyId = null;
-        });
-      }
+      setState(() {
+        _pickingOwn = false;
+        _pendingKeyId = null;
+      });
     }
 
     // Switching to your own provider needs a chat-capable key and a model. Say what's missing

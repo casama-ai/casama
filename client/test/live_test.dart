@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart' show DioException, RequestOptions, Response;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_webrtc/flutter_webrtc.dart' show RTCPeerConnection;
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:casama/features/app_lock/app_lock.dart';
 import 'package:casama/core/live.dart';
 import 'package:casama/core/providers.dart';
@@ -75,6 +79,37 @@ void main() {
         'turns:h:5349?transport=tcp',
       ]);
       expect(servers.every((s) => (s as Map)['username'] == 'u' && s['credential'] == 'c'), isTrue);
+    });
+
+    test('signaling ws.ready failure falls back quietly without leaking an uncaught error (CASAMA-APP-6M)', () async {
+      final session = StreamSession(
+        signalingUrl: 'wss://example.invalid/ws?token=secret-token',
+        token: 'secret-token',
+        mode: StreamMode.control,
+        expiresAt: DateTime(2030),
+        iceServers: const [],
+        iceTransportPolicy: StreamSessionIceTransportPolicyEnum.relay,
+        screenshotUrl: 'http://localhost/shot',
+      );
+      final errors = <Object>[];
+      late LiveConnection conn;
+      await runZonedGuarded(() async {
+        final ready = Completer<void>();
+        final ch = _FailingWsChannel(ready.future);
+        final connector = WebRtcLiveConnector(
+          connect: (_) => ch,
+          initRenderer: (_) async {},
+          createPeer: (_) async => _StubPeerConnection(),
+        );
+        conn = await connector.connect(session);
+        ready.completeError(
+          WebSocketChannelException('failed wss://example.invalid/ws?token=secret-token'),
+        );
+        await Future<void>.delayed(Duration.zero);
+      }, (e, _) => errors.add(e));
+
+      expect(errors, isEmpty);
+      expect(conn.state.value, LiveState.fallback);
     });
   });
 
@@ -924,4 +959,39 @@ class _AsleepDesktop extends FakeBackend {
   Future<List<Computer>> computers(String orgId) async => [
     for (final c in await super.computers(orgId)) c.copyWith(profile: ComputerProfileEnum.desktop, state: ComputerState.sleeping),
   ];
+}
+
+class _FailingWsSink implements WebSocketSink {
+  @override
+  Future<void> close([int? closeCode, String? closeReason]) =>
+      Future<void>.error(StateError('socket closed'));
+  @override
+  void add(dynamic data) {}
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FailingWsChannel implements WebSocketChannel {
+  _FailingWsChannel(this._ready);
+  final Future<void> _ready;
+  final _stream = StreamController<dynamic>.broadcast();
+  @override
+  final WebSocketSink sink = _FailingWsSink();
+  @override
+  Stream<dynamic> get stream => _stream.stream;
+  @override
+  Future<void> get ready => _ready;
+  @override
+  int? get closeCode => null;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _StubPeerConnection implements RTCPeerConnection {
+  @override
+  Future<void> close() async {}
+  @override
+  Future<void> dispose() async {}
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
