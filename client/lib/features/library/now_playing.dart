@@ -58,7 +58,35 @@ class _JustAudio implements MiniAudio {
   Stream<Duration?> get duration => _player.durationStream;
 }
 
-final miniAudioProvider = Provider<MiniAudio Function()>((_) => _JustAudio.new);
+bool get _miniAudioSupported =>
+    kIsWeb ||
+    (defaultTargetPlatform != TargetPlatform.windows &&
+        defaultTargetPlatform != TargetPlatform.linux);
+
+class _NoopMiniAudio implements MiniAudio {
+  @override
+  Future<void> load(Uri url, Map<String, String> headers) async {}
+  @override
+  Future<void> play() async {}
+  @override
+  Future<void> pause() async {}
+  @override
+  Future<void> seek(Duration to) async {}
+  @override
+  Future<void> dispose() async {}
+  @override
+  Stream<bool> get playing => const Stream.empty();
+  @override
+  Stream<bool> get completed => const Stream.empty();
+  @override
+  Stream<Duration> get position => const Stream.empty();
+  @override
+  Stream<Duration?> get duration => const Stream.empty();
+}
+
+final miniAudioProvider = Provider<MiniAudio Function()>(
+  (_) => _miniAudioSupported ? _JustAudio.new : _NoopMiniAudio.new,
+);
 
 /// What the mini player is playing.
 @immutable

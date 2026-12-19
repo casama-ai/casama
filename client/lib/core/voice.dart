@@ -114,40 +114,55 @@ abstract class SpeechPlayer {
   Stream<SpeechPlayback> get playback;
 }
 
+bool get _justAudioSupported =>
+    kIsWeb ||
+    (defaultTargetPlatform != TargetPlatform.windows &&
+        defaultTargetPlatform != TargetPlatform.linux);
+
 class JustAudioPlayer implements SpeechPlayer {
-  final _player = AudioPlayer();
+  AudioPlayer? _playerInstance;
+  AudioPlayer? get _player {
+    if (!_justAudioSupported) return null;
+    return _playerInstance ??= AudioPlayer();
+  }
 
   @override
   Future<void> play(Uint8List mp3) async {
-    await _player.setAudioSource(_BytesSource(mp3));
-    unawaited(_player.play());
+    final player = _player;
+    if (player == null) return;
+    await player.setAudioSource(_BytesSource(mp3));
+    unawaited(player.play());
   }
 
   @override
-  Future<void> stop() => _player.stop();
+  Future<void> stop() => _playerInstance?.stop() ?? Future.value();
 
   @override
-  Future<void> pause() => _player.pause();
+  Future<void> pause() => _playerInstance?.pause() ?? Future.value();
 
   @override
   Future<void> resume() async {
-    if (_player.processingState == ProcessingState.completed) await _player.seek(Duration.zero);
-    unawaited(_player.play());
+    final player = _playerInstance;
+    if (player == null) return;
+    if (player.processingState == ProcessingState.completed) await player.seek(Duration.zero);
+    unawaited(player.play());
   }
 
   @override
-  Future<void> seek(Duration position) => _player.seek(position);
+  Future<void> seek(Duration position) => _playerInstance?.seek(position) ?? Future.value();
 
   @override
-  Future<void> setSpeed(double speed) => _player.setSpeed(speed);
+  Future<void> setSpeed(double speed) => _playerInstance?.setSpeed(speed) ?? Future.value();
 
   @override
   Stream<SpeechPlayback> get playback {
+    final player = _player;
+    if (player == null) return const Stream.empty();
     SpeechPlayback now() => SpeechPlayback(
-      playing: _player.playing && _player.processingState != ProcessingState.completed,
-      position: _player.position,
-      duration: _player.duration,
-      completed: _player.processingState == ProcessingState.completed,
+      playing: player.playing && player.processingState != ProcessingState.completed,
+      position: player.position,
+      duration: player.duration,
+      completed: player.processingState == ProcessingState.completed,
     );
     late final StreamController<SpeechPlayback> out;
     final subs = <StreamSubscription<Object?>>[];
@@ -158,9 +173,9 @@ class JustAudioPlayer implements SpeechPlayer {
         }
 
         subs
-          ..add(_player.playerStateStream.listen(emit))
-          ..add(_player.positionStream.listen(emit))
-          ..add(_player.durationStream.listen(emit));
+          ..add(player.playerStateStream.listen(emit))
+          ..add(player.positionStream.listen(emit))
+          ..add(player.durationStream.listen(emit));
       },
       onCancel: () async {
         for (final s in subs) {

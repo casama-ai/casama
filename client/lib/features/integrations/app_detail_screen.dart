@@ -43,6 +43,7 @@ class _AppDetailScreenState extends ConsumerState<AppDetailScreen> {
   var _testing = false;
 
   void _invalidateAll([Iterable<String> botIds = const []]) {
+    if (!mounted) return;
     ref.invalidate(integrationsProvider);
     ref.invalidate(allHubAccountsProvider);
     ref.invalidate(connectedAppGroupsProvider);
