@@ -28,6 +28,7 @@ import 'billing_screen.dart';
 import 'legacy_paywall.dart';
 import 'paywall_tier_icons.dart';
 import 'plan_change_sheet.dart';
+import 'post_purchase_activation.dart';
 import 'purchase_terms.dart' show casamaPrivacyUrl, casamaTermsUrl;
 import 'setapp_membership.dart' show showSetappLimitNotice;
 
@@ -110,6 +111,34 @@ Future<bool> openPaywall(
   final nav = _rootNavigatorOf(context);
   final size = MediaQuery.maybeSizeOf(context) ?? MediaQuery.sizeOf(nav.context);
   final showDialog = !legacy && size.width >= _kPaywallDialogBreakpoint;
+  final startPlan = ProviderScope.containerOf(nav.context, listen: false)
+      .read(billingProvider)
+      .value
+      ?.planCode;
+  bool finish(bool? upgraded) {
+    if (upgraded != true) return false;
+    final ctx = nav.context;
+    if (ctx.mounted) {
+      final container = ProviderScope.containerOf(ctx, listen: false);
+      final billing = container.read(billingProvider).value;
+      final isTrial = isTrialingBilling(billing);
+      if (billing != null &&
+          billing.planCode != 'free' &&
+          (startPlan == 'free' || isTrial)) {
+        unawaited(
+          showPostPurchaseActivation(
+            ctx,
+            planCode: billing.planCode,
+            planName: billing.planName,
+            isTrial: isTrial,
+            trialDays: activeTrialDaysFromBilling(billing),
+            source: source,
+          ),
+        );
+      }
+    }
+    return true;
+  }
   if (showDialog) {
     final upgraded = await nav.push<bool>(
       RawDialogRoute<bool>(
@@ -175,7 +204,7 @@ Future<bool> openPaywall(
         },
       ),
     );
-    return upgraded == true;
+    return finish(upgraded);
   }
   final upgraded = await nav.push<bool>(
     MaterialPageRoute(
@@ -198,7 +227,7 @@ Future<bool> openPaywall(
       ),
     ),
   );
-  return upgraded == true;
+  return finish(upgraded);
 }
 
 /// How often a plan bills. Weekly (D-432) is priced high on purpose: it anchors monthly and yearly.

@@ -242,13 +242,17 @@ class _ConnectAppSheetState extends ConsumerState<ConnectAppSheet> {
           _fail(r.error ?? r.integration?.error);
       }
     } catch (e) {
-      Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': 'exception'});
+      final rawCode = problemOf(e)?.code;
+      final reason = (rawCode != null && rawCode.isNotEmpty)
+          ? rawCode.toLowerCase().replaceAll(RegExp(r'[^a-z0-9_]+'), '_')
+          : 'exception';
+      Analytics.log('connection_failed', {'app_id': app.id, 'method': _method.value, 'reason': reason});
       unawaited(
         ref.read(backendProvider).recordFunnelEvent(
           event: RecordFunnelEventRequestEventEnum.connectionFailed,
           orgId: org.id,
           source: app.id,
-          detail: '${app.id}:exception',
+          detail: '${app.id}:$reason',
         ),
       );
       if (mounted) _fail(errorText(context, e));

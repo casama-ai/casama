@@ -6,6 +6,7 @@ import 'package:casama/core/review_prompt.dart';
 import 'package:casama/core/router.dart';
 import 'package:casama/features/billing/billing_screen.dart';
 import 'package:casama/features/billing/paywall.dart';
+import 'package:casama/features/billing/post_purchase_activation.dart';
 import 'package:casama/features/billing/usage_trial_pill.dart';
 import 'package:casama/features/chat/widgets/intro_video.dart'
     show IntroFilmPlayer, introPlayerAvailableOverride;
@@ -815,5 +816,72 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(sessionTwo.read(firstRunKnownProvider), isTrue);
     expect(sessionTwo.read(heardFromFirstRunProvider), isFalse);
+  });
+
+  testWidgets('PostPurchaseActivationSheet renders trial headline and triggers daily brief or apps', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(420, 820));
+    String? navigatedTo;
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => Scaffold(
+            body: Center(
+              child: ElevatedButton(
+                onPressed: () => showPostPurchaseActivation(
+                  context,
+                  planCode: 'plus',
+                  planName: 'Plus',
+                  isTrial: true,
+                  trialDays: 7,
+                  source: 'onboarding_offer',
+                ),
+                child: const Text('Open'),
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/quick-ask',
+          builder: (_, state) {
+            navigatedTo = state.uri.toString();
+            return const Scaffold(body: Text('QuickAsk'));
+          },
+        ),
+        GoRoute(
+          path: '/settings/integrations',
+          builder: (_, state) {
+            navigatedTo = state.uri.toString();
+            return const Scaffold(body: Text('Integrations'));
+          },
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backendProvider.overrideWithValue(FakeBackend()),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your 7-day free trial is live'), findsOneWidget);
+    expect(find.text('Set up my 8am daily brief'), findsOneWidget);
+    expect(find.text('Connect Gmail, Calendar or apps'), findsOneWidget);
+
+    await tester.tap(find.text('Set up my 8am daily brief'));
+    await tester.pumpAndSettle();
+    expect(navigatedTo, startsWith('/quick-ask?text='));
   });
 }

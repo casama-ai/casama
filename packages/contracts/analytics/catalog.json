@@ -7731,6 +7731,32 @@
       "funnels": ["F6"]
     },
     {
+      "name": "post_purchase_activation_shown",
+      "by": ["client"],
+      "description": "Post-trial / post-purchase activation sheet was shown right after upgrading to guide the user to their first recurring win (morning brief or connecting an app).",
+      "properties": {
+        "plan_code": { "type": "string" },
+        "is_trial": { "type": "boolean" },
+        "trial_days": { "type": "integer" },
+        "source": { "type": "string" }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "post_purchase_activation_action",
+      "by": ["client"],
+      "description": "Person tapped an action on the post-trial / post-purchase activation sheet.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "values": ["setup_brief", "connect_apps", "start_chat", "dismiss"]
+        },
+        "plan_code": { "type": "string" },
+        "is_trial": { "type": "boolean" }
+      },
+      "funnels": ["F6"]
+    },
+    {
       "name": "usage_pill_tapped",
       "by": ["client"],
       "description": "Free user tapped the calm Try Plus / daily-cap usage pill in the app header.",

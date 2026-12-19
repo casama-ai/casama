@@ -950,6 +950,17 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
     "action",
     "trial_days"
   ],
+  "post_purchase_activation_shown": [
+    "plan_code",
+    "is_trial",
+    "trial_days",
+    "source"
+  ],
+  "post_purchase_activation_action": [
+    "action",
+    "plan_code",
+    "is_trial"
+  ],
   "usage_pill_tapped": [
     "daily_pct",
     "trial_days"
