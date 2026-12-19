@@ -180,7 +180,7 @@ class ErrorDetails extends ConsumerWidget {
                         if (fix.route == '/settings/billing') {
                           openOutOfCredits(outer);
                         } else if (fix.route == '/settings/plans') {
-                          openPaywall(outer, source: 'limit');
+                          openPaywall(outer, source: 'limit_offer', tier: 'plus');
                         } else {
                           outer.pushOnce(fix.route);
                         }

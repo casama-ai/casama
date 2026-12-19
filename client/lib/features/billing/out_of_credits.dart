@@ -110,13 +110,12 @@ Future<void> openOutOfCredits(
     }
     return;
   }
-  if (billing == null ||
-      !billing.enabled ||
-      (billing.planCode == 'free' && (billing.resets?.isEmpty ?? true))) {
+  if (billing == null || !billing.enabled || billing.planCode == 'free') {
     await openPaywall(
       context,
       reason: context.l10n.outOfCreditsTitle,
-      source: source,
+      source: billing?.planCode == 'free' ? 'limit_offer' : source,
+      tier: billing?.planCode == 'free' ? 'plus' : null,
     );
     return;
   }

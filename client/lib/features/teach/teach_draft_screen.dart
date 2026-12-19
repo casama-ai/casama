@@ -144,7 +144,9 @@ class _TeachDraftScreenState extends ConsumerState<TeachDraftScreen> {
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   key: const Key('teachSeePlans'),
-                  onPressed: () => s.errorCode == 'out_of_credits' ? openOutOfCredits(context) : openPaywall(context, source: 'limit'),
+                  onPressed: () => s.errorCode == 'out_of_credits'
+                      ? openOutOfCredits(context)
+                      : openPaywall(context, source: 'limit_offer', tier: 'plus'),
                   icon: const Icon(LucideIcons.gem, size: 18),
                   label: Text(l10n.seePlans),
                 ),

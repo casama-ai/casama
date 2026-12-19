@@ -2960,7 +2960,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               return;
                             }
                             if (fix.route == '/settings/plans') {
-                              openPaywall(context, reason: n.text, source: 'limit');
+                              openPaywall(
+                                context,
+                                reason: n.text,
+                                source: 'limit_offer',
+                                tier: 'plus',
+                              );
                               return;
                             }
                             if (n.errorCode == 'own_provider_required') {
@@ -3000,7 +3005,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           ref.watch(billingProvider).value?.planCode == 'free')
                         FilledButton.tonalIcon(
                           key: const Key('noticeMaxStepsUpgrade'),
-                          onPressed: () => openPaywall(context, reason: n.text, source: 'limit'),
+                          onPressed: () => openPaywall(
+                            context,
+                            reason: n.text,
+                            source: 'limit_offer',
+                            tier: 'plus',
+                          ),
                           icon: const Icon(LucideIcons.sparkles, size: 18),
                           label: Text(context.l10n.seePlans),
                         ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:casama_sdk/casama_sdk.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/analytics.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
+import '../../core/push.dart';
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/bottom_padding.dart';
@@ -153,6 +156,10 @@ class PostPurchaseActivationSheet extends ConsumerWidget {
               onPressed: () {
                 final bots = ref.read(botsProvider).value;
                 final botId = bots != null && bots.isNotEmpty ? bots.first.id : null;
+                final push = ref.read(pushProvider);
+                if (push.needsAsk.value) {
+                  unawaited(push.enable());
+                }
                 final router = GoRouter.maybeOf(context);
                 _finish(context, 'setup_brief', () {
                   if (router == null) return;

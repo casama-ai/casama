@@ -118,7 +118,12 @@ class LimitCard extends ConsumerWidget {
       if (code == 'out_of_credits') {
         openOutOfCredits(context);
       } else {
-        openPaywall(context, reason: entry.text, source: 'limit');
+        openPaywall(
+          context,
+          reason: entry.text,
+          source: 'limit_offer',
+          tier: offer?.tier ?? 'plus',
+        );
       }
     }
 
