@@ -1,32 +1,32 @@
-Casama is a productivity app for AI assistants ("bots") on Casama's servers and isolated cloud computers that complete real tasks (research, drafting, scheduling, files) while asking approval before risky actions.
+Casama is a productivity app for AI assistants ("bots") on Casama's servers and isolated cloud computers that complete real tasks (research, drafting, scheduling, files) and ask approval before risky actions.
 
 SIGN IN (DEMO ACCOUNT)
 1. Tap "Continue with Email" > "Use a Password Instead".
 2. Enter demo email & password, tap "Sign in" (no 2FA).
 3. Review the AI providers consent screen and tap "Allow and Continue" (or "Decline and Sign Out").
-Sign-up is open (no invite code). Shows Free plan but has Pro limits & $50 credits; nothing needs buying.
+Sign-up is open (no invite code). Shows Free plan with Pro limits & $50+ credits; nothing needs buying.
 
 THIRD-PARTY AI CONSENT & PRIVACY (5.1.1(i) & 5.1.2(i))
-Nothing is sent to any third-party AI provider until the user gives explicit permission on this device:
-1. Full-screen consent after every fresh install/sign-in ("Allow sharing data with AI providers?"): lists all data sent (messages, files/photos, voice in calls/dictation/voice messages, memories, web pages, connected apps, and enabled device connections; never passwords, keys, or cards), names every Casama Cloud provider—OpenRouter (DeepSeek, Google, OpenAI, TypeSafe, Perplexity), Google Gemini Live (calls), and Parallel/Serper/DeepSeek (search)—states zero AI training and equal protection, links Privacy Policy, and offers "Allow and Continue" or "Decline and Sign Out". Siri, in-app browser, device sync, and Apple Watch are gated until accepted.
-2. Live voice calls ask before first call ("Your voice goes to Google" — Gemini Live, OpenRouter/DeepSeek, TypeSafe, Perplexity, OpenAI) with "Agree and Call" / "Not Now".
-3. Chat dictation asks before first recording ("Send dictation audio to OpenAI?") with "Agree and Dictate" / "Not Now".
-4. Device connections (Apple Health, Calendar, Contacts, Places, Alarms, Home) ask in-app AI sharing consent before OS permission prompts.
-5. Apple Watch & Safari extension show explicit AI provider consent before sending data.
+Nothing is sent to any third-party AI provider until explicit permission on this device:
+1. Full-screen consent after fresh install/sign-in ("Allow sharing data with AI providers?"): lists data sent (messages, files/photos, voice, memories, web pages, connected apps, device connections; never passwords/keys/cards), names every provider—OpenRouter (DeepSeek, Google, OpenAI, TypeSafe, Perplexity), Google Gemini Live (calls), Parallel/Serper/DeepSeek (search)—states zero AI training and equal protection, links Privacy Policy, offers "Allow and Continue" / "Decline and Sign Out". Siri, in-app browser, device sync, and Apple Watch stay gated until accepted.
+2. Voice calls ask before first call ("Your voice goes to Google" — Gemini Live, OpenRouter/DeepSeek, TypeSafe, Perplexity, OpenAI): "Agree and Call" / "Not Now".
+3. Dictation asks before first recording ("Send dictation audio to OpenAI?"): "Agree and Dictate" / "Not Now".
+4. Device connections (Apple Health, Calendar, Contacts, Places, Alarms, Home) ask AI consent before OS prompts.
+5. Watch & Safari extension show AI consent before sending data.
 6. Withdraw anytime in Settings > Privacy > AI providers (resets call/dictation consent, stops Watch/device sync).
-7. Privacy Policy (https://casama.ai/privacy, Sections 4 & 6) lists all collected data, uses, and providers, and confirms every third party provides the same or equal data protection as our Privacy Policy and App Review Guidelines.
+7. Privacy Policy (https://casama.ai/privacy, Sections 4 & 6) lists data, uses, providers, and equal protection.
 
-WHAT TO TRY
+WHAT TO TRY & BUILD 167
 - Chat: open "Casama", ask "Compare three Italian restaurants in Lisbon in a table."
 - Computer: monitor icon > "Open Live View"; "Take Control" asks Face ID/passcode and pauses bot.
-- In-app browser (WKWebView): chat header browser icon, or ask "Open example.com on my phone and tell me the heading." Stop/Take Over on live card; banking/health/password/ID sites off by default; cookies stay on-device; password/card fields never read.
+- In-app browser (WKWebView): chat header browser icon, or ask "Open example.com on my phone and tell me the heading." Stop/Take Over on live card; banking/health/password/ID sites off; cookies stay on-device; password/card fields never read. Backgrounded awaiting input: 3s local reminder, time-sensitive browser_wait push, Live Activity countdown.
 - Approvals: sending, booking, paying, or deleting asks Allow / Not Now.
-- Calls, Dictation & Routines: phone icon (voice call); mic icon (dictation); Bot profile > Routines.
-- Apple Health: Settings > Device connections > Apple Health (read-only daily summaries; raw samples stay on-device; never written; never used for ads; not a medical device).
-- Included: 19 languages, multi-account app integrations, native file previews, Declared Age Range (iOS 26), AlarmKit, HomeKit, Siri & Shortcuts, Focus filters, Handoff, Apple Watch app, Get Casama on other devices (Apple + web only).
+- Calls/Dictation/Routines: phone icon; mic icon; Bot profile > Routines.
+- Apple Health: Settings > Device connections > Apple Health (read-only daily summaries; raw samples stay on-device; never written or used for ads; not a medical device).
+- Build 167: redesigned paywall (video hero, StoreKit pricing) & post-purchase setup sheet, 2-step New Bot sheet, WhatsApp Personal Agents, DeviceCheck App Check proof (puzzle fallback), App Store update lookup, Casama Cloud models (self-hosted servers only), 19 languages, multi-account apps, native file previews, Declared Age Range (iOS 26), AlarmKit, HomeKit, Siri/Shortcuts, Focus, Handoff, Apple Watch, Other devices (Apple + web only).
 
 EXTERNAL SERVICES
 OpenRouter, DeepSeek, Google (Gemini Live, Firebase), OpenAI, TypeSafe, Perplexity, Parallel, Serper, Meta (ad measurement only after ATT Allow), RevenueCat, Sign in with Apple, Google Sign-In, Composio, Pipedream, PostHog, Sentry, Cloudflare, Dodo Payments, ZeptoMail, Resend.
 
 PURCHASES, REGIONS & SAFETY
-Plus/Pro/Max auto-renewing subscriptions + credit packs (Settings > Billing); prices intended. US storefront only: web checkout & domains next to IAP. Elsewhere: IAP only. Excluded in China mainland. Server flags only hide features. Delete account: Settings > Privacy > Delete My Account (don't delete demo account). Report/block (abuse@casama.ai). Recording attached. Contact: support@casama.ai
+Plus/Pro/Max auto-renewing subscriptions + credit packs (Settings > Billing); prices intended. US storefront only: web checkout & domains next to IAP; elsewhere IAP only. Excluded in China mainland. Server flags only hide features. Delete account: Settings > Privacy > Delete My Account (don't delete demo account). Report/block (abuse@casama.ai). Recording attached. Contact: support@casama.ai

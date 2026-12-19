@@ -5,6 +5,9 @@ Ask in plain words: book the trip, sort the inbox, research the market, build th
 A computer of its own
 Every bot works on a private computer with a browser, files and apps, kept apart from your own devices. Watch it work live, or take over the controls whenever you want.
 
+A browser right in the app
+Bots can also use a small browser inside Casama on your Mac while you watch. Choose whether a site opens here or on the bot's computer, approve risky steps, type your own passwords, and take over at any time.
+
 You stay in charge
 Sending, booking, paying and deleting wait for your OK. The bot saves a checkpoint first, so Deny undoes the work. Set a budget for each bot and see what every reply cost.
 
