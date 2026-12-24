@@ -46,6 +46,8 @@ class FeedbackRow {
 
     required  this.ideasPostUrl,
 
+     this.shippedNotifiedAt,
+
     required  this.createdAt,
   });
 
@@ -195,6 +197,18 @@ class FeedbackRow {
 
   @JsonKey(
     
+    name: r'shipped_notified_at',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? shippedNotifiedAt;
+
+
+
+  @JsonKey(
+    
     name: r'created_at',
     required: true,
     includeIfNull: false,
@@ -221,6 +235,7 @@ class FeedbackRow {
       other.platform == platform &&
       other.plan == plan &&
       other.ideasPostUrl == ideasPostUrl &&
+      other.shippedNotifiedAt == shippedNotifiedAt &&
       other.createdAt == createdAt;
 
     @override
@@ -237,6 +252,7 @@ class FeedbackRow {
         (platform == null ? 0 : platform.hashCode) +
         (plan == null ? 0 : plan.hashCode) +
         (ideasPostUrl == null ? 0 : ideasPostUrl.hashCode) +
+        (shippedNotifiedAt == null ? 0 : shippedNotifiedAt.hashCode) +
         createdAt.hashCode;
 
   factory FeedbackRow.fromJson(Map<String, dynamic> json) => _$FeedbackRowFromJson(json);

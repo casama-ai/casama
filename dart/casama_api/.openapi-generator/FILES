@@ -911,6 +911,7 @@ lib/src/model/moved_to.dart
 lib/src/model/newsletter_status.dart
 lib/src/model/notice_event.dart
 lib/src/model/notice_event_payload.dart
+lib/src/model/notify_feedback_shipped_request.dart
 lib/src/model/ok.dart
 lib/src/model/org_role.dart
 lib/src/model/org_settings.dart

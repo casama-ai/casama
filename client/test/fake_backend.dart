@@ -1696,7 +1696,17 @@ class FakeBackend implements Backend {
     feedbackPublished[id] = (title: title, description: description);
     final i = feedbackRows.indexWhere((f) => f.id == id);
     final f = feedbackRows[i];
-    final next = FeedbackRow(id: f.id, kind: f.kind, message: f.message, contactOk: f.contactOk, status: FeedbackStatus.done, userEmail: f.userEmail, orgId: f.orgId, orgName: f.orgName, appVersion: f.appVersion, platform: f.platform, plan: f.plan, ideasPostUrl: 'https://ideas.casama.ai/posts/7/x', createdAt: f.createdAt);
+    final next = FeedbackRow(id: f.id, kind: f.kind, message: f.message, contactOk: f.contactOk, status: FeedbackStatus.done, userEmail: f.userEmail, orgId: f.orgId, orgName: f.orgName, appVersion: f.appVersion, platform: f.platform, plan: f.plan, ideasPostUrl: 'https://ideas.casama.ai/posts/7/x', shippedNotifiedAt: f.shippedNotifiedAt, createdAt: f.createdAt);
+    feedbackRows[i] = next;
+    return next;
+  }
+  final feedbackShippedNotified = <String, String>{};
+  @override
+  Future<FeedbackRow> notifyFeedbackShipped(String id, {required String message}) async {
+    feedbackShippedNotified[id] = message;
+    final i = feedbackRows.indexWhere((f) => f.id == id);
+    final f = feedbackRows[i];
+    final next = FeedbackRow(id: f.id, kind: f.kind, message: f.message, contactOk: f.contactOk, status: FeedbackStatus.done, userEmail: f.userEmail, orgId: f.orgId, orgName: f.orgName, appVersion: f.appVersion, platform: f.platform, plan: f.plan, ideasPostUrl: f.ideasPostUrl, shippedNotifiedAt: DateTime.now().toUtc(), createdAt: f.createdAt);
     feedbackRows[i] = next;
     return next;
   }

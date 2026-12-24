@@ -2180,6 +2180,13 @@ class SupabaseBackend implements Backend {
       )).data!;
 
   @override
+  Future<FeedbackRow> notifyFeedbackShipped(String id, {required String message}) async =>
+      (await api.admin.notifyFeedbackShipped(
+        id: id,
+        notifyFeedbackShippedRequest: NotifyFeedbackShippedRequest(message: message),
+      )).data!;
+
+  @override
   Future<void> setSupportTicketClosed(String reference, bool closed) async {
     await api.admin.setSupportTicketStatus(
       reference: reference,

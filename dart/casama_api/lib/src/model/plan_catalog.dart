@@ -27,6 +27,10 @@ class PlanCatalog {
     required  this.plans,
 
     required  this.packs,
+
+     this.country,
+
+     this.regionalPricing,
   });
 
   @JsonKey(
@@ -65,19 +69,47 @@ class PlanCatalog {
 
 
 
+  @JsonKey(
+    
+    name: r'country',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? country;
+
+
+
+  @JsonKey(
+    
+    name: r'regional_pricing',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? regionalPricing;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is PlanCatalog &&
       other.enabled == enabled &&
       other.plans == plans &&
-      other.packs == packs;
+      other.packs == packs &&
+      other.country == country &&
+      other.regionalPricing == regionalPricing;
 
     @override
     int get hashCode =>
         enabled.hashCode +
         plans.hashCode +
-        packs.hashCode;
+        packs.hashCode +
+        (country == null ? 0 : country.hashCode) +
+        regionalPricing.hashCode;
 
   factory PlanCatalog.fromJson(Map<String, dynamic> json) => _$PlanCatalogFromJson(json);
 

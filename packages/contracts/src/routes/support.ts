@@ -5,6 +5,7 @@ import {
   FeedbackRow,
   FeedbackSent,
   FeedbackStatus,
+  NotifyFeedbackShippedRequest,
   PublishFeedbackRequest,
   SupportChatReply,
   SupportChatRequest,
@@ -242,6 +243,26 @@ export const publishFeedback = createRoute({
   request: {
     params: z.object({ id: z.uuid() }),
     body: jsonBody(PublishFeedbackRequest),
+  },
+  responses: {
+    200: jsonResponse("Feedback", FeedbackRow),
+    401: e401,
+    403: e403,
+    404: e404,
+    409: problemResponses[409],
+  },
+});
+
+export const notifyFeedbackShipped = createRoute({
+  operationId: "notifyFeedbackShipped",
+  method: "post",
+  path: "/v1/admin/feedback/{id}/notify-shipped",
+  tags: ["admin"],
+  security,
+  summary: "Notify the feedback sender that what they asked for shipped (instance owners)",
+  request: {
+    params: z.object({ id: z.uuid() }),
+    body: jsonBody(NotifyFeedbackShippedRequest),
   },
   responses: {
     200: jsonResponse("Feedback", FeedbackRow),

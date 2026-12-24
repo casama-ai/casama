@@ -23,6 +23,12 @@ import '../share/share_moments.dart' show ChatShareRow;
 import '../../core/app_update/app_update.dart' show holdWebReload;
 import '../../core/backend.dart';
 import '../../core/billing.dart';
+import '../../core/country_warmth.dart';
+import '../../core/cultural_calendar.dart';
+import '../../core/rhythm_greeting.dart';
+import '../../core/user_warmth.dart';
+import '../billing/billing_screen.dart' show planCatalogProvider, storefrontProvider;
+import 'widgets/user_warmth_widgets.dart';
 import '../../core/license_errors.dart';
 import '../../core/chat_focus.dart';
 import '../settings/model_keys_screen.dart' show casamaCloudCredentialId;
@@ -2699,6 +2705,35 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ),
             );
           }
+          // Transparent control chip whenever the bot saved a personal or reply-style memory
+          // (USER-WARMTH-PLAN §3.5).
+          final memStep = group
+              .where(
+                (t) =>
+                    t.tool == 'memory.write' &&
+                    t.status == ToolStatus.done &&
+                    (t.args['about'] == 'person' || t.args['about'] == 'replies'),
+              )
+              .lastOrNull;
+          if (memStep != null && remoteFlag(ref, 'user_warmth_enabled', fallback: true)) {
+            final about = memStep.args['about'] == 'replies' ? 'replies' : 'person';
+            rows.add(
+              _Row(
+                ValueKey('memory-chip-${memStep.callId}'),
+                AppSpace.xxs,
+                () => Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: MemorySavedChip(
+                    key: Key('memoryChip-${memStep.callId}'),
+                    about: about,
+                    onEdit: () => context.pushOnce('/settings/about-you'),
+                    onForget: () => context.pushOnce('/bots/${memStep.botId ?? widget.botId}/memory'),
+                  ),
+                ),
+                inputs: memStep.callId,
+              ),
+            );
+          }
         case final ApprovalEntry a:
           botSide(a.approvalId, a.botId);
           // In a group chat, the bot that's asking, not the one that leads the chat (D-118).
@@ -3546,6 +3581,56 @@ class _EmptyThread extends ConsumerStatefulWidget {
 class _EmptyThreadState extends ConsumerState<_EmptyThread> {
   var _sendingStarter = false;
   Timer? _sendReset;
+  WelcomeBackState? _welcomeBack;
+  var _culturalDismissed = false;
+  var _langOfferDismissed = false;
+  ValueMilestoneId? _milestone;
+  var _warmthLoaded = false;
+  var _culturalLogged = false;
+  var _langOfferLogged = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadWarmth());
+  }
+
+  Future<void> _loadWarmth() async {
+    if (_warmthLoaded) return;
+    _warmthLoaded = true;
+    final userId = ref.read(backendProvider).userId;
+    final isFirstRun = ref.read(heardFromFirstRunProvider);
+    final now = DateTime.now();
+    final countryCode = CountryWarmthCatalog.resolveCountry(
+      storefrontCountry: ref.read(storefrontProvider).value,
+      serverCountry: ref.read(planCatalogProvider).value?.country,
+    );
+    final moment = culturalMomentFor(now, countryCode: countryCode);
+    final wb = isFirstRun ? null : await UserWarmthStore.checkAndTouchActive(userId, now: now);
+    final milestone = isFirstRun
+        ? null
+        : await UserWarmthStore.recordCompletedTask(userId, now: now);
+    final langDismissed = await UserWarmthStore.isLanguageOfferDismissed(userId);
+    final cultDismissed = moment == null
+        ? true
+        : await UserWarmthStore.isCulturalGreetingDismissed(userId, moment.id, now.year);
+    if (!mounted) return;
+    setState(() {
+      _welcomeBack = wb;
+      _milestone = milestone;
+      _langOfferDismissed = langDismissed;
+      _culturalDismissed = cultDismissed;
+    });
+    if (wb != null) {
+      Analytics.log('welcome_back_banner_action', {
+        'days_away_bucket': wb.bucket,
+        'action': 'shown',
+      });
+    }
+    if (milestone != null) {
+      Analytics.log('value_milestone_shown', {'milestone_id': milestone.id});
+    }
+  }
 
   @override
   void didUpdateWidget(covariant _EmptyThread oldWidget) {
@@ -3591,7 +3676,17 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
     // nothing jumps) or when the server can't give them.
     final goalId = ref.watch(onboardingGoalProvider);
     final connectedAppIds = watchBotConnectedAppIds(ref, botId);
-    final goalCards = goalStartersFor(goalId, connectedAppIds: connectedAppIds);
+    final warmthOn = remoteFlag(ref, 'user_warmth_enabled', fallback: true);
+    final countryCode = CountryWarmthCatalog.resolveCountry(
+      storefrontCountry: ref.watch(storefrontProvider).value,
+      serverCountry: ref.watch(planCatalogProvider).value?.country,
+    );
+    final countryWarmth = warmthOn ? CountryWarmthCatalog.lookup(countryCode) : null;
+    final goalCards = goalStartersFor(
+      goalId,
+      connectedAppIds: connectedAppIds,
+      countryCode: warmthOn ? countryCode : null,
+    );
     final personal = ref.watch(botStartersProvider(botId));
     final served = personal.value;
     // Apply connection-aware goal starters on first run, or when the bot has no custom starters
@@ -3699,19 +3794,172 @@ class _EmptyThreadState extends ConsumerState<_EmptyThread> {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    if (warmthOn) ...[
+                      Builder(
+                        builder: (context) {
+                          final now = DateTime.now();
+                          final moment = _culturalDismissed
+                              ? null
+                              : culturalMomentFor(now, countryCode: countryCode);
+                          if (moment != null && !_culturalLogged) {
+                            _culturalLogged = true;
+                            Analytics.log('cultural_greeting_shown', {
+                              'holiday_id': moment.id,
+                              'country_code': countryCode ?? 'GLOBAL',
+                            });
+                          }
+                          if (moment == null) return const SizedBox.shrink();
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: AppSpace.sm),
+                            child: CulturalGreetingPill(
+                              moment: moment,
+                              onDismiss: () {
+                                setState(() => _culturalDismissed = true);
+                                unawaited(
+                                  UserWarmthStore.dismissCulturalGreeting(
+                                    ref.read(backendProvider).userId,
+                                    moment.id,
+                                    now.year,
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                     _HeroMark(name: name, avatar: avatar).appCardEntrance(),
                     const SizedBox(height: AppSpace.md),
-                    Text(
-                      l10n.emptyChat(name),
-                      textAlign: TextAlign.center,
-                      style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.3),
-                    ).appCardEntrance(delay: const Duration(milliseconds: 60)),
-                    const SizedBox(height: AppSpace.xs),
-                    Text(
-                      l10n.chatEmptySubtitle(name),
-                      textAlign: TextAlign.center,
-                      style: context.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
-                    ).appCardEntrance(delay: const Duration(milliseconds: 100)),
+                    Builder(
+                      builder: (context) {
+                        final isFirstRun = ref.watch(heardFromFirstRunProvider);
+                        final headline = warmthOn
+                            ? rhythmGreeting(
+                                now: DateTime.now(),
+                                country: countryWarmth,
+                                preferLocalGreeting: isFirstRun,
+                              )
+                            : l10n.emptyChat(name);
+                        final subline = (warmthOn ? goalMirrorSubline(goalId) : null) ??
+                            l10n.chatEmptySubtitle(name);
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              headline,
+                              textAlign: TextAlign.center,
+                              style: context.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.3,
+                              ),
+                            ).appCardEntrance(delay: const Duration(milliseconds: 60)),
+                            const SizedBox(height: AppSpace.xs),
+                            Text(
+                              subline,
+                              textAlign: TextAlign.center,
+                              style: context.textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                                height: 1.4,
+                              ),
+                            ).appCardEntrance(delay: const Duration(milliseconds: 100)),
+                          ],
+                        );
+                      },
+                    ),
+                    if (warmthOn &&
+                        !_langOfferDismissed &&
+                        countryWarmth != null &&
+                        countryWarmth.codeSwitchOffer != null) ...[
+                      const SizedBox(height: AppSpace.sm),
+                      Builder(
+                        builder: (context) {
+                          if (!_langOfferLogged) {
+                            _langOfferLogged = true;
+                            Analytics.log('onboarding_language_offer_action', {
+                              'country_code': countryWarmth.code,
+                              'action': 'shown',
+                            });
+                          }
+                          return LanguageCodeSwitchChip(
+                            country: countryWarmth,
+                            onAccept: () {
+                              setState(() => _langOfferDismissed = true);
+                              Analytics.log('onboarding_language_offer_action', {
+                                'country_code': countryWarmth.code,
+                                'action': 'accepted',
+                              });
+                              unawaited(
+                                UserWarmthStore.dismissLanguageOffer(
+                                  ref.read(backendProvider).userId,
+                                ),
+                              );
+                              widget.onAsk(
+                                'Feel free to reply in ${countryWarmth.codeSwitchOffer} whenever it feels natural.',
+                              );
+                            },
+                            onDismiss: () {
+                              setState(() => _langOfferDismissed = true);
+                              Analytics.log('onboarding_language_offer_action', {
+                                'country_code': countryWarmth.code,
+                                'action': 'dismissed',
+                              });
+                              unawaited(
+                                UserWarmthStore.dismissLanguageOffer(
+                                  ref.read(backendProvider).userId,
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ],
+                    if (warmthOn && _welcomeBack != null) ...[
+                      const SizedBox(height: AppSpace.md),
+                      WelcomeBackBanner(
+                        firstName: null,
+                        onResume: () {
+                          final wb = _welcomeBack!;
+                          setState(() => _welcomeBack = null);
+                          Analytics.log('welcome_back_banner_action', {
+                            'days_away_bucket': wb.bucket,
+                            'action': 'resume',
+                          });
+                          unawaited(
+                            UserWarmthStore.dismissWelcomeBack(ref.read(backendProvider).userId),
+                          );
+                          widget.onAsk('Catch me up on where we left off.');
+                        },
+                        onStartFresh: () {
+                          final wb = _welcomeBack!;
+                          setState(() => _welcomeBack = null);
+                          Analytics.log('welcome_back_banner_action', {
+                            'days_away_bucket': wb.bucket,
+                            'action': 'fresh',
+                          });
+                          unawaited(
+                            UserWarmthStore.dismissWelcomeBack(ref.read(backendProvider).userId),
+                          );
+                        },
+                        onDismiss: () {
+                          final wb = _welcomeBack!;
+                          setState(() => _welcomeBack = null);
+                          Analytics.log('welcome_back_banner_action', {
+                            'days_away_bucket': wb.bucket,
+                            'action': 'dismiss',
+                          });
+                          unawaited(
+                            UserWarmthStore.dismissWelcomeBack(ref.read(backendProvider).userId),
+                          );
+                        },
+                      ),
+                    ],
+                    if (warmthOn && _milestone != null) ...[
+                      const SizedBox(height: AppSpace.md),
+                      ValueMilestoneCard(
+                        milestone: _milestone!,
+                        onDismiss: () => setState(() => _milestone = null),
+                      ),
+                    ],
                     // Connection-aware app strip: goal-tailored connect pill when 0 apps, 1-tap
                     // attach chips when workspace already has apps, or connected status pill.
                     ConnectAppTiles(

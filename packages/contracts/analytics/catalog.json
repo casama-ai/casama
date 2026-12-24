@@ -2631,6 +2631,9 @@
         "localized": {
           "type": "boolean"
         },
+        "country_personalized": {
+          "type": "boolean"
+        },
         "trial_days": {
           "type": "integer"
         },
@@ -2785,6 +2788,9 @@
           "type": "string"
         },
         "localized": {
+          "type": "boolean"
+        },
+        "country_personalized": {
           "type": "boolean"
         },
         "store": {
@@ -7749,7 +7755,7 @@
       "properties": {
         "action": {
           "type": "string",
-          "values": ["setup_brief", "connect_apps", "start_chat", "dismiss"]
+          "values": ["setup_brief", "connect_apps", "start_chat", "reply_founder", "dismiss"]
         },
         "plan_code": { "type": "string" },
         "is_trial": { "type": "boolean" }
@@ -7996,6 +8002,97 @@
         }
       },
       "funnels": ["F1"]
+    },
+    {
+      "name": "paywall_regional_banner_shown",
+      "by": ["client"],
+      "description": "Person saw the curated country warmth / regional pricing banner on the paywall (USER-WARMTH-PLAN).",
+      "properties": {
+        "country_code": { "type": "string" },
+        "ppp_tier": { "type": "boolean" },
+        "currency": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "funnels": ["F6"]
+    },
+    {
+      "name": "onboarding_language_offer_action",
+      "by": ["client"],
+      "description": "Person saw or acted on the natural language / code-switching offer in onboarding chat (USER-WARMTH-PLAN).",
+      "properties": {
+        "country_code": { "type": "string" },
+        "action": {
+          "type": "string",
+          "values": ["shown", "accepted", "dismissed"]
+        }
+      },
+      "funnels": ["F2"]
+    },
+    {
+      "name": "welcome_back_banner_action",
+      "by": ["client"],
+      "description": "Returning person (7+ days away) saw or acted on the warm welcome-back banner (USER-WARMTH-PLAN).",
+      "properties": {
+        "days_away_bucket": {
+          "type": "string",
+          "values": ["7_13", "14_29", "30_plus"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["shown", "resume", "fresh", "dismiss"]
+        }
+      },
+      "funnels": ["F4"]
+    },
+    {
+      "name": "cultural_greeting_shown",
+      "by": ["client"],
+      "description": "Person saw a country/locale-matched seasonal or cultural holiday greeting (USER-WARMTH-PLAN).",
+      "properties": {
+        "holiday_id": { "type": "string" },
+        "country_code": { "type": "string" }
+      },
+      "funnels": []
+    },
+    {
+      "name": "memory_chip_action",
+      "by": ["client"],
+      "description": "Person saw or tapped the transparent Remembered · Edit or forget chip under a reply (USER-WARMTH-PLAN).",
+      "properties": {
+        "about": {
+          "type": "string",
+          "values": ["person", "replies"]
+        },
+        "action": {
+          "type": "string",
+          "values": ["shown", "edit", "forget"]
+        }
+      },
+      "funnels": []
+    },
+    {
+      "name": "value_milestone_shown",
+      "by": ["client"],
+      "description": "Person saw a value-based milestone celebration card (USER-WARMTH-PLAN).",
+      "properties": {
+        "milestone_id": {
+          "type": "string",
+          "values": ["first_routine_ran", "routines_5", "tasks_10", "one_month"]
+        }
+      },
+      "funnels": ["F4"]
+    },
+    {
+      "name": "feedback_shipped_notified",
+      "by": ["server"],
+      "description": "Instance owner notified a feedback sender that their request shipped (USER-WARMTH-PLAN).",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "values": ["push", "email", "both"]
+        }
+      },
+      "funnels": []
     }
   ]
 }

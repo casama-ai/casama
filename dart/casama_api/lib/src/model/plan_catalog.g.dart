@@ -13,6 +13,10 @@ abstract class _$PlanCatalogCWProxy {
 
   PlanCatalog packs(List<CreditPack> packs);
 
+  PlanCatalog country(String? country);
+
+  PlanCatalog regionalPricing(bool? regionalPricing);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanCatalog(...).copyWith.fieldName(value)`.
@@ -21,7 +25,13 @@ abstract class _$PlanCatalogCWProxy {
   /// ```dart
   /// PlanCatalog(...).copyWith(id: 12, name: "My name")
   /// ```
-  PlanCatalog call({bool enabled, List<Plan> plans, List<CreditPack> packs});
+  PlanCatalog call({
+    bool enabled,
+    List<Plan> plans,
+    List<CreditPack> packs,
+    String? country,
+    bool? regionalPricing,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -40,6 +50,13 @@ class _$PlanCatalogCWProxyImpl implements _$PlanCatalogCWProxy {
   @override
   PlanCatalog packs(List<CreditPack> packs) => call(packs: packs);
 
+  @override
+  PlanCatalog country(String? country) => call(country: country);
+
+  @override
+  PlanCatalog regionalPricing(bool? regionalPricing) =>
+      call(regionalPricing: regionalPricing);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanCatalog(...).copyWith.fieldName(value)`.
@@ -53,6 +70,8 @@ class _$PlanCatalogCWProxyImpl implements _$PlanCatalogCWProxy {
     Object? enabled = const $CopyWithPlaceholder(),
     Object? plans = const $CopyWithPlaceholder(),
     Object? packs = const $CopyWithPlaceholder(),
+    Object? country = const $CopyWithPlaceholder(),
+    Object? regionalPricing = const $CopyWithPlaceholder(),
   }) {
     return PlanCatalog(
       enabled: enabled == const $CopyWithPlaceholder() || enabled == null
@@ -67,6 +86,14 @@ class _$PlanCatalogCWProxyImpl implements _$PlanCatalogCWProxy {
           ? _value.packs
           // ignore: cast_nullable_to_non_nullable
           : packs as List<CreditPack>,
+      country: country == const $CopyWithPlaceholder()
+          ? _value.country
+          // ignore: cast_nullable_to_non_nullable
+          : country as String?,
+      regionalPricing: regionalPricing == const $CopyWithPlaceholder()
+          ? _value.regionalPricing
+          // ignore: cast_nullable_to_non_nullable
+          : regionalPricing as bool?,
     );
   }
 }
@@ -99,13 +126,17 @@ PlanCatalog _$PlanCatalogFromJson(Map<String, dynamic> json) =>
               .map((e) => CreditPack.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        country: $checkedConvert('country', (v) => v as String?),
+        regionalPricing: $checkedConvert('regional_pricing', (v) => v as bool?),
       );
       return val;
-    });
+    }, fieldKeyMap: const {'regionalPricing': 'regional_pricing'});
 
 Map<String, dynamic> _$PlanCatalogToJson(PlanCatalog instance) =>
     <String, dynamic>{
       'enabled': instance.enabled,
       'plans': instance.plans.map((e) => e.toJson()).toList(),
       'packs': instance.packs.map((e) => e.toJson()).toList(),
+      'country': ?instance.country,
+      'regional_pricing': ?instance.regionalPricing,
     };

@@ -307,6 +307,7 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "paywall_view": [
     "price_currency",
     "localized",
+    "country_personalized",
     "trial_days",
     "source",
     "paywall_kind",
@@ -334,6 +335,7 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   "purchase_started": [
     "price_currency",
     "localized",
+    "country_personalized",
     "store",
     "kind",
     "product_id",
@@ -996,6 +998,31 @@ export const ANALYTICS_CLIENT_EVENTS: Record<string, string[]> = {
   ],
   "password_reset_completed": [
     "surface"
+  ],
+  "paywall_regional_banner_shown": [
+    "country_code",
+    "ppp_tier",
+    "currency",
+    "source"
+  ],
+  "onboarding_language_offer_action": [
+    "country_code",
+    "action"
+  ],
+  "welcome_back_banner_action": [
+    "days_away_bucket",
+    "action"
+  ],
+  "cultural_greeting_shown": [
+    "holiday_id",
+    "country_code"
+  ],
+  "memory_chip_action": [
+    "about",
+    "action"
+  ],
+  "value_milestone_shown": [
+    "milestone_id"
   ]
 };
 

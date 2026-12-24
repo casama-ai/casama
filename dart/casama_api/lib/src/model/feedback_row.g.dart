@@ -31,6 +31,8 @@ abstract class _$FeedbackRowCWProxy {
 
   FeedbackRow ideasPostUrl(String? ideasPostUrl);
 
+  FeedbackRow shippedNotifiedAt(DateTime? shippedNotifiedAt);
+
   FeedbackRow createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -54,6 +56,7 @@ abstract class _$FeedbackRowCWProxy {
     String? platform,
     String? plan,
     String? ideasPostUrl,
+    DateTime? shippedNotifiedAt,
     DateTime createdAt,
   });
 }
@@ -103,6 +106,10 @@ class _$FeedbackRowCWProxyImpl implements _$FeedbackRowCWProxy {
       call(ideasPostUrl: ideasPostUrl);
 
   @override
+  FeedbackRow shippedNotifiedAt(DateTime? shippedNotifiedAt) =>
+      call(shippedNotifiedAt: shippedNotifiedAt);
+
+  @override
   FeedbackRow createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -127,6 +134,7 @@ class _$FeedbackRowCWProxyImpl implements _$FeedbackRowCWProxy {
     Object? platform = const $CopyWithPlaceholder(),
     Object? plan = const $CopyWithPlaceholder(),
     Object? ideasPostUrl = const $CopyWithPlaceholder(),
+    Object? shippedNotifiedAt = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return FeedbackRow(
@@ -178,6 +186,10 @@ class _$FeedbackRowCWProxyImpl implements _$FeedbackRowCWProxy {
           ? _value.ideasPostUrl
           // ignore: cast_nullable_to_non_nullable
           : ideasPostUrl as String?,
+      shippedNotifiedAt: shippedNotifiedAt == const $CopyWithPlaceholder()
+          ? _value.shippedNotifiedAt
+          // ignore: cast_nullable_to_non_nullable
+          : shippedNotifiedAt as DateTime?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -238,6 +250,10 @@ FeedbackRow _$FeedbackRowFromJson(Map<String, dynamic> json) => $checkedCreate(
       platform: $checkedConvert('platform', (v) => v as String?),
       plan: $checkedConvert('plan', (v) => v as String?),
       ideasPostUrl: $checkedConvert('ideas_post_url', (v) => v as String?),
+      shippedNotifiedAt: $checkedConvert(
+        'shipped_notified_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       createdAt: $checkedConvert(
         'created_at',
         (v) => DateTime.parse(v as String),
@@ -252,6 +268,7 @@ FeedbackRow _$FeedbackRowFromJson(Map<String, dynamic> json) => $checkedCreate(
     'orgName': 'org_name',
     'appVersion': 'app_version',
     'ideasPostUrl': 'ideas_post_url',
+    'shippedNotifiedAt': 'shipped_notified_at',
     'createdAt': 'created_at',
   },
 );
@@ -270,6 +287,7 @@ Map<String, dynamic> _$FeedbackRowToJson(FeedbackRow instance) =>
       'platform': instance.platform,
       'plan': instance.plan,
       'ideas_post_url': instance.ideasPostUrl,
+      'shipped_notified_at': ?instance.shippedNotifiedAt?.toIso8601String(),
       'created_at': instance.createdAt.toIso8601String(),
     };
 

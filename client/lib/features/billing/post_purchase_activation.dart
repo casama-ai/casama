@@ -7,9 +7,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/analytics.dart';
+import '../../core/country_warmth.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/push.dart';
+import '../../core/remote_config.dart';
+import 'billing_screen.dart' show planCatalogProvider, storefrontProvider;
 import '../../theme/app_tokens.dart';
 import '../../ui/adaptive_modal.dart';
 import '../../ui/bottom_padding.dart';
@@ -101,12 +104,20 @@ class PostPurchaseActivationSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final warmthOn = remoteFlag(ref, 'user_warmth_enabled', fallback: true);
+    final countryCode = CountryWarmthCatalog.resolveCountry(
+      storefrontCountry: ref.watch(storefrontProvider).value,
+      serverCountry: ref.watch(planCatalogProvider).value?.country,
+    );
+    final country = warmthOn ? CountryWarmthCatalog.lookup(countryCode) : null;
     final headline = isTrial && trialDays > 0
         ? 'Your $trialDays-day free trial is live'
         : 'Welcome to $planName';
     final subhead = isTrial
         ? 'You now have higher daily limits, cloud computer time, and proactive routines. Cancel anytime in Billing.'
         : 'Your upgraded daily limits, cloud computer time, and proactive routines are ready to use.';
+    final founderLine = country?.founderThankYouLine ??
+        'Thank you for backing Casama — every subscription directly helps our small team build this for you. Hit support anytime; I read every note.';
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
@@ -137,6 +148,59 @@ class PostPurchaseActivationSheet extends ConsumerWidget {
               height: 1.4,
             ),
           ),
+          if (warmthOn) ...[
+            const SizedBox(height: AppSpace.md),
+            Container(
+              key: const Key('postPurchaseFounderNote'),
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpace.md),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(AppRadius.card),
+                border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.7)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    founderLine,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurface,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        '— Oliver, founder of Casama',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      TextButton(
+                        key: const Key('postPurchaseReplyFounder'),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        onPressed: () {
+                          final router = GoRouter.maybeOf(context);
+                          _finish(context, 'reply_founder', () {
+                            router?.push('/settings/support');
+                          });
+                        },
+                        child: const Text('Say hi'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpace.lg),
           Align(
             alignment: Alignment.centerLeft,

@@ -794,6 +794,7 @@ import 'package:casama_api/src/model/moved_to.dart';
 import 'package:casama_api/src/model/newsletter_status.dart';
 import 'package:casama_api/src/model/notice_event.dart';
 import 'package:casama_api/src/model/notice_event_payload.dart';
+import 'package:casama_api/src/model/notify_feedback_shipped_request.dart';
 import 'package:casama_api/src/model/ok.dart';
 import 'package:casama_api/src/model/org_settings.dart';
 import 'package:casama_api/src/model/organization.dart';
@@ -3080,6 +3081,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return NoticeEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'NoticeEventPayload':
           return NoticeEventPayload.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'NotifyFeedbackShippedRequest':
+          return NotifyFeedbackShippedRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Ok':
           return Ok.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'OrgRole':

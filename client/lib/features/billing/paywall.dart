@@ -11,6 +11,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../core/analytics.dart';
 import '../../core/billing.dart';
+import '../../core/country_warmth.dart';
 import '../../core/date_format.dart';
 import '../../core/distribution.dart' show upsellsAllowed;
 import '../../core/haptics.dart';
@@ -24,6 +25,7 @@ import '../../ui/celebration.dart';
 import '../../ui/mascot.dart';
 import '../../ui/outside_shell.dart';
 import '../testimonials/testimonials.dart';
+import '../chat/widgets/user_warmth_widgets.dart';
 import 'billing_screen.dart';
 import 'legacy_paywall.dart';
 import 'paywall_tier_icons.dart';
@@ -697,6 +699,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     required String productId,
     String currency = 'USD',
   }) {
+    final warmthOn = remoteFlag(ref, 'user_warmth_enabled', fallback: true);
+    final countryCode = CountryWarmthCatalog.resolveCountry(
+      storefrontCountry: ref.read(storefrontProvider).value,
+      serverCountry: ref.read(planCatalogProvider).value?.country,
+    );
+    final countryPersonalized = warmthOn && CountryWarmthCatalog.lookup(countryCode) != null;
     unawaited(
       Analytics.capture(
         'purchase_started',
@@ -707,6 +715,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           'source': widget.source,
           'price_currency': currency,
           'localized': currency != 'USD',
+          'country_personalized': countryPersonalized,
         },
       ),
     );
@@ -902,11 +911,23 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     final selected = tier?.planFor(period);
     final selectedPeriod = selected == null ? null : paywallPeriodOf(selected);
 
+    final warmthOn = remoteFlag(ref, 'user_warmth_enabled', fallback: true);
+    final resolvedCountryCode = CountryWarmthCatalog.resolveCountry(
+      storefrontCountry: ref.watch(storefrontProvider).value,
+      serverCountry: catalog?.country,
+    );
+    final countryWarmth = warmthOn ? CountryWarmthCatalog.lookup(resolvedCountryCode) : null;
+    final viewCurrency = selected == null
+        ? 'USD'
+        : _priceCurrency(selected, storeChannel ? source : null, products);
+    final regionalPricingActive =
+        (catalog?.regionalPricing == true) ||
+        (storeChannel && (countryWarmth?.pppTier == true) && viewCurrency != 'USD');
+
     // Store apps wait for the store's trial answer, so the opening plan logged is the one shown.
     final trialsKnown = !storeChannel || !waiting(ref.watch(storeTrialsProvider));
     if (!_viewLogged && empty == null && selected != null && trialsKnown) {
       _viewLogged = true;
-      final viewCurrency = _priceCurrency(selected, storeChannel ? source : null, products);
       Analytics.log('paywall_view', {
         'source': widget.source,
         'paywall_kind': 'regular',
@@ -914,6 +935,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         'default_period': (selectedPeriod ?? period).name,
         'price_currency': viewCurrency,
         'localized': viewCurrency != 'USD',
+        'country_personalized': countryWarmth != null,
         'trial_days':
             offeredTrialDays(
               billing: billing,
@@ -925,6 +947,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             ) ??
             0,
       });
+      if (countryWarmth != null) {
+        Analytics.log('paywall_regional_banner_shown', {
+          'country_code': countryWarmth.code,
+          'ppp_tier': countryWarmth.pppTier,
+          'currency': viewCurrency,
+          'source': widget.source,
+        });
+      }
       unawaited(
         ref.read(backendProvider).recordFunnelEvent(
           event: RecordFunnelEventRequestEventEnum.paywallView,
@@ -1313,6 +1343,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                           ],
                                         ),
                                       ),
+                                      if (countryWarmth != null) ...[
+                                        const SizedBox(height: 12),
+                                        _reveal(
+                                          start: 0.15,
+                                          end: 0.5,
+                                          child: RegionalWarmthBanner(
+                                            country: countryWarmth,
+                                            regionalPricingActive: regionalPricingActive,
+                                            accentColor: t.accent,
+                                            surfaceColor: t.surface,
+                                            foregroundColor: t.foreground,
+                                            mutedColor: t.secondaryText,
+                                          ),
+                                        ),
+                                      ],
                                       if (benefits.isNotEmpty) ...[
                                         const SizedBox(height: 15),
                                         for (final entry in benefits.indexed)
@@ -1512,6 +1557,20 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                                       ],
                                       if (empty == null) ...[
                                         const SizedBox(height: 14),
+                                        if (countryWarmth != null)
+                                          Padding(
+                                            padding: const EdgeInsets.only(bottom: 8),
+                                            child: Text(
+                                              '${countryWarmth.flag} ${countryWarmth.socialProofLine}',
+                                              key: const Key('paywallCountrySocialProof'),
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                color: t.secondaryText,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
                                         _reveal(
                                           start: 0.36,
                                           end: 0.75,

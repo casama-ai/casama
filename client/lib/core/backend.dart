@@ -2028,6 +2028,8 @@ abstract class Backend {
   Future<FeedbackRow> setFeedbackStatus(String id, FeedbackStatus status);
   /// Posts feedback to the public ideas board in the owner's words, and marks it done.
   Future<FeedbackRow> publishFeedback(String id, {required String title, String description = ''});
+  /// Notifies the feedback sender that what they asked for shipped (USER-WARMTH-PLAN §4.4).
+  Future<FeedbackRow> notifyFeedbackShipped(String id, {required String message});
   // Account emails (D-302): tips and news can be turned off
   Future<bool> emailTips();
   Future<void> setEmailTips(bool on);

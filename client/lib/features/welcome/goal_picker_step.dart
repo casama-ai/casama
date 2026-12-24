@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
+import '../../core/country_warmth.dart';
 import '../../core/haptics.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
@@ -399,20 +400,41 @@ List<GoalStarter> _zeroSetupStartersFor(String? goalId) => switch (goalId) {
 List<GoalStarter> goalStartersFor(
   String? goalId, {
   Set<String> connectedAppIds = const {},
+  String? countryCode,
 }) {
   final base = _zeroSetupStartersFor(goalId);
-  if (connectedAppIds.isEmpty) return base;
-  final connected = connectedAppStartersFor(connectedAppIds);
-  if (connected.isEmpty) return base;
-  final fallback = base.isNotEmpty
-      ? base
-      : _zeroSetupStartersFor(OnboardingGoal.personalAssistant.id);
-  final picked = <GoalStarter>[...connected.take(2)];
-  for (final card in fallback) {
-    if (picked.length >= 3) break;
-    picked.add(card);
+  List<GoalStarter> picked;
+  if (connectedAppIds.isEmpty) {
+    picked = base;
+  } else {
+    final connected = connectedAppStartersFor(connectedAppIds);
+    if (connected.isEmpty) {
+      picked = base;
+    } else {
+      final fallback = base.isNotEmpty
+          ? base
+          : _zeroSetupStartersFor(OnboardingGoal.personalAssistant.id);
+      picked = <GoalStarter>[...connected.take(2)];
+      for (final card in fallback) {
+        if (picked.length >= 3) break;
+        picked.add(card);
+      }
+    }
   }
-  return picked;
+  if (countryCode == null) return picked;
+  return [
+    for (final s in picked)
+      GoalStarter(
+        id: s.id,
+        emoji: s.emoji,
+        icon: s.icon,
+        prompt: CountryWarmthCatalog.localizeCurrencyExamples(
+          s.prompt,
+          countryCode: countryCode,
+        ),
+        capabilityKey: s.capabilityKey,
+      ),
+  ];
 }
 
 /// Capability badge keys matching each starter prompt in [starterTasksForGoal]

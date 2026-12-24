@@ -186,6 +186,7 @@ Class | Method | HTTP request | Description
 [*AdminApi*](doc/AdminApi.md) | [**listReportedCreations**](doc/AdminApi.md#listreportedcreations) | **GET** /v1/admin/reports | Public links people reported, most reported first (owner only; D-281)
 [*AdminApi*](doc/AdminApi.md) | [**listSelfhostLicenses**](doc/AdminApi.md#listselfhostlicenses) | **GET** /v1/admin/selfhost/licenses | Self-hosted licenses Casama Cloud has issued (instance owner); keys aren&#39;t shown
 [*AdminApi*](doc/AdminApi.md) | [**listSupportTickets**](doc/AdminApi.md#listsupporttickets) | **GET** /v1/admin/support-tickets | Messages sent to support from the app, newest first (instance owners)
+[*AdminApi*](doc/AdminApi.md) | [**notifyFeedbackShipped**](doc/AdminApi.md#notifyfeedbackshipped) | **POST** /v1/admin/feedback/{id}/notify-shipped | Notify the feedback sender that what they asked for shipped (instance owners)
 [*AdminApi*](doc/AdminApi.md) | [**previewReportedCreation**](doc/AdminApi.md#previewreportedcreation) | **POST** /v1/admin/creations/{id}/preview-link | Short-lived preview link on the sandboxed pages origin so an instance owner can inspect a reported or held link
 [*AdminApi*](doc/AdminApi.md) | [**publishFeedback**](doc/AdminApi.md#publishfeedback) | **POST** /v1/admin/feedback/{id}/publish | Post feedback to the public ideas board and mark it done (instance owners)
 [*AdminApi*](doc/AdminApi.md) | [**removeAdminDeviceKey**](doc/AdminApi.md#removeadmindevicekey) | **DELETE** /v1/admin/devices/{id} | Remove a device&#39;s key (owner only)
@@ -1686,6 +1687,7 @@ Class | Method | HTTP request | Description
  - [NewsletterStatus](doc/NewsletterStatus.md)
  - [NoticeEvent](doc/NoticeEvent.md)
  - [NoticeEventPayload](doc/NoticeEventPayload.md)
+ - [NotifyFeedbackShippedRequest](doc/NotifyFeedbackShippedRequest.md)
  - [Ok](doc/Ok.md)
  - [OrgRole](doc/OrgRole.md)
  - [OrgSettings](doc/OrgSettings.md)

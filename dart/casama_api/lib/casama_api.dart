@@ -911,6 +911,7 @@ export 'package:casama_api/src/model/moved_to.dart';
 export 'package:casama_api/src/model/newsletter_status.dart';
 export 'package:casama_api/src/model/notice_event.dart';
 export 'package:casama_api/src/model/notice_event_payload.dart';
+export 'package:casama_api/src/model/notify_feedback_shipped_request.dart';
 export 'package:casama_api/src/model/ok.dart';
 export 'package:casama_api/src/model/org_role.dart';
 export 'package:casama_api/src/model/org_settings.dart';

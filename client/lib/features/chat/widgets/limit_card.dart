@@ -51,8 +51,8 @@ class LimitCard extends ConsumerWidget {
   String _title(String code, {required bool testPurchase}) => switch (code) {
     'max_steps' || 'max_steps_exceeded' => 'Paused at this run\'s step limit',
     'cloud_daily_cap' when testPurchase => 'Reached today\'s tester limit',
-    'cloud_daily_cap' => 'Reached today\'s free limit',
-    'out_of_credits' || 'budget_exceeded' => 'Out of credits for now',
+    'cloud_daily_cap' => 'You\'ve been on a roll today — reached today\'s free limit',
+    'out_of_credits' || 'budget_exceeded' => 'You\'ve been on a roll — out of credits for now',
     'computer_hours_exceeded' => 'Reached this month\'s computer hours',
     _ => 'Reached your plan limit',
   };
@@ -61,17 +61,17 @@ class LimitCard extends ConsumerWidget {
     if (dailyResetsAt != null &&
         (code == 'cloud_daily_cap' || code == 'budget_exceeded')) {
       final local = DateFormat.jm(context.l10n.localeName).format(dailyResetsAt.toLocal());
-      return 'Resets at $local in your time zone. Your progress is saved so you can pick right back up.';
+      return 'Resets at $local in your time zone. Your conversation and draft are saved right where you left off.';
     }
     if (code == 'max_steps' || code == 'max_steps_exceeded') {
       return upsellsAllowed
-          ? 'Your progress is saved. Tap Keep going to continue from where it stopped, or upgrade for longer runs.'
-          : 'Your progress is saved. Tap Keep going to continue from where it stopped.';
+          ? 'Your conversation and progress are saved right where you left off. Tap Keep going to continue, or upgrade for longer runs.'
+          : 'Your conversation and progress are saved right where you left off. Tap Keep going to continue.';
     }
     if (code == 'out_of_credits') {
       return upsellsAllowed
-          ? 'Add credits or switch plans to keep going right away.'
-          : 'Add a model key or use a local model to keep going right away.';
+          ? 'Your conversation and draft are saved. Add credits or switch plans to pick right back up.'
+          : 'Your conversation and draft are saved. Add a model key or use a local model to pick right back up.';
     }
     return null;
   }

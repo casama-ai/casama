@@ -191,9 +191,18 @@ export const FeedbackRow = z
     plan: z.string().nullable(),
     /** The ideas board post made from it, once an owner posted it there. */
     ideas_post_url: z.string().nullable(),
+    /** When an owner notified the sender that this feedback shipped (USER-WARMTH-PLAN §4.4). */
+    shipped_notified_at: z.iso.datetime({ offset: true }).nullable().optional(),
     created_at: z.iso.datetime({ offset: true }),
   })
   .openapi("FeedbackRow");
+
+/** An owner notifies a feedback sender that what they asked for shipped (USER-WARMTH-PLAN §4.4). */
+export const NotifyFeedbackShippedRequest = z
+  .object({
+    message: z.string().trim().min(3).max(2000),
+  })
+  .openapi("NotifyFeedbackShippedRequest");
 
 /** An owner posts feedback to the public ideas board, reworded without the sender's details. */
 export const PublishFeedbackRequest = z

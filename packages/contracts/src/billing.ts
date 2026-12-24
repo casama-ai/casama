@@ -51,6 +51,10 @@ export const PlanCatalog = z
     enabled: z.boolean(),
     plans: z.array(Plan),
     packs: z.array(CreditPack),
+    /** ISO 3166-1 alpha-2 country detected from `CF-IPCountry` or `?country=`; null when unknown. */
+    country: z.string().length(2).nullable().optional(),
+    /** True when regional/PPP-adjusted local pricing is active for this country. */
+    regional_pricing: z.boolean().optional(),
   })
   .openapi("PlanCatalog");
 

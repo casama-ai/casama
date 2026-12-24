@@ -227,6 +227,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/feedback/{id}/notify-shipped": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Notify the feedback sender that what they asked for shipped (instance owners) */
+        post: operations["notifyFeedbackShipped"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/feedback/{id}/publish": {
         parameters: {
             query?: never;
@@ -12338,6 +12355,8 @@ export interface components {
             plan: string | null;
             ideas_post_url: string | null;
             /** Format: date-time */
+            shipped_notified_at?: string | null;
+            /** Format: date-time */
             created_at: string;
         };
         /** @enum {string} */
@@ -12363,6 +12382,9 @@ export interface components {
                 opened: number;
                 closed: number;
             }[];
+        };
+        NotifyFeedbackShippedRequest: {
+            message: string;
         };
         PublishFeedbackRequest: {
             title: string;
@@ -17345,6 +17367,8 @@ export interface components {
             enabled: boolean;
             plans: components["schemas"]["Plan"][];
             packs: components["schemas"]["CreditPack"][];
+            country?: string | null;
+            regional_pricing?: boolean;
         };
         Plan: {
             code: string;
@@ -23804,6 +23828,68 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    notifyFeedbackShipped: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotifyFeedbackShippedRequest"];
+            };
+        };
+        responses: {
+            /** @description Feedback */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackRow"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

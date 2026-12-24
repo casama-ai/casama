@@ -972,6 +972,22 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
     ref.invalidate(_feedbackProvider);
   }
 
+  /// Close the feedback loop (USER-WARMTH-PLAN §4.4): notify the person that what they asked for shipped.
+  Future<void> _notifyShipped(FeedbackRow f) async {
+    final msg = await showAdaptiveDialog<String>(
+      context: context,
+      builder: (_) => _NotifyShippedDialog(originalMessage: f.message),
+    );
+    if (msg == null || !mounted) return;
+    final done = await runGuarded(
+      context,
+      () => ref.read(backendProvider).notifyFeedbackShipped(f.id, message: msg),
+    );
+    if (done == null || !mounted) return;
+    showSuccess(context, 'Requester notified that it shipped');
+    ref.invalidate(_feedbackProvider);
+  }
+
   String _meta(FeedbackRow f) => [
     f.userEmail ?? context.l10n.adminTicketsNoEmail,
     ?f.orgName,
@@ -1052,7 +1068,12 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
       leading: (c, f) => Icon(feedbackKindIcon(f.kind), size: 18),
       title: (f) => oneLine(f.message),
       subtitle: (c, f) => [feedbackKindLabel(c, f.kind), _meta(f)].join(' · '),
-      badges: (c, f) => [status(f), if (f.ideasPostUrl != null) AdminStatusPill(l10n.adminFeedbackOnBoard, tone: AdminTone.positive), Padding(padding: const EdgeInsets.only(top: 2), child: TimeAgo(f.createdAt, style: muted))],
+      badges: (c, f) => [
+        status(f),
+        if (f.ideasPostUrl != null) AdminStatusPill(l10n.adminFeedbackOnBoard, tone: AdminTone.positive),
+        if (f.shippedNotifiedAt != null) const AdminStatusPill('Notified', tone: AdminTone.positive),
+        Padding(padding: const EdgeInsets.only(top: 2), child: TimeAgo(f.createdAt, style: muted)),
+      ],
       onTap: _open,
       trailing: (c, f) => AdminActionsMenu(
         key: Key('feedbackMenu-${f.id}'),
@@ -1082,6 +1103,13 @@ class _FeedbackSectionState extends ConsumerState<_FeedbackSection> {
               label: l10n.adminFeedbackPublish,
               icon: LucideIcons.lightbulb,
               onSelected: () => _publish(f),
+            ),
+          if (f.contactOk && f.shippedNotifiedAt == null)
+            AdminMenuAction(
+              key: Key('feedbackNotifyShipped-${f.id}'),
+              label: 'Notify requester it shipped',
+              icon: LucideIcons.send,
+              onSelected: () => _notifyShipped(f),
             ),
         ],
       ),
@@ -1286,6 +1314,68 @@ class _SupportWebCard extends StatelessWidget {
             const SizedBox(height: AppSpace.sm),
         ],
       ),
+    );
+  }
+}
+
+/// Dialog for an owner to send a warm "we built what you asked for" notification
+/// (USER-WARMTH-PLAN §4.4).
+class _NotifyShippedDialog extends StatefulWidget {
+  const _NotifyShippedDialog({required this.originalMessage});
+  final String originalMessage;
+
+  @override
+  State<_NotifyShippedDialog> createState() => _NotifyShippedDialogState();
+}
+
+class _NotifyShippedDialogState extends State<_NotifyShippedDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final excerpt = widget.originalMessage.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final short = excerpt.length > 80 ? '${excerpt.substring(0, 80)}…' : excerpt;
+    _controller = TextEditingController(
+      text: 'Remember when you asked for "$short"? It\'s live today — thank you for helping shape Casama.',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = _controller.text.trim();
+    return AlertDialog(
+      title: const Text('Notify requester it shipped'),
+      content: SizedBox(
+        width: 440,
+        child: TextField(
+          key: const Key('feedbackNotifyShippedText'),
+          controller: _controller,
+          maxLines: 4,
+          onChanged: (_) => setState(() {}),
+          decoration: const InputDecoration(
+            labelText: 'Message to send',
+            border: OutlineInputBorder(),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(context.l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('feedbackNotifyShippedSend'),
+          onPressed: text.length >= 3 ? () => Navigator.pop(context, text) : null,
+          child: const Text('Send notification'),
+        ),
+      ],
     );
   }
 }

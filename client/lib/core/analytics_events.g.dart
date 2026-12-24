@@ -248,6 +248,12 @@ const analyticsClientEvents = <String>{
   'passkey_prompt_action',
   'gallery_picks_card_action',
   'password_reset_completed',
+  'paywall_regional_banner_shown',
+  'onboarding_language_offer_action',
+  'welcome_back_banner_action',
+  'cultural_greeting_shown',
+  'memory_chip_action',
+  'value_milestone_shown',
 };
 
 /// The closed list of `feature_used` features.
