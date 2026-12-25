@@ -1,1 +1,12 @@
-{"signedContributors":[]}
+{
+  "signedContributors": [
+    {
+      "name": "aniket120208-cmyk",
+      "id": 269868108,
+      "comment_id": 8078338272,
+      "created_at": "2026-12-25T22:50:20Z",
+      "repoId": 1472415754,
+      "pullRequestNo": 13
+    }
+  ]
+}
