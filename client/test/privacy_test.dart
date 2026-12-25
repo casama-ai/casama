@@ -127,6 +127,13 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     expect(ServerAddress.normalize('localhost:8090'), 'http://localhost:8090');
     expect(ServerAddress.normalize(' https://k.example.com// '), 'https://k.example.com');
+    expect(ServerAddress.normalize('172.16.0.1:8787'), 'http://172.16.0.1:8787');
+    expect(ServerAddress.normalize('172.17.0.2:8787'), 'http://172.17.0.2:8787');
+    expect(ServerAddress.normalize('172.20.0.1:8787'), 'http://172.20.0.1:8787');
+    expect(ServerAddress.normalize('172.31.255.255'), 'http://172.31.255.255');
+    expect(ServerAddress.normalize('172.15.0.1'), 'https://172.15.0.1');
+    expect(ServerAddress.normalize('172.32.0.1'), 'https://172.32.0.1');
+    expect(ServerAddress.normalize('casama.example.com'), 'https://casama.example.com');
     expect((await ServerAddress.load()).apiUrl, 'http://localhost:8787');
     await ServerAddress.save('k.example.com');
     expect((await ServerAddress.load()).apiUrl, 'https://k.example.com');
