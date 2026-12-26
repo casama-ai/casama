@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:casama/core/ads_attribution.dart';
 import 'package:casama/core/analytics.dart';
 import 'package:casama/core/backend.dart';
+import 'package:casama/core/device_details_io.dart' show normalizeOsVersion;
 import 'package:casama/core/install_tracker.dart';
 import 'package:casama/core/landing_labels.dart';
 import 'package:casama/core/meta_sdk.dart';
@@ -176,6 +177,15 @@ void main() {
         null,
       );
       expect(on['meta_anon_id'], 'XZ1234-abcd');
+    });
+
+    test('normalizes verbose OS version strings for Meta extinfo', () {
+      expect(normalizeOsVersion('Version 26.7.3 (Build 23H131)'), '26.7.3');
+      expect(normalizeOsVersion('Android 15'), '15');
+      expect(normalizeOsVersion('14'), '14');
+      expect(normalizeOsVersion(''), isNull);
+      expect(normalizeOsVersion(null), isNull);
+      expect(normalizeOsVersion('Linux 6.6'), isNull);
     });
 
     test('leaves out empty and out-of-range values', () {

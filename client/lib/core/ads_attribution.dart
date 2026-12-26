@@ -147,6 +147,7 @@ class AdsAttribution {
     try {
       timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
     } catch (_) {}
+    final details = await deviceDetails();
     final view = PlatformDispatcher.instance.views.firstOrNull;
     return installRecordBody(
       installId: installId,
@@ -158,7 +159,8 @@ class AdsAttribution {
                 ? info.version
                 : '${info.version}+${info.buildNumber}'),
       appPackage: info?.packageName,
-      osVersion: deviceOsVersion(),
+      osVersion: details.osVersion,
+      deviceModel: details.deviceModel,
       locale: PlatformDispatcher.instance.locale.toLanguageTag(),
       timezone: timezone,
       screenWidth: view?.physicalSize.width.round(),
