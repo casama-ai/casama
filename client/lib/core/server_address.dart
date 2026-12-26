@@ -41,7 +41,8 @@ class ServerAddress {
   static String normalize(String input) {
     var s = input.trim().replaceAll(RegExp(r'/+$'), '');
     if (!s.startsWith('http://') && !s.startsWith('https://')) {
-      final local = s.startsWith('localhost') || s.startsWith('127.') || s.startsWith('10.') || s.startsWith('192.168.');
+      final isPrivate172 = RegExp(r'^172\.(1[6-9]|2\d|3[01])\.').hasMatch(s);
+      final local = s.startsWith('localhost') || s.startsWith('127.') || s.startsWith('10.') || s.startsWith('192.168.') || isPrivate172;
       s = '${local ? 'http' : 'https'}://$s';
     } else if (s.startsWith('http://')) {
       final host = Uri.tryParse(s)?.host.toLowerCase() ?? '';
